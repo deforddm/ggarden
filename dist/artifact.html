@@ -3088,9 +3088,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.3';
+  GG.VERSION = '1.25.4';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.4', title: 'Smoother by the water and on the oak savanna',
+      lines: [
+        'Garry oaks and cliff oaks, kelp, lily pads, vine maples, devil\u2019s club and palm grass are now drawn as one picture each, and they still sway and bob in the wind just as before.',
+        'So are the muskrat lodges in the marsh, straw bales and nest boxes in the farmyard, the wind-bent little trees and snow patches up high, basalt, driftwood and shells on the shore, the fence, the boardwalks and the signs.',
+        'The oak savanna needs about half the drawing it did, the shore and the marsh about a third less, and the desert, mountain, beach and rainforest about a quarter less.'
+      ]
+    },
     {
       v: '1.25.3', title: 'Smoother in the taiga and the dog park',
       lines: [
@@ -21146,8 +21154,15 @@ ul.tips li{margin-bottom:3px}
     ell(c, x + sway - r * 0.04, y - r * 1.9, r * 0.07, r * 0.26);
   };
 
+  /* v1.25.4: the pad bobs as one picture, turned one of twelve ways (a
+     flowering pad one of four) - the flowers stay on the same pads */
   P.lilypad = function (c, x, y, r, t, seed) {
-    var bob = Math.sin(t * 1.1 + seed * 7) * 1.2;
+    var bob = Math.sin(t * 1.1 + seed * 7) * 1.2, s = ((seed % 1) + 1) % 1;
+    var k = s > 0.72 ? 12 + Math.min(3, Math.floor((s - 0.72) / 0.28 * 4)) : Math.min(11, Math.floor(s / 0.72 * 12));
+    P._lilypad(c, x + bob * 0.4, y + bob * 0.2, r, 0, (k + 0.5) / 16);
+  };
+  P._lilypad = function (c, x, y, r, t, seed) {
+    var bob = 0;
     /* v1.20: a darker rim under a brighter, glossier pad */
     c.fillStyle = '#2f7a40';
     c.beginPath();
@@ -21375,7 +21390,9 @@ ul.tips li{margin-bottom:3px}
     c.stroke();
   };
 
-  P.driftwood = function (c, x, y, r, t, seed) {
+  /* v1.25.4: one of six ways of lying, so each is one picture */
+  P.driftwood = function (c, x, y, r, t, seed) { P._driftwood(c, x, y, r, t, (Math.floor(((seed % 1) + 1) % 1 * 6) + 0.5) / 6); };
+  P._driftwood = function (c, x, y, r, t, seed) {
     shadow(c, x + 1, y, r * 0.74);
     var tilt = -0.16 + seed * 0.3;
     c.save(); c.translate(x, y - r * 0.16); c.rotate(tilt);
@@ -21399,7 +21416,8 @@ ul.tips li{margin-bottom:3px}
     c.restore();
   };
 
-  P.shellProp = function (c, x, y, r, t, seed) {
+  P.shellProp = function (c, x, y, r, t, seed) { P._shellProp(c, x, y, r, t, seed > 0.5 ? 0.75 : 0.25); };
+  P._shellProp = function (c, x, y, r, t, seed) {
     var kind = seed > 0.5 ? 1 : 0;
     c.fillStyle = 'rgba(120,110,88,0.16)';
     ell(c, x + 1, y, r * 0.8, r * 0.3);
@@ -21597,7 +21615,8 @@ ul.tips li{margin-bottom:3px}
     ell(c, x + r * 0.28, y - r * 0.95, r * 0.08, r * 0.07);
   };
 
-  P.basalt = function (c, x, y, r, t, seed) {
+  P.basalt = function (c, x, y, r, t, seed) { P._basalt(c, x, y, r, t, (Math.floor(((seed % 1) + 1) % 1 * 6) + 0.5) / 6); };
+  P._basalt = function (c, x, y, r, t, seed) {
     shadow(c, x + 2, y, r * 0.95);
     var rnd = GG.mulberry32(Math.floor(seed * 7717));
     /* stacked angular columns, flat-faced, tipped at slightly different angles */
@@ -21739,9 +21758,10 @@ ul.tips li{margin-bottom:3px}
 
   /* Treeline. The same fir, beaten flat by the wind, all its branches
      streaming away downwind and hiding behind a rock. */
-  P.krummholz = function (c, x, y, r, t, seed) {
+  P.krummholz = function (c, x, y, r, t, seed) { P._krummholz(c, x, y, r, t, ((seed * 7) % 1 > 0.5) ? 0.75 : 0.25); };
+  P._krummholz = function (c, x, y, r, t, a) {
     shadow(c, x + 2, y, r * 0.9);
-    var lean = ((seed * 7) % 1 > 0.5) ? 1 : -1;
+    var lean = a > 0.5 ? 1 : -1;
     /* the rock it is sheltering behind */
     c.fillStyle = '#7f7c76';
     ell(c, x - lean * r * 0.72, y - r * 0.24, r * 0.40, r * 0.30);
@@ -21850,7 +21870,8 @@ ul.tips li{margin-bottom:3px}
 
   /* A snowfield that has not melted yet, with the pink tinge of watermelon
      snow - an alga, and the ice worms' dinner. */
-  P.snowPatch = function (c, x, y, r, t, seed) {
+  P.snowPatch = function (c, x, y, r, t, seed) { P._snowPatch(c, x, y, r, t, (Math.floor(((seed % 1) + 1) % 1 * 6) + 0.5) / 6); };
+  P._snowPatch = function (c, x, y, r, t, seed) {
     var rnd = GG.mulberry32(Math.floor(seed * 6151));
     c.fillStyle = '#eef3f8';
     c.beginPath();
@@ -22269,9 +22290,10 @@ ul.tips li{margin-bottom:3px}
     }
   };
 
-  P.vineMaple = function (c, x, y, r, t, seed) {
+  P.vineMaple = function (c, x, y, r, t, seed) { P._vineMaple(c, x, y, r, t, seed, ((seed * 23) % 1) > 0.88 ? 'autumn' : 'green'); };
+  P._vineMaple = function (c, x, y, r, t, seed, season) {
     var sway = Math.sin(t * 0.8 + seed * 6) * 2;
-    var autumn = ((seed * 23) % 1) > 0.88;
+    var autumn = season === 'autumn';
     shadow(c, x + 2, y, r * 0.8);
     /* multi-stemmed, sprawling, almost horizontal */
     c.strokeStyle = '#6a5a46'; c.lineWidth = Math.max(1.4, r * 0.09); c.lineCap = 'round';
@@ -22479,14 +22501,17 @@ ul.tips li{margin-bottom:3px}
   /* The open-grown Garry oak. With room around it the tree spends its life
      going sideways, so it ends up a crooked black elbow of trunk under a
      wide flat-bottomed cloud - three times as broad as it is tall. */
+  /* v1.25.4: the trunk and the crown are two pictures. The crown slides
+     with the wind and the trunk bends under it, as before; the value in
+     the "t" place of each is how far the wind has pushed it. */
   P.garryOak = function (c, x, y, r, t, seed) {
-    var sway = Math.sin(t * 0.55 + seed * 6) * 1.8;
-    var rnd = GG.mulberry32(Math.floor(seed * 5273));
+    var sw = Math.sin(t * 0.55 + seed * 6) * 1.8, a = (Math.floor(((seed % 1) + 1) % 1 * 4) + 0.5) / 4;
+    P._garryTrunk(c, x, y, r, sw, a);
+    P._garryCrown(c, x, y, r, sw, a);
+  };
+  P._garryTrunk = function (c, x, y, r, sway, seed) {
     var i;
     shadow(c, x + 3, y, r * 1.22);
-    var cx = x + sway;
-    var by = y - r * 0.60;          // the flat underside of the crown
-    var hw = r * 1.45;              // half the crown's width
 
     /* the trunk: short, thick and bent. Never a straight pole. */
     c.fillStyle = '#8f8a80';
@@ -22530,6 +22555,13 @@ ul.tips li{margin-bottom:3px}
       c.lineTo(x + i * r * 0.58 + sway * 0.6, y - r * 0.76);
       c.stroke();
     }
+  };
+  P._garryCrown = function (c, x, y, r, sway, seed) {
+    var rnd = GG.mulberry32(Math.floor(seed * 5273));
+    var i;
+    var cx = x + sway;
+    var by = y - r * 0.60;          // the flat underside of the crown
+    var hw = r * 1.45;              // half the crown's width
 
     /* the crown: a flat-bottomed cloud, far broader than it is tall */
     c.fillStyle = '#3a5526';
@@ -22564,9 +22596,11 @@ ul.tips li{margin-bottom:3px}
      different tree and it is not a young one - it is the identical species
      grown where the wind never stops, and it stays knee-high forever. */
   P.cliffOak = function (c, x, y, r, t, seed) {
-    var lean = (((seed * 41) % 1) > 0.5) ? 1 : -1;
-    var sway = Math.sin(t * 0.8 + seed * 7) * 1.0;
-    var rnd = GG.mulberry32(Math.floor(seed * 3931));
+    P._cliffOak(c, x, y, r, Math.sin(t * 0.8 + seed * 7) * 1.0, (((seed * 41) % 1) > 0.5) ? 0.75 : 0.25);
+  };
+  P._cliffOak = function (c, x, y, r, sway, a) {
+    var lean = a > 0.5 ? 1 : -1;
+    var rnd = GG.mulberry32(Math.floor(a * 3931));
     var i, k, bx, byy;
     shadow(c, x + 2, y, r * 0.78);
     /* the same thick grey bark as the big tree, on a trunk that never got
@@ -22931,7 +22965,8 @@ ul.tips li{margin-bottom:3px}
 
   /* A muskrat lodge: a shaggy haystack of cut cattail and mud shoved up out
      of the water. The doors are underneath, where you cannot see them. */
-  P.muskratLodge = function (c, x, y, r, t, seed) {
+  P.muskratLodge = function (c, x, y, r, t, seed) { P._muskratLodge(c, x, y, r, t, (Math.floor(((seed % 1) + 1) % 1 * 4) + 0.5) / 4); };
+  P._muskratLodge = function (c, x, y, r, t, seed) {
     var rnd = GG.mulberry32(Math.floor(seed * 8237));
     var i, a, u, bx, byy, len, ang;
     /* the wet ring where it comes out of the water */
@@ -23983,9 +24018,13 @@ ul.tips li{margin-bottom:3px}
 
   /* A straw bale. Straw is the stalk left over after the grain has gone,
      which is why it is pale and hollow and hay is not. */
+  /* v1.25.4: stacked or not, as before, then one of four of each */
   P.strawBale = function (c, x, y, r, t, seed) {
-    var stacked = ((seed * 23) % 1) > 0.55;
-    var rnd = GG.mulberry32(Math.floor(seed * 4177));
+    P._strawBale(c, x, y, r, t, ((((seed * 23) % 1) > 0.55 ? 4 : 0) + Math.floor(((seed * 3.7 % 1) + 1) % 1 * 4) + 0.5) / 8);
+  };
+  P._strawBale = function (c, x, y, r, t, a) {
+    var stacked = a >= 0.5;
+    var rnd = GG.mulberry32(Math.floor(a * 4177));
     var i;
     shadow(c, x + 1, y, r * 1.0);
     function bale(bx, by, bw, bh) {
@@ -24529,6 +24568,34 @@ ul.tips li{margin-bottom:3px}
   stamped('_berryBushBody', [1.2, 1.3, 0.5], null, 1, function (p, col) { return col + '|' + p; }, { step: 2 });
   stamped('_berryCanes', [1.5, 1.6, 0.5], leans(0.9, 7, 0.6, 1.0, true), 1, function (p, col) { return col + '|' + p; }, { step: 2 });
   stamped('_fruitPatchBody', [1.45, 0.7, 0.4], null, 1, function (p, col) { return col + '|' + p; }, { step: 1 });
+  /* v1.25.4: things that never move, each a crowd of shapes - the
+     muskrat lodges in the marsh (forty strokes of cut cattail each),
+     straw bales and nest boxes in the farmyard, wind-bent krummholz and
+     snow patches up high, basalt, driftwood and shells on the shore,
+     the fence, the boardwalk and the signs. Each is now one picture.
+     Those that came in endless slight variations now come in a few. */
+  stamped('_driftwood', [1.05, 0.95, 0.4], null, 6, null, { step: 2 });
+  stamped('_shellProp', [1.0, 1.1, 0.35], null, 2, null, { step: 1 });
+  stamped('_basalt', [1.55, 1.55, 0.5], null, 6, null, { step: 2 });
+  stamped('_krummholz', [1.42, 0.78, 0.47], null, 2, null, { step: 2 });
+  stamped('_snowPatch', [1.25, 0.6, 0.58], null, 6, null, { step: 2 });
+  stamped('_muskratLodge', [1.36, 1.12, 0.45], null, 4, null, { step: 2 });
+  stamped('_strawBale', [1.27, 1.5, 0.52], null, 8, null, { step: 2 });
+  stamped('nestBox', [0.58, 2.32, 0.2], null, 1, null, { step: 2 });
+  stamped('fence', [1.15, 1.38, 0.24], null, 1, null, { step: 2 });
+  stamped('boardwalk', [1.62, 1.68, 0.24], null, 1, null, { step: 1 });
+  stamped('sign', [2.2, 2.0, 0.3], null, 1, function (p, col) { return typeof col === 'string' ? col : ''; }, { step: 2 });
+  /* and the ones that sway: the wind leans each picture just as far as it
+     bent the shapes before. The oaks pass how far the wind has pushed them
+     in the "t" place, so the lean is that and nothing more. */
+  stamped('kelp', [0.67, 1.47, 0.14], leans(0.9, 7, 3, 1.15, true), 1, null, { step: 2 });
+  stamped('palmGrass', [1.37, 1.37, 0.12], leans(1.3, 8, 2.6, 1.05, true), 1, null, { step: 2 });
+  stamped('devilsClub', [0.79, 1.59, 0.35], leans(0.9, 8, 0.56, 1.0, true), 1, null, { step: 2 });
+  stamped('_vineMaple', [1.42, 1.52, 0.45], leans(0.8, 6, 0.8, 1.0, true), 1, function (p, col) { return col; }, { step: 2 });
+  stamped('_lilypad', [1.08, 1.06, 1.08], null, 16, null, { step: 2 });
+  stamped('_garryTrunk', [1.58, 0.92, 0.64], function (sw, a, r) { return [sw * 0.4, r * 0.76, 0]; }, 1, null, { step: 2 });
+  stamped('_garryCrown', [1.77, 1.67, 0.06], function (sw) { return [0, 1, sw]; }, 4, null, { step: 2 });
+  stamped('_cliffOak', [1.47, 1.2, 0.42], function (sw, a, r) { return [sw * 0.5, r * 0.85, 0]; }, 2, null, { step: 2 });
   /* v1.25.3: for the props drawn in other files (the dog park) */
   GG.stampProp = stamped;
   GG.stampedProps = function () { return { names: STAMPED.slice(), pixels: STAMP_PX }; };

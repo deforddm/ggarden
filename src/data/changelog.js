@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.3';
+  GG.VERSION = '1.25.4';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.4', title: 'Smoother by the water and on the oak savanna',
+      lines: [
+        'Garry oaks and cliff oaks, kelp, lily pads, vine maples, devil\u2019s club and palm grass are now drawn as one picture each, and they still sway and bob in the wind just as before.',
+        'So are the muskrat lodges in the marsh, straw bales and nest boxes in the farmyard, the wind-bent little trees and snow patches up high, basalt, driftwood and shells on the shore, the fence, the boardwalks and the signs.',
+        'The oak savanna needs about half the drawing it did, the shore and the marsh about a third less, and the desert, mountain, beach and rainforest about a quarter less.'
+      ]
+    },
     {
       v: '1.25.3', title: 'Smoother in the taiga and the dog park',
       lines: [
