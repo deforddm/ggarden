@@ -344,6 +344,7 @@
         if (b.bedHome && GG.Beds) GG.Beds.pull(b, dt);
         /* v1.26: one that came to the lit moth sheet flies to it and stays */
         if (b.sheetHome && GG.MothSheet) GG.MothSheet.pull(b, dt);
+        if (b.underHome && GG.Under) GG.Under.pull(b, dt);   // v1.27: found under a log or stone
 
         var nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
         var onWater = d.behavior === 'skim';
@@ -358,6 +359,9 @@
           var overWater = b.sheetHome && !b.sheetLeave;
           okx = (overWater || !W.isWater(nx, b.y)) && nx > 40 && nx < W.W - 40;
           oky = (overWater || !W.isWater(b.x, ny)) && ny > 60 && ny < W.H - 40;
+        } else if (b.underHome) {
+          /* v1.27: on the patch where the log or stone was; it stays there */
+          okx = oky = true;
         } else {
           if (this.room) {
             okx = !this.room.blocked(nx, b.y, 4); oky = !this.room.blocked(b.x, ny, 4);

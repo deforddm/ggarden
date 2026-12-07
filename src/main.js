@@ -235,12 +235,14 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
       /* v1.26: and a tap on the moth sheet walks her round to its front */
       else if (GG.MothSheet && (tapSheet = GG.MothSheet.at(tap.x, tap.y))) { var fr = GG.MothSheet.front(); GG.Input.walkTo(fr.x, fr.y); GG.MothSheet.tapped = true; }
+      /* v1.27: and a tap on a log or a flat stone walks her up beside it */
+      else if (GG.Under && (tapUnder = GG.Under.at(tap.x, tap.y))) { var uf = GG.Under.front(tapUnder, P); GG.Input.walkTo(uf.x, uf.y); GG.Under.tapped = tapUnder; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -279,6 +281,7 @@
     if (GG.Yard) GG.Yard.update(dt);   // v1.20: the habitats out in the yard
     if (GG.Beds) GG.Beds.update(dt, P);   // v1.25: her garden beds
     if (GG.MothSheet) GG.MothSheet.update(dt, P);   // v1.26: the moth sheet
+    if (GG.Under) GG.Under.update(dt, P);   // v1.27: logs and stones to look under
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -324,6 +327,13 @@
     if (sheetAt && !GG.MothSheet.tapped && GG.Critters.catchableNear(P, 34)) sheetAt = null;
     if (sheetAt && pickable && pickable === GG.Orchard.wanted) sheetAt = null;
     if (sheetAt) { pickable = null; yardAt = null; }
+    /* v1.27: a log or a flat stone she is standing beside - unless a bug is
+       right there (NET), and unless she tapped it */
+    var underAt = (GG.Under && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Under.near(P) : null;
+    if (underAt && underAt !== GG.Under.tapped && GG.Critters.catchableNear(P, 34)) underAt = null;
+    if (underAt && pickable && pickable === GG.Orchard.wanted) underAt = null;
+    if (underAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -358,6 +368,7 @@
       if (board) { wantScope = null; GG.Input.clearTarget(); GG.Sfx.click(); GG.Favours.open(); return; }
       if (bedAt) { GG.Beds.act(bedAt); return; }
       if (sheetAt) { GG.MothSheet.act(); return; }
+      if (underAt) { GG.Under.act(underAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -401,8 +412,9 @@
             : (board ? 'Tap to read the Favour Board'
             : (bedAt ? GG.Beds.promptOf(bedAt)
             : (sheetAt ? GG.MothSheet.promptOf()
+            : (underAt ? GG.Under.promptOf(underAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -414,6 +426,7 @@
     else if (board) setActionLabel('READ', GG.Favours.left() ? 'favours' : 'all done');
     else if (bedAt) { var bl = GG.Beds.labelOf(bedAt); setActionLabel(bl[0], bl[1]); }
     else if (sheetAt) { var ml = GG.MothSheet.labelOf(); setActionLabel(ml[0], ml[1]); }
+    else if (underAt) { var ul = GG.Under.labelOf(underAt); setActionLabel(ul[0], ul[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1590,6 +1603,7 @@
     if (GG.Favours) GG.Favours.init();   // v1.22
     if (GG.Beds) { GG.Beds.init(); GG.Beds.onPick = bedPicked; }   // v1.25
     if (GG.MothSheet) GG.MothSheet.init();   // v1.26
+    if (GG.Under) GG.Under.init();   // v1.27: logs and stones to look under
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

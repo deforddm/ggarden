@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.26.0';
+  GG.VERSION = '1.27.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.27.0', title: 'Under logs and stones',
+      lines: [
+        'You can now lift fallen logs in the Whispering Woods, and flat stones on the riverbank, in the Pebble Hills and in the Sagebrush Desert, to see who lives underneath.',
+        'Who you find depends on where you are: pill bugs and millipedes under logs, stoneflies and springtails by the water, scorpions and Jerusalem crickets in the dry places. Eighteen kinds live under there, and the first time you find each one you learn something true about it.',
+        'They stay on the damp patch for a little while, so you can catch them with your net. Sometimes nobody is home.',
+        'When you are done, put the log or stone back the way it was, so their home stays dark and damp. You can look under each one once a day.'
+      ]
+    },
     {
       v: '1.26.0', title: 'The moth sheet',
       lines: [
