@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.29.0';
+  GG.VERSION = '1.30.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.30.0', title: 'Pond dipping',
+      lines: [
+        'A little wooden dipping platform now reaches out over the east side of the Lily Pond, with a sign that says Pond Dipping.',
+        'Walk out to the end and dip your net. Sweep it through the water, then tip what you caught into a white tray to see the tiny animals that live in the pond. Nineteen kinds can turn up: snails, water fleas, tadpoles, dragonfly and damselfly nymphs, water boatmen, diving beetles and more.',
+        'Tap an animal in the tray to see it big, how big it really is, and true facts about it. A few of them can nip, so the card tells you which ones not to pick up. Mayfly nymphs and caddisfly larvae are good news: most kinds only live in clean water.',
+        'When you are done, pour them all gently back into the pond. Fish can feel your feet thump on the boards, so walk softly if you want to fish from the end.'
+      ]
+    },
     {
       v: '1.29.0', title: 'The bee hotel',
       lines: [

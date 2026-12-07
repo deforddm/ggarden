@@ -876,6 +876,7 @@ ul.tips li{margin-bottom:3px}
   -webkit-mask:var(--aico) center/contain no-repeat;mask:var(--aico) center/contain no-repeat}
 #btn-a[data-verb="none"]::before{display:none}
 #btn-a[data-verb="net"]{--aico:var(--i-net)}
+#btn-a[data-verb="dip"]{--aico:var(--i-net)}
 #btn-a[data-verb="pick"]{--aico:var(--i-flower)}
 #btn-a[data-verb="look"]{--aico:var(--i-eye)}
 #btn-a[data-verb="stars"]{--aico:var(--i-star)}
@@ -974,6 +975,30 @@ ul.tips li{margin-bottom:3px}
 #bh-peekline{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:2px 0 6px}
 #bh-peeknext{display:block;margin-left:auto}
 .bh-why{margin:0 2px 8px;line-height:1.4}
+/* v1.30: pond dipping */
+#dp-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#dp-tray{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:12px;cursor:pointer;touch-action:manipulation}
+#dp-cap{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:8px 2px 2px;min-height:1.35em}
+#dp-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+#dp-acts .btn{flex:1 1 auto}
+#dp-info{background:#fff;border:2px solid var(--line);border-left:6px solid #3c9a8a;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#dp-infotop{display:flex;align-items:center;gap:10px}
+#dp-lens{width:100px;height:100px;flex:none}
+#dp-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#dp-kick.new{color:#d23a7a}
+#dp-name{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 2px}
+#dp-measure{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3}
+#dp-look{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.3;margin-top:3px}
+#dp-fact{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4;margin:8px 0 6px}
+#dp-warn{font-size:12.5px;font-weight:800;color:#a33a1a;background:#fdeee6;border-radius:10px;padding:6px 9px;margin:0 0 6px;line-height:1.35}
+#dp-good{font-size:12.5px;font-weight:800;color:#1f6b45;background:#e7f6ec;border-radius:10px;padding:6px 9px;margin:0 0 6px;line-height:1.35}
+#dp-next{display:block;margin-left:auto}
+#dp-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#dp-rules li{margin:2px 0}
+.favrow.dipvis{border-left-color:#3c9a8a}
+.favrow.dipvis.done{cursor:pointer}
+.favrow.dipvis.done .what{text-decoration:none}
+.favrow.dipvis.on{box-shadow:0 0 0 2px #3c9a8a inset}
 .favrow.hotelvis{border-left-color:#e0a63a}
 .favrow .why.hotelreal{margin-top:3px;color:var(--ink)}
 .favrow .why.hotelraised{margin-top:3px;color:#2f7d24;font-weight:800}

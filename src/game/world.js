@@ -252,7 +252,7 @@
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -305,6 +305,7 @@
     board: null,         // v1.22: the Favour Board by the cottage
     mothSheet: null,     // v1.26: the white sheet by the creek, for moths at night
     beeHotel: null,      // v1.29: the bee hotel at the corner of her front garden
+    dipDeck: null,       // v1.30: the pond-dipping platform on the Lily Pond
     CHUNK: 400,
     pond: POND_E,
     flow: FLOW,
@@ -320,6 +321,14 @@
       var across = -ox * B.dy + oy * B.dx;
       var p = pad || 0;
       return Math.abs(along) <= B.len / 2 + p && Math.abs(across) <= B.w / 2 + p;
+    },
+    /* v1.30: is this point on the pond-dipping platform? A negative pad
+       keeps her that far in from its edges. */
+    onDeck: function (x, y, pad) {
+      var D = this.dipDeck;
+      if (!D) return false;
+      var p = pad || 0;
+      return x >= D.x0 - p && x <= D.x1 + p && y >= D.y0 - p && y <= D.y1 + p;
     },
 
     /* ---------- water ---------- */
@@ -805,7 +814,8 @@
       this._clearAroundPickables();
       this.buildTelescopes(add);   // v1.21, last of all, so nothing else moves
       this.buildMothSheet();       // v1.26, after that, and it rolls no dice
-      this.buildBeeHotel();        // v1.29, last, and it rolls no dice either
+      this.buildBeeHotel();        // v1.29, and it rolls no dice either
+      this.buildDipDeck();         // v1.30, last, and no dice
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1358,6 +1368,63 @@
       this._addSolid(p);
       this.beeHotel = p;
     },
+    /* v1.30: the pond-dipping platform. A little wooden deck that runs out
+       from the east shore of the Lily Pond over the shallows, the way
+       nature reserves build them, so she can dip a net with dry feet. It
+       takes no random numbers, so nothing else in the world moves; the lily
+       pads, reeds and grass where it goes, and on the patch of shore she
+       walks onto it from, are cleared away. */
+    buildDipDeck: function () {
+      var self = this, rows = [2945, 2937, 2953, 2929, 2961, 2921, 2969];
+      var LEN = 104, OVER = 10, HALFW = 26, LAND = 40;
+      var at = null;
+      for (var i = 0; i < rows.length && !at; i++) {
+        var yc = rows[i], xe = -1, x;
+        /* the shore: the first dry ground east of the middle of the pond */
+        for (x = POND_E.cx + POND_E.rx - 120; x < POND_E.cx + POND_E.rx + 120; x += 2) {
+          if (this.waterKind(x, yc) === POND && !this.isWater(x + 2, yc)) { xe = x + 2; break; }
+        }
+        if (xe < 0) continue;
+        var ok = true, yy;
+        /* the deck itself is over the pond, all of it */
+        for (x = xe - LEN; x <= xe - 6 && ok; x += 4) {
+          for (yy = yc - HALFW; yy <= yc + HALFW && ok; yy += 4) if (this.waterKind(x, yy) !== POND) ok = false;
+        }
+        /* and the patch she walks onto it from is dry and open */
+        for (x = xe + 6; x <= xe + LAND && ok; x += 4) {
+          for (yy = yc - HALFW + 4; yy <= yc + HALFW - 4 && ok; yy += 4) if (this.isWater(x, yy) || this.blocked(x, yy, 6)) ok = false;
+        }
+        if (ok) this.props.forEach(function (q) {
+          if (!ok) return;
+          var inside = q.x > xe - LEN - 8 && q.x < xe + LAND + 6 && q.y > yc - HALFW - 10 && q.y < yc + HALFW + 14;
+          if (inside && (q.solid || q.pick || q.type === 'sign')) ok = false;
+        });
+        if (ok) at = { xe: xe, yc: yc };
+      }
+      if (!at) return;   // never seen; then there is simply no platform
+      var x0 = at.xe - LEN, x1 = at.xe + OVER, y0 = at.yc - HALFW, y1 = at.yc + HALFW;
+      var dead = new Set();
+      this.props.forEach(function (q) {
+        if (q.solid || q.type === 'sign' || q.pick || q.type === 'house') return;
+        /* a lily pad reaches out as far as it is wide */
+        var rx = q.type === 'lilypad' || q.type === 'duckweed' ? (q.r || 0) + 4 : 0, ry = rx * 0.7;
+        if (q.x + rx > x0 - 10 && q.x - rx < at.xe + LAND + 6 && q.y + ry > y0 - 10 && q.y - ry < y1 + 16) dead.add(q);
+      });
+      if (dead.size) this._removeProps(dead);
+      var cx = (x0 + x1) / 2;
+      var p = { type: 'dipDeck', x: cx, y: at.yc, r: 30, seed: 0.37, solid: false, rad: 0,
+        x0: x0, x1: x1, y0: y0, y1: y1, xe: at.xe, cx: cx, cy: at.yc };
+      this.props.push(p);
+      /* the rail along the front (south) side stands up, so it is drawn in
+         among her and the animals and passes in front of her feet */
+      this.props.push({ type: 'dipRail', x: cx, y: y1 + 1, r: 30, seed: 0.37, solid: false, rad: 0, deck: p });
+      /* and a little sign on the shore beside it */
+      var sx = at.xe + 30, sy = y0 - 12;
+      if (!this.isWater(sx, sy) && !this.blocked(sx, sy, 4)) {
+        this.props.push({ type: 'sign', x: sx, y: sy, r: 22, seed: 0.5, solid: false, rad: 0, label: 'Pond Dipping' });
+      }
+      this.dipDeck = p;
+    },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {
       return Math.abs(p.x - x) < (reach || 46) && y - p.y > -30 && y - p.y < (reach || 46) + 6 &&
@@ -1550,7 +1617,7 @@
     /* ---------- collision ---------- */
     blocked: function (x, y, rad) {
       if (x < 24 || y < 40 || x > this.W - 24 || y > this.H - 24) return true;
-      if (this.isDeepWater(x, y) && !this.onBridge(x, y, 6)) return true;   // the stream and the pools are waded, not blocked
+      if (this.isDeepWater(x, y) && !this.onBridge(x, y, 6) && !this.onDeck(x, y, -5)) return true;   // the stream and the pools are waded, not blocked
       var H = this.HOUSE;
       if (x > H.x - H.w / 2 - rad && x < H.x + H.w / 2 + rad &&
           y > H.y - H.w * 0.72 - rad && y < H.y + 3) return true;   // to the very front of the wall, so she is never hidden behind it

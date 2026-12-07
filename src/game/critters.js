@@ -354,7 +354,7 @@
           okx = W.waterKind(nx, b.y) === W.KIND.TIDEPOOL;
           oky = W.waterKind(b.x, ny) === W.KIND.TIDEPOOL;
         } else if (onWater) {
-          okx = W.isWater(nx, b.y); oky = W.isWater(b.x, ny);
+          okx = W.isWater(nx, b.y) && !W.onDeck(nx, b.y, 2); oky = W.isWater(b.x, ny) && !W.onDeck(b.x, ny, 2);   // v1.30: round the dipping platform
         } else if (b.z > 8) {
           /* v1.26: one heading for the lit moth sheet flies straight over the creek */
           var overWater = b.sheetHome && !b.sheetLeave;

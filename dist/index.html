@@ -891,6 +891,7 @@ ul.tips li{margin-bottom:3px}
   -webkit-mask:var(--aico) center/contain no-repeat;mask:var(--aico) center/contain no-repeat}
 #btn-a[data-verb="none"]::before{display:none}
 #btn-a[data-verb="net"]{--aico:var(--i-net)}
+#btn-a[data-verb="dip"]{--aico:var(--i-net)}
 #btn-a[data-verb="pick"]{--aico:var(--i-flower)}
 #btn-a[data-verb="look"]{--aico:var(--i-eye)}
 #btn-a[data-verb="stars"]{--aico:var(--i-star)}
@@ -989,6 +990,30 @@ ul.tips li{margin-bottom:3px}
 #bh-peekline{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:2px 0 6px}
 #bh-peeknext{display:block;margin-left:auto}
 .bh-why{margin:0 2px 8px;line-height:1.4}
+/* v1.30: pond dipping */
+#dp-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#dp-tray{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:12px;cursor:pointer;touch-action:manipulation}
+#dp-cap{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:8px 2px 2px;min-height:1.35em}
+#dp-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+#dp-acts .btn{flex:1 1 auto}
+#dp-info{background:#fff;border:2px solid var(--line);border-left:6px solid #3c9a8a;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#dp-infotop{display:flex;align-items:center;gap:10px}
+#dp-lens{width:100px;height:100px;flex:none}
+#dp-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#dp-kick.new{color:#d23a7a}
+#dp-name{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 2px}
+#dp-measure{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3}
+#dp-look{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.3;margin-top:3px}
+#dp-fact{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4;margin:8px 0 6px}
+#dp-warn{font-size:12.5px;font-weight:800;color:#a33a1a;background:#fdeee6;border-radius:10px;padding:6px 9px;margin:0 0 6px;line-height:1.35}
+#dp-good{font-size:12.5px;font-weight:800;color:#1f6b45;background:#e7f6ec;border-radius:10px;padding:6px 9px;margin:0 0 6px;line-height:1.35}
+#dp-next{display:block;margin-left:auto}
+#dp-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#dp-rules li{margin:2px 0}
+.favrow.dipvis{border-left-color:#3c9a8a}
+.favrow.dipvis.done{cursor:pointer}
+.favrow.dipvis.done .what{text-decoration:none}
+.favrow.dipvis.on{box-shadow:0 0 0 2px #3c9a8a inset}
 .favrow.hotelvis{border-left-color:#e0a63a}
 .favrow .why.hotelreal{margin-top:3px;color:var(--ink)}
 .favrow .why.hotelraised{margin-top:3px;color:#2f7d24;font-weight:800}
@@ -1312,6 +1337,40 @@ ul.tips li{margin-bottom:3px}
         <div id="bh-kinds"></div>
       </div>
       <footer><button class="btn primary grow" data-close="screen-hotel">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.30: pond dipping on the platform at the Lily Pond (src/game/dipping.js fills it) -->
+  <div class="panel hidden" id="screen-dip">
+    <div class="sheet">
+      <header><h2>Pond Dipping</h2><button class="x" data-close="screen-dip">&times;</button></header>
+      <div class="body">
+        <div id="dp-card">
+          <canvas id="dp-tray" width="600" height="380"></canvas>
+          <div id="dp-cap"></div>
+          <div id="dp-acts"></div>
+        </div>
+        <div id="dp-info">
+          <div id="dp-infotop">
+            <canvas id="dp-lens" width="200" height="200"></canvas>
+            <div class="grow">
+              <div class="kick" id="dp-kick"></div>
+              <div id="dp-name"></div>
+              <div id="dp-measure"></div>
+              <div id="dp-look"></div>
+            </div>
+          </div>
+          <div id="dp-fact"></div>
+          <div id="dp-warn"></div>
+          <div id="dp-good"></div>
+          <button class="btn small" id="dp-next">Next fact &rsaquo;</button>
+        </div>
+        <div class="favhead">How to dip</div>
+        <ol id="dp-rules"></ol>
+        <div class="favhead">Found in your tray</div>
+        <div class="note" id="dp-count" style="margin:0 2px 8px"></div>
+        <div id="dp-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-dip">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -3207,9 +3266,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.29.0';
+  GG.VERSION = '1.30.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.30.0', title: 'Pond dipping',
+      lines: [
+        'A little wooden dipping platform now reaches out over the east side of the Lily Pond, with a sign that says Pond Dipping.',
+        'Walk out to the end and dip your net. Sweep it through the water, then tip what you caught into a white tray to see the tiny animals that live in the pond. Nineteen kinds can turn up: snails, water fleas, tadpoles, dragonfly and damselfly nymphs, water boatmen, diving beetles and more.',
+        'Tap an animal in the tray to see it big, how big it really is, and true facts about it. A few of them can nip, so the card tells you which ones not to pick up. Mayfly nymphs and caddisfly larvae are good news: most kinds only live in clean water.',
+        'When you are done, pour them all gently back into the pond. Fish can feel your feet thump on the boards, so walk softly if you want to fish from the end.'
+      ]
+    },
     {
       v: '1.29.0', title: 'The bee hotel',
       lines: [
@@ -9664,6 +9732,177 @@ ul.tips li{margin-bottom:3px}
   };
 })(window.GG = window.GG || {});
 
+/* ==== src/data/dipping.js ==== */
+/* Guin's Garden - v1.30: pond dipping at the Lily Pond.
+
+   A little wooden dipping platform on the east bank of the Lily Pond, with
+   a white tray and a long-handled net. She sweeps the net through the water,
+   tips it into the tray, and looks at who she caught. Then she pours them
+   all gently back into the same pond.
+
+   Nineteen kinds of pond animal. Nine of them are already in her bug book
+   (their facts come from there); the other ten live only in the tray.
+   Every fact here was checked:
+   - the Missouri Department of Conservation field guides (damselfly larvae,
+     mayfly larvae, midge larvae, flatworms, aquatic sowbugs, predaceous
+     diving beetles and water tigers, backswimmers)
+   - UW-Milwaukee Field Station (water fleas, water mites)
+   - Encyclopaedia Britannica (mayflies; tadpole mouthparts)
+   - Virginia DWR (tadpoles), Maine DEP (caddisfly cases),
+     University of Florida (midge hemoglobin), practicalbiology.org (the
+     water flea's heart)
+   - the Izaak Walton League's chart of which water animals need clean water
+   - how to dip: the Natural History Museum (London), the Woodland Trust and
+     Surrey Wildlife Trust. */
+(function (GG) {
+  'use strict';
+
+  /* `bug` is the bug-book animal it is, if it is one. `w` is how often it
+     turns up in the net. `move` is how it gets about in the tray. `n` is
+     how many can come up in one sweep. `nip` means: never pick it up. */
+  GG.DIP_KINDS = {
+    water_flea: {
+      name: 'Water Flea', w: 10, move: 'hop', n: [2, 4], size: 0.42,
+      look: 'A jerky little speck, hopping about in the water.',
+      measure: 'smaller than a grain of rice',
+      facts: [
+        'It is not a flea at all. It is a crustacean, a tiny cousin of the crab, and it spends its whole life in the water.',
+        'It swims in little jerks by rowing with its two big feelers. That jumpy way of swimming is how it got its name.',
+        'Under a microscope you can see into it through its clear shell, and watch its tiny heart beating.',
+        'It eats algae and bits too small for you to see. Its legs make a little current that carries the food to its mouth.'
+      ]
+    },
+    bloodworm: {
+      name: 'Bloodworm', w: 9, move: 'wriggle', n: [1, 3], size: 0.8,
+      look: 'A thin, bright red wriggler.',
+      measure: 'about a quarter of an inch, and some grow bigger',
+      facts: [
+        'It is not really a worm. It is the baby of a midge, a little fly that does not bite people at all.',
+        'It is red because it has hemoglobin, the same red stuff that carries oxygen round your own blood.',
+        'Its hemoglobin helps it live down in the mud at the bottom, where the water has very little air in it.',
+        'It builds itself a little tube out of spit and mud or sand, and lives inside it.'
+      ]
+    },
+    pond_snail: { bug: 'pond_snail', w: 10, move: 'slide', n: [1, 2], look: 'A coiled shell, and a soft body that slides out to graze.' },
+    scud: { bug: 'scud', w: 10, move: 'dart', n: [1, 3], look: 'A tiny curled-up shrimp that swims on its side.' },
+    mosquito_larva: { bug: 'mosquito_larva', w: 8, move: 'wriggle', n: [1, 3], look: 'It hangs from the top of the water, then wriggles off down to the bottom.' },
+    damselfly_nymph: {
+      name: 'Damselfly Nymph', w: 7, move: 'wave', n: [1, 2], size: 1.0,
+      look: 'Slim, with three leafy gills at its tail, like a little tripod.',
+      measure: 'a quarter of an inch to two and a half inches, depending on its age and kind',
+      facts: [
+        'Those three flat leaves at the end of its tail are its gills. They stand out from its tail like the legs of a tripod.',
+        'Mostly it creeps about in the weeds, but it can swim too, by wiggling its whole body from side to side.',
+        'It hunts by waiting. When something small comes close, its jaws flash out, grab it, and pull it in.',
+        'One day it climbs up a stem out of the water, splits its skin, and comes out as a damselfly with wings.'
+      ]
+    },
+    boatman: { bug: 'boatman', w: 7, move: 'row', n: [1, 2], look: 'It rows the right way up, with back legs shaped like oars.' },
+    mayfly_nymph: {
+      name: 'Mayfly Nymph', w: 6, move: 'dart', n: [1, 2], size: 0.85, clean: true,
+      look: 'Leafy gills along both sides, and three long tails (sometimes two).',
+      measure: 'half an inch to an inch, not counting its tails',
+      facts: [
+        'The little leaves along both its sides are its gills, for breathing under the water.',
+        'Most mayfly nymphs need clean water, so people who check ponds and streams are always glad to find them.',
+        'It grows wings and flies off, and then does something no other insect does: it sheds its skin one more time, wings and all.',
+        'In that first flying stage it is dull, with cloudy wings. After the last change it comes out shiny, with clearer wings.'
+      ]
+    },
+    caddis_larva: {
+      name: 'Caddisfly Larva', w: 6, move: 'crawl', n: [1, 2], size: 0.95, clean: true,
+      look: 'A little tube of plant bits or sand that walks about.',
+      measure: 'about an inch or less, house and all',
+      facts: [
+        'It builds itself a little house out of bits of plant, sand or tiny stones, all stuck together with silk it makes itself.',
+        'It carries its house about with it. Only its head and legs poke out of the front.',
+        'In still, weedy water like this pond, caddis often build with bits of plant. In fast streams they use heavy sand and stones instead.',
+        'Most caddisflies need clean water, so finding one is good news about the pond.'
+      ]
+    },
+    backswimmer: { bug: 'backswimmer', w: 6, move: 'row', n: [1, 2], look: 'It swims on its back, rowing with two long legs like oars.', nip: 'Look, but do not pick it up. A backswimmer can give a painful bite if it is handled.' },
+    water_sowbug: {
+      name: 'Water Sowbug', w: 6, move: 'crawl', n: [1, 2], size: 0.75,
+      look: 'It looks just like a garden sowbug, crawling about under the water.',
+      measure: 'a quarter of an inch to three quarters of an inch',
+      facts: [
+        'It is a crustacean, not an insect. It is in the same group as the sowbugs and roly-polies under logs on land, and it looks almost exactly like a sowbug.',
+        'It eats dead leaves, and the green film that grows on things under the water.',
+        'People who check water count the sowbug as a tough animal. It can live in water that is not very clean.'
+      ]
+    },
+    tadpole: {
+      name: 'Tadpole', w: 6, move: 'wave', n: [1, 2], size: 1.05,
+      look: 'A round body and a wiggly tail. Look for back legs.',
+      measure: 'from very small up to several inches long, depending on which frog it is',
+      facts: [
+        'A tadpole breathes with gills under the water at first. Lungs grow later, and near the end it comes up to the top to breathe air.',
+        'Its legs come one pair at a time, usually the back legs first.',
+        'Its tail does not fall off. As it turns into a frog, its body takes the tail back in.',
+        'Most tadpoles eat algae and bits of plants. They nibble with rows of tiny teeth around the mouth.',
+        'Some tadpoles turn into frogs in a few weeks. A bullfrog tadpole can take up to two years.'
+      ],
+      manners: 'A tadpole always goes back into its own pond, and never into another one.'
+    },
+    flatworm: {
+      name: 'Flatworm', w: 5, move: 'glide', n: [1, 2], size: 0.8,
+      look: 'A flat brown ribbon that glides, with two eyespots that make it look cross-eyed.',
+      measure: 'a quarter of an inch to an inch',
+      facts: [
+        'It glides along with no legs at all, on a carpet of tiny beating hairs and a thin layer of slime underneath it.',
+        'The two dots on its head are eyespots. They can tell light from dark, and it always heads for the dark.',
+        'Its mouth is halfway down its belly. To eat, it pushes out a tube from its mouth and sucks its food up.',
+        'Flatworms are famous for this: cut one into pieces and each piece can grow back into a whole new flatworm.'
+      ]
+    },
+    water_mite: {
+      name: 'Water Mite', w: 5, move: 'scurry', n: [1, 2], size: 0.4,
+      look: 'A round red dot that scurries about on eight legs.',
+      measure: 'about the size of a pinhead',
+      facts: [
+        'It has eight legs, not six, so it is not an insect. It is a tiny cousin of the spiders.',
+        'A baby water mite holds on to a water insect, like a dragonfly nymph, and lives on it for a while. Later it swims free and hunts for itself.',
+        'In a good weedy pond there can be as many as two thousand of them on one square meter of the bottom. That is a patch about the size of a small table.',
+        'Not every water mite is red. The ones that live in streams are mostly dull colours.'
+      ]
+    },
+    dragonfly_nymph: { bug: 'dragonfly_nymph', w: 4, move: 'crawl', n: [1, 1], look: 'Squat and drab, with a wide head and no gills on its tail.' },
+    leech: { bug: 'leech', w: 4, move: 'loop', n: [1, 1], look: 'It loops along, with a sucker at each end.' },
+    diving_beetle: { bug: 'diving_beetle', w: 3, move: 'row', n: [1, 1], look: 'A shiny oval with a gold edge, rowing both back legs at once.', nip: 'Look, but do not pick it up. A diving beetle can give a painful bite.' },
+    water_tiger: {
+      name: 'Water Tiger', w: 3, move: 'stalk', n: [1, 1], size: 1.2,
+      look: 'Long and pale, with big curved jaws at the front.',
+      measure: 'up to about two inches',
+      nip: 'Look, but do not pick it up. Those jaws can give a painful nip.',
+      facts: [
+        'This is the baby of a predaceous diving beetle. It is called a water tiger because it is such a fierce hunter.',
+        'It waits very still with its jaws wide open, then strikes.',
+        'Its jaws are hollow, like two curved straws. It grabs its dinner and sucks up the juice through them.',
+        'It breathes air. It swims up to the top and takes a breath through little holes at its tail end, like a snorkel.'
+      ]
+    },
+    water_bug: { bug: 'water_bug', w: 1, move: 'stalk', n: [1, 1], look: 'Big, flat and brown, with front legs made for grabbing.' }
+  };
+
+  /* the order on the card: the easy ones first, the rare ones last */
+  GG.DIP_ORDER = ['water_flea', 'bloodworm', 'pond_snail', 'scud', 'mosquito_larva', 'damselfly_nymph',
+    'boatman', 'mayfly_nymph', 'caddis_larva', 'backswimmer', 'water_sowbug', 'tadpole', 'flatworm',
+    'water_mite', 'dragonfly_nymph', 'leech', 'diving_beetle', 'water_tiger', 'water_bug'];
+
+  /* how to dip, the way the wildlife trusts teach it */
+  GG.DIP_RULES = [
+    'Only dip where your feet are safe, like a dipping platform, and always with a grown-up.',
+    'Half fill a white tray with pond water first, so there is a home ready for them.',
+    'Sweep the net slowly through the water in a figure of eight, and keep it out of the mud.',
+    'Look with your eyes and a spoon, never your fingers. Some of them can nip.',
+    'When you are done, pour them all gently back into the same pond.',
+    'Rinse your net and wash your hands afterwards, so you never carry anything to another pond.'
+  ];
+
+  /* when a mayfly nymph or a caddis larva is in the tray */
+  GG.DIP_CLEAN = 'Good news for your pond! Most mayflies and caddisflies can only live in clean water, so people count them to check how healthy a pond or stream is.';
+})(window.GG = window.GG || {});
+
 /* ==== src/data/looks.js ==== */
 /* v1.20 - who you play as. Every choice on the "My character" screen.
 
@@ -14648,6 +14887,338 @@ ul.tips li{margin-bottom:3px}
     shadow: function (c, x, y, r, alpha) {
       c.fillStyle = 'rgba(20,40,15,' + (alpha == null ? 0.18 : alpha) + ')';
       ell(c, x, y, r, r * 0.45);
+    }
+  };
+})(window.GG = window.GG || {});
+
+/* ==== src/render/pondart.js ==== */
+/* Guin's Garden - v1.30: the pond animals that only live in the dipping
+   tray (the ones already in her bug book are drawn by GG.BugArt).
+
+   Each is drawn facing up the page (head towards -y), about 26 units long
+   at size 1, in the same units as the bug pictures, so GG.Dip can draw them
+   all the same way: translate, rotate to the heading, scale. `t` is time
+   for the wiggling, and `o` holds this one animal's own little differences
+   (a tadpole with back legs, a caddis case of plants or of sand). */
+(function (GG) {
+  'use strict';
+  var TAU = Math.PI * 2;
+  function ell(c, x, y, rx, ry, rot) {
+    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
+  }
+  function legs(c, col, w, pairs, y0, gap, reach, t, sp) {
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    for (var s = -1; s <= 1; s += 2) {
+      for (var i = 0; i < pairs; i++) {
+        var y = y0 + i * gap, k = Math.sin(t * (sp || 6) + i * 1.7 + (s > 0 ? 0 : 1.6)) * 1.1;
+        var back = (i - (pairs - 1) / 2) * 1.6;
+        c.beginPath();
+        c.moveTo(s * reach * 0.3, y);
+        c.quadraticCurveTo(s * reach * 0.85, y - 1 + k, s * reach, y + back + k);
+        c.stroke();
+      }
+    }
+  }
+
+  var S = {};
+
+  /* A water flea, seen from the side the way it is always drawn: a clear
+     rounded shell, one big dark eye, two branched feelers held up like
+     arms, and the little heart that you can see beating through it. */
+  S.water_flea = function (c, t, o) {
+    var beat = Math.sin(t * 9);
+    c.strokeStyle = 'rgba(120,90,40,0.85)'; c.lineWidth = 1.1; c.lineCap = 'round';
+    /* the feelers, rowing */
+    for (var s = -1; s <= 1; s += 2) {
+      var a = beat * 0.35 * s;
+      c.save(); c.translate(s * 1.5, -6); c.rotate(s * (0.9 + a));
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -6);
+      c.moveTo(0, -6); c.lineTo(-1.6, -9.5); c.moveTo(0, -6); c.lineTo(1.6, -9.5); c.stroke();
+      c.restore();
+    }
+    /* the see-through shell */
+    c.fillStyle = 'rgba(214,176,96,0.55)';
+    c.beginPath();
+    c.moveTo(0, -8); c.bezierCurveTo(6, -7, 6.6, 3, 2.2, 8);
+    c.lineTo(0, 11.5); c.lineTo(-2.2, 8);
+    c.bezierCurveTo(-6.6, 3, -6, -7, 0, -8); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(150,110,40,0.7)'; c.lineWidth = 0.8; c.stroke();
+    /* the gut, a line of green it has eaten */
+    c.strokeStyle = 'rgba(90,130,50,0.8)'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(0, -4); c.quadraticCurveTo(1.6, 1, 0, 6); c.stroke();
+    /* the heart */
+    c.fillStyle = 'rgba(214,90,70,' + (0.55 + 0.35 * Math.max(0, Math.sin(t * 14))) + ')';
+    ell(c, -1.8, -1.2, 1.2 + Math.max(0, Math.sin(t * 14)) * 0.35, 1.1);
+    /* the eye */
+    c.fillStyle = '#1c1a16'; ell(c, 0, -6.6, 1.7, 1.6);
+  };
+
+  /* A bloodworm: a thin red thread, lashing itself into loops. */
+  S.bloodworm = function (c, t, o) {
+    var n = 14, ph = t * 7 + (o.seed || 0) * 6;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath();
+    for (var i = 0; i <= n; i++) {
+      var u = i / n, y = -11 + u * 22;
+      var x = Math.sin(ph - u * 4.2) * (2 + u * 4.5);
+      if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    }
+    c.strokeStyle = '#a3241c'; c.lineWidth = 2.6; c.stroke();
+    c.strokeStyle = '#d8483a'; c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = '#5a1712'; ell(c, Math.sin(ph) * 2, -11.2, 1.4, 1.3);
+  };
+
+  /* A damselfly nymph: thin, with big eyes and three flat gills at the
+     tail end standing out like a tripod. */
+  S.damselfly_nymph = function (c, t, o) {
+    var w = Math.sin(t * 5) * (o.swim ? 1.6 : 0.4);
+    legs(c, '#6d7b3e', 0.9, 3, -5.6, 2.2, 7.6, t, 4);
+    /* the tail gills */
+    c.fillStyle = 'rgba(132,150,78,0.9)';
+    for (var q = -1; q <= 1; q++) {
+      c.save(); c.translate(q * 0.6 + w * 0.6, 7.8); c.rotate(q * 0.35 + w * 0.08);
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(1.6, 3.6, 0, 7.4); c.quadraticCurveTo(-1.6, 3.6, 0, 0); c.fill();
+      c.restore();
+    }
+    /* the long thin body */
+    c.fillStyle = '#7c8a46';
+    c.beginPath();
+    c.moveTo(-1.6, -3); c.quadraticCurveTo(-1.3 + w * 0.3, 3, -0.7 + w * 0.6, 8.2);
+    c.lineTo(0.7 + w * 0.6, 8.2); c.quadraticCurveTo(1.3 + w * 0.3, 3, 1.6, -3); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(70,80,36,0.7)'; c.lineWidth = 0.4;
+    for (var r = 0; r < 5; r++) { c.beginPath(); c.moveTo(-1.4, -1 + r * 1.8); c.lineTo(1.4, -1 + r * 1.8); c.stroke(); }
+    /* wing pads */
+    c.fillStyle = '#93a258';
+    for (var s = -1; s <= 1; s += 2) { c.beginPath(); c.moveTo(s * 0.5, -4.2); c.quadraticCurveTo(s * 2.6, -2.4, s * 1.4, 1.2); c.lineTo(s * 0.3, -1); c.fill(); }
+    c.fillStyle = '#6a7838'; ell(c, 0, -4.6, 2.2, 2.2);
+    /* the head and its big eyes */
+    c.fillStyle = '#7c8a46'; ell(c, 0, -7.6, 3.6, 1.9);
+    c.fillStyle = '#2b2e1c'; ell(c, -3, -7.8, 1.3, 1.3); ell(c, 3, -7.8, 1.3, 1.3);
+    c.strokeStyle = '#5c6a30'; c.lineWidth = 0.5;
+    c.beginPath(); c.moveTo(-1, -9.2); c.lineTo(-2, -12); c.moveTo(1, -9.2); c.lineTo(2, -12); c.stroke();
+  };
+
+  /* A mayfly nymph: leafy gills down both sides that flutter, three long
+     tails, and a neat flat head. */
+  S.mayfly_nymph = function (c, t, o) {
+    legs(c, '#8a7444', 1, 3, -5.2, 2.3, 7.2, t, 7);
+    /* three tails */
+    c.strokeStyle = '#8a7444'; c.lineWidth = 0.6;
+    for (var q = -1; q <= 1; q++) {
+      c.beginPath(); c.moveTo(q * 0.4, 6.6);
+      c.quadraticCurveTo(q * 2.2 + Math.sin(t * 3 + q) * 0.6, 10.6, q * 3.4, 14.6); c.stroke();
+    }
+    /* the gills, fluttering */
+    c.fillStyle = 'rgba(196,170,118,0.85)';
+    for (var g = 0; g < 6; g++) {
+      var gy = -0.6 + g * 1.25, fl = Math.sin(t * 16 + g * 0.9) * 0.4;
+      for (var s = -1; s <= 1; s += 2) ell(c, s * (2.7 + fl), gy, 1.3, 0.75, s * 0.5);
+    }
+    /* body */
+    c.fillStyle = '#a68e58';
+    c.beginPath();
+    c.moveTo(-2.4, -3); c.quadraticCurveTo(-2.6, 3, -0.8, 7); c.lineTo(0.8, 7); c.quadraticCurveTo(2.6, 3, 2.4, -3); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(110,90,50,0.6)'; c.lineWidth = 0.4;
+    for (var r = 0; r < 5; r++) { c.beginPath(); c.moveTo(-2.1, -0.8 + r * 1.5); c.lineTo(2.1, -0.8 + r * 1.5); c.stroke(); }
+    c.fillStyle = '#937c4a'; ell(c, 0, -4.4, 2.8, 2.4);
+    c.fillStyle = '#b39b62'; for (var s2 = -1; s2 <= 1; s2 += 2) ell(c, s2 * 1.3, -3.4, 1.2, 2.2, s2 * 0.3);
+    c.fillStyle = '#a68e58'; ell(c, 0, -7.4, 3, 2);
+    c.fillStyle = '#2a2418'; ell(c, -2, -7.8, 0.9, 0.9); ell(c, 2, -7.8, 0.9, 0.9);
+    c.strokeStyle = '#8a7444'; c.lineWidth = 0.45;
+    c.beginPath(); c.moveTo(-0.8, -9.2); c.lineTo(-2.2, -12.4); c.moveTo(0.8, -9.2); c.lineTo(2.2, -12.4); c.stroke();
+  };
+
+  /* A caddis larva in its case: a tube of bits of plant (or of sand), and
+     only the head and legs poking out of the front. */
+  S.caddis_larva = function (c, t, o) {
+    var k = Math.sin(t * 5) * 0.8;
+    /* the head and legs out of the front */
+    c.strokeStyle = '#4a3a22'; c.lineWidth = 1; c.lineCap = 'round';
+    for (var s = -1; s <= 1; s += 2) {
+      for (var i = 0; i < 3; i++) {
+        c.beginPath(); c.moveTo(s * 1, -8 + i * 0.9);
+        c.lineTo(s * (4.6 + i * 0.4), -10 + i * 1.6 + (s > 0 ? k : -k)); c.stroke();
+      }
+    }
+    c.fillStyle = '#e8dcb8'; ell(c, 0, -8.4, 2, 1.6);
+    c.fillStyle = '#3e3020'; ell(c, 0, -10.2, 1.7, 1.6);
+    /* the case */
+    if (o.sand) {
+      c.fillStyle = '#b8a27a';
+      c.beginPath(); c.moveTo(-3.2, -8); c.lineTo(3.2, -8); c.lineTo(2.4, 11); c.lineTo(-2.4, 11); c.closePath(); c.fill();
+      var cols = ['#cdb98f', '#9e8a64', '#d9caa6', '#8f7c58'];
+      for (var g = 0; g < 26; g++) {
+        var u = (g * 0.618) % 1, v = (g * 0.37) % 1;
+        c.fillStyle = cols[g % 4];
+        ell(c, -2.6 + u * 5.2 * (1 - v * 0.2), -7 + v * 17.5, 0.9, 0.8);
+      }
+    } else {
+      var pc = ['#6f6a3a', '#8a7a46', '#5d6e36', '#a08a52', '#77723e'];
+      for (var p = 0; p < 9; p++) {
+        c.fillStyle = pc[p % 5];
+        c.save(); c.translate(((p * 7) % 5 - 2) * 0.5, -6.4 + p * 2.1); c.rotate(((p * 13) % 7 - 3) * 0.18);
+        c.fillRect(-3.6, -1.1, 7.2, 2.4);
+        c.restore();
+      }
+    }
+  };
+
+  /* A tadpole: a round body and a long finned tail that waves. Some have
+     their back legs coming. */
+  S.tadpole = function (c, t, o) {
+    var ph = t * (o.swim ? 12 : 4), amp = o.swim ? 2.4 : 0.8;
+    c.save(); c.scale(o.big ? 1.12 : 1, o.big ? 1.12 : 1);
+    /* the tail, a fin round a muscle */
+    var n = 10;
+    c.fillStyle = 'rgba(120,110,72,0.45)';
+    c.beginPath();
+    for (var i = 0; i <= n; i++) { var u = i / n; c.lineTo(Math.sin(ph - u * 3) * amp * u + 2.6 * (1 - u), 3 + u * 13); }
+    for (i = n; i >= 0; i--) { u = i / n; c.lineTo(Math.sin(ph - u * 3) * amp * u - 2.6 * (1 - u), 3 + u * 13); }
+    c.closePath(); c.fill();
+    c.strokeStyle = '#4e4a30'; c.lineWidth = 1.6; c.lineCap = 'round';
+    c.beginPath();
+    for (i = 0; i <= n; i++) { u = i / n; var x = Math.sin(ph - u * 3) * amp * u, y = 3 + u * 12; if (i) c.lineTo(x, y); else c.moveTo(x, y); }
+    c.stroke();
+    /* back legs, if it has them yet */
+    if (o.legs) {
+      c.strokeStyle = '#4a4630'; c.lineWidth = 1.1;
+      for (var s = -1; s <= 1; s += 2) {
+        c.beginPath(); c.moveTo(s * 1.6, 3.6); c.lineTo(s * 4, 5.4); c.lineTo(s * 3.2, 8.2); c.stroke();
+      }
+    }
+    /* the round body */
+    c.fillStyle = '#4f4b30'; ell(c, 0, -2, 5.2, 6.2);
+    c.fillStyle = 'rgba(150,140,90,0.35)'; ell(c, -1.4, -3.6, 2.2, 2.4);
+    c.fillStyle = 'rgba(210,200,150,0.6)';
+    for (var d = 0; d < 6; d++) ell(c, -3 + (d * 1.7) % 6, -5 + (d * 2.3) % 7, 0.35, 0.35);
+    c.fillStyle = '#1c1a12'; ell(c, -2.6, -5.6, 0.9, 0.9); ell(c, 2.6, -5.6, 0.9, 0.9);
+    c.restore();
+  };
+
+  /* A flatworm: a soft flat ribbon with a spade-shaped head, two eyespots
+     that look cross-eyed, and edges that ripple as it glides. */
+  S.flatworm = function (c, t, o) {
+    var r = Math.sin(t * 3) * 0.4;
+    c.fillStyle = '#6e5844';
+    c.beginPath();
+    c.moveTo(0, -11);
+    c.quadraticCurveTo(2, -10.6, 3.6, -9.4);   /* the little ear */
+    c.quadraticCurveTo(2.4 + r, -7.6, 2.8, -6);
+    c.bezierCurveTo(3.4 - r, 0, 2.6 + r, 7, 0, 11);
+    c.bezierCurveTo(-2.6 - r, 7, -3.4 + r, 0, -2.8, -6);
+    c.quadraticCurveTo(-2.4 - r, -7.6, -3.6, -9.4);
+    c.quadraticCurveTo(-2, -10.6, 0, -11);
+    c.closePath(); c.fill();
+    c.fillStyle = 'rgba(160,130,100,0.35)'; ell(c, 0, 0.5, 1.2, 5);
+    /* the eyespots, in pale patches */
+    c.fillStyle = '#e6dccb'; ell(c, -1.1, -8.4, 0.9, 0.8); ell(c, 1.1, -8.4, 0.9, 0.8);
+    c.fillStyle = '#1a1410'; ell(c, -0.85, -8.35, 0.45, 0.45); ell(c, 0.85, -8.35, 0.45, 0.45);
+  };
+
+  /* A water mite: a round red ball scurrying on eight legs. */
+  S.water_mite = function (c, t, o) {
+    c.strokeStyle = '#9a1f18'; c.lineWidth = 0.9; c.lineCap = 'round';
+    for (var s = -1; s <= 1; s += 2) {
+      for (var i = 0; i < 4; i++) {
+        var a = (-0.9 + i * 0.6) , k = Math.sin(t * 14 + i * 1.6 + (s > 0 ? 0 : 1.3)) * 0.25;
+        c.beginPath(); c.moveTo(s * 3, -1.5 + i * 1.1);
+        c.lineTo(s * (3 + Math.cos(a + k) * 4.4), -1.5 + i * 1.1 + Math.sin(a + k) * 4.4); c.stroke();
+      }
+    }
+    c.fillStyle = '#d0281c'; ell(c, 0, 0, 4.4, 4.8);
+    c.fillStyle = '#ef5a45'; ell(c, -1.3, -1.6, 1.8, 1.6);
+    c.fillStyle = '#3a0c08'; ell(c, -1.2, -4, 0.45, 0.45); ell(c, 1.2, -4, 0.45, 0.45);
+  };
+
+  /* A water sowbug: flat and grey-brown in neat plates, seven pairs of
+     legs, long feelers, and two forked prongs at the back. */
+  S.water_sowbug = function (c, t, o) {
+    legs(c, '#6a6152', 0.8, 7, -5.8, 1.7, 6.6, t, 8);
+    c.strokeStyle = '#6a6152'; c.lineWidth = 0.6;
+    c.beginPath(); c.moveTo(-1, -7.6); c.quadraticCurveTo(-4, -11, -5.6, -14); c.moveTo(1, -7.6); c.quadraticCurveTo(4, -11, 5.6, -14); c.stroke();
+    c.beginPath(); c.moveTo(-1, 6.6); c.lineTo(-2.6, 10.4); c.moveTo(1, 6.6); c.lineTo(2.6, 10.4); c.stroke();
+    c.fillStyle = '#857b69';
+    c.beginPath();
+    c.moveTo(0, -8.4); c.quadraticCurveTo(4.4, -7.6, 4.2, -1); c.quadraticCurveTo(4, 5.4, 0, 7.4);
+    c.quadraticCurveTo(-4, 5.4, -4.2, -1); c.quadraticCurveTo(-4.4, -7.6, 0, -8.4); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(80,72,60,0.7)'; c.lineWidth = 0.5;
+    for (var r = 0; r < 8; r++) { var y = -6.2 + r * 1.7, hw = 3.9 - Math.abs(r - 3) * 0.3; c.beginPath(); c.moveTo(-hw, y); c.lineTo(hw, y); c.stroke(); }
+    c.fillStyle = 'rgba(180,170,150,0.35)'; ell(c, 0, -1, 1.2, 5.6);
+    c.fillStyle = '#2c2820'; ell(c, -1.6, -7.2, 0.5, 0.5); ell(c, 1.6, -7.2, 0.5, 0.5);
+  };
+
+  /* A water tiger: a long pale hunter in segments, with a flat head and
+     two great curved jaws, and two little tails. */
+  S.water_tiger = function (c, t, o) {
+    var strike = o.strike || 0;
+    legs(c, '#7a6a4a', 0.9, 3, -5, 2, 7.4, t, 3);
+    c.strokeStyle = '#8a7650'; c.lineWidth = 0.7;
+    c.beginPath(); c.moveTo(-0.5, 11); c.lineTo(-1.6, 14.4); c.moveTo(0.5, 11); c.lineTo(1.6, 14.4); c.stroke();
+    /* the segments */
+    c.fillStyle = '#b8a17a';
+    for (var i = 0; i < 9; i++) {
+      var y = -5 + i * 1.8, hw = 2.6 - Math.max(0, i - 3) * 0.3;
+      ell(c, 0, y, hw, 1.2);
+    }
+    c.fillStyle = 'rgba(120,100,66,0.6)';
+    for (i = 0; i < 9; i++) ell(c, 0, -5 + i * 1.8, 0.7, 0.5);
+    /* the head and jaws */
+    c.fillStyle = '#a58c62'; ell(c, 0, -7.6, 3.1, 2.4);
+    c.strokeStyle = '#4a3a22'; c.lineWidth = 1; c.lineCap = 'round';
+    var open = 0.5 + strike * 0.6;
+    for (var s = -1; s <= 1; s += 2) {
+      c.beginPath(); c.moveTo(s * 1.4, -9.4);
+      c.quadraticCurveTo(s * (3.6 + open * 2), -12.6 - strike * 1.5, s * (0.6 + open * 0.8), -14.6 - strike * 1.5); c.stroke();
+    }
+    c.fillStyle = '#2a2014'; ell(c, -2.2, -8.4, 0.6, 0.6); ell(c, 2.2, -8.4, 0.6, 0.6);
+  };
+
+  /* little bits of pond weed that come up in the net with them */
+  function weed(c, w, t) {
+    if (w.kind === 'duck') {
+      c.fillStyle = '#6fbf4a'; ell(c, 0, 0, 2.6, 2.1); ell(c, 2.6, 1.2, 2, 1.6);
+      c.fillStyle = '#8ad35f'; ell(c, -0.6, -0.5, 1.1, 0.8);
+      return;
+    }
+    if (w.kind === 'leaf') {
+      c.fillStyle = 'rgba(120,86,46,0.75)';
+      c.beginPath(); c.moveTo(0, -7); c.quadraticCurveTo(5, -1, 0, 7); c.quadraticCurveTo(-5, -1, 0, -7); c.fill();
+      c.strokeStyle = 'rgba(80,56,30,0.6)'; c.lineWidth = 0.6;
+      c.beginPath(); c.moveTo(0, -6); c.lineTo(0, 6.5); c.stroke();
+      return;
+    }
+    /* a sprig of waterweed: a stem with little leaves in rings */
+    c.strokeStyle = '#3f7d34'; c.lineWidth = 1; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(0, -12); c.quadraticCurveTo(1.5, 0, 0, 12); c.stroke();
+    c.fillStyle = '#5a9e45';
+    for (var i = 0; i < 7; i++) {
+      var y = -10 + i * 3.4;
+      for (var s = -1; s <= 1; s += 2) {
+        c.save(); c.translate(0.3, y); c.rotate(s * 0.9);
+        ell(c, 0, -2.2, 0.9, 2.2);
+        c.restore();
+      }
+    }
+  }
+
+  GG.PondArt = {
+    shapes: S,
+    has: function (id) { return !!S[id]; },
+    /* x, y is its middle; ang is where it is heading; s is the scale */
+    draw: function (c, id, x, y, s, ang, t, o) {
+      var fn = S[id];
+      if (!fn) return;
+      c.save();
+      c.translate(x, y);
+      if (ang != null) c.rotate(ang + Math.PI / 2);
+      c.scale(s, s);
+      fn(c, t || 0, o || {});
+      c.restore();
+    },
+    weed: function (c, w, x, y, s, t) {
+      c.save(); c.translate(x, y); c.rotate(w.a || 0); c.scale(s, s);
+      weed(c, w, t || 0);
+      c.restore();
     }
   };
 })(window.GG = window.GG || {});
@@ -33120,7 +33691,7 @@ ul.tips li{margin-bottom:3px}
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -33173,6 +33744,7 @@ ul.tips li{margin-bottom:3px}
     board: null,         // v1.22: the Favour Board by the cottage
     mothSheet: null,     // v1.26: the white sheet by the creek, for moths at night
     beeHotel: null,      // v1.29: the bee hotel at the corner of her front garden
+    dipDeck: null,       // v1.30: the pond-dipping platform on the Lily Pond
     CHUNK: 400,
     pond: POND_E,
     flow: FLOW,
@@ -33188,6 +33760,14 @@ ul.tips li{margin-bottom:3px}
       var across = -ox * B.dy + oy * B.dx;
       var p = pad || 0;
       return Math.abs(along) <= B.len / 2 + p && Math.abs(across) <= B.w / 2 + p;
+    },
+    /* v1.30: is this point on the pond-dipping platform? A negative pad
+       keeps her that far in from its edges. */
+    onDeck: function (x, y, pad) {
+      var D = this.dipDeck;
+      if (!D) return false;
+      var p = pad || 0;
+      return x >= D.x0 - p && x <= D.x1 + p && y >= D.y0 - p && y <= D.y1 + p;
     },
 
     /* ---------- water ---------- */
@@ -33673,7 +34253,8 @@ ul.tips li{margin-bottom:3px}
       this._clearAroundPickables();
       this.buildTelescopes(add);   // v1.21, last of all, so nothing else moves
       this.buildMothSheet();       // v1.26, after that, and it rolls no dice
-      this.buildBeeHotel();        // v1.29, last, and it rolls no dice either
+      this.buildBeeHotel();        // v1.29, and it rolls no dice either
+      this.buildDipDeck();         // v1.30, last, and no dice
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -34226,6 +34807,63 @@ ul.tips li{margin-bottom:3px}
       this._addSolid(p);
       this.beeHotel = p;
     },
+    /* v1.30: the pond-dipping platform. A little wooden deck that runs out
+       from the east shore of the Lily Pond over the shallows, the way
+       nature reserves build them, so she can dip a net with dry feet. It
+       takes no random numbers, so nothing else in the world moves; the lily
+       pads, reeds and grass where it goes, and on the patch of shore she
+       walks onto it from, are cleared away. */
+    buildDipDeck: function () {
+      var self = this, rows = [2945, 2937, 2953, 2929, 2961, 2921, 2969];
+      var LEN = 104, OVER = 10, HALFW = 26, LAND = 40;
+      var at = null;
+      for (var i = 0; i < rows.length && !at; i++) {
+        var yc = rows[i], xe = -1, x;
+        /* the shore: the first dry ground east of the middle of the pond */
+        for (x = POND_E.cx + POND_E.rx - 120; x < POND_E.cx + POND_E.rx + 120; x += 2) {
+          if (this.waterKind(x, yc) === POND && !this.isWater(x + 2, yc)) { xe = x + 2; break; }
+        }
+        if (xe < 0) continue;
+        var ok = true, yy;
+        /* the deck itself is over the pond, all of it */
+        for (x = xe - LEN; x <= xe - 6 && ok; x += 4) {
+          for (yy = yc - HALFW; yy <= yc + HALFW && ok; yy += 4) if (this.waterKind(x, yy) !== POND) ok = false;
+        }
+        /* and the patch she walks onto it from is dry and open */
+        for (x = xe + 6; x <= xe + LAND && ok; x += 4) {
+          for (yy = yc - HALFW + 4; yy <= yc + HALFW - 4 && ok; yy += 4) if (this.isWater(x, yy) || this.blocked(x, yy, 6)) ok = false;
+        }
+        if (ok) this.props.forEach(function (q) {
+          if (!ok) return;
+          var inside = q.x > xe - LEN - 8 && q.x < xe + LAND + 6 && q.y > yc - HALFW - 10 && q.y < yc + HALFW + 14;
+          if (inside && (q.solid || q.pick || q.type === 'sign')) ok = false;
+        });
+        if (ok) at = { xe: xe, yc: yc };
+      }
+      if (!at) return;   // never seen; then there is simply no platform
+      var x0 = at.xe - LEN, x1 = at.xe + OVER, y0 = at.yc - HALFW, y1 = at.yc + HALFW;
+      var dead = new Set();
+      this.props.forEach(function (q) {
+        if (q.solid || q.type === 'sign' || q.pick || q.type === 'house') return;
+        /* a lily pad reaches out as far as it is wide */
+        var rx = q.type === 'lilypad' || q.type === 'duckweed' ? (q.r || 0) + 4 : 0, ry = rx * 0.7;
+        if (q.x + rx > x0 - 10 && q.x - rx < at.xe + LAND + 6 && q.y + ry > y0 - 10 && q.y - ry < y1 + 16) dead.add(q);
+      });
+      if (dead.size) this._removeProps(dead);
+      var cx = (x0 + x1) / 2;
+      var p = { type: 'dipDeck', x: cx, y: at.yc, r: 30, seed: 0.37, solid: false, rad: 0,
+        x0: x0, x1: x1, y0: y0, y1: y1, xe: at.xe, cx: cx, cy: at.yc };
+      this.props.push(p);
+      /* the rail along the front (south) side stands up, so it is drawn in
+         among her and the animals and passes in front of her feet */
+      this.props.push({ type: 'dipRail', x: cx, y: y1 + 1, r: 30, seed: 0.37, solid: false, rad: 0, deck: p });
+      /* and a little sign on the shore beside it */
+      var sx = at.xe + 30, sy = y0 - 12;
+      if (!this.isWater(sx, sy) && !this.blocked(sx, sy, 4)) {
+        this.props.push({ type: 'sign', x: sx, y: sy, r: 22, seed: 0.5, solid: false, rad: 0, label: 'Pond Dipping' });
+      }
+      this.dipDeck = p;
+    },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {
       return Math.abs(p.x - x) < (reach || 46) && y - p.y > -30 && y - p.y < (reach || 46) + 6 &&
@@ -34418,7 +35056,7 @@ ul.tips li{margin-bottom:3px}
     /* ---------- collision ---------- */
     blocked: function (x, y, rad) {
       if (x < 24 || y < 40 || x > this.W - 24 || y > this.H - 24) return true;
-      if (this.isDeepWater(x, y) && !this.onBridge(x, y, 6)) return true;   // the stream and the pools are waded, not blocked
+      if (this.isDeepWater(x, y) && !this.onBridge(x, y, 6) && !this.onDeck(x, y, -5)) return true;   // the stream and the pools are waded, not blocked
       var H = this.HOUSE;
       if (x > H.x - H.w / 2 - rad && x < H.x + H.w / 2 + rad &&
           y > H.y - H.w * 0.72 - rad && y < H.y + 3) return true;   // to the very front of the wall, so she is never hidden behind it
@@ -35935,7 +36573,7 @@ ul.tips li{margin-bottom:3px}
           okx = W.waterKind(nx, b.y) === W.KIND.TIDEPOOL;
           oky = W.waterKind(b.x, ny) === W.KIND.TIDEPOOL;
         } else if (onWater) {
-          okx = W.isWater(nx, b.y); oky = W.isWater(b.x, ny);
+          okx = W.isWater(nx, b.y) && !W.onDeck(nx, b.y, 2); oky = W.isWater(b.x, ny) && !W.onDeck(b.x, ny, 2);   // v1.30: round the dipping platform
         } else if (b.z > 8) {
           /* v1.26: one heading for the lit moth sheet flies straight over the creek */
           var overWater = b.sheetHome && !b.sheetLeave;
@@ -36230,8 +36868,11 @@ ul.tips li{margin-bottom:3px}
       return this.WATER_NAMES[GG.World.waterKind(x, y)] || null;
     },
 
-    /* Fish do not live in the tidepools - those are for the net. */
-    fishable: function (x, y) { return !!this.waterAt(x, y); },
+    /* Fish do not live in the tidepools - those are for the net. Nor under
+       the pond-dipping platform (v1.30): they swim round it. */
+    fishable: function (x, y) {
+      return !!this.waterAt(x, y) && !(GG.World.dipDeck && GG.World.onDeck(x, y, 4));
+    },
 
     eligible: function (water) {
       var phase = GG.Time.phase(), out = [];
@@ -36305,9 +36946,12 @@ ul.tips li{margin-bottom:3px}
     },
 
     /* ---------- wading in ---------- */
-    /* Is she standing in the water? */
+    /* Is she standing in the water? (Not on the boards over it, v1.30.) */
     wading: function (player) {
-      return !!(player && GG.World.isWater(player.x, player.y));
+      var W = GG.World;
+      if (!player || !W.isWater(player.x, player.y)) return false;
+      if (W.dipDeck && W.onDeck(player.x, player.y, 2)) return false;
+      return !(W.bridge && W.onBridge(player.x, player.y, 6));
     },
 
     spookSaid: 0,
@@ -36321,7 +36965,11 @@ ul.tips li{margin-bottom:3px}
 
     stepWading: function (dt, player) {
       if (this.spookSaid > 0) this.spookSaid -= dt;
-      if (!this.wading(player)) return 0;
+      /* v1.30: on the boards of the footbridge or the dipping platform her
+         feet are dry, but fish still feel the thump of running feet */
+      var W = GG.World;
+      var boards = !!(player && ((W.dipDeck && W.onDeck(player.x, player.y, 2)) || (W.bridge && W.onBridge(player.x, player.y, 6))));
+      if (!boards && !this.wading(player)) return 0;
       if ((player.speed || 0) < 8) return 0;      /* creeping: nothing feels it */
       var radius = this.spookRadius(player), n = 0;
       for (var i = 0; i < this.swimmers.length; i++) {
@@ -36338,7 +36986,8 @@ ul.tips li{margin-bottom:3px}
       }
       if (n && this.spookSaid <= 0 && GG.UI && GG.UI.toast) {
         this.spookSaid = 70;
-        GG.UI.toast('They felt your leg push the water — wade slowly and they let you come close.', 3600);
+        GG.UI.toast(boards ? 'They felt your feet thump on the boards. Walk softly and they stay.'
+          : 'They felt your leg push the water — wade slowly and they let you come close.', 3600);
       }
       return n;
     },
@@ -43604,6 +44253,804 @@ ul.tips li{margin-bottom:3px}
   }
 })(window.GG = window.GG || {});
 
+/* ==== src/game/dipping.js ==== */
+/* Guin's Garden - v1.30: pond dipping.
+
+   A little wooden platform runs out over the shallows of the Lily Pond
+   (built in world.js). Out on it she sweeps a net slowly through the water
+   in a figure of eight, tips it into a white tray half full of pond water,
+   and looks at who came up: water fleas, bloodworms, snails, nymphs,
+   caddis larvae in their little houses, a tadpole, now and then a water
+   tiger. She taps one to look closer, and when she is done she pours them
+   all gently back into the same pond, the way the wildlife trusts teach
+   it.
+
+   Everything she has found lives in Save.data.dip, which an older save
+   does not have yet: it is made the first time it is needed, so nothing
+   she has is touched. */
+(function (GG) {
+  'use strict';
+  var $ = GG.$;
+  var TAU = Math.PI * 2;
+  var TW = 600, TH = 380;                              // the tray canvas
+  var TRAY = { x: 36, y: 30, w: 528, h: 318 };          // the white tray in it
+  var IN = { x0: TRAY.x + 30, y0: TRAY.y + 30, x1: TRAY.x + TRAY.w - 30, y1: TRAY.y + TRAY.h - 30 };
+  var BASE = 2.6;            // how big a size-1 animal is drawn in the tray
+  var MAXN = 8;              // the most animals in the tray at once
+  var DIP_T = 2.4, TIP_T = 1.15, POUR_T = 1.3;
+
+  function kind(id) { return GG.DIP_KINDS ? GG.DIP_KINDS[id] : null; }
+  function bugDef(id) { return GG.BUG_BY_ID ? GG.BUG_BY_ID[id] : null; }
+  function bugOf(id) { var K = kind(id); return K && K.bug ? bugDef(K.bug) : null; }
+  function ok(id) { var K = kind(id); return !!K && (K.bug ? !!bugDef(K.bug) : !!(GG.PondArt && GG.PondArt.has(id))); }
+  function nameOf(id) { var K = kind(id), b = bugOf(id); return b ? b.name : (K ? K.name : id); }
+  function factsOf(id) { var K = kind(id), b = bugOf(id); return (b ? b.facts : K && K.facts) || []; }
+  function measureOf(id) { var K = kind(id), b = bugOf(id); return (b ? b.measure : K && K.measure) || ''; }
+  function sizeOf(id) { var K = kind(id), b = bugOf(id); return (b ? b.size : K && K.size) || 1; }
+  function nipOf(id) { var K = kind(id), b = bugOf(id); return (K && K.nip) || (b && b.danger) || ''; }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function ell(c, x, y, rx, ry, rot) {
+    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
+  }
+  function ease(p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); }
+  function order() { return (GG.DIP_ORDER || []).filter(ok); }
+  function weighted(list) {
+    var tot = 0, i;
+    for (i = 0; i < list.length; i++) tot += kind(list[i]).w;
+    var r = Math.random() * tot;
+    for (i = 0; i < list.length; i++) { r -= kind(list[i]).w; if (r <= 0) return list[i]; }
+    return list[list.length - 1];
+  }
+
+  var Dip = GG.Dip = {
+    tapped: false,       // she tapped the platform, so DIP wins over NET there
+    open_: false,
+    hinted: false,
+    st: 'empty',         // empty, dip, tip, tray or pour
+    tm: 0,               // seconds into this state
+    t: 0,                // seconds since the card opened, for the wiggling
+    ani: [],             // the animals in the tray
+    weed: [],            // bits of weed and duckweed that came up too
+    rings: [],           // little ripples on the water in the tray
+    fresh: {},           // kinds found for the very first time in this sweep
+    sel: null,           // { k, a } the one she is looking at closely
+    said: '',            // a word under the tray
+    _raf: 0, _last: 0,
+
+    /* ---------- the saved part ---------- */
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.dip || typeof d.dip !== 'object') d.dip = {};
+      var D = d.dip;
+      if (!D.seen || typeof D.seen !== 'object') D.seen = {};
+      if (!D.fi || typeof D.fi !== 'object') D.fi = {};
+      if (!(D.dips >= 0)) D.dips = 0;
+      if (!(D.hint >= 0)) D.hint = 0;
+      return D;
+    },
+    /* read it without making it, for the checks made every frame */
+    peek: function () {
+      var D = GG.Save.data.dip;
+      return D && typeof D === 'object' && D.seen ? D : null;
+    },
+    seenCount: function () {
+      var D = this.peek(), n = 0;
+      if (!D) return 0;
+      order().forEach(function (k) { if (D.seen[k] > 0) n++; });
+      return n;
+    },
+
+    /* ---------- where it is ---------- */
+    deck: function () { return GG.World && GG.World.dipDeck; },
+    near: function (P) {
+      var S = this.deck();
+      if (!S) return null;
+      return (GG.World.onDeck(P.x, P.y, 2) && P.x < S.xe - 4) ? S : null;
+    },
+    at: function (x, y) {
+      var S = this.deck();
+      if (!S) return null;
+      return GG.World.onDeck(x, y, 4) ? S : null;
+    },
+    /* where she stands to dip: near the far end, looking out over the water */
+    front: function () { var S = this.deck(); return { x: S.x0 + 16, y: S.cy + 3 }; },
+
+    /* ---------- the button and the prompt ---------- */
+    labelOf: function () { return ['DIP', 'pond net']; },
+    promptOf: function () {
+      var D = this.peek();
+      return D && D.dips ? 'Tap to dip your net again' : 'Tap to dip your net and see who lives in the pond';
+    },
+    act: function () {
+      GG.Input.clearTarget();
+      this.tapped = false;
+      GG.Sfx.click();
+      var P = GG.Player;
+      if (P) P.angle = Math.PI;   // she turns to face the water
+      this.open();
+    },
+
+    /* ---------- every frame, out in the world ---------- */
+    update: function (dt, P) {
+      var S = this.deck();
+      if (!S) return;
+      if (this.tapped && !GG.Input.moveTarget && !this.near(P)) this.tapped = false;
+      /* the first time she comes by, tell her what it is for */
+      if (!this.hinted && !GG.UI.anyOpen() && !GG.UI.toastBusy() && GG.dist(P.x, P.y, S.cx, S.cy) < 200) {
+        var D = this.peek();
+        this.hinted = true;
+        if (!(D && D.hint)) {
+          this.data().hint = 1;
+          GG.Save.save();
+          GG.UI.toast('This is the pond-dipping platform! Walk out onto it and dip your net to see the tiny animals that live in the pond.', 5200);
+        }
+      }
+    },
+
+    /* ---------- one sweep of the net ---------- */
+    roll: function () {
+      var D = this.data(), all = order(), picked = [];
+      var unseen = all.filter(function (k) { return !(D.seen[k] > 0); });
+      if (unseen.length && Math.random() < 0.6) picked.push(weighted(unseen));
+      var nk = randInt(3, 5);
+      while (picked.length < nk) {
+        var left = all.filter(function (k) { return picked.indexOf(k) < 0; });
+        if (!left.length) break;
+        picked.push(weighted(left));
+      }
+      var out = [], total = 0;
+      for (var i = 0; i < picked.length; i++) {
+        var K = kind(picked[i]);
+        var n = randInt(K.n[0], K.n[1]);
+        n = Math.max(1, Math.min(n, MAXN - total - (picked.length - i - 1)));
+        for (var j = 0; j < n; j++) out.push(picked[i]);
+        total += n;
+      }
+      return out;
+    },
+    spot: function (taken) {
+      var best = null, bd = -1;
+      for (var tries = 0; tries < 24; tries++) {
+        var x = rand(IN.x0 + 10, IN.x1 - 10), y = rand(IN.y0 + 10, IN.y1 - 10), md = 1e9;
+        for (var i = 0; i < taken.length; i++) md = Math.min(md, Math.hypot(taken[i].x - x, taken[i].y - y));
+        if (md > 70) return { x: x, y: y };
+        if (md > bd) { bd = md; best = { x: x, y: y }; }
+      }
+      return best;
+    },
+    make: function (k, at, i) {
+      var s = BASE * sizeOf(k) * rand(0.88, 1.08);
+      var o = { seed: Math.random() * 10 };
+      if (k === 'caddis_larva') o.sand = Math.random() < 0.3;
+      if (k === 'tadpole') { o.legs = Math.random() < 0.45; o.big = Math.random() < 0.35; o.swim = true; }
+      if (k === 'damselfly_nymph') o.swim = true;
+      return {
+        k: k, x: at.x, y: at.y, tx: at.x, ty: at.y,
+        fx: TW / 2 + rand(-40, 40), fy: -10 - i * 4,
+        ang: rand(0, TAU), sp: 0, vx: 0, vy: 0, tm: rand(0.2, 1.5), ph: rand(0, TAU), mode: 'rest',
+        s: s, o: o, fall: 0, delay: i * 0.06 + rand(0, 0.08), landed: false, alpha: 1
+      };
+    },
+    start: function () {
+      if (this.st !== 'empty') return;
+      GG.Sfx.water();
+      this.st = 'dip'; this.tm = 0;
+      this.sel = null;
+      this.said = 'You sweep the net slowly through the water in a figure of eight, and keep it out of the mud.';
+      this.rings = [];
+      this.render();
+    },
+    tip: function () {
+      var D = this.data(), self = this, ks = this.roll(), taken = [];
+      this.ani = [];
+      this.fresh = {};
+      ks.forEach(function (k, i) {
+        var at = self.spot(taken);
+        taken.push(at);
+        self.ani.push(self.make(k, at, i));
+      });
+      /* a few bits of weed come up with them */
+      this.weed = [];
+      var nw = randInt(3, 6);
+      for (var w = 0; w < nw; w++) {
+        var r = Math.random();
+        this.weed.push({ kind: r < 0.45 ? 'duck' : (r < 0.7 ? 'leaf' : 'sprig'), x: rand(IN.x0, IN.x1), y: rand(IN.y0, IN.y1),
+          a: rand(0, TAU), s: rand(1.2, 1.8), vx: rand(-2, 2), vy: rand(-2, 2) });
+      }
+      /* what came up: the first time a kind is found, it is new */
+      var kinds = {};
+      ks.forEach(function (k) { kinds[k] = 1; });
+      Object.keys(kinds).forEach(function (k) {
+        if (!(D.seen[k] > 0)) self.fresh[k] = 1;
+        D.seen[k] = (D.seen[k] || 0) + 1;
+      });
+      D.dips++;
+      GG.Save.save();
+      this.st = 'tip'; this.tm = 0;
+      this.said = 'You tip the net out into the tray, and they drop into the water.';
+      this.render();
+    },
+    landed: function () {
+      var n = this.ani.length, news = Object.keys(this.fresh);
+      this.st = 'tray'; this.tm = 0;
+      var clean = this.ani.some(function (a) { return kind(a.k).clean; });
+      var s = (n === 1 ? 'One animal' : n + ' animals') + ' in your tray. Tap one to look closer.';
+      if (news.length) {
+        GG.Sfx.unlocked();
+        s = 'New! ' + news.map(nameOf).join(', ') + (news.length === 1 ? ' is' : ' are') + ' in your tray for the first time. Tap one to look closer.';
+        /* look at the first new one straight away */
+        var first = null;
+        for (var i = 0; i < this.ani.length && !first; i++) if (this.fresh[this.ani[i].k]) first = this.ani[i];
+        if (first) this.select(first.k, first, true);
+      }
+      if (clean) s += ' You found a clean-water animal too!';
+      this.said = s;
+      this.render();
+    },
+    pour: function () {
+      if (this.st !== 'tray') return;
+      GG.Sfx.water();
+      this.st = 'pour'; this.tm = 0;
+      this.sel = null;
+      this.said = 'You pour them all gently back into the same pond.';
+      this.ani.forEach(function (a) { a.px = a.x; a.py = a.y; });
+      this.weed.forEach(function (w) { w.px = w.x; w.py = w.y; });
+      this.render();
+    },
+    poured: function () {
+      this.ani = []; this.weed = []; this.fresh = {};
+      this.st = 'empty'; this.tm = 0;
+      this.said = 'All back home in the pond. Dip again whenever you like.';
+      this.render();
+    },
+    /* she left with animals still in the tray: they go back at once */
+    release: function () {
+      var had = this.ani.length > 0 && this.st !== 'dip';
+      this.ani = []; this.weed = []; this.rings = []; this.fresh = {};
+      this.st = 'empty'; this.tm = 0; this.sel = null;
+      this.said = '';
+      return had;
+    },
+
+    /* ---------- the animals moving about in the tray ---------- */
+    move: function (a, dt) {
+      var mv = kind(a.k).move, turn = 0, i;
+      a.ph += dt;
+      if (mv === 'hop') {
+        /* a jerk with its feelers, then it sinks a little and coasts */
+        a.tm -= dt;
+        if (a.tm <= 0) {
+          a.tm = rand(0.35, 0.8);
+          var h = rand(0, TAU);
+          a.vx = Math.cos(h) * 80; a.vy = Math.sin(h) * 80 - 20;
+        }
+        var dr = Math.exp(-6 * dt);
+        a.vx *= dr; a.vy = a.vy * dr + 14 * dt;
+        a.x += a.vx * dt; a.y += a.vy * dt;
+        a.ang = -Math.PI / 2 + GG.clamp(a.vx * 0.006, -0.5, 0.5);
+        this.walls(a, true);
+        return;
+      }
+      if (mv === 'dart') {
+        a.tm -= dt;
+        if (a.mode === 'rest') {
+          a.sp *= Math.exp(-8 * dt);
+          if (a.tm <= 0) { a.mode = 'go'; a.tm = rand(0.18, 0.32); a.ang += rand(-1.6, 1.6); a.sp = rand(110, 150); }
+        } else if (a.tm <= 0) { a.mode = 'rest'; a.tm = rand(0.6, 2.2); }
+      } else if (mv === 'wriggle') {
+        a.sp = 20 + Math.sin(a.ph * 5) * 8;
+        turn = Math.sin(a.ph * 1.3 + a.o.seed) * 1.1;
+      } else if (mv === 'slide') {
+        a.sp = 5; turn = Math.sin(a.ph * 0.3 + a.o.seed) * 0.3;
+      } else if (mv === 'wave') {
+        a.sp = 30 + Math.sin(a.ph * 0.8) * 10; turn = Math.sin(a.ph * 0.5 + a.o.seed) * 0.7;
+      } else if (mv === 'row') {
+        /* a stroke of the oars, a glide, another stroke */
+        a.tm -= dt;
+        if (a.tm <= 0) { a.tm = rand(0.4, 0.55); a.sp = Math.max(a.sp, 70); if (Math.random() < 0.25) a.ang += rand(-1.2, 1.2); }
+        a.sp *= Math.exp(-3 * dt);
+      } else if (mv === 'crawl') {
+        a.tm -= dt;
+        if (a.tm <= 0) { a.mode = a.mode === 'rest' ? 'go' : 'rest'; a.tm = a.mode === 'go' ? rand(1.5, 3.5) : rand(0.8, 2.5); }
+        a.sp = a.mode === 'go' ? 10 : 0;
+        turn = Math.sin(a.ph * 0.6 + a.o.seed) * 0.5;
+      } else if (mv === 'glide') {
+        a.sp = 11; turn = Math.sin(a.ph * 0.4 + a.o.seed) * 0.45;
+      } else if (mv === 'scurry') {
+        a.sp = 46; turn = Math.sin(a.ph * 3.1 + a.o.seed) * 3 + Math.sin(a.ph * 7.3) * 1.5;
+      } else if (mv === 'loop') {
+        /* reach forward, hold on with the front sucker, pull the back up */
+        a.sp = 28 * Math.max(0, Math.sin(a.ph * 3.2)); turn = Math.sin(a.ph * 0.35 + a.o.seed) * 0.4;
+      } else if (mv === 'stalk') {
+        /* very still, now and then a slow creep */
+        a.tm -= dt;
+        if (a.tm <= 0) { a.mode = a.mode === 'rest' ? 'go' : 'rest'; a.tm = a.mode === 'go' ? rand(0.8, 1.6) : rand(2.5, 5); }
+        a.sp = a.mode === 'go' ? 7 : 0;
+        if (a.k === 'water_tiger') a.o.strike = Math.sin(a.ph * 0.9 + a.o.seed) > 0.93;
+        for (i = 0; i < this.ani.length && a.k === 'water_tiger' && !a.o.strike; i++) {
+          var b = this.ani[i];
+          if (b !== a && Math.hypot(b.x - a.x, b.y - a.y) < 34) a.o.strike = true;   // something came close
+        }
+      }
+      a.ang += turn * dt;
+      a.x += Math.cos(a.ang) * a.sp * dt;
+      a.y += Math.sin(a.ang) * a.sp * dt;
+      this.walls(a, false);
+    },
+    /* the sides of the tray turn them back in */
+    walls: function (a, bounce) {
+      var out = false;
+      if (a.x < IN.x0) { a.x = IN.x0; out = true; if (bounce) a.vx = Math.abs(a.vx); }
+      if (a.x > IN.x1) { a.x = IN.x1; out = true; if (bounce) a.vx = -Math.abs(a.vx); }
+      if (a.y < IN.y0) { a.y = IN.y0; out = true; if (bounce) a.vy = Math.abs(a.vy); }
+      if (a.y > IN.y1) { a.y = IN.y1; out = true; if (bounce) a.vy = -Math.abs(a.vy); }
+      if (out && !bounce) {
+        var cx = (IN.x0 + IN.x1) / 2, cy = (IN.y0 + IN.y1) / 2;
+        a.ang = Math.atan2(cy - a.y, cx - a.x) + rand(-0.6, 0.6);
+      }
+    },
+    step: function (dt) {
+      this.t += dt;
+      this.tm += dt;
+      var i, a;
+      for (i = this.rings.length - 1; i >= 0; i--) {
+        this.rings[i].t += dt;
+        if (this.rings[i].t > 1.2) this.rings.splice(i, 1);
+      }
+      if (this.st === 'dip') {
+        /* little ripples behind the net as it sweeps */
+        if (Math.floor(this.tm * 6) !== Math.floor((this.tm - dt) * 6)) {
+          var n = this.net(this.tm);
+          this.rings.push({ x: n.x, y: n.y + 10, t: 0, big: 1 });
+        }
+        if (this.tm >= DIP_T) this.tip();
+        return;
+      }
+      if (this.st === 'tip') {
+        var all = true, plop = false;
+        for (i = 0; i < this.ani.length; i++) {
+          a = this.ani[i];
+          if (a.landed) continue;
+          a.fall = Math.max(0, (this.tm - 0.25 - a.delay) / 0.55);
+          if (a.fall >= 1) {
+            a.fall = 1; a.landed = true; plop = true;
+            this.rings.push({ x: a.tx, y: a.ty, t: 0 });
+          } else all = false;
+          a.x = a.fx + (a.tx - a.fx) * ease(a.fall);
+          a.y = a.fy + (a.ty - a.fy) * (a.fall * a.fall);
+        }
+        if (plop && !this._plopped) { this._plopped = true; GG.Sfx.plop(); }
+        if (all && this.tm >= TIP_T) { this._plopped = false; this.landed(); }
+        return;
+      }
+      if (this.st === 'tray') {
+        for (i = 0; i < this.ani.length; i++) this.move(this.ani[i], dt);
+        for (i = 0; i < this.weed.length; i++) {
+          var w = this.weed[i];
+          w.x = GG.clamp(w.x + w.vx * dt, IN.x0 - 10, IN.x1 + 10);
+          w.y = GG.clamp(w.y + w.vy * dt, IN.y0 - 10, IN.y1 + 10);
+          w.a += Math.sin(this.t * 0.3 + i) * 0.05 * dt;
+        }
+        return;
+      }
+      if (this.st === 'pour') {
+        /* the tray tips up and everything runs out over the top edge */
+        var p = ease(this.tm / POUR_T);
+        for (i = 0; i < this.ani.length; i++) {
+          a = this.ani[i];
+          a.x = a.px + (TW / 2 - a.px) * p * 0.5;
+          a.y = a.py + (TRAY.y - 30 - a.py) * p;
+          a.alpha = 1 - p;
+        }
+        for (i = 0; i < this.weed.length; i++) {
+          var q = this.weed[i];
+          q.x = q.px + (TW / 2 - q.px) * p * 0.5;
+          q.y = q.py + (TRAY.y - 30 - q.py) * p;
+        }
+        if (this.tm >= POUR_T) this.poured();
+      }
+    },
+
+    /* ---------- drawing the tray ---------- */
+    /* where the net is, on its figure of eight through the water */
+    net: function (tm) {
+      var w = TAU / DIP_T, u = tm * w;
+      return { x: TW / 2 + Math.sin(u) * 170, y: TH / 2 + 10 + Math.sin(2 * u) * 62, ang: Math.cos(u) * 0.3 };
+    },
+    drawAnimal: function (c, a, t) {
+      var b = bugOf(a.k);
+      c.save();
+      c.globalAlpha = a.alpha;
+      /* its shadow on the bottom of the tray */
+      c.fillStyle = 'rgba(40,70,70,0.13)';
+      ell(c, a.x + 4, a.y + 6, 9 * a.s, 5 * a.s);
+      if (b) GG.BugArt.draw(c, b, a.x, a.y, a.s / (b.size || 1), a.ang, t + a.o.seed, null);   // it puts its own size back in
+      else GG.PondArt.draw(c, a.k, a.x, a.y, a.s, a.ang, t + a.o.seed, a.o);
+      c.restore();
+    },
+    drawPond: function (c, t) {
+      /* looking down into the pond from the platform, with the net in it */
+      var g = c.createLinearGradient(0, 0, 0, TH);
+      g.addColorStop(0, '#5f8f7c'); g.addColorStop(1, '#3f6d5d');
+      c.fillStyle = g; c.fillRect(0, 0, TW, TH);
+      c.fillStyle = 'rgba(255,255,255,0.08)';
+      for (var i = 0; i < 6; i++) {
+        var y = 40 + i * 62 + Math.sin(t * 0.7 + i) * 6;
+        c.beginPath(); c.ellipse(TW / 2 + Math.sin(t * 0.4 + i * 2) * 120, y, 200, 5, 0, 0, TAU); c.fill();
+      }
+      /* lily pads */
+      [[70, 60, 34], [520, 300, 40], [540, 70, 26], [90, 320, 28]].forEach(function (l, k) {
+        c.save(); c.translate(l[0], l[1]); c.rotate(k * 1.7 + Math.sin(t * 0.5 + k) * 0.03);
+        c.fillStyle = '#4f8f3e';
+        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, l[2], 0.3, TAU - 0.05); c.closePath(); c.fill();
+        c.fillStyle = 'rgba(255,255,255,0.12)';
+        c.beginPath(); c.arc(-l[2] * 0.2, -l[2] * 0.2, l[2] * 0.5, 0, TAU); c.fill();
+        c.restore();
+      });
+      this.drawRings(c);
+      /* the net: its hoop, the mesh, the bag trailing behind, the pole */
+      var n = this.net(this.tm);
+      c.save();
+      c.strokeStyle = '#8a6238'; c.lineWidth = 9; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(TW + 20, TH + 20); c.lineTo(n.x + 40, n.y + 24); c.stroke();
+      c.translate(n.x, n.y); c.rotate(n.ang);
+      c.fillStyle = 'rgba(240,240,225,0.22)';
+      ell(c, -8, 6, 52, 34);
+      c.fillStyle = 'rgba(30,60,50,0.35)';
+      ell(c, 0, 0, 48, 30);
+      c.strokeStyle = 'rgba(235,235,220,0.45)'; c.lineWidth = 1;
+      for (var m = -40; m <= 40; m += 8) {
+        c.beginPath(); c.moveTo(m, -28); c.lineTo(m, 28); c.stroke();
+        c.beginPath(); c.moveTo(-46, m * 0.65); c.lineTo(46, m * 0.65); c.stroke();
+      }
+      c.strokeStyle = '#d0d4d6'; c.lineWidth = 4;
+      c.beginPath(); c.ellipse(0, 0, 48, 30, 0, 0, TAU); c.stroke();
+      c.restore();
+    },
+    drawRings: function (c) {
+      for (var i = 0; i < this.rings.length; i++) {
+        var r = this.rings[i], p = r.t / 1.2;
+        c.strokeStyle = 'rgba(255,255,255,' + (0.5 * (1 - p)).toFixed(3) + ')';
+        c.lineWidth = 1.5;
+        c.beginPath(); c.ellipse(r.x, r.y, (r.big ? 30 : 8) + p * (r.big ? 40 : 26), (r.big ? 12 : 4) + p * (r.big ? 16 : 12), 0, 0, TAU); c.stroke();
+      }
+    },
+    drawTray: function (c, t) {
+      /* the boards of the platform under it */
+      c.fillStyle = '#9c7647'; c.fillRect(0, 0, TW, TH);
+      for (var i = 0; i < 12; i++) {
+        c.fillStyle = i % 3 === 0 ? '#a98150' : (i % 3 === 1 ? '#b38b5a' : '#9a7444');
+        c.fillRect(i * 50 + 1, 0, 48, TH);
+      }
+      c.fillStyle = 'rgba(60,40,20,0.25)';
+      c.fillRect(0, 0, TW, 6);
+      /* the tray, white and shallow, its shadow on the boards */
+      c.fillStyle = 'rgba(40,25,10,0.28)';
+      GG.roundRect(c, TRAY.x + 6, TRAY.y + 10, TRAY.w, TRAY.h, 26); c.fill();
+      c.fillStyle = '#f7f8f6';
+      GG.roundRect(c, TRAY.x, TRAY.y, TRAY.w, TRAY.h, 26); c.fill();
+      c.fillStyle = '#e6eae7';
+      GG.roundRect(c, TRAY.x + 10, TRAY.y + 10, TRAY.w - 20, TRAY.h - 20, 18); c.fill();
+      /* half full of pond water, a little green and a little cloudy */
+      var tip = this.st === 'pour' ? ease(this.tm / POUR_T) : 0;
+      c.save();
+      GG.roundRect(c, TRAY.x + 12, TRAY.y + 12, TRAY.w - 24, TRAY.h - 24, 16); c.clip();
+      c.fillStyle = 'rgba(176,206,186,' + (0.42 * (1 - tip * 0.8)).toFixed(3) + ')';
+      c.fillRect(TRAY.x, TRAY.y + tip * 40, TRAY.w, TRAY.h);
+      /* light on the water, slowly moving */
+      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1.3;
+      for (var k = 0; k < 5; k++) {
+        var yy = TRAY.y + 50 + k * 58;
+        c.beginPath();
+        for (var x = TRAY.x + 14; x <= TRAY.x + TRAY.w - 14; x += 12) {
+          var y = yy + Math.sin(x * 0.03 + t * 1.1 + k) * 4 + Math.sin(x * 0.011 - t * 0.6) * 3;
+          if (x === TRAY.x + 14) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.stroke();
+      }
+      /* a little silt in the corners */
+      c.fillStyle = 'rgba(120,100,60,0.18)';
+      ell(c, TRAY.x + 40, TRAY.y + TRAY.h - 34, 40, 12, 0.2);
+      ell(c, TRAY.x + TRAY.w - 60, TRAY.y + TRAY.h - 30, 54, 10, -0.1);
+      c.restore();
+
+      var i2;
+      for (i2 = 0; i2 < this.weed.length; i2++) GG.PondArt.weed(c, this.weed[i2], this.weed[i2].x, this.weed[i2].y, this.weed[i2].s, t);
+      this.drawRings(c);
+      for (i2 = 0; i2 < this.ani.length; i2++) {
+        var a = this.ani[i2];
+        if (this.st === 'tip' && a.fall <= 0) continue;
+        this.drawAnimal(c, a, t);
+      }
+      /* the one she is looking at */
+      var S = this.sel;
+      if (S && S.a && this.st === 'tray') {
+        var rr = Math.max(26, 15 * S.a.s);
+        c.strokeStyle = 'rgba(255,111,158,0.9)'; c.lineWidth = 3;
+        c.setLineDash([8, 6]); c.lineDashOffset = -t * 20;
+        c.beginPath(); c.arc(S.a.x, S.a.y, rr, 0, TAU); c.stroke();
+        c.setLineDash([]);
+      }
+      /* the net, held over the tray while it is tipped out */
+      if (this.st === 'tip' && this.tm < 0.9) {
+        var lift = ease(this.tm / 0.9);
+        c.save();
+        c.translate(TW / 2, -6 - lift * 40);
+        c.scale(1, 0.55 + 0.3 * (1 - lift));
+        c.fillStyle = 'rgba(230,232,222,0.75)';
+        ell(c, 0, 0, 60, 26);
+        c.strokeStyle = '#c4c8ca'; c.lineWidth = 5;
+        c.beginPath(); c.ellipse(0, 0, 60, 26, 0, 0, TAU); c.stroke();
+        c.restore();
+      }
+    },
+    draw: function () {
+      var cv = $('dp-tray');
+      if (!cv) return;
+      var c = cv.getContext('2d');
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      if (this.st === 'dip') this.drawPond(c, this.t);
+      else this.drawTray(c, this.t);
+      this.drawLens();
+    },
+    /* the close look: the one she picked, big, as if under a hand lens */
+    drawLens: function () {
+      var cv = $('dp-lens'), S = this.sel;
+      if (!cv || !S) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = '#e9f2ee';
+      c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 6, 0, TAU); c.fill();
+      c.strokeStyle = '#c3d3cd'; c.lineWidth = 6;
+      c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 6, 0, TAU); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,0.5)';
+      ell(c, W * 0.34, H * 0.28, W * 0.12, H * 0.05, -0.6);
+      var o = S.a ? S.a.o : { seed: 1, swim: S.k === 'tadpole' || S.k === 'damselfly_nymph' };
+      var big = (W * 0.62) / 26, t = this.t + (o.seed || 0), b = bugOf(S.k);
+      c.save();
+      c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 9, 0, TAU); c.clip();
+      if (b) GG.BugArt.draw(c, b, W / 2, H / 2, big / (b.size || 1), -Math.PI / 2, t, null);
+      else GG.PondArt.draw(c, S.k, W / 2, H / 2, big, -Math.PI / 2, t, o);
+      c.restore();
+    },
+
+    /* ---------- tapping in the tray ---------- */
+    tapAt: function (lx, ly) {
+      if (this.st !== 'tray') return null;
+      var best = null, bd = 1e9;
+      for (var i = 0; i < this.ani.length; i++) {
+        var a = this.ani[i], d = Math.hypot(a.x - lx, a.y - ly);
+        if (d < Math.max(30, 16 * a.s) && d < bd) { bd = d; best = a; }
+      }
+      if (best) { GG.Sfx.click(); this.select(best.k, best); }
+      return best;
+    },
+    select: function (k, a, quiet) {
+      this.sel = { k: k, a: a || null };
+      if (!quiet) this.render();
+    },
+    nextFact: function () {
+      if (!this.sel) return;
+      var k = this.sel.k, F = factsOf(k), D = this.data();
+      if (F.length < 2) return;
+      GG.Sfx.click();
+      D.fi[k] = ((D.fi[k] || 0) + 1) % F.length;
+      GG.Save.save();
+      this.render();
+    },
+
+    /* ---------- the card ---------- */
+    open: function () {
+      this.open_ = true;
+      this.data();
+      if (this.st !== 'empty' && this.st !== 'tray') this.release();
+      this.said = '';
+      this.render();
+      GG.UI.open('screen-dip');
+      this.run();
+    },
+    close: function () {
+      if (!this.open_) return;
+      this.open_ = false;
+      this._raf = 0;
+      if (this.release() && GG.UI) {
+        GG.UI.toast('You poured them all gently back into the pond before you left.', 3200);
+      }
+    },
+    run: function () {
+      var self = this;
+      if (this._raf) return;
+      this._last = 0;
+      function loop(ts) {
+        if (!self.open_) { self._raf = 0; return; }
+        var el = $('screen-dip');
+        if (el && el.classList.contains('hidden')) { self._raf = 0; self.close(); return; }
+        var dt = self._last ? Math.min(0.05, Math.max(0, (ts - self._last) / 1000)) : 0;
+        self._last = ts;
+        self.step(dt);
+        self.draw();
+        self._raf = requestAnimationFrame(loop);
+      }
+      this._raf = requestAnimationFrame(loop);
+      this.draw();
+    },
+    render: function () {
+      if (!this.open_ || !$('screen-dip')) return;
+      var self = this, D = this.peek() || this.data();
+
+      /* under the tray: what is happening, and the button for the next step */
+      var cap = this.said;
+      if (!cap && this.st === 'empty') {
+        cap = D.dips ? 'Your tray is half full of pond water again. Dip the net to see who else lives in the Lily Pond.'
+          : 'Your white tray is half full of pond water, ready for visitors. Dip the net, tip it out, and see who you caught.';
+      }
+      if (!cap && this.st === 'tray') cap = (this.ani.length === 1 ? 'One animal' : this.ani.length + ' animals') + ' in your tray. Tap one to look closer.';
+      $('dp-cap').textContent = cap;
+      var acts = $('dp-acts');
+      acts.innerHTML = '';
+      if (this.st === 'empty') {
+        var b = GG.el('button', 'btn primary', D.dips ? 'Dip the net again' : 'Dip the net');
+        b.addEventListener('click', function () { self.start(); });
+        acts.appendChild(b);
+      } else if (this.st === 'tray') {
+        var g = GG.el('button', 'btn primary', 'Pour them back into the pond');
+        g.addEventListener('click', function () { self.pour(); });
+        acts.appendChild(g);
+      }
+      acts.style.display = acts.children.length ? '' : 'none';
+
+      /* the close look */
+      var S = this.sel, info = $('dp-info');
+      if (!S) info.style.display = 'none';
+      else {
+        info.style.display = '';
+        var k = S.k, K = kind(k), F = factsOf(k), fi = (D.fi[k] || 0) % Math.max(1, F.length);
+        $('dp-kick').textContent = this.fresh[k] ? 'New in your tray!' : (S.a ? 'In your tray' : 'Found ' + (D.seen[k] === 1 ? 'once' : D.seen[k] + ' times'));
+        $('dp-kick').classList.toggle('new', !!this.fresh[k]);
+        $('dp-name').textContent = nameOf(k);
+        $('dp-measure').textContent = measureOf(k) ? 'Real size: ' + measureOf(k) : '';
+        $('dp-look').textContent = K.look || '';
+        $('dp-fact').textContent = F.length ? F[fi] : '';
+        var warn = nipOf(k), good = K.clean ? GG.DIP_CLEAN : '', man = K.manners || '';
+        $('dp-warn').textContent = warn;
+        $('dp-warn').style.display = warn ? '' : 'none';
+        $('dp-good').textContent = good || man;
+        $('dp-good').style.display = (good || man) ? '' : 'none';
+        var nx = $('dp-next');
+        nx.style.display = F.length > 1 ? '' : 'none';
+        nx.textContent = 'Next fact (' + (fi + 1) + ' of ' + F.length + ') ›';
+        this.drawLens();
+      }
+
+      /* how to dip, the way the wildlife trusts teach it */
+      var rl = $('dp-rules');
+      if (!rl.children.length) (GG.DIP_RULES || []).forEach(function (r) { rl.appendChild(GG.el('li', '', r)); });
+
+      /* everyone she has found */
+      var kl = $('dp-kinds'), all = order(), seenN = 0;
+      kl.innerHTML = '';
+      all.forEach(function (id) {
+        var has = D.seen[id] > 0, Kd = kind(id), bd = bugOf(id);
+        if (has) seenN++;
+        var row = GG.el('div', 'favrow dipvis' + (has ? ' done' : '') + (S && S.k === id ? ' on' : ''));
+        var vc = document.createElement('canvas'); vc.width = 128; vc.height = 112;
+        var vg = vc.getContext('2d'); vg.scale(2, 2);
+        /* small ones drawn bigger than life and big ones smaller, so all fit */
+        var sz = bd ? (bd.size || 1) : (Kd.size || 1), sc = Math.min(1.9, 1.15 / Math.max(0.4, sz));
+        if (bd) GG.BugArt.draw(vg, bd, 32, 28, sc, -Math.PI / 2, 1.2, has ? null : { silhouette: true });
+        else {
+          GG.PondArt.draw(vg, id, 32, 28, sc * sz, -Math.PI / 2, 1.2, { seed: 0.5 });
+          if (!has) {
+            /* not found yet: just its shape, in the same grey as the bug book */
+            vg.save(); vg.setTransform(1, 0, 0, 1, 0, 0);
+            vg.globalCompositeOperation = 'source-in';
+            vg.fillStyle = '#c3ccbb'; vg.fillRect(0, 0, vc.width, vc.height);
+            vg.restore();
+          }
+        }
+        row.appendChild(vc);
+        var tx = GG.el('div', 'grow');
+        tx.appendChild(GG.el('div', 'who', has ? (D.seen[id] === 1 ? 'in your tray once' : 'in your tray ' + D.seen[id] + ' times') : 'not found yet'));
+        tx.appendChild(GG.el('div', 'what', has ? nameOf(id) : '???'));
+        tx.appendChild(GG.el('div', 'why', has ? Kd.look : 'Keep dipping. ' + (Kd.w <= 3 ? 'This one is hard to find.' : 'It lives in this pond too.')));
+        row.appendChild(tx);
+        row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
+        if (has) {
+          row.addEventListener('click', function () {
+            GG.Sfx.click();
+            var inTray = null;
+            for (var i = 0; i < self.ani.length && !inTray; i++) if (self.ani[i].k === id) inTray = self.ani[i];
+            self.select(id, self.st === 'tray' ? inTray : null);
+            var box = $('dp-info');
+            if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* old browsers */ } }
+          });
+        }
+        kl.appendChild(row);
+      });
+      $('dp-count').textContent = seenN + ' of ' + all.length + ' kinds found' + (D.dips ? ' in ' + D.dips + (D.dips === 1 ? ' dip.' : ' dips.') : '. You have not dipped yet.');
+    },
+
+    init: function () {
+      var self = this;
+      document.querySelectorAll('[data-close="screen-dip"]').forEach(function (e) {
+        e.addEventListener('click', function () { self.close(); });
+      });
+      var cv = $('dp-tray'), nx = $('dp-next');
+      if (cv) cv.addEventListener('click', function (e) {
+        var r = cv.getBoundingClientRect();
+        if (!(r.width > 0)) return;
+        self.tapAt((e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height);
+      });
+      if (nx) nx.addEventListener('click', function () { self.nextFact(); });
+    }
+  };
+
+  /* ---------- the platform standing in the pond ---------- */
+  if (GG.Props) {
+    /* the deck: drawn with the ground, after the water, so she walks on it */
+    GG.Props.dipDeck = function (c, x, y, r, t, seed, label, p) {
+      var D = p && p.type === 'dipDeck' ? p : (GG.World && GG.World.dipDeck);
+      if (!D) return;
+      var X0 = D.x0 - D.x + x, X1 = D.x1 - D.x + x, Y0 = D.y0 - D.y + y, Y1 = D.y1 - D.y + y, XE = D.xe - D.x + x;
+      var L = X1 - X0, Hh = Y1 - Y0, i;
+      /* its shadow on the water, and the water lapping round the posts */
+      c.fillStyle = 'rgba(20,40,60,0.22)';
+      c.fillRect(X0 + 3, Y0 + 5, XE - X0, Hh);
+      var lap = Math.sin(t * 1.6) * 0.8;
+      c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 1;
+      c.beginPath(); c.ellipse(X0 + 3, Y1 + 2, 6 + lap, 2.2, 0, 0, TAU); c.stroke();
+      c.beginPath(); c.ellipse((X0 + XE) / 2, Y1 + 2, 6 - lap, 2.2, 0, 0, TAU); c.stroke();
+      c.beginPath(); c.ellipse(X0 + 3, Y0 + 1, 5 - lap, 1.8, 0, 0, TAU); c.stroke();
+      /* the frame under the planks */
+      c.fillStyle = '#6b4a2c';
+      c.fillRect(X0, Y0 - 1, L, Hh + 2);
+      /* the planks, laid across */
+      var n = Math.max(4, Math.round(L / 7.5)), pw = L / n;
+      for (i = 0; i < n; i++) {
+        c.fillStyle = (i % 3 === 0) ? '#a07a4c' : (i % 3 === 1 ? '#b08a58' : '#97713f');
+        c.fillRect(X0 + i * pw + 0.4, Y0 + 1, pw - 1.3, Hh - 2);
+      }
+      /* the worn patch at the far end, where everybody kneels to dip */
+      c.fillStyle = 'rgba(255,240,210,0.12)';
+      c.fillRect(X0 + 4, Y0 + 7, 30, Hh - 14);
+      /* the low board along the dipping edge */
+      c.fillStyle = '#5c3f26';
+      c.fillRect(X0 - 1.5, Y0 - 1, 3.5, Hh + 2);
+      /* the rail along the back (north) side, with its posts */
+      c.fillStyle = '#5c3f26';
+      c.fillRect(X0, Y0 - 3, L - 2, 4);
+      c.fillStyle = '#8a6438';
+      c.fillRect(X0, Y0 - 10.5, L - 2, 3.2);
+      var np = Math.max(3, Math.round(L / 28));
+      for (i = 0; i <= np; i++) {
+        c.fillStyle = '#6b4a2c';
+        c.fillRect(X0 + i * (L - 4) / np - 1, Y0 - 11.5, 4, 11);
+      }
+    };
+    /* the rail along the front (south) side: drawn in among her and the
+       animals, so it passes in front of her when she stands behind it */
+    GG.Props.dipRail = function (c, x, y, r, t, seed, label, p) {
+      var D = p && p.deck;
+      if (!D) return;
+      var X0 = D.x0 - p.x + x, X1 = D.x1 - p.x + x, ry = y - 1;
+      var L = X1 - X0;
+      c.fillStyle = '#5c3f26';
+      c.fillRect(X0, ry - 2, L - 2, 4);
+      c.fillStyle = '#8a6438';
+      c.fillRect(X0, ry - 8.5, L - 2, 3.2);
+      c.fillStyle = 'rgba(255,235,200,0.25)';
+      c.fillRect(X0, ry - 8.5, L - 2, 1);
+      var np = Math.max(3, Math.round(L / 28));
+      for (var i = 0; i <= np; i++) {
+        c.fillStyle = '#6b4a2c';
+        c.fillRect(X0 + i * (L - 4) / np - 1, ry - 9.5, 4, 11);
+      }
+    };
+  }
+})(window.GG = window.GG || {});
+
 /* ==== src/ui/ui.js ==== */
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
@@ -49006,7 +50453,7 @@ ul.tips li{margin-bottom:3px}
     /* v1.24: which picture goes on the button (see the css) */
     var verb = String(main).toLowerCase();
     if (verb === 'go in' || verb === 'go out' || verb === 'go home') verb = 'home';
-    $('btn-a').setAttribute('data-verb', /^(net|pick|look|stars|read|sleep|home|visit|tanks|boots|decorate)$/.test(verb) ? verb : 'none');
+    $('btn-a').setAttribute('data-verb', /^(net|pick|look|stars|read|sleep|home|visit|tanks|boots|decorate|dip)$/.test(verb) ? verb : 'none');
   }
 
   /* ---------- rain ---------- */
@@ -49058,6 +50505,7 @@ ul.tips li{margin-bottom:3px}
     if (scene === 'cave') return 'stone';
     var W = GG.World;
     if (W.onBridge && W.bridge && W.onBridge(x, y, 6)) return 'wood';
+    if (W.onDeck && W.onDeck(x, y, 2)) return 'wood';   // v1.30: the dipping platform
     if (W.isWater(x, y)) return 'water';
     var b = W.biomeAt(x, y);
     if (b === 'beach' || b === 'desert') return 'sand';
@@ -49097,7 +50545,7 @@ ul.tips li{margin-bottom:3px}
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -49105,6 +50553,8 @@ ul.tips li{margin-bottom:3px}
       else if (GG.MothSheet && (tapSheet = GG.MothSheet.at(tap.x, tap.y))) { var fr = GG.MothSheet.front(); GG.Input.walkTo(fr.x, fr.y); GG.MothSheet.tapped = true; }
       /* v1.29: and a tap on the bee hotel walks her round to its front */
       else if (GG.Hotel && (tapHotel = GG.Hotel.at(tap.x, tap.y))) { var hf = GG.Hotel.front(); GG.Input.walkTo(hf.x, hf.y); GG.Hotel.tapped = true; }
+      /* v1.30: and a tap on the dipping platform walks her out to its end */
+      else if (GG.Dip && (tapDip = GG.Dip.at(tap.x, tap.y))) { var df = GG.Dip.front(); GG.Input.walkTo(df.x, df.y); GG.Dip.tapped = true; }
       /* v1.27: and a tap on a log or a flat stone walks her up beside it */
       else if (GG.Under && (tapUnder = GG.Under.at(tap.x, tap.y))) { var uf = GG.Under.front(tapUnder, P); GG.Input.walkTo(uf.x, uf.y); GG.Under.tapped = tapUnder; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
@@ -49147,6 +50597,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.MothSheet) GG.MothSheet.update(dt, P);   // v1.26: the moth sheet
     if (GG.Hotel) GG.Hotel.update(dt, P);   // v1.29: the bee hotel
     if (GG.Under) GG.Under.update(dt, P);   // v1.27: logs and stones to look under
+    if (GG.Dip) GG.Dip.update(dt, P);   // v1.30: the dipping platform
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -49206,6 +50657,13 @@ ul.tips li{margin-bottom:3px}
     if (underAt && underAt !== GG.Under.tapped && GG.Critters.catchableNear(P, 34)) underAt = null;
     if (underAt && pickable && pickable === GG.Orchard.wanted) underAt = null;
     if (underAt) { pickable = null; yardAt = null; }
+    /* v1.30: out on the dipping platform - unless a bug is right there
+       (NET), and unless she tapped the platform itself */
+    var dipAt = (GG.Dip && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Dip.near(P) : null;
+    if (dipAt && !GG.Dip.tapped && GG.Critters.catchableNear(P, 34)) dipAt = null;
+    if (dipAt && pickable && pickable === GG.Orchard.wanted) dipAt = null;
+    if (dipAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -49242,6 +50700,7 @@ ul.tips li{margin-bottom:3px}
       if (sheetAt) { GG.MothSheet.act(); return; }
       if (hotelAt) { GG.Hotel.act(); return; }
       if (underAt) { GG.Under.act(underAt); return; }
+      if (dipAt) { GG.Dip.act(); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -49287,8 +50746,9 @@ ul.tips li{margin-bottom:3px}
             : (sheetAt ? GG.MothSheet.promptOf()
             : (hotelAt ? GG.Hotel.promptOf()
             : (underAt ? GG.Under.promptOf(underAt)
+            : (dipAt ? GG.Dip.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -49302,6 +50762,7 @@ ul.tips li{margin-bottom:3px}
     else if (sheetAt) { var ml = GG.MothSheet.labelOf(); setActionLabel(ml[0], ml[1]); }
     else if (hotelAt) { var hl = GG.Hotel.labelOf(); setActionLabel(hl[0], hl[1]); }
     else if (underAt) { var ul = GG.Under.labelOf(underAt); setActionLabel(ul[0], ul[1]); }
+    else if (dipAt) { var dl = GG.Dip.labelOf(); setActionLabel(dl[0], dl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -50480,6 +51941,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.MothSheet) GG.MothSheet.init();   // v1.26
     if (GG.Hotel) GG.Hotel.init();   // v1.29
     if (GG.Under) GG.Under.init();   // v1.27: logs and stones to look under
+    if (GG.Dip) GG.Dip.init();   // v1.30: pond dipping
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

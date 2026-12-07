@@ -61,8 +61,11 @@
       return this.WATER_NAMES[GG.World.waterKind(x, y)] || null;
     },
 
-    /* Fish do not live in the tidepools - those are for the net. */
-    fishable: function (x, y) { return !!this.waterAt(x, y); },
+    /* Fish do not live in the tidepools - those are for the net. Nor under
+       the pond-dipping platform (v1.30): they swim round it. */
+    fishable: function (x, y) {
+      return !!this.waterAt(x, y) && !(GG.World.dipDeck && GG.World.onDeck(x, y, 4));
+    },
 
     eligible: function (water) {
       var phase = GG.Time.phase(), out = [];
@@ -136,9 +139,12 @@
     },
 
     /* ---------- wading in ---------- */
-    /* Is she standing in the water? */
+    /* Is she standing in the water? (Not on the boards over it, v1.30.) */
     wading: function (player) {
-      return !!(player && GG.World.isWater(player.x, player.y));
+      var W = GG.World;
+      if (!player || !W.isWater(player.x, player.y)) return false;
+      if (W.dipDeck && W.onDeck(player.x, player.y, 2)) return false;
+      return !(W.bridge && W.onBridge(player.x, player.y, 6));
     },
 
     spookSaid: 0,
@@ -152,7 +158,11 @@
 
     stepWading: function (dt, player) {
       if (this.spookSaid > 0) this.spookSaid -= dt;
-      if (!this.wading(player)) return 0;
+      /* v1.30: on the boards of the footbridge or the dipping platform her
+         feet are dry, but fish still feel the thump of running feet */
+      var W = GG.World;
+      var boards = !!(player && ((W.dipDeck && W.onDeck(player.x, player.y, 2)) || (W.bridge && W.onBridge(player.x, player.y, 6))));
+      if (!boards && !this.wading(player)) return 0;
       if ((player.speed || 0) < 8) return 0;      /* creeping: nothing feels it */
       var radius = this.spookRadius(player), n = 0;
       for (var i = 0; i < this.swimmers.length; i++) {
@@ -169,7 +179,8 @@
       }
       if (n && this.spookSaid <= 0 && GG.UI && GG.UI.toast) {
         this.spookSaid = 70;
-        GG.UI.toast('They felt your leg push the water — wade slowly and they let you come close.', 3600);
+        GG.UI.toast(boards ? 'They felt your feet thump on the boards. Walk softly and they stay.'
+          : 'They felt your leg push the water — wade slowly and they let you come close.', 3600);
       }
       return n;
     },

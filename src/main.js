@@ -144,7 +144,7 @@
     /* v1.24: which picture goes on the button (see the css) */
     var verb = String(main).toLowerCase();
     if (verb === 'go in' || verb === 'go out' || verb === 'go home') verb = 'home';
-    $('btn-a').setAttribute('data-verb', /^(net|pick|look|stars|read|sleep|home|visit|tanks|boots|decorate)$/.test(verb) ? verb : 'none');
+    $('btn-a').setAttribute('data-verb', /^(net|pick|look|stars|read|sleep|home|visit|tanks|boots|decorate|dip)$/.test(verb) ? verb : 'none');
   }
 
   /* ---------- rain ---------- */
@@ -196,6 +196,7 @@
     if (scene === 'cave') return 'stone';
     var W = GG.World;
     if (W.onBridge && W.bridge && W.onBridge(x, y, 6)) return 'wood';
+    if (W.onDeck && W.onDeck(x, y, 2)) return 'wood';   // v1.30: the dipping platform
     if (W.isWater(x, y)) return 'water';
     var b = W.biomeAt(x, y);
     if (b === 'beach' || b === 'desert') return 'sand';
@@ -235,7 +236,7 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -243,6 +244,8 @@
       else if (GG.MothSheet && (tapSheet = GG.MothSheet.at(tap.x, tap.y))) { var fr = GG.MothSheet.front(); GG.Input.walkTo(fr.x, fr.y); GG.MothSheet.tapped = true; }
       /* v1.29: and a tap on the bee hotel walks her round to its front */
       else if (GG.Hotel && (tapHotel = GG.Hotel.at(tap.x, tap.y))) { var hf = GG.Hotel.front(); GG.Input.walkTo(hf.x, hf.y); GG.Hotel.tapped = true; }
+      /* v1.30: and a tap on the dipping platform walks her out to its end */
+      else if (GG.Dip && (tapDip = GG.Dip.at(tap.x, tap.y))) { var df = GG.Dip.front(); GG.Input.walkTo(df.x, df.y); GG.Dip.tapped = true; }
       /* v1.27: and a tap on a log or a flat stone walks her up beside it */
       else if (GG.Under && (tapUnder = GG.Under.at(tap.x, tap.y))) { var uf = GG.Under.front(tapUnder, P); GG.Input.walkTo(uf.x, uf.y); GG.Under.tapped = tapUnder; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
@@ -285,6 +288,7 @@
     if (GG.MothSheet) GG.MothSheet.update(dt, P);   // v1.26: the moth sheet
     if (GG.Hotel) GG.Hotel.update(dt, P);   // v1.29: the bee hotel
     if (GG.Under) GG.Under.update(dt, P);   // v1.27: logs and stones to look under
+    if (GG.Dip) GG.Dip.update(dt, P);   // v1.30: the dipping platform
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -344,6 +348,13 @@
     if (underAt && underAt !== GG.Under.tapped && GG.Critters.catchableNear(P, 34)) underAt = null;
     if (underAt && pickable && pickable === GG.Orchard.wanted) underAt = null;
     if (underAt) { pickable = null; yardAt = null; }
+    /* v1.30: out on the dipping platform - unless a bug is right there
+       (NET), and unless she tapped the platform itself */
+    var dipAt = (GG.Dip && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Dip.near(P) : null;
+    if (dipAt && !GG.Dip.tapped && GG.Critters.catchableNear(P, 34)) dipAt = null;
+    if (dipAt && pickable && pickable === GG.Orchard.wanted) dipAt = null;
+    if (dipAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -380,6 +391,7 @@
       if (sheetAt) { GG.MothSheet.act(); return; }
       if (hotelAt) { GG.Hotel.act(); return; }
       if (underAt) { GG.Under.act(underAt); return; }
+      if (dipAt) { GG.Dip.act(); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -425,8 +437,9 @@
             : (sheetAt ? GG.MothSheet.promptOf()
             : (hotelAt ? GG.Hotel.promptOf()
             : (underAt ? GG.Under.promptOf(underAt)
+            : (dipAt ? GG.Dip.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -440,6 +453,7 @@
     else if (sheetAt) { var ml = GG.MothSheet.labelOf(); setActionLabel(ml[0], ml[1]); }
     else if (hotelAt) { var hl = GG.Hotel.labelOf(); setActionLabel(hl[0], hl[1]); }
     else if (underAt) { var ul = GG.Under.labelOf(underAt); setActionLabel(ul[0], ul[1]); }
+    else if (dipAt) { var dl = GG.Dip.labelOf(); setActionLabel(dl[0], dl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1618,6 +1632,7 @@
     if (GG.MothSheet) GG.MothSheet.init();   // v1.26
     if (GG.Hotel) GG.Hotel.init();   // v1.29
     if (GG.Under) GG.Under.init();   // v1.27: logs and stones to look under
+    if (GG.Dip) GG.Dip.init();   // v1.30: pond dipping
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();
