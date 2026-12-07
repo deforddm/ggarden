@@ -108,6 +108,7 @@
   var Book = GG.Book = {
     tab: 'bugs',
     BOOKS: BOOKS,
+    thumb: thumb,   // v1.32: the tracks card shows the friends to choose from
 
     /* open() with no book named shows the contents page */
     open: function (tab) {
@@ -721,6 +722,10 @@
             + 'horses are hurt on the head.</span>';
           det.appendChild(ride);
         }
+
+        /* v1.32: its tracks, once she has worked them out in the mud */
+        var tbox = GG.Tracks && GG.Tracks.bookBox ? GG.Tracks.bookBox(def) : null;
+        if (tbox) det.appendChild(tbox);
 
         /* silly hats */
         var hh = GG.el('div', 'hat-head', 'Silly hats');

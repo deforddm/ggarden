@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.31.0';
+  GG.VERSION = '1.32.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.32.0', title: 'Animal tracks',
+      lines: [
+        'Patches of soft mud, and of sand in the desert, now lie all around: by the ponds and streams, in the woods, the meadows, the taiga and the mountains, and one in the Flower Garden.',
+        'Every day there are fresh tracks in each patch. Tap a patch to see the whole trail. Count the toes, look for claw marks and measure a print with the ruler, then pick which of three animals walked there.',
+        'There are fifteen kinds of tracks to work out, from a house cat and a garter snake to a black bear and a moose. Each one you work out shows up on that animal\'s page in your Friends Book, with how big its prints really are.',
+        'A new favour can turn up on the board: find some animal tracks and work out who made them.'
+      ]
+    },
     {
       v: '1.31.0', title: 'The Pond Book',
       lines: [

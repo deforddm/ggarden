@@ -252,7 +252,7 @@
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -816,6 +816,7 @@
       this.buildMothSheet();       // v1.26, after that, and it rolls no dice
       this.buildBeeHotel();        // v1.29, and it rolls no dice either
       this.buildDipDeck();         // v1.30, last, and no dice
+      this.buildTrackMud();        // v1.32, after that, and no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1424,6 +1425,137 @@
         this.props.push({ type: 'sign', x: sx, y: sy, r: 22, seed: 0.5, solid: false, rad: 0, label: 'Pond Dipping' });
       }
       this.dipDeck = p;
+    },
+    /* v1.32: patches of soft mud, and of soft sand in the desert, where the
+       animals leave their tracks. About two in each kind of place, more
+       beside the ponds, the river and the marsh, never closer together than
+       a short walk. It takes no random numbers: the spots are tried in an
+       order made from their own position, so nothing else in the world
+       moves. The grass and flowers standing on a patch are cleared away;
+       anything solid, a sign, a thing to pick or a building rules a spot
+       out. */
+    buildTrackMud: function () {
+      var self = this, PL = GG.TRACK_PLACES;
+      this.trackMud = [];
+      if (!PL) return;
+      var RX = 56, RY = 25, CS = 200, GAP = 430;
+      var CAP = { water: 7, garden: 2, orchard: 2, meadow: 3, hill: 2, desert: 2, forest: 3, taiga: 2, mountain: 2,
+        farmyard: 1, dogpark: 1 };
+      var got = {}, out = this.trackMud;
+      var B = {};
+      this.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      function propsNear(x, y) {
+        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
+        }
+        return r;
+      }
+      /* where to look for water round a patch: two rings of eight, the outer one turned half a step */
+      var RING = [];
+      for (var ri = 0; ri < 8; ri++) for (var rr = 0; rr < 2; rr++) {
+        var ra = (ri + rr * 0.5) / 8 * Math.PI * 2, RR = rr ? 92 : 70;
+        RING.push(Math.cos(ra) * (RX + RR - 40), Math.sin(ra) * (RY + RR - 40));
+      }
+      function poolOf(x, y, bm) {
+        var near = null;
+        for (var i = 0; i < RING.length; i += 2) {
+          var k = self.waterKind(x + RING[i], y + RING[i + 1]);
+          if (k === SEA || k === ESTUARY || k === TIDEPOOL) return null;
+          if (k === POND || k === STREAM || k === RIVER || k === MARSH) near = 'water';
+        }
+        if (near) return near;
+        if (bm === undefined) bm = self.biomeAt(x, y);
+        if (!PL[bm]) return null;
+        /* all of it in the one place */
+        if (self.biomeAt(x - RX, y) !== bm || self.biomeAt(x + RX, y) !== bm || self.biomeAt(x, y - RY) !== bm || self.biomeAt(x, y + RY) !== bm) return null;
+        return bm;
+      }
+      function fits(x, y) {
+        var i, j;
+        /* dry ground all over, and a little round it */
+        for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
+          if (self.isWater(x + i * (RX + 14) / 2, y + j * (RY + 12))) return false;
+          if (self.blocked(x + i * RX / 2, y + j * RY * 0.7, 6)) return false;
+        }
+        /* room to stand beside it, one side or the other */
+        if (self.blocked(x - RX - 16, y + 4, 8) && self.blocked(x + RX + 16, y + 4, 8)) return false;
+        var L = propsNear(x, y);
+        for (i = 0; i < L.length; i++) {
+          var q = L[i];
+          /* a tree or bush in front would hide the tracks behind its leaves */
+          if (q.solid && q.y > y && Math.abs(q.x - x) < RX + q.r * 0.7 &&
+              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + RY * 0.3) return false;
+          if (Math.abs(q.x - x) > RX + 18 || q.y < y - RY - 30 || q.y > y + RY + 22) continue;
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        }
+        var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 260) return false;
+        return true;
+      }
+      var STEP = 70, cand = [];
+      for (var gx = 1; gx * STEP < this.W - STEP; gx++) {
+        for (var gy = 1; gy * STEP < this.H - STEP; gy++) {
+          cand.push([gx, gy, GG.hash2(gx, gy, 9321)]);
+        }
+      }
+      cand.sort(function (a, b) { return a[2] - b[2]; });
+      var FINE = { garden: [] }, F = 35;
+      function tryAt(x, y, seed, gap, only, look) {
+        var g2 = gap * gap;
+        for (var m = 0; m < out.length; m++) {
+          var ex = out[m].x - x, ey = (out[m].y - y) * 1.2;
+          if (ex * ex + ey * ey < g2) return false;
+        }
+        var bm = self.biomeAt(x, y);
+        /* a busy little place: keep the closer spots round here for later */
+        if (look && FINE[bm] && !self.isWater(x, y)) {
+          var cx = Math.round(x / F), cy = Math.round(y / F);
+          for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) FINE[bm].push((cx + a) + ',' + (cy + b));
+        }
+        /* nothing left to fill here: skip the looking */
+        if ((got.water || 0) >= CAP.water && (got[bm] || 0) >= (CAP[bm] || 0)) return false;
+        var pool = poolOf(x, y, bm);
+        if (!pool || (only && pool !== only) || (got[pool] || 0) >= (CAP[pool] || 0)) return false;
+        if (!fits(x, y)) return false;
+        got[pool] = (got[pool] || 0) + 1;
+        out.push({ type: 'trackMud', x: Math.round(x), y: Math.round(y), r: RX, rx: RX, ry: RY, seed: seed,
+          solid: false, rad: 0, pool: pool, sand: pool === 'desert', tIdx: out.length });
+        return true;
+      }
+      for (var n = 0; n < cand.length; n++) {
+        tryAt(cand[n][0] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9322) - 0.5) * STEP * 0.8,
+          cand[n][1] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9323) - 0.5) * STEP * 0.8, cand[n][2], GAP, null, true);
+      }
+      /* the garden is small and busy: look closer there, so it gets one too */
+      Object.keys(FINE).forEach(function (want) {
+        if (got[want]) return;
+        var seen = {}, fine = [];
+        FINE[want].forEach(function (key) {
+          if (seen[key]) return;
+          seen[key] = 1;
+          var c = key.split(','), fx = +c[0], fy = +c[1];
+          if (fx < 2 || fy < 2 || fx * F >= self.W - F || fy * F >= self.H - F) return;
+          fine.push([fx, fy, GG.hash2(fx, fy, 9324)]);
+        });
+        fine.sort(function (a, b) { return a[2] - b[2]; });
+        for (var f = 0; f < fine.length && !got[want]; f++) tryAt(fine[f][0] * F, fine[f][1] * F, fine[f][2], 360, want);
+      });
+      /* the grass and flowers standing on each patch go */
+      var dead = new Set();
+      out.forEach(function (p) {
+        propsNear(p.x, p.y).forEach(function (q) {
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
+          var dx = (q.x - p.x) / (RX + 22), dy = (q.y - p.y) / (RY + 20);
+          if (dx * dx + dy * dy < 1) dead.add(q);
+        });
+      });
+      if (dead.size) this._removeProps(dead);
+      out.forEach(function (p) { self.props.push(p); });
     },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {

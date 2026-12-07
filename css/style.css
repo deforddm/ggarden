@@ -1002,6 +1002,46 @@ ul.tips li{margin-bottom:3px}
 #dp-next{display:block;margin-left:auto}
 #dp-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
 #dp-rules li{margin:2px 0}
+/* v1.32: animal tracks */
+#tk-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#tk-mud{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:12px}
+#tk-qrow{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+#tk-lens{width:112px;height:112px;flex:none}
+#tk-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#tk-kick.new{color:#d23a7a}
+#tk-q{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 3px}
+#tk-hint{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+#tk-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#tk-acts .tk-pick{flex:1 1 30%;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;position:relative}
+#tk-acts .tk-thumb{width:52px;height:44px}
+#tk-acts .tk-who{font-size:13px;font-weight:800;line-height:1.15;text-align:center}
+#tk-acts .tk-mark{position:absolute;top:4px;right:8px;font-size:16px;font-weight:900}
+#tk-acts .tk-pick.wrong{opacity:.45;filter:grayscale(1)}
+#tk-acts .tk-pick.wrong .tk-mark{color:#a33a1a}
+#tk-acts .tk-pick.right{border-color:var(--green);background:#eafbe4}
+#tk-acts .tk-pick.right .tk-mark{color:#2f8a2a}
+#tk-acts .tk-pick:disabled{cursor:default}
+#tk-acts .tk-pick.right:disabled{opacity:1;filter:none}
+#tk-acts .tk-pick:disabled:not(.right):not(.wrong){opacity:.55}
+#tk-say{font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;margin:10px 0 0;line-height:1.4}
+#tk-say.no{color:#8a4a12;background:#fff3df}
+#tk-say.yes{color:#1f6b45;background:#e7f6ec;font-size:15px}
+#tk-info{background:#fff;border:2px solid var(--line);border-left:6px solid #8a6a4a;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#tk-infotop{display:flex;align-items:center;gap:10px}
+#tk-pic{width:64px;height:56px;flex:none}
+#tk-name{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1;color:var(--ink)}
+#tk-size{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3;margin-top:2px}
+#tk-tell{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;margin:8px 0 4px}
+#tk-facts{margin:0 2px 6px;padding-left:20px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#tk-facts li{margin:3px 0}
+#tk-book{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.35}
+#tk-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#tk-rules li{margin:2px 0}
+.favrow.tkrow{cursor:default}
+.favrow.tkrow.done{cursor:pointer}
+.favrow.tkrow.on{box-shadow:0 0 0 3px rgba(138,106,74,.35)}
+.tk-book .tk-bookrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.tk-book canvas{width:64px;height:56px;flex:none}
 .favrow.dipvis{border-left-color:#3c9a8a}
 .favrow.dipvis.done{cursor:pointer}
 .favrow.dipvis.done .what{text-decoration:none}
