@@ -303,6 +303,7 @@
     caveMouth: null, bootBrush: null,
     telescopes: [],      // v1.21: where she can look up at the night sky
     board: null,         // v1.22: the Favour Board by the cottage
+    mothSheet: null,     // v1.26: the white sheet by the creek, for moths at night
     CHUNK: 400,
     pond: POND_E,
     flow: FLOW,
@@ -802,6 +803,7 @@
       this._lookAlikes();
       this._clearAroundPickables();
       this.buildTelescopes(add);   // v1.21, last of all, so nothing else moves
+      this.buildMothSheet();       // v1.26, after that, and it rolls no dice
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1290,6 +1292,41 @@
          between two yard slots (F2 ends at x 4990, F3 starts at 5025) */
       place('board', [[H.x + 288, H.y + 115], [H.x + 292, H.y + 108], [H.x + 296, H.y + 100], [H.x + 300, H.y + 92]]);
       place('mesa', [[M.cx + 30, M.cy - 10], [M.cx - 30, M.cy + 10], [M.cx + 70, M.cy + 20], [M.cx - 80, M.cy - 30], [M.cx, M.cy + 50], [M.cx + 110, M.cy - 20]]);
+    },
+    /* v1.26: the moth sheet. A white sheet hung between two poles on the
+       grass between the cottage garden and the creek, with a lantern to hang
+       beside it after dark - which is how people really look for moths.
+       It takes no random numbers, so nothing else in the world moves; the
+       grass and reeds standing where it goes are cleared away. */
+    buildMothSheet: function () {
+      var self = this, spots = [[4450, 2405], [4440, 2400], [4460, 2396], [4430, 2412], [4470, 2392]];
+      var at = null;
+      for (var i = 0; i < spots.length && !at; i++) {
+        var s = spots[i], ok = !this.blocked(s[0], s[1], 30) && !this.isWater(s[0] - 36, s[1]) && !this.isWater(s[0] + 36, s[1]);
+        if (ok && (this.blocked(s[0] - 34, s[1], 4) || this.blocked(s[0] + 34, s[1], 4))) ok = false;
+        if (ok && this.blocked(s[0], s[1] + 30, 9)) ok = false;
+        if (ok) this.props.forEach(function (q) {
+          if (ok && (q.type === 'sign' || q.pick) && Math.abs(q.x - s[0]) < 46 && q.y > s[1] - 24 && q.y < s[1] + 44) ok = false;
+        });
+        if (ok) at = s;
+      }
+      if (!at) at = spots[0];
+      var dead = new Set();
+      this.props.forEach(function (q) {
+        if (q.solid || q.type === 'sign' || q.pick || q.type === 'house') return;
+        if (Math.abs(q.x - at[0]) < 44 && q.y > at[1] - 18 && q.y < at[1] + 44) dead.add(q);
+      });
+      if (dead.size) this._removeProps(dead);
+      var p = { type: 'mothSheet', x: at[0], y: at[1], r: 34, seed: 0.41, solid: true, rad: 16 };
+      this.props.push(p);
+      this._addSolid(p);
+      /* and the two poles, so she walks round the ends and not through them */
+      for (var k = -1; k <= 1; k += 2) {
+        var post = { type: 'sheetPole', x: at[0] + k * 32, y: at[1], r: 4, seed: 0, solid: true, rad: 4 };
+        this._colliders.push(post);
+        this._addSolid(post);
+      }
+      this.mothSheet = p;
     },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {

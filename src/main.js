@@ -235,10 +235,12 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
+      /* v1.26: and a tap on the moth sheet walks her round to its front */
+      else if (GG.MothSheet && (tapSheet = GG.MothSheet.at(tap.x, tap.y))) { var fr = GG.MothSheet.front(); GG.Input.walkTo(fr.x, fr.y); GG.MothSheet.tapped = true; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -276,6 +278,7 @@
     GG.Friends.stepCompanion(dt, P);
     if (GG.Yard) GG.Yard.update(dt);   // v1.20: the habitats out in the yard
     if (GG.Beds) GG.Beds.update(dt, P);   // v1.25: her garden beds
+    if (GG.MothSheet) GG.MothSheet.update(dt, P);   // v1.26: the moth sheet
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -314,6 +317,13 @@
     if (bedAt && bedAt !== GG.Beds.tapped && GG.Critters.catchableNear(P, 34)) bedAt = null;
     if (bedAt && pickable && pickable === GG.Orchard.wanted) bedAt = null;
     if (bedAt) { pickable = null; yardAt = null; }
+    /* v1.26: the moth sheet - unless a bug is right there (NET), and
+       unless she tapped the sheet itself */
+    var sheetAt = (GG.MothSheet && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.MothSheet.near(P) : null;
+    if (sheetAt && !GG.MothSheet.tapped && GG.Critters.catchableNear(P, 34)) sheetAt = null;
+    if (sheetAt && pickable && pickable === GG.Orchard.wanted) sheetAt = null;
+    if (sheetAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -347,6 +357,7 @@
       if (scope) { useTelescope(scope); return; }
       if (board) { wantScope = null; GG.Input.clearTarget(); GG.Sfx.click(); GG.Favours.open(); return; }
       if (bedAt) { GG.Beds.act(bedAt); return; }
+      if (sheetAt) { GG.MothSheet.act(); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -389,8 +400,9 @@
           : (scope ? (starsOut() ? 'Tap to look through the telescope' : 'Tap to wait here until the stars come out')
             : (board ? 'Tap to read the Favour Board'
             : (bedAt ? GG.Beds.promptOf(bedAt)
+            : (sheetAt ? GG.MothSheet.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -401,6 +413,7 @@
     else if (scope) setActionLabel('STARS', starsOut() ? 'look up' : 'wait for dark');
     else if (board) setActionLabel('READ', GG.Favours.left() ? 'favours' : 'all done');
     else if (bedAt) { var bl = GG.Beds.labelOf(bedAt); setActionLabel(bl[0], bl[1]); }
+    else if (sheetAt) { var ml = GG.MothSheet.labelOf(); setActionLabel(ml[0], ml[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -491,6 +504,7 @@
     }
     if (GG.FX) GG.FX.drawLights(ctx, cam, t, grade.night, GG.view.w, GG.view.h);
     if (GG.YardArt) GG.YardArt.drawLights(ctx, cam, t, grade.night);   // v1.20 yard: string lights, lanterns
+    if (GG.MothSheet) GG.MothSheet.drawLit(ctx, cam, t, grade.night);   // v1.26: the lit moth sheet
     drawRain();
     if (GG.Polish) GG.Polish.drawVignette(ctx, GG.view.w, GG.view.h);   // v1.23
     if (hurtFlash > 0) {
@@ -1575,6 +1589,7 @@
     if (GG.Sky) GG.Sky.init();   // v1.21
     if (GG.Favours) GG.Favours.init();   // v1.22
     if (GG.Beds) { GG.Beds.init(); GG.Beds.onPick = bedPicked; }   // v1.25
+    if (GG.MothSheet) GG.MothSheet.init();   // v1.26
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

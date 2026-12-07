@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.4';
+  GG.VERSION = '1.26.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.26.0', title: 'The moth sheet',
+      lines: [
+        'A white sheet now hangs on two poles between the house and the creek, with a lantern on a hook beside it.',
+        'In the evening or at night, walk up to it and switch the lantern on. Moths, lacewings, caddisflies, beetles and other night visitors fly in and land on the cloth, up to four at a time. Nineteen different kinds can come.',
+        'The first time each one lands you learn something true about it. Look at the sheet to see who is on it now and which visitors you have met. You can catch them with your net from the front of the sheet.',
+        'When morning comes the lantern goes off by itself, so the moths can fly away and hide before the birds wake up.'
+      ]
+    },
     {
       v: '1.25.4', title: 'Smoother by the water and on the oak savanna',
       lines: [

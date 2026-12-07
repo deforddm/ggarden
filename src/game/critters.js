@@ -342,6 +342,8 @@
 
         /* v1.25: one that came to a flower in her garden beds stays near it */
         if (b.bedHome && GG.Beds) GG.Beds.pull(b, dt);
+        /* v1.26: one that came to the lit moth sheet flies to it and stays */
+        if (b.sheetHome && GG.MothSheet) GG.MothSheet.pull(b, dt);
 
         var nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
         var onWater = d.behavior === 'skim';
@@ -352,8 +354,10 @@
         } else if (onWater) {
           okx = W.isWater(nx, b.y); oky = W.isWater(b.x, ny);
         } else if (b.z > 8) {
-          okx = !W.isWater(nx, b.y) && nx > 40 && nx < W.W - 40;
-          oky = !W.isWater(b.x, ny) && ny > 60 && ny < W.H - 40;
+          /* v1.26: one heading for the lit moth sheet flies straight over the creek */
+          var overWater = b.sheetHome && !b.sheetLeave;
+          okx = (overWater || !W.isWater(nx, b.y)) && nx > 40 && nx < W.W - 40;
+          oky = (overWater || !W.isWater(b.x, ny)) && ny > 60 && ny < W.H - 40;
         } else {
           if (this.room) {
             okx = !this.room.blocked(nx, b.y, 4); oky = !this.room.blocked(b.x, ny, 4);
@@ -395,6 +399,8 @@
         if (b.def.lookOnly) continue;
         var dz = Math.max(0, b.z - 26) * 0.8;
         var d = GG.dist(b.x, b.y - b.z * 0.5, n.x, n.y) + dz;
+        /* v1.26: one sitting up on the moth sheet is where it is drawn */
+        if (b.sheetHome && b.sz != null && !b.sheetLeave) d = GG.dist(b.x, b.y - b.z * 0.75, n.x, n.y);
         var reach = n.r + 8 * (b.def.size || 1);
         if (d < reach && d < bestD) { bestD = d; best = b; }
       }
@@ -523,14 +529,19 @@
         var b = this.list[i];
         var sx = b.x - cam.x, sy = b.y - cam.y;
         if (sx < -60 || sy < -60 || sx > GG.view.w + 60 || sy > GG.view.h + 60) continue;
-        if (b.z > 2) A.shadow(c, sx, sy, 5 * (b.def.size || 1), 0.16);
+        /* v1.26: on the moth sheet it sits head up, wings open, and casts
+           no shadow on the grass */
+        var onSheet = b.sheetHome && b.sz != null && !b.sheetLeave;
+        /* settled under a lit lantern, it is drawn once, lit, by the sheet */
+        if (onSheet && b.settled && GG.MothSheet && GG.MothSheet.on) continue;
+        if (b.z > 2 && !onSheet) A.shadow(c, sx, sy, 5 * (b.def.size || 1), 0.16);
         var ang = Math.atan2(b.vy, b.vx);
-        if (b.def.behavior === 'cling' || b.def.behavior === 'slow' ||
+        if (onSheet || b.def.behavior === 'cling' || b.def.behavior === 'slow' ||
             b.def.behavior === 'tide') {
           if (Math.abs(b.vx) + Math.abs(b.vy) < 1) ang = b.angle;
         }
         if (b.angry > 0) sx += Math.sin(b.t * 44) * 0.9;
-        A.draw(c, b.def, sx, sy - b.z, 1.15, ang, b.t * (b.angry > 0 ? 1.9 : 1));
+        A.draw(c, b.def, sx, sy - b.z, b.ss || 1.15, ang, b.settled ? 0 : b.t * (b.angry > 0 ? 1.9 : 1));
         if (b.angry > 0) {
           angerMark(c, sx + 10, sy - b.z - 15 * (b.def.size || 1), 6.4 + Math.sin(b.t * 20) * 0.9);
         }

@@ -953,6 +953,17 @@ ul.tips li{margin-bottom:3px}
 .seedpk.locked{background:#f6efe2;color:#9a8a72}
 .seedpk.locked .nm{color:#9a8a72}
 .favrow.bedvis{border-left-color:#7cc35e}
+/* v1.26: the moth sheet card */
+#msh-top{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 12px}
+#msh-art{width:120px;height:105px;flex:none;border-radius:12px;background:#2b3557}
+#msh-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#msh-name{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 2px}
+#msh-state{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.3}
+#msh-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+#msh-acts .btn{flex:1 1 auto}
+#msh-acts .btn.small{flex:0 0 auto;opacity:.85}
+.msh-why{margin:0 2px 8px;line-height:1.4}
+.favrow.mothvis{border-left-color:#8d86d8}
 
 </style>
 </head>
@@ -1208,6 +1219,30 @@ ul.tips li{margin-bottom:3px}
         <div id="bed-visitors"></div>
       </div>
       <footer><button class="btn primary grow" data-close="screen-bed">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.26: the moth sheet by the creek (src/game/mothsheet.js fills it) -->
+  <div class="panel hidden" id="screen-sheet">
+    <div class="sheet">
+      <header><h2>The Moth Sheet</h2><button class="x" data-close="screen-sheet">&times;</button></header>
+      <div class="body">
+        <div id="msh-top">
+          <canvas id="msh-art" width="240" height="210"></canvas>
+          <div class="grow">
+            <div class="kick" id="msh-kick"></div>
+            <div id="msh-name"></div>
+            <div id="msh-state" class="note"></div>
+          </div>
+        </div>
+        <div id="msh-acts"></div>
+        <div class="favhead">Why do they come?</div>
+        <p class="note msh-why">A flying insect keeps its back turned towards the brightest light, so it knows which way is up. Up is usually the sky. A lamp at night fools it, so it circles round and round, or lands on the sheet beside it.</p>
+        <p class="note msh-why">Fireflies stay away from lamps: bright light drowns out the flashes they use to find each other. And moth watchers switch the light off before morning, so the moths can fly off and hide before the birds wake up.</p>
+        <div class="favhead">Night visitors</div>
+        <div class="note" id="msh-count" style="margin:0 2px 8px"></div>
+        <div id="msh-visitors"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-sheet">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -3103,9 +3138,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.4';
+  GG.VERSION = '1.26.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.26.0', title: 'The moth sheet',
+      lines: [
+        'A white sheet now hangs on two poles between the house and the creek, with a lantern on a hook beside it.',
+        'In the evening or at night, walk up to it and switch the lantern on. Moths, lacewings, caddisflies, beetles and other night visitors fly in and land on the cloth, up to four at a time. Nineteen different kinds can come.',
+        'The first time each one lands you learn something true about it. Look at the sheet to see who is on it now and which visitors you have met. You can catch them with your net from the front of the sheet.',
+        'When morning comes the lantern goes off by itself, so the moths can fly away and hide before the birds wake up.'
+      ]
+    },
     {
       v: '1.25.4', title: 'Smoother by the water and on the oak savanna',
       lines: [
@@ -32816,6 +32860,7 @@ ul.tips li{margin-bottom:3px}
     caveMouth: null, bootBrush: null,
     telescopes: [],      // v1.21: where she can look up at the night sky
     board: null,         // v1.22: the Favour Board by the cottage
+    mothSheet: null,     // v1.26: the white sheet by the creek, for moths at night
     CHUNK: 400,
     pond: POND_E,
     flow: FLOW,
@@ -33315,6 +33360,7 @@ ul.tips li{margin-bottom:3px}
       this._lookAlikes();
       this._clearAroundPickables();
       this.buildTelescopes(add);   // v1.21, last of all, so nothing else moves
+      this.buildMothSheet();       // v1.26, after that, and it rolls no dice
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -33803,6 +33849,41 @@ ul.tips li{margin-bottom:3px}
          between two yard slots (F2 ends at x 4990, F3 starts at 5025) */
       place('board', [[H.x + 288, H.y + 115], [H.x + 292, H.y + 108], [H.x + 296, H.y + 100], [H.x + 300, H.y + 92]]);
       place('mesa', [[M.cx + 30, M.cy - 10], [M.cx - 30, M.cy + 10], [M.cx + 70, M.cy + 20], [M.cx - 80, M.cy - 30], [M.cx, M.cy + 50], [M.cx + 110, M.cy - 20]]);
+    },
+    /* v1.26: the moth sheet. A white sheet hung between two poles on the
+       grass between the cottage garden and the creek, with a lantern to hang
+       beside it after dark - which is how people really look for moths.
+       It takes no random numbers, so nothing else in the world moves; the
+       grass and reeds standing where it goes are cleared away. */
+    buildMothSheet: function () {
+      var self = this, spots = [[4450, 2405], [4440, 2400], [4460, 2396], [4430, 2412], [4470, 2392]];
+      var at = null;
+      for (var i = 0; i < spots.length && !at; i++) {
+        var s = spots[i], ok = !this.blocked(s[0], s[1], 30) && !this.isWater(s[0] - 36, s[1]) && !this.isWater(s[0] + 36, s[1]);
+        if (ok && (this.blocked(s[0] - 34, s[1], 4) || this.blocked(s[0] + 34, s[1], 4))) ok = false;
+        if (ok && this.blocked(s[0], s[1] + 30, 9)) ok = false;
+        if (ok) this.props.forEach(function (q) {
+          if (ok && (q.type === 'sign' || q.pick) && Math.abs(q.x - s[0]) < 46 && q.y > s[1] - 24 && q.y < s[1] + 44) ok = false;
+        });
+        if (ok) at = s;
+      }
+      if (!at) at = spots[0];
+      var dead = new Set();
+      this.props.forEach(function (q) {
+        if (q.solid || q.type === 'sign' || q.pick || q.type === 'house') return;
+        if (Math.abs(q.x - at[0]) < 44 && q.y > at[1] - 18 && q.y < at[1] + 44) dead.add(q);
+      });
+      if (dead.size) this._removeProps(dead);
+      var p = { type: 'mothSheet', x: at[0], y: at[1], r: 34, seed: 0.41, solid: true, rad: 16 };
+      this.props.push(p);
+      this._addSolid(p);
+      /* and the two poles, so she walks round the ends and not through them */
+      for (var k = -1; k <= 1; k += 2) {
+        var post = { type: 'sheetPole', x: at[0] + k * 32, y: at[1], r: 4, seed: 0, solid: true, rad: 4 };
+        this._colliders.push(post);
+        this._addSolid(post);
+      }
+      this.mothSheet = p;
     },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {
@@ -35501,6 +35582,8 @@ ul.tips li{margin-bottom:3px}
 
         /* v1.25: one that came to a flower in her garden beds stays near it */
         if (b.bedHome && GG.Beds) GG.Beds.pull(b, dt);
+        /* v1.26: one that came to the lit moth sheet flies to it and stays */
+        if (b.sheetHome && GG.MothSheet) GG.MothSheet.pull(b, dt);
 
         var nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
         var onWater = d.behavior === 'skim';
@@ -35511,8 +35594,10 @@ ul.tips li{margin-bottom:3px}
         } else if (onWater) {
           okx = W.isWater(nx, b.y); oky = W.isWater(b.x, ny);
         } else if (b.z > 8) {
-          okx = !W.isWater(nx, b.y) && nx > 40 && nx < W.W - 40;
-          oky = !W.isWater(b.x, ny) && ny > 60 && ny < W.H - 40;
+          /* v1.26: one heading for the lit moth sheet flies straight over the creek */
+          var overWater = b.sheetHome && !b.sheetLeave;
+          okx = (overWater || !W.isWater(nx, b.y)) && nx > 40 && nx < W.W - 40;
+          oky = (overWater || !W.isWater(b.x, ny)) && ny > 60 && ny < W.H - 40;
         } else {
           if (this.room) {
             okx = !this.room.blocked(nx, b.y, 4); oky = !this.room.blocked(b.x, ny, 4);
@@ -35554,6 +35639,8 @@ ul.tips li{margin-bottom:3px}
         if (b.def.lookOnly) continue;
         var dz = Math.max(0, b.z - 26) * 0.8;
         var d = GG.dist(b.x, b.y - b.z * 0.5, n.x, n.y) + dz;
+        /* v1.26: one sitting up on the moth sheet is where it is drawn */
+        if (b.sheetHome && b.sz != null && !b.sheetLeave) d = GG.dist(b.x, b.y - b.z * 0.75, n.x, n.y);
         var reach = n.r + 8 * (b.def.size || 1);
         if (d < reach && d < bestD) { bestD = d; best = b; }
       }
@@ -35682,14 +35769,19 @@ ul.tips li{margin-bottom:3px}
         var b = this.list[i];
         var sx = b.x - cam.x, sy = b.y - cam.y;
         if (sx < -60 || sy < -60 || sx > GG.view.w + 60 || sy > GG.view.h + 60) continue;
-        if (b.z > 2) A.shadow(c, sx, sy, 5 * (b.def.size || 1), 0.16);
+        /* v1.26: on the moth sheet it sits head up, wings open, and casts
+           no shadow on the grass */
+        var onSheet = b.sheetHome && b.sz != null && !b.sheetLeave;
+        /* settled under a lit lantern, it is drawn once, lit, by the sheet */
+        if (onSheet && b.settled && GG.MothSheet && GG.MothSheet.on) continue;
+        if (b.z > 2 && !onSheet) A.shadow(c, sx, sy, 5 * (b.def.size || 1), 0.16);
         var ang = Math.atan2(b.vy, b.vx);
-        if (b.def.behavior === 'cling' || b.def.behavior === 'slow' ||
+        if (onSheet || b.def.behavior === 'cling' || b.def.behavior === 'slow' ||
             b.def.behavior === 'tide') {
           if (Math.abs(b.vx) + Math.abs(b.vy) < 1) ang = b.angle;
         }
         if (b.angry > 0) sx += Math.sin(b.t * 44) * 0.9;
-        A.draw(c, b.def, sx, sy - b.z, 1.15, ang, b.t * (b.angry > 0 ? 1.9 : 1));
+        A.draw(c, b.def, sx, sy - b.z, b.ss || 1.15, ang, b.settled ? 0 : b.t * (b.angry > 0 ? 1.9 : 1));
         if (b.angry > 0) {
           angerMark(c, sx + 10, sy - b.z - 15 * (b.def.size || 1), 6.4 + Math.sin(b.t * 20) * 0.9);
         }
@@ -40825,6 +40917,557 @@ ul.tips li{margin-bottom:3px}
     v.vy = v.vy * (1 - k) + dy / d * sp * k;
     if (k > 0.2) v.angle = GG.angLerp(v.angle, Math.atan2(v.vy, v.vx), Math.min(1, dt * 3));
   };
+})(window.GG = window.GG || {});
+
+/* ==== src/game/mothsheet.js ==== */
+/* Guin's Garden - v1.26: the moth sheet.
+
+   A white sheet hung between two poles on the grass by the creek, with a
+   lantern beside it. After dark she switches the lantern on, and the night
+   insects that really do come to lights fly in and land on the sheet, where
+   she can see them close up (and catch them, if she likes). This is how
+   people who study moths really find them: a bright light and a white sheet.
+
+   Nobody has to wait all night. At first light the lantern goes out by
+   itself, the way moth-watchers switch off before morning, so the moths can
+   fly off and hide before the birds wake up.
+
+   What she has seen lives in Save.data.mothSheet, which an older save does
+   not have yet: it is made the first time it is needed, so nothing she has is
+   touched. */
+(function (GG) {
+  'use strict';
+  var $ = GG.$;
+  var TAU = Math.PI * 2;
+
+  /* Who comes to the sheet, and the true thing she learns the first time
+     each one lands. Every one of them really does turn up at a lit sheet at
+     night - even the spider, which comes for the others. */
+  var VISITORS = [
+    ['rosy_maple', 'Like most moths, it hides all day and flies at night. On the white sheet you can see how fuzzy it is, like a tiny pink and yellow toy.'],
+    ['luna_moth', 'A grown-up luna moth has no mouth at all. It lives for about a week, and spends every night of it looking for a mate.'],
+    ['io_moth', 'When something bothers it, an io moth flicks its front wings open. The two big spots on its back wings look like eyes staring back.'],
+    ['hawk_moth', 'Hawk moths are some of the fastest fliers of all the insects. They sip nectar while they hover, like a hummingbird.'],
+    ['tiger_moth', 'Some tiger moths can hear a bat coming. They answer with clicks that tell the bat they taste nasty, and a few can even jam its sonar.'],
+    ['leafroller', 'A small brown moth with a clever caterpillar: it rolls a leaf around itself with silk and lives inside, safe from birds.'],
+    ['caddisfly', 'Caddisflies come up from the creek. Their young live under the water in little tubes they build out of sand grains and bits of stick.'],
+    ['crane_fly', 'Crane flies look like giant mosquitoes, but they cannot bite. Most grown-up crane flies hardly eat at all.'],
+    ['lacewing', 'Green lacewings can hear a bat squeak through their wings. When one comes close, they fold up and drop out of the air.'],
+    ['mayfly', 'A grown-up mayfly cannot eat. Most only live a day or two, just long enough to dance over the water, mate and lay their eggs.'],
+    ['stonefly', 'Stoneflies only grow up in clean, cold water, so one on your sheet is a good sign that the creek is healthy.'],
+    ['dobsonfly', 'A boy dobsonfly has huge curved jaws, but they are for wrestling other boys and are too long to pinch hard. The girl’s short jaws pinch harder!'],
+    ['tenlined_beetle', 'Pick one up and a ten-lined June beetle squeaks by rubbing its tummy on its wing cases. The boys smell for girls with their big fan-shaped feelers.'],
+    ['stag_beetle', 'A boy stag beetle uses his big jaws like antlers, to push other boys off a branch. They fly on warm evenings, and lights pull them in.'],
+    ['rhino_beetle', 'Rhinoceros beetles are some of the strongest animals for their size. Their young grow for a year or more as fat grubs in rotting wood.'],
+    ['click_beetle', 'Put a click beetle on its back and it bends, then snaps with a loud click and flips into the air to land the right way up.'],
+    ['katydid', 'Katydids sing at night by rubbing their wings together, and they listen with ears on their front legs!'],
+    ['antlion', 'This lacy flier is a grown-up antlion. When it was young it dug a little pit in the sand and waited at the bottom for ants to slip in.'],
+    ['cross_orbweaver', 'This one is not here for the light. Spiders know a lamp brings bugs, so they spin their webs right beside one.']
+  ];
+
+  /* Where the visitors settle on the cloth: across from the middle, and how
+     high up. Each one sits 15 in front of the sheet's foot (clear of the
+     poles and the sheet itself, for walking), so 15 is added to the height. */
+  var FRONT = 15;
+  var SPOTS = [[-17, 42], [17, 42], [-18, 22], [18, 21], [0, 32], [0, 12]];
+  var LIT = { alpha: 1 }, GLIDE = { alpha: 1 };   // reused every frame
+  var MAX_ON = 4;           // at most this many on the sheet at once
+  var HALF = 34;            // half the width, poles and all
+
+  function bugDef(id) { return GG.BUG_BY_ID ? GG.BUG_BY_ID[id] : null; }
+  function lineOf(id) {
+    for (var i = 0; i < VISITORS.length; i++) if (VISITORS[i][0] === id) return VISITORS[i][1];
+    return '';
+  }
+  function ell(c, x, y, rx, ry, rot) {
+    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
+  }
+  function walker(def) {
+    var b = def.behavior;
+    return !(b === 'flutter' || b === 'hover' || b === 'dart' || b === 'drift' || b === 'glow');
+  }
+
+  var MS = GG.MothSheet = {
+    VISITORS: VISITORS,
+    SPOTS: SPOTS,
+    on: false,          // is the lantern lit? (not saved: it goes out by morning)
+    vis: [],            // the creatures on (or flying to) the sheet now
+    cool: 4,            // seconds until the next one may come
+    tapped: false,      // she tapped the sheet, so it wins over NET there
+    open_: false,       // the card is showing
+    hinted: false,      // told her about it once this evening
+    toldOut: false,
+    specks: null,       // the little moths circling the lantern
+
+    /* ---------- the saved part ---------- */
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.mothSheet || typeof d.mothSheet !== 'object') d.mothSheet = { seen: {}, lit: 0 };
+      if (!d.mothSheet.seen || typeof d.mothSheet.seen !== 'object') d.mothSheet.seen = {};
+      if (!(d.mothSheet.lit >= 0)) d.mothSheet.lit = 0;
+      return d.mothSheet;
+    },
+    /* read it without making it, for the checks made every frame */
+    peek: function () {
+      var d = GG.Save.data.mothSheet;
+      return d && typeof d === 'object' && d.seen && typeof d.seen === 'object' ? d : { seen: {}, lit: 0 };
+    },
+    prop: function () { return GG.World && GG.World.mothSheet; },
+    dark: function () { var ph = GG.Time.phase(); return ph === 'evening' || ph === 'night'; },
+    seenCount: function () {
+      var s = this.peek().seen, n = 0;
+      for (var i = 0; i < VISITORS.length; i++) if (s[VISITORS[i][0]]) n++;
+      return n;
+    },
+
+    /* ---------- where it is ---------- */
+    near: function (P) {
+      var S = this.prop();
+      if (!S) return null;
+      var dx = Math.abs(P.x - S.x), dy = P.y - S.y;
+      return (dx < HALF + 6 && dy > 8 && dy < 54) ? S : null;
+    },
+    at: function (x, y) {
+      var S = this.prop();
+      if (!S) return null;
+      return (Math.abs(x - S.x) < HALF + 4 && y > S.y - 62 && y < S.y + 12) ? S : null;
+    },
+    front: function () { var S = this.prop(); return { x: S.x, y: S.y + 30 }; },
+
+    /* ---------- the button and the prompt ---------- */
+    labelOf: function () {
+      if (this.on) return ['LOOK', 'moth sheet'];
+      if (this.dark()) return ['LIGHT', 'lantern'];
+      return ['LOOK', 'moth sheet'];
+    },
+    promptOf: function () {
+      if (this.on) return 'Tap to look at your moth sheet';
+      if (this.dark()) return 'Tap to switch the lantern on';
+      return 'A sheet for moths. Come back after dark';
+    },
+    act: function () {
+      GG.Input.clearTarget();
+      this.tapped = false;
+      if (!this.on && this.dark()) { this.light(); return; }
+      GG.Sfx.click();
+      this.open();
+    },
+
+    /* ---------- the lantern ---------- */
+    light: function () {
+      if (this.on || !this.dark()) return false;
+      var D = this.data();
+      this.on = true;
+      this.cool = GG.rand(3, 5);
+      this.toldOut = false;
+      GG.Sfx.click();
+      GG.UI.toast(D.lit === 0
+        ? 'You switch the lantern on. Night insects will come to the white sheet. Keep still and watch!'
+        : 'You switch the lantern on. Now keep still and watch the sheet.', 3600);
+      D.lit++;
+      GG.Save.save();
+      if (this.open_) this.render();
+      return true;
+    },
+    off: function (why) {
+      if (!this.on) return;
+      this.on = false;
+      for (var i = 0; i < this.vis.length; i++) this.leave(this.vis[i], true);
+      this.vis.length = 0;
+      if (why === 'morning') {
+        var P = GG.Player, S = this.prop();
+        if (S && GG.dist(P.x, P.y, S.x, S.y) < 600 && !this.toldOut) {
+          this.toldOut = true;
+          GG.UI.toast('Morning! You switch the lantern off, so the moths can fly away and hide before the birds wake up.', 4200);
+        }
+      } else if (why === 'her') {
+        GG.UI.toast('You switch the lantern off. The visitors drift away into the dark.', 2800);
+      }
+      if (this.open_) this.render();
+    },
+
+    /* ---------- every frame, out in the world ---------- */
+    update: function (dt, P) {
+      var S = this.prop();
+      if (!S) return;
+      var dark = this.dark();
+      if (this.on && !dark) this.off('morning');
+      if (!dark) this.hinted = false;
+      /* the first dark evening she comes by, tell her what it is for */
+      if (dark && !this.on && !this.hinted && !(this.peek().lit > 0) &&
+          GG.dist(P.x, P.y, S.x, S.y) < 320 && !GG.UI.anyOpen()) {
+        this.hinted = true;
+        GG.UI.toast('It is getting dark! The white sheet by the creek is for moths. Switch its lantern on and see who comes.', 4600);
+      }
+      if (this.tapped && !GG.Input.moveTarget && !this.near(P)) this.tapped = false;
+      this.visitors(dt, P, S);
+    },
+
+    /* ---------- the creatures that come to the light ---------- */
+    visitors: function (dt, P, S) {
+      if (!this.on && !this.vis.length) return;
+      var C = GG.Critters, D = this.data(), i;
+      for (i = this.vis.length - 1; i >= 0; i--) {
+        var v = this.vis[i];
+        if (C.list.indexOf(v) < 0 || !v.sheetHome || v.sheetLeave) { this.vis.splice(i, 1); this.cool = Math.max(this.cool, GG.rand(3, 6)); continue; }
+        if (!v.settled) continue;
+        /* the first time each kind lands, she is told about it */
+        if (!D.seen[v.def.id] && GG.dist(P.x, P.y, S.x, S.y) < 340 && !GG.UI.anyOpen()) {
+          D.seen[v.def.id] = { day: GG.Time.day };
+          GG.Save.save();
+          GG.Sfx.unlocked();
+          GG.UI.toast('A ' + v.def.name + ' landed on your sheet! ' + lineOf(v.def.id), 7000);
+          if (this.open_) this.render();
+        }
+        /* after a while on the sheet it flies off again, and makes room */
+        v.sheetStay -= dt;
+        if (v.sheetStay <= 0) { this.leave(v, false); this.vis.splice(i, 1); this.cool = Math.max(this.cool, GG.rand(2, 5)); }
+      }
+      if (!this.on) return;
+      if (this.cool > 0) { this.cool -= dt; return; }
+      if (this.vis.length >= MAX_ON) return;
+      if (GG.dist(P.x, P.y, S.x, S.y) > 560) return;
+      var phase = GG.Time.phase(), rain = GG.Time.rain, here = {};
+      for (i = 0; i < this.vis.length; i++) here[this.vis[i].def.id] = 1;
+      var cands = [];
+      for (i = 0; i < VISITORS.length; i++) {
+        var d = bugDef(VISITORS[i][0]);
+        if (!d || here[d.id]) continue;
+        if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) continue;
+        if (rain && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
+        cands.push({ b: d, w: 1 / Math.pow(d.rarity, 1.6) });
+      }
+      if (!cands.length) { this.cool = 6; return; }
+      var fresh = cands.filter(function (q) { return !D.seen[q.b.id]; });
+      var def = GG.Critters.pickWeighted(fresh.length && Math.random() < 0.7 ? fresh : cands);
+      if (def && this.spawn(def, S)) this.cool = GG.rand(5, 10);
+      else this.cool = 3;
+    },
+    freeSpot: function (def) {
+      var used = {}, i;
+      for (i = 0; i < this.vis.length; i++) used[this.vis[i].sheetSpot] = 1;
+      var free = [];
+      for (i = 0; i < SPOTS.length; i++) if (!used[i]) free.push(i);
+      if (!free.length) return -1;
+      /* walkers climb up from the bottom, so they take the lower spots */
+      if (walker(def)) {
+        var low = free.filter(function (k) { return SPOTS[k][1] < 30; });
+        if (low.length) free = low;
+      }
+      /* v1.26: the one furthest from the others, so big moths do not pile up */
+      var best = -1, pick = [];
+      for (i = 0; i < free.length; i++) {
+        var f = SPOTS[free[i]], d = 99;
+        for (var j = 0; j < this.vis.length; j++) {
+          var u = SPOTS[this.vis[j].sheetSpot];
+          if (u) d = Math.min(d, Math.sqrt((f[0] - u[0]) * (f[0] - u[0]) + (f[1] - u[1]) * (f[1] - u[1])));
+        }
+        if (d > best + 4) { best = d; pick = [free[i]]; }
+        else if (d > best - 4) pick.push(free[i]);
+      }
+      return pick[Math.floor(Math.random() * pick.length)];
+    },
+    spawn: function (def, S) {
+      var C = GG.Critters, W = GG.World;
+      var k = this.freeSpot(def);
+      if (k < 0) return false;
+      var home = { x: S.x + SPOTS[k][0], y: S.y + FRONT, z: SPOTS[k][1] + FRONT, a: -Math.PI / 2 + GG.rand(-0.35, 0.35) };
+      var walk = walker(def), x = home.x, y = home.y, ok = false;
+      for (var n = 0; n < 12 && !ok; n++) {
+        /* a walker comes from in front, so it never has to get round the sheet */
+        var a = walk ? GG.rand(0.18, 0.82) * Math.PI : Math.random() * TAU, dd = walk ? GG.rand(70, 120) : GG.rand(220, 300);
+        x = home.x + Math.cos(a) * dd; y = home.y + Math.sin(a) * dd * 0.8;
+        ok = !W.isWater(x, y) && x > 60 && y > 70 && x < W.W - 60 && y < W.H - 60 &&
+          (!walk || !W.blocked(x, y, 6));
+      }
+      if (!ok) return false;
+      C.add(def, x, y);
+      var v = C.list[C.list.length - 1];
+      v.sheetHome = home;
+      v.sheetSpot = k;
+      v.sheetStay = GG.rand(25, 50);
+      v.settled = false;
+      this.vis.push(v);
+      return true;
+    },
+    /* it lets go of the sheet: it drifts back down to its usual height and
+       goes about its night */
+    leave: function (v, scared) {
+      if (!v || !v.sheetHome) return;
+      v.sheetLeave = true;
+      v.settled = false;
+      v.angle = -Math.PI / 2 + GG.rand(-1.4, 1.4) + (Math.random() < 0.5 ? 0 : Math.PI);
+      if (scared) v.flee = GG.rand(0.8, 1.4);
+    },
+
+    /* ---------- drawing ---------- */
+    /* where the lantern hangs, from the sheet's foot */
+    LANTERN: [-40, -38],
+
+    /* the cloth, hung from the cord, its foot spread on the grass */
+    cloth: function (c, x, y, t, fill, edge) {
+      var sw = Math.sin(t * 0.9) * 1.1, top = y - 55, bot = y - 5;
+      c.fillStyle = fill;
+      c.beginPath();
+      c.moveTo(x - 29, top);
+      c.quadraticCurveTo(x, top + 2.2, x + 29, top);
+      c.lineTo(x + 29 + sw * 0.6, bot);
+      c.quadraticCurveTo(x + sw, bot + 1.6, x - 29 + sw * 0.6, bot);
+      c.closePath(); c.fill();
+      /* the bottom of the sheet lies out flat on the grass */
+      c.beginPath();
+      c.moveTo(x - 29 + sw * 0.6, bot);
+      c.lineTo(x + 29 + sw * 0.6, bot);
+      c.lineTo(x + 33, y + 7);
+      c.lineTo(x - 33, y + 7);
+      c.closePath(); c.fill();
+      if (edge) {
+        c.strokeStyle = edge; c.lineWidth = 0.7;
+        c.beginPath(); c.moveTo(x - 29 + sw * 0.6, bot); c.lineTo(x + 29 + sw * 0.6, bot); c.stroke();
+      }
+    },
+
+    drawProp: function (c, x, y, r, t, lit) {
+      var L = this.LANTERN;
+      /* shadow */
+      c.fillStyle = 'rgba(30,50,20,0.2)';
+      ell(c, x + 1, y + 4, 38, 7);
+      /* the poles */
+      c.fillStyle = '#7a5530';
+      c.fillRect(x - 33.5, y - 60, 3, 61);
+      c.fillRect(x + 30.5, y - 60, 3, 61);
+      c.fillStyle = '#9a7040';
+      c.fillRect(x - 33.5, y - 60, 1.2, 61);
+      c.fillRect(x + 30.5, y - 60, 1.2, 61);
+      c.fillStyle = '#5e3f22';
+      ell(c, x - 32, y - 60.5, 2, 1.2); ell(c, x + 32, y - 60.5, 2, 1.2);
+      /* the cord */
+      c.strokeStyle = '#d8c9a6'; c.lineWidth = 0.8;
+      c.beginPath(); c.moveTo(x - 32, y - 56); c.quadraticCurveTo(x, y - 53, x + 32, y - 56); c.stroke();
+      /* the sheet, white, with a few soft folds */
+      this.cloth(c, x, y, t, lit ? '#fffdf2' : '#f1eee4', 'rgba(150,140,120,0.35)');
+      c.strokeStyle = 'rgba(150,140,120,0.22)'; c.lineWidth = 1;
+      for (var k = -2; k <= 2; k++) {
+        if (k === 0) continue;
+        var fx = x + k * 10.5;
+        c.beginPath(); c.moveTo(fx, y - 53); c.quadraticCurveTo(fx + 1.2, y - 30, fx + Math.sin(t * 0.9) * 0.6, y - 6); c.stroke();
+      }
+      /* pegs on the cord */
+      c.fillStyle = '#c9a26a';
+      for (k = -1; k <= 1; k++) c.fillRect(x + k * 20 - 0.8, y - 57, 1.6, 4);
+      /* the hook, and the lantern hanging from it */
+      var lx = x + L[0], ly = y + L[1];
+      c.strokeStyle = '#3d3a36'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x - 32, y - 50); c.lineTo(lx - 1, y - 50); c.quadraticCurveTo(lx, y - 50, lx, y - 47); c.stroke();
+      c.beginPath(); c.moveTo(lx, y - 47); c.lineTo(lx, ly - 6); c.stroke();
+      c.fillStyle = '#3d3a36';
+      c.beginPath(); c.moveTo(lx - 3.4, ly - 5); c.lineTo(lx + 3.4, ly - 5); c.lineTo(lx + 2.2, ly - 7.2); c.lineTo(lx - 2.2, ly - 7.2); c.closePath(); c.fill();
+      c.fillStyle = lit ? '#fff4c2' : '#8b97a0';
+      GG.roundRect(c, lx - 3, ly - 5, 6, 8.5, 1.4); c.fill();
+      if (lit) { c.fillStyle = '#ffd25e'; ell(c, lx, ly - 0.6, 1.5, 2.4); }
+      else { c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(lx - 2, ly - 4, 1, 6); }
+      c.fillStyle = '#3d3a36';
+      c.fillRect(lx - 3.6, ly + 3.2, 7.2, 1.6);
+      c.fillRect(lx - 0.4, ly - 5, 0.8, 8.5);
+    },
+
+    /* After the light of the hour has been laid over the world: the lit
+       sheet, whoever is on it, and the glow of the lantern. */
+    drawLit: function (c, cam, t, night) {
+      var S = this.prop();
+      if (!S || !this.on) return;
+      var x = S.x - cam.x, y = S.y - cam.y;
+      if (x < -160 || x > GG.view.w + 160 || y < -120 || y > GG.view.h + 160) return;
+      var k = Math.max(0, Math.min(1, night * 1.25));
+      var L = this.LANTERN, lx = x + L[0], ly = y + L[1];
+      if (k > 0.02) {
+        c.save();
+        /* the cloth shines back the lantern's light */
+        c.globalAlpha = k * 0.8;
+        this.cloth(c, x, y, t, '#fffbe8', null);
+        c.restore();
+      }
+      /* the insects on it are lit up too. One that has settled is drawn
+         only here (the critters skip it), so it costs one drawing, not two */
+      var A = GG.BugArt;
+      for (var i = 0; i < this.vis.length; i++) {
+        var v = this.vis[i];
+        if (!v.sheetHome || v.sheetLeave || v.sz == null) continue;
+        if (v.settled) {
+          A.draw(c, v.def, v.x - cam.x, v.y - cam.y - v.z, v.ss || 1.15, v.angle, 0, LIT);
+          continue;
+        }
+        if (k <= 0.02) continue;
+        var near = GG.dist(v.x, v.y, v.sheetHome.x, v.sheetHome.y);
+        if (near > 30) continue;
+        GLIDE.alpha = k * 0.85 * (1 - near / 30);
+        A.draw(c, v.def, v.x - cam.x, v.y - cam.y - v.z, v.ss || 1.15, v.angle, v.t, GLIDE);
+      }
+      if (k <= 0.02) return;
+      /* the glow */
+      var g = GG.YardArt && GG.YardArt.glowSprite ? GG.YardArt.glowSprite() : null;
+      if (g) {
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        var fl = 0.92 + 0.08 * Math.sin(t * 7.3) * Math.sin(t * 3.1);
+        c.globalAlpha = k * 0.32;
+        c.drawImage(g, x - 70, y - 70, 140, 110);
+        c.globalAlpha = k * 0.75 * fl;
+        c.drawImage(g, lx - 34, ly - 34, 68, 68);
+        c.globalAlpha = k * 0.9;
+        c.drawImage(g, lx - 9, ly - 10, 18, 18);
+        /* a few small moths that never land, going round and round the lamp */
+        c.fillStyle = 'rgba(255,246,214,1)';
+        for (var s = 0; s < 4; s++) {
+          var a = t * (2.1 + s * 0.37) + s * 1.7, rr = 7 + s * 3 + Math.sin(t * 1.3 + s) * 2;
+          var sx = lx + Math.cos(a) * rr, sy = ly + Math.sin(a) * rr * 0.7 - 2;
+          c.globalAlpha = k * (0.45 + 0.3 * Math.sin(t * 5 + s));
+          ell(c, sx, sy, 1.3 + Math.abs(Math.sin(t * 22 + s)) * 0.9, 0.8);
+        }
+        c.restore();
+      }
+    },
+
+    /* ---------- the card ---------- */
+    open: function () {
+      this.open_ = true;
+      this.render();
+      GG.UI.open('screen-sheet');
+    },
+    close: function () { this.open_ = false; },
+    render: function () {
+      if (!this.open_ || !$('screen-sheet')) return;
+      var self = this, D = this.peek(), dark = this.dark(), onNow = [], i;
+      for (i = 0; i < this.vis.length; i++) if (this.vis[i].settled) onNow.push(this.vis[i]);
+      /* the picture: the sheet, and whoever is on it right now */
+      var cv = $('msh-art');
+      if (cv) {
+        var c = cv.getContext('2d');
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, cv.width, cv.height);
+        c.fillStyle = this.on ? '#2b3557' : (dark ? '#47517a' : '#eaf6dc');
+        c.fillRect(0, 0, cv.width, cv.height);
+        c.setTransform(2.4, 0, 0, 2.4, 0, 0);
+        var bx = 56, by = 74;
+        this.drawProp(c, bx, by, 34, 0, this.on);
+        for (i = 0; i < onNow.length; i++) {
+          var v = onNow[i], h = v.sheetHome;
+          GG.BugArt.draw(c, v.def, bx + (h.x - this.prop().x), by + FRONT - h.z, 0.95, h.a, 0);
+        }
+        if (this.on && GG.YardArt && GG.YardArt.glowSprite) {
+          c.globalCompositeOperation = 'lighter';
+          c.globalAlpha = 0.55;
+          c.drawImage(GG.YardArt.glowSprite(), bx + this.LANTERN[0] - 22, by + this.LANTERN[1] - 22, 44, 44);
+          c.globalAlpha = 1;
+          c.globalCompositeOperation = 'source-over';
+        }
+        c.setTransform(1, 0, 0, 1, 0, 0);
+      }
+      $('msh-kick').textContent = this.on ? 'The lantern is on' : (dark ? 'Dark enough now' : 'Daytime');
+      var names = onNow.map(function (q) { return q.def.name; });
+      $('msh-name').textContent = this.on
+        ? (names.length ? names.length + ' on the sheet' : 'Nobody yet')
+        : 'The Moth Sheet';
+      var line;
+      if (this.on) line = names.length ? 'On the sheet now: ' + names.join(', ') + '.' : 'Keep still and keep watching. They come in out of the dark one at a time.';
+      else if (dark) line = 'It is dark enough now. Switch the lantern on, then wait quietly and watch the sheet.';
+      else line = 'Moths are hiding and asleep in the daytime. Come back in the evening and switch the lantern on.';
+      $('msh-state').textContent = line;
+
+      var acts = $('msh-acts');
+      acts.innerHTML = '';
+      function btn(text, cls, fn) {
+        var e = GG.el('button', 'btn ' + cls, text);
+        e.addEventListener('click', function () { fn(); });
+        acts.appendChild(e);
+      }
+      if (!this.on && dark) btn('Switch the lantern on', 'primary', function () {
+        self.light();
+        GG.UI.close('screen-sheet'); self.close();
+      });
+      if (this.on) btn('Switch it off', 'small', function () { GG.Sfx.click(); self.off('her'); });
+      acts.style.display = acts.children.length ? '' : 'none';
+
+      /* every night visitor, and the ones she has seen */
+      var list = $('msh-visitors'), got = 0;
+      list.innerHTML = '';
+      VISITORS.forEach(function (q) {
+        var bd = bugDef(q[0]);
+        if (!bd) return;
+        var has = !!D.seen[q[0]];
+        if (has) got++;
+        var row = GG.el('div', 'favrow bedvis mothvis' + (has ? ' done' : ''));
+        var vc = document.createElement('canvas'); vc.width = 128; vc.height = 112;
+        var vg = vc.getContext('2d'); vg.scale(2, 2);
+        GG.BugArt.draw(vg, bd, 32, 28, 1.5, -Math.PI / 2, 0, has ? null : { silhouette: true });
+        row.appendChild(vc);
+        var tx = GG.el('div', 'grow');
+        tx.appendChild(GG.el('div', 'who', bd.times.indexOf('evening') >= 0 ? 'evening and night' : 'only at night'));
+        tx.appendChild(GG.el('div', 'what', has ? bd.name : '???'));
+        tx.appendChild(GG.el('div', 'why', has ? q[1] : 'Light the lantern and watch who lands.'));
+        row.appendChild(tx);
+        row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
+        list.appendChild(row);
+      });
+      $('msh-count').textContent = got + ' of ' + VISITORS.length + ' night visitors seen on your sheet.';
+    },
+
+    init: function () {
+      var self = this;
+      document.querySelectorAll('[data-close="screen-sheet"]').forEach(function (e) {
+        e.addEventListener('click', function () { self.close(); });
+      });
+    }
+  };
+
+  /* ---------- a visitor's pull towards its place on the sheet ---------- */
+  MS.pull = function (v, dt) {
+    var h = v.sheetHome;
+    if (!h) return;
+    v.prey = null; v.hunt = 1;
+    if (v.sheetLeave) {
+      /* back down to its usual height, then it is an ordinary bug again */
+      var sz = v.sz == null ? v.z : v.sz;
+      v.sz = sz + (v.baseZ - sz) * Math.min(1, dt * 2.2);
+      v.z = Math.max(v.z, v.sz);
+      v.ss = (v.ss || 1.15) + (1.15 - (v.ss || 1.15)) * Math.min(1, dt * 3);
+      if (Math.abs(v.sz - v.baseZ) < 1) {
+        v.sheetHome = null; v.sheetLeave = false; v.sz = null; v.ss = null; v.settled = false;
+      }
+      return;
+    }
+    if (v.flee > 0 || v.angry > 0) { MS.leave(v, false); return; }
+    var dx = h.x - v.x, dy = h.y - v.y, d = Math.sqrt(dx * dx + dy * dy);
+    if (v.settled || d < 28) {
+      /* glide the last little way in, then hold still on the cloth */
+      var k = Math.min(1, dt * 2.6);
+      v.x += dx * k; v.y += dy * k;
+      var z0 = v.sz == null ? v.z : v.sz;
+      v.sz = z0 + (h.z - z0) * k;
+      v.z = v.sz;
+      v.vx = v.vy = 0;
+      v.ss = (v.ss || 1.15) + (0.95 - (v.ss || 1.15)) * k;
+      v.angle = GG.angLerp(v.angle, h.a, k);
+      v.alert = 0; v.calm = 0;   // dozy on the sheet: they let her come close
+      if (!v.settled && Math.abs(dx) < 1.2 && Math.abs(dy) < 1.2 && Math.abs(h.z - v.sz) < 1.2) v.settled = true;
+      return;
+    }
+    v.sz = null;
+    /* drawn in to the light: mostly straight at it, with a little wobble */
+    var sp = Math.max(v.def.speed, 26) * (d < 70 ? 0.8 : 1.1);
+    var ux = dx / d, uy = dy / d, wob = Math.sin(v.t * 3.1) * 0.35;
+    var kk = 0.85;
+    v.vx = v.vx * (1 - kk) + (ux - uy * wob) * sp * kk;
+    v.vy = v.vy * (1 - kk) + (uy + ux * wob) * sp * kk;
+    v.angle = Math.atan2(v.vy, v.vx);
+  };
+
+  /* ---------- the sheet as a thing standing in the world ---------- */
+  if (GG.Props) {
+    GG.Props.mothSheet = function (c, x, y, r, t) {
+      MS.drawProp(c, x, y, r, t, MS.on);
+    };
+  }
 })(window.GG = window.GG || {});
 
 /* ==== src/ui/ui.js ==== */
@@ -46316,10 +46959,12 @@ ul.tips li{margin-bottom:3px}
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
+      /* v1.26: and a tap on the moth sheet walks her round to its front */
+      else if (GG.MothSheet && (tapSheet = GG.MothSheet.at(tap.x, tap.y))) { var fr = GG.MothSheet.front(); GG.Input.walkTo(fr.x, fr.y); GG.MothSheet.tapped = true; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -46357,6 +47002,7 @@ ul.tips li{margin-bottom:3px}
     GG.Friends.stepCompanion(dt, P);
     if (GG.Yard) GG.Yard.update(dt);   // v1.20: the habitats out in the yard
     if (GG.Beds) GG.Beds.update(dt, P);   // v1.25: her garden beds
+    if (GG.MothSheet) GG.MothSheet.update(dt, P);   // v1.26: the moth sheet
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -46395,6 +47041,13 @@ ul.tips li{margin-bottom:3px}
     if (bedAt && bedAt !== GG.Beds.tapped && GG.Critters.catchableNear(P, 34)) bedAt = null;
     if (bedAt && pickable && pickable === GG.Orchard.wanted) bedAt = null;
     if (bedAt) { pickable = null; yardAt = null; }
+    /* v1.26: the moth sheet - unless a bug is right there (NET), and
+       unless she tapped the sheet itself */
+    var sheetAt = (GG.MothSheet && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.MothSheet.near(P) : null;
+    if (sheetAt && !GG.MothSheet.tapped && GG.Critters.catchableNear(P, 34)) sheetAt = null;
+    if (sheetAt && pickable && pickable === GG.Orchard.wanted) sheetAt = null;
+    if (sheetAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -46428,6 +47081,7 @@ ul.tips li{margin-bottom:3px}
       if (scope) { useTelescope(scope); return; }
       if (board) { wantScope = null; GG.Input.clearTarget(); GG.Sfx.click(); GG.Favours.open(); return; }
       if (bedAt) { GG.Beds.act(bedAt); return; }
+      if (sheetAt) { GG.MothSheet.act(); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -46470,8 +47124,9 @@ ul.tips li{margin-bottom:3px}
           : (scope ? (starsOut() ? 'Tap to look through the telescope' : 'Tap to wait here until the stars come out')
             : (board ? 'Tap to read the Favour Board'
             : (bedAt ? GG.Beds.promptOf(bedAt)
+            : (sheetAt ? GG.MothSheet.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -46482,6 +47137,7 @@ ul.tips li{margin-bottom:3px}
     else if (scope) setActionLabel('STARS', starsOut() ? 'look up' : 'wait for dark');
     else if (board) setActionLabel('READ', GG.Favours.left() ? 'favours' : 'all done');
     else if (bedAt) { var bl = GG.Beds.labelOf(bedAt); setActionLabel(bl[0], bl[1]); }
+    else if (sheetAt) { var ml = GG.MothSheet.labelOf(); setActionLabel(ml[0], ml[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -46572,6 +47228,7 @@ ul.tips li{margin-bottom:3px}
     }
     if (GG.FX) GG.FX.drawLights(ctx, cam, t, grade.night, GG.view.w, GG.view.h);
     if (GG.YardArt) GG.YardArt.drawLights(ctx, cam, t, grade.night);   // v1.20 yard: string lights, lanterns
+    if (GG.MothSheet) GG.MothSheet.drawLit(ctx, cam, t, grade.night);   // v1.26: the lit moth sheet
     drawRain();
     if (GG.Polish) GG.Polish.drawVignette(ctx, GG.view.w, GG.view.h);   // v1.23
     if (hurtFlash > 0) {
@@ -47656,6 +48313,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Sky) GG.Sky.init();   // v1.21
     if (GG.Favours) GG.Favours.init();   // v1.22
     if (GG.Beds) { GG.Beds.init(); GG.Beds.onPick = bedPicked; }   // v1.25
+    if (GG.MothSheet) GG.MothSheet.init();   // v1.26
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

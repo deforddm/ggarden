@@ -268,6 +268,30 @@
       <footer><button class="btn primary grow" data-close="screen-bed">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.26: the moth sheet by the creek (src/game/mothsheet.js fills it) -->
+  <div class="panel hidden" id="screen-sheet">
+    <div class="sheet">
+      <header><h2>The Moth Sheet</h2><button class="x" data-close="screen-sheet">&times;</button></header>
+      <div class="body">
+        <div id="msh-top">
+          <canvas id="msh-art" width="240" height="210"></canvas>
+          <div class="grow">
+            <div class="kick" id="msh-kick"></div>
+            <div id="msh-name"></div>
+            <div id="msh-state" class="note"></div>
+          </div>
+        </div>
+        <div id="msh-acts"></div>
+        <div class="favhead">Why do they come?</div>
+        <p class="note msh-why">A flying insect keeps its back turned towards the brightest light, so it knows which way is up. Up is usually the sky. A lamp at night fools it, so it circles round and round, or lands on the sheet beside it.</p>
+        <p class="note msh-why">Fireflies stay away from lamps: bright light drowns out the flashes they use to find each other. And moth watchers switch the light off before morning, so the moths can fly off and hide before the birds wake up.</p>
+        <div class="favhead">Night visitors</div>
+        <div class="note" id="msh-count" style="margin:0 2px 8px"></div>
+        <div id="msh-visitors"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-sheet">Back to the garden</button></footer>
+    </div>
+  </div>
   <div class="panel hidden" id="screen-rank">
     <div id="rank-card">
       <div id="rank-kicker">You went up a rank!</div>
@@ -524,6 +548,7 @@
 <script src="src/game/house.js"></script>
 <script src="src/game/cave.js"></script>
 <script src="src/game/beds.js"></script>
+<script src="src/game/mothsheet.js"></script>
 <script src="src/ui/ui.js"></script>
 <script src="src/ui/fx-ui.js"></script>
 <script src="src/ui/book.js"></script>
