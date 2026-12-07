@@ -1004,6 +1004,46 @@ ul.tips li{margin-bottom:3px}
 #dp-next{display:block;margin-left:auto}
 #dp-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
 #dp-rules li{margin:2px 0}
+/* v1.32: animal tracks */
+#tk-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#tk-mud{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:12px}
+#tk-qrow{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+#tk-lens{width:112px;height:112px;flex:none}
+#tk-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#tk-kick.new{color:#d23a7a}
+#tk-q{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 3px}
+#tk-hint{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+#tk-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#tk-acts .tk-pick{flex:1 1 30%;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;position:relative}
+#tk-acts .tk-thumb{width:52px;height:44px}
+#tk-acts .tk-who{font-size:13px;font-weight:800;line-height:1.15;text-align:center}
+#tk-acts .tk-mark{position:absolute;top:4px;right:8px;font-size:16px;font-weight:900}
+#tk-acts .tk-pick.wrong{opacity:.45;filter:grayscale(1)}
+#tk-acts .tk-pick.wrong .tk-mark{color:#a33a1a}
+#tk-acts .tk-pick.right{border-color:var(--green);background:#eafbe4}
+#tk-acts .tk-pick.right .tk-mark{color:#2f8a2a}
+#tk-acts .tk-pick:disabled{cursor:default}
+#tk-acts .tk-pick.right:disabled{opacity:1;filter:none}
+#tk-acts .tk-pick:disabled:not(.right):not(.wrong){opacity:.55}
+#tk-say{font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;margin:10px 0 0;line-height:1.4}
+#tk-say.no{color:#8a4a12;background:#fff3df}
+#tk-say.yes{color:#1f6b45;background:#e7f6ec;font-size:15px}
+#tk-info{background:#fff;border:2px solid var(--line);border-left:6px solid #8a6a4a;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#tk-infotop{display:flex;align-items:center;gap:10px}
+#tk-pic{width:64px;height:56px;flex:none}
+#tk-name{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1;color:var(--ink)}
+#tk-size{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3;margin-top:2px}
+#tk-tell{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;margin:8px 0 4px}
+#tk-facts{margin:0 2px 6px;padding-left:20px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#tk-facts li{margin:3px 0}
+#tk-book{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.35}
+#tk-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#tk-rules li{margin:2px 0}
+.favrow.tkrow{cursor:default}
+.favrow.tkrow.done{cursor:pointer}
+.favrow.tkrow.on{box-shadow:0 0 0 3px rgba(138,106,74,.35)}
+.tk-book .tk-bookrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.tk-book canvas{width:64px;height:56px;flex:none}
 .favrow.dipvis{border-left-color:#3c9a8a}
 .favrow.dipvis.done{cursor:pointer}
 .favrow.dipvis.done .what{text-decoration:none}
@@ -1364,6 +1404,45 @@ ul.tips li{margin-bottom:3px}
         <div id="dp-kinds"></div>
       </div>
       <footer><button class="btn primary grow" data-close="screen-dip">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.32: animal tracks in soft mud and sand (src/game/tracks.js fills it) -->
+  <div class="panel hidden" id="screen-tracks">
+    <div class="sheet">
+      <header><h2>Animal Tracks</h2><button class="x" data-close="screen-tracks">&times;</button></header>
+      <div class="body">
+        <div id="tk-card">
+          <canvas id="tk-mud" width="600" height="300"></canvas>
+          <div id="tk-qrow">
+            <canvas id="tk-lens" width="240" height="240"></canvas>
+            <div class="grow">
+              <div class="kick" id="tk-kick"></div>
+              <div id="tk-q"></div>
+              <div id="tk-hint"></div>
+            </div>
+          </div>
+          <div id="tk-acts"></div>
+          <div id="tk-say"></div>
+        </div>
+        <div id="tk-info">
+          <div id="tk-infotop">
+            <canvas id="tk-pic" width="128" height="112"></canvas>
+            <div class="grow">
+              <div id="tk-name"></div>
+              <div id="tk-size"></div>
+            </div>
+          </div>
+          <div id="tk-tell"></div>
+          <ul id="tk-facts"></ul>
+          <div id="tk-book"></div>
+        </div>
+        <div class="favhead">How to read tracks</div>
+        <ol id="tk-rules"></ol>
+        <div class="favhead">Tracks you have worked out</div>
+        <div class="note" id="tk-count" style="margin:0 2px 8px"></div>
+        <div id="tk-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-tracks">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -3259,9 +3338,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.31.0';
+  GG.VERSION = '1.32.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.32.0', title: 'Animal tracks',
+      lines: [
+        'Patches of soft mud, and of sand in the desert, now lie all around: by the ponds and streams, in the woods, the meadows, the taiga and the mountains, and one in the Flower Garden.',
+        'Every day there are fresh tracks in each patch. Tap a patch to see the whole trail. Count the toes, look for claw marks and measure a print with the ruler, then pick which of three animals walked there.',
+        'There are fifteen kinds of tracks to work out, from a house cat and a garter snake to a black bear and a moose. Each one you work out shows up on that animal\'s page in your Friends Book, with how big its prints really are.',
+        'A new favour can turn up on the board: find some animal tracks and work out who made them.'
+      ]
+    },
     {
       v: '1.31.0', title: 'The Pond Book',
       lines: [
@@ -9906,6 +9994,219 @@ ul.tips li{margin-bottom:3px}
   GG.DIP_CLEAN = 'Good news for your pond! Most mayflies and caddisflies can only live in clean water, so people count them to check how healthy a pond or stream is.';
 })(window.GG = window.GG || {});
 
+/* ==== src/data/tracks.js ==== */
+/* Guin's Garden - v1.32: animal tracks.
+
+   Who walked here? Each kind of track below is a real animal from her
+   Friends Book, with what really tells its tracks apart. Every fact was
+   checked against tracking guides from state wildlife departments and
+   universities (Missouri Dept. of Conservation, Maryland DNR, Washington
+   State University, New Mexico State University, North Dakota Game and
+   Fish, the National Wildlife Federation, BioKIDS at the University of
+   Michigan, Audubon, the North American Bear Center).
+
+   credit: which Friends Book pages it fills in.
+   tell:   what gives it away, shown when she picks the wrong animal.
+   size:   how big the print really is, in words (only when a guide gave it).
+   front, hind: how long each print is drawn, in inches.
+   gait:   how the prints are laid out on the ground (see trackart.js).
+   alike:  the animals whose tracks are most easily mixed up with it. */
+(function (GG) {
+  'use strict';
+
+  GG.TRACKS = {
+    raccoon: {
+      name: 'Raccoon', credit: ['raccoon'], show: 'raccoon',
+      size: 'Front print about 2½ to 3 inches long, back print about 3¾ to 4 inches.',
+      tell: 'Five long, thin toes, like little fingers. The front print looks like a tiny hand.',
+      front: 2.75, hind: 3.9, gait: 'paired', alike: ['river_otter', 'black_bear', 'cat'],
+      facts: [
+        'Raccoon prints usually come in pairs: each back foot lands beside the opposite front foot.',
+        'About two thirds of the part of a raccoon’s brain that takes in its senses is busy with touch, so its front paws feel everything.',
+        'Raccoons feel about underwater for food near the shore, which is why their little hand prints turn up in the mud by water.'
+      ]
+    },
+    red_fox: {
+      name: 'Red Fox', credit: ['red_fox'], show: 'red_fox',
+      size: 'Front print about 2 to 2¼ inches long.',
+      tell: 'Four toes with small claw marks, a small heel pad, and the prints in an almost straight line.',
+      front: 2.1, hind: 2.0, gait: 'line', alike: ['dog', 'cat'],
+      facts: [
+        'A trotting fox puts each back foot down right in the print of its front foot, so its tracks make a neat, nearly straight line.',
+        'The fur on the bottom of a fox’s feet often makes its prints look a little blurry.',
+        'Its small heel pad has just one bump along the front edge.'
+      ]
+    },
+    dog: {
+      name: 'Dog', credit: [], family: 'dog', show: 'labrador',
+      size: 'About 2¼ to 4 inches long, depending on the dog.',
+      tell: 'Four toes with claw marks and a big heel pad. You can draw an X in the gap between the toes and the heel pad.',
+      front: 3.1, hind: 2.8, gait: 'walk', alike: ['red_fox', 'cat'],
+      facts: [
+        'A dog’s claws do not pull back into its paws, so claw marks usually show in its tracks.',
+        'Dog prints are oval, longer than they are wide. The heel pad has one bump along its front edge.',
+        'Try drawing an X between the toes and the heel pad. In a dog’s print, the lines of the X fit in the gap.'
+      ]
+    },
+    cat: {
+      name: 'House Cat', credit: ['tabby', 'calico', 'siamese', 'maine_coon'], show: 'tabby',
+      size: 'About 1⅛ inches long, and hardly ever more than 1½ inches.',
+      tell: 'Four round toes, no claw marks, and a big heel pad. The print is wider than it is long.',
+      front: 1.3, hind: 1.25, gait: 'line', alike: ['dog', 'red_fox'],
+      facts: [
+        'Cats pull their claws in as they walk, so their prints have no claw marks.',
+        'A cat’s heel pad has two bumps along its front edge and three along the back.',
+        'One toe leads a little ahead of the others, and the front print is usually wider than it is long.'
+      ]
+    },
+    mule_deer: {
+      name: 'Mule Deer', credit: ['mule_deer'], show: 'mule_deer',
+      size: 'Front print about 2¼ to 4 inches long.',
+      tell: 'A heart shape made of two halves. The pointed end shows which way it was going.',
+      front: 3.0, hind: 2.8, gait: 'walk', alike: ['moose', 'horse'],
+      facts: [
+        'A deer has four toes on each foot but walks on just two of them. They make the two halves of the heart.',
+        'The two little dots behind the heart are dewclaws. They show in soft mud, or when the deer runs.',
+        'Mule deer can spring along with all four feet off the ground at once. This bouncing run is called stotting.'
+      ]
+    },
+    moose: {
+      name: 'Moose', credit: ['moose'], show: 'moose',
+      size: 'Front print about 4½ to 7 inches long.',
+      tell: 'The same heart shape as a deer’s, but much bigger.',
+      front: 5.6, hind: 5.2, gait: 'walk', alike: ['mule_deer', 'horse'],
+      facts: [
+        'Moose tracks look like deer tracks, only much bigger.',
+        'In soft ground the dewclaws often show too, as two marks behind the hoof.'
+      ]
+    },
+    black_bear: {
+      name: 'Black Bear', credit: ['black_bear'], show: 'black_bear',
+      size: 'Back print about 7 inches long.',
+      tell: 'Five toes and a wide pad, and the biggest toe is on the outside of the foot.',
+      front: 4.4, hind: 7.0, gait: 'over', alike: ['raccoon', 'dog', 'moose'],
+      facts: [
+        'A bear’s biggest toe is on the outside of its foot, and the small inside toe may not show at all. That is the other way round from your feet!',
+        'The back print is longer than the front one, because the bear puts its heel down.',
+        'A walking bear often puts its back foot down a little in front of its front print.'
+      ]
+    },
+    river_otter: {
+      name: 'River Otter', credit: ['river_otter'], show: 'river_otter',
+      size: 'About 2½ to 3 inches long.',
+      tell: 'Five toes with a little webbing between them, and the prints in groups of four.',
+      front: 2.7, hind: 2.9, gait: 'otter', alike: ['raccoon', 'dog'],
+      facts: [
+        'Otters have partly webbed feet, and the webbing sometimes shows in mud.',
+        'When an otter bounds along, its prints often come in groups of four.',
+        'Sometimes its thick tail drags a line behind it. In snow, otters often slide along on their bellies.'
+      ]
+    },
+    mallard: {
+      name: 'Mallard', credit: ['mallard'], show: 'mallard',
+      size: 'About 2 to 3 inches long.',
+      tell: 'Three toes pointing forward, joined by webbing.',
+      front: 2.5, hind: 2.5, gait: 'bird', alike: ['chicken', 'river_otter'],
+      facts: [
+        'A duck’s three front toes are joined by webbing, like a little paddle.',
+        'Ducks walk one foot after the other, so their prints take turns, left and right.'
+      ]
+    },
+    chicken: {
+      name: 'Chicken', credit: ['chicken'], show: 'chicken',
+      size: '',
+      tell: 'Three thin toes pointing forward and one pointing back, with no webbing.',
+      front: 2.7, hind: 2.7, gait: 'bird', alike: ['mallard', 'cottontail'],
+      facts: [
+        'A chicken has three toes pointing forward and one pointing back.',
+        'Chickens walk, so their prints take turns, left and right. Birds that hop leave their prints in pairs, side by side.'
+      ]
+    },
+    fox_squirrel: {
+      name: 'Fox Squirrel', credit: ['fox_squirrel'], show: 'fox_squirrel',
+      size: 'Front print about 1¾ inches long, back print about 2¼ inches.',
+      tell: 'Groups of four: two bigger back prints in front of two smaller front prints that sit side by side.',
+      front: 1.75, hind: 2.25, gait: 'squirrel', alike: ['cottontail', 'cat'],
+      facts: [
+        'Squirrels have four toes on their front feet and five on their back feet.',
+        'When a squirrel bounds, its back feet land in front of its front feet.',
+        'Squirrel and rabbit tracks are easy to mix up. A squirrel’s front feet land side by side, but a rabbit’s land one in front of the other.'
+      ]
+    },
+    cottontail: {
+      name: 'Cottontail Rabbit', credit: ['nuttalls_cottontail'], show: 'nuttalls_cottontail',
+      size: 'Front print about 1 inch long, back print about 3 to 3½ inches.',
+      tell: 'Two long back prints in front, spread wide, and two small round front prints behind them, one in front of the other.',
+      front: 1.0, hind: 3.25, gait: 'rabbit', alike: ['fox_squirrel', 'dog'],
+      facts: [
+        'When a rabbit hops, its long back feet land in front of its front feet, and further apart.',
+        'A rabbit’s toes are hard to count, because its feet are covered in fur.',
+        'The two small front prints usually land one in front of the other.'
+      ]
+    },
+    horse: {
+      name: 'Horse', credit: ['horse'], show: 'horse',
+      size: '',
+      tell: 'One big round hoof, not split in two. A horseshoe leaves a U-shaped rim.',
+      front: 5.0, hind: 4.8, gait: 'walk', alike: ['mule_deer', 'moose'],
+      facts: [
+        'A horse stands on one big toe on each foot: its hoof. That is why its print is one round piece, not split in two like a deer’s.',
+        'A horse wearing shoes leaves a U-shaped rim, open at the back.'
+      ]
+    },
+    painted_turtle: {
+      name: 'Painted Turtle', credit: ['painted_turtle'], show: 'painted_turtle',
+      size: '',
+      tell: 'Two lines of claw scratches, one on each side, like the tracks of a little tank.',
+      front: 1.2, hind: 1.2, gait: 'turtle', alike: ['garter_snake', 'mallard'],
+      facts: [
+        'Painted turtles have big claws and five toes on every foot, though usually only four show in the back prints.',
+        'A turtle takes such short steps that its prints join up into an almost unbroken line on each side, like tank treads.'
+      ]
+    },
+    garter_snake: {
+      name: 'Garter Snake', credit: ['garter_snake'], show: 'garter_snake',
+      size: '',
+      tell: 'No footprints at all, just a wavy line.',
+      front: 1, hind: 1, gait: 'snake', alike: ['painted_turtle', 'river_otter'],
+      facts: [
+        'A snake leaves a wavy smudge instead of footprints.',
+        'You can tell which way it went: in each bend, the soil is pushed back, away from the way the snake was going.',
+        'Snake trails show up best in fine, soft soil.'
+      ]
+    }
+  };
+
+  /* the order of the list on the card: small to big, more or less */
+  GG.TRACK_ORDER = ['cat', 'fox_squirrel', 'cottontail', 'chicken', 'mallard', 'garter_snake', 'painted_turtle',
+    'red_fox', 'raccoon', 'river_otter', 'dog', 'mule_deer', 'horse', 'moose', 'black_bear'];
+
+  /* who might have walked where. The patch's place decides it, the same way
+     the Friends Book says where each friend lives. */
+  GG.TRACK_PLACES = {
+    garden: ['raccoon', 'cat', 'dog', 'fox_squirrel', 'cottontail', 'chicken', 'garter_snake'],
+    orchard: ['raccoon', 'red_fox', 'mule_deer', 'cat', 'fox_squirrel', 'chicken', 'dog'],
+    meadow: ['red_fox', 'mule_deer', 'dog', 'horse', 'cottontail', 'chicken', 'garter_snake', 'cat'],
+    hill: ['red_fox', 'mule_deer', 'horse', 'cottontail', 'dog'],
+    desert: ['red_fox', 'mule_deer', 'cottontail'],
+    forest: ['raccoon', 'mule_deer', 'moose', 'black_bear', 'fox_squirrel', 'dog', 'cat'],
+    taiga: ['moose', 'black_bear'],
+    mountain: ['moose', 'black_bear'],
+    farmyard: ['chicken', 'horse', 'dog', 'cat'],
+    dogpark: ['dog'],
+    water: ['raccoon', 'river_otter', 'mallard', 'painted_turtle', 'garter_snake']
+  };
+
+  /* how to read tracks, the way the tracking guides teach it */
+  GG.TRACK_RULES = [
+    'Count the toes. Four or five? Or is the print split in two, or not a footprint at all?',
+    'Look at the tip of each toe for claw marks.',
+    'Measure it with the ruler. Size can tell a fox from a big dog.',
+    'Look at the pattern: one print after another, in pairs, or in groups of four?',
+    'Look, but do not step in them, so the next person can read them too.'
+  ];
+})(window.GG = window.GG || {});
+
 /* ==== src/data/looks.js ==== */
 /* v1.20 - who you play as. Every choice on the "My character" screen.
 
@@ -15221,6 +15522,400 @@ ul.tips li{margin-bottom:3px}
     weed: function (c, w, x, y, s, t) {
       c.save(); c.translate(x, y); c.rotate(w.a || 0); c.scale(s, s);
       weed(c, w, t || 0);
+      c.restore();
+    }
+  };
+})(window.GG = window.GG || {});
+
+/* ==== src/render/trackart.js ==== */
+/* Guin's Garden - v1.32: drawing animal tracks.
+
+   Each print is drawn pressed into the ground: a dark hollow with a little
+   lit edge along one side, the way a print in mud catches the light. A
+   print is drawn in its own units, one unit being its length, pointing up
+   (the way the animal was going). side is -1 for a left foot and 1 for a
+   right one, so the two feet are mirror pictures of each other.
+
+   A trail is the prints laid out the way that animal really moves (see
+   data/tracks.js): one after another in a line, in pairs, in groups of
+   four, two treads for a turtle, a wavy line for a snake. */
+(function (GG) {
+  'use strict';
+  var TAU = Math.PI * 2, D2R = Math.PI / 180;
+
+  var MUD = { base: '#7a5a3d', wet: '#684b32', deep: '#3a281a', rim: '#a8875f', fleck: '#8c6c4c', sheen: 'rgba(232,224,205,0.22)' };
+  var SAND = { base: '#d8c29b', wet: '#cdb48a', deep: '#7f6446', rim: '#f6ebd2', fleck: '#c4ab83', sheen: 'rgba(255,250,235,0.25)' };
+
+  function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill(); }
+  /* a toe: a little capsule from r0 to r1 along an angle from (ox, oy) */
+  function toe(c, ox, oy, deg, r0, r1, w, tip) {
+    var a = (deg - 90) * D2R, ca = Math.cos(a), sa = Math.sin(a);
+    var x0 = ox + ca * r0, y0 = oy + sa * r0, x1 = ox + ca * r1, y1 = oy + sa * r1;
+    c.lineWidth = w; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    if (tip) ell(c, x1 + ca * tip * 0.6, y1 + sa * tip * 0.6, tip * 0.55, tip * 0.75, a + Math.PI / 2);
+  }
+  function claw(c, x, y, deg, len, w) {
+    var a = (deg - 90) * D2R;
+    c.lineWidth = w; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); c.stroke();
+  }
+
+  /* ---------- the prints, one unit long, pointing up ---------- */
+  var PRINT = {
+    /* five long thin fingers; the front one is like a little hand */
+    raccoon: function (c, hind) {
+      if (!hind) {
+        ell(c, 0, 0.14, 0.27, 0.15);
+        ell(c, -0.17, 0.08, 0.11, 0.1); ell(c, 0.17, 0.08, 0.11, 0.1);
+        ell(c, 0, 0.36, 0.08, 0.07);
+        [-64, -31, 0, 30, 62].forEach(function (d, i) { toe(c, 0, 0.06, d, 0.2, i === 0 || i === 4 ? 0.38 : 0.44, 0.075, 0.07); });
+      } else {
+        ell(c, 0, 0.06, 0.24, 0.16);
+        ell(c, 0, 0.26, 0.15, 0.2);
+        [-58, -27, -2, 25, 52].forEach(function (d, i) { toe(c, 0, -0.06, d, 0.18, i === 0 ? 0.33 : 0.4, 0.07, 0.065); });
+      }
+    },
+    /* four toes, claws, a small heel pad, a halo of fur */
+    red_fox: function (c) {
+      c.save(); c.globalAlpha *= 0.22; ell(c, 0, -0.02, 0.34, 0.5); c.restore();
+      ell(c, -0.1, -0.26, 0.085, 0.115, -0.1); ell(c, 0.1, -0.26, 0.085, 0.115, 0.1);
+      ell(c, -0.23, -0.05, 0.075, 0.1, -0.35); ell(c, 0.23, -0.05, 0.075, 0.1, 0.35);
+      claw(c, -0.11, -0.38, -4, 0.07, 0.035); claw(c, 0.11, -0.38, 4, 0.07, 0.035);
+      claw(c, -0.27, -0.16, -22, 0.06, 0.03); claw(c, 0.27, -0.16, 22, 0.06, 0.03);
+      c.beginPath();
+      c.moveTo(-0.14, 0.33); c.quadraticCurveTo(-0.12, 0.17, 0, 0.15); c.quadraticCurveTo(0.12, 0.17, 0.14, 0.33);
+      c.quadraticCurveTo(0, 0.27, -0.14, 0.33); c.fill();
+    },
+    /* four toes with claws, a big heel pad: one bump in front, three behind */
+    dog: function (c) {
+      ell(c, -0.11, -0.25, 0.1, 0.13, -0.08); ell(c, 0.11, -0.25, 0.1, 0.13, 0.08);
+      ell(c, -0.26, -0.03, 0.09, 0.12, -0.35); ell(c, 0.26, -0.03, 0.09, 0.12, 0.35);
+      claw(c, -0.12, -0.39, -5, 0.09, 0.045); claw(c, 0.12, -0.39, 5, 0.09, 0.045);
+      claw(c, -0.31, -0.15, -25, 0.08, 0.04); claw(c, 0.31, -0.15, 25, 0.08, 0.04);
+      ell(c, 0, 0.2, 0.08, 0.07);
+      ell(c, 0, 0.29, 0.19, 0.1);
+      ell(c, -0.13, 0.35, 0.075, 0.075); ell(c, 0, 0.38, 0.08, 0.075); ell(c, 0.13, 0.35, 0.075, 0.075);
+    },
+    /* four round toes and no claws, one toe leading; a wide heel pad with
+       two bumps in front and three behind */
+    cat: function (c) {
+      ell(c, -0.38, -0.08, 0.105, 0.12, -0.3);
+      ell(c, -0.15, -0.3, 0.11, 0.125, -0.1);
+      ell(c, 0.12, -0.35, 0.11, 0.125, 0.1);
+      ell(c, 0.37, -0.12, 0.105, 0.12, 0.3);
+      ell(c, -0.09, 0.07, 0.11, 0.09); ell(c, 0.09, 0.07, 0.11, 0.09);
+      ell(c, 0, 0.19, 0.27, 0.13);
+      ell(c, -0.19, 0.29, 0.1, 0.09); ell(c, 0, 0.32, 0.1, 0.09); ell(c, 0.19, 0.29, 0.1, 0.09);
+    },
+    /* the heart: two halves, pointed end first, and two dewclaw dots behind */
+    mule_deer: function (c) { cloven(c, 0.3, 0.5, true); },
+    moose: function (c) { cloven(c, 0.3, 0.5, true, 0.84); },
+    /* five toes over a wide pad, the biggest toe on the outside */
+    black_bear: function (c, hind) {
+      var toes = [[-0.34, -0.22, 0.075], [-0.18, -0.33, 0.095], [0.01, -0.37, 0.105], [0.2, -0.34, 0.11], [0.38, -0.23, 0.13]];
+      if (!hind) {
+        c.beginPath();
+        c.moveTo(-0.42, 0.02); c.quadraticCurveTo(-0.4, -0.14, -0.12, -0.15); c.quadraticCurveTo(0.2, -0.17, 0.42, -0.06);
+        c.quadraticCurveTo(0.5, 0.12, 0.3, 0.2); c.quadraticCurveTo(0, 0.25, -0.3, 0.2); c.quadraticCurveTo(-0.46, 0.16, -0.42, 0.02); c.fill();
+        ell(c, 0.02, 0.38, 0.07, 0.06);
+      } else {
+        toes = [[-0.22, -0.29, 0.045], [-0.11, -0.38, 0.055], [0.02, -0.41, 0.06], [0.14, -0.39, 0.065], [0.27, -0.31, 0.075]];
+        c.beginPath();
+        c.moveTo(-0.24, -0.2); c.quadraticCurveTo(0, -0.28, 0.27, -0.2); c.quadraticCurveTo(0.31, 0.1, 0.17, 0.4);
+        c.quadraticCurveTo(0.02, 0.52, -0.12, 0.4); c.quadraticCurveTo(-0.27, 0.12, -0.24, -0.2); c.fill();
+      }
+      for (var i = 0; i < toes.length; i++) {
+        c.save();
+        if (i === 0) c.globalAlpha *= 0.45;   // the small inside toe may hardly show
+        ell(c, toes[i][0], toes[i][1], toes[i][2], toes[i][2] * 1.2);
+        claw(c, toes[i][0] * 1.12, toes[i][1] - toes[i][2] * 1.1, toes[i][0] * 40, hind ? 0.05 : 0.08, 0.03);
+        c.restore();
+      }
+    },
+    /* five toes spread round a pad, with webbing between */
+    river_otter: function (c) {
+      c.save(); c.globalAlpha *= 0.4;
+      c.beginPath(); c.moveTo(-0.32, 0.06);
+      c.quadraticCurveTo(-0.26, -0.18, -0.2, -0.28); c.quadraticCurveTo(-0.12, -0.24, -0.08, -0.35);
+      c.quadraticCurveTo(0, -0.28, 0.08, -0.36); c.quadraticCurveTo(0.13, -0.24, 0.21, -0.28);
+      c.quadraticCurveTo(0.27, -0.16, 0.33, 0.05); c.lineTo(0, 0.12); c.closePath(); c.fill();
+      c.restore();
+      ell(c, 0, 0.17, 0.25, 0.17); ell(c, -0.12, 0.3, 0.09, 0.08); ell(c, 0.12, 0.3, 0.09, 0.08);
+      [-72, -36, 0, 35, 70].forEach(function (d) { toe(c, 0, 0.06, d, 0.28, 0.36, 0.11, 0.05); });
+    },
+    /* three toes forward, joined by webbing */
+    mallard: function (c) {
+      c.save(); c.globalAlpha *= 0.55;
+      c.beginPath(); c.moveTo(0, 0.42); c.lineTo(-0.4, -0.3);
+      c.quadraticCurveTo(-0.22, -0.2, -0.05, -0.42); c.lineTo(0.05, -0.42);
+      c.quadraticCurveTo(0.22, -0.2, 0.4, -0.3); c.closePath(); c.fill();
+      c.restore();
+      c.lineCap = 'round'; c.lineWidth = 0.075;
+      c.beginPath();
+      c.moveTo(0, 0.42); c.lineTo(-0.42, -0.33);
+      c.moveTo(0, 0.42); c.lineTo(0, -0.5);
+      c.moveTo(0, 0.42); c.lineTo(0.42, -0.33); c.stroke();
+      ell(c, 0, 0.4, 0.07, 0.06);
+    },
+    /* three thin toes forward and one back, no webbing */
+    chicken: function (c) {
+      c.lineCap = 'round'; c.lineWidth = 0.07;
+      c.beginPath();
+      c.moveTo(0, 0.18); c.lineTo(-0.38, -0.36);
+      c.moveTo(0, 0.18); c.lineTo(0.02, -0.5);
+      c.moveTo(0, 0.18); c.lineTo(0.37, -0.35);
+      c.moveTo(0, 0.18); c.lineTo(-0.05, 0.5); c.stroke();
+      ell(c, 0, 0.17, 0.07, 0.07);
+      [[-0.18, -0.08], [0.01, -0.13], [0.18, -0.07], [-0.19, -0.27], [0.02, -0.34], [0.19, -0.26]].forEach(function (k) { ell(c, k[0], k[1], 0.045, 0.045); });
+    },
+    /* front: four toes; back: five longer toes and a long heel */
+    fox_squirrel: function (c, hind) {
+      if (!hind) {
+        ell(c, -0.12, 0.08, 0.1, 0.1); ell(c, 0.12, 0.08, 0.1, 0.1); ell(c, 0, 0.18, 0.1, 0.09);
+        ell(c, -0.16, 0.36, 0.06, 0.06); ell(c, 0.16, 0.36, 0.06, 0.06);
+        [-58, -18, 18, 58].forEach(function (d) { toe(c, 0, 0.04, d, 0.2, 0.4, 0.07, 0.05); });
+      } else {
+        ell(c, -0.2, -0.02, 0.075, 0.075); ell(c, -0.07, -0.08, 0.075, 0.075);
+        ell(c, 0.07, -0.08, 0.075, 0.075); ell(c, 0.2, -0.02, 0.075, 0.075);
+        c.save(); c.globalAlpha *= 0.65; ell(c, 0, 0.27, 0.11, 0.2); c.restore();
+        [-68, -24, 0, 24, 66].forEach(function (d) { toe(c, 0, -0.02, d, 0.22, 0.44, 0.06, 0.045); });
+      }
+    },
+    /* furry feet: soft ovals, toes hard to count */
+    cottontail: function (c, hind) {
+      c.save(); c.globalAlpha *= 0.3;
+      if (!hind) ell(c, 0, 0, 0.36, 0.48); else ell(c, 0, 0, 0.24, 0.52);
+      c.restore();
+      if (!hind) {
+        ell(c, 0, 0.1, 0.24, 0.3);
+        c.save(); c.globalAlpha *= 0.6;
+        ell(c, -0.17, -0.27, 0.08, 0.09); ell(c, -0.05, -0.34, 0.08, 0.09); ell(c, 0.07, -0.34, 0.08, 0.09); ell(c, 0.18, -0.26, 0.08, 0.09);
+        c.restore();
+      } else {
+        ell(c, 0, 0.08, 0.15, 0.4);
+        c.save(); c.globalAlpha *= 0.6;
+        ell(c, -0.11, -0.36, 0.05, 0.07); ell(c, -0.035, -0.42, 0.05, 0.07); ell(c, 0.045, -0.42, 0.05, 0.07); ell(c, 0.12, -0.35, 0.05, 0.07);
+        c.restore();
+      }
+    },
+    /* one round hoof with a horseshoe rim, open at the back */
+    horse: function (c) {
+      c.save(); c.globalAlpha *= 0.55; ell(c, 0, 0, 0.43, 0.47); c.restore();
+      c.save(); c.globalAlpha *= 0.35;
+      c.beginPath(); c.moveTo(0, -0.02); c.lineTo(-0.16, 0.42); c.lineTo(0.16, 0.42); c.closePath(); c.fill();
+      c.restore();
+      c.lineWidth = 0.1; c.lineCap = 'round';
+      c.beginPath(); c.ellipse(0, 0, 0.43, 0.47, 0, Math.PI / 2 + 0.75, Math.PI / 2 - 0.75 + TAU); c.stroke();
+    }
+  };
+  /* a cloven hoof: two halves making a heart, pointed in front, rounded
+     behind, and two dewclaw dots further back */
+  function cloven(c, w, len, dew, narrow) {
+    var n = narrow || 1;
+    for (var k = -1; k <= 1; k += 2) {
+      var q = k * n;
+      c.beginPath();
+      c.moveTo(k * 0.02, -0.5);
+      c.bezierCurveTo(q * 0.19, -0.42, q * 0.32, -0.16, q * 0.31, 0.1);
+      c.bezierCurveTo(q * 0.3, 0.34, q * 0.21, 0.46, q * 0.09, 0.46);
+      c.quadraticCurveTo(k * 0.035, 0.45, k * 0.035, 0.3);
+      c.lineTo(k * 0.02, -0.5);
+      c.fill();
+    }
+    if (dew) {
+      c.save(); c.globalAlpha *= 0.8;
+      ell(c, -0.2 * n, 0.74, 0.06, 0.08, 0.3); ell(c, 0.2 * n, 0.74, 0.06, 0.08, -0.3);
+      c.restore();
+    }
+  }
+
+  var TA = GG.TrackArt = {
+    MUD: MUD, SAND: SAND,
+    has: function (k) { return !!PRINT[k] || k === 'painted_turtle' || k === 'garter_snake'; },
+    /* one print, pressed into the ground, at (x, y), L pixels long */
+    print: function (c, k, hind, x, y, L, dir, side, pal) {
+      var fn = PRINT[k];
+      if (!fn) return;
+      pal = pal || MUD;
+      c.save();
+      c.translate(x, y); c.rotate((dir || 0) + Math.PI / 2);
+      c.scale(L * (side < 0 ? -1 : 1), L);
+      /* the lit edge first, then the hollow just off it */
+      c.fillStyle = c.strokeStyle = pal.rim; c.globalAlpha = 0.85;
+      c.save(); c.translate(0.035 * (side < 0 ? -1 : 1), 0.045); fn(c, hind); c.restore();
+      c.fillStyle = c.strokeStyle = pal.deep; c.globalAlpha = 0.86;
+      fn(c, hind);
+      c.restore();
+    },
+
+    /* ---------- trails, in inches ---------- */
+    /* each step: { s: inches forward, u: inches to the right, hind, side } */
+    layout: function (k, units) {
+      var T = GG.TRACKS[k], g = T.gait, out = [], i, n = units, sg;
+      var R = GG.mulberry32(77 + k.length * 13);
+      function j(a) { return (R() - 0.5) * a; }
+      if (g === 'line') {
+        var st = k === 'cat' ? 9 : 13, w = k === 'cat' ? 0.9 : 0.45;
+        for (i = 0; i < n; i++) { sg = i % 2 ? 1 : -1; out.push({ s: i * st + j(1), u: sg * w + j(0.4), hind: false, side: sg, turn: sg * 4 }); }
+      } else if (g === 'walk') {
+        var ws = { dog: [15, 2.6], mule_deer: [19, 2.6], moose: [30, 4.2], horse: [24, 3.6] }[k] || [15, 2.5];
+        for (i = 0; i < n; i++) {
+          sg = i % 2 ? 1 : -1;
+          out.push({ s: i * ws[0] + j(k === 'dog' ? 3 : 1.5), u: sg * ws[1] + j(k === 'dog' ? 1.6 : 0.6), hind: false, side: sg,
+            turn: sg * (k === 'dog' ? 10 : 6) + j(k === 'dog' ? 14 : 4) });
+        }
+      } else if (g === 'paired') {
+        for (i = 0; i < n; i++) {
+          sg = i % 2 ? 1 : -1;
+          out.push({ s: i * 15 + j(1), u: -sg * 1.9, hind: false, side: -sg, turn: -sg * 8 });
+          out.push({ s: i * 15 + 0.9 + j(1), u: sg * 1.9, hind: true, side: sg, turn: sg * 4 });
+        }
+      } else if (g === 'over') {
+        for (i = 0; i < n; i++) {
+          sg = i % 2 ? 1 : -1;
+          out.push({ s: i * 21, u: sg * 4.6, hind: false, side: sg, turn: -sg * 12 });
+          out.push({ s: i * 21 + 7.5, u: sg * 4.8, hind: true, side: sg, turn: -sg * 6 });
+        }
+      } else if (g === 'otter') {
+        for (i = 0; i < n; i++) {
+          var b = i * 27;
+          out.push({ s: b, u: -2.4, hind: false, side: -1, turn: -6 });
+          out.push({ s: b + 2.2, u: 0.9, hind: false, side: 1, turn: 6 });
+          out.push({ s: b + 5.6, u: -1.4, hind: true, side: -1, turn: -8 });
+          out.push({ s: b + 7.6, u: 2.3, hind: true, side: 1, turn: 8 });
+        }
+      } else if (g === 'squirrel') {
+        for (i = 0; i < n; i++) {
+          var q = i * 28 + j(2);
+          out.push({ s: q, u: -1.5, hind: false, side: -1, turn: -6 });
+          out.push({ s: q + 0.3, u: 1.5, hind: false, side: 1, turn: 6 });
+          out.push({ s: q + 4.8, u: -2.9, hind: true, side: -1, turn: -10 });
+          out.push({ s: q + 5.1, u: 2.9, hind: true, side: 1, turn: 10 });
+        }
+      } else if (g === 'rabbit') {
+        for (i = 0; i < n; i++) {
+          var r = i * 36 + j(3);
+          out.push({ s: r, u: -0.3, hind: false, side: -1, turn: -4 });
+          out.push({ s: r + 3.4, u: 0.4, hind: false, side: 1, turn: 4 });
+          out.push({ s: r + 8.4, u: -2.7, hind: true, side: -1, turn: -6 });
+          out.push({ s: r + 8.7, u: 2.7, hind: true, side: 1, turn: 6 });
+        }
+      } else if (g === 'bird') {
+        var bs = k === 'mallard' ? 5 : 6.2;
+        for (i = 0; i < n; i++) { sg = i % 2 ? 1 : -1; out.push({ s: i * bs + j(0.6), u: sg * 1.3 + j(0.3), hind: false, side: sg, turn: sg * 5 + j(8) }); }
+      }
+      return out;
+    },
+    /* how long a trail of so many units is, in inches */
+    span: function (k, units) {
+      var T = GG.TRACKS[k], g = T.gait;
+      if (g === 'turtle') return units * 6;
+      if (g === 'snake') return units * 7;
+      var L = this.layout(k, units), lo = 1e9, hi = -1e9;
+      for (var i = 0; i < L.length; i++) { lo = Math.min(lo, L[i].s); hi = Math.max(hi, L[i].s); }
+      return hi - lo + Math.max(T.front, T.hind);
+    },
+    /* the whole trail, centred on (cx, cy), going towards dir, ppi pixels
+       to the inch; o.big makes each print bigger than the spacing says
+       (for the little picture out in the world) */
+    trail: function (c, k, units, cx, cy, ppi, dir, pal, o) {
+      var T = GG.TRACKS[k];
+      if (!T) return;
+      o = o || {};
+      pal = pal || MUD;
+      var big = o.big || 1, ca = Math.cos(dir), sa = Math.sin(dir);
+      var len = this.span(k, units), s0 = -len / 2 + Math.max(T.front, T.hind) / 2;
+      /* forward is along dir; to the right is dir turned a quarter */
+      function at(s, u) { return [cx + (ca * (s + s0) - sa * u) * ppi, cy + (sa * (s + s0) + ca * u) * ppi]; }
+      if (T.gait === 'turtle') { this.turtle(c, len, at, ppi, dir, pal, big); return; }
+      if (T.gait === 'snake') { this.snake(c, len, at, ppi, dir, pal, big); return; }
+      var steps = this.layout(k, units);
+      /* the otter's tail now and then leaves a line between its groups */
+      if (k === 'river_otter') {
+        c.save(); c.strokeStyle = pal.deep; c.globalAlpha = 0.3; c.lineWidth = Math.max(1, 0.45 * ppi * big); c.lineCap = 'round';
+        for (var g = 0; g < units - 1; g++) {
+          if (g % 2) continue;
+          var a = at(g * 27 + 9.5, 0.5), b = at(g * 27 + 24.5, -0.3);
+          c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2 + 2, (a[1] + b[1]) / 2 - 2, b[0], b[1]); c.stroke();
+        }
+        c.restore();
+      }
+      for (var i = 0; i < steps.length; i++) {
+        var st = steps[i], p = at(st.s, st.u), Lin = st.hind ? T.hind : T.front;
+        this.print(c, k, st.hind, p[0], p[1], Lin * ppi * big, dir + (st.turn || 0) * D2R, st.side, pal);
+      }
+    },
+    /* a turtle: two treads of claw scratches, nearly unbroken */
+    turtle: function (c, len, at, ppi, dir, pal, big) {
+      var W = 2.6, s, k;
+      c.save();
+      c.lineCap = 'round';
+      for (k = -1; k <= 1; k += 2) {
+        /* the faint groove the feet keep dragging */
+        c.strokeStyle = pal.deep; c.globalAlpha = 0.28; c.lineWidth = Math.max(1, 0.7 * ppi * big);
+        var a = at(0, k * W), b = at(len, k * W);
+        c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+        for (s = 0.4; s < len; s += 1.25) {
+          for (var t = 0; t < 4; t++) {
+            var u0 = k * (W - 0.55 + t * 0.36), p0 = at(s + t * 0.12, u0), p1 = at(s + 0.55 + t * 0.1, u0 + k * 0.28);
+            c.strokeStyle = pal.rim; c.globalAlpha = 0.7; c.lineWidth = Math.max(0.8, 0.13 * ppi * big);
+            c.beginPath(); c.moveTo(p0[0] + 0.6, p0[1] + 0.8); c.lineTo(p1[0] + 0.6, p1[1] + 0.8); c.stroke();
+            c.strokeStyle = pal.deep; c.globalAlpha = 0.85;
+            c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+          }
+        }
+      }
+      c.restore();
+    },
+    /* a snake: a wavy smudge, with soil pushed back on the outside of each
+       bend, behind the way it went */
+    snake: function (c, len, at, ppi, dir, pal, big) {
+      var A = 2.2, LAM = 14, pts = [], s;
+      for (s = 0; s <= len; s += 0.5) pts.push(at(s, A * Math.sin(s / LAM * TAU)));
+      c.save();
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      function path(dx, dy) { c.beginPath(); c.moveTo(pts[0][0] + dx, pts[0][1] + dy); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0] + dx, pts[i][1] + dy); c.stroke(); }
+      c.strokeStyle = pal.rim; c.globalAlpha = 0.7; c.lineWidth = Math.max(1.4, 0.75 * ppi * big); path(0.8, 1);
+      c.strokeStyle = pal.deep; c.globalAlpha = 0.72; path(0, 0);
+      /* the little piles of pushed-back soil */
+      c.fillStyle = pal.rim; c.globalAlpha = 0.9;
+      for (s = LAM / 4; s < len; s += LAM / 2) {
+        var side = Math.sin(s / LAM * TAU) > 0 ? 1 : -1;
+        var p = at(s - 1.4, side * (A + 0.75));
+        var pb = Math.min(big || 1, 1.5);
+        ell(c, p[0], p[1], Math.max(1, 0.55 * ppi * pb), Math.max(0.7, 0.3 * ppi * pb), dir);
+      }
+      c.restore();
+    },
+
+    /* the ground itself: a patch of soft mud (or sand), wx by wy pixels */
+    ground: function (c, x, y, rx, ry, pal, seed, frame) {
+      var R = GG.mulberry32(Math.floor((seed || 0.5) * 99991));
+      c.save();
+      c.fillStyle = pal.base;
+      var pts = [], i;
+      for (i = 0; i < 14; i++) {
+        var a = i / 14 * TAU, w = 1 + (R() - 0.5) * 0.16;
+        pts.push([x + Math.cos(a) * rx * w, y + Math.sin(a) * ry * w]);
+      }
+      /* a smooth edge through the middles of the points */
+      c.beginPath();
+      c.moveTo((pts[13][0] + pts[0][0]) / 2, (pts[13][1] + pts[0][1]) / 2);
+      for (i = 0; i < 14; i++) {
+        var nx = pts[(i + 1) % 14];
+        c.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + nx[0]) / 2, (pts[i][1] + nx[1]) / 2);
+      }
+      c.closePath(); c.fill();
+      if (!frame) {
+        c.fillStyle = pal.wet;
+        ell(c, x + rx * 0.05, y + ry * 0.04, rx * 0.8, ry * 0.72, 0.05);
+        c.fillStyle = pal.fleck; c.globalAlpha = 0.6;
+        for (var k = 0; k < 14; k++) ell(c, x + (R() - 0.5) * rx * 1.6, y + (R() - 0.5) * ry * 1.4, 1 + R() * 1.4, 0.7 + R(), R() * 3);
+        c.globalAlpha = 1; c.fillStyle = pal.sheen;
+        ell(c, x - rx * 0.32, y - ry * 0.3, rx * 0.22, ry * 0.12, -0.15);
+        ell(c, x + rx * 0.3, y + ry * 0.28, rx * 0.15, ry * 0.08, -0.1);
+      }
       c.restore();
     }
   };
@@ -33735,7 +34430,7 @@ ul.tips li{margin-bottom:3px}
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -34299,6 +34994,7 @@ ul.tips li{margin-bottom:3px}
       this.buildMothSheet();       // v1.26, after that, and it rolls no dice
       this.buildBeeHotel();        // v1.29, and it rolls no dice either
       this.buildDipDeck();         // v1.30, last, and no dice
+      this.buildTrackMud();        // v1.32, after that, and no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -34907,6 +35603,137 @@ ul.tips li{margin-bottom:3px}
         this.props.push({ type: 'sign', x: sx, y: sy, r: 22, seed: 0.5, solid: false, rad: 0, label: 'Pond Dipping' });
       }
       this.dipDeck = p;
+    },
+    /* v1.32: patches of soft mud, and of soft sand in the desert, where the
+       animals leave their tracks. About two in each kind of place, more
+       beside the ponds, the river and the marsh, never closer together than
+       a short walk. It takes no random numbers: the spots are tried in an
+       order made from their own position, so nothing else in the world
+       moves. The grass and flowers standing on a patch are cleared away;
+       anything solid, a sign, a thing to pick or a building rules a spot
+       out. */
+    buildTrackMud: function () {
+      var self = this, PL = GG.TRACK_PLACES;
+      this.trackMud = [];
+      if (!PL) return;
+      var RX = 56, RY = 25, CS = 200, GAP = 430;
+      var CAP = { water: 7, garden: 2, orchard: 2, meadow: 3, hill: 2, desert: 2, forest: 3, taiga: 2, mountain: 2,
+        farmyard: 1, dogpark: 1 };
+      var got = {}, out = this.trackMud;
+      var B = {};
+      this.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      function propsNear(x, y) {
+        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
+        }
+        return r;
+      }
+      /* where to look for water round a patch: two rings of eight, the outer one turned half a step */
+      var RING = [];
+      for (var ri = 0; ri < 8; ri++) for (var rr = 0; rr < 2; rr++) {
+        var ra = (ri + rr * 0.5) / 8 * Math.PI * 2, RR = rr ? 92 : 70;
+        RING.push(Math.cos(ra) * (RX + RR - 40), Math.sin(ra) * (RY + RR - 40));
+      }
+      function poolOf(x, y, bm) {
+        var near = null;
+        for (var i = 0; i < RING.length; i += 2) {
+          var k = self.waterKind(x + RING[i], y + RING[i + 1]);
+          if (k === SEA || k === ESTUARY || k === TIDEPOOL) return null;
+          if (k === POND || k === STREAM || k === RIVER || k === MARSH) near = 'water';
+        }
+        if (near) return near;
+        if (bm === undefined) bm = self.biomeAt(x, y);
+        if (!PL[bm]) return null;
+        /* all of it in the one place */
+        if (self.biomeAt(x - RX, y) !== bm || self.biomeAt(x + RX, y) !== bm || self.biomeAt(x, y - RY) !== bm || self.biomeAt(x, y + RY) !== bm) return null;
+        return bm;
+      }
+      function fits(x, y) {
+        var i, j;
+        /* dry ground all over, and a little round it */
+        for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
+          if (self.isWater(x + i * (RX + 14) / 2, y + j * (RY + 12))) return false;
+          if (self.blocked(x + i * RX / 2, y + j * RY * 0.7, 6)) return false;
+        }
+        /* room to stand beside it, one side or the other */
+        if (self.blocked(x - RX - 16, y + 4, 8) && self.blocked(x + RX + 16, y + 4, 8)) return false;
+        var L = propsNear(x, y);
+        for (i = 0; i < L.length; i++) {
+          var q = L[i];
+          /* a tree or bush in front would hide the tracks behind its leaves */
+          if (q.solid && q.y > y && Math.abs(q.x - x) < RX + q.r * 0.7 &&
+              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + RY * 0.3) return false;
+          if (Math.abs(q.x - x) > RX + 18 || q.y < y - RY - 30 || q.y > y + RY + 22) continue;
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        }
+        var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 260) return false;
+        return true;
+      }
+      var STEP = 70, cand = [];
+      for (var gx = 1; gx * STEP < this.W - STEP; gx++) {
+        for (var gy = 1; gy * STEP < this.H - STEP; gy++) {
+          cand.push([gx, gy, GG.hash2(gx, gy, 9321)]);
+        }
+      }
+      cand.sort(function (a, b) { return a[2] - b[2]; });
+      var FINE = { garden: [] }, F = 35;
+      function tryAt(x, y, seed, gap, only, look) {
+        var g2 = gap * gap;
+        for (var m = 0; m < out.length; m++) {
+          var ex = out[m].x - x, ey = (out[m].y - y) * 1.2;
+          if (ex * ex + ey * ey < g2) return false;
+        }
+        var bm = self.biomeAt(x, y);
+        /* a busy little place: keep the closer spots round here for later */
+        if (look && FINE[bm] && !self.isWater(x, y)) {
+          var cx = Math.round(x / F), cy = Math.round(y / F);
+          for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) FINE[bm].push((cx + a) + ',' + (cy + b));
+        }
+        /* nothing left to fill here: skip the looking */
+        if ((got.water || 0) >= CAP.water && (got[bm] || 0) >= (CAP[bm] || 0)) return false;
+        var pool = poolOf(x, y, bm);
+        if (!pool || (only && pool !== only) || (got[pool] || 0) >= (CAP[pool] || 0)) return false;
+        if (!fits(x, y)) return false;
+        got[pool] = (got[pool] || 0) + 1;
+        out.push({ type: 'trackMud', x: Math.round(x), y: Math.round(y), r: RX, rx: RX, ry: RY, seed: seed,
+          solid: false, rad: 0, pool: pool, sand: pool === 'desert', tIdx: out.length });
+        return true;
+      }
+      for (var n = 0; n < cand.length; n++) {
+        tryAt(cand[n][0] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9322) - 0.5) * STEP * 0.8,
+          cand[n][1] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9323) - 0.5) * STEP * 0.8, cand[n][2], GAP, null, true);
+      }
+      /* the garden is small and busy: look closer there, so it gets one too */
+      Object.keys(FINE).forEach(function (want) {
+        if (got[want]) return;
+        var seen = {}, fine = [];
+        FINE[want].forEach(function (key) {
+          if (seen[key]) return;
+          seen[key] = 1;
+          var c = key.split(','), fx = +c[0], fy = +c[1];
+          if (fx < 2 || fy < 2 || fx * F >= self.W - F || fy * F >= self.H - F) return;
+          fine.push([fx, fy, GG.hash2(fx, fy, 9324)]);
+        });
+        fine.sort(function (a, b) { return a[2] - b[2]; });
+        for (var f = 0; f < fine.length && !got[want]; f++) tryAt(fine[f][0] * F, fine[f][1] * F, fine[f][2], 360, want);
+      });
+      /* the grass and flowers standing on each patch go */
+      var dead = new Set();
+      out.forEach(function (p) {
+        propsNear(p.x, p.y).forEach(function (q) {
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
+          var dx = (q.x - p.x) / (RX + 22), dy = (q.y - p.y) / (RY + 20);
+          if (dx * dx + dy * dy < 1) dead.add(q);
+        });
+      });
+      if (dead.size) this._removeProps(dead);
+      out.forEach(function (p) { self.props.push(p); });
     },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {
@@ -45114,6 +45941,487 @@ ul.tips li{margin-bottom:3px}
   }
 })(window.GG = window.GG || {});
 
+/* ==== src/game/tracks.js ==== */
+/* Guin's Garden - v1.32: animal tracks.
+
+   Patches of soft mud lie about the island (sand in the desert), built in
+   world.js. Every morning each one holds a fresh set of tracks from an
+   animal that lives in that place. She looks closely, counts the toes,
+   measures a print with the ruler, and works out who walked there. The
+   tracks she has worked out go on that animal's page in her Friends Book.
+
+   Nothing about a patch is saved; the world makes them the same every
+   time. What she has worked out lives in Save.data.tracks, which an older
+   save does not have yet: it is made the first time she reads a patch.
+     { seen: { kind: n }, read: n, day, today: { patch: kind }, done: { patch: kind } } */
+(function (GG) {
+  'use strict';
+  var $ = GG.$;
+  var TAU = Math.PI * 2;
+  var REACH = 30;
+  /* how many prints out in the world, and on the card */
+  var WORLD_UNITS = { line: 4, walk: 3, paired: 3, over: 2, otter: 2, squirrel: 2, rabbit: 2, bird: 5, turtle: 3, snake: 3 };
+  var CARD_UNITS = { line: 6, walk: 5, paired: 4, over: 4, otter: 3, squirrel: 3, rabbit: 3, bird: 7, turtle: 5, snake: 5 };
+  /* the print shown close up with the ruler: the back one where that is
+     the one the guides measure, or the one that gives it away */
+  var LENS_HIND = { black_bear: 1, cottontail: 1, fox_squirrel: 1, river_otter: 1 };
+
+  function K(k) { return GG.TRACKS ? GG.TRACKS[k] : null; }
+  function order() { return (GG.TRACK_ORDER || []).filter(function (k) { return !!K(k); }); }
+  function art(name) { return (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name; }
+  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function showDef(k) { var T = K(k); return T && GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[T.show] : null; }
+
+  var Tr = GG.Tracks = {
+    open_: false,
+    cur: null,          // the card: { p, k, opts, wrong, solved, said }
+    view: null,         // the kind shown in the info box (may be one from the list)
+    tapped: null,       // she tapped this patch, so it wins over NET there
+    hinted: false,
+    _day: -1, _kinds: null,
+
+    /* ---------- the saved part ---------- */
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.tracks || typeof d.tracks !== 'object') d.tracks = {};
+      var D = d.tracks;
+      if (!D.seen || typeof D.seen !== 'object') D.seen = {};
+      if (!D.done || typeof D.done !== 'object') D.done = {};
+      if (!(D.read >= 0)) D.read = 0;
+      return D;
+    },
+    peek: function () {
+      var D = GG.Save.data.tracks;
+      return D && typeof D === 'object' && D.seen ? D : null;
+    },
+    has: function (k) { var D = this.peek(); return !!(D && D.seen[k] > 0); },
+    times: function (k) { var D = this.peek(); return (D && D.seen[k]) || 0; },
+    foundCount: function () { var self = this; return order().filter(function (k) { return self.has(k); }).length; },
+    kinds: function () { return order(); },
+    /* which kind of track belongs to a friend in the Friends Book */
+    kindFor: function (def) {
+      if (!def || !GG.TRACKS) return null;
+      for (var k in GG.TRACKS) {
+        var T = GG.TRACKS[k];
+        if (T.credit.indexOf(def.id) >= 0 || (T.family && T.family === def.family)) return k;
+      }
+      return null;
+    },
+
+    /* ---------- the patches ---------- */
+    list: function () { return (GG.World && GG.World.trackMud) || []; },
+    /* who walked across each patch today: fixed for the day, and the ones
+       she has not worked out yet turn up more often */
+    today: function () {
+      var day = GG.Time.day, list = this.list();
+      if (this._day === day && this._kinds && this._n === list.length) return this._kinds;
+      var D = this.peek(), kinds = {}, i;
+      if (D && D.day === day && D.today && typeof D.today === 'object') {
+        for (i in D.today) if (K(D.today[i])) kinds[i] = D.today[i];
+      }
+      for (i = 0; i < list.length; i++) {
+        var p = list[i];
+        if (kinds[p.tIdx]) continue;
+        var pool = ((GG.TRACK_PLACES || {})[p.pool] || []).filter(function (k) { return !!K(k); });
+        if (!pool.length) continue;
+        var un = pool.filter(function (k) { return !(D && D.seen[k] > 0); });
+        var use = un.length && GG.hash2(day, p.tIdx, 5101) < 0.7 ? un : pool;
+        kinds[p.tIdx] = use[Math.floor(GG.hash2(day, p.tIdx, 5102) * use.length) % use.length];
+      }
+      if (D) {
+        if (D.day !== day) { D.day = day; D.done = {}; }
+        D.today = kinds;
+      }
+      this._day = day; this._kinds = kinds; this._n = list.length;
+      return kinds;
+    },
+    kindOf: function (p) { return this.today()[p.tIdx] || null; },
+    doneToday: function (p) {
+      var D = this.peek();
+      return !!(D && D.day === GG.Time.day && D.done && D.done[p.tIdx]);
+    },
+    near: function (P) {
+      var L = this.list(), best = null, bd = 1e9;
+      for (var i = 0; i < L.length; i++) {
+        var p = L[i], dx = P.x - p.x, dy = P.y - p.y;
+        if (dx > 120 || dx < -120 || dy > 80 || dy < -80) continue;
+        /* how far outside the patch's edge she is */
+        var e = Math.sqrt((dx / p.rx) * (dx / p.rx) + (dy / p.ry) * (dy / p.ry));
+        var d = e > 1 ? Math.sqrt(dx * dx + dy * dy) * (1 - 1 / e) : -1;
+        if (d > REACH) continue;
+        if (!this.kindOf(p)) continue;
+        if (d < bd) { bd = d; best = p; }
+      }
+      return best;
+    },
+    at: function (x, y) {
+      var L = this.list();
+      for (var i = 0; i < L.length; i++) {
+        var p = L[i], dx = (x - p.x) / (p.rx + 6), dy = (y - p.y) / (p.ry + 6);
+        if (dx * dx + dy * dy < 1 && this.kindOf(p)) return p;
+      }
+      return null;
+    },
+    /* where to stand to look: beside it, not on it */
+    front: function (p, P) {
+      var W = GG.World, side = p.rx + 16;
+      var tries = (P && P.x < p.x) ? [[-side, 4], [side, 4]] : [[side, 4], [-side, 4]];
+      tries.push([0, p.ry + 16]);
+      for (var i = 0; i < tries.length; i++) {
+        var x = p.x + tries[i][0], y = p.y + tries[i][1];
+        if (!W.blocked(x, y, 8) && !W.isWater(x, y)) return { x: x, y: y };
+      }
+      return { x: p.x, y: p.y + p.ry + 16 };
+    },
+
+    /* ---------- the button and the prompt ---------- */
+    labelOf: function () { return ['LOOK', 'at the tracks']; },
+    promptOf: function (p) {
+      if (this.doneToday(p)) {
+        var T = K(this.kindOf(p));
+        return 'You worked these out today: ' + (T ? T.name : 'an animal') + ' tracks. Fresh ones tomorrow';
+      }
+      return p.sand ? 'Tap to look at the tracks in the sand' : 'Tap to look at the tracks in the mud';
+    },
+    act: function (p) {
+      GG.Input.clearTarget();
+      this.tapped = null;
+      GG.Sfx.click();
+      var P = GG.Player;
+      if (P) {
+        var a = Math.atan2(p.y - P.y, p.x - P.x);
+        P.angle = a;
+        P.dir = (a > -Math.PI / 4 && a <= Math.PI / 4) ? 'right' : (a > Math.PI / 4 && a <= 3 * Math.PI / 4) ? 'down' :
+          (a > -3 * Math.PI / 4 && a <= -Math.PI / 4) ? 'up' : 'left';
+      }
+      this.open(p);
+    },
+    update: function (dt, P) {
+      if (this.tapped && !GG.Input.moveTarget && this.near(P) !== this.tapped) this.tapped = null;
+      if (!this.hinted && !this.peek()) {
+        var h = this.near(P);
+        if (h && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+          this.hinted = true;
+          GG.UI.toast('Look, animal tracks in the ' + (h.sand ? 'sand' : 'mud') + '! Tap them to work out who walked here.', 4400);
+        }
+      }
+    },
+
+    /* ---------- the card ---------- */
+    open: function (p) {
+      var k = this.kindOf(p);
+      if (!k) return;
+      var D = this.data();
+      this.today();   // keeps today's tracks with the save from now on
+      var T = K(k), alike = (T.alike || []).filter(function (a) { return !!K(a) && a !== k; });
+      /* two look-alikes, and the right one in a different place each time */
+      var h = GG.hash2(GG.Time.day, p.tIdx, 5103);
+      var two = alike.length > 2 ? (h < 0.5 ? alike.slice(0, 2) : [alike[0], alike[2]]) : alike.slice(0, 2);
+      var opts = two.slice();
+      opts.splice(Math.floor(GG.hash2(GG.Time.day, p.tIdx, 5104) * (opts.length + 1)) % (opts.length + 1), 0, k);
+      var solved = !!(D.done[p.tIdx]);
+      this.cur = { p: p, k: k, opts: opts, wrong: {}, solved: solved, said: '', fresh: false,
+        dir: GG.hash2(p.tIdx, 3, 5105) < 0.5 ? -0.16 : 0.12 };
+      this.view = solved ? k : null;
+      this.open_ = true;
+      this.render();
+      GG.UI.open('screen-tracks');
+      var body = document.querySelector('#screen-tracks .body');
+      if (body) body.scrollTop = 0;
+    },
+    close: function () { this.open_ = false; this.cur = null; this.view = null; },
+    pick: function (k) {
+      var c = this.cur;
+      if (!c || c.solved || c.wrong[k]) return;
+      var T = K(k);
+      if (k !== c.k) {
+        c.wrong[k] = true;
+        GG.Sfx.click();
+        c.said = 'Not ' + art(T.name) + '. ' + T.name + ' tracks look like this: ' + lc(T.tell) + ' Look again!';
+        this.render();
+        return;
+      }
+      var kinds = this.today(), D = this.data(), R = K(c.k);
+      /* the first tracks she reads start the record: keep today's in it */
+      if (D.day !== GG.Time.day) { D.day = GG.Time.day; D.done = {}; }
+      D.today = kinds;
+      c.solved = true;
+      D.done[c.p.tIdx] = c.k;
+      D.read++;
+      var first = !(D.seen[c.k] > 0);
+      D.seen[c.k] = (D.seen[c.k] || 0) + 1;
+      c.fresh = first;
+      c.said = 'Yes! ' + art(R.name).replace(/^a/, 'A') + ' walked here.';
+      this.view = c.k;
+      GG.Save.save();
+      if (first && GG.Sfx.unlocked) GG.Sfx.unlocked(); else GG.Sfx.click();
+      if (GG.Favours) GG.Favours.note('tracks');
+      this.render();
+    },
+    /* a kind from the list, to read about again */
+    show: function (k) {
+      if (!this.has(k)) return;
+      GG.Sfx.click();
+      this.view = k;
+      this.render();
+      var box = $('tk-info');
+      if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* old browsers */ } }
+    },
+    render: function () {
+      var c = this.cur, self = this;
+      if (!this.open_ || !c || !$('screen-tracks')) return;
+      var D = this.peek() || this.data(), T = K(c.k), pal = c.p.sand ? GG.TrackArt.SAND : GG.TrackArt.MUD;
+      this.drawMud($('tk-mud'), c.k, pal, c.dir, c.p.seed);
+      this.drawLens($('tk-lens'), c.k, pal);
+      $('tk-kick').textContent = c.solved ? (c.fresh ? 'New tracks worked out!' : 'Tracks worked out') : ('Fresh in the ' + (c.p.sand ? 'sand' : 'mud') + ' today');
+      $('tk-kick').classList.toggle('new', !!(c.solved && c.fresh));
+      $('tk-q').textContent = c.solved ? T.name + ' tracks' : 'Who walked here?';
+      $('tk-hint').textContent = c.solved ? (T.size || T.tell) : 'Count the toes, look for claw marks, and measure a print with the ruler.';
+      var acts = $('tk-acts');
+      acts.innerHTML = '';
+      c.opts.forEach(function (k) {
+        var O = K(k), def = showDef(k), right = c.solved && k === c.k;
+        var b = GG.el('button', 'btn tk-pick' + (c.wrong[k] ? ' wrong' : '') + (right ? ' right' : ''));
+        if (c.wrong[k] || c.solved) b.disabled = true;
+        if (def && GG.Book && GG.Book.thumb) {
+          var th = GG.Book.thumb(def, 52, 44);
+          th.className = 'tk-thumb';
+          b.appendChild(th);
+        }
+        b.appendChild(GG.el('span', 'tk-who', O.name));
+        if (c.wrong[k]) b.appendChild(GG.el('span', 'tk-mark', '✗'));
+        if (right) b.appendChild(GG.el('span', 'tk-mark', '✓'));
+        b.addEventListener('click', function () { self.pick(k); });
+        acts.appendChild(b);
+      });
+      var say = $('tk-say');
+      say.textContent = c.said;
+      say.className = c.solved ? 'yes' : (c.said ? 'no' : '');
+      say.style.display = c.said ? '' : 'none';
+
+      /* all about the one she worked out, or one tapped in the list */
+      var v = this.view, info = $('tk-info');
+      if (!v) info.style.display = 'none';
+      else {
+        var V = K(v), n = D.seen[v] || 0;
+        info.style.display = '';
+        this.drawPrints($('tk-pic'), v, 'mud');
+        $('tk-name').textContent = V.name;
+        $('tk-size').textContent = V.size ? 'Real size: ' + lc(V.size) : '';
+        $('tk-size').style.display = V.size ? '' : 'none';
+        $('tk-tell').textContent = V.tell;
+        var fl = $('tk-facts');
+        fl.innerHTML = '';
+        V.facts.forEach(function (f) { fl.appendChild(GG.el('li', '', f)); });
+        var names = V.family === 'dog' ? 'every dog' : V.credit.map(function (id) {
+          var a = GG.ANIMAL_BY_ID[id]; return a ? a.name : id;
+        }).join(', ');
+        $('tk-book').textContent = 'Worked out ' + (n === 1 ? 'once' : n + ' times') + '. You can find them on the page for ' +
+          names + ' in your Friends Book.';
+      }
+
+      var rl = $('tk-rules');
+      if (!rl.children.length) (GG.TRACK_RULES || []).forEach(function (r) { rl.appendChild(GG.el('li', '', r)); });
+
+      var kl = $('tk-kinds'), all = order(), got = 0;
+      kl.innerHTML = '';
+      all.forEach(function (k) {
+        var has = D.seen[k] > 0, O = K(k);
+        if (has) got++;
+        var row = GG.el('div', 'favrow tkrow' + (has ? ' done' : '') + (v === k ? ' on' : ''));
+        var cv = document.createElement('canvas'); cv.width = 128; cv.height = 112;
+        self.drawPrints(cv, k, has ? 'mud' : 'grey');
+        row.appendChild(cv);
+        var tx = GG.el('div', 'grow');
+        tx.appendChild(GG.el('div', 'who', has ? (D.seen[k] === 1 ? 'worked out once' : 'worked out ' + D.seen[k] + ' times') : 'not found yet'));
+        tx.appendChild(GG.el('div', 'what', has ? O.name : '???'));
+        tx.appendChild(GG.el('div', 'why', has ? O.tell : 'Keep looking in soft mud and sand.'));
+        row.appendChild(tx);
+        row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
+        if (has) row.addEventListener('click', function () { self.show(k); });
+        kl.appendChild(row);
+      });
+      $('tk-count').textContent = got + ' of ' + all.length + ' kinds of tracks worked out' +
+        (D.read ? ', from ' + D.read + (D.read === 1 ? ' patch.' : ' patches.') : '.');
+    },
+
+    /* ---------- pictures ---------- */
+    /* the mud on the card, with the whole trail across it */
+    drawMud: function (cv, k, pal, dir, seed) {
+      if (!cv) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = K(k), TA = GG.TrackArt;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = pal.base; c.fillRect(0, 0, W, H);
+      TA.ground(c, W / 2, H / 2, W * 0.47, H * 0.42, { base: pal.wet, wet: pal.wet, fleck: pal.fleck, sheen: pal.sheen }, seed);
+      var units = CARD_UNITS[T.gait] || 4, len = TA.span(k, units);
+      var ppi = Math.min((W - 70) / len, 46 / Math.max(T.front, T.hind));
+      TA.trail(c, k, units, W / 2, H / 2, ppi, dir, pal);
+      /* which way it was going is part of the puzzle, so no arrow; just a
+         little label of the scale */
+      c.fillStyle = 'rgba(255,255,255,0.75)';
+      c.font = '700 15px system-ui, sans-serif';
+      c.textAlign = 'right';
+      c.fillText('the whole trail', W - 12, H - 12);
+    },
+    /* one print close up, with a ruler in inches under it */
+    drawLens: function (cv, k, pal) {
+      if (!cv) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = K(k), TA = GG.TrackArt;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      c.save();
+      c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 2, 0, TAU); c.clip();
+      c.fillStyle = pal.wet; c.fillRect(0, 0, W, H);
+      var hind = !!LENS_HIND[k], Lin = hind ? T.hind : T.front;
+      var tall = Lin * ((k === 'mule_deer' || k === 'moose') ? 1.5 : 1.05);
+      var ppi, cy = H * 0.41;
+      if (T.gait === 'turtle' || T.gait === 'snake') {
+        ppi = T.gait === 'turtle' ? 20 : 15;
+        c.save(); c.beginPath(); c.rect(0, 0, W, H * 0.74); c.clip();
+        TA.trail(c, k, 2, W / 2, cy, ppi, -Math.PI / 2, pal);
+        c.restore();
+      } else {
+        ppi = Math.min(128 / tall, 78);
+        var off = (k === 'mule_deer' || k === 'moose') ? -Lin * ppi * 0.14 : 0;
+        TA.print(c, k, hind, W / 2, cy + off, Lin * ppi, -Math.PI / 2, 1, pal);
+      }
+      c.restore();
+      this.ruler(c, W, H, ppi);
+      c.strokeStyle = '#5b4631'; c.lineWidth = 4;
+      c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 2, 0, TAU); c.stroke();
+    },
+    ruler: function (c, W, H, ppi) {
+      var y0 = H * 0.75, h = 26, inches = Math.floor((W * 0.84) / ppi);
+      if (inches < 1) inches = 1;
+      var len = inches * ppi, x0 = (W - len) / 2;
+      c.save();
+      c.fillStyle = '#f6edcf'; c.strokeStyle = '#7b6440'; c.lineWidth = 1.5;
+      c.beginPath(); c.rect(x0 - 6, y0, len + 12, h); c.fill(); c.stroke();
+      c.strokeStyle = '#3a2c18'; c.fillStyle = '#3a2c18';
+      c.font = '700 12px system-ui, sans-serif'; c.textAlign = 'center';
+      var step = ppi > 40 ? 0.25 : (ppi > 18 ? 0.5 : 1);
+      for (var i = 0; i <= inches / step + 0.001; i++) {
+        var v = i * step, x = x0 + v * ppi, whole = Math.abs(v - Math.round(v)) < 1e-6;
+        var tl = whole ? 11 : (Math.abs(v * 2 - Math.round(v * 2)) < 1e-6 ? 7 : 4);
+        c.lineWidth = whole ? 1.6 : 1;
+        c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + tl); c.stroke();
+        if (whole && (inches <= 6 || v % 2 === 0)) c.fillText(String(Math.round(v)), x, y0 + 23);
+      }
+      c.font = '700 11px system-ui, sans-serif';
+      c.fillStyle = '#fff';
+      c.fillText('inches', W / 2, y0 + h + 15);
+      c.restore();
+    },
+    /* the little picture for a row, or a friend's page: front and back
+       prints side by side (or a bit of trail) */
+    drawPrints: function (cv, k, look) {
+      if (!cv) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = K(k), TA = GG.TrackArt;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      var pal = TA.MUD;
+      c.fillStyle = pal.wet;
+      TA.ground(c, W / 2, H / 2, W * 0.47, H * 0.44, { base: pal.base, wet: pal.wet, fleck: pal.fleck, sheen: 'rgba(0,0,0,0)' }, 0.4, true);
+      if (T.gait === 'turtle' || T.gait === 'snake') {
+        c.save();
+        c.beginPath(); c.ellipse(W / 2, H / 2, W * 0.42, H * 0.39, 0, 0, Math.PI * 2); c.clip();
+        TA.trail(c, k, 1, W / 2, H / 2, H / 7.5, -Math.PI / 2, pal);
+        c.restore();
+      } else {
+        var big = Math.max(T.front, T.hind), Lp = H * 0.72;
+        var two = Math.abs(T.front - T.hind) > 0.3 || k === 'raccoon' || k === 'black_bear' || k === 'fox_squirrel';
+        if (two) {
+          TA.print(c, k, false, W * 0.31, H / 2, Lp * T.front / big * (k === 'mule_deer' || k === 'moose' ? 0.7 : 0.92), -Math.PI / 2, 1, pal);
+          TA.print(c, k, true, W * 0.69, H / 2, Lp * T.hind / big * 0.92, -Math.PI / 2, -1, pal);
+        } else {
+          TA.print(c, k, false, W / 2, H / 2 - (k === 'mule_deer' || k === 'moose' ? H * 0.08 : 0),
+            Lp * (k === 'mule_deer' || k === 'moose' ? 0.68 : 0.88), -Math.PI / 2, 1, pal);
+        }
+      }
+      if (look === 'grey') {
+        c.save();
+        c.globalCompositeOperation = 'source-in';
+        c.fillStyle = '#c3ccbb'; c.fillRect(0, 0, W, H);
+        c.restore();
+      }
+    },
+
+    /* ---------- for the Friends Book ---------- */
+    bookBox: function (def) {
+      var k = this.kindFor(def);
+      if (!k) return null;
+      var T = K(k), has = this.has(k), n = this.times(k);
+      var box = GG.el('div', 'foodchain tk-book');
+      box.appendChild(GG.el('b', null, 'Its tracks'));
+      var row = GG.el('div', 'tk-bookrow');
+      var cv = document.createElement('canvas'); cv.width = 128; cv.height = 112;
+      this.drawPrints(cv, k, has ? 'mud' : 'grey');
+      row.appendChild(cv);
+      var tx = GG.el('div', 'grow');
+      if (has) {
+        tx.appendChild(GG.el('div', 'fcline', T.tell));
+        if (T.size) tx.appendChild(GG.el('div', 'fcnote', 'Real size: ' + lc(T.size)));
+        tx.appendChild(GG.el('div', 'fcnote', 'You have worked out ' + (T.family === 'dog' ? 'dog' : 'its') + ' tracks ' +
+          (n === 1 ? 'once.' : n + ' times.')));
+      } else {
+        tx.appendChild(GG.el('div', 'fcline', 'You have not worked out its tracks yet.'));
+        tx.appendChild(GG.el('div', 'fcnote', 'Look for patches of soft mud and sand. Fresh tracks turn up in them every day.'));
+      }
+      row.appendChild(tx);
+      box.appendChild(row);
+      return box;
+    },
+
+    /* ---------- out in the world ---------- */
+    _pics: new Map(),
+    drawPatch: function (c, x, y, p) {
+      var k = this.kindOf(p), m = c.getTransform ? c.getTransform() : null;
+      var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
+      s = Math.round(s * 4) / 4;
+      if (!(s >= 0.5 && s <= 8)) s = 1;
+      var key = p.tIdx + '|' + (k || '-') + '|' + s, e = this._pics.get(key);
+      var w = p.rx * 2 + 8, h = p.ry * 2 + 8;
+      if (!e) {
+        e = document.createElement('canvas');
+        e.width = Math.max(1, Math.ceil(w * s)); e.height = Math.max(1, Math.ceil(h * s));
+        var g = e.getContext('2d');
+        g.setTransform(s, 0, 0, s, 0, 0);
+        this.paintPatch(g, w / 2, h / 2, p, k);
+        this._pics.set(key, e);
+        if (this._pics.size > 48) this._pics.delete(this._pics.keys().next().value);
+      }
+      c.drawImage(e, x - w / 2, y - h / 2, w, h);
+    },
+    paintPatch: function (g, x, y, p, k) {
+      var TA = GG.TrackArt, pal = p.sand ? TA.SAND : TA.MUD;
+      TA.ground(g, x, y, p.rx, p.ry, pal, p.seed);
+      if (!k) return;
+      var T = K(k), units = WORLD_UNITS[T.gait] || 3, len = TA.span(k, units);
+      var ppi = Math.min((p.rx * 2 - 18) / len, 3.4);
+      var big = Math.max(1.35, Math.min(3.2, 9 / (Math.max(T.front, T.hind) * ppi)));
+      var dir = (GG.hash2(p.tIdx, 7, 5106) < 0.5 ? Math.PI : 0) + (p.seed - 0.5) * 0.5;
+      g.save();
+      g.beginPath(); g.ellipse(x, y, p.rx * 0.97, p.ry * 0.9, 0, 0, TAU); g.clip();
+      TA.trail(g, k, units, x, y, ppi, dir, pal, { big: big });
+      g.restore();
+    },
+
+    init: function () {
+      var self = this;
+      document.querySelectorAll('[data-close="screen-tracks"]').forEach(function (e) {
+        e.addEventListener('click', function () { self.close(); });
+      });
+    }
+  };
+
+  if (GG.Props) {
+    GG.Props.trackMud = function (c, x, y, r, t, seed, label, p) {
+      if (p) Tr.drawPatch(c, x, y, p);
+    };
+  }
+})(window.GG = window.GG || {});
+
 /* ==== src/ui/ui.js ==== */
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
@@ -46012,6 +47320,7 @@ ul.tips li{margin-bottom:3px}
   var Book = GG.Book = {
     tab: 'bugs',
     BOOKS: BOOKS,
+    thumb: thumb,   // v1.32: the tracks card shows the friends to choose from
 
     /* open() with no book named shows the contents page */
     open: function (tab) {
@@ -46625,6 +47934,10 @@ ul.tips li{margin-bottom:3px}
             + 'horses are hurt on the head.</span>';
           det.appendChild(ride);
         }
+
+        /* v1.32: its tracks, once she has worked them out in the mud */
+        var tbox = GG.Tracks && GG.Tracks.bookBox ? GG.Tracks.bookBox(def) : null;
+        if (tbox) det.appendChild(tbox);
 
         /* silly hats */
         var hh = GG.el('div', 'hat-head', 'Silly hats');
@@ -50246,6 +51559,9 @@ ul.tips li{margin-bottom:3px}
   /* v1.31: the pond-dipping platform, and the logs and stones */
   ASKS.push({ id: 'dip', group: 'find', need: 1, text: 'Go pond dipping at the Lily Pond', why: 'Tell me who was in your tray!',
     test: function (k) { return k === 'dip'; } });
+  /* v1.32: the animal tracks in the mud */
+  ASKS.push({ id: 'tracks', group: 'find', need: 1, text: 'Find some animal tracks and work out who made them', why: 'Tell me who walked by!',
+    test: function (k) { return k === 'tracks'; } });
   ASKS.push({ id: 'putback', group: 'kind', need: 1, text: 'Look under a log or a flat stone, then put it back gently', why: 'It is somebody’s home under there.',
     test: function (k) { return k === 'putback'; } });
   ASKS.push({ id: 'hello', group: 'kind', need: 1, text: 'Say hello to an animal, the proper way', why: 'Remember your good manners!',
@@ -50756,7 +52072,7 @@ ul.tips li{margin-bottom:3px}
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -50768,6 +52084,8 @@ ul.tips li{margin-bottom:3px}
       else if (GG.Dip && (tapDip = GG.Dip.at(tap.x, tap.y))) { var df = GG.Dip.front(); GG.Input.walkTo(df.x, df.y); GG.Dip.tapped = true; }
       /* v1.27: and a tap on a log or a flat stone walks her up beside it */
       else if (GG.Under && (tapUnder = GG.Under.at(tap.x, tap.y))) { var uf = GG.Under.front(tapUnder, P); GG.Input.walkTo(uf.x, uf.y); GG.Under.tapped = tapUnder; }
+      /* v1.32: and a tap on a patch of tracks walks her up beside it */
+      else if (GG.Tracks && (tapTracks = GG.Tracks.at(tap.x, tap.y))) { var tf = GG.Tracks.front(tapTracks, P); GG.Input.walkTo(tf.x, tf.y); GG.Tracks.tapped = tapTracks; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -50809,6 +52127,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Hotel) GG.Hotel.update(dt, P);   // v1.29: the bee hotel
     if (GG.Under) GG.Under.update(dt, P);   // v1.27: logs and stones to look under
     if (GG.Dip) GG.Dip.update(dt, P);   // v1.30: the dipping platform
+    if (GG.Tracks) GG.Tracks.update(dt, P);   // v1.32: animal tracks in the mud
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -50875,6 +52194,13 @@ ul.tips li{margin-bottom:3px}
     if (dipAt && !GG.Dip.tapped && GG.Critters.catchableNear(P, 34)) dipAt = null;
     if (dipAt && pickable && pickable === GG.Orchard.wanted) dipAt = null;
     if (dipAt) { pickable = null; yardAt = null; }
+    /* v1.32: a patch of animal tracks - unless a bug is right there (NET),
+       and unless she tapped the patch itself */
+    var tracksAt = (GG.Tracks && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Tracks.near(P) : null;
+    if (tracksAt && tracksAt !== GG.Tracks.tapped && GG.Critters.catchableNear(P, 34)) tracksAt = null;
+    if (tracksAt && pickable && pickable === GG.Orchard.wanted) tracksAt = null;
+    if (tracksAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -50912,6 +52238,7 @@ ul.tips li{margin-bottom:3px}
       if (hotelAt) { GG.Hotel.act(); return; }
       if (underAt) { GG.Under.act(underAt); return; }
       if (dipAt) { GG.Dip.act(); return; }
+      if (tracksAt) { GG.Tracks.act(tracksAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -50958,8 +52285,9 @@ ul.tips li{margin-bottom:3px}
             : (hotelAt ? GG.Hotel.promptOf()
             : (underAt ? GG.Under.promptOf(underAt)
             : (dipAt ? GG.Dip.promptOf()
+            : (tracksAt ? GG.Tracks.promptOf(tracksAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -50974,6 +52302,7 @@ ul.tips li{margin-bottom:3px}
     else if (hotelAt) { var hl = GG.Hotel.labelOf(); setActionLabel(hl[0], hl[1]); }
     else if (underAt) { var ul = GG.Under.labelOf(underAt); setActionLabel(ul[0], ul[1]); }
     else if (dipAt) { var dl = GG.Dip.labelOf(); setActionLabel(dl[0], dl[1]); }
+    else if (tracksAt) { var tl = GG.Tracks.labelOf(); setActionLabel(tl[0], tl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -52153,6 +53482,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Hotel) GG.Hotel.init();   // v1.29
     if (GG.Under) GG.Under.init();   // v1.27: logs and stones to look under
     if (GG.Dip) GG.Dip.init();   // v1.30: pond dipping
+    if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();
