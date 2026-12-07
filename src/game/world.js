@@ -304,6 +304,7 @@
     telescopes: [],      // v1.21: where she can look up at the night sky
     board: null,         // v1.22: the Favour Board by the cottage
     mothSheet: null,     // v1.26: the white sheet by the creek, for moths at night
+    beeHotel: null,      // v1.29: the bee hotel at the corner of her front garden
     CHUNK: 400,
     pond: POND_E,
     flow: FLOW,
@@ -804,6 +805,7 @@
       this._clearAroundPickables();
       this.buildTelescopes(add);   // v1.21, last of all, so nothing else moves
       this.buildMothSheet();       // v1.26, after that, and it rolls no dice
+      this.buildBeeHotel();        // v1.29, last, and it rolls no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1327,6 +1329,34 @@
         this._addSolid(post);
       }
       this.mothSheet = p;
+    },
+    /* v1.29: the bee hotel. A little wooden house on a post, out past the
+       right-hand end of her garden fence, facing the morning sun the way bee
+       hotels should. It takes no random numbers either, so nothing else in
+       the world moves; the flowers and grass standing where it goes, and on
+       the patch in front where she stands to look, are cleared away. */
+    buildBeeHotel: function () {
+      var spots = [[4952, 2506], [4958, 2500], [4946, 2512], [4966, 2508], [4940, 2500]];
+      var at = null;
+      for (var i = 0; i < spots.length && !at; i++) {
+        var s = spots[i], ok = !this.blocked(s[0], s[1], 24) && !this.isWater(s[0], s[1]);
+        if (ok && this.blocked(s[0], s[1] + 24, 9)) ok = false;
+        if (ok) this.props.forEach(function (q) {
+          if (ok && (q.type === 'sign' || q.pick) && Math.abs(q.x - s[0]) < 30 && q.y > s[1] - 20 && q.y < s[1] + 40) ok = false;
+        });
+        if (ok) at = s;
+      }
+      if (!at) at = spots[0];
+      var dead = new Set();
+      this.props.forEach(function (q) {
+        if (q.solid || q.type === 'sign' || q.pick || q.type === 'house') return;
+        if (Math.abs(q.x - at[0]) < 30 && q.y > at[1] - 14 && q.y < at[1] + 40) dead.add(q);
+      });
+      if (dead.size) this._removeProps(dead);
+      var p = { type: 'beeHotel', x: at[0], y: at[1], r: 20, seed: 0.3, solid: true, rad: 6 };
+      this.props.push(p);
+      this._addSolid(p);
+      this.beeHotel = p;
     },
     /* is she standing in front of this thing (a telescope, the board)? */
     standingAt: function (p, x, y, reach) {

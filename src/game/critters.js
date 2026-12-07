@@ -224,7 +224,7 @@
             var bestD = 150, target = null;
             for (var q = 0; q < this.list.length; q++) {
               var o2 = this.list[q];
-              if (o2 === b || !GG.hunts(d.id, o2.def.id)) continue;
+              if (o2 === b || o2.hid || !GG.hunts(d.id, o2.def.id)) continue;
               var dd = GG.dist(b.x, b.y, o2.x, o2.y);
               if (dd < bestD) { bestD = dd; target = o2; }
             }
@@ -232,7 +232,7 @@
           }
         }
         if (b.prey && b.flee <= 0) {
-          if (this.list.indexOf(b.prey) < 0) { b.prey = null; }
+          if (this.list.indexOf(b.prey) < 0 || b.prey.hid) { b.prey = null; }
           else {
             var pd = GG.dist(b.x, b.y, b.prey.x, b.prey.y);
             if (pd > 160) { b.prey = null; }
@@ -345,6 +345,7 @@
         /* v1.26: one that came to the lit moth sheet flies to it and stays */
         if (b.sheetHome && GG.MothSheet) GG.MothSheet.pull(b, dt);
         if (b.underHome && GG.Under) GG.Under.pull(b, dt);   // v1.27: found under a log or stone
+        if (b.hotel && GG.Hotel) GG.Hotel.pull(b, dt);   // v1.29: a mother at work at the bee hotel
 
         var nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
         var onWater = d.behavior === 'skim';
@@ -388,7 +389,7 @@
     catchableNear: function (player, radius) {
       for (var i = 0; i < this.list.length; i++) {
         var b = this.list[i];
-        if (b.def.lookOnly || b.angry > 0) continue;
+        if (b.def.lookOnly || b.angry > 0 || b.hid) continue;
         if (GG.dist(b.x, b.y - (b.z || 0) * 0.5, player.x, player.y - 10) < radius) return b;
       }
       return null;
@@ -400,7 +401,7 @@
       for (var i = 0; i < this.list.length; i++) {
         var b = this.list[i];
         /* the look-only ones are never in the net, whatever she swings at */
-        if (b.def.lookOnly) continue;
+        if (b.def.lookOnly || b.hid) continue;   // v1.29: or tucked away inside the bee hotel
         var dz = Math.max(0, b.z - 26) * 0.8;
         var d = GG.dist(b.x, b.y - b.z * 0.5, n.x, n.y) + dz;
         /* v1.26: one sitting up on the moth sheet is where it is drawn */
@@ -444,7 +445,7 @@
       var n = 0;
       for (var i = 0; i < this.list.length; i++) {
         var b = this.list[i];
-        if (!b.def.sting || b.angry > 0) continue;
+        if (!b.def.sting || b.angry > 0 || b.hid) continue;
         if (GG.dist(b.x, b.y - b.z * 0.5, x, y) < radius) {
           b.angry = GG.rand(5.5, 7.5);
           b.flee = 0; b.alert = 0;
@@ -531,6 +532,7 @@
       var dark = GG.Time.isDark();
       for (var i = 0; i < this.list.length; i++) {
         var b = this.list[i];
+        if (b.hid) continue;   // v1.29: inside a tunnel of the bee hotel
         var sx = b.x - cam.x, sy = b.y - cam.y;
         if (sx < -60 || sy < -60 || sx > GG.view.w + 60 || sy > GG.view.h + 60) continue;
         /* v1.26: on the moth sheet it sits head up, wings open, and casts

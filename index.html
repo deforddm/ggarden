@@ -303,6 +303,36 @@
       <footer><button class="btn primary grow" data-close="screen-sheet">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.29: the bee hotel at the corner of her garden (src/game/beehotel.js fills it) -->
+  <div class="panel hidden" id="screen-hotel">
+    <div class="sheet">
+      <header><h2>The Bee Hotel</h2><button class="x" data-close="screen-hotel">&times;</button></header>
+      <div class="body">
+        <div id="bh-top">
+          <canvas id="bh-art" width="240" height="224"></canvas>
+          <div class="grow">
+            <div class="kick" id="bh-kick"></div>
+            <div id="bh-name"></div>
+            <div id="bh-state" class="note"></div>
+          </div>
+        </div>
+        <div id="bh-acts"></div>
+        <div id="bh-peekbox">
+          <div class="favhead" id="bh-peekname"></div>
+          <div id="bh-peekcard">
+            <canvas id="bh-peek" width="600" height="140"></canvas>
+            <div id="bh-peekline"></div>
+            <button class="btn small" id="bh-peeknext">Next tunnel &rsaquo;</button>
+          </div>
+        </div>
+        <div class="favhead">Who lives here?</div>
+        <p class="note bh-why">Most bees do not live in hives. They live alone: each mother makes her own nest for her own babies. Some of them nest in holes in old wood or in hollow stems, so a bee hotel is a whole street of front doors for them.</p>
+        <div class="note" id="bh-count" style="margin:0 2px 8px"></div>
+        <div id="bh-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-hotel">Back to the garden</button></footer>
+    </div>
+  </div>
   <div class="panel hidden" id="screen-rank">
     <div id="rank-card">
       <div id="rank-kicker">You went up a rank!</div>
@@ -529,6 +559,7 @@
 <script src="src/data/pickables.js"></script>
 <script src="src/data/beds.js"></script>
 <script src="src/data/lifecycle.js"></script>
+<script src="src/data/beehotel.js"></script>
 <script src="src/data/looks.js"></script>
 <script src="src/data/homedecor.js"></script>
 <script src="src/data/stars.js"></script>
@@ -563,6 +594,7 @@
 <script src="src/game/lifecycle.js"></script>
 <script src="src/game/mothsheet.js"></script>
 <script src="src/game/underlogs.js"></script>
+<script src="src/game/beehotel.js"></script>
 <script src="src/ui/ui.js"></script>
 <script src="src/ui/fx-ui.js"></script>
 <script src="src/ui/book.js"></script>

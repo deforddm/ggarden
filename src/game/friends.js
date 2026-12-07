@@ -265,7 +265,7 @@
       if (C && C.list) {
         for (i = 0; i < C.list.length; i++) {
           b = C.list[i];
-          if (!b.def || !GG.animalHunts(id, b.def.id)) continue;
+          if (!b.def || b.hid || !GG.animalHunts(id, b.def.id)) continue;
           d = GG.dist(f.x, f.y, b.x, b.y);
           if (d < bestD) { bestD = d; best = b; }
         }

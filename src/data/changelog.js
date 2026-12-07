@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.28.0';
+  GG.VERSION = '1.29.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.29.0', title: 'The bee hotel',
+      lines: [
+        'A bee hotel now stands on a post at the right-hand end of your garden fence. Its front is full of little tunnels: drilled holes in two sizes, and a row of hollow stems.',
+        'On sunny days, bees that live alone move in. Watch a mother fly back and forth between her tunnel and the flowers. When your garden beds are in flower, they come sooner.',
+        'Three kinds can come. The blue orchard mason bee seals her tunnel with mud, the leafcutter bee with round pieces of leaf, and the grass-carrying wasp with a tuft of grass.',
+        'Tap the hotel to look inside a tunnel: the rooms, the pollen and the babies growing. Stay close by in the daytime and you can watch the young ones chew their way out. Then swap in a fresh tunnel, the way real bee hotel keepers do.'
+      ]
+    },
     {
       v: '1.28.0', title: 'From egg to butterfly',
       lines: [
