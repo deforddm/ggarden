@@ -101,11 +101,15 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  /* only the page itself falls back to the saved page with no internet */
+  const page = e.request.mode === 'navigate';
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-    const copy = res.clone();
-    caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+    if (res.ok && !new URL(e.request.url).search) {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+    }
     return res;
-  }).catch(() => caches.match('./index.html'))));
+  }).catch(() => page ? caches.match('./index.html') : Response.error())));
 });
 self.addEventListener('message', e => {
   if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();

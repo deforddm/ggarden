@@ -1241,7 +1241,23 @@
     [[-0.3, -0.35], [0.3, -0.1], [-0.25, 0.35], [0.25, 0.6]].forEach(function (p) { ell(c, p[0] * s, p[1] * s, s * 0.08 + 0.2, s * 0.08 + 0.2); });
   };
 
-  var CROPS = {}, cropPx = 0;   // v1.24.5: ripe crops, painted once
+  var CROPS = {}, cropPx = 0, CROP_PX_MAX = 4e6;   // v1.24.5: ripe crops, painted once
+  /* v1.25.3: when the crop pictures fill up, forget only the ones that have
+     gone longest unused. It used to forget them all at once - and on a big
+     tablet one orchard screen needs more than the old limit, so every crop
+     was painted again in every frame (about 80 new pictures a frame). */
+  function cropEvict(now) {
+    var all = [], k, i;
+    for (k in CROPS) all.push([k, CROPS[k].used || 0]);
+    all.sort(function (a, b) { return a[1] - b[1]; });
+    for (i = 0; i < all.length && cropPx > CROP_PX_MAX * 0.7; i++) {
+      if (all[i][1] >= now - 2) break;   // on screen right now
+      var sp = CROPS[all[i][0]];
+      cropPx -= sp.cv.width * sp.cv.height;
+      sp.cv.width = sp.cv.height = 1;
+      delete CROPS[all[i][0]];
+    }
+  }
   var FruitArt = GG.FruitArt = {
     shapes: F,
 
@@ -1269,12 +1285,11 @@
         if (!m.b && !m.c && m.a === m.d && m.a > 0.3 && m.a < 5) {
           var sc = m.a, rb = Math.max(6, Math.round(r / 4) * 4), look = Math.floor((((seed || 0) % 1) + 1) % 1 * 3);
           var key = def.id + '|' + n + '|' + rb + '|' + look + '|' + sc.toFixed(3), sp = CROPS[key];
-          if (!sp && cropPx > 2.5e6) {
-            /* full: start again. Only the crops near her get repainted. */
-            for (var ck in CROPS) { CROPS[ck].cv.width = CROPS[ck].cv.height = 1; delete CROPS[ck]; }
-            cropPx = 0;
-          }
-          if (!sp) {
+          var now = GG.stampNow ? GG.stampNow() : 0;
+          if (!sp && cropPx > CROP_PX_MAX) cropEvict(now);
+          /* still full, or enough new pictures made this frame already:
+             paint this one the old way for now */
+          if (!sp && cropPx <= CROP_PX_MAX && (!GG.stampTake || GG.stampTake())) {
             var hw = rb * 1.0, up = rb * 0.5, down = rb * 0.95;
             var cv = document.createElement('canvas');
             cv.width = Math.ceil(hw * 2 * sc); cv.height = Math.ceil((up + down) * sc);
@@ -1286,6 +1301,7 @@
             cropPx += cv.width * cv.height;
           }
           if (sp) {
+            sp.used = now;
             var k = r / rb;
             var dx = (Math.round(m.e + (cx - sp.hw * k) * sc) - m.e) / sc, dy = (Math.round(m.f + (cy - sp.up * k) * sc) - m.f) / sc;
             c.drawImage(sp.cv, dx, dy, sp.w * k, sp.h * k);

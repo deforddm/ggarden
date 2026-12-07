@@ -1,5 +1,5 @@
 /* Guin's Garden service worker - lets the game work with no internet. */
-const CACHE = 'guins-garden-v1.25.2';
+const CACHE = 'guins-garden-v1.25.3';
 const ASSETS = [
   /* v1.20: every script the page loads, so the whole game works offline
      from the first visit (the list had not been updated since v1.1) */
@@ -35,12 +35,19 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  /* v1.25.3: only the page itself falls back to the saved page when there
+     is no internet. A script or picture that cannot be fetched now simply
+     fails, instead of being handed the page by mistake (which stopped the
+     buttons working). Only good answers for plain addresses are kept. */
+  const page = e.request.mode === 'navigate';
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      if (res.ok && !new URL(e.request.url).search) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => page ? caches.match('./index.html') : Response.error()))
   );
 });
 

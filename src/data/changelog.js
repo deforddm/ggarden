@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.2';
+  GG.VERSION = '1.25.3';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.3', title: 'Smoother in the taiga and the dog park',
+      lines: [
+        'Black spruces, Labrador tea, wet rocks and fallen logs in the taiga, the bird feeders in Bird Town, the jumps, tunnels, dog houses, hydrants, benches, balls and bones in the dog park, and the berry bushes and strawberry patches are now drawn as one picture each.',
+        'The taiga needs about half the drawing it did, and the dog park and the orchard about a third less. On big tablets the fruit in the orchard and the glade is no longer painted again every moment, so they stay smooth too.',
+        'After an update, the game starts more reliably.'
+      ]
+    },
     {
       v: '1.25.2', title: 'Smoother in the woods and the scablands',
       lines: [

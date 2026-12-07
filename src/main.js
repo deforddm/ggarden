@@ -410,7 +410,6 @@
 
   function drawWorld(t) {
     var W = GG.World, P = GG.Player;
-    if (GG.stampFrame) GG.stampFrame();   // v1.24.5: one tick per frame, so unused pictures can be told from used
     W.drawGround(ctx, cam, GG.view.w, GG.view.h);
     canvas._vw = GG.view.w;
     W.drawWater(ctx, cam, t, GG.view.w, GG.view.h);
@@ -1015,6 +1014,7 @@
       if (scr.classList.contains('hidden')) { running = false; return; }
       if ((scr.clientWidth && scr.clientWidth !== W) || (scr.clientHeight && scr.clientHeight !== H) || !sky) build();
       var t = (now - start) / 1000;
+      if (GG.stampFrame) GG.stampFrame();   // v1.25.3: the title's flowers and trees get their pictures too
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.drawImage(sky, 0, 0);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1129,6 +1129,9 @@
       _pausedDrawn = paused;
       ctx.save();
       ctx.clearRect(0, 0, GG.view.w, GG.view.h);
+      /* one tick per frame, so unused pictures can be told from used (v1.24.5);
+         indoors and in the cave too since v1.25.3 */
+      if (GG.stampFrame) GG.stampFrame();
       if (scene === 'world') drawWorld(elapsed);
       else if (scene === 'house') drawHouse(elapsed);
       else if (scene === 'cave') drawCave(elapsed);

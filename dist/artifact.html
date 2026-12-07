@@ -3088,9 +3088,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.2';
+  GG.VERSION = '1.25.3';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.3', title: 'Smoother in the taiga and the dog park',
+      lines: [
+        'Black spruces, Labrador tea, wet rocks and fallen logs in the taiga, the bird feeders in Bird Town, the jumps, tunnels, dog houses, hydrants, benches, balls and bones in the dog park, and the berry bushes and strawberry patches are now drawn as one picture each.',
+        'The taiga needs about half the drawing it did, and the dog park and the orchard about a third less. On big tablets the fruit in the orchard and the glade is no longer painted again every moment, so they stay smooth too.',
+        'After an update, the game starts more reliably.'
+      ]
+    },
     {
       v: '1.25.2', title: 'Smoother in the woods and the scablands',
       lines: [
@@ -20804,12 +20812,27 @@ ul.tips li{margin-bottom:3px}
   /* The orchard's berry rows. Like the hillside shrub, this one carries a
      real species since v1.13 - a bramble, a cane, a currant bush, a
      gooseberry, or the nightshade climbing up through them. */
+  /* v1.25.3: the bush is painted once as a picture; its crop is still
+     drawn on top of it, so it still ripens and grows back */
   P.berryBush = function (c, x, y, r, t, seed, col, p) {
     var def = p && p.fruit && GG.FRUIT_BY_ID ? GG.FRUIT_BY_ID[p.fruit] : null;
     var on = def ? def.on : null;
     var leaf = (def && def.leaf) || '#47954a';
+    var kind = (on || '') + (def ? '' : '+');   // '+': no crop, so its own berries
+    if (on === 'bramble' || on === 'cane' || on === 'vine') P._berryCanes(c, x, y, r, t, seed, leaf, kind);
+    else P._berryBushBody(c, x, y, r, t, seed, leaf, kind);
+    if (def) {
+      var ripe = (p.ripe == null) ? 1 : p.ripe;
+      var fy = (on === 'vine') ? y - r * 1.05 : y - r * 0.58;
+      GG.FruitArt.onPlant(c, def, x, fy, r * 1.0, 5, seed, t, ripe);
+    }
+  };
+  P._berryBushBody = P._berryCanes = function (c, x, y, r, t, seed, leaf, kind) {
+    kind = typeof kind === 'string' ? kind : '+';
+    var on = kind.replace('+', '');
     var sway = Math.sin(t * 0.9 + seed * 7) * 1.4;
     var i;
+    leaf = typeof leaf === 'string' ? leaf : '#47954a';
     shadow(c, x + 1, y, r * 0.85);
 
     if (on === 'bramble' || on === 'cane') {
@@ -20855,12 +20878,7 @@ ul.tips li{margin-bottom:3px}
       ell(c, x - r * 0.34, y - r * 0.74, r * 0.2, r * 0.16);
     }
 
-    if (def) {
-      var ripe = (p.ripe == null) ? 1 : p.ripe;
-      var fy = (on === 'vine') ? y - r * 1.05 : y - r * 0.58;
-      GG.FruitArt.onPlant(c, def, x, fy, r * 1.0, 5, seed, t, ripe);
-      return;
-    }
+    if (kind.indexOf('+') < 0) return;
     var rnd = GG.mulberry32(Math.floor(seed * 7777));
     c.fillStyle = '#b6407e';
     for (i = 0; i < 6; i++) ell(c, x + (rnd() - 0.5) * r * 1.5, y - r * (0.2 + rnd() * 0.7), r * 0.1, r * 0.1);
@@ -20869,10 +20887,20 @@ ul.tips li{margin-bottom:3px}
   /* A strawberry is not a bush. It is a rosette of three-part leaves lying on
      the ground with a runner snaking away, and the fruit hangs just clear of
      the dirt - which is the reason you always wash that one. */
+  /* v1.25.3: the leaves are painted once as a picture; the crop is drawn on top */
   P.fruitPatch = function (c, x, y, r, t, seed, col, p) {
     var def = p && p.fruit && GG.FRUIT_BY_ID ? GG.FRUIT_BY_ID[p.fruit] : null;
     var leaf = (def && def.leaf) || '#5f9a44';
-    var sway = Math.sin(t * 1.5 + seed * 9) * 0.8;
+    P._fruitPatchBody(c, x, y, r, t, seed, leaf, def ? '' : '+');
+    if (def) {
+      var ripe = (p.ripe == null) ? 1 : p.ripe;
+      GG.FruitArt.onPlant(c, def, x, y - r * 0.34, r * 0.66, 3, seed, t, ripe);
+    }
+  };
+  P._fruitPatchBody = function (c, x, y, r, t, seed, leaf, kind) {
+    leaf = typeof leaf === 'string' ? leaf : '#5f9a44';
+    kind = typeof kind === 'string' ? kind : '+';
+    var sway = 0;   // the leaves only ever stirred by a quarter of a pixel
     var i, k, a;
     c.fillStyle = 'rgba(30,60,25,0.14)';
     ell(c, x + 1, y, r * 0.9, r * 0.28);
@@ -20894,10 +20922,7 @@ ul.tips li{margin-bottom:3px}
         ell(c, lx + k * r * 0.17, ly - Math.abs(k) * r * 0.04, r * 0.16, r * 0.13);
       }
     }
-    if (def) {
-      var ripe = (p.ripe == null) ? 1 : p.ripe;
-      GG.FruitArt.onPlant(c, def, x, y - r * 0.34, r * 0.66, 3, seed, t, ripe);
-    } else {
+    if (kind.indexOf('+') >= 0) {
       c.fillStyle = '#fbf6ee';
       ell(c, x + r * 0.2, y - r * 0.44, r * 0.13, r * 0.11);
       c.fillStyle = '#e8c33a';
@@ -21439,14 +21464,16 @@ ul.tips li{margin-bottom:3px}
     ell(c, x + sway, y - r * 1.2, r * 0.14, r * 0.2);
   };
 
-  P.wetrock = function (c, x, y, r, t, seed) {
+  /* v1.25.3: painted once as a picture; `a` (0..1) picks its outline */
+  P.wetrock = function (c, x, y, r, t, seed) { P._wetrock(c, x, y, r, t, ((seed * 11) % 10) / 10); };
+  P._wetrock = function (c, x, y, r, t, shape) {
     c.fillStyle = 'rgba(20,60,80,0.20)';
     ell(c, x + 1, y + r * 0.16, r * 1.05, r * 0.42);
     c.fillStyle = '#8e8b80';
     c.beginPath();
     for (var i = 0; i < 7; i++) {
       var a = i / 7 * Math.PI * 2;
-      var rr = r * (0.78 + ((i * 5 + seed * 11) % 10) / 34);
+      var rr = r * (0.78 + ((i * 5 + shape * 10) % 10) / 34);
       var px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr * 0.62;
       if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
     }
@@ -21846,9 +21873,11 @@ ul.tips li{margin-bottom:3px}
      THE SPRUCE TAIGA - boreal forest, moss, bog and old burns
      ===================================================================== */
 
-  P.blackSpruce = function (c, x, y, r, t, seed) {
-    var sway = Math.sin(t * 0.55 + seed * 5) * 1.3;
-    var lean = ((seed * 31) % 1 - 0.5) * 0.10;        // boreal spruces are never tidy
+  /* v1.25.3: painted once as a picture; `a` (0..1) is how far it leans */
+  P.blackSpruce = function (c, x, y, r, t, seed) { P._blackSpruce(c, x, y, r, t, (seed * 31) % 1); };
+  P._blackSpruce = function (c, x, y, r, t, a) {
+    var sway = Math.sin(t * 0.55 + a * 5) * 1.3;
+    var lean = (a - 0.5) * 0.10;        // boreal spruces are never tidy
     shadow(c, x + 2, y, r * 0.26);
     c.save(); c.translate(x, y); c.rotate(lean);
     c.fillStyle = '#4a3a2c';
@@ -23785,8 +23814,18 @@ ul.tips li{margin-bottom:3px}
 
   /* A pole feeder: the crook, the tube of seed, and the small change
      underneath where the sparrows and the ground-feeders clear up. */
+  /* v1.25.3: the pole and the spilled seed are one picture, the feeder is
+     another; only the short hanger between them is drawn live, so the
+     feeder still swings on its hook */
   P.feederPole = function (c, x, y, r, t, seed) {
     var swing = Math.sin(t * 1.0 + seed * 7) * 0.05;
+    P._feederBase(c, x, y, r, t, seed);
+    var fx = x + r * 0.34 + swing * r, fy = y - r * 2.10;
+    c.strokeStyle = '#4a4a46'; c.lineWidth = Math.max(1, r * 0.03); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x + r * 0.34, y - r * 2.13); c.lineTo(fx, fy + r * 0.10); c.stroke();
+    P._feederTube(c, fx, fy, r, t, 0.5);
+  };
+  P._feederBase = function (c, x, y, r, t, seed) {
     var i;
     shadow(c, x + 1, y, r * 0.44);
     /* the pole, and the shepherd's crook at the top */
@@ -23802,11 +23841,17 @@ ul.tips li{margin-bottom:3px}
     c.moveTo(x - r * 0.020, y - r * 0.2);
     c.lineTo(x - r * 0.020, y - r * 1.88);
     c.stroke();
-    /* the hanger */
-    var fx = x + r * 0.34 + swing * r, fy = y - r * 2.10;
-    c.strokeStyle = '#4a4a46'; c.lineWidth = Math.max(1, r * 0.03);
-    c.beginPath(); c.moveTo(x + r * 0.34, y - r * 2.13); c.lineTo(fx, fy + r * 0.10); c.stroke();
-    /* the tube */
+    /* spilled seed at the foot of the pole */
+    var rnd = GG.mulberry32(Math.floor(seed * 3313));
+    for (i = 0; i < 9; i++) {
+      c.fillStyle = rnd() > 0.5 ? 'rgba(200,168,94,0.9)' : 'rgba(150,124,70,0.9)';
+      ell(c, x + (rnd() - 0.5) * r * 1.0, y + (rnd() - 0.5) * r * 0.22,
+          r * 0.030, r * 0.022, rnd() * 3);
+    }
+  };
+  /* the feeder itself, hanging from (fx, fy) */
+  P._feederTube = function (c, fx, fy, r) {
+    var i;
     c.fillStyle = '#6b7a52';                             // the cap
     GG.roundRect(c, fx - r * 0.24, fy + r * 0.06, r * 0.48, r * 0.14, r * 0.05); c.fill();
     c.fillStyle = '#cdd6d0';                             // the clear tube
@@ -23822,20 +23867,13 @@ ul.tips li{margin-bottom:3px}
     for (i = 0; i < 2; i++) {
       ell(c, fx + (i ? r * 0.10 : -r * 0.10), fy + r * (0.56 + i * 0.28), r * 0.045, r * 0.042);
     }
-    c.strokeStyle = '#4a4a46'; c.lineWidth = Math.max(0.8, r * 0.025);
+    c.strokeStyle = '#4a4a46'; c.lineWidth = Math.max(0.8, r * 0.025); c.lineCap = 'round';
     for (i = 0; i < 2; i++) {
       var py = fy + r * (0.60 + i * 0.28);
       c.beginPath();
       c.moveTo(fx + (i ? r * 0.10 : -r * 0.10), py);
       c.lineTo(fx + (i ? r * 0.34 : -r * 0.34), py);
       c.stroke();
-    }
-    /* spilled seed at the foot of the pole */
-    var rnd = GG.mulberry32(Math.floor(seed * 3313));
-    for (i = 0; i < 9; i++) {
-      c.fillStyle = rnd() > 0.5 ? 'rgba(200,168,94,0.9)' : 'rgba(150,124,70,0.9)';
-      ell(c, x + (rnd() - 0.5) * r * 1.0, y + (rnd() - 0.5) * r * 0.22,
-          r * 0.030, r * 0.022, rnd() * 3);
     }
   };
 
@@ -24332,12 +24370,16 @@ ul.tips li{margin-bottom:3px}
      never stall on making a hundred pictures at once. */
   var BUILDS_PER_FRAME = 10, buildsNow = 0;
   GG.stampFrame = function () { stampTick++; buildsNow = 0; };
+  /* v1.25.3: other picture caches (the ripe crops in fruitart.js) share the
+     same clock and the same limit of new pictures in any one frame */
+  GG.stampNow = function () { return stampTick; };
+  GG.stampTake = function () { if (buildsNow >= BUILDS_PER_FRAME) return false; buildsNow++; return true; };
   /* box: null = let it measure itself (a roomy scratch picture, trimmed)
      opts (v1.25.1): step = size steps in px (default 3), max = most
      pictures kept for this prop (default SPRITE_MAX) */
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
-    var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX;
+    var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
     if (!paint) return;
     STORES.push(self);
     box = box || [3, 4.6, 1.4];
@@ -24388,7 +24430,7 @@ ul.tips li{margin-bottom:3px}
       var m = c.getTransform();
       if (m.b || m.c || m.a !== m.d) return paint(c, x, y, r, t, seed, col, p);   // only for a plain, upright canvas
       var sc = m.a;
-      var rb = Math.max(6, Math.round(r / STEP) * STEP);
+      var rb = Math.max(STEP * 2, Math.round(r / STEP) * STEP);   // v1.25.3: a tennis ball is only 4 across
       var look = Math.floor((((seed || 0) % 1) + 1) % 1 * SPRITE_LOOKS);
       var extra = '';
       if (keyOf) { extra = keyOf(p, col); if (extra == null) return paint(c, x, y, r, t, seed, col, p); }
@@ -24407,6 +24449,9 @@ ul.tips li{margin-bottom:3px}
       c.save();
       c.translate(x + (sw ? sw[2] : 0), ys);
       if (sw && sw[0]) c.transform(1, 0, -sw[0] / sw[1], 1, 0, 0);
+      /* a picture that something live has to meet exactly (the feeder on its
+         hook) is drawn at her true size, not the nearest picture size */
+      if (FIT && rb !== r) c.scale(r / rb, r / rb);
       for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
       c.restore();
     };
@@ -24472,6 +24517,20 @@ ul.tips li{margin-bottom:3px}
   stamped('scabPothole', [1.32, 0.72, 0.7], null, 4);
   stamped('bush', [1.2, 1.32, 0.52], null, 2, null, { step: 2 });
   stamped('rock', [1.28, 1.14, 0.55], null, 3, null, { step: 2 });
+  /* v1.25.3: the taiga, the bird town's feeders, the orchard's berries and
+     strawberries, and the stones in the stream */
+  stamped('_blackSpruce', [0.5, 2.25, 0.3], leans(0.55, 5, 1.4, 2.0, true), 4, null, { step: 4 });
+  stamped('snag', [0.5, 2.0, 0.3], null, 1);
+  stamped('deadfall', [1.45, 0.65, 0.58], null, 4, null, { step: 2 });
+  stamped('labradorTea', [0.9, 1.0, 0.35], null, 1, null, { step: 1 });
+  stamped('_wetrock', [1.15, 0.8, 0.65], null, 8, null, { step: 1 });
+  stamped('_feederBase', [0.6, 2.25, 0.3], null, 4, null, { step: 2, fit: true });
+  stamped('_feederTube', [0.4, 0.02, 1.2], null, 1, null, { step: 2, fit: true });
+  stamped('_berryBushBody', [1.2, 1.3, 0.5], null, 1, function (p, col) { return col + '|' + p; }, { step: 2 });
+  stamped('_berryCanes', [1.5, 1.6, 0.5], leans(0.9, 7, 0.6, 1.0, true), 1, function (p, col) { return col + '|' + p; }, { step: 2 });
+  stamped('_fruitPatchBody', [1.45, 0.7, 0.4], null, 1, function (p, col) { return col + '|' + p; }, { step: 1 });
+  /* v1.25.3: for the props drawn in other files (the dog park) */
+  GG.stampProp = stamped;
   GG.stampedProps = function () { return { names: STAMPED.slice(), pixels: STAMP_PX }; };
 
   GG.Props = P;
@@ -28060,7 +28119,23 @@ ul.tips li{margin-bottom:3px}
     [[-0.3, -0.35], [0.3, -0.1], [-0.25, 0.35], [0.25, 0.6]].forEach(function (p) { ell(c, p[0] * s, p[1] * s, s * 0.08 + 0.2, s * 0.08 + 0.2); });
   };
 
-  var CROPS = {}, cropPx = 0;   // v1.24.5: ripe crops, painted once
+  var CROPS = {}, cropPx = 0, CROP_PX_MAX = 4e6;   // v1.24.5: ripe crops, painted once
+  /* v1.25.3: when the crop pictures fill up, forget only the ones that have
+     gone longest unused. It used to forget them all at once - and on a big
+     tablet one orchard screen needs more than the old limit, so every crop
+     was painted again in every frame (about 80 new pictures a frame). */
+  function cropEvict(now) {
+    var all = [], k, i;
+    for (k in CROPS) all.push([k, CROPS[k].used || 0]);
+    all.sort(function (a, b) { return a[1] - b[1]; });
+    for (i = 0; i < all.length && cropPx > CROP_PX_MAX * 0.7; i++) {
+      if (all[i][1] >= now - 2) break;   // on screen right now
+      var sp = CROPS[all[i][0]];
+      cropPx -= sp.cv.width * sp.cv.height;
+      sp.cv.width = sp.cv.height = 1;
+      delete CROPS[all[i][0]];
+    }
+  }
   var FruitArt = GG.FruitArt = {
     shapes: F,
 
@@ -28088,12 +28163,11 @@ ul.tips li{margin-bottom:3px}
         if (!m.b && !m.c && m.a === m.d && m.a > 0.3 && m.a < 5) {
           var sc = m.a, rb = Math.max(6, Math.round(r / 4) * 4), look = Math.floor((((seed || 0) % 1) + 1) % 1 * 3);
           var key = def.id + '|' + n + '|' + rb + '|' + look + '|' + sc.toFixed(3), sp = CROPS[key];
-          if (!sp && cropPx > 2.5e6) {
-            /* full: start again. Only the crops near her get repainted. */
-            for (var ck in CROPS) { CROPS[ck].cv.width = CROPS[ck].cv.height = 1; delete CROPS[ck]; }
-            cropPx = 0;
-          }
-          if (!sp) {
+          var now = GG.stampNow ? GG.stampNow() : 0;
+          if (!sp && cropPx > CROP_PX_MAX) cropEvict(now);
+          /* still full, or enough new pictures made this frame already:
+             paint this one the old way for now */
+          if (!sp && cropPx <= CROP_PX_MAX && (!GG.stampTake || GG.stampTake())) {
             var hw = rb * 1.0, up = rb * 0.5, down = rb * 0.95;
             var cv = document.createElement('canvas');
             cv.width = Math.ceil(hw * 2 * sc); cv.height = Math.ceil((up + down) * sc);
@@ -28105,6 +28179,7 @@ ul.tips li{margin-bottom:3px}
             cropPx += cv.width * cv.height;
           }
           if (sp) {
+            sp.used = now;
             var k = r / rb;
             var dx = (Math.round(m.e + (cx - sp.hw * k) * sc) - m.e) / sc, dy = (Math.round(m.f + (cy - sp.up * k) * sc) - m.f) / sc;
             c.drawImage(sp.cv, dx, dy, sp.w * k, sp.h * k);
@@ -30825,7 +30900,11 @@ ul.tips li{margin-bottom:3px}
 
   /* ---------------- kennel ---------------- */
   var NAMES = ['REX', 'BO', 'PIP', 'MAX', 'LUNA', 'BEAN'];
+  /* v1.25.3: painted once as a picture; `a` (0..1) picks the name on it */
   P.dogHouse = function (c, x, y, r, t, seed, col) {
+    P._dogHouse(c, x, y, r, t, ((Math.floor(Math.abs(seed) * 997) % NAMES.length) + 0.5) / NAMES.length, col);
+  };
+  P._dogHouse = function (c, x, y, r, t, a, col) {
     var w = r * 1.5, h = r * 0.95, dx = r * 0.42, dy = r * 0.3;
     var fx = x - w / 2 - dx * 0.3, wood = col || '#c8904e';
     var roofH = r * 0.62, ov = r * 0.12, i;
@@ -30891,7 +30970,7 @@ ul.tips li{margin-bottom:3px}
     GG.roundRect(c, dcx - pw / 2, py - phh / 2, pw, phh, phh * 0.4); c.fill();
     c.strokeStyle = GG.shade(wood, -0.35); c.lineWidth = Math.max(0.6, r * 0.025);
     GG.roundRect(c, dcx - pw / 2, py - phh / 2, pw, phh, phh * 0.4); c.stroke();
-    var name = NAMES[Math.floor(Math.abs(seed) * 997) % NAMES.length];
+    var name = NAMES[Math.floor(a * NAMES.length) % NAMES.length];
     if (r >= 18) {
       c.fillStyle = '#5a3a22';
       c.font = 'bold ' + (phh * 0.78).toFixed(1) + 'px sans-serif';
@@ -31059,10 +31138,14 @@ ul.tips li{margin-bottom:3px}
     c.beginPath(); c.arc(0, 0, s * 0.96, 0, Math.PI * 2); c.stroke();
     c.restore();
   };
+  /* v1.25.3: painted once as a picture; `a` (0..1) is how far it has rolled */
   P.tennisBall = function (c, x, y, r, t, seed) {
+    P._tennisBall(c, x, y, r, t, ((seed * 6) / (Math.PI * 2)) % 1);
+  };
+  P._tennisBall = function (c, x, y, r, t, a) {
     c.fillStyle = 'rgba(30,60,25,0.22)';
     ell(c, x + r * 0.3, y, r * 1.05, r * 0.42);
-    GG.drawTennisBall(c, x, y - r * 0.85, r, seed * 6);
+    GG.drawTennisBall(c, x, y - r * 0.85, r, a * Math.PI * 2);
   };
 
   /* ---------------- chew toys ---------------- */
@@ -31076,15 +31159,20 @@ ul.tips li{margin-bottom:3px}
   }
   /* A chew bone or a knotted rope toy (chosen by seed), lying on the
      grass. */
+  /* v1.25.3: painted once as a picture. `a` (0..1): under a half is a bone,
+     over is a rope, and where it falls in its half is how it lies */
   P.boneToy = function (c, x, y, r, t, seed, col) {
-    var ang = (seed * 7.3 % 1 - 0.5) * 0.8, i;
+    P._boneToy(c, x, y, r, t, ((seed * 3.1) % 1 < 0.5 ? 0 : 0.5) + (seed * 7.3 % 1) / 2, col);
+  };
+  P._boneToy = function (c, x, y, r, t, a, col) {
+    var ang = ((a % 0.5) * 2 - 0.5) * 0.8, i;
     c.save();
     c.translate(x, y - r * 0.2);
     c.rotate(ang);
     c.scale(1, 0.62);                                   /* lying flat */
     c.fillStyle = 'rgba(30,60,25,0.22)';
     ell(c, r * 0.12, r * 0.3, r * 1.15, r * 0.5);
-    if ((seed * 3.1) % 1 < 0.5) {
+    if (a < 0.5) {
       drawBone(c, 0, 0, r * 0.62, '#cfc4ae');
       drawBone(c, 0, -r * 0.08, r * 0.6, col || '#f4ecd8');
       c.fillStyle = 'rgba(255,255,255,0.6)';
@@ -31122,6 +31210,19 @@ ul.tips li{margin-bottom:3px}
     }
     c.restore();
   };
+
+  /* v1.25.3: none of these move, so each is painted once as a picture and
+     stamped - the agility course alone was about a hundred shapes a frame */
+  if (GG.stampProp) {
+    var byCol = function (p, col) { return typeof col === 'string' ? col : ''; };
+    GG.stampProp('dogJump', [1.25, 1.45, 0.45], null, 1, byCol, { step: 2 });
+    GG.stampProp('dogTunnel', [2.15, 1.25, 0.4], null, 1, byCol, { step: 2 });
+    GG.stampProp('_dogHouse', [1.3, 2.05, 0.5], null, NAMES.length, byCol, { step: 2 });
+    GG.stampProp('hydrant', [0.8, 2.2, 0.35], null, 1, byCol, { step: 1 });
+    GG.stampProp('parkBench', [1.52, 1.62, 0.6], null, 1, byCol, { step: 2 });
+    GG.stampProp('_tennisBall', [1.4, 2.0, 0.6], null, 8, null, { step: 1, max: 60 });
+    GG.stampProp('_boneToy', [1.6, 1.1, 0.7], null, 12, byCol, { step: 1 });
+  }
 })(window.GG = window.GG || {});
 
 /* ==== src/render/fx.js ==== */
@@ -46308,7 +46409,6 @@ ul.tips li{margin-bottom:3px}
 
   function drawWorld(t) {
     var W = GG.World, P = GG.Player;
-    if (GG.stampFrame) GG.stampFrame();   // v1.24.5: one tick per frame, so unused pictures can be told from used
     W.drawGround(ctx, cam, GG.view.w, GG.view.h);
     canvas._vw = GG.view.w;
     W.drawWater(ctx, cam, t, GG.view.w, GG.view.h);
@@ -46913,6 +47013,7 @@ ul.tips li{margin-bottom:3px}
       if (scr.classList.contains('hidden')) { running = false; return; }
       if ((scr.clientWidth && scr.clientWidth !== W) || (scr.clientHeight && scr.clientHeight !== H) || !sky) build();
       var t = (now - start) / 1000;
+      if (GG.stampFrame) GG.stampFrame();   // v1.25.3: the title's flowers and trees get their pictures too
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.drawImage(sky, 0, 0);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -47027,6 +47128,9 @@ ul.tips li{margin-bottom:3px}
       _pausedDrawn = paused;
       ctx.save();
       ctx.clearRect(0, 0, GG.view.w, GG.view.h);
+      /* one tick per frame, so unused pictures can be told from used (v1.24.5);
+         indoors and in the cave too since v1.25.3 */
+      if (GG.stampFrame) GG.stampFrame();
       if (scene === 'world') drawWorld(elapsed);
       else if (scene === 'house') drawHouse(elapsed);
       else if (scene === 'cave') drawCave(elapsed);

@@ -160,7 +160,11 @@
 
   /* ---------------- kennel ---------------- */
   var NAMES = ['REX', 'BO', 'PIP', 'MAX', 'LUNA', 'BEAN'];
+  /* v1.25.3: painted once as a picture; `a` (0..1) picks the name on it */
   P.dogHouse = function (c, x, y, r, t, seed, col) {
+    P._dogHouse(c, x, y, r, t, ((Math.floor(Math.abs(seed) * 997) % NAMES.length) + 0.5) / NAMES.length, col);
+  };
+  P._dogHouse = function (c, x, y, r, t, a, col) {
     var w = r * 1.5, h = r * 0.95, dx = r * 0.42, dy = r * 0.3;
     var fx = x - w / 2 - dx * 0.3, wood = col || '#c8904e';
     var roofH = r * 0.62, ov = r * 0.12, i;
@@ -226,7 +230,7 @@
     GG.roundRect(c, dcx - pw / 2, py - phh / 2, pw, phh, phh * 0.4); c.fill();
     c.strokeStyle = GG.shade(wood, -0.35); c.lineWidth = Math.max(0.6, r * 0.025);
     GG.roundRect(c, dcx - pw / 2, py - phh / 2, pw, phh, phh * 0.4); c.stroke();
-    var name = NAMES[Math.floor(Math.abs(seed) * 997) % NAMES.length];
+    var name = NAMES[Math.floor(a * NAMES.length) % NAMES.length];
     if (r >= 18) {
       c.fillStyle = '#5a3a22';
       c.font = 'bold ' + (phh * 0.78).toFixed(1) + 'px sans-serif';
@@ -394,10 +398,14 @@
     c.beginPath(); c.arc(0, 0, s * 0.96, 0, Math.PI * 2); c.stroke();
     c.restore();
   };
+  /* v1.25.3: painted once as a picture; `a` (0..1) is how far it has rolled */
   P.tennisBall = function (c, x, y, r, t, seed) {
+    P._tennisBall(c, x, y, r, t, ((seed * 6) / (Math.PI * 2)) % 1);
+  };
+  P._tennisBall = function (c, x, y, r, t, a) {
     c.fillStyle = 'rgba(30,60,25,0.22)';
     ell(c, x + r * 0.3, y, r * 1.05, r * 0.42);
-    GG.drawTennisBall(c, x, y - r * 0.85, r, seed * 6);
+    GG.drawTennisBall(c, x, y - r * 0.85, r, a * Math.PI * 2);
   };
 
   /* ---------------- chew toys ---------------- */
@@ -411,15 +419,20 @@
   }
   /* A chew bone or a knotted rope toy (chosen by seed), lying on the
      grass. */
+  /* v1.25.3: painted once as a picture. `a` (0..1): under a half is a bone,
+     over is a rope, and where it falls in its half is how it lies */
   P.boneToy = function (c, x, y, r, t, seed, col) {
-    var ang = (seed * 7.3 % 1 - 0.5) * 0.8, i;
+    P._boneToy(c, x, y, r, t, ((seed * 3.1) % 1 < 0.5 ? 0 : 0.5) + (seed * 7.3 % 1) / 2, col);
+  };
+  P._boneToy = function (c, x, y, r, t, a, col) {
+    var ang = ((a % 0.5) * 2 - 0.5) * 0.8, i;
     c.save();
     c.translate(x, y - r * 0.2);
     c.rotate(ang);
     c.scale(1, 0.62);                                   /* lying flat */
     c.fillStyle = 'rgba(30,60,25,0.22)';
     ell(c, r * 0.12, r * 0.3, r * 1.15, r * 0.5);
-    if ((seed * 3.1) % 1 < 0.5) {
+    if (a < 0.5) {
       drawBone(c, 0, 0, r * 0.62, '#cfc4ae');
       drawBone(c, 0, -r * 0.08, r * 0.6, col || '#f4ecd8');
       c.fillStyle = 'rgba(255,255,255,0.6)';
@@ -457,4 +470,17 @@
     }
     c.restore();
   };
+
+  /* v1.25.3: none of these move, so each is painted once as a picture and
+     stamped - the agility course alone was about a hundred shapes a frame */
+  if (GG.stampProp) {
+    var byCol = function (p, col) { return typeof col === 'string' ? col : ''; };
+    GG.stampProp('dogJump', [1.25, 1.45, 0.45], null, 1, byCol, { step: 2 });
+    GG.stampProp('dogTunnel', [2.15, 1.25, 0.4], null, 1, byCol, { step: 2 });
+    GG.stampProp('_dogHouse', [1.3, 2.05, 0.5], null, NAMES.length, byCol, { step: 2 });
+    GG.stampProp('hydrant', [0.8, 2.2, 0.35], null, 1, byCol, { step: 1 });
+    GG.stampProp('parkBench', [1.52, 1.62, 0.6], null, 1, byCol, { step: 2 });
+    GG.stampProp('_tennisBall', [1.4, 2.0, 0.6], null, 8, null, { step: 1, max: 60 });
+    GG.stampProp('_boneToy', [1.6, 1.1, 0.7], null, 12, byCol, { step: 1 });
+  }
 })(window.GG = window.GG || {});
