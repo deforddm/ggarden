@@ -37,6 +37,39 @@
     }
   })();
 
+  /* v1.30.1: each cloud's shadow is a few big soft lumps laid over each
+     other, and every lump was drawn over the whole ground under it, every
+     frame. Now each cloud's lumps are laid together once, into one small
+     picture (it is all soft blur, so a third of the size looks the same),
+     and each cloud is drawn with one picture. Laying them together at the
+     same faintness gives the same darkness where they overlap. */
+  var CLOUD_A = 0.16, CLOUD_SC = 0.34;
+  function baked(cl) {
+    if (cl.img) return cl.img;
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, k, L;
+    for (k = 0; k < cl.lumps.length; k++) {
+      L = cl.lumps[k];
+      x0 = Math.min(x0, L.dx - L.rx); x1 = Math.max(x1, L.dx + L.rx);
+      y0 = Math.min(y0, L.dy - L.ry); y1 = Math.max(y1, L.dy + L.ry);
+    }
+    var pad = 2 / CLOUD_SC;
+    x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+    var cv = document.createElement('canvas');
+    cv.width = Math.ceil((x1 - x0) * CLOUD_SC); cv.height = Math.ceil((y1 - y0) * CLOUD_SC);
+    var g = cv.getContext('2d');
+    if (!g) return null;
+    g.scale(CLOUD_SC, CLOUD_SC);
+    g.translate(-x0, -y0);
+    g.globalAlpha = CLOUD_A;
+    var img = soft();
+    for (k = 0; k < cl.lumps.length; k++) {
+      L = cl.lumps[k];
+      g.drawImage(img, L.dx - L.rx, L.dy - L.ry, L.rx * 2, L.ry * 2);
+    }
+    cl.img = { cv: cv, x: x0, y: y0, w: cv.width / CLOUD_SC, h: cv.height / CLOUD_SC };
+    return cl.img;
+  }
+
   var Polish = GG.Polish = {
     on: true,
 
@@ -134,8 +167,7 @@
     /* cloud shadows: only in daylight, and not under a grey rainy sky */
     drawClouds: function (c, cam, vw, vh, night, rain) {
       if (!this.on || rain || night > 0.6) return;
-      var img = soft(), a = 0.16 * (1 - night / 0.6);
-      c.globalAlpha = a;
+      var img = soft(), a = CLOUD_A * (1 - night / 0.6);
       for (var i = 0; i < CLOUDS.length; i++) {
         var cl = CLOUDS[i];
         /* where this cloud's nearest copy is, relative to the screen */
@@ -143,6 +175,15 @@
         if (x > FIELD_W - 500) x -= FIELD_W;
         if (y > FIELD_H - 300) y -= FIELD_H;
         if (x < -500 || x > vw + 500 || y < -300 || y > vh + 300) continue;
+        var b = baked(cl);
+        if (b) {
+          /* its true edges: skip it when none of it is on the screen */
+          if (x + b.x > vw || x + b.x + b.w < 0 || y + b.y > vh || y + b.y + b.h < 0) continue;
+          c.globalAlpha = a / CLOUD_A;
+          c.drawImage(b.cv, x + b.x, y + b.y, b.w, b.h);
+          continue;
+        }
+        c.globalAlpha = a;
         for (var k = 0; k < cl.lumps.length; k++) {
           var L = cl.lumps[k];
           c.drawImage(img, x + L.dx - L.rx, y + L.dy - L.ry, L.rx * 2, L.ry * 2);

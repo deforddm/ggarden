@@ -85,6 +85,23 @@
       return n;
     },
 
+    /* ---------- v1.31: for the Pond Book ---------- */
+    kinds: function () { return order(); },
+    has: function (k) { var D = this.peek(); return !!(D && D.seen[k] > 0); },
+    times: function (k) { var D = this.peek(); return (D && D.seen[k]) || 0; },
+    dips: function () { var D = this.peek(); return (D && D.dips) || 0; },
+    info: function (k) {
+      var K = kind(k) || {};
+      return { id: k, name: nameOf(k), measure: measureOf(k), look: K.look || '', facts: factsOf(k).slice(),
+        warn: nipOf(k), clean: K.clean ? (GG.DIP_CLEAN || '') : '', manners: K.manners || '', rare: K.w <= 3 };
+    },
+    /* one of them, heading up the page, sized so the longest fits in d */
+    drawFit: function (c, k, x, y, d, t, grey) {
+      var b = bugOf(k), big = d / 26, o = { seed: 0.5, swim: k === 'tadpole' || k === 'damselfly_nymph' };
+      if (b) GG.BugArt.draw(c, b, x, y, big / (b.size || 1), -Math.PI / 2, t, grey ? { silhouette: true } : null);
+      else if (GG.PondArt) GG.PondArt.draw(c, k, x, y, big, -Math.PI / 2, t, o);
+    },
+
     /* ---------- where it is ---------- */
     deck: function () { return GG.World && GG.World.dipDeck; },
     near: function (P) {
@@ -231,6 +248,7 @@
       if (clean) s += ' You found a clean-water animal too!';
       this.said = s;
       this.render();
+      if (GG.Favours) GG.Favours.note('dip');   // v1.31
     },
     pour: function () {
       if (this.st !== 'tray') return;

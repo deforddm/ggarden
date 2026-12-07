@@ -86,7 +86,21 @@
       show: function () { return null; },
       art: function (cv) { if (GG.Sky) GG.Sky.drawThumb(cv, GG.SKY_BY_ID.Ori, true); },
       list: function () { return GG.SKY_ALL || []; },
-      found: function () { return GG.Sky ? GG.Sky.found() : 0; } }
+      found: function () { return GG.Sky ? GG.Sky.found() : 0; } },
+    /* v1.31: the sixth book, for what she finds pond dipping. Its pages are
+       the kinds of pond animal, kept in GG.Dip, so it draws its own too. */
+    { id: 'pond', name: 'Pond Book', blurb: 'pond dipping finds', col: '#2a9d8f', custom: true,
+      show: function () { return null; },
+      art: function (cv) {
+        if (!GG.Dip) return;
+        var c = cv.getContext('2d');
+        c.save(); c.scale(2, 2);
+        GG.Dip.drawFit(c, 'tadpole', 44, 40, 46, 1.1);
+        GG.Dip.drawFit(c, 'water_tiger', 98, 39, 58, 1.3);
+        c.restore();
+      },
+      list: function () { return GG.Dip ? GG.Dip.kinds() : []; },
+      found: function () { return GG.Dip ? GG.Dip.seenCount() : 0; } }
   ];
   var BOOK_BY_ID = {};
   BOOKS.forEach(function (b) { BOOK_BY_ID[b.id] = b; });
@@ -121,8 +135,8 @@
       $('progress').textContent = got + ' / ' + all;
 
       var note = GG.el('div', 'shelfnote');
-      note.innerHTML = '<b>Your Critter Compendium.</b> Five books in one. Everything you catch, '
-        + 'meet, befriend, pick or find in the sky gets its own page. You have found <b>' + got + '</b> of <b>'
+      note.innerHTML = '<b>Your Critter Compendium.</b> Six books in one. Everything you catch, '
+        + 'meet, befriend, pick, find in the sky or find pond dipping gets its own page. You have found <b>' + got + '</b> of <b>'
         + all + '</b> so far.';
       grid.appendChild(note);
 
@@ -162,6 +176,7 @@
     showGrid: function () {
       if (!BOOK_BY_ID[this.tab]) { this.showContents(); return; }
       if (this.tab === 'stars') { this.showStars(); return; }
+      if (this.tab === 'pond') { this.showPond(); return; }
       var grid = $('book-grid'), det = $('book-detail');
       var tab = this.tab;
       $('book-kicker').classList.remove('hide');
@@ -339,6 +354,134 @@
         line.appendChild(document.createTextNode(f[1]));
         det.appendChild(line);
       });
+    },
+
+    /* ---------- v1.31: the Pond Book ---------- */
+    showPond: function () {
+      var grid = $('book-grid'), det = $('book-detail'), D = GG.Dip;
+      $('book-kicker').classList.remove('hide');
+      $('screen-book').setAttribute('data-book', 'pond');
+      grid.style.display = 'grid'; det.style.display = 'none';
+      $('book-back').style.display = 'none';
+      $('book-tabs').style.display = '';
+      $('book-title').textContent = 'Pond Book';
+      document.querySelectorAll('#book-tabs .tab').forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-book') === 'pond');
+      });
+      grid.innerHTML = '';
+      var all = D ? D.kinds() : [], got = D ? D.seenCount() : 0, dips = D ? D.dips() : 0;
+      $('progress').textContent = got + ' / ' + all.length;
+      var row = GG.el('div', '', null);
+      row.id = 'companion-row';
+      row.style.gridColumn = '1/-1';
+      var txt = GG.el('div', 'grow');
+      txt.innerHTML = dips
+        ? '<b>' + got + ' of ' + all.length + ' found</b> in ' + dips + (dips === 1 ? ' dip' : ' dips')
+          + '. Every animal here was in your tray, and you poured every one back into the pond.'
+        : 'Walk out on the <b>dipping platform</b> at the Lily Pond and tap <b>DIP</b>. '
+          + 'Everyone you find in your tray gets a page here.';
+      row.appendChild(txt);
+      grid.appendChild(row);
+      all.forEach(function (k) {
+        var has = D.has(k), inf = D.info(k);
+        var cell = GG.el('div', 'bugcell pond' + (has ? ' got' : ''));
+        cell.setAttribute('data-pond', k);
+        var cv = document.createElement('canvas');
+        cv.width = 168; cv.height = 108;
+        cv.style.width = '100%'; cv.style.height = '54px';
+        var c = cv.getContext('2d');
+        c.scale(2, 2);
+        D.drawFit(c, k, 42, 27, 38, 1.1, !has);
+        if (!has) {
+          /* not found yet: just its shape, in the same grey as the other books */
+          c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+          c.globalCompositeOperation = 'source-in';
+          c.fillStyle = 'rgba(120,132,112,0.55)';
+          c.fillRect(0, 0, cv.width, cv.height);
+          c.restore();
+        }
+        cell.appendChild(cv);
+        cell.appendChild(GG.el('div', 'nm', has ? inf.name : '???'));
+        if (has) cell.appendChild(GG.el('div', 'cnt', '×' + D.times(k)));
+        cell.addEventListener('click', function () {
+          GG.Sfx.click();
+          if (has) Book.showPondPage(k);
+          else GG.UI.toast(inf.rare
+            ? 'Not found yet. This one is hard to find, so keep dipping at the Lily Pond.'
+            : 'Not found yet. Go pond dipping at the Lily Pond. It lives in there too.', 3400);
+        });
+        grid.appendChild(cell);
+      });
+    },
+
+    showPondPage: function (k) {
+      var grid = $('book-grid'), det = $('book-detail'), D = GG.Dip, inf = D.info(k);
+      var body = document.querySelector('#screen-book .body');
+      if (body && grid.style.display !== 'none') this._gridScroll = body.scrollTop;
+      grid.style.display = 'none'; det.style.display = 'block';
+      if (body) body.scrollTop = 0;
+      $('book-back').style.display = 'block';
+      $('book-back').textContent = 'All the pond';
+      $('book-tabs').style.display = 'none';
+      $('screen-book').setAttribute('data-book', 'pond');
+      det.innerHTML = '';
+      var cv = GG.el('canvas'); cv.id = 'pond-art';
+      cv.width = 640; cv.height = 300;
+      det.appendChild(cv);
+      var h = GG.el('h2', null, inf.name);
+      h.style.margin = '10px 0 2px'; h.style.fontSize = '21px';
+      det.appendChild(h);
+      var meta = GG.el('div', 'meta'), n = D.times(k);
+      [['Found in', 'the Lily Pond'], ['Real size', inf.measure], ['In your tray', n + ' time' + (n === 1 ? '' : 's')]].forEach(function (r) {
+        if (r[1]) meta.appendChild(GG.el('span', 'tag', r[0] + ': ' + r[1]));
+      });
+      if (inf.warn) meta.appendChild(GG.el('span', 'tag sting', 'Can nip: look, but do not pick it up'));
+      if (inf.clean) meta.appendChild(GG.el('span', 'tag wet', 'A clean-water animal'));
+      det.appendChild(meta);
+      var lines = [['What it looks like', inf.look]];
+      inf.facts.forEach(function (f, i) { lines.push([i ? 'And' : 'Did you know?', f]); });
+      if (inf.warn) lines.push(['Be careful', inf.warn]);
+      if (inf.clean) lines.push(['Good news', inf.clean]);
+      if (inf.manners) lines.push(['Be kind', inf.manners]);
+      lines.forEach(function (f) {
+        if (!f[1]) return;
+        var line = GG.el('div', 'factline');
+        line.innerHTML = '<b>' + f[0] + '</b> ';
+        line.appendChild(document.createTextNode(f[1]));
+        det.appendChild(line);
+      });
+
+      /* the animal in a white tray of pond water, moving about a little */
+      var c = cv.getContext('2d'), start = performance.now(), self = this;
+      var sh = document.createElement('canvas'); sh.width = cv.width; sh.height = cv.height;
+      var sg = sh.getContext('2d');
+      cancelAnimationFrame(this._raf);
+      function frame(now) {
+        if ($('screen-book').classList.contains('hidden') || det.style.display === 'none' || !cv.isConnected) return;
+        var t = (now - start) / 1000, W = cv.width, H = cv.height;
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, W, H);
+        c.fillStyle = '#f4f7f5'; GG.roundRect(c, 0, 0, W, H, 22); c.fill();
+        var g = c.createLinearGradient(0, 18, 0, H - 18);
+        g.addColorStop(0, '#dcebe6'); g.addColorStop(1, '#c9ddd6');
+        c.fillStyle = g; GG.roundRect(c, 18, 18, W - 36, H - 36, 16); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
+        for (var i = 0; i < 4; i++) {
+          c.beginPath();
+          c.ellipse(W / 2 + Math.sin(t * 0.5 + i * 1.7) * 160, 70 + i * 52, 120 + i * 10, 4, 0, 0, Math.PI * 2);
+          c.stroke();
+        }
+        /* its own shape for a shadow on the bottom of the tray, a little down and to the side */
+        var y = H / 2 + Math.sin(t * 1.3) * 4;
+        sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over';
+        sg.clearRect(0, 0, W, H);
+        D.drawFit(sg, k, W / 2, y, H * 0.62, t);
+        sg.globalCompositeOperation = 'source-in'; sg.fillStyle = '#284646'; sg.fillRect(0, 0, W, H);
+        c.globalAlpha = 0.16; c.drawImage(sh, 7, 11); c.globalAlpha = 1;
+        D.drawFit(c, k, W / 2, y, H * 0.62, t);
+        self._raf = requestAnimationFrame(frame);
+      }
+      this._raf = requestAnimationFrame(frame);
     },
 
     /* a little basket at the top of the Fruit tab, saying what picking is for */

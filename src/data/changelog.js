@@ -6,9 +6,19 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.30.0';
+  GG.VERSION = '1.31.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.31.0', title: 'The Pond Book',
+      lines: [
+        'There is a sixth book on your shelf now: the Pond Book. It has room for all nineteen pond animals, and fills in a page for each one you find pond dipping at the Lily Pond.',
+        'Tap a page to see the animal swimming in a white tray, how big it really is, how many times it has been in your tray, and all its true facts. The ones that can nip are marked, and so are the two that tell you your pond water is clean.',
+        'Every new pond animal counts as one more step towards your next rank, just like a new bug or fish. If you have already been dipping, those finds count too.',
+        'Two new favours can turn up on the board: go pond dipping at the Lily Pond, and look under a log or a flat stone, then put it back gently.',
+        'The shadows of the clouds now take much less work to draw, so the garden can run more smoothly on a phone.'
+      ]
+    },
     {
       v: '1.30.0', title: 'Pond dipping',
       lines: [

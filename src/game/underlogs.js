@@ -212,6 +212,7 @@
         D.back++;
         if (D.back === 1) this.say('Thank you! You put it back the way it was, so it stays dark and damp under there.', 4200);
         GG.Save.save();
+        if (GG.Favours) GG.Favours.note('putback');   // v1.31
       }
     },
 

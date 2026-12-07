@@ -9,7 +9,7 @@
    streak and nothing is lost by missing a day: tomorrow there are simply
    three new ones.
 
-   RANKS. Every page in the five books, and every favour done, is one step.
+   RANKS. Every page in the books (six since v1.31), and every favour done, is one step.
    The steps add up to a rank, from Seedling to Guardian of the Garden, with
    a medal that changes as it grows. A save from before v1.22 gets the rank
    it has already earned the first time it opens - which is the surprise. */
@@ -55,6 +55,11 @@
     ASKS.push({ id: 'pick-' + p, group: 'find', need: 1, text: 'Pick ' + PICKS[p], why: 'Only take what you need, and leave some for the bees.',
       test: function (k, d) { return k === 'pick' && d && d.kind === p; } });
   });
+  /* v1.31: the pond-dipping platform, and the logs and stones */
+  ASKS.push({ id: 'dip', group: 'find', need: 1, text: 'Go pond dipping at the Lily Pond', why: 'Tell me who was in your tray!',
+    test: function (k) { return k === 'dip'; } });
+  ASKS.push({ id: 'putback', group: 'kind', need: 1, text: 'Look under a log or a flat stone, then put it back gently', why: 'It is somebody’s home under there.',
+    test: function (k) { return k === 'putback'; } });
   ASKS.push({ id: 'hello', group: 'kind', need: 1, text: 'Say hello to an animal, the proper way', why: 'Remember your good manners!',
     test: function (k) { return k === 'friend'; } });
   ASKS.push({ id: 'fetch', group: 'kind', need: 2, text: 'Throw the ball twice at Dog’s Paradise', why: 'The dogs have been waiting all day.',
