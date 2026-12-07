@@ -129,6 +129,8 @@
       var i = spot.i, st = this.state(i), def = plantDef(this.bed(i).p);
       if (st === 'empty') return ['PLANT', 'seeds'];
       if (st === 'thirsty') return ['WATER', def ? def.name.toLowerCase() : 'plants'];
+      var lw = GG.Life && GG.Life.word(i);   // v1.28: an egg, caterpillar or chrysalis on it
+      if (lw) return ['LOOK', lw];
       if (st === 'pick') return ['PICK', def ? def.name.toLowerCase() : 'it'];
       return ['LOOK', def ? def.name.toLowerCase() : 'bed'];
     },
@@ -136,6 +138,8 @@
       var i = spot.i, st = this.state(i), def = plantDef(this.bed(i).p), n = def ? def.name : '';
       if (st === 'empty') return 'An empty garden bed. Tap to plant some seeds';
       if (st === 'thirsty') return 'The soil is dry. Tap to water your ' + n;
+      var lp = GG.Life && GG.Life.prompt(i);
+      if (lp) return lp;
       if (st === 'growing') return 'Your ' + n + ' is growing. Tap to look';
       if (st === 'closed') return 'Your ' + n + ' opens in the evening. Tap to look';
       if (st === 'pick') return isVeg(def) ? 'Your ' + n + ' is ready. Tap to pick it' : 'Your ' + n + ' is flowering. Tap to pick one';
@@ -146,7 +150,8 @@
       GG.Input.clearTarget();
       this.tapped = null;
       if (st === 'thirsty') { this.water(i); return; }
-      if (st === 'pick') { var res = this.pick(i); if (res && this.onPick) this.onPick(res); return; }
+      /* v1.28: with a little life on it, she looks first (picking is on the card) */
+      if (st === 'pick' && !(GG.Life && GG.Life.has(i))) { var res = this.pick(i); if (res && this.onPick) this.onPick(res); return; }
       GG.Sfx.click();
       this.open(i);
     },
@@ -196,6 +201,7 @@
     },
     dig: function (i) {
       var b = this.bed(i);
+      if (GG.Life) GG.Life.clear(i);
       b.p = null; b.g = 0; b.pk = -1; b.news = false;
       this.vis[i] = null;
       GG.Save.save();
@@ -240,6 +246,7 @@
         }
       }
       this.visitors(dt, P);
+      if (GG.Life) GG.Life.update(dt, P);   // v1.28: eggs, caterpillars and chrysalises
       for (i = this.fx.length - 1; i >= 0; i--) {
         var f = this.fx[i];
         f.life -= dt;
@@ -269,6 +276,7 @@
         var S = SPOTS[i], b = D.list[i];
         var vv = this.vis[i];
         if (vv) {
+          if (GG.Life) GG.Life.maybeLay(i, vv, dt);   // v1.28: it may lay an egg
           /* the first time each one comes, she is told why */
           var key = b.p + ':' + vv.def.id;
           if (!D.seen[key] && vv.flee <= 0 && GG.dist(vv.x, vv.y, vv.bedHome.x, vv.bedHome.y) < 30 &&
@@ -397,6 +405,7 @@
       c.fillRect(x + HALF - 2, top - 3, 3, front - top + 3);
       /* what is growing */
       this.drawPlant(c, i, x, front - 5, t, world);
+      if (GG.Life) GG.Life.draw(c, i, x, y, t, world);   // v1.28
       /* the front board, in front of the stems */
       c.fillStyle = '#a06d40';
       c.fillRect(x - HALF - 1, front, HALF * 2 + 2, y - front);
@@ -538,12 +547,14 @@
       });
       if (b.p && b.g >= 1 && st !== 'pick') btn('Water it', '', function () { self.water(i); self.render(); });
       if (b.p) btn('Dig it up', 'small', function () {
-        if (!window.confirm('Dig up the ' + (def ? def.name : 'plant') + '? You keep its seeds, so you can plant it again.')) return;
+        if (!window.confirm('Dig up the ' + (def ? def.name : 'plant') + '?' + (GG.Life ? GG.Life.digWarn(i) : '') +
+          ' You keep its seeds, so you can plant it again.')) return;
         GG.Sfx.click();
         self.dig(i);
         self.render();
       });
       acts.style.display = acts.children.length ? '' : 'none';
+      if (GG.Life) GG.Life.render(i);   // v1.28: from egg to butterfly
 
       /* the seed tin */
       var tin = $('bed-seeds'), head = $('bed-seedhead');

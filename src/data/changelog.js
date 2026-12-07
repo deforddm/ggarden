@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.27.1';
+  GG.VERSION = '1.28.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.28.0', title: 'From egg to butterfly',
+      lines: [
+        'When a monarch visits the showy milkweed in your garden beds, or a cabbage white visits your nasturtiums, it may lay a tiny egg on the plant.',
+        'Then you can watch it grow, right there in your bed: the egg hatches, the caterpillar eats and grows, and it makes a chrysalis. A monarch’s is jade green with gold dots.',
+        'When it is nearly ready, it waits for you. Stay by the bed and the butterfly comes out while you watch, pumps up its crumpled wings, dries them and flies off. Catch it, or wave goodbye!',
+        'Tap the bed to see each stage, how long it takes in real life, and true facts about it. The card keeps count of every butterfly you have raised.'
+      ]
+    },
     {
       v: '1.27.1', title: 'Smoother in Dog\u2019s Paradise and the woods',
       lines: [

@@ -259,6 +259,17 @@
           </div>
         </div>
         <div id="bed-acts"></div>
+        <!-- v1.28: from egg to butterfly (src/game/lifecycle.js fills it) -->
+        <div id="bed-life">
+          <div class="favhead" id="life-head"></div>
+          <div id="life-box">
+            <canvas id="life-strip" width="560" height="132"></canvas>
+            <div id="life-stage"></div>
+            <div class="note" id="life-line"></div>
+            <div id="life-facts"></div>
+          </div>
+          <div class="note" id="life-raised"></div>
+        </div>
         <div class="favhead" id="bed-seedhead">Your seed tin</div>
         <div id="bed-seeds"></div>
         <div class="favhead">Garden visitors</div>
@@ -517,6 +528,7 @@
 <script src="src/data/fruit.js"></script>
 <script src="src/data/pickables.js"></script>
 <script src="src/data/beds.js"></script>
+<script src="src/data/lifecycle.js"></script>
 <script src="src/data/looks.js"></script>
 <script src="src/data/homedecor.js"></script>
 <script src="src/data/stars.js"></script>
@@ -548,6 +560,7 @@
 <script src="src/game/house.js"></script>
 <script src="src/game/cave.js"></script>
 <script src="src/game/beds.js"></script>
+<script src="src/game/lifecycle.js"></script>
 <script src="src/game/mothsheet.js"></script>
 <script src="src/game/underlogs.js"></script>
 <script src="src/ui/ui.js"></script>

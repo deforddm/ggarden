@@ -64,8 +64,12 @@
       var t = $('toast');
       t.textContent = msg; t.classList.add('show');
       clearTimeout(this._tt);
+      this._tEnd = performance.now() + (ms || 1800);
       this._tt = setTimeout(function () { t.classList.remove('show'); }, ms || 1800);
     },
+    /* v1.28: is a toast still up for a while yet? (so a new one does not
+       cover it before she has read it) */
+    toastBusy: function () { return !!this._tEnd && performance.now() < this._tEnd - 400; },
 
     prompt: function (text) {
       /* called every frame, so only touch the page when something changes */
