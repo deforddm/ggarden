@@ -213,6 +213,7 @@
           <div class="tab" data-book="fruit">Garden</div>
           <div class="tab" data-book="stars">Stars</div>
           <div class="tab" data-book="pond">Pond</div>
+          <div class="tab" data-book="rocks">Rocks</div>
         </div>
         <div id="book-grid"></div>
         <div id="book-detail"></div>
@@ -405,6 +406,48 @@
         <div id="tk-kinds"></div>
       </div>
       <footer><button class="btn primary grow" data-close="screen-tracks">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.33: rock hounding (src/game/rocks.js fills it) -->
+  <div class="panel hidden" id="screen-rocks">
+    <div class="sheet">
+      <header><h2>Rock Hounding</h2><button class="x" data-close="screen-rocks">&times;</button></header>
+      <div class="body">
+        <div id="rk-card">
+          <canvas id="rk-stage" width="600" height="300"></canvas>
+          <div id="rk-qrow">
+            <div class="kick" id="rk-kick"></div>
+            <div id="rk-q"></div>
+            <div id="rk-hint"></div>
+          </div>
+          <div class="rk-sub">Your rock kit</div>
+          <div id="rk-kit"></div>
+          <ul id="rk-notes"></ul>
+          <div class="rk-sub">Which rock is it?</div>
+          <div id="rk-acts"></div>
+          <div id="rk-say"></div>
+        </div>
+        <div id="rk-info">
+          <div id="rk-infotop">
+            <canvas id="rk-pic" width="128" height="112"></canvas>
+            <div class="grow">
+              <div id="rk-name"></div>
+              <div id="rk-kind"></div>
+            </div>
+          </div>
+          <div id="rk-warn"></div>
+          <div id="rk-tell"></div>
+          <div id="rk-table"></div>
+          <ul id="rk-facts"></ul>
+          <div id="rk-book"></div>
+        </div>
+        <div class="favhead">How to test a rock</div>
+        <ol id="rk-rules"></ol>
+        <div class="favhead">Rocks you have worked out</div>
+        <div class="note" id="rk-count" style="margin:0 2px 8px"></div>
+        <div id="rk-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" id="rk-back" data-close="screen-rocks">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -636,6 +679,7 @@
 <script src="src/data/beehotel.js"></script>
 <script src="src/data/dipping.js"></script>
 <script src="src/data/tracks.js"></script>
+<script src="src/data/rocks.js"></script>
 <script src="src/data/looks.js"></script>
 <script src="src/data/homedecor.js"></script>
 <script src="src/data/stars.js"></script>
@@ -643,6 +687,7 @@
 <script src="src/render/bugart.js"></script>
 <script src="src/render/pondart.js"></script>
 <script src="src/render/trackart.js"></script>
+<script src="src/render/rockart.js"></script>
 <script src="src/render/fishart.js"></script>
 <script src="src/render/animalart.js"></script>
 <script src="src/render/playerart.js"></script>
@@ -675,6 +720,7 @@
 <script src="src/game/beehotel.js"></script>
 <script src="src/game/dipping.js"></script>
 <script src="src/game/tracks.js"></script>
+<script src="src/game/rocks.js"></script>
 <script src="src/ui/ui.js"></script>
 <script src="src/ui/fx-ui.js"></script>
 <script src="src/ui/book.js"></script>

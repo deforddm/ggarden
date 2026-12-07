@@ -61,6 +61,9 @@
   /* v1.32: the animal tracks in the mud */
   ASKS.push({ id: 'tracks', group: 'find', need: 1, text: 'Find some animal tracks and work out who made them', why: 'Tell me who walked by!',
     test: function (k) { return k === 'tracks'; } });
+  /* v1.33: the twinkling rocks */
+  ASKS.push({ id: 'rocks', group: 'find', need: 1, text: 'Find an interesting rock and work out what it is', why: 'Then put it back where you found it.',
+    test: function (k) { return k === 'rocks'; } });
   ASKS.push({ id: 'putback', group: 'kind', need: 1, text: 'Look under a log or a flat stone, then put it back gently', why: 'It is somebody’s home under there.',
     test: function (k) { return k === 'putback'; } });
   ASKS.push({ id: 'hello', group: 'kind', need: 1, text: 'Say hello to an animal, the proper way', why: 'Remember your good manners!',

@@ -6,9 +6,19 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.32.1';
+  GG.VERSION = '1.33.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.0', title: 'Rock hounding',
+      lines: [
+        'Interesting rocks now lie waiting in the rocky places of the island: by the river, on Shell Beach and the Tidepools, in the Pebble Hills and up on Cloudtop Ridge, on the Lichen Tundra, in the Scablands, the Sagebrush Desert and on the Mesa. Look for a little twinkle.',
+        'Tap a rock to test it with your rock kit: a hand lens, a lamp, a scratch test, a streak tile, a magnet, a drop of vinegar and a bowl of water. Each one tells you something true about it. Then pick which of three rocks it is.',
+        'There are fifteen to work out, from basalt and obsidian to a thunderegg with a star inside and petrified wood with its tree rings. A different rock waits at each spot every day.',
+        'There is a seventh book on your shelf: the Rock Book. Every rock you work out gets a page, with what your kit showed and true facts about it. Then you put the rock back where you found it, for the next rockhound.',
+        'A new favour can turn up on the board: find an interesting rock and work out what it is.'
+      ]
+    },
     {
       v: '1.32.1', title: 'A quicker start',
       lines: [

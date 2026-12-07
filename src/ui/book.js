@@ -100,7 +100,21 @@
         c.restore();
       },
       list: function () { return GG.Dip ? GG.Dip.kinds() : []; },
-      found: function () { return GG.Dip ? GG.Dip.seenCount() : 0; } }
+      found: function () { return GG.Dip ? GG.Dip.seenCount() : 0; } },
+    /* v1.33: the seventh book, for the rocks she tests with her kit. Its
+       pages are kept in GG.Rocks, so it draws its own too. */
+    { id: 'rocks', name: 'Rock Book', blurb: 'rocks and minerals', col: '#8a6a4a', custom: true,
+      show: function () { return null; },
+      art: function (cv) {
+        if (!GG.RockArt) return;
+        var c = cv.getContext('2d');
+        c.save(); c.scale(2, 2);
+        GG.RockArt.draw(c, 'thunderegg', 40, 44, 40, 0.3);
+        GG.RockArt.draw(c, 'quartz', 98, 40, 40, 0.6);
+        c.restore();
+      },
+      list: function () { return GG.Rocks ? GG.Rocks.kinds() : []; },
+      found: function () { return GG.Rocks ? GG.Rocks.foundCount() : 0; } }
   ];
   var BOOK_BY_ID = {};
   BOOKS.forEach(function (b) { BOOK_BY_ID[b.id] = b; });
@@ -136,8 +150,8 @@
       $('progress').textContent = got + ' / ' + all;
 
       var note = GG.el('div', 'shelfnote');
-      note.innerHTML = '<b>Your Critter Compendium.</b> Six books in one. Everything you catch, '
-        + 'meet, befriend, pick, find in the sky or find pond dipping gets its own page. You have found <b>' + got + '</b> of <b>'
+      note.innerHTML = '<b>Your Critter Compendium.</b> Seven books in one. Everything you catch, '
+        + 'meet, befriend, pick, find in the sky, find pond dipping or test with your rock kit gets its own page. You have found <b>' + got + '</b> of <b>'
         + all + '</b> so far.';
       grid.appendChild(note);
 
@@ -178,6 +192,7 @@
       if (!BOOK_BY_ID[this.tab]) { this.showContents(); return; }
       if (this.tab === 'stars') { this.showStars(); return; }
       if (this.tab === 'pond') { this.showPond(); return; }
+      if (this.tab === 'rocks') { this.showRocks(); return; }
       var grid = $('book-grid'), det = $('book-detail');
       var tab = this.tab;
       $('book-kicker').classList.remove('hide');
@@ -483,6 +498,104 @@
         self._raf = requestAnimationFrame(frame);
       }
       this._raf = requestAnimationFrame(frame);
+    },
+
+    /* ---------- v1.33: the Rock Book ---------- */
+    showRocks: function () {
+      var grid = $('book-grid'), det = $('book-detail'), R = GG.Rocks;
+      cancelAnimationFrame(this._raf);
+      $('book-kicker').classList.remove('hide');
+      $('screen-book').setAttribute('data-book', 'rocks');
+      grid.style.display = 'grid'; det.style.display = 'none';
+      $('book-back').style.display = 'none';
+      $('book-tabs').style.display = '';
+      $('book-title').textContent = 'Rock Book';
+      document.querySelectorAll('#book-tabs .tab').forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-book') === 'rocks');
+      });
+      grid.innerHTML = '';
+      var all = R ? R.kinds() : [], got = R ? R.foundCount() : 0, D = R ? R.peek() : null, tested = D ? D.read : 0;
+      $('progress').textContent = got + ' / ' + all.length;
+      var row = GG.el('div', '', null);
+      row.id = 'companion-row';
+      row.style.gridColumn = '1/-1';
+      var txt = GG.el('div', 'grow');
+      txt.innerHTML = tested
+        ? '<b>' + got + ' of ' + all.length + ' worked out</b> from ' + tested + (tested === 1 ? ' rock' : ' rocks')
+          + ' tested. You put every one back where you found it.'
+        : 'Look for a <b>twinkling rock</b> by the river, on the beach, in the hills and the desert, and tap <b>LOOK</b>. '
+          + 'Test it with your rock kit, and every rock you work out gets a page here.';
+      row.appendChild(txt);
+      grid.appendChild(row);
+      all.forEach(function (k) {
+        var has = R.has(k), inf = R.info(k);
+        var cell = GG.el('div', 'bugcell rock' + (has ? ' got' : ''));
+        cell.setAttribute('data-rock', k);
+        var cv = document.createElement('canvas');
+        cv.width = 168; cv.height = 108;
+        cv.style.width = '100%'; cv.style.height = '54px';
+        if (has) GG.RockArt.draw(cv.getContext('2d'), k, 84, 50, 84, 0.5);
+        else GG.RockArt.drawGrey(cv, k, 84, 50, 84);
+        cell.appendChild(cv);
+        cell.appendChild(GG.el('div', 'nm', has ? inf.name : '???'));
+        if (has) cell.appendChild(GG.el('div', 'cnt', '×' + R.times(k)));
+        cell.addEventListener('click', function () {
+          GG.Sfx.click();
+          if (has) Book.showRockPage(k);
+          else {
+            var pl = R.placesFor(k);
+            GG.UI.toast('Not found yet. Look for a twinkling rock at ' +
+              (pl.length > 1 ? pl.slice(0, -1).join(', ') + ' or ' + pl[pl.length - 1] : pl[0]) + '.', 3600);
+          }
+        });
+        grid.appendChild(cell);
+      });
+    },
+
+    showRockPage: function (k) {
+      var grid = $('book-grid'), det = $('book-detail'), R = GG.Rocks, inf = R.info(k), D = R.peek();
+      var body = document.querySelector('#screen-book .body');
+      if (body && grid.style.display !== 'none') this._gridScroll = body.scrollTop;
+      cancelAnimationFrame(this._raf);
+      grid.style.display = 'none'; det.style.display = 'block';
+      if (body) body.scrollTop = 0;
+      $('book-back').style.display = 'block';
+      $('book-back').textContent = 'All the rocks';
+      $('book-tabs').style.display = 'none';
+      $('screen-book').setAttribute('data-book', 'rocks');
+      det.innerHTML = '';
+      var cv = GG.el('canvas'); cv.id = 'rock-art';
+      cv.width = 640; cv.height = 300;
+      det.appendChild(cv);
+      R.drawBig(cv, k);
+      var h = GG.el('h2', null, inf.name);
+      h.style.margin = '10px 0 2px'; h.style.fontSize = '21px';
+      det.appendChild(h);
+      var meta = GG.el('div', 'meta'), n = R.times(k);
+      var where = ((D && D.where && D.where[k]) || []).map(function (pl) { return R.placeName(pl); });
+      meta.appendChild(GG.el('span', 'tag', 'A ' + inf.kind));
+      if (where.length) meta.appendChild(GG.el('span', 'tag', 'Found at: ' + where.join(', ')));
+      meta.appendChild(GG.el('span', 'tag', 'Worked out: ' + n + ' time' + (n === 1 ? '' : 's')));
+      if (inf.warn) meta.appendChild(GG.el('span', 'tag sting', 'Sharp edges: hold it carefully'));
+      det.appendChild(meta);
+      function line(head, text) {
+        if (!text) return;
+        var l = GG.el('div', 'factline');
+        l.innerHTML = '<b>' + head + '</b> ';
+        l.appendChild(document.createTextNode(text));
+        det.appendChild(l);
+      }
+      line('Through the hand lens', inf.look);
+      line('How to tell', inf.tell);
+      var tb = GG.el('div', 'rk-booktable');
+      tb.appendChild(GG.el('b', null, 'Your rock kit says'));
+      var tab = GG.el('div', 'rk-table');
+      R.fillTable(tab, k);
+      tb.appendChild(tab);
+      det.appendChild(tb);
+      inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
+      line('Be careful', inf.warn);
+      line('Be kind', 'Put it back where you found it, so the next rockhound can find it too.');
     },
 
     /* a little basket at the top of the Fruit tab, saying what picking is for */

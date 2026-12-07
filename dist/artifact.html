@@ -1044,6 +1044,64 @@ ul.tips li{margin-bottom:3px}
 .favrow.tkrow.on{box-shadow:0 0 0 3px rgba(138,106,74,.35)}
 .tk-book .tk-bookrow{display:flex;align-items:center;gap:10px;margin-top:4px}
 .tk-book canvas{width:64px;height:56px;flex:none}
+/* v1.33: rock hounding */
+#rk-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#rk-stage{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:12px}
+#rk-qrow{margin:8px 2px 2px}
+#rk-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#rk-kick.new{color:#d23a7a}
+#rk-q{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 3px}
+#rk-hint{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+.rk-sub{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#7a5c3a;margin:10px 2px 5px}
+#rk-kit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#rk-kit .rk-tool{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px 6px;min-width:0}
+#rk-kit .rk-ico{width:34px;height:34px}
+#rk-kit .rk-tname{font-size:11.5px;font-weight:800;line-height:1.1;text-align:center}
+#rk-kit .rk-tool.used{background:#f6f0e2}
+#rk-kit .rk-tool.on{border-color:#8a6a4a;background:#fbf1dc;box-shadow:0 0 0 2px rgba(138,106,74,.35)}
+#rk-notes{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#rk-notes li{background:#f7f2e6;border-radius:10px;padding:5px 9px;margin:4px 0}
+#rk-notes li.on{background:#fbecc9}
+#rk-notes b{color:#7a5c3a}
+#rk-acts{display:flex;flex-wrap:wrap;gap:8px}
+#rk-acts .rk-pick{flex:1 1 30%;min-width:96px;display:flex;align-items:center;justify-content:center;padding:10px 6px;position:relative}
+#rk-acts .rk-who{font-size:14px;font-weight:800;line-height:1.15;text-align:center}
+#rk-acts .rk-mark{position:absolute;top:3px;right:7px;font-size:15px;font-weight:900}
+#rk-acts .rk-pick.wrong{opacity:.45;filter:grayscale(1)}
+#rk-acts .rk-pick.wrong .rk-mark{color:#a33a1a}
+#rk-acts .rk-pick.right{border-color:var(--green);background:#eafbe4}
+#rk-acts .rk-pick.right .rk-mark{color:#2f8a2a}
+#rk-acts .rk-pick:disabled{cursor:default}
+#rk-acts .rk-pick.right:disabled{opacity:1;filter:none}
+#rk-acts .rk-pick:disabled:not(.right):not(.wrong){opacity:.55}
+#rk-say{font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;margin:10px 0 0;line-height:1.4}
+#rk-say.no{color:#8a4a12;background:#fff3df}
+#rk-say.yes{color:#1f6b45;background:#e7f6ec;font-size:14.5px}
+#rk-info{background:#fff;border:2px solid var(--line);border-left:6px solid #8a6a4a;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#rk-infotop{display:flex;align-items:center;gap:10px}
+#rk-pic{width:64px;height:56px;flex:none}
+#rk-name{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1;color:var(--ink)}
+#rk-kind{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3;margin-top:2px}
+#rk-warn{font-size:12.5px;font-weight:800;color:#a33;background:#ffe9e6;border-radius:10px;padding:6px 9px;margin:8px 0 0;line-height:1.35}
+#rk-tell{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;margin:8px 0 6px}
+#rk-table,.rk-table{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;font-weight:700;line-height:1.3;margin:0 2px 6px}
+.rk-trow{display:contents}
+.rk-tk{color:#7a5c3a;font-weight:800;white-space:nowrap}
+.rk-tv{color:var(--ink)}
+#rk-facts{margin:0 2px 6px;padding-left:20px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#rk-facts li{margin:3px 0}
+#rk-book{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.35}
+#rk-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#rk-rules li{margin:2px 0}
+.favrow.rkrow{cursor:default;border-left-color:#8a6a4a}
+.favrow.rkrow.done{cursor:pointer}
+.favrow.rkrow.on{box-shadow:0 0 0 3px rgba(138,106,74,.35)}
+#screen-book[data-book="rocks"]{--hdr1:#d9b98f;--hdr2:#8a6a4a;--hdr3:#6b4f33;--bk:#8a6a4a;--bkl:#efe1cb;--bkd:#6b4f33}
+.tab[data-book="rocks"]{--tab1:#d9b98f;--tab2:#8a6a4a;--tab3:#6b4f33}
+.bugcell.rock canvas{display:block;margin:0 auto}
+#rock-art{width:100%;height:auto;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 0 #efe1cb,0 8px 18px rgba(0,0,0,.12);display:block}
+.rk-booktable{background:#fff;border-radius:16px;padding:10px 12px;margin:8px 0}
+.rk-booktable b{display:block;color:var(--bkd,#6b4f33);margin-bottom:4px;font-size:14.5px}
 .favrow.dipvis{border-left-color:#3c9a8a}
 .favrow.dipvis.done{cursor:pointer}
 .favrow.dipvis.done .what{text-decoration:none}
@@ -1251,6 +1309,7 @@ ul.tips li{margin-bottom:3px}
           <div class="tab" data-book="fruit">Garden</div>
           <div class="tab" data-book="stars">Stars</div>
           <div class="tab" data-book="pond">Pond</div>
+          <div class="tab" data-book="rocks">Rocks</div>
         </div>
         <div id="book-grid"></div>
         <div id="book-detail"></div>
@@ -1443,6 +1502,48 @@ ul.tips li{margin-bottom:3px}
         <div id="tk-kinds"></div>
       </div>
       <footer><button class="btn primary grow" data-close="screen-tracks">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.33: rock hounding (src/game/rocks.js fills it) -->
+  <div class="panel hidden" id="screen-rocks">
+    <div class="sheet">
+      <header><h2>Rock Hounding</h2><button class="x" data-close="screen-rocks">&times;</button></header>
+      <div class="body">
+        <div id="rk-card">
+          <canvas id="rk-stage" width="600" height="300"></canvas>
+          <div id="rk-qrow">
+            <div class="kick" id="rk-kick"></div>
+            <div id="rk-q"></div>
+            <div id="rk-hint"></div>
+          </div>
+          <div class="rk-sub">Your rock kit</div>
+          <div id="rk-kit"></div>
+          <ul id="rk-notes"></ul>
+          <div class="rk-sub">Which rock is it?</div>
+          <div id="rk-acts"></div>
+          <div id="rk-say"></div>
+        </div>
+        <div id="rk-info">
+          <div id="rk-infotop">
+            <canvas id="rk-pic" width="128" height="112"></canvas>
+            <div class="grow">
+              <div id="rk-name"></div>
+              <div id="rk-kind"></div>
+            </div>
+          </div>
+          <div id="rk-warn"></div>
+          <div id="rk-tell"></div>
+          <div id="rk-table"></div>
+          <ul id="rk-facts"></ul>
+          <div id="rk-book"></div>
+        </div>
+        <div class="favhead">How to test a rock</div>
+        <ol id="rk-rules"></ol>
+        <div class="favhead">Rocks you have worked out</div>
+        <div class="note" id="rk-count" style="margin:0 2px 8px"></div>
+        <div id="rk-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" id="rk-back" data-close="screen-rocks">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -3342,9 +3443,19 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.32.1';
+  GG.VERSION = '1.33.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.0', title: 'Rock hounding',
+      lines: [
+        'Interesting rocks now lie waiting in the rocky places of the island: by the river, on Shell Beach and the Tidepools, in the Pebble Hills and up on Cloudtop Ridge, on the Lichen Tundra, in the Scablands, the Sagebrush Desert and on the Mesa. Look for a little twinkle.',
+        'Tap a rock to test it with your rock kit: a hand lens, a lamp, a scratch test, a streak tile, a magnet, a drop of vinegar and a bowl of water. Each one tells you something true about it. Then pick which of three rocks it is.',
+        'There are fifteen to work out, from basalt and obsidian to a thunderegg with a star inside and petrified wood with its tree rings. A different rock waits at each spot every day.',
+        'There is a seventh book on your shelf: the Rock Book. Every rock you work out gets a page, with what your kit showed and true facts about it. Then you put the rock back where you found it, for the next rockhound.',
+        'A new favour can turn up on the board: find an interesting rock and work out what it is.'
+      ]
+    },
     {
       v: '1.32.1', title: 'A quicker start',
       lines: [
@@ -10217,6 +10328,343 @@ ul.tips li{margin-bottom:3px}
   ];
 })(window.GG = window.GG || {});
 
+/* ==== src/data/rocks.js ==== */
+/* Guin's Garden - v1.33: rock hounding.
+
+   Every day a few interesting rocks lie about the rocky places of the
+   island, each one twinkling where it waits. She picks one up, tries the
+   tools in her kit on it (a hand lens, a lamp, a scratch test, a streak
+   tile, a magnet, a drop of vinegar and a bowl of water), works out what it
+   is, draws it in her Rock Book, and puts it back where she found it.
+
+   Every test result and fact here was checked:
+   - geology.com (basalt, obsidian, pumice, igneous rocks, magnetite,
+     hematite, muscovite, agate, the streak test, the Mohs scale, fool's gold)
+   - University of Minnesota "Common Minerals" (quartz, calcite, gypsum,
+     pyrite), University of Waterloo Earth Sciences Museum (calcite,
+     limestone and marble), Amethyst Galleries (obsidian)
+   - USGS (the Big Obsidian Flow at Newberry; Mount Mazama and Crater Lake),
+     National Park Service (columnar jointing; gypsum at White Sands),
+     PBS NOVA (Ice Age flood erratics carried in icebergs)
+   - Washington State Legislature (the state gem) and Washington State
+     Parks (Ginkgo Petrified Forest); Oregon Encyclopedia (the state rock);
+     Rock & Gem magazine and Wikipedia (thundereggs, jasper, basalt's
+     minerals, obsidian); Live Science (quartz watches); Travel Oregon
+     (agate hunting).
+   Hardness numbers for everyday things vary a little from guide to guide,
+   so the kit's numbers are given as "about".
+
+   look:  what the hand lens shows.
+   light: [does light come through, what she sees]
+   scratch: [nail, copper, steel] scratches it? and what she sees
+   streak: [colour of the streak or null, what she sees]
+   magnet, vinegar, water: [yes/no, what she sees]  (water: yes = floats)
+   tell:  what gives it away, shown when she picks the wrong rock.
+   alike: the rocks most easily mixed up with it, for the choices. */
+(function (GG) {
+  'use strict';
+
+  GG.ROCK_KIT = [
+    { id: 'lens', name: 'Hand lens', verb: 'Look closely' },
+    { id: 'light', name: 'Lamp', verb: 'Shine light' },
+    { id: 'scratch', name: 'Scratch', verb: 'Scratch test' },
+    { id: 'streak', name: 'Streak tile', verb: 'Streak test' },
+    { id: 'magnet', name: 'Magnet', verb: 'Try a magnet' },
+    { id: 'vinegar', name: 'Vinegar', verb: 'One drop' },
+    { id: 'water', name: 'Water', verb: 'Into water' }
+  ];
+
+  var NOPE = 'Nothing happens. No fizz at all.';
+  var SINKS = 'It sinks straight to the bottom.';
+  var NOMAG = 'The magnet does not stick.';
+
+  GG.ROCKS = {
+    basalt: {
+      name: 'Basalt', kind: 'rock',
+      look: 'Dark grey to black, and so fine-grained that you cannot see its crystals even with the lens. Some pieces have little round holes where gas bubbles were trapped.',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 0, 0], 'Not your fingernail, not the copper, and the steel nail hardly marks it.'],
+      streak: [null, 'Hardly any mark. Streak tests work best on single minerals, and basalt is a rock made of many tiny ones.'],
+      magnet: [false, NOMAG + ' Basalt does have tiny specks of magnetite in it, but not enough to hold a magnet.'],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Dark, heavy and so fine-grained you cannot see its crystals. It does not stick to a magnet or fizz.',
+      facts: [
+        'Basalt forms when runny lava cools quickly on the surface, too fast for big crystals to grow.',
+        'Most of the ocean floor is made of basalt.',
+        'In the Columbia River country of Washington and Oregon, more than 300 basalt lava flows are stacked up, as much as 6,000 feet thick.',
+        'When a thick lava flow cools, it shrinks and cracks into tall columns. Most have six sides, but they can have anywhere from three to seven.'
+      ],
+      alike: ['obsidian', 'magnetite', 'granite']
+    },
+    obsidian: {
+      name: 'Obsidian', kind: 'rock',
+      look: 'Shiny black glass, with no grains or crystals at all. Where it has broken, the edge curves like the inside of a seashell.',
+      light: [true, 'A little light glows through its thinnest edges.'],
+      scratch: [[0, 0, 1], 'Not your fingernail or the copper. The steel nail can just scratch it: they are about equally hard, around 5½.'],
+      streak: ['#f4f2ee', 'A white streak.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Black glass that breaks with smooth, curved edges, like a shell.',
+      warn: 'A broken edge of obsidian is as sharp as broken glass. Hold it by its smooth sides.',
+      facts: [
+        'Obsidian is volcanic glass. The lava cooled so fast that no crystals had time to form.',
+        'Its broken edges can be thinner and sharper than the best surgical steel. People made knives and arrowheads from it, and some surgeons still use obsidian scalpels today.',
+        'At Newberry Volcano in Oregon there is a whole field of it, the Big Obsidian Flow, from an eruption about 1,300 years ago. A trail lets you walk across it.'
+      ],
+      alike: ['basalt', 'pumice', 'magnetite']
+    },
+    pumice: {
+      name: 'Pumice', kind: 'rock',
+      look: 'Pale grey and full of tiny holes, like a stone sponge. It feels very light for its size.',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 1, 1], 'Your fingernail does nothing. Scrape it with the copper or the nail and the thin glass walls between its holes crumble into grit.'],
+      streak: ['#f1efe8', 'Just a little white grit.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [true, 'It floats! Its holes are full of trapped gas. Pumice can float for months, even years, before water seeps in and it sinks.'],
+      tell: 'Light and pale, full of holes, and it floats on water.',
+      facts: [
+        'Pumice is made in explosive eruptions, when frothy, gassy lava cools so fast that its bubbles are trapped in glass.',
+        'About 7,700 years ago Mount Mazama in Oregon erupted and fell in on itself. The great hole it left holds Crater Lake, and the valleys around it filled with up to 300 feet of pumice and ash.',
+        'People rub rough skin off their feet with pumice stones, and some gritty hand soaps have ground pumice in them.'
+      ],
+      alike: ['obsidian', 'basalt', 'gypsum']
+    },
+    granite: {
+      name: 'Granite', kind: 'rock',
+      look: 'Speckled all over with grains big enough to see: glassy grey quartz, pink or white feldspar, and little black flakes of mica.',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 0, 0], 'The grey and pink grains are too hard for the steel nail, but the shiny black flakes scratch easily.'],
+      streak: [null, 'No single colour. Each kind of grain in it is a different mineral.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Speckled with grains big enough to see: grey, pink or white, and black.',
+      facts: [
+        'Granite forms from magma that cools slowly, deep underground. Cooling slowly gives the crystals time to grow big.',
+        'It is made mostly of three minerals: quartz, feldspar and mica.',
+        'A big boulder sitting far from any rock like it is called an erratic. In the Ice Age floods, some rode to Washington and Oregon inside icebergs, and were left behind when the ice melted.'
+      ],
+      alike: ['basalt', 'quartz', 'mica']
+    },
+    quartz: {
+      name: 'Quartz', kind: 'mineral',
+      look: 'Glassy, and clear, milky white or smoky grey. Its crystals have six sides and a pointed tip.',
+      light: [true, 'Light shines right through clear quartz, and glows inside milky quartz.'],
+      scratch: [[0, 0, 0], 'Nothing in your kit scratches it. Quartz is a 7, harder than glass and most metals.'],
+      streak: [null, 'No coloured streak. Quartz is harder than the tile.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Glassy, six-sided crystals that nothing in your kit can scratch.',
+      facts: [
+        'Quartz is one of the most common minerals on Earth, because wind, rain and sun hardly change it.',
+        'A quartz watch has a tiny quartz tuning fork inside. Electricity makes it wiggle more than 32,000 times a second, and the watch turns the wiggles into seconds.',
+        'Up to a quarter of a piece of granite can be quartz.'
+      ],
+      alike: ['calcite', 'gypsum', 'agate']
+    },
+    calcite: {
+      name: 'Calcite', kind: 'mineral',
+      look: 'White to clear, with flat, shiny sides. It breaks into slanted boxes, like a squashed brick.',
+      light: [true, 'Light comes through. Look at a line through a clear piece and you see two lines!'],
+      scratch: [[0, 1, 1], 'Your fingernail cannot scratch it. The copper just can, and the steel nail scratches it easily. Calcite is a 3.'],
+      streak: ['#f6f6f2', 'A white streak.'],
+      magnet: [false, NOMAG],
+      vinegar: [true, 'It fizzes! Tiny bubbles of carbon dioxide gas rise from it.'],
+      water: [false, SINKS],
+      tell: 'Soft enough for the nail to scratch, and it fizzes in vinegar.',
+      facts: [
+        'Limestone and marble are made of calcite.',
+        'The stalactites hanging in limestone caves are calcite, left drip by drip by water. The lava tube on Cloudtop Ridge has none, because it is made of lava, not limestone.',
+        'Clams, oysters and snails build their shells from the same stuff as calcite: calcium carbonate.'
+      ],
+      alike: ['quartz', 'gypsum', 'mica']
+    },
+    mica: {
+      name: 'Mica', kind: 'mineral',
+      look: 'Shiny flakes stacked like the pages of a book. You can peel off sheets thinner than paper.',
+      light: [true, 'A thin sheet is clear enough to see through.'],
+      scratch: [[0, 1, 1], 'Your fingernail only just marks it, if at all. The copper and the nail scratch it easily. Mica is about 2½ to 3.'],
+      streak: ['#f3f1ea', 'A white streak, with tiny glittery flakes in it.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, 'A chunk of it sinks.'],
+      tell: 'It peels apart into thin, see-through sheets.',
+      facts: [
+        'Mica can take the heat, so thin sheets of it are used as little windows in wood stoves, ovens and furnaces.',
+        'Ground-up mica puts the glitter in some paints, pottery glazes and make-up.',
+        'A sheet of mica does not let electricity through, so it is used to keep electricity where it belongs.'
+      ],
+      alike: ['gypsum', 'pyrite', 'calcite']
+    },
+    magnetite: {
+      name: 'Magnetite', kind: 'mineral',
+      look: 'Black and heavy, with a dull metal shine.',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 0, 0], 'Not your fingernail and not the copper. The steel nail hardly marks it. Magnetite is about 5 to 6½.'],
+      streak: ['#1d1d20', 'A black streak.'],
+      magnet: [true, 'It jumps to the magnet! Magnetite is the most strongly magnetic mineral found in nature.'],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Black and heavy, and it jumps to a magnet.',
+      facts: [
+        'Some beach and river sands are full of grains of magnetite, which makes them black.',
+        'Lodestone is magnetite that has become a magnet itself. Hung on a string, it turns to line up with the Earth’s magnetism. In China, lodestones were used as the first compasses more than 2,000 years ago.',
+        'Hold a magnet in a little plastic bag over black sand, and the magnetite grains leap up to it.'
+      ],
+      alike: ['hematite', 'basalt', 'pyrite']
+    },
+    agate: {
+      name: 'Agate', kind: 'mineral',
+      look: 'Smooth and waxy, with curving bands of colour, like the rings of a tree.',
+      light: [true, 'Hold it up to the light and it glows from inside! Light passes through it.'],
+      scratch: [[0, 0, 0], 'Nothing in your kit scratches it. Agate is a 7, as hard as quartz.'],
+      streak: [null, 'No coloured streak. Agate is as hard as the tile.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Waxy, with curved bands, and light glows through it.',
+      facts: [
+        'Agate is a kind of quartz, made of crystals far too small to see.',
+        'It grows in hollows inside rock. Water carrying silica seeps in and leaves thin layers, one after another. Each band is a record of the water changing.',
+        'On the Oregon coast, agate hunters look in wet gravel for the stone that seems to be lit from within.'
+      ],
+      alike: ['jasper', 'quartz', 'calcite']
+    },
+    jasper: {
+      name: 'Jasper', kind: 'rock',
+      look: 'Brick red, yellow or brown, smooth and a little waxy, with blotches and swirls of colour.',
+      light: [false, 'No light comes through, not even at a thin edge.'],
+      scratch: [[0, 0, 0], 'Nothing in your kit scratches it. Jasper is about 6½ to 7.'],
+      streak: [null, 'No coloured streak. Jasper is about as hard as the tile.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Hard and smooth like agate, but no light shines through it.',
+      facts: [
+        'Jasper is made mostly of tiny quartz crystals, just like agate. Light glows through agate, but jasper blocks it.',
+        'Its red colour comes from bits of iron in it.',
+        'Rockhounds often polish jasper and agate together in a rock tumbler, a little drum that turns rough pebbles shiny.'
+      ],
+      alike: ['agate', 'hematite', 'petrified']
+    },
+    petrified: {
+      name: 'Petrified Wood', kind: 'fossil',
+      look: 'It looks like a piece of a log, with tree rings and bark. But it is cold, heavy stone.',
+      light: [false, 'No light comes through this piece.'],
+      scratch: [[0, 0, 0], 'Nothing in your kit scratches it. The wood has turned to silica, the stuff quartz is made of.'],
+      streak: [null, 'No coloured streak. It is about as hard as the tile.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Stone with tree rings and the grain of wood.',
+      facts: [
+        'Petrified wood is Washington’s state gem, chosen in 1975.',
+        'About 15 million years ago, lava buried the logs of a swampy forest near Vantage, Washington. Silica soaked in and slowly took the place of the wood, copying every ring and knot in stone.',
+        'Ginkgo trees grew in that old forest, though ginkgoes no longer grow wild in North America.'
+      ],
+      alike: ['jasper', 'basalt', 'granite']
+    },
+    thunderegg: {
+      name: 'Thunderegg', kind: 'rock',
+      look: 'A knobbly brown ball, like a lumpy potato. This one is broken in half, and inside is a star of blue-grey agate!',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 0, 0], 'Your fingernail and the copper do nothing. Its skin is tough rock, and the agate inside is as hard as quartz.'],
+      streak: [null, 'No colour to go by. Streaks are for single minerals, and a thunderegg is a rock with several inside it.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'A plain, knobbly ball with an agate star hidden inside.',
+      facts: [
+        'The thunderegg is Oregon’s state rock, chosen in 1965.',
+        'Thundereggs form in rhyolite, a kind of volcanic rock. Water carrying silica seeps in and fills a hollow in the middle with agate, jasper or opal.',
+        'The name comes from a Native American story of Thunder Spirits on Mount Hood and Mount Jefferson hurling the stones at each other.'
+      ],
+      alike: ['agate', 'basalt', 'jasper']
+    },
+    pyrite: {
+      name: 'Pyrite', kind: 'mineral',
+      look: 'Shiny and brassy gold, in little cubes with fine lines across their faces.',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 0, 0], 'Not even the steel nail. Pyrite is about 6 to 6½. Real gold is so soft a pin dents it.'],
+      streak: ['#2c3329', 'A greenish black streak! Real gold leaves a yellow one.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Brassy gold cubes that leave a greenish black streak.',
+      facts: [
+        'People call it fool’s gold. Gold leaves a yellow streak and dents with a pin, but pyrite is hard and leaves a greenish black streak.',
+        'Its name comes from the Greek word for fire, because it makes sparks when it is struck against metal.',
+        'Striking pyrite was one of the very first ways people started fires.'
+      ],
+      alike: ['mica', 'magnetite', 'hematite']
+    },
+    hematite: {
+      name: 'Hematite', kind: 'mineral',
+      look: 'Silvery grey to black with a metal shine, in round bumps like a bunch of grapes.',
+      light: [false, 'No light comes through.'],
+      scratch: [[0, 0, 0], 'Not your fingernail and not the copper. The steel nail hardly marks it. Hematite is about 5 to 6½.'],
+      streak: ['#8e3a26', 'A red-brown streak, even though the stone is grey!'],
+      magnet: [false, NOMAG + ' That is a good way to tell it from magnetite.'],
+      vinegar: [false, NOPE],
+      water: [false, SINKS],
+      tell: 'Grey and shiny, but it always leaves a red-brown streak.',
+      facts: [
+        'Its name comes from an old Greek word meaning blood red, the colour of its powder.',
+        'Hematite is the world’s most important ore of iron.',
+        'People painted cave walls with hematite as long as 40,000 years ago, and there is lots of it in the red rocks and soil of Mars.'
+      ],
+      alike: ['magnetite', 'pyrite', 'jasper']
+    },
+    gypsum: {
+      name: 'Gypsum', kind: 'mineral',
+      look: 'Water-clear to white, soft and pearly, in flat blades. Clear crystals like this are called selenite.',
+      light: [true, 'Light shines straight through it.'],
+      scratch: [[1, 1, 1], 'Your fingernail scratches it! Gypsum is only a 2.'],
+      streak: ['#f7f6f1', 'A white streak.'],
+      magnet: [false, NOMAG],
+      vinegar: [false, 'Nothing happens. No fizz, and that is how to tell it from calcite.'],
+      water: [false, 'It sinks. Left in water a long time, gypsum slowly dissolves.'],
+      tell: 'So soft your fingernail scratches it, and it does not fizz.',
+      facts: [
+        'The white dunes of White Sands in New Mexico are made of gypsum sand, the biggest gypsum dunefield in the world.',
+        'Drywall, the board many indoor walls are made of, is made from gypsum, and so is plaster of Paris.',
+        'In sandy deserts, gypsum crystals can grow around grains of sand into clusters called desert roses.',
+        'Selenite comes from the Greek word for the moon, for its soft, pearly shine.'
+      ],
+      alike: ['calcite', 'quartz', 'mica']
+    }
+  };
+
+  GG.ROCK_ORDER = ['basalt', 'obsidian', 'pumice', 'granite', 'quartz', 'calcite', 'mica', 'magnetite',
+    'agate', 'jasper', 'petrified', 'thunderegg', 'pyrite', 'hematite', 'gypsum'];
+
+  /* which rocks lie about in which places */
+  GG.ROCK_PLACES = {
+    riverbank: ['basalt', 'quartz', 'agate', 'jasper', 'pumice', 'magnetite'],
+    beach: ['agate', 'jasper', 'magnetite', 'quartz', 'pumice'],
+    shore: ['basalt', 'magnetite', 'jasper', 'agate'],
+    hill: ['quartz', 'calcite', 'pyrite', 'hematite', 'mica', 'granite'],
+    mountain: ['granite', 'mica', 'quartz', 'pumice', 'pyrite', 'calcite'],
+    tundra: ['granite', 'quartz', 'mica'],
+    badlands: ['basalt', 'petrified', 'agate', 'granite'],
+    desert: ['obsidian', 'thunderegg', 'gypsum', 'petrified', 'jasper', 'hematite'],
+    mesa: ['basalt', 'obsidian', 'thunderegg']
+  };
+
+  GG.ROCK_RULES = [
+    'Look first, with the hand lens. Can you see grains, crystals, glass, bubbles or bands?',
+    'Scratch test: your fingernail is about 2½, the copper about 3, and the steel nail about 5½. Whatever scratches a rock is harder than it is.',
+    'Streak test: rub it on the white tile. The colour of the powder can be different from the colour of the rock!',
+    'Shine the lamp behind it. Does any light come through?',
+    'A drop of vinegar makes calcite fizz. A magnet grabs magnetite. Pumice floats.',
+    'Put each rock back where you found it, so the next rockhound can find it too.'
+  ];
+})(window.GG = window.GG || {});
+
 /* ==== src/data/looks.js ==== */
 /* v1.20 - who you play as. Every choice on the "My character" screen.
 
@@ -15926,6 +16374,512 @@ ul.tips li{margin-bottom:3px}
         ell(c, x - rx * 0.32, y - ry * 0.3, rx * 0.22, ry * 0.12, -0.15);
         ell(c, x + rx * 0.3, y + ry * 0.28, rx * 0.15, ry * 0.08, -0.1);
       }
+      c.restore();
+    }
+  };
+})(window.GG = window.GG || {});
+
+/* ==== src/render/rockart.js ==== */
+/* Guin's Garden - v1.33: pictures of the rocks in her Rock Book.
+
+   draw(c, id, x, y, s, seed) paints one rock, about s pixels across,
+   centred on x, y. Every rock is drawn from shapes, so it looks the same at
+   any size; the seed only nudges its outline, so two basalts are not twins.
+   Each is drawn as it looks in the hand: basalt with its gas holes, granite
+   with its three kinds of grain, quartz as six-sided points, calcite as a
+   slanted box, mica as a stack of sheets, pyrite as striped cubes, hematite
+   in grape-like bumps, gypsum as a clear blade, agate with its bands, a
+   thunderegg broken open to show its star. */
+(function (GG) {
+  'use strict';
+  var TAU = Math.PI * 2;
+
+  function rng(seed) { return GG.mulberry32 ? GG.mulberry32(Math.floor(seed * 1e6) + 7) : Math.random; }
+
+  /* an uneven pebble outline, as a list of points */
+  function outline(x, y, rx, ry, seed, n, jag) {
+    var R = rng(seed), pts = [];
+    var ph = R() * TAU;
+    for (var i = 0; i < n; i++) {
+      var a = i / n * TAU;
+      var k = 1 + (Math.sin(a * 2 + ph) * 0.06) + (Math.sin(a * 3 + ph * 2) * 0.04) + (R() - 0.5) * jag;
+      pts.push([x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k]);
+    }
+    return pts;
+  }
+  function smooth(c, pts) {
+    var n = pts.length;
+    c.beginPath();
+    var m0 = [(pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2];
+    c.moveTo(m0[0], m0[1]);
+    for (var i = 0; i < n; i++) {
+      var p = pts[i], q = pts[(i + 1) % n];
+      c.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+    }
+    c.closePath();
+  }
+  function poly(c, pts) {
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+  }
+  function shade(c, x, y, rx, ry, lite, mid, dark) {
+    var g = c.createRadialGradient(x - rx * 0.35, y - ry * 0.45, Math.min(rx, ry) * 0.1, x, y, Math.max(rx, ry) * 1.15);
+    g.addColorStop(0, lite); g.addColorStop(0.55, mid); g.addColorStop(1, dark);
+    return g;
+  }
+  function gloss(c, x, y, rx, ry, a) {
+    c.save();
+    c.globalAlpha = a;
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.ellipse(x - rx * 0.32, y - ry * 0.42, rx * 0.28, ry * 0.14, -0.5, 0, TAU);
+    c.fill();
+    c.globalAlpha = a * 0.7;
+    c.beginPath();
+    c.arc(x - rx * 0.05, y - ry * 0.55, Math.max(1, rx * 0.06), 0, TAU);
+    c.fill();
+    c.restore();
+  }
+  /* a soft shadow on the ground */
+  function shadow(c, x, y, rx) {
+    c.save();
+    c.fillStyle = 'rgba(40,30,20,0.22)';
+    c.beginPath();
+    c.ellipse(x + rx * 0.08, y, rx * 1.02, rx * 0.26, 0, 0, TAU);
+    c.fill();
+    c.restore();
+  }
+
+  var D = {};
+
+  D.basalt = function (c, x, y, s, seed) {
+    var rx = s * 0.48, ry = s * 0.34, R = rng(seed + 1);
+    var pts = outline(x, y, rx, ry, seed, 12, 0.16);
+    smooth(c, pts);
+    c.fillStyle = shade(c, x, y, rx, ry, '#5d6066', '#3a3c41', '#202226'); c.fill();
+    c.save(); smooth(c, pts); c.clip();
+    /* the very fine grain */
+    var n = Math.round(s * s / 18);
+    for (var i = 0; i < n; i++) {
+      c.fillStyle = R() < 0.5 ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.16)';
+      var px = x + (R() - 0.5) * rx * 2, py = y + (R() - 0.5) * ry * 2, ps = Math.max(0.5, s * 0.008);
+      c.fillRect(px, py, ps, ps);
+    }
+    /* the gas holes */
+    for (i = 0; i < 6; i++) {
+      var hx = x + (R() - 0.5) * rx * 1.3, hy = y + (R() - 0.5) * ry * 1.2, hr = s * (0.025 + R() * 0.03);
+      c.fillStyle = '#121316';
+      c.beginPath(); c.ellipse(hx, hy, hr * 1.2, hr, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.16)'; c.lineWidth = Math.max(0.6, s * 0.006);
+      c.beginPath(); c.ellipse(hx, hy + hr * 0.15, hr * 1.2, hr, 0, 0.2, Math.PI - 0.2); c.stroke();
+    }
+    c.restore();
+    smooth(c, pts); c.strokeStyle = '#17181b'; c.lineWidth = Math.max(1, s * 0.016); c.stroke();
+  };
+
+  D.obsidian = function (c, x, y, s, seed) {
+    var R = rng(seed + 2), rx = s * 0.48, ry = s * 0.33;
+    var pts = [], n = 7;
+    for (var i = 0; i < n; i++) {
+      var a = i / n * TAU + R() * 0.3, k = 0.75 + R() * 0.35;
+      pts.push([x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k]);
+    }
+    poly(c, pts);
+    c.fillStyle = shade(c, x, y, rx, ry, '#4a4452', '#1d1a22', '#09080b'); c.fill();
+    c.save(); poly(c, pts); c.clip();
+    /* the curved ripples of a shell-like break */
+    c.strokeStyle = 'rgba(200,210,235,0.22)'; c.lineWidth = Math.max(0.8, s * 0.01);
+    var cx = x + rx * 0.3, cy = y + ry * 0.5;
+    for (i = 1; i <= 5; i++) {
+      c.beginPath(); c.arc(cx, cy, s * 0.09 * i, Math.PI * 1.05, Math.PI * 1.75); c.stroke();
+    }
+    /* a glassy shine */
+    c.fillStyle = 'rgba(255,255,255,0.55)';
+    c.beginPath();
+    c.moveTo(x - rx * 0.55, y - ry * 0.2); c.lineTo(x - rx * 0.1, y - ry * 0.62); c.lineTo(x - rx * 0.02, y - ry * 0.5); c.lineTo(x - rx * 0.46, y - ry * 0.08);
+    c.closePath(); c.fill();
+    c.restore();
+    poly(c, pts); c.strokeStyle = '#000'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    /* a thin edge glowing smoky brown */
+    c.strokeStyle = 'rgba(150,110,80,0.6)'; c.lineWidth = Math.max(0.8, s * 0.01);
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); c.stroke();
+  };
+
+  D.pumice = function (c, x, y, s, seed) {
+    var rx = s * 0.47, ry = s * 0.35, R = rng(seed + 3);
+    var pts = outline(x, y, rx, ry, seed, 14, 0.12);
+    smooth(c, pts);
+    c.fillStyle = shade(c, x, y, rx, ry, '#f0ede4', '#d3cec1', '#a59f90'); c.fill();
+    c.save(); smooth(c, pts); c.clip();
+    var n = Math.round(s * 1.1);
+    for (var i = 0; i < n; i++) {
+      var hx = x + (R() - 0.5) * rx * 2.1, hy = y + (R() - 0.5) * ry * 2.1, hr = s * (0.008 + R() * 0.022);
+      c.fillStyle = 'rgba(90,84,72,0.55)';
+      c.beginPath(); c.ellipse(hx, hy, hr * 1.6, hr, 0.2, 0, TAU); c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.5)';
+      c.beginPath(); c.ellipse(hx, hy + hr * 0.6, hr * 1.3, hr * 0.35, 0.2, 0, TAU); c.fill();
+    }
+    c.restore();
+    smooth(c, pts); c.strokeStyle = '#8c8676'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+  };
+
+  D.granite = function (c, x, y, s, seed) {
+    var rx = s * 0.48, ry = s * 0.34, R = rng(seed + 4);
+    var pts = outline(x, y, rx, ry, seed, 12, 0.1);
+    smooth(c, pts);
+    c.fillStyle = shade(c, x, y, rx, ry, '#efe3dc', '#d6c4bb', '#a99389'); c.fill();
+    c.save(); smooth(c, pts); c.clip();
+    var n = Math.round(s * 1.4), i;
+    for (i = 0; i < n; i++) {
+      var gx = x + (R() - 0.5) * rx * 2.1, gy = y + (R() - 0.5) * ry * 2.1, gs = s * (0.02 + R() * 0.035), k = R();
+      if (k < 0.38) {        /* pink feldspar, blocky */
+        c.fillStyle = R() < 0.5 ? '#e3a493' : '#f0d6cc';
+        c.save(); c.translate(gx, gy); c.rotate(R() * 1.5);
+        c.fillRect(-gs * 0.6, -gs * 0.45, gs * 1.2, gs * 0.9); c.restore();
+      } else if (k < 0.72) { /* glassy grey quartz */
+        c.fillStyle = 'rgba(150,152,160,0.75)';
+        c.beginPath(); c.ellipse(gx, gy, gs * 0.6, gs * 0.48, R(), 0, TAU); c.fill();
+      } else {               /* black flakes of mica */
+        c.fillStyle = '#1f1d1f';
+        c.save(); c.translate(gx, gy); c.rotate(R() * 3);
+        c.fillRect(-gs * 0.35, -gs * 0.22, gs * 0.7, gs * 0.44); c.restore();
+      }
+    }
+    c.restore();
+    gloss(c, x, y, rx, ry, 0.18);
+    smooth(c, pts); c.strokeStyle = '#8f7b72'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+  };
+
+  /* one six-sided quartz point, standing at angle a from its base */
+  function quartzPoint(c, bx, by, w, h, a, tint) {
+    c.save();
+    c.translate(bx, by); c.rotate(a);
+    var hw = w / 2, tip = h, shoulder = h * 0.72;
+    /* left face, middle face, right face */
+    var faces = [
+      [[-hw, 0], [-hw, -shoulder], [0, -tip], [-hw * 0.25, -shoulder], [-hw * 0.25, 0]],
+      [[-hw * 0.25, 0], [-hw * 0.25, -shoulder], [0, -tip], [hw * 0.4, -shoulder], [hw * 0.4, 0]],
+      [[hw * 0.4, 0], [hw * 0.4, -shoulder], [0, -tip], [hw, -shoulder], [hw, 0]]
+    ];
+    var cols = tint ? ['rgba(232,232,240,0.92)', 'rgba(250,250,255,0.95)', 'rgba(205,210,222,0.92)']
+      : ['rgba(226,234,240,0.9)', 'rgba(248,252,255,0.94)', 'rgba(198,212,224,0.9)'];
+    for (var i = 0; i < 3; i++) { poly(c, faces[i]); c.fillStyle = cols[i]; c.fill(); }
+    c.strokeStyle = 'rgba(120,135,150,0.75)'; c.lineWidth = Math.max(0.7, w * 0.04);
+    poly(c, [[-hw, 0], [-hw, -shoulder], [0, -tip], [hw, -shoulder], [hw, 0]]); c.stroke();
+    c.beginPath();
+    c.moveTo(-hw * 0.25, 0); c.lineTo(-hw * 0.25, -shoulder); c.lineTo(0, -tip);
+    c.moveTo(hw * 0.4, 0); c.lineTo(hw * 0.4, -shoulder); c.lineTo(0, -tip);
+    c.moveTo(-hw, -shoulder); c.lineTo(-hw * 0.25, -shoulder); c.lineTo(hw * 0.4, -shoulder); c.lineTo(hw, -shoulder);
+    c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.8)';
+    c.fillRect(-hw * 0.12, -shoulder * 0.9, w * 0.08, shoulder * 0.7);
+    c.restore();
+  }
+  D.quartz = function (c, x, y, s, seed) {
+    /* a little white bed with three points growing from it */
+    var R = rng(seed + 5);
+    var pts = outline(x, y + s * 0.12, s * 0.44, s * 0.16, seed, 10, 0.12);
+    smooth(c, pts); c.fillStyle = shade(c, x, y + s * 0.12, s * 0.44, s * 0.16, '#f4f2ee', '#d9d6cf', '#aeaaa2'); c.fill();
+    c.strokeStyle = '#9d988f'; c.lineWidth = Math.max(1, s * 0.012); c.stroke();
+    quartzPoint(c, x - s * 0.2, y + s * 0.13, s * 0.17, s * 0.42, -0.45 + (R() - 0.5) * 0.1, true);
+    quartzPoint(c, x + s * 0.2, y + s * 0.14, s * 0.16, s * 0.36, 0.5 + (R() - 0.5) * 0.1, false);
+    quartzPoint(c, x, y + s * 0.16, s * 0.22, s * 0.58, (R() - 0.5) * 0.15, false);
+  };
+
+  D.calcite = function (c, x, y, s, seed) {
+    /* a rhomb: a slanted box */
+    var w = s * 0.62, h = s * 0.36, k = s * 0.2, d = s * 0.2;
+    var x0 = x - w / 2 - k / 2 + d * 0.2, y0 = y - h / 2 + d * 0.35;
+    var top = [[x0 + k, y0 - d], [x0 + k + w, y0 - d], [x0 + w, y0], [x0, y0]];
+    var front = [[x0, y0], [x0 + w, y0], [x0 + w - k * 0.35, y0 + h], [x0 - k * 0.35, y0 + h]];
+    var side = [[x0 + w, y0], [x0 + k + w, y0 - d], [x0 + k + w - k * 0.35, y0 - d + h], [x0 + w - k * 0.35, y0 + h]];
+    poly(c, front); c.fillStyle = 'rgba(240,226,188,0.95)'; c.fill();
+    poly(c, side); c.fillStyle = 'rgba(214,190,138,0.95)'; c.fill();
+    poly(c, top); c.fillStyle = 'rgba(252,244,220,0.97)'; c.fill();
+    /* a line seen twice through it */
+    c.strokeStyle = 'rgba(120,90,50,0.45)'; c.lineWidth = Math.max(0.8, s * 0.012);
+    c.beginPath();
+    c.moveTo(x0 + w * 0.18, y0 + h * 0.4); c.lineTo(x0 + w * 0.78, y0 + h * 0.4);
+    c.moveTo(x0 + w * 0.15, y0 + h * 0.56); c.lineTo(x0 + w * 0.75, y0 + h * 0.56);
+    c.stroke();
+    c.strokeStyle = 'rgba(150,120,70,0.9)'; c.lineWidth = Math.max(1, s * 0.014);
+    poly(c, [[x0 + k, y0 - d], [x0 + k + w, y0 - d], [x0 + k + w - k * 0.35, y0 - d + h], [x0 + w - k * 0.35, y0 + h], [x0 - k * 0.35, y0 + h], [x0, y0]]);
+    c.stroke();
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + w, y0); c.lineTo(x0 + k + w, y0 - d);
+    c.moveTo(x0 + w, y0); c.lineTo(x0 + w - k * 0.35, y0 + h); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.7)';
+    poly(c, [[x0 + k * 0.6, y0 - d * 0.55], [x0 + w * 0.5, y0 - d * 0.55], [x0 + w * 0.46, y0 - d * 0.35], [x0 + k * 0.45, y0 - d * 0.35]]); c.fill();
+  };
+
+  D.mica = function (c, x, y, s, seed) {
+    var R = rng(seed + 6), rx = s * 0.44, ry = s * 0.24, th = s * 0.16;
+    var top = [], n = 6;
+    for (var i = 0; i < n; i++) {
+      var a = i / n * TAU + 0.25 + (R() - 0.5) * 0.2;
+      top.push([x + Math.cos(a) * rx, y - th * 0.4 + Math.sin(a) * ry]);
+    }
+    /* the side of the book, with its many pages */
+    var sideCol = c.createLinearGradient(0, y - th, 0, y + ry + th);
+    sideCol.addColorStop(0, '#b3a57c'); sideCol.addColorStop(1, '#7b6d4a');
+    c.fillStyle = sideCol;
+    c.beginPath();
+    c.moveTo(top[0][0], top[0][1]);
+    for (i = 0; i <= 3; i++) c.lineTo(top[i][0], top[i][1]);
+    for (i = 3; i >= 0; i--) c.lineTo(top[i][0], top[i][1] + th);
+    c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(255,245,210,0.55)'; c.lineWidth = Math.max(0.5, s * 0.006);
+    for (var L = 1; L < 7; L++) {
+      c.beginPath();
+      for (i = 0; i <= 3; i++) c[i ? 'lineTo' : 'moveTo'](top[i][0], top[i][1] + th * L / 7);
+      c.stroke();
+    }
+    /* the shiny top sheet */
+    poly(c, top);
+    var g = c.createLinearGradient(x - rx, y - ry, x + rx, y + ry);
+    g.addColorStop(0, '#f4ecd0'); g.addColorStop(0.45, '#cdbf94'); g.addColorStop(0.6, '#fff8e2'); g.addColorStop(1, '#bcae84');
+    c.fillStyle = g; c.fill();
+    c.strokeStyle = '#7b6d4a'; c.lineWidth = Math.max(1, s * 0.012); c.stroke();
+    /* one sheet peeling up at a corner */
+    c.fillStyle = 'rgba(255,252,236,0.75)';
+    c.beginPath();
+    c.moveTo(top[4][0], top[4][1]); c.lineTo(top[5][0], top[5][1]);
+    c.lineTo(top[5][0] - s * 0.02, top[5][1] - s * 0.12); c.lineTo(top[4][0] + s * 0.06, top[4][1] - s * 0.1);
+    c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(123,109,74,0.7)'; c.stroke();
+  };
+
+  D.magnetite = function (c, x, y, s, seed) {
+    var R = rng(seed + 7), rx = s * 0.4, ry = s * 0.32;
+    /* an eight-faced crystal, a little worn */
+    var top = [x + (R() - 0.5) * s * 0.06, y - ry * 1.05];
+    var L = [x - rx, y - ry * 0.05], Rr = [x + rx, y + ry * 0.02], F = [x + s * 0.04, y + ry * 0.25], B = [x - s * 0.05, y - ry * 0.3];
+    var bot = [x, y + ry * 1.0];
+    function face(a, b, d, col) { poly(c, [a, b, d]); c.fillStyle = col; c.fill(); }
+    face(top, L, F, '#4c505a'); face(top, F, Rr, '#2d3038'); face(top, B, L, '#5b606c');
+    face(bot, L, F, '#24262c'); face(bot, F, Rr, '#16171b');
+    c.strokeStyle = 'rgba(150,160,180,0.55)'; c.lineWidth = Math.max(0.7, s * 0.01);
+    poly(c, [top, L, bot, Rr]); c.stroke();
+    c.beginPath(); c.moveTo(top[0], top[1]); c.lineTo(F[0], F[1]); c.lineTo(bot[0], bot[1]);
+    c.moveTo(L[0], L[1]); c.lineTo(F[0], F[1]); c.lineTo(Rr[0], Rr[1]); c.stroke();
+    c.fillStyle = 'rgba(190,205,235,0.6)';
+    c.beginPath(); c.moveTo(top[0] - s * 0.02, top[1] + s * 0.1); c.lineTo(L[0] + s * 0.08, L[1] - s * 0.02); c.lineTo(L[0] + s * 0.12, L[1] - s * 0.02); c.closePath(); c.fill();
+    /* black sand grains about it */
+    c.fillStyle = '#1a1a1d';
+    for (var i = 0; i < 9; i++) {
+      c.beginPath(); c.arc(x + (R() - 0.5) * s * 0.95, y + ry * (0.8 + R() * 0.35), Math.max(0.6, s * 0.012), 0, TAU); c.fill();
+    }
+  };
+
+  function bandsIn(c, pts, x, y, rx, ry, cols, seed) {
+    var R = rng(seed + 8);
+    c.save(); smooth(c, pts); c.clip();
+    for (var i = 0; i < 9; i++) {
+      var k = 1 - i / 9;
+      var inner = outline(x + rx * 0.08 * (1 - k), y + ry * 0.05 * (1 - k), rx * k * 1.05, ry * k * 1.05, seed + i * 0.01, 12, 0.08 + R() * 0.04);
+      smooth(c, inner);
+      c.fillStyle = cols[i % cols.length]; c.fill();
+    }
+    c.restore();
+  }
+  D.agate = function (c, x, y, s, seed) {
+    var rx = s * 0.46, ry = s * 0.34;
+    var pts = outline(x, y, rx, ry, seed, 12, 0.1);
+    bandsIn(c, pts, x, y, rx, ry, ['#c8763c', '#f1d7b6', '#d98d4e', 'rgba(246,232,214,0.95)', '#b8622c', '#efd2a8'], seed);
+    /* the light glowing through */
+    var g = c.createRadialGradient(x - rx * 0.2, y - ry * 0.2, 0, x, y, rx);
+    g.addColorStop(0, 'rgba(255,240,200,0.45)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+    smooth(c, pts); c.fillStyle = g; c.fill();
+    gloss(c, x, y, rx, ry, 0.5);
+    smooth(c, pts); c.strokeStyle = '#8f4e22'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+  };
+
+  D.jasper = function (c, x, y, s, seed) {
+    var rx = s * 0.46, ry = s * 0.33, R = rng(seed + 9);
+    var pts = outline(x, y, rx, ry, seed, 12, 0.12);
+    smooth(c, pts);
+    c.fillStyle = shade(c, x, y, rx, ry, '#c8584a', '#a33a2c', '#6d2219'); c.fill();
+    c.save(); smooth(c, pts); c.clip();
+    for (var i = 0; i < 14; i++) {
+      c.fillStyle = R() < 0.5 ? 'rgba(120,30,20,0.35)' : 'rgba(220,140,100,0.3)';
+      c.beginPath();
+      c.ellipse(x + (R() - 0.5) * rx * 1.8, y + (R() - 0.5) * ry * 1.8, s * (0.04 + R() * 0.08), s * (0.02 + R() * 0.04), R() * 3, 0, TAU);
+      c.fill();
+    }
+    c.restore();
+    gloss(c, x, y, rx, ry, 0.42);
+    smooth(c, pts); c.strokeStyle = '#5a1c14'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+  };
+
+  D.petrified = function (c, x, y, s, seed) {
+    var R = rng(seed + 10), w = s * 0.78, h = s * 0.36, ex = x - w / 2, er = h / 2;
+    /* the side, with its bark and grain */
+    var g = c.createLinearGradient(0, y - h / 2, 0, y + h / 2);
+    g.addColorStop(0, '#a58a6c'); g.addColorStop(0.5, '#8a6f55'); g.addColorStop(1, '#5d4936');
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(ex, y - er); c.lineTo(ex + w, y - er * 0.9);
+    c.ellipse(ex + w, y + er * 0.05, er * 0.42, er * 0.95, 0, -Math.PI / 2, Math.PI / 2);
+    c.lineTo(ex, y + er); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(60,40,25,0.5)'; c.lineWidth = Math.max(0.6, s * 0.008);
+    for (var i = 0; i < 7; i++) {
+      var yy = y - er * 0.8 + i * er * 0.27;
+      c.beginPath(); c.moveTo(ex + s * 0.05, yy);
+      c.bezierCurveTo(ex + w * 0.3, yy + (R() - 0.5) * s * 0.04, ex + w * 0.7, yy + (R() - 0.5) * s * 0.04, ex + w, yy * 0.98 + y * 0.02);
+      c.stroke();
+    }
+    /* the end, with its rings */
+    var ring = ['#e8c48e', '#c99a62', '#e2b679', '#b07c46', '#d8a668', '#9e6c3c'];
+    for (i = 0; i < 6; i++) {
+      var k = 1 - i / 6;
+      c.fillStyle = ring[i];
+      c.beginPath(); c.ellipse(ex + (1 - k) * s * 0.012, y + (1 - k) * s * 0.01, er * 0.45 * k, er * k, 0, 0, TAU); c.fill();
+    }
+    c.strokeStyle = '#4e3826'; c.lineWidth = Math.max(1, s * 0.014);
+    c.beginPath(); c.ellipse(ex, y, er * 0.45, er, 0, 0, TAU); c.stroke();
+    c.beginPath(); c.moveTo(ex, y - er); c.lineTo(ex + w, y - er * 0.9);
+    c.moveTo(ex, y + er); c.lineTo(ex + w, y + er); c.stroke();
+    /* a crack, as old logs have */
+    c.strokeStyle = 'rgba(70,45,25,0.8)';
+    c.beginPath(); c.moveTo(ex, y); c.lineTo(ex - er * 0.3, y - er * 0.4); c.stroke();
+  };
+
+  D.thunderegg = function (c, x, y, s, seed) {
+    var R = rng(seed + 11), rx = s * 0.45, ry = s * 0.36;
+    /* the knobbly skin, with the broken face on top */
+    var pts = outline(x, y + s * 0.04, rx, ry, seed, 16, 0.2);
+    smooth(c, pts);
+    c.fillStyle = shade(c, x, y, rx, ry, '#a1866a', '#7c624a', '#4f3c2b'); c.fill();
+    c.strokeStyle = '#3d2e20'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    c.save(); smooth(c, pts); c.clip();
+    for (var i = 0; i < 12; i++) {
+      c.fillStyle = 'rgba(60,40,25,0.3)';
+      c.beginPath(); c.arc(x + (R() - 0.5) * rx * 2, y + (R() - 0.2) * ry * 1.6, s * (0.02 + R() * 0.04), 0, TAU); c.fill();
+    }
+    c.restore();
+    /* the flat broken face */
+    var fx = x, fy = y - s * 0.04, frx = rx * 0.86, fry = ry * 0.62;
+    c.fillStyle = '#c9ad88';
+    c.beginPath(); c.ellipse(fx, fy, frx, fry, 0, 0, TAU); c.fill();
+    c.strokeStyle = '#8f7556'; c.stroke();
+    /* the star of agate in the middle */
+    var star = [], n = 5, ph = R() * TAU;
+    for (i = 0; i < n * 2; i++) {
+      var a = ph + i / (n * 2) * TAU, k = i % 2 ? 0.34 : 0.74 + R() * 0.15;
+      star.push([fx + Math.cos(a) * frx * k, fy + Math.sin(a) * fry * k]);
+    }
+    poly(c, star); c.fillStyle = '#8fa3b8'; c.fill();
+    c.save(); poly(c, star); c.clip();
+    c.strokeStyle = 'rgba(230,240,250,0.65)'; c.lineWidth = Math.max(0.6, s * 0.008);
+    for (i = 1; i < 6; i++) {
+      c.beginPath(); c.ellipse(fx, fy, frx * 0.13 * i, fry * 0.13 * i, 0, 0, TAU); c.stroke();
+    }
+    c.restore();
+    poly(c, star); c.strokeStyle = '#5d6f84'; c.lineWidth = Math.max(0.8, s * 0.01); c.stroke();
+  };
+
+  function cube(c, cx, cy, e, a) {
+    /* a little cube seen from above and to one side */
+    var dx = Math.cos(a) * e, dy = Math.sin(a) * e * 0.5, ux = -Math.sin(a) * e * 0.55, uy = Math.cos(a) * e * 0.28;
+    var A = [cx, cy], B = [cx + dx, cy + dy], C = [cx + dx + ux, cy + dy - uy - e * 0.1], Dd = [cx + ux, cy - uy - e * 0.1];
+    var down = e * 0.72;
+    var top = [A, B, C, Dd];
+    var f1 = [A, B, [B[0], B[1] + down], [A[0], A[1] + down]];
+    var f2 = [A, Dd, [Dd[0], Dd[1] + down], [A[0], A[1] + down]];
+    poly(c, f2); c.fillStyle = '#a7882c'; c.fill();
+    poly(c, f1); c.fillStyle = '#c9a640'; c.fill();
+    poly(c, top); c.fillStyle = '#ecd273'; c.fill();
+    /* the fine stripes on its faces */
+    c.strokeStyle = 'rgba(120,90,20,0.45)'; c.lineWidth = Math.max(0.5, e * 0.03);
+    for (var i = 1; i < 5; i++) {
+      var t = i / 5;
+      c.beginPath();
+      c.moveTo(A[0] + (Dd[0] - A[0]) * t, A[1] + (Dd[1] - A[1]) * t);
+      c.lineTo(B[0] + (C[0] - B[0]) * t, B[1] + (C[1] - B[1]) * t);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t);
+      c.lineTo(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t + down);
+      c.stroke();
+    }
+    c.strokeStyle = '#7a611c'; c.lineWidth = Math.max(0.7, e * 0.04);
+    poly(c, [A, B, C, Dd]); c.stroke();
+    poly(c, [Dd, [Dd[0], Dd[1] + down], [A[0], A[1] + down], [B[0], B[1] + down], B]); c.stroke();
+    c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(A[0], A[1] + down); c.stroke();
+    c.fillStyle = 'rgba(255,255,240,0.85)';
+    c.beginPath(); c.arc(A[0] + dx * 0.35 + ux * 0.4, A[1] + dy * 0.35 - uy * 0.4 - e * 0.04, Math.max(0.6, e * 0.06), 0, TAU); c.fill();
+  }
+  D.pyrite = function (c, x, y, s, seed) {
+    var R = rng(seed + 12);
+    cube(c, x - s * 0.3, y - s * 0.02, s * 0.3, -0.25 + (R() - 0.5) * 0.2);
+    cube(c, x + s * 0.02, y - s * 0.12, s * 0.38, 0.12 + (R() - 0.5) * 0.2);
+    cube(c, x - s * 0.08, y + s * 0.06, s * 0.24, 0.4 + (R() - 0.5) * 0.2);
+  };
+
+  D.hematite = function (c, x, y, s, seed) {
+    var R = rng(seed + 13);
+    var bumps = [];
+    for (var i = 0; i < 9; i++) {
+      bumps.push([x + (R() - 0.5) * s * 0.62, y + (R() - 0.5) * s * 0.34, s * (0.13 + R() * 0.07)]);
+    }
+    bumps.sort(function (a, b) { return a[1] - b[1]; });
+    /* a rusty red dusting where it has rubbed */
+    c.fillStyle = 'rgba(150,60,40,0.55)';
+    c.beginPath(); c.ellipse(x + s * 0.06, y + s * 0.2, s * 0.36, s * 0.1, 0, 0, TAU); c.fill();
+    bumps.forEach(function (b) {
+      var g = c.createRadialGradient(b[0] - b[2] * 0.35, b[1] - b[2] * 0.4, b[2] * 0.05, b[0], b[1], b[2]);
+      g.addColorStop(0, '#d8dde6'); g.addColorStop(0.3, '#6f7480'); g.addColorStop(1, '#25262b');
+      c.fillStyle = g;
+      c.beginPath(); c.arc(b[0], b[1], b[2], 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(20,20,24,0.6)'; c.lineWidth = Math.max(0.5, s * 0.008); c.stroke();
+    });
+    c.fillStyle = 'rgba(160,70,48,0.5)';
+    for (i = 0; i < 5; i++) {
+      c.beginPath(); c.arc(x + (R() - 0.5) * s * 0.5, y + s * 0.1 + R() * s * 0.12, s * 0.025, 0, TAU); c.fill();
+    }
+  };
+
+  D.gypsum = function (c, x, y, s, seed) {
+    /* a clear blade of selenite, lying on its side */
+    var R = rng(seed + 14), w = s * 0.86, h = s * 0.3, a = -0.18 + (R() - 0.5) * 0.12;
+    c.save();
+    c.translate(x, y); c.rotate(a);
+    var pts = [[-w / 2, -h * 0.25], [-w * 0.3, -h / 2], [w * 0.42, -h * 0.46], [w / 2, -h * 0.05], [w * 0.36, h / 2], [-w * 0.42, h * 0.44]];
+    poly(c, pts);
+    var g = c.createLinearGradient(0, -h / 2, 0, h / 2);
+    g.addColorStop(0, 'rgba(250,250,252,0.95)'); g.addColorStop(0.5, 'rgba(226,232,238,0.88)'); g.addColorStop(1, 'rgba(196,204,212,0.9)');
+    c.fillStyle = g; c.fill();
+    /* pearly lines along its length */
+    c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = Math.max(0.6, s * 0.007);
+    for (var i = 1; i < 6; i++) {
+      c.beginPath(); c.moveTo(-w * 0.38, -h / 2 + h * i / 6); c.lineTo(w * 0.42, -h / 2 + h * i / 6 - h * 0.04); c.stroke();
+    }
+    c.fillStyle = 'rgba(255,240,250,0.35)';
+    poly(c, [[-w * 0.3, -h / 2], [w * 0.42, -h * 0.46], [w * 0.3, -h * 0.1], [-w * 0.36, -h * 0.12]]); c.fill();
+    poly(c, pts); c.strokeStyle = 'rgba(130,140,150,0.85)'; c.lineWidth = Math.max(0.8, s * 0.012); c.stroke();
+    c.restore();
+  };
+
+  GG.RockArt = {
+    has: function (id) { return !!D[id]; },
+    /* the rock itself, about s pixels across */
+    draw: function (c, id, x, y, s, seed, noShadow) {
+      var f = D[id];
+      if (!f) return;
+      c.save();
+      if (!noShadow) shadow(c, x, y + s * 0.3, s * 0.42);
+      f(c, x, y, s, seed === undefined ? 0.5 : seed);
+      c.restore();
+    },
+    /* the same rock as a grey shape, for a page not found yet */
+    drawGrey: function (cv, id, x, y, s) {
+      var c = cv.getContext('2d');
+      c.save();
+      this.draw(c, id, x, y, s, 0.5, true);
+      c.globalCompositeOperation = 'source-atop';
+      c.fillStyle = 'rgba(150,158,140,1)';
+      c.fillRect(0, 0, cv.width, cv.height);
       c.restore();
     }
   };
@@ -34440,7 +35394,7 @@ ul.tips li{margin-bottom:3px}
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -35077,6 +36031,7 @@ ul.tips li{margin-bottom:3px}
       this.buildBeeHotel();        // v1.29, and it rolls no dice either
       this.buildDipDeck();         // v1.30, last, and no dice
       this.buildTrackMud();        // v1.32, after that, and no dice either
+      this.buildRockSpots();       // v1.33, after that, and no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -35823,6 +36778,98 @@ ul.tips li{margin-bottom:3px}
         propsNear(p.x, p.y).forEach(function (q) {
           if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
           var dx = (q.x - p.x) / (RX + 22), dy = (q.y - p.y) / (RY + 20);
+          if (dx * dx + dy * dy < 1) dead.add(q);
+        });
+      });
+      if (dead.size) this._removeProps(dead);
+      out.forEach(function (p) { self.props.push(p); });
+    },
+    /* v1.33: the spots where an interesting rock lies waiting each day, in
+       the rocky places of the island: the riverbank, the beach and the
+       tidepools, the hills and the ridge, the tundra, the Scablands, the
+       desert and the Mesa. Like the track patches, it takes no random
+       numbers, so nothing else in the world moves, and the grass and flowers
+       on a spot are cleared away. */
+    buildRockSpots: function () {
+      var self = this, PL = GG.ROCK_PLACES;
+      this.rockSpots = [];
+      if (!PL) return;
+      var R = 15, CS = 200, GAP = 300;
+      var CAP = { riverbank: 2, beach: 2, shore: 1, hill: 2, mountain: 2, tundra: 1, badlands: 2, desert: 3, mesa: 1 };
+      var got = {}, out = this.rockSpots;
+      var B = {};
+      this.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      function propsNear(x, y) {
+        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
+        }
+        return r;
+      }
+      function poolOf(x, y) {
+        var bm = self.biomeAt(x, y);
+        if (!PL[bm]) return null;
+        var d = R + 22;
+        if (self.biomeAt(x - d, y) !== bm || self.biomeAt(x + d, y) !== bm || self.biomeAt(x, y - d) !== bm || self.biomeAt(x, y + d) !== bm) return null;
+        return bm;
+      }
+      function fits(x, y) {
+        var i, j;
+        /* dry and open ground all round it */
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
+          if (self.isWater(x + i * (R + 16), y + j * (R + 10))) return false;
+          if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
+        }
+        /* room to stand beside it, one side or the other */
+        if (self.blocked(x - R - 22, y + 4, 8) && self.blocked(x + R + 22, y + 4, 8)) return false;
+        var L = propsNear(x, y);
+        for (i = 0; i < L.length; i++) {
+          var q = L[i];
+          /* a tree or bush in front would hide it */
+          if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
+              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
+          if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 120 && Math.abs(q.y - y) < q.ry + 90) return false;
+          if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        }
+        var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 220) return false;
+        return true;
+      }
+      var STEP = 60, cand = [];
+      for (var gx = 1; gx * STEP < this.W - STEP; gx++) {
+        for (var gy = 1; gy * STEP < this.H - STEP; gy++) {
+          cand.push([gx, gy, GG.hash2(gx, gy, 9331)]);
+        }
+      }
+      cand.sort(function (a, b) { return a[2] - b[2]; });
+      var g2 = GAP * GAP;
+      for (var n = 0; n < cand.length; n++) {
+        var x = cand[n][0] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9332) - 0.5) * STEP * 0.8;
+        var y = cand[n][1] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9333) - 0.5) * STEP * 0.8;
+        var far = true;
+        for (var m = 0; m < out.length; m++) {
+          var ex = out[m].x - x, ey = (out[m].y - y) * 1.2;
+          if (ex * ex + ey * ey < g2) { far = false; break; }
+        }
+        if (!far || x < 140 || y < 140 || x > this.W - 140 || y > this.H - 140) continue;
+        var pool = poolOf(x, y);
+        if (!pool || (got[pool] || 0) >= CAP[pool]) continue;
+        if (!fits(x, y)) continue;
+        got[pool] = (got[pool] || 0) + 1;
+        out.push({ type: 'rockSpot', x: Math.round(x), y: Math.round(y), r: R, seed: cand[n][2],
+          solid: false, rad: 0, pool: pool, rIdx: out.length });
+      }
+      /* the grass and flowers standing on each spot go */
+      var dead = new Set();
+      out.forEach(function (p) {
+        propsNear(p.x, p.y).forEach(function (q) {
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
+          var dx = (q.x - p.x) / (R + 16), dy = (q.y - p.y) / (R + 12);
           if (dx * dx + dy * dy < 1) dead.add(q);
         });
       });
@@ -46516,6 +47563,736 @@ ul.tips li{margin-bottom:3px}
   }
 })(window.GG = window.GG || {});
 
+/* ==== src/game/rocks.js ==== */
+/* Guin's Garden - v1.33: rock hounding.
+
+   A few spots in the rocky places of the island (built in world.js) each
+   hold an interesting rock every day, twinkling where it lies. She picks it
+   up and tries the tools in her kit on it: the hand lens, the lamp, the
+   scratch test, the streak tile, a magnet, a drop of vinegar and a bowl of
+   water. Then she works out what it is, it goes in her Rock Book, and she
+   puts it back where she found it.
+
+   Nothing about a spot is saved; the world makes them the same every time.
+   What she has worked out lives in Save.data.rocks, which an older save
+   does not have yet: it is made the first time she works a rock out.
+     { seen: { id: n }, read: n, where: { id: [place] }, day,
+       today: { spot: id }, done: { spot: id } } */
+(function (GG) {
+  'use strict';
+  var $ = GG.$;
+  var TAU = Math.PI * 2;
+  var REACH = 26;
+  var PLACE = { riverbank: 'the Riverbank', beach: 'Shell Beach', shore: 'the Tidepools', hill: 'the Pebble Hills',
+    mountain: 'Cloudtop Ridge', tundra: 'the Lichen Tundra', badlands: 'the Scablands', desert: 'the Sagebrush Desert',
+    mesa: 'the Mesa' };
+  var COUNTED = { thunderegg: 1 };   // "a thunderegg"; the rest are "basalt", "quartz"...
+
+  function K(id) { return GG.ROCKS ? GG.ROCKS[id] : null; }
+  function order() { return (GG.ROCK_ORDER || []).filter(function (id) { return !!K(id); }); }
+  function kit() { return GG.ROCK_KIT || []; }
+  function low(id) { return K(id).name.toLowerCase(); }
+  function itIs(id) { return (COUNTED[id] ? 'a ' : '') + low(id); }
+  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function placesFor(id) {
+    var out = [];
+    for (var pl in (GG.ROCK_PLACES || {})) if (GG.ROCK_PLACES[pl].indexOf(id) >= 0) out.push(PLACE[pl] || pl);
+    return out;
+  }
+  function list(a) {
+    if (a.length < 2) return a.join('');
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+
+  var Rk = GG.Rocks = {
+    open_: false,
+    cur: null,          // the card: { p, id, opts, wrong, solved, said, used, tool }
+    view: null,         // the rock shown in the info box (may be one from the list)
+    tapped: null,       // she tapped this spot, so it wins over NET there
+    hinted: false,
+    _day: -1, _ids: null,
+
+    /* ---------- the saved part ---------- */
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.rocks || typeof d.rocks !== 'object') d.rocks = {};
+      var D = d.rocks;
+      if (!D.seen || typeof D.seen !== 'object') D.seen = {};
+      if (!D.done || typeof D.done !== 'object') D.done = {};
+      if (!D.where || typeof D.where !== 'object') D.where = {};
+      if (!(D.read >= 0)) D.read = 0;
+      return D;
+    },
+    peek: function () {
+      var D = GG.Save.data.rocks;
+      return D && typeof D === 'object' && D.seen ? D : null;
+    },
+    has: function (id) { var D = this.peek(); return !!(D && D.seen[id] > 0); },
+    times: function (id) { var D = this.peek(); return (D && D.seen[id]) || 0; },
+    foundCount: function () { var self = this; return order().filter(function (id) { return self.has(id); }).length; },
+    kinds: function () { return order(); },
+    info: function (id) { return K(id); },
+    placesFor: placesFor,
+    placeName: function (pl) { return PLACE[pl] || pl; },
+
+    /* ---------- the spots ---------- */
+    list: function () { return (GG.World && GG.World.rockSpots) || []; },
+    /* which rock lies at each spot today: fixed for the day, and the ones
+       she has not found yet turn up more often */
+    today: function () {
+      var day = GG.Time.day, L = this.list();
+      if (this._day === day && this._ids && this._n === L.length) return this._ids;
+      var D = this.peek(), ids = {}, i;
+      if (D && D.day === day && D.today && typeof D.today === 'object') {
+        for (i in D.today) if (K(D.today[i])) ids[i] = D.today[i];
+      }
+      for (i = 0; i < L.length; i++) {
+        var p = L[i];
+        if (ids[p.rIdx]) continue;
+        var pool = ((GG.ROCK_PLACES || {})[p.pool] || []).filter(function (id) { return !!K(id); });
+        if (!pool.length) continue;
+        var un = pool.filter(function (id) { return !(D && D.seen[id] > 0); });
+        var use = un.length && GG.hash2(day, p.rIdx, 5201) < 0.7 ? un : pool;
+        ids[p.rIdx] = use[Math.floor(GG.hash2(day, p.rIdx, 5202) * use.length) % use.length];
+      }
+      if (D) {
+        if (D.day !== day) { D.day = day; D.done = {}; }
+        D.today = ids;
+      }
+      this._day = day; this._ids = ids; this._n = L.length;
+      return ids;
+    },
+    rockOf: function (p) { return this.today()[p.rIdx] || null; },
+    doneToday: function (p) {
+      var D = this.peek();
+      return !!(D && D.day === GG.Time.day && D.done && D.done[p.rIdx]);
+    },
+    near: function (P) {
+      var L = this.list(), best = null, bd = 1e9;
+      for (var i = 0; i < L.length; i++) {
+        var p = L[i], dx = P.x - p.x, dy = P.y - p.y;
+        if (dx > 90 || dx < -90 || dy > 70 || dy < -70) continue;
+        var d = Math.sqrt(dx * dx + dy * dy) - p.r;
+        if (d > REACH) continue;
+        if (!this.rockOf(p)) continue;
+        if (d < bd) { bd = d; best = p; }
+      }
+      return best;
+    },
+    at: function (x, y) {
+      var L = this.list();
+      for (var i = 0; i < L.length; i++) {
+        var p = L[i], dx = x - p.x, dy = y - p.y;
+        if (dx * dx + dy * dy < (p.r + 14) * (p.r + 14) && this.rockOf(p)) return p;
+      }
+      return null;
+    },
+    /* where to stand to look: beside it, not on it */
+    front: function (p, P) {
+      var W = GG.World, side = p.r + 22;
+      var tries = (P && P.x < p.x) ? [[-side, 4], [side, 4]] : [[side, 4], [-side, 4]];
+      tries.push([0, p.r + 18]);
+      for (var i = 0; i < tries.length; i++) {
+        var x = p.x + tries[i][0], y = p.y + tries[i][1];
+        if (!W.blocked(x, y, 8) && !W.isWater(x, y)) return { x: x, y: y };
+      }
+      return { x: p.x, y: p.y + p.r + 18 };
+    },
+
+    /* ---------- the button and the prompt ---------- */
+    labelOf: function () { return ['LOOK', 'at the rock']; },
+    promptOf: function (p) {
+      if (this.doneToday(p)) {
+        var id = this.rockOf(p);
+        return 'You worked this one out today: ' + (id ? itIs(id) : 'a rock') + '. Another rock will be here tomorrow';
+      }
+      return 'Tap to pick up the rock and test it';
+    },
+    act: function (p) {
+      GG.Input.clearTarget();
+      this.tapped = null;
+      GG.Sfx.click();
+      var P = GG.Player;
+      if (P) {
+        var a = Math.atan2(p.y - P.y, p.x - P.x);
+        P.angle = a;
+        P.dir = (a > -Math.PI / 4 && a <= Math.PI / 4) ? 'right' : (a > Math.PI / 4 && a <= 3 * Math.PI / 4) ? 'down' :
+          (a > -3 * Math.PI / 4 && a <= -Math.PI / 4) ? 'up' : 'left';
+      }
+      this.open(p);
+    },
+    update: function (dt, P) {
+      if (this.tapped && !GG.Input.moveTarget && this.near(P) !== this.tapped) this.tapped = null;
+      if (!this.hinted && !this.peek()) {
+        var h = this.near(P);
+        if (h && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+          this.hinted = true;
+          GG.UI.toast('Look, an interesting rock! Tap it to test it with your rock kit.', 4400);
+        }
+      }
+    },
+
+    /* ---------- the card ---------- */
+    open: function (p) {
+      var id = this.rockOf(p);
+      if (!id) return;
+      var D = this.data();
+      this.today();   // keeps today's rocks with the save from now on
+      var R = K(id), alike = (R.alike || []).filter(function (a) { return !!K(a) && a !== id; });
+      /* two look-alikes, and the right one in a different place each time */
+      var h = GG.hash2(GG.Time.day, p.rIdx, 5203);
+      var two = alike.length > 2 ? (h < 0.5 ? alike.slice(0, 2) : [alike[0], alike[2]]) : alike.slice(0, 2);
+      var opts = two.slice();
+      opts.splice(Math.floor(GG.hash2(GG.Time.day, p.rIdx, 5204) * (opts.length + 1)) % (opts.length + 1), 0, id);
+      var solved = !!(D.done[p.rIdx]);
+      this.cur = { p: p, id: id, opts: opts, wrong: {}, solved: solved, said: '', fresh: false, used: {}, tool: null };
+      this.view = solved ? id : null;
+      this.open_ = true;
+      this.render();
+      GG.UI.open('screen-rocks');
+      var body = document.querySelector('#screen-rocks .body');
+      if (body) body.scrollTop = 0;
+    },
+    close: function () { this.open_ = false; this.cur = null; this.view = null; },
+    /* she tries one of the tools in her kit */
+    test: function (tool) {
+      var c = this.cur;
+      if (!c) return;
+      GG.Sfx.click();
+      c.tool = tool;
+      c.used[tool] = true;
+      this.render();
+    },
+    pick: function (id) {
+      var c = this.cur;
+      if (!c || c.solved || c.wrong[id]) return;
+      var R = K(id);
+      if (id !== c.id) {
+        c.wrong[id] = true;
+        GG.Sfx.click();
+        c.said = 'Not ' + itIs(id) + '. How to tell ' + low(id) + ': ' + lc(R.tell) + ' Try another tool!';
+        this.render();
+        return;
+      }
+      var ids = this.today(), D = this.data();
+      /* the first rock she works out starts the record: keep today's in it */
+      if (D.day !== GG.Time.day) { D.day = GG.Time.day; D.done = {}; }
+      D.today = ids;
+      c.solved = true;
+      D.done[c.p.rIdx] = c.id;
+      D.read++;
+      var first = !(D.seen[c.id] > 0);
+      D.seen[c.id] = (D.seen[c.id] || 0) + 1;
+      var wh = Array.isArray(D.where[c.id]) ? D.where[c.id] : (D.where[c.id] = []);
+      if (wh.indexOf(c.p.pool) < 0) wh.push(c.p.pool);
+      c.fresh = first;
+      c.said = 'Yes! It is ' + itIs(c.id) + '. ' + (first ? 'It has a page in your Rock Book now.' : 'It is in your Rock Book.') +
+        ' Put it back where you found it, for the next rockhound.';
+      this.view = c.id;
+      GG.Save.save();
+      if (first && GG.Sfx.unlocked) GG.Sfx.unlocked(); else GG.Sfx.click();
+      if (GG.Favours) GG.Favours.note('rocks');
+      this.render();
+    },
+    /* a rock from the list, to read about again */
+    show: function (id) {
+      if (!this.has(id)) return;
+      GG.Sfx.click();
+      this.view = id;
+      this.render();
+      var box = $('rk-info');
+      if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* old browsers */ } }
+    },
+    render: function () {
+      var c = this.cur, self = this;
+      if (!this.open_ || !c || !$('screen-rocks')) return;
+      var D = this.peek() || this.data(), R = K(c.id);
+      this.drawStage($('rk-stage'), c.id, c.tool, c.p.seed);
+      $('rk-kick').textContent = c.solved ? (c.fresh ? 'New rock for your book!' : 'Rock worked out') : 'Found at ' + (PLACE[c.p.pool] || 'the island');
+      $('rk-kick').classList.toggle('new', !!(c.solved && c.fresh));
+      $('rk-q').textContent = c.solved ? R.name : 'What rock is this?';
+      $('rk-hint').textContent = c.solved ? R.tell : 'Try the tools in your kit, then pick the rock it matches.';
+
+      var kl = $('rk-kit');
+      kl.innerHTML = '';
+      kit().forEach(function (T) {
+        var b = GG.el('button', 'btn rk-tool' + (c.tool === T.id ? ' on' : '') + (c.used[T.id] ? ' used' : ''));
+        var ic = document.createElement('canvas'); ic.width = 64; ic.height = 64; ic.className = 'rk-ico';
+        self.drawIcon(ic, T.id);
+        b.appendChild(ic);
+        b.appendChild(GG.el('span', 'rk-tname', T.name));
+        b.addEventListener('click', function () { self.test(T.id); });
+        kl.appendChild(b);
+      });
+      var nl = $('rk-notes');
+      nl.innerHTML = '';
+      kit().forEach(function (T) {
+        if (!c.used[T.id]) return;
+        var li = GG.el('li', c.tool === T.id ? 'on' : '');
+        li.appendChild(GG.el('b', null, T.name + ': '));
+        li.appendChild(document.createTextNode(self.result(c.id, T.id)));
+        nl.appendChild(li);
+      });
+      nl.style.display = nl.children.length ? '' : 'none';
+
+      var acts = $('rk-acts');
+      acts.innerHTML = '';
+      c.opts.forEach(function (id) {
+        var O = K(id), right = c.solved && id === c.id;
+        var b = GG.el('button', 'btn rk-pick' + (c.wrong[id] ? ' wrong' : '') + (right ? ' right' : ''));
+        if (c.wrong[id] || c.solved) b.disabled = true;
+        b.appendChild(GG.el('span', 'rk-who', O.name));
+        if (c.wrong[id]) b.appendChild(GG.el('span', 'rk-mark', '✗'));
+        if (right) b.appendChild(GG.el('span', 'rk-mark', '✓'));
+        b.addEventListener('click', function () { self.pick(id); });
+        acts.appendChild(b);
+      });
+      var say = $('rk-say');
+      say.textContent = c.said;
+      say.className = c.solved ? 'yes' : (c.said ? 'no' : '');
+      say.style.display = c.said ? '' : 'none';
+      var back = $('rk-back');
+      if (back) back.textContent = c.solved ? 'Put it back' : 'Back to the garden';
+
+      /* all about the one she worked out, or one tapped in the list */
+      var v = this.view, info = $('rk-info');
+      if (!v) info.style.display = 'none';
+      else {
+        var V = K(v), n = D.seen[v] || 0;
+        info.style.display = '';
+        this.drawPic($('rk-pic'), v, false);
+        $('rk-name').textContent = V.name;
+        $('rk-kind').textContent = 'A ' + V.kind;
+        var wn = $('rk-warn');
+        wn.textContent = V.warn || '';
+        wn.style.display = V.warn ? '' : 'none';
+        $('rk-tell').textContent = V.tell;
+        this.fillTable($('rk-table'), v);
+        var fl = $('rk-facts');
+        fl.innerHTML = '';
+        V.facts.forEach(function (f) { fl.appendChild(GG.el('li', '', f)); });
+        var wh = (D.where[v] || []).map(function (pl) { return PLACE[pl] || pl; });
+        $('rk-book').textContent = 'Worked out ' + (n === 1 ? 'once' : n + ' times') +
+          (wh.length ? ', at ' + list(wh) : '') + '. It has its own page in your Rock Book.';
+      }
+
+      var rl = $('rk-rules');
+      if (!rl.children.length) (GG.ROCK_RULES || []).forEach(function (r) { rl.appendChild(GG.el('li', '', r)); });
+
+      var ll = $('rk-kinds'), all = order(), got = 0;
+      ll.innerHTML = '';
+      all.forEach(function (id) {
+        var has = D.seen[id] > 0, O = K(id);
+        if (has) got++;
+        var row = GG.el('div', 'favrow rkrow' + (has ? ' done' : '') + (v === id ? ' on' : ''));
+        var cv = document.createElement('canvas'); cv.width = 128; cv.height = 112;
+        self.drawPic(cv, id, !has);
+        row.appendChild(cv);
+        var tx = GG.el('div', 'grow');
+        tx.appendChild(GG.el('div', 'who', has ? (D.seen[id] === 1 ? 'worked out once' : 'worked out ' + D.seen[id] + ' times') : 'not found yet'));
+        tx.appendChild(GG.el('div', 'what', has ? O.name : '???'));
+        tx.appendChild(GG.el('div', 'why', has ? O.tell : 'Look for it at ' + list(placesFor(id)) + '.'));
+        row.appendChild(tx);
+        row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
+        if (has) row.addEventListener('click', function () { self.show(id); });
+        ll.appendChild(row);
+      });
+      $('rk-count').textContent = got + ' of ' + all.length + ' rocks worked out' +
+        (D.read ? ', from ' + D.read + (D.read === 1 ? ' rock' : ' rocks') + ' tested.' : '.');
+    },
+
+    /* what a tool shows on this rock, in words */
+    result: function (id, tool) {
+      var R = K(id);
+      if (tool === 'lens') return R.look;
+      var v = R[tool];
+      return v ? v[1] : '';
+    },
+    /* every test, in a little table, for the info box and the book */
+    fillTable: function (box, id) {
+      if (!box) return;
+      var self = this;
+      box.innerHTML = '';
+      kit().forEach(function (T) {
+        if (T.id === 'lens') return;
+        var row = GG.el('div', 'rk-trow');
+        row.appendChild(GG.el('span', 'rk-tk', T.name));
+        row.appendChild(GG.el('span', 'rk-tv', self.short(id, T.id)));
+        box.appendChild(row);
+      });
+    },
+    short: function (id, tool) {
+      var R = K(id), v = R[tool];
+      if (!v) return '';
+      if (tool === 'light') return v[0] ? 'light comes through' : 'no light through';
+      if (tool === 'scratch') {
+        var s = v[0];
+        if (s[0]) return 'your fingernail scratches it';
+        if (s[1]) return 'the copper scratches it';
+        if (s[2]) return 'only the steel nail scratches it';
+        return 'nothing in the kit scratches it';
+      }
+      if (tool === 'streak') return v[0] ? this.streakWord(v[1]) : 'hardly any mark';
+      if (tool === 'magnet') return v[0] ? 'it jumps to the magnet' : 'it does not stick';
+      if (tool === 'vinegar') return v[0] ? 'it fizzes' : 'no fizz';
+      if (tool === 'water') return v[0] ? 'it floats' : 'it sinks';
+      return '';
+    },
+    streakWord: function (text) {
+      var m = /^an? (.+?) streak/i.exec(text);
+      return m ? m[1] + ' streak' : lc(text.replace(/\.$/, ''));
+    },
+
+    /* ---------- pictures ---------- */
+    /* the little picture for a row or the info box */
+    drawPic: function (cv, id, grey) {
+      if (!cv || !GG.RockArt) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      if (grey) GG.RockArt.drawGrey(cv, id, W / 2, H * 0.47, Math.min(W, H) * 0.78);
+      else GG.RockArt.draw(c, id, W / 2, H * 0.47, Math.min(W, H) * 0.78, 0.5);
+    },
+    /* the little picture on each tool's button */
+    drawIcon: function (cv, tool) {
+      var c = cv.getContext('2d'), W = cv.width;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, W);
+      c.save();
+      c.scale(W / 64, W / 64);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (tool === 'lens') {
+        c.strokeStyle = '#6b4a2c'; c.lineWidth = 7;
+        c.beginPath(); c.moveTo(40, 40); c.lineTo(56, 56); c.stroke();
+        c.fillStyle = 'rgba(190,225,240,0.8)'; c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.fill();
+        c.strokeStyle = '#4a5560'; c.lineWidth = 5; c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.5;
+        c.beginPath(); c.arc(27, 27, 11, Math.PI * 1.1, Math.PI * 1.5); c.stroke();
+      } else if (tool === 'light') {
+        c.fillStyle = '#ffe58a';
+        c.globalAlpha = 0.55;
+        c.beginPath(); c.moveTo(26, 22); c.lineTo(58, 8); c.lineTo(58, 56); c.lineTo(26, 42); c.closePath(); c.fill();
+        c.globalAlpha = 1;
+        c.fillStyle = '#3f6fb5'; GG.roundRect(c, 4, 20, 24, 24, 5); c.fill();
+        c.fillStyle = '#fff6c8'; c.beginPath(); c.ellipse(28, 32, 4, 10, 0, 0, TAU); c.fill();
+      } else if (tool === 'scratch') {
+        c.strokeStyle = '#8b939c'; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(14, 50); c.lineTo(50, 14); c.stroke();
+        c.fillStyle = '#8b939c'; c.beginPath(); c.ellipse(14, 50, 8, 4, -Math.PI / 4, 0, TAU); c.fill();
+        c.strokeStyle = '#c46a2a'; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(8, 28); c.lineTo(28, 8); c.stroke();
+        c.strokeStyle = '#a7b0b8'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(34, 58); c.lineTo(58, 46); c.moveTo(38, 62); c.lineTo(60, 52); c.stroke();
+      } else if (tool === 'streak') {
+        c.fillStyle = '#fbfaf6'; GG.roundRect(c, 6, 14, 52, 38, 5); c.fill();
+        c.strokeStyle = '#c7bfae'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = '#9a3b26'; c.lineWidth = 7;
+        c.beginPath(); c.moveTo(14, 38); c.quadraticCurveTo(30, 26, 50, 30); c.stroke();
+      } else if (tool === 'magnet') {
+        c.lineCap = 'butt';
+        c.strokeStyle = '#d23a32'; c.lineWidth = 11;
+        c.beginPath(); c.arc(32, 28, 16, Math.PI, 0); c.lineTo(48, 46); c.moveTo(16, 28); c.lineTo(16, 46); c.stroke();
+        c.strokeStyle = '#c9d0d6';
+        c.beginPath(); c.moveTo(16, 46); c.lineTo(16, 58); c.moveTo(48, 46); c.lineTo(48, 58); c.stroke();
+      } else if (tool === 'vinegar') {
+        c.fillStyle = 'rgba(230,236,240,0.9)'; GG.roundRect(c, 18, 22, 28, 36, 6); c.fill();
+        c.strokeStyle = '#8aa0ac'; c.lineWidth = 2.5; c.stroke();
+        c.fillStyle = '#f4ecc8'; c.fillRect(20, 36, 24, 20);
+        c.fillStyle = '#7b4b8f'; GG.roundRect(c, 25, 6, 14, 18, 4); c.fill();
+        c.fillStyle = '#6a5a2a'; c.font = '800 9px system-ui, sans-serif'; c.textAlign = 'center';
+        c.fillText('V', 32, 50);
+      } else if (tool === 'water') {
+        c.fillStyle = 'rgba(120,190,230,0.75)';
+        c.beginPath(); c.moveTo(8, 34); c.lineTo(56, 34); c.quadraticCurveTo(56, 58, 32, 58); c.quadraticCurveTo(8, 58, 8, 34); c.fill();
+        c.strokeStyle = '#4a7f9e'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(4, 24); c.lineTo(4, 30); c.quadraticCurveTo(4, 62, 32, 62); c.quadraticCurveTo(60, 62, 60, 30); c.lineTo(60, 24); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(14, 40); c.lineTo(28, 40); c.stroke();
+      }
+      c.restore();
+    },
+
+    /* the rock on her notebook page, with whatever tool she is trying */
+    drawStage: function (cv, id, tool, seed) {
+      if (!cv) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height, R = K(id), RA = GG.RockArt, i;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      this.paper(c, W, H);
+      var caption = '';
+      if (!tool) {
+        RA.draw(c, id, W / 2, H * 0.5, 170, seed);
+        caption = 'pick a tool from your kit';
+      } else if (tool === 'lens') {
+        RA.draw(c, id, W * 0.24, H * 0.56, 130, seed);
+        /* the lens, with the rock big inside it */
+        var lx = W * 0.64, ly = H * 0.45, lr = 108;
+        c.save();
+        c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
+        c.fillStyle = '#efe3c6'; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        RA.draw(c, id, lx, ly + 10, 130 * 2.6, seed, true);
+        var g = c.createRadialGradient(lx - lr * 0.4, ly - lr * 0.4, 4, lx, ly, lr);
+        g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(0.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,150,170,0.25)');
+        c.fillStyle = g; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        c.restore();
+        c.strokeStyle = '#6b4a2c'; c.lineWidth = 18; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(lx + lr * 0.74, ly + lr * 0.74); c.lineTo(lx + lr * 1.05, ly + lr * 1.05); c.stroke();
+        c.strokeStyle = '#4a5560'; c.lineWidth = 10;
+        c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
+        caption = 'hand lens';
+      } else if (tool === 'light') {
+        /* the lamp behind the rock, in a dark room */
+        c.fillStyle = '#1d1b2a'; c.fillRect(0, 0, W, H);
+        var gx = W / 2, gy = H * 0.48;
+        var gl = c.createRadialGradient(gx, gy, 10, gx, gy, 170);
+        gl.addColorStop(0, 'rgba(255,246,200,1)'); gl.addColorStop(0.35, 'rgba(255,226,140,0.75)'); gl.addColorStop(1, 'rgba(255,200,90,0)');
+        c.fillStyle = gl; c.fillRect(0, 0, W, H);
+        var off = document.createElement('canvas'); off.width = W; off.height = H;
+        var o = off.getContext('2d');
+        RA.draw(o, id, gx, gy, 170, seed, true);
+        o.globalCompositeOperation = 'source-atop';
+        o.fillStyle = R.light[0] ? 'rgba(255,226,150,0.42)' : 'rgba(14,12,20,0.86)';
+        o.fillRect(0, 0, W, H);
+        c.drawImage(off, 0, 0);
+        caption = R.light[0] ? 'light comes through' : 'no light comes through';
+      } else if (tool === 'scratch') {
+        var rx = W / 2, ry = H * 0.38;
+        RA.draw(c, id, rx, ry, 150, seed);
+        var S = R.scratch[0], names = ['Fingernail', 'Copper', 'Steel nail'];
+        /* a groove where each one scratched it */
+        for (i = 0; i < 3; i++) {
+          if (!S[i]) continue;
+          var sx = rx - 34 + i * 30, sy = ry - 20 + i * 14;
+          c.lineCap = 'round';
+          c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(sx - 20, sy + 6); c.lineTo(sx + 22, sy - 8); c.stroke();
+          c.strokeStyle = 'rgba(60,50,40,0.35)'; c.lineWidth = 1.2;
+          c.beginPath(); c.moveTo(sx - 20, sy + 8); c.lineTo(sx + 22, sy - 6); c.stroke();
+        }
+        for (i = 0; i < 3; i++) {
+          var tx = W * (0.2 + i * 0.3), ty = H * 0.8;
+          this.drawScratcher(c, i, tx, ty - 22);
+          c.textAlign = 'center';
+          c.fillStyle = '#3a2c18'; c.font = '800 15px system-ui, sans-serif';
+          c.fillText(names[i], tx, ty + 16);
+          c.fillStyle = S[i] ? '#1f6b45' : '#8a4a12'; c.font = '800 14px system-ui, sans-serif';
+          c.fillText(S[i] ? 'scratches it!' : 'no mark', tx, ty + 34);
+        }
+      } else if (tool === 'streak') {
+        RA.draw(c, id, W * 0.22, H * 0.5, 130, seed);
+        /* the white tile, with the streak on it */
+        var tx0 = W * 0.46, ty0 = H * 0.24, tw = W * 0.46, th = H * 0.5;
+        c.save();
+        c.translate(tx0 + tw / 2, ty0 + th / 2); c.rotate(-0.05);
+        c.fillStyle = 'rgba(0,0,0,0.12)'; GG.roundRect(c, -tw / 2 + 5, -th / 2 + 7, tw, th, 10); c.fill();
+        c.fillStyle = '#fbfaf6'; GG.roundRect(c, -tw / 2, -th / 2, tw, th, 10); c.fill();
+        c.strokeStyle = '#cfc6b2'; c.lineWidth = 2; c.stroke();
+        var col = R.streak[0];
+        c.lineCap = 'round';
+        if (col) {
+          for (i = 0; i < 4; i++) {
+            c.strokeStyle = col; c.globalAlpha = 0.35 + i * 0.15; c.lineWidth = 26 - i * 6;
+            c.beginPath(); c.moveTo(-tw * 0.34, th * 0.12); c.quadraticCurveTo(-tw * 0.05, -th * 0.12, tw * 0.34, -th * 0.02); c.stroke();
+          }
+          c.globalAlpha = 1;
+          /* a white streak on a white tile is hard to see: a faint edge round it */
+          if (/^#f/i.test(col)) {
+            c.strokeStyle = 'rgba(150,140,120,0.4)'; c.lineWidth = 1.2;
+            [-13, 13].forEach(function (d) {
+              c.beginPath(); c.moveTo(-tw * 0.34, th * 0.12 + d); c.quadraticCurveTo(-tw * 0.05, -th * 0.12 + d, tw * 0.34, -th * 0.02 + d); c.stroke();
+            });
+          }
+        } else {
+          c.strokeStyle = 'rgba(120,120,120,0.16)'; c.lineWidth = 10;
+          c.beginPath(); c.moveTo(-tw * 0.3, th * 0.1); c.quadraticCurveTo(-tw * 0.05, -th * 0.08, tw * 0.3, 0); c.stroke();
+        }
+        c.restore();
+        caption = col ? this.streakWord(R.streak[1]) : 'hardly any mark';
+      } else if (tool === 'magnet') {
+        var stick = R.magnet[0], mx = W / 2, my = H * 0.06;
+        this.drawMagnet(c, mx, my);
+        if (stick) {
+          RA.draw(c, id, mx, my + 140, 120, seed, true);
+          c.strokeStyle = 'rgba(80,70,60,0.45)'; c.lineWidth = 2.5; c.lineCap = 'round';
+          for (i = 0; i < 3; i++) {
+            c.beginPath(); c.moveTo(mx - 100 - i * 12, my + 118 + i * 18); c.lineTo(mx - 82 - i * 12, my + 118 + i * 18); c.stroke();
+            c.beginPath(); c.moveTo(mx + 82 + i * 12, my + 118 + i * 18); c.lineTo(mx + 100 + i * 12, my + 118 + i * 18); c.stroke();
+          }
+          c.fillStyle = 'rgba(0,0,0,0.12)'; c.beginPath(); c.ellipse(mx, H * 0.92, 50, 9, 0, 0, TAU); c.fill();
+        } else {
+          RA.draw(c, id, mx, H * 0.76, 120, seed);
+        }
+        caption = stick ? 'it jumps to the magnet!' : 'it does not stick';
+      } else if (tool === 'vinegar') {
+        var fizz = R.vinegar[0], vx = W / 2, vy = H * 0.64;
+        RA.draw(c, id, vx, vy, 160, seed);
+        this.drawDropper(c, vx + 16, H * 0.0);
+        if (fizz) {
+          var BR = GG.mulberry32(77);
+          for (i = 0; i < 34; i++) {
+            var bx = vx - 40 + BR() * 80, by = vy - 50 - BR() * 64, br = 2 + BR() * 5;
+            c.strokeStyle = 'rgba(255,255,255,0.95)'; c.fillStyle = 'rgba(220,235,245,0.55)'; c.lineWidth = 1.6;
+            c.beginPath(); c.arc(bx, by, br, 0, TAU); c.fill(); c.stroke();
+          }
+          c.fillStyle = 'rgba(230,240,245,0.75)';
+          c.beginPath(); c.ellipse(vx + 6, vy - 42, 34, 10, 0, 0, TAU); c.fill();
+        } else {
+          c.fillStyle = 'rgba(200,225,240,0.8)'; c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2;
+          c.beginPath(); c.ellipse(vx + 8, vy - 40, 16, 8, 0, 0, TAU); c.fill(); c.stroke();
+        }
+        caption = fizz ? 'it fizzes!' : 'no fizz';
+      } else if (tool === 'water') {
+        var floats = R.water[0], bx0 = W * 0.22, bx1 = W * 0.78, top = H * 0.3, bot = H * 0.94, wl = H * 0.42;
+        var rockY = floats ? wl + 2 : bot - 44;
+        RA.draw(c, id, W / 2, rockY, 110, seed, true);
+        c.fillStyle = 'rgba(110,180,225,0.42)';
+        c.beginPath(); c.moveTo(bx0 + 3, wl); c.lineTo(bx1 - 3, wl);
+        c.quadraticCurveTo(bx1 - 3, bot, W / 2, bot); c.quadraticCurveTo(bx0 + 3, bot, bx0 + 3, wl); c.fill();
+        if (floats) {
+          /* the part above the water stays bright */
+          c.save();
+          c.beginPath(); c.rect(0, 0, W, wl); c.clip();
+          RA.draw(c, id, W / 2, rockY, 110, seed, true);
+          c.restore();
+        }
+        c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(bx0 + 14, wl); c.lineTo(W / 2 - 70, wl); c.moveTo(W / 2 + 70, wl); c.lineTo(bx1 - 14, wl); c.stroke();
+        c.strokeStyle = 'rgba(80,120,150,0.75)'; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(bx0, top); c.quadraticCurveTo(bx0, bot + 4, W / 2, bot + 4); c.quadraticCurveTo(bx1, bot + 4, bx1, top); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(bx0 + 12, top + 26); c.quadraticCurveTo(bx0 + 14, bot - 30, bx0 + 50, bot - 12); c.stroke();
+        caption = floats ? 'it floats!' : 'it sinks';
+      }
+      if (caption && tool !== 'scratch') {
+        c.font = '800 16px system-ui, sans-serif';
+        c.textAlign = 'right';
+        c.fillStyle = tool === 'light' ? 'rgba(255,255,255,0.85)' : 'rgba(58,44,24,0.75)';
+        c.fillText(caption, W - 14, H - 12);
+      }
+    },
+    /* a page of her field notebook, with squares on it */
+    paper: function (c, W, H) {
+      c.fillStyle = '#f3ead2'; c.fillRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(120,150,170,0.18)'; c.lineWidth = 1;
+      c.beginPath();
+      for (var i = 20; i < W; i += 24) { c.moveTo(i, 0); c.lineTo(i, H); }
+      for (i = 14; i < H; i += 24) { c.moveTo(0, i); c.lineTo(W, i); }
+      c.stroke();
+    },
+    drawScratcher: function (c, i, x, y) {
+      c.save();
+      c.translate(x, y);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (i === 0) {
+        /* a fingertip, with its nail */
+        c.fillStyle = '#f2c3a4'; GG.roundRect(c, -15, -18, 30, 40, 14); c.fill();
+        c.strokeStyle = '#c98f6c'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#fbe3d6'; GG.roundRect(c, -9, -14, 18, 16, 7); c.fill();
+        c.strokeStyle = '#e2b3a0'; c.lineWidth = 1.5; c.stroke();
+      } else if (i === 1) {
+        /* a strip of copper */
+        c.rotate(-0.5);
+        var g = c.createLinearGradient(0, -6, 0, 6);
+        g.addColorStop(0, '#e8a06a'); g.addColorStop(0.5, '#c46a2a'); g.addColorStop(1, '#8e4718');
+        c.fillStyle = g; GG.roundRect(c, -26, -6, 52, 12, 3); c.fill();
+      } else {
+        /* a steel nail */
+        c.rotate(-0.5);
+        c.strokeStyle = '#8b939c'; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(-24, 0); c.lineTo(20, 0); c.stroke();
+        c.fillStyle = '#8b939c';
+        c.beginPath(); c.moveTo(20, -2.5); c.lineTo(30, 0); c.lineTo(20, 2.5); c.fill();
+        c.beginPath(); c.ellipse(-25, 0, 2.5, 8, 0, 0, TAU); c.fill();
+      }
+      c.restore();
+    },
+    drawMagnet: function (c, x, y) {
+      c.save();
+      c.lineCap = 'butt';
+      c.strokeStyle = '#d23a32'; c.lineWidth = 28;
+      c.beginPath(); c.arc(x, y + 40, 46, Math.PI, 0, false); c.lineTo(x + 46, y + 72); c.moveTo(x - 46, y + 40); c.lineTo(x - 46, y + 72); c.stroke();
+      c.strokeStyle = '#d0d6dc';
+      c.beginPath(); c.moveTo(x - 46, y + 72); c.lineTo(x - 46, y + 96); c.moveTo(x + 46, y + 72); c.lineTo(x + 46, y + 96); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 5;
+      c.beginPath(); c.arc(x, y + 40, 52, Math.PI * 1.15, Math.PI * 1.45); c.stroke();
+      c.restore();
+    },
+    drawDropper: function (c, x, y) {
+      c.save();
+      c.fillStyle = '#7b4b8f'; GG.roundRect(c, x - 12, y, 24, 30, 9); c.fill();
+      c.fillStyle = 'rgba(225,235,240,0.92)'; GG.roundRect(c, x - 8, y + 28, 16, 44, 4); c.fill();
+      c.strokeStyle = 'rgba(120,140,150,0.8)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = 'rgba(225,235,240,0.92)';
+      c.beginPath(); c.moveTo(x - 5, y + 72); c.lineTo(x - 2, y + 86); c.lineTo(x + 2, y + 86); c.lineTo(x + 5, y + 72); c.fill();
+      c.fillStyle = 'rgba(200,225,240,0.95)';
+      c.beginPath(); c.arc(x, y + 94, 4.5, 0, TAU); c.fill();
+      c.restore();
+    },
+
+    /* ---------- out in the world ---------- */
+    _pics: new Map(),
+    drawSpot: function (c, x, y, p, t) {
+      var id = this.rockOf(p);
+      if (!id || !GG.RockArt) return;
+      var m = c.getTransform ? c.getTransform() : null;
+      var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
+      s = Math.round(s * 4) / 4;
+      if (!(s >= 0.5 && s <= 8)) s = 1;
+      var key = p.rIdx + '|' + id + '|' + s, e = this._pics.get(key);
+      var w = 44, h = 36;
+      if (!e) {
+        e = document.createElement('canvas');
+        e.width = Math.max(1, Math.ceil(w * s)); e.height = Math.max(1, Math.ceil(h * s));
+        var g = e.getContext('2d');
+        g.setTransform(s, 0, 0, s, 0, 0);
+        /* a scuffed patch of ground, and the rock on it */
+        g.fillStyle = 'rgba(90,70,50,0.16)';
+        g.beginPath(); g.ellipse(w / 2, h * 0.64, 19, 8, 0, 0, TAU); g.fill();
+        GG.RockArt.draw(g, id, w / 2, h * 0.5, 22, p.seed);
+        this._pics.set(key, e);
+        if (this._pics.size > 48) this._pics.delete(this._pics.keys().next().value);
+      }
+      c.drawImage(e, x - w / 2, y - h / 2, w, h);
+      if (!this.doneToday(p)) {
+        /* a twinkle, so she can spot it from a little way off */
+        var ph = (t || 0) * 1.7 + p.seed * 9, k = 0.5 + 0.5 * Math.sin(ph);
+        var sx = x + 7 + Math.sin(p.seed * 20) * 3, sy = y - 9, rr = 2 + k * 4.5;
+        c.save();
+        c.globalAlpha = 0.35 + k * 0.6;
+        c.fillStyle = '#fffbe6';
+        c.beginPath();
+        c.moveTo(sx, sy - rr); c.lineTo(sx + rr * 0.28, sy - rr * 0.28); c.lineTo(sx + rr, sy); c.lineTo(sx + rr * 0.28, sy + rr * 0.28);
+        c.lineTo(sx, sy + rr); c.lineTo(sx - rr * 0.28, sy + rr * 0.28); c.lineTo(sx - rr, sy); c.lineTo(sx - rr * 0.28, sy - rr * 0.28);
+        c.closePath(); c.fill();
+        c.restore();
+      }
+    },
+
+    /* ---------- for the Rock Book ---------- */
+    drawBig: function (cv, id) {
+      if (!cv || !GG.RockArt) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      this.paper(c, W, H);
+      GG.RockArt.draw(c, id, W / 2, H * 0.5, Math.min(W * 0.46, H * 0.74), 0.5);
+    },
+
+    init: function () {
+      var self = this;
+      document.querySelectorAll('[data-close="screen-rocks"]').forEach(function (e) {
+        e.addEventListener('click', function () { self.close(); });
+      });
+    }
+  };
+
+  if (GG.Props) {
+    GG.Props.rockSpot = function (c, x, y, r, t, seed, label, p) {
+      if (p) Rk.drawSpot(c, x, y, p, t);
+    };
+  }
+})(window.GG = window.GG || {});
+
 /* ==== src/ui/ui.js ==== */
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
@@ -47406,7 +49183,21 @@ ul.tips li{margin-bottom:3px}
         c.restore();
       },
       list: function () { return GG.Dip ? GG.Dip.kinds() : []; },
-      found: function () { return GG.Dip ? GG.Dip.seenCount() : 0; } }
+      found: function () { return GG.Dip ? GG.Dip.seenCount() : 0; } },
+    /* v1.33: the seventh book, for the rocks she tests with her kit. Its
+       pages are kept in GG.Rocks, so it draws its own too. */
+    { id: 'rocks', name: 'Rock Book', blurb: 'rocks and minerals', col: '#8a6a4a', custom: true,
+      show: function () { return null; },
+      art: function (cv) {
+        if (!GG.RockArt) return;
+        var c = cv.getContext('2d');
+        c.save(); c.scale(2, 2);
+        GG.RockArt.draw(c, 'thunderegg', 40, 44, 40, 0.3);
+        GG.RockArt.draw(c, 'quartz', 98, 40, 40, 0.6);
+        c.restore();
+      },
+      list: function () { return GG.Rocks ? GG.Rocks.kinds() : []; },
+      found: function () { return GG.Rocks ? GG.Rocks.foundCount() : 0; } }
   ];
   var BOOK_BY_ID = {};
   BOOKS.forEach(function (b) { BOOK_BY_ID[b.id] = b; });
@@ -47442,8 +49233,8 @@ ul.tips li{margin-bottom:3px}
       $('progress').textContent = got + ' / ' + all;
 
       var note = GG.el('div', 'shelfnote');
-      note.innerHTML = '<b>Your Critter Compendium.</b> Six books in one. Everything you catch, '
-        + 'meet, befriend, pick, find in the sky or find pond dipping gets its own page. You have found <b>' + got + '</b> of <b>'
+      note.innerHTML = '<b>Your Critter Compendium.</b> Seven books in one. Everything you catch, '
+        + 'meet, befriend, pick, find in the sky, find pond dipping or test with your rock kit gets its own page. You have found <b>' + got + '</b> of <b>'
         + all + '</b> so far.';
       grid.appendChild(note);
 
@@ -47484,6 +49275,7 @@ ul.tips li{margin-bottom:3px}
       if (!BOOK_BY_ID[this.tab]) { this.showContents(); return; }
       if (this.tab === 'stars') { this.showStars(); return; }
       if (this.tab === 'pond') { this.showPond(); return; }
+      if (this.tab === 'rocks') { this.showRocks(); return; }
       var grid = $('book-grid'), det = $('book-detail');
       var tab = this.tab;
       $('book-kicker').classList.remove('hide');
@@ -47789,6 +49581,104 @@ ul.tips li{margin-bottom:3px}
         self._raf = requestAnimationFrame(frame);
       }
       this._raf = requestAnimationFrame(frame);
+    },
+
+    /* ---------- v1.33: the Rock Book ---------- */
+    showRocks: function () {
+      var grid = $('book-grid'), det = $('book-detail'), R = GG.Rocks;
+      cancelAnimationFrame(this._raf);
+      $('book-kicker').classList.remove('hide');
+      $('screen-book').setAttribute('data-book', 'rocks');
+      grid.style.display = 'grid'; det.style.display = 'none';
+      $('book-back').style.display = 'none';
+      $('book-tabs').style.display = '';
+      $('book-title').textContent = 'Rock Book';
+      document.querySelectorAll('#book-tabs .tab').forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-book') === 'rocks');
+      });
+      grid.innerHTML = '';
+      var all = R ? R.kinds() : [], got = R ? R.foundCount() : 0, D = R ? R.peek() : null, tested = D ? D.read : 0;
+      $('progress').textContent = got + ' / ' + all.length;
+      var row = GG.el('div', '', null);
+      row.id = 'companion-row';
+      row.style.gridColumn = '1/-1';
+      var txt = GG.el('div', 'grow');
+      txt.innerHTML = tested
+        ? '<b>' + got + ' of ' + all.length + ' worked out</b> from ' + tested + (tested === 1 ? ' rock' : ' rocks')
+          + ' tested. You put every one back where you found it.'
+        : 'Look for a <b>twinkling rock</b> by the river, on the beach, in the hills and the desert, and tap <b>LOOK</b>. '
+          + 'Test it with your rock kit, and every rock you work out gets a page here.';
+      row.appendChild(txt);
+      grid.appendChild(row);
+      all.forEach(function (k) {
+        var has = R.has(k), inf = R.info(k);
+        var cell = GG.el('div', 'bugcell rock' + (has ? ' got' : ''));
+        cell.setAttribute('data-rock', k);
+        var cv = document.createElement('canvas');
+        cv.width = 168; cv.height = 108;
+        cv.style.width = '100%'; cv.style.height = '54px';
+        if (has) GG.RockArt.draw(cv.getContext('2d'), k, 84, 50, 84, 0.5);
+        else GG.RockArt.drawGrey(cv, k, 84, 50, 84);
+        cell.appendChild(cv);
+        cell.appendChild(GG.el('div', 'nm', has ? inf.name : '???'));
+        if (has) cell.appendChild(GG.el('div', 'cnt', '×' + R.times(k)));
+        cell.addEventListener('click', function () {
+          GG.Sfx.click();
+          if (has) Book.showRockPage(k);
+          else {
+            var pl = R.placesFor(k);
+            GG.UI.toast('Not found yet. Look for a twinkling rock at ' +
+              (pl.length > 1 ? pl.slice(0, -1).join(', ') + ' or ' + pl[pl.length - 1] : pl[0]) + '.', 3600);
+          }
+        });
+        grid.appendChild(cell);
+      });
+    },
+
+    showRockPage: function (k) {
+      var grid = $('book-grid'), det = $('book-detail'), R = GG.Rocks, inf = R.info(k), D = R.peek();
+      var body = document.querySelector('#screen-book .body');
+      if (body && grid.style.display !== 'none') this._gridScroll = body.scrollTop;
+      cancelAnimationFrame(this._raf);
+      grid.style.display = 'none'; det.style.display = 'block';
+      if (body) body.scrollTop = 0;
+      $('book-back').style.display = 'block';
+      $('book-back').textContent = 'All the rocks';
+      $('book-tabs').style.display = 'none';
+      $('screen-book').setAttribute('data-book', 'rocks');
+      det.innerHTML = '';
+      var cv = GG.el('canvas'); cv.id = 'rock-art';
+      cv.width = 640; cv.height = 300;
+      det.appendChild(cv);
+      R.drawBig(cv, k);
+      var h = GG.el('h2', null, inf.name);
+      h.style.margin = '10px 0 2px'; h.style.fontSize = '21px';
+      det.appendChild(h);
+      var meta = GG.el('div', 'meta'), n = R.times(k);
+      var where = ((D && D.where && D.where[k]) || []).map(function (pl) { return R.placeName(pl); });
+      meta.appendChild(GG.el('span', 'tag', 'A ' + inf.kind));
+      if (where.length) meta.appendChild(GG.el('span', 'tag', 'Found at: ' + where.join(', ')));
+      meta.appendChild(GG.el('span', 'tag', 'Worked out: ' + n + ' time' + (n === 1 ? '' : 's')));
+      if (inf.warn) meta.appendChild(GG.el('span', 'tag sting', 'Sharp edges: hold it carefully'));
+      det.appendChild(meta);
+      function line(head, text) {
+        if (!text) return;
+        var l = GG.el('div', 'factline');
+        l.innerHTML = '<b>' + head + '</b> ';
+        l.appendChild(document.createTextNode(text));
+        det.appendChild(l);
+      }
+      line('Through the hand lens', inf.look);
+      line('How to tell', inf.tell);
+      var tb = GG.el('div', 'rk-booktable');
+      tb.appendChild(GG.el('b', null, 'Your rock kit says'));
+      var tab = GG.el('div', 'rk-table');
+      R.fillTable(tab, k);
+      tb.appendChild(tab);
+      det.appendChild(tb);
+      inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
+      line('Be careful', inf.warn);
+      line('Be kind', 'Put it back where you found it, so the next rockhound can find it too.');
     },
 
     /* a little basket at the top of the Fruit tab, saying what picking is for */
@@ -51656,6 +53546,9 @@ ul.tips li{margin-bottom:3px}
   /* v1.32: the animal tracks in the mud */
   ASKS.push({ id: 'tracks', group: 'find', need: 1, text: 'Find some animal tracks and work out who made them', why: 'Tell me who walked by!',
     test: function (k) { return k === 'tracks'; } });
+  /* v1.33: the twinkling rocks */
+  ASKS.push({ id: 'rocks', group: 'find', need: 1, text: 'Find an interesting rock and work out what it is', why: 'Then put it back where you found it.',
+    test: function (k) { return k === 'rocks'; } });
   ASKS.push({ id: 'putback', group: 'kind', need: 1, text: 'Look under a log or a flat stone, then put it back gently', why: 'It is somebody’s home under there.',
     test: function (k) { return k === 'putback'; } });
   ASKS.push({ id: 'hello', group: 'kind', need: 1, text: 'Say hello to an animal, the proper way', why: 'Remember your good manners!',
@@ -52166,7 +54059,7 @@ ul.tips li{margin-bottom:3px}
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -52180,6 +54073,8 @@ ul.tips li{margin-bottom:3px}
       else if (GG.Under && (tapUnder = GG.Under.at(tap.x, tap.y))) { var uf = GG.Under.front(tapUnder, P); GG.Input.walkTo(uf.x, uf.y); GG.Under.tapped = tapUnder; }
       /* v1.32: and a tap on a patch of tracks walks her up beside it */
       else if (GG.Tracks && (tapTracks = GG.Tracks.at(tap.x, tap.y))) { var tf = GG.Tracks.front(tapTracks, P); GG.Input.walkTo(tf.x, tf.y); GG.Tracks.tapped = tapTracks; }
+      /* v1.33: and a tap on a twinkling rock walks her up beside it */
+      else if (GG.Rocks && (tapRock = GG.Rocks.at(tap.x, tap.y))) { var rf = GG.Rocks.front(tapRock, P); GG.Input.walkTo(rf.x, rf.y); GG.Rocks.tapped = tapRock; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -52222,6 +54117,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Under) GG.Under.update(dt, P);   // v1.27: logs and stones to look under
     if (GG.Dip) GG.Dip.update(dt, P);   // v1.30: the dipping platform
     if (GG.Tracks) GG.Tracks.update(dt, P);   // v1.32: animal tracks in the mud
+    if (GG.Rocks) GG.Rocks.update(dt, P);   // v1.33: rocks to test
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -52295,6 +54191,13 @@ ul.tips li{margin-bottom:3px}
     if (tracksAt && tracksAt !== GG.Tracks.tapped && GG.Critters.catchableNear(P, 34)) tracksAt = null;
     if (tracksAt && pickable && pickable === GG.Orchard.wanted) tracksAt = null;
     if (tracksAt) { pickable = null; yardAt = null; }
+    /* v1.33: a twinkling rock - unless a bug is right there (NET), and
+       unless she tapped the rock itself */
+    var rockAt = (GG.Rocks && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Rocks.near(P) : null;
+    if (rockAt && rockAt !== GG.Rocks.tapped && GG.Critters.catchableNear(P, 34)) rockAt = null;
+    if (rockAt && pickable && pickable === GG.Orchard.wanted) rockAt = null;
+    if (rockAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -52333,6 +54236,7 @@ ul.tips li{margin-bottom:3px}
       if (underAt) { GG.Under.act(underAt); return; }
       if (dipAt) { GG.Dip.act(); return; }
       if (tracksAt) { GG.Tracks.act(tracksAt); return; }
+      if (rockAt) { GG.Rocks.act(rockAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -52380,8 +54284,9 @@ ul.tips li{margin-bottom:3px}
             : (underAt ? GG.Under.promptOf(underAt)
             : (dipAt ? GG.Dip.promptOf()
             : (tracksAt ? GG.Tracks.promptOf(tracksAt)
+            : (rockAt ? GG.Rocks.promptOf(rockAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -52397,6 +54302,7 @@ ul.tips li{margin-bottom:3px}
     else if (underAt) { var ul = GG.Under.labelOf(underAt); setActionLabel(ul[0], ul[1]); }
     else if (dipAt) { var dl = GG.Dip.labelOf(); setActionLabel(dl[0], dl[1]); }
     else if (tracksAt) { var tl = GG.Tracks.labelOf(); setActionLabel(tl[0], tl[1]); }
+    else if (rockAt) { var rl = GG.Rocks.labelOf(); setActionLabel(rl[0], rl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -53577,6 +55483,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Under) GG.Under.init();   // v1.27: logs and stones to look under
     if (GG.Dip) GG.Dip.init();   // v1.30: pond dipping
     if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
+    if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

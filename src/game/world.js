@@ -252,7 +252,7 @@
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -889,6 +889,7 @@
       this.buildBeeHotel();        // v1.29, and it rolls no dice either
       this.buildDipDeck();         // v1.30, last, and no dice
       this.buildTrackMud();        // v1.32, after that, and no dice either
+      this.buildRockSpots();       // v1.33, after that, and no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1635,6 +1636,98 @@
         propsNear(p.x, p.y).forEach(function (q) {
           if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
           var dx = (q.x - p.x) / (RX + 22), dy = (q.y - p.y) / (RY + 20);
+          if (dx * dx + dy * dy < 1) dead.add(q);
+        });
+      });
+      if (dead.size) this._removeProps(dead);
+      out.forEach(function (p) { self.props.push(p); });
+    },
+    /* v1.33: the spots where an interesting rock lies waiting each day, in
+       the rocky places of the island: the riverbank, the beach and the
+       tidepools, the hills and the ridge, the tundra, the Scablands, the
+       desert and the Mesa. Like the track patches, it takes no random
+       numbers, so nothing else in the world moves, and the grass and flowers
+       on a spot are cleared away. */
+    buildRockSpots: function () {
+      var self = this, PL = GG.ROCK_PLACES;
+      this.rockSpots = [];
+      if (!PL) return;
+      var R = 15, CS = 200, GAP = 300;
+      var CAP = { riverbank: 2, beach: 2, shore: 1, hill: 2, mountain: 2, tundra: 1, badlands: 2, desert: 3, mesa: 1 };
+      var got = {}, out = this.rockSpots;
+      var B = {};
+      this.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      function propsNear(x, y) {
+        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
+        }
+        return r;
+      }
+      function poolOf(x, y) {
+        var bm = self.biomeAt(x, y);
+        if (!PL[bm]) return null;
+        var d = R + 22;
+        if (self.biomeAt(x - d, y) !== bm || self.biomeAt(x + d, y) !== bm || self.biomeAt(x, y - d) !== bm || self.biomeAt(x, y + d) !== bm) return null;
+        return bm;
+      }
+      function fits(x, y) {
+        var i, j;
+        /* dry and open ground all round it */
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
+          if (self.isWater(x + i * (R + 16), y + j * (R + 10))) return false;
+          if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
+        }
+        /* room to stand beside it, one side or the other */
+        if (self.blocked(x - R - 22, y + 4, 8) && self.blocked(x + R + 22, y + 4, 8)) return false;
+        var L = propsNear(x, y);
+        for (i = 0; i < L.length; i++) {
+          var q = L[i];
+          /* a tree or bush in front would hide it */
+          if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
+              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
+          if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 120 && Math.abs(q.y - y) < q.ry + 90) return false;
+          if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        }
+        var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 220) return false;
+        return true;
+      }
+      var STEP = 60, cand = [];
+      for (var gx = 1; gx * STEP < this.W - STEP; gx++) {
+        for (var gy = 1; gy * STEP < this.H - STEP; gy++) {
+          cand.push([gx, gy, GG.hash2(gx, gy, 9331)]);
+        }
+      }
+      cand.sort(function (a, b) { return a[2] - b[2]; });
+      var g2 = GAP * GAP;
+      for (var n = 0; n < cand.length; n++) {
+        var x = cand[n][0] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9332) - 0.5) * STEP * 0.8;
+        var y = cand[n][1] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9333) - 0.5) * STEP * 0.8;
+        var far = true;
+        for (var m = 0; m < out.length; m++) {
+          var ex = out[m].x - x, ey = (out[m].y - y) * 1.2;
+          if (ex * ex + ey * ey < g2) { far = false; break; }
+        }
+        if (!far || x < 140 || y < 140 || x > this.W - 140 || y > this.H - 140) continue;
+        var pool = poolOf(x, y);
+        if (!pool || (got[pool] || 0) >= CAP[pool]) continue;
+        if (!fits(x, y)) continue;
+        got[pool] = (got[pool] || 0) + 1;
+        out.push({ type: 'rockSpot', x: Math.round(x), y: Math.round(y), r: R, seed: cand[n][2],
+          solid: false, rad: 0, pool: pool, rIdx: out.length });
+      }
+      /* the grass and flowers standing on each spot go */
+      var dead = new Set();
+      out.forEach(function (p) {
+        propsNear(p.x, p.y).forEach(function (q) {
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
+          var dx = (q.x - p.x) / (R + 16), dy = (q.y - p.y) / (R + 12);
           if (dx * dx + dy * dy < 1) dead.add(q);
         });
       });
