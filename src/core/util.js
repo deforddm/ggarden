@@ -15,18 +15,22 @@
   };
 
   // Deterministic pseudo-random, so the world looks the same every visit.
-  GG.hash2 = function (x, y, seed) {
+  function hash2(x, y, seed) {
     var h = x * 374761393 + y * 668265263 + (seed || 0) * 2246822519;
     h = (h ^ (h >> 13)) * 1274126177;
     h = h ^ (h >> 16);
     return ((h >>> 0) % 100000) / 100000;
-  };
+  }
+  GG.hash2 = hash2;
+  /* v1.32.1: calls hash2 directly and does the blending in place, the same
+     sums in the same order, so every value is exactly what it was */
   GG.noise2 = function (x, y, seed) {
     var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
     var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    var a = GG.hash2(xi, yi, seed), b = GG.hash2(xi + 1, yi, seed);
-    var c = GG.hash2(xi, yi + 1, seed), d = GG.hash2(xi + 1, yi + 1, seed);
-    return GG.lerp(GG.lerp(a, b, u), GG.lerp(c, d, u), v);
+    var a = hash2(xi, yi, seed), b = hash2(xi + 1, yi, seed);
+    var c = hash2(xi, yi + 1, seed), d = hash2(xi + 1, yi + 1, seed);
+    var top = a + (b - a) * u, bot = c + (d - c) * u;
+    return top + (bot - top) * v;
   };
   GG.mulberry32 = function (a) {
     return function () {

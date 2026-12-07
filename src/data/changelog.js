@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.32.0';
+  GG.VERSION = '1.32.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.32.1', title: 'A quicker start',
+      lines: [
+        'The garden gets ready faster when you start the game. Working out where all the water is, and where the marsh things sit, now takes much less time, and everything is in exactly the same place as before.'
+      ]
+    },
     {
       v: '1.32.0', title: 'Animal tracks',
       lines: [
