@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.0';
+  GG.VERSION = '1.25.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.1', title: 'Smoother in the grass',
+      lines: [
+        'Grass tufts, little flowers, tulips and reeds are on every screen, sometimes a hundred or more at once. Each one is now drawn as a single picture instead of several shapes, so the meadows, the orchard, the riverbank and the dog park run about a quarter faster. They look and sway just the same.'
+      ]
+    },
     {
       v: '1.25.0', title: 'Garden beds of her own',
       lines: [

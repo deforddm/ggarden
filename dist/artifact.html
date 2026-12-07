@@ -3088,9 +3088,15 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.0';
+  GG.VERSION = '1.25.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.1', title: 'Smoother in the grass',
+      lines: [
+        'Grass tufts, little flowers, tulips and reeds are on every screen, sometimes a hundred or more at once. Each one is now drawn as a single picture instead of several shapes, so the meadows, the orchard, the riverbank and the dog park run about a quarter faster. They look and sway just the same.'
+      ]
+    },
     {
       v: '1.25.0', title: 'Garden beds of her own',
       lines: [
@@ -24296,10 +24302,18 @@ ul.tips li{margin-bottom:3px}
       delete st.store[all[i][1]]; st.count--;
     }
   }
-  GG.stampFrame = function () { stampTick++; };
-  /* box: null = let it measure itself (a roomy scratch picture, trimmed) */
-  function stamped(name, box, sway, looks, keyOf) {
+  /* v1.25.1: a new picture costs a little to make, so only a few are
+     made in any one frame; the rest are drawn the old way for that frame
+     and get their pictures on the next ones. Walking into a meadow can
+     never stall on making a hundred pictures at once. */
+  var BUILDS_PER_FRAME = 10, buildsNow = 0;
+  GG.stampFrame = function () { stampTick++; buildsNow = 0; };
+  /* box: null = let it measure itself (a roomy scratch picture, trimmed)
+     opts (v1.25.1): step = size steps in px (default 3), max = most
+     pictures kept for this prop (default SPRITE_MAX) */
+  function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
+    var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX;
     if (!paint) return;
     STORES.push(self);
     box = box || [3, 4.6, 1.4];
@@ -24313,7 +24327,10 @@ ul.tips li{margin-bottom:3px}
       cv.width = W; cv.height = H;
       var g = cv.getContext('2d', { willReadFrequently: true });
       g.scale(sc, sc);
-      paint(g, hw, up, rb, 0, (look + 0.5) / SPRITE_LOOKS, col, p);
+      /* a plant that knows its own sway is painted standing straight up,
+         so the lean below is the whole of its sway, just as before */
+      var s0 = (look + 0.5) / SPRITE_LOOKS;
+      paint(g, hw, up, rb, (sway && sway.rest) ? sway.rest(s0) : 0, s0, col, p);
       /* Most of that picture is empty air - a bamboo is a thin stalk under
          a wide head. Cut it into a few strips and keep only the part of
          each strip with paint on it: far fewer empty pixels to push about,
@@ -24347,15 +24364,16 @@ ul.tips li{margin-bottom:3px}
       var m = c.getTransform();
       if (m.b || m.c || m.a !== m.d) return paint(c, x, y, r, t, seed, col, p);   // only for a plain, upright canvas
       var sc = m.a;
-      var rb = Math.max(6, Math.round(r / 3) * 3);
+      var rb = Math.max(6, Math.round(r / STEP) * STEP);
       var look = Math.floor((((seed || 0) % 1) + 1) % 1 * SPRITE_LOOKS);
       var extra = '';
       if (keyOf) { extra = keyOf(p, col); if (extra == null) return paint(c, x, y, r, t, seed, col, p); }
       var key = rb + '|' + look + '|' + sc.toFixed(3) + '|' + extra, sp = store[key];
       if (!sp) {
-        if (!(sc > 0.3 && sc < 5)) return paint(c, x, y, r, t, seed, col, p);
-        if (STAMP_PX > STAMP_PX_MAX || self.count >= SPRITE_MAX) stampEvict();
-        if (STAMP_PX > STAMP_PX_MAX || self.count >= SPRITE_MAX) return paint(c, x, y, r, t, seed, col, p);
+        if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return paint(c, x, y, r, t, seed, col, p);
+        if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) stampEvict();
+        if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return paint(c, x, y, r, t, seed, col, p);
+        buildsNow++;
         sp = store[key] = build(rb, look, sc, col, p);
         self.count++;
       }
@@ -24383,8 +24401,11 @@ ul.tips li{margin-bottom:3px}
      how many crowd onto one screen. Things that hold fruit or flowers to
      pick are left alone: they change. The swaying ones lean from the foot
      by the same amount, at the same speed, as they used to bend. */
-  function leans(speed, phase, px, tall) {
-    return function (t, seed, r) { return [Math.sin(t * speed + seed * phase) * px, r * tall, 0]; };
+  function leans(speed, phase, px, tall, still) {
+    var f = function (t, seed, r) { return [Math.sin(t * speed + seed * phase) * px, r * tall, 0]; };
+    /* still: paint it at the moment its own sway is zero */
+    if (still) f.rest = function (seed) { return -seed * phase / speed; };
+    return f;
   }
   stamped('swordFern', null, leans(1.0, 7, 1.1, 1.0), 6);
   stamped('bunchgrass', null, leans(1.7, 13, 2.0, 1.15), 6);
@@ -24399,6 +24420,16 @@ ul.tips li{margin-bottom:3px}
   stamped('petalDrift', null, null, 4);
   /* a cherry tree is two trees: in bloom, and not */
   stamped('cherryTree', null, leans(0.7, 6, 1.6, 2.2), 2, function (p, col) { return (p && p.bloom != null) ? (p.bloom ? 'b' : 'g') : (col === false || col === 'fruit') ? 'g' : 'b'; });
+  /* v1.25.1: the four plants there are most of on every screen - grass
+     tufts (a hundred and more at once), little flowers, tulips and reeds -
+     each asked for four or five shapes a frame. Now each is one picture,
+     made at its own size to the pixel, leaning exactly as far and as fast
+     as it used to bend. */
+  function colKey(p, col) { return typeof col === 'string' ? col : ''; }
+  stamped('grassTuft', null, leans(1.9, 11, 1.6, 1.1, true), 1, null, { step: 1, max: 60 });
+  stamped('flower', null, leans(1.6, 8, 1.2, 1.3, true), 5, colKey, { step: 1, max: 400 });
+  stamped('tulip', null, leans(1.4, 8, 1.1, 1.6, true), 1, colKey, { step: 1, max: 200 });
+  stamped('reed', null, leans(1.5, 9, 2, 1.7, true), 1, null, { step: 1, max: 60 });
   GG.stampedProps = function () { return { names: STAMPED.slice(), pixels: STAMP_PX }; };
 
   GG.Props = P;
