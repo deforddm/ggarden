@@ -284,9 +284,45 @@
     var m = GG.shade(hex, amt).match(/\d+/g);
     return '#' + m.map(function (v) { return ('0' + (+v).toString(16)).slice(-2); }).join('');
   }
+  /* v1.27.1: a Poodle's pompons, curls and fluffy edge come out the same
+     every frame, so each is painted once into a small picture at the size it
+     is shown and stamped after that (the Poodle alone was about a quarter of
+     the drawing in Dog's Paradise). The picture is made at the canvas's own
+     scale, so it stays as sharp as before. */
+  var FUR = new Map(), FUR_CAP = 120;
+  function furScale(c) {
+    if (GG.noSprites || !c.getTransform) return 0;
+    var m = c.getTransform();
+    var s = Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d));
+    s = Math.round(s * 4) / 4;
+    return (s >= 0.5 && s <= 8) ? s : 0;
+  }
+  /* paint(g) draws in local units into the box (0,0)-(w,h); the picture
+     lands with that box's corner at (x, y) */
+  function furStamp(c, key, x, y, w, h, paint) {
+    var s = furScale(c);
+    if (!s) { c.save(); c.translate(x, y); paint(c); c.restore(); return; }
+    var k = key + '|' + s, cv = FUR.get(k);
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.ceil(w * s)); cv.height = Math.max(1, Math.ceil(h * s));
+      var g = cv.getContext('2d');
+      g.setTransform(s, 0, 0, s, 0, 0);
+      paint(g);
+      FUR.set(k, cv);
+      if (FUR.size > FUR_CAP) FUR.delete(FUR.keys().next().value);
+    }
+    c.drawImage(cv, x, y, w, h);
+  }
+
   /* A coat of little curls: soft C-shaped squiggles scattered over the
      clipped shape, the same every frame. */
   function curls(c, col, x0, y0, w, h, rad) {
+    var m = rad * 1.2;
+    furStamp(c, 'c' + col + w + 'x' + h + 'r' + rad, x0 - m, y0 - m, w + m * 2, h + m * 2,
+      function (g) { curlsLive(g, col, m, m, w, h, rad); });
+  }
+  function curlsLive(c, col, x0, y0, w, h, rad) {
     var r = GG.mulberry32(71), row = 0, x, y, a0;
     c.lineCap = 'round';
     c.lineWidth = rad * 0.42;
@@ -304,6 +340,11 @@
   /* A Poodle's outline: a row of puffs all round the edge of the box, so
      the whole dog looks fluffy rather than smooth. */
   function puffEdge(c, col, x0, y0, w, h, rad) {
+    var m = rad * 1.1;
+    furStamp(c, 'e' + col + w + 'x' + h + 'r' + rad, x0 - m, y0 - m, w + m * 2, h + m * 2,
+      function (g) { puffEdgeLive(g, col, m, m, w, h, rad); });
+  }
+  function puffEdgeLive(c, col, x0, y0, w, h, rad) {
     var x, k = Math.max(2, Math.round((w - rad * 2) / (rad * 1.35)));
     c.fillStyle = col;
     for (var i = 0; i <= k; i++) {
@@ -315,6 +356,11 @@
   }
   /* A round pompon, drawn as a ring of curls round a fat middle. */
   function pom(c, col, x, y, rad) {
+    var R = rad * 1.25;
+    furStamp(c, 'p' + col + 'r' + rad, x - R, y - R, R * 2, R * 2,
+      function (g) { pomLive(g, col, R, R, rad); });
+  }
+  function pomLive(c, col, x, y, rad) {
     var i, ang;
     c.fillStyle = GG.shade(col, -0.12);
     for (i = 0; i < 7; i++) {

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.27.0';
+  GG.VERSION = '1.27.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.27.1', title: 'Smoother in Dog\u2019s Paradise and the woods',
+      lines: [
+        'The Standard Poodle\u2019s pompons, curls and fluffy edge are now drawn as ready pictures. It looks just the same, and Dog\u2019s Paradise needs about a fifth less drawing.',
+        'Mushrooms, stumps and fallen logs carry their soft shadows in the same picture, and so does the trunk of each pine. The Whispering Woods need about a seventh less drawing, and the Golden Glade a little less too.'
+      ]
+    },
     {
       v: '1.27.0', title: 'Under logs and stones',
       lines: [

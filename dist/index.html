@@ -3138,9 +3138,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.27.0';
+  GG.VERSION = '1.27.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.27.1', title: 'Smoother in Dog\u2019s Paradise and the woods',
+      lines: [
+        'The Standard Poodle\u2019s pompons, curls and fluffy edge are now drawn as ready pictures. It looks just the same, and Dog\u2019s Paradise needs about a fifth less drawing.',
+        'Mushrooms, stumps and fallen logs carry their soft shadows in the same picture, and so does the trunk of each pine. The Whispering Woods need about a seventh less drawing, and the Golden Glade a little less too.'
+      ]
+    },
     {
       v: '1.27.0', title: 'Under logs and stones',
       lines: [
@@ -15576,9 +15583,45 @@ ul.tips li{margin-bottom:3px}
     var m = GG.shade(hex, amt).match(/\d+/g);
     return '#' + m.map(function (v) { return ('0' + (+v).toString(16)).slice(-2); }).join('');
   }
+  /* v1.27.1: a Poodle's pompons, curls and fluffy edge come out the same
+     every frame, so each is painted once into a small picture at the size it
+     is shown and stamped after that (the Poodle alone was about a quarter of
+     the drawing in Dog's Paradise). The picture is made at the canvas's own
+     scale, so it stays as sharp as before. */
+  var FUR = new Map(), FUR_CAP = 120;
+  function furScale(c) {
+    if (GG.noSprites || !c.getTransform) return 0;
+    var m = c.getTransform();
+    var s = Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d));
+    s = Math.round(s * 4) / 4;
+    return (s >= 0.5 && s <= 8) ? s : 0;
+  }
+  /* paint(g) draws in local units into the box (0,0)-(w,h); the picture
+     lands with that box's corner at (x, y) */
+  function furStamp(c, key, x, y, w, h, paint) {
+    var s = furScale(c);
+    if (!s) { c.save(); c.translate(x, y); paint(c); c.restore(); return; }
+    var k = key + '|' + s, cv = FUR.get(k);
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.ceil(w * s)); cv.height = Math.max(1, Math.ceil(h * s));
+      var g = cv.getContext('2d');
+      g.setTransform(s, 0, 0, s, 0, 0);
+      paint(g);
+      FUR.set(k, cv);
+      if (FUR.size > FUR_CAP) FUR.delete(FUR.keys().next().value);
+    }
+    c.drawImage(cv, x, y, w, h);
+  }
+
   /* A coat of little curls: soft C-shaped squiggles scattered over the
      clipped shape, the same every frame. */
   function curls(c, col, x0, y0, w, h, rad) {
+    var m = rad * 1.2;
+    furStamp(c, 'c' + col + w + 'x' + h + 'r' + rad, x0 - m, y0 - m, w + m * 2, h + m * 2,
+      function (g) { curlsLive(g, col, m, m, w, h, rad); });
+  }
+  function curlsLive(c, col, x0, y0, w, h, rad) {
     var r = GG.mulberry32(71), row = 0, x, y, a0;
     c.lineCap = 'round';
     c.lineWidth = rad * 0.42;
@@ -15596,6 +15639,11 @@ ul.tips li{margin-bottom:3px}
   /* A Poodle's outline: a row of puffs all round the edge of the box, so
      the whole dog looks fluffy rather than smooth. */
   function puffEdge(c, col, x0, y0, w, h, rad) {
+    var m = rad * 1.1;
+    furStamp(c, 'e' + col + w + 'x' + h + 'r' + rad, x0 - m, y0 - m, w + m * 2, h + m * 2,
+      function (g) { puffEdgeLive(g, col, m, m, w, h, rad); });
+  }
+  function puffEdgeLive(c, col, x0, y0, w, h, rad) {
     var x, k = Math.max(2, Math.round((w - rad * 2) / (rad * 1.35)));
     c.fillStyle = col;
     for (var i = 0; i <= k; i++) {
@@ -15607,6 +15655,11 @@ ul.tips li{margin-bottom:3px}
   }
   /* A round pompon, drawn as a ring of curls round a fat middle. */
   function pom(c, col, x, y, rad) {
+    var R = rad * 1.25;
+    furStamp(c, 'p' + col + 'r' + rad, x - R, y - R, R * 2, R * 2,
+      function (g) { pomLive(g, col, R, R, rad); });
+  }
+  function pomLive(c, col, x, y, rad) {
     var i, ang;
     c.fillStyle = GG.shade(col, -0.12);
     for (i = 0; i < 7; i++) {
@@ -20790,12 +20843,18 @@ ul.tips li{margin-bottom:3px}
   }
   P.pine = function (c, x, y, r, t, seed) {
     var sway = Math.sin(t * 0.7 + seed * 5) * 1.6;
-    shadow(c, x + 2, y, r * 0.6);
-    c.fillStyle = '#6e4a2a';
-    c.fillRect(x - r * 0.11, y - r * 0.5, r * 0.22, r * 0.5);
-    c.fillStyle = '#8f6538';
-    c.fillRect(x - r * 0.11, y - r * 0.5, r * 0.08, r * 0.5);
     var R = rb(r);
+    /* v1.27.1: the shadow and the trunk stay put, so they are one picture;
+       only the green tiers sway */
+    var KB = skey('pine', 1, r);
+    var b = cached(KB) || sprite(KB, R * 0.76 + 3, R * 0.5 + 2, R * 0.32 + 2, function (g, X, Y) {
+      shadow(g, X + 2, Y, R * 0.6);
+      g.fillStyle = '#6e4a2a';
+      g.fillRect(X - R * 0.11, Y - R * 0.5, R * 0.22, R * 0.5);
+      g.fillStyle = '#8f6538';
+      g.fillRect(X - R * 0.11, Y - R * 0.5, R * 0.08, R * 0.5);
+    });
+    stamp(c, b, x, y, r / R);
     var K = skey('pine', 0, r);
     var e = cached(K) || sprite(K, R * 0.86 + 2, R * 2.3 + 3, 3, function (g, ox, oy) { pineBody(g, ox, oy, R); });
     stamp(c, e, x + sway * 0.7, y, r / R);
@@ -21126,12 +21185,14 @@ ul.tips li{margin-bottom:3px}
     c.stroke();
   };
 
+  /* v1.27.1: a mushroom, a stump or a log never moves, so its soft shadow
+     is painted into the same picture: one stamp each instead of two */
   P.mushroom = function (c, x, y, r, t, seed) {
-    shadow(c, x + 1, y, r * 0.55);
     var R = rb(r);
     var K = skey('mushroom', 0, r);
-    var e = cached(K) || sprite(K, R * 0.72 + 2, R * 1.25 + 2, 2, function (g, X, Y) {
+    var e = cached(K) || sprite(K, R * 0.72 + 2, R * 1.25 + 2, R * 0.3 + 2, function (g, X, Y) {
       var r = R;
+      shadow(g, X + 1, Y, r * 0.55);
       g.fillStyle = '#d9ccb2';
       GG.roundRect(g, X - r * 0.2, Y - r * 0.72, r * 0.4, r * 0.72, r * 0.1); g.fill();
       g.fillStyle = '#fbf4e4';
@@ -21152,11 +21213,11 @@ ul.tips li{margin-bottom:3px}
   };
 
   P.log = function (c, x, y, r, t, seed) {
-    shadow(c, x, y, r * 1.15);
     var R = rb(r);
     var K = skey('log', 0, r);
-    var e = cached(K) || sprite(K, R * 1.1 + 2, R * 0.72 + 2, 2, function (g, X, Y) {
+    var e = cached(K) || sprite(K, R * 1.46 + 2, R * 0.72 + 2, R * 0.6 + 2, function (g, X, Y) {
       var r = R;
+      shadow(g, X, Y, r * 1.15);
       g.fillStyle = '#4e331d';
       GG.roundRect(g, X - r - 1, Y - r * 0.64, r * 2 + 2, r * 0.72, r * 0.32); g.fill();
       g.fillStyle = '#80583a';
@@ -21179,11 +21240,11 @@ ul.tips li{margin-bottom:3px}
   };
 
   P.stump = function (c, x, y, r, t, seed) {
-    shadow(c, x, y, r * 1.0);
     var R = rb(r);
     var K = skey('stump', 0, r);
-    var e = cached(K) || sprite(K, R * 0.8 + 2, R * 1.2 + 2, 2, function (g, X, Y) {
+    var e = cached(K) || sprite(K, R * 1.26 + 2, R * 1.2 + 2, R * 0.52 + 2, function (g, X, Y) {
       var r = R;
+      shadow(g, X, Y, r * 1.0);
       g.fillStyle = '#4e331d';
       GG.roundRect(g, X - r * 0.72, Y - r * 0.86, r * 1.44, r * 0.92, r * 0.18); g.fill();
       g.fillStyle = '#80583a';

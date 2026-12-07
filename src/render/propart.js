@@ -179,12 +179,18 @@
   }
   P.pine = function (c, x, y, r, t, seed) {
     var sway = Math.sin(t * 0.7 + seed * 5) * 1.6;
-    shadow(c, x + 2, y, r * 0.6);
-    c.fillStyle = '#6e4a2a';
-    c.fillRect(x - r * 0.11, y - r * 0.5, r * 0.22, r * 0.5);
-    c.fillStyle = '#8f6538';
-    c.fillRect(x - r * 0.11, y - r * 0.5, r * 0.08, r * 0.5);
     var R = rb(r);
+    /* v1.27.1: the shadow and the trunk stay put, so they are one picture;
+       only the green tiers sway */
+    var KB = skey('pine', 1, r);
+    var b = cached(KB) || sprite(KB, R * 0.76 + 3, R * 0.5 + 2, R * 0.32 + 2, function (g, X, Y) {
+      shadow(g, X + 2, Y, R * 0.6);
+      g.fillStyle = '#6e4a2a';
+      g.fillRect(X - R * 0.11, Y - R * 0.5, R * 0.22, R * 0.5);
+      g.fillStyle = '#8f6538';
+      g.fillRect(X - R * 0.11, Y - R * 0.5, R * 0.08, R * 0.5);
+    });
+    stamp(c, b, x, y, r / R);
     var K = skey('pine', 0, r);
     var e = cached(K) || sprite(K, R * 0.86 + 2, R * 2.3 + 3, 3, function (g, ox, oy) { pineBody(g, ox, oy, R); });
     stamp(c, e, x + sway * 0.7, y, r / R);
@@ -515,12 +521,14 @@
     c.stroke();
   };
 
+  /* v1.27.1: a mushroom, a stump or a log never moves, so its soft shadow
+     is painted into the same picture: one stamp each instead of two */
   P.mushroom = function (c, x, y, r, t, seed) {
-    shadow(c, x + 1, y, r * 0.55);
     var R = rb(r);
     var K = skey('mushroom', 0, r);
-    var e = cached(K) || sprite(K, R * 0.72 + 2, R * 1.25 + 2, 2, function (g, X, Y) {
+    var e = cached(K) || sprite(K, R * 0.72 + 2, R * 1.25 + 2, R * 0.3 + 2, function (g, X, Y) {
       var r = R;
+      shadow(g, X + 1, Y, r * 0.55);
       g.fillStyle = '#d9ccb2';
       GG.roundRect(g, X - r * 0.2, Y - r * 0.72, r * 0.4, r * 0.72, r * 0.1); g.fill();
       g.fillStyle = '#fbf4e4';
@@ -541,11 +549,11 @@
   };
 
   P.log = function (c, x, y, r, t, seed) {
-    shadow(c, x, y, r * 1.15);
     var R = rb(r);
     var K = skey('log', 0, r);
-    var e = cached(K) || sprite(K, R * 1.1 + 2, R * 0.72 + 2, 2, function (g, X, Y) {
+    var e = cached(K) || sprite(K, R * 1.46 + 2, R * 0.72 + 2, R * 0.6 + 2, function (g, X, Y) {
       var r = R;
+      shadow(g, X, Y, r * 1.15);
       g.fillStyle = '#4e331d';
       GG.roundRect(g, X - r - 1, Y - r * 0.64, r * 2 + 2, r * 0.72, r * 0.32); g.fill();
       g.fillStyle = '#80583a';
@@ -568,11 +576,11 @@
   };
 
   P.stump = function (c, x, y, r, t, seed) {
-    shadow(c, x, y, r * 1.0);
     var R = rb(r);
     var K = skey('stump', 0, r);
-    var e = cached(K) || sprite(K, R * 0.8 + 2, R * 1.2 + 2, 2, function (g, X, Y) {
+    var e = cached(K) || sprite(K, R * 1.26 + 2, R * 1.2 + 2, R * 0.52 + 2, function (g, X, Y) {
       var r = R;
+      shadow(g, X, Y, r * 1.0);
       g.fillStyle = '#4e331d';
       GG.roundRect(g, X - r * 0.72, Y - r * 0.86, r * 1.44, r * 0.92, r * 0.18); g.fill();
       g.fillStyle = '#80583a';
