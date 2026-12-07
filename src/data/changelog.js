@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.1';
+  GG.VERSION = '1.25.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.2', title: 'Smoother in the woods and the scablands',
+      lines: [
+        'The big mossy trunks of the rainforest, the alpine firs, the berry bushes on the hill, the flood ripples and basalt columns of the scablands, boulders, rocks, bushes and every tree trunk are now drawn as one picture each.',
+        'The scablands need about a quarter of the drawing they did, and the rainforest, the hill and the mountain about a third less. Berries still ripen and the hanging moss still sways.'
+      ]
+    },
     {
       v: '1.25.1', title: 'Smoother in the grass',
       lines: [

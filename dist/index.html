@@ -3103,9 +3103,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.25.1';
+  GG.VERSION = '1.25.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.2', title: 'Smoother in the woods and the scablands',
+      lines: [
+        'The big mossy trunks of the rainforest, the alpine firs, the berry bushes on the hill, the flood ripples and basalt columns of the scablands, boulders, rocks, bushes and every tree trunk are now drawn as one picture each.',
+        'The scablands need about a quarter of the drawing they did, and the rainforest, the hill and the mountain about a third less. Berries still ripen and the hanging moss still sways.'
+      ]
+    },
     {
       v: '1.25.1', title: 'Smoother in the grass',
       lines: [
@@ -20664,7 +20671,9 @@ ul.tips li{margin-bottom:3px}
       ell(g, lx, ly, r * 0.07, r * 0.04, (rnd() - 0.5) * 1.2);
     }
   }
-  P.tree = function (c, x, y, r, t, seed) {
+  /* v1.25.2: the shadow and trunk are one stamped picture of their own
+     (see the end of the file); the crown is stamped over it as before */
+  P._treeTrunk = function (c, x, y, r, t, seed) {
     var sway = Math.sin(t * 0.8 + seed * 6) * 2.2;
     shadow(c, x + 2, y, r * 0.76);
     c.fillStyle = '#6e4a2a';
@@ -20681,6 +20690,10 @@ ul.tips li{margin-bottom:3px}
     c.lineTo(x - r * 0.03 + sway * 0.4, y - r * 0.95);
     c.lineTo(x - r * 0.06, y);
     c.closePath(); c.fill();
+  };
+  P.tree = function (c, x, y, r, t, seed) {
+    var sway = Math.sin(t * 0.8 + seed * 6) * 2.2;
+    P._treeTrunk(c, x, y, r, t, seed);
     var v = (seed * 3) | 0, R = rb(r);
     var K = skey('tree', v, r);
     var e = cached(K) || sprite(K, R * 1.12 + 3, R * 2.1 + 3, 3, function (g, ox, oy) {
@@ -20739,9 +20752,19 @@ ul.tips li{margin-bottom:3px}
 
   /* A low, tough, grey-green hillside shrub: serviceberry, currant,
      chokecherry, wild rose or snowberry, depending on what it carries. */
+  /* v1.25.2: the bush itself is one stamped picture per leaf colour; the
+     berries, which ripen and get picked, are still drawn fresh */
   P.wildBush = function (c, x, y, r, t, seed, col, p) {
     var def = p && p.fruit && GG.FRUIT_BY_ID ? GG.FRUIT_BY_ID[p.fruit] : null;
     var leaf = (def && def.leaf) || '#6a8f5a';
+    P._wildBushBody(c, x, y, r, t, seed, leaf);
+    if (def) {
+      var ripe = (p.ripe == null) ? 1 : p.ripe;
+      GG.FruitArt.onPlant(c, def, x, y - r * 0.52, r * 0.98, 5, seed, t, ripe);
+    }
+  };
+  P._wildBushBody = function (c, x, y, r, t, seed, leaf) {
+    if (typeof leaf !== 'string') leaf = '#6a8f5a';
     shadow(c, x + 1, y, r * 0.8);
     /* woody stems */
     c.strokeStyle = '#7a6a52'; c.lineWidth = Math.max(1, r * 0.07); c.lineCap = 'round';
@@ -20760,10 +20783,6 @@ ul.tips li{margin-bottom:3px}
     ell(c, x + r * 0.26, y - r * 0.44, r * 0.32, r * 0.26);
     c.fillStyle = GG.shade(leaf, 0.16);
     ell(c, x - r * 0.32, y - r * 0.72, r * 0.2, r * 0.16);
-    if (def) {
-      var ripe = (p.ripe == null) ? 1 : p.ripe;
-      GG.FruitArt.onPlant(c, def, x, y - r * 0.52, r * 0.98, 5, seed, t, ripe);
-    }
   };
 
   P.bush = function (c, x, y, r, t, seed) {
@@ -22128,8 +22147,24 @@ ul.tips li{margin-bottom:3px}
      enormous individuals, deep shade, and everything furred with moss.
      ===================================================================== */
 
+  /* v1.25.2: the trunk, roots, moss and ferns are one stamped picture; the
+     hanging moss curtains still sway, drawn fresh over it */
   P.mossyTrunk = function (c, x, y, r, t, seed) {
     var sway = Math.sin(t * 0.4 + seed * 4) * 1.1;
+    P._mossyTrunkBody(c, x, y, r, t, seed);
+    /* hanging curtains of moss and pale lichen off the lower limbs */
+    c.strokeStyle = 'rgba(154,169,140,0.85)'; c.lineCap = 'round';
+    c.lineWidth = Math.max(1, r * 0.055);
+    c.beginPath();
+    for (var i = 0; i < 5; i++) {
+      var hx = x + (i - 2) * r * 0.22 + sway * 0.4;
+      var top = y - r * (1.5 + (i % 3) * 0.24);
+      c.moveTo(hx, top);
+      c.quadraticCurveTo(hx + sway, top + r * 0.26, hx + sway * 1.6, top + r * 0.52);
+    }
+    c.stroke();
+  };
+  P._mossyTrunkBody = function (c, x, y, r, t, seed) {
     var rnd = GG.mulberry32(Math.floor(seed * 8081));
     var j, k;
     shadow(c, x + 3, y, r * 0.66);
@@ -22160,17 +22195,6 @@ ul.tips li{margin-bottom:3px}
     }
     c.fillStyle = 'rgba(154,169,140,0.55)';        // pale lichen down one side
     ell(c, x + r * 0.28, y - r * 1.5, r * 0.09, r * 0.44);
-    /* hanging curtains of moss and pale lichen off the lower limbs */
-    c.strokeStyle = 'rgba(154,169,140,0.85)'; c.lineCap = 'round';
-    for (var i = 0; i < 5; i++) {
-      var hx = x + (i - 2) * r * 0.22 + sway * 0.4;
-      var top = y - r * (1.5 + (i % 3) * 0.24);
-      c.lineWidth = Math.max(1, r * 0.055);
-      c.beginPath();
-      c.moveTo(hx, top);
-      c.quadraticCurveTo(hx + sway, top + r * 0.26, hx + sway * 1.6, top + r * 0.52);
-      c.stroke();
-    }
     c.fillStyle = 'rgba(111,162,75,0.9)';       // licorice fern out of the moss mat
     ell(c, x - r * 0.34, y - r * 1.72, r * 0.22, r * 0.08, -0.5);
     ell(c, x + r * 0.34, y - r * 1.52, r * 0.20, r * 0.07, 0.5);
@@ -24445,6 +24469,24 @@ ul.tips li{margin-bottom:3px}
   stamped('flower', null, leans(1.6, 8, 1.2, 1.3, true), 5, colKey, { step: 1, max: 400 });
   stamped('tulip', null, leans(1.4, 8, 1.1, 1.6, true), 1, colKey, { step: 1, max: 200 });
   stamped('reed', null, leans(1.5, 9, 2, 1.7, true), 1, null, { step: 1, max: 60 });
+  /* v1.25.2: the next busiest - the big mossy trunks of the rainforest,
+     the alpine firs, the hillside berry bushes, the flood ripples and
+     basalt of the scablands, boulders, rocks, bushes and every tree's
+     trunk. Each was five to seventy shapes a frame; now one or two
+     pictures. The parts that move or change (berries, the hanging moss,
+     a crown in the wind) still do. */
+  stamped('_treeTrunk', [1.0, 1.05, 0.45], leans(0.8, 6, 0.88, 0.95, true), 1);
+  stamped('_mossyTrunkBody', [1.0, 2.75, 0.42], null, 6);
+  stamped('subalpineFir', [0.5, 2.45, 0.25], leans(0.6, 5, 2.16, 2.34, true), 1);
+  stamped('_wildBushBody', [1.1, 1.2, 0.5], null, 1, function (p, col) { return typeof col === 'string' ? col : ''; }, { step: 2 });
+  stamped('pearly', [0.88, 1.22, 0.15], leans(1.4, 10, 1.2, 0.85, true), 6, null, { step: 1 });
+  stamped('pasque', [0.55, 1.75, 0.15], leans(1.2, 6, 2, 1.28, true), 1, null, { step: 1 });
+  stamped('currentRipple', [2.12, 1.65, 0.58], null, 4);
+  stamped('basaltColumn', [1.88, 2.0, 0.68], null, 4);
+  stamped('erratic', [1.22, 1.14, 0.52], null, 4, null, { step: 2 });
+  stamped('scabPothole', [1.32, 0.72, 0.7], null, 4);
+  stamped('bush', [1.2, 1.32, 0.52], null, 2, null, { step: 2 });
+  stamped('rock', [1.28, 1.14, 0.55], null, 3, null, { step: 2 });
   GG.stampedProps = function () { return { names: STAMPED.slice(), pixels: STAMP_PX }; };
 
   GG.Props = P;
