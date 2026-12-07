@@ -340,6 +340,9 @@
             break;
         }
 
+        /* v1.25: one that came to a flower in her garden beds stays near it */
+        if (b.bedHome && GG.Beds) GG.Beds.pull(b, dt);
+
         var nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
         var onWater = d.behavior === 'skim';
         var okx, oky;

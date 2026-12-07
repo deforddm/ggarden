@@ -69,6 +69,7 @@
           <div class="how"><span class="hi">&#129419;</span><div><b>Catch bugs</b>Creep up close and tap <b>NET</b>. If a bug shows a <b>!</b>, slow down.</div></div>
           <div class="how"><span class="hi">&#127907;</span><div><b>Go fishing</b>Stand by the water and tap <b>FISH</b>. When the bobber dips, tap <b>CATCH</b>.</div></div>
           <div class="how"><span class="hi">&#127822;</span><div><b>Pick things</b>Walk up to fruit, vegetables, berries or flowers and tap <b>PICK</b>.</div></div>
+          <div class="how"><span class="hi">&#127793;</span><div><b>Grow a garden</b>Plant seeds in the four beds by the cottage door, keep them watered, and see who comes to the flowers.</div></div>
           <div class="how"><span class="hi">&#128054;</span><div><b>Make friends</b>Walk up to an animal, tap the green button, then keep very still.</div></div>
           <div class="how"><span class="hi">&#128029;</span><div><b>Mind the bees</b>Leave bees and their hive alone, or they sting.</div></div>
           <div class="how"><span class="hi">&#127968;</span><div><b>Go home</b>Read your <b>Critter Compendium</b> and build tanks for your bugs, fish and friends.</div></div>
@@ -241,6 +242,30 @@
         <div class="note" id="fav-foot" style="text-align:center;margin-top:8px"></div>
       </div>
       <footer><button class="btn primary grow" data-close="screen-favours">Off I go!</button></footer>
+    </div>
+  </div>
+  <!-- v1.25: one of her garden beds (src/game/beds.js fills it) -->
+  <div class="panel hidden" id="screen-bed">
+    <div class="sheet">
+      <header><h2>My Garden Beds</h2><button class="x" data-close="screen-bed">&times;</button></header>
+      <div class="body">
+        <div id="bed-top">
+          <canvas id="bed-art" width="240" height="210"></canvas>
+          <div class="grow">
+            <div class="kick" id="bed-kick"></div>
+            <div id="bed-name"></div>
+            <div id="bed-state" class="note"></div>
+            <div class="favbar" id="bed-barbox"><i id="bed-bar"></i></div>
+          </div>
+        </div>
+        <div id="bed-acts"></div>
+        <div class="favhead" id="bed-seedhead">Your seed tin</div>
+        <div id="bed-seeds"></div>
+        <div class="favhead">Garden visitors</div>
+        <div class="note" id="bed-vcount" style="margin:0 2px 8px"></div>
+        <div id="bed-visitors"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bed">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -467,6 +492,7 @@
 <script src="src/data/foodchain.js"></script>
 <script src="src/data/fruit.js"></script>
 <script src="src/data/pickables.js"></script>
+<script src="src/data/beds.js"></script>
 <script src="src/data/looks.js"></script>
 <script src="src/data/homedecor.js"></script>
 <script src="src/data/stars.js"></script>
@@ -497,6 +523,7 @@
 <script src="src/game/yard.js"></script>
 <script src="src/game/house.js"></script>
 <script src="src/game/cave.js"></script>
+<script src="src/game/beds.js"></script>
 <script src="src/ui/ui.js"></script>
 <script src="src/ui/fx-ui.js"></script>
 <script src="src/ui/book.js"></script>

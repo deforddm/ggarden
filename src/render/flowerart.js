@@ -730,6 +730,216 @@
     }
   };
 
+  /* ------------------------------------------------------------------
+     v1.25: four for her own garden beds
+     ------------------------------------------------------------------ */
+
+  /* ---------- milkweed: a ball of little pink star flowers ---------- */
+  K.milkweed = {
+    top: function () { return -1; },
+    leaves: function (c, a, C, top, sway, g) {
+      /* big, thick, grey-green leaves in pairs, each with a pale middle vein */
+      [[8.2, 1], [3, 0.86]].forEach(function (q) {
+        var y = q[0], bx = sway * (13 - y) / (13 - top);
+        for (var s = -1; s <= 1; s += 2) {
+          c.save();
+          c.translate(bx + s * 0.4, y);
+          c.rotate(s > 0 ? -0.5 : Math.PI + 0.5);
+          c.scale(g * q[1], g * q[1]);
+          c.fillStyle = s > 0 ? C.leaf : sh(C.leaf, -0.07);
+          ell(c, 3.6, 0, 3.6, 1.75);
+          c.strokeStyle = sh(C.leaf, 0.42); c.lineWidth = 0.5;
+          c.beginPath(); c.moveTo(0.4, 0); c.lineTo(6.6, 0); c.stroke();
+          c.restore();
+        }
+      });
+    },
+    head: function (c, a, C, t) {
+      var n = 15, pts = [], i;
+      for (i = 0; i < n; i++) {
+        var ang = i * 2.39996, rr = Math.sqrt((i + 0.5) / n) * 4.7;
+        pts.push({ x: Math.cos(ang) * rr, y: -4.6 + Math.sin(ang) * rr * 0.82 });
+      }
+      /* the little stalks all start from one point, like the spokes of an umbrella */
+      c.strokeStyle = sh(C.stem, 0.25); c.lineWidth = 0.35;
+      pts.forEach(function (p) { c.beginPath(); c.moveTo(0, 0); c.lineTo(p.x, p.y + 0.6); c.stroke(); });
+      pts.sort(function (p, q) { return p.y - q.y; });
+      pts.forEach(function (p) {
+        var k;
+        /* five petals bent back down... */
+        c.fillStyle = C.p2;
+        for (k = 0; k < 5; k++) {
+          var pa = Math.PI / 2 + (k - 2) * 0.55;
+          ell(c, p.x + Math.cos(pa) * 0.85, p.y + Math.sin(pa) * 0.75, 0.75, 0.42, pa);
+        }
+        /* ...under a crown of five little hoods */
+        c.fillStyle = C.p;
+        for (k = 0; k < 5; k++) {
+          var ha = -Math.PI / 2 + k / 5 * TAU;
+          ell(c, p.x + Math.cos(ha) * 0.55, p.y - 0.25 + Math.sin(ha) * 0.45, 0.42, 0.42);
+        }
+        c.fillStyle = C.centre; ell(c, p.x, p.y - 0.25, 0.32, 0.3);
+      });
+    }
+  };
+
+  /* ---------- goldenrod: arching sprays of tiny yellow flowers ---------- */
+  K.goldenrod = {
+    top: function () { return 0; },
+    leaves: function (c, a, C, top, sway, g) {
+      /* narrow pointed leaves all the way up, taking turns left and right */
+      for (var i = 0; i < 5; i++) {
+        var y = 11 - i * 2.3, bx = sway * (13 - y) / (13 - top);
+        var s = i % 2 ? 1 : -1;
+        c.save(); c.translate(bx, y); c.scale(g, g);
+        leafAt(c, 0, 0, 2.9 - i * 0.32, i % 2 ? C.leaf : sh(C.leaf, -0.08), s > 0 ? -0.55 : Math.PI + 0.55);
+        c.restore();
+      }
+    },
+    head: function (c, a, C, t) {
+      var i;
+      function q(x0, y0, x1, y1, x2, y2, u) {
+        var v = 1 - u;
+        return { x: v * v * x0 + 2 * v * u * x1 + u * u * x2, y: v * v * y0 + 2 * v * u * y1 + u * u * y2 };
+      }
+      var sprays = [[-0.6, -1, 6.4], [-2.4, 1, 5.8], [-4.2, -1, 5], [-5.8, 1, 4.2], [-7.2, -1, 3.2]];
+      /* the stalk up the middle, nodding over at the top */
+      c.strokeStyle = C.stem; c.lineWidth = 0.6;
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0.2, -6, 1.6, -10); c.stroke();
+      c.lineWidth = 0.45;
+      sprays.forEach(function (sp) {
+        var y0 = sp[0], s = sp[1], L = sp[2], x0 = 0.01 * y0 * y0;
+        var x1 = x0 + s * L * 0.55, y1 = y0 - L * 0.5, x2 = x0 + s * L, y2 = y0 - L * 0.1;
+        c.strokeStyle = C.stem;
+        c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x1, y1, x2, y2); c.stroke();
+        var steps = Math.round(L * 1.6);
+        for (var k = 1; k <= steps; k++) {
+          var p = q(x0, y0, x1, y1, x2, y2, k / steps), r = 0.62 - k / steps * 0.18;
+          c.fillStyle = k % 2 ? C.p : C.p2;
+          ell(c, p.x, p.y - 0.45, r, r);
+          if (k % 2 === 0) { c.fillStyle = sh(C.p, 0.22); ell(c, p.x - s * 0.3, p.y - 0.95, r * 0.7, r * 0.7); }
+        }
+      });
+      /* the top of the stalk is flowers too */
+      for (i = 0; i < 6; i++) {
+        var p2 = q(0, 0, 0.2, -6, 1.6, -10, 0.55 + i * 0.09);
+        c.fillStyle = i % 2 ? C.p2 : C.p;
+        ell(c, p2.x + (i % 2 ? 0.5 : -0.5), p2.y, 0.6, 0.6);
+      }
+    }
+  };
+
+  /* ---------- primrose: a white saucer that opens in the evening ---------- */
+  K.primrose = {
+    top: function () { return -2.4; },
+    leaves: function (c, a, C, top, sway, g) {
+      for (var i = 0; i < 4; i++) {
+        var y = 11.4 - i * 2.6, bx = sway * (13 - y) / (13 - top);
+        var s = i % 2 ? 1 : -1;
+        c.save(); c.translate(bx, y); c.scale(g, g);
+        leafAt(c, 0, 0, 2.5 - i * 0.25, i % 2 ? C.leaf : sh(C.leaf, -0.08), s > 0 ? -0.6 : Math.PI + 0.6);
+        c.restore();
+      }
+      /* yesterday's flower, wilted and gone pink, hanging under today's */
+      var wx = sway * 0.75 - 0.4, wy = top + 3.4;
+      c.strokeStyle = C.stem; c.lineWidth = 0.4;
+      c.beginPath(); c.moveTo(sway * 0.8, wy - 1.2); c.quadraticCurveTo(wx - 1.2, wy - 0.6, wx - 1.9, wy + 0.8); c.stroke();
+      c.fillStyle = C.p2;
+      ell(c, wx - 2.1, wy + 1.8, 0.9, 1.3, 0.35);
+      c.fillStyle = sh(C.p2, -0.12);
+      ell(c, wx - 2.4, wy + 2.4, 0.55, 0.75, 0.5);
+    },
+    head: function (c, a, C, t) {
+      var i;
+      c.save();
+      c.scale(1, 0.86);
+      /* four broad petals, each with a little notch in its tip */
+      for (i = 0; i < 4; i++) {
+        c.save();
+        c.rotate(Math.PI / 4 + i * Math.PI / 2);
+        c.fillStyle = i % 2 ? C.p : sh(C.p, -0.035);
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.bezierCurveTo(-2.9, -1.1, -3.9, -5.1, -1.8, -5.9);
+        c.quadraticCurveTo(-0.6, -6.2, 0, -5.1);
+        c.quadraticCurveTo(0.6, -6.2, 1.8, -5.9);
+        c.bezierCurveTo(3.9, -5.1, 2.9, -1.1, 0, 0);
+        c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(190,170,150,0.35)'; c.lineWidth = 0.3;
+        for (var k = -1; k <= 1; k++) {
+          c.beginPath(); c.moveTo(0, -0.5); c.quadraticCurveTo(k * 1.3, -2.6, k * 1.8, -4.8); c.stroke();
+        }
+        c.restore();
+      }
+      /* a yellow throat, eight stamens and the cross-shaped stigma */
+      c.fillStyle = C.centre; ell(c, 0, 0, 1.5, 1.5);
+      c.strokeStyle = sh(C.centre, -0.1); c.lineWidth = 0.35;
+      for (i = 0; i < 8; i++) {
+        var sa = i / 8 * TAU + 0.2;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(sa) * 2.4, Math.sin(sa) * 2.4); c.stroke();
+      }
+      c.fillStyle = '#e8b830';
+      for (i = 0; i < 8; i++) {
+        var aa = i / 8 * TAU + 0.2;
+        ell(c, Math.cos(aa) * 2.5, Math.sin(aa) * 2.5, 0.5, 0.3, aa);
+      }
+      c.strokeStyle = '#fffbe8'; c.lineWidth = 0.55; c.lineCap = 'round';
+      for (i = 0; i < 4; i++) {
+        var xa = Math.PI / 4 + i * Math.PI / 2;
+        c.beginPath(); c.moveTo(0, -0.4); c.lineTo(Math.cos(xa) * 1.5, -0.4 + Math.sin(xa) * 1.5); c.stroke();
+      }
+      c.restore();
+    }
+  };
+
+  /* ---------- bergamot: a ragged purple pompom of tube flowers ---------- */
+  K.bergamot = {
+    top: function () { return -2; },
+    leaves: function (c, a, C, top, sway, g) {
+      /* in pairs, on a square stem: the mint family's two giveaways */
+      [[8.6, 1], [3.6, 0.85]].forEach(function (q) {
+        var y = q[0], bx = sway * (13 - y) / (13 - top);
+        for (var s = -1; s <= 1; s += 2) {
+          c.save(); c.translate(bx, y); c.scale(g * q[1], g * q[1]);
+          leafAt(c, 0, 0, 2.8, s > 0 ? C.leaf : sh(C.leaf, -0.08), s > 0 ? -0.45 : Math.PI + 0.45);
+          c.restore();
+        }
+      });
+    },
+    head: function (c, a, C, t) {
+      var i;
+      /* the leafy collar under the flower head, tinged purple */
+      c.fillStyle = sh(C.leaf, -0.05);
+      ell(c, -2.2, 0.4, 2.2, 0.8, -0.25); ell(c, 2.2, 0.4, 2.2, 0.8, 0.25);
+      c.fillStyle = 'rgba(149,104,180,0.45)';
+      ell(c, -2.6, 0.5, 1.2, 0.45, -0.25); ell(c, 2.6, 0.5, 1.2, 0.45, 0.25);
+      /* the round middle all the tubes grow out of */
+      c.fillStyle = C.centre; ell(c, 0, -1.6, 2.2, 1.9);
+      /* about twenty thin tube flowers, all different lengths: that is the ragged look */
+      var n = 19, tubes = [];
+      for (i = 0; i < n; i++) {
+        var ang = -Math.PI - 0.15 + i / (n - 1) * (Math.PI + 0.3);
+        var L = 3.6 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 1.8;
+        tubes.push({ ang: ang, L: L, back: i % 2 === 0 });
+      }
+      tubes.sort(function (p, q) { return (q.back ? 1 : 0) - (p.back ? 1 : 0); });
+      c.lineCap = 'round';
+      tubes.forEach(function (tb) {
+        var cx = Math.cos(tb.ang), cy = Math.sin(tb.ang);
+        var x0 = cx * 1.4, y0 = -1.6 + cy * 1.2, x1 = cx * (1.4 + tb.L), y1 = -1.6 + cy * (1.2 + tb.L) * 0.95;
+        c.strokeStyle = tb.back ? C.p2 : C.p; c.lineWidth = 0.7;
+        c.beginPath(); c.moveTo(x0, y0);
+        c.quadraticCurveTo((x0 + x1) / 2 + cy * 0.5, (y0 + y1) / 2 - 0.3, x1, y1); c.stroke();
+        /* each tube ends in two lips: a narrow hood and a lower lip */
+        c.fillStyle = tb.back ? C.p2 : C.p;
+        ell(c, x1 + cx * 0.4, y1 + cy * 0.4, 0.7, 0.32, tb.ang);
+        c.fillStyle = sh(C.p, 0.25);
+        ell(c, x1 + cx * 0.2 + 0.3, y1 + 0.35, 0.45, 0.25, tb.ang + 0.6);
+      });
+      c.fillStyle = sh(C.centre, 0.15); ell(c, -0.6, -2.2, 0.8, 0.5, -0.3);
+    }
+  };
+
   /* a closed bud on top of the stem, colouring up as it gets ready */
   function genericBud(c, a, C, g) {
     var h = 1.4 + 3 * g, w = 0.9 + 1.4 * g;
@@ -877,13 +1087,60 @@
     c.fillStyle = C.centre; ell(c, 0, 0, s * 0.16, s * 0.16);
   };
 
+  B.milkweed = function (c, def, s) {
+    var C = colours(def);
+    c.fillStyle = C.p2; ell(c, 0, 0, s, s * 0.9);
+    c.fillStyle = C.p;
+    for (var i = 0; i < 7; i++) {
+      var ang = i * 2.39996, rr = Math.sqrt((i + 0.5) / 7) * s * 0.7;
+      ell(c, Math.cos(ang) * rr, Math.sin(ang) * rr * 0.9, s * 0.26, s * 0.26);
+    }
+  };
+  B.goldenrod = function (c, def, s) {
+    var C = colours(def);
+    c.strokeStyle = C.stem; c.lineWidth = Math.max(0.5, s * 0.14);
+    c.beginPath(); c.moveTo(0, s * 1.3); c.lineTo(0, -s * 1.1); c.stroke();
+    for (var i = 0; i < 3; i++) {
+      var y = s * 0.7 - i * s * 0.75, sgn = i % 2 ? 1 : -1, L = s * (1 - i * 0.2);
+      for (var k = 1; k <= 3; k++) {
+        c.fillStyle = k % 2 ? C.p : C.p2;
+        ell(c, sgn * L * k / 3, y - Math.sin(k / 3 * Math.PI * 0.8) * s * 0.35, s * 0.24, s * 0.24);
+      }
+    }
+    c.fillStyle = C.p; ell(c, 0, -s * 1.1, s * 0.26, s * 0.3);
+  };
+  B.primrose = function (c, def, s) {
+    var C = colours(def);
+    c.fillStyle = C.p;
+    c.strokeStyle = sh(C.p2, -0.1); c.lineWidth = Math.max(0.3, s * 0.08);
+    for (var i = 0; i < 4; i++) {
+      var ang = Math.PI / 4 + i * Math.PI / 2;
+      c.beginPath();
+      c.ellipse(Math.cos(ang) * s * 0.5, Math.sin(ang) * s * 0.5, s * 0.55, s * 0.5, ang, 0, TAU);
+      c.fill(); c.stroke();
+    }
+    c.fillStyle = C.centre; ell(c, 0, 0, s * 0.3, s * 0.3);
+  };
+  B.bergamot = function (c, def, s) {
+    var C = colours(def);
+    c.strokeStyle = C.p; c.lineWidth = Math.max(0.4, s * 0.16); c.lineCap = 'round';
+    for (var i = 0; i < 9; i++) {
+      var ang = -Math.PI + i / 8 * Math.PI, L = s * (0.85 + (i % 3) * 0.12);
+      c.beginPath(); c.moveTo(Math.cos(ang) * s * 0.3, Math.sin(ang) * s * 0.3);
+      c.lineTo(Math.cos(ang) * L, Math.sin(ang) * L); c.stroke();
+    }
+    c.fillStyle = C.p2; ell(c, 0, 0, s * 0.42, s * 0.36);
+    c.fillStyle = C.centre; ell(c, 0, s * 0.1, s * 0.22, s * 0.16);
+  };
+
   /* ------------------------------------------------------------------
      register with the fruit art
      ------------------------------------------------------------------ */
   var FA = GG.FruitArt = GG.FruitArt || {};
   var S = FA.shapes = FA.shapes || {};
   var BL = FA.blobs = FA.blobs || {};
-  var NAMES = ['daisy', 'cup', 'trumpet', 'rose', 'spike', 'bells', 'puff', 'star', 'round'];
+  var NAMES = ['daisy', 'cup', 'trumpet', 'rose', 'spike', 'bells', 'puff', 'star', 'round',
+    'milkweed', 'goldenrod', 'primrose', 'bergamot'];   // v1.25: the last four are for her garden beds
 
   /* 'spike' is already the chokecherry's shape, so a flower spike only takes
      over when the def really is a flower. */

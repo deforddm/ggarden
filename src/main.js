@@ -235,9 +235,11 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null;
     if (tap && !GG.Fishing.active()) {
-      if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
+      /* v1.25: a tap on one of her garden beds walks her round to its front */
+      if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
+      else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
       /* v1.21: a tap on a telescope walks her round to the eyepiece */
@@ -273,6 +275,7 @@
     GG.Friends.update(dt, P, 'world');
     GG.Friends.stepCompanion(dt, P);
     if (GG.Yard) GG.Yard.update(dt);   // v1.20: the habitats out in the yard
+    if (GG.Beds) GG.Beds.update(dt, P);   // v1.25: her garden beds
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -304,6 +307,13 @@
     if (board && board !== wantScope && GG.Critters.catchableNear(P, 56)) board = null;
     if (board && pickable && pickable === GG.Orchard.wanted) board = null;
     if (scope || board) { pickable = null; yardAt = null; }
+    /* v1.25: one of her garden beds - unless a bug is right on it (NET),
+       and unless she tapped the bed itself */
+    var bedAt = (GG.Beds && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Beds.near(P) : null;
+    if (bedAt && bedAt !== GG.Beds.tapped && GG.Critters.catchableNear(P, 34)) bedAt = null;
+    if (bedAt && pickable && pickable === GG.Orchard.wanted) bedAt = null;
+    if (bedAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -336,6 +346,7 @@
       if (lookAt) { lookAtCreature(lookAt); return; }
       if (scope) { useTelescope(scope); return; }
       if (board) { wantScope = null; GG.Input.clearTarget(); GG.Sfx.click(); GG.Favours.open(); return; }
+      if (bedAt) { GG.Beds.act(bedAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -377,8 +388,9 @@
         : (lookAt ? 'Look \u2014 but this one is not for catching'
           : (scope ? (starsOut() ? 'Tap to look through the telescope' : 'Tap to wait here until the stars come out')
             : (board ? 'Tap to read the Favour Board'
+            : (bedAt ? GG.Beds.promptOf(bedAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))));
+              : (pickable ? pickPrompt(pickable) : null))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -388,6 +400,7 @@
     else if (lookAt) setActionLabel('LOOK', 'don\u2019t catch');
     else if (scope) setActionLabel('STARS', starsOut() ? 'look up' : 'wait for dark');
     else if (board) setActionLabel('READ', GG.Favours.left() ? 'favours' : 'all done');
+    else if (bedAt) { var bl = GG.Beds.labelOf(bedAt); setActionLabel(bl[0], bl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -422,6 +435,7 @@
     drawables.push(_playerEntry);
     GG.Friends.collect(drawables, cam);
     if (GG.Yard) GG.Yard.collect(drawables, cam);   // v1.20: the habitats in the yard
+    if (GG.Beds) GG.Beds.collect(drawables, cam);   // v1.25: her garden beds
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -433,6 +447,8 @@
         GG.Friends.drawEntry(ctx, d, cam, t);
       } else if (d.yard) {
         GG.YardArt.drawEntry(ctx, d, cam, t);
+      } else if (d.bed) {
+        GG.Beds.drawEntry(ctx, d, cam, t);
       } else {
         var p = d.p, fn = GG.Props[p.type];
         if (!fn) continue;
@@ -755,6 +771,17 @@
     GG.UI.refreshHud();
     GG.UI.showFruit(res);
     if (GG.Favours) GG.Favours.note('pick', res.def);   // v1.22
+  }
+  /* v1.25: picking from her own garden beds */
+  function bedPicked(res) {
+    GG.Orchard.pop(res.def, res.x, res.y);
+    if (GG.Beds) GG.Beds.sparkle(GG.Beds.SPOTS.reduce(function (a, s) {
+      return Math.abs(s.x - res.x) < Math.abs(a.x - res.x) ? s : a;
+    }).i, 6);
+    if (res.unlocked) GG.Sfx.unlocked(); else GG.Sfx.pick();
+    GG.UI.refreshHud();
+    GG.UI.showFruit(res);
+    if (GG.Favours) GG.Favours.note('pick', res.def);
   }
 
   /* ---------- catching ---------- */
@@ -1544,6 +1571,7 @@
     GG.UI.init();
     if (GG.Sky) GG.Sky.init();   // v1.21
     if (GG.Favours) GG.Favours.init();   // v1.22
+    if (GG.Beds) { GG.Beds.init(); GG.Beds.onPick = bedPicked; }   // v1.25
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

@@ -915,3 +915,26 @@ ul.tips li{margin-bottom:3px}
 #btn-friend.quiet{box-shadow:inset 0 -5px 8px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.22)}
 #btn-menu{box-shadow:inset 0 -5px 8px rgba(0,70,0,.2),0 4px 10px rgba(0,0,0,.26)}
 #btn-menu:active{transform:translateY(2px);box-shadow:inset 0 3px 8px rgba(0,70,0,.3),0 1px 4px rgba(0,0,0,.26)}
+
+/* ---------- v1.25: her own garden beds ---------- */
+#screen-bed{--hdr1:#9be07a;--hdr2:#4fae3a;--hdr3:#2f7d24}
+#bed-top{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 12px}
+#bed-art{width:120px;height:105px;flex:none;border-radius:12px;background:#eaf6dc}
+#bed-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#bed-name{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 2px}
+#bed-state{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.3}
+#bed-barbox i{background:linear-gradient(90deg,#9be07a,#3fa333)}
+#bed-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+#bed-acts .btn{flex:1 1 auto}
+#bed-acts .btn.small{flex:0 0 auto;opacity:.85}
+#bed-seedhead{color:#2f7d24}
+#bed-seeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px;margin-bottom:12px}
+.seedpk{display:flex;flex-direction:column;align-items:center;gap:1px;background:#fff;border:2px solid var(--line);border-radius:14px;
+  padding:5px 4px 6px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+.seedpk:active{transform:scale(.96)}
+.seedpk canvas{width:48px;height:48px}
+.seedpk .nm{font-family:var(--display);font-weight:600;font-size:13px;line-height:1.15;text-align:center}
+.seedpk .sub{font-size:10.5px;font-weight:800;color:var(--ink2);line-height:1.2;text-align:center}
+.seedpk.locked{background:#f6efe2;color:#9a8a72}
+.seedpk.locked .nm{color:#9a8a72}
+.favrow.bedvis{border-left-color:#7cc35e}

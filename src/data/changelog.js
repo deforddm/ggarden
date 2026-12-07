@@ -6,9 +6,19 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.24.5';
+  GG.VERSION = '1.25.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.25.0', title: 'Garden beds of her own',
+      lines: [
+        'Your cottage has four garden beds of its own now, by the front door. Walk up to one to plant seeds from your seed tin.',
+        'Seeds only grow while the soil is wet, so water them and they sprout, grow leaves and then flower. Rain waters them for you, and wet beds keep growing while you sleep.',
+        'Four new wild flowers to grow: showy milkweed, goldenrod, wild bergamot and pale evening primrose. You start with sunflower and radish seeds too, and anything else you pick out in the world, like nasturtiums, lupines, carrots, peas and zucchini, adds its seeds to your tin.',
+        'Real visitors come to your flowers. Monarchs to the milkweed, crab spiders to the goldenrod, hawk moths to the evening primrose after dark. The bed card keeps a list of everyone who has come.',
+        'Pale evening primrose only opens in the evening, at night and early in the morning, just like the real one.'
+      ]
+    },
     {
       v: '1.24.5', title: 'Smoother everywhere',
       lines: [

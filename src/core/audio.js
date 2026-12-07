@@ -224,6 +224,15 @@
     },
     cast: function () { noise(0.22, 0.05, 2600); tone(700, 0.12, 'sine', 0.04, 1200); },
     plop: function () { tone(420, 0.1, 'sine', 0.09, 180); noise(0.09, 0.04, 600); },
+    /* v1.25: the watering can - a soft shower, then a few drips */
+    water: function () {
+      noise(0.5, 0.045, 3400);
+      [0.18, 0.31, 0.47].forEach(function (d, i) { tone(780 - i * 90, 0.06, 'sine', 0.035, 520, d); });
+    },
+    /* v1.25: something in her garden beds has come up or opened */
+    sprout: function () {
+      [523, 659, 784].forEach(function (f, i) { tone(f, 0.16, 'sine', 0.06, null, i * 0.07); });
+    },
     nibble: function () { tone(880, 0.05, 'sine', 0.05); },
     bite: function () { tone(300, 0.16, 'sine', 0.12, 640); noise(0.2, 0.08, 500); },
     reel: function () { for (var i = 0; i < 5; i++) tone(520 + i * 40, 0.04, 'square', 0.035, null, i * 0.045); },

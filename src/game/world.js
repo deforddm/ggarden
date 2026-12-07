@@ -1202,7 +1202,7 @@
         return null;
       }
       GG.FRUITS.forEach(function (def) {
-        if (!def.autoDecor) return;
+        if (!def.autoDecor || def.bedOnly) return;   // v1.25: bed-only flowers grow only in her own beds
         var type = def.on === 'veg' ? 'vegPatch' : (def.on === 'flower' ? 'pickFlower'
           : ((def.on === 'wild' || def.on === 'low') ? 'wildBerry' : null));
         if (!type) return;
