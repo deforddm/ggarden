@@ -4244,6 +4244,7 @@
   };
 
   var haloCv = null;
+  GG.onFreshPictures(function () { haloCv = null; });   // v1.33.1
   function haloSprite() {
     if (haloCv) return haloCv;
     haloCv = document.createElement('canvas');

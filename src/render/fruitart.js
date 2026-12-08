@@ -1258,6 +1258,7 @@
       delete CROPS[all[i][0]];
     }
   }
+  GG.onFreshPictures(function () { for (var k in CROPS) delete CROPS[k]; cropPx = 0; });   // v1.33.1
   var FruitArt = GG.FruitArt = {
     shapes: F,
 

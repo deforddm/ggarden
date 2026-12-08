@@ -59,6 +59,7 @@
   }
   /* warm lamplight, painted once */
   var warmCv = null;
+  GG.onFreshPictures(function () { glowCv = null; warmCv = null; });   // v1.33.1
   function warmSprite() {
     if (warmCv) return warmCv;
     warmCv = document.createElement('canvas');

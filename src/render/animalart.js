@@ -290,6 +290,7 @@
      the drawing in Dog's Paradise). The picture is made at the canvas's own
      scale, so it stays as sharp as before. */
   var FUR = new Map(), FUR_CAP = 120;
+  GG.onFreshPictures(function () { FUR.clear(); });   // v1.33.1
   function furScale(c) {
     if (GG.noSprites || !c.getTransform) return 0;
     var m = c.getTransform();

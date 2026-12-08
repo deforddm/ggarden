@@ -14,6 +14,22 @@
     return a + d * t;
   };
 
+  /* v1.33.1: FRESH PICTURES. The game keeps a great many small pictures it
+     painted once (plants, trees, ground, the girl's poses) and stamps them
+     every frame. A phone can spoil pictures kept in its graphics memory -
+     when the game goes into the background, or when the phone runs short -
+     and a spoiled picture shows as coloured static. Every keeper of
+     pictures signs up here with a way to forget them; GG.freshPictures()
+     forgets them all, and each is painted again, fresh, as it is needed.
+     It is called when the game comes back from the background and when the
+     phone says the screen's drawing was lost. */
+  var freshHooks = [];
+  GG.onFreshPictures = function (fn) { freshHooks.push(fn); };
+  GG.freshPictures = function () {
+    for (var i = 0; i < freshHooks.length; i++) { try { freshHooks[i](); } catch (e) {} }
+    GG.freshCount = (GG.freshCount || 0) + 1;
+  };
+
   // Deterministic pseudo-random, so the world looks the same every visit.
   function hash2(x, y, seed) {
     var h = x * 374761393 + y * 668265263 + (seed || 0) * 2246822519;

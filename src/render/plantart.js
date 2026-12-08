@@ -947,6 +947,8 @@
      ===================================================================== */
   var SPR_CAP = 72;               // at most this many plants keep a sprite
   var sprUsed = new Map();        // prop -> true, oldest use first
+  /* v1.33.1: forget every plant's picture */
+  GG.onFreshPictures(function () { sprUsed.forEach(function (v, p) { if (p) p._spr = null; }); sprUsed.clear(); });
   function spriteScale(c) {
     if (GG.PROP_DPR) return GG.PROP_DPR * ((GG.view && GG.view.zoom) || 1);
     var m = c.getTransform ? c.getTransform() : null;

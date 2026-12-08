@@ -204,6 +204,7 @@
   var caption = '', captionUntil = 0;
   var chipsDirty = true, chipTimer = 0;
   var puff = null;
+  GG.onFreshPictures(function () { puff = null; });   // v1.33.1
   var cardDef = null, pendingCard = null;
   var ptr = null;
   var treasureScr = {};

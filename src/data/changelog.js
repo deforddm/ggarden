@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.0';
+  GG.VERSION = '1.33.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.1', title: 'Clear pictures',
+      lines: [
+        'Fixed: the Bamboo Grove could fill up with coloured static, like a broken TV. The bamboo and the other busy plants now keep their pictures in a safer way.',
+        'When you come back to the game after doing something else, all of its pictures are painted again, fresh, so nothing comes back spoiled.'
+      ]
+    },
     {
       v: '1.33.0', title: 'Rock hounding',
       lines: [

@@ -1789,6 +1789,22 @@ ul.tips li{margin-bottom:3px}
     return a + d * t;
   };
 
+  /* v1.33.1: FRESH PICTURES. The game keeps a great many small pictures it
+     painted once (plants, trees, ground, the girl's poses) and stamps them
+     every frame. A phone can spoil pictures kept in its graphics memory -
+     when the game goes into the background, or when the phone runs short -
+     and a spoiled picture shows as coloured static. Every keeper of
+     pictures signs up here with a way to forget them; GG.freshPictures()
+     forgets them all, and each is painted again, fresh, as it is needed.
+     It is called when the game comes back from the background and when the
+     phone says the screen's drawing was lost. */
+  var freshHooks = [];
+  GG.onFreshPictures = function (fn) { freshHooks.push(fn); };
+  GG.freshPictures = function () {
+    for (var i = 0; i < freshHooks.length; i++) { try { freshHooks[i](); } catch (e) {} }
+    GG.freshCount = (GG.freshCount || 0) + 1;
+  };
+
   // Deterministic pseudo-random, so the world looks the same every visit.
   function hash2(x, y, seed) {
     var h = x * 374761393 + y * 668265263 + (seed || 0) * 2246822519;
@@ -3458,9 +3474,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.0';
+  GG.VERSION = '1.33.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.1', title: 'Clear pictures',
+      lines: [
+        'Fixed: the Bamboo Grove could fill up with coloured static, like a broken TV. The bamboo and the other busy plants now keep their pictures in a safer way.',
+        'When you come back to the game after doing something else, all of its pictures are painted again, fresh, so nothing comes back spoiled.'
+      ]
+    },
     {
       v: '1.33.0', title: 'Rock hounding',
       lines: [
@@ -15600,6 +15623,7 @@ ul.tips li{margin-bottom:3px}
   };
 
   var haloCv = null;
+  GG.onFreshPictures(function () { haloCv = null; });   // v1.33.1
   function haloSprite() {
     if (haloCv) return haloCv;
     haloCv = document.createElement('canvas');
@@ -18078,6 +18102,7 @@ ul.tips li{margin-bottom:3px}
      the drawing in Dog's Paradise). The picture is made at the canvas's own
      scale, so it stays as sharp as before. */
   var FUR = new Map(), FUR_CAP = 120;
+  GG.onFreshPictures(function () { FUR.clear(); });   // v1.33.1
   function furScale(c) {
     if (GG.noSprites || !c.getTransform) return 0;
     var m = c.getTransform();
@@ -23198,6 +23223,7 @@ ul.tips li{margin-bottom:3px}
   /* key: a small number per kind, the variant and the size; paint(g, ox, oy)
      draws the thing with its base at (ox, oy) */
   var sprPx = 0, SPR_PX = 10e6;   // at most ~40 MB of pictures
+  GG.onFreshPictures(function () { SPR.clear(); sprPx = 0; shadowCv = null; });   // v1.33.1
   function cached(key) {
     var S = sprScale();
     if (S !== sprS) { SPR.clear(); sprS = S; sprPx = 0; }
@@ -27021,6 +27047,14 @@ ul.tips li{margin-bottom:3px}
       delete st.store[all[i][1]]; st.count--;
     }
   }
+  /* v1.33.1: forget every stamp; each is painted again as it is needed */
+  GG.onFreshPictures(function () {
+    for (var i = 0; i < STORES.length; i++) {
+      for (var k in STORES[i].store) delete STORES[i].store[k];
+      STORES[i].count = 0;
+    }
+    STAMP_PX = 0;
+  });
   /* v1.25.1: a new picture costs a little to make, so only a few are
      made in any one frame; the rest are drawn the old way for that frame
      and get their pictures on the next ones. Walking into a meadow can
@@ -27059,23 +27093,32 @@ ul.tips li{margin-bottom:3px}
          each strip with paint on it: far fewer empty pixels to push about,
          and far less memory. The strips are whole pixel rows and are put
          back on whole pixel rows, so the joins cannot show. */
-      var bands = [], d;
-      try { d = g.getImageData(0, 0, W, H).data; } catch (e) { d = null; }
+      var bands = [], img = null, d = null;
+      try { img = g.getImageData(0, 0, W, H); d = img.data; } catch (e) { img = d = null; }
+      if (!d) {
+        /* it could not be read back: keep the whole picture as one piece */
+        bands.push({ cv: cv, x: -hw, y: -up, w: W / sc, h: H / sc });
+        STAMP_PX += W * H;
+        return bands;
+      }
       /* a small picture is one piece; only a tall one is worth cutting up */
       var bh = Math.ceil(H / Math.max(1, Math.min(SPRITE_BANDS, Math.round(H / 150))));
       for (var b0 = 0; b0 < H; b0 += bh) {
         var b1 = Math.min(H, b0 + bh), x0 = W, x1 = -1, y0 = b1, y1 = -1, xx, yy;
-        if (d) {
-          for (yy = b0; yy < b1; yy++) {
-            var row = yy * W * 4 + 3, hit = false;
-            for (xx = 0; xx < W; xx++) if (d[row + xx * 4] > 6) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; hit = true; }
-            if (hit) { if (yy < y0) y0 = yy; y1 = yy; }
-          }
-        } else { x0 = 0; x1 = W - 1; y0 = b0; y1 = b1 - 1; }
+        for (yy = b0; yy < b1; yy++) {
+          var row = yy * W * 4 + 3, hit = false;
+          for (xx = 0; xx < W; xx++) if (d[row + xx * 4] > 6) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; hit = true; }
+          if (hit) { if (yy < y0) y0 = yy; y1 = yy; }
+        }
         if (x1 < 0) continue;
         var bc = document.createElement('canvas');
         bc.width = x1 - x0 + 1; bc.height = y1 - y0 + 1;
-        bc.getContext('2d').drawImage(cv, x0, y0, bc.width, bc.height, 0, 0, bc.width, bc.height);
+        /* v1.33.1: each strip is filled straight from the pixels already
+           read above. It used to be copied from the big picture, which was
+           then thrown away at once - and on some phones a strip copied that
+           way could come out as coloured static (Guin's bamboo, Dec 2026).
+           Now nothing is copied from a picture that is about to go. */
+        bc.getContext('2d').putImageData(img, -x0, -y0, x0, y0, bc.width, bc.height);
         bands.push({ cv: bc, x: x0 / sc - hw, y: y0 / sc - up, w: bc.width / sc, h: bc.height / sc });
         STAMP_PX += bc.width * bc.height;
       }
@@ -29495,6 +29538,7 @@ ul.tips li{margin-bottom:3px}
   };
   /* a soft pool of light round a lamp at night, drawn once */
   var _glow = null;
+  GG.onFreshPictures(function () { _sprites = {}; _spriteScale = 0; _glow = null; });   // v1.33.1
   A.glowSprite = function () {
     if (_glow) return _glow;
     _glow = document.createElement('canvas'); _glow.width = _glow.height = 128;
@@ -30821,6 +30865,7 @@ ul.tips li{margin-bottom:3px}
       delete CROPS[all[i][0]];
     }
   }
+  GG.onFreshPictures(function () { for (var k in CROPS) delete CROPS[k]; cropPx = 0; });   // v1.33.1
   var FruitArt = GG.FruitArt = {
     shapes: F,
 
@@ -33061,6 +33106,8 @@ ul.tips li{margin-bottom:3px}
      ===================================================================== */
   var SPR_CAP = 72;               // at most this many plants keep a sprite
   var sprUsed = new Map();        // prop -> true, oldest use first
+  /* v1.33.1: forget every plant's picture */
+  GG.onFreshPictures(function () { sprUsed.forEach(function (v, p) { if (p) p._spr = null; }); sprUsed.clear(); });
   function spriteScale(c) {
     if (GG.PROP_DPR) return GG.PROP_DPR * ((GG.view && GG.view.zoom) || 1);
     var m = c.getTransform ? c.getTransform() : null;
@@ -33972,6 +34019,7 @@ ul.tips li{margin-bottom:3px}
   }
   /* warm lamplight, painted once */
   var warmCv = null;
+  GG.onFreshPictures(function () { glowCv = null; warmCv = null; });   // v1.33.1
   function warmSprite() {
     if (warmCv) return warmCv;
     warmCv = document.createElement('canvas');
@@ -34894,6 +34942,10 @@ ul.tips li{margin-bottom:3px}
      and each cloud is drawn with one picture. Laying them together at the
      same faintness gives the same darkness where they overlap. */
   var CLOUD_A = 0.16, CLOUD_SC = 0.34;
+  GG.onFreshPictures(function () {   // v1.33.1
+    blob = null; vig = null; vigKey = '';
+    for (var i = 0; i < CLOUDS.length; i++) CLOUDS[i].img = null;
+  });
   function baked(cl) {
     if (cl.img) return cl.img;
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, k, L;
@@ -52381,6 +52433,7 @@ ul.tips li{margin-bottom:3px}
   var caption = '', captionUntil = 0;
   var chipsDirty = true, chipTimer = 0;
   var puff = null;
+  GG.onFreshPictures(function () { puff = null; });   // v1.33.1
   var cardDef = null, pendingCard = null;
   var ptr = null;
   var treasureScr = {};
@@ -55547,13 +55600,39 @@ ul.tips li{margin-bottom:3px}
       if (GG.Favours) GG.Favours.note('friend', def);   // v1.22
     };
 
+    /* v1.33.1: the pictures kept outside the save - the ground, the trees
+       and plants, the girl's poses - all painted again, fresh, when asked */
+    GG.onFreshPictures(function () {
+      var W = GG.World;
+      if (W) { if (W.chunks) W.chunks.clear(); W._stampCache = null; W._spare = null; W._job = null; W._dapple = null; }
+      if (GG.House) GG.House._cache = null;
+      if (GG.Tracks && GG.Tracks._pics) GG.Tracks._pics.clear();
+      if (GG.Rocks && GG.Rocks._pics) GG.Rocks._pics.clear();
+      if (GG.Yard && GG.Yard.list) GG.Yard.list.forEach(function (e) { e.key = null; });
+      if (GG.YardArt) GG.YardArt._glow = null;
+      if (GG.PlayerArt && GG.PlayerArt.invalidate) GG.PlayerArt.invalidate();
+      _mapBase = null;
+      _pausedDrawn = false;
+    });
+
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         GG.Save.data.clock = GG.Time.minutes;
         GG.Save.data.day = GG.Time.day;
         GG.Save.save();
-      } else { lastTime = performance.now(); }
+      } else {
+        lastTime = performance.now();
+        /* v1.33.1: back from the background. A phone may have spoiled the
+           pictures it kept while the game was away (Guin's bamboo grove
+           came back as coloured static), so paint them all again. */
+        GG.freshPictures();
+      }
     });
+    /* v1.33.1: the phone lost the screen's drawing (its graphics were
+       reset): the kept pictures went with it, so paint them all again */
+    canvas.addEventListener('contextlost', function () { GG.freshPictures(); });
+    canvas.addEventListener('contextrestored', function () { GG.freshPictures(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) GG.freshPictures(); });
 
     requestAnimationFrame(function (t) { lastTime = t; loop(t); });
 

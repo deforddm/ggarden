@@ -1709,13 +1709,39 @@
       if (GG.Favours) GG.Favours.note('friend', def);   // v1.22
     };
 
+    /* v1.33.1: the pictures kept outside the save - the ground, the trees
+       and plants, the girl's poses - all painted again, fresh, when asked */
+    GG.onFreshPictures(function () {
+      var W = GG.World;
+      if (W) { if (W.chunks) W.chunks.clear(); W._stampCache = null; W._spare = null; W._job = null; W._dapple = null; }
+      if (GG.House) GG.House._cache = null;
+      if (GG.Tracks && GG.Tracks._pics) GG.Tracks._pics.clear();
+      if (GG.Rocks && GG.Rocks._pics) GG.Rocks._pics.clear();
+      if (GG.Yard && GG.Yard.list) GG.Yard.list.forEach(function (e) { e.key = null; });
+      if (GG.YardArt) GG.YardArt._glow = null;
+      if (GG.PlayerArt && GG.PlayerArt.invalidate) GG.PlayerArt.invalidate();
+      _mapBase = null;
+      _pausedDrawn = false;
+    });
+
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         GG.Save.data.clock = GG.Time.minutes;
         GG.Save.data.day = GG.Time.day;
         GG.Save.save();
-      } else { lastTime = performance.now(); }
+      } else {
+        lastTime = performance.now();
+        /* v1.33.1: back from the background. A phone may have spoiled the
+           pictures it kept while the game was away (Guin's bamboo grove
+           came back as coloured static), so paint them all again. */
+        GG.freshPictures();
+      }
     });
+    /* v1.33.1: the phone lost the screen's drawing (its graphics were
+       reset): the kept pictures went with it, so paint them all again */
+    canvas.addEventListener('contextlost', function () { GG.freshPictures(); });
+    canvas.addEventListener('contextrestored', function () { GG.freshPictures(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) GG.freshPictures(); });
 
     requestAnimationFrame(function (t) { lastTime = t; loop(t); });
 

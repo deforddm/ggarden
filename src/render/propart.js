@@ -45,6 +45,7 @@
   /* key: a small number per kind, the variant and the size; paint(g, ox, oy)
      draws the thing with its base at (ox, oy) */
   var sprPx = 0, SPR_PX = 10e6;   // at most ~40 MB of pictures
+  GG.onFreshPictures(function () { SPR.clear(); sprPx = 0; shadowCv = null; });   // v1.33.1
   function cached(key) {
     var S = sprScale();
     if (S !== sprS) { SPR.clear(); sprS = S; sprPx = 0; }
@@ -3868,6 +3869,14 @@
       delete st.store[all[i][1]]; st.count--;
     }
   }
+  /* v1.33.1: forget every stamp; each is painted again as it is needed */
+  GG.onFreshPictures(function () {
+    for (var i = 0; i < STORES.length; i++) {
+      for (var k in STORES[i].store) delete STORES[i].store[k];
+      STORES[i].count = 0;
+    }
+    STAMP_PX = 0;
+  });
   /* v1.25.1: a new picture costs a little to make, so only a few are
      made in any one frame; the rest are drawn the old way for that frame
      and get their pictures on the next ones. Walking into a meadow can
@@ -3906,23 +3915,32 @@
          each strip with paint on it: far fewer empty pixels to push about,
          and far less memory. The strips are whole pixel rows and are put
          back on whole pixel rows, so the joins cannot show. */
-      var bands = [], d;
-      try { d = g.getImageData(0, 0, W, H).data; } catch (e) { d = null; }
+      var bands = [], img = null, d = null;
+      try { img = g.getImageData(0, 0, W, H); d = img.data; } catch (e) { img = d = null; }
+      if (!d) {
+        /* it could not be read back: keep the whole picture as one piece */
+        bands.push({ cv: cv, x: -hw, y: -up, w: W / sc, h: H / sc });
+        STAMP_PX += W * H;
+        return bands;
+      }
       /* a small picture is one piece; only a tall one is worth cutting up */
       var bh = Math.ceil(H / Math.max(1, Math.min(SPRITE_BANDS, Math.round(H / 150))));
       for (var b0 = 0; b0 < H; b0 += bh) {
         var b1 = Math.min(H, b0 + bh), x0 = W, x1 = -1, y0 = b1, y1 = -1, xx, yy;
-        if (d) {
-          for (yy = b0; yy < b1; yy++) {
-            var row = yy * W * 4 + 3, hit = false;
-            for (xx = 0; xx < W; xx++) if (d[row + xx * 4] > 6) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; hit = true; }
-            if (hit) { if (yy < y0) y0 = yy; y1 = yy; }
-          }
-        } else { x0 = 0; x1 = W - 1; y0 = b0; y1 = b1 - 1; }
+        for (yy = b0; yy < b1; yy++) {
+          var row = yy * W * 4 + 3, hit = false;
+          for (xx = 0; xx < W; xx++) if (d[row + xx * 4] > 6) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; hit = true; }
+          if (hit) { if (yy < y0) y0 = yy; y1 = yy; }
+        }
         if (x1 < 0) continue;
         var bc = document.createElement('canvas');
         bc.width = x1 - x0 + 1; bc.height = y1 - y0 + 1;
-        bc.getContext('2d').drawImage(cv, x0, y0, bc.width, bc.height, 0, 0, bc.width, bc.height);
+        /* v1.33.1: each strip is filled straight from the pixels already
+           read above. It used to be copied from the big picture, which was
+           then thrown away at once - and on some phones a strip copied that
+           way could come out as coloured static (Guin's bamboo, Dec 2026).
+           Now nothing is copied from a picture that is about to go. */
+        bc.getContext('2d').putImageData(img, -x0, -y0, x0, y0, bc.width, bc.height);
         bands.push({ cv: bc, x: x0 / sc - hw, y: y0 / sc - up, w: bc.width / sc, h: bc.height / sc });
         STAMP_PX += bc.width * bc.height;
       }

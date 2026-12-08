@@ -44,6 +44,10 @@
      and each cloud is drawn with one picture. Laying them together at the
      same faintness gives the same darkness where they overlap. */
   var CLOUD_A = 0.16, CLOUD_SC = 0.34;
+  GG.onFreshPictures(function () {   // v1.33.1
+    blob = null; vig = null; vigKey = '';
+    for (var i = 0; i < CLOUDS.length; i++) CLOUDS[i].img = null;
+  });
   function baked(cl) {
     if (cl.img) return cl.img;
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, k, L;

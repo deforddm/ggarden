@@ -864,6 +864,7 @@
   };
   /* a soft pool of light round a lamp at night, drawn once */
   var _glow = null;
+  GG.onFreshPictures(function () { _sprites = {}; _spriteScale = 0; _glow = null; });   // v1.33.1
   A.glowSprite = function () {
     if (_glow) return _glow;
     _glow = document.createElement('canvas'); _glow.width = _glow.height = 128;
