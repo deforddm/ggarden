@@ -42,7 +42,7 @@ const { chromium } = require('playwright');
   });
   Object.keys(roster.bad).forEach(k =>
     ok('fruit ' + k + ' ' + JSON.stringify(roster.bad[k]), !roster.bad[k].length));
-  ok('fifty-nine things to pick (got ' + roster.count + ')', roster.count === 59);
+  ok('sixty-three things to pick (got ' + roster.count + ')', roster.count === 63);
   ok('five in the orchard and five in the hills',
     roster.orchard === 16 && roster.hill === 5);
   ok('all three eat ratings are used ' + JSON.stringify(roster.kinds),
@@ -100,7 +100,7 @@ const { chromium } = require('playwright');
   });
   Object.keys(decor.bad).forEach(k =>
     ok('fruit decor ' + k + ' ' + JSON.stringify(decor.bad[k]), !decor.bad[k].length));
-  ok('fifty-nine picked decorations (got ' + decor.count + ')', decor.count === 59);
+  ok('sixty-three picked decorations (got ' + decor.count + ')', decor.count === 63);
   ok('none of them are unlocked to begin with', decor.startsLocked);
 
   /* ---------------- the plants out in the garden ---------------- */
@@ -118,7 +118,9 @@ const { chromium } = require('playwright');
       return (WANT[def.on] || []).indexOf(q.type) >= 0;
     });
     return { total: GG.Orchard.plants.length, by, placeOK,
-      everyKind: GG.FRUITS.every(f => by[f.id] >= (f.autoDecor && f.on !== 'tree' && f.on !== 'vine' ? 2 : 4)),
+      /* the four bed flowers (v1.25) grow only where she plants them herself */
+      everyKind: GG.FRUITS.every(f => f.where === 'beds' || (Array.isArray(f.where) && f.where.join() === 'beds') ||
+        by[f.id] >= (f.autoDecor && f.on !== 'tree' && f.on !== 'vine' ? 2 : 4)),
       allRipe: GG.Orchard.plants.every(q => q.ripe === 1) };
   });
   ok('the garden is planted (' + plants.total + ' plants)', plants.total > 60);
@@ -222,8 +224,8 @@ const { chromium } = require('playwright');
     };
   });
   ok('the Garden Book opens', book.title === 'Garden Book' && book.tab);
-  ok('it lists every fruit (' + book.cells + ')', book.cells === 59);
-  ok('and counts the two she has picked (' + book.progress + ')', book.progress === '2 / 59');
+  ok('it lists every fruit (' + book.cells + ')', book.cells === 63);
+  ok('and counts the two she has picked (' + book.progress + ')', book.progress === '2 / 63');
 
   const page = await p.evaluate(() => {
     GG.Book.showDetail(GG.FRUIT_BY_ID.chokecherry);
@@ -263,8 +265,8 @@ const { chromium } = require('playwright');
     };
   });
   ok('the shop has a picked-not-bought shelf', shop.pickedGroup);
-  ok('the ones she has not found are still a mystery (' + shop.hidden + ')', shop.hidden === 57);
-  ok('and they say "pick one" instead of a price', shop.pickOne === 57);
+  ok('the ones she has not found are still a mystery (' + shop.hidden + ')', shop.hidden === 61);
+  ok('and they say "pick one" instead of a price (' + shop.pickOne + ')', shop.pickOne === 61);
   ok('the apple plate she earned is hers', shop.plateOwned);
   await p.evaluate(() => GG.UI.close('screen-shop'));
 

@@ -351,6 +351,9 @@ const r = [];
   ok('and the old walk-up probe agrees ' + JSON.stringify(probe), Object.values(probe).every(Boolean));
   /* the door itself: walk her out */
   const out = await p.evaluate(async () => {
+    /* since v1.22 filling the room can earn a new rank, and its card pauses
+       the game: close any card first */
+    GG.UI.openPanels.slice().forEach(id => GG.UI.close(id));
     GG.Input.walkTo && GG.Input.walkTo(GG.House.DOOR.x, GG.House.H - 20);
     for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 50)); if ((GG.House.nearest(GG.Player.x, GG.Player.y) || {}).id === 'door') break; }
     return (GG.House.nearest(GG.Player.x, GG.Player.y) || {}).id;

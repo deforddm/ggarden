@@ -33,7 +33,7 @@ const { chromium, devices } = require('playwright');
     const best = {}; for (const k in cells) { const [bm, cx, cy] = k.split('|'); if (!best[bm] || cells[k] > best[bm].n) best[bm] = { n: cells[k], x: cx * 400 + 200, y: cy * 400 + 200 }; }
     out.biomes = {}; for (const bm in best) out.biomes[bm] = await ops(best[bm].x, best[bm].y, false);
     out.orchardOld = await ops(best.orchard.x, best.orchard.y, true);
-    out.stampPx = GG.stampedProps().pixels; out.stampNames = GG.stampedProps().names.length; out.crops = GG.FruitArt._crops();
+    out.stampPx = GG.stampedProps().pixels; out.stampNames = GG.stampedProps().names.length; out.stampList = GG.stampedProps().names; out.crops = GG.FruitArt._crops();
     ['fill', 'stroke', 'fillRect', 'drawImage'].forEach(k => { proto[k] = keep[k]; });
     out.sprites = {}; out.mb = 0;
     names.forEach(k => { out.sprites[k] = GG.Props[k]._sprites(); out.mb += GG.Props[k]._pixels() * 4 / 1e6; });
@@ -49,7 +49,8 @@ const { chromium, devices } = require('playwright');
     const before = GG.Props.bamboo._sprites(); GG.Props.bamboo(g, 100, 150, 30, 0, 0.1); out.rotatedBuilt = GG.Props.bamboo._sprites() - before;
     return out;
   });
-  check('all five plants are stamped from a picture', Object.values(r.sprites).every(n => n > 0), r.sprites);
+  /* since v1.25.2 the bamboo can be kept in the newer stamp store instead */
+  check('all five plants are stamped from a picture', Object.keys(r.sprites).every(k => r.sprites[k] > 0 || r.stampList.indexOf(k) >= 0), r.sprites);
   check('the Bamboo Grove asks for under half the shapes it used to', r.bambooNew < r.bambooOld * 0.5, r);
   check('so does the Cattail Marsh, or near it', r.marshNew < r.marshOld * 0.6, r);
   const off = Object.keys(r.diff).filter(k => r.diff[k] > 6);
@@ -59,8 +60,10 @@ const { chromium, devices } = require('playwright');
   const busy = Object.keys(r.biomes).filter(k => r.biomes[k] > 1900);
   check('no biome asks for more than 1,900 shapes a frame at its busiest', busy.length === 0, busy.map(k => k + ' ' + r.biomes[k]));
   check('the orchard asks for under two thirds of what it did', r.biomes.orchard < r.orchardOld * 0.67, [r.biomes.orchard, r.orchardOld]);
-  check('after touring the whole map the pictures are still within their limit', r.stampPx <= 9.5e6 && r.crops.pixels <= 2.8e6, [r.stampPx, r.crops]);
-  check('a ripe crop is stamped, and thirty plants share a few pictures', r.crops.n > 0 && r.crops.n < 80, r.crops);
+  /* v1.25.3 gave the crop pictures a 4-million-pixel budget with
+     least-recently-used eviction (it was 2.5 million and emptied all at once) */
+  check('after touring the whole map the pictures are still within their limit', r.stampPx <= 9.5e6 && r.crops.pixels <= 4e6, [r.stampPx, r.crops]);
+  check('a ripe crop is stamped, and the plants share pictures', r.crops.n > 0 && r.crops.n < 150, r.crops);
   check('the What\u2019s new list has the 1.24.5 entry', await p.evaluate(() => GG.CHANGELOG.some(c => c.v === '1.24.5')));
   console.log('busiest: ' + Object.keys(r.biomes).sort((a, c) => r.biomes[c] - r.biomes[a]).slice(0, 5).map(k => k + ' ' + r.biomes[k]).join(', ') + '; orchard was ' + r.orchardOld);
   check('the What’s new list has the 1.24.3 entry', await p.evaluate(() => GG.CHANGELOG.some(c => c.v === '1.24.3')));

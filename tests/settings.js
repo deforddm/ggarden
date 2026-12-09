@@ -297,10 +297,13 @@ const { chromium } = require('playwright');
     GG.Save.data.terrariums[0].name = 'Guin’s best tank';
     GG.Save.save();
   });
-  const before = await p.evaluate(() => localStorage.getItem('guins-garden-save-v1'));
-
   await p.evaluate(() => { GG.UI.open('screen-title'); });
   await p.waitForTimeout(250);
+  /* read it once the title screen is up and the game is paused: before that,
+     the game's own autosave of her clock can land in between (a race in the
+     test, not a change made by the visit) */
+  await p.evaluate(() => GG.Save.save());
+  const before = await p.evaluate(() => localStorage.getItem('guins-garden-save-v1'));
   await p.tap('#btn-guest');
   await p.waitForTimeout(350);
   ok('the guest card opens', !(await hidden('screen-guest')));

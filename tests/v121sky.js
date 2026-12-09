@@ -272,7 +272,8 @@ const { chromium, devices } = require('playwright');
   /* ---- the Star Book ---- */
   await ev(() => GG.Book.open());
   await p.waitForTimeout(300);
-  check('the Compendium has five books', (await p.$$eval('.shelfbook', l => l.length)) === 5 && /Five books/.test(await p.$eval('.shelfnote', e => e.textContent)));
+  /* five in v1.21; the Pond Book (v1.31) and the Rock Book (v1.33) make seven */
+  check('the Compendium has seven books', (await p.$$eval('.shelfbook', l => l.length)) === 7 && /Seven books/.test(await p.$eval('.shelfnote', e => e.textContent)));
   check('the Star Book says 4 of 31', /4 of 31/.test(await p.$eval('.shelfbook[data-open="stars"] .bn', e => e.textContent)));
   await p.tap('.shelfbook[data-open="stars"]');
   await p.waitForTimeout(300);

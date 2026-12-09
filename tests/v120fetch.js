@@ -95,8 +95,11 @@ const { chromium } = require('playwright');
     return { inside, tx: Math.round(b.tx), ty: Math.round(b.ty) };
   });
   ok('facing the fence, the ball still lands in the park (' + fence.tx + ',' + fence.ty + ')', fence.inside);
-  await p.waitForTimeout(4500);
-  const fin = await p.evaluate(() => GG.Fetch.state);
+  /* wait for it to finish (up to ten seconds: a busy machine runs slower) */
+  const fin = await p.evaluate(async () => {
+    for (let i = 0; i < 100 && GG.Fetch.state !== 'idle'; i++) await new Promise(r => setTimeout(r, 100));
+    return GG.Fetch.state;
+  });
   ok('and that fetch finishes too (' + fin + ')', fin === 'idle');
 
   /* the friend button never offers the dog while it is fetching */

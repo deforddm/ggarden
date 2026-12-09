@@ -23,8 +23,9 @@ const { chromium } = require('playwright');
       fits: body.scrollHeight <= body.clientHeight + 4,
       pick: /PICK/.test(body.innerText) };
   });
-  ok('How to play is eight short rows, not a wall of text (' + help.rows + ' rows, ' + help.words + ' words)',
-    help.rows === 8 && help.oldList === 0 && help.words < 160);
+  /* eight rows in v1.19; "Grow a garden" joined them in v1.25 */
+  ok('How to play is nine short rows, not a wall of text (' + help.rows + ' rows, ' + help.words + ' words)',
+    help.rows === 9 && help.oldList === 0 && help.words < 160);
   ok('it fits on a phone screen without scrolling', help.fits);
   ok('and it mentions picking', help.pick);
   await p.evaluate(() => GG.UI.close('screen-help'));

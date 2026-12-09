@@ -42,8 +42,9 @@ const { chromium } = require('playwright');
       where: GG.fruitWhereName(F.carrot)
     };
   });
-  ok('forty-three new things to pick (' + data.n + ') ' + JSON.stringify(data.kinds), data.n === 43
-    && data.kinds.fruit === 6 && data.kinds.veg === 11 && data.kinds.berry === 12 && data.kinds.flower === 14);
+  /* 42 in v1.18, bitterroot in v1.20, and four flowers for her own beds in v1.25 */
+  ok('forty-seven new things to pick (' + data.n + ') ' + JSON.stringify(data.kinds), data.n === 47
+    && data.kinds.fruit === 6 && data.kinds.veg === 11 && data.kinds.berry === 12 && data.kinds.flower === 18);
   ok('each has facts, a safe-to-eat rating, a care line, art and a decoration ' + JSON.stringify(data.bad), !data.bad.length);
   ok('every pickable, old and new, has a kind', data.all);
   ok('the poisonous ones are all marked never', data.poison);
@@ -64,10 +65,12 @@ const { chromium } = require('playwright');
       if (W.isWater(q.x, q.y)) bad.push(q.pick + ' in the water');
       if (GG.Orchard.plants.indexOf(q) < 0) bad.push(q.pick + ' not pickable');
     });
-    const none = GG.FRUITS.filter(f => f.autoDecor && f.on !== 'tree' && f.on !== 'vine' && !per[f.id]).map(f => f.id);
+    /* the bed flowers (v1.25) only grow where she plants them, so they are not out in the world */
+    const wild = f => f.autoDecor && f.on !== 'tree' && f.on !== 'vine' && [].concat(f.where).join() !== 'beds';
+    const none = GG.FRUITS.filter(f => wild(f) && !per[f.id]).map(f => f.id);
     /* each place listed for a plant has one of it */
     const missingPlace = [];
-    GG.FRUITS.filter(f => f.autoDecor && f.on !== 'tree' && f.on !== 'vine').forEach(f => {
+    GG.FRUITS.filter(wild).forEach(f => {
       [].concat(f.where).forEach(w => {
         if (!W.props.some(q => q.pick === f.id && q.biome === w)) missingPlace.push(f.id + '@' + w);
       });
@@ -122,7 +125,7 @@ const { chromium } = require('playwright');
   ok('it has shelves for fruit, berries, vegetables and flowers ' + JSON.stringify(book.shelves),
     book.shelves.length === 4 && /^Fruit/.test(book.shelves[0]) && /^Berries/.test(book.shelves[1])
     && /^Vegetables\s+1 \/ 11/.test(book.shelves[2]) && /^Flowers/.test(book.shelves[3]));
-  ok('and every page is there (' + book.cells + ')', book.cells === 59);
+  ok('and every page is there (' + book.cells + ')', book.cells === 63);
   ok('the carrot page says where it grows and what it unlocked', book.tags.some(t => /Grows in: the Farmyard and the Flower Garden/.test(t))
     && book.tags.some(t => /Unlocked: Crate of Carrots/.test(t)));
   ok('a flower page says In bloom rather than Ripe in', book.flowerTags.some(t => /^In bloom:/.test(t)));

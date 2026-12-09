@@ -182,8 +182,10 @@ const URL = process.argv[2] || 'http://localhost:8899/index.html';
   ok('walking animates (frames differ)', await p.evaluate(() => {
     const lk = GG.defaultPlayer();
     const px = cv => cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
-    const a = px(GG.PlayerArt.renderTo(lk, 'right', 2, { frame: 1 })), c = px(GG.PlayerArt.renderTo(lk, 'right', 2, { frame: 5 }));
-    let d = 0; for (let i = 0; i < a.length; i += 4) if (a[i + 3] !== c[i + 3]) d++;
+    /* a quarter of a step apart: half a step apart, the legs have only swapped
+       places, and from the side the outline barely changes (since v1.23) */
+    const a = px(GG.PlayerArt.renderTo(lk, 'right', 2, { frame: 1 })), c = px(GG.PlayerArt.renderTo(lk, 'right', 2, { frame: 3 }));
+    let d = 0; for (let i = 0; i < a.length; i += 4) if (a[i] !== c[i] || a[i + 1] !== c[i + 1] || a[i + 3] !== c[i + 3]) d++;
     return d > 100;
   }));
 

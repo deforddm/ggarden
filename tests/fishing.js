@@ -17,13 +17,15 @@ const { chromium } = require('playwright');
   // stand on the pond bank facing the water
   const setup = async () => p.evaluate(() => {
     const W = GG.World;
-    // walk east from the middle of the pond until we hit land, then step back
+    // walk west from the middle of the pond until we hit land, then step back
+    // (since v1.30 the pond-dipping platform stands on the east bank, and the
+    // platform is not fishable)
     let x = W.pond.cx, y = W.pond.cy;
-    while (W.isWater(x, y)) x += 4;
-    x += 14;
+    while (W.isWater(x, y)) x -= 4;
+    x -= 14;
     GG.Player.reset(x, y);
-    GG.Player.angle = Math.PI;          // facing west, back at the water
-    GG.Player.dir = 'left';
+    GG.Player.angle = 0;                // facing east, back at the water
+    GG.Player.dir = 'right';
     GG.Fishing.reset();
     GG.Fishing.swimmers.length = 0;
     return { x, y, water: W.isWater(x, y) };
@@ -33,7 +35,7 @@ const { chromium } = require('playwright');
 
   ok('facing the water gives a cast target', await p.evaluate(() => !!GG.Fishing.castTarget(GG.Player)));
   ok('facing away gives none', await p.evaluate(() => {
-    const a = GG.Player.angle; GG.Player.angle = 0;
+    const a = GG.Player.angle; GG.Player.angle = Math.PI;
     const t = GG.Fishing.castTarget(GG.Player);
     GG.Player.angle = a;
     return t === null;
@@ -57,7 +59,7 @@ const { chromium } = require('playwright');
     GG.Fishing.swimmers.length = 0;
     const t = GG.Fishing.castTarget(GG.Player);
     GG.Fishing.swimmers.push({
-      def: GG.FISH_BY_ID.bluegill, x: t.x + 30, y: t.y, ang: 0, sp: 30,
+      def: GG.FISH_BY_ID.bluegill, x: t.x - 30, y: t.y, ang: Math.PI, sp: 30,
       timer: 2, chase: 0, t: 0, left: false, age: 0
     });
     GG.Fishing.cast(GG.Player);
@@ -95,7 +97,7 @@ const { chromium } = require('playwright');
   const missed = await p.evaluate(async () => {
     GG.Fishing.reset(); GG.Fishing.swimmers.length = 0;
     const tt = GG.Fishing.castTarget(GG.Player);
-    GG.Fishing.swimmers.push({ def: GG.FISH_BY_ID.perch, x: tt.x + 20, y: tt.y, ang: 0, sp: 30,
+    GG.Fishing.swimmers.push({ def: GG.FISH_BY_ID.perch, x: tt.x - 20, y: tt.y, ang: Math.PI, sp: 30,
       timer: 2, chase: 0, t: 0, left: false, age: 0 });
     GG.Fishing.cast(GG.Player);
     for (let i = 0; i < 400 && GG.Fishing.state !== 'bite'; i++) GG.Fishing.update(0.03, GG.Player);
