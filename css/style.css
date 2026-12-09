@@ -1123,3 +1123,57 @@ ul.tips li{margin-bottom:3px}
 .favrow.hotelvis{border-left-color:#e0a63a}
 .favrow .why.hotelreal{margin-top:3px;color:var(--ink)}
 .favrow .why.hotelraised{margin-top:3px;color:#2f7d24;font-weight:800}
+
+/* v1.34: leaf detective */
+#lf-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#lf-stage{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:12px}
+#lf-qrow{margin:8px 2px 2px}
+#lf-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#lf-kick.new{color:#d23a7a}
+#lf-q{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 3px}
+#lf-hint{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+.lf-sub{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#3f7a3a;margin:10px 2px 5px}
+#lf-kit{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#lf-kit .lf-tool{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 6px;min-width:0}
+#lf-kit .lf-ico{width:34px;height:34px}
+#lf-kit .lf-tname{font-size:11.5px;font-weight:800;line-height:1.1;text-align:center}
+#lf-kit .lf-tool.used{background:#eef6e6}
+#lf-kit .lf-tool.on{border-color:#4f8a3c;background:#e4f3d6;box-shadow:0 0 0 2px rgba(79,138,60,.35)}
+#lf-notes{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#lf-notes li{background:#f1f6ea;border-radius:10px;padding:5px 9px;margin:4px 0}
+#lf-notes li.on{background:#e2f0cf}
+#lf-notes b{color:#3f7a3a}
+#lf-acts{display:flex;flex-wrap:wrap;gap:8px}
+#lf-acts .lf-pick{flex:1 1 30%;min-width:96px;display:flex;align-items:center;justify-content:center;padding:10px 6px;position:relative}
+#lf-acts .lf-who{font-size:14px;font-weight:800;line-height:1.15;text-align:center}
+#lf-acts .lf-mark{position:absolute;top:3px;right:7px;font-size:15px;font-weight:900}
+#lf-acts .lf-pick.wrong{opacity:.45;filter:grayscale(1)}
+#lf-acts .lf-pick.wrong .lf-mark{color:#a33a1a}
+#lf-acts .lf-pick.right{border-color:var(--green);background:#eafbe4}
+#lf-acts .lf-pick.right .lf-mark{color:#2f8a2a}
+#lf-acts .lf-pick:disabled{cursor:default}
+#lf-acts .lf-pick.right:disabled{opacity:1;filter:none}
+#lf-acts .lf-pick:disabled:not(.right):not(.wrong){opacity:.55}
+#lf-say{font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;margin:10px 0 0;line-height:1.4}
+#lf-say.no{color:#8a4a12;background:#fff3df}
+#lf-say.yes{color:#1f6b45;background:#e7f6ec;font-size:14.5px}
+#lf-info{background:#fff;border:2px solid var(--line);border-left:6px solid #4f8a3c;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#lf-infotop{display:flex;align-items:center;gap:10px}
+#lf-pic{width:56px;height:56px;flex:none}
+#lf-name{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1;color:var(--ink)}
+#lf-kind{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3;margin-top:2px}
+#lf-tell{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;margin:8px 0 6px}
+#lf-facts{margin:0 2px 6px;padding-left:20px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#lf-facts li{margin:3px 0}
+#lf-book{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.35}
+#lf-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#lf-rules li{margin:2px 0}
+#lf-kinds .lfrow canvas{width:56px;height:56px;flex:none}
+#screen-book[data-book="leaves"]{--hdr1:#a9d68a;--hdr2:#4f8a3c;--hdr3:#36652a;--bk:#4f8a3c;--bkl:#e4f1d6;--bkd:#36652a}
+.tab[data-book="leaves"]{--tab1:#a9d68a;--tab2:#4f8a3c;--tab3:#36652a}
+@media (max-width:400px){#lf-kit{gap:4px}#lf-kit .lf-tname{font-size:10.5px}}
+.favrow.lfrow{cursor:default;border-left-color:#4f8a3c}
+.favrow.lfrow.done{cursor:pointer}
+.favrow.lfrow.on{box-shadow:0 0 0 3px rgba(79,138,60,.35)}
+.bugcell.leaf canvas{display:block;margin:0 auto}
+#leaf-art{width:100%;height:auto;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 0 #e4f1d6,0 8px 18px rgba(0,0,0,.12);display:block}
