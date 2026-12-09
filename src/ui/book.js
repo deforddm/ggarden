@@ -114,7 +114,21 @@
         c.restore();
       },
       list: function () { return GG.Rocks ? GG.Rocks.kinds() : []; },
-      found: function () { return GG.Rocks ? GG.Rocks.foundCount() : 0; } }
+      found: function () { return GG.Rocks ? GG.Rocks.foundCount() : 0; } },
+    /* v1.34: the eighth book, for the trees she works out from a fallen
+       leaf. Its pages are kept in GG.Leaves, so it draws its own too. */
+    { id: 'leaves', name: 'Tree Book', blurb: 'leaves, cones and bark', col: '#4f8a3c', custom: true,
+      show: function () { return null; },
+      art: function (cv) {
+        if (!GG.LeafArt) return;
+        var c = cv.getContext('2d');
+        c.save(); c.scale(2, 2);
+        GG.LeafArt.leaf(c, 'bigleafMaple', 44, 40, 58, { rot: -0.25 });
+        GG.LeafArt.leaf(c, 'douglasFir', 98, 40, 60, { rot: 0.5 });
+        c.restore();
+      },
+      list: function () { return GG.Leaves ? GG.Leaves.kinds() : []; },
+      found: function () { return GG.Leaves ? GG.Leaves.foundCount() : 0; } }
   ];
   var BOOK_BY_ID = {};
   BOOKS.forEach(function (b) { BOOK_BY_ID[b.id] = b; });
@@ -150,8 +164,8 @@
       $('progress').textContent = got + ' / ' + all;
 
       var note = GG.el('div', 'shelfnote');
-      note.innerHTML = '<b>Your Critter Compendium.</b> Seven books in one. Everything you catch, '
-        + 'meet, befriend, pick, find in the sky, find pond dipping or test with your rock kit gets its own page. You have found <b>' + got + '</b> of <b>'
+      note.innerHTML = '<b>Your Critter Compendium.</b> Eight books in one. Everything you catch, '
+        + 'meet, befriend, pick, find in the sky, find pond dipping, test with your rock kit or work out from a fallen leaf gets its own page. You have found <b>' + got + '</b> of <b>'
         + all + '</b> so far.';
       grid.appendChild(note);
 
@@ -193,6 +207,7 @@
       if (this.tab === 'stars') { this.showStars(); return; }
       if (this.tab === 'pond') { this.showPond(); return; }
       if (this.tab === 'rocks') { this.showRocks(); return; }
+      if (this.tab === 'leaves') { this.showLeaves(); return; }
       var grid = $('book-grid'), det = $('book-detail');
       var tab = this.tab;
       $('book-kicker').classList.remove('hide');
@@ -596,6 +611,104 @@
       inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
       line('Be careful', inf.warn);
       line('Be kind', 'Put it back where you found it, so the next rockhound can find it too.');
+    },
+
+    /* ---------- v1.34: the Tree Book ---------- */
+    showLeaves: function () {
+      var grid = $('book-grid'), det = $('book-detail'), L = GG.Leaves;
+      cancelAnimationFrame(this._raf);
+      $('book-kicker').classList.remove('hide');
+      $('screen-book').setAttribute('data-book', 'leaves');
+      grid.style.display = 'grid'; det.style.display = 'none';
+      $('book-back').style.display = 'none';
+      $('book-tabs').style.display = '';
+      $('book-title').textContent = 'Tree Book';
+      document.querySelectorAll('#book-tabs .tab').forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-book') === 'leaves');
+      });
+      grid.innerHTML = '';
+      var all = L ? L.kinds() : [], got = L ? L.foundCount() : 0, D = L ? L.peek() : null, read = D ? D.read : 0;
+      $('progress').textContent = got + ' / ' + all.length;
+      var row = GG.el('div', '', null);
+      row.id = 'companion-row';
+      row.style.gridColumn = '1/-1';
+      var txt = GG.el('div', 'grow');
+      txt.innerHTML = read
+        ? '<b>' + got + ' of ' + all.length + ' trees worked out</b> from ' + read + (read === 1 ? ' fallen leaf.' : ' fallen leaves.')
+        : 'Look for a <b>twinkling leaf</b> under the trees in the woods, the rainforest, the orchard and up the mountain, and tap <b>LOOK</b>. '
+          + 'Use your tree kit to work out which tree it fell from, and every tree gets a page here.';
+      row.appendChild(txt);
+      grid.appendChild(row);
+      all.forEach(function (k) {
+        var has = L.has(k), inf = L.info(k);
+        var cell = GG.el('div', 'bugcell leaf' + (has ? ' got' : ''));
+        cell.setAttribute('data-leaf', k);
+        var cv = document.createElement('canvas');
+        cv.width = 168; cv.height = 108;
+        cv.style.width = '100%'; cv.style.height = '54px';
+        GG.LeafArt.leaf(cv.getContext('2d'), k, 84, 54, 100, { grey: !has, rot: GG.LeafArt.isSprig(k) ? 1.2 : 0.5 });
+        cell.appendChild(cv);
+        cell.appendChild(GG.el('div', 'nm', has ? inf.name : '???'));
+        if (has) cell.appendChild(GG.el('div', 'cnt', '×' + L.times(k)));
+        cell.addEventListener('click', function () {
+          GG.Sfx.click();
+          if (has) Book.showLeafPage(k);
+          else {
+            var pl = L.placesFor(k);
+            GG.UI.toast('Not found yet. Look under the trees at ' +
+              (pl.length > 1 ? pl.slice(0, -1).join(', ') + ' or ' + pl[pl.length - 1] : pl[0]) + '.', 3600);
+          }
+        });
+        grid.appendChild(cell);
+      });
+    },
+
+    showLeafPage: function (k) {
+      var grid = $('book-grid'), det = $('book-detail'), L = GG.Leaves, inf = L.info(k), D = L.peek();
+      var body = document.querySelector('#screen-book .body');
+      if (body && grid.style.display !== 'none') this._gridScroll = body.scrollTop;
+      cancelAnimationFrame(this._raf);
+      grid.style.display = 'none'; det.style.display = 'block';
+      if (body) body.scrollTop = 0;
+      $('book-back').style.display = 'block';
+      $('book-back').textContent = 'All the trees';
+      $('book-tabs').style.display = 'none';
+      $('screen-book').setAttribute('data-book', 'leaves');
+      det.innerHTML = '';
+      var cv = GG.el('canvas'); cv.id = 'leaf-art';
+      cv.width = 640; cv.height = 300;
+      det.appendChild(cv);
+      L.drawBig(cv, k);
+      var h = GG.el('h2', null, inf.name);
+      h.style.margin = '10px 0 2px'; h.style.fontSize = '21px';
+      det.appendChild(h);
+      var meta = GG.el('div', 'meta'), n = L.times(k);
+      var where = ((D && D.where && D.where[k]) || []).map(function (pl) { return L.placeName(pl); });
+      meta.appendChild(GG.el('span', 'tag', 'A ' + inf.kind));
+      if (where.length) meta.appendChild(GG.el('span', 'tag', 'Found at: ' + where.join(', ')));
+      meta.appendChild(GG.el('span', 'tag', 'Worked out: ' + n + ' time' + (n === 1 ? '' : 's')));
+      det.appendChild(meta);
+      function line(head, text) {
+        if (!text) return;
+        var l = GG.el('div', 'factline');
+        l.innerHTML = '<b>' + head + '</b> ';
+        l.appendChild(document.createTextNode(text));
+        det.appendChild(l);
+      }
+      line('How to tell', inf.tell);
+      var tb = GG.el('div', 'rk-booktable');
+      tb.appendChild(GG.el('b', null, 'Your tree kit says'));
+      var tab = GG.el('div', 'rk-table');
+      L.fillTable(tab, k);
+      tb.appendChild(tab);
+      det.appendChild(tb);
+      var sc = GG.el('canvas'); sc.id = 'leaf-shape';
+      sc.width = 640; sc.height = 300;
+      sc.style.width = '100%'; sc.style.height = 'auto'; sc.style.borderRadius = '14px'; sc.style.margin = '6px 0';
+      det.appendChild(sc);
+      GG.LeafArt.shape(sc.getContext('2d'), k, 0, 0, 640, 300);
+      inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
+      line('Be kind', 'Pick up leaves that have fallen, and leave the growing ones on the tree.');
     },
 
     /* a little basket at the top of the Fruit tab, saying what picking is for */
