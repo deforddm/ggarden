@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.34.0)
+## Since v1.24 (to v1.34.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -90,6 +90,11 @@ checks something happens.
   trees. A spot keeps its tree for good; `GG.LEAF_TREES` maps each tree prop
   to the real trees it can be. `leaves.js`, `src/render/leafart.js`,
   `tests/v134leaves.js`.
+* **Clear sound (v1.34.1)** - a 90 Hz rumble filter before the limiter (phone
+  speakers buzz on what they cannot play), the music's bass and pad lifted an
+  octave, a slower limiter attack, `latencyHint: 'playback'`, ambience beds
+  that only touch their volume when it changes and switch off after 3 s of
+  silence, and the sound paused while the game is hidden. `tests/v1341sound.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
