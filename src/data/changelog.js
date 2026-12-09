@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.1';
+  GG.VERSION = '1.33.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.2', title: 'The whole garden, every time',
+      lines: [
+        'Fixed: coming back to the game could show the garden drawn small in the top corner, with dark all round it. The game now checks its picture is the right size twice a second and mends it straight away.',
+        'Long messages near the bottom of the screen, like the one by animal tracks you already worked out, now fit on the screen instead of running off both sides.',
+        'Looking under a stone: what you find no longer comes up in a heap on top of each other, or on top of you. They sit side by side beside the stone, take their time, and long ones like the centipede are a better size.'
+      ]
+    },
     {
       v: '1.33.1', title: 'Clear pictures',
       lines: [
