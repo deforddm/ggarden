@@ -103,16 +103,21 @@
 
       /* the pad: one long soft chord per bar */
       if (inBar === 0) {
+        /* v1.34.1: the root stays low and the other two notes of the chord
+           go up an octave, where a phone can actually play them */
         for (var i = 0; i < chord.length; i++) {
-          this._note(root * semis(chord[i]) * 0.5, t, spbOf(mood) * 4.1,
-            'sine', mood.pad * (i === 0 ? 0.5 : 0.30), 0.5);
+          this._note(root * semis(chord[i]) * (i === 0 ? 0.5 : 1), t, spbOf(mood) * 4.1,
+            'sine', mood.pad * (i === 0 ? 0.42 : 0.24), 0.5);
         }
       }
 
-      /* the bass, on the one and the three */
+      /* the bass, on the one and the three. v1.34.1: an octave higher than
+         it was (49 Hz at night, lower than a phone can play), and a triangle
+         rather than a pure sine, so its overtones carry the note even on a
+         small speaker */
       if (inBar === 0 || inBar === 4) {
-        this._note(root * semis(chord[0]) * 0.25, t, spbOf(mood) * 1.3,
-          'sine', mood.pad * 0.55, 0.02);
+        this._note(root * semis(chord[0]) * 0.5, t, spbOf(mood) * 1.3,
+          'triangle', mood.pad * 0.34, 0.02);
       }
 
       /* the tune: a little pentatonic walk that changes every phrase */

@@ -70,7 +70,29 @@
     this.level += (this.target - this.level) * k;
     /* below a whisper, go properly silent rather than nearly silent */
     var lv = this.level < 0.02 ? 0 : this.level;
-    this.nodes.gain.gain.setTargetAtTime(lv * this.opts.max, a.currentTime, 0.08);
+    /* v1.34.1: the volume is only told when it has really changed, a few
+       times a second at most. It used to be told every frame, seven beds at
+       sixty frames a second, and every one of those is work for the part of
+       the phone that makes the sound. */
+    this._t = (this._t || 0) + dt;
+    var v = lv * this.opts.max, last = this._sent == null ? -1 : this._sent;
+    if (Math.abs(v - last) > this.opts.max * 0.004 && (this._t >= 0.1 || v === 0 || last < 0)) {
+      this.nodes.gain.gain.setTargetAtTime(v, a.currentTime, 0.12);
+      this._sent = v; this._t = 0;
+    }
+    /* a bed that has been silent for a few seconds is switched off
+       altogether, so the phone is not making noise nobody can hear; it is
+       built again the moment it is wanted */
+    this._quiet = (v === 0 && this.target <= 0.004) ? (this._quiet || 0) + dt : 0;
+    if (this._quiet > 3) this.release();
+  };
+  Bed.prototype.release = function () {
+    var N = this.nodes;
+    if (!N) return;
+    try { N.src.stop(); } catch (e) { /* already */ }
+    try { if (N.lfo) N.lfo.stop(); } catch (e2) { /* already */ }
+    try { N.gain.disconnect(); } catch (e3) { /* already */ }
+    this.nodes = null; this._sent = null; this._quiet = 0; this.level = 0;
   };
 
   /* ---------- a voice that chirps now and then ---------- */

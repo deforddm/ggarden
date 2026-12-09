@@ -17,17 +17,33 @@
      context is given - the real one, or (for the tests) an offline one
      that renders to a buffer so the result can be measured. */
   var LIM_TRIM = 0.634;   // measured: this limiter lifts quiet sound by 1.577
+  var HP_HZ = 90;         // v1.34.1: the rumble filter (see wire)
   function wire(c) {
     master = c.createGain(); master.gain.value = 1;
     /* v1.25: a gentle limiter last of all. A catch jingle on top of the
        music and the surf could add up past full scale, and a clipped peak
        is heard as a crackle. */
+    /* v1.34.1: before the limiter, the deep rumble goes. A phone's little
+       speaker cannot play anything much under 100 Hz, and most of the night
+       music and the wind, surf and hearth noise used to live down there: the
+       speaker strains at what it cannot play and buzzes, which is heard as a
+       scratchy sound. Nothing she could actually hear is taken away. */
+    var into = c.destination;
     try {
       var lim = c.createDynamicsCompressor();
-      lim.threshold.value = -9; lim.knee.value = 10; lim.ratio.value = 8; lim.attack.value = 0.004; lim.release.value = 0.18;
+      /* the attack is slower than it was (4 ms): fast enough to catch a
+         peak, but no longer quick enough to follow the shape of a low note
+         and bend it, which is a buzz of its own */
+      lim.threshold.value = -9; lim.knee.value = 10; lim.ratio.value = 8; lim.attack.value = 0.012; lim.release.value = 0.25;
       var trim = c.createGain(); trim.gain.value = LIM_TRIM;   // a compressor adds make-up gain of its own; take it back off
-      master.connect(lim); lim.connect(trim); trim.connect(c.destination);
-    } catch (e) { master.connect(c.destination); }
+      lim.connect(trim); trim.connect(c.destination);
+      into = lim;
+    } catch (e) { into = c.destination; }
+    try {
+      var hp = c.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = HP_HZ; hp.Q.value = 0.707;
+      master.connect(hp); hp.connect(into);
+    } catch (e2) { master.connect(into); }
     busSfx = c.createGain(); busSfx.connect(master);
     busMusic = c.createGain(); busMusic.connect(master);
     busAmb = c.createGain(); busAmb.connect(master);
@@ -51,7 +67,11 @@
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      ctx = new AC();
+      /* v1.34.1: ask for the steady kind of sound, not the quickest. On a
+         phone the quickest means a tiny buffer, and when the game is busy
+         drawing the sound runs dry for a moment: a crackle. A few
+         hundredths of a second later is not something she will notice. */
+      try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); }
       wire(ctx);
     }
     if (ctx.state === 'suspended' && ctx.resume && !ctx.startRendering) ctx.resume();   // not an offline one
@@ -115,6 +135,17 @@
       busMusic.gain.setTargetAtTime(vol('music') * 0.8, t, 0.3);
       busAmb.gain.setTargetAtTime(vol('ambience') * 0.75, t, 0.3);
     },
+    /* v1.34.1: hush everything while the game is out of sight, and wake it
+       when she comes back (a tap wakes it too, if the phone says no) */
+    pause: function (on) {
+      if (!ctx) return null;
+      try {
+        if (on) { if (ctx.state === 'running' && ctx.suspend) return ctx.suspend(); }
+        else if (ctx.state !== 'running' && ctx.resume) return ctx.resume();
+      } catch (e) { /* not allowed yet */ }
+      return null;
+    },
+    _hp: function () { return HP_HZ; },
     /* Ducked while a panel is open, so menus are quiet. */
     duck: function (on) {
       if (!ctx) return;
