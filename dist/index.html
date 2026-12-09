@@ -1139,6 +1139,60 @@ ul.tips li{margin-bottom:3px}
 .favrow .why.hotelreal{margin-top:3px;color:var(--ink)}
 .favrow .why.hotelraised{margin-top:3px;color:#2f7d24;font-weight:800}
 
+/* v1.34: leaf detective */
+#lf-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px}
+#lf-stage{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:12px}
+#lf-qrow{margin:8px 2px 2px}
+#lf-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+#lf-kick.new{color:#d23a7a}
+#lf-q{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 0 3px}
+#lf-hint{font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35}
+.lf-sub{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#3f7a3a;margin:10px 2px 5px}
+#lf-kit{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#lf-kit .lf-tool{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 6px;min-width:0}
+#lf-kit .lf-ico{width:34px;height:34px}
+#lf-kit .lf-tname{font-size:11.5px;font-weight:800;line-height:1.1;text-align:center}
+#lf-kit .lf-tool.used{background:#eef6e6}
+#lf-kit .lf-tool.on{border-color:#4f8a3c;background:#e4f3d6;box-shadow:0 0 0 2px rgba(79,138,60,.35)}
+#lf-notes{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#lf-notes li{background:#f1f6ea;border-radius:10px;padding:5px 9px;margin:4px 0}
+#lf-notes li.on{background:#e2f0cf}
+#lf-notes b{color:#3f7a3a}
+#lf-acts{display:flex;flex-wrap:wrap;gap:8px}
+#lf-acts .lf-pick{flex:1 1 30%;min-width:96px;display:flex;align-items:center;justify-content:center;padding:10px 6px;position:relative}
+#lf-acts .lf-who{font-size:14px;font-weight:800;line-height:1.15;text-align:center}
+#lf-acts .lf-mark{position:absolute;top:3px;right:7px;font-size:15px;font-weight:900}
+#lf-acts .lf-pick.wrong{opacity:.45;filter:grayscale(1)}
+#lf-acts .lf-pick.wrong .lf-mark{color:#a33a1a}
+#lf-acts .lf-pick.right{border-color:var(--green);background:#eafbe4}
+#lf-acts .lf-pick.right .lf-mark{color:#2f8a2a}
+#lf-acts .lf-pick:disabled{cursor:default}
+#lf-acts .lf-pick.right:disabled{opacity:1;filter:none}
+#lf-acts .lf-pick:disabled:not(.right):not(.wrong){opacity:.55}
+#lf-say{font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;margin:10px 0 0;line-height:1.4}
+#lf-say.no{color:#8a4a12;background:#fff3df}
+#lf-say.yes{color:#1f6b45;background:#e7f6ec;font-size:14.5px}
+#lf-info{background:#fff;border:2px solid var(--line);border-left:6px solid #4f8a3c;border-radius:18px;padding:10px 12px;margin:10px 0 12px}
+#lf-infotop{display:flex;align-items:center;gap:10px}
+#lf-pic{width:56px;height:56px;flex:none}
+#lf-name{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1;color:var(--ink)}
+#lf-kind{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3;margin-top:2px}
+#lf-tell{font-size:13px;font-weight:800;color:var(--ink);line-height:1.4;margin:8px 0 6px}
+#lf-facts{margin:0 2px 6px;padding-left:20px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#lf-facts li{margin:3px 0}
+#lf-book{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.35}
+#lf-rules{margin:0 2px 10px;padding-left:22px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#lf-rules li{margin:2px 0}
+#lf-kinds .lfrow canvas{width:56px;height:56px;flex:none}
+#screen-book[data-book="leaves"]{--hdr1:#a9d68a;--hdr2:#4f8a3c;--hdr3:#36652a;--bk:#4f8a3c;--bkl:#e4f1d6;--bkd:#36652a}
+.tab[data-book="leaves"]{--tab1:#a9d68a;--tab2:#4f8a3c;--tab3:#36652a}
+@media (max-width:400px){#lf-kit{gap:4px}#lf-kit .lf-tname{font-size:10.5px}}
+.favrow.lfrow{cursor:default;border-left-color:#4f8a3c}
+.favrow.lfrow.done{cursor:pointer}
+.favrow.lfrow.on{box-shadow:0 0 0 3px rgba(79,138,60,.35)}
+.bugcell.leaf canvas{display:block;margin:0 auto}
+#leaf-art{width:100%;height:auto;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 0 #e4f1d6,0 8px 18px rgba(0,0,0,.12);display:block}
+
 </style>
 </head>
 <body>
@@ -1341,6 +1395,7 @@ ul.tips li{margin-bottom:3px}
           <div class="tab" data-book="stars">Stars</div>
           <div class="tab" data-book="pond">Pond</div>
           <div class="tab" data-book="rocks">Rocks</div>
+          <div class="tab" data-book="leaves">Trees</div>
         </div>
         <div id="book-grid"></div>
         <div id="book-detail"></div>
@@ -1575,6 +1630,47 @@ ul.tips li{margin-bottom:3px}
         <div id="rk-kinds"></div>
       </div>
       <footer><button class="btn primary grow" id="rk-back" data-close="screen-rocks">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.34: leaf detective (src/game/leaves.js fills it) -->
+  <div class="panel hidden" id="screen-leaves">
+    <div class="sheet">
+      <header><h2>Leaf Detective</h2><button class="x" data-close="screen-leaves">&times;</button></header>
+      <div class="body">
+        <div id="lf-card">
+          <canvas id="lf-stage" width="600" height="300"></canvas>
+          <div id="lf-qrow">
+            <div class="kick" id="lf-kick"></div>
+            <div id="lf-q"></div>
+            <div id="lf-hint"></div>
+          </div>
+          <div class="lf-sub">Your tree kit</div>
+          <div id="lf-kit"></div>
+          <ul id="lf-notes"></ul>
+          <div class="lf-sub">Which tree is it?</div>
+          <div id="lf-acts"></div>
+          <div id="lf-say"></div>
+        </div>
+        <div id="lf-info">
+          <div id="lf-infotop">
+            <canvas id="lf-pic" width="112" height="112"></canvas>
+            <div class="grow">
+              <div id="lf-name"></div>
+              <div id="lf-kind"></div>
+            </div>
+          </div>
+          <div id="lf-tell"></div>
+          <div id="lf-table" class="rk-table"></div>
+          <ul id="lf-facts"></ul>
+          <div id="lf-book"></div>
+        </div>
+        <div class="favhead">How to be a leaf detective</div>
+        <ol id="lf-rules"></ol>
+        <div class="favhead">Trees you have worked out</div>
+        <div class="note" id="lf-count" style="margin:0 2px 8px"></div>
+        <div id="lf-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" id="lf-back" data-close="screen-leaves">Back to the garden</button></footer>
     </div>
   </div>
   <div class="panel hidden" id="screen-rank">
@@ -3490,9 +3586,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.3';
+  GG.VERSION = '1.34.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.34.0', title: 'Leaf detective',
+      lines: [
+        'Fallen leaves now lie twinkling under some of the trees: in the Whispering Woods and the Mossy Rainforest, the Apple Orchard and the Cherry Grove, the Oak Savanna, by the river, up Cloudtop Ridge, in the Spruce Taiga and out on the Lichen Tundra.',
+        'Tap one to find out which tree it fell from, using your tree kit: a hand lens for the edge and the back of the leaf, counting the lobes or the needles, looking up at the whole tree, a crayon rubbing of the bark, and looking down for seeds, cones and fruit.',
+        'There are fifteen trees to work out, from the bigleaf maple with the biggest maple leaves of all to the Douglas-fir with mouse tails on its cones, the western hemlock (Washington’s state tree) and the tiny arctic willow you could step over.',
+        'There is an eighth book on your shelf: the Tree Book. Every tree you work out gets a page, with its leaf, its seeds, a picture of the whole tree and true facts about it.'
+      ]
+    },
     {
       v: '1.33.3', title: 'A little tidy-up',
       lines: [
@@ -10734,6 +10839,316 @@ ul.tips li{margin-bottom:3px}
   ];
 })(window.GG = window.GG || {});
 
+/* ==== src/data/leaves.js ==== */
+/* Guin's Garden - v1.34: leaf detective.
+
+   Under some of the trees on the island a fallen leaf (or a sprig, or a
+   little spray of scales) lies twinkling each day. She picks it up and uses
+   her tree kit to work out which tree it came from: a hand lens for the
+   edge, counting the lobes or the needles, looking up at the whole tree, a
+   crayon rubbing of the bark, and looking down for the seeds, cones and
+   fruit underneath. Then it goes in her Tree Book.
+
+   Every clue and fact here was checked (December 2026):
+   - Slater Museum, University of Puget Sound (red alder, bigleaf maple,
+     western hemlock); National Park Service (bigleaf maple, Douglas-fir)
+   - Virginia Tech Dendrology (western redcedar, vine maple, subalpine fir,
+     black cottonwood, apple); UW Bothell Wetland (western redcedar, vine
+     maple, Pacific willow, black cottonwood)
+   - Washington State Capitol (Garry oak; western hemlock, state tree 1947)
+   - Oregon Department of Forestry (Sitka spruce); World Resources Institute
+     (Sitka spruce guitars); Portland Urban Forestry (Douglas-fir; cherries:
+     the red glands on the leaf stalk and the sideways lenticels)
+   - UW Tree Tour (Douglas-fir cones); UW Cherry Blossoms (the Quad's 29
+     Yoshino cherries); Nature, 14 September 2006 (the black cottonwood
+     genome); USDA Plants (Pacific willow, salicin)
+   - Nature Conservancy of Canada and USDA FEIS (black spruce); Wikipedia
+     (arctic willow; Washington's share of US apples, 60% in 2022)
+
+   Each clue is [short, long]: the short one goes in the little table, the
+   long one is what she reads when she tries that part of the kit.
+   lens:  the edge and the underside, close up
+   count: lobes, or how the needles grow
+   up:    the shape of the whole tree
+   bark:  the bark rubbing
+   down:  what lies under the tree: seeds, cones, fruit
+   tell:  what gives it away, shown when she picks the wrong tree
+   alike: the trees most easily mixed up with it, for the choices */
+(function (GG) {
+  'use strict';
+
+  GG.LEAF_KIT = [
+    { id: 'lens', name: 'Hand lens' },
+    { id: 'count', name: 'Count' },
+    { id: 'up', name: 'Look up' },
+    { id: 'bark', name: 'Bark rubbing' },
+    { id: 'down', name: 'Look down' }
+  ];
+
+  GG.LEAVES = {
+    bigleafMaple: {
+      name: 'Bigleaf maple', kind: 'broadleaf tree',
+      lens: ['a few big blunt points', 'The edge is smooth between a few big, blunt points, with little extra lobes on the big ones.'],
+      count: ['5 big lobes', 'Five big lobes, spread like the fingers of a hand. And it is huge: up to 30 cm across!'],
+      up: ['tall and wide, draped in moss', 'A tall, wide tree. In the woods it is the one most likely to be draped in moss, lichens and ferns.'],
+      bark: ['long ridges', 'Grey-brown, with long ridges running up and down the trunk.'],
+      down: ['helicopter seeds in a V', 'Pairs of winged seeds joined in a V. On a windy day they spin down like little helicopters.'],
+      tell: 'Five big lobes, and the biggest leaf of any maple: up to 30 cm across.',
+      facts: [
+        'Its leaves are the biggest of any maple, up to 30 cm (12 inches) across.',
+        'So much moss grows on its branches that the tree grows tiny roots, called canopy roots, into the soil up in the moss!',
+        'Some tribes called it the paddle tree, because its wood makes good canoe paddles.',
+        'Its sap can be boiled down into maple syrup.'
+      ],
+      alike: ['vineMaple', 'garryOak', 'blackCottonwood']
+    },
+    vineMaple: {
+      name: 'Vine maple', kind: 'small tree',
+      lens: ['toothed, soft hairs below', 'Little teeth all round the edge, and soft hairs underneath.'],
+      count: ['7 to 9 short lobes', 'Seven to nine short lobes around a round leaf, like a fan or a little sun.'],
+      up: ['many bendy stems in arches', 'Not one trunk but lots of thin stems, bending over in arches and tangles.'],
+      bark: ['thin, smooth, green', 'Thin, smooth and greenish, often with moss growing on it.'],
+      down: ['helicopter seeds spread flat', 'Pairs of winged seeds with their wings spread out flat, straight across, often bright red.'],
+      tell: 'A round leaf with 7 to 9 short lobes, on a bendy tree with many stems.',
+      facts: [
+        'Its two seed wings spread out in a straight line, like the arms of a scarecrow.',
+        'In sunny spots it turns bright red in autumn. In the shade it turns yellow.',
+        'Old plants bend over in graceful arches, and branches that reach the ground can grow new roots.'
+      ],
+      alike: ['bigleafMaple', 'garryOak']
+    },
+    garryOak: {
+      name: 'Garry oak', kind: 'broadleaf tree',
+      lens: ['no teeth, round lobes, leathery', 'No teeth and no points: every lobe is round. The leaf is thick and leathery, and shiny on top.'],
+      count: ['5 to 7 round lobes', 'Deep, rounded lobes down both sides, usually 5 to 7, like puffy fingers.'],
+      up: ['round crown, twisty branches', 'A broad, rounded crown on twisting branches, often standing alone in a grassy field.'],
+      bark: ['rough grey ridges', 'Grey, rough and ridged.'],
+      down: ['acorns in scaly cups', 'Acorns, each one sitting in a little scaly cup.'],
+      tell: 'Rounded lobes with no points at all, and acorns underneath.',
+      facts: [
+        'It is the only oak tree that grows wild in Washington. It is also called the Oregon white oak.',
+        'A Garry oak can live for 500 years.',
+        'Acorns were an important food for Native peoples in Washington.'
+      ],
+      alike: ['bigleafMaple', 'vineMaple', 'redAlder']
+    },
+    redAlder: {
+      name: 'Red alder', kind: 'broadleaf tree',
+      lens: ['blunt teeth, edge rolled under', 'Blunt teeth all round, and the very edge is rolled under. Run a finger along it to feel the little curl!'],
+      count: ['one oval leaf, no lobes', 'One oval leaf with no lobes, up to 15 cm long.'],
+      up: ['tall and straight', 'A tall, straight tree, up to 30 m, often in sunny clearings and by water.'],
+      bark: ['smooth grey, pale lichen spots', 'Thin, smooth and grey, often splotched with pale patches of lichen.'],
+      down: ['tiny woody "cones"', 'Little woody cone shapes about 2 cm long. Alder has leaves, not needles, but its seeds grow in these tiny cones.'],
+      tell: 'An oval, toothed leaf with its edge rolled under, and tiny cones on a tree with leaves.',
+      facts: [
+        'Scrape its inner bark and it turns rusty red. That is how it got its name!',
+        'Bacteria living in little bumps on its roots help it put nitrogen into the soil, which feeds poor ground so other plants can grow.',
+        'It is the biggest kind of alder in the world.',
+        'Its little cones stay on the tree all winter.'
+      ],
+      alike: ['blackCottonwood', 'apple', 'cherry']
+    },
+    blackCottonwood: {
+      name: 'Black cottonwood', kind: 'broadleaf tree',
+      lens: ['fine wavy teeth, silvery below', 'Fine, wavy teeth along the edge, and the back of the leaf is pale and silvery.'],
+      count: ['one triangle leaf, no lobes', 'One leaf shaped like a triangle or a heart, with no lobes.'],
+      up: ['very tall, by rivers', 'A very tall tree by rivers: the tallest tree with leaves in the West.'],
+      bark: ['deep furrows', 'Old trunks have deep furrows and flat ridges.'],
+      down: ['seeds on white fluff', 'In late spring tiny seeds float down on white fluff, like cotton. That is how it got its name!'],
+      tell: 'A triangle or heart-shaped leaf, silvery underneath, and seeds on cottony fluff.',
+      facts: [
+        'Its pointed spring buds are sticky, and smell sweet, like balsam.',
+        'In 2006 it became the first tree to have all its genes read by scientists: more than 45,000 of them!',
+        'It can grow 50 m tall, the tallest tree with leaves (not needles) in the West.'
+      ],
+      alike: ['redAlder', 'pacificWillow', 'apple']
+    },
+    pacificWillow: {
+      name: 'Pacific willow', kind: 'broadleaf tree',
+      lens: ['tiny teeth, shiny', 'Tiny teeth along the edge. It is shiny dark green on top and paler underneath.'],
+      count: ['one long, thin leaf', 'One long, thin leaf, 5 to 10 cm long, with a pointed tip.'],
+      up: ['several stems, by water', 'Often several stems together, growing right beside streams and wetlands.'],
+      bark: ['scaly plates', 'Grey-brown, furrowed into broad, flat, scaly plates. New twigs are bright yellow.'],
+      down: ['catkins and silky seeds', 'Catkins in spring, and tiny seeds that blow away on silky hairs.'],
+      tell: 'A long, thin, shiny leaf, on a tree growing beside the water.',
+      facts: [
+        'Willows make a stuff called salicin, a close cousin of aspirin.',
+        'Its seeds blow away on silky hairs, like a cottonwood’s.',
+        'Its new twigs are bright yellow.'
+      ],
+      alike: ['arcticWillow', 'cherry', 'blackCottonwood']
+    },
+    arcticWillow: {
+      name: 'Arctic willow', kind: 'tiny tree',
+      lens: ['smooth edge, silky hairs', 'A smooth edge with no teeth, and silky hairs on the young leaves.'],
+      count: ['one small oval leaf', 'One small, oval leaf, much smaller than your hand.'],
+      up: ['a tree you can step over!', 'It creeps flat along the ground, usually only about 15 cm tall. You could step right over it!'],
+      bark: ['thin creeping twigs', 'Thin, knobbly twigs creeping over the ground.'],
+      down: ['catkins standing up', 'Fuzzy catkins standing straight up from the twigs.'],
+      tell: 'A willow so small it creeps along the ground, out on the tundra.',
+      facts: [
+        'It is the northernmost woody plant in the world. It grows right up on the north coast of Greenland.',
+        'Muskoxen, caribou, Arctic hares and lemmings nibble its bark and twigs.',
+        'One arctic willow in Greenland was 236 years old, and still tiny!'
+      ],
+      alike: ['pacificWillow', 'apple', 'redAlder']
+    },
+    apple: {
+      name: 'Apple tree', kind: 'fruit tree',
+      lens: ['fine teeth, fuzzy underneath', 'Fine little teeth on the edge, and soft white fuzz underneath.'],
+      count: ['one oval leaf, no lobes', 'One oval leaf with no lobes, about as long as your finger.'],
+      up: ['short, round and spreading', 'A short tree with a round, spreading crown that is easy to reach into.'],
+      bark: ['thin and scaly', 'Smooth when it is young, then thin and scaly.'],
+      down: ['apples!', 'Fallen apples! And in spring, white and pink flowers with 5 petals.'],
+      tell: 'An oval, toothed leaf that is fuzzy underneath, and apples on the ground.',
+      facts: [
+        'Washington grows more apples than any other state: 60 out of every 100 apples grown in the USA!',
+        'Apple flowers have 5 petals, white to pink, in spring.',
+        'Apples are in the rose family, and so are cherries.'
+      ],
+      alike: ['cherry', 'redAlder', 'blackCottonwood']
+    },
+    cherry: {
+      name: 'Flowering cherry', kind: 'broadleaf tree',
+      lens: ['tiny teeth, red bumps on the stalk', 'Tiny sharp teeth on the edge. Now look at the stalk: two little red bumps, called glands!'],
+      count: ['one oval leaf, long tip', 'One oval leaf with no lobes and a long, pointed tip.'],
+      up: ['wide and rounded, pink in spring', 'A wide, rounded tree, covered in pale pink blossom in spring.'],
+      bark: ['shiny, with sideways stripes', 'Smooth, grey and shiny, with little stripes running sideways around the trunk.'],
+      down: ['pink petals', 'Drifts of pale pink petals in spring.'],
+      tell: 'Shiny bark with stripes going sideways, and two tiny red bumps on the leaf stalk.',
+      facts: [
+        'There are 29 Yoshino cherry trees in the Quad at the University of Washington in Seattle, about 90 years old. Crowds come to see them bloom every spring.',
+        'The sideways stripes on its bark are called lenticels. They let air into the trunk.',
+        'Cherries, plums and peaches are cousins: each fruit has a hard stone inside.'
+      ],
+      alike: ['apple', 'redAlder', 'pacificWillow']
+    },
+    douglasFir: {
+      name: 'Douglas-fir', kind: 'conifer',
+      lens: ['soft, flat, red-brown buds', 'Flat, soft needles, and pointy red-brown buds on the tips of the twigs.'],
+      count: ['needles one by one, all round', 'Single needles, about 2.5 cm long, growing all the way around the twig.'],
+      up: ['very tall, branches high up', 'Very tall and dark, with no low branches: the trunk goes up like a telephone pole.'],
+      bark: ['very thick, corky, deep', 'Very thick, dark and corky, with deep furrows.'],
+      down: ['cones with mouse tails!', 'Hanging cones 7 to 10 cm long, with three-pointed bracts poking out: like the back half of a mouse, two feet and a tail!'],
+      tell: 'Cones with little three-pointed "mouse tails" poking out of them.',
+      facts: [
+        'It is not a true fir! Its scientific name means "false hemlock".',
+        'An Indigenous story tells of mice hiding in its cones to escape a forest fire. You can still see their feet and tails.',
+        'It is the second tallest kind of tree in the world, after the coast redwood.',
+        'Its thick, corky bark protects big trees from fire. It is Oregon’s state tree.'
+      ],
+      alike: ['westernHemlock', 'sitkaSpruce', 'subalpineFir']
+    },
+    westernHemlock: {
+      name: 'Western hemlock', kind: 'conifer',
+      lens: ['blunt, two white stripes below', 'Flat, blunt needles, dark green on top with two white stripes underneath.'],
+      count: ['short needles, mixed lengths', 'Short, flat needles from 5 to 20 mm, long and short ones mixed together.'],
+      up: ['the top droops over!', 'The tip at the very top of the tree flops over, like a fishing rod with a fish on the line.'],
+      bark: ['fine furrows', 'Brown, with fine furrows running up and down.'],
+      down: ['tiny cones', 'Tiny cones, only about 2 cm long.'],
+      tell: 'A droopy top, and short needles of lots of different lengths.',
+      facts: [
+        'It is Washington’s state tree, chosen in 1947.',
+        'It is the main tree of the old-growth forests of the Pacific Northwest.',
+        'It can grow 60 m tall, but its cones are only about 2 cm long.'
+      ],
+      alike: ['douglasFir', 'westernRedcedar', 'subalpineFir']
+    },
+    westernRedcedar: {
+      name: 'Western redcedar', kind: 'conifer',
+      lens: ['white butterflies underneath', 'Turn the spray over: there are little white marks on the back, shaped like butterflies or bow ties.'],
+      count: ['scales, not needles!', 'No needles at all: tiny scales pressed flat in pairs, making flat, lacy sprays.'],
+      up: ['drooping, frond-like branches', 'Branches that droop down and curl up at the ends, and a trunk that spreads out wide at the bottom.'],
+      bark: ['stringy red-brown strips', 'Reddish-brown and stringy. It peels off in long strips.'],
+      down: ['tiny cones like rosebuds', 'Tiny cones about 1 cm long, pointing up from the branches like little rosebuds.'],
+      tell: 'Flat sprays of scales instead of needles, and stringy red bark.',
+      facts: [
+        'Native peoples of the Northwest coast often call it the tree of life. It gives wood for canoes and houses, and bark for baskets and clothes.',
+        'Its wood hardly rots, and moths stay away from its smell.',
+        'It can grow 60 m (200 feet) tall.'
+      ],
+      alike: ['westernHemlock', 'douglasFir']
+    },
+    sitkaSpruce: {
+      name: 'Sitka spruce', kind: 'conifer',
+      lens: ['stiff and very sharp: ouch!', 'Stiff, and so sharp they prickle. Shake hands with a spruce branch and you will know!'],
+      count: ['needles one by one, on pegs', 'Single needles, 2.5 to 4 cm long, each on its own tiny woody peg.'],
+      up: ['huge, wide at the bottom', 'A huge cone-shaped tree with a straight trunk that flares out wide at the bottom.'],
+      bark: ['thin, scaly, purple-brown', 'Thin and scaly, purple-brown on old trees.'],
+      down: ['papery cones', 'Cones 3 to 10 cm long, with thin, papery scales.'],
+      tell: 'Needles so sharp they prickle, and cones with papery scales.',
+      facts: [
+        'It is the biggest kind of spruce in the world, and can live for 800 years.',
+        'Its wood is light and strong. It is used for the tops of guitars, and for violins and pianos.',
+        'Long ago, in the First World War, airplanes were built from its wood.'
+      ],
+      alike: ['blackSpruce', 'douglasFir', 'westernHemlock']
+    },
+    subalpineFir: {
+      name: 'Subalpine fir', kind: 'conifer',
+      lens: ['blunt tips, bluish-white', 'Flat needles with round, blunt tips and a bluish-white coat.'],
+      count: ['needles all curve upward', 'Single, flat needles about 2.5 cm long. They all curve up toward the sky, like a brush.'],
+      up: ['a very narrow spire', 'Very narrow and pointy, like a church spire, with branches right down to the ground.'],
+      bark: ['smooth, with resin blisters', 'Smooth and grey, with little blisters full of sticky resin.'],
+      down: ['hardly any cones!', 'Hardly any cones on the ground! Its purple cones stand straight up at the top of the tree and fall apart up there.'],
+      tell: 'Purple cones that stand up and fall apart up in the tree, on a very narrow spire.',
+      facts: [
+        'Fir cones stand up on the branches like candles, and fall apart before they can drop.',
+        'Squeeze a resin blister and out comes sticky, clear sap.',
+        'It grows high in the mountains, up where the trees stop.'
+      ],
+      alike: ['douglasFir', 'blackSpruce', 'westernHemlock']
+    },
+    blackSpruce: {
+      name: 'Black spruce', kind: 'conifer',
+      lens: ['short, stiff, blue-green', 'Short, stiff, blue-green needles.'],
+      count: ['short needles, every way', 'Short single needles pointing in every direction around the twig.'],
+      up: ['skinny, with a knob on top', 'A skinny tree with a bushy cluster of branches at the very top.'],
+      bark: ['thin and scaly', 'Thin, scaly and dark.'],
+      down: ['little egg-shaped cones', 'Small, purple-brown, egg-shaped cones, held tight shut in clusters near the top.'],
+      tell: 'A skinny spruce with a knob on top, and little cones that wait for a fire.',
+      facts: [
+        'Its cones can stay on the tree for up to 30 years. Many only open to drop their seeds after a forest fire.',
+        'Its lower branches can grow roots where moss covers them, and turn into new trees.',
+        'It is the tree of Newfoundland and Labrador, in Canada.'
+      ],
+      alike: ['sitkaSpruce', 'subalpineFir', 'douglasFir']
+    }
+  };
+
+  GG.LEAF_ORDER = ['bigleafMaple', 'vineMaple', 'garryOak', 'redAlder', 'blackCottonwood', 'pacificWillow',
+    'arcticWillow', 'apple', 'cherry', 'douglasFir', 'westernHemlock', 'westernRedcedar', 'sitkaSpruce',
+    'subalpineFir', 'blackSpruce'];
+
+  /* which trees on the map drop which leaves. A spot under a tree keeps
+     the same kind of tree for good; where a kind of tree on the map could
+     be more than one real tree, the spots take turns. */
+  GG.LEAF_TREES = {
+    tree: ['bigleafMaple', 'redAlder', 'blackCottonwood'],
+    pine: ['douglasFir', 'westernHemlock'],
+    mossyTrunk: ['bigleafMaple', 'westernRedcedar', 'sitkaSpruce'],
+    vineMaple: ['vineMaple'],
+    garryOak: ['garryOak'], cliffOak: ['garryOak'],
+    willow: ['pacificWillow'],
+    arcticWillow: ['arcticWillow'],
+    appleTree: ['apple'],
+    cherryTree: ['cherry'],
+    subalpineFir: ['subalpineFir'], krummholz: ['subalpineFir'],
+    blackSpruce: ['blackSpruce']
+  };
+  /* how many spots each kind of tree on the map gets */
+  GG.LEAF_CAP = { tree: 3, pine: 2, mossyTrunk: 3, vineMaple: 1, garryOak: 2, cliffOak: 0, willow: 2,
+    arcticWillow: 1, appleTree: 1, cherryTree: 1, subalpineFir: 2, krummholz: 0, blackSpruce: 2 };
+
+  GG.LEAF_RULES = [
+    'Look at the whole leaf first. Does it have lobes, like fingers? Is it one plain leaf? Or is it needles, or scales?',
+    'Use the hand lens on the edge. Is it smooth, or does it have teeth? Is anything hiding underneath?',
+    'Look up at the whole tree, and make a bark rubbing: press paper on the trunk and rub with a crayon.',
+    'Look down! Seeds, cones and fruit are some of the best clues of all.',
+    'Leave the leaves on the tree. A fallen one is the one to keep.'
+  ];
+})(window.GG = window.GG || {});
+
 /* ==== src/data/looks.js ==== */
 /* v1.20 - who you play as. Every choice on the "My character" screen.
 
@@ -16952,6 +17367,926 @@ ul.tips li{margin-bottom:3px}
       c.fillRect(0, 0, cv.width, cv.height);
       c.restore();
     }
+  };
+})(window.GG = window.GG || {});
+
+/* ==== src/render/leafart.js ==== */
+/* Guin's Garden - v1.34: pictures for the leaf detective.
+
+   leaf(c, id, x, y, L, opt) paints one leaf (or a sprig of needles, or a
+   spray of cedar scales), about L pixels from the end of its stalk to its
+   tip, centred on x, y. opt: { rot, under, grey, seed }.
+     under: the back of it, where the white stripes, the silvery skin, the
+            fuzz and the cedar's little butterflies are.
+     grey:  a plain grey shape, for one not found yet.
+   seeds(c, id, x, y, s)   what lies under the tree, about s pixels across
+   shape(c, id, x, y, w, h) the whole tree in a little landscape
+   bark(id)                a crayon rubbing of the bark (a cached canvas)
+   tips(id)                the lobe tips, for counting (leaf units)
+   focus(id)               where the hand lens looks (leaf units)
+   at(id, x, y, L, p)      a point in leaf units, on the canvas
+
+   Every leaf is drawn from a recipe of numbers: how wide it is, where it is
+   widest, how blunt its base and tip are, and what its teeth are like. The
+   maples are drawn round from the top of the stalk, lobe by lobe. */
+(function (GG) {
+  'use strict';
+  var TAU = Math.PI * 2, PI = Math.PI;
+
+  /* ---------- the recipes ---------- */
+  var S = {
+    redAlder: { t: 'simple', W: 0.34, tw: 0.42, bp: 0.8, tp: 1.25, teeth: { n: 15, a: 0.026, k: 'double' }, pet: 0.2,
+      col: '#5b9a46', dark: '#3d7330', veins: 9, rolled: true },
+    apple: { t: 'simple', W: 0.3, tw: 0.42, bp: 1.0, tp: 1.35, teeth: { n: 26, a: 0.011, k: 'saw' }, pet: 0.26,
+      col: '#5da64a', dark: '#3f7e32', veins: 7, fuzz: true },
+    cherry: { t: 'simple', W: 0.27, tw: 0.46, bp: 1.0, tp: 2.0, teeth: { n: 34, a: 0.01, k: 'saw' }, pet: 0.24,
+      col: '#4e9a4a', dark: '#346f33', veins: 9, glands: true },
+    pacificWillow: { t: 'simple', W: 0.125, tw: 0.33, bp: 0.9, tp: 1.7, teeth: { n: 48, a: 0.005, k: 'saw' }, pet: 0.08,
+      col: '#4a9140', dark: '#2f6a2c', veins: 13, gloss: true },
+    arcticWillow: { t: 'simple', W: 0.38, tw: 0.5, bp: 0.75, tp: 0.85, teeth: null, pet: 0.12,
+      col: '#729e5c', dark: '#4d7540', veins: 5, hairs: true },
+    blackCottonwood: { t: 'simple', W: 0.44, tw: 0.2, bp: 0.42, tp: 1.75, teeth: { n: 19, a: 0.013, k: 'round' }, pet: 0.32,
+      col: '#4c984f', dark: '#2f6c36', veins: 7, silver: true },
+    garryOak: { t: 'oak', W: 0.4, tw: 0.6, bp: 1.15, tp: 0.55, lobes: 3.5, rin: 0.36, pet: 0.1,
+      col: '#4a853a', dark: '#2f5f26', gloss: true },
+    bigleafMaple: { t: 'palm', lobes: [[0, 1], [1.0, 0.92], [-1.0, 0.92], [1.98, 0.58], [-1.98, 0.58]], w: 0.62, q: 0.72,
+      rc: 0.36, extra: 0.09, pet: 0.75, col: '#64a446', dark: '#41782d' },
+    vineMaple: { t: 'palm', lobes: [[0, 1], [0.8, 0.99], [-0.8, 0.99], [1.6, 0.95], [-1.6, 0.95], [2.36, 0.86], [-2.36, 0.86]],
+      w: 0.56, q: 0.55, rc: 0.8, extra: 0, fine: 0.014, pet: 0.5, col: '#73b04a', dark: '#4c8130', hairs: true },
+    douglasFir: { t: 'sprig', col: '#2f6e45', lite: '#4e9364', pet: 0.1 },
+    westernHemlock: { t: 'sprig', col: '#2d6a40', lite: '#4c8e5c', pet: 0.1 },
+    westernRedcedar: { t: 'sprig', col: '#5a923c', lite: '#86b55a', pet: 0.1 },
+    sitkaSpruce: { t: 'sprig', col: '#5c8e5e', lite: '#8ab48a', pet: 0.1 },
+    subalpineFir: { t: 'sprig', col: '#4e7f7a', lite: '#8fb7b2', pet: 0.1 },
+    blackSpruce: { t: 'sprig', col: '#3f6c66', lite: '#6f9a92', pet: 0.1 }
+  };
+  var GREY = '#b9b3a6', GREY2 = '#a39c8e';
+
+  function rng(seed) { return GG.mulberry32(Math.floor(((seed || 0.5) % 1) * 1e6) + 11); }
+  function frac(v) { return v - Math.floor(v); }
+
+  /* ---------- simple leaves and the oak: a half-width along the midrib ---------- */
+  function prof(R, t) {
+    if (t <= 0 || t >= 1) return 0;
+    if (t < R.tw) return Math.pow(Math.sin(PI / 2 * t / R.tw), R.bp);
+    return Math.pow(Math.cos(PI / 2 * (t - R.tw) / (1 - R.tw)), R.tp);
+  }
+  function tooth(k, u) {
+    if (k === 'round') return Math.pow(Math.sin(PI * u), 0.6);
+    return u;   // a saw tooth, its point toward the tip
+  }
+  function halfW(R, t, side) {
+    var f = prof(R, t), w = R.W * f;
+    if (R.t === 'oak') {
+      var ph = side > 0 ? 0 : 0.035;
+      var s = Math.abs(Math.sin(PI * R.lobes * Math.max(0, t - ph) / (1 - ph)));
+      w *= R.rin + (1 - R.rin) * Math.pow(s, 0.45);
+      return w;
+    }
+    var T = R.teeth;
+    if (T) {
+      var fade = Math.min(1, f * 3.2) * Math.min(1, (1 - t) * 6);
+      var sh = tooth(T.k, frac(T.n * t + (side > 0 ? 0 : 0.5)));
+      if (T.k === 'double') sh = 0.62 * sh + 0.38 * tooth('saw', frac(T.n * 2 * t));
+      w += T.a * (sh - 1) * fade;
+    }
+    return Math.max(0, w);
+  }
+  var _outl = {};
+  function outline(id) {
+    if (_outl[id]) return _outl[id];
+    var R = S[id], pts = [], i, n, t;
+    if (R.t === 'palm') {
+      n = 360;
+      for (i = 0; i <= n; i++) {
+        var ph = -PI + 0.02 + (TAU - 0.04) * i / n, r = palmR(R, ph);
+        pts.push([r * Math.sin(ph), -r * Math.cos(ph)]);
+      }
+    } else {
+      n = R.teeth ? Math.max(120, R.teeth.n * 10) : (R.t === 'oak' ? 220 : 90);
+      for (i = 0; i <= n; i++) { t = i / n; pts.push([halfW(R, t, 1), -t]); }
+      for (i = n; i >= 0; i--) { t = i / n; pts.push([-halfW(R, t, -1), -t]); }
+    }
+    return (_outl[id] = pts);
+  }
+
+  /* ---------- maples: a radius all the way round from the top of the stalk ---------- */
+  function palmR(R, ph) {
+    var r = R.rc * (0.45 + 0.55 * Math.pow(Math.abs(Math.cos(ph / 2)), 0.7)), L = R.lobes;
+    for (var i = 0; i < L.length; i++) {
+      var d = (ph - L[i][0]) / R.w;
+      if (d > -1 && d < 1) {
+        var v = L[i][1] * Math.pow(1 - Math.abs(d), R.q);
+        /* the bigleaf's few big blunt points, part way down each lobe */
+        if (R.extra) v += R.extra * L[i][1] * Math.max(0, Math.sin(Math.abs(d) * PI * 2.2 - 0.6)) * (1 - Math.abs(d));
+        if (v > r) r = v;
+      }
+    }
+    if (R.fine) r -= R.fine * (1 - frac(ph * 84 / TAU)) * Math.min(1, (r - R.rc * 0.6) * 4);
+    return r;
+  }
+  function palmTips(R) {
+    return R.lobes.map(function (l) { return [l[1] * Math.sin(l[0]), -l[1] * Math.cos(l[0])]; });
+  }
+
+  /* ---------- the frame: leaf units onto the canvas ---------- */
+  /* simple leaves run from (0,0) at the top of the stalk to (0,-1) at the
+     tip, and the stalk hangs below to (0, pet). A maple is about 2 wide. */
+  function frame(id) {
+    var R = S[id];
+    if (R.t === 'palm') return { top: -1.04, bot: R.pet, cx: 0 };
+    if (R.t === 'sprig') return { top: -1.02, bot: 0.14, cx: 0 };
+    return { top: -1.0, bot: R.pet, cx: 0 };
+  }
+  function place(c, id, x, y, L, rot) {
+    var F = frame(id), sc = L / (F.bot - F.top);
+    c.translate(x, y);
+    if (rot) c.rotate(rot);
+    c.scale(sc, sc);
+    c.translate(-F.cx, -(F.top + F.bot) / 2);
+    return sc;
+  }
+
+  function pathOf(c, pts) {
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+  }
+
+  /* ---------- one broad leaf ---------- */
+  function broad(c, id, R, o, sc) {
+    var pts = outline(id), grey = o.grey, under = o.under;
+    var lw = 1 / sc;
+    /* the stalk */
+    var pet = R.pet;
+    c.lineCap = 'round';
+    c.strokeStyle = grey ? GREY2 : (id === 'cherry' || id === 'vineMaple' ? '#8a5a3a' : '#7c8a3a');
+    c.lineWidth = (R.t === 'palm' ? 0.045 : 0.03);
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0.02, pet * 0.5, -0.01, pet); c.stroke();
+    if (R.glands && !grey) {
+      c.fillStyle = '#c0392b';
+      c.beginPath(); c.arc(-0.024, 0.045, 0.016, 0, TAU); c.arc(0.026, 0.06, 0.016, 0, TAU); c.fill();
+    }
+    /* the blade */
+    pathOf(c, pts);
+    if (grey) { c.fillStyle = GREY; c.fill(); return; }
+    var base = under ? (R.silver ? '#dfe6da' : (R.fuzz ? '#cfe0c4' : shade(R.col, 0.38))) : R.col;
+    var g = c.createLinearGradient(-0.5, -1, 0.5, 0.1);
+    g.addColorStop(0, shade(base, 0.16)); g.addColorStop(1, shade(base, -0.12));
+    c.fillStyle = g; c.fill();
+    c.strokeStyle = under ? shade(base, -0.3) : R.dark; c.lineWidth = lw * 1.4; c.stroke();
+    /* the veins */
+    c.save();
+    pathOf(c, pts); c.clip();
+    c.strokeStyle = under ? 'rgba(120,140,100,0.55)' : 'rgba(225,245,190,0.55)';
+    if (R.t === 'palm') {
+      var tips = palmTips(R);
+      c.lineWidth = 0.022;
+      tips.forEach(function (p) {
+        c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(p[0] * 0.5, p[1] * 0.45, p[0] * 0.96, p[1] * 0.96); c.stroke();
+      });
+      c.lineWidth = 0.01;
+      tips.forEach(function (p) {
+        for (var k = 1; k < 4; k++) {
+          var f = k / 4.2, mx = p[0] * f, my = p[1] * f, a = Math.atan2(p[1], p[0]);
+          [-1, 1].forEach(function (sd) {
+            c.beginPath(); c.moveTo(mx, my);
+            c.lineTo(mx + Math.cos(a + sd * 0.9) * 0.16, my + Math.sin(a + sd * 0.9) * 0.16); c.stroke();
+          });
+        }
+      });
+    } else {
+      c.lineWidth = 0.02;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -0.98); c.stroke();
+      c.lineWidth = 0.009;
+      if (R.t === 'oak') {
+        for (var k = 0; k < 3; k++) {
+          var tk = (k + 0.5) / R.lobes;
+          [-1, 1].forEach(function (sd) {
+            var tt = tk + (sd < 0 ? 0.035 : 0);
+            c.beginPath(); c.moveTo(0, -tt + 0.07); c.quadraticCurveTo(sd * halfW(R, tt, sd) * 0.4, -tt + 0.03, sd * halfW(R, tt, sd) * 0.9, -tt); c.stroke();
+          });
+        }
+      } else {
+        var nv = R.veins;
+        for (var j = 1; j <= nv; j++) {
+          var t0 = 0.04 + j * 0.84 / (nv + 1), t1 = Math.min(0.97, t0 + R.W * 0.55 + 0.03);
+          if (halfW(R, t1, 1) < R.W * 0.12) continue;
+          [-1, 1].forEach(function (sd) {
+            var hx = halfW(R, t1, sd) * 0.9;
+            c.beginPath(); c.moveTo(0, -t0); c.quadraticCurveTo(sd * hx * 0.55, -t0 - (t1 - t0) * 0.35, sd * hx, -t1); c.stroke();
+          });
+        }
+      }
+    }
+    /* a shine on the glossy ones */
+    if (R.gloss && !under) {
+      c.fillStyle = 'rgba(255,255,255,0.16)';
+      c.beginPath(); c.ellipse(-R.W * 0.3, -0.45, R.W * 0.22, 0.28, 0.2, 0, TAU); c.fill();
+    }
+    /* fuzz underneath, and silky hairs */
+    if ((under && (R.fuzz || R.hairs)) || (R.hairs && id === 'arcticWillow')) {
+      var rr = rng(0.37);
+      c.strokeStyle = under ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.45)'; c.lineWidth = 0.006;
+      for (var h = 0; h < 160; h++) {
+        var hx2 = (rr() - 0.5) * 2.2, hy2 = -rr() * 1.05;
+        c.beginPath(); c.moveTo(hx2, hy2); c.lineTo(hx2 + 0.02, hy2 - 0.025); c.stroke();
+      }
+    }
+    c.restore();
+    /* the alder's edge, rolled under: a dark rim just inside the edge */
+    if (R.rolled) {
+      c.save();
+      pathOf(c, pts); c.clip();
+      c.strokeStyle = 'rgba(40,70,25,0.55)'; c.lineWidth = 0.03;
+      pathOf(c, pts); c.stroke();
+      c.restore();
+    }
+  }
+
+  function shade(hex, k) {
+    var r, g, b, m = /^rgb\((\d+),(\d+),(\d+)\)/.exec(hex);
+    if (m) { r = +m[1]; g = +m[2]; b = +m[3]; }
+    else { var n = parseInt(hex.slice(1), 16); r = n >> 16; g = (n >> 8) & 255; b = n & 255; }
+    if (k >= 0) { r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; }
+    else { r *= 1 + k; g *= 1 + k; b *= 1 + k; }
+    return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
+  }
+
+  /* ---------- sprigs of needles and scales ---------- */
+  function twigAt(s) {
+    /* a gentle curve from the base (0, 0.12) to the tip (0, -1) */
+    var u = 1 - s, x = 2 * u * s * 0.07, y = u * u * 0.12 + 2 * u * s * -0.45 + s * s * -1;
+    var dx = 2 * (1 - 2 * s) * 0.07, dy = 2 * u * (-0.45 - 0.12) + 2 * s * (-1 + 0.45);
+    return { x: x, y: y, a: Math.atan2(dy, dx) };
+  }
+  function needle(c, x, y, a, len, wid, col, blunt, bend) {
+    var ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len;
+    var nx = -Math.sin(a) * wid / 2, ny = Math.cos(a) * wid / 2;
+    var bx = bend ? Math.cos(a + bend) * len * 0.5 : Math.cos(a) * len * 0.5;
+    var by = bend ? Math.sin(a + bend) * len * 0.5 : Math.sin(a) * len * 0.5;
+    if (bend) { ex = x + Math.cos(a + bend * 1.8) * len; ey = y + Math.sin(a + bend * 1.8) * len; }
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(x + nx * 0.6, y + ny * 0.6);
+    c.quadraticCurveTo(x + bx + nx, y + by + ny, blunt ? ex + nx * 0.5 : ex, blunt ? ey + ny * 0.5 : ey);
+    if (blunt) c.quadraticCurveTo(ex + Math.cos(a) * wid * 0.4, ey + Math.sin(a) * wid * 0.4, ex - nx * 0.5, ey - ny * 0.5);
+    c.quadraticCurveTo(x + bx - nx, y + by - ny, x - nx * 0.6, y - ny * 0.6);
+    c.closePath(); c.fill();
+  }
+  function stem(c, from, to, col, w) {
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    c.beginPath();
+    for (var i = 0; i <= 20; i++) {
+      var p = twigAt(from + (to - from) * i / 20);
+      if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y);
+    }
+    c.stroke();
+  }
+  function sprig(c, id, R, o) {
+    var grey = o.grey, under = o.under, rr = rng(o.seed || 0.41), i, p, s, k, sd;
+    var col = grey ? GREY : R.col, lite = grey ? GREY : R.lite, brown = grey ? GREY2 : '#7a5232';
+    if (id === 'westernRedcedar') { cedar(c, R, o); return; }
+    if (id === 'westernHemlock') { hemlock(c, R, o); return; }
+    stem(c, 0, 1, brown, 0.028);
+    if (id === 'douglasFir') {
+      for (s = 0.06; s < 0.95; s += 0.026) {
+        p = twigAt(s);
+        for (sd = -1; sd <= 1; sd += 2) {
+          var aa = p.a + sd * (1.15 + (rr() - 0.5) * 0.35);
+          needle(c, p.x, p.y, aa, 0.19 * (1 - 0.2 * s), 0.028, rr() < 0.5 ? col : lite, false, sd * -0.08);
+        }
+        if (rr() < 0.6) needle(c, p.x, p.y, p.a + (rr() - 0.5) * 0.9, 0.075, 0.022, lite, false, 0);
+      }
+      /* the pointed red-brown buds on the tip, the best clue on the twig */
+      p = twigAt(1);
+      c.fillStyle = grey ? GREY2 : '#a04a2a';
+      c.beginPath(); c.ellipse(p.x, p.y - 0.035, 0.022, 0.05, 0, 0, TAU); c.fill();
+      if (!grey) { c.fillStyle = 'rgba(255,220,190,0.6)'; c.beginPath(); c.ellipse(p.x - 0.006, p.y - 0.045, 0.006, 0.02, 0, 0, TAU); c.fill(); }
+      c.fillStyle = grey ? GREY2 : '#a04a2a';
+      [0.55, 0.78].forEach(function (q, j) {
+        var b = twigAt(q), a2 = b.a + (j ? 0.7 : -0.7);
+        c.beginPath(); c.ellipse(b.x + Math.cos(a2) * 0.03, b.y + Math.sin(a2) * 0.03, 0.013, 0.03, a2 + PI / 2, 0, TAU); c.fill();
+      });
+    } else if (id === 'sitkaSpruce') {
+      /* bare twig at the bottom, showing the little woody pegs */
+      for (s = 0.0; s < 0.14; s += 0.022) {
+        p = twigAt(s);
+        c.fillStyle = grey ? GREY2 : '#9a6a42';
+        c.beginPath(); c.ellipse(p.x + 0.018, p.y, 0.012, 0.008, 0, 0, TAU); c.ellipse(p.x - 0.018, p.y - 0.01, 0.012, 0.008, 0, 0, TAU); c.fill();
+      }
+      for (s = 0.15; s < 0.97; s += 0.022) {
+        p = twigAt(s);
+        for (sd = -1; sd <= 1; sd += 2) needle(c, p.x, p.y, p.a + sd * (0.72 + rr() * 0.3), 0.17, 0.024, rr() < 0.5 ? col : lite, false, 0);
+        if (rr() < 0.7) needle(c, p.x, p.y, p.a + (rr() - 0.5) * 0.8, 0.07, 0.018, lite, false, 0);
+      }
+    } else if (id === 'subalpineFir') {
+      for (s = 0.05; s < 0.95; s += 0.034) {
+        p = twigAt(s);
+        for (sd = -1; sd <= 1; sd += 2) {
+          /* they start out sideways and all sweep up */
+          needle(c, p.x, p.y, p.a + sd * 1.35, 0.17, 0.024, rr() < 0.5 ? col : lite, true, -sd * 0.3);
+        }
+        if (rr() < 0.4) needle(c, p.x, p.y, p.a + (rr() - 0.5) * 0.4, 0.09, 0.022, lite, true, 0);
+      }
+      if (!grey && under) {
+        c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 0.006;
+        for (s = 0.05; s < 0.95; s += 0.044) {
+          p = twigAt(s);
+          for (sd = -1; sd <= 1; sd += 2) {
+            var a3 = p.a + sd * 1.3;
+            c.beginPath(); c.moveTo(p.x + Math.cos(a3) * 0.03, p.y + Math.sin(a3) * 0.03); c.lineTo(p.x + Math.cos(a3 - sd * 0.5) * 0.12, p.y + Math.sin(a3 - sd * 0.5) * 0.12); c.stroke();
+          }
+        }
+      }
+    } else if (id === 'blackSpruce') {
+      for (s = 0.04; s < 0.97; s += 0.014) {
+        p = twigAt(s);
+        for (k = 0; k < 2; k++) {
+          sd = k ? 1 : -1;
+          needle(c, p.x, p.y, p.a + sd * (0.5 + rr() * 0.9), 0.085, 0.024, rr() < 0.5 ? col : lite, false, 0);
+        }
+      }
+    }
+  }
+  /* hemlock: a flat, feathery spray, needles long and short mixed */
+  function hemlock(c, R, o) {
+    var grey = o.grey, under = o.under, rr = rng(0.53);
+    var col = grey ? GREY : R.col, lite = grey ? GREY : R.lite, brown = grey ? GREY2 : '#7a5232';
+    var axes = [[0, 0.12, 0, -1, 0]];
+    [[0.3, 1], [0.48, -1], [0.64, 1], [0.78, -1]].forEach(function (b) {
+      var p = twigAt(b[0]), a = p.a + b[1] * 0.85, len = 0.42 * (1 - b[0] * 0.6);
+      axes.push([p.x, p.y, p.x + Math.cos(a) * len, p.y + Math.sin(a) * len, 1]);
+    });
+    axes.forEach(function (ax) {
+      c.strokeStyle = brown; c.lineWidth = ax[4] ? 0.014 : 0.022; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(ax[0], ax[1]); c.lineTo(ax[2], ax[3]); c.stroke();
+    });
+    axes.forEach(function (ax) {
+      var dx = ax[2] - ax[0], dy = ax[3] - ax[1], len = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+      for (var s = 0.04; s < 0.98; s += 0.022 / len) {
+        var x = ax[0] + dx * s, y = ax[1] + dy * s;
+        for (var sd = -1; sd <= 1; sd += 2) {
+          var nl = 0.035 + rr() * 0.045;   // long and short ones mixed
+          var na = a + sd * (1.35 + (rr() - 0.5) * 0.2);
+          needle(c, x, y, na, nl, 0.02, rr() < 0.5 ? col : lite, true, 0);
+          if (under && !grey) {
+            c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 0.0045;
+            for (var w = -1; w <= 1; w += 2) {
+              var ox = -Math.sin(na) * 0.0045 * w, oy = Math.cos(na) * 0.0045 * w;
+              c.beginPath(); c.moveTo(x + Math.cos(na) * 0.008 + ox, y + Math.sin(na) * 0.008 + oy);
+              c.lineTo(x + Math.cos(na) * (nl - 0.006) + ox, y + Math.sin(na) * (nl - 0.006) + oy); c.stroke();
+            }
+          }
+        }
+      }
+    });
+  }
+  /* cedar: flat lacy sprays of tiny scales, with white butterflies behind */
+  function cedar(c, R, o) {
+    var grey = o.grey, under = o.under;
+    var col = grey ? GREY : (under ? '#6f9a52' : R.col), lite = grey ? GREY : R.lite;
+    function strip(x0, y0, x1, y1, w) {
+      var dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+      var n = Math.max(2, Math.round(len / (w * 1.1))), i;
+      c.save();
+      c.translate(x0, y0); c.rotate(a);
+      /* a flat ribbon of scales, narrowing toward its end */
+      c.fillStyle = col;
+      c.beginPath();
+      c.moveTo(0, -w * 0.5);
+      for (i = 1; i <= n; i++) {
+        var sx = i * len / n, ww = w * 0.5 * (1 - 0.35 * i / n);
+        c.quadraticCurveTo(sx - len / n * 0.5, -ww * 1.25, sx, -ww * 0.85);
+      }
+      c.quadraticCurveTo(len + w * 0.35, 0, len, w * 0.3);
+      for (i = n; i >= 1; i--) {
+        var sx2 = i * len / n, ww2 = w * 0.5 * (1 - 0.35 * i / n);
+        c.quadraticCurveTo(sx2 - len / n * 0.5, ww2 * 1.25, sx2 - len / n, ww2 * 0.95);
+      }
+      c.closePath(); c.fill();
+      /* the overlapping scales, as little chevrons */
+      c.strokeStyle = lite; c.lineWidth = w * 0.11; c.lineCap = 'round';
+      for (i = 0; i < n; i++) {
+        var cx = (i + 0.7) * len / n, cw = w * 0.32 * (1 - 0.35 * i / n);
+        c.beginPath(); c.moveTo(cx - len / n * 0.45, -cw); c.lineTo(cx, 0); c.lineTo(cx - len / n * 0.45, cw); c.stroke();
+        if (under && !grey) {
+          /* the white butterfly (or bow tie) at each joint */
+          c.fillStyle = 'rgba(255,255,255,0.92)';
+          var bx = (i + 0.35) * len / n, bw = cw * 0.9, bl = len / n * 0.28;
+          c.beginPath(); c.moveTo(bx, 0); c.lineTo(bx - bl, -bw); c.lineTo(bx - bl * 0.6, 0); c.lineTo(bx - bl, bw); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(bx, 0); c.lineTo(bx + bl, -bw); c.lineTo(bx + bl * 0.6, 0); c.lineTo(bx + bl, bw); c.closePath(); c.fill();
+        }
+      }
+      c.restore();
+    }
+    function frond(x, y, a, len, w, depth, side) {
+      var ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len;
+      if (depth > 0) {
+        var n = depth > 1 ? 7 : 4;
+        for (var i = 1; i <= n; i++) {
+          var f = i / (n + 0.6), sd = (i % 2 ? 1 : -1) * (side || 1);
+          var bx = x + (ex - x) * f, by = y + (ey - y) * f;
+          frond(bx, by, a + sd * 0.7, len * (depth > 1 ? 0.5 : 0.42) * (1 - f * 0.45), w * 0.8, depth - 1, 1);
+        }
+      }
+      strip(x, y, ex, ey, w);
+    }
+    c.strokeStyle = grey ? GREY2 : '#8a5a32'; c.lineWidth = 0.03; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(0, 0.14); c.lineTo(0, 0.0); c.stroke();
+    frond(0, 0.02, -PI / 2 + 0.04, 1.0, 0.085, 2);
+  }
+
+  /* ---------- the public drawing ---------- */
+  function leaf(c, id, x, y, L, o) {
+    var R = S[id];
+    if (!R) return;
+    o = o || {};
+    c.save();
+    var sc = place(c, id, x, y, L, o.rot || 0);
+    c.lineJoin = 'round';
+    if (o.shadow && !o.grey && R.t !== 'sprig') {
+      c.save();
+      c.translate(0.03, 0.05);
+      c.globalAlpha = 0.18;
+      leafShadow(c, id, R);
+      c.restore();
+    }
+    if (R.t === 'sprig') sprig(c, id, R, o);
+    else broad(c, id, R, o, sc);
+    c.restore();
+  }
+  function leafShadow(c, id, R) {
+    c.fillStyle = '#000';
+    if (R.t === 'sprig') { c.beginPath(); c.ellipse(0, -0.45, 0.18, 0.55, 0, 0, TAU); c.fill(); return; }
+    pathOf(c, outline(id)); c.fill();
+  }
+  function at(id, x, y, L, p) {
+    var F = frame(id), sc = L / (F.bot - F.top);
+    return [x + (p[0] - F.cx) * sc, y + (p[1] - (F.top + F.bot) / 2) * sc];
+  }
+  function tips(id) {
+    var R = S[id];
+    if (!R) return [];
+    if (R.t === 'palm') return palmTips(R);
+    if (R.t === 'oak') {
+      var out = [];
+      for (var k = 0; k < 3; k++) {
+        var t = (k + 0.5) / R.lobes;
+        out.push([halfW(R, t, 1) * 0.92, -t]);
+        out.push([-halfW(R, t + 0.035, -1) * 0.92, -t - 0.035]);
+      }
+      out.push([0, -0.95]);
+      return out;
+    }
+    return [];
+  }
+  /* where the lens looks, and whether it looks at the back */
+  var FOCUS = {
+    bigleafMaple: [[0.62, -0.5], false], vineMaple: [[0.5, -0.62], true], garryOak: [[0.2, -0.45], false],
+    redAlder: [[0.3, -0.48], false], blackCottonwood: [[0.3, -0.28], true], pacificWillow: [[0.1, -0.35], false],
+    arcticWillow: [[0.25, -0.5], false], apple: [[0.24, -0.45], true], cherry: [[0, 0.04], false],
+    douglasFir: [[0.02, -0.97], false], westernHemlock: [[0.05, -0.55], true], westernRedcedar: [[0.05, -0.55], true],
+    sitkaSpruce: [[0.03, -0.1], false], subalpineFir: [[0.04, -0.55], false], blackSpruce: [[0.03, -0.55], false]
+  };
+  function focus(id) { var f = FOCUS[id] || [[0, -0.5], false]; return { p: f[0], under: f[1] }; }
+
+  /* ---------- seeds, cones and fruit ---------- */
+  function cone(c, x, y, len, wid, a, body, rim, kind) {
+    c.save();
+    c.translate(x, y); c.rotate(a);
+    /* rows of scales, from the stalk end (bottom) to the tip */
+    var rows = kind === 'tiny' ? 5 : (kind === 'paper' ? 7 : 8);
+    c.fillStyle = body;
+    c.beginPath(); c.ellipse(0, 0, wid / 2, len / 2, 0, 0, TAU); c.fill();
+    for (var i = rows - 1; i >= 0; i--) {
+      var t = (i + 0.5) / rows, yy = len / 2 - t * len, ww = wid / 2 * Math.sin(PI * Math.min(0.98, 0.12 + t * 0.86));
+      for (var j = -1; j <= 1; j++) {
+        var sx = j * ww * 0.55 + (i % 2 ? ww * 0.25 : 0);
+        if (Math.abs(sx) > ww * 0.9) continue;
+        c.fillStyle = j === 1 ? shade(body, -0.25) : body;
+        c.beginPath();
+        if (kind === 'paper') c.ellipse(sx, yy, ww * 0.48, len / rows * 0.75, 0, 0, TAU);
+        else c.ellipse(sx, yy, ww * 0.42, len / rows * 0.62, 0, 0, TAU);
+        c.fill();
+        c.strokeStyle = rim; c.lineWidth = Math.max(0.8, wid * 0.03);
+        c.beginPath(); c.ellipse(sx, yy, ww * 0.42, len / rows * 0.62, 0, 0.15 * PI, 0.85 * PI); c.stroke();
+      }
+    }
+    c.restore();
+  }
+  function samara(c, x, y, a, len, col, hairy) {
+    c.save();
+    c.translate(x, y); c.rotate(a);
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.quadraticCurveTo(len * 0.15, -len * 0.28, len * 0.6, -len * 0.3);
+    c.quadraticCurveTo(len * 1.02, -len * 0.26, len, -len * 0.06);
+    c.quadraticCurveTo(len * 0.6, len * 0.05, len * 0.2, len * 0.08);
+    c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(90,60,30,0.35)'; c.lineWidth = Math.max(0.6, len * 0.012);
+    for (var i = 1; i < 6; i++) {
+      c.beginPath(); c.moveTo(len * 0.18, 0); c.quadraticCurveTo(len * 0.5, -len * 0.06 * i, len * (0.6 + i * 0.07), -len * (0.03 + i * 0.045)); c.stroke();
+    }
+    /* the seed end */
+    c.fillStyle = shade(col, -0.25);
+    c.beginPath(); c.ellipse(len * 0.1, -len * 0.02, len * 0.15, len * 0.11, 0, 0, TAU); c.fill();
+    if (hairy) {
+      c.strokeStyle = 'rgba(250,240,210,0.9)'; c.lineWidth = Math.max(0.6, len * 0.01);
+      for (var h = 0; h < 14; h++) {
+        var ha = h / 14 * TAU;
+        c.beginPath(); c.moveTo(len * 0.1 + Math.cos(ha) * len * 0.1, -len * 0.02 + Math.sin(ha) * len * 0.08);
+        c.lineTo(len * 0.1 + Math.cos(ha) * len * 0.18, -len * 0.02 + Math.sin(ha) * len * 0.14); c.stroke();
+      }
+    }
+    c.restore();
+  }
+  function acorn(c, x, y, s, a) {
+    c.save(); c.translate(x, y); c.rotate(a || 0);
+    c.fillStyle = '#b07a3c';
+    c.beginPath(); c.ellipse(0, s * 0.18, s * 0.3, s * 0.42, 0, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(255,230,180,0.4)';
+    c.beginPath(); c.ellipse(-s * 0.1, s * 0.12, s * 0.07, s * 0.22, 0, 0, TAU); c.fill();
+    c.fillStyle = '#7a5a34';
+    c.beginPath(); c.ellipse(0, -s * 0.1, s * 0.36, s * 0.2, 0, PI, TAU); c.lineTo(s * 0.36, -s * 0.06); c.lineTo(-s * 0.36, -s * 0.06); c.fill();
+    c.strokeStyle = '#5a3f22'; c.lineWidth = Math.max(0.6, s * 0.03);
+    for (var i = -2; i <= 2; i++) { c.beginPath(); c.arc(i * s * 0.13, -s * 0.12, s * 0.06, 0, PI); c.stroke(); }
+    c.strokeStyle = '#5a3f22'; c.lineWidth = s * 0.05;
+    c.beginPath(); c.moveTo(0, -s * 0.28); c.lineTo(s * 0.04, -s * 0.38); c.stroke();
+    c.restore();
+  }
+  function catkin(c, x, y, a, len, col, droop) {
+    c.save(); c.translate(x, y); c.rotate(a);
+    for (var i = 0; i < 9; i++) {
+      var t = i / 8, yy = -t * len, xx = droop ? Math.sin(t * 1.4) * len * 0.14 : 0;
+      c.fillStyle = i % 2 ? col : shade(col, 0.2);
+      c.beginPath(); c.ellipse(xx, yy, len * 0.13 * (1 - t * 0.3), len * 0.09, 0, 0, TAU); c.fill();
+    }
+    c.restore();
+  }
+  function blossom(c, x, y, r, col, notch) {
+    for (var i = 0; i < 5; i++) {
+      var a = i / 5 * TAU - PI / 2;
+      c.save(); c.translate(x, y); c.rotate(a);
+      c.fillStyle = col;
+      c.beginPath(); c.moveTo(0, 0);
+      c.quadraticCurveTo(r * 0.9, -r * 0.55, r * (notch ? 0.95 : 1.05), notch ? -r * 0.12 : 0);
+      if (notch) c.lineTo(r * 0.8, 0);
+      c.quadraticCurveTo(r * 0.9, r * 0.55, 0, 0); c.fill();
+      c.restore();
+    }
+    c.fillStyle = '#f2c94c';
+    c.beginPath(); c.arc(x, y, r * 0.2, 0, TAU); c.fill();
+  }
+  function seeds(c, id, x, y, s) {
+    var u = s / 100, rr = rng(0.6), i;
+    c.save();
+    c.translate(x, y); c.scale(u, u);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    if (id === 'bigleafMaple') {
+      [[-22, 10, -0.2], [20, -8, 0.5]].forEach(function (q) {
+        c.save(); c.translate(q[0], q[1]); c.rotate(q[2]);
+        samara(c, 0, 0, -PI / 2 - 0.55, 46, '#cdb56a', true);
+        samara(c, 0, 0, -PI / 2 + 0.55, 46, '#c4ab5e', true);
+        c.restore();
+      });
+    } else if (id === 'vineMaple') {
+      [[-6, -6, 0.15], [8, 24, -0.2]].forEach(function (q) {
+        c.save(); c.translate(q[0], q[1]); c.rotate(q[2]);
+        samara(c, 0, 0, 0.05, 36, '#d9493a', false);
+        samara(c, 0, 0, PI - 0.05, 36, '#c63c30', false);
+        c.strokeStyle = '#7a4a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(2, 16); c.stroke();
+        c.restore();
+      });
+    } else if (id === 'garryOak') {
+      acorn(c, -22, 4, 36, -0.3); acorn(c, 16, 10, 40, 0.25); acorn(c, 2, -24, 30, 0.1);
+    } else if (id === 'redAlder') {
+      c.strokeStyle = '#6b4a2a'; c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(-30, 34); c.quadraticCurveTo(-6, 6, 6, -30); c.stroke();
+      [[0, -24, 0.1], [-14, -6, -0.5], [10, -4, 0.6], [-6, 14, -0.2]].forEach(function (q) {
+        c.beginPath(); c.moveTo(-6, 8); c.lineTo(q[0], q[1]); c.stroke();
+        cone(c, q[0], q[1], 20, 13, q[2], '#7a4e2c', '#4a2e18', 'tiny');
+      });
+      catkin(c, 18, 26, 2.9, 40, '#9a7a3a', true);
+    } else if (id === 'blackCottonwood') {
+      for (i = 0; i < 6; i++) {
+        var fx = (rr() - 0.5) * 80, fy = (rr() - 0.5) * 60, fr = 10 + rr() * 9;
+        c.fillStyle = 'rgba(255,255,255,0.95)';
+        for (var k = 0; k < 7; k++) { c.beginPath(); c.arc(fx + (rr() - 0.5) * fr, fy + (rr() - 0.5) * fr * 0.7, fr * 0.6, 0, TAU); c.fill(); }
+        c.strokeStyle = 'rgba(200,200,200,0.9)'; c.lineWidth = 0.8;
+        c.beginPath(); c.arc(fx, fy, fr, 0, TAU); c.stroke();
+        c.fillStyle = '#6b5a3a'; c.beginPath(); c.ellipse(fx, fy, 2.2, 1.4, 0.4, 0, TAU); c.fill();
+      }
+    } else if (id === 'pacificWillow') {
+      c.strokeStyle = '#c6a43a'; c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(-36, -30); c.quadraticCurveTo(0, -38, 36, -26); c.stroke();
+      catkin(c, -18, -34, PI, 34, '#d8c45a', true);
+      catkin(c, 14, -32, PI - 0.15, 40, '#b8b04a', true);
+      for (i = 0; i < 4; i++) {
+        var px = -30 + i * 20, py = 26 + (rr() - 0.5) * 14;
+        c.fillStyle = 'rgba(255,255,255,0.9)';
+        c.beginPath(); c.arc(px, py, 7, 0, TAU); c.arc(px + 5, py - 3, 6, 0, TAU); c.fill();
+      }
+    } else if (id === 'arcticWillow') {
+      c.strokeStyle = '#7a5a3a'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(-44, 30); c.quadraticCurveTo(0, 22, 44, 28); c.stroke();
+      [-26, 0, 24].forEach(function (xx, j) {
+        catkin(c, xx, 26, 0, 34 + j * 4, j === 1 ? '#c9566a' : '#b0485c', false);
+        c.fillStyle = 'rgba(255,255,255,0.55)';
+        c.beginPath(); c.ellipse(xx, 26 - 18, 6, 16, 0, 0, TAU); c.fill();
+      });
+    } else if (id === 'apple') {
+      [[-20, 14, 30], [20, 18, 26]].forEach(function (q) {
+        var g = c.createRadialGradient(q[0] - q[2] * 0.3, q[1] - q[2] * 0.3, 2, q[0], q[1], q[2]);
+        g.addColorStop(0, '#ff7a6a'); g.addColorStop(1, '#b8281e');
+        c.fillStyle = g;
+        c.beginPath(); c.arc(q[0] - q[2] * 0.35, q[1], q[2] * 0.72, 0, TAU); c.arc(q[0] + q[2] * 0.35, q[1], q[2] * 0.72, 0, TAU); c.fill();
+        c.strokeStyle = '#5a3a1a'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(q[0], q[1] - q[2] * 0.55); c.lineTo(q[0] + 3, q[1] - q[2] * 0.95); c.stroke();
+      });
+      blossom(c, 4, -30, 16, '#fbe3ea', false);
+    } else if (id === 'cherry') {
+      for (i = 0; i < 12; i++) {
+        c.save(); c.translate((rr() - 0.5) * 90, (rr() - 0.5) * 70); c.rotate(rr() * TAU);
+        c.fillStyle = rr() < 0.5 ? '#f7c6d6' : '#fbdbe6';
+        c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(7, -6, 12, -1); c.lineTo(9, 1); c.lineTo(12, 3); c.quadraticCurveTo(6, 7, 0, 0); c.fill();
+        c.restore();
+      }
+      blossom(c, 0, 0, 20, '#f6bfd1', true);
+    } else if (id === 'douglasFir') {
+      [[-18, 4, -0.35, 74], [22, 10, 0.3, 64]].forEach(function (q) {
+        cone(c, q[0], q[1], q[3], q[3] * 0.42, q[2], '#9a6a3c', '#5a3a1e');
+        /* the mouse tails: three-pointed bracts poking out of the scales */
+        c.save(); c.translate(q[0], q[1]); c.rotate(q[2]);
+        c.fillStyle = '#e0cf9a'; c.strokeStyle = '#8a7444'; c.lineWidth = 0.8;
+        for (var b = 0; b < 7; b++) {
+          var by = q[3] * 0.38 - b * q[3] * 0.11, bx = (b % 2 ? 1 : -1) * q[3] * 0.08;
+          c.beginPath();
+          c.moveTo(bx - 3, by); c.lineTo(bx - 5, by - 6); c.lineTo(bx - 1.6, by - 3.5);
+          c.lineTo(bx, by - 10); c.lineTo(bx + 1.6, by - 3.5); c.lineTo(bx + 5, by - 6); c.lineTo(bx + 3, by);
+          c.closePath(); c.fill(); c.stroke();
+        }
+        c.restore();
+      });
+    } else if (id === 'westernHemlock') {
+      [[-24, 8, 0.3], [0, -6, -0.2], [22, 12, 0.6], [6, 24, -0.4]].forEach(function (q) {
+        cone(c, q[0], q[1], 24, 15, q[2], '#9a7a50', '#5e4628', 'tiny');
+      });
+      c.fillStyle = 'rgba(58,44,24,0.6)'; c.font = '800 9px system-ui, sans-serif'; c.textAlign = 'center';
+      c.fillText('only 2 cm!', 0, 44);
+    } else if (id === 'westernRedcedar') {
+      c.save(); c.translate(-6, 36); c.scale(60, 60); c.rotate(0.2);
+      cedar(c, S.westernRedcedar, {});
+      c.restore();
+      [[-8, -30], [8, -18], [-20, -8]].forEach(function (q) {
+        c.fillStyle = '#9a6a3a';
+        for (var k = 0; k < 6; k++) {
+          var a = k / 6 * TAU;
+          c.beginPath(); c.ellipse(q[0] + Math.cos(a) * 3, q[1] + Math.sin(a) * 4, 3.2, 4.4, a, 0, TAU); c.fill();
+        }
+        c.fillStyle = '#c4945a'; c.beginPath(); c.arc(q[0], q[1], 2.4, 0, TAU); c.fill();
+      });
+    } else if (id === 'sitkaSpruce') {
+      cone(c, -16, 2, 70, 34, -0.25, '#c49a62', '#7a5a34', 'paper');
+      cone(c, 22, 8, 56, 28, 0.3, '#b48a54', '#6a4a28', 'paper');
+    } else if (id === 'subalpineFir') {
+      c.strokeStyle = '#6a4a2a'; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(-46, 30); c.lineTo(46, 22); c.stroke();
+      cone(c, -14, 0, 50, 22, 0, '#6a3f86', '#3e2052');
+      c.fillStyle = '#5a3a2a';
+      c.fillRect(18, -16, 3, 40);
+      c.fillStyle = 'rgba(58,44,24,0.6)'; c.font = '800 9px system-ui, sans-serif'; c.textAlign = 'center';
+      c.fillText('cone', -14, -32); c.fillText('spike', 20, -22);
+    } else if (id === 'blackSpruce') {
+      c.strokeStyle = '#6b4a2a'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(-40, 30); c.quadraticCurveTo(0, 6, 34, -28); c.stroke();
+      [[-12, 2, -0.8], [2, -10, -0.6], [14, -20, -0.5], [-2, 10, 0.6], [12, -4, 0.7]].forEach(function (q) {
+        cone(c, q[0], q[1], 22, 15, q[2], '#6a4a52', '#3e2830', 'tiny');
+      });
+    }
+    c.restore();
+  }
+
+  /* ---------- the whole tree ---------- */
+  function kid(c, x, y, h) {
+    c.save();
+    c.fillStyle = '#e36d8e';
+    GG.roundRect(c, x - h * 0.16, y - h * 0.62, h * 0.32, h * 0.38, h * 0.08); c.fill();
+    c.fillStyle = '#4a5a8a';
+    c.fillRect(x - h * 0.13, y - h * 0.26, h * 0.1, h * 0.26); c.fillRect(x + h * 0.03, y - h * 0.26, h * 0.1, h * 0.26);
+    c.fillStyle = '#f2c3a4';
+    c.beginPath(); c.arc(x, y - h * 0.8, h * 0.17, 0, TAU); c.fill();
+    c.fillStyle = '#6b3f22';
+    c.beginPath(); c.arc(x, y - h * 0.84, h * 0.18, PI, TAU); c.fill();
+    c.restore();
+  }
+  function blobs(c, x, y, rx, ry, n, col, seed) {
+    var rr = rng(seed);
+    for (var i = 0; i < n; i++) {
+      var a = rr() * TAU, d = Math.sqrt(rr());
+      c.fillStyle = i % 3 ? col : shade(col, 0.12);
+      c.beginPath(); c.arc(x + Math.cos(a) * rx * d * 0.8, y + Math.sin(a) * ry * d * 0.8, Math.min(rx, ry) * (0.28 + rr() * 0.22), 0, TAU); c.fill();
+    }
+  }
+  function trunk(c, x, y, h, w, col) {
+    c.fillStyle = col;
+    c.beginPath(); c.moveTo(x - w, y); c.lineTo(x - w * 0.55, y - h); c.lineTo(x + w * 0.55, y - h); c.lineTo(x + w, y); c.closePath(); c.fill();
+  }
+  function conifer(c, x, y, H, W, o) {
+    var tiers = o.tiers || 9, col = o.col, i;
+    if (o.flare) { c.fillStyle = o.bark; c.beginPath(); c.moveTo(x - W * 0.16, y); c.quadraticCurveTo(x - W * 0.05, y - H * 0.05, x - W * 0.05, y - H * 0.2); c.lineTo(x + W * 0.05, y - H * 0.2); c.quadraticCurveTo(x + W * 0.05, y - H * 0.05, x + W * 0.16, y); c.fill(); }
+    trunk(c, x, y, H * 0.98, W * 0.05, o.bark);
+    var b0 = o.bare || 0.04;
+    for (i = 0; i < tiers; i++) {
+      var t = i / tiers, yb = y - H * (b0 + (1 - b0) * t), yt = y - H * (b0 + (1 - b0) * (t + 1.6 / tiers));
+      var w = W * (o.spire ? 0.3 : 0.5) * (1 - t) * (o.wide || 1) + W * 0.04;
+      if (o.club && t > 0.82) w = W * 0.2;
+      c.fillStyle = i % 2 ? col : shade(col, 0.1);
+      c.beginPath();
+      if (o.droopy) {
+        c.moveTo(x, yt);
+        c.quadraticCurveTo(x - w * 0.5, yt + (yb - yt) * 0.3, x - w, yb + (yb - yt) * 0.25);
+        c.quadraticCurveTo(x - w * 0.9, yb - (yb - yt) * 0.15, x - w * 0.75, yb);
+        c.lineTo(x + w * 0.75, yb);
+        c.quadraticCurveTo(x + w * 0.9, yb - (yb - yt) * 0.15, x + w, yb + (yb - yt) * 0.25);
+        c.quadraticCurveTo(x + w * 0.5, yt + (yb - yt) * 0.3, x, yt);
+      } else {
+        c.moveTo(x, yt); c.lineTo(x - w, yb); c.lineTo(x + w, yb);
+      }
+      c.closePath(); c.fill();
+    }
+    if (o.nod) {
+      /* the drooping top */
+      c.strokeStyle = col; c.lineWidth = Math.max(2, W * 0.03); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x, y - H * 0.97); c.quadraticCurveTo(x + W * 0.02, y - H * 1.06, x + W * 0.12, y - H * 1.0); c.stroke();
+    }
+  }
+  function shape(c, id, bx, by, bw, bh) {
+    c.save();
+    var gy = by + bh * 0.9, x = bx + bw * 0.46, H = bh * 0.82, W = bw * 0.6;
+    /* the sky and the ground */
+    var sky = c.createLinearGradient(0, by, 0, gy);
+    sky.addColorStop(0, '#dcefff'); sky.addColorStop(1, '#f6fbf0');
+    c.fillStyle = sky; c.fillRect(bx, by, bw, bh);
+    var water = id === 'blackCottonwood' || id === 'pacificWillow';
+    c.fillStyle = id === 'arcticWillow' ? '#cfd6b8' : (id === 'subalpineFir' ? '#dfe7e8' : '#a9cf7a');
+    c.fillRect(bx, gy, bw, by + bh - gy);
+    if (water) { c.fillStyle = '#8cc6e8'; c.fillRect(bx, gy + (by + bh - gy) * 0.4, bw, (by + bh - gy) * 0.6); }
+    var bark = '#6e4a2a', leafy = '#4f9a3c';
+    if (id === 'bigleafMaple') {
+      trunk(c, x, gy, H * 0.55, W * 0.07, bark);
+      c.strokeStyle = bark; c.lineWidth = W * 0.04; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x, gy - H * 0.45); c.lineTo(x - W * 0.3, gy - H * 0.7); c.moveTo(x, gy - H * 0.5); c.lineTo(x + W * 0.32, gy - H * 0.72); c.stroke();
+      blobs(c, x, gy - H * 0.72, W * 0.62, H * 0.3, 26, '#5fa04a', 0.21);
+      c.strokeStyle = '#8fb46a'; c.lineWidth = 3;
+      for (var m = 0; m < 6; m++) { var mx = x - W * 0.3 + m * W * 0.12; c.beginPath(); c.moveTo(mx, gy - H * 0.5); c.lineTo(mx + 2, gy - H * 0.36 - (m % 2) * 8); c.stroke(); }
+      c.fillStyle = '#7da84a'; c.beginPath(); c.ellipse(x - W * 0.01, gy - H * 0.3, W * 0.05, H * 0.09, 0, 0, TAU); c.fill();
+    } else if (id === 'vineMaple') {
+      c.strokeStyle = '#7a8a3a'; c.lineWidth = 4; c.lineCap = 'round';
+      for (var v = 0; v < 6; v++) {
+        var sx = x - W * 0.1 + v * W * 0.04, ex = x - W * 0.55 + v * W * 0.22;
+        c.beginPath(); c.moveTo(sx, gy); c.quadraticCurveTo(sx + (ex - sx) * 0.2, gy - H * 0.75, ex, gy - H * (0.3 + (v % 3) * 0.08)); c.stroke();
+        blobs(c, ex, gy - H * (0.34 + (v % 3) * 0.08), W * 0.16, H * 0.1, 6, '#70ae46', 0.3 + v * 0.1);
+      }
+    } else if (id === 'garryOak') {
+      c.strokeStyle = '#5e4a3a'; c.lineCap = 'round';
+      c.lineWidth = W * 0.09; c.beginPath(); c.moveTo(x, gy); c.quadraticCurveTo(x - W * 0.06, gy - H * 0.3, x + W * 0.02, gy - H * 0.4); c.stroke();
+      c.lineWidth = W * 0.04;
+      c.beginPath(); c.moveTo(x, gy - H * 0.38); c.quadraticCurveTo(x - W * 0.3, gy - H * 0.4, x - W * 0.42, gy - H * 0.58);
+      c.moveTo(x, gy - H * 0.38); c.quadraticCurveTo(x + W * 0.25, gy - H * 0.36, x + W * 0.4, gy - H * 0.55); c.stroke();
+      blobs(c, x, gy - H * 0.62, W * 0.7, H * 0.22, 26, '#4a853a', 0.44);
+      c.fillStyle = '#d8c98a';
+      for (var gq = 0; gq < 14; gq++) c.fillRect(bx + gq * bw / 14, gy - 4, 2, 6);
+    } else if (id === 'redAlder') {
+      trunk(c, x, gy, H * 0.8, W * 0.045, '#b6b8b0');
+      c.fillStyle = '#f1f1e8';
+      for (var l = 0; l < 6; l++) { c.beginPath(); c.ellipse(x + (l % 2 ? 2 : -2), gy - H * (0.08 + l * 0.08), 3.5, 2.5, 0, 0, TAU); c.fill(); }
+      blobs(c, x, gy - H * 0.75, W * 0.32, H * 0.25, 20, '#5b9a46', 0.52);
+    } else if (id === 'blackCottonwood') {
+      trunk(c, x, gy, H * 0.75, W * 0.06, '#7c7466');
+      blobs(c, x, gy - H * 0.7, W * 0.34, H * 0.34, 24, '#4c984f', 0.63);
+    } else if (id === 'pacificWillow') {
+      c.strokeStyle = '#7a6a4a'; c.lineWidth = 5; c.lineCap = 'round';
+      [-0.18, 0, 0.16].forEach(function (d, j) {
+        c.beginPath(); c.moveTo(x + d * W * 0.3, gy); c.quadraticCurveTo(x + d * W, gy - H * 0.3, x + d * W * 1.6, gy - H * (0.55 + j * 0.05)); c.stroke();
+        blobs(c, x + d * W * 1.6, gy - H * (0.6 + j * 0.05), W * 0.2, H * 0.14, 10, '#5a9a44', 0.7 + j * 0.1);
+      });
+    } else if (id === 'arcticWillow') {
+      blobs(c, x, gy - 6, W * 0.35, 6, 18, '#78a05e', 0.81);
+      c.fillStyle = '#c9566a';
+      for (var cq = 0; cq < 5; cq++) c.fillRect(x - W * 0.25 + cq * W * 0.12, gy - 16, 3, 9);
+      kid(c, bx + bw * 0.82, gy, bh * 0.62);
+      c.restore();
+      return;
+    } else if (id === 'apple') {
+      trunk(c, x, gy, H * 0.38, W * 0.07, bark);
+      blobs(c, x, gy - H * 0.48, W * 0.5, H * 0.2, 22, '#5da64a', 0.91);
+      c.fillStyle = '#d8342a';
+      var ar = rng(0.95);
+      for (var ap = 0; ap < 12; ap++) { c.beginPath(); c.arc(x + (ar() - 0.5) * W * 0.8, gy - H * 0.48 + (ar() - 0.5) * H * 0.3, 3.5, 0, TAU); c.fill(); }
+    } else if (id === 'cherry') {
+      c.strokeStyle = '#5a3a30'; c.lineCap = 'round'; c.lineWidth = W * 0.06;
+      c.beginPath(); c.moveTo(x, gy); c.lineTo(x, gy - H * 0.25); c.stroke();
+      c.lineWidth = W * 0.035;
+      c.beginPath(); c.moveTo(x, gy - H * 0.25); c.lineTo(x - W * 0.35, gy - H * 0.48); c.moveTo(x, gy - H * 0.25); c.lineTo(x + W * 0.35, gy - H * 0.5); c.moveTo(x, gy - H * 0.25); c.lineTo(x, gy - H * 0.52); c.stroke();
+      blobs(c, x, gy - H * 0.56, W * 0.7, H * 0.2, 28, '#f6bfd1', 1.01);
+    } else if (id === 'douglasFir') {
+      conifer(c, x, gy, H * 1.05, W * 0.7, { col: '#2f6e45', bark: '#5a3a24', bare: 0.38, tiers: 10, droopy: true });
+    } else if (id === 'westernHemlock') {
+      conifer(c, x, gy, H, W * 0.75, { col: '#2d6a40', bark: '#6a4a30', bare: 0.08, tiers: 11, droopy: true, nod: true });
+    } else if (id === 'westernRedcedar') {
+      conifer(c, x, gy, H, W * 0.8, { col: '#5a923c', bark: '#8a4a2a', bare: 0.12, tiers: 11, droopy: true, flare: true });
+    } else if (id === 'sitkaSpruce') {
+      conifer(c, x, gy, H, W * 0.95, { col: '#4e7f58', bark: '#6a4a40', bare: 0.08, tiers: 9, flare: true });
+    } else if (id === 'subalpineFir') {
+      conifer(c, x, gy, H, W * 0.55, { col: '#3f6f6a', bark: '#6a6a6a', bare: 0.0, tiers: 12, spire: true });
+    } else if (id === 'blackSpruce') {
+      conifer(c, x, gy, H, W * 0.36, { col: '#3f6c66', bark: '#4a3a30', bare: 0.1, tiers: 12, spire: true, club: true });
+      blobs(c, x, gy - H * 0.88, W * 0.08, H * 0.07, 8, '#3f6c66', 1.2);
+    }
+    kid(c, bx + bw * 0.86, gy, bh * 0.16);
+    c.restore();
+  }
+
+  /* ---------- the bark rubbing ---------- */
+  var BARK = {
+    bigleafMaple: ['ridge', 13, 0.5], garryOak: ['block', 15, 0.7], redAlder: ['smooth', 0, 0, 'lichen'],
+    blackCottonwood: ['ridge', 20, 0.8], pacificWillow: ['block', 24, 0.6], arcticWillow: ['twigs'],
+    apple: ['scale', 14], cherry: ['smooth', 0, 0, 'lenticel'], vineMaple: ['smooth', 0, 0, 'soft'],
+    douglasFir: ['ridge', 28, 1.0], westernHemlock: ['ridge', 8, 0.45], westernRedcedar: ['string'],
+    sitkaSpruce: ['scale', 18], subalpineFir: ['smooth', 0, 0, 'blister'], blackSpruce: ['scale', 9]
+  };
+  var _bark = {};
+  function bark(id) {
+    if (_bark[id]) return _bark[id];
+    var W = 240, H = 150, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'), img = c.createImageData(W, H), d = img.data, B = BARK[id] || ['smooth'];
+    var N = GG.noise2, kind = B[0], sp = B[1] || 10, deep = B[2] || 0.6, ext = B[3];
+    var spots = [], rr = rng(0.77), i;
+    if (ext) for (i = 0; i < (ext === 'lenticel' ? 26 : (ext === 'lichen' ? 7 : 12)); i++) spots.push([rr() * W, rr() * H, 6 + rr() * 16]);
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var h = 0.35, wob, u;
+        if (kind === 'ridge') {
+          wob = (N(x / 40, y / 60, 3) - 0.5) * sp * 1.6 + (N(x / 9, y / 22, 5) - 0.5) * sp * 0.3;
+          u = Math.cos(TAU * (x + wob) / sp);
+          var brk = N(x / sp, y / (sp * 3.2), 9);
+          h = 0.25 + deep * 0.6 * Math.max(0, u) * (brk > 0.3 ? 1 : 0.4);
+        } else if (kind === 'block') {
+          wob = (N(x / 30, y / 50, 3) - 0.5) * sp;
+          var bxv = Math.abs(Math.cos(PI * (x + wob) / sp)), byv = Math.abs(Math.cos(PI * (y + N(x / 20, y / 20, 4) * sp) / (sp * 1.4)));
+          h = 0.2 + deep * 0.75 * (bxv < 0.3 || byv < 0.2 ? 0 : 1) * (0.7 + N(x / 6, y / 6, 2) * 0.3);
+        } else if (kind === 'scale') {
+          /* plates: distance to the nearest jittered middle */
+          var gx = Math.floor(x / sp), gy = Math.floor(y / (sp * 0.8)), best = 9, nxt = 9;
+          for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) {
+            var cx = (gx + a + GG.hash2(gx + a, gy + b, 21)) * sp, cy = (gy + b + GG.hash2(gx + a, gy + b, 22)) * sp * 0.8;
+            var dd = Math.hypot(x - cx, (y - cy) * 1.1);
+            if (dd < best) { nxt = best; best = dd; } else if (dd < nxt) nxt = dd;
+          }
+          h = 0.15 + 0.7 * Math.min(1, (nxt - best) / (sp * 0.25));
+        } else if (kind === 'string') {
+          wob = (N(x / 50, y / 90, 3) - 0.5) * 18 + y * 0.06;
+          u = Math.abs(Math.sin(PI * (x + wob) / 4.2));
+          h = 0.2 + 0.6 * Math.pow(u, 3) * (0.6 + 0.4 * N(x / 3, y / 40, 6));
+        } else if (kind === 'twigs') {
+          h = 0.12;
+        } else {
+          h = 0.42 + (N(x / 30, y / 30, 3) - 0.5) * 0.12;
+        }
+        for (i = 0; i < spots.length; i++) {
+          var s = spots[i], ex = x - s[0], ey = y - s[1];
+          if (ext === 'lenticel') { if (Math.abs(ey) < 2.6 && Math.abs(ex) < s[2] * 1.4) h = 0.95; }
+          else if (ext === 'lichen') { var q = Math.hypot(ex, ey * 1.3) / s[2]; if (q < 1) h = q > 0.85 ? 0.7 : 0.18; }
+          else if (ext === 'blister') { var q2 = Math.hypot(ex, ey) / (s[2] * 0.4); if (q2 < 1) h = q2 > 0.7 ? 0.95 : 0.6; }
+        }
+        /* the crayon catches on the paper grain */
+        var grain = GG.hash2(x, y, 31);
+        var v = h > grain * 0.9 + 0.08 ? h : h * 0.3;
+        var o = (y * W + x) * 4;
+        d[o] = 58; d[o + 1] = 40; d[o + 2] = 30; d[o + 3] = Math.round(Math.min(1, v) * 235);
+      }
+    }
+    c.putImageData(img, 0, 0);
+    if (kind === 'twigs') {
+      c.strokeStyle = 'rgba(58,40,30,0.85)'; c.lineCap = 'round';
+      for (i = 0; i < 6; i++) {
+        var y0 = 20 + i * 22;
+        c.lineWidth = 4 - (i % 3);
+        c.beginPath(); c.moveTo(0, y0); c.bezierCurveTo(60, y0 - 12, 140, y0 + 14, W, y0 - 4); c.stroke();
+        c.lineWidth = 2; c.beginPath(); c.moveTo(60 + i * 20, y0 - 5); c.lineTo(80 + i * 20, y0 - 18); c.stroke();
+      }
+    }
+    return (_bark[id] = cv);
+  }
+
+  GG.LeafArt = {
+    S: S, leaf: leaf, seeds: seeds, shape: shape, bark: bark, tips: tips, focus: focus, at: at, cone: cone,
+    isSprig: function (id) { return !!(S[id] && S[id].t === 'sprig'); },
+    grey: function (cv, id, x, y, L) { leaf(cv.getContext('2d'), id, x, y, L, { grey: true }); }
   };
 })(window.GG = window.GG || {});
 
@@ -35492,7 +36827,7 @@ ul.tips li{margin-bottom:3px}
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1, leafSpot: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -36130,6 +37465,7 @@ ul.tips li{margin-bottom:3px}
       this.buildDipDeck();         // v1.30, last, and no dice
       this.buildTrackMud();        // v1.32, after that, and no dice either
       this.buildRockSpots();       // v1.33, after that, and no dice either
+      this.buildLeafSpots();       // v1.34, after that, and no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -36968,6 +38304,95 @@ ul.tips li{margin-bottom:3px}
         propsNear(p.x, p.y).forEach(function (q) {
           if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
           var dx = (q.x - p.x) / (R + 16), dy = (q.y - p.y) / (R + 12);
+          if (dx * dx + dy * dy < 1) dead.add(q);
+        });
+      });
+      if (dead.size) this._removeProps(dead);
+      out.forEach(function (p) { self.props.push(p); });
+    },
+    /* v1.34: the spots where a fallen leaf lies under a tree each day, for
+       the leaf detective. A spot keeps its tree for good, and the tree
+       decides the leaf. Like the rocks, it takes no random numbers, so
+       nothing else in the world moves. The grass and flowers on a spot are
+       cleared away. */
+    buildLeafSpots: function () {
+      var self = this, TR = GG.LEAF_TREES, CAP = GG.LEAF_CAP;
+      this.leafSpots = [];
+      if (!TR || !CAP) return;
+      var R = 12, CS = 200, GAP = 380, out = this.leafSpots, got = {}, kth = {};
+      var SHARE = { cliffOak: 'garryOak', krummholz: 'subalpineFir' };
+      var B = {};
+      this.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      function propsNear(x, y) {
+        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
+        }
+        return r;
+      }
+      var spec = [this.mothSheet, this.beeHotel, this.dipDeck, this.HOUSE].concat(this.rockSpots || []);
+      function fits(x, y, tree) {
+        var i, j;
+        if (x < 140 || y < 140 || x > self.W - 140 || y > self.H - 140) return false;
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
+          if (self.isWater(x + i * (R + 14), y + j * (R + 8))) return false;
+          if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
+        }
+        if (self.onBridge && self.onBridge(x, y, 30)) return false;
+        /* room to stand beside it, one side or the other */
+        if ((self.blocked(x - R - 22, y + 4, 8) || self.isWater(x - R - 22, y + 4)) &&
+            (self.blocked(x + R + 22, y + 4, 8) || self.isWater(x + R + 22, y + 4))) return false;
+        var L = propsNear(x, y);
+        for (i = 0; i < L.length; i++) {
+          var q = L[i];
+          if (q === tree) continue;
+          /* a tree or bush in front would hide it */
+          if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
+              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
+          if (q.pick && Math.hypot(q.x - x, (q.y - y) * 1.15) < 96) return false;
+          if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 90 && Math.abs(q.y - y) < q.ry + 70) return false;
+          if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        }
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 180) return false;
+        for (i = 0; i < out.length; i++) {
+          var ex = out[i].x - x, ey = (out[i].y - y) * 1.2;
+          if (ex * ex + ey * ey < GAP * GAP) return false;
+        }
+        return true;
+      }
+      for (var n = 0; n < this.props.length; n++) {
+        var q = this.props[n], kinds = TR[q.type];
+        if (!kinds || !kinds.length) continue;
+        var ck = SHARE[q.type] || q.type;
+        if ((got[ck] || 0) >= (CAP[ck] || 0)) continue;
+        var bm = this.biomeAt(q.x, q.y);
+        if (bm === 'mesa' || bm === 'dogpark') continue;
+        /* in front of the trunk; well clear of an apple tree, whose apples
+           she picks standing close by */
+        var off = (q.rad || 8) + (q.type === 'appleTree' ? 64 : 16);
+        var side = GG.hash2(Math.round(q.x), Math.round(q.y), 9441) < 0.5 ? 1 : -1;
+        var tries = [[side * off * 0.35, off], [-side * off * 0.35, off], [0, off + 14]], at = null;
+        for (var t = 0; t < tries.length && !at; t++) {
+          var x = Math.round(q.x + tries[t][0]), y = Math.round(q.y + tries[t][1]);
+          if (fits(x, y, q)) at = { x: x, y: y };
+        }
+        if (!at) continue;
+        got[ck] = (got[ck] || 0) + 1;
+        var k = kth[q.type] = (kth[q.type] || 0);
+        kth[q.type]++;
+        out.push({ type: 'leafSpot', x: at.x, y: at.y, r: R, seed: GG.hash2(at.x, at.y, 9442), solid: false, rad: 0,
+          tree: q.type, tx: q.x, ty: q.y, sp: kinds[k % kinds.length], pool: bm, lIdx: out.length });
+      }
+      var dead = new Set();
+      out.forEach(function (p) {
+        propsNear(p.x, p.y).forEach(function (q) {
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
+          var dx = (q.x - p.x) / (R + 14), dy = (q.y - p.y) / (R + 10);
           if (dx * dx + dy * dy < 1) dead.add(q);
         });
       });
@@ -48429,6 +49854,563 @@ ul.tips li{margin-bottom:3px}
   }
 })(window.GG = window.GG || {});
 
+/* ==== src/game/leaves.js ==== */
+/* Guin's Garden - v1.34: leaf detective.
+
+   Under some of the trees on the island (the spots are built in world.js)
+   a fallen leaf lies twinkling every day: a maple leaf, an oak leaf, a
+   sprig of fir, a spray of cedar. She picks it up and uses her tree kit:
+   the hand lens on the edge (and the back), counting the lobes or the
+   needles, looking up at the whole tree, a crayon rubbing of the bark, and
+   looking down for the seeds, cones and fruit. Then she works out which
+   tree it came from, and it goes in her Tree Book.
+
+   Nothing about a spot is saved; the world makes them the same every time.
+   What she has worked out lives in Save.data.leaves, which an older save
+   does not have yet: it is made the first time she works a leaf out.
+     { seen: { id: n }, read: n, where: { id: [place] }, day, done: { spot: id } } */
+(function (GG) {
+  'use strict';
+  var $ = GG.$;
+  var TAU = Math.PI * 2;
+  var REACH = 26;
+  var PLACE = { forest: 'the Whispering Woods', rainforest: 'the Mossy Rainforest', orchard: 'the Apple Orchard',
+    cherry: 'the Cherry Grove', savanna: 'the Oak Savanna', riverbank: 'the Riverbank', mountain: 'Cloudtop Ridge',
+    taiga: 'the Spruce Taiga', tundra: 'the Lichen Tundra', meadow: 'the Sunny Meadow', garden: 'the Flower Garden',
+    hill: 'the Pebble Hills', pond: 'the Lily Pond', glade: 'the Golden Glade', birdtown: 'Bird Town', farmyard: 'the Farmyard' };
+  /* the trees on the map, and where they grow, for "look for it at" */
+  var GROWS = { tree: ['forest', 'meadow', 'garden'], pine: ['forest'], mossyTrunk: ['rainforest'], vineMaple: ['rainforest'],
+    garryOak: ['savanna'], cliffOak: ['savanna'], willow: ['riverbank'], arcticWillow: ['tundra'], appleTree: ['orchard'],
+    cherryTree: ['cherry'], subalpineFir: ['mountain'], krummholz: ['mountain'], blackSpruce: ['taiga'] };
+  var KEEP = { Garry: 1, 'Douglas-fir': 1, Sitka: 1, Pacific: 1 };
+
+  function K(id) { return GG.LEAVES ? GG.LEAVES[id] : null; }
+  function order() { return (GG.LEAF_ORDER || []).filter(function (id) { return !!K(id); }); }
+  function kit() { return GG.LEAF_KIT || []; }
+  function low(id) {
+    var w = K(id).name.split(' ');
+    if (!KEEP[w[0]]) w[0] = w[0].toLowerCase();
+    return w.join(' ');
+  }
+  function aTree(id) { var n = low(id); return (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
+  function bit(id) { return GG.LeafArt && GG.LeafArt.isSprig(id) ? 'twig' : 'leaf'; }
+  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function placesFor(id) {
+    var out = [], TR = GG.LEAF_TREES || {};
+    for (var t in TR) {
+      if (TR[t].indexOf(id) < 0) continue;
+      (GROWS[t] || []).forEach(function (pl) { var n = PLACE[pl] || pl; if (out.indexOf(n) < 0) out.push(n); });
+    }
+    return out;
+  }
+  function list(a) {
+    if (a.length < 2) return a.join('');
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+
+  var Lf = GG.Leaves = {
+    open_: false,
+    cur: null,          // the card: { p, id, opts, wrong, solved, said, used, tool }
+    view: null,         // the tree shown in the info box (may be one from the list)
+    tapped: null,       // she tapped this spot, so it wins over NET there
+    hinted: false,
+
+    /* ---------- the saved part ---------- */
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.leaves || typeof d.leaves !== 'object') d.leaves = {};
+      var D = d.leaves;
+      if (!D.seen || typeof D.seen !== 'object') D.seen = {};
+      if (!D.done || typeof D.done !== 'object') D.done = {};
+      if (!D.where || typeof D.where !== 'object') D.where = {};
+      if (!(D.read >= 0)) D.read = 0;
+      return D;
+    },
+    peek: function () {
+      var D = GG.Save.data.leaves;
+      return D && typeof D === 'object' && D.seen ? D : null;
+    },
+    has: function (id) { var D = this.peek(); return !!(D && D.seen[id] > 0); },
+    times: function (id) { var D = this.peek(); return (D && D.seen[id]) || 0; },
+    foundCount: function () { var self = this; return order().filter(function (id) { return self.has(id); }).length; },
+    kinds: function () { return order(); },
+    info: function (id) { return K(id); },
+    placesFor: placesFor,
+    placeName: function (pl) { return PLACE[pl] || pl; },
+    bit: bit,
+
+    /* ---------- the spots ---------- */
+    list: function () { return (GG.World && GG.World.leafSpots) || []; },
+    leafOf: function (p) { return p && K(p.sp) ? p.sp : null; },
+    doneToday: function (p) {
+      var D = this.peek();
+      return !!(D && D.day === GG.Time.day && D.done && D.done[p.lIdx]);
+    },
+    near: function (P) {
+      var L = this.list(), best = null, bd = 1e9;
+      for (var i = 0; i < L.length; i++) {
+        var p = L[i], dx = P.x - p.x, dy = P.y - p.y;
+        if (dx > 90 || dx < -90 || dy > 70 || dy < -70) continue;
+        var d = Math.sqrt(dx * dx + dy * dy) - p.r;
+        if (d > REACH || !this.leafOf(p)) continue;
+        if (d < bd) { bd = d; best = p; }
+      }
+      return best;
+    },
+    at: function (x, y) {
+      var L = this.list();
+      for (var i = 0; i < L.length; i++) {
+        var p = L[i], dx = x - p.x, dy = y - p.y;
+        if (dx * dx + dy * dy < (p.r + 14) * (p.r + 14) && this.leafOf(p)) return p;
+      }
+      return null;
+    },
+    /* where to stand to look: beside it, not on it */
+    front: function (p, P) {
+      var W = GG.World, side = p.r + 22;
+      var tries = (P && P.x < p.x) ? [[-side, 4], [side, 4]] : [[side, 4], [-side, 4]];
+      tries.push([0, p.r + 18]);
+      for (var i = 0; i < tries.length; i++) {
+        var x = p.x + tries[i][0], y = p.y + tries[i][1];
+        if (!W.blocked(x, y, 8) && !W.isWater(x, y)) return { x: x, y: y };
+      }
+      return { x: p.x, y: p.y + p.r + 18 };
+    },
+
+    /* ---------- the button and the prompt ---------- */
+    labelOf: function (p) { return ['LOOK', 'at the ' + bit(this.leafOf(p) || 'x')]; },
+    promptOf: function (p) {
+      var id = this.leafOf(p);
+      if (this.doneToday(p)) {
+        return 'You worked this one out today: ' + (id ? aTree(id) : 'a tree') + '. Another ' + bit(id) + ' will fall here tomorrow';
+      }
+      return 'Tap to pick up the ' + bit(id) + ' and find out which tree it fell from';
+    },
+    act: function (p) {
+      GG.Input.clearTarget();
+      this.tapped = null;
+      GG.Sfx.click();
+      var P = GG.Player;
+      if (P) {
+        var a = Math.atan2(p.y - P.y, p.x - P.x);
+        P.angle = a;
+        P.dir = (a > -Math.PI / 4 && a <= Math.PI / 4) ? 'right' : (a > Math.PI / 4 && a <= 3 * Math.PI / 4) ? 'down' :
+          (a > -3 * Math.PI / 4 && a <= -Math.PI / 4) ? 'up' : 'left';
+      }
+      this.open(p);
+    },
+    update: function (dt, P) {
+      if (this.tapped && !GG.Input.moveTarget && this.near(P) !== this.tapped) this.tapped = null;
+      if (!this.hinted && !this.peek()) {
+        var h = this.near(P);
+        if (h && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+          this.hinted = true;
+          GG.UI.toast('Look, a fallen ' + bit(this.leafOf(h)) + '! Tap it to find out which tree it came from.', 4400);
+        }
+      }
+    },
+
+    /* ---------- the card ---------- */
+    open: function (p) {
+      var id = this.leafOf(p);
+      if (!id) return;
+      var D = this.data();
+      if (D.day !== GG.Time.day) { D.day = GG.Time.day; D.done = {}; }
+      var R = K(id), alike = (R.alike || []).filter(function (a) { return !!K(a) && a !== id; });
+      /* two look-alikes, and the right one in a different place each time */
+      var h = GG.hash2(GG.Time.day, p.lIdx, 5303);
+      var two = alike.length > 2 ? (h < 0.5 ? alike.slice(0, 2) : [alike[0], alike[2]]) : alike.slice(0, 2);
+      var opts = two.slice();
+      opts.splice(Math.floor(GG.hash2(GG.Time.day, p.lIdx, 5304) * (opts.length + 1)) % (opts.length + 1), 0, id);
+      var solved = !!(D.done[p.lIdx]);
+      this.cur = { p: p, id: id, opts: opts, wrong: {}, solved: solved, said: '', fresh: false, used: {}, tool: null };
+      this.view = solved ? id : null;
+      this.open_ = true;
+      this.render();
+      GG.UI.open('screen-leaves');
+      var body = document.querySelector('#screen-leaves .body');
+      if (body) body.scrollTop = 0;
+    },
+    close: function () { this.open_ = false; this.cur = null; this.view = null; },
+    /* she tries one of the things in her kit */
+    test: function (tool) {
+      var c = this.cur;
+      if (!c) return;
+      GG.Sfx.click();
+      c.tool = tool;
+      c.used[tool] = true;
+      this.render();
+    },
+    pick: function (id) {
+      var c = this.cur;
+      if (!c || c.solved || c.wrong[id]) return;
+      var R = K(id);
+      if (id !== c.id) {
+        c.wrong[id] = true;
+        GG.Sfx.click();
+        c.said = 'Not ' + aTree(id) + '. How to tell ' + aTree(id) + ': ' + lc(R.tell) + ' Try another part of your kit!';
+        this.render();
+        return;
+      }
+      var D = this.data();
+      if (D.day !== GG.Time.day) { D.day = GG.Time.day; D.done = {}; }
+      c.solved = true;
+      D.done[c.p.lIdx] = c.id;
+      D.read++;
+      var first = !(D.seen[c.id] > 0);
+      D.seen[c.id] = (D.seen[c.id] || 0) + 1;
+      var wh = Array.isArray(D.where[c.id]) ? D.where[c.id] : (D.where[c.id] = []);
+      if (wh.indexOf(c.p.pool) < 0) wh.push(c.p.pool);
+      c.fresh = first;
+      c.said = 'Yes! It fell from ' + aTree(c.id) + '. ' + (first ? 'It has a page in your Tree Book now.' : 'It is in your Tree Book.');
+      this.view = c.id;
+      GG.Save.save();
+      if (first && GG.Sfx.unlocked) GG.Sfx.unlocked(); else GG.Sfx.click();
+      if (GG.Favours) GG.Favours.note('leaves');
+      this.render();
+    },
+    /* a tree from the list, to read about again */
+    show: function (id) {
+      if (!this.has(id)) return;
+      GG.Sfx.click();
+      this.view = id;
+      this.render();
+      var box = $('lf-info');
+      if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* old browsers */ } }
+    },
+    render: function () {
+      var c = this.cur, self = this;
+      if (!this.open_ || !c || !$('screen-leaves')) return;
+      var D = this.peek() || this.data(), R = K(c.id), word = bit(c.id);
+      this.drawStage($('lf-stage'), c.id, c.tool, c.p.seed);
+      $('lf-kick').textContent = c.solved ? (c.fresh ? 'New tree for your book!' : 'Tree worked out') : 'Found at ' + (PLACE[c.p.pool] || 'the island');
+      $('lf-kick').classList.toggle('new', !!(c.solved && c.fresh));
+      $('lf-q').textContent = c.solved ? R.name : 'Which tree did this ' + word + ' fall from?';
+      $('lf-hint').textContent = c.solved ? R.tell : 'Try each part of your tree kit, then pick the tree.';
+
+      var kl = $('lf-kit');
+      kl.innerHTML = '';
+      kit().forEach(function (T) {
+        var b = GG.el('button', 'btn lf-tool' + (c.tool === T.id ? ' on' : '') + (c.used[T.id] ? ' used' : ''));
+        var ic = document.createElement('canvas'); ic.width = 64; ic.height = 64; ic.className = 'lf-ico';
+        self.drawIcon(ic, T.id);
+        b.appendChild(ic);
+        b.appendChild(GG.el('span', 'lf-tname', T.name));
+        b.addEventListener('click', function () { self.test(T.id); });
+        kl.appendChild(b);
+      });
+      var nl = $('lf-notes');
+      nl.innerHTML = '';
+      kit().forEach(function (T) {
+        if (!c.used[T.id]) return;
+        var li = GG.el('li', c.tool === T.id ? 'on' : '');
+        li.appendChild(GG.el('b', null, T.name + ': '));
+        li.appendChild(document.createTextNode(R[T.id][1]));
+        nl.appendChild(li);
+      });
+      nl.style.display = nl.children.length ? '' : 'none';
+
+      var acts = $('lf-acts');
+      acts.innerHTML = '';
+      c.opts.forEach(function (id) {
+        var O = K(id), right = c.solved && id === c.id;
+        var b = GG.el('button', 'btn lf-pick' + (c.wrong[id] ? ' wrong' : '') + (right ? ' right' : ''));
+        if (c.wrong[id] || c.solved) b.disabled = true;
+        b.appendChild(GG.el('span', 'lf-who', O.name));
+        if (c.wrong[id]) b.appendChild(GG.el('span', 'lf-mark', '✗'));
+        if (right) b.appendChild(GG.el('span', 'lf-mark', '✓'));
+        b.addEventListener('click', function () { self.pick(id); });
+        acts.appendChild(b);
+      });
+      var say = $('lf-say');
+      say.textContent = c.said;
+      say.className = c.solved ? 'yes' : (c.said ? 'no' : '');
+      say.style.display = c.said ? '' : 'none';
+      var back = $('lf-back');
+      if (back) back.textContent = c.solved ? 'Keep the ' + word + ' and go on' : 'Back to the garden';
+
+      /* all about the one she worked out, or one tapped in the list */
+      var v = this.view, info = $('lf-info');
+      if (!v) info.style.display = 'none';
+      else {
+        var V = K(v), n = D.seen[v] || 0;
+        info.style.display = '';
+        this.drawPic($('lf-pic'), v, false);
+        $('lf-name').textContent = V.name;
+        $('lf-kind').textContent = 'A ' + V.kind;
+        $('lf-tell').textContent = V.tell;
+        this.fillTable($('lf-table'), v);
+        var fl = $('lf-facts');
+        fl.innerHTML = '';
+        V.facts.forEach(function (f) { fl.appendChild(GG.el('li', '', f)); });
+        var wh = (D.where[v] || []).map(function (pl) { return PLACE[pl] || pl; });
+        $('lf-book').textContent = 'Worked out ' + (n === 1 ? 'once' : n + ' times') +
+          (wh.length ? ', at ' + list(wh) : '') + '. It has its own page in your Tree Book.';
+      }
+
+      var rl = $('lf-rules');
+      if (!rl.children.length) (GG.LEAF_RULES || []).forEach(function (r) { rl.appendChild(GG.el('li', '', r)); });
+
+      var ll = $('lf-kinds'), all = order(), got = 0;
+      ll.innerHTML = '';
+      all.forEach(function (id) {
+        var has = D.seen[id] > 0, O = K(id);
+        if (has) got++;
+        var row = GG.el('div', 'favrow lfrow' + (has ? ' done' : '') + (v === id ? ' on' : ''));
+        var cv = document.createElement('canvas'); cv.width = 112; cv.height = 112;
+        self.drawPic(cv, id, !has);
+        row.appendChild(cv);
+        var tx = GG.el('div', 'grow');
+        tx.appendChild(GG.el('div', 'who', has ? (D.seen[id] === 1 ? 'worked out once' : 'worked out ' + D.seen[id] + ' times') : 'not found yet'));
+        tx.appendChild(GG.el('div', 'what', has ? O.name : '???'));
+        tx.appendChild(GG.el('div', 'why', has ? O.tell : 'Look under the trees at ' + list(placesFor(id)) + '.'));
+        row.appendChild(tx);
+        row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
+        if (has) row.addEventListener('click', function () { self.show(id); });
+        ll.appendChild(row);
+      });
+      $('lf-count').textContent = got + ' of ' + all.length + ' trees worked out' +
+        (D.read ? ', from ' + D.read + (D.read === 1 ? ' leaf' : ' leaves') + ' picked up.' : '.');
+    },
+    /* every clue, in a little table, for the info box and the book */
+    fillTable: function (box, id) {
+      if (!box) return;
+      var R = K(id);
+      box.innerHTML = '';
+      kit().forEach(function (T) {
+        var row = GG.el('div', 'rk-trow');
+        row.appendChild(GG.el('span', 'rk-tk', T.name));
+        row.appendChild(GG.el('span', 'rk-tv', R[T.id][0]));
+        box.appendChild(row);
+      });
+    },
+
+    /* ---------- pictures ---------- */
+    drawPic: function (cv, id, grey) {
+      if (!cv || !GG.LeafArt) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      GG.LeafArt.leaf(c, id, W / 2, H / 2, Math.min(W, H) * 0.9, { grey: grey, rot: GG.LeafArt.isSprig(id) ? 0.5 : 0.25 });
+    },
+    drawIcon: function (cv, tool) {
+      var c = cv.getContext('2d'), W = cv.width;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, W);
+      c.save();
+      c.scale(W / 64, W / 64);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (tool === 'lens') {
+        c.strokeStyle = '#6b4a2c'; c.lineWidth = 7;
+        c.beginPath(); c.moveTo(40, 40); c.lineTo(56, 56); c.stroke();
+        c.fillStyle = 'rgba(190,225,240,0.8)'; c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.fill();
+        c.strokeStyle = '#4a5560'; c.lineWidth = 5; c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.5;
+        c.beginPath(); c.arc(27, 27, 11, Math.PI * 1.1, Math.PI * 1.5); c.stroke();
+      } else if (tool === 'count') {
+        GG.LeafArt.leaf(c, 'bigleafMaple', 32, 34, 56, { rot: 0 });
+        c.fillStyle = '#d23a32'; c.font = '900 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.beginPath(); c.arc(50, 12, 9, 0, TAU); c.fill();
+        c.fillStyle = '#fff'; c.fillText('5', 50, 13);
+      } else if (tool === 'up') {
+        c.fillStyle = '#2f6e45';
+        c.beginPath(); c.moveTo(32, 4); c.lineTo(14, 40); c.lineTo(50, 40); c.closePath(); c.fill();
+        c.fillStyle = '#6e4a2a'; c.fillRect(28, 40, 8, 16);
+        c.strokeStyle = '#3f6fb5'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(54, 58); c.lineTo(54, 30); c.moveTo(47, 37); c.lineTo(54, 28); c.lineTo(61, 37); c.stroke();
+      } else if (tool === 'bark') {
+        c.fillStyle = '#fbfaf6'; GG.roundRect(c, 6, 8, 44, 50, 4); c.fill();
+        c.strokeStyle = '#c7bfae'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = '#5a3a24'; c.lineWidth = 3;
+        for (var i = 0; i < 5; i++) { c.beginPath(); c.moveTo(12 + i * 8, 12); c.quadraticCurveTo(15 + i * 8, 32, 11 + i * 8, 54); c.stroke(); }
+        c.save(); c.translate(48, 40); c.rotate(-0.7);
+        c.fillStyle = '#3a6fd0'; GG.roundRect(c, -4, -18, 8, 30, 2); c.fill();
+        c.fillStyle = '#e8d8a8'; c.fillRect(-4, -18, 8, 6);
+        c.restore();
+      } else if (tool === 'down') {
+        GG.LeafArt.cone(c, 22, 40, 30, 15, -0.5, '#9a6a3c', '#5a3a1e');
+        c.fillStyle = '#b07a3c'; c.beginPath(); c.ellipse(44, 46, 8, 11, 0.2, 0, TAU); c.fill();
+        c.fillStyle = '#7a5a34'; c.beginPath(); c.ellipse(45, 37, 9, 5, 0.2, Math.PI, TAU); c.fill();
+        c.strokeStyle = '#3f6fb5'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(54, 4); c.lineTo(54, 24); c.moveTo(47, 17); c.lineTo(54, 26); c.lineTo(61, 17); c.stroke();
+      }
+      c.restore();
+    },
+
+    /* the leaf on her notebook page, with whatever part of the kit she is using */
+    drawStage: function (cv, id, tool, seed) {
+      if (!cv) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height, R = K(id), LA = GG.LeafArt, sprig = LA.isSprig(id);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      this.paper(c, W, H);
+      var caption = '';
+      if (!tool) {
+        LA.leaf(c, id, W / 2, H * 0.5, H * 0.9, { shadow: true, rot: sprig ? 0.9 : 0.12 });
+        caption = 'pick something from your tree kit';
+      } else if (tool === 'lens') {
+        var F = LA.focus(id), L0 = H * 0.78, x0 = W * 0.2, y0 = H * 0.5;
+        LA.leaf(c, id, x0, y0, L0, { under: F.under });
+        var fp = LA.at(id, x0, y0, L0, F.p);
+        var lx = W * 0.64, ly = H * 0.47, lr = 110, mag = 3.2;
+        c.save();
+        c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
+        c.fillStyle = '#efe3c6'; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        c.translate(lx, ly); c.scale(mag, mag); c.translate(-fp[0], -fp[1]);
+        LA.leaf(c, id, x0, y0, L0, { under: F.under });
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        var g = c.createRadialGradient(lx - lr * 0.4, ly - lr * 0.4, 4, lx, ly, lr);
+        g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(0.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,150,170,0.25)');
+        c.fillStyle = g; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        c.restore();
+        c.strokeStyle = 'rgba(74,85,96,0.5)'; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+        c.beginPath(); c.arc(fp[0], fp[1], 9, 0, TAU); c.stroke();
+        c.beginPath(); c.moveTo(fp[0] + 9, fp[1]); c.lineTo(lx - lr, ly); c.stroke();
+        c.setLineDash([]);
+        c.strokeStyle = '#6b4a2c'; c.lineWidth = 18; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(lx + lr * 0.74, ly + lr * 0.74); c.lineTo(lx + lr * 1.05, ly + lr * 1.05); c.stroke();
+        c.strokeStyle = '#4a5560'; c.lineWidth = 10;
+        c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
+        caption = F.under ? 'the back of the ' + bit(id) : 'hand lens';
+      } else if (tool === 'count') {
+        var Lc = H * 0.8, xc = W * 0.36, yc = H * 0.5;
+        LA.leaf(c, id, xc, yc, Lc, { shadow: true });
+        var T = LA.tips(id);
+        c.font = '900 15px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        T.forEach(function (p, i) {
+          var q = LA.at(id, xc, yc, Lc, p);
+          c.fillStyle = '#d23a32'; c.beginPath(); c.arc(q[0], q[1], 12, 0, TAU); c.fill();
+          c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
+          c.fillStyle = '#fff'; c.fillText(String(i + 1), q[0], q[1] + 1);
+        });
+        c.textBaseline = 'alphabetic';
+        this.note(c, W * 0.68, H * 0.3, W * 0.3, R.count[0]);
+      } else if (tool === 'up') {
+        LA.shape(c, id, 14, 10, W - 28, H - 20);
+        c.strokeStyle = 'rgba(58,44,24,0.25)'; c.lineWidth = 2;
+        c.strokeRect(14, 10, W - 28, H - 20);
+        caption = R.up[0];
+      } else if (tool === 'bark') {
+        c.save();
+        c.translate(W * 0.42, H * 0.5); c.rotate(-0.04);
+        c.fillStyle = 'rgba(0,0,0,0.12)'; c.fillRect(-W * 0.34 + 5, -H * 0.4 + 7, W * 0.68, H * 0.8);
+        c.fillStyle = '#fbfaf6'; c.fillRect(-W * 0.34, -H * 0.4, W * 0.68, H * 0.8);
+        c.drawImage(LA.bark(id), -W * 0.32, -H * 0.37, W * 0.64, H * 0.74);
+        c.restore();
+        /* the crayon */
+        c.save(); c.translate(W * 0.86, H * 0.62); c.rotate(-0.8);
+        c.fillStyle = '#5a3a24'; GG.roundRect(c, -9, -50, 18, 84, 4); c.fill();
+        c.fillStyle = '#e8d8a8'; c.fillRect(-9, -20, 18, 26);
+        c.fillStyle = '#5a3a24'; c.beginPath(); c.moveTo(-9, 34); c.lineTo(0, 48); c.lineTo(9, 34); c.fill();
+        c.restore();
+        caption = R.bark[0];
+      } else if (tool === 'down') {
+        c.fillStyle = '#b8a27a';
+        c.beginPath(); c.ellipse(W / 2, H * 0.56, W * 0.42, H * 0.38, 0, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(120,150,70,0.35)';
+        for (var i = 0; i < 26; i++) {
+          var a = i * 2.4, rr = 0.6 + (i % 5) * 0.08;
+          c.beginPath(); c.ellipse(W / 2 + Math.cos(a) * W * 0.38 * rr, H * 0.56 + Math.sin(a) * H * 0.33 * rr, 9, 3, a, 0, TAU); c.fill();
+        }
+        LA.seeds(c, id, W / 2, H * 0.52, H * 0.78);
+        caption = R.down[0];
+      }
+      if (caption) {
+        c.font = '800 16px system-ui, sans-serif';
+        c.textAlign = 'right';
+        c.fillStyle = 'rgba(58,44,24,0.8)';
+        var tw = c.measureText(caption).width;
+        c.fillStyle = 'rgba(243,234,210,0.85)'; c.fillRect(W - 20 - tw, H - 30, tw + 12, 24);
+        c.fillStyle = 'rgba(58,44,24,0.8)';
+        c.fillText(caption, W - 14, H - 12);
+      }
+    },
+    /* a note written beside the leaf, wrapped */
+    note: function (c, x, y, w, text) {
+      c.font = '800 19px system-ui, sans-serif'; c.textAlign = 'left'; c.fillStyle = '#3a2c18';
+      var words = text.split(' '), line = '', yy = y;
+      for (var i = 0; i < words.length; i++) {
+        var t = line ? line + ' ' + words[i] : words[i];
+        if (c.measureText(t).width > w && line) { c.fillText(line, x, yy); line = words[i]; yy += 25; }
+        else line = t;
+      }
+      if (line) c.fillText(line, x, yy);
+    },
+    paper: function (c, W, H) {
+      c.fillStyle = '#f3ead2'; c.fillRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(120,150,170,0.18)'; c.lineWidth = 1;
+      c.beginPath();
+      for (var i = 20; i < W; i += 24) { c.moveTo(i, 0); c.lineTo(i, H); }
+      for (i = 14; i < H; i += 24) { c.moveTo(0, i); c.lineTo(W, i); }
+      c.stroke();
+    },
+
+    /* ---------- out in the world ---------- */
+    _pics: new Map(),
+    drawSpot: function (c, x, y, p, t) {
+      var id = this.leafOf(p);
+      if (!id || !GG.LeafArt) return;
+      var m = c.getTransform ? c.getTransform() : null;
+      var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
+      s = Math.round(s * 4) / 4;
+      if (!(s >= 0.5 && s <= 8)) s = 1;
+      var key = p.lIdx + '|' + id + '|' + s, e = this._pics.get(key);
+      var w = 40, h = 40;
+      if (!e) {
+        e = document.createElement('canvas');
+        e.width = Math.max(1, Math.ceil(w * s)); e.height = Math.max(1, Math.ceil(h * s));
+        var g = e.getContext('2d');
+        g.setTransform(s, 0, 0, s, 0, 0);
+        /* a pale patch of leaf litter, so a dark sprig shows on dark ground */
+        g.fillStyle = 'rgba(255,246,214,0.32)';
+        g.beginPath(); g.ellipse(w / 2, h * 0.54, 17, 10, 0, 0, TAU); g.fill();
+        g.fillStyle = 'rgba(70,50,30,0.12)';
+        g.beginPath(); g.ellipse(w / 2, h * 0.6, 14, 6, 0, 0, TAU); g.fill();
+        GG.LeafArt.leaf(g, id, w / 2, h / 2, GG.LeafArt.isSprig(id) ? 32 : 29, { rot: 0.9 + p.seed * 1.6, shadow: true });
+        this._pics.set(key, e);
+        if (this._pics.size > 48) this._pics.delete(this._pics.keys().next().value);
+      }
+      c.drawImage(e, x - w / 2, y - h / 2, w, h);
+      if (!this.doneToday(p)) {
+        var ph = (t || 0) * 1.7 + p.seed * 9, k = 0.5 + 0.5 * Math.sin(ph);
+        var sx = x + 8 + Math.sin(p.seed * 20) * 3, sy = y - 10, rr = 2 + k * 4.5;
+        c.save();
+        c.globalAlpha = 0.35 + k * 0.6;
+        c.fillStyle = '#fffbe6';
+        c.beginPath();
+        c.moveTo(sx, sy - rr); c.lineTo(sx + rr * 0.28, sy - rr * 0.28); c.lineTo(sx + rr, sy); c.lineTo(sx + rr * 0.28, sy + rr * 0.28);
+        c.lineTo(sx, sy + rr); c.lineTo(sx - rr * 0.28, sy + rr * 0.28); c.lineTo(sx - rr, sy); c.lineTo(sx - rr * 0.28, sy - rr * 0.28);
+        c.closePath(); c.fill();
+        c.restore();
+      }
+    },
+
+    /* ---------- for the Tree Book ---------- */
+    drawBig: function (cv, id) {
+      if (!cv || !GG.LeafArt) return;
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      this.paper(c, W, H);
+      GG.LeafArt.leaf(c, id, W * 0.3, H * 0.5, H * 0.86, { shadow: true, rot: GG.LeafArt.isSprig(id) ? 0.35 : 0.08 });
+      GG.LeafArt.seeds(c, id, W * 0.74, H * 0.5, H * 0.62);
+    },
+
+    init: function () {
+      var self = this;
+      document.querySelectorAll('[data-close="screen-leaves"]').forEach(function (e) {
+        e.addEventListener('click', function () { self.close(); });
+      });
+    }
+  };
+
+  if (GG.Props) {
+    GG.Props.leafSpot = function (c, x, y, r, t, seed, label, p) {
+      if (p) Lf.drawSpot(c, x, y, p, t);
+    };
+  }
+})(window.GG = window.GG || {});
+
 /* ==== src/ui/ui.js ==== */
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
@@ -49333,7 +51315,21 @@ ul.tips li{margin-bottom:3px}
         c.restore();
       },
       list: function () { return GG.Rocks ? GG.Rocks.kinds() : []; },
-      found: function () { return GG.Rocks ? GG.Rocks.foundCount() : 0; } }
+      found: function () { return GG.Rocks ? GG.Rocks.foundCount() : 0; } },
+    /* v1.34: the eighth book, for the trees she works out from a fallen
+       leaf. Its pages are kept in GG.Leaves, so it draws its own too. */
+    { id: 'leaves', name: 'Tree Book', blurb: 'leaves, cones and bark', col: '#4f8a3c', custom: true,
+      show: function () { return null; },
+      art: function (cv) {
+        if (!GG.LeafArt) return;
+        var c = cv.getContext('2d');
+        c.save(); c.scale(2, 2);
+        GG.LeafArt.leaf(c, 'bigleafMaple', 44, 40, 58, { rot: -0.25 });
+        GG.LeafArt.leaf(c, 'douglasFir', 98, 40, 60, { rot: 0.5 });
+        c.restore();
+      },
+      list: function () { return GG.Leaves ? GG.Leaves.kinds() : []; },
+      found: function () { return GG.Leaves ? GG.Leaves.foundCount() : 0; } }
   ];
   var BOOK_BY_ID = {};
   BOOKS.forEach(function (b) { BOOK_BY_ID[b.id] = b; });
@@ -49369,8 +51365,8 @@ ul.tips li{margin-bottom:3px}
       $('progress').textContent = got + ' / ' + all;
 
       var note = GG.el('div', 'shelfnote');
-      note.innerHTML = '<b>Your Critter Compendium.</b> Seven books in one. Everything you catch, '
-        + 'meet, befriend, pick, find in the sky, find pond dipping or test with your rock kit gets its own page. You have found <b>' + got + '</b> of <b>'
+      note.innerHTML = '<b>Your Critter Compendium.</b> Eight books in one. Everything you catch, '
+        + 'meet, befriend, pick, find in the sky, find pond dipping, test with your rock kit or work out from a fallen leaf gets its own page. You have found <b>' + got + '</b> of <b>'
         + all + '</b> so far.';
       grid.appendChild(note);
 
@@ -49412,6 +51408,7 @@ ul.tips li{margin-bottom:3px}
       if (this.tab === 'stars') { this.showStars(); return; }
       if (this.tab === 'pond') { this.showPond(); return; }
       if (this.tab === 'rocks') { this.showRocks(); return; }
+      if (this.tab === 'leaves') { this.showLeaves(); return; }
       var grid = $('book-grid'), det = $('book-detail');
       var tab = this.tab;
       $('book-kicker').classList.remove('hide');
@@ -49815,6 +51812,104 @@ ul.tips li{margin-bottom:3px}
       inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
       line('Be careful', inf.warn);
       line('Be kind', 'Put it back where you found it, so the next rockhound can find it too.');
+    },
+
+    /* ---------- v1.34: the Tree Book ---------- */
+    showLeaves: function () {
+      var grid = $('book-grid'), det = $('book-detail'), L = GG.Leaves;
+      cancelAnimationFrame(this._raf);
+      $('book-kicker').classList.remove('hide');
+      $('screen-book').setAttribute('data-book', 'leaves');
+      grid.style.display = 'grid'; det.style.display = 'none';
+      $('book-back').style.display = 'none';
+      $('book-tabs').style.display = '';
+      $('book-title').textContent = 'Tree Book';
+      document.querySelectorAll('#book-tabs .tab').forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-book') === 'leaves');
+      });
+      grid.innerHTML = '';
+      var all = L ? L.kinds() : [], got = L ? L.foundCount() : 0, D = L ? L.peek() : null, read = D ? D.read : 0;
+      $('progress').textContent = got + ' / ' + all.length;
+      var row = GG.el('div', '', null);
+      row.id = 'companion-row';
+      row.style.gridColumn = '1/-1';
+      var txt = GG.el('div', 'grow');
+      txt.innerHTML = read
+        ? '<b>' + got + ' of ' + all.length + ' trees worked out</b> from ' + read + (read === 1 ? ' fallen leaf.' : ' fallen leaves.')
+        : 'Look for a <b>twinkling leaf</b> under the trees in the woods, the rainforest, the orchard and up the mountain, and tap <b>LOOK</b>. '
+          + 'Use your tree kit to work out which tree it fell from, and every tree gets a page here.';
+      row.appendChild(txt);
+      grid.appendChild(row);
+      all.forEach(function (k) {
+        var has = L.has(k), inf = L.info(k);
+        var cell = GG.el('div', 'bugcell leaf' + (has ? ' got' : ''));
+        cell.setAttribute('data-leaf', k);
+        var cv = document.createElement('canvas');
+        cv.width = 168; cv.height = 108;
+        cv.style.width = '100%'; cv.style.height = '54px';
+        GG.LeafArt.leaf(cv.getContext('2d'), k, 84, 54, 100, { grey: !has, rot: GG.LeafArt.isSprig(k) ? 1.2 : 0.5 });
+        cell.appendChild(cv);
+        cell.appendChild(GG.el('div', 'nm', has ? inf.name : '???'));
+        if (has) cell.appendChild(GG.el('div', 'cnt', '×' + L.times(k)));
+        cell.addEventListener('click', function () {
+          GG.Sfx.click();
+          if (has) Book.showLeafPage(k);
+          else {
+            var pl = L.placesFor(k);
+            GG.UI.toast('Not found yet. Look under the trees at ' +
+              (pl.length > 1 ? pl.slice(0, -1).join(', ') + ' or ' + pl[pl.length - 1] : pl[0]) + '.', 3600);
+          }
+        });
+        grid.appendChild(cell);
+      });
+    },
+
+    showLeafPage: function (k) {
+      var grid = $('book-grid'), det = $('book-detail'), L = GG.Leaves, inf = L.info(k), D = L.peek();
+      var body = document.querySelector('#screen-book .body');
+      if (body && grid.style.display !== 'none') this._gridScroll = body.scrollTop;
+      cancelAnimationFrame(this._raf);
+      grid.style.display = 'none'; det.style.display = 'block';
+      if (body) body.scrollTop = 0;
+      $('book-back').style.display = 'block';
+      $('book-back').textContent = 'All the trees';
+      $('book-tabs').style.display = 'none';
+      $('screen-book').setAttribute('data-book', 'leaves');
+      det.innerHTML = '';
+      var cv = GG.el('canvas'); cv.id = 'leaf-art';
+      cv.width = 640; cv.height = 300;
+      det.appendChild(cv);
+      L.drawBig(cv, k);
+      var h = GG.el('h2', null, inf.name);
+      h.style.margin = '10px 0 2px'; h.style.fontSize = '21px';
+      det.appendChild(h);
+      var meta = GG.el('div', 'meta'), n = L.times(k);
+      var where = ((D && D.where && D.where[k]) || []).map(function (pl) { return L.placeName(pl); });
+      meta.appendChild(GG.el('span', 'tag', 'A ' + inf.kind));
+      if (where.length) meta.appendChild(GG.el('span', 'tag', 'Found at: ' + where.join(', ')));
+      meta.appendChild(GG.el('span', 'tag', 'Worked out: ' + n + ' time' + (n === 1 ? '' : 's')));
+      det.appendChild(meta);
+      function line(head, text) {
+        if (!text) return;
+        var l = GG.el('div', 'factline');
+        l.innerHTML = '<b>' + head + '</b> ';
+        l.appendChild(document.createTextNode(text));
+        det.appendChild(l);
+      }
+      line('How to tell', inf.tell);
+      var tb = GG.el('div', 'rk-booktable');
+      tb.appendChild(GG.el('b', null, 'Your tree kit says'));
+      var tab = GG.el('div', 'rk-table');
+      L.fillTable(tab, k);
+      tb.appendChild(tab);
+      det.appendChild(tb);
+      var sc = GG.el('canvas'); sc.id = 'leaf-shape';
+      sc.width = 640; sc.height = 300;
+      sc.style.width = '100%'; sc.style.height = 'auto'; sc.style.borderRadius = '14px'; sc.style.margin = '6px 0';
+      det.appendChild(sc);
+      GG.LeafArt.shape(sc.getContext('2d'), k, 0, 0, 640, 300);
+      inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
+      line('Be kind', 'Pick up leaves that have fallen, and leave the growing ones on the tree.');
     },
 
     /* a little basket at the top of the Fruit tab, saying what picking is for */
@@ -53686,6 +55781,9 @@ ul.tips li{margin-bottom:3px}
   /* v1.33: the twinkling rocks */
   ASKS.push({ id: 'rocks', group: 'find', need: 1, text: 'Find an interesting rock and work out what it is', why: 'Then put it back where you found it.',
     test: function (k) { return k === 'rocks'; } });
+  /* v1.34: the fallen leaves */
+  ASKS.push({ id: 'leaves', group: 'find', need: 1, text: 'Find a fallen leaf and work out which tree it came from', why: 'Every tree leaves its own clues.',
+    test: function (k) { return k === 'leaves'; } });
   ASKS.push({ id: 'putback', group: 'kind', need: 1, text: 'Look under a log or a flat stone, then put it back gently', why: 'It is somebody’s home under there.',
     test: function (k) { return k === 'putback'; } });
   ASKS.push({ id: 'hello', group: 'kind', need: 1, text: 'Say hello to an animal, the proper way', why: 'Remember your good manners!',
@@ -54207,7 +56305,7 @@ ul.tips li{margin-bottom:3px}
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -54223,6 +56321,8 @@ ul.tips li{margin-bottom:3px}
       else if (GG.Tracks && (tapTracks = GG.Tracks.at(tap.x, tap.y))) { var tf = GG.Tracks.front(tapTracks, P); GG.Input.walkTo(tf.x, tf.y); GG.Tracks.tapped = tapTracks; }
       /* v1.33: and a tap on a twinkling rock walks her up beside it */
       else if (GG.Rocks && (tapRock = GG.Rocks.at(tap.x, tap.y))) { var rf = GG.Rocks.front(tapRock, P); GG.Input.walkTo(rf.x, rf.y); GG.Rocks.tapped = tapRock; }
+      /* v1.34: and a tap on a fallen leaf walks her up beside it */
+      else if (GG.Leaves && (tapLeaf = GG.Leaves.at(tap.x, tap.y))) { var lf = GG.Leaves.front(tapLeaf, P); GG.Input.walkTo(lf.x, lf.y); GG.Leaves.tapped = tapLeaf; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -54266,6 +56366,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Dip) GG.Dip.update(dt, P);   // v1.30: the dipping platform
     if (GG.Tracks) GG.Tracks.update(dt, P);   // v1.32: animal tracks in the mud
     if (GG.Rocks) GG.Rocks.update(dt, P);   // v1.33: rocks to test
+    if (GG.Leaves) GG.Leaves.update(dt, P);   // v1.34: fallen leaves
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -54346,6 +56447,12 @@ ul.tips li{margin-bottom:3px}
     if (rockAt && rockAt !== GG.Rocks.tapped && GG.Critters.catchableNear(P, 34)) rockAt = null;
     if (rockAt && pickable && pickable === GG.Orchard.wanted) rockAt = null;
     if (rockAt) { pickable = null; yardAt = null; }
+    /* v1.34: a fallen leaf under a tree - unless a bug is right there (NET),
+       and unless there is fruit to pick there, both unless she tapped the leaf */
+    var leafAt = (GG.Leaves && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Leaves.near(P) : null;
+    if (leafAt && leafAt !== GG.Leaves.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) leafAt = null;
+    if (leafAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -54385,6 +56492,7 @@ ul.tips li{margin-bottom:3px}
       if (dipAt) { GG.Dip.act(); return; }
       if (tracksAt) { GG.Tracks.act(tracksAt); return; }
       if (rockAt) { GG.Rocks.act(rockAt); return; }
+      if (leafAt) { GG.Leaves.act(leafAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -54433,8 +56541,9 @@ ul.tips li{margin-bottom:3px}
             : (dipAt ? GG.Dip.promptOf()
             : (tracksAt ? GG.Tracks.promptOf(tracksAt)
             : (rockAt ? GG.Rocks.promptOf(rockAt)
+            : (leafAt ? GG.Leaves.promptOf(leafAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -54451,6 +56560,7 @@ ul.tips li{margin-bottom:3px}
     else if (dipAt) { var dl = GG.Dip.labelOf(); setActionLabel(dl[0], dl[1]); }
     else if (tracksAt) { var tl = GG.Tracks.labelOf(); setActionLabel(tl[0], tl[1]); }
     else if (rockAt) { var rl = GG.Rocks.labelOf(); setActionLabel(rl[0], rl[1]); }
+    else if (leafAt) { var ll = GG.Leaves.labelOf(leafAt); setActionLabel(ll[0], ll[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -55637,6 +57747,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Dip) GG.Dip.init();   // v1.30: pond dipping
     if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
+    if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();
@@ -55693,6 +57804,7 @@ ul.tips li{margin-bottom:3px}
       if (GG.House) GG.House._cache = null;
       if (GG.Tracks && GG.Tracks._pics) GG.Tracks._pics.clear();
       if (GG.Rocks && GG.Rocks._pics) GG.Rocks._pics.clear();
+      if (GG.Leaves && GG.Leaves._pics) GG.Leaves._pics.clear();
       if (GG.Yard && GG.Yard.list) GG.Yard.list.forEach(function (e) { e.key = null; });
       if (GG.YardArt) GG.YardArt._glow = null;
       if (GG.PlayerArt && GG.PlayerArt.invalidate) GG.PlayerArt.invalidate();
