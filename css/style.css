@@ -42,6 +42,9 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;image
   background:linear-gradient(#fffef8,#fff0d2);color:var(--ink);padding:7px 16px;border-radius:999px;font-size:14.5px;
   font-weight:800;border:3px solid #fff;box-shadow:0 3px 0 rgba(90,60,15,.25),0 6px 16px rgba(0,0,0,.22);
   opacity:0;transition:opacity .18s;white-space:nowrap}
+/* v1.33.2: a long line (the tracks you already worked out) wraps onto two
+   lines inside the screen instead of running off both edges */
+#prompt{width:max-content;max-width:calc(100% - 32px);white-space:normal;text-align:center;line-height:1.3}
 #prompt.show{opacity:1}
 #toast{position:absolute;left:16px;right:16px;margin:0 auto;width:max-content;max-width:min(520px,calc(100% - 32px));
   top:calc(52px + env(safe-area-inset-top));background:linear-gradient(#fffef9,#fff3da);color:var(--ink);text-align:center;
