@@ -42,13 +42,13 @@ A **Favour Board** beside the cottage (and in the Garden Menu): each real day
 three animals ask a small favour - one about bugs, one about fishing or
 picking, one about being kind (a hello, fetch, a wish on a shooting star).
 12 sparkles each, 20 more for all three, no streaks and nothing lost by
-missing a day. **Ranks**: every page in the books (seven since v1.33) plus every favour is
+missing a day. **Ranks**: every page in the books (eight since v1.34) plus every favour is
 one step, thirteen ranks from Seedling to Guardian of the Garden, each with a
 medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.33.3)
+## Since v1.24 (to v1.34.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -84,10 +84,20 @@ checks something happens.
 * **v1.33.1 - v1.33.2** - pictures repainted after the phone wipes them, the
   zoom set again after a lost drawing context or coming back to the game
   (`checkScreen()` in `src/main.js`), long prompts wrap. `tests/v1332screen.js`.
+* **Leaf detective (v1.34)** - fallen leaves under real trees (`World.leafSpots`,
+  built after the rock spots, no dice), a five-part tree kit (hand lens, count,
+  look up, bark rubbing, look down) and the Tree Book, 15 Pacific Northwest
+  trees. A spot keeps its tree for good; `GG.LEAF_TREES` maps each tree prop
+  to the real trees it can be. `leaves.js`, `src/render/leafart.js`,
+  `tests/v134leaves.js`.
+* **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
+  place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
+  `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
+  random play session that reports any page error). Not part of the suite.
 
-The Compendium now has seven books: Bug, Fish, Friends, Garden, Star, Pond and
-Rock. The roster is 189 bugs, 36 fish, 62 friends, 63 things to pick and 107
-decorations; the single-file build is about 2.8 MB.
+The Compendium now has eight books: Bug, Fish, Friends, Garden, Star, Pond,
+Rock and Tree. The roster is 189 bugs, 36 fish, 62 friends, 63 things to pick,
+15 rocks, 15 trees and 107 decorations; the single-file build is about 2.9 MB.
 
 ## How the game works
 
@@ -310,16 +320,16 @@ src/data/             bugs (189), fish (36), animals (62 friends and the ways
                       to befriend them), foodchain, fruit + pickables (63),
                       looks (the character), homedecor, sky + stars, and the
                       words for beds, lifecycle, beehotel, dipping, tracks,
-                      rocks
+                      rocks, leaves
 src/render/           everything drawn in code: bugart, fishart, animalart,
                       fruitart, flowerart, plantart, propart, decorart,
                       pickdecor, dogparkart, homeart, yardart, playerart, fx,
-                      polish, pondart, trackart, rockart
+                      polish, pondart, trackart, rockart, leafart
 src/game/             time, world (map, terrain, water, the Mesa, the dog
                       park), player, critters, house, cave, friends, fetch,
                       yard, orchard, fishing, favours, and the v1.25+ places:
                       beds, lifecycle, mothsheet, underlogs, beehotel,
-                      dipping, tracks, rocks
+                      dipping, tracks, rocks, leaves
 src/ui/               ui, book (the Compendium), terrarium, shop, charselect,
                       homedecor, sky (the telescope), fx-ui (confetti)
 src/main.js           game loop, camera, scenes, buttons, minimap, updates
@@ -330,7 +340,7 @@ tests/                Playwright suites; run against http://localhost:8899
 ```
 
 There are **no image or sound files**. Every bug, tree, flower and sound
-effect is generated in code, which is why the whole game, with its two fonts built in, is about 2.8 MB as
+effect is generated in code, which is why the whole game, with its two fonts built in, is about 2.9 MB as
 a single self-contained file.
 
 ## The swell bug (worth knowing before touching `ambience.js`)
