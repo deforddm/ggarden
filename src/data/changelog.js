@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.2';
+  GG.VERSION = '1.33.3';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.3', title: 'A little tidy-up',
+      lines: [
+        'How to play fits on the screen again, even on a small phone, with the new Grow a garden row in it.',
+        'Creatures you find under a stone step apart straight away if they bump into each other.'
+      ]
+    },
     {
       v: '1.33.2', title: 'The whole garden, every time',
       lines: [
