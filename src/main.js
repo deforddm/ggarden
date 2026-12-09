@@ -247,7 +247,7 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -263,6 +263,8 @@
       else if (GG.Tracks && (tapTracks = GG.Tracks.at(tap.x, tap.y))) { var tf = GG.Tracks.front(tapTracks, P); GG.Input.walkTo(tf.x, tf.y); GG.Tracks.tapped = tapTracks; }
       /* v1.33: and a tap on a twinkling rock walks her up beside it */
       else if (GG.Rocks && (tapRock = GG.Rocks.at(tap.x, tap.y))) { var rf = GG.Rocks.front(tapRock, P); GG.Input.walkTo(rf.x, rf.y); GG.Rocks.tapped = tapRock; }
+      /* v1.34: and a tap on a fallen leaf walks her up beside it */
+      else if (GG.Leaves && (tapLeaf = GG.Leaves.at(tap.x, tap.y))) { var lf = GG.Leaves.front(tapLeaf, P); GG.Input.walkTo(lf.x, lf.y); GG.Leaves.tapped = tapLeaf; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -306,6 +308,7 @@
     if (GG.Dip) GG.Dip.update(dt, P);   // v1.30: the dipping platform
     if (GG.Tracks) GG.Tracks.update(dt, P);   // v1.32: animal tracks in the mud
     if (GG.Rocks) GG.Rocks.update(dt, P);   // v1.33: rocks to test
+    if (GG.Leaves) GG.Leaves.update(dt, P);   // v1.34: fallen leaves
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -386,6 +389,12 @@
     if (rockAt && rockAt !== GG.Rocks.tapped && GG.Critters.catchableNear(P, 34)) rockAt = null;
     if (rockAt && pickable && pickable === GG.Orchard.wanted) rockAt = null;
     if (rockAt) { pickable = null; yardAt = null; }
+    /* v1.34: a fallen leaf under a tree - unless a bug is right there (NET),
+       and unless there is fruit to pick there, both unless she tapped the leaf */
+    var leafAt = (GG.Leaves && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Leaves.near(P) : null;
+    if (leafAt && leafAt !== GG.Leaves.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) leafAt = null;
+    if (leafAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -425,6 +434,7 @@
       if (dipAt) { GG.Dip.act(); return; }
       if (tracksAt) { GG.Tracks.act(tracksAt); return; }
       if (rockAt) { GG.Rocks.act(rockAt); return; }
+      if (leafAt) { GG.Leaves.act(leafAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -473,8 +483,9 @@
             : (dipAt ? GG.Dip.promptOf()
             : (tracksAt ? GG.Tracks.promptOf(tracksAt)
             : (rockAt ? GG.Rocks.promptOf(rockAt)
+            : (leafAt ? GG.Leaves.promptOf(leafAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -491,6 +502,7 @@
     else if (dipAt) { var dl = GG.Dip.labelOf(); setActionLabel(dl[0], dl[1]); }
     else if (tracksAt) { var tl = GG.Tracks.labelOf(); setActionLabel(tl[0], tl[1]); }
     else if (rockAt) { var rl = GG.Rocks.labelOf(); setActionLabel(rl[0], rl[1]); }
+    else if (leafAt) { var ll = GG.Leaves.labelOf(leafAt); setActionLabel(ll[0], ll[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1677,6 +1689,7 @@
     if (GG.Dip) GG.Dip.init();   // v1.30: pond dipping
     if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
+    if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();
@@ -1733,6 +1746,7 @@
       if (GG.House) GG.House._cache = null;
       if (GG.Tracks && GG.Tracks._pics) GG.Tracks._pics.clear();
       if (GG.Rocks && GG.Rocks._pics) GG.Rocks._pics.clear();
+      if (GG.Leaves && GG.Leaves._pics) GG.Leaves._pics.clear();
       if (GG.Yard && GG.Yard.list) GG.Yard.list.forEach(function (e) { e.key = null; });
       if (GG.YardArt) GG.YardArt._glow = null;
       if (GG.PlayerArt && GG.PlayerArt.invalidate) GG.PlayerArt.invalidate();
