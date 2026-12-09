@@ -50,6 +50,9 @@
     desert: ['jerusalem_cricket', 'northern_scorpion', 'pinacate_beetle', 'wolf_spider']
   };
 
+  /* the long-bodied ones look enormous at full size beside a stone */
+  var LONG = { centipede: 1, millipede: 1, earthworm: 1, worm: 1 };
+
   var ROLL_TIME = 0.55;     // seconds to lift it or put it back
   var REACH = 28;           // how close she must stand to its edge
 
@@ -234,13 +237,24 @@
         pool = pool.filter(function (q) { return q.b !== def; });
       }
       var s = this.spot(p), e = this.edge(p), names = [], fresh2 = [];
+      /* v1.33.2: on a small stone the patch was smaller than a centipede, so
+         two finds piled on top of each other and on top of her (Guin: "a
+         little buggy"). Now the patch is big enough for who is on it, they
+         sit side by side along it, and the long ones are drawn a little
+         smaller. */
+      var rx = Math.max(e * 0.72, 12 + picks.length * 10), ry = Math.max(p.r * 0.24, 8);
+      /* the patch reaches out on the far side of the stone from her, not under her feet */
+      var P = GG.Player, hx = s.x;
+      if (P && rx > e * 0.72) hx = s.x + (P.x > s.x ? -1 : 1) * (rx - e * 0.72);
+      s = { x: hx, y: s.y };
       for (i = 0; i < picks.length; i++) {
-        var a = (i + 0.5) / picks.length * TAU + Math.random();
-        var x = s.x + Math.cos(a) * e * 0.45, y = s.y + Math.sin(a) * p.r * 0.14;
+        var slot = picks.length < 2 ? 0 : (i / (picks.length - 1)) * 2 - 1;
+        var x = s.x + slot * rx * 0.7, y = s.y + GG.rand(-0.3, 0.3) * ry;
         C.add(picks[i], x, y);
         var v = C.list[C.list.length - 1];
         v.z = 0; v.baseZ = 0;
-        v.underHome = { x: s.x, y: s.y, rx: e * 0.72, ry: p.r * 0.24 };
+        v.ss = LONG[picks[i].art && picks[i].art.shape] ? 0.72 : 0.95;
+        v.underHome = { x: s.x, y: s.y, rx: rx, ry: ry };
         v.underHold = GG.rand(10, 15);
         c.vis.push(v);
         names.push(art(picks[i].name));
@@ -349,13 +363,34 @@
       var h = b.underHome;
       b.z = 0; b.alert = 0; b.flee = 0;
       var dx = (b.x - h.x) / h.rx, dy = (b.y - h.y) / h.ry;
-      var sp = (b.def.speed || 14) * 0.6;
+      /* an amble, not a dash (v1.33.2: the centipede used to race about) */
+      var sp = Math.min((b.def.speed || 14) * 0.35, 16);
       if (dx * dx + dy * dy > 1) {
         var a = Math.atan2(h.y - b.y, h.x - b.x);
         b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp;
       } else {
         b.vx *= 0.5; b.vy *= 0.5;
       }
+      /* and no climbing over each other: two that get close step apart */
+      var c = this.cur;
+      if (c && c.vis) {
+        for (var i = 0; i < c.vis.length; i++) {
+          var o = c.vis[i];
+          if (o === b || !o.underHome) continue;
+          var ox = b.x - o.x, oy = b.y - o.y, d = Math.sqrt(ox * ox + oy * oy);
+          if (d < 18) {
+            if (d < 0.01) { ox = 1; oy = 0; d = 1; }
+            b.vx += ox / d * sp * 1.2; b.vy += oy / d * sp * 0.6;
+          }
+        }
+      }
+      /* and they keep a step away from her boots */
+      var Pl = GG.Player;
+      if (Pl) {
+        var px = b.x - Pl.x, py = b.y - Pl.y, pd = Math.sqrt(px * px + py * py);
+        if (pd < 26 && pd > 0.01) { b.vx += px / pd * sp * 1.5; b.vy += py / pd * sp * 1.5; }
+      }
+      if (b.ss == null) b.ss = LONG[b.def.art && b.def.art.shape] ? 0.72 : 0.95;
     },
 
     /* ---------- drawing ---------- */
