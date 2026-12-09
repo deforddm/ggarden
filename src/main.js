@@ -56,6 +56,17 @@
     applyZoom();
   }
 
+  var _zoomCheck = 0;
+  function checkScreen() {
+    try {
+      var want = Math.round(window.innerWidth * Math.min(window.devicePixelRatio || 1, 2));
+      if (canvas.width !== want || Math.abs(ctx.getTransform().a - dpr * GG.view.zoom) > 0.001) {
+        resize();
+        if (GG.freshPictures) GG.freshPictures();
+      }
+    } catch (e) { /* an old browser without getTransform: the events below still mend it */ }
+  }
+
   function applyZoom() {
     var w = GG.view.cssW, h = GG.view.cssH;
     // One zoom for everywhere, so Guin is exactly the same size indoors and out.
@@ -1182,6 +1193,11 @@
     var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
     lastTime = now;
     if (!started) return;
+    /* v1.33.2: a phone that wipes the screen's drawing while the game is
+       away also forgets the zoom, and the garden then came back drawn tiny
+       in one corner (Guin's screenshot). Every half second, check the zoom
+       is still set, and the size still matches the screen; mend it if not. */
+    if (++_zoomCheck >= 30) { _zoomCheck = 0; checkScreen(); }
 
     var paused = GG.UI.anyOpen();
     GG.Input.beginFrame();
@@ -1731,6 +1747,7 @@
         GG.Save.save();
       } else {
         lastTime = performance.now();
+        resize();   // v1.33.2: the zoom and the size, set afresh
         /* v1.33.1: back from the background. A phone may have spoiled the
            pictures it kept while the game was away (Guin's bamboo grove
            came back as coloured static), so paint them all again. */
@@ -1740,8 +1757,10 @@
     /* v1.33.1: the phone lost the screen's drawing (its graphics were
        reset): the kept pictures went with it, so paint them all again */
     canvas.addEventListener('contextlost', function () { GG.freshPictures(); });
-    canvas.addEventListener('contextrestored', function () { GG.freshPictures(); });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) GG.freshPictures(); });
+    /* v1.33.2: a restored drawing has lost its zoom too - without this the
+       garden was drawn small in the top corner with dark all round it */
+    canvas.addEventListener('contextrestored', function () { resize(); GG.freshPictures(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { resize(); GG.freshPictures(); } });
 
     requestAnimationFrame(function (t) { lastTime = t; loop(t); });
 
