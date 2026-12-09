@@ -437,6 +437,19 @@ ul.tips li{margin-bottom:3px}
   .how b:first-child{font-size:14px}
   .howto{gap:4px}
 }
+/* v1.33.3: nine rows since the garden beds (v1.25) - a little tighter so the
+   whole page still fits on a phone without scrolling */
+@media (max-height:900px){
+  .howto{gap:4px}
+  .how{padding:3px 10px 3px 5px;line-height:1.22}
+  .how .hi{width:34px;height:34px;line-height:34px;font-size:21px}
+}
+@media (max-height:700px){
+  .how{padding:2px 8px 2px 4px;font-size:12.5px;line-height:1.18}
+  .how .hi{width:26px;height:26px;line-height:26px;font-size:18px}
+  .how b:first-child{font-size:13.5px;display:inline;margin-right:4px}
+  .howto{gap:3px}
+}
 /* v1.20 ui */
 /* ---- a colour for every panel: the header, its scallops and its tabs ---- */
 #screen-help,#screen-guest{--hdr1:#6fd2ff;--hdr2:#2f9fe0;--hdr3:#1f7fbd}
@@ -1168,7 +1181,7 @@ ul.tips li{margin-bottom:3px}
           <div class="how"><span class="hi">&#129419;</span><div><b>Catch bugs</b>Creep up close and tap <b>NET</b>. If a bug shows a <b>!</b>, slow down.</div></div>
           <div class="how"><span class="hi">&#127907;</span><div><b>Go fishing</b>Stand by the water and tap <b>FISH</b>. When the bobber dips, tap <b>CATCH</b>.</div></div>
           <div class="how"><span class="hi">&#127822;</span><div><b>Pick things</b>Walk up to fruit, vegetables, berries or flowers and tap <b>PICK</b>.</div></div>
-          <div class="how"><span class="hi">&#127793;</span><div><b>Grow a garden</b>Plant seeds in the four beds by the cottage door, keep them watered, and see who comes to the flowers.</div></div>
+          <div class="how"><span class="hi">&#127793;</span><div><b>Grow a garden</b>Plant seeds in the beds by the door, water them, and see who visits.</div></div>
           <div class="how"><span class="hi">&#128054;</span><div><b>Make friends</b>Walk up to an animal, tap the green button, then keep very still.</div></div>
           <div class="how"><span class="hi">&#128029;</span><div><b>Mind the bees</b>Leave bees and their hive alone, or they sting.</div></div>
           <div class="how"><span class="hi">&#127968;</span><div><b>Go home</b>Read your <b>Critter Compendium</b> and build tanks for your bugs, fish and friends.</div></div>
@@ -3462,9 +3475,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.2';
+  GG.VERSION = '1.33.3';
 
   GG.CHANGELOG = [
+    {
+      v: '1.33.3', title: 'A little tidy-up',
+      lines: [
+        'How to play fits on the screen again, even on a small phone, with the new Grow a garden row in it.',
+        'Creatures you find under a stone step apart straight away if they bump into each other.'
+      ]
+    },
     {
       v: '1.33.2', title: 'The whole garden, every time',
       lines: [
@@ -45483,6 +45503,9 @@ ul.tips li{margin-bottom:3px}
           var ox = b.x - o.x, oy = b.y - o.y, d = Math.sqrt(ox * ox + oy * oy);
           if (d < 18) {
             if (d < 0.01) { ox = 1; oy = 0; d = 1; }
+            /* step apart at once, and keep walking apart a moment */
+            var push = (18 - d) * 0.5;
+            b.x += ox / d * push; b.y += oy / d * push * 0.5;
             b.vx += ox / d * sp * 1.2; b.vy += oy / d * sp * 0.6;
           }
         }
