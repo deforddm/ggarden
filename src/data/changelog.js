@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.34.0';
+  GG.VERSION = '1.34.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.34.1', title: 'Clear sound',
+      lines: [
+        'The scratchy sound is fixed. A lot of the music and the wind, sea and fire sounds were so deep that a phone speaker could not play them, and it buzzed trying. That deep rumble is filtered out now, and the music’s low notes have moved up to where a phone can play them.',
+        'The sound keeps a little more in reserve, so it does not crackle when the garden is busy, and garden sounds you cannot hear are switched off instead of playing silently.',
+        'The game goes quiet while you are away in another app, and the sound comes back when you return.'
+      ]
+    },
     {
       v: '1.34.0', title: 'Leaf detective',
       lines: [
