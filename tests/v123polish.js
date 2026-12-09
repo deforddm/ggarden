@@ -103,11 +103,19 @@ const { chromium, devices } = require('playwright');
   check('every footstep, the click and the swing play without a fault', steps === null, steps);
 
   /* walking for real: steps are heard with their surface, and dust rises */
-  await ev(() => { GG.Critters.clear(); GG.Critters.spawnNear = function () {}; GG.Polish.clear(); GG.Player.reset(GG.World.DOOR.x + 40, GG.World.DOOR.y + 170); GG.Time.set(12 * 60); });
-  await p.keyboard.down('ArrowDown'); await p.waitForTimeout(1300); await p.keyboard.up('ArrowDown');
-  const walk = await ev(() => ({ heard: window.__heard.slice(), counts: GG.Polish.counts() }));
+  await ev(() => { GG.Critters.clear(); GG.Critters.spawnNear = function () {}; GG.Polish.clear(); GG.Player.reset(GG.World.DOOR.x + 40, GG.World.DOOR.y + 170); GG.Time.set(12 * 60);
+    /* v1.34.1: count the flecks as they are made. A grass fleck lives only
+       0.42 s, so on a slow, busy test machine a look afterwards can find
+       every one already gone. */
+    window.__made = 0; const real = GG.Polish.step;
+    GG.Polish.step = function () { const n = GG.Polish.counts().puffs; real.apply(GG.Polish, arguments); window.__made += Math.max(0, GG.Polish.counts().puffs - n); }; });
+  /* read while she is still walking: a grass fleck only lives 0.42 s, so
+     reading after she has stopped can find them all gone (v1.34.1) */
+  await p.keyboard.down('ArrowDown'); await p.waitForTimeout(1300);
+  const walk = await ev(() => ({ heard: window.__heard.slice(), counts: Object.assign(GG.Polish.counts(), { made: window.__made }) }));
+  await p.keyboard.up('ArrowDown');
   check('walking is heard as grass, several steps', walk.heard.length >= 3 && walk.heard.every(s => s === 'grass'), walk);
-  check('and kicks up flecks of grass', walk.counts.puffs > 0, walk.counts);
+  check('and kicks up flecks of grass', walk.counts.made > 0, walk.counts);
   const ring = await ev(() => { GG.Polish.clear(); GG.Polish.step(100, 100, 'water'); GG.Polish.step(100, 100, 'wood'); const a = GG.Polish.counts(); GG.Polish.step(100, 100, 'sand'); return [a, GG.Polish.counts()]; });
   check('wading makes a ring, wood makes nothing, sand makes dust', ring[0].rings === 1 && ring[0].puffs === 0 && ring[1].puffs === 3, ring);
   await p.waitForTimeout(1400);

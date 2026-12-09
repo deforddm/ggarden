@@ -215,6 +215,9 @@ const { chromium } = require('playwright');
     /* the old bug: the LFO was connected to the LEVEL AudioParam, which is
        additive, so a layer played at full swell depth even at zero level */
     const bed = GG.Ambience.beds.surf;
+    /* v1.34.1: a bed silent for a few seconds is switched off altogether;
+       build it again to look at its wiring */
+    if (!bed.nodes) bed.build();
     if (!bed.nodes) return false;
     bed.level = 0;
     bed.nodes.gain.gain.cancelScheduledValues(GG.Audio.ctx().currentTime);
