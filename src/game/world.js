@@ -252,7 +252,7 @@
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1, leafSpot: 1 };
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -890,6 +890,7 @@
       this.buildDipDeck();         // v1.30, last, and no dice
       this.buildTrackMud();        // v1.32, after that, and no dice either
       this.buildRockSpots();       // v1.33, after that, and no dice either
+      this.buildLeafSpots();       // v1.34, after that, and no dice either
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1728,6 +1729,95 @@
         propsNear(p.x, p.y).forEach(function (q) {
           if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
           var dx = (q.x - p.x) / (R + 16), dy = (q.y - p.y) / (R + 12);
+          if (dx * dx + dy * dy < 1) dead.add(q);
+        });
+      });
+      if (dead.size) this._removeProps(dead);
+      out.forEach(function (p) { self.props.push(p); });
+    },
+    /* v1.34: the spots where a fallen leaf lies under a tree each day, for
+       the leaf detective. A spot keeps its tree for good, and the tree
+       decides the leaf. Like the rocks, it takes no random numbers, so
+       nothing else in the world moves. The grass and flowers on a spot are
+       cleared away. */
+    buildLeafSpots: function () {
+      var self = this, TR = GG.LEAF_TREES, CAP = GG.LEAF_CAP;
+      this.leafSpots = [];
+      if (!TR || !CAP) return;
+      var R = 12, CS = 200, GAP = 380, out = this.leafSpots, got = {}, kth = {};
+      var SHARE = { cliffOak: 'garryOak', krummholz: 'subalpineFir' };
+      var B = {};
+      this.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      function propsNear(x, y) {
+        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
+        }
+        return r;
+      }
+      var spec = [this.mothSheet, this.beeHotel, this.dipDeck, this.HOUSE].concat(this.rockSpots || []);
+      function fits(x, y, tree) {
+        var i, j;
+        if (x < 140 || y < 140 || x > self.W - 140 || y > self.H - 140) return false;
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
+          if (self.isWater(x + i * (R + 14), y + j * (R + 8))) return false;
+          if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
+        }
+        if (self.onBridge && self.onBridge(x, y, 30)) return false;
+        /* room to stand beside it, one side or the other */
+        if ((self.blocked(x - R - 22, y + 4, 8) || self.isWater(x - R - 22, y + 4)) &&
+            (self.blocked(x + R + 22, y + 4, 8) || self.isWater(x + R + 22, y + 4))) return false;
+        var L = propsNear(x, y);
+        for (i = 0; i < L.length; i++) {
+          var q = L[i];
+          if (q === tree) continue;
+          /* a tree or bush in front would hide it */
+          if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
+              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
+          if (q.pick && Math.hypot(q.x - x, (q.y - y) * 1.15) < 96) return false;
+          if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 90 && Math.abs(q.y - y) < q.ry + 70) return false;
+          if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        }
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 180) return false;
+        for (i = 0; i < out.length; i++) {
+          var ex = out[i].x - x, ey = (out[i].y - y) * 1.2;
+          if (ex * ex + ey * ey < GAP * GAP) return false;
+        }
+        return true;
+      }
+      for (var n = 0; n < this.props.length; n++) {
+        var q = this.props[n], kinds = TR[q.type];
+        if (!kinds || !kinds.length) continue;
+        var ck = SHARE[q.type] || q.type;
+        if ((got[ck] || 0) >= (CAP[ck] || 0)) continue;
+        var bm = this.biomeAt(q.x, q.y);
+        if (bm === 'mesa' || bm === 'dogpark') continue;
+        /* in front of the trunk; well clear of an apple tree, whose apples
+           she picks standing close by */
+        var off = (q.rad || 8) + (q.type === 'appleTree' ? 64 : 16);
+        var side = GG.hash2(Math.round(q.x), Math.round(q.y), 9441) < 0.5 ? 1 : -1;
+        var tries = [[side * off * 0.35, off], [-side * off * 0.35, off], [0, off + 14]], at = null;
+        for (var t = 0; t < tries.length && !at; t++) {
+          var x = Math.round(q.x + tries[t][0]), y = Math.round(q.y + tries[t][1]);
+          if (fits(x, y, q)) at = { x: x, y: y };
+        }
+        if (!at) continue;
+        got[ck] = (got[ck] || 0) + 1;
+        var k = kth[q.type] = (kth[q.type] || 0);
+        kth[q.type]++;
+        out.push({ type: 'leafSpot', x: at.x, y: at.y, r: R, seed: GG.hash2(at.x, at.y, 9442), solid: false, rad: 0,
+          tree: q.type, tx: q.x, ty: q.y, sp: kinds[k % kinds.length], pool: bm, lIdx: out.length });
+      }
+      var dead = new Set();
+      out.forEach(function (p) {
+        propsNear(p.x, p.y).forEach(function (q) {
+          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1) return;
+          var dx = (q.x - p.x) / (R + 14), dy = (q.y - p.y) / (R + 10);
           if (dx * dx + dy * dy < 1) dead.add(q);
         });
       });
