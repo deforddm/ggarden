@@ -1755,6 +1755,7 @@
     });
 
     document.addEventListener('visibilitychange', function () {
+      if (GG.Audio && GG.Audio.pause) GG.Audio.pause(document.hidden);   // v1.34.1
       if (document.hidden) {
         GG.Save.data.clock = GG.Time.minutes;
         GG.Save.data.day = GG.Time.day;
