@@ -380,6 +380,9 @@
           var ox = b.x - o.x, oy = b.y - o.y, d = Math.sqrt(ox * ox + oy * oy);
           if (d < 18) {
             if (d < 0.01) { ox = 1; oy = 0; d = 1; }
+            /* step apart at once, and keep walking apart a moment */
+            var push = (18 - d) * 0.5;
+            b.x += ox / d * push; b.y += oy / d * push * 0.5;
             b.vx += ox / d * sp * 1.2; b.vy += oy / d * sp * 0.6;
           }
         }
