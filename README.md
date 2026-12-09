@@ -42,11 +42,52 @@ A **Favour Board** beside the cottage (and in the Garden Menu): each real day
 three animals ask a small favour - one about bugs, one about fishing or
 picking, one about being kind (a hello, fetch, a wish on a shooting star).
 12 sparkles each, 20 more for all three, no streaks and nothing lost by
-missing a day. **Ranks**: every page in the five books plus every favour is
+missing a day. **Ranks**: every page in the books (seven since v1.33) plus every favour is
 one step, thirteen ranks from Seedling to Guardian of the Garden, each with a
 medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
+
+## Since v1.24 (to v1.33.3)
+
+Each of these has its words in `src/data/<name>.js` and its code in
+`src/game/<name>.js` (drawing in `src/render/` where it has its own art).
+`tests/v1333features.js` stands her at each one, presses its button and
+checks something happens.
+
+* **Buttons and fish (v1.24)** - picture buttons; fish that bend, scull and
+  leave a wake; shapes per kind. `tests/v124buttons.js`, `tests/v1241audio.js`
+  (no clicks), `tests/v1243perf.js` (the stamped pictures).
+* **Stamped pictures (v1.24.3 - v1.27.1)** - busy props (grass, reeds, trunks,
+  rocks, dog park things, crops...) are painted once into a picture and
+  stamped. Two stores: per-prop sprites (`Props.<name>._sprites()`) and the
+  band store (`GG.stampedProps()`, `src/render/propart.js`); fruit crops have
+  a 4-million-pixel least-recently-used budget (`src/render/fruitart.js`).
+  `GG.onFreshPictures` / `GG.freshPictures()` (`src/core/util.js`) throw them
+  all away and repaint when the phone may have spoiled them.
+* **Garden beds (v1.25)** - four beds by the door, seeds, watering, real
+  visitors; four bed-only flowers (`where: 'beds'`). `beds.js`.
+* **The moth sheet (v1.26)** - a lit sheet after dark, 19 night visitors.
+  `mothsheet.js`.
+* **Under logs and stones (v1.27)** - lift, look, put back; 18 kinds.
+  `underlogs.js`, `tests/v1332stone.js`.
+* **Egg to butterfly (v1.28)** - monarchs and cabbage whites lay on the bed
+  plants and grow up there. `lifecycle.js` (`GG.Life`).
+* **The bee hotel (v1.29)** - three solitary bees and wasps. `beehotel.js`.
+* **Pond dipping (v1.30) and the Pond Book (v1.31)** - a platform on the east
+  bank of the Lily Pond (not fishable - `World.onDeck`), 19 pond animals.
+  `dipping.js`, `src/render/pondart.js`.
+* **Animal tracks (v1.32)** - mud and sand patches with daily tracks, 15 kinds.
+  `tracks.js`, `src/render/trackart.js`.
+* **Rock hounding (v1.33)** - a rock kit and the Rock Book, 15 rocks.
+  `rocks.js`, `src/render/rockart.js`.
+* **v1.33.1 - v1.33.2** - pictures repainted after the phone wipes them, the
+  zoom set again after a lost drawing context or coming back to the game
+  (`checkScreen()` in `src/main.js`), long prompts wrap. `tests/v1332screen.js`.
+
+The Compendium now has seven books: Bug, Fish, Friends, Garden, Star, Pond and
+Rock. The roster is 189 bugs, 36 fish, 62 friends, 63 things to pick and 107
+decorations; the single-file build is about 2.8 MB.
 
 ## How the game works
 
@@ -63,7 +104,7 @@ already earned the first time it opens. Code: `src/game/favours.js`; test:
   way up - which is why the desert sits behind the mountains, and why it is a
   cold shrub-steppe rather than a Sahara. North of the woods the trees get
   smaller until the taiga gives out altogether and the tundra begins.
-* 186 real insects and mini-beasts, each with its own habitat, time of day
+* 189 real insects and mini-beasts, each with its own habitat, time of day
   and behaviour. Bugs get nervous when you charge at them - a `!` appears,
   and then they bolt. Creep closer instead (tiptoe = hold shift on a keyboard,
   or push the joystick gently).
@@ -125,10 +166,10 @@ already earned the first time it opens. Code: `src/game/favours.js`; test:
   (`guins-garden-guest-v1`). Guin's save is never read or written during a
   visit, the visit survives a reload, and finishing it clears the guest garden
   and restores hers exactly as she left it.
-* **Garden Friends.** 23 animals across six families - hummingbirds, frogs,
-  bats, dogs, cats and parrots - that you befriend rather than catch. See
+* **Garden Friends.** 62 animals - hummingbirds, frogs, bats, dogs, cats,
+  parrots and many more since v1.14 - that you befriend rather than catch. See
   "Garden Friends" below.
-* 54 decorations - 44 purchasable, each tagged for the tanks it suits: ferns,
+* 107 decorations (picked-fruit ones included) - the bought ones each tagged for the tanks it suits: ferns,
   toadstools, pine cones, a tiny pond and a fairy house for terrariums; sea
   grass, coral, an anemone, a bubbler, a sand castle and a treasure chest for
   fish tanks; a nectar feeder, bird bath, bat house, kennel, cat basket,
@@ -261,32 +302,36 @@ mask underneath is still water, so `Fishing.castTarget` finds it.
 ```
 index.html            the game page (loads the modules below)
 css/style.css         all styling
+fonts/                Fredoka and Nunito (SIL Open Font License), built in
 src/core/             util, save file (two slots), touch + keyboard input,
                       audio buses, music.js (the music box), ambience.js
 src/data/changelog.js the version number and what changed, for "What's new"
-src/data/bugs.js      the 103 species: habitat, time, rarity, art, facts
-src/data/fish.js      the 29 fish: which waters, when they bite, art, facts
-src/data/animals.js   the 23 Garden Friends and the seven ways to befriend them
-src/data/foodchain.js who hunts whom (nothing is ever actually eaten)
-src/data/fruit.js     the 10 fruits, what unlocks, and whether you can eat it
-src/render/           bugart.js (every bug drawn in code), propart.js
-                      (trees, flowers, the house), decorart.js (tank + habitat
-                      items), animalart.js (the six animal shapes),
-                      fruitart.js (the six fruit shapes)
-src/game/             time.js, world.js (map + terrain + the footbridge),
-                      player.js, critters.js (spawning, bug AI, catching),
-                      house.js, friends.js (animal AI, befriending, the
-                      companion), orchard.js (fruit, picking, regrowing)
-src/ui/               ui.js, book.js, terrarium.js, shop.js
-src/main.js           game loop, camera, scenes, minimap, PWA update button
+src/data/             bugs (189), fish (36), animals (62 friends and the ways
+                      to befriend them), foodchain, fruit + pickables (63),
+                      looks (the character), homedecor, sky + stars, and the
+                      words for beds, lifecycle, beehotel, dipping, tracks,
+                      rocks
+src/render/           everything drawn in code: bugart, fishart, animalart,
+                      fruitart, flowerart, plantart, propart, decorart,
+                      pickdecor, dogparkart, homeart, yardart, playerart, fx,
+                      polish, pondart, trackart, rockart
+src/game/             time, world (map, terrain, water, the Mesa, the dog
+                      park), player, critters, house, cave, friends, fetch,
+                      yard, orchard, fishing, favours, and the v1.25+ places:
+                      beds, lifecycle, mothsheet, underlogs, beehotel,
+                      dipping, tracks, rocks
+src/ui/               ui, book (the Compendium), terrarium, shop, charselect,
+                      homedecor, sky (the telescope), fx-ui (confetti)
+src/main.js           game loop, camera, scenes, buttons, minimap, updates
 sw.js, manifest.json  offline support + install-to-home-screen
 icons/                app icons
 dist/                 single-file builds (see below)
+tests/                Playwright suites; run against http://localhost:8899
 ```
 
 There are **no image or sound files**. Every bug, tree, flower and sound
-effect is generated in code, which is why the whole game is about 664 KB as a
-single self-contained file.
+effect is generated in code, which is why the whole game, with its two fonts built in, is about 2.8 MB as
+a single self-contained file.
 
 ## The swell bug (worth knowing before touching `ambience.js`)
 
