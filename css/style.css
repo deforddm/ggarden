@@ -435,6 +435,19 @@ ul.tips li{margin-bottom:3px}
   .how b:first-child{font-size:14px}
   .howto{gap:4px}
 }
+/* v1.33.3: nine rows since the garden beds (v1.25) - a little tighter so the
+   whole page still fits on a phone without scrolling */
+@media (max-height:900px){
+  .howto{gap:4px}
+  .how{padding:3px 10px 3px 5px;line-height:1.22}
+  .how .hi{width:34px;height:34px;line-height:34px;font-size:21px}
+}
+@media (max-height:700px){
+  .how{padding:2px 8px 2px 4px;font-size:12.5px;line-height:1.18}
+  .how .hi{width:26px;height:26px;line-height:26px;font-size:18px}
+  .how b:first-child{font-size:13.5px;display:inline;margin-right:4px}
+  .howto{gap:3px}
+}
 /* v1.20 ui */
 /* ---- a colour for every panel: the header, its scallops and its tabs ---- */
 #screen-help,#screen-guest{--hdr1:#6fd2ff;--hdr2:#2f9fe0;--hdr3:#1f7fbd}
