@@ -26,7 +26,7 @@ const { chromium, devices } = require('playwright');
       if (GG.FRUITS.some(d => a.test('pick', d))) return false;
       /* dip (v1.30), tracks (v1.32), rocks (v1.33) and putback (v1.27) are
          reported by the pond dipping, tracks, rock kit and under-logs code */
-      return !(a.test('friend', GG.ANIMALS[0]) || ['fetch', 'wish', 'dip', 'tracks', 'rocks', 'putback'].some(k => a.test(k)));
+      return !(a.test('friend', GG.ANIMALS[0]) || ['fetch', 'wish', 'dip', 'tracks', 'rocks', 'leaves', 'putback'].some(k => a.test(k)));
     }).map(a => a.id);
     return { ranks: R.length, rising: R.every((r, i) => !i || r.at > R[i - 1].at), first: R[0].at, top: R[R.length - 1].at, most: F.most(),
       groups, impossible, junk: F.ASKS.find(a => a.id === 'fish').test('fish', { isJunk: true }),

@@ -179,9 +179,9 @@ const { chromium } = require('playwright');
   });
   await p.screenshot({ path: __dirname + '/shots/v115-compendium.png' });
   ok('it opens on the contents page', comp.title === 'Critter Compendium' && comp.home);
-  /* the Star Book came in v1.21, the Pond Book in v1.31, the Rock Book in v1.33 */
-  ok('with seven books on the shelf', comp.cards.join() === 'bugs,fish,friends,fruit,stars,pond,rocks');
-  ok('named Bug, Fish, Friends, Garden, Star, Pond and Rock Book', comp.names.join() === 'Bug Book,Fish Book,Friends Book,Garden Book,Star Book,Pond Book,Rock Book');
+  /* the Star Book came in v1.21, the Pond Book in v1.31, the Rock Book in v1.33, the Tree Book in v1.34 */
+  ok('with eight books on the shelf', comp.cards.join() === 'bugs,fish,friends,fruit,stars,pond,rocks,leaves');
+  ok('named Bug, Fish, Friends, Garden, Star, Pond, Rock and Tree Book', comp.names.join() === 'Bug Book,Fish Book,Friends Book,Garden Book,Star Book,Pond Book,Rock Book,Tree Book');
   ok('each with a picture on it', comp.drawn);
   await p.click('.shelfbook[data-open="fish"]'); await p.waitForTimeout(300);
   const fishBook = await p.evaluate(() => ({ title: document.getElementById('book-title').textContent,
@@ -189,7 +189,7 @@ const { chromium } = require('playwright');
   ok('tapping a book opens it inside the Compendium', fishBook.title === 'Fish Book' && /Compendium/.test(fishBook.kicker) && fishBook.cells === GGcount(36));
   function GGcount(n) { return n; }
   await p.click('#book-tabs .tab[data-book="home"]'); await p.waitForTimeout(300);
-  ok('and the shelf tab goes back to all seven', await p.evaluate(() => document.querySelectorAll('.shelfbook').length === 7));
+  ok('and the shelf tab goes back to all eight', await p.evaluate(() => document.querySelectorAll('.shelfbook').length === 8));
   await p.evaluate(() => GG.UI.close('screen-book'));
 
   /* ---------- Cookie is unique ---------- */

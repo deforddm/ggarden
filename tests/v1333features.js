@@ -22,7 +22,7 @@ const { chromium } = require('playwright');
     GG.Critters.spawnNear = () => false; GG.Critters.clear();
   });
 
-  const FEATURES = ['Beds', 'MothSheet', 'Under', 'Hotel', 'Dip', 'Tracks', 'Rocks'];
+  const FEATURES = ['Beds', 'MothSheet', 'Under', 'Hotel', 'Dip', 'Tracks', 'Rocks', 'Leaves'];
   for (const name of FEATURES) {
     const res = await p.evaluate(async (name) => {
       const M = GG[name], W = GG.World, P = GG.Player;
@@ -88,7 +88,7 @@ const { chromium } = require('playwright');
     GG.UI.close('screen-book');
     return { ids, opened };
   });
-  ok('seven books on the shelf ' + JSON.stringify(books.ids), books.ids.length === 7);
+  ok('eight books on the shelf (the Tree Book came in v1.34) ' + JSON.stringify(books.ids), books.ids.length === 8);
   ok('and every one opens to a page of entries ' + JSON.stringify(books.opened), Object.values(books.opened).every(n => n > 0));
 
   r.forEach(l => console.log(l));
