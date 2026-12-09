@@ -2769,17 +2769,33 @@ ul.tips li{margin-bottom:3px}
      context is given - the real one, or (for the tests) an offline one
      that renders to a buffer so the result can be measured. */
   var LIM_TRIM = 0.634;   // measured: this limiter lifts quiet sound by 1.577
+  var HP_HZ = 90;         // v1.34.1: the rumble filter (see wire)
   function wire(c) {
     master = c.createGain(); master.gain.value = 1;
     /* v1.25: a gentle limiter last of all. A catch jingle on top of the
        music and the surf could add up past full scale, and a clipped peak
        is heard as a crackle. */
+    /* v1.34.1: before the limiter, the deep rumble goes. A phone's little
+       speaker cannot play anything much under 100 Hz, and most of the night
+       music and the wind, surf and hearth noise used to live down there: the
+       speaker strains at what it cannot play and buzzes, which is heard as a
+       scratchy sound. Nothing she could actually hear is taken away. */
+    var into = c.destination;
     try {
       var lim = c.createDynamicsCompressor();
-      lim.threshold.value = -9; lim.knee.value = 10; lim.ratio.value = 8; lim.attack.value = 0.004; lim.release.value = 0.18;
+      /* the attack is slower than it was (4 ms): fast enough to catch a
+         peak, but no longer quick enough to follow the shape of a low note
+         and bend it, which is a buzz of its own */
+      lim.threshold.value = -9; lim.knee.value = 10; lim.ratio.value = 8; lim.attack.value = 0.012; lim.release.value = 0.25;
       var trim = c.createGain(); trim.gain.value = LIM_TRIM;   // a compressor adds make-up gain of its own; take it back off
-      master.connect(lim); lim.connect(trim); trim.connect(c.destination);
-    } catch (e) { master.connect(c.destination); }
+      lim.connect(trim); trim.connect(c.destination);
+      into = lim;
+    } catch (e) { into = c.destination; }
+    try {
+      var hp = c.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = HP_HZ; hp.Q.value = 0.707;
+      master.connect(hp); hp.connect(into);
+    } catch (e2) { master.connect(into); }
     busSfx = c.createGain(); busSfx.connect(master);
     busMusic = c.createGain(); busMusic.connect(master);
     busAmb = c.createGain(); busAmb.connect(master);
@@ -2803,7 +2819,11 @@ ul.tips li{margin-bottom:3px}
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      ctx = new AC();
+      /* v1.34.1: ask for the steady kind of sound, not the quickest. On a
+         phone the quickest means a tiny buffer, and when the game is busy
+         drawing the sound runs dry for a moment: a crackle. A few
+         hundredths of a second later is not something she will notice. */
+      try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); }
       wire(ctx);
     }
     if (ctx.state === 'suspended' && ctx.resume && !ctx.startRendering) ctx.resume();   // not an offline one
@@ -2867,6 +2887,17 @@ ul.tips li{margin-bottom:3px}
       busMusic.gain.setTargetAtTime(vol('music') * 0.8, t, 0.3);
       busAmb.gain.setTargetAtTime(vol('ambience') * 0.75, t, 0.3);
     },
+    /* v1.34.1: hush everything while the game is out of sight, and wake it
+       when she comes back (a tap wakes it too, if the phone says no) */
+    pause: function (on) {
+      if (!ctx) return null;
+      try {
+        if (on) { if (ctx.state === 'running' && ctx.suspend) return ctx.suspend(); }
+        else if (ctx.state !== 'running' && ctx.resume) return ctx.resume();
+      } catch (e) { /* not allowed yet */ }
+      return null;
+    },
+    _hp: function () { return HP_HZ; },
     /* Ducked while a panel is open, so menus are quiet. */
     duck: function (on) {
       if (!ctx) return;
@@ -3225,16 +3256,21 @@ ul.tips li{margin-bottom:3px}
 
       /* the pad: one long soft chord per bar */
       if (inBar === 0) {
+        /* v1.34.1: the root stays low and the other two notes of the chord
+           go up an octave, where a phone can actually play them */
         for (var i = 0; i < chord.length; i++) {
-          this._note(root * semis(chord[i]) * 0.5, t, spbOf(mood) * 4.1,
-            'sine', mood.pad * (i === 0 ? 0.5 : 0.30), 0.5);
+          this._note(root * semis(chord[i]) * (i === 0 ? 0.5 : 1), t, spbOf(mood) * 4.1,
+            'sine', mood.pad * (i === 0 ? 0.42 : 0.24), 0.5);
         }
       }
 
-      /* the bass, on the one and the three */
+      /* the bass, on the one and the three. v1.34.1: an octave higher than
+         it was (49 Hz at night, lower than a phone can play), and a triangle
+         rather than a pure sine, so its overtones carry the note even on a
+         small speaker */
       if (inBar === 0 || inBar === 4) {
-        this._note(root * semis(chord[0]) * 0.25, t, spbOf(mood) * 1.3,
-          'sine', mood.pad * 0.55, 0.02);
+        this._note(root * semis(chord[0]) * 0.5, t, spbOf(mood) * 1.3,
+          'triangle', mood.pad * 0.34, 0.02);
       }
 
       /* the tune: a little pentatonic walk that changes every phrase */
@@ -3364,7 +3400,29 @@ ul.tips li{margin-bottom:3px}
     this.level += (this.target - this.level) * k;
     /* below a whisper, go properly silent rather than nearly silent */
     var lv = this.level < 0.02 ? 0 : this.level;
-    this.nodes.gain.gain.setTargetAtTime(lv * this.opts.max, a.currentTime, 0.08);
+    /* v1.34.1: the volume is only told when it has really changed, a few
+       times a second at most. It used to be told every frame, seven beds at
+       sixty frames a second, and every one of those is work for the part of
+       the phone that makes the sound. */
+    this._t = (this._t || 0) + dt;
+    var v = lv * this.opts.max, last = this._sent == null ? -1 : this._sent;
+    if (Math.abs(v - last) > this.opts.max * 0.004 && (this._t >= 0.1 || v === 0 || last < 0)) {
+      this.nodes.gain.gain.setTargetAtTime(v, a.currentTime, 0.12);
+      this._sent = v; this._t = 0;
+    }
+    /* a bed that has been silent for a few seconds is switched off
+       altogether, so the phone is not making noise nobody can hear; it is
+       built again the moment it is wanted */
+    this._quiet = (v === 0 && this.target <= 0.004) ? (this._quiet || 0) + dt : 0;
+    if (this._quiet > 3) this.release();
+  };
+  Bed.prototype.release = function () {
+    var N = this.nodes;
+    if (!N) return;
+    try { N.src.stop(); } catch (e) { /* already */ }
+    try { if (N.lfo) N.lfo.stop(); } catch (e2) { /* already */ }
+    try { N.gain.disconnect(); } catch (e3) { /* already */ }
+    this.nodes = null; this._sent = null; this._quiet = 0; this.level = 0;
   };
 
   /* ---------- a voice that chirps now and then ---------- */
@@ -3571,9 +3629,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.34.0';
+  GG.VERSION = '1.34.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.34.1', title: 'Clear sound',
+      lines: [
+        'The scratchy sound is fixed. A lot of the music and the wind, sea and fire sounds were so deep that a phone speaker could not play them, and it buzzed trying. That deep rumble is filtered out now, and the music’s low notes have moved up to where a phone can play them.',
+        'The sound keeps a little more in reserve, so it does not crackle when the garden is busy, and garden sounds you cannot hear are switched off instead of playing silently.',
+        'The game goes quiet while you are away in another app, and the sound comes back when you return.'
+      ]
+    },
     {
       v: '1.34.0', title: 'Leaf detective',
       lines: [
@@ -57798,6 +57864,7 @@ ul.tips li{margin-bottom:3px}
     });
 
     document.addEventListener('visibilitychange', function () {
+      if (GG.Audio && GG.Audio.pause) GG.Audio.pause(document.hidden);   // v1.34.1
       if (document.hidden) {
         GG.Save.data.clock = GG.Time.minutes;
         GG.Save.data.day = GG.Time.day;
