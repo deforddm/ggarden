@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.33.3';
+  GG.VERSION = '1.34.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.34.0', title: 'Leaf detective',
+      lines: [
+        'Fallen leaves now lie twinkling under some of the trees: in the Whispering Woods and the Mossy Rainforest, the Apple Orchard and the Cherry Grove, the Oak Savanna, by the river, up Cloudtop Ridge, in the Spruce Taiga and out on the Lichen Tundra.',
+        'Tap one to find out which tree it fell from, using your tree kit: a hand lens for the edge and the back of the leaf, counting the lobes or the needles, looking up at the whole tree, a crayon rubbing of the bark, and looking down for seeds, cones and fruit.',
+        'There are fifteen trees to work out, from the bigleaf maple with the biggest maple leaves of all to the Douglas-fir with mouse tails on its cones, the western hemlock (Washington’s state tree) and the tiny arctic willow you could step over.',
+        'There is an eighth book on your shelf: the Tree Book. Every tree you work out gets a page, with its leaf, its seeds, a picture of the whole tree and true facts about it.'
+      ]
+    },
     {
       v: '1.33.3', title: 'A little tidy-up',
       lines: [
