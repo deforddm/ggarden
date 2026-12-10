@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.34.1)
+## Since v1.24 (to v1.34.2)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -89,7 +89,8 @@ checks something happens.
   look up, bark rubbing, look down) and the Tree Book, 15 Pacific Northwest
   trees. A spot keeps its tree for good; `GG.LEAF_TREES` maps each tree prop
   to the real trees it can be. `leaves.js`, `src/render/leafart.js`,
-  `tests/v134leaves.js`.
+  `tests/v134leaves.js`. v1.34.2: the Garden Menu map twinkles at every
+  leaf, rock and tracks spot not yet worked out today (`drawMapMarks`).
 * **Clear sound (v1.34.1)** - a 90 Hz rumble filter before the limiter (phone
   speakers buzz on what they cannot play), the music's bass and pad lifted an
   octave, a slower limiter attack, `latencyHint: 'playback'`, ambience beds
