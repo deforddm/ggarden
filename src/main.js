@@ -1020,6 +1020,24 @@
       }
       c.closePath(); c.fill();
     });
+    /* v1.34.2: today's finds still waiting - a twinkle for each fallen
+       leaf (green), interesting rock (gold) and patch of tracks (brown)
+       she has not worked out yet today, so she knows where to go looking */
+    function twinkle(x, y, col) {
+      c.beginPath();
+      for (var q = 0; q < 8; q++) {
+        var qa = -Math.PI / 2 + q * Math.PI / 4, qr = q % 2 ? 4.5 : 12;
+        c.lineTo(x + Math.cos(qa) * qr, y + Math.sin(qa) * qr);
+      }
+      c.closePath();
+      c.lineJoin = 'round'; c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = col; c.fill();
+    }
+    [[GG.Leaves, '#3f9a3a', 'leafOf'], [GG.Rocks, '#e0a20c', 'rockOf'], [GG.Tracks, '#8a5a2c', 'kindOf']].forEach(function (k) {
+      var M = k[0];
+      if (!M || !M.list || !M.doneToday || !M[k[2]]) return;
+      M.list().forEach(function (p) { if (M[k[2]](p) && !M.doneToday(p)) twinkle(p.x * sx, p.y * sy, k[1]); });
+    });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;
     c.fillStyle = 'rgba(255,95,146,0.28)';
