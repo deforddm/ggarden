@@ -143,6 +143,35 @@ const { chromium } = require('playwright');
   ok('the Tree Book has fifteen pages (' + book.progress + ')', book.title === 'Tree Book' && book.cells === 15 && book.got === 1 && book.progress === '1 / 15');
   ok('and the found tree has a page of its own', book.page === 'Douglas-fir' && book.lines >= 4 && book.table === 5 && book.pics === 2);
 
+  /* ---------- v1.34.2: the map shows today's finds ---------- */
+  const map = await p.evaluate(async () => {
+    function look() {
+      document.getElementById('btn-menu').click();
+      return new Promise(r => setTimeout(() => {
+        const cv = document.getElementById('minimap'), c = cv.getContext('2d'), W = GG.World;
+        const s = GG.World.leafSpots.find(q => !GG.Leaves.doneToday(q));
+        const x = Math.round(s.x * cv.width / W.W), y = Math.round(s.y * cv.height / W.H);
+        const d = c.getImageData(x - 13, y - 13, 27, 27).data;
+        let g = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235) g++;
+        GG.UI.close('screen-menu');
+        r({ g, s });
+      }, 500));
+    }
+    const before = await look();
+    /* now pretend it was worked out today, and look again */
+    const D = GG.Leaves.data(); D.day = GG.Time.day; D.done[before.s.lIdx] = before.s.sp;
+    document.getElementById('btn-menu').click();
+    await new Promise(r => setTimeout(r, 500));
+    const cv = document.getElementById('minimap'), c = cv.getContext('2d'), W = GG.World;
+    const x = Math.round(before.s.x * cv.width / W.W), y = Math.round(before.s.y * cv.height / W.H);
+    const d = c.getImageData(x - 13, y - 13, 27, 27).data;
+    let g2 = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235) g2++;
+    GG.UI.close('screen-menu');
+    delete D.done[before.s.lIdx];
+    return { before: before.g, after: g2 };
+  });
+  ok('the map shows a twinkle where a leaf is waiting, gone once it is worked out (' + map.before + ' -> ' + map.after + ')', map.before >= 15 && map.before - map.after >= 25);
+
   /* ---------- every drawing ---------- */
   const art = await p.evaluate(() => {
     const cv = document.createElement('canvas'); cv.width = 200; cv.height = 200;
