@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.34.1';
+  GG.VERSION = '1.34.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.34.2', title: 'Twinkles on the map',
+      lines: [
+        'The map in the Garden Menu now shows a little twinkle wherever something is waiting to be worked out today: green for a fallen leaf, gold for an interesting rock and brown for animal tracks. Once you work one out, its twinkle goes until tomorrow.'
+      ]
+    },
     {
       v: '1.34.1', title: 'Clear sound',
       lines: [
