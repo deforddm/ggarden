@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.53.1)
+## Since v1.24 (to v1.54.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -393,6 +393,23 @@ checks something happens.
   1.53.0 (`tests1531/water-same.js`), biomes identical, world hash and frames
   identical. Plain node: `buildWater` about 30 to 17 ms (`_fillMask` 10.5 to
   4.3, the four maps 19 to 12).
+* **Winter nests (v1.54)** - `src/game/nests.js` (`GG.Nests`, `GG.NESTS`,
+  `GG.NEST_KIT`, `GG.NEST_RULES`), card `#screen-nests` (`ns-` ids, the
+  winter twigs card's pattern). In winter (`Snow.season()`), eight old nests
+  sit on trees already on the island, picked again at every start: a robin's
+  in a garden or meadow tree, a mourning dove's in an orchard tree, a
+  black-billed magpie's in a meadow or savanna tree, a Bullock's oriole's on
+  a willow, a red-tailed hawk's on a pine, a fox squirrel's drey in a forest
+  tree, a bald-faced hornet nest in a bush and a barn swallow's under the
+  coop roof. Each spot is in front of its tree, clear of water, the other
+  spots and anything else she can use there, and 520 px from the others;
+  the nest is drawn on its tree just after it (see-through with it). LOOK UP
+  opens the card: clues Where? (the whole tree), Shape, Binoculars (what it
+  is made of) and How big?, then pick from three. 2 sparkles the first time
+  each. `Save.data.nests` { seen, hinted }. Sources: All About Birds,
+  Audubon, Indiana DNR, University of Minnesota, Oklahoma State, Penn State
+  and Iowa State Extension, US Fish and Wildlife Service, Missouri
+  Department of Conservation. `tests154/nests.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -708,6 +708,47 @@
       <footer><button class="btn primary grow" id="tw-back" data-close="screen-twigs">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.54: winter nests (src/game/nests.js fills it) -->
+  <div class="panel hidden" id="screen-nests">
+    <div class="sheet">
+      <header><h2>Winter Nests</h2><button class="x" data-close="screen-nests">&times;</button></header>
+      <div class="body">
+        <div id="ns-card">
+          <canvas id="ns-stage" width="600" height="300"></canvas>
+          <div id="ns-qrow">
+            <div class="kick" id="ns-kick"></div>
+            <div id="ns-q"></div>
+            <div id="ns-hint"></div>
+          </div>
+          <div class="lf-sub">Your clues</div>
+          <div id="ns-kit"></div>
+          <ul id="ns-notes"></ul>
+          <div class="lf-sub">Who built it?</div>
+          <div id="ns-acts"></div>
+          <div id="ns-say"></div>
+        </div>
+        <div id="ns-info">
+          <div id="ns-infotop">
+            <canvas id="ns-pic" width="112" height="112"></canvas>
+            <div class="grow">
+              <div id="ns-name"></div>
+              <div id="ns-kind"></div>
+            </div>
+          </div>
+          <div id="ns-tell"></div>
+          <div id="ns-table" class="rk-table"></div>
+          <ul id="ns-facts"></ul>
+          <div id="ns-book"></div>
+        </div>
+        <div class="favhead">How to spot nests</div>
+        <ol id="ns-rules"></ol>
+        <div class="favhead">Your nest notebook</div>
+        <div class="note" id="ns-count" style="margin:0 2px 8px"></div>
+        <div id="ns-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" id="ns-back" data-close="screen-nests">Back to the garden</button></footer>
+    </div>
+  </div>
   <div class="panel hidden" id="screen-rank">
     <div id="rank-card">
       <div id="rank-kicker">You went up a rank!</div>
@@ -994,6 +1035,7 @@
 <script src="src/game/snowdepth.js"></script>
 <script src="src/game/undersnow.js"></script>
 <script src="src/game/shadowstick.js"></script>
+<script src="src/game/nests.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

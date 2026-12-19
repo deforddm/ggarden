@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.53.1';
+  GG.VERSION = '1.54.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.54.0', title: 'Winter nests',
+      lines: [
+        'In winter, with the leaves down, you can spot old nests up in the trees. There are 8 to find around the island. Stand under one and the big button says LOOK UP.',
+        'Your clues are where it is, its shape, what it is made of (look through your binoculars) and how big it is. Then work out who built it: a robin, a magpie, a hawk, an oriole and more. Two of them were not made by birds at all!',
+        'Each new nest is worth 2 sparkles and goes in your nest notebook. Remember: look, but never touch or take a nest.'
+      ]
+    },
     {
       v: '1.53.1', title: 'Quicker water',
       lines: [
