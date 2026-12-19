@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.36.0';
+  GG.VERSION = '1.36.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.36.1', title: 'Smoother by the water',
+      lines: [
+        'The fish shadows in the ponds, the stream and the river, and the dipping platform on the Lily Pond, now take fewer steps to draw, so the water is a little smoother on a phone. They look just the same.'
+      ]
+    },
     {
       v: '1.36.0', title: 'The snowflake lens',
       lines: [

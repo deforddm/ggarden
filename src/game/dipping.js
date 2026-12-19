@@ -769,10 +769,13 @@
       c.fillStyle = '#6b4a2c';
       c.fillRect(X0, Y0 - 1, L, Hh + 2);
       /* the planks, laid across */
-      var n = Math.max(4, Math.round(L / 7.5)), pw = L / n;
-      for (i = 0; i < n; i++) {
-        c.fillStyle = (i % 3 === 0) ? '#a07a4c' : (i % 3 === 1 ? '#b08a58' : '#97713f');
-        c.fillRect(X0 + i * pw + 0.4, Y0 + 1, pw - 1.3, Hh - 2);
+      /* v1.36.1: the planks of each colour as one path, one fill */
+      var n = Math.max(4, Math.round(L / 7.5)), pw = L / n, PLANK = ['#a07a4c', '#b08a58', '#97713f'];
+      for (var shade = 0; shade < 3; shade++) {
+        c.fillStyle = PLANK[shade];
+        c.beginPath();
+        for (i = shade; i < n; i += 3) c.rect(X0 + i * pw + 0.4, Y0 + 1, pw - 1.3, Hh - 2);
+        c.fill();
       }
       /* the worn patch at the far end, where everybody kneels to dip */
       c.fillStyle = 'rgba(255,240,210,0.12)';
@@ -786,10 +789,10 @@
       c.fillStyle = '#8a6438';
       c.fillRect(X0, Y0 - 10.5, L - 2, 3.2);
       var np = Math.max(3, Math.round(L / 28));
-      for (i = 0; i <= np; i++) {
-        c.fillStyle = '#6b4a2c';
-        c.fillRect(X0 + i * (L - 4) / np - 1, Y0 - 11.5, 4, 11);
-      }
+      c.fillStyle = '#6b4a2c';
+      c.beginPath();
+      for (i = 0; i <= np; i++) c.rect(X0 + i * (L - 4) / np - 1, Y0 - 11.5, 4, 11);
+      c.fill();
     };
     /* the rail along the front (south) side: drawn in among her and the
        animals, so it passes in front of her when she stands behind it */
@@ -805,10 +808,10 @@
       c.fillStyle = 'rgba(255,235,200,0.25)';
       c.fillRect(X0, ry - 8.5, L - 2, 1);
       var np = Math.max(3, Math.round(L / 28));
-      for (var i = 0; i <= np; i++) {
-        c.fillStyle = '#6b4a2c';
-        c.fillRect(X0 + i * (L - 4) / np - 1, ry - 9.5, 4, 11);
-      }
+      c.fillStyle = '#6b4a2c';
+      c.beginPath();
+      for (var i = 0; i <= np; i++) c.rect(X0 + i * (L - 4) / np - 1, ry - 9.5, 4, 11);
+      c.fill();
     };
   }
 })(window.GG = window.GG || {});

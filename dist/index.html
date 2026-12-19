@@ -3691,9 +3691,15 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.36.0';
+  GG.VERSION = '1.36.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.36.1', title: 'Smoother by the water',
+      lines: [
+        'The fish shadows in the ponds, the stream and the river, and the dipping platform on the Lily Pond, now take fewer steps to draw, so the water is a little smoother on a phone. They look just the same.'
+      ]
+    },
     {
       v: '1.36.0', title: 'The snowflake lens',
       lines: [
@@ -40636,6 +40642,18 @@ ul.tips li{margin-bottom:3px}
   'use strict';
 
   var TARGET_FISH = 12;
+  /* v1.36.1: the body shadow, rgba(12,44,62,0.44), with its tint laid over
+     it at 0.16, worked out once as a single colour that paints the same */
+  var MIX = {};
+  function mixTint(hex) {
+    if (MIX[hex] !== undefined) return MIX[hex];
+    var m = /^#([0-9a-f]{6})$/i.exec(hex);
+    if (!m) return (MIX[hex] = null);
+    var n = parseInt(m[1], 16), r2 = n >> 16, g2 = (n >> 8) & 255, b2 = n & 255;
+    var a1 = 0.44, a2 = 0.16, A = a1 + a2 - a1 * a2;
+    function ch(c1, c2) { return Math.round((a2 * c2 + (1 - a2) * a1 * c1) / A); }
+    return (MIX[hex] = 'rgba(' + ch(12, r2) + ',' + ch(44, g2) + ',' + ch(62, b2) + ',' + A.toFixed(4) + ')');
+  }
   var BITE_WINDOW = 1.5;       // generous on purpose (v1.19: small hands are slower)
 
   /* Ten metres, in this garden's pixels - what a person blundering into a
@@ -41127,21 +41145,29 @@ ul.tips li{margin-bottom:3px}
         if (F.fins) {
           var fl = len * 0.34 * F.fins, flap = 0.75 + Math.sin(s.t * 5.5) * 0.25, fk = Math.round(N * 0.3);
           c.fillStyle = 'rgba(12,44,62,0.26)';
+          /* v1.36.1: both fins in one path, one fill (they never overlap) */
+          c.beginPath();
           for (var side = -1; side <= 1; side += 2) {
-            c.beginPath();
             c.moveTo(px[fk] + len * 0.1, py[fk] + side * pw[fk] * 0.8);
             c.lineTo(px[fk] - fl * 0.9, py[fk] + side * (pw[fk] + fl * flap));
             c.lineTo(px[fk] - fl * 0.5, py[fk] + side * pw[fk] * 0.8);
-            c.closePath(); c.fill();
+            c.closePath();
           }
+          c.fill();
         }
         /* the fish itself: deep water colour, with a breath of its own
            colour in it - enough to wonder, not enough to know */
         outline(0, 0);
-        c.fillStyle = 'rgba(12,44,62,0.44)';
-        c.fill();
         var tint = s.def.art && s.def.art.back;
-        if (tint) { c.globalAlpha = fade * 0.16; c.fillStyle = tint; c.fill(); c.globalAlpha = fade; }
+        /* v1.36.1: once it is fully up, the body and its breath of colour
+           are one fill of the colour the two made together */
+        var both = tint && fade >= 1 ? mixTint(tint) : null;
+        if (both) { c.fillStyle = both; c.fill(); }
+        else {
+          c.fillStyle = 'rgba(12,44,62,0.44)';
+          c.fill();
+          if (tint) { c.globalAlpha = fade * 0.16; c.fillStyle = tint; c.fill(); c.globalAlpha = fade; }
+        }
         /* light along its back */
         c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = Math.max(1, len * F.deep * 0.3); c.lineCap = 'round';
         c.beginPath();
@@ -41154,11 +41180,12 @@ ul.tips li{margin-bottom:3px}
         var wk = GG.clamp((hurry - 0.7) * 0.22, 0.05, 0.3) * fade;
         c.strokeStyle = 'rgba(255,255,255,' + wk.toFixed(3) + ')'; c.lineWidth = 1.3; c.lineCap = 'round';
         var bx0 = sx + Math.cos(s.ang) * len * 0.7, by0 = sy + Math.sin(s.ang) * len * 0.7;
+        c.beginPath();   /* v1.36.1: both arms of the V in one stroke */
         for (var w = -1; w <= 1; w += 2) {
-          c.beginPath(); c.moveTo(bx0, by0);
+          c.moveTo(bx0, by0);
           c.lineTo(bx0 - Math.cos(s.ang + w * 0.42) * len * 1.5, by0 - Math.sin(s.ang + w * 0.42) * len * 1.5);
-          c.stroke();
         }
+        c.stroke();
         var beat = Math.floor(s.t / 2.6);
         if (beat !== s._beat) {
           s._beat = beat;
@@ -48865,10 +48892,13 @@ ul.tips li{margin-bottom:3px}
       c.fillStyle = '#6b4a2c';
       c.fillRect(X0, Y0 - 1, L, Hh + 2);
       /* the planks, laid across */
-      var n = Math.max(4, Math.round(L / 7.5)), pw = L / n;
-      for (i = 0; i < n; i++) {
-        c.fillStyle = (i % 3 === 0) ? '#a07a4c' : (i % 3 === 1 ? '#b08a58' : '#97713f');
-        c.fillRect(X0 + i * pw + 0.4, Y0 + 1, pw - 1.3, Hh - 2);
+      /* v1.36.1: the planks of each colour as one path, one fill */
+      var n = Math.max(4, Math.round(L / 7.5)), pw = L / n, PLANK = ['#a07a4c', '#b08a58', '#97713f'];
+      for (var shade = 0; shade < 3; shade++) {
+        c.fillStyle = PLANK[shade];
+        c.beginPath();
+        for (i = shade; i < n; i += 3) c.rect(X0 + i * pw + 0.4, Y0 + 1, pw - 1.3, Hh - 2);
+        c.fill();
       }
       /* the worn patch at the far end, where everybody kneels to dip */
       c.fillStyle = 'rgba(255,240,210,0.12)';
@@ -48882,10 +48912,10 @@ ul.tips li{margin-bottom:3px}
       c.fillStyle = '#8a6438';
       c.fillRect(X0, Y0 - 10.5, L - 2, 3.2);
       var np = Math.max(3, Math.round(L / 28));
-      for (i = 0; i <= np; i++) {
-        c.fillStyle = '#6b4a2c';
-        c.fillRect(X0 + i * (L - 4) / np - 1, Y0 - 11.5, 4, 11);
-      }
+      c.fillStyle = '#6b4a2c';
+      c.beginPath();
+      for (i = 0; i <= np; i++) c.rect(X0 + i * (L - 4) / np - 1, Y0 - 11.5, 4, 11);
+      c.fill();
     };
     /* the rail along the front (south) side: drawn in among her and the
        animals, so it passes in front of her when she stands behind it */
@@ -48901,10 +48931,10 @@ ul.tips li{margin-bottom:3px}
       c.fillStyle = 'rgba(255,235,200,0.25)';
       c.fillRect(X0, ry - 8.5, L - 2, 1);
       var np = Math.max(3, Math.round(L / 28));
-      for (var i = 0; i <= np; i++) {
-        c.fillStyle = '#6b4a2c';
-        c.fillRect(X0 + i * (L - 4) / np - 1, ry - 9.5, 4, 11);
-      }
+      c.fillStyle = '#6b4a2c';
+      c.beginPath();
+      for (var i = 0; i <= np; i++) c.rect(X0 + i * (L - 4) / np - 1, ry - 9.5, 4, 11);
+      c.fill();
     };
   }
 })(window.GG = window.GG || {});
