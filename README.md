@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.44.0)
+## Since v1.24 (to v1.44.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -186,6 +186,17 @@ checks something happens.
   for 10 sparkles once a game day. The feeder card shows how far she is and
   five facts (Audubon, "History of the Christmas Bird Count" and "About the
   Christmas Bird Count"). `Save.data.cbc`.
+* **Fewer stutters on long walks (v1.44.1)** - a canvas records what it
+  is told and paints it the first time its picture is needed, so a ground
+  chunk prewarmed over eight frames was really painted all at once by the
+  frame that scrolled it in. `World._settle(cv)` (world.js) draws one pixel
+  of the chunk into a 1 x 1 canvas after each prewarm step, which makes the
+  canvas paint that step then; `_blotch` now paints its layers in two goes.
+  The matrix watcher passes arguments straight on and stamped props set the
+  matrix through the unwatched `setTransform`. Long-walk test with painting
+  forced each frame (`tests142/hitch.js` in the build notes): frames over
+  50 ms about 24 to 3; script time per frame about 15% lower. Pictures and
+  ground chunks identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

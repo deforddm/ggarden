@@ -2166,42 +2166,53 @@
        sagebrush, lichen heath on the tundra, a patch of alpine turf between
        two slabs of talus - traced as curves round the samples. A place's
        first blotch wins where two overlap, so they are laid last first. */
-    _blotch: function (c, cx, cy, bio) {
+    /* v1.44.1: the patches are painted in two goes (half the layers on one
+       frame, the rest on the next), in the same order as before, so the
+       ground looks exactly the same. It was the heaviest of a chunk's steps.
+       part: undefined = all at once; 0 = the first half; 1 = the rest.
+       Returns true when every layer is painted. */
+    _blotch: function (c, cx, cy, bio, J, part) {
       var C = this.CHUNK, PS = GSTEP, pad = GPADC;
-      var n = C / PS + pad * 2, x, y, q;
-      var seen = {}, list = [];
-      for (x = 0; x < bio.length; x++) if (PATCH[bio[x]] && !seen[bio[x]]) { seen[bio[x]] = 1; list.push(bio[x]); }
-      if (!list.length) return;
-      var V = new Float32Array(n * n), JX = new Float32Array(n * n), JY = new Float32Array(n * n);
-      for (y = 0; y < n; y++) {
-        for (x = 0; x < n; x++) {
-          var wx = cx * C + (x - pad) * PS + PS / 2, wy = cy * C + (y - pad) * PS + PS / 2;
-          /* a wobble on the sample point, so a patch ends in a crumbly line */
-          JX[y * n + x] = wx + (GG.noise2(wx / 11, wy / 11, 53) - 0.5) * 26;
-          JY[y * n + x] = wy + (GG.noise2(wx / 11, wy / 11, 59) - 0.5) * 26;
+      var n = C / PS + pad * 2, x, y;
+      var B = J && J.blot;
+      if (!B) {
+        var seen = {}, list = [], todo = [];
+        for (x = 0; x < bio.length; x++) if (PATCH[bio[x]] && !seen[bio[x]]) { seen[bio[x]] = 1; list.push(bio[x]); }
+        if (!list.length) return true;
+        for (var b0 = 0; b0 < list.length; b0++) for (var q0 = PATCH[list[b0]].length - 1; q0 >= 0; q0--) todo.push([list[b0], q0]);
+        var JX = new Float32Array(n * n), JY = new Float32Array(n * n);
+        for (y = 0; y < n; y++) {
+          for (x = 0; x < n; x++) {
+            var wx = cx * C + (x - pad) * PS + PS / 2, wy = cy * C + (y - pad) * PS + PS / 2;
+            /* a wobble on the sample point, so a patch ends in a crumbly line */
+            JX[y * n + x] = wx + (GG.noise2(wx / 11, wy / 11, 53) - 0.5) * 26;
+            JY[y * n + x] = wy + (GG.noise2(wx / 11, wy / 11, 59) - 0.5) * 26;
+          }
         }
+        B = { V: new Float32Array(n * n), JX: JX, JY: JY, todo: todo, i: 0 };
+        if (J) J.blot = B;
       }
+      var V = B.V, todoL = B.todo, end = part === 0 ? Math.ceil(todoL.length / 2) : todoL.length;
       var o = -pad * PS + PS / 2;
       c.save();
       c.globalAlpha = 0.8;
-      for (var b = 0; b < list.length; b++) {
-        var pt = PATCH[list[b]];
-        for (q = pt.length - 1; q >= 0; q--) {
-          var L = pt[q], any = false;
-          for (y = 0; y < n * n; y++) {
-            if (bio[y] !== list[b]) { V[y] = -0.3; continue; }
-            V[y] = GG.noise2(JX[y] / L[3], JY[y] / L[3], L[5]) - L[4];
-            if (V[y] > 0) any = true;
-          }
-          if (!any) continue;
-          c.beginPath();
-          this._march(c, V, n, PS, o, o, 0, null);
-          c.fillStyle = 'rgb(' + L[0] + ',' + L[1] + ',' + L[2] + ')';
-          c.fill();
-          /* a soft lit rim on the top edge of each patch, for a little depth */
+      for (; B.i < end; B.i++) {
+        var bn = todoL[B.i][0], L = PATCH[bn][todoL[B.i][1]], any = false;
+        for (y = 0; y < n * n; y++) {
+          if (bio[y] !== bn) { V[y] = -0.3; continue; }
+          V[y] = GG.noise2(B.JX[y] / L[3], B.JY[y] / L[3], L[5]) - L[4];
+          if (V[y] > 0) any = true;
         }
+        if (!any) continue;
+        c.beginPath();
+        this._march(c, V, n, PS, o, o, 0, null);
+        c.fillStyle = 'rgb(' + L[0] + ',' + L[1] + ',' + L[2] + ')';
+        c.fill();
       }
       c.restore();
+      if (B.i < todoL.length) return false;
+      if (J) J.blot = null;
+      return true;
     },
 
     /* ---- the stamps: tufts of grass, grains of sand, pebbles, straw ---- */
@@ -2357,6 +2368,20 @@
         M.delete(old);
       }
     },
+    /* v1.44.1: a canvas does not really paint what it is told straight
+       away. It writes the orders down and carries them all out the first
+       time its picture is needed - for a chunk of ground, the frame that
+       scrolls it onto the screen, which then had to paint the whole chunk
+       at once and stuttered. Looking at the chunk after each of its eight
+       steps (drawing it into a tiny picture that is thrown away at once)
+       makes the canvas carry out that step now, so the work really is
+       spread over eight frames. */
+    _settle: function (cv) {
+      var s = this._settleCv || (this._settleCv = document.createElement('canvas'));
+      s.width = 1; s.height = 1;
+      s.getContext('2d').drawImage(cv, 0, 0, 1, 1, 0, 0, 1, 1);   // one pixel of it is enough
+      s.width = 1;   // let go of it, so the next step does not have to copy the chunk
+    },
     hasChunk: function (cx, cy) { return !!(this.chunks && this.chunks.has(cy * 1000 + cx)); },
 
     /* the screen's scale changed (a new zoom, a phone turned round): the
@@ -2383,6 +2408,7 @@
       if (this._job) {
         var J = this._job;
         this._chunkStep(J);
+        if (J.cv) this._settle(J.cv);
         if (J.done) { this._job = null; if (!this.hasChunk(J.cx, J.cy)) this._keepChunk(J.key, J.cv); }
         return true;
       }
@@ -2492,7 +2518,8 @@
       }
       var gx, gy, h, px2, py2;
       if (J.step === 4) {
-        this._blotch(c, cx, cy, bio);
+        /* the patches, half the layers a go (v1.44.1) */
+        if (!this._blotch(c, cx, cy, bio, J, J.blot ? 1 : 0)) return;
         /* sun through the leaves: soft warm spots on the woodland floor */
         var WOODS = { forest: 1, rainforest: 1, glade: 1, taiga: 1, bamboo: 1, cherry: 1, orchard: 1 };
         var dsp = null;

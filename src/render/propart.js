@@ -4013,12 +4013,33 @@
     if (c.__mHook === true) { c.__m = m; c.__mOK = true; }
     return m;
   }
+  /* v1.44.1: each watcher passes its numbers straight on (no list of
+     arguments made and thrown away on every call), and the plants' own
+     placing skips the watcher altogether, since it puts the remembered
+     matrix back itself. */
+  var WATCH = {
+    translate: function (f) { return function (x, y) { this.__mOK = false; return f.call(this, x, y); }; },
+    scale: function (f) { return function (x, y) { this.__mOK = false; return f.call(this, x, y); }; },
+    rotate: function (f) { return function (a) { this.__mOK = false; return f.call(this, a); }; },
+    transform: function (f) { return function (a, b, c, d, e, g) { this.__mOK = false; return f.call(this, a, b, c, d, e, g); }; },
+    setTransform: function (f) {
+      return function (a, b, c, d, e, g) {
+        this.__mOK = false;
+        var n = arguments.length;
+        return n > 1 ? f.call(this, a, b, c, d, e, g) : (n === 1 ? f.call(this, a) : f.call(this));
+      };
+    },
+    resetTransform: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
+    restore: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
+    reset: function (f) { return function () { this.__mOK = false; return f.call(this); }; }
+  };
   GG.watchMatrix = function (c) {
     if (!c || c.__mHook === true || typeof c.getTransform !== 'function') return;
-    ['translate', 'scale', 'rotate', 'transform', 'setTransform', 'resetTransform', 'restore', 'reset'].forEach(function (k) {
+    Object.keys(WATCH).forEach(function (k) {
       var f = c[k];
       if (typeof f !== 'function') return;
-      c[k] = function () { this.__mOK = false; return f.apply(this, arguments); };
+      if (k === 'setTransform') c.__setRaw = f;
+      c[k] = WATCH[k](f);
     });
     c.__mOK = false;
     c.__mHook = true;
@@ -4120,10 +4141,12 @@
          drawing them. */
       var tx = x + (sw ? sw[2] : 0), k = (sw && sw[0]) ? -sw[0] / sw[1] : 0;
       var s2 = (FIT && rb !== r) ? sc * r / rb : sc;
-      c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
+      var raw = c.__mHook === true ? c.__setRaw : null;
+      if (raw) raw.call(c, s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
+      else c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
       for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
-      c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
-      if (c.__mHook === true) { c.__m = m; c.__mOK = true; }   // put back exactly as it was
+      if (raw) { raw.call(c, m.a, m.b, m.c, m.d, m.e, m.f); c.__m = m; c.__mOK = true; }   // put back exactly as it was
+      else c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
     };
     P[name]._paint = paint;
     P[name]._sprites = function () { return self.count; };

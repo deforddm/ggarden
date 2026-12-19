@@ -3770,9 +3770,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.44.0';
+  GG.VERSION = '1.44.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.44.1', title: 'Fewer stutters on long walks',
+      lines: [
+        'The ground ahead of you is painted a little at a time before you reach it. It turns out the screen was quietly saving most of that painting up and doing it all at once, just as the new ground came into view, which could make the garden stutter on a long walk. Now each bit really is painted as it goes, so walking across the garden should feel smoother. It looks exactly the same.',
+        'The news that the Christmas Bird Count is on now waits until no other message is showing, so it never covers one you have not read yet.'
+      ]
+    },
     {
       v: '1.44.0', title: 'The Christmas Bird Count',
       lines: [
@@ -29035,12 +29042,33 @@ ul.tips li{margin-bottom:3px}
     if (c.__mHook === true) { c.__m = m; c.__mOK = true; }
     return m;
   }
+  /* v1.44.1: each watcher passes its numbers straight on (no list of
+     arguments made and thrown away on every call), and the plants' own
+     placing skips the watcher altogether, since it puts the remembered
+     matrix back itself. */
+  var WATCH = {
+    translate: function (f) { return function (x, y) { this.__mOK = false; return f.call(this, x, y); }; },
+    scale: function (f) { return function (x, y) { this.__mOK = false; return f.call(this, x, y); }; },
+    rotate: function (f) { return function (a) { this.__mOK = false; return f.call(this, a); }; },
+    transform: function (f) { return function (a, b, c, d, e, g) { this.__mOK = false; return f.call(this, a, b, c, d, e, g); }; },
+    setTransform: function (f) {
+      return function (a, b, c, d, e, g) {
+        this.__mOK = false;
+        var n = arguments.length;
+        return n > 1 ? f.call(this, a, b, c, d, e, g) : (n === 1 ? f.call(this, a) : f.call(this));
+      };
+    },
+    resetTransform: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
+    restore: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
+    reset: function (f) { return function () { this.__mOK = false; return f.call(this); }; }
+  };
   GG.watchMatrix = function (c) {
     if (!c || c.__mHook === true || typeof c.getTransform !== 'function') return;
-    ['translate', 'scale', 'rotate', 'transform', 'setTransform', 'resetTransform', 'restore', 'reset'].forEach(function (k) {
+    Object.keys(WATCH).forEach(function (k) {
       var f = c[k];
       if (typeof f !== 'function') return;
-      c[k] = function () { this.__mOK = false; return f.apply(this, arguments); };
+      if (k === 'setTransform') c.__setRaw = f;
+      c[k] = WATCH[k](f);
     });
     c.__mOK = false;
     c.__mHook = true;
@@ -29142,10 +29170,12 @@ ul.tips li{margin-bottom:3px}
          drawing them. */
       var tx = x + (sw ? sw[2] : 0), k = (sw && sw[0]) ? -sw[0] / sw[1] : 0;
       var s2 = (FIT && rb !== r) ? sc * r / rb : sc;
-      c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
+      var raw = c.__mHook === true ? c.__setRaw : null;
+      if (raw) raw.call(c, s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
+      else c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
       for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
-      c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
-      if (c.__mHook === true) { c.__m = m; c.__mOK = true; }   // put back exactly as it was
+      if (raw) { raw.call(c, m.a, m.b, m.c, m.d, m.e, m.f); c.__m = m; c.__mOK = true; }   // put back exactly as it was
+      else c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
     };
     P[name]._paint = paint;
     P[name]._sprites = function () { return self.count; };
@@ -39382,42 +39412,53 @@ ul.tips li{margin-bottom:3px}
        sagebrush, lichen heath on the tundra, a patch of alpine turf between
        two slabs of talus - traced as curves round the samples. A place's
        first blotch wins where two overlap, so they are laid last first. */
-    _blotch: function (c, cx, cy, bio) {
+    /* v1.44.1: the patches are painted in two goes (half the layers on one
+       frame, the rest on the next), in the same order as before, so the
+       ground looks exactly the same. It was the heaviest of a chunk's steps.
+       part: undefined = all at once; 0 = the first half; 1 = the rest.
+       Returns true when every layer is painted. */
+    _blotch: function (c, cx, cy, bio, J, part) {
       var C = this.CHUNK, PS = GSTEP, pad = GPADC;
-      var n = C / PS + pad * 2, x, y, q;
-      var seen = {}, list = [];
-      for (x = 0; x < bio.length; x++) if (PATCH[bio[x]] && !seen[bio[x]]) { seen[bio[x]] = 1; list.push(bio[x]); }
-      if (!list.length) return;
-      var V = new Float32Array(n * n), JX = new Float32Array(n * n), JY = new Float32Array(n * n);
-      for (y = 0; y < n; y++) {
-        for (x = 0; x < n; x++) {
-          var wx = cx * C + (x - pad) * PS + PS / 2, wy = cy * C + (y - pad) * PS + PS / 2;
-          /* a wobble on the sample point, so a patch ends in a crumbly line */
-          JX[y * n + x] = wx + (GG.noise2(wx / 11, wy / 11, 53) - 0.5) * 26;
-          JY[y * n + x] = wy + (GG.noise2(wx / 11, wy / 11, 59) - 0.5) * 26;
+      var n = C / PS + pad * 2, x, y;
+      var B = J && J.blot;
+      if (!B) {
+        var seen = {}, list = [], todo = [];
+        for (x = 0; x < bio.length; x++) if (PATCH[bio[x]] && !seen[bio[x]]) { seen[bio[x]] = 1; list.push(bio[x]); }
+        if (!list.length) return true;
+        for (var b0 = 0; b0 < list.length; b0++) for (var q0 = PATCH[list[b0]].length - 1; q0 >= 0; q0--) todo.push([list[b0], q0]);
+        var JX = new Float32Array(n * n), JY = new Float32Array(n * n);
+        for (y = 0; y < n; y++) {
+          for (x = 0; x < n; x++) {
+            var wx = cx * C + (x - pad) * PS + PS / 2, wy = cy * C + (y - pad) * PS + PS / 2;
+            /* a wobble on the sample point, so a patch ends in a crumbly line */
+            JX[y * n + x] = wx + (GG.noise2(wx / 11, wy / 11, 53) - 0.5) * 26;
+            JY[y * n + x] = wy + (GG.noise2(wx / 11, wy / 11, 59) - 0.5) * 26;
+          }
         }
+        B = { V: new Float32Array(n * n), JX: JX, JY: JY, todo: todo, i: 0 };
+        if (J) J.blot = B;
       }
+      var V = B.V, todoL = B.todo, end = part === 0 ? Math.ceil(todoL.length / 2) : todoL.length;
       var o = -pad * PS + PS / 2;
       c.save();
       c.globalAlpha = 0.8;
-      for (var b = 0; b < list.length; b++) {
-        var pt = PATCH[list[b]];
-        for (q = pt.length - 1; q >= 0; q--) {
-          var L = pt[q], any = false;
-          for (y = 0; y < n * n; y++) {
-            if (bio[y] !== list[b]) { V[y] = -0.3; continue; }
-            V[y] = GG.noise2(JX[y] / L[3], JY[y] / L[3], L[5]) - L[4];
-            if (V[y] > 0) any = true;
-          }
-          if (!any) continue;
-          c.beginPath();
-          this._march(c, V, n, PS, o, o, 0, null);
-          c.fillStyle = 'rgb(' + L[0] + ',' + L[1] + ',' + L[2] + ')';
-          c.fill();
-          /* a soft lit rim on the top edge of each patch, for a little depth */
+      for (; B.i < end; B.i++) {
+        var bn = todoL[B.i][0], L = PATCH[bn][todoL[B.i][1]], any = false;
+        for (y = 0; y < n * n; y++) {
+          if (bio[y] !== bn) { V[y] = -0.3; continue; }
+          V[y] = GG.noise2(B.JX[y] / L[3], B.JY[y] / L[3], L[5]) - L[4];
+          if (V[y] > 0) any = true;
         }
+        if (!any) continue;
+        c.beginPath();
+        this._march(c, V, n, PS, o, o, 0, null);
+        c.fillStyle = 'rgb(' + L[0] + ',' + L[1] + ',' + L[2] + ')';
+        c.fill();
       }
       c.restore();
+      if (B.i < todoL.length) return false;
+      if (J) J.blot = null;
+      return true;
     },
 
     /* ---- the stamps: tufts of grass, grains of sand, pebbles, straw ---- */
@@ -39573,6 +39614,20 @@ ul.tips li{margin-bottom:3px}
         M.delete(old);
       }
     },
+    /* v1.44.1: a canvas does not really paint what it is told straight
+       away. It writes the orders down and carries them all out the first
+       time its picture is needed - for a chunk of ground, the frame that
+       scrolls it onto the screen, which then had to paint the whole chunk
+       at once and stuttered. Looking at the chunk after each of its eight
+       steps (drawing it into a tiny picture that is thrown away at once)
+       makes the canvas carry out that step now, so the work really is
+       spread over eight frames. */
+    _settle: function (cv) {
+      var s = this._settleCv || (this._settleCv = document.createElement('canvas'));
+      s.width = 1; s.height = 1;
+      s.getContext('2d').drawImage(cv, 0, 0, 1, 1, 0, 0, 1, 1);   // one pixel of it is enough
+      s.width = 1;   // let go of it, so the next step does not have to copy the chunk
+    },
     hasChunk: function (cx, cy) { return !!(this.chunks && this.chunks.has(cy * 1000 + cx)); },
 
     /* the screen's scale changed (a new zoom, a phone turned round): the
@@ -39599,6 +39654,7 @@ ul.tips li{margin-bottom:3px}
       if (this._job) {
         var J = this._job;
         this._chunkStep(J);
+        if (J.cv) this._settle(J.cv);
         if (J.done) { this._job = null; if (!this.hasChunk(J.cx, J.cy)) this._keepChunk(J.key, J.cv); }
         return true;
       }
@@ -39708,7 +39764,8 @@ ul.tips li{margin-bottom:3px}
       }
       var gx, gy, h, px2, py2;
       if (J.step === 4) {
-        this._blotch(c, cx, cy, bio);
+        /* the patches, half the layers a go (v1.44.1) */
+        if (!this._blotch(c, cx, cy, bio, J, J.blot ? 1 : 0)) return;
         /* sun through the leaves: soft warm spots on the woodland floor */
         var WOODS = { forest: 1, rainforest: 1, glade: 1, taiga: 1, bamboo: 1, cherry: 1, orchard: 1 };
         var dsp = null;
@@ -51222,9 +51279,11 @@ ul.tips li{margin-bottom:3px}
       if (C.day !== GG.Time.day) { C.day = GG.Time.day; C.poles = []; C.tally = KINDS.map(function () { return 0; }); C.today = false; }
       return C;
     },
-    /* once each season, in the daytime, the news that the count is on */
+    /* once each season, in the daytime, the news that the count is on
+       (v1.44.1: only when no other message is showing, so it never covers
+       one she has not read yet) */
     update: function () {
-      if (this._told || !cbcOn() || GG.UI.anyOpen()) return;
+      if (this._told || GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy()) || !cbcOn()) return;
       var d = GG.Save.data, season = cbcSeason();
       if (d.cbc && d.cbc.said === season) { this._told = true; return; }
       if (!this.daytime()) return;

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.44.0';
+  GG.VERSION = '1.44.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.44.1', title: 'Fewer stutters on long walks',
+      lines: [
+        'The ground ahead of you is painted a little at a time before you reach it. It turns out the screen was quietly saving most of that painting up and doing it all at once, just as the new ground came into view, which could make the garden stutter on a long walk. Now each bit really is painted as it goes, so walking across the garden should feel smoother. It looks exactly the same.',
+        'The news that the Christmas Bird Count is on now waits until no other message is showing, so it never covers one you have not read yet.'
+      ]
+    },
     {
       v: '1.44.0', title: 'The Christmas Bird Count',
       lines: [

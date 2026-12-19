@@ -103,9 +103,11 @@
       if (C.day !== GG.Time.day) { C.day = GG.Time.day; C.poles = []; C.tally = KINDS.map(function () { return 0; }); C.today = false; }
       return C;
     },
-    /* once each season, in the daytime, the news that the count is on */
+    /* once each season, in the daytime, the news that the count is on
+       (v1.44.1: only when no other message is showing, so it never covers
+       one she has not read yet) */
     update: function () {
-      if (this._told || !cbcOn() || GG.UI.anyOpen()) return;
+      if (this._told || GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy()) || !cbcOn()) return;
       var d = GG.Save.data, season = cbcSeason();
       if (d.cbc && d.cbc.said === season) { this._told = true; return; }
       if (!this.daytime()) return;
