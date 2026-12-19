@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.55.0';
+  GG.VERSION = '1.55.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.55.1', title: 'Water ready sooner',
+      lines: [
+        'When you press Play, the game works out how far every spot is from the sea, the river, the rock pools and dry land. Now it skips the rows of the map that have none of the thing it is measuring from.',
+        'The stream edges also wobble the same as before but are worked out once per spot, so the water is ready a little sooner. Every pool, beach and riverbank is exactly where it was.'
+      ]
+    },
     {
       v: '1.55.0', title: 'The Moon diary',
       lines: [

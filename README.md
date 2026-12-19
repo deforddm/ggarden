@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.55.0)
+## Since v1.24 (to v1.55.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -431,6 +431,13 @@ checks something happens.
   Drawn as seen from the northern half of the world (waxing lit on the
   right). Sources: NASA Space Place and NASA Science (Moon Phases, Top Moon
   Questions). `tests155/moon.js` (also checks 23 and 8 December 2026).
+* **Quicker water, again (v1.55.1)** - `buildWater` notes which kinds of
+  water each mask row holds (one bit per kind); `chamfer` fills a row with
+  none of its kinds straight to 9999, and its column sweeps start at the
+  first and last rows that have one, since nothing outside them can change.
+  `_fillMask` works out the stream wobble once per cell, not once per
+  stream stretch. Mask, the four distance maps, biomes, world hash and
+  frames identical. Plain node: buildWater 16 to 11.7 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

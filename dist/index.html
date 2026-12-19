@@ -4170,9 +4170,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.55.0';
+  GG.VERSION = '1.55.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.55.1', title: 'Water ready sooner',
+      lines: [
+        'When you press Play, the game works out how far every spot is from the sea, the river, the rock pools and dry land. Now it skips the rows of the map that have none of the thing it is measuring from.',
+        'The stream edges also wobble the same as before but are worked out once per spot, so the water is ready a little sooner. Every pool, beach and riverbank is exactly where it was.'
+      ]
+    },
     {
       v: '1.55.0', title: 'The Moon diary',
       lines: [
@@ -38440,7 +38447,10 @@ ul.tips li{margin-bottom:3px}
             if (e2 < 1 + (GG.noise2(cx / 40, cy / 40, 19) - 0.5) * 0.3) { k = TIDEPOOL; break; }
           }
           if (k < 0) {
-            var best = 1e9, bestKind = NONE;
+            /* v1.55.1: the wobble depends only on the spot, so it is worked
+               out once here, the first time a stream needs it, not again
+               for every stretch of stream that passes near */
+            var best = 1e9, bestKind = NONE, sw = 0;
             for (n = 0; n < sg.length; n += 4) {
               if (cx < sg[n + 2] || cx > sg[n + 3]) continue;
               var A = sg[n], B = sg[n + 1];
@@ -38451,7 +38461,8 @@ ul.tips li{margin-bottom:3px}
               var d = Math.sqrt((cx - qx) * (cx - qx) + (cy - qy) * (cy - qy));
               var w = A.w + (B.w - A.w) * t;
               if (d - w * 1.17 >= Math.min(best, 0)) continue;
-              w *= 1 + (GG.noise2(cx / 70, cy / 70, 11) - 0.5) * 0.34;
+              if (sw === 0) sw = 1 + (GG.noise2(cx / 70, cy / 70, 11) - 0.5) * 0.34;
+              w *= sw;
               if (d - w < best) { best = d - w; bestKind = (t > 0.5 ? B.kind : A.kind); }
             }
             if (best < 0) k = bestKind;
@@ -38485,13 +38496,28 @@ ul.tips li{margin-bottom:3px}
          out in two easy goes: along each row both ways, then down and back
          up the columns, a row at a time. Each go is one simple sweep, and
          the distances come out exactly as before. */
+      /* v1.55.1: which kinds of water each row holds, one bit for each */
+      var rowBits = new Uint8Array(mh);
+      for (y = 0, i = 0; y < mh; y++) {
+        var bits = 0;
+        for (x = 0; x < mw; x++, i++) bits |= 1 << kind[i];
+        rowBits[y] = bits;
+      }
       function chamfer(test) {
         var d = new Uint16Array(mw * mh);
-        var BIG = 9999, T = new Uint16Array(8), n = d.length, ci, v, run, end;
+        var BIG = 9999, T = new Uint16Array(8), n = d.length, ci, v, run, end, want = 0;
         /* asked once for each of the eight kinds, not once for every cell */
-        for (ci = 0; ci < 8; ci++) T[ci] = test(ci) ? 0 : BIG;
-        for (var row = 0; row < n; row += mw) {
+        for (ci = 0; ci < 8; ci++) { T[ci] = test(ci) ? 0 : BIG; if (!T[ci]) want |= 1 << ci; }
+        /* v1.55.1: a row with none of the wanted kinds comes out of both row
+           goes all BIG, so it is simply filled; and the column goes need
+           not start above the first row with one, or below the last, as
+           nothing there can change. The distances are exactly as before. */
+        var first = -1, last = -1;
+        for (var row = 0, ry = 0; row < n; row += mw, ry++) {
           end = row + mw;
+          if (!(rowBits[ry] & want)) { d.fill(BIG, row, end); continue; }
+          if (first < 0) first = ry;
+          last = ry;
           for (run = BIG, ci = row; ci < end; ci++) {
             v = T[kind[ci]];
             if (run + 1 < v) v = run + 1;
@@ -38503,8 +38529,9 @@ ul.tips li{margin-bottom:3px}
             d[ci] = run = v;
           }
         }
-        for (ci = mw; ci < n; ci++) { v = d[ci - mw] + 1; if (v < d[ci]) d[ci] = v; }
-        for (ci = n - mw - 1; ci >= 0; ci--) { v = d[ci + mw] + 1; if (v < d[ci]) d[ci] = v; }
+        if (first < 0) return d;
+        for (ci = (first + 1) * mw; ci < n; ci++) { v = d[ci - mw] + 1; if (v < d[ci]) d[ci] = v; }
+        for (ci = last * mw - 1; ci >= 0; ci--) { v = d[ci + mw] + 1; if (v < d[ci]) d[ci] = v; }
         return d;
       }
       this.dShore = chamfer(function (k) { return k === NONE; });          // water: how deep
