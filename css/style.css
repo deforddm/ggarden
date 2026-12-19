@@ -1332,3 +1332,15 @@ ul.tips li{margin-bottom:3px}
 #ow-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 2px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
+/* v1.53: the noon shadow stick */
+#sh-stage{display:block;margin:0 auto;width:min(100%, calc(46vh * 600 / 360));height:auto;border-radius:14px;background:#dff0fb;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+#sh-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px}
+#sh-ctrl,#sh-dirs{display:flex;gap:8px;margin:6px 0 8px;align-items:center}
+#sh-ctrl .btn{min-width:64px}
+#sh-pin{font-weight:900;font-size:16px;min-width:52px;text-align:center}
+#sh-dirs .btn{flex:1}
+#sh-sum{font-size:14px;line-height:1.5;background:#fff8e6;border-radius:12px;padding:8px 12px;margin:4px 0 8px}
+#sh-sum .sh-big{font-weight:800;font-size:15px;margin:2px 0 4px}
+#sh-book{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 8px}
+#sh-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sh-facts li{margin-bottom:4px}

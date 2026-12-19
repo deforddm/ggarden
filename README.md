@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.52.1)
+## Since v1.24 (to v1.53.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -371,6 +371,17 @@ checks something happens.
   place has all the spots it can take. World hash identical
   (`tests146/props-sig.js`), frames identical; harness cold build of rock
   spots about 37 to 26 ms, track patches about 56 to 50 ms.
+* **The shadow stick (v1.53)** - `src/game/shadowstick.js` (`GG.Shadow`),
+  card `#screen-shadow`. A 1 m stick and a 3 m tape running north stand on
+  open garden or meadow ground near the house (away from the snow board, the
+  snow holes and other spots she can use). `Sun.noon()` (sun.js) finds solar
+  noon for the real date and the Sun's height then; the shadow is
+  1 / tan(height) m (2.70 m at the December solstice, 0.42 m at the June one,
+  in eastern Washington). She slides a pin to the tip (to 10 cm) and picks the
+  direction (north). `Save.data.shadow` keeps up to 40 days; 3 sparkles the
+  first time, 1 on each new real day. Sources: NOAA solar calculator
+  glossary, Windows to the Universe, Sky & Telescope (King 2016), APS News
+  (Eratosthenes). `tests153/shadow.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

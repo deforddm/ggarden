@@ -48,6 +48,22 @@
     }
     return { rise: rise, set: set, len: rise != null && set != null ? set - rise : null, off: A().pacificOffset(D.y, D.m, D.d) };
   }
+  /* v1.53: solar noon, when the Sun is highest: in minute steps through
+     the middle of the day, then halved down to a second */
+  function noonOf(D) {
+    var t0 = dayStart(D), best = t0 + 9 * 60 * MIN, ba = -99;
+    for (var t = t0 + 9 * 60 * MIN; t <= t0 + 15 * 60 * MIN; t += MIN) {
+      var al = altAt(t);
+      if (al > ba) { ba = al; best = t; }
+    }
+    var lo = best - MIN, hi = best + MIN;
+    while (hi - lo > 1000) {
+      var m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+      if (altAt(m1) < altAt(m2)) lo = m1; else hi = m2;
+    }
+    var tn = (lo + hi) / 2;
+    return { t: tn, alt: altAt(tn), off: A().pacificOffset(D.y, D.m, D.d) };
+  }
   /* which of the four, if any, falls on this day */
   function eventOn(D) {
     var a = A(), t0 = dayStart(D);
@@ -87,6 +103,19 @@
       return this._cache;
     },
     riseSet: function (D) { return riseSet(D); },
+    /* v1.53: solar noon today (or on day D): { t, alt, off, D, key } */
+    noon: function (D) {
+      if (!A()) return null;
+      D = D || ymd(new Date());
+      var k = key(D);
+      if (this._noon && this._noon.key === k) return this._noon;
+      var n = noonOf(D);
+      n.D = D; n.key = k;
+      this._noon = n;
+      return n;
+    },
+    dayKey: function (now) { return key(ymd(now || new Date())); },
+    when: when,
     eventOn: function (D) { return eventOn(D); },
     clock: clock,
     /* how today's daylight compares with yesterday's */

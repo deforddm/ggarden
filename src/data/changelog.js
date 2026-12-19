@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.52.1';
+  GG.VERSION = '1.53.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.53.0', title: 'The shadow stick',
+      lines: [
+        'A shadow stick now stands out in the open near your house: a straight stick 1 metre tall, with a tape measure lying on the ground beside it. Stand by it and the big button says MEASURE.',
+        'The card shows the stick at solar noon today, when the Sun is at its highest. Slide the red pin to the end of the shadow and read the tape, then say which way the shadow points.',
+        'Every day goes in your shadow notebook. Noon shadows are longest at the winter solstice in December, and shortest at the summer solstice in June, so you can watch them change. Your first shadow is worth 3 sparkles, then 1 on each new day.'
+      ]
+    },
     {
       v: '1.52.1', title: 'Quicker hiding places',
       lines: [
