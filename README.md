@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.43.1)
+## Since v1.24 (to v1.44.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -179,6 +179,13 @@ checks something happens.
   a remembered matrix; stamped props read it with `matOf(c)` and put it
   back after drawing. `getTransform` calls (each a new DOMMatrix) at home:
   about 225 to 19 a frame. Pictures identical.
+* **The Christmas Bird Count (v1.44)** - `feederwatch.js`: from 14 December
+  to 5 January on the device's own calendar (`FW.cbcOn`), a toast once a
+  season says the count is on. The first count at each feeder pole in a game
+  day adds her numbers to a tally; three different poles finish the count
+  for 10 sparkles once a game day. The feeder card shows how far she is and
+  five facts (Audubon, "History of the Christmas Bird Count" and "About the
+  Christmas Bird Count"). `Save.data.cbc`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

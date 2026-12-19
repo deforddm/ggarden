@@ -256,6 +256,7 @@
     if (GG.IcePond) GG.IcePond.update();   // v1.42: the pond freezes at its edges in deep snow
     if (GG.SnowCaps) GG.SnowCaps.update();   // v1.43: fresh snow covers brushed plants again
     if (GG.Brush) GG.Brush.step(dt);
+    if (GG.FeederWatch && GG.FeederWatch.update) GG.FeederWatch.update();   // v1.44: news of the Christmas Bird Count
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;

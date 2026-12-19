@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.43.1';
+  GG.VERSION = '1.44.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.44.0', title: 'The Christmas Bird Count',
+      lines: [
+        'From 14 December to 5 January, real birdwatchers all over the world go out for the Christmas Bird Count, and now you can do your own. Count the birds at three different feeders in Bird Town on the same day, and your numbers are added up into a tally.',
+        'Finish your count for 10 sparkles, once a day. The bird feeder card also tells you how the Christmas Bird Count began on Christmas Day in 1900, when a bird scientist suggested counting birds for the holiday instead of hunting them.'
+      ]
+    },
     {
       v: '1.43.1', title: 'Less tidying up',
       lines: [

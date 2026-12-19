@@ -25,7 +25,26 @@
    advance from the day and the count number, and the right answer for each
    kind is worked out from those visits, so it is always exactly right.
    Saved: Save.data.feeder = { counts, exact, day, paid } (a new save has
-   none until the first count). */
+   none until the first count).
+
+   v1.44: the Christmas Bird Count. From 14 December to 5 January (the
+   real dates, on the device's own calendar) counting at three different
+   feeders in one game day makes her own count: her numbers are added up
+   into a tally, and finishing pays 10 sparkles once a game day.
+   Sources (audubon.org):
+   - "History of the Christmas Bird Count": hunters had a holiday
+     tradition, the Christmas "Side Hunt"; "Beginning on Christmas Day
+     1900, ornithologist Frank M. Chapman" proposed counting birds instead;
+     "27 dedicated birders, 25 Christmas Bird Counts were held that day";
+     they "tallied around 90 species"; "From December 14 through January 5
+     each year"; the data are used "to assess the health of bird
+     populations".
+   - "About the Christmas Bird Count": circles "15 miles/24 kilometers
+     wide"; volunteers count "every bird they see or hear" within "a
+     24-hour period"; groups can be "assigned to specific areas or bird
+     feeders within the circle boundaries"; "one of the world's
+     longest-running community science projects".
+   Saved: Save.data.cbc = { day, poles, tally, today, done, said }. */
 (function (GG) {
   'use strict';
   var $ = GG.$;
@@ -48,6 +67,21 @@
     'Juncos often feed on the ground under a feeder, picking up the seeds the other birds drop.'
   ];
 
+  var CBC_FACTS = [
+    'The Christmas Bird Count began on Christmas Day in 1900. People used to have a holiday tradition of hunting birds, so a bird scientist called Frank Chapman suggested counting them instead.',
+    'On that very first count, 27 birdwatchers held 25 counts and found about 90 kinds of birds between them.',
+    'Every year from 14 December to 5 January, volunteers count every bird they see or hear in one day, inside a circle 15 miles (24 kilometres) wide.',
+    'Some counters are given an area to walk, and some are given bird feeders to watch.',
+    'It is one of the longest-running community science projects in the world, and scientists use the counts to check how birds are doing.'
+  ];
+  var CBC_FEEDERS = 3, CBC_PAY = 10;
+  /* the count is on from 14 December to 5 January */
+  function cbcOn(d) {
+    d = d || new Date();
+    var m = d.getMonth(), day = d.getDate();
+    return (m === 11 && day >= 14) || (m === 0 && day <= 5);
+  }
+  function cbcSeason(d) { d = d || new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); }
   function def(id) { return GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[id] : null; }
   function rnd(R, a, b) { return a + R() * (b - a); }
 
@@ -57,6 +91,28 @@
       var d = GG.Save.data;
       if (!d.feeder || typeof d.feeder !== 'object') d.feeder = { counts: 0, exact: 0, day: -1, paid: 0 };
       return d.feeder;
+    },
+    cbcOn: cbcOn,
+    cbc: function () {
+      var d = GG.Save.data;
+      if (!d.cbc || typeof d.cbc !== 'object') d.cbc = { day: -1, poles: [], tally: [0, 0, 0], today: false, done: 0, said: 0 };
+      var C = d.cbc;
+      if (!Array.isArray(C.poles)) C.poles = [];
+      if (!Array.isArray(C.tally) || C.tally.length !== KINDS.length) C.tally = KINDS.map(function () { return 0; });
+      if (!(C.done >= 0)) C.done = 0;
+      if (C.day !== GG.Time.day) { C.day = GG.Time.day; C.poles = []; C.tally = KINDS.map(function () { return 0; }); C.today = false; }
+      return C;
+    },
+    /* once each season, in the daytime, the news that the count is on */
+    update: function () {
+      if (this._told || !cbcOn() || GG.UI.anyOpen()) return;
+      var d = GG.Save.data, season = cbcSeason();
+      if (d.cbc && d.cbc.said === season) { this._told = true; return; }
+      if (!this.daytime()) return;
+      this._told = true;
+      this.cbc().said = season;
+      GG.Save.save();
+      GG.UI.toast('The Christmas Bird Count is on, from 14 December to 5 January! Count the birds at three different feeders in Bird Town in one day to do your own count.', 6000);
     },
     list: function () {
       if (!this._poles) this._poles = (GG.World && GG.World.props || []).filter(function (q) { return q.type === 'feederPole'; });
@@ -196,8 +252,23 @@
         D.paid += pay;
       }
       c.pay = pay; c.right = right;
+      /* v1.44: the Christmas Bird Count - the first count at each feeder
+         today goes into her tally */
+      if (cbcOn()) {
+        var C = this.cbc(), pi = this.list().indexOf(c.p);
+        if (pi >= 0 && C.poles.indexOf(pi) < 0) {
+          C.poles.push(pi);
+          c.said.forEach(function (n, i) { C.tally[i] += n; });
+          c.cbcAdded = true;
+          if (C.poles.length >= CBC_FEEDERS && !C.today) {
+            C.today = true; C.done++;
+            GG.Save.data.sparkles += CBC_PAY;
+            c.cbcDone = true;
+          }
+        }
+      }
       GG.Save.save();
-      if (pay && GG.Sfx.coin) GG.Sfx.coin(); else GG.Sfx.click();
+      if ((pay || c.cbcDone) && GG.Sfx.coin) GG.Sfx.coin(); else GG.Sfx.click();
       if (GG.Favours) GG.Favours.note('feeder');
       this.render();
     },
@@ -248,6 +319,22 @@
       $('fw-say').textContent = c.checked ? (c.pay ? '\u2726 ' + c.pay + ' sparkles for your first count today. ' : '') +
         (c.right === KINDS.length ? 'That is exactly how a real FeederWatcher counts.' : 'Tricky! Real counters get better with practice.') : '';
       $('fw-count').textContent = D.counts ? 'Counts done: ' + D.counts + '. Every kind right: ' + D.exact + ' time' + (D.exact === 1 ? '' : 's') + '.' : '';
+      /* v1.44: the Christmas Bird Count */
+      var on = cbcOn(), cb = $('fw-cbc'), box = $('fw-cbcbox');
+      if (box) box.classList.toggle('hidden', !on);
+      if (cb) {
+        cb.classList.toggle('hidden', !on);
+        if (on) {
+          var C = this.cbc(), here = C.poles.indexOf(this.list().indexOf(c.p)) >= 0 && !c.cbcAdded;
+          cb.textContent = C.today ? '\u2605 Your Christmas Bird Count is done for today!' :
+            'Christmas Bird Count: ' + C.poles.length + ' of ' + CBC_FEEDERS + ' feeders counted today' + (here ? '. This one is already counted.' : '.');
+          if (c.cbcDone) {
+            cb.textContent = '\u2605 Three feeders! Your Christmas Bird Count is done. Your tally: ' +
+              KINDS.map(function (K, i) { var A = def(K.id), n = C.tally[i]; return n + ' ' + (A ? A.name : K.id) + (n === 1 || !A ? '' : (/(s|sh|ch|x)$/.test(A.name) ? 'es' : 's')); }).join(', ') +
+              '. \u2726 ' + CBC_PAY + ' sparkles.';
+          }
+        }
+      }
     },
     drawIcon: function (cv, A) {
       var g = cv.getContext('2d');
@@ -334,6 +421,8 @@
       });
       var fl = $('fw-facts');
       if (fl && !fl.children.length) FACTS.forEach(function (f) { fl.appendChild(GG.el('li', '', f)); });
+      var cf = $('fw-cbcfacts');
+      if (cf && !cf.children.length) CBC_FACTS.forEach(function (f) { cf.appendChild(GG.el('li', '', f)); });
       document.querySelectorAll('[data-close="screen-feeder"]').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
