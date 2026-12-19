@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.59.0';
+  GG.VERSION = '1.59.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.59.1', title: 'Quicker nests',
+      lines: [
+        'When you start playing, the game works out which winter trees hold the old nests and where the holes in the deep snow are.',
+        'That now takes about half as long, so the garden is ready a little sooner. Every nest and every hole is exactly where it was.'
+      ]
+    },
     {
       v: '1.59.0', title: 'The trail camera',
       lines: [

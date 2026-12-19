@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.59.0)
+## Since v1.24 (to v1.59.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -524,6 +524,13 @@ checks something happens.
   Sources: UF/IFAS Extension "Camera Traps"; Texas Parks and Wildlife and
   The Nature Conservancy on eyeshine; Montana FWP; Cornell Lab; NPS; WDFW;
   Animal Diversity Web. `tests159/cam.js`.
+* **Quicker nests (v1.59.1)** - `GG.Nests.all` picks out the props that
+  could hold any nest once, in prop order, and each kind of nest looks
+  through only those, not all 14,649. The holes in the snow use the shared
+  `GG.houseBins` buckets (keeping their own test: solid, within 1000 px,
+  under 34 px away) instead of making buckets of their own. Every nest,
+  hole and near-house spot identical, with and without habitats in the
+  yard. Harness: nests 4.6 to 2.2 ms, holes 6.8 to 4.8 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

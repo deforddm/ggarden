@@ -271,10 +271,15 @@
       /* v1.56.1: each tree's place is worked out once and kept for the
          other nests, not looked up again for every kind of nest */
       var BM = new Array(W.props.length);
+      /* v1.59.1: the props that could hold any nest, picked out once (in
+         the same order) instead of every kind going through all of them */
+      var anyT = {}, TI = [];
+      PLACE_ORDER.forEach(function (id) { for (var ty in N(id).place.types) anyT[ty] = 1; });
+      for (var n0 = 0; n0 < W.props.length; n0++) if (anyT[W.props[n0].type]) TI.push(n0);
       PLACE_ORDER.forEach(function (id) {
         var R = N(id), PL = R.place, cand = [];
-        for (var n = 0; n < W.props.length; n++) {
-          var q = W.props[n];
+        for (var ti = 0; ti < TI.length; ti++) {
+          var n = TI[ti], q = W.props[n];
           if (!PL.types[q.type] || leafTree.has(q.x + ',' + q.y)) continue;
           if (PL.biomes) {
             var bm = BM[n];

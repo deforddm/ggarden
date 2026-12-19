@@ -85,15 +85,10 @@
       var W = GG.World, H = W && W.HOUSE, Sn = GG.Snow;
       if (!W || !H || !W.props || !Sn || !Sn.fieldAt) return [];
       var S = (GG.Yard && GG.Yard.SLOTS) || [], st = GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null;
-      /* the things she cannot stand among, in buckets of 60 px */
-      var B = new Map(), i, q, k;
-      for (i = 0; i < W.props.length; i++) {
-        q = W.props[i];
-        if (FLORA[q.type] || Math.abs(q.x - H.x) > 1000 || Math.abs(q.y - H.y) > 1000) continue;
-        k = Math.floor(q.x / 60) * 4096 + Math.floor(q.y / 60);
-        var L = B.get(k);
-        if (L) L.push(q); else B.set(k, [q]);
-      }
+      /* the things she cannot stand among: v1.58.1's shared buckets of the
+         props round the house (util.js), keeping only the solid things
+         within 1000 px, as before */
+      var B = GG.houseBins(W), i, q, BS = 80;
       var cand = [];
       for (var dx = -900; dx <= 900; dx += 30) {
         for (var dy = -900; dy <= 900; dy += 30) {
@@ -111,12 +106,17 @@
           var b = W.biomeAt(x, y);
           if (b !== 'garden' && b !== 'meadow') continue;
           if (Sn.fieldAt(x, y) > 0.36 || W.isWater(x, y) || W.blocked(x, y, 24)) continue;
-          var bx = Math.floor(x / 60), by = Math.floor(y / 60), crowd = false;
-          for (var ox = -1; ox <= 1 && !crowd; ox++) {
-            for (var oy = -1; oy <= 1 && !crowd; oy++) {
-              var LL = B.get((bx + ox) * 4096 + (by + oy));
+          var crowd = false;
+          var bx0 = Math.floor((x - 34) / BS), bx1 = Math.floor((x + 34) / BS), by0 = Math.floor((y - 34) / BS), by1 = Math.floor((y + 34) / BS);
+          for (var gx = bx0; gx <= bx1 && !crowd; gx++) {
+            for (var gy = by0; gy <= by1 && !crowd; gy++) {
+              var LL = B.get((gx + 512) * 4096 + (gy + 512));
               if (!LL) continue;
-              for (i = 0; i < LL.length; i++) if (Math.hypot(LL[i].x - x, LL[i].y - y) < 34) { crowd = true; break; }
+              for (i = 0; i < LL.length; i++) {
+                q = LL[i];
+                if (FLORA[q.type] || Math.abs(q.x - H.x) > 1000 || Math.abs(q.y - H.y) > 1000) continue;
+                if (Math.hypot(q.x - x, q.y - y) < 34) { crowd = true; break; }
+              }
             }
           }
           if (!crowd) cand.push({ x: x, y: y, d: d });
