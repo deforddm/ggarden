@@ -563,6 +563,23 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.76: the rainbow maker (src/game/prism.js fills it) -->
+  <div class="panel hidden" id="screen-prism">
+    <div class="sheet">
+      <header><h2>The Rainbow Maker</h2><button class="x" data-close="screen-prism">&times;</button></header>
+      <div class="body">
+        <canvas id="pr-stage" width="600" height="400"></canvas>
+        <div id="pr-say"></div>
+        <div id="pr-turn" class="hidden"></div>
+        <div id="pr-pick" class="hidden"></div>
+        <div id="pr-acts"></div>
+        <div class="note" id="pr-note"></div>
+        <div class="favhead">How a prism makes a rainbow</div>
+        <ul id="pr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-prism">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.75: the cone in a bottle (src/game/bottle.js fills it) -->
   <div class="panel hidden" id="screen-bottle">
     <div class="sheet">
@@ -1445,6 +1462,7 @@
 <script src="src/game/moss.js"></script>
 <script src="src/game/bean.js"></script>
 <script src="src/game/bottle.js"></script>
+<script src="src/game/prism.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

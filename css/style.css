@@ -1527,6 +1527,18 @@ ul.tips li{margin-bottom:3px}
 #bt-note{margin:0 2px 8px}
 #bt-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #bt-facts li{margin-bottom:4px}
+#pr-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#bfe4f8;-webkit-user-select:none;user-select:none}
+#pr-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#pr-turn,#pr-pick{display:flex;gap:6px;margin:2px 0 8px}
+#pr-turn .btn,#pr-pick .btn{flex:1 1 0}
+#pr-pick{flex-wrap:wrap}
+#pr-pick .btn{min-width:30%}
+#pr-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#pr-acts{display:flex;gap:6px;margin:2px 0 10px}
+#pr-acts .btn{flex:1 1 0}
+#pr-note{margin:0 2px 8px}
+#pr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#pr-facts li{margin-bottom:4px}
 /* v1.67: the squirrel's stash */
 #sq-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7a9a52;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #sq-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

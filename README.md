@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.75.1)
+## Since v1.24 (to v1.76.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -993,6 +993,21 @@ checks something happens.
   to run cold once, in its own frame. Every spot is identical (all seeds and
   habitats checked). Harness (`/tmp/finderprof.js`): the ten finder frames
   averaged 11.3 ms (max 15.9), now about 8.7 ms (max 12.5).
+* **The rainbow maker (v1.76.0)** - `src/game/prism.js`, `GG.Prism`. A
+  table with a glass prism on a stand and a white card on an easel, found
+  like the other stations (eleventh in `GG.STATIONS`, the same finder as the
+  cone in a bottle). Seed-7 world: 360,960 (the meadow south of the house),
+  worked out at 345 garden frames (`WAIT`). The card traces seven rays
+  (Snell's law at each face, total internal reflection inside) through an
+  equilateral prism that turns in 4-degree steps; a rainbow counts when
+  every colour goes in one face and out the next and lands on the card,
+  spread over 12 px (about 43 to 67 degrees). Each turn says where the light
+  went (on the table, bouncing inside, past the card, or nearly). Only when
+  sunny (7:00 to 18:00, no rain or snow). `Save.data.prism` { got, days,
+  day, q, qday, hinted }; 1 sparkle a day for the rainbow, 1 for each of
+  five questions the first time. Sources in the file (Met Office; NOAA
+  SciJinks; OpenStax College Physics 25.4 and 25.5; Whipple Library,
+  Cambridge). `tests176/prism.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
@@ -1000,7 +1015,7 @@ checks something happens.
 
 The Compendium now has eight books: Bug, Fish, Friends, Garden, Star, Pond,
 Rock and Tree. The roster is 189 bugs, 36 fish, 62 friends, 63 things to pick,
-15 rocks, 15 trees and 107 decorations; the single-file build is about 2.9 MB.
+15 rocks, 15 trees and 107 decorations; the single-file build is about 4.3 MB.
 
 ## How the game works
 

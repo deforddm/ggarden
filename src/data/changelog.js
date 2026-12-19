@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.75.1';
+  GG.VERSION = '1.76.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.76.0', title: 'The rainbow maker',
+      lines: [
+        'In the meadow south of your house, not far from the sand, there is a little table with a glass prism on a stand and a white card on an easel.',
+        'On a sunny day, a beam of sunshine shines through the prism. Turn the prism until the light coming out of it lands on the card, and see what the white sunshine is really made of.',
+        'Each day\u2019s rainbow is worth a sparkle. After it there is a question about light and rainbows, and each of the five questions is worth a sparkle the first time you answer it.',
+        'The prism needs the sun, so it works between 7 in the morning and 6 in the evening, when it is not raining or snowing.'
+      ]
+    },
     {
       v: '1.75.1', title: 'Smoother first seconds',
       lines: [
