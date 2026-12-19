@@ -2160,9 +2160,9 @@ ul.tips li{margin-bottom:3px}
     </div>
   </div>
   <!-- v1.66: ice suncatchers (src/game/iceart.js fills it) -->
-  <div class="panel hidden" id="screen-ice">
+  <div class="panel hidden" id="screen-iceart">
     <div class="sheet">
-      <header><h2>Ice Suncatchers</h2><button class="x" data-close="screen-ice">&times;</button></header>
+      <header><h2>Ice Suncatchers</h2><button class="x" data-close="screen-iceart">&times;</button></header>
       <div class="body">
         <canvas id="ic-stage" width="600" height="380"></canvas>
         <div id="ic-say"></div>
@@ -2173,7 +2173,7 @@ ul.tips li{margin-bottom:3px}
         <div class="favhead">About ice</div>
         <ul id="ic-facts"></ul>
       </div>
-      <footer><button class="btn primary grow" data-close="screen-ice">Back to the garden</button></footer>
+      <footer><button class="btn primary grow" data-close="screen-iceart">Back to the garden</button></footer>
     </div>
   </div>
   <!-- v1.65: the feather finder (src/game/feathers.js fills it) -->
@@ -4675,9 +4675,15 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.66.1';
+  GG.VERSION = '1.66.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.66.2', title: 'Peeking under the ice again',
+      lines: [
+        'In the snowy months, tapping PEEK by the frozen pond opened the ice suncatcher card by mistake. Now it opens Under the Ice again, and the little table in the meadow opens the suncatcher card.'
+      ]
+    },
     {
       v: '1.66.1', title: 'A tidier What\u2019s new card',
       lines: [
@@ -65391,8 +65397,8 @@ ul.tips li{margin-bottom:3px}
       this.open_ = true;
       this.fit();
       this.render();
-      GG.UI.open('screen-ice');
-      var body = document.querySelector('#screen-ice .body');
+      GG.UI.open('screen-iceart');
+      var body = document.querySelector('#screen-iceart .body');
       if (body) body.scrollTop = 0;
     },
     close: function () {
@@ -65474,7 +65480,7 @@ ul.tips li{margin-bottom:3px}
       if (this._raf || typeof requestAnimationFrame !== 'function') return;
       var step = function () {
         self._raf = 0;
-        var pn = GG.$('screen-ice');
+        var pn = GG.$('screen-iceart');
         if (pn && pn.classList.contains('hidden')) { self.close(); return; }
         if (self.tick()) self._raf = requestAnimationFrame(step);
       };
@@ -65622,7 +65628,7 @@ ul.tips li{margin-bottom:3px}
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-ice"]').forEach(function (e) {
+      document.querySelectorAll('[data-close="screen-iceart"]').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = {}; });

@@ -430,8 +430,8 @@
       this.open_ = true;
       this.fit();
       this.render();
-      GG.UI.open('screen-ice');
-      var body = document.querySelector('#screen-ice .body');
+      GG.UI.open('screen-iceart');
+      var body = document.querySelector('#screen-iceart .body');
       if (body) body.scrollTop = 0;
     },
     close: function () {
@@ -513,7 +513,7 @@
       if (this._raf || typeof requestAnimationFrame !== 'function') return;
       var step = function () {
         self._raf = 0;
-        var pn = GG.$('screen-ice');
+        var pn = GG.$('screen-iceart');
         if (pn && pn.classList.contains('hidden')) { self.close(); return; }
         if (self.tick()) self._raf = requestAnimationFrame(step);
       };
@@ -661,7 +661,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-ice"]').forEach(function (e) {
+      document.querySelectorAll('[data-close="screen-iceart"]').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = {}; });

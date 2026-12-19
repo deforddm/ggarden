@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.66.1';
+  GG.VERSION = '1.66.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.66.2', title: 'Peeking under the ice again',
+      lines: [
+        'In the snowy months, tapping PEEK by the frozen pond opened the ice suncatcher card by mistake. Now it opens Under the Ice again, and the little table in the meadow opens the suncatcher card.'
+      ]
+    },
     {
       v: '1.66.1', title: 'A tidier What\u2019s new card',
       lines: [

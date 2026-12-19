@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.66.1)
+## Since v1.24 (to v1.66.2)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -698,6 +698,10 @@ checks something happens.
   rebuilds the solids only when a removed prop was solid (else
   `_solidStale`, settled once after the leaf spots); the solids' order and
   grid are identical. `tests1661/news-short.js` (outside the repo).
+* **Two ice cards (v1.66.2)** - the ice suncatcher panel is `#screen-iceart`;
+  in v1.66.0 it had reused `#screen-ice`, the pond's Under the Ice panel, so
+  PEEK opened the wrong card. `tests1662/ice-panels.js` (outside the repo)
+  also checks no id is used twice on the page.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
