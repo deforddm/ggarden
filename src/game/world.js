@@ -1283,11 +1283,12 @@
       var dead = new Set();
       this.props.forEach(function (q) {
         if (TALL[q.type] !== 1) return;
+        /* the wide crowns reach further sideways than 70 px (v1.54.1: worked
+           out once for each tree, not once for each sign) */
+        var reach = Math.max(70, q.r * (WIDE[q.type] || 1.1) + 30);
         for (var i = 0; i < signs.length; i++) {
           var s = signs[i], dy = q.y - s.y;
-          /* the wide crowns reach further sideways than 70 px */
-          var reach = Math.max(70, q.r * (WIDE[q.type] || 1.1) + 30);
-          if (Math.abs(q.x - s.x) < reach && dy > 0 && dy < 150) { dead.add(q); return; }
+          if (dy > 0 && dy < 150 && Math.abs(q.x - s.x) < reach) { dead.add(q); return; }
         }
       });
       this._removeProps(dead);
@@ -1428,9 +1429,18 @@
       }
       /* and nothing scattered earlier left standing in the middle of them */
       var dead = new Set();
+      /* v1.54.1: a box round all of them, 44 px wider each side; nothing
+         outside it is close enough to any of them to be cleared */
+      var bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+      placed.forEach(function (pk) {
+        if (pk.x < bx0) bx0 = pk.x; if (pk.x > bx1) bx1 = pk.x;
+        if (pk.y < by0) by0 = pk.y; if (pk.y > by1) by1 = pk.y;
+      });
+      bx0 -= 44; bx1 += 44; by0 -= 44; by1 += 44;
       this.props.forEach(function (q) {
-        if (placed.indexOf(q) >= 0) return;
+        if (q.x < bx0 || q.x > bx1 || q.y < by0 || q.y > by1) return;
         if (!(DECO[q.type] === 1 || q.type === 'nestBox' || q.type === 'birdBath' || q.type === 'feederPole')) return;
+        if (placed.indexOf(q) >= 0) return;
         for (var k = 0; k < placed.length; k++) {
           var pk = placed[k];
           if (Math.hypot(q.x - pk.x, q.y - pk.y) < (pk.solid ? 44 : 18)) { dead.add(q); return; }

@@ -91,7 +91,14 @@
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i;
       var board = GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null;
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
-      var near = W.props.filter(function (q) { return Math.abs(q.x - H.x) < 1100 && Math.abs(q.y - H.y) < 1100; });
+      /* v1.54.1: the props near the house, sorted into squares, so each
+         spot looks only at the ones close enough to count */
+      var BS = 80, bins = new Map();
+      W.props.forEach(function (q) {
+        if (Math.abs(q.x - H.x) >= 1100 || Math.abs(q.y - H.y) >= 1100) return;
+        var key = (Math.floor(q.x / BS) + 512) * 4096 + (Math.floor(q.y / BS) + 512), L = bins.get(key);
+        if (L) L.push(q); else bins.set(key, [q]);
+      });
       var cand = [];
       for (var dx = -900; dx <= 900; dx += 20) {
         for (var dy = -900; dy <= 900; dy += 20) {
@@ -111,21 +118,30 @@
           if (x > s.cx - s.mw / 2 - 50 && x < s.cx + s.mw / 2 + 50 && y > s.by - s.mh - 140 && y < s.by + 50) bad = true;
         }
         if (bad) continue;
+        /* v1.54.1: every test is still made and all must pass, so the spot
+           is the same; the cheaper place test now goes before the tape's */
+        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 100);
+        if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         /* the stick, and the tape running up the screen (north) from its foot */
         for (var ty = y + 10; ty >= y - 110 && !bad; ty -= 20) {
           if (W.isWater(x, ty) || W.blocked(x, ty, 26)) bad = true;
         }
         if (bad) continue;
-        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 100);
-        if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         var crowd = 0;
-        for (i = 0; i < near.length; i++) {
-          var q = near[i];
-          /* nothing else she can use close by, so the button is the stick's */
-          if (SPOT[q.type] && Math.abs(q.x - x) < 160 && q.y > y - 170 && q.y < y + 130) { bad = true; break; }
-          if (q.x < x - 70 || q.x > x + 70 || q.y < y - 150 || q.y > y + 60) continue;
-          if (!FLORA[q.type]) { bad = true; break; }
-          crowd++;
+        var gx0 = Math.floor((x - 160) / BS), gx1 = Math.floor((x + 160) / BS), gy0 = Math.floor((y - 170) / BS), gy1 = Math.floor((y + 130) / BS);
+        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
+          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
+            var near = bins.get((gx + 512) * 4096 + (gy + 512));
+            if (!near) continue;
+            for (i = 0; i < near.length; i++) {
+              var q = near[i];
+              /* nothing else she can use close by, so the button is the stick's */
+              if (SPOT[q.type] && Math.abs(q.x - x) < 160 && q.y > y - 170 && q.y < y + 130) { bad = true; break; }
+              if (q.x < x - 70 || q.x > x + 70 || q.y < y - 150 || q.y > y + 60) continue;
+              if (!FLORA[q.type]) { bad = true; break; }
+              crowd++;
+            }
+          }
         }
         if (bad || crowd > 22) continue;
         this.spot = { x: x, y: y };

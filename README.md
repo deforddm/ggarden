@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.54.0)
+## Since v1.24 (to v1.54.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -410,6 +410,15 @@ checks something happens.
   Audubon, Indiana DNR, University of Minnesota, Oklahoma State, Penn State
   and Iowa State Extension, US Fish and Wildlife Service, Missouri
   Department of Conservation. `tests154/nests.js`.
+* **Quicker set-up (v1.54.1)** - `buildBirdTown` looks only at props in a
+  box round the new Bird Town things (44 px wider each side) before the
+  checks it made before; `_clearSigns` works out each tree's reach once, not
+  once per sign; `GG.Shadow.where()` sorts the props near the house into
+  80 px squares and reads only the squares a spot's tests can reach, and
+  makes the place test before the tape's. World hash, frames, the stick's
+  spot and the nests identical. Harness: Bird Town 15 to 1.7 ms, signs 7.5
+  to 2 ms, the whole island build 237 to 215 ms, the stick's spot 21 to
+  13 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

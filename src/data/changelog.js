@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.54.0';
+  GG.VERSION = '1.54.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.54.1', title: 'Quicker set-up',
+      lines: [
+        'When you press Play, the game sets out Bird Town, clears the trees away from in front of the signposts, and finds an open spot for the shadow stick.',
+        'Each of those now skips the places that are too far away to matter, so the island is ready a little sooner. Everything is exactly where it was before.'
+      ]
+    },
     {
       v: '1.54.0', title: 'Winter nests',
       lines: [

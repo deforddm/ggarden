@@ -4126,9 +4126,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.54.0';
+  GG.VERSION = '1.54.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.54.1', title: 'Quicker set-up',
+      lines: [
+        'When you press Play, the game sets out Bird Town, clears the trees away from in front of the signposts, and finds an open spot for the shadow stick.',
+        'Each of those now skips the places that are too far away to matter, so the island is ready a little sooner. Everything is exactly where it was before.'
+      ]
+    },
     {
       v: '1.54.0', title: 'Winter nests',
       lines: [
@@ -39161,11 +39168,12 @@ ul.tips li{margin-bottom:3px}
       var dead = new Set();
       this.props.forEach(function (q) {
         if (TALL[q.type] !== 1) return;
+        /* the wide crowns reach further sideways than 70 px (v1.54.1: worked
+           out once for each tree, not once for each sign) */
+        var reach = Math.max(70, q.r * (WIDE[q.type] || 1.1) + 30);
         for (var i = 0; i < signs.length; i++) {
           var s = signs[i], dy = q.y - s.y;
-          /* the wide crowns reach further sideways than 70 px */
-          var reach = Math.max(70, q.r * (WIDE[q.type] || 1.1) + 30);
-          if (Math.abs(q.x - s.x) < reach && dy > 0 && dy < 150) { dead.add(q); return; }
+          if (dy > 0 && dy < 150 && Math.abs(q.x - s.x) < reach) { dead.add(q); return; }
         }
       });
       this._removeProps(dead);
@@ -39306,9 +39314,18 @@ ul.tips li{margin-bottom:3px}
       }
       /* and nothing scattered earlier left standing in the middle of them */
       var dead = new Set();
+      /* v1.54.1: a box round all of them, 44 px wider each side; nothing
+         outside it is close enough to any of them to be cleared */
+      var bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+      placed.forEach(function (pk) {
+        if (pk.x < bx0) bx0 = pk.x; if (pk.x > bx1) bx1 = pk.x;
+        if (pk.y < by0) by0 = pk.y; if (pk.y > by1) by1 = pk.y;
+      });
+      bx0 -= 44; bx1 += 44; by0 -= 44; by1 += 44;
       this.props.forEach(function (q) {
-        if (placed.indexOf(q) >= 0) return;
+        if (q.x < bx0 || q.x > bx1 || q.y < by0 || q.y > by1) return;
         if (!(DECO[q.type] === 1 || q.type === 'nestBox' || q.type === 'birdBath' || q.type === 'feederPole')) return;
+        if (placed.indexOf(q) >= 0) return;
         for (var k = 0; k < placed.length; k++) {
           var pk = placed[k];
           if (Math.hypot(q.x - pk.x, q.y - pk.y) < (pk.solid ? 44 : 18)) { dead.add(q); return; }
@@ -56726,7 +56743,14 @@ ul.tips li{margin-bottom:3px}
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i;
       var board = GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null;
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
-      var near = W.props.filter(function (q) { return Math.abs(q.x - H.x) < 1100 && Math.abs(q.y - H.y) < 1100; });
+      /* v1.54.1: the props near the house, sorted into squares, so each
+         spot looks only at the ones close enough to count */
+      var BS = 80, bins = new Map();
+      W.props.forEach(function (q) {
+        if (Math.abs(q.x - H.x) >= 1100 || Math.abs(q.y - H.y) >= 1100) return;
+        var key = (Math.floor(q.x / BS) + 512) * 4096 + (Math.floor(q.y / BS) + 512), L = bins.get(key);
+        if (L) L.push(q); else bins.set(key, [q]);
+      });
       var cand = [];
       for (var dx = -900; dx <= 900; dx += 20) {
         for (var dy = -900; dy <= 900; dy += 20) {
@@ -56746,21 +56770,30 @@ ul.tips li{margin-bottom:3px}
           if (x > s.cx - s.mw / 2 - 50 && x < s.cx + s.mw / 2 + 50 && y > s.by - s.mh - 140 && y < s.by + 50) bad = true;
         }
         if (bad) continue;
+        /* v1.54.1: every test is still made and all must pass, so the spot
+           is the same; the cheaper place test now goes before the tape's */
+        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 100);
+        if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         /* the stick, and the tape running up the screen (north) from its foot */
         for (var ty = y + 10; ty >= y - 110 && !bad; ty -= 20) {
           if (W.isWater(x, ty) || W.blocked(x, ty, 26)) bad = true;
         }
         if (bad) continue;
-        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 100);
-        if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         var crowd = 0;
-        for (i = 0; i < near.length; i++) {
-          var q = near[i];
-          /* nothing else she can use close by, so the button is the stick's */
-          if (SPOT[q.type] && Math.abs(q.x - x) < 160 && q.y > y - 170 && q.y < y + 130) { bad = true; break; }
-          if (q.x < x - 70 || q.x > x + 70 || q.y < y - 150 || q.y > y + 60) continue;
-          if (!FLORA[q.type]) { bad = true; break; }
-          crowd++;
+        var gx0 = Math.floor((x - 160) / BS), gx1 = Math.floor((x + 160) / BS), gy0 = Math.floor((y - 170) / BS), gy1 = Math.floor((y + 130) / BS);
+        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
+          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
+            var near = bins.get((gx + 512) * 4096 + (gy + 512));
+            if (!near) continue;
+            for (i = 0; i < near.length; i++) {
+              var q = near[i];
+              /* nothing else she can use close by, so the button is the stick's */
+              if (SPOT[q.type] && Math.abs(q.x - x) < 160 && q.y > y - 170 && q.y < y + 130) { bad = true; break; }
+              if (q.x < x - 70 || q.x > x + 70 || q.y < y - 150 || q.y > y + 60) continue;
+              if (!FLORA[q.type]) { bad = true; break; }
+              crowd++;
+            }
+          }
         }
         if (bad || crowd > 22) continue;
         this.spot = { x: x, y: y };
