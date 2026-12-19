@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.75: the cone in a bottle (src/game/bottle.js fills it) -->
+  <div class="panel hidden" id="screen-bottle">
+    <div class="sheet">
+      <header><h2>The Cone in a Bottle</h2><button class="x" data-close="screen-bottle">&times;</button></header>
+      <div class="body">
+        <canvas id="bt-stage" width="600" height="400"></canvas>
+        <div id="bt-say"></div>
+        <div id="bt-pick" class="hidden"></div>
+        <div id="bt-acts"></div>
+        <div class="note" id="bt-note"></div>
+        <div class="favhead hidden" id="bt-loghead">Your weather cone notes</div>
+        <ul id="bt-log" class="hidden"></ul>
+        <div class="favhead">How a pine cone opens and closes</div>
+        <ul id="bt-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bottle">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.74: the bean jar (src/game/bean.js fills it) -->
   <div class="panel hidden" id="screen-bean">
     <div class="sheet">
@@ -1426,6 +1444,7 @@
 <script src="src/game/wind.js"></script>
 <script src="src/game/moss.js"></script>
 <script src="src/game/bean.js"></script>
+<script src="src/game/bottle.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

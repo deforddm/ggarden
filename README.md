@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.74.1)
+## Since v1.24 (to v1.75.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -962,6 +962,26 @@ checks something happens.
   identical, and every frame. Harness (`tests142/hitch.js`, FLUSH): chunk
   misses on the long walk 2 to 0 (with and without snow); the colour step
   max 8.6 to 7.6 ms, a patch go max 12.4 to 11.0 ms. `tests1741/ahead.js` (outside the repo).
+* **The cone in a bottle (v1.75.0)** - `src/game/bottle.js`, `GG.Bottle`.
+  A bench with a bowl of water, a glass bottle and pine cones, and a weather
+  cone on a post, found like the other stations (tenth in `GG.STATIONS`).
+  The ring round the house is crowded by now, so this finder keeps 0.72 of
+  the usual distance from the others, may also use the farmyard, a glade or
+  the wood's edge, and keeps clear of any tree or bamboo just in front.
+  Seed-7 world: -480,880 (the farmyard, among the vegetable patches), with
+  and without habitats. Worked out at 315 garden frames (`WAIT`). The
+  weather cone is shut while it rains or snows and opens over two game
+  hours after (`wcOpen`, from the last wet minute seen this session); once a
+  game day she says damp or dry (`wcAnswer`, no question while it is half
+  open). The trick: `soak` (the cone shuts over 60 game minutes), `bottle`
+  (a closed cone slides through the neck), and it dries open over two game
+  days (`dried`); `keep` puts it on the shelf. `Save.data.bottle` { got,
+  days, day, made, cur: { soak, inDay }, log (last 8), hinted }; 1 sparkle
+  for the day's reading, 1 for the first cone to close, 2 for each bottle.
+  `drawCone` draws a cone at any openness. Sources in the file (Advanced
+  Science 2022; Nature 1997; Science Buddies; the Bloomfield Science Museum,
+  Jerusalem; Farmers' Almanac; US National Park Service).
+  `tests175/bottle.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

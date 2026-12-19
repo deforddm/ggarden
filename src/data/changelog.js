@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.74.1';
+  GG.VERSION = '1.75.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.75.0', title: 'The cone in a bottle',
+      lines: [
+        'In the farmyard south-west of your house, among the vegetable patches, there is a little bench with a bowl of water, a glass bottle and some pine cones. A weather cone hangs on a post beside it.',
+        'A pine cone\u2019s scales close up in damp air and open in dry air. Look at the weather cone each day and say whether the air is damp or dry.',
+        'An open pine cone is far too wide for the neck of the bottle. Soak one in the bowl for an hour of the garden\u2019s day until it closes up, slide it into the bottle, and come back over the next few days to see what happens as it dries.',
+        'Each day\u2019s weather-cone reading is worth a sparkle, and so is your first cone to close up. Each cone that opens up in a bottle is worth 2.'
+      ]
+    },
     {
       v: '1.74.1', title: 'The ground is ready in time',
       lines: [
