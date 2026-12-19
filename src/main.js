@@ -1502,6 +1502,9 @@
     if (++_zoomCheck >= 30) { _zoomCheck = 0; checkScreen(); }
 
     var paused = GG.UI.anyOpen();
+    /* v1.60.1: toasts held for the What's new card are let go if the card
+       has somehow not come up after a little while of play */
+    if (GG.UI._hold && !paused && (GG.UI._holdT -= dt) <= 0) GG.UI.releaseToasts();
     GG.Input.beginFrame();
     if (paused) { GG.Input.x = GG.Input.y = 0; GG.Input.mag = 0; GG.Input.actionPressed = false; }
     else elapsed += dt;
@@ -1880,7 +1883,8 @@
     if (!seen) return;                                  // a brand new garden
     if (GG.cmpVersion(seen, GG.VERSION) >= 0) return;   // already up to date
     var list = GG.changesSince(seen);
-    if (list.length) setTimeout(function () { showNews(list, false); }, 700);
+    /* v1.60.1: any toast in the meantime waits until the card is closed */
+    if (list.length) { GG.UI.holdToasts(); setTimeout(function () { showNews(list, false); }, 700); }
   }
 
   /* ---------- letting a friend play ---------- */

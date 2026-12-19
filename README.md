@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.60.0)
+## Since v1.24 (to v1.60.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -543,6 +543,13 @@ checks something happens.
   2 sparkles for the first, then 1 a day. Safety note on the card. Sources:
   Audubon; Missouri Department of Conservation; International Owl Center;
   Barn Owl Trust; Cornell Lab. `tests160/pellets.js`.
+* **Hints wait their turn (v1.60.1)** - when a newer version opens, the
+  What's new card comes up 700 ms after Play, and a hint toast fired in that
+  moment (the moth sheet's at night, say) used to sit over the card's
+  "Let's go!" button. `GG.UI.holdToasts()` is now called with that timer:
+  the first toast in the meantime is kept, `toastBusy()` reads busy so other
+  hints wait, and closing the card (`UI.close('screen-news')`) shows it.
+  `tests1601/news-hold.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

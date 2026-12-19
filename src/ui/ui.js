@@ -46,6 +46,7 @@
       var i = this.openPanels.indexOf(id);
       if (i >= 0) this.openPanels.splice(i, 1);
       this._panelClass();
+      if (id === 'screen-news' && this._hold) this.releaseToasts();
     },
     /* with a panel open the toast drops to the bottom, clear of the header
        and its close button */
@@ -61,6 +62,10 @@
     },
 
     toast: function (msg, ms) {
+      /* v1.60.1: while the What's new card is on its way or open, a toast
+         waits for it to close, so it is not lost behind it or shown on top
+         of its button. The first one to wait is kept. */
+      if (this._hold) { if (!this._held) this._held = [msg, ms]; return; }
       var t = $('toast');
       t.textContent = msg; t.classList.add('show');
       clearTimeout(this._tt);
@@ -69,7 +74,14 @@
     },
     /* v1.28: is a toast still up for a while yet? (so a new one does not
        cover it before she has read it) */
-    toastBusy: function () { return !!this._tEnd && performance.now() < this._tEnd - 400; },
+    toastBusy: function () { return !!this._held || (!!this._tEnd && performance.now() < this._tEnd - 400); },
+    holdToasts: function () { this._hold = true; this._holdT = 2.5; },
+    releaseToasts: function () {
+      this._hold = false;
+      var h = this._held;
+      this._held = null;
+      if (h) this.toast(h[0], h[1]);
+    },
 
     prompt: function (text) {
       /* called every frame, so only touch the page when something changes */

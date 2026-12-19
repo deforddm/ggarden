@@ -4453,9 +4453,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.60.0';
+  GG.VERSION = '1.60.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.60.1', title: 'Hints wait their turn',
+      lines: [
+        'When the garden has grown and this card comes up, a hint that pops up at the same moment now waits until you close the card.',
+        'Before, a hint could sit on top of the card\u2019s button, or be gone before you had read it.'
+      ]
+    },
     {
       v: '1.60.0', title: 'Owl pellets',
       lines: [
@@ -62464,6 +62471,7 @@ ul.tips li{margin-bottom:3px}
       var i = this.openPanels.indexOf(id);
       if (i >= 0) this.openPanels.splice(i, 1);
       this._panelClass();
+      if (id === 'screen-news' && this._hold) this.releaseToasts();
     },
     /* with a panel open the toast drops to the bottom, clear of the header
        and its close button */
@@ -62479,6 +62487,10 @@ ul.tips li{margin-bottom:3px}
     },
 
     toast: function (msg, ms) {
+      /* v1.60.1: while the What's new card is on its way or open, a toast
+         waits for it to close, so it is not lost behind it or shown on top
+         of its button. The first one to wait is kept. */
+      if (this._hold) { if (!this._held) this._held = [msg, ms]; return; }
       var t = $('toast');
       t.textContent = msg; t.classList.add('show');
       clearTimeout(this._tt);
@@ -62487,7 +62499,14 @@ ul.tips li{margin-bottom:3px}
     },
     /* v1.28: is a toast still up for a while yet? (so a new one does not
        cover it before she has read it) */
-    toastBusy: function () { return !!this._tEnd && performance.now() < this._tEnd - 400; },
+    toastBusy: function () { return !!this._held || (!!this._tEnd && performance.now() < this._tEnd - 400); },
+    holdToasts: function () { this._hold = true; this._holdT = 2.5; },
+    releaseToasts: function () {
+      this._hold = false;
+      var h = this._held;
+      this._held = null;
+      if (h) this.toast(h[0], h[1]);
+    },
 
     prompt: function (text) {
       /* called every frame, so only touch the page when something changes */
@@ -70042,6 +70061,9 @@ ul.tips li{margin-bottom:3px}
     if (++_zoomCheck >= 30) { _zoomCheck = 0; checkScreen(); }
 
     var paused = GG.UI.anyOpen();
+    /* v1.60.1: toasts held for the What's new card are let go if the card
+       has somehow not come up after a little while of play */
+    if (GG.UI._hold && !paused && (GG.UI._holdT -= dt) <= 0) GG.UI.releaseToasts();
     GG.Input.beginFrame();
     if (paused) { GG.Input.x = GG.Input.y = 0; GG.Input.mag = 0; GG.Input.actionPressed = false; }
     else elapsed += dt;
@@ -70420,7 +70442,8 @@ ul.tips li{margin-bottom:3px}
     if (!seen) return;                                  // a brand new garden
     if (GG.cmpVersion(seen, GG.VERSION) >= 0) return;   // already up to date
     var list = GG.changesSince(seen);
-    if (list.length) setTimeout(function () { showNews(list, false); }, 700);
+    /* v1.60.1: any toast in the meantime waits until the card is closed */
+    if (list.length) { GG.UI.holdToasts(); setTimeout(function () { showNews(list, false); }, 700); }
   }
 
   /* ---------- letting a friend play ---------- */

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.60.0';
+  GG.VERSION = '1.60.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.60.1', title: 'Hints wait their turn',
+      lines: [
+        'When the garden has grown and this card comes up, a hint that pops up at the same moment now waits until you close the card.',
+        'Before, a hint could sit on top of the card\u2019s button, or be gone before you had read it.'
+      ]
+    },
     {
       v: '1.60.0', title: 'Owl pellets',
       lines: [
