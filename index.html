@@ -563,6 +563,31 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.62: the evergreen trail (src/game/evergreens.js fills it) -->
+  <div class="panel hidden" id="screen-evergreen">
+    <div class="sheet">
+      <header><h2>Pine, Spruce or Fir?</h2><button class="x" data-close="screen-evergreen">&times;</button></header>
+      <div class="body">
+        <canvas id="ev-stage" width="600" height="380"></canvas>
+        <div id="ev-say"></div>
+        <div id="ev-acts" class="hidden"></div>
+        <button class="btn primary hidden" id="ev-roll">Roll a needle</button>
+        <div id="ev-keybox">
+          <div class="favhead">The key</div>
+          <ol id="ev-key">
+            <li>Are the needles in bundles of 2, 3 or 5? Yes: it is a pine. No: go to step 2.</li>
+            <li>Does a needle roll between your fingers? Yes, and it is sharp: it is a spruce. No, it is flat and soft: it is a fir.</li>
+          </ol>
+          <div id="ev-keynote"></div>
+        </div>
+        <div class="favhead">Your evergreen trail</div>
+        <ul id="ev-trail"></ul>
+        <div class="favhead">About evergreens</div>
+        <ul id="ev-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-evergreen">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.61: the lichen stone (src/game/lichens.js fills it) -->
   <div class="panel hidden" id="screen-lichen">
     <div class="sheet">
@@ -1179,6 +1204,7 @@
 <script src="src/game/trailcam.js"></script>
 <script src="src/game/pellets.js"></script>
 <script src="src/game/lichens.js"></script>
+<script src="src/game/evergreens.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

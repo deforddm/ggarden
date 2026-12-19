@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.61.1)
+## Since v1.24 (to v1.62.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -572,6 +572,19 @@ checks something happens.
   the first garden frames stamp instead of painting by hand. Harness, 4 s of
   title: first six frames 235 to 166 ms; title frames unchanged; frames from
   the second second on identical to before.
+* **Pine, spruce or fir? (v1.62)** - `src/game/evergreens.js`
+  (`GG.Evergreens`). The nearest `pine`, `blackSpruce` and `subalpineFir` to
+  the house with room in front each get a tag (a drawable just in front of
+  the tree; a tick once named). The card (`#screen-evergreen`, `ev-` ids)
+  draws a twig of that kind (pine bundles with sheaths and a hanging cone;
+  spruce single square needles on pegs, hanging cone; fir flat needles with
+  round bases, upright cone) and walks her through a two-step key: bundles?
+  then tap to roll a needle (an inset shows it roll or flop), then spruce or
+  fir. One retry at each step. `Save.data.evergreens` { found, all, hinted };
+  3 sparkles a tree, 3 more for all three. The trail list says where the
+  others are (direction from the house and place name). Sources: Ohio State
+  University Extension, "Is it a Pine, Spruce, or Fir?"; Audubon magazine.
+  `tests162/evergreens.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.61.1';
+  GG.VERSION = '1.62.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.62.0', title: 'Pine, spruce or fir?',
+      lines: [
+        'Three evergreen trees near your house now have little white tags with a question mark on them. One is a pine, one is a spruce and one is a fir, but which is which?',
+        'Look at a twig from each one, made big, and use the key: are the needles in bundles? If not, roll a needle between your fingers. Does it roll, or is it flat?',
+        'Spruce is spiky, and fir is friendly! Each tree you name is worth 3 sparkles, and naming all three is worth 3 more.'
+      ]
+    },
     {
       v: '1.61.1', title: 'Smoother first moments',
       lines: [
