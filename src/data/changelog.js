@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.60.1';
+  GG.VERSION = '1.61.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.61.0', title: 'The lichen stone',
+      lines: [
+        'Up north on the tundra, the big boulder nearest to your house has a hand lens lying beside it. Look through it at the lichens growing on the stone and on the ground at its foot.',
+        'Every day there is a new patch of six lichens to sort by their shape. Crusty ones lie flat like paint, leafy ones have little lobes like leaves, and shrubby ones stand up like a tiny bush or a beard.',
+        'Then find out what they say about the air: lots of leafy and shrubby lichens mean the air is very clean!',
+        'Your first patch is worth 2 sparkles, and every day after that there is a new one for 1 more.'
+      ]
+    },
     {
       v: '1.60.1', title: 'Hints wait their turn',
       lines: [

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.60.1)
+## Since v1.24 (to v1.61.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -550,6 +550,19 @@ checks something happens.
   the first toast in the meantime is kept, `toastBusy()` reads busy so other
   hints wait, and closing the card (`UI.close('screen-news')`) shows it.
   `tests1601/news-hold.js`.
+* **The lichen stone (v1.61)** - `src/game/lichens.js` (`GG.Lichens`). A
+  hand lens lies at the foot of the erratic nearest the house with room to
+  stand in front (up on the tundra; worked out once per built world). The
+  card (`#screen-lichen`, `lc-` ids) shows one patch a day of six lichens on
+  the stone and the ground below, drawn as crusty, leafy or shrubby, and she
+  sorts each one (one retry, then shown). Three days in four the patch has 3
+  or more leafy and shrubby ones and reads as very clean air; otherwise the
+  card says crusty lichens cope with poorer air but that this alone does not
+  prove the air is dirty. `Save.data.lichens` { n, k, forms, clean, hinted };
+  2 sparkles for the first patch, then 1 a day. Sources: NPS lesson plan
+  "Lichens"; Air Pollution Information System (UK); USDA Forest Service;
+  NIEHS Kids' Pages; NPS Rocky Mountain; Utah State University Herbarium.
+  `tests161/lichens.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

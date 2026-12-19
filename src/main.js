@@ -269,6 +269,7 @@
     if (GG.WinterPlans) GG.WinterPlans.update(dt);   // v1.58: winter plans
     if (GG.TrailCam) GG.TrailCam.update(dt);         // v1.59: the trail camera
     if (GG.Pellets) GG.Pellets.update(dt);           // v1.60: owl pellets
+    if (GG.Lichens) GG.Lichens.update(dt);           // v1.61: the lichen stone
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -312,6 +313,7 @@
       else if (GG.TrailCam && GG.TrailCam.at(tap.x, tap.y)) { var tc0 = GG.TrailCam.front(); GG.Input.walkTo(tc0.x, tc0.y); }
       /* v1.60: and a tap on the owl pellets walks her up beside them */
       else if (GG.Pellets && GG.Pellets.at(tap.x, tap.y)) { var op0 = GG.Pellets.front(); GG.Input.walkTo(op0.x, op0.y); }
+      else if (GG.Lichens && GG.Lichens.at(tap.x, tap.y)) { var lc0 = GG.Lichens.front(); GG.Input.walkTo(lc0.x, lc0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -553,6 +555,11 @@
     if (pelAt && GG.Critters.catchableNear(P, 34)) pelAt = null;
     if (pelAt && pickable && pickable === GG.Orchard.wanted) pelAt = null;
     if (pelAt) { pickable = null; yardAt = null; }
+    var lichAt = (GG.Lichens && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Lichens.near(P) : null;
+    if (lichAt && GG.Critters.catchableNear(P, 34)) lichAt = null;
+    if (lichAt && pickable && pickable === GG.Orchard.wanted) lichAt = null;
+    if (lichAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -614,6 +621,7 @@
       if (winterAt) { GG.WinterPlans.act(winterAt); return; }
       if (camAt) { GG.TrailCam.act(camAt); return; }
       if (pelAt) { GG.Pellets.act(pelAt); return; }
+      if (lichAt) { GG.Lichens.act(lichAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -680,8 +688,9 @@
             : (winterAt ? GG.WinterPlans.promptOf()
             : (camAt ? GG.TrailCam.promptOf()
             : (pelAt ? GG.Pellets.promptOf()
+            : (lichAt ? GG.Lichens.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -716,6 +725,7 @@
     else if (winterAt) { var wpl = GG.WinterPlans.labelOf(); setActionLabel(wpl[0], wpl[1]); }
     else if (camAt) { var tcl = GG.TrailCam.labelOf(); setActionLabel(tcl[0], tcl[1]); }
     else if (pelAt) { var opl = GG.Pellets.labelOf(); setActionLabel(opl[0], opl[1]); }
+    else if (lichAt) { var lcl = GG.Lichens.labelOf(); setActionLabel(lcl[0], lcl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -764,6 +774,7 @@
     if (GG.WinterPlans) GG.WinterPlans.collect(drawables, cam);   // v1.58: winter plans
     if (GG.TrailCam) GG.TrailCam.collect(drawables, cam);         // v1.59: the trail camera
     if (GG.Pellets) GG.Pellets.collect(drawables, cam);           // v1.60: owl pellets
+    if (GG.Lichens) GG.Lichens.collect(drawables, cam);           // v1.61: the lichen stone
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -793,6 +804,8 @@
         GG.TrailCam.drawEntry(ctx, d, cam, t);
       } else if (d.pellets) {
         GG.Pellets.drawEntry(ctx, d, cam);
+      } else if (d.lichens) {
+        GG.Lichens.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2003,6 +2016,7 @@
     if (GG.WinterPlans) GG.WinterPlans.init();   // v1.58: winter plans
     if (GG.TrailCam) GG.TrailCam.init();         // v1.59: the trail camera
     if (GG.Pellets) GG.Pellets.init();           // v1.60: owl pellets
+    if (GG.Lichens) GG.Lichens.init();           // v1.61: the lichen stone
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
