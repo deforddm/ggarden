@@ -1538,9 +1538,12 @@
           var x = (c0[0] + R()) * CELL, y = (c0[1] + R()) * CELL;
           if (x < 60 || y < 80 || x > self.W - 60 || y > self.H - 60) continue;
           if (self.isWater(x, y) || self.onBridge(x, y, 30)) continue;
-          if (self.biomeAt(x, y) !== biome) continue;
+          /* v1.69.1: the quicker tests first. Each spot still takes the
+             same three random numbers and must pass every test, so every
+             plant is exactly where it was */
           if (Math.abs(x - HOUSE.x) < HOUSE.w * 0.8 && y > HOUSE.y - HOUSE.w * 1.4 && y < HOUSE.y + 110) continue;
           if (self.blocked(x, y, rad + 10)) continue;
+          if (self.biomeAt(x, y) !== biome) continue;
           if (rad >= 40 && self.solidWithin(x, y, 72)) continue;
           if (!self._pickSpotOk(x, y)) continue;
           var ok = true;

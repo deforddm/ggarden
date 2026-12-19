@@ -107,6 +107,21 @@
       }
       function kind(x, y) { return K[(y + 1) * (nx + 2) + x + 1]; }
       var D = new Float32Array(N), V = new Float32Array(N);
+      /* v1.69.1: running totals of the cells that are not pond, so a pond
+         cell with no bank at all within R cells either way is known at once
+         (it is R + 1 away, as before) without looking at each one */
+      var W2 = nx + 2, H2 = ny + 2, S = new Int32Array((W2 + 1) * (H2 + 1));
+      for (j = 0; j < H2; j++) {
+        var run = 0;
+        for (i = 0; i < W2; i++) {
+          run += K[j * W2 + i] === POND ? 0 : 1;
+          S[(j + 1) * (W2 + 1) + i + 1] = S[j * (W2 + 1) + i + 1] + run;
+        }
+      }
+      function bankNear(x, y) {
+        var a0 = Math.max(0, x - R + 1), a1 = Math.min(W2 - 1, x + R + 1), b0 = Math.max(0, y - R + 1), b1 = Math.min(H2 - 1, y + R + 1);
+        return S[(b1 + 1) * (W2 + 1) + a1 + 1] - S[b0 * (W2 + 1) + a1 + 1] - S[(b1 + 1) * (W2 + 1) + a0] + S[b0 * (W2 + 1) + a0] > 0;
+      }
       for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) {
         i = y * nx + x;
         /* the outline, exactly as the ground paints the water */
@@ -116,13 +131,22 @@
         }
         V[i] = Math.max(s / 16, kind(x, y) !== NONE ? 0.6 : 0);
         if (kind(x, y) !== POND) continue;
-        /* how far to the nearest cell that is not pond */
+        /* how far to the nearest cell that is not pond, R cells either way.
+           v1.69.1: looked for ring by ring, nearest ring first. A cell on
+           ring r is at least r away, so once the nearest found is r or less
+           no further ring can be nearer, and the looking stops. The answer is
+           exactly what looking at every cell gave. */
         var best = R + 1;
-        for (j = -R; j <= R; j++) for (var k = -R; k <= R; k++) {
-          var xx = x + k, yy = y + j;
-          if (xx < -1 || yy < -1 || xx > nx || yy > ny || kind(xx, yy) === POND) continue;
-          var d = Math.sqrt(j * j + k * k);
-          if (d < best) best = d;
+        if (bankNear(x, y)) for (var r = 1; r <= R && best > r; r++) {
+          for (j = -r; j <= r; j++) {
+            var edge = j === -r || j === r, kstep = edge ? 1 : 2 * r;
+            for (var k = -r; k <= r; k += kstep) {
+              var xx = x + k, yy = y + j;
+              if (xx < -1 || yy < -1 || xx > nx || yy > ny || kind(xx, yy) === POND) continue;
+              var d = Math.sqrt(j * j + k * k);
+              if (d < best) best = d;
+            }
+          }
         }
         D[i] = best;
       }

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.69.0)
+## Since v1.24 (to v1.69.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -795,6 +795,15 @@ checks something happens.
   About Birds; Ducks Unlimited; Rico-Guevara & Rubega 2011, PNAS;
   University of Washington News 2024; American Bird Conservancy;
   Washington State Legislature). `tests169/beaks.js` (outside the repo).
+* **A quicker start in winter (v1.69.1)** - `IcePond.grid` looks for the
+  bank ring by ring (nearest first, stopping once no further ring can be
+  nearer), and skips the search for a pond cell with no bank within R
+  cells (running totals of non-pond cells); `Snow.makeDrifts` buckets only
+  the props that can keep a drift away, by number in a Map, not by string;
+  `World.plantPickables` makes its house-box and `blocked` tests before
+  `biomeAt` (each attempt still takes the same three random numbers). The
+  grid, the drifts and the props hash are identical. Harness: grid 19 to
+  10 ms, drifts 20 to 10 ms (first build), pickables 23 to 19 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

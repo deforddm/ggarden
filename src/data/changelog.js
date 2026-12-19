@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.69.0';
+  GG.VERSION = '1.69.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.69.1', title: 'A quicker start in winter',
+      lines: [
+        'In the snowy months the garden works out the ice on the pond and where the snowdrifts lie while it is loading. Both now take about half as long, so the garden is ready a little sooner.',
+        'Planting the fruit and flowers round the island checks the quickest things first, too. The ice, the drifts and every plant are exactly where they were.'
+      ]
+    },
     {
       v: '1.69.0', title: 'The beak buffet',
       lines: [

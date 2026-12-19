@@ -372,23 +372,29 @@
     /* Open places with room round them, chosen once, the same every time:
        no random numbers, so nothing else in the world moves. */
     makeDrifts: function () {
-      var W = GG.World, out = [], CS = 60, B = {};
-      W.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
+      /* v1.69.1: only the props that could keep a drift away (the ones
+         that stand up, or that she uses) go in the buckets, and the buckets
+         are found by a number, not by a string made for every prop. Each
+         bucket holds the same props, in the same order, as before. */
+      var W = GG.World, out = [], CS = 60, B = new Map(), P = W.props, floor = Math.floor;
+      for (var n = 0; n < P.length; n++) {
+        var p = P[n];
+        if (!p.solid && !p.pick && !STAND[p.type]) continue;
+        var key = (floor(p.x / CS) + 1024) * 8192 + floor(p.y / CS) + 1024, L0 = B.get(key);
+        if (L0) L0.push(p); else B.set(key, [p]);
+      }
       var H = W.HOUSE, spec = [W.mothSheet, W.beeHotel, W.dipDeck, W.board].concat(W.rockSpots || [], W.leafSpots || [], W.telescopes || []);
       if (GG.Yard && GG.Yard.SLOTS) GG.Yard.SLOTS.forEach(function (s) { spec.push({ x: s.cx, y: s.by }); });
       function clear(x, y) {
         var gx = Math.floor(x / CS), gy = Math.floor(y / CS);
         for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
+          var L = B.get((a + 1024) * 8192 + b + 1024);
           if (!L) continue;
           for (var i = 0; i < L.length; i++) {
-            /* little plants are simply under the snow; anything that
-               stands up, or that she uses, keeps its room */
+            /* little plants are simply under the snow (they are not in the
+               buckets); anything that stands up, or that she uses, keeps
+               its room */
             var q = L[i], r = (q.rad || q.r || 10);
-            if (!q.solid && !q.pick && !STAND[q.type]) continue;
             if (Math.abs(q.x - x) < 34 + r * 0.6 && q.y > y - 40 - r && q.y < y + 34) return false;
           }
         }
