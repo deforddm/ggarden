@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.52.0';
+  GG.VERSION = '1.52.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.52.1', title: 'Quicker hiding places',
+      lines: [
+        'When the island is built, the game hunts for good spots to hide muddy tracks, rocks and fallen leaves. Now it does the quickest checks first, and stops looking for rocks and leaves as soon as every place has all it can take.',
+        'So the island is ready a little sooner, and every track, rock and leaf is in exactly the same spot as before.'
+      ]
+    },
     {
       v: '1.52.0', title: 'Winter twigs',
       lines: [

@@ -292,7 +292,7 @@
       if (!L) B.set(k, L = []);
       L.push(q);
     }
-    return function (x, y) {
+    var get = function (x, y) {
       var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
       for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
         var L = B.get((a + OFF) * M + (b + OFF));
@@ -300,6 +300,34 @@
       }
       return r;
     };
+    /* v1.52.1: the same props, as the up to nine lists they sit in, without
+       copying them into a new list each time (the list it gives is reused) */
+    var LS = [];
+    get.lists = function (x, y) {
+      var gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+      LS.length = 0;
+      for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+        var L = B.get((a + OFF) * M + (b + OFF));
+        if (L) LS.push(L);
+      }
+      return LS;
+    };
+    /* the lists holding every prop with x0 <= x <= x1 and y0 <= y <= y1
+       (and others round them) */
+    get.box = function (x0, y0, x1, y1) {
+      var ga = Math.floor(x0 / CS), gb = Math.floor(x1 / CS), ha = Math.floor(y0 / CS), hb = Math.floor(y1 / CS);
+      LS.length = 0;
+      for (var a = ga; a <= gb; a++) for (var b = ha; b <= hb; b++) {
+        var L = B.get((a + OFF) * M + (b + OFF));
+        if (L) LS.push(L);
+      }
+      return LS;
+    };
+    /* the biggest solid prop, for working out how far one can reach */
+    var rmax = 0;
+    for (i = 0; i < props.length; i++) if (props[i].solid && props[i].r > rmax) rmax = props[i].r;
+    get.rmax = rmax;
+    return get;
   }
   /* the ground is sampled every GSTEP px (GPADC extra cells round each
      chunk so the smoothing at its edges matches the next chunk) */
@@ -1682,26 +1710,36 @@
         if (self.biomeAt(x - RX, y) !== bm || self.biomeAt(x + RX, y) !== bm || self.biomeAt(x, y - RY) !== bm || self.biomeAt(x, y + RY) !== bm) return null;
         return bm;
       }
+      /* v1.52.1: every test is still made, and a spot fits only if it passes
+         them all, so the answers are the same; the cheapest go first */
+      var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
+      var BX = Math.max(RX + propsNear.rmax * 0.7, RX + 18) + 1, BY = Math.max(RY * 0.3 + propsNear.rmax * 2.3, RY + 22) + 1;
       function fits(x, y) {
-        var i, j;
+        var i, j, k;
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 260) return false;
         /* dry ground all over, and a little round it */
         for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
           if (self.isWater(x + i * (RX + 14) / 2, y + j * (RY + 12))) return false;
+        }
+        for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
           if (self.blocked(x + i * RX / 2, y + j * RY * 0.7, 6)) return false;
         }
         /* room to stand beside it, one side or the other */
         if (self.blocked(x - RX - 16, y + 4, 8) && self.blocked(x + RX + 16, y + 4, 8)) return false;
-        var L = propsNear(x, y);
-        for (i = 0; i < L.length; i++) {
-          var q = L[i];
-          /* a tree or bush in front would hide the tracks behind its leaves */
-          if (q.solid && q.y > y && Math.abs(q.x - x) < RX + q.r * 0.7 &&
-              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + RY * 0.3) return false;
-          if (Math.abs(q.x - x) > RX + 18 || q.y < y - RY - 30 || q.y > y + RY + 22) continue;
-          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        /* only the props that could fail one of the tests below: a solid
+           one reaching in front, or any one on the patch itself */
+        var LS = propsNear.box(x - BX, y - RY - 30, x + BX, y + BY);
+        for (k = 0; k < LS.length; k++) {
+          var L = LS[k];
+          for (i = 0; i < L.length; i++) {
+            var q = L[i];
+            /* a tree or bush in front would hide the tracks behind its leaves */
+            if (q.solid && q.y > y && Math.abs(q.x - x) < RX + q.r * 0.7 &&
+                q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + RY * 0.3) return false;
+            if (Math.abs(q.x - x) > RX + 18 || q.y < y - RY - 30 || q.y > y + RY + 22) continue;
+            if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+          }
         }
-        var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
-        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 260) return false;
         return true;
       }
       var STEP = 70, cand = [];
@@ -1785,27 +1823,39 @@
         if (self.biomeAt(x - d, y) !== bm || self.biomeAt(x + d, y) !== bm || self.biomeAt(x, y - d) !== bm || self.biomeAt(x, y + d) !== bm) return null;
         return bm;
       }
+      var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
+      /* how far a prop can be and still fail a test below: a solid one in
+         front, a track patch nearby, or any one on the spot itself */
+      var mrx = 0, mry = 0;
+      (this.trackMud || []).forEach(function (q) { if (q.rx > mrx) mrx = q.rx; if (q.ry > mry) mry = q.ry; });
+      var BX = Math.max(R + propsNear.rmax * 0.7, mrx + 120, R + 26) + 1;
+      var BY0 = Math.max(mry + 90, R + 30) + 1, BY = Math.max(R + propsNear.rmax * 2.3, mry + 90, R + 22) + 1;
       function fits(x, y) {
-        var i, j;
+        var i, j, k;
+        /* v1.52.1: the cheapest tests first; it must still pass them all */
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 220) return false;
         /* dry and open ground all round it */
         for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.isWater(x + i * (R + 16), y + j * (R + 10))) return false;
+        }
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
         }
         /* room to stand beside it, one side or the other */
         if (self.blocked(x - R - 22, y + 4, 8) && self.blocked(x + R + 22, y + 4, 8)) return false;
-        var L = propsNear(x, y);
-        for (i = 0; i < L.length; i++) {
-          var q = L[i];
-          /* a tree or bush in front would hide it */
-          if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
-              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
-          if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 120 && Math.abs(q.y - y) < q.ry + 90) return false;
-          if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
-          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+        var LS = propsNear.box(x - BX, y - BY0, x + BX, y + BY);
+        for (k = 0; k < LS.length; k++) {
+          var L = LS[k];
+          for (i = 0; i < L.length; i++) {
+            var q = L[i];
+            /* a tree or bush in front would hide it */
+            if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
+                q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
+            if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 120 && Math.abs(q.y - y) < q.ry + 90) return false;
+            if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
+            if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+          }
         }
-        var spec = [self.mothSheet, self.beeHotel, self.dipDeck, self.HOUSE];
-        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 220) return false;
         return true;
       }
       var STEP = 60, cand = [];
@@ -1815,8 +1865,11 @@
         }
       }
       cand.sort(function (a, b) { return a[2] - b[2]; });
-      var g2 = GAP * GAP;
-      for (var n = 0; n < cand.length; n++) {
+      var g2 = GAP * GAP, left = 0;
+      for (var pk in CAP) left += CAP[pk];
+      /* v1.52.1: once every place has all the spots it can take, no later
+         candidate can be used, so the looking stops there */
+      for (var n = 0; n < cand.length && left > 0; n++) {
         var x = cand[n][0] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9332) - 0.5) * STEP * 0.8;
         var y = cand[n][1] * STEP + (GG.hash2(cand[n][0], cand[n][1], 9333) - 0.5) * STEP * 0.8;
         var far = true;
@@ -1829,6 +1882,7 @@
         if (!pool || (got[pool] || 0) >= CAP[pool]) continue;
         if (!fits(x, y)) continue;
         got[pool] = (got[pool] || 0) + 1;
+        left--;
         out.push({ type: 'rockSpot', x: Math.round(x), y: Math.round(y), r: R, seed: cand[n][2],
           solid: false, rad: 0, pool: pool, rIdx: out.length });
       }
@@ -1860,8 +1914,16 @@
       function fits(x, y, tree) {
         var i, j;
         if (x < 140 || y < 140 || x > self.W - 140 || y > self.H - 140) return false;
+        /* v1.52.1: the cheapest tests first; a spot must still pass them all */
+        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 180) return false;
+        for (i = 0; i < out.length; i++) {
+          var ex0 = out[i].x - x, ey0 = (out[i].y - y) * 1.2;
+          if (ex0 * ex0 + ey0 * ey0 < GAP * GAP) return false;
+        }
         for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.isWater(x + i * (R + 14), y + j * (R + 8))) return false;
+        }
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
         }
         if (self.onBridge && self.onBridge(x, y, 30)) return false;
@@ -1880,14 +1942,13 @@
           if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
           if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
         }
-        for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 180) return false;
-        for (i = 0; i < out.length; i++) {
-          var ex = out[i].x - x, ey = (out[i].y - y) * 1.2;
-          if (ex * ex + ey * ey < GAP * GAP) return false;
-        }
         return true;
       }
-      for (var n = 0; n < this.props.length; n++) {
+      /* v1.52.1: once every kind of tree has all the spots it can take, no
+         later tree can get one, so the looking stops there */
+      var left = 0;
+      for (var ck0 in CAP) if (!SHARE[ck0]) left += CAP[ck0];
+      for (var n = 0; n < this.props.length && left > 0; n++) {
         var q = this.props[n], kinds = TR[q.type];
         if (!kinds || !kinds.length) continue;
         var ck = SHARE[q.type] || q.type;
@@ -1905,6 +1966,7 @@
         }
         if (!at) continue;
         got[ck] = (got[ck] || 0) + 1;
+        left--;
         var k = kth[q.type] = (kth[q.type] || 0);
         kth[q.type]++;
         out.push({ type: 'leafSpot', x: at.x, y: at.y, r: R, seed: GG.hash2(at.x, at.y, 9442), solid: false, rad: 0,

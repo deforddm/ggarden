@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.52.0)
+## Since v1.24 (to v1.52.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -361,6 +361,16 @@ checks something happens.
   Dendrology, Natural Resources Canada, Oregon State Trees of the PNW, NDSU,
   Virginia Cooperative Extension, Univ. of Kentucky, Ohio State, Nebraska
   Extension. `tests152/twigs.js`.
+* **Quicker hiding places (v1.52.1)** - the `fits` tests in
+  `buildTrackMud`, `buildRockSpots` and `buildLeafSpots` run cheapest first
+  (the special places, then the gap to the others, then water, then solids,
+  then props); a spot must still pass every one, so the answers are the
+  same. The props loop reads only the buckets a test can reach
+  (`propBuckets(...).box`, sized from the biggest solid prop and track
+  patch) without copying them. The rock and leaf searches stop once every
+  place has all the spots it can take. World hash identical
+  (`tests146/props-sig.js`), frames identical; harness cold build of rock
+  spots about 37 to 26 ms, track patches about 56 to 50 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
