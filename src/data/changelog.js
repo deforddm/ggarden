@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.74.0';
+  GG.VERSION = '1.74.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.74.1', title: 'The ground is ready in time',
+      lines: [
+        'While you walk, the game paints the ground just ahead of you, so it is ready before you get there.',
+        'On a long test walk, twice it was still painting a piece of ground when you reached it, and the garden stuttered. Now it paints the piece you will reach soonest first, and it keeps the pieces ahead of you instead of throwing one away to make room. On the same walk, every piece was ready in time.',
+        'Two of the biggest jobs in painting a piece of ground now come in smaller bits, spread over more moments. The ground looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.74.0', title: 'The bean jar',
       lines: [

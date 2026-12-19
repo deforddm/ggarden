@@ -4996,9 +4996,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.74.0';
+  GG.VERSION = '1.74.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.74.1', title: 'The ground is ready in time',
+      lines: [
+        'While you walk, the game paints the ground just ahead of you, so it is ready before you get there.',
+        'On a long test walk, twice it was still painting a piece of ground when you reached it, and the garden stuttered. Now it paints the piece you will reach soonest first, and it keeps the pieces ahead of you instead of throwing one away to make room. On the same walk, every piece was ready in time.',
+        'Two of the biggest jobs in painting a piece of ground now come in smaller bits, spread over more moments. The ground looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.74.0', title: 'The bean jar',
       lines: [
@@ -41562,6 +41570,7 @@ ul.tips li{margin-bottom:3px}
        ground looks exactly the same. It was the heaviest of a chunk's steps.
        part: undefined = all at once; 0 = the first half; 1 = the rest.
        v1.73.1: in four goes: any part paints the next quarter.
+       v1.74.1: any part paints the next layer that shows.
        Returns true when every layer is painted. */
     _blotch: function (c, cx, cy, bio, J, part) {
       var C = this.CHUNK, PS = GSTEP, pad = GPADC;
@@ -41584,28 +41593,48 @@ ul.tips li{margin-bottom:3px}
         B = { V: new Float32Array(n * n), JX: JX, JY: JY, todo: todo, i: 0 };
         if (J) J.blot = B;
       }
-      /* v1.73.1: a quarter of the layers a go now, not a half */
-      var V = B.V, todoL = B.todo, end = part === undefined ? todoL.length : Math.min(todoL.length, B.i + Math.ceil(todoL.length / 4));
+      var V = B.V, todoL = B.todo;
       var o = -pad * PS + PS / 2;
+      /* v1.74.1: a step at a time, each go paints one layer that shows
+         in this chunk (skipping the ones that do not), in the same order as
+         before. Before, a go painted a quarter of the layers, and two big
+         ones together could take a frame on their own. */
       c.save();
       c.globalAlpha = 0.8;
-      for (; B.i < end; B.i++) {
-        var bn = todoL[B.i][0], L = PATCH[bn][todoL[B.i][1]], any = false, NL = GG.noiseCache(L[5]);
-        for (y = 0; y < n * n; y++) {
-          if (bio[y] !== bn) { V[y] = -0.3; continue; }
-          V[y] = NL(B.JX[y] / L[3], B.JY[y] / L[3]) - L[4];
-          if (V[y] > 0) any = true;
-        }
-        if (!any) continue;
+      for (; B.i < todoL.length; B.i++) {
+        if (!this._blotLayer(V, B, bio, n, todoL[B.i])) continue;
         c.beginPath();
         this._march(c, V, n, PS, o, o, 0, null);
-        c.fillStyle = 'rgb(' + L[0] + ',' + L[1] + ',' + L[2] + ')';
+        c.fillStyle = this._blotCol(todoL[B.i]);
         c.fill();
+        if (part !== undefined) { B.i++; break; }
       }
       c.restore();
       if (B.i < todoL.length) return false;
       if (J) J.blot = null;
       return true;
+    },
+    /* one patch layer's samples: true if any of it shows in this chunk */
+    _blotLayer: function (V, B, bio, n, td) {
+      var bn = td[0], L = PATCH[bn][td[1]], any = false, NL = GG.noiseCache(L[5]);
+      for (var y = 0; y < n * n; y++) {
+        if (bio[y] !== bn) { V[y] = -0.3; continue; }
+        V[y] = NL(B.JX[y] / L[3], B.JY[y] / L[3]) - L[4];
+        if (V[y] > 0) any = true;
+      }
+      return any;
+    },
+    _blotCol: function (td) { var L = PATCH[td[0]][td[1]]; return 'rgb(' + L[0] + ',' + L[1] + ',' + L[2] + ')'; },
+    /* draw (with P, a function) on the top (h = 0) or bottom (h = 1) half of
+       a chunk's canvas only, through a clip on whole rows of pixels */
+    _drawHalf: function (c, P, h) {
+      var S = this._gs, side = Math.ceil(this.CHUNK * S), mid = side >> 1;
+      c.save();
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.beginPath(); c.rect(0, h ? mid : 0, side, h ? side - mid : mid); c.clip();
+      c.setTransform(S, 0, 0, S, 0, 0);
+      P(c);
+      c.restore();
     },
 
     /* ---- the stamps: tufts of grass, grains of sand, pebbles, straw ---- */
@@ -41815,14 +41844,28 @@ ul.tips li{margin-bottom:3px}
       for (cy = y0 - 1; cy <= y1 + 1; cy++) {
         for (cx = x0 - 1; cx <= x1 + 1; cx++) {
           if (cx < 0 || cy < 0 || cx * C >= this.W || cy * C >= this.H) continue;
-          if (this.hasChunk(cx, cy)) continue;
           var on = cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1;
           var ahead = (sx && (sx > 0 ? cx > x1 : cx < x0)) || (sy && (sy > 0 ? cy > y1 : cy < y0));
-          cand.push({ cx: cx, cy: cy, s: on ? 0 : (ahead ? 1 : 2) });
+          if (this.hasChunk(cx, cy)) {
+            /* v1.74.1: a chunk already painted ahead of her counts as just
+               used, so painting the next one pushes out one behind her
+               instead (it could push out the one she was about to reach) */
+            if (ahead && !on) { var kk = cy * 1000 + cx, kv = this.chunks.get(kk); this.chunks.delete(kk); this.chunks.set(kk, kv); }
+            continue;
+          }
+          /* v1.74.1: and, among the ones ahead, the one the screen will
+             reach soonest at this speed goes first (then the nearest), not
+             simply the top left one: on a long walk two chunks were still
+             being painted when she got to them, because the one she was
+             heading straight for was last in the queue */
+          var gx = Math.max(0, cx * C - (cam.x + vw), cam.x - (cx * C + C)), gy = Math.max(0, cy * C - (cam.y + vh), cam.y - (cy * C + C));
+          var tx = gx === 0 ? 0 : ((dirx > 0 && cx > x1) || (dirx < 0 && cx < x0) ? gx / Math.abs(dirx) : 1e9);
+          var ty = gy === 0 ? 0 : ((diry > 0 && cy > y1) || (diry < 0 && cy < y0) ? gy / Math.abs(diry) : 1e9);
+          cand.push({ cx: cx, cy: cy, s: on ? 0 : (ahead ? 1 : 2), t: Math.max(tx, ty), d: gx + gy });
         }
       }
       if (!cand.length) return false;
-      cand.sort(function (a, b) { return a.s - b.s; });
+      cand.sort(function (a, b) { return (a.s - b.s) || (a.t - b.t) || (a.d - b.d); });
       /* never let prewarming push out a chunk that is on screen */
       if (cand[0].s === 2 && this.chunks && this.chunks.size >= this._chunkCap()) return false;
       if (cand[0].s === 0) { this.chunkCanvas(cand[0].cx, cand[0].cy); return true; }
@@ -41830,6 +41873,7 @@ ul.tips li{margin-bottom:3px}
       this._chunkStep(this._job);
       return true;
     },
+
 
     /* v1.49.1: while the title is showing, paint the ground she will see
        first, one step a frame, nearest the middle of the screen first, and
@@ -41969,10 +42013,24 @@ ul.tips li{margin-bottom:3px}
         }
         if (J.step === 2) { J.step = 3; return; }
         J.glay.getContext('2d').putImageData(J.gimg, 0, 0);
+        J.gimg = null;
+        /* v1.74.1: the colours are blown up smoothly onto the chunk in two
+           halves, top then bottom, on two frames: the smooth blow-up of a
+           whole chunk was the heaviest single thing a step did */
+        J.blow = function (g) {
+          g.imageSmoothingEnabled = true;
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(J.glay, 0, 0, n, n, -GPADC * GSTEP, -GPADC * GSTEP, n * GSTEP, n * GSTEP);
+        };
+        this._drawHalf(c, J.blow, 0);
+        J.step = 31;
+        return;
+      }
+      if (J.step === 31) {
+        this._drawHalf(c, J.blow, 1);
+        J.glay = J.blow = null;
         c.imageSmoothingEnabled = true;
         c.imageSmoothingQuality = 'high';
-        c.drawImage(J.glay, 0, 0, n, n, -GPADC * GSTEP, -GPADC * GSTEP, n * GSTEP, n * GSTEP);
-        J.glay = J.gimg = null;
         J.step = 4;
         return;
       }

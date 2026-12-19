@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.74.0)
+## Since v1.24 (to v1.74.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -950,6 +950,18 @@ checks something happens.
   University of Nebraska-Lincoln; Science Buddies; Bayer; Scientific
   American; Wikipedia and Project Gutenberg; Live Science).
   `tests174/bean.js` (outside the repo).
+* **The ground is ready in time (v1.74.1)** - `world.js` `prewarm`: among
+  the chunks ahead, the one the screen will reach soonest at the camera's
+  speed goes first (then the nearest), not the top-left one; and a chunk
+  already painted ahead counts as just used each frame, so painting the next
+  one pushes out a chunk behind her, not one she is about to reach (the
+  cache holds 14, fewer than the ring round the screen). `_chunkStep`: the
+  smooth blow-up of the colour samples is drawn in two halves through a clip
+  on whole rows of pixels (steps 3 and 31, `_drawHalf`); `_blotch` paints
+  one layer that shows a go (was a quarter of the layers). Every chunk is
+  identical, and every frame. Harness (`tests142/hitch.js`, FLUSH): chunk
+  misses on the long walk 2 to 0 (with and without snow); the colour step
+  max 8.6 to 7.6 ms, a patch go max 12.4 to 11.0 ms. `tests1741/ahead.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
