@@ -272,10 +272,37 @@
     }
   }
 
+  /* v1.63.1: the treetops never move, so on the big sky they are painted
+     once into a strip of their own, pixel for pixel at the screen's scale,
+     and that strip is laid along the bottom each time. (The small pictures
+     in the cloud book are drawn the long way.) */
+  var BAND = null, BAND_TOP = 262;
+  function treesAt(c, snowy) {
+    var m = GG.matOf ? GG.matOf(c) : (c.getTransform ? c.getTransform() : null);
+    var sc = m && !m.b && !m.c && m.a === m.d && !m.e && !m.f ? m.a : 0;
+    if (!(sc >= 1) || typeof document === 'undefined') { trees(c, snowy); return; }
+    var top = Math.floor(BAND_TOP * sc), w = Math.ceil(CW * sc), hh = Math.ceil(CH * sc) - top;
+    if (!BAND || BAND.sc !== sc || BAND.snowy !== snowy) {
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = hh;
+      var b = cv.getContext('2d');
+      if (!b) { trees(c, snowy); return; }
+      b.setTransform(sc, 0, 0, sc, 0, -top);
+      trees(b, snowy);
+      BAND = { cv: cv, sc: sc, snowy: snowy, top: top };
+    }
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.drawImage(BAND.cv, 0, BAND.top);
+    c.restore();
+  }
+
   /* the sky for one kind of cloud; t is seconds, for the drift */
   function drawSky(c, kind, seed, t, h, wet, snowy) {
     var L = gen(kind, seed), i, j, x, s, g;
-    base(c, h);
+    /* v1.63.1: stratus and nimbostratus cover the whole sky with a solid
+       sheet, so the blue under it is not painted first */
+    if (kind !== 'stratus' && kind !== 'nimbostratus') base(c, h);
     if (kind === 'cirrus') {
       sun(c, 'clear');
       c.lineCap = 'round';
@@ -411,7 +438,7 @@
       for (i = 0; i < L.length; i++) { c.moveTo(0, L[i].y); c.lineTo(CW, L[i].y + 6); }
       c.stroke();
     }
-    trees(c, snowy);
+    treesAt(c, snowy);
     if (kind === 'stratus') {
       g = c.createLinearGradient(0, 270, 0, CH);
       g.addColorStop(0, 'rgba(214,218,224,0)'); g.addColorStop(1, 'rgba(214,218,224,0.55)');
@@ -442,6 +469,25 @@
   }
   GG.drawCloudSky = drawSky;
 
+  /* v1.63.1: the blanket's corners, its red squares and its stripes, from
+     its middle, worked out once rather than on every frame */
+  var SHAPE = null;
+  function blanketShape(W2, H2) {
+    if (SHAPE) return SHAPE;
+    var ax = -W2, ay = -H2 + 2, bx = W2, by = -H2, cx = W2 - 2, cy = H2, dx = -W2 + 1, dy = H2 + 1;
+    function px(u, v) { return ax + (bx - ax) * u + (dx - ax) * v + (ax - bx + cx - dx) * u * v; }
+    function py(u, v) { return ay + (by - ay) * u + (dy - ay) * v + (ay - by + cy - dy) * u * v; }
+    var NU = 8, NV = 4, sq = [], st = [], i, j;
+    for (i = 0; i < NU; i++) for (j = 0; j < NV; j++) {
+      if ((i + j) % 2) continue;
+      sq.push(px(i / NU, j / NV), py(i / NU, j / NV), px((i + 1) / NU, j / NV), py((i + 1) / NU, j / NV),
+        px((i + 1) / NU, (j + 1) / NV), py((i + 1) / NU, (j + 1) / NV), px(i / NU, (j + 1) / NV), py(i / NU, (j + 1) / NV));
+    }
+    for (i = 1; i < NU; i += 2) st.push(px((i + 0.5) / NU, 0), py((i + 0.5) / NU, 0), px((i + 0.5) / NU, 1), py((i + 0.5) / NU, 1));
+    SHAPE = { q: [ax, ay, bx, by, cx, cy, dx, dy], sq: sq, st: st };
+    return SHAPE;
+  }
+
   /* ------------------------------------------------------------------ */
   var CL = GG.Clouds = {
     v: null, open_: false, _hintT: 0, _entry: { y: 0, clouds: true }, _bound: false, _spot: undefined, _spotProps: null, _raf: 0,
@@ -462,7 +508,14 @@
       var T = GG.Time, h = hour();
       return pickKind(T ? T.day : 1, slotOf(h), h, wetNow());
     },
-    doneNow: function () { var D = this.peek(); return !!(D && D.k === skyKey()); },
+    doneNow: function () {
+      var D = this.peek();
+      if (!D || !D.k) return false;
+      /* v1.63.1: the sky's name is only made again when it could change */
+      var T = GG.Time, w = wetNow(), sl = slotOf(hour()), day = T ? T.day : 1, m = this._keyMemo;
+      if (!m || m.day !== day || m.sl !== sl || m.w !== w) m = this._keyMemo = { day: day, sl: sl, w: w, k: skyKey() };
+      return D.k === m.k;
+    },
     dark: function () { return !!(GG.Time && GG.Time.isDark()); },
 
     /* ---------- where it is ---------- */
@@ -481,13 +534,13 @@
       add(GG.TrailCam && GG.TrailCam.where ? GG.TrailCam.where() : null, 320);
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
       for (i = 0; i < holes.length; i++) add(holes[i], 220);
-      var BS = 80, bins = GG.houseBins(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1 };
+      var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null;
       for (var k = span[0]; k < span[1] && !found; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;
-        var b = W.biomeAt(x, y);
-        if (b !== 'garden' && b !== 'meadow') continue;
+        /* every test is made, and a spot fits only if it passes them all;
+           the cheapest go first */
         var bad = false;
         for (i = 0; i < others.length && !bad; i++) {
           var ox = others[i][0] - x, oy = others[i][1] - y;
@@ -498,7 +551,11 @@
           if (x > sl.cx - sl.mw / 2 - 70 && x < sl.cx + sl.mw / 2 + 70 && y > sl.by - sl.mh - 120 && y < sl.by + 70) bad = true;
         }
         if (bad) continue;
-        var gx0 = Math.floor((x - 170) / BS), gx1 = Math.floor((x + 170) / BS), gy0 = Math.floor((y - 170) / BS), gy1 = Math.floor((y + 170) / BS);
+        /* something that is not grass or flowers plainly on the blanket */
+        if (NF.inside(x - 66, x + 66, y - 36, y + 38)) continue;
+        var b = W.biomeAt(x, y);
+        if (b !== 'garden' && b !== 'meadow') continue;
+        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
         for (var gx = gx0; gx <= gx1 && !bad; gx++) {
           for (var gy = gy0; gy <= gy1 && !bad; gy++) {
             var near = bins.get((gx + 512) * 4096 + (gy + 512));
@@ -523,9 +580,15 @@
       this._fallback = !found;
       /* the grass and flowers the blanket lies over, which are not drawn */
       var sp = this._spot, under = this._under = new Set();
-      for (i = 0; i < W.props.length; i++) {
-        var u = W.props[i];
-        if (UNDER[u.type] && u.x > sp.x - 66 && u.x < sp.x + 66 && u.y > sp.y - 36 && u.y < sp.y + 38) under.add(u);
+      for (gx = Math.floor((sp.x - 66) / BS); gx <= Math.floor((sp.x + 66) / BS); gx++) {
+        for (gy = Math.floor((sp.y - 36) / BS); gy <= Math.floor((sp.y + 38) / BS); gy++) {
+          var ub = bins.get((gx + 512) * 4096 + (gy + 512));
+          if (!ub) continue;
+          for (i = 0; i < ub.length; i++) {
+            var u = ub[i];
+            if (UNDER[u.type] && u.x > sp.x - 66 && u.x < sp.x + 66 && u.y > sp.y - 36 && u.y < sp.y + 38) under.add(u);
+          }
+        }
       }
       return this._spot;
     },
@@ -586,29 +649,27 @@
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y), W2 = 52, H2 = 24, i, j;
+      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y), W2 = 52, H2 = 24;
       c.fillStyle = 'rgba(30,40,20,0.18)';
       c.beginPath(); c.moveTo(x - W2 + 4, y - H2 + 5); c.lineTo(x + W2 + 6, y - H2 + 3); c.lineTo(x + W2 + 3, y + H2 + 5); c.lineTo(x - W2 + 1, y + H2 + 6); c.closePath(); c.fill();
-      /* the cloth, very slightly askew */
-      var ax = x - W2, ay = y - H2 + 2, bx = x + W2, by = y - H2, cx = x + W2 - 2, cy = y + H2, dx = x - W2 + 1, dy = y + H2 + 1;
-      function pt(u, v) { return [ax + (bx - ax) * u + (dx - ax) * v + (ax - bx + cx - dx) * u * v, ay + (by - ay) * u + (dy - ay) * v + (ay - by + cy - dy) * u * v]; }
+      /* the cloth, very slightly askew (its squares worked out once) */
+      var B = blanketShape(W2, H2), Q = B.q, i4;
       c.fillStyle = '#f6efe2';
-      c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.lineTo(cx, cy); c.lineTo(dx, dy); c.closePath(); c.fill();
-      var NU = 8, NV = 4;
+      c.beginPath(); c.moveTo(x + Q[0], y + Q[1]); c.lineTo(x + Q[2], y + Q[3]); c.lineTo(x + Q[4], y + Q[5]); c.lineTo(x + Q[6], y + Q[7]); c.closePath(); c.fill();
+      var S = B.sq;
       c.fillStyle = 'rgba(214,58,52,0.82)';
       c.beginPath();
-      for (i = 0; i < NU; i++) for (j = 0; j < NV; j++) {
-        if ((i + j) % 2) continue;
-        var p0 = pt(i / NU, j / NV), p1 = pt((i + 1) / NU, j / NV), p2 = pt((i + 1) / NU, (j + 1) / NV), p3 = pt(i / NU, (j + 1) / NV);
-        c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.lineTo(p3[0], p3[1]); c.closePath();
+      for (i4 = 0; i4 < S.length; i4 += 8) {
+        c.moveTo(x + S[i4], y + S[i4 + 1]); c.lineTo(x + S[i4 + 2], y + S[i4 + 3]); c.lineTo(x + S[i4 + 4], y + S[i4 + 5]); c.lineTo(x + S[i4 + 6], y + S[i4 + 7]); c.closePath();
       }
       c.fill();
+      var T4 = B.st;
       c.strokeStyle = 'rgba(214,58,52,0.35)'; c.lineWidth = 1;
       c.beginPath();
-      for (i = 1; i < NU; i += 2) { var a0 = pt((i + 0.5) / NU, 0), a1 = pt((i + 0.5) / NU, 1); c.moveTo(a0[0], a0[1]); c.lineTo(a1[0], a1[1]); }
+      for (i4 = 0; i4 < T4.length; i4 += 4) { c.moveTo(x + T4[i4], y + T4[i4 + 1]); c.lineTo(x + T4[i4 + 2], y + T4[i4 + 3]); }
       c.stroke();
       c.strokeStyle = '#b8362f'; c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.lineTo(cx, cy); c.lineTo(dx, dy); c.closePath(); c.stroke();
+      c.beginPath(); c.moveTo(x + Q[0], y + Q[1]); c.lineTo(x + Q[2], y + Q[3]); c.lineTo(x + Q[4], y + Q[5]); c.lineTo(x + Q[6], y + Q[7]); c.closePath(); c.stroke();
       /* a cushion at the top, to lie back on */
       c.fillStyle = '#f2d36b';
       GG.roundRect(c, x - 20, y - H2 - 2, 40, 13, 6); c.fill();
@@ -656,12 +717,15 @@
     animate: function () {
       var self = this;
       if (this._raf || typeof requestAnimationFrame !== 'function') return;
-      var step = function () {
+      /* v1.63.1: the clouds drift slowly, so the sky is painted again
+         about thirty times a second, not on every screen refresh */
+      var last = 0;
+      var step = function (now) {
         self._raf = 0;
         if (!self.open_ || !self.v) return;
         var pn = GG.$('screen-cloud');
         if (pn && pn.classList.contains('hidden')) { self.close(); return; }
-        self.draw();
+        if (!(now - last < 30)) { last = now; self.draw(); }
         self._raf = requestAnimationFrame(step);
       };
       this._raf = requestAnimationFrame(step);

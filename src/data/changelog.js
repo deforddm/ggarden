@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.63.0';
+  GG.VERSION = '1.63.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.63.1', title: 'A lighter sky',
+      lines: [
+        'When you lie on the picnic blanket, the sky with its drifting clouds now takes about a third of the drawing work it did, so a phone stays cooler while you watch.',
+        'Finding the best place for the blanket also takes less time, and the blanket, the sky and every cloud look exactly as they did.'
+      ]
+    },
     {
       v: '1.63.0', title: 'Cloud spotting',
       lines: [

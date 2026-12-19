@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.63.0)
+## Since v1.24 (to v1.63.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -611,6 +611,18 @@ checks something happens.
   all nine. Sources: NOAA JetStream "Ten Basic Clouds"; NOAA SciJinks
   "Types of Clouds"; Met Office "Cloud names and classifications"; WMO
   International Cloud Atlas, etymology. `tests163/clouds.js`.
+* **A lighter sky (v1.63.1)** - the cloud card's sky is painted at most
+  about 30 times a second (it was every screen refresh); the treetops along
+  its bottom are painted once into a strip at the screen's exact scale and
+  laid down whole each time; stratus and nimbostratus, whose sheets are
+  solid, no longer paint the blue under them first. Harness, one sky at
+  2x: 5.2 to 3.7 ms, so with half the frames about a third of the work.
+  The blanket's squares and stripes are worked out once, not every frame,
+  and the sky's key is only rebuilt when it could change. The blanket
+  finder makes its cheap tests first and turns down a spot with something
+  solid plainly on the blanket at once (`houseSolid`); warm run 6.9 to 2.0
+  ms, same spot. Pixels: the skies differ by at most a few levels on a few
+  hundred anti-aliased edge pixels of the treetops.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
