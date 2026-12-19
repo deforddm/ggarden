@@ -28,6 +28,7 @@
     ['hawk_moth', 'Hawk moths are some of the fastest fliers of all the insects. They sip nectar while they hover, like a hummingbird.'],
     ['tiger_moth', 'Some tiger moths can hear a bat coming. They answer with clicks that tell the bat they taste nasty, and a few can even jam its sonar.'],
     ['leafroller', 'A small brown moth with a clever caterpillar: it rolls a leaf around itself with silk and lives inside, safe from birds.'],
+    ['winter_moth', 'A moth in the middle of winter! Only the boys can fly. The girls have just little stubs for wings, so they walk up tree trunks instead.'],
     ['caddisfly', 'Caddisflies come up from the creek. Their young live under the water in little tubes they build out of sand grains and bits of stick.'],
     ['crane_fly', 'Crane flies look like giant mosquitoes, but they cannot bite. Most grown-up crane flies hardly eat at all.'],
     ['lacewing', 'Green lacewings can hear a bat squeak through their wings. When one comes close, they fold up and drop out of the air.'],
@@ -211,6 +212,7 @@
       for (i = 0; i < VISITORS.length; i++) {
         var d = bugDef(VISITORS[i][0]);
         if (!d || here[d.id]) continue;
+        if (d.months && !GG.Critters.inSeason(d)) continue;   // v1.51
         if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) continue;
         if ((rain || GG.Time.snow) && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
         cands.push({ b: d, w: 1 / Math.pow(d.rarity, 1.6) });
@@ -480,7 +482,7 @@
         GG.BugArt.draw(vg, bd, 32, 28, 1.5, -Math.PI / 2, 0, has ? null : { silhouette: true });
         row.appendChild(vc);
         var tx = GG.el('div', 'grow');
-        tx.appendChild(GG.el('div', 'who', bd.times.indexOf('evening') >= 0 ? 'evening and night' : 'only at night'));
+        tx.appendChild(GG.el('div', 'who', bd.months ? 'winter nights only' : (bd.times.indexOf('evening') >= 0 ? 'evening and night' : 'only at night')));
         tx.appendChild(GG.el('div', 'what', has ? bd.name : '???'));
         tx.appendChild(GG.el('div', 'why', has ? q[1] : 'Light the lantern and watch who lands.'));
         row.appendChild(tx);

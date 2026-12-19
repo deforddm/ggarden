@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.50.1)
+## Since v1.24 (to v1.51.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -67,7 +67,7 @@ checks something happens.
   all away and repaint when the phone may have spoiled them.
 * **Garden beds (v1.25)** - four beds by the door, seeds, watering, real
   visitors; four bed-only flowers (`where: 'beds'`). `beds.js`.
-* **The moth sheet (v1.26)** - a lit sheet after dark, 19 night visitors.
+* **The moth sheet (v1.26)** - a lit sheet after dark, 20 night visitors.
   `mothsheet.js`.
 * **Under logs and stones (v1.27)** - lift, look, put back; 18 kinds.
   `underlogs.js`, `tests/v1332stone.js`.
@@ -332,6 +332,12 @@ checks something happens.
   wraps into the next row (`tests146/trees-same.js`: 11,703 squirrel tree
   searches give the same answers). World build in the harness 507-521 to
   468-480 ms; world frames identical.
+* **The winter moth (v1.51)** - `winter_moth` in `src/data/bugs.js` has
+  `months: [10, 11, 0]` and a `season` line. `Critters.inSeason` (with
+  `Critters.monthForce` for tests) keeps it out of `eligible()` and out of the
+  moth sheet's visitor pick outside November to January; the book page adds a
+  Season row and the sheet card says "winter nights only". Sources: UMass
+  Extension winter moth fact sheet, Natural Resources Canada. `tests151/wmoth.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

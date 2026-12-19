@@ -827,6 +827,7 @@
         if (GG.Snow && GG.Snow.bookNote(def.id)) places += ', ' + GG.Snow.bookNote(def.id);   // v1.35
         rows = [['Found in', places], ['Comes out', times], ['Size', def.measure],
           ['Rarity', GG.RARITY_NAMES[def.rarity]]];
+        if (def.season) rows.splice(2, 0, ['Season', def.season]);   // v1.51
         if (def.lookOnly) {
           var seen = GG.Save.countOfSeen(def.id);
           rows.push(['Met', seen + ' time' + (seen === 1 ? '' : 's')]);

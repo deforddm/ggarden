@@ -2414,6 +2414,22 @@
         'The moth has dark slanting bands across its wings. Oblique is a long word for slanted.'
       ]
     },
+    {
+      /* v1.51: out only from November to January, on mild nights */
+      id: 'winter_moth', name: 'Winter Moth',
+      habitats: ['garden', 'orchard', 'cherry', 'forest'], times: ['night'], rarity: 3, value: 60,
+      behavior: 'flutter', speed: 28, shy: 46, size: 0.8,
+      months: [10, 11, 0], season: 'November to January, on mild nights',
+      measure: 'about an inch across',
+      art: { shape: 'moth', body: '#9a8264', wing: '#b39a78', wing2: '#cdbb9c', accent: '#7a6248', pattern: 'bands' },
+      facts: [
+        'It flies on winter nights from November to January, whenever the air is a little above freezing.',
+        'The girl is grey and has only tiny stubs for wings, so she cannot fly. She walks up tree trunks and lays her eggs in cracks in the bark.',
+        'The boys are drawn to lights. Look for them fluttering round outdoor lamps and holiday lights.',
+        'In spring its pale green caterpillars wriggle in between the scales of swelling buds and eat the new leaves inside.',
+        'It first came to North America from Europe, by way of Nova Scotia in the 1930s.'
+      ]
+    },
 
     /* ---- the bamboo grove ---- */
     {

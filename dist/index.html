@@ -3925,9 +3925,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.50.1';
+  GG.VERSION = '1.51.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.51.0', title: 'The winter moth',
+      lines: [
+        'A new moth flies on winter nights in your garden, orchard, Cherry Grove and woods. It is the winter moth, and it only comes out from November to January.',
+        'The boys are drawn to lights, so one may land on your moth sheet too. Like the other moths, it stays in while snow is falling, so look for it on a still, clear night.',
+        'Catch one and turn to its page in your bug book. It has five true things to tell you, including why the girl winter moth cannot fly.'
+      ]
+    },
     {
       v: '1.50.1', title: 'A lighter world build',
       lines: [
@@ -7033,6 +7041,22 @@ ul.tips li{margin-bottom:3px}
         'If you bother the caterpillar, it wriggles backwards very fast and can drop down on a silk thread.',
         'It spends the winter as a tiny caterpillar tucked into a silk sleeping bag on a branch.',
         'The moth has dark slanting bands across its wings. Oblique is a long word for slanted.'
+      ]
+    },
+    {
+      /* v1.51: out only from November to January, on mild nights */
+      id: 'winter_moth', name: 'Winter Moth',
+      habitats: ['garden', 'orchard', 'cherry', 'forest'], times: ['night'], rarity: 3, value: 60,
+      behavior: 'flutter', speed: 28, shy: 46, size: 0.8,
+      months: [10, 11, 0], season: 'November to January, on mild nights',
+      measure: 'about an inch across',
+      art: { shape: 'moth', body: '#9a8264', wing: '#b39a78', wing2: '#cdbb9c', accent: '#7a6248', pattern: 'bands' },
+      facts: [
+        'It flies on winter nights from November to January, whenever the air is a little above freezing.',
+        'The girl is grey and has only tiny stubs for wings, so she cannot fly. She walks up tree trunks and lays her eggs in cracks in the bark.',
+        'The boys are drawn to lights. Look for them fluttering round outdoor lamps and holiday lights.',
+        'In spring its pale green caterpillars wriggle in between the scales of swelling buds and eat the new leaves inside.',
+        'It first came to North America from Europe, by way of Nova Scotia in the 1930s.'
       ]
     },
 
@@ -40953,11 +40977,18 @@ ul.tips li{margin-bottom:3px}
       mesa: ['desert', 'badlands']
     },
 
+    /* v1.51: a few bugs keep to their own months (the winter moth flies
+       only from November to January) */
+    monthForce: null,
+    month: function () { return this.monthForce != null ? this.monthForce : new Date().getMonth(); },
+    inSeason: function (b) { return !b.months || b.months.indexOf(this.month()) >= 0; },
+
     eligible: function (biome, phase, rain) {
       var out = [];
       var also = this.ALSO[biome] || null;
       for (var i = 0; i < GG.BUGS.length; i++) {
         var b = GG.BUGS[i];
+        if (b.months && !this.inSeason(b)) continue;
         var okPlace = b.habitats.indexOf(biome) >= 0 || b.habitats.indexOf('anywhere') >= 0;
         /* v1.35: snow fleas, snow flies and snow scorpionflies come out onto
            fresh snow in winter, wherever it lies deep enough */
@@ -47237,6 +47268,7 @@ ul.tips li{margin-bottom:3px}
     ['hawk_moth', 'Hawk moths are some of the fastest fliers of all the insects. They sip nectar while they hover, like a hummingbird.'],
     ['tiger_moth', 'Some tiger moths can hear a bat coming. They answer with clicks that tell the bat they taste nasty, and a few can even jam its sonar.'],
     ['leafroller', 'A small brown moth with a clever caterpillar: it rolls a leaf around itself with silk and lives inside, safe from birds.'],
+    ['winter_moth', 'A moth in the middle of winter! Only the boys can fly. The girls have just little stubs for wings, so they walk up tree trunks instead.'],
     ['caddisfly', 'Caddisflies come up from the creek. Their young live under the water in little tubes they build out of sand grains and bits of stick.'],
     ['crane_fly', 'Crane flies look like giant mosquitoes, but they cannot bite. Most grown-up crane flies hardly eat at all.'],
     ['lacewing', 'Green lacewings can hear a bat squeak through their wings. When one comes close, they fold up and drop out of the air.'],
@@ -47420,6 +47452,7 @@ ul.tips li{margin-bottom:3px}
       for (i = 0; i < VISITORS.length; i++) {
         var d = bugDef(VISITORS[i][0]);
         if (!d || here[d.id]) continue;
+        if (d.months && !GG.Critters.inSeason(d)) continue;   // v1.51
         if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) continue;
         if ((rain || GG.Time.snow) && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
         cands.push({ b: d, w: 1 / Math.pow(d.rarity, 1.6) });
@@ -47689,7 +47722,7 @@ ul.tips li{margin-bottom:3px}
         GG.BugArt.draw(vg, bd, 32, 28, 1.5, -Math.PI / 2, 0, has ? null : { silhouette: true });
         row.appendChild(vc);
         var tx = GG.el('div', 'grow');
-        tx.appendChild(GG.el('div', 'who', bd.times.indexOf('evening') >= 0 ? 'evening and night' : 'only at night'));
+        tx.appendChild(GG.el('div', 'who', bd.months ? 'winter nights only' : (bd.times.indexOf('evening') >= 0 ? 'evening and night' : 'only at night')));
         tx.appendChild(GG.el('div', 'what', has ? bd.name : '???'));
         tx.appendChild(GG.el('div', 'why', has ? q[1] : 'Light the lantern and watch who lands.'));
         row.appendChild(tx);
@@ -58054,6 +58087,7 @@ ul.tips li{margin-bottom:3px}
         if (GG.Snow && GG.Snow.bookNote(def.id)) places += ', ' + GG.Snow.bookNote(def.id);   // v1.35
         rows = [['Found in', places], ['Comes out', times], ['Size', def.measure],
           ['Rarity', GG.RARITY_NAMES[def.rarity]]];
+        if (def.season) rows.splice(2, 0, ['Season', def.season]);   // v1.51
         if (def.lookOnly) {
           var seen = GG.Save.countOfSeen(def.id);
           rows.push(['Met', seen + ' time' + (seen === 1 ? '' : 's')]);

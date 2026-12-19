@@ -72,11 +72,18 @@
       mesa: ['desert', 'badlands']
     },
 
+    /* v1.51: a few bugs keep to their own months (the winter moth flies
+       only from November to January) */
+    monthForce: null,
+    month: function () { return this.monthForce != null ? this.monthForce : new Date().getMonth(); },
+    inSeason: function (b) { return !b.months || b.months.indexOf(this.month()) >= 0; },
+
     eligible: function (biome, phase, rain) {
       var out = [];
       var also = this.ALSO[biome] || null;
       for (var i = 0; i < GG.BUGS.length; i++) {
         var b = GG.BUGS[i];
+        if (b.months && !this.inSeason(b)) continue;
         var okPlace = b.habitats.indexOf(biome) >= 0 || b.habitats.indexOf('anywhere') >= 0;
         /* v1.35: snow fleas, snow flies and snow scorpionflies come out onto
            fresh snow in winter, wherever it lies deep enough */

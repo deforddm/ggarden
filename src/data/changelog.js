@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.50.1';
+  GG.VERSION = '1.51.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.51.0', title: 'The winter moth',
+      lines: [
+        'A new moth flies on winter nights in your garden, orchard, Cherry Grove and woods. It is the winter moth, and it only comes out from November to January.',
+        'The boys are drawn to lights, so one may land on your moth sheet too. Like the other moths, it stays in while snow is falling, so look for it on a still, clear night.',
+        'Catch one and turn to its page in your bug book. It has five true things to tell you, including why the girl winter moth cannot fly.'
+      ]
+    },
     {
       v: '1.50.1', title: 'A lighter world build',
       lines: [
