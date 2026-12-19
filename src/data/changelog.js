@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.42.1';
+  GG.VERSION = '1.43.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.43.0', title: 'Snowy branches',
+      lines: [
+        'When snow lies on the garden, it lies on the trees too. Pines, leafy trees, apple trees and bushes wear white caps: a dusting at first, and thick caps once the snow is deep.',
+        'Heavy snow can break branches, so stand by a pine or a bush loaded with it and the big button says BRUSH. Gently brush the snow off and watch it fall, and find out something about snow. The first six you brush each snowfall are worth a sparkle each.',
+        'Fresh snow falling covers them all again.'
+      ]
+    },
     {
       v: '1.42.1', title: 'Lighter grass and flowers',
       lines: [

@@ -254,6 +254,8 @@
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     if (GG.Sun) GG.Sun.update();   // v1.40: a solstice or an equinox today
     if (GG.IcePond) GG.IcePond.update();   // v1.42: the pond freezes at its edges in deep snow
+    if (GG.SnowCaps) GG.SnowCaps.update();   // v1.43: fresh snow covers brushed plants again
+    if (GG.Brush) GG.Brush.step(dt);
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
@@ -428,6 +430,13 @@
     if (iceAt && GG.Critters.catchableNear(P, 34)) iceAt = null;
     if (iceAt && pickable && pickable === GG.Orchard.wanted) iceAt = null;
     if (iceAt) { pickable = null; yardAt = null; }
+    /* v1.43: a pine or a bush heavy with snow to brush off - unless a bug is
+       right there (NET), or she tapped a flower to pick it */
+    var brushAt = (GG.Brush && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Brush.near(P) : null;
+    if (brushAt && GG.Critters.catchableNear(P, 34)) brushAt = null;
+    if (brushAt && pickable && pickable === GG.Orchard.wanted) brushAt = null;
+    if (brushAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -475,6 +484,7 @@
       if (driftAt) { GG.Snow.act(driftAt); return; }
       if (feedAt) { GG.FeederWatch.act(feedAt); return; }
       if (iceAt) { GG.IcePond.act(iceAt); return; }
+      if (brushAt) { GG.Brush.act(brushAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -527,8 +537,9 @@
             : (driftAt ? GG.Snow.promptOf(driftAt)
             : (feedAt ? GG.FeederWatch.promptOf()
             : (iceAt ? GG.IcePond.promptOf()
+            : (brushAt ? GG.Brush.promptOf(brushAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -549,6 +560,7 @@
     else if (driftAt) { var sl = GG.Snow.labelOf(driftAt); setActionLabel(sl[0], sl[1]); }
     else if (feedAt) { var fl = GG.FeederWatch.labelOf(); setActionLabel(fl[0], fl[1]); }
     else if (iceAt) { var il = GG.IcePond.labelOf(); setActionLabel(il[0], il[1]); }
+    else if (brushAt) { var brl = GG.Brush.labelOf(); setActionLabel(brl[0], brl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -621,6 +633,7 @@
       ctx.restore();
     }
     GG.Friends.drawHearts(ctx, cam);
+    if (GG.Brush) GG.Brush.draw(ctx, cam);   // v1.43: snow falling off a brushed plant
     if (GG.Fetch) GG.Fetch.draw(ctx, cam, t);   // v1.20: the tennis ball
     GG.Orchard.drawSparkles(ctx, cam, P, t, GG.view.w, GG.view.h);
     GG.Orchard.drawPops(ctx, cam);

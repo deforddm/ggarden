@@ -83,6 +83,28 @@
   /* a size bucket: r to the nearest 2 px, so near sizes share one picture */
   function rb(r) { return Math.max(2, Math.round(r / 2) * 2); }
   function skey(kind, variant, r) { return (KIND_ID[kind] * 16 + variant) * 1024 + rb(r); }
+  /* v1.43: snow lying on a crown, painted into its picture. capsOf says how
+     much (0 none, 1 a dusting, 2 heavy; game/brush.js decides), and each
+     amount is a picture of its own. snowOn paints white caps over the tops
+     of the crown's blobs - [x, y, rx, ry] each - only where the crown is. */
+  function capsOf(p) { return (p && GG.SnowCaps) ? GG.SnowCaps.of(p) : 0; }
+  /* the snowy picture if it is made, or there is room to make one this
+     frame; otherwise the plain one for now - so the frame the snow gets deep
+     never stops to paint every tree on the screen at once */
+  function snowFor(base, S) {
+    if (!S || SPR.has(base + S * 1e6) || !GG.stampTake || GG.stampTake()) return S;
+    return 0;
+  }
+  function snowOn(g, blobs, S) {
+    var lift = S === 2 ? 0.55 : 0.75, th = S === 2 ? 0.6 : 0.4, i, b;
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = 'rgba(170,190,218,0.85)';
+    for (i = 0; i < blobs.length; i++) { b = blobs[i]; ell(g, b[0], b[1] - b[3] * lift + b[3] * 0.1, b[2] * 1.05, b[3] * th); }
+    g.fillStyle = '#f4f8fd';
+    for (i = 0; i < blobs.length; i++) { b = blobs[i]; ell(g, b[0], b[1] - b[3] * lift, b[2] * 1.05, b[3] * th); }
+    g.restore();
+  }
   /* colour names to small numbers, for the flower keys */
   var colId = {}, colN = 0;
   function cid(col) { var v = colId[col]; if (v == null) v = colId[col] = ++colN; return v; }
@@ -150,13 +172,15 @@
     c.lineTo(x - r * 0.06, y);
     c.closePath(); c.fill();
   };
-  P.tree = function (c, x, y, r, t, seed) {
+  P.tree = function (c, x, y, r, t, seed, col, p) {
     var sway = Math.sin(t * 0.8 + seed * 6) * 2.2;
     P._treeTrunk(c, x, y, r, t, seed);
-    var v = (seed * 3) | 0, R = rb(r);
-    var K = skey('tree', v, r);
+    var v = (seed * 3) | 0, R = rb(r), K0 = skey('tree', v, r), S = snowFor(K0, capsOf(p));
+    var K = K0 + S * 1e6;
     var e = cached(K) || sprite(K, R * 1.12 + 3, R * 2.1 + 3, 3, function (g, ox, oy) {
-      treeCrown(g, ox, oy - R * 1.18, R, v);
+      var cy = oy - R * 1.18;
+      treeCrown(g, ox, cy, R, v);
+      if (S) snowOn(g, [[ox - 0.46 * R, cy + 0.2 * R, 0.62 * R, 0.56 * R], [ox + 0.46 * R, cy + 0.2 * R, 0.62 * R, 0.56 * R], [ox, cy - 0.22 * R, 0.74 * R, 0.66 * R]], S);
     });
     stamp(c, e, x + sway, y, r / R);
   };
@@ -178,7 +202,28 @@
       g.beginPath(); g.moveTo(x - w * 0.1, yy - h * 0.88); g.lineTo(x - w * 0.22, yy - h * 0.62); g.lineTo(x - w * 0.06, yy - h * 0.7); g.closePath(); g.fill();
     }
   }
-  P.pine = function (c, x, y, r, t, seed) {
+  /* v1.43: snow on each tier of a pine, heaviest at the top of each */
+  function pineSnow(g, x, y, r, S) {
+    var f = S === 2 ? 0.58 : 0.36;
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    for (var pass = 0; pass < 2; pass++) {
+      g.fillStyle = pass ? '#f4f8fd' : 'rgba(170,190,218,0.85)';
+      var dy = pass ? 0 : 1.4;
+      for (var i = 0; i < 3; i++) {
+        var w = r * (0.82 - i * 0.20), yy = y - r * (0.35 + i * 0.55), h = r * 0.82;
+        var yc = yy - h * (1 - f) + dy, hw = w * f + 1.5;
+        g.beginPath();
+        g.moveTo(x, yy - h - 3 + dy);
+        g.lineTo(x - hw, yc);
+        g.quadraticCurveTo(x - hw * 0.5, yc + h * 0.1, x, yc - h * 0.02);
+        g.quadraticCurveTo(x + hw * 0.5, yc + h * 0.1, x + hw, yc);
+        g.closePath(); g.fill();
+      }
+    }
+    g.restore();
+  }
+  P.pine = function (c, x, y, r, t, seed, col, p) {
     var sway = Math.sin(t * 0.7 + seed * 5) * 1.6;
     var R = rb(r);
     /* v1.27.1: the shadow and the trunk stay put, so they are one picture;
@@ -192,13 +237,17 @@
       g.fillRect(X - R * 0.11, Y - R * 0.5, R * 0.08, R * 0.5);
     });
     stamp(c, b, x, y, r / R);
-    var K = skey('pine', 0, r);
-    var e = cached(K) || sprite(K, R * 0.86 + 2, R * 2.3 + 3, 3, function (g, ox, oy) { pineBody(g, ox, oy, R); });
+    var K0 = skey('pine', 0, r), S = snowFor(K0, capsOf(p));
+    var K = K0 + S * 1e6;
+    var e = cached(K) || sprite(K, R * 0.86 + 2, R * 2.3 + 3, 3, function (g, ox, oy) {
+      pineBody(g, ox, oy, R);
+      if (S) pineSnow(g, ox, oy, R, S);
+    });
     stamp(c, e, x + sway * 0.7, y, r / R);
   };
 
   P.appleTree = function (c, x, y, r, t, seed, col, p) {
-    P.tree(c, x, y, r, t, seed);
+    P.tree(c, x, y, r, t, seed, null, p);
     var cx = x + Math.sin(t * 0.8 + seed * 6) * 2.2, cy = y - r * 1.18;
     /* Since v1.12 each orchard tree carries a real fruit, and it grows back
        after she picks it. A tree with no fruit assigned keeps its old apples. */
@@ -250,10 +299,10 @@
     ell(c, x - r * 0.32, y - r * 0.72, r * 0.2, r * 0.16);
   };
 
-  P.bush = function (c, x, y, r, t, seed) {
+  P.bush = function (c, x, y, r, t, seed, col, p) {
     shadow(c, x + 1, y, r * 0.9);
-    var v = (seed * 2) | 0, R = rb(r);
-    var K = skey('bush', v, r);
+    var v = (seed * 2) | 0, R = rb(r), S = capsOf(p);
+    var K = skey('bush', v, r) + S * 1e6;
     var e = cached(K) || sprite(K, R * 1.12 + 2, R * 1.25 + 3, 3, function (g, ox, oy) {
       var X = ox, Y = oy, r = R;
       g.fillStyle = '#1f5a30';
@@ -277,6 +326,7 @@
         ell(g, X + r * 0.1, Y - r * 0.9, r * 0.07, r * 0.07);
         ell(g, X + r * 0.55, Y - r * 0.38, r * 0.07, r * 0.07);
       }
+      if (S) snowOn(g, [[X - r * 0.42, Y - r * 0.34, r * 0.62, r * 0.5], [X + r * 0.42, Y - r * 0.34, r * 0.62, r * 0.5], [X, Y - r * 0.6, r * 0.7, r * 0.58]], S);
     });
     stamp(c, e, x, y, r / R);
   };
@@ -4111,7 +4161,7 @@
   stamped('basaltColumn', [1.88, 2.0, 0.68], null, 4);
   stamped('erratic', [1.22, 1.14, 0.52], null, 4, null, { step: 2 });
   stamped('scabPothole', [1.32, 0.72, 0.7], null, 4);
-  stamped('bush', [1.2, 1.32, 0.52], null, 2, null, { step: 2 });
+  stamped('bush', [1.2, 1.32, 0.52], null, 2, function (p) { var S = capsOf(p); return S ? 's' + S : ''; }, { step: 2 });   // v1.43: with snow on it, a picture of its own
   stamped('rock', [1.28, 1.14, 0.55], null, 3, null, { step: 2 });
   /* v1.25.3: the taiga, the bird town's feeders, the orchard's berries and
      strawberries, and the stones in the stream */

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.42.1)
+## Since v1.24 (to v1.43.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -165,6 +165,14 @@ checks something happens.
   matrix (foot, lean, FIT size) with one `setTransform` and puts the
   canvas's own back, in place of save, translate, transform and restore:
   about 400 fewer canvas calls a frame (2317 to 1926 at home).
+* **Snowy branches (v1.43)** - `src/game/brush.js`: `GG.SnowCaps.of(p)` is
+  0, 1 (a dusting, `Snow.level >= 0.45`) or 2 (heavy, `>= 0.65`) where the
+  snow covers the plant's foot; `propart.js` paints white caps into the
+  tree, pine and bush pictures (`source-atop`), each amount a picture of its
+  own, the new ones spread over frames. By a heavy pine or bush the main
+  button says BRUSH (`GG.Brush`): a puff of falling snow, a fact (Chicago
+  Botanic Garden; Illinois DNR on the subnivean zone), a sparkle for the
+  first six each snowfall; fresh snow covers them again. `Save.data.brush`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
