@@ -97,7 +97,7 @@
     prop: function () { return GG.World && GG.World.beeHotel; },
     workTime: function () {
       var ph = GG.Time.phase();
-      return (ph === 'morning' || ph === 'day') && !GG.Time.rain;
+      return (ph === 'morning' || ph === 'day') && !GG.Time.rain && !GG.Time.snow;
     },
     /* where a tunnel is on the tube: empty, build, egg, grub, cocoon, ready or used */
     stage: function (q) {

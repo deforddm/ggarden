@@ -272,6 +272,8 @@
         else { call.crickets = 1; }
 
         if (GG.Time.rain) { call.birds *= 0.25; call.hum = 0; }
+        /* v1.35: snow hushes the garden: fewer birds, no crickets or bees */
+        if (GG.Time.snow || (GG.Snow && GG.Snow.level > 0.3)) { call.birds *= 0.45; call.hum = 0; call.crickets = 0; call.dove *= 0.5; }
         if (atPond && (phase === 'evening' || phase === 'night')) call.frogs = 0.9;
         else if (pondNear > 0.5 && phase === 'night') call.frogs = 0.5;
         call.gulls = Math.min(1, want.surf * 1.6) * (phase === 'night' ? 0.25 : 1);

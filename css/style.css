@@ -50,7 +50,7 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;image
   top:calc(52px + env(safe-area-inset-top));background:linear-gradient(#fffef9,#fff3da);color:var(--ink);text-align:center;
   padding:9px 16px;border-radius:20px;font-size:14.5px;line-height:1.35;font-weight:800;opacity:0;border:3px solid #ffd96a;
   transform:translateY(-10px) scale(.94);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);
-  pointer-events:none;z-index:40;box-shadow:0 4px 0 rgba(150,100,10,.22),0 8px 22px rgba(0,0,0,.28)}
+  pointer-events:none;z-index:40;box-shadow:0 4px 0 rgba(150,100,10,.22),0 8px 22px rgba(0,0,0,.28);white-space:pre-line}
 #toast.show{opacity:1;transform:none}
 
 /* ---------- touch controls ---------- */

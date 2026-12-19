@@ -6,6 +6,7 @@
     day: 1,
     RATE: 2,             // in-game minutes per real second
     rain: false,
+    snow: false,         // v1.35: in winter most showers fall as snow (see snow.js)
     rainTimer: 260,
 
     set: function (m, d) { this.minutes = m; if (d) this.day = d; },
@@ -15,8 +16,15 @@
       if (this.minutes >= 1440) { this.minutes -= 1440; this.day++; }
       this.rainTimer -= dt;
       if (this.rainTimer <= 0) {
-        this.rain = !this.rain && Math.random() < 0.45;
-        this.rainTimer = this.rain ? GG.rand(50, 95) : GG.rand(150, 320);
+        var was = this.rain || this.snow;
+        var wet = !was && (this.firstSnow || Math.random() < 0.45);
+        /* v1.35: in December, January and February most showers are snow;
+           the first one of a winter session always is */
+        var cold = wet && !!GG.Snow && GG.Snow.season() && (this.firstSnow || Math.random() < 0.75);
+        this.firstSnow = false;
+        this.rain = wet && !cold;
+        this.snow = wet && cold;
+        this.rainTimer = wet ? GG.rand(50, 95) : GG.rand(150, 320);
       }
     },
 
@@ -79,6 +87,11 @@
         G.mr *= 0.86; G.mg *= 0.88; G.mb *= 0.92;
         G.or = G.or * 0.5 + 60; G.og = G.og * 0.5 + 70; G.ob = G.ob * 0.5 + 90;
         G.oa = Math.max(G.oa, 0.10);
+      } else if (this.snow) {
+        /* v1.35: snow light - soft and white, a little cool */
+        G.mr *= 0.93; G.mg *= 0.95; G.mb *= 0.99;
+        G.or = G.or * 0.4 + 140; G.og = G.og * 0.4 + 150; G.ob = G.ob * 0.4 + 165;
+        G.oa = Math.max(G.oa, 0.09);
       }
       G.mul = (G.mr > 253 && G.mg > 253 && G.mb > 253) ? null
         : 'rgb(' + (G.mr | 0) + ',' + (G.mg | 0) + ',' + (G.mb | 0) + ')';

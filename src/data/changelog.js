@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.34.2';
+  GG.VERSION = '1.35.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.35.0', title: 'Snow days',
+      lines: [
+        'In December, January and February, most of the showers now fall as snow. It settles on the ground, a little at a time, and slowly melts away again afterwards. Some winter mornings it is already lying when you arrive.',
+        'When the snow lies deep, look for soft snowdrifts with a twinkle on top. Tap one to roll a snowman, one ball at a time: the bottom, the middle and the head. Every snowman you finish tells you something true about snow.',
+        'Snow fleas, snow flies and snow scorpionflies really do come out onto fresh snow in winter, so now you can find them on the snow in the woods and gardens too, not just up on Cloudtop Ridge.',
+        'The snow crunches under your boots and keeps your footprints for a while. It is quieter too: no crickets, and fewer birds singing.'
+      ]
+    },
     {
       v: '1.34.2', title: 'Twinkles on the map',
       lines: [

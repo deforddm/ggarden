@@ -78,6 +78,10 @@
       for (var i = 0; i < GG.BUGS.length; i++) {
         var b = GG.BUGS[i];
         var okPlace = b.habitats.indexOf(biome) >= 0 || b.habitats.indexOf('anywhere') >= 0;
+        /* v1.35: snow fleas, snow flies and snow scorpionflies come out onto
+           fresh snow in winter, wherever it lies deep enough */
+        var onSnow = !!GG.Snow && GG.Snow.bugHere(b.id, biome);
+        if (onSnow) okPlace = true;
         if (!okPlace && also) {
           for (var k = 0; k < also.length; k++) {
             if (b.habitats.indexOf(also[k]) >= 0) { okPlace = true; break; }
@@ -86,8 +90,9 @@
         if (!okPlace) continue;
         var okTime = b.times.indexOf('any') >= 0 || b.times.indexOf(phase) >= 0;
         if (!okTime) continue;
-        if (rain && (b.behavior === 'flutter' || b.behavior === 'hover') && b.rarity < 4) continue;
+        if ((rain || GG.Time.snow) && (b.behavior === 'flutter' || b.behavior === 'hover') && b.rarity < 4) continue;
         var w = 1 / Math.pow(b.rarity, 1.75);
+        if (onSnow) w *= 3;
         if (rain && (b.behavior === 'slow' || b.behavior === 'crawl')) w *= 2.4;
         out.push({ b: b, w: w });
       }

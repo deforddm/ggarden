@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.34.2)
+## Since v1.24 (to v1.35.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -96,6 +96,17 @@ checks something happens.
   octave, a slower limiter attack, `latencyHint: 'playback'`, ambience beds
   that only touch their volume when it changes and switch off after 3 s of
   silence, and the sound paused while the game is hidden. `tests/v1341sound.js`.
+* **Snow days (v1.35)** - in December, January and February (the phone's own
+  calendar) most showers are snow (`GG.Time.snow`; the first shower of a
+  winter session always is, and some winter days start with snow lying).
+  `GG.Snow.level` (0-1) settles while it falls and melts afterwards; a noise
+  field decides which ground goes white first, drawn as one small stretched
+  picture per chunk (`drawCover`, at most one new chunk a frame). 114 fixed
+  snowdrifts where it lies deep: ROLL three times for a snowman, each with a
+  true snow fact (sources in `src/game/snow.js`), 10 sparkles for the first
+  three of a snowfall, counted in `Save.data.snowmen`. Footprints, a snow
+  crunch underfoot, a hushed garden, and snow fleas, snow flies and snow
+  scorpionflies out on fresh snow (`Snow.bugHere`). `snow.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -212,7 +212,7 @@
         var d = bugDef(VISITORS[i][0]);
         if (!d || here[d.id]) continue;
         if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) continue;
-        if (rain && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
+        if ((rain || GG.Time.snow) && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
         cands.push({ b: d, w: 1 / Math.pow(d.rarity, 1.6) });
       }
       if (!cands.length) { this.cool = 6; return; }

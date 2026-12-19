@@ -814,6 +814,7 @@
           ['Caught', n + ' time' + (n === 1 ? '' : 's')]];
       } else {
         var places = def.habitats.map(function (x) { return GG.HABITAT_NAMES[x]; }).join(', ');
+        if (GG.Snow && GG.Snow.bookNote(def.id)) places += ', ' + GG.Snow.bookNote(def.id);   // v1.35
         rows = [['Found in', places], ['Comes out', times], ['Size', def.measure],
           ['Rarity', GG.RARITY_NAMES[def.rarity]]];
         if (def.lookOnly) {

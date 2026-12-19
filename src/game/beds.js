@@ -308,7 +308,7 @@
           var d = bugDef(q[0]);
           if (!d) return false;
           if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) return false;
-          if (rain && (d.behavior === 'flutter' || d.behavior === 'hover')) return false;
+          if ((rain || GG.Time.snow) && (d.behavior === 'flutter' || d.behavior === 'hover')) return false;
           return true;
         });
         if (!cands.length) { this.cool[i] = 8; continue; }

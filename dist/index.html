@@ -65,7 +65,7 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;image
   top:calc(52px + env(safe-area-inset-top));background:linear-gradient(#fffef9,#fff3da);color:var(--ink);text-align:center;
   padding:9px 16px;border-radius:20px;font-size:14.5px;line-height:1.35;font-weight:800;opacity:0;border:3px solid #ffd96a;
   transform:translateY(-10px) scale(.94);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);
-  pointer-events:none;z-index:40;box-shadow:0 4px 0 rgba(150,100,10,.22),0 8px 22px rgba(0,0,0,.28)}
+  pointer-events:none;z-index:40;box-shadow:0 4px 0 rgba(150,100,10,.22),0 8px 22px rgba(0,0,0,.28);white-space:pre-line}
 #toast.show{opacity:1;transform:none}
 
 /* ---------- touch controls ---------- */
@@ -3617,6 +3617,8 @@ ul.tips li{margin-bottom:3px}
         else { call.crickets = 1; }
 
         if (GG.Time.rain) { call.birds *= 0.25; call.hum = 0; }
+        /* v1.35: snow hushes the garden: fewer birds, no crickets or bees */
+        if (GG.Time.snow || (GG.Snow && GG.Snow.level > 0.3)) { call.birds *= 0.45; call.hum = 0; call.crickets = 0; call.dove *= 0.5; }
         if (atPond && (phase === 'evening' || phase === 'night')) call.frogs = 0.9;
         else if (pondNear > 0.5 && phase === 'night') call.frogs = 0.5;
         call.gulls = Math.min(1, want.surf * 1.6) * (phase === 'night' ? 0.25 : 1);
@@ -3644,9 +3646,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.34.2';
+  GG.VERSION = '1.35.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.35.0', title: 'Snow days',
+      lines: [
+        'In December, January and February, most of the showers now fall as snow. It settles on the ground, a little at a time, and slowly melts away again afterwards. Some winter mornings it is already lying when you arrive.',
+        'When the snow lies deep, look for soft snowdrifts with a twinkle on top. Tap one to roll a snowman, one ball at a time: the bottom, the middle and the head. Every snowman you finish tells you something true about snow.',
+        'Snow fleas, snow flies and snow scorpionflies really do come out onto fresh snow in winter, so now you can find them on the snow in the woods and gardens too, not just up on Cloudtop Ridge.',
+        'The snow crunches under your boots and keeps your footprints for a while. It is quieter too: no crickets, and fewer birds singing.'
+      ]
+    },
     {
       v: '1.34.2', title: 'Twinkles on the map',
       lines: [
@@ -35487,6 +35498,8 @@ ul.tips li{margin-bottom:3px}
       var place = W.biomeAt(P.x, P.y);
       var night = GG.Time.isDark(), rain = GG.Time.rain;
       var rule = BY_PLACE[place], i, p, n = 0;
+      /* v1.35: no petals or fluff in the snow, and no fireflies on a winter night */
+      var snowy = GG.Time.snow || (GG.Snow && GG.Snow.level > 0.25);
 
       /* how many of each are out now */
       var have = 0, flies = 0, splashes = 0;
@@ -35498,14 +35511,14 @@ ul.tips li{margin-bottom:3px}
         if (p.kind === SPLASH) splashes++;
       }
 
-      if (rule && !(rain && rule[0] !== LEAF) && !(night && rule[0] === MOTE)) {
+      if (rule && !((rain || snowy) && rule[0] !== LEAF) && !(night && rule[0] === MOTE)) {
         this.acc += dt * rule[1];
         while (this.acc >= 1) {
           this.acc -= 1;
           if (have < rule[2]) { this.spawn(rule[0], place, cam, vw, vh); have++; }
         }
       }
-      if (night && !rain && FIREFLY_OK[place] && flies < 9 && Math.random() < dt * 2.5) this.spawn(FIREFLY, place, cam, vw, vh);
+      if (night && !rain && !snowy && FIREFLY_OK[place] && flies < 9 && Math.random() < dt * 2.5) this.spawn(FIREFLY, place, cam, vw, vh);
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -36559,6 +36572,7 @@ ul.tips li{margin-bottom:3px}
     day: 1,
     RATE: 2,             // in-game minutes per real second
     rain: false,
+    snow: false,         // v1.35: in winter most showers fall as snow (see snow.js)
     rainTimer: 260,
 
     set: function (m, d) { this.minutes = m; if (d) this.day = d; },
@@ -36568,8 +36582,15 @@ ul.tips li{margin-bottom:3px}
       if (this.minutes >= 1440) { this.minutes -= 1440; this.day++; }
       this.rainTimer -= dt;
       if (this.rainTimer <= 0) {
-        this.rain = !this.rain && Math.random() < 0.45;
-        this.rainTimer = this.rain ? GG.rand(50, 95) : GG.rand(150, 320);
+        var was = this.rain || this.snow;
+        var wet = !was && (this.firstSnow || Math.random() < 0.45);
+        /* v1.35: in December, January and February most showers are snow;
+           the first one of a winter session always is */
+        var cold = wet && !!GG.Snow && GG.Snow.season() && (this.firstSnow || Math.random() < 0.75);
+        this.firstSnow = false;
+        this.rain = wet && !cold;
+        this.snow = wet && cold;
+        this.rainTimer = wet ? GG.rand(50, 95) : GG.rand(150, 320);
       }
     },
 
@@ -36632,6 +36653,11 @@ ul.tips li{margin-bottom:3px}
         G.mr *= 0.86; G.mg *= 0.88; G.mb *= 0.92;
         G.or = G.or * 0.5 + 60; G.og = G.og * 0.5 + 70; G.ob = G.ob * 0.5 + 90;
         G.oa = Math.max(G.oa, 0.10);
+      } else if (this.snow) {
+        /* v1.35: snow light - soft and white, a little cool */
+        G.mr *= 0.93; G.mg *= 0.95; G.mb *= 0.99;
+        G.or = G.or * 0.4 + 140; G.og = G.og * 0.4 + 150; G.ob = G.ob * 0.4 + 165;
+        G.oa = Math.max(G.oa, 0.09);
       }
       G.mul = (G.mr > 253 && G.mg > 253 && G.mb > 253) ? null
         : 'rgb(' + (G.mr | 0) + ',' + (G.mg | 0) + ',' + (G.mb | 0) + ')';
@@ -39625,6 +39651,7 @@ ul.tips li{margin-bottom:3px}
         var surf = GG.stepSurface ? GG.stepSurface(this.x, this.y) : null;   // v1.23
         GG.Sfx.step(surf);
         if (GG.Polish) GG.Polish.step(this.x, this.y, surf);
+        if (GG.Snow && surf === 'snow') GG.Snow.step(this.x, this.y, this.dir);   // v1.35: footprints
         this.stepTimer = 0.34 - Math.min(0.16, this.speed / 1400);
       }
     },
@@ -39904,6 +39931,10 @@ ul.tips li{margin-bottom:3px}
       for (var i = 0; i < GG.BUGS.length; i++) {
         var b = GG.BUGS[i];
         var okPlace = b.habitats.indexOf(biome) >= 0 || b.habitats.indexOf('anywhere') >= 0;
+        /* v1.35: snow fleas, snow flies and snow scorpionflies come out onto
+           fresh snow in winter, wherever it lies deep enough */
+        var onSnow = !!GG.Snow && GG.Snow.bugHere(b.id, biome);
+        if (onSnow) okPlace = true;
         if (!okPlace && also) {
           for (var k = 0; k < also.length; k++) {
             if (b.habitats.indexOf(also[k]) >= 0) { okPlace = true; break; }
@@ -39912,8 +39943,9 @@ ul.tips li{margin-bottom:3px}
         if (!okPlace) continue;
         var okTime = b.times.indexOf('any') >= 0 || b.times.indexOf(phase) >= 0;
         if (!okTime) continue;
-        if (rain && (b.behavior === 'flutter' || b.behavior === 'hover') && b.rarity < 4) continue;
+        if ((rain || GG.Time.snow) && (b.behavior === 'flutter' || b.behavior === 'hover') && b.rarity < 4) continue;
         var w = 1 / Math.pow(b.rarity, 1.75);
+        if (onSnow) w *= 3;
         if (rain && (b.behavior === 'slow' || b.behavior === 'crawl')) w *= 2.4;
         out.push({ b: b, w: w });
       }
@@ -45197,7 +45229,7 @@ ul.tips li{margin-bottom:3px}
           var d = bugDef(q[0]);
           if (!d) return false;
           if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) return false;
-          if (rain && (d.behavior === 'flutter' || d.behavior === 'hover')) return false;
+          if ((rain || GG.Time.snow) && (d.behavior === 'flutter' || d.behavior === 'hover')) return false;
           return true;
         });
         if (!cands.length) { this.cool[i] = 8; continue; }
@@ -46296,7 +46328,7 @@ ul.tips li{margin-bottom:3px}
         var d = bugDef(VISITORS[i][0]);
         if (!d || here[d.id]) continue;
         if (d.times.indexOf('any') < 0 && d.times.indexOf(phase) < 0) continue;
-        if (rain && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
+        if ((rain || GG.Time.snow) && (d.behavior === 'flutter' || d.behavior === 'hover')) continue;
         cands.push({ b: d, w: 1 / Math.pow(d.rarity, 1.6) });
       }
       if (!cands.length) { this.cool = 6; return; }
@@ -47186,7 +47218,7 @@ ul.tips li{margin-bottom:3px}
     prop: function () { return GG.World && GG.World.beeHotel; },
     workTime: function () {
       var ph = GG.Time.phase();
-      return (ph === 'morning' || ph === 'day') && !GG.Time.rain;
+      return (ph === 'morning' || ph === 'day') && !GG.Time.rain && !GG.Time.snow;
     },
     /* where a tunnel is on the tube: empty, build, egg, grub, cocoon, ready or used */
     stage: function (q) {
@@ -50483,6 +50515,484 @@ ul.tips li{margin-bottom:3px}
   }
 })(window.GG = window.GG || {});
 
+/* ==== src/game/snow.js ==== */
+/* Guin's Garden - v1.35: snow days.
+
+   In December, January and February (the real months, from the phone's
+   own calendar) most of the showers fall as snow instead of rain. The snow
+   settles: GG.Snow.level climbs from 0 to 1 while it falls and slowly melts
+   away afterwards, faster in the day than at night. It does not settle all
+   at once - a noise field decides which bits of ground go white first, so
+   a light fall is patchy and a heavy one covers everything but the water.
+
+   Where it lies deep there are soft snowdrifts. She taps one to roll a
+   snowman, one ball at a time, and each finished snowman tells her a true
+   thing about snow. Footprints follow her through it, and the little
+   animals that really do come out onto fresh snow in winter (snow fleas,
+   snow flies and snow scorpionflies) turn up on it in the woods and
+   gardens, not only on Cloudtop Ridge.
+
+   Nothing about the weather is saved; Save.data.snowmen only counts the
+   snowmen she has built, and an older save simply does not have it yet.
+
+   The facts on the snowman card, and where each one is from:
+   - packing snow: UCAR Center for Science Education, "Snowballs"
+   - 90 to 95 percent trapped air, a blanket, 30 cm keeps the soil safe:
+     NSIDC, "Why snow matters"
+   - the subnivium and shrews: U.S. National Science Foundation,
+     "Peering into the secret world of life beneath winter snows"
+   - why snow looks white: Popular Science, "Snow isn't actually white"
+   - six sides, a speck of dust or pollen, Wilson Bentley 1885: Science
+     News Explores, "Explainer: The making of a snowflake" */
+(function (GG) {
+  'use strict';
+  var TAU = Math.PI * 2;
+  var CELL = 4;              // ground cells of the snow picture, in world px
+  var CAP = 48;              // chunk pictures kept at once
+  var DEEP = 0.45;           // drifts show (and snowmen can be built) from here
+  var MELT_MEN = 0.3;        // snowmen start to melt below this
+  var MAX_MEN = 6;           // standing at once
+  var REACH = 30;
+
+  var FACTS = [
+    'Snow that holds more water sticks together, so it makes the best snowmen. Very cold, dry snow is light and fluffy and will not stick.',
+    'Fresh snow is mostly air: about nine parts in every ten. All that still air is why a blanket of snow keeps the ground underneath from freezing hard.',
+    'Under just a foot of snow the soil, and the little things living in it, are kept safe from the freezing air above.',
+    'Under the snow, down by the ground, there is a hidden snug space called the subnivium. Tiny animals like shrews spend the whole winter in it.',
+    'Ice is clear, like water. Snow looks white because every little crystal bounces the light about, and all the colours mixed together look white.',
+    'Every snowflake has six sides or six arms, because of the way water molecules fit together when they freeze.',
+    'A snowflake starts high in a cloud, when tiny drops of water freeze onto a speck of dust or pollen.',
+    'In 1885 Wilson Bentley fixed a microscope to his camera and became the first person ever to photograph a snowflake.'
+  ];
+  var SCARF = ['#e0464b', '#3f7fd6', '#f2a531', '#5aa84e', '#9a5bd1', '#e7609b'];
+
+  /* the snow animals, and where on the island they come out onto snow */
+  var WOODS = ['forest', 'rainforest', 'taiga', 'glade', 'mountain', 'hill', 'bamboo', 'cherry', 'orchard', 'savanna', 'riverbank'];
+  var GARDENS = WOODS.concat(['meadow', 'garden', 'pond', 'swamp', 'birdtown', 'farmyard', 'dogpark', 'tundra']);
+  var BUGS = { snow_flea: GARDENS, snow_fly: WOODS, snow_scorpionfly: WOODS };
+  var NOSNOW = { beach: 1, shore: 1, tidepool: 1, river: 1 };
+  var STAND = { sign: 1, house: 1, telescope: 1, noticeboard: 1, fence: 1, leafSpot: 1, rockSpot: 1, trackMud: 1, logPile: 1, dipRail: 1, mushroom: 1 };
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  /* how deep the snow lies at a spot, for a given level (0..1) */
+  function field(x, y) {
+    return GG.noise2(x / 90, y / 90, 401) * 0.65 + GG.noise2(x / 23, y / 23, 402) * 0.35;
+  }
+  function depth(n, L) { return clamp((L * 1.55 - 0.25 - n) * 5, 0, 1); }
+
+  var Sn = GG.Snow = {
+    level: 0,           // how much snow lies, 0..1
+    flakes: [],
+    prints: [],         // footprints, a ring of PRINTS
+    men: [],            // snowmen: { d (drift), stage, grow, scarf, melt, fact }
+    drifts: null,       // made the first time the snow is deep
+    tapped: null,
+    rolling: null,      // { m, t }
+    paid: 0,            // sparkles paid this snowfall
+    _cache: new Map(),
+    _t: 0,
+
+    /* ---------- the season and the weather ---------- */
+    season: function () {
+      if (this.force != null) return this.force;
+      var m = new Date().getMonth();
+      return m === 11 || m <= 1;
+    },
+    /* A winter day may start with snow already lying, the same for the
+       whole of one real day so a reload does not change it. */
+    init: function () {
+      if (!this.season()) return;
+      var d = new Date(), key = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+      if (GG.hash2(key, 7, 4407) < 0.6) this.level = 0.55 + GG.hash2(key, 9, 4408) * 0.35;
+      /* and the first shower of the session comes soon, and is snow */
+      if (GG.Time.rainTimer > 45) GG.Time.rainTimer = 45;
+      GG.Time.firstSnow = true;
+      /* the drifts now, while the garden is loading, not in the middle of play */
+      if (GG.World && GG.World.props) this.makeDrifts();
+    },
+    falling: function () { return !!GG.Time.snow; },
+    cover: function () { return this.level; },
+    coverAt: function (x, y) {
+      if (this.level < 0.02) return 0;
+      var W = GG.World;
+      if (!W || !W.mask || W.isWater(x, y)) return 0;
+      return depth(field(x, y), this.level);
+    },
+    /* the snow animals out on it now, for the critters */
+    bugHere: function (id, biome) {
+      if (this.level < 0.3) return false;
+      var L = BUGS[id];
+      return !!(L && L.indexOf(biome) >= 0);
+    },
+    isSnowBug: function (id) { return !!BUGS[id]; },
+    bookNote: function (id) {
+      if (!BUGS[id]) return '';
+      return BUGS[id] === WOODS ? 'and on fresh snow in the woods in winter' : 'and on fresh snow almost anywhere in winter';
+    },
+
+    update: function (dt, P) {
+      this._t += dt;
+      var T = GG.Time;
+      if (T.snow) this.level = Math.min(1, this.level + dt / 45);
+      else if (this.level > 0) {
+        var night = T.isDark ? T.isDark() : false;
+        this.level = Math.max(0, this.level - dt / (night ? 900 : 300));
+      }
+      if (this.level < 0.05) this.paid = 0;
+      this.stepFlakes(dt);
+      /* the prints fade */
+      for (var i = 0; i < this.prints.length; i++) { var p = this.prints[i]; if (p.a > 0) p.a -= dt / 40; }
+      /* a ball being rolled */
+      var R = this.rolling;
+      if (R) {
+        R.t += dt;
+        R.m.grow = Math.min(1, R.t / 0.9);
+        if (R.t >= 0.9) { this.rolling = null; if (R.m.stage === 3) this.finish(R.m); }
+      }
+      /* snowmen melt when the snow does */
+      for (var j = this.men.length - 1; j >= 0; j--) {
+        var m = this.men[j];
+        if (this.level < MELT_MEN) m.melt += dt / 30;
+        if (m.melt >= 1) { if (this.rolling && this.rolling.m === m) this.rolling = null; this.men.splice(j, 1); }
+      }
+    },
+
+    /* ---------- falling snow, over everything ---------- */
+    stepFlakes: function (dt) {
+      var F = this.flakes, vw = GG.view.w, vh = GG.view.h;
+      if (GG.Time.snow) {
+        while (F.length < 110) F.push({ x: Math.random() * (vw + 60) - 30, y: Math.random() * vh, s: GG.rand(26, 64), r: GG.rand(0.9, 2.6), ph: Math.random() * TAU });
+      } else if (F.length) F.length = Math.max(0, F.length - 2);
+      var t = this._t;
+      for (var i = 0; i < F.length; i++) {
+        var f = F[i];
+        f.y += f.s * dt;
+        f.x += (Math.sin(t * 1.3 + f.ph) * 16 + 7) * dt;
+        if (f.y > vh + 4) { f.y = -4; f.x = Math.random() * (vw + 60) - 30; }
+        if (f.x > vw + 30) f.x -= vw + 60;
+      }
+    },
+    drawFlakes: function (c, night) {
+      var F = this.flakes;
+      if (!F.length) return;
+      c.fillStyle = night > 0.3 ? 'rgba(222,230,255,' + (0.9 - night * 0.3).toFixed(2) + ')' : 'rgba(255,255,255,0.9)';
+      c.beginPath();
+      for (var i = 0; i < F.length; i++) {
+        var f = F[i];
+        c.moveTo(f.x + f.r, f.y);
+        c.arc(f.x, f.y, f.r, 0, TAU);
+      }
+      c.fill();
+    },
+
+    /* ---------- the snow on the ground ---------- */
+    /* One small picture per 400px chunk, a quarter of the size and
+       stretched (snow is soft, so it does not mind), made again only when
+       the level moves on a twentieth - and never more than three a frame. */
+    _chunk: function (cx, cy, q, budget) {
+      var key = cy * 1000 + cx, E = this._cache.get(key);
+      if (E) { this._cache.delete(key); this._cache.set(key, E); }
+      if (E && E.q === q) return E.cv;
+      /* a new chunk costs a few milliseconds, so only one a frame; a new
+         level on one already made is cheap */
+      if (budget.n <= 0 || (!E && budget.fresh <= 0)) return E && E.q >= 0 ? E.cv : null;
+      budget.n--;
+      var W = GG.World, C = W.CHUNK, n = C / CELL, i, x, y;
+      if (!E) {
+        budget.fresh--;
+        var fld = new Float32Array(n * n);
+        /* the noise on a coarse grid (every other cell) and the place on a
+           coarser one (every fourth), filled in between */
+        var m = n / 2 + 1, nz = new Float32Array(m * m), bl = n / 4, no = new Uint8Array(bl * bl);
+        for (y = 0; y < m; y++) for (x = 0; x < m; x++) nz[y * m + x] = field(cx * C + x * CELL * 2, cy * C + y * CELL * 2);
+        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) no[y * bl + x] = NOSNOW[W.biomeAt(cx * C + (x + 0.5) * CELL * 4, cy * C + (y + 0.5) * CELL * 4)] ? 1 : 0;
+        for (y = 0; y < n; y++) {
+          var gy = (y + 0.5) / 2, y0 = Math.floor(gy), fy = gy - y0;
+          for (x = 0; x < n; x++) {
+            var wx = cx * C + (x + 0.5) * CELL, wy = cy * C + (y + 0.5) * CELL;
+            if (no[(y >> 2) * bl + (x >> 2)] || W.isWater(wx, wy)) { fld[y * n + x] = -1; continue; }
+            var gx = (x + 0.5) / 2, x0 = Math.floor(gx), fx = gx - x0, o = y0 * m + x0;
+            var top = nz[o] + (nz[o + 1] - nz[o]) * fx, bot = nz[o + m] + (nz[o + m + 1] - nz[o + m]) * fx;
+            fld[y * n + x] = top + (bot - top) * fy;
+          }
+        }
+        var cv = document.createElement('canvas');
+        cv.width = cv.height = n;
+        E = { fld: fld, cv: cv, q: -1, img: null };
+        this._cache.set(key, E);
+        if (this._cache.size > CAP) this._cache.delete(this._cache.keys().next().value);
+      }
+      var g = E.cv.getContext('2d');
+      if (!E.img) E.img = g.createImageData(n, n);
+      var d = E.img.data, f = E.fld;
+      for (i = 0; i < n * n; i++) {
+        var v = f[i], o = i * 4;
+        if (v < 0) { d[o + 3] = 0; continue; }
+        var a = depth(v, q);
+        d[o] = 238 + (1 - v) * 14; d[o + 1] = 243 + (1 - v) * 10; d[o + 2] = 255;
+        d[o + 3] = a * 228;
+      }
+      g.putImageData(E.img, 0, 0);
+      E.q = q;
+      return E.cv;
+    },
+    drawCover: function (c, cam, vw, vh) {
+      if (this.level < 0.02) return;
+      var W = GG.World, C = W.CHUNK, q = Math.round(this.level * 20) / 20, budget = { n: 4, fresh: 1 };
+      if (q <= 0) q = 0.05;
+      var x0 = Math.floor(cam.x / C), x1 = Math.floor((cam.x + vw) / C);
+      var y0 = Math.floor(cam.y / C), y1 = Math.floor((cam.y + vh) / C);
+      var was = c.imageSmoothingEnabled;
+      c.imageSmoothingEnabled = true;
+      for (var cy = y0; cy <= y1; cy++) {
+        for (var cx = x0; cx <= x1; cx++) {
+          if (cx < 0 || cy < 0 || cx * C >= W.W || cy * C >= W.H) continue;
+          var cv = this._chunk(cx, cy, q, budget);
+          if (cv) c.drawImage(cv, cx * C - cam.x, cy * C - cam.y, C + 1, C + 1);
+        }
+      }
+      c.imageSmoothingEnabled = was;
+      this.drawDrifts(c, cam, vw, vh);
+      this.drawPrints(c, cam);
+    },
+
+    /* ---------- footprints ---------- */
+    step: function (x, y, dir) {
+      if (this.coverAt(x, y) < 0.35) return;
+      var P = this.prints, side = (this._side = !this._side) ? 1 : -1;
+      var ox = (dir === 'left' || dir === 'right') ? 0 : side * 3.2;
+      var oy = (dir === 'left' || dir === 'right') ? side * 2.2 : 0;
+      var pr = P.length < 70 ? (P[P.length] = {}) : P[(this._pi = ((this._pi || 0) + 1) % 70)];
+      pr.x = x + ox; pr.y = y + oy; pr.a = 1;
+      pr.h = (dir === 'left' || dir === 'right');
+    },
+    drawPrints: function (c, cam) {
+      var P = this.prints, any = false;
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        if (p.a <= 0) continue;
+        if (!any) { c.fillStyle = 'rgb(168,182,210)'; any = true; }
+        c.globalAlpha = Math.min(0.55, p.a * 0.55) * Math.min(1, this.level * 2);
+        c.beginPath();
+        if (p.h) c.ellipse(p.x - cam.x, p.y - cam.y, 3.2, 1.7, 0, 0, TAU);
+        else c.ellipse(p.x - cam.x, p.y - cam.y, 1.7, 3, 0, 0, TAU);
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    },
+
+    /* ---------- drifts and snowmen ---------- */
+    /* Open places with room round them, chosen once, the same every time:
+       no random numbers, so nothing else in the world moves. */
+    makeDrifts: function () {
+      var W = GG.World, out = [], CS = 60, B = {};
+      W.props.forEach(function (q) {
+        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
+        (B[k] = B[k] || []).push(q);
+      });
+      var H = W.HOUSE, spec = [W.mothSheet, W.beeHotel, W.dipDeck, W.board].concat(W.rockSpots || [], W.leafSpots || [], W.telescopes || []);
+      if (GG.Yard && GG.Yard.SLOTS) GG.Yard.SLOTS.forEach(function (s) { spec.push({ x: s.cx, y: s.by }); });
+      function clear(x, y) {
+        var gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+          var L = B[a + ',' + b];
+          if (!L) continue;
+          for (var i = 0; i < L.length; i++) {
+            /* little plants are simply under the snow; anything that
+               stands up, or that she uses, keeps its room */
+            var q = L[i], r = (q.rad || q.r || 10);
+            if (!q.solid && !q.pick && !STAND[q.type]) continue;
+            if (Math.abs(q.x - x) < 34 + r * 0.6 && q.y > y - 40 - r && q.y < y + 34) return false;
+          }
+        }
+        return true;
+      }
+      var STEP = 230;
+      for (var gy = 1; gy * STEP < W.H - 100; gy++) {
+        for (var gx = 1; gx * STEP < W.W - 100; gx++) {
+          if (GG.hash2(gx, gy, 4411) > 0.7) continue;
+          var x = Math.round(gx * STEP + (GG.hash2(gx, gy, 4412) - 0.5) * 140);
+          var y = Math.round(gy * STEP + (GG.hash2(gx, gy, 4413) - 0.5) * 140);
+          var bm = W.biomeAt(x, y);
+          if (NOSNOW[bm] || bm === 'mesa' || bm === 'cave') continue;
+          if (H && Math.hypot(H.x - x, H.y - y) < 260) continue;
+          var ok = true;
+          for (var i = -1; i <= 1 && ok; i++) for (var j = -1; j <= 1 && ok; j++) {
+            if (W.isWater(x + i * 30, y + j * 22) || W.blocked(x + i * 18, y + j * 12, 8)) ok = false;
+          }
+          if (!ok || (W.onBridge && W.onBridge(x, y, 40)) || (W.onDeck && W.onDeck(x, y, 40))) continue;
+          if ((W.blocked(x - 40, y + 4, 8) || W.isWater(x - 40, y + 4)) && (W.blocked(x + 40, y + 4, 8) || W.isWater(x + 40, y + 4))) continue;
+          if (!clear(x, y)) continue;
+          for (i = 0; i < spec.length; i++) if (spec[i] && Math.hypot(spec[i].x - x, spec[i].y - y) < 120) { ok = false; break; }
+          if (!ok || field(x, y) > 0.62) continue;   // only where the snow lies deep
+          out.push({ x: x, y: y, i: out.length, man: null, seed: GG.hash2(x, y, 4414) });
+        }
+      }
+      this.drifts = out;
+      return out;
+    },
+    list: function () { return this.level >= DEEP ? (this.drifts || this.makeDrifts()) : []; },
+    near: function (P) {
+      var L = this.list(), best = null, bd = 1e9;
+      for (var i = 0; i < L.length; i++) {
+        var d = L[i], dx = P.x - d.x, dy = P.y - d.y;
+        if (dx > 70 || dx < -70 || dy > 60 || dy < -60) continue;
+        if (d.man && d.man.stage >= 3) continue;
+        var dist = Math.sqrt(dx * dx + dy * dy * 1.3) - 16;
+        if (dist < REACH && dist < bd) { bd = dist; best = d; }
+      }
+      return best;
+    },
+    at: function (x, y) {
+      var L = this.list();
+      for (var i = 0; i < L.length; i++) {
+        var d = L[i], dx = x - d.x, dy = y - d.y + 8;
+        if (dx * dx + dy * dy < 30 * 30 && !(d.man && d.man.stage >= 3)) return d;
+      }
+      return null;
+    },
+    front: function (d, P) {
+      var W = GG.World, s = (P && P.x < d.x) ? -1 : 1, tries = [[s * 34, 6], [-s * 34, 6], [0, 30]];
+      for (var i = 0; i < tries.length; i++) {
+        var x = d.x + tries[i][0], y = d.y + tries[i][1];
+        if (!W.blocked(x, y, 8) && !W.isWater(x, y)) return { x: x, y: y };
+      }
+      return { x: d.x, y: d.y + 30 };
+    },
+    labelOf: function (d) {
+      var s = d.man ? d.man.stage : 0;
+      return ['ROLL', ['the base', 'the middle', 'the head'][s] || 'snow'];
+    },
+    promptOf: function (d) {
+      var s = d.man ? d.man.stage : 0;
+      if (this.rolling) return 'Rolling\u2026';
+      if (!d.man && this.men.length >= MAX_MEN) return 'That is a lot of snowmen! Wait for one to melt before you start another';
+      return ['Tap to roll a big snowball for the bottom of a snowman', 'Tap to roll a middle-sized ball and lift it on top',
+        'Tap to roll a little ball for the head'][s] || '';
+    },
+    act: function (d) {
+      GG.Input.clearTarget();
+      this.tapped = null;
+      if (this.rolling) return;
+      if (!d.man && this.men.length >= MAX_MEN) { GG.UI.toast('That is a lot of snowmen! Wait for one to melt first.', 2400); return; }
+      var P = GG.Player;
+      if (P) {
+        var a = Math.atan2(d.y - P.y, d.x - P.x);
+        P.angle = a;
+        P.dir = Math.abs(Math.cos(a)) > 0.7 ? (Math.cos(a) > 0 ? 'right' : 'left') : (Math.sin(a) > 0 ? 'down' : 'up');
+      }
+      if (!d.man) {
+        d.man = { d: d, stage: 0, grow: 0, melt: 0, scarf: SCARF[Math.floor(d.seed * SCARF.length) % SCARF.length], tilt: (d.seed - 0.5) * 0.3, fact: -1 };
+        this.men.push(d.man);
+      }
+      var m = d.man;
+      if (m.stage >= 3) return;
+      m.stage++; m.grow = 0;
+      this.rolling = { m: m, t: 0 };
+      if (GG.Sfx) { GG.Sfx.step('snow'); setTimeout(function () { if (GG.Sfx) GG.Sfx.step('snow'); }, 260); setTimeout(function () { if (GG.Sfx) GG.Sfx.step('snow'); }, 520); }
+    },
+    finish: function (m) {
+      var S = GG.Save.data, n = (S.snowmen | 0);
+      S.snowmen = n + 1;
+      m.fact = n % FACTS.length;
+      var pay = this.paid < 3 ? 10 : 0;
+      if (pay) { this.paid++; S.sparkles += pay; }
+      GG.Save.save();
+      if (GG.Sfx && GG.Sfx.coin && pay) GG.Sfx.coin();
+      GG.UI.toast((n === 0 ? 'Your first snowman!' : 'Snowman number ' + (n + 1) + '!') + (pay ? ' \u2726 ' + pay : '') + '\n' + FACTS[m.fact], 7000);
+    },
+    facts: function () { return FACTS.slice(); },
+
+    drawDrifts: function (c, cam, vw, vh) {
+      var L = this.list();
+      if (!L.length) return;
+      var a = clamp((this.level - DEEP) / 0.15, 0, 1);
+      for (var i = 0; i < L.length; i++) {
+        var d = L[i];
+        if (d.man) continue;
+        var sx = d.x - cam.x, sy = d.y - cam.y;
+        if (sx < -40 || sy < -30 || sx > vw + 40 || sy > vh + 30) continue;
+        c.globalAlpha = a;
+        c.fillStyle = 'rgba(150,170,205,0.45)';
+        c.beginPath(); c.ellipse(sx + 2, sy + 3, 22, 7, 0, 0, TAU); c.fill();
+        c.fillStyle = '#f7faff';
+        c.beginPath(); c.ellipse(sx, sy - 2, 20, 8.5, 0, Math.PI, TAU); c.ellipse(sx, sy - 2, 20, 4, 0, 0, Math.PI); c.fill();
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.ellipse(sx - 5, sy - 6, 9, 3.2, -0.15, 0, TAU); c.fill();
+        /* a twinkle, so she can tell it from the snow round it */
+        var ph = Math.sin(this._t * 2.4 + d.seed * 40);
+        if (ph > 0.3) {
+          var r = 1 + (ph - 0.3) * 3.2, tx = sx + 6, ty = sy - 9;
+          c.globalAlpha = a * (0.5 + ph * 0.5);
+          c.beginPath();
+          c.moveTo(tx, ty - r); c.quadraticCurveTo(tx, ty, tx + r, ty); c.quadraticCurveTo(tx, ty, tx, ty + r);
+          c.quadraticCurveTo(tx, ty, tx - r, ty); c.quadraticCurveTo(tx, ty, tx, ty - r); c.fill();
+        }
+      }
+      c.globalAlpha = 1;
+    },
+    collect: function (out, cam) {
+      var vw = GG.view.w, vh = GG.view.h;
+      for (var i = 0; i < this.men.length; i++) {
+        var m = this.men[i], d = m.d;
+        if (d.x + 40 < cam.x || d.x - 40 > cam.x + vw || d.y + 20 < cam.y || d.y - 90 > cam.y + vh) continue;
+        if (!m.entry) m.entry = { y: 0, snowman: m };
+        m.entry.y = d.y; out.push(m.entry);
+      }
+    },
+    drawEntry: function (c, e, cam) {
+      var m = e.snowman, d = m.d, x = d.x - cam.x, y = d.y - cam.y;
+      var melt = clamp(m.melt, 0, 1), k = 1 - melt * 0.55, sq = 1 - melt * 0.35;
+      var radii = [13, 9.8, 7.2], cy = y;
+      c.save();
+      c.globalAlpha = 1 - melt * 0.6;
+      /* its shadow */
+      c.fillStyle = 'rgba(120,140,180,0.35)';
+      c.beginPath(); c.ellipse(x + 3, y + 1, 16 * k, 5, 0, 0, TAU); c.fill();
+      for (var s = 0; s < m.stage; s++) {
+        var r = radii[s] * k * (s === m.stage - 1 && this.rolling && this.rolling.m === m ? (0.2 + 0.8 * m.grow) : 1);
+        var ry = r * sq;
+        var bx = x + (s === 2 ? m.tilt * 3 : 0);
+        var by = cy - ry;
+        c.fillStyle = '#c9d6ec';
+        c.beginPath(); c.ellipse(bx + 0.8, by + 0.8, r, ry, 0, 0, TAU); c.fill();
+        c.fillStyle = '#f9fbff';
+        c.beginPath(); c.ellipse(bx - 0.6, by - 0.6, r * 0.94, ry * 0.94, 0, 0, TAU); c.fill();
+        if (s < 2 && m.stage > s + 1) {
+          /* pebble buttons */
+          c.fillStyle = '#3b3a40';
+          c.beginPath(); c.arc(bx, by - ry * 0.25, 1.3, 0, TAU); c.arc(bx, by + ry * 0.3, 1.3, 0, TAU); c.fill();
+        }
+        if (s === 1 && m.stage >= 2) {
+          /* twig arms */
+          c.strokeStyle = '#6b4a2b'; c.lineWidth = 1.4; c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(bx - r * 0.8, by - 1); c.lineTo(bx - r * 1.9, by - r * 0.9); c.moveTo(bx - r * 1.55, by - r * 0.62); c.lineTo(bx - r * 1.75, by - r * 1.2);
+          c.moveTo(bx + r * 0.8, by - 1); c.lineTo(bx + r * 1.9, by - r * 0.7); c.moveTo(bx + r * 1.6, by - r * 0.55); c.lineTo(bx + r * 2.0, by - r * 0.95);
+          c.stroke();
+        }
+        if (s === 2 && (!this.rolling || this.rolling.m !== m)) {
+          /* a scarf, two pebble eyes and a pebble smile */
+          c.fillStyle = m.scarf;
+          c.beginPath(); c.ellipse(bx, by + ry * 0.92, r * 0.95, 2.2, 0, 0, TAU); c.fill();
+          c.fillRect(bx + r * 0.35, by + ry * 0.92, 2.6, 7);
+          c.fillStyle = '#2f2e34';
+          c.beginPath();
+          c.arc(bx - 2.4, by - 1.4, 1.1, 0, TAU); c.arc(bx + 2.4, by - 1.4, 1.1, 0, TAU);
+          c.arc(bx - 2.2, by + 2.2, 0.6, 0, TAU); c.arc(bx, by + 2.9, 0.6, 0, TAU); c.arc(bx + 2.2, by + 2.2, 0.6, 0, TAU);
+          c.fill();
+        }
+        cy = by - ry * 0.72;
+      }
+      c.restore();
+    }
+  };
+
+  /* the chunk pictures are kept between frames: paint them again when the
+     phone may have spoiled them (see GG.freshPictures) */
+  if (GG.onFreshPictures) GG.onFreshPictures(function () { Sn._cache.forEach(function (E) { E.q = -1; E.img = null; }); });
+})(window.GG = window.GG || {});
+
 /* ==== src/ui/ui.js ==== */
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
@@ -52087,6 +52597,7 @@ ul.tips li{margin-bottom:3px}
           ['Caught', n + ' time' + (n === 1 ? '' : 's')]];
       } else {
         var places = def.habitats.map(function (x) { return GG.HABITAT_NAMES[x]; }).join(', ');
+        if (GG.Snow && GG.Snow.bookNote(def.id)) places += ', ' + GG.Snow.bookNote(def.id);   // v1.35
         rows = [['Found in', places], ['Comes out', times], ['Size', def.measure],
           ['Rarity', GG.RARITY_NAMES[def.rarity]]];
         if (def.lookOnly) {
@@ -56339,6 +56850,7 @@ ul.tips li{margin-bottom:3px}
     if (W.onBridge && W.bridge && W.onBridge(x, y, 6)) return 'wood';
     if (W.onDeck && W.onDeck(x, y, 2)) return 'wood';   // v1.30: the dipping platform
     if (W.isWater(x, y)) return 'water';
+    if (GG.Snow && GG.Snow.coverAt(x, y) > 0.35) return 'snow';   // v1.35
     var b = W.biomeAt(x, y);
     if (b === 'beach' || b === 'desert') return 'sand';
     if (b === 'tundra') return 'snow';
@@ -56376,8 +56888,9 @@ ul.tips li{margin-bottom:3px}
   function updateWorld(dt) {
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
+    if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -56395,6 +56908,8 @@ ul.tips li{margin-bottom:3px}
       else if (GG.Rocks && (tapRock = GG.Rocks.at(tap.x, tap.y))) { var rf = GG.Rocks.front(tapRock, P); GG.Input.walkTo(rf.x, rf.y); GG.Rocks.tapped = tapRock; }
       /* v1.34: and a tap on a fallen leaf walks her up beside it */
       else if (GG.Leaves && (tapLeaf = GG.Leaves.at(tap.x, tap.y))) { var lf = GG.Leaves.front(tapLeaf, P); GG.Input.walkTo(lf.x, lf.y); GG.Leaves.tapped = tapLeaf; }
+      /* v1.35: and a tap on a snowdrift (or a snowman half built) walks her up beside it */
+      else if (GG.Snow && (tapDrift = GG.Snow.at(tap.x, tap.y))) { var sf = GG.Snow.front(tapDrift, P); GG.Input.walkTo(sf.x, sf.y); GG.Snow.tapped = tapDrift; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -56525,6 +57040,12 @@ ul.tips li{margin-bottom:3px}
       !GG.Friends.busy && !GG.Friends.riding) ? GG.Leaves.near(P) : null;
     if (leafAt && leafAt !== GG.Leaves.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) leafAt = null;
     if (leafAt) { pickable = null; yardAt = null; }
+    /* v1.35: a snowdrift to roll a snowman from - unless a bug is right
+       there (NET), or fruit to pick, both unless she tapped the drift */
+    var driftAt = (GG.Snow && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Snow.near(P) : null;
+    if (driftAt && driftAt !== GG.Snow.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) driftAt = null;
+    if (driftAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -56565,6 +57086,7 @@ ul.tips li{margin-bottom:3px}
       if (tracksAt) { GG.Tracks.act(tracksAt); return; }
       if (rockAt) { GG.Rocks.act(rockAt); return; }
       if (leafAt) { GG.Leaves.act(leafAt); return; }
+      if (driftAt) { GG.Snow.act(driftAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -56614,8 +57136,9 @@ ul.tips li{margin-bottom:3px}
             : (tracksAt ? GG.Tracks.promptOf(tracksAt)
             : (rockAt ? GG.Rocks.promptOf(rockAt)
             : (leafAt ? GG.Leaves.promptOf(leafAt)
+            : (driftAt ? GG.Snow.promptOf(driftAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -56633,6 +57156,7 @@ ul.tips li{margin-bottom:3px}
     else if (tracksAt) { var tl = GG.Tracks.labelOf(); setActionLabel(tl[0], tl[1]); }
     else if (rockAt) { var rl = GG.Rocks.labelOf(); setActionLabel(rl[0], rl[1]); }
     else if (leafAt) { var ll = GG.Leaves.labelOf(leafAt); setActionLabel(ll[0], ll[1]); }
+    else if (driftAt) { var sl = GG.Snow.labelOf(driftAt); setActionLabel(sl[0], sl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -56643,6 +57167,7 @@ ul.tips li{margin-bottom:3px}
   function drawWorld(t) {
     var W = GG.World, P = GG.Player;
     W.drawGround(ctx, cam, GG.view.w, GG.view.h);
+    if (GG.Snow) GG.Snow.drawCover(ctx, cam, GG.view.w, GG.view.h);   // v1.35: snow on the ground
     canvas._vw = GG.view.w;
     W.drawWater(ctx, cam, t, GG.view.w, GG.view.h);
     GG.Fishing.drawShadows(ctx, cam, t);
@@ -56667,6 +57192,7 @@ ul.tips li{margin-bottom:3px}
     GG.Friends.collect(drawables, cam);
     if (GG.Yard) GG.Yard.collect(drawables, cam);   // v1.20: the habitats in the yard
     if (GG.Beds) GG.Beds.collect(drawables, cam);   // v1.25: her garden beds
+    if (GG.Snow) GG.Snow.collect(drawables, cam);   // v1.35: her snowmen
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -56680,6 +57206,8 @@ ul.tips li{margin-bottom:3px}
         GG.YardArt.drawEntry(ctx, d, cam, t);
       } else if (d.bed) {
         GG.Beds.drawEntry(ctx, d, cam, t);
+      } else if (d.snowman) {
+        GG.Snow.drawEntry(ctx, d, cam);
       } else {
         var p = d.p, fn = GG.Props[p.type];
         if (!fn) continue;
@@ -56710,7 +57238,7 @@ ul.tips li{margin-bottom:3px}
     /* v1.20 art: the light of the hour - multiplied (a clear blue night,
        a warm golden evening), a thin wash over it, then what shines */
     var grade = GG.Time.grade();
-    if (GG.Polish) { GG.Polish.drawOver(ctx, cam); GG.Polish.drawClouds(ctx, cam, GG.view.w, GG.view.h, grade.night, GG.Time.rain); }   // v1.23
+    if (GG.Polish) { GG.Polish.drawOver(ctx, cam); GG.Polish.drawClouds(ctx, cam, GG.view.w, GG.view.h, grade.night, GG.Time.rain || GG.Time.snow); }   // v1.23
     if (grade.mul) {
       ctx.globalCompositeOperation = 'multiply';
       ctx.fillStyle = grade.mul;
@@ -56725,6 +57253,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.YardArt) GG.YardArt.drawLights(ctx, cam, t, grade.night);   // v1.20 yard: string lights, lanterns
     if (GG.MothSheet) GG.MothSheet.drawLit(ctx, cam, t, grade.night);   // v1.26: the lit moth sheet
     drawRain();
+    if (GG.Snow) GG.Snow.drawFlakes(ctx, grade.night);   // v1.35
     if (GG.Polish) GG.Polish.drawVignette(ctx, GG.view.w, GG.view.h);   // v1.23
     if (hurtFlash > 0) {
       ctx.fillStyle = 'rgba(255,70,70,' + (0.34 * (hurtFlash / 0.55)).toFixed(3) + ')';
@@ -56740,6 +57269,7 @@ ul.tips li{margin-bottom:3px}
   function updateHouse(dt) {
     var H = GG.House, P = GG.Player;
     GG.Time.update(dt);
+    if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.20: if she has just put something solid down where she stands,
@@ -56837,6 +57367,7 @@ ul.tips li{margin-bottom:3px}
   function updateCave(dt) {
     var C = GG.Cave, P = GG.Player;
     GG.Time.update(dt);
+    if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     GG.Input.blockedFn = _blockedCave;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     P.update(dt, function (x, y, r) { return C.blocked(x, y, r); });
@@ -57402,7 +57933,7 @@ ul.tips li{margin-bottom:3px}
     }
 
     setText($('chip-time'), (GG.view.cssW < 400 ? '' : 'Day ' + GG.Time.day + ' · ') + GG.Time.label() +
-      (GG.Time.rain ? ' ☔' : ''));
+      (GG.Time.rain ? ' ☔' : (GG.Time.snow ? ' ❄' : '')));
     var placeNow = scene === 'house' ? 'Home'
       : (scene === 'cave' ? 'The Lava Tube' : GG.World.placeName(GG.Player.x, GG.Player.y));
     setText($('chip-place'), placeNow);
@@ -57838,6 +58369,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
+    if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

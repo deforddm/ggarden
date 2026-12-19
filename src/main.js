@@ -209,6 +209,7 @@
     if (W.onBridge && W.bridge && W.onBridge(x, y, 6)) return 'wood';
     if (W.onDeck && W.onDeck(x, y, 2)) return 'wood';   // v1.30: the dipping platform
     if (W.isWater(x, y)) return 'water';
+    if (GG.Snow && GG.Snow.coverAt(x, y) > 0.35) return 'snow';   // v1.35
     var b = W.biomeAt(x, y);
     if (b === 'beach' || b === 'desert') return 'sand';
     if (b === 'tundra') return 'snow';
@@ -246,8 +247,9 @@
   function updateWorld(dt) {
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
+    if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -265,6 +267,8 @@
       else if (GG.Rocks && (tapRock = GG.Rocks.at(tap.x, tap.y))) { var rf = GG.Rocks.front(tapRock, P); GG.Input.walkTo(rf.x, rf.y); GG.Rocks.tapped = tapRock; }
       /* v1.34: and a tap on a fallen leaf walks her up beside it */
       else if (GG.Leaves && (tapLeaf = GG.Leaves.at(tap.x, tap.y))) { var lf = GG.Leaves.front(tapLeaf, P); GG.Input.walkTo(lf.x, lf.y); GG.Leaves.tapped = tapLeaf; }
+      /* v1.35: and a tap on a snowdrift (or a snowman half built) walks her up beside it */
+      else if (GG.Snow && (tapDrift = GG.Snow.at(tap.x, tap.y))) { var sf = GG.Snow.front(tapDrift, P); GG.Input.walkTo(sf.x, sf.y); GG.Snow.tapped = tapDrift; }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -395,6 +399,12 @@
       !GG.Friends.busy && !GG.Friends.riding) ? GG.Leaves.near(P) : null;
     if (leafAt && leafAt !== GG.Leaves.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) leafAt = null;
     if (leafAt) { pickable = null; yardAt = null; }
+    /* v1.35: a snowdrift to roll a snowman from - unless a bug is right
+       there (NET), or fruit to pick, both unless she tapped the drift */
+    var driftAt = (GG.Snow && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Snow.near(P) : null;
+    if (driftAt && driftAt !== GG.Snow.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) driftAt = null;
+    if (driftAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -435,6 +445,7 @@
       if (tracksAt) { GG.Tracks.act(tracksAt); return; }
       if (rockAt) { GG.Rocks.act(rockAt); return; }
       if (leafAt) { GG.Leaves.act(leafAt); return; }
+      if (driftAt) { GG.Snow.act(driftAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -484,8 +495,9 @@
             : (tracksAt ? GG.Tracks.promptOf(tracksAt)
             : (rockAt ? GG.Rocks.promptOf(rockAt)
             : (leafAt ? GG.Leaves.promptOf(leafAt)
+            : (driftAt ? GG.Snow.promptOf(driftAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -503,6 +515,7 @@
     else if (tracksAt) { var tl = GG.Tracks.labelOf(); setActionLabel(tl[0], tl[1]); }
     else if (rockAt) { var rl = GG.Rocks.labelOf(); setActionLabel(rl[0], rl[1]); }
     else if (leafAt) { var ll = GG.Leaves.labelOf(leafAt); setActionLabel(ll[0], ll[1]); }
+    else if (driftAt) { var sl = GG.Snow.labelOf(driftAt); setActionLabel(sl[0], sl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -513,6 +526,7 @@
   function drawWorld(t) {
     var W = GG.World, P = GG.Player;
     W.drawGround(ctx, cam, GG.view.w, GG.view.h);
+    if (GG.Snow) GG.Snow.drawCover(ctx, cam, GG.view.w, GG.view.h);   // v1.35: snow on the ground
     canvas._vw = GG.view.w;
     W.drawWater(ctx, cam, t, GG.view.w, GG.view.h);
     GG.Fishing.drawShadows(ctx, cam, t);
@@ -537,6 +551,7 @@
     GG.Friends.collect(drawables, cam);
     if (GG.Yard) GG.Yard.collect(drawables, cam);   // v1.20: the habitats in the yard
     if (GG.Beds) GG.Beds.collect(drawables, cam);   // v1.25: her garden beds
+    if (GG.Snow) GG.Snow.collect(drawables, cam);   // v1.35: her snowmen
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -550,6 +565,8 @@
         GG.YardArt.drawEntry(ctx, d, cam, t);
       } else if (d.bed) {
         GG.Beds.drawEntry(ctx, d, cam, t);
+      } else if (d.snowman) {
+        GG.Snow.drawEntry(ctx, d, cam);
       } else {
         var p = d.p, fn = GG.Props[p.type];
         if (!fn) continue;
@@ -580,7 +597,7 @@
     /* v1.20 art: the light of the hour - multiplied (a clear blue night,
        a warm golden evening), a thin wash over it, then what shines */
     var grade = GG.Time.grade();
-    if (GG.Polish) { GG.Polish.drawOver(ctx, cam); GG.Polish.drawClouds(ctx, cam, GG.view.w, GG.view.h, grade.night, GG.Time.rain); }   // v1.23
+    if (GG.Polish) { GG.Polish.drawOver(ctx, cam); GG.Polish.drawClouds(ctx, cam, GG.view.w, GG.view.h, grade.night, GG.Time.rain || GG.Time.snow); }   // v1.23
     if (grade.mul) {
       ctx.globalCompositeOperation = 'multiply';
       ctx.fillStyle = grade.mul;
@@ -595,6 +612,7 @@
     if (GG.YardArt) GG.YardArt.drawLights(ctx, cam, t, grade.night);   // v1.20 yard: string lights, lanterns
     if (GG.MothSheet) GG.MothSheet.drawLit(ctx, cam, t, grade.night);   // v1.26: the lit moth sheet
     drawRain();
+    if (GG.Snow) GG.Snow.drawFlakes(ctx, grade.night);   // v1.35
     if (GG.Polish) GG.Polish.drawVignette(ctx, GG.view.w, GG.view.h);   // v1.23
     if (hurtFlash > 0) {
       ctx.fillStyle = 'rgba(255,70,70,' + (0.34 * (hurtFlash / 0.55)).toFixed(3) + ')';
@@ -610,6 +628,7 @@
   function updateHouse(dt) {
     var H = GG.House, P = GG.Player;
     GG.Time.update(dt);
+    if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.20: if she has just put something solid down where she stands,
@@ -707,6 +726,7 @@
   function updateCave(dt) {
     var C = GG.Cave, P = GG.Player;
     GG.Time.update(dt);
+    if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     GG.Input.blockedFn = _blockedCave;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     P.update(dt, function (x, y, r) { return C.blocked(x, y, r); });
@@ -1272,7 +1292,7 @@
     }
 
     setText($('chip-time'), (GG.view.cssW < 400 ? '' : 'Day ' + GG.Time.day + ' · ') + GG.Time.label() +
-      (GG.Time.rain ? ' ☔' : ''));
+      (GG.Time.rain ? ' ☔' : (GG.Time.snow ? ' ❄' : '')));
     var placeNow = scene === 'house' ? 'Home'
       : (scene === 'cave' ? 'The Lava Tube' : GG.World.placeName(GG.Player.x, GG.Player.y));
     setText($('chip-place'), placeNow);
@@ -1708,6 +1728,7 @@
     if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
+    if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

@@ -89,6 +89,8 @@
       var place = W.biomeAt(P.x, P.y);
       var night = GG.Time.isDark(), rain = GG.Time.rain;
       var rule = BY_PLACE[place], i, p, n = 0;
+      /* v1.35: no petals or fluff in the snow, and no fireflies on a winter night */
+      var snowy = GG.Time.snow || (GG.Snow && GG.Snow.level > 0.25);
 
       /* how many of each are out now */
       var have = 0, flies = 0, splashes = 0;
@@ -100,14 +102,14 @@
         if (p.kind === SPLASH) splashes++;
       }
 
-      if (rule && !(rain && rule[0] !== LEAF) && !(night && rule[0] === MOTE)) {
+      if (rule && !((rain || snowy) && rule[0] !== LEAF) && !(night && rule[0] === MOTE)) {
         this.acc += dt * rule[1];
         while (this.acc >= 1) {
           this.acc -= 1;
           if (have < rule[2]) { this.spawn(rule[0], place, cam, vw, vh); have++; }
         }
       }
-      if (night && !rain && FIREFLY_OK[place] && flies < 9 && Math.random() < dt * 2.5) this.spawn(FIREFLY, place, cam, vw, vh);
+      if (night && !rain && !snowy && FIREFLY_OK[place] && flies < 9 && Math.random() < dt * 2.5) this.spawn(FIREFLY, place, cam, vw, vh);
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {

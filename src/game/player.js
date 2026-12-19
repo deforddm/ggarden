@@ -66,6 +66,7 @@
         var surf = GG.stepSurface ? GG.stepSurface(this.x, this.y) : null;   // v1.23
         GG.Sfx.step(surf);
         if (GG.Polish) GG.Polish.step(this.x, this.y, surf);
+        if (GG.Snow && surf === 'snow') GG.Snow.step(this.x, this.y, this.dir);   // v1.35: footprints
         this.stepTimer = 0.34 - Math.min(0.16, this.speed / 1400);
       }
     },
