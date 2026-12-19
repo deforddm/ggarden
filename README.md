@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.76.1)
+## Since v1.24 (to v1.77.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1019,6 +1019,20 @@ checks something happens.
   picture is bit-for-bit the same (checked for all 27 kinds at three scales
   in three worlds; every frame identical). Harness: making a cherry tree's
   picture about 19 to 10 ms (`/tmp/frameprobe.js`, walk frame 251).
+* **The leaf compass (v1.77.0)** - `src/game/compass.js`, `GG.Compass`. A
+  round table with a bowl of water, a needle, a bar magnet and leaves, found
+  like the other stations (twelfth in `GG.STATIONS`; keeps 0.6 of the usual
+  distance from the others, as the ring is crowded). Seed-7 world: -120,740
+  (the farmyard, near the bean jar), worked out at 375 garden frames
+  (`WAIT`). Five strokes (eye to point), then float it: the needle swings to
+  north and settles (`needleAngle`), +1 the first time. Each game day the
+  card turns the table to a new side (`today().rot`) and draws a dotted line
+  to one of the places (`places()`: the house door, the other stations and
+  Bird Town, only those within 15 degrees of one of the eight ways); she
+  picks its way from four, +1 a day. `Save.data.compass` { made, days, day,
+  pts, hinted }. Sources in the file (Science Buddies; US National Park
+  Service; British Geological Survey; Royal Museums Greenwich; UNC Chapel
+  Hill). `tests177/compass.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
@@ -1026,7 +1040,7 @@ checks something happens.
 
 The Compendium now has eight books: Bug, Fish, Friends, Garden, Star, Pond,
 Rock and Tree. The roster is 189 bugs, 36 fish, 62 friends, 63 things to pick,
-15 rocks, 15 trees and 107 decorations; the single-file build is about 4.3 MB.
+15 rocks, 15 trees and 107 decorations; the single-file build is about 4.4 MB.
 
 ## How the game works
 

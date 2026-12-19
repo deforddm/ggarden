@@ -563,6 +563,23 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.77: the leaf compass (src/game/compass.js fills it) -->
+  <div class="panel hidden" id="screen-compass">
+    <div class="sheet">
+      <header><h2>The Leaf Compass</h2><button class="x" data-close="screen-compass">&times;</button></header>
+      <div class="body">
+        <canvas id="lfc-stage" width="600" height="400"></canvas>
+        <div id="lfc-say"></div>
+        <div id="lfc-make" class="hidden"></div>
+        <div id="lfc-pick" class="hidden"></div>
+        <div id="lfc-acts"></div>
+        <div class="note" id="lfc-note"></div>
+        <div class="favhead">Magnets and compasses</div>
+        <ul id="lfc-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-compass">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.76: the rainbow maker (src/game/prism.js fills it) -->
   <div class="panel hidden" id="screen-prism">
     <div class="sheet">
@@ -1463,6 +1480,7 @@
 <script src="src/game/bean.js"></script>
 <script src="src/game/bottle.js"></script>
 <script src="src/game/prism.js"></script>
+<script src="src/game/compass.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

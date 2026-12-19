@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.76.1';
+  GG.VERSION = '1.77.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.77.0', title: 'The leaf compass',
+      lines: [
+        'In the farmyard south of your house, near the bean jar, there is a little round table with a bowl of water, a sewing needle, a magnet and some leaves.',
+        'Stroke the needle with the magnet, always the same way, and it becomes a magnet too. Float it on a leaf and watch it swing round until it points north and south. Making your compass is worth a sparkle.',
+        'Then each day you see the table from a different side, and a dotted line shows the way to somewhere in the garden. Use your compass to work out which way that is. Each day\u2019s answer is worth a sparkle.'
+      ]
+    },
     {
       v: '1.76.1', title: 'Quicker plant pictures',
       lines: [

@@ -1539,6 +1539,19 @@ ul.tips li{margin-bottom:3px}
 #pr-note{margin:0 2px 8px}
 #pr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pr-facts li{margin-bottom:4px}
+/* v1.77: the leaf compass */
+#lfc-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#b88a58;-webkit-user-select:none;user-select:none}
+#lfc-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#lfc-make,#lfc-pick{display:flex;gap:6px;margin:2px 0 8px}
+#lfc-make .btn{flex:1 1 0}
+#lfc-pick{flex-wrap:wrap}
+#lfc-pick .btn{flex:1 1 40%}
+#lfc-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#lfc-acts{display:flex;gap:6px;margin:2px 0 10px}
+#lfc-acts .btn{flex:1 1 0}
+#lfc-note{margin:0 2px 8px}
+#lfc-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#lfc-facts li{margin-bottom:4px}
 /* v1.67: the squirrel's stash */
 #sq-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7a9a52;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #sq-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
