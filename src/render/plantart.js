@@ -951,7 +951,7 @@
   GG.onFreshPictures(function () { sprUsed.forEach(function (v, p) { if (p) p._spr = null; }); sprUsed.clear(); });
   function spriteScale(c) {
     if (GG.PROP_DPR) return GG.PROP_DPR * ((GG.view && GG.view.zoom) || 1);
-    var m = c.getTransform ? c.getTransform() : null;
+    var m = c.getTransform ? (GG.matOf ? GG.matOf(c) : c.getTransform()) : null;   // v1.48.1: the remembered one, read only
     var s = m ? Math.sqrt(m.a * m.a + m.b * m.b) : 0;
     if (!(s > 0)) s = ((GG.view && GG.view.zoom) || 1) * Math.min(window.devicePixelRatio || 1, 2.5);
     return Math.round(s * 8) / 8;

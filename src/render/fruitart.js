@@ -1282,7 +1282,7 @@
          ripe crop is painted once and stamped. A crop that is still
          growing back (fading in) is painted the old way. */
       if (ripe >= 1 && !GG.noSprites && c.getTransform && def && def.id) {
-        var m = c.getTransform();
+        var m = (GG.matOf ? GG.matOf(c) : c.getTransform());   // v1.48.1: read only
         if (!m.b && !m.c && m.a === m.d && m.a > 0.3 && m.a < 5) {
           var sc = m.a, rb = Math.max(6, Math.round(r / 4) * 4), look = Math.floor((((seed || 0) % 1) + 1) % 1 * 3);
           var key = def.id + '|' + n + '|' + rb + '|' + look + '|' + sc.toFixed(3), sp = CROPS[key];

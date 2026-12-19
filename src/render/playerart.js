@@ -1244,7 +1244,7 @@
     _deviceScale: function (c) {
       var s = 1;
       if (c.getTransform) {
-        var m = c.getTransform();
+        var m = (GG.matOf ? GG.matOf(c) : c.getTransform());   // v1.48.1: read only
         s = Math.sqrt(m.a * m.a + m.b * m.b);
       } else {
         s = (GG.view && GG.view.zoom || 1) * Math.min(window.devicePixelRatio || 1, 2);

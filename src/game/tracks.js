@@ -451,7 +451,7 @@
     /* ---------- out in the world ---------- */
     _pics: new Map(),
     drawPatch: function (c, x, y, p) {
-      var k = this.kindOf(p), m = c.getTransform ? c.getTransform() : null;
+      var k = this.kindOf(p), m = c.getTransform ? (GG.matOf ? GG.matOf(c) : c.getTransform()) : null;   // v1.48.1: read only
       var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
       s = Math.round(s * 4) / 4;
       if (!(s >= 0.5 && s <= 8)) s = 1;

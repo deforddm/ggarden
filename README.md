@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.48.0)
+## Since v1.24 (to v1.48.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -272,6 +272,19 @@ checks something happens.
   Sources: The Nature Conservancy (Cool Green Science), National Wildlife
   Federation, Cornell Lab (All About Birds). `Save.data.bath`;
   `tests146/bath.js`.
+* **Fewer drawing steps (v1.48.1)** - the game canvas's remembered matrix
+  (`matOf`, v1.43.1) now goes on a pile at each `save` and comes back at the
+  matching `restore` instead of being forgotten; the pile is emptied at
+  `stampFrame` and `reset`. Real `getTransform` calls per frame went from
+  19 (home), 14 (forest) and 46 (orchard) to 1 each; `GG.matOf` is shared
+  with the read-only users (plants, crops, fur, Guin, house, rocks, leaves,
+  tracks). `tests146/memo-check.js` compares the remembered matrix with the
+  real one at every save, restore, fill and stroke (24,209 checks, 0
+  wrong). Bug legs are one path and one stroke (home 1150 to 1085 calls per
+  frame). The world scene skips its full-screen `clearRect` (all 220 ground
+  chunks are fully opaque: `tests146/chunk-alpha.js`). `World.propBuckets`
+  uses number keys for the logs, rocks and leaves lookups (props identical:
+  `tests146/props-sig.js`). World frames identical apart from bug-leg edges.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -610,7 +610,7 @@
     draw: function (c, cam, t) {
       this._sync();
       var night = GG.Time.isDark();
-      var m = c.getTransform(), s = m.a;
+      var m = (GG.matOf ? GG.matOf(c) : c.getTransform()), s = m.a;   // v1.48.1: read only
       var tanksSame = this._tankSig();
       if (!this._cache || this._cacheKey !== this._ver || this._cs !== s || this._cNight !== night || !tanksSame) {
         var cw = Math.ceil(W * s), ch = Math.ceil(H * s);

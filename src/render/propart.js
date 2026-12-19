@@ -4012,7 +4012,7 @@
      and get their pictures on the next ones. Walking into a meadow can
      never stall on making a hundred pictures at once. */
   var BUILDS_PER_FRAME = 10, buildsNow = 0;
-  GG.stampFrame = function () { stampTick++; buildsNow = 0; if (watched) watched.__mOK = false; };
+  GG.stampFrame = function () { stampTick++; buildsNow = 0; if (watched) { watched.__mOK = false; if (Array.isArray(watched.__mS)) watched.__mS.length = 0; } };
   /* v1.25.3: other picture caches (the ripe crops in fruitart.js) share the
      same clock and the same limit of new pictures in any one frame */
   GG.stampNow = function () { return stampTick; };
@@ -4038,6 +4038,7 @@
     if (c.__mHook === true) { c.__m = m; c.__mOK = true; }
     return m;
   }
+  GG.matOf = matOf;   // v1.48.1: for others that only read the matrix
   /* v1.44.1: each watcher passes its numbers straight on (no list of
      arguments made and thrown away on every call), and the plants' own
      placing skips the watcher altogether, since it puts the remembered
@@ -4055,8 +4056,28 @@
       };
     },
     resetTransform: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
-    restore: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
-    reset: function (f) { return function () { this.__mOK = false; return f.call(this); }; }
+    /* v1.48.1: putting the canvas back with restore puts back the very
+       matrix it had at the matching save, so the remembered one goes on a
+       little pile at each save and comes off again at each restore. Most
+       things on screen are drawn between a save and a restore, and each
+       restore used to make the next plant ask the canvas afresh (about two
+       hundred new matrices a frame at home, all rubbish a moment later). */
+    save: function (f) {
+      return function () {
+        var s = this.__mS;
+        if (!Array.isArray(s)) s = this.__mS = [];
+        s.push(this.__mOK === true ? this.__m : null);
+        return f.call(this);
+      };
+    },
+    restore: function (f) {
+      return function () {
+        var s = this.__mS, m = (Array.isArray(s) && s.length) ? s.pop() : null;
+        f.call(this);
+        if (m) { this.__m = m; this.__mOK = true; } else this.__mOK = false;
+      };
+    },
+    reset: function (f) { return function () { this.__mOK = false; if (Array.isArray(this.__mS)) this.__mS.length = 0; return f.call(this); }; }
   };
   GG.watchMatrix = function (c) {
     if (!c || c.__mHook === true || typeof c.getTransform !== 'function') return;

@@ -3861,9 +3861,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.48.0';
+  GG.VERSION = '1.48.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.48.1', title: 'Fewer drawing steps',
+      lines: [
+        'Your phone used to ask the screen where it was pointing about two hundred times every frame, and every answer was a new little bit of rubbish to tidy away. Now the game keeps track of it itself, so it hardly ever needs to ask.',
+        'Every leg on a beetle, ant or millipede used to be drawn as a separate line. Now all of a bug\u2019s legs are drawn in one go. At home that is about sixty fewer drawing steps every frame.',
+        'The screen is no longer wiped clean before every frame, because the ground covers all of it anyway, and the game finds the logs, stones and leaf piles near each path a little faster when it builds your world. Everything looks just the same as before.'
+      ]
+    },
     {
       v: '1.48.0', title: 'Water for winter birds',
       lines: [
@@ -12470,18 +12478,20 @@ ul.tips li{margin-bottom:3px}
     c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
   }
 
+  /* v1.48.1: all the legs are one path and one stroke, instead of a
+     stroke for every leg - the same lines, a sixth of the work */
   function legs(c, col, n, len, spread, wig, w) {
     c.strokeStyle = col; c.lineWidth = w || 1.4; c.lineCap = 'round';
+    c.beginPath();
     for (var s = -1; s <= 1; s += 2) {
       for (var i = 0; i < n; i++) {
         var y = -3 + i * 3.4;
         var k = Math.sin(wig + i * 1.6 + (s > 0 ? 0 : 1.9)) * 1.5;
-        c.beginPath();
         c.moveTo(s * 1.8, y);
         c.quadraticCurveTo(s * spread * 0.7, y + 1 + k, s * spread, y + len + k);
-        c.stroke();
       }
     }
+    c.stroke();
   }
 
   function pattern(c, a, rx, ry, cy) {
@@ -13493,16 +13503,16 @@ ul.tips li{margin-bottom:3px}
     var legCol = a.legs || a.accent;
     var alt = a.wing || a.body2;
     c.strokeStyle = legCol; c.lineWidth = 0.8; c.lineCap = 'round';
+    c.beginPath();   // v1.48.1: every leg in one stroke
     for (var i = 0; i < n; i++) {
       var y = 13 - i * 2.3;
       var wob = Math.sin(t * 2.4 - i * 0.45) * 1.2;
       for (var s = -1; s <= 1; s += 2) {
-        c.beginPath();
         c.moveTo(wob + s * 2, y);
         c.lineTo(wob + s * 4.6, y + 1.6 + Math.sin(t * 8 + i) * 0.8);
-        c.stroke();
       }
     }
+    c.stroke();
     for (var j = 0; j < n; j++) {
       var yy = 13 - j * 2.3;
       var w2 = Math.sin(t * 2.4 - j * 0.45) * 1.2;
@@ -20100,7 +20110,7 @@ ul.tips li{margin-bottom:3px}
   GG.onFreshPictures(function () { FUR.clear(); });   // v1.33.1
   function furScale(c) {
     if (GG.noSprites || !c.getTransform) return 0;
-    var m = c.getTransform();
+    var m = (GG.matOf ? GG.matOf(c) : c.getTransform());   // v1.48.1: read only
     var s = Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d));
     s = Math.round(s * 4) / 4;
     return (s >= 0.5 && s <= 8) ? s : 0;
@@ -25045,7 +25055,7 @@ ul.tips li{margin-bottom:3px}
     _deviceScale: function (c) {
       var s = 1;
       if (c.getTransform) {
-        var m = c.getTransform();
+        var m = (GG.matOf ? GG.matOf(c) : c.getTransform());   // v1.48.1: read only
         s = Math.sqrt(m.a * m.a + m.b * m.b);
       } else {
         s = (GG.view && GG.view.zoom || 1) * Math.min(window.devicePixelRatio || 1, 2);
@@ -29197,7 +29207,7 @@ ul.tips li{margin-bottom:3px}
      and get their pictures on the next ones. Walking into a meadow can
      never stall on making a hundred pictures at once. */
   var BUILDS_PER_FRAME = 10, buildsNow = 0;
-  GG.stampFrame = function () { stampTick++; buildsNow = 0; if (watched) watched.__mOK = false; };
+  GG.stampFrame = function () { stampTick++; buildsNow = 0; if (watched) { watched.__mOK = false; if (Array.isArray(watched.__mS)) watched.__mS.length = 0; } };
   /* v1.25.3: other picture caches (the ripe crops in fruitart.js) share the
      same clock and the same limit of new pictures in any one frame */
   GG.stampNow = function () { return stampTick; };
@@ -29223,6 +29233,7 @@ ul.tips li{margin-bottom:3px}
     if (c.__mHook === true) { c.__m = m; c.__mOK = true; }
     return m;
   }
+  GG.matOf = matOf;   // v1.48.1: for others that only read the matrix
   /* v1.44.1: each watcher passes its numbers straight on (no list of
      arguments made and thrown away on every call), and the plants' own
      placing skips the watcher altogether, since it puts the remembered
@@ -29240,8 +29251,28 @@ ul.tips li{margin-bottom:3px}
       };
     },
     resetTransform: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
-    restore: function (f) { return function () { this.__mOK = false; return f.call(this); }; },
-    reset: function (f) { return function () { this.__mOK = false; return f.call(this); }; }
+    /* v1.48.1: putting the canvas back with restore puts back the very
+       matrix it had at the matching save, so the remembered one goes on a
+       little pile at each save and comes off again at each restore. Most
+       things on screen are drawn between a save and a restore, and each
+       restore used to make the next plant ask the canvas afresh (about two
+       hundred new matrices a frame at home, all rubbish a moment later). */
+    save: function (f) {
+      return function () {
+        var s = this.__mS;
+        if (!Array.isArray(s)) s = this.__mS = [];
+        s.push(this.__mOK === true ? this.__m : null);
+        return f.call(this);
+      };
+    },
+    restore: function (f) {
+      return function () {
+        var s = this.__mS, m = (Array.isArray(s) && s.length) ? s.pop() : null;
+        f.call(this);
+        if (m) { this.__m = m; this.__mOK = true; } else this.__mOK = false;
+      };
+    },
+    reset: function (f) { return function () { this.__mOK = false; if (Array.isArray(this.__mS)) this.__mS.length = 0; return f.call(this); }; }
   };
   GG.watchMatrix = function (c) {
     if (!c || c.__mHook === true || typeof c.getTransform !== 'function') return;
@@ -33110,7 +33141,7 @@ ul.tips li{margin-bottom:3px}
          ripe crop is painted once and stamped. A crop that is still
          growing back (fading in) is painted the old way. */
       if (ripe >= 1 && !GG.noSprites && c.getTransform && def && def.id) {
-        var m = c.getTransform();
+        var m = (GG.matOf ? GG.matOf(c) : c.getTransform());   // v1.48.1: read only
         if (!m.b && !m.c && m.a === m.d && m.a > 0.3 && m.a < 5) {
           var sc = m.a, rb = Math.max(6, Math.round(r / 4) * 4), look = Math.floor((((seed || 0) % 1) + 1) % 1 * 3);
           var key = def.id + '|' + n + '|' + rb + '|' + look + '|' + sc.toFixed(3), sp = CROPS[key];
@@ -35331,7 +35362,7 @@ ul.tips li{margin-bottom:3px}
   GG.onFreshPictures(function () { sprUsed.forEach(function (v, p) { if (p) p._spr = null; }); sprUsed.clear(); });
   function spriteScale(c) {
     if (GG.PROP_DPR) return GG.PROP_DPR * ((GG.view && GG.view.zoom) || 1);
-    var m = c.getTransform ? c.getTransform() : null;
+    var m = c.getTransform ? (GG.matOf ? GG.matOf(c) : c.getTransform()) : null;   // v1.48.1: the remembered one, read only
     var s = m ? Math.sqrt(m.a * m.a + m.b * m.b) : 0;
     if (!(s > 0)) s = ((GG.view && GG.view.zoom) || 1) * Math.min(window.devicePixelRatio || 1, 2.5);
     return Math.round(s * 8) / 8;
@@ -37763,6 +37794,27 @@ ul.tips li{margin-bottom:3px}
   /* the collision grid, 200 px squares, numbered rather than keyed by string */
   var GS = 200, GPAD = 2, GCOLS = Math.ceil(COLS * CELL / GS) + GPAD * 2;
   function gkey(gx, gy) { return (gy + GPAD) * GCOLS + (gx + GPAD); }
+  /* v1.48.1: the props sorted into squares CS across, for the builders
+     that hunt for a clear patch of ground (mud for tracks, rocks, leaves).
+     Each of them used to file every prop in the world under a key made of
+     words, which is slow to make and slow to look up; numbers are quick.
+     The props come back in exactly the same order as before. */
+  function propBuckets(props, CS) {
+    var B = new Map(), OFF = 512, M = 4096;
+    for (var i = 0; i < props.length; i++) {
+      var q = props[i], k = (Math.floor(q.x / CS) + OFF) * M + (Math.floor(q.y / CS) + OFF), L = B.get(k);
+      if (!L) B.set(k, L = []);
+      L.push(q);
+    }
+    return function (x, y) {
+      var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+      for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+        var L = B.get((a + OFF) * M + (b + OFF));
+        if (L) for (var j = 0; j < L.length; j++) r.push(L[j]);
+      }
+      return r;
+    };
+  }
   /* the ground is sampled every GSTEP px (GPADC extra cells round each
      chunk so the smoothing at its edges matches the next chunk) */
   var GSTEP = 8, GPADC = 2, GRAIN = 0;
@@ -39012,19 +39064,7 @@ ul.tips li{margin-bottom:3px}
       var CAP = { water: 7, garden: 2, orchard: 2, meadow: 3, hill: 2, desert: 2, forest: 3, taiga: 2, mountain: 2,
         farmyard: 1, dogpark: 1 };
       var got = {}, out = this.trackMud;
-      var B = {};
-      this.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
-      function propsNear(x, y) {
-        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
-        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
-          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
-        }
-        return r;
-      }
+      var propsNear = propBuckets(this.props, CS);   // v1.48.1
       /* where to look for water round a patch: two rings of eight, the outer one turned half a step */
       var RING = [];
       for (var ri = 0; ri < 8; ri++) for (var rr = 0; rr < 2; rr++) {
@@ -39140,19 +39180,7 @@ ul.tips li{margin-bottom:3px}
       var R = 15, CS = 200, GAP = 300;
       var CAP = { riverbank: 2, beach: 2, shore: 1, hill: 2, mountain: 2, tundra: 1, badlands: 2, desert: 3, mesa: 1 };
       var got = {}, out = this.rockSpots;
-      var B = {};
-      this.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
-      function propsNear(x, y) {
-        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
-        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
-          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
-        }
-        return r;
-      }
+      var propsNear = propBuckets(this.props, CS);   // v1.48.1
       function poolOf(x, y) {
         var bm = self.biomeAt(x, y);
         if (!PL[bm]) return null;
@@ -39230,19 +39258,7 @@ ul.tips li{margin-bottom:3px}
       if (!TR || !CAP) return;
       var R = 12, CS = 200, GAP = 380, out = this.leafSpots, got = {}, kth = {};
       var SHARE = { cliffOak: 'garryOak', krummholz: 'subalpineFir' };
-      var B = {};
-      this.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
-      function propsNear(x, y) {
-        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
-        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
-          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
-        }
-        return r;
-      }
+      var propsNear = propBuckets(this.props, CS);   // v1.48.1
       var spec = [this.mothSheet, this.beeHotel, this.dipDeck, this.HOUSE].concat(this.rockSpots || []);
       function fits(x, y, tree) {
         var i, j;
@@ -45473,7 +45489,7 @@ ul.tips li{margin-bottom:3px}
     draw: function (c, cam, t) {
       this._sync();
       var night = GG.Time.isDark();
-      var m = c.getTransform(), s = m.a;
+      var m = (GG.matOf ? GG.matOf(c) : c.getTransform()), s = m.a;   // v1.48.1: read only
       var tanksSame = this._tankSig();
       if (!this._cache || this._cacheKey !== this._ver || this._cs !== s || this._cNight !== night || !tanksSame) {
         var cw = Math.ceil(W * s), ch = Math.ceil(H * s);
@@ -50177,7 +50193,7 @@ ul.tips li{margin-bottom:3px}
     /* ---------- out in the world ---------- */
     _pics: new Map(),
     drawPatch: function (c, x, y, p) {
-      var k = this.kindOf(p), m = c.getTransform ? c.getTransform() : null;
+      var k = this.kindOf(p), m = c.getTransform ? (GG.matOf ? GG.matOf(c) : c.getTransform()) : null;   // v1.48.1: read only
       var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
       s = Math.round(s * 4) / 4;
       if (!(s >= 0.5 && s <= 8)) s = 1;
@@ -50894,7 +50910,7 @@ ul.tips li{margin-bottom:3px}
     drawSpot: function (c, x, y, p, t) {
       var id = this.rockOf(p);
       if (!id || !GG.RockArt) return;
-      var m = c.getTransform ? c.getTransform() : null;
+      var m = c.getTransform ? (GG.matOf ? GG.matOf(c) : c.getTransform()) : null;   // v1.48.1: read only
       var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
       s = Math.round(s * 4) / 4;
       if (!(s >= 0.5 && s <= 8)) s = 1;
@@ -51449,7 +51465,7 @@ ul.tips li{margin-bottom:3px}
     drawSpot: function (c, x, y, p, t) {
       var id = this.leafOf(p);
       if (!id || !GG.LeafArt) return;
-      var m = c.getTransform ? c.getTransform() : null;
+      var m = c.getTransform ? (GG.matOf ? GG.matOf(c) : c.getTransform()) : null;   // v1.48.1: read only
       var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
       s = Math.round(s * 4) / 4;
       if (!(s >= 0.5 && s <= 8)) s = 1;
@@ -62381,7 +62397,10 @@ ul.tips li{margin-bottom:3px}
     if (!paused || !_pausedDrawn) {
       _pausedDrawn = paused;
       ctx.save();
-      ctx.clearRect(0, 0, GG.view.w, GG.view.h);
+      /* v1.48.1: out in the world the ground is painted over every pixel
+         of the screen, and every piece of it is solid, so wiping the
+         screen clean first was a whole screen's work thrown away */
+      if (scene !== 'world' || GG.World.W < GG.view.w || GG.World.H < GG.view.h) ctx.clearRect(0, 0, GG.view.w, GG.view.h);
       /* one tick per frame, so unused pictures can be told from used (v1.24.5);
          indoors and in the cave too since v1.25.3 */
       if (GG.stampFrame) GG.stampFrame();

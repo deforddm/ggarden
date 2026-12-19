@@ -18,18 +18,20 @@
     c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
   }
 
+  /* v1.48.1: all the legs are one path and one stroke, instead of a
+     stroke for every leg - the same lines, a sixth of the work */
   function legs(c, col, n, len, spread, wig, w) {
     c.strokeStyle = col; c.lineWidth = w || 1.4; c.lineCap = 'round';
+    c.beginPath();
     for (var s = -1; s <= 1; s += 2) {
       for (var i = 0; i < n; i++) {
         var y = -3 + i * 3.4;
         var k = Math.sin(wig + i * 1.6 + (s > 0 ? 0 : 1.9)) * 1.5;
-        c.beginPath();
         c.moveTo(s * 1.8, y);
         c.quadraticCurveTo(s * spread * 0.7, y + 1 + k, s * spread, y + len + k);
-        c.stroke();
       }
     }
+    c.stroke();
   }
 
   function pattern(c, a, rx, ry, cy) {
@@ -1041,16 +1043,16 @@
     var legCol = a.legs || a.accent;
     var alt = a.wing || a.body2;
     c.strokeStyle = legCol; c.lineWidth = 0.8; c.lineCap = 'round';
+    c.beginPath();   // v1.48.1: every leg in one stroke
     for (var i = 0; i < n; i++) {
       var y = 13 - i * 2.3;
       var wob = Math.sin(t * 2.4 - i * 0.45) * 1.2;
       for (var s = -1; s <= 1; s += 2) {
-        c.beginPath();
         c.moveTo(wob + s * 2, y);
         c.lineTo(wob + s * 4.6, y + 1.6 + Math.sin(t * 8 + i) * 0.8);
-        c.stroke();
       }
     }
+    c.stroke();
     for (var j = 0; j < n; j++) {
       var yy = 13 - j * 2.3;
       var w2 = Math.sin(t * 2.4 - j * 0.45) * 1.2;

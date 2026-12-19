@@ -280,6 +280,27 @@
   /* the collision grid, 200 px squares, numbered rather than keyed by string */
   var GS = 200, GPAD = 2, GCOLS = Math.ceil(COLS * CELL / GS) + GPAD * 2;
   function gkey(gx, gy) { return (gy + GPAD) * GCOLS + (gx + GPAD); }
+  /* v1.48.1: the props sorted into squares CS across, for the builders
+     that hunt for a clear patch of ground (mud for tracks, rocks, leaves).
+     Each of them used to file every prop in the world under a key made of
+     words, which is slow to make and slow to look up; numbers are quick.
+     The props come back in exactly the same order as before. */
+  function propBuckets(props, CS) {
+    var B = new Map(), OFF = 512, M = 4096;
+    for (var i = 0; i < props.length; i++) {
+      var q = props[i], k = (Math.floor(q.x / CS) + OFF) * M + (Math.floor(q.y / CS) + OFF), L = B.get(k);
+      if (!L) B.set(k, L = []);
+      L.push(q);
+    }
+    return function (x, y) {
+      var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+      for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
+        var L = B.get((a + OFF) * M + (b + OFF));
+        if (L) for (var j = 0; j < L.length; j++) r.push(L[j]);
+      }
+      return r;
+    };
+  }
   /* the ground is sampled every GSTEP px (GPADC extra cells round each
      chunk so the smoothing at its edges matches the next chunk) */
   var GSTEP = 8, GPADC = 2, GRAIN = 0;
@@ -1529,19 +1550,7 @@
       var CAP = { water: 7, garden: 2, orchard: 2, meadow: 3, hill: 2, desert: 2, forest: 3, taiga: 2, mountain: 2,
         farmyard: 1, dogpark: 1 };
       var got = {}, out = this.trackMud;
-      var B = {};
-      this.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
-      function propsNear(x, y) {
-        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
-        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
-          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
-        }
-        return r;
-      }
+      var propsNear = propBuckets(this.props, CS);   // v1.48.1
       /* where to look for water round a patch: two rings of eight, the outer one turned half a step */
       var RING = [];
       for (var ri = 0; ri < 8; ri++) for (var rr = 0; rr < 2; rr++) {
@@ -1657,19 +1666,7 @@
       var R = 15, CS = 200, GAP = 300;
       var CAP = { riverbank: 2, beach: 2, shore: 1, hill: 2, mountain: 2, tundra: 1, badlands: 2, desert: 3, mesa: 1 };
       var got = {}, out = this.rockSpots;
-      var B = {};
-      this.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
-      function propsNear(x, y) {
-        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
-        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
-          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
-        }
-        return r;
-      }
+      var propsNear = propBuckets(this.props, CS);   // v1.48.1
       function poolOf(x, y) {
         var bm = self.biomeAt(x, y);
         if (!PL[bm]) return null;
@@ -1747,19 +1744,7 @@
       if (!TR || !CAP) return;
       var R = 12, CS = 200, GAP = 380, out = this.leafSpots, got = {}, kth = {};
       var SHARE = { cliffOak: 'garryOak', krummholz: 'subalpineFir' };
-      var B = {};
-      this.props.forEach(function (q) {
-        var k = Math.floor(q.x / CS) + ',' + Math.floor(q.y / CS);
-        (B[k] = B[k] || []).push(q);
-      });
-      function propsNear(x, y) {
-        var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
-        for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var L = B[a + ',' + b];
-          if (L) for (var i = 0; i < L.length; i++) r.push(L[i]);
-        }
-        return r;
-      }
+      var propsNear = propBuckets(this.props, CS);   // v1.48.1
       var spec = [this.mothSheet, this.beeHotel, this.dipDeck, this.HOUSE].concat(this.rockSpots || []);
       function fits(x, y, tree) {
         var i, j;

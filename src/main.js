@@ -1375,7 +1375,10 @@
     if (!paused || !_pausedDrawn) {
       _pausedDrawn = paused;
       ctx.save();
-      ctx.clearRect(0, 0, GG.view.w, GG.view.h);
+      /* v1.48.1: out in the world the ground is painted over every pixel
+         of the screen, and every piece of it is solid, so wiping the
+         screen clean first was a whole screen's work thrown away */
+      if (scene !== 'world' || GG.World.W < GG.view.w || GG.World.H < GG.view.h) ctx.clearRect(0, 0, GG.view.w, GG.view.h);
       /* one tick per frame, so unused pictures can be told from used (v1.24.5);
          indoors and in the cave too since v1.25.3 */
       if (GG.stampFrame) GG.stampFrame();

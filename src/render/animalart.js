@@ -293,7 +293,7 @@
   GG.onFreshPictures(function () { FUR.clear(); });   // v1.33.1
   function furScale(c) {
     if (GG.noSprites || !c.getTransform) return 0;
-    var m = c.getTransform();
+    var m = (GG.matOf ? GG.matOf(c) : c.getTransform());   // v1.48.1: read only
     var s = Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d));
     s = Math.round(s * 4) / 4;
     return (s >= 0.5 && s <= 8) ? s : 0;

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.48.0';
+  GG.VERSION = '1.48.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.48.1', title: 'Fewer drawing steps',
+      lines: [
+        'Your phone used to ask the screen where it was pointing about two hundred times every frame, and every answer was a new little bit of rubbish to tidy away. Now the game keeps track of it itself, so it hardly ever needs to ask.',
+        'Every leg on a beetle, ant or millipede used to be drawn as a separate line. Now all of a bug\u2019s legs are drawn in one go. At home that is about sixty fewer drawing steps every frame.',
+        'The screen is no longer wiped clean before every frame, because the ground covers all of it anyway, and the game finds the logs, stones and leaf piles near each path a little faster when it builds your world. Everything looks just the same as before.'
+      ]
+    },
     {
       v: '1.48.0', title: 'Water for winter birds',
       lines: [
