@@ -2949,6 +2949,33 @@ ul.tips li{margin-bottom:3px}
     RING = c;
     return c;
   };
+  /* v1.67.1: the place (W.biomeAt) at each spot of the ring round the
+     house, worked out once and kept. The things to do near the house each
+     walk this same ring and ask for the place at spot after spot; the
+     answer depends only on the world as it was built (its water and the
+     map), never on the props, so it is kept until the world is built again
+     (a new water mask). warmRingBiome works out the next few on the title. */
+  GG.ringBiome = function (W, k) {
+    var m = W._ringBio;
+    if (!m || m.mask !== W.mask) m = W._ringBio = { mask: W.mask, b: new Array(GG.houseRing().length), next: 0 };
+    var v = m.b[k];
+    if (v === undefined) { var R = RING || GG.houseRing(), H = W.HOUSE; v = m.b[k] = W.biomeAt(H.x + R[k][1], H.y + R[k][2]); }
+    return v;
+  };
+  /* up to ms milliseconds of them; true while there are more to do */
+  GG.warmRingBiome = function (W, ms) {
+    if (!W || !W.mask || !W.HOUSE) return false;
+    var R = GG.houseRing();
+    if (!W._ringBio || W._ringBio.mask !== W.mask) GG.ringBiome(W, 0);
+    var m = W._ringBio, b = m.b, t0 = performance.now(), n = 0, all = 0;
+    while (m.next < R.length) {
+      if (b[m.next] === undefined) GG.ringBiome(W, m.next);
+      m.next++;
+      if (++all >= 1500) break;
+      if (++n >= 64) { n = 0; if (performance.now() - t0 >= ms) break; }
+    }
+    return m.next < R.length;
+  };
   /* [first, one past the last] of the spots with dmin <= d <= dmax */
   GG.ringSpan = function (R, dmin, dmax) {
     var lo = 0, hi = R.length, m;
@@ -4698,9 +4725,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.67.0';
+  GG.VERSION = '1.67.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.67.1', title: 'Smoother first seconds',
+      lines: [
+        'While the title shows, the garden now works out what sort of ground lies all round your house, so the things to do near it find their places more quickly.',
+        'The squirrel\u2019s stump is worked out a second after the ice art table, so the two never make the same moment stutter.',
+        'And when a moment is already busier than usual, painting the ground ahead waits for the next one.'
+      ]
+    },
     {
       v: '1.67.0', title: 'The squirrel\u2019s stash',
       lines: [
@@ -56610,7 +56645,7 @@ ul.tips li{margin-bottom:3px}
           if (x > s.cx - s.mw / 2 - 40 && x < s.cx + s.mw / 2 + 40 && y > s.by - s.mh - 40 && y < s.by + 40) { inSlot = true; break; }
         }
         if (inSlot || W.isWater(x, y) || W.blocked(x, y, 40)) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         var crowd = 0, bad = false;
         var gx0 = Math.floor((x - 75) / BS), gx1 = Math.floor((x + 75) / BS), gy0 = Math.floor((y - 75) / BS), gy1 = Math.floor((y + 75) / BS);
@@ -57664,7 +57699,7 @@ ul.tips li{margin-bottom:3px}
         if (bad) continue;
         /* v1.54.1: every test is still made and all must pass, so the spot
            is the same; the cheaper place test now goes before the tape's */
-        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 100);
+        var b = GG.ringBiome(W, k), b2 = W.biomeAt(x, y - 100);
         if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         /* the stick, and the tape running up the screen (north) from its foot */
         for (var ty = y + 10; ty >= y - 110 && !bad; ty -= 20) {
@@ -59104,7 +59139,7 @@ ul.tips li{margin-bottom:3px}
           if (x > s.cx - s.mw / 2 - 70 && x < s.cx + s.mw / 2 + 70 && y > s.by - s.mh - 170 && y < s.by + 70) bad = true;
         }
         if (bad) continue;
-        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 150);
+        var b = GG.ringBiome(W, k), b2 = W.biomeAt(x, y - 150);
         if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         /* the four legs, and room to stand beside them */
         for (var ty = y - 12; ty <= y + 16 && !bad; ty += 14) {
@@ -60388,7 +60423,7 @@ ul.tips li{margin-bottom:3px}
           }
         }
         if (bad || crowd > 30) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         this.spot = { x: x, y: y };
         return this.spot;
@@ -60928,7 +60963,7 @@ ul.tips li{margin-bottom:3px}
           }
         }
         if (bad || crowd > 26) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         this.spot = { x: x, y: y };
         return this.spot;
@@ -63315,7 +63350,7 @@ ul.tips li{margin-bottom:3px}
         if (bad) continue;
         /* something that is not grass or flowers plainly on the blanket */
         if (NF.inside(x - 66, x + 66, y - 36, y + 38)) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
         for (var gx = gx0; gx <= gx1 && !bad; gx++) {
@@ -63799,7 +63834,7 @@ ul.tips li{margin-bottom:3px}
         }
         if (bad) continue;
         if (NF.inside(x - 40, x + 40, y - 24, y + 20)) continue;
-        if (W.biomeAt(x, y) !== 'meadow') continue;
+        if (GG.ringBiome(W, k) !== 'meadow') continue;
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
         for (var gx = gx0; gx <= gx1 && !bad; gx++) {
           for (var gy = gy0; gy <= gy1 && !bad; gy++) {
@@ -65266,7 +65301,7 @@ ul.tips li{margin-bottom:3px}
         }
         if (bad) continue;
         if (NF.inside(x - 46, x + 46, y - 24, y + 16)) continue;
-        var bm = W.biomeAt(x, y);
+        var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
         var un = [];
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
@@ -65728,6 +65763,9 @@ ul.tips li{margin-bottom:3px}
   'use strict';
 
   var TAU = Math.PI * 2;
+  /* v1.67.1: worked out a second after the ice art table (45 frames), so
+     the two never land on the same frame */
+  var WAIT = 75;
   var REACH = 50, HINT = 380, CW = 600, CH = 380, HIT = 60, EXTRA = 2, PAY_ALL = 2, PAY_SOME = 1;
   var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var TREES = { tree: 1, appleTree: 1 };
@@ -65859,7 +65897,7 @@ ul.tips li{margin-bottom:3px}
        been in the garden a moment, and again only if the props change */
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
-      if (!W || !H || !W.props || this._ticks < 45) return null;
+      if (!W || !H || !W.props || this._ticks < WAIT) return null;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null;
       var key = ice ? Math.round(ice.x) + ',' + Math.round(ice.y) : '';
       if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
@@ -65895,7 +65933,7 @@ ul.tips li{margin-bottom:3px}
         }
         if (bad) continue;
         if (NF.inside(x - 30, x + 30, y - 16, y + 14)) continue;
-        var bm = W.biomeAt(x, y);
+        var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
         var un = [], tr = null;
         var gx0 = Math.floor((x - 220) / BS), gx1 = Math.floor((x + 220) / BS), gy0 = Math.floor((y - 220) / BS), gy1 = Math.floor((y + 220) / BS);
@@ -65952,7 +65990,7 @@ ul.tips li{margin-bottom:3px}
     },
     update: function (dt) {
       if (!GG.World) return;
-      if (this._ticks < 45) { this._ticks++; return; }
+      if (this._ticks < WAIT) { this._ticks++; return; }
       var D = this.peek();
       if (D && (D.hinted || D.n > 0)) return;
       this._hintT -= dt;
@@ -75209,17 +75247,22 @@ ul.tips li{margin-bottom:3px}
        in the garden would otherwise make all at once. Each depends only on
        the date or on the world's props, and is made again by itself if they
        change, so every answer is exactly what it would have been. */
-    if (++_titleN > 2 && _cacheStep < WARM_CACHES.length) { WARM_CACHES[_cacheStep++](W); busy = true; }
+    /* v1.67.1: a step that returns true has more to do, and is called
+       again next frame */
+    if (++_titleN > 2 && _cacheStep < WARM_CACHES.length) { if (WARM_CACHES[_cacheStep](W) !== true) _cacheStep++; busy = true; }
     if (!busy) _warmDone = true;
   }
   var _cacheStep = 0, _titleN = 0, WARM_CACHES = [
     function () { if (GG.Sun && GG.Sun.today) GG.Sun.today(); },
     function () { if (GG.Sun && GG.Sun.noon) GG.Sun.noon(); },
     function (W) { if (GG.houseBins) GG.houseBins(W); },
-    function (W) { if (GG.houseSolid) GG.houseSolid(W); }
+    function (W) { if (GG.houseSolid) GG.houseSolid(W); },
+    /* v1.67.1: the place at each spot round the house, a few ms a frame */
+    function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); }
   ];
 
   /* ---------- loop ---------- */
+  var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
   function loop(now) {
     requestAnimationFrame(loop);
     var _frameT0 = performance.now();
@@ -75275,8 +75318,14 @@ ul.tips li{margin-bottom:3px}
     }
     /* paint the next patch of ground before she walks onto it */
     /* v1.65.1: not on a frame that has already had a lot to do (the very
-       first one in the garden, say): the ground ahead waits a frame */
-    if (!paused && scene === 'world' && GG.World.prewarm && dt < 0.034 && performance.now() - _frameT0 < 30) {
+       first one in the garden, say): the ground ahead waits a frame.
+       v1.67.1: "a lot" is measured against this phone's usual frame: more
+       than twice its running average (and at least 12 ms), or 30 ms. A
+       slow phone, whose every frame is busy, still paints ahead as before. */
+    var _work = performance.now() - _frameT0;
+    var _spare = _work < Math.min(30, Math.max(12, _workAvg * 2));
+    _workAvg += (Math.min(_work, 50) - _workAvg) * 0.05;
+    if (!paused && scene === 'world' && GG.World.prewarm && dt < 0.034 && _spare) {
       var pdx = lastCamX === null ? 0 : cam.x - lastCamX, pdy = lastCamY === null ? 0 : cam.y - lastCamY;
       lastCamX = cam.x; lastCamY = cam.y;
       GG.World.prewarm(cam, GG.view.w, GG.view.h, pdx, pdy);

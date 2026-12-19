@@ -133,6 +133,33 @@
     RING = c;
     return c;
   };
+  /* v1.67.1: the place (W.biomeAt) at each spot of the ring round the
+     house, worked out once and kept. The things to do near the house each
+     walk this same ring and ask for the place at spot after spot; the
+     answer depends only on the world as it was built (its water and the
+     map), never on the props, so it is kept until the world is built again
+     (a new water mask). warmRingBiome works out the next few on the title. */
+  GG.ringBiome = function (W, k) {
+    var m = W._ringBio;
+    if (!m || m.mask !== W.mask) m = W._ringBio = { mask: W.mask, b: new Array(GG.houseRing().length), next: 0 };
+    var v = m.b[k];
+    if (v === undefined) { var R = RING || GG.houseRing(), H = W.HOUSE; v = m.b[k] = W.biomeAt(H.x + R[k][1], H.y + R[k][2]); }
+    return v;
+  };
+  /* up to ms milliseconds of them; true while there are more to do */
+  GG.warmRingBiome = function (W, ms) {
+    if (!W || !W.mask || !W.HOUSE) return false;
+    var R = GG.houseRing();
+    if (!W._ringBio || W._ringBio.mask !== W.mask) GG.ringBiome(W, 0);
+    var m = W._ringBio, b = m.b, t0 = performance.now(), n = 0, all = 0;
+    while (m.next < R.length) {
+      if (b[m.next] === undefined) GG.ringBiome(W, m.next);
+      m.next++;
+      if (++all >= 1500) break;
+      if (++n >= 64) { n = 0; if (performance.now() - t0 >= ms) break; }
+    }
+    return m.next < R.length;
+  };
   /* [first, one past the last] of the spots with dmin <= d <= dmax */
   GG.ringSpan = function (R, dmin, dmax) {
     var lo = 0, hi = R.length, m;

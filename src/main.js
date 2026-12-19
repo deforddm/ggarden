@@ -1584,17 +1584,22 @@
        in the garden would otherwise make all at once. Each depends only on
        the date or on the world's props, and is made again by itself if they
        change, so every answer is exactly what it would have been. */
-    if (++_titleN > 2 && _cacheStep < WARM_CACHES.length) { WARM_CACHES[_cacheStep++](W); busy = true; }
+    /* v1.67.1: a step that returns true has more to do, and is called
+       again next frame */
+    if (++_titleN > 2 && _cacheStep < WARM_CACHES.length) { if (WARM_CACHES[_cacheStep](W) !== true) _cacheStep++; busy = true; }
     if (!busy) _warmDone = true;
   }
   var _cacheStep = 0, _titleN = 0, WARM_CACHES = [
     function () { if (GG.Sun && GG.Sun.today) GG.Sun.today(); },
     function () { if (GG.Sun && GG.Sun.noon) GG.Sun.noon(); },
     function (W) { if (GG.houseBins) GG.houseBins(W); },
-    function (W) { if (GG.houseSolid) GG.houseSolid(W); }
+    function (W) { if (GG.houseSolid) GG.houseSolid(W); },
+    /* v1.67.1: the place at each spot round the house, a few ms a frame */
+    function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); }
   ];
 
   /* ---------- loop ---------- */
+  var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
   function loop(now) {
     requestAnimationFrame(loop);
     var _frameT0 = performance.now();
@@ -1650,8 +1655,14 @@
     }
     /* paint the next patch of ground before she walks onto it */
     /* v1.65.1: not on a frame that has already had a lot to do (the very
-       first one in the garden, say): the ground ahead waits a frame */
-    if (!paused && scene === 'world' && GG.World.prewarm && dt < 0.034 && performance.now() - _frameT0 < 30) {
+       first one in the garden, say): the ground ahead waits a frame.
+       v1.67.1: "a lot" is measured against this phone's usual frame: more
+       than twice its running average (and at least 12 ms), or 30 ms. A
+       slow phone, whose every frame is busy, still paints ahead as before. */
+    var _work = performance.now() - _frameT0;
+    var _spare = _work < Math.min(30, Math.max(12, _workAvg * 2));
+    _workAvg += (Math.min(_work, 50) - _workAvg) * 0.05;
+    if (!paused && scene === 'world' && GG.World.prewarm && dt < 0.034 && _spare) {
       var pdx = lastCamX === null ? 0 : cam.x - lastCamX, pdy = lastCamY === null ? 0 : cam.y - lastCamY;
       lastCamX = cam.x; lastCamY = cam.y;
       GG.World.prewarm(cam, GG.view.w, GG.view.h, pdx, pdy);

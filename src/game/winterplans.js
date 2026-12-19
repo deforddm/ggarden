@@ -255,7 +255,7 @@
           }
         }
         if (bad || crowd > 30) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         this.spot = { x: x, y: y };
         return this.spot;

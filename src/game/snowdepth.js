@@ -112,7 +112,7 @@
           if (x > s.cx - s.mw / 2 - 40 && x < s.cx + s.mw / 2 + 40 && y > s.by - s.mh - 40 && y < s.by + 40) { inSlot = true; break; }
         }
         if (inSlot || W.isWater(x, y) || W.blocked(x, y, 40)) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         var crowd = 0, bad = false;
         var gx0 = Math.floor((x - 75) / BS), gx1 = Math.floor((x + 75) / BS), gy0 = Math.floor((y - 75) / BS), gy1 = Math.floor((y + 75) / BS);

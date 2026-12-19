@@ -553,7 +553,7 @@
         if (bad) continue;
         /* something that is not grass or flowers plainly on the blanket */
         if (NF.inside(x - 66, x + 66, y - 36, y + 38)) continue;
-        var b = W.biomeAt(x, y);
+        var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
         for (var gx = gx0; gx <= gx1 && !bad; gx++) {

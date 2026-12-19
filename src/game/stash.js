@@ -56,6 +56,9 @@
   'use strict';
 
   var TAU = Math.PI * 2;
+  /* v1.67.1: worked out a second after the ice art table (45 frames), so
+     the two never land on the same frame */
+  var WAIT = 75;
   var REACH = 50, HINT = 380, CW = 600, CH = 380, HIT = 60, EXTRA = 2, PAY_ALL = 2, PAY_SOME = 1;
   var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var TREES = { tree: 1, appleTree: 1 };
@@ -187,7 +190,7 @@
        been in the garden a moment, and again only if the props change */
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
-      if (!W || !H || !W.props || this._ticks < 45) return null;
+      if (!W || !H || !W.props || this._ticks < WAIT) return null;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null;
       var key = ice ? Math.round(ice.x) + ',' + Math.round(ice.y) : '';
       if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
@@ -223,7 +226,7 @@
         }
         if (bad) continue;
         if (NF.inside(x - 30, x + 30, y - 16, y + 14)) continue;
-        var bm = W.biomeAt(x, y);
+        var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
         var un = [], tr = null;
         var gx0 = Math.floor((x - 220) / BS), gx1 = Math.floor((x + 220) / BS), gy0 = Math.floor((y - 220) / BS), gy1 = Math.floor((y + 220) / BS);
@@ -280,7 +283,7 @@
     },
     update: function (dt) {
       if (!GG.World) return;
-      if (this._ticks < 45) { this._ticks++; return; }
+      if (this._ticks < WAIT) { this._ticks++; return; }
       var D = this.peek();
       if (D && (D.hinted || D.n > 0)) return;
       this._hintT -= dt;

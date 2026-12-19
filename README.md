@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.67.0)
+## Since v1.24 (to v1.67.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -724,6 +724,19 @@ checks something happens.
   (Scientific American; Jacobs & Liman 1991; UC Berkeley 2017; National
   Wildlife Federation 2008; Leaver et al. 2007; NPS; Penn State Extension).
   `tests167/stash.js` (outside the repo).
+* **Smoother first seconds (v1.67.1)** - `GG.ringBiome(W, k)` (util.js)
+  keeps `W.biomeAt` for each spot of `GG.houseRing()`, keyed on the water
+  mask (a new world, a new list); the nine ring finders (clouds, galls,
+  iceart, seedtower, shadowstick, snowdepth, stash, trailcam, winterplans)
+  ask it instead. `GG.warmRingBiome(W, ms)` fills it on the title as the
+  last `WARM_CACHES` step (a step that returns true is called again next
+  frame). The stash is worked out at 75 garden frames (`WAIT`), the ice
+  art table at 45. The ground prewarm skips a frame whose work so far is
+  over twice the running average (`_workAvg`, at least 12 ms) or 30 ms.
+  `tests1671/ring.js` (outside the repo): every kept place equals biomeAt,
+  all kept before Play after 60 title frames, and every station's spot is
+  the same as 1.67.0 with and without habitats and after 3, 8 or 60 title
+  frames.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

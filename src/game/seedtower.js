@@ -154,7 +154,7 @@
           if (x > s.cx - s.mw / 2 - 70 && x < s.cx + s.mw / 2 + 70 && y > s.by - s.mh - 170 && y < s.by + 70) bad = true;
         }
         if (bad) continue;
-        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 150);
+        var b = GG.ringBiome(W, k), b2 = W.biomeAt(x, y - 150);
         if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         /* the four legs, and room to stand beside them */
         for (var ty = y - 12; ty <= y + 16 && !bad; ty += 14) {

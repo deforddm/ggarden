@@ -267,7 +267,7 @@
         }
         if (bad) continue;
         if (NF.inside(x - 46, x + 46, y - 24, y + 16)) continue;
-        var bm = W.biomeAt(x, y);
+        var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
         var un = [];
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);

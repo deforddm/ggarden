@@ -112,7 +112,7 @@
         if (bad) continue;
         /* v1.54.1: every test is still made and all must pass, so the spot
            is the same; the cheaper place test now goes before the tape's */
-        var b = W.biomeAt(x, y), b2 = W.biomeAt(x, y - 100);
+        var b = GG.ringBiome(W, k), b2 = W.biomeAt(x, y - 100);
         if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
         /* the stick, and the tape running up the screen (north) from its foot */
         for (var ty = y + 10; ty >= y - 110 && !bad; ty -= 20) {

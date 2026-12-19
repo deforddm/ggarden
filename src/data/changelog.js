@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.67.0';
+  GG.VERSION = '1.67.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.67.1', title: 'Smoother first seconds',
+      lines: [
+        'While the title shows, the garden now works out what sort of ground lies all round your house, so the things to do near it find their places more quickly.',
+        'The squirrel\u2019s stump is worked out a second after the ice art table, so the two never make the same moment stutter.',
+        'And when a moment is already busier than usual, painting the ground ahead waits for the next one.'
+      ]
+    },
     {
       v: '1.67.0', title: 'The squirrel\u2019s stash',
       lines: [
