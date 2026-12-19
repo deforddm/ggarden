@@ -337,6 +337,7 @@
     if (GG.Tracks) GG.Tracks.update(dt, P);   // v1.32: animal tracks in the mud
     if (GG.Rocks) GG.Rocks.update(dt, P);   // v1.33: rocks to test
     if (GG.Leaves) GG.Leaves.update(dt, P);   // v1.34: fallen leaves
+    if (GG.Twigs) GG.Twigs.update(dt, P);     // v1.52: and twigs in winter
     if (GG.Polish) GG.Polish.update(dt, P);   // v1.23
 
     GG.Orchard.update(dt);
@@ -1879,6 +1880,7 @@
     if (GG.Tracks) GG.Tracks.init();   // v1.32: animal tracks
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
+    if (GG.Twigs) GG.Twigs.init();     // v1.52: winter twigs
     if (GG.FeederWatch) GG.FeederWatch.init();   // v1.41: Feeder Watch
     if (GG.IcePond) GG.IcePond.init();   // v1.42: under the ice
     if (GG.ConeFeeder) GG.ConeFeeder.init();   // v1.45: pine cone feeders

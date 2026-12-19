@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.51.1)
+## Since v1.24 (to v1.52.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -349,6 +349,18 @@ checks something happens.
   the same answers (`tests1511/biome-same.js`, `tests1511/softbox.js`);
   biomeAt about half the time; Play-to-garden in the harness 513-523 to
   426-437 ms; world props and frames identical.
+* **Winter twigs (v1.52)** - `src/game/twigs.js` (`GG.Twigs`, data
+  `GG.TWIGS`, pictures `GG.TwigArt`), card `#screen-twigs`. In winter
+  (`Snow.season()`), at a leaf spot under one of the eight trees that drop
+  their leaves, once the leaf is worked out today a twig lies beside it
+  (`Twigs.takes`/`lies`); the leaf spot's button, prompt, tap and drawing
+  hand over to it, so the button chain in main.js is unchanged. Kit: pairs
+  (opposite or alternate), hand lens (a bud), the tip, the twig. 2 sparkles
+  the first time each tree's twig is worked out; the Tree Book leaf page
+  shows the twig once found. `Save.data.twigs`. Sources: Virginia Tech
+  Dendrology, Natural Resources Canada, Oregon State Trees of the PNW, NDSU,
+  Virginia Cooperative Extension, Univ. of Kentucky, Ohio State, Nebraska
+  Extension. `tests152/twigs.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

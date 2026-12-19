@@ -121,8 +121,12 @@
     },
 
     /* ---------- the button and the prompt ---------- */
-    labelOf: function (p) { return ['LOOK', 'at the ' + bit(this.leafOf(p) || 'x')]; },
+    labelOf: function (p) {
+      if (GG.Twigs && GG.Twigs.takes(p)) return GG.Twigs.labelOf(p);   // v1.52: the winter twig beside it
+      return ['LOOK', 'at the ' + bit(this.leafOf(p) || 'x')];
+    },
     promptOf: function (p) {
+      if (GG.Twigs && GG.Twigs.takes(p)) return GG.Twigs.promptOf(p);
       var id = this.leafOf(p);
       if (this.doneToday(p)) {
         return 'You worked this one out today: ' + (id ? aTree(id) : 'a tree') + '. Another ' + bit(id) + ' will fall here tomorrow';
@@ -130,6 +134,7 @@
       return 'Tap to pick up the ' + bit(id) + ' and find out which tree it fell from';
     },
     act: function (p) {
+      if (GG.Twigs && GG.Twigs.takes(p)) { this.tapped = null; GG.Twigs.act(p); return; }
       GG.Input.clearTarget();
       this.tapped = null;
       GG.Sfx.click();
@@ -206,6 +211,8 @@
       if (wh.indexOf(c.p.pool) < 0) wh.push(c.p.pool);
       c.fresh = first;
       c.said = 'Yes! It fell from ' + aTree(c.id) + '. ' + (first ? 'It has a page in your Tree Book now.' : 'It is in your Tree Book.');
+      /* v1.52: in winter a twig lies beside it too */
+      if (GG.Twigs && GG.Twigs.takes(c.p)) c.said += ' And look: a twig has fallen beside it. In winter its buds can tell you the tree too!';
       this.view = c.id;
       GG.Save.save();
       if (first && GG.Sfx.unlocked) GG.Sfx.unlocked(); else GG.Sfx.click();
@@ -514,6 +521,7 @@
         if (this._pics.size > 48) this._pics.delete(this._pics.keys().next().value);
       }
       c.drawImage(e, x - w / 2, y - h / 2, w, h);
+      if (GG.Twigs && GG.Twigs.lies(p)) GG.Twigs.drawSpot(c, x, y, p, t);   // v1.52
       if (!this.doneToday(p)) {
         var ph = (t || 0) * 1.7 + p.seed * 9, k = 0.5 + 0.5 * Math.sin(ph);
         var sx = x + 8 + Math.sin(p.seed * 20) * 3, sy = y - 10, rr = 2 + k * 4.5;

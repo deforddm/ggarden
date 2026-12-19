@@ -717,6 +717,24 @@
       det.appendChild(sc);
       GG.LeafArt.shape(sc.getContext('2d'), k, 0, 0, 640, 300);
       inf.facts.forEach(function (f, i) { line(i ? 'And' : 'Did you know?', f); });
+      /* v1.52: its winter twig, once she has worked that out too */
+      var TW = GG.Twigs;
+      if (TW && TW.info(k) && TW.has(k)) {
+        var tw = TW.info(k);
+        var tc = GG.el('canvas'); tc.id = 'twig-art';
+        tc.width = 640; tc.height = 220;
+        tc.style.width = '100%'; tc.style.height = 'auto'; tc.style.borderRadius = '14px'; tc.style.margin = '8px 0 4px';
+        det.appendChild(tc);
+        TW.drawStage(tc, k, null, true);
+        line('In winter', tw.tell);
+        var tt = GG.el('div', 'rk-booktable');
+        tt.appendChild(GG.el('b', null, 'Its winter twig'));
+        var ttab = GG.el('div', 'rk-table');
+        TW.fillTable(ttab, k);
+        tt.appendChild(ttab);
+        det.appendChild(tt);
+        tw.facts.forEach(function (f) { line('Twig fact', f); });
+      }
       line('Be kind', 'Pick up leaves that have fallen, and leave the growing ones on the tree.');
     },
 

@@ -650,6 +650,47 @@
       <footer><button class="btn primary grow" id="lf-back" data-close="screen-leaves">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.52: winter twigs (src/game/twigs.js fills it) -->
+  <div class="panel hidden" id="screen-twigs">
+    <div class="sheet">
+      <header><h2>Winter Twigs</h2><button class="x" data-close="screen-twigs">&times;</button></header>
+      <div class="body">
+        <div id="tw-card">
+          <canvas id="tw-stage" width="600" height="300"></canvas>
+          <div id="tw-qrow">
+            <div class="kick" id="tw-kick"></div>
+            <div id="tw-q"></div>
+            <div id="tw-hint"></div>
+          </div>
+          <div class="lf-sub">Your twig kit</div>
+          <div id="tw-kit"></div>
+          <ul id="tw-notes"></ul>
+          <div class="lf-sub">Which tree is it?</div>
+          <div id="tw-acts"></div>
+          <div id="tw-say"></div>
+        </div>
+        <div id="tw-info">
+          <div id="tw-infotop">
+            <canvas id="tw-pic" width="112" height="112"></canvas>
+            <div class="grow">
+              <div id="tw-name"></div>
+              <div id="tw-kind">Its twig in winter</div>
+            </div>
+          </div>
+          <div id="tw-tell"></div>
+          <div id="tw-table" class="rk-table"></div>
+          <ul id="tw-facts"></ul>
+          <div id="tw-book"></div>
+        </div>
+        <div class="favhead">How to read a twig</div>
+        <ol id="tw-rules"></ol>
+        <div class="favhead">Winter twigs you have worked out</div>
+        <div class="note" id="tw-count" style="margin:0 2px 8px"></div>
+        <div id="tw-kinds"></div>
+      </div>
+      <footer><button class="btn primary grow" id="tw-back" data-close="screen-twigs">Back to the garden</button></footer>
+    </div>
+  </div>
   <div class="panel hidden" id="screen-rank">
     <div id="rank-card">
       <div id="rank-kicker">You went up a rank!</div>
@@ -925,6 +966,7 @@
 <script src="src/game/tracks.js"></script>
 <script src="src/game/rocks.js"></script>
 <script src="src/game/leaves.js"></script>
+<script src="src/game/twigs.js"></script>
 <script src="src/game/feederwatch.js"></script>
 <script src="src/game/icepond.js"></script>
 <script src="src/game/brush.js"></script>

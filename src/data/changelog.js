@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.51.1';
+  GG.VERSION = '1.52.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.52.0', title: 'Winter twigs',
+      lines: [
+        'In winter, the trees that drop their leaves have a new puzzle. When you have worked out the leaf under one of them, look again: a twig has fallen beside it.',
+        'With no leaves on the trees, the buds are your clues. Are they in pairs, or do they take turns up the twig? What do they look like through your hand lens? What is at the tip, and what is the twig itself like? Then pick the tree.',
+        'Each new tree is worth 2 sparkles, and its winter twig goes on that tree\u2019s page in your Tree Book. There are 8 to find, from the bigleaf maple to the cherry.'
+      ]
+    },
     {
       v: '1.51.1', title: 'Quicker look-ups',
       lines: [
