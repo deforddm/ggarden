@@ -563,6 +563,25 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.64: the gall detective (src/game/galls.js fills it) -->
+  <div class="panel hidden" id="screen-gall">
+    <div class="sheet">
+      <header><h2>The Gall Detective</h2><button class="x" data-close="screen-gall">&times;</button></header>
+      <div class="body">
+        <div id="gl-prog"></div>
+        <canvas id="gl-stage" width="600" height="380"></canvas>
+        <div id="gl-say"></div>
+        <div id="gl-acts" class="hidden"></div>
+        <button class="btn primary hidden" id="gl-cut">Cut it open</button>
+        <button class="btn primary hidden" id="gl-next">Next gall</button>
+        <div class="note" id="gl-note"></div>
+        <div id="gl-look"></div>
+        <div class="favhead">About goldenrod galls</div>
+        <ul id="gl-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-gall">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.63: cloud spotting (src/game/clouds.js fills it) -->
   <div class="panel hidden" id="screen-cloud">
     <div class="sheet">
@@ -1224,6 +1243,7 @@
 <script src="src/game/lichens.js"></script>
 <script src="src/game/evergreens.js"></script>
 <script src="src/game/clouds.js"></script>
+<script src="src/game/galls.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

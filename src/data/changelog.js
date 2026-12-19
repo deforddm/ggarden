@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.63.1';
+  GG.VERSION = '1.64.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.64.0', title: 'The gall detective',
+      lines: [
+        'From October to March, a clump of old goldenrod stalks stands in the meadow north of your house. The round brown lumps on them are galls, and each one was the winter home of a tiny fly larva.',
+        'Every day there are five galls to solve. Look at the outside first: is it still sealed, did a woodpecker chisel a neat hole, or did a chickadee tear its way in?',
+        'Then cut it open and see. Is the fly larva still at home, waiting for spring? Or is there a surprise inside?',
+        'Your first day as a gall detective is worth 2 sparkles, and every day after that is worth 1 more.'
+      ]
+    },
     {
       v: '1.63.1', title: 'A lighter sky',
       lines: [

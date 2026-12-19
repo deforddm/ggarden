@@ -1406,6 +1406,20 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.64: the gall detective */
+#gl-prog{font-weight:800;font-size:13px;opacity:.75;margin:0 2px 6px}
+#gl-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#d6d8cc;-webkit-user-select:none;user-select:none}
+#gl-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#gl-acts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+#gl-acts .btn{flex:1 1 30%;min-width:92px;display:flex;flex-direction:column;align-items:center;line-height:1.15;white-space:normal}
+#gl-acts .btn small{font-size:11.5px;font-weight:700;opacity:.85}
+#gl-acts .btn:disabled{opacity:.6}
+#gl-acts .btn.right{opacity:1;background:var(--gloss),linear-gradient(#9be39a,#4fbf55);border-color:#e4ffe0}
+#gl-cut,#gl-next{display:block;width:100%;margin:2px 0 10px}
+#gl-note{margin:0 2px 8px}
+#gl-look{font-size:13.5px;line-height:1.45;font-weight:700;background:#f4efe0;border-left:4px solid #c29a4f;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+#gl-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#gl-facts li{margin-bottom:4px}
 /* v1.63: cloud spotting */
 #cl-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#8fc0ea;-webkit-user-select:none;user-select:none}
 #cl-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

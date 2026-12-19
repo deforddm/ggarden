@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.63.1)
+## Since v1.24 (to v1.64.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -623,6 +623,21 @@ checks something happens.
   solid plainly on the blanket at once (`houseSolid`); warm run 6.9 to 2.0
   ms, same spot. Pixels: the skies differ by at most a few levels on a few
   hundred anti-aliased edge pixels of the treetops.
+* **The gall detective (v1.64)** - `src/game/galls.js` (`GG.Galls`). From
+  October to March (`season()`, `force` for tests) a drawn clump of dry
+  goldenrod stalks with galls stands on the first open meadow spot
+  360-1100 px from the house in the shared ring order, clear of the other
+  stations and the blanket, with nothing but grass and flowers at its foot
+  and nothing tall just in front or behind. The card (`#screen-gall`,
+  `gl-` ids) shows five galls a real day, made big: sealed (a fly's has the
+  pinhead dark spot of its exit tunnel), a crisp chiselled woodpecker hole,
+  or an untidy chickadee tear. She says what happened from the outside
+  (one retry), then cuts it open: the fly larva at home with its tunnel,
+  an empty room, or a wasp or beetle larva. Birds' galls are drawn bigger
+  and wasps' smaller. `Save.data.galls` { k, n, fates, hinted }; 2
+  sparkles the first day, then 1 a day. Sources: UW-Madison Extension,
+  Wisconsin Horticulture, "Goldenrod gall fly"; Northern Woodlands, "The
+  Outside Story: Goldenrod galls". `tests164/galls.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
