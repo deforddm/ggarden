@@ -1497,9 +1497,11 @@
     var vw = GG.view.w, vh = GG.view.h;
     if (!(vw > 0) || !(vh > 0)) return;
     var c0 = { x: GG.clamp(P.x - vw / 2, 0, W.W - vw), y: GG.clamp(P.y - vh / 2 - 12, 0, W.H - vh) };
-    if (W.warmAhead(c0, vw, vh)) return;
-    if (GG.Snow && GG.Snow.warm && GG.Snow.warm(c0, vw, vh)) return;
-    _warmDone = true;
+    var busy = W.warmAhead(c0, vw, vh) || !!(GG.Snow && GG.Snow.warm && GG.Snow.warm(c0, vw, vh));
+    /* v1.61.1: and, alongside, the pictures of the plants and stones in
+       that view, so the first frames in the garden only stamp them */
+    if (W.warmSprites && W.warmSprites(c0, vw, vh, GG.matOf ? GG.matOf(ctx).a : 0)) busy = true;
+    if (!busy) _warmDone = true;
   }
 
   /* ---------- loop ---------- */

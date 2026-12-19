@@ -4017,6 +4017,12 @@
      same clock and the same limit of new pictures in any one frame */
   GG.stampNow = function () { return stampTick; };
   GG.stampTake = function () { if (buildsNow >= BUILDS_PER_FRAME) return false; buildsNow++; return true; };
+  /* v1.61.1: how many new pictures may still be made this frame, and
+     whether a kind of prop is drawn from pictures at all (for the title's
+     warming of the first garden's pictures, in world.js) */
+  GG.stampRoom = function () { return BUILDS_PER_FRAME - buildsNow; };
+  var STAMPED_SET = {};
+  GG.isStamped = function (type) { return STAMPED_SET[type] === 1; };
   /* box: null = let it measure itself (a roomy scratch picture, trimmed)
      opts (v1.25.1): step = size steps in px (default 3), max = most
      pictures kept for this prop (default SPRITE_MAX) */
@@ -4109,6 +4115,7 @@
     STORES.push(self);
     box = box || [3, 4.6, 1.4];
     STAMPED.push(name);
+    STAMPED_SET[name] = 1;
     function build(rb, look, sc, col, p) {
       /* the foot sits on a whole pixel row of the picture, so every strip
          lands on whole rows of the screen */

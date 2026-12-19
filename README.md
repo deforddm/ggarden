@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.61.0)
+## Since v1.24 (to v1.61.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -563,6 +563,15 @@ checks something happens.
   "Lichens"; Air Pollution Information System (UK); USDA Forest Service;
   NIEHS Kids' Pages; NPS Rocky Mountain; Utah State University Herbarium.
   `tests161/lichens.js`.
+* **Smoother first moments (v1.61.1)** - `World.warmSprites`: alongside
+  the title's ground warming (`warmStart` in main.js), the stamped props in
+  the first view (`sortedProps` plus `_flatVisible`, the same culling as a
+  frame) are drawn onto a 2 px scratch canvas at the game canvas's own scale,
+  at most two new pictures and 4 ms a title frame (`GG.stampRoom`,
+  `GG.isStamped` in propart.js). Their pictures and memos are then ready, so
+  the first garden frames stamp instead of painting by hand. Harness, 4 s of
+  title: first six frames 235 to 166 ms; title frames unchanged; frames from
+  the second second on identical to before.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

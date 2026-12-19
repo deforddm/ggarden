@@ -4485,9 +4485,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.61.0';
+  GG.VERSION = '1.61.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.61.1', title: 'Smoother first moments',
+      lines: [
+        'While the title is showing, the game now gets the pictures of the plants, flowers and stones around your house ready, a few at a time.',
+        'So the first moments in the garden after you press Play take about a quarter less work to draw. Everything looks just as it did.'
+      ]
+    },
     {
       v: '1.61.0', title: 'The lichen stone',
       lines: [
@@ -30044,6 +30051,12 @@ ul.tips li{margin-bottom:3px}
      same clock and the same limit of new pictures in any one frame */
   GG.stampNow = function () { return stampTick; };
   GG.stampTake = function () { if (buildsNow >= BUILDS_PER_FRAME) return false; buildsNow++; return true; };
+  /* v1.61.1: how many new pictures may still be made this frame, and
+     whether a kind of prop is drawn from pictures at all (for the title's
+     warming of the first garden's pictures, in world.js) */
+  GG.stampRoom = function () { return BUILDS_PER_FRAME - buildsNow; };
+  var STAMPED_SET = {};
+  GG.isStamped = function (type) { return STAMPED_SET[type] === 1; };
   /* box: null = let it measure itself (a roomy scratch picture, trimmed)
      opts (v1.25.1): step = size steps in px (default 3), max = most
      pictures kept for this prop (default SPRITE_MAX) */
@@ -30136,6 +30149,7 @@ ul.tips li{margin-bottom:3px}
     STORES.push(self);
     box = box || [3, 4.6, 1.4];
     STAMPED.push(name);
+    STAMPED_SET[name] = 1;
     function build(rb, look, sc, col, p) {
       /* the foot sits on a whole pixel row of the picture, so every strip
          lands on whole rows of the screen */
@@ -41050,6 +41064,37 @@ ul.tips li{margin-bottom:3px}
       if (!best || (this.chunks && this.chunks.size >= this._chunkCap())) return false;
       this._job = this._chunkJob(best[0], best[1]);
       this._chunkStep(this._job);
+      return true;
+    },
+
+    /* v1.61.1: once the ground is warm, the title goes on to make the
+       pictures of the plants and stones she will see first, a few a frame
+       (only while the frame has room for new pictures, and never painting
+       one the slow way), by drawing them onto a tiny scratch canvas at the
+       garden's own scale. The first frames in the garden then stamp them
+       instead of painting each one by hand. Returns false when done. */
+    warmSprites: function (cam, vw, vh, sc) {
+      if (!GG.isStamped || !GG.stampRoom || !(sc > 0)) return false;
+      var S = this._ws;
+      if (!S || S.sc !== sc || S.x !== cam.x || S.y !== cam.y || S.props !== this.props) {
+        if (this._pcount !== this.props.length) this.reindex();
+        var all = this.sortedProps(cam, vw, vh).slice();
+        this._flatVisible(cam, vw, vh, all);
+        var list = [];
+        for (var i = 0; i < all.length; i++) if (GG.isStamped(all[i].type) && GG.Props[all[i].type]) list.push(all[i]);
+        var cv = document.createElement('canvas');
+        cv.width = cv.height = 2;
+        S = this._ws = { sc: sc, x: cam.x, y: cam.y, props: this.props, list: list, i: 0, c: cv.getContext('2d') };
+      }
+      if (S.i >= S.list.length) return false;
+      var c = S.c, t0 = performance.now(), P = GG.Props;
+      c.setTransform(sc, 0, 0, sc, 0, 0);
+      /* two new pictures a frame at most, and a few milliseconds, so the
+         title itself never stutters; it keeps the rest of the room */
+      while (S.i < S.list.length && GG.stampRoom() > 8 && performance.now() - t0 < 4) {
+        var p = S.list[S.i++];
+        P[p.type](c, p.x - cam.x, p.y - cam.y, p.r, 0, p.seed, p.col || p.label, p);
+      }
       return true;
     },
 
@@ -70582,9 +70627,11 @@ ul.tips li{margin-bottom:3px}
     var vw = GG.view.w, vh = GG.view.h;
     if (!(vw > 0) || !(vh > 0)) return;
     var c0 = { x: GG.clamp(P.x - vw / 2, 0, W.W - vw), y: GG.clamp(P.y - vh / 2 - 12, 0, W.H - vh) };
-    if (W.warmAhead(c0, vw, vh)) return;
-    if (GG.Snow && GG.Snow.warm && GG.Snow.warm(c0, vw, vh)) return;
-    _warmDone = true;
+    var busy = W.warmAhead(c0, vw, vh) || !!(GG.Snow && GG.Snow.warm && GG.Snow.warm(c0, vw, vh));
+    /* v1.61.1: and, alongside, the pictures of the plants and stones in
+       that view, so the first frames in the garden only stamp them */
+    if (W.warmSprites && W.warmSprites(c0, vw, vh, GG.matOf ? GG.matOf(ctx).a : 0)) busy = true;
+    if (!busy) _warmDone = true;
   }
 
   /* ---------- loop ---------- */
