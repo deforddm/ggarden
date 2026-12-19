@@ -3987,7 +3987,7 @@
      and get their pictures on the next ones. Walking into a meadow can
      never stall on making a hundred pictures at once. */
   var BUILDS_PER_FRAME = 10, buildsNow = 0;
-  GG.stampFrame = function () { stampTick++; buildsNow = 0; };
+  GG.stampFrame = function () { stampTick++; buildsNow = 0; if (watched) watched.__mOK = false; };
   /* v1.25.3: other picture caches (the ripe crops in fruitart.js) share the
      same clock and the same limit of new pictures in any one frame */
   GG.stampNow = function () { return stampTick; };
@@ -4001,6 +4001,29 @@
      text - for every plant and stone on screen, sixty times a second, was
      the biggest single cost of drawing them. */
   var MEMO = typeof Symbol === 'function' ? Symbol('stamp') : '__stamp';
+  /* v1.43.1: the game's own canvas remembers its matrix between props.
+     Asking a canvas for its matrix makes a new object every time, and the
+     plants asked about two hundred times a frame. Every way of changing the
+     matrix is watched, so the remembered one is forgotten the moment it
+     could be wrong, and again at the start of every frame. */
+  var watched = null;
+  function matOf(c) {
+    if (c.__mOK === true) return c.__m;
+    var m = c.getTransform();
+    if (c.__mHook === true) { c.__m = m; c.__mOK = true; }
+    return m;
+  }
+  GG.watchMatrix = function (c) {
+    if (!c || c.__mHook === true || typeof c.getTransform !== 'function') return;
+    ['translate', 'scale', 'rotate', 'transform', 'setTransform', 'resetTransform', 'restore', 'reset'].forEach(function (k) {
+      var f = c[k];
+      if (typeof f !== 'function') return;
+      c[k] = function () { this.__mOK = false; return f.apply(this, arguments); };
+    });
+    c.__mOK = false;
+    c.__mHook = true;
+    watched = c;
+  };
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
     var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
@@ -4060,7 +4083,7 @@
     }
     P[name] = function (c, x, y, r, t, seed, col, p) {
       if (GG.noSprites || !c.getTransform) return paint(c, x, y, r, t, seed, col, p);
-      var m = c.getTransform();
+      var m = matOf(c);
       if (m.b || m.c || m.a !== m.d) return paint(c, x, y, r, t, seed, col, p);   // only for a plain, upright canvas
       var sc = m.a;
       var extra = '';
@@ -4100,6 +4123,7 @@
       c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
       for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
       c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
+      if (c.__mHook === true) { c.__m = m; c.__mOK = true; }   // put back exactly as it was
     };
     P[name]._paint = paint;
     P[name]._sprites = function () { return self.count; };

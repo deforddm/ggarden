@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.43.0)
+## Since v1.24 (to v1.43.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -173,6 +173,12 @@ checks something happens.
   button says BRUSH (`GG.Brush`): a puff of falling snow, a fact (Chicago
   Botanic Garden; Illinois DNR on the subnivean zone), a sparkle for the
   first six each snowfall; fresh snow covers them again. `Save.data.brush`.
+* **Less tidying up (v1.43.1)** - `GG.watchMatrix(ctx)` (propart.js, called
+  from `boot`) wraps the game context's translate, scale, rotate,
+  transform, setTransform, resetTransform, restore and reset so they forget
+  a remembered matrix; stamped props read it with `matOf(c)` and put it
+  back after drawing. `getTransform` calls (each a new DOMMatrix) at home:
+  about 225 to 19 a frame. Pictures identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

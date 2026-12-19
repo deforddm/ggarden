@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.43.0';
+  GG.VERSION = '1.43.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.43.1', title: 'Less tidying up',
+      lines: [
+        'The garden used to make about two hundred little throwaway notes every moment while drawing its plants, which the phone then had to tidy away. Now it makes about twenty, so there should be fewer tiny pauses while you play. Everything looks exactly the same.'
+      ]
+    },
     {
       v: '1.43.0', title: 'Snowy branches',
       lines: [

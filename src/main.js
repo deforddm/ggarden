@@ -1751,6 +1751,7 @@
   function boot() {
     canvas = $('game');
     ctx = canvas.getContext('2d');
+    if (GG.watchMatrix) GG.watchMatrix(ctx);   // v1.43.1: the plants ask for its matrix without making a new one each time
     /* A guest visit survives a reload, so nobody is dumped into Guin's
        garden halfway through their turn. */
     GG.Save.setSlot(GG.Save.rememberedSlot());
