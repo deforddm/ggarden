@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.59.1';
+  GG.VERSION = '1.60.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.60.0', title: 'Owl pellets',
+      lines: [
+        'In winter, look under the pine tree where the owls were calling the night before. In the daytime you might find owl pellets lying on the fallen needles!',
+        'An owl pellet is the fur and bones that an owl could not digest, coughed back up in a little ball. Pick the fur away bit by bit to find the bones inside.',
+        'Count the skulls to find out how many animals the owl ate. Then look at each skull\u2019s teeth and shape: was it a mouse or a vole, a shrew, or a small bird?',
+        'Your first pellet is worth 2 sparkles, and every day there is a new one to pick apart for 1 more.'
+      ]
+    },
     {
       v: '1.59.1', title: 'Quicker nests',
       lines: [

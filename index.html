@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.60: owl pellets (src/game/pellets.js fills it) -->
+  <div class="panel hidden" id="screen-pellet">
+    <div class="sheet">
+      <header><h2>Owl Pellets</h2><button class="x" data-close="screen-pellet">&times;</button></header>
+      <div class="body">
+        <canvas id="op-stage" width="600" height="380"></canvas>
+        <div id="op-bar"></div>
+        <div id="op-say"></div>
+        <div id="op-acts" class="hidden"></div>
+        <button class="btn primary hidden" id="op-next">Next skull</button>
+        <div class="note" id="op-note"></div>
+        <div id="op-safe"></div>
+        <div class="favhead">About owl pellets</div>
+        <ul id="op-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-pellet">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.59: the trail camera (src/game/trailcam.js fills it) -->
   <div class="panel hidden" id="screen-cam">
     <div class="sheet">
@@ -1141,6 +1159,7 @@
 <script src="src/game/treerings.js"></script>
 <script src="src/game/winterplans.js"></script>
 <script src="src/game/trailcam.js"></script>
+<script src="src/game/pellets.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

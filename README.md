@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.59.1)
+## Since v1.24 (to v1.60.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -531,6 +531,18 @@ checks something happens.
   under 34 px away) instead of making buckets of their own. Every nest,
   hole and near-house spot identical, with and without habitats in the
   yard. Harness: nests 4.6 to 2.2 ms, holes 6.8 to 4.8 ms.
+* **Owl pellets (v1.60)** - `src/game/pellets.js` (`GG.Pellets`). In snow
+  season, by day, two pellets lie on a bed of needles under the pine the
+  owls called from the night before (`GG.OwlProwl._cand`, same pick as the
+  owl prowl), at the first of ten places around its trunk with room to stand
+  in front and no low plant just in front to hide them. The card
+  (`#screen-pellet`, `op-` ids) shows one pellet a day, made big on a tray:
+  1 to 3 animals (mouse or vole, shrew, small bird), their bones under about
+  55 clumps of fur. She taps the fur away, counts the skulls, then names each
+  skull from its teeth and shape. `Save.data.pellets` { n, k, kinds, hinted };
+  2 sparkles for the first, then 1 a day. Safety note on the card. Sources:
+  Audubon; Missouri Department of Conservation; International Owl Center;
+  Barn Owl Trust; Cornell Lab. `tests160/pellets.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

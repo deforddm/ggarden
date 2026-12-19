@@ -1406,6 +1406,19 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.60: owl pellets */
+#op-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#b98a55;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+#op-bar{font-weight:900;font-size:14px;margin:8px 2px 0}
+#op-say{font-size:15px;font-weight:700;line-height:1.45;margin:6px 2px 6px;min-height:42px}
+#op-acts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+#op-acts .btn{flex:1 1 30%;min-width:90px}
+#op-acts .btn:disabled{opacity:.6}
+#op-acts .btn.right{opacity:1;background:var(--gloss),linear-gradient(#9be39a,#4fbf55);border-color:#e4ffe0}
+#op-next{display:block;width:100%;margin:2px 0 10px}
+#op-note{margin:0 2px 8px}
+#op-safe{font-size:13.5px;line-height:1.45;font-weight:700;background:#fff1e6;border-left:4px solid #e8913a;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+#op-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#op-facts li{margin-bottom:4px}
 /* v1.59: the trail camera */
 #tc-prog{font-weight:800;font-size:13px;opacity:.75;margin:0 2px 6px}
 #tc-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 380));height:auto;border-radius:10px;background:#222;-webkit-user-select:none;user-select:none}
