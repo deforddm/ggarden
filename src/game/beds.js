@@ -34,6 +34,76 @@
   }
   function bugDef(id) { return GG.BUG_BY_ID ? GG.BUG_BY_ID[id] : null; }
   /* the little bold picture of a plant, for its seed-packet stake */
+  /* v1.45.1: the parts of a bed that never move */
+  function paintBack(c, x, y, wet) {
+    var top = y - 19, front = y - 6;
+    /* shadow */
+    c.fillStyle = 'rgba(40,60,20,0.22)';
+    ell(c, x + 1, y + 1, HALF + 3, 4);
+    /* the far board and the two ends, seen over the soil */
+    c.fillStyle = '#8a5a34';
+    c.fillRect(x - HALF, top - 2, HALF * 2, 4);
+    c.fillStyle = '#b47c4c';
+    c.fillRect(x - HALF, top - 3, HALF * 2, 2);
+    /* the soil, darker when it is wet */
+    c.fillStyle = wet ? '#3d2719' : '#6e4a31';
+    c.fillRect(x - HALF + 2, top + 1, HALF * 2 - 4, front - top - 1);
+    /* v1.38: the clods as one path (they never touch) */
+    c.fillStyle = wet ? '#4b3020' : '#7d5638';
+    c.beginPath();
+    for (var k = 0; k < 6; k++) {
+      var sx = x - HALF + 5 + k * ((HALF * 2 - 10) / 5), sy = top + 4 + (k % 2) * 4;
+      c.moveTo(sx + 2.2, sy); c.ellipse(sx, sy, 2.2, 0.9, 0, 0, TAU);
+    }
+    c.fill();
+    if (wet) {
+      c.fillStyle = 'rgba(160,200,255,0.18)';
+      ell(c, x - 4, top + 6, 7, 1.6);
+    }
+    /* the ends */
+    c.fillStyle = '#9c6a3e';
+    c.fillRect(x - HALF - 1, top - 3, 3, front - top + 3);
+    c.fillRect(x + HALF - 2, top - 3, 3, front - top + 3);
+  }
+  function paintFront(c, x, y, def) {
+    var front = y - 6;
+    /* the front board, in front of the stems */
+    c.fillStyle = '#a06d40';
+    c.fillRect(x - HALF - 1, front, HALF * 2 + 2, y - front);
+    c.fillStyle = '#c48d58';
+    c.fillRect(x - HALF - 1, front, HALF * 2 + 2, 1.5);
+    c.strokeStyle = 'rgba(80,45,20,0.45)'; c.lineWidth = 0.6;
+    c.beginPath(); c.moveTo(x - HALF + 4, front + 3.5); c.lineTo(x + HALF - 6, front + 3.5); c.stroke();
+    c.fillStyle = '#6e4626';
+    c.beginPath(); c.moveTo(x - HALF + 2.2, front + 3); c.ellipse(x - HALF + 1.5, front + 3, 0.7, 0.7, 0, 0, TAU);
+    c.moveTo(x + HALF + 0.2, front + 3); c.ellipse(x + HALF - 0.5, front + 3, 0.7, 0.7, 0, 0, TAU); c.fill();
+    /* the seed-packet stake, so she can see what she planted before it comes up */
+    if (def) {
+      var kx = x + HALF - 5, ky = front - 1;
+      c.fillStyle = '#d9c29a'; c.fillRect(kx - 0.6, ky - 9, 1.2, 9);
+      c.fillStyle = '#fff8e6'; c.fillRect(kx - 3.6, ky - 15, 7.2, 7);
+      c.strokeStyle = 'rgba(120,90,50,0.6)'; c.lineWidth = 0.5; c.strokeRect(kx - 3.6, ky - 15, 7.2, 7);
+      tinyIcon(c, def, kx, ky - 11.5, 2.4);
+    }
+  }
+  var bedPics = {};
+  if (GG.onFreshPictures) GG.onFreshPictures(function () { bedPics = {}; });
+  /* how many screen pixels to a garden unit, in half steps */
+  function bedScale() {
+    var v = GG.view || {}, s = (v.zoom || 1) * Math.min(window.devicePixelRatio || 1, 2);
+    return GG.clamp(Math.ceil(s * 2) / 2, 1, 6);
+  }
+  function bedPic(key, sc, paint) {
+    var k = key + '@' + sc, p = bedPics[k];
+    if (p) return p;
+    var L = -HALF - 4, T = -27, W = HALF * 2 + 9, H = 34;
+    var cv = document.createElement('canvas');
+    cv.width = Math.ceil(W * sc); cv.height = Math.ceil(H * sc);
+    var g = cv.getContext('2d');
+    g.setTransform(sc, 0, 0, sc, -L * sc, -T * sc);
+    paint(g);
+    return (bedPics[k] = { cv: cv, L: L, T: T, W: cv.width / sc, H: cv.height / sc });
+  }
   function tinyIcon(c, def, x, y, s) {
     var B = GG.FruitArt && GG.FruitArt.blobs && GG.FruitArt.blobs[def.shape];
     if (B) { c.save(); c.translate(x, y); B(c, def, s); c.restore(); }
@@ -379,54 +449,20 @@
       var b = this.bed(i), def = plantDef(b.p);
       var wet = b.p ? b.wet > 0 : false;
       var top = y - 19, front = y - 6;
-      /* shadow */
-      c.fillStyle = 'rgba(40,60,20,0.22)';
-      ell(c, x + 1, y + 1, HALF + 3, 4);
-      /* the far board and the two ends, seen over the soil */
-      c.fillStyle = '#8a5a34';
-      c.fillRect(x - HALF, top - 2, HALF * 2, 4);
-      c.fillStyle = '#b47c4c';
-      c.fillRect(x - HALF, top - 3, HALF * 2, 2);
-      /* the soil, darker when it is wet */
-      c.fillStyle = wet ? '#3d2719' : '#6e4a31';
-      c.fillRect(x - HALF + 2, top + 1, HALF * 2 - 4, front - top - 1);
-      /* v1.38: the clods as one path (they never touch) */
-      c.fillStyle = wet ? '#4b3020' : '#7d5638';
-      c.beginPath();
-      for (var k = 0; k < 6; k++) {
-        var sx = x - HALF + 5 + k * ((HALF * 2 - 10) / 5), sy = top + 4 + (k % 2) * 4;
-        c.moveTo(sx + 2.2, sy); c.ellipse(sx, sy, 2.2, 0.9, 0, 0, TAU);
-      }
-      c.fill();
-      if (wet) {
-        c.fillStyle = 'rgba(160,200,255,0.18)';
-        ell(c, x - 4, top + 6, 7, 1.6);
-      }
-      /* the ends */
-      c.fillStyle = '#9c6a3e';
-      c.fillRect(x - HALF - 1, top - 3, 3, front - top + 3);
-      c.fillRect(x + HALF - 2, top - 3, 3, front - top + 3);
+      /* v1.45.1: in the garden the boards, soil and seed-packet stake are
+         two pictures, painted once, with the plant drawn live between them */
+      var sc = world && !GG.noSprites && c.getTransform ? bedScale() : 0;
+      if (sc) {
+        var bk = bedPic('b' + (wet ? 1 : 0), sc, function (g) { paintBack(g, 0, 0, wet); });
+        c.drawImage(bk.cv, x + bk.L, y + bk.T, bk.W, bk.H);
+      } else paintBack(c, x, y, wet);
       /* what is growing */
       this.drawPlant(c, i, x, front - 5, t, world);
       if (GG.Life) GG.Life.draw(c, i, x, y, t, world);   // v1.28
-      /* the front board, in front of the stems */
-      c.fillStyle = '#a06d40';
-      c.fillRect(x - HALF - 1, front, HALF * 2 + 2, y - front);
-      c.fillStyle = '#c48d58';
-      c.fillRect(x - HALF - 1, front, HALF * 2 + 2, 1.5);
-      c.strokeStyle = 'rgba(80,45,20,0.45)'; c.lineWidth = 0.6;
-      c.beginPath(); c.moveTo(x - HALF + 4, front + 3.5); c.lineTo(x + HALF - 6, front + 3.5); c.stroke();
-      c.fillStyle = '#6e4626';
-      c.beginPath(); c.moveTo(x - HALF + 2.2, front + 3); c.ellipse(x - HALF + 1.5, front + 3, 0.7, 0.7, 0, 0, TAU);
-      c.moveTo(x + HALF + 0.2, front + 3); c.ellipse(x + HALF - 0.5, front + 3, 0.7, 0.7, 0, 0, TAU); c.fill();
-      /* the seed-packet stake, so she can see what she planted before it comes up */
-      if (def) {
-        var kx = x + HALF - 5, ky = front - 1;
-        c.fillStyle = '#d9c29a'; c.fillRect(kx - 0.6, ky - 9, 1.2, 9);
-        c.fillStyle = '#fff8e6'; c.fillRect(kx - 3.6, ky - 15, 7.2, 7);
-        c.strokeStyle = 'rgba(120,90,50,0.6)'; c.lineWidth = 0.5; c.strokeRect(kx - 3.6, ky - 15, 7.2, 7);
-        tinyIcon(c, def, kx, ky - 11.5, 2.4);
-      }
+      if (sc) {
+        var fr = bedPic('f' + (def ? def.id : '-'), sc, function (g) { paintFront(g, 0, 0, def); });
+        c.drawImage(fr.cv, x + fr.L, y + fr.T, fr.W, fr.H);
+      } else paintFront(c, x, y, def);
       if (!world) return;
       var st = b.p ? this.state(i) : 'empty';
       /* a thirsty bed shows a little water drop */

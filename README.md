@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.45.0)
+## Since v1.24 (to v1.45.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -210,6 +210,14 @@ checks something happens.
   day), 2 for each new kind of visitor. Sources: NHM, RSPB Cymru (turkey
   fat), Cornell Lab (suet), Project FeederWatch (suet cage).
   `Save.data.cones`.
+* **Less painting every moment (v1.45.1)** - `Polish.drawVignette` draws
+  the vignette as strips round its clear middle (`cutVignette`: 10 bands,
+  the clear disc taken as radius 50 of the 52 that is exactly clear, every
+  strip edge on a whole screen pixel): about 74% of the screen painted
+  instead of all of it, pixels within 1/255 (`tests142/vig.js`). Garden
+  beds (beds.js `paintBack`/`paintFront`, `bedPic`) are two cached pictures
+  per bed in the world, the plant live between them: costly calls at home
+  40 to 8 for the beds.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.45.0';
+  GG.VERSION = '1.45.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.45.1', title: 'Less painting every moment',
+      lines: [
+        'The soft shading round the edges of the screen used to be painted over the whole screen, sixty times a second, even though its middle is completely clear. Now only the edges are painted, which saves about a quarter of a screen\u2019s worth of painting every moment, everywhere in the garden.',
+        'The wooden sides and soil of your garden beds are now painted once and kept, with only the plants drawn fresh. Everything looks the same.'
+      ]
+    },
     {
       v: '1.45.0', title: 'Pine cone feeders',
       lines: [

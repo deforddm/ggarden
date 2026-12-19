@@ -13,7 +13,7 @@
   'use strict';
   var TAU = Math.PI * 2;
   var puffs = [], rings = [], sparks = [], trail = [];
-  var blob = null, vig = null, vigKey = '';
+  var blob = null, vig = null, vigKey = '', vigCut = null;
   var DUST = { sand: '#e9d5a0', stone: '#b9b3a6', snow: '#ffffff', grass: '#7fc75f', wood: null, water: null };
 
   function soft() {
@@ -45,7 +45,7 @@
      same faintness gives the same darkness where they overlap. */
   var CLOUD_A = 0.16, CLOUD_SC = 0.34;
   GG.onFreshPictures(function () {   // v1.33.1
-    blob = null; vig = null; vigKey = '';
+    blob = null; vig = null; vigKey = ''; vigCut = null;
     for (var i = 0; i < CLOUDS.length; i++) CLOUDS[i].img = null;
   });
   function baked(cl) {
@@ -198,15 +198,53 @@
 
     drawVignette: function (c, vw, vh) {
       if (!this.on) return;
-      var key = Math.round(vw) + 'x' + Math.round(vh);
+      var cw = c.canvas && c.canvas.width;
+      var key = Math.round(vw) + 'x' + Math.round(vh) + 'x' + cw;
       if (!vig || vigKey !== key) {
         vigKey = key;
         vig = document.createElement('canvas'); vig.width = 160; vig.height = 160;
         var g = vig.getContext('2d'), gr = g.createRadialGradient(80, 76, 52, 80, 80, 116);
         gr.addColorStop(0, 'rgba(10,24,30,0)'); gr.addColorStop(1, 'rgba(10,24,30,0.34)');
         g.fillStyle = gr; g.fillRect(0, 0, 160, 160);
+        vigCut = this.cutVignette(c, vw, vh);
       }
-      c.drawImage(vig, 0, 0, vw, vh);
+      if (!vigCut) { c.drawImage(vig, 0, 0, vw, vh); return; }
+      for (var i = 0; i < vigCut.length; i += 8) {
+        var q = vigCut;
+        c.drawImage(vig, q[i], q[i + 1], q[i + 2], q[i + 3], q[i + 4], q[i + 5], q[i + 6], q[i + 7]);
+      }
+    },
+    /* v1.45.1: the middle of the vignette is perfectly clear, so painting it
+       was a whole screen's worth of work every frame for nothing. The frame
+       is drawn as strips around the clear middle instead: the same picture,
+       stretched exactly the same way, with every strip's edge on a whole
+       screen pixel so no seam can show. Returns [sx, sy, sw, sh, dx, dy, dw,
+       dh, ...], or null to draw it whole. */
+    cutVignette: function (c, vw, vh) {
+      var S = 0;
+      try { if (typeof c.getTransform === 'function') { var m = c.getTransform(); if (m && !m.b && !m.c) S = m.a; } } catch (e) { S = 0; }
+      if (!(S > 0) || !(vw > 0) || !(vh > 0)) return null;
+      var DW = vw * S, DH = vh * S, CLEAR = 50, CX = 80, CY = 76, out = [];   // clear to 52: 2 to spare for smoothing
+      function piece(x0, y0, x1, y1) {   // in screen pixels
+        if (x1 - x0 < 0.5 || y1 - y0 < 0.5) return;
+        out.push(x0 / DW * 160, y0 / DH * 160, (x1 - x0) / DW * 160, (y1 - y0) / DH * 160, x0 / S, y0 / S, (x1 - x0) / S, (y1 - y0) / S);
+      }
+      /* rows of the clear middle, in screen pixels */
+      var BANDS = 10, top = Math.ceil((CY - CLEAR) / 160 * DH), bot = Math.floor((CY + CLEAR) / 160 * DH);
+      if (bot - top < BANDS * 2) return null;
+      piece(0, 0, DW, top);
+      for (var b = 0; b < BANDS; b++) {
+        var ra = top + Math.round((bot - top) * b / BANDS), rb = top + Math.round((bot - top) * (b + 1) / BANDS);
+        var va = ra / DH * 160 - CY, vb = rb / DH * 160 - CY, dy = Math.max(Math.abs(va), Math.abs(vb));
+        if (dy >= CLEAR) { piece(0, ra, DW, rb); continue; }
+        var half = Math.sqrt(CLEAR * CLEAR - dy * dy);
+        var xl = Math.ceil((CX - half) / 160 * DW), xr = Math.floor((CX + half) / 160 * DW);
+        if (xr <= xl) { piece(0, ra, DW, rb); continue; }
+        piece(0, ra, xl, rb);
+        piece(xr, ra, DW, rb);
+      }
+      piece(0, bot, DW, DH);
+      return out;
     },
 
     clear: function () { puffs.length = rings.length = sparks.length = trail.length = 0; },
