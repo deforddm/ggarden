@@ -563,6 +563,21 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.67: the squirrel's stash (src/game/stash.js fills it) -->
+  <div class="panel hidden" id="screen-stash">
+    <div class="sheet">
+      <header><h2>The Squirrel&rsquo;s Stash</h2><button class="x" data-close="screen-stash">&times;</button></header>
+      <div class="body">
+        <canvas id="sq-stage" width="600" height="380"></canvas>
+        <div id="sq-say"></div>
+        <div id="sq-acts" class="hidden"></div>
+        <div class="note" id="sq-note"></div>
+        <div class="favhead">About squirrels and their nuts</div>
+        <ul id="sq-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-stash">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.66: ice suncatchers (src/game/iceart.js fills it) -->
   <div class="panel hidden" id="screen-iceart">
     <div class="sheet">
@@ -1281,6 +1296,7 @@
 <script src="src/game/galls.js"></script>
 <script src="src/game/feathers.js"></script>
 <script src="src/game/iceart.js"></script>
+<script src="src/game/stash.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

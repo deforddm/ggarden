@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.66.2)
+## Since v1.24 (to v1.67.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -702,6 +702,28 @@ checks something happens.
   in v1.66.0 it had reused `#screen-ice`, the pond's Under the Ice panel, so
   PEEK opened the wrong card. `tests1662/ice-panels.js` (outside the repo)
   also checks no id is used twice on the page.
+* **The squirrel's stash (v1.67)** - `src/game/stash.js` (`GG.Stash`,
+  `GG.STASH_FACTS`). All year, an old stump with the fox squirrel
+  (`GG.ANIMAL_BY_ID.fox_squirrel`, drawn by `GG.AnimalArt`) on the first
+  meadow or garden spot 360-1100 px from the house in the shared ring order
+  that has a tree or apple tree 90-220 px away, clear of the other stations
+  (the ice art table included), Bird Town, the door, the yard, the snow
+  holes, track/rock spots, water and the pond, with only grass and flowers
+  under it (hidden). Seed-7 world: 580,-100. Worked out only after 45
+  garden frames. Stump and squirrel are one cached picture (`sprite()`,
+  day and night). Not out at night (`isDark`). Card `#screen-stash` (`sq-`
+  ids): twelve places in a 4 by 3 grid with jitter, four landmarks in the
+  gaps, the squirrel takes each nut from a pile, buries it and pats it down
+  (`round()` builds the trips, `pose(R, t)` says where it is); leaves blow
+  over (`COVER`); she has nuts + 2 digs (`dig(x, y)` takes the nearest
+  place within 60). 3 nuts, one more for every two rounds with all found, up
+  to 6; from 4 nuts, every other round another squirrel watches from a
+  stump, and the squirrel digs with its back to it and makes one pretend
+  hole (never the last). `Save.data.stash` { n, wins, best, day, hinted };
+  2 sparkles all found, 1 some, once a game day. Sources in the file
+  (Scientific American; Jacobs & Liman 1991; UC Berkeley 2017; National
+  Wildlife Federation 2008; Leaver et al. 2007; NPS; Penn State Extension).
+  `tests167/stash.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.66.2';
+  GG.VERSION = '1.67.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.67.0', title: 'The squirrel\u2019s stash',
+      lines: [
+        'East of your house, near a tree, a fox squirrel sits on an old stump beside a little pile of hazelnuts.',
+        'Watch it bury each nut in a hole of its own. Then the wind blows leaves over everything, and you have to remember where they went. You get two more digs than there are nuts.',
+        'Find them all and the squirrel hides more next time, up to six. Sometimes another squirrel is watching, and then the squirrel plays a trick: it digs one pretend hole and keeps the nut in its teeth.',
+        'Finding them all is worth 2 sparkles, and finding some is worth 1, once a day. Read about how real squirrels remember thousands of hidden nuts.'
+      ]
+    },
     {
       v: '1.66.2', title: 'Peeking under the ice again',
       lines: [
