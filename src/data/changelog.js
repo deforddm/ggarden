@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.66.0';
+  GG.VERSION = '1.66.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.66.1', title: 'A tidier What\u2019s new card',
+      lines: [
+        'If you have been away for a while, the What\u2019s new card now shows the three newest updates in full, then one short line for each other new thing, so it is quick to read.',
+        'Tap Show everything to see every change in full, just as before.',
+        'The garden also does a little less work when it is being built, when it clears plants away that you cannot bump into.'
+      ]
+    },
     {
       v: '1.66.0', title: 'Ice suncatchers',
       lines: [

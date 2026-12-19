@@ -303,6 +303,10 @@ ul.tips li{margin-bottom:3px}
 .newsver:first-of-type{margin-top:10px}
 .newsline{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:6px 0;font-size:14.5px;line-height:1.45}
 .newsline b{color:var(--green-d)}
+.newsmore{margin-top:14px;padding:4px 12px 12px;background:rgba(255,255,255,.55);border:2px dashed var(--line);border-radius:16px}
+.newsbrief{font-size:13.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.newsbrief.quiet{color:var(--ink2);font-style:italic;border-bottom:0}
+#news-more{margin-top:10px;width:100%}
 #title-card .btn#btn-guest{background:var(--gloss),linear-gradient(#f4efff,#dccfff);box-shadow:0 4px 0 #a88fe0,0 7px 14px rgba(80,50,160,.18);color:#4a2f9a}
 .tag.wet{background:#dff0f6;color:#2a6a86}
 

@@ -305,6 +305,10 @@ ul.tips li{margin-bottom:3px}
 .newsver:first-of-type{margin-top:10px}
 .newsline{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:6px 0;font-size:14.5px;line-height:1.45}
 .newsline b{color:var(--green-d)}
+.newsmore{margin-top:14px;padding:4px 12px 12px;background:rgba(255,255,255,.55);border:2px dashed var(--line);border-radius:16px}
+.newsbrief{font-size:13.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.newsbrief.quiet{color:var(--ink2);font-style:italic;border-bottom:0}
+#news-more{margin-top:10px;width:100%}
 #title-card .btn#btn-guest{background:var(--gloss),linear-gradient(#f4efff,#dccfff);box-shadow:0 4px 0 #a88fe0,0 7px 14px rgba(80,50,160,.18);color:#4a2f9a}
 .tag.wet{background:#dff0f6;color:#2a6a86}
 
@@ -4671,9 +4675,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.66.0';
+  GG.VERSION = '1.66.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.66.1', title: 'A tidier What\u2019s new card',
+      lines: [
+        'If you have been away for a while, the What\u2019s new card now shows the three newest updates in full, then one short line for each other new thing, so it is quick to read.',
+        'Tap Show everything to see every change in full, just as before.',
+        'The garden also does a little less work when it is being built, when it clears plants away that you cannot bump into.'
+      ]
+    },
     {
       v: '1.66.0', title: 'Ice suncatchers',
       lines: [
@@ -39412,7 +39424,7 @@ ul.tips li{margin-bottom:3px}
     build: function () {
       this._bioMemo = null;   // v1.47.1: the painted places are worked out afresh for a new world
       this.buildWater();
-      this.props = []; this.solids = []; this.gridN = []; this._colliders = [];
+      this.props = []; this.solids = []; this.gridN = []; this._colliders = []; this._solidStale = false;
       var rnd = GG.mulberry32(20260912);
       var self = this;
 
@@ -39725,6 +39737,9 @@ ul.tips li{margin-bottom:3px}
       this.buildTrackMud();        // v1.32, after that, and no dice either
       this.buildRockSpots();       // v1.33, after that, and no dice either
       this.buildLeafSpots();       // v1.34, after that, and no dice either
+      /* v1.66.1: the collision lists made afresh once, if clearing grass
+         away above left them as they were */
+      if (this._solidStale) this._rebuildSolids();
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -39748,6 +39763,7 @@ ul.tips li{margin-bottom:3px}
     },
     /* rebuild the collision lists from this.props (after props are taken out) */
     _rebuildSolids: function () {
+      this._solidStale = false;
       this.solids = []; this.gridN = [];
       for (var i = 0; i < this.props.length; i++) if (this.props[i].solid) this._addSolid(this.props[i]);
       var C = this._colliders || [];
@@ -39843,10 +39859,18 @@ ul.tips li{margin-bottom:3px}
     /* ---------- tidying after the scatter ---------- */
 
     /* take props out of the world, then rebuild the collision grid */
+    /* v1.66.1: most of what is cleared away is grass and flowers, which are
+       not in the collision lists at all, so those lists only need making
+       again when something solid goes. Once the world is built they are
+       made afresh anyway (build, below), so every answer, and their final
+       order, is exactly what it was. */
     _removeProps: function (dead) {
       if (!dead.size) return;
       this.props = this.props.filter(function (p) { return !dead.has(p); });
-      this._rebuildSolids();
+      var solid = false;
+      dead.forEach(function (p) { if (p.solid) solid = true; });
+      if (solid) this._rebuildSolids();
+      else this._solidStale = true;
     },
 
     /* The muskrat lodges, the sunk logs and the boardwalks were scattered
@@ -74721,6 +74745,7 @@ ul.tips li{margin-bottom:3px}
   }
 
   /* ---------- what's new ---------- */
+  var NEWS_FULL = 3;
   function showNews(entries, manual) {
     if (!entries || !entries.length) {
       if (manual) GG.UI.toast('You are on the newest version');
@@ -74729,15 +74754,36 @@ ul.tips li{margin-bottom:3px}
     $('news-title').textContent = manual ? 'What\u2019s new' : 'The garden has grown!';
     var body = $('news-body');
     body.innerHTML = '';
-    entries.forEach(function (e) {
-      var h = GG.el('div', 'newsver', 'Version ' + e.v + ' \u00b7 ' + e.title);
-      body.appendChild(h);
+    function full(e) {
+      body.appendChild(GG.el('div', 'newsver', 'Version ' + e.v + ' \u00b7 ' + e.title));
       e.lines.forEach(function (l) {
         var d = GG.el('div', 'newsline');
         d.innerHTML = '<b>&#10022;</b> ' + l;
         body.appendChild(d);
       });
-    });
+    }
+    /* v1.66.1: after a long gap, the newest three in full and a short list of the rest */
+    if (entries.length <= NEWS_FULL + 1) { entries.forEach(full); }
+    else {
+      entries.slice(0, NEWS_FULL).forEach(full);
+      var rest = entries.slice(NEWS_FULL), small = 0;
+      var box = GG.el('div', 'newsmore');
+      box.appendChild(GG.el('div', 'newsver', 'Also new since you last played'));
+      rest.forEach(function (e) {
+        if (String(e.v).split('.')[2] !== '0') { small++; return; }
+        box.appendChild(GG.el('div', 'newsbrief', 'Version ' + e.v.replace(/\.0$/, '') + ' \u00b7 ' + e.title));
+      });
+      if (small) box.appendChild(GG.el('div', 'newsbrief quiet',
+        'and ' + small + (small === 1 ? ' speed-up or fix' : ' speed-ups and fixes')));
+      var more = GG.el('button', 'btn small', 'Show everything');
+      more.id = 'news-more';
+      more.addEventListener('click', function () {
+        box.remove();
+        rest.forEach(full);
+      });
+      box.appendChild(more);
+      body.appendChild(box);
+    }
     GG.UI.open('screen-news');
     newsAnim();
   }

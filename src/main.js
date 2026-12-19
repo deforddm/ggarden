@@ -1922,6 +1922,7 @@
   }
 
   /* ---------- what's new ---------- */
+  var NEWS_FULL = 3;
   function showNews(entries, manual) {
     if (!entries || !entries.length) {
       if (manual) GG.UI.toast('You are on the newest version');
@@ -1930,15 +1931,36 @@
     $('news-title').textContent = manual ? 'What\u2019s new' : 'The garden has grown!';
     var body = $('news-body');
     body.innerHTML = '';
-    entries.forEach(function (e) {
-      var h = GG.el('div', 'newsver', 'Version ' + e.v + ' \u00b7 ' + e.title);
-      body.appendChild(h);
+    function full(e) {
+      body.appendChild(GG.el('div', 'newsver', 'Version ' + e.v + ' \u00b7 ' + e.title));
       e.lines.forEach(function (l) {
         var d = GG.el('div', 'newsline');
         d.innerHTML = '<b>&#10022;</b> ' + l;
         body.appendChild(d);
       });
-    });
+    }
+    /* v1.66.1: after a long gap, the newest three in full and a short list of the rest */
+    if (entries.length <= NEWS_FULL + 1) { entries.forEach(full); }
+    else {
+      entries.slice(0, NEWS_FULL).forEach(full);
+      var rest = entries.slice(NEWS_FULL), small = 0;
+      var box = GG.el('div', 'newsmore');
+      box.appendChild(GG.el('div', 'newsver', 'Also new since you last played'));
+      rest.forEach(function (e) {
+        if (String(e.v).split('.')[2] !== '0') { small++; return; }
+        box.appendChild(GG.el('div', 'newsbrief', 'Version ' + e.v.replace(/\.0$/, '') + ' \u00b7 ' + e.title));
+      });
+      if (small) box.appendChild(GG.el('div', 'newsbrief quiet',
+        'and ' + small + (small === 1 ? ' speed-up or fix' : ' speed-ups and fixes')));
+      var more = GG.el('button', 'btn small', 'Show everything');
+      more.id = 'news-more';
+      more.addEventListener('click', function () {
+        box.remove();
+        rest.forEach(full);
+      });
+      box.appendChild(more);
+      body.appendChild(box);
+    }
     GG.UI.open('screen-news');
     newsAnim();
   }

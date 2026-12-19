@@ -789,7 +789,7 @@
     build: function () {
       this._bioMemo = null;   // v1.47.1: the painted places are worked out afresh for a new world
       this.buildWater();
-      this.props = []; this.solids = []; this.gridN = []; this._colliders = [];
+      this.props = []; this.solids = []; this.gridN = []; this._colliders = []; this._solidStale = false;
       var rnd = GG.mulberry32(20260912);
       var self = this;
 
@@ -1102,6 +1102,9 @@
       this.buildTrackMud();        // v1.32, after that, and no dice either
       this.buildRockSpots();       // v1.33, after that, and no dice either
       this.buildLeafSpots();       // v1.34, after that, and no dice either
+      /* v1.66.1: the collision lists made afresh once, if clearing grass
+         away above left them as they were */
+      if (this._solidStale) this._rebuildSolids();
 
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
@@ -1125,6 +1128,7 @@
     },
     /* rebuild the collision lists from this.props (after props are taken out) */
     _rebuildSolids: function () {
+      this._solidStale = false;
       this.solids = []; this.gridN = [];
       for (var i = 0; i < this.props.length; i++) if (this.props[i].solid) this._addSolid(this.props[i]);
       var C = this._colliders || [];
@@ -1220,10 +1224,18 @@
     /* ---------- tidying after the scatter ---------- */
 
     /* take props out of the world, then rebuild the collision grid */
+    /* v1.66.1: most of what is cleared away is grass and flowers, which are
+       not in the collision lists at all, so those lists only need making
+       again when something solid goes. Once the world is built they are
+       made afresh anyway (build, below), so every answer, and their final
+       order, is exactly what it was. */
     _removeProps: function (dead) {
       if (!dead.size) return;
       this.props = this.props.filter(function (p) { return !dead.has(p); });
-      this._rebuildSolids();
+      var solid = false;
+      dead.forEach(function (p) { if (p.solid) solid = true; });
+      if (solid) this._rebuildSolids();
+      else this._solidStale = true;
     },
 
     /* The muskrat lodges, the sunk logs and the boardwalks were scattered

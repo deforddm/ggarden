@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.66.0)
+## Since v1.24 (to v1.66.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -690,6 +690,14 @@ checks something happens.
   (`iceAt` is the ice pond's). Sources in the file (RHS; U-M Matthaei
   Botanical Gardens; National Geographic Kids; USGS; Scientific American).
   `tests166/ice.js` (outside the repo).
+* **A tidier What's new (v1.66.1)** - `showNews` in main.js: with more than
+  `NEWS_FULL + 1` (4) entries missed, the newest `NEWS_FULL` (3) are shown in
+  full, then `.newsmore` with one `.newsbrief` line per feature (patch 0) and
+  a count of the speed-ups and fixes, and a `#news-more` "Show everything"
+  button that replaces the box with the rest in full. Also `World._removeProps`
+  rebuilds the solids only when a removed prop was solid (else
+  `_solidStale`, settled once after the leaf spots); the solids' order and
+  grid are identical. `tests1661/news-short.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
