@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.55.1';
+  GG.VERSION = '1.56.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.56.0', title: 'The seed tower',
+      lines: [
+        'A wooden seed tower now stands not far from your house. It is 10 metres tall, with a windsock on top. Climb up and drop seeds into the wind!',
+        'Pick a seed and a wind, then watch where it lands. Dandelion, birch, maple, redwood and basswood seeds ride the wind, but an acorn and a burdock burr need an animal to carry them away.',
+        'Every seed falls from the same height in the same wind, so it is a fair test. Try them all, then work out which seeds go furthest. Each new seed is worth 1 sparkle, and the right answer is worth 2.'
+      ]
+    },
     {
       v: '1.55.1', title: 'Water ready sooner',
       lines: [

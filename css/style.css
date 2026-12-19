@@ -1406,6 +1406,24 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.56: the seed tower */
+#sdr-stage{display:block;margin:0 auto;width:min(100%, calc(46vh * 600 / 340));height:auto;border-radius:14px;background:#e4f3fc;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#sdr-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px;min-height:42px}
+#sdr-seeds,#sdr-winds,#sdr-qacts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+#sdr-seeds .btn,#sdr-winds .btn{flex:1 1 auto}
+#sdr-seeds .btn.on,#sdr-winds .btn.on{background:var(--gloss),linear-gradient(#ffe38a,#ffc23d);border-color:#fff3c4}
+#sdr-seeds .btn.done:not(.on)::after{content:' \2713';color:#2f8a2a}
+#sdr-drop{display:block;width:100%;margin:2px 0 10px}
+#sdr-qbox{background:#fff8e6;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
+#sdr-qq{font-weight:800;font-size:15px;margin:0 0 4px}
+#sdr-qacts .btn{flex:1 1 auto}
+#sdr-qsay{font-size:14px;line-height:1.45;font-weight:700}
+#sdr-table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px;background:#fffaf0;border-radius:10px;overflow:hidden}
+#sdr-table th,#sdr-table td{padding:5px 6px;text-align:center;border-bottom:1px solid rgba(120,90,40,.15)}
+#sdr-table th{background:#f6e7c4;font-weight:800}
+#sdr-table td:first-child,#sdr-table th:first-child{text-align:left;font-weight:800}
+#sdr-notes,#sdr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sdr-notes li,#sdr-facts li{margin-bottom:4px}
 #sh-stage{display:block;margin:0 auto;width:min(100%, calc(46vh * 600 / 360));height:auto;border-radius:14px;background:#dff0fb;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
 #sh-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px}
 #sh-ctrl,#sh-dirs{display:flex;gap:8px;margin:6px 0 8px;align-items:center}

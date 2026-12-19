@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.55.1)
+## Since v1.24 (to v1.56.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -438,6 +438,26 @@ checks something happens.
   `_fillMask` works out the stream wobble once per cell, not once per
   stream stretch. Mask, the four distance maps, biomes, world hash and
   frames identical. Plain node: buildWater 16 to 11.7 ms.
+* **The seed tower (v1.56)** - `src/game/seedtower.js` (`GG.SeedTower`,
+  `GG.SEED_FLY`, `GG.SEED_WINDS`, `GG.SEED_FACTS`). A 10 m wooden lookout
+  tower with a windsock, placed like the shadow stick (an open meadow or
+  garden spot 380 to 1100 px from the house, 360 from the stick, with no
+  tall solid prop in front to hide it); not a world prop, so the world hash
+  is unchanged. DROP opens `#screen-seeds` (`sdr-` ids): pick one of 7 seeds
+  and a light, gentle or moderate breeze (3, 5, 7 m/s, the Met Office's mean
+  speeds) and drop it from 10 m. A wind seed lands height x wind speed /
+  falling speed away (Greene's x = uh/f): dandelion 0.39, birch 0.6, maple
+  1.0, redwood 1.3, basswood 1.7 m/s. The acorn and the burdock burr drop
+  almost straight down, then a jay or a dog carries them off. The view zooms
+  out to keep every flag in sight; the flight is shown up to 8x faster.
+  Once all five wind seeds are in, the question: which went furthest? (the
+  slowest fallers). `Save.data.seeds` { tried, res, q, hinted }; 1 sparkle
+  per new seed, 2 for the answer. Sources: Physics Today (Cummins et al.,
+  Nature 2018), David F. Greene's seed dispersal chapter, Ortega-Jimenez et
+  al. (J. R. Soc. Interface 2019), Caltech, UNH Extension, NPS, US Forest
+  Service Silvics, Illinois and Penn State Extension, National Inventors
+  Hall of Fame and Lemelson-MIT, Met Office and National Weather Service.
+  `tests156/seeds.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -563,6 +563,34 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.56: the seed tower (src/game/seedtower.js fills it) -->
+  <div class="panel hidden" id="screen-seeds">
+    <div class="sheet">
+      <header><h2>The Seed Tower</h2><button class="x" data-close="screen-seeds">&times;</button></header>
+      <div class="body">
+        <canvas id="sdr-stage" width="600" height="340"></canvas>
+        <div id="sdr-say"></div>
+        <div class="lf-sub">Seed</div>
+        <div id="sdr-seeds"></div>
+        <div class="lf-sub">Wind</div>
+        <div id="sdr-winds"></div>
+        <button class="btn primary" id="sdr-drop">Drop it!</button>
+        <div id="sdr-qbox" class="hidden">
+          <div class="favhead">What did you find out?</div>
+          <div id="sdr-qq">Every seed fell from the same tower in the same wind. Which seeds went furthest?</div>
+          <div id="sdr-qacts"><button class="btn small" id="sdr-q-big">The biggest ones</button><button class="btn small" id="sdr-q-slow">The ones that fall slowest</button><button class="btn small" id="sdr-q-high">The ones dropped highest</button></div>
+          <div id="sdr-qsay"></div>
+        </div>
+        <div class="favhead">My seed notebook</div>
+        <table id="sdr-table"></table>
+        <div class="note" id="sdr-count"></div>
+        <ul id="sdr-notes"></ul>
+        <div class="favhead">How seeds travel</div>
+        <ul id="sdr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-seeds">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.47: sledging down the Pebble Hills (src/game/sledge.js fills it) -->
   <div class="panel hidden" id="screen-sledge">
     <div class="sheet">
@@ -1051,6 +1079,7 @@
 <script src="src/game/undersnow.js"></script>
 <script src="src/game/shadowstick.js"></script>
 <script src="src/game/nests.js"></script>
+<script src="src/game/seedtower.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
