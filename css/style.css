@@ -1411,7 +1411,7 @@ ul.tips li{margin-bottom:3px}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
 /* v1.68: the compost heap */
-#cp-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 340));height:auto;border-radius:12px;background:#e8f2e2;-webkit-user-select:none;user-select:none}
+#cp-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e8f2e2;-webkit-user-select:none;user-select:none}
 #cp-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
 #cp-caddy{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 8px}
 #cp-caddy .btn{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;line-height:1.1;white-space:normal;min-width:0}
@@ -1427,7 +1427,7 @@ ul.tips li{margin-bottom:3px}
 #cp-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #cp-facts li{margin-bottom:4px}
 /* v1.69: the beak buffet */
-#bk-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 340));height:auto;border-radius:12px;background:#f8f2e6;-webkit-user-select:none;user-select:none}
+#bk-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f8f2e6;-webkit-user-select:none;user-select:none}
 #bk-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
 #bk-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:2px 0 8px}
 #bk-birds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 8px}
@@ -1456,7 +1456,7 @@ ul.tips li{margin-bottom:3px}
 #bx-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #bx-facts li{margin-bottom:4px}
 /* v1.71: the sock walk */
-#sk-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 340));height:auto;border-radius:12px;background:#cfe8f6;-webkit-user-select:none;user-select:none}
+#sk-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#cfe8f6;-webkit-user-select:none;user-select:none}
 #sk-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
 #sk-seeds{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:2px 0 8px}
 #sk-seeds .btn{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;line-height:1.1;white-space:normal;min-width:0}
@@ -1486,7 +1486,7 @@ ul.tips li{margin-bottom:3px}
 #wd-note{margin:0 2px 8px}
 #wd-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #wd-facts li{margin-bottom:4px}
-#mo-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 340));height:auto;border-radius:12px;background:#1e2228;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#mo-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#1e2228;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #mo-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
 #mo-finds{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:5px;margin:2px 0 8px}
 #mo-finds .btn{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;line-height:1.1;white-space:normal;min-width:0}
@@ -1505,6 +1505,17 @@ ul.tips li{margin-bottom:3px}
 #mo-note{margin:0 2px 8px}
 #mo-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #mo-facts li{margin-bottom:4px}
+#bn-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d8ecf6;-webkit-user-select:none;user-select:none}
+#bn-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#bn-pick{display:flex;gap:6px;margin:2px 0 8px}
+#bn-pick .btn{flex:1 1 0;font-size:16px}
+#bn-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#bn-acts{display:flex;gap:6px;margin:2px 0 10px}
+#bn-acts .btn{flex:1 1 0}
+#bn-log{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#bn-note{margin:0 2px 8px}
+#bn-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#bn-facts li{margin-bottom:4px}
 /* v1.67: the squirrel's stash */
 #sq-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7a9a52;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #sq-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

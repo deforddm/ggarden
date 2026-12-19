@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.73.1)
+## Since v1.24 (to v1.74.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -930,6 +930,26 @@ checks something happens.
   median 9.8 to 5.1 ms, water step max 11.8 to 6.1 ms; on the long walk
   (`tests142/hitch.js`, FLUSH) frames over 50 ms 2 to 1, and 5 to 1 in snow;
   the frame at 44 in the garden 18 to 13 ms.
+* **The bean jar (v1.74.0)** - `src/game/bean.js`, `GG.Bean`. A little
+  plant stand with a clear jar, found like the other stations (ninth in
+  `GG.STATIONS`, clear of the water bear hunt too). Seed-7 world: -200,560
+  (the garden, beside a tree), with and without habitats. Worked out at 285
+  garden frames (`WAIT`). She plants a pinto bean (`Save.data.bean.cur` =
+  { start, wet, turnAt, log }) and wets the paper each game day; the bean
+  is one stage further for each earlier day the paper was wet
+  (`stageOf`): swollen, first root, root hairs, the hook, seed leaves,
+  first leaves. From the first root she reads its length off a ruler
+  (`ROOT_CM`, three lengths to pick from). From the root hairs to the
+  seed leaves she can turn the jar on its side once; the root then grows
+  round and down (`rootPath`) and the stem bends up, and she looks at the
+  root instead of measuring it. At the first leaves she plants it out.
+  `Save.data.bean` { got, grown, days, day, cur, hinted }; 1 sparkle for
+  each stage the first time (and the first bent root), 1 for the day's
+  reading once a game day, 2 for each bean planted out. The card's canvas
+  is 600 by 400. Sources in the file (University of Minnesota; Ohio State;
+  University of Nebraska-Lincoln; Science Buddies; Bayer; Scientific
+  American; Wikipedia and Project Gutenberg; Live Science).
+  `tests174/bean.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

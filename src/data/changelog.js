@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.73.1';
+  GG.VERSION = '1.74.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.74.0', title: 'The bean jar',
+      lines: [
+        'In the garden south of your house, beside a tree, there is a little plant stand with a clear glass jar on it.',
+        'Slide a pinto bean between a damp paper towel and the glass, then come back each day to wet the paper and see what has happened overnight. Your bean swells, sends out its first root, grows root hairs and side roots, and lifts itself up on a hooked stem until its first leaves open.',
+        'Each day, read the root\u2019s length off the ruler. Once the root is a few centimetres long, you can turn the jar on its side and watch the root bend round to grow down again.',
+        'Each stage you see for the first time is worth a sparkle, and so is your first bent root. The day\u2019s reading is worth 1 sparkle, and each bean you plant out in the garden is worth 2.'
+      ]
+    },
     {
       v: '1.73.1', title: 'Fewer stutters by the water',
       lines: [

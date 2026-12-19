@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.74: the bean jar (src/game/bean.js fills it) -->
+  <div class="panel hidden" id="screen-bean">
+    <div class="sheet">
+      <header><h2>The Bean Jar</h2><button class="x" data-close="screen-bean">&times;</button></header>
+      <div class="body">
+        <canvas id="bn-stage" width="600" height="400"></canvas>
+        <div id="bn-say"></div>
+        <div id="bn-pick" class="hidden"></div>
+        <div id="bn-acts"></div>
+        <div class="note" id="bn-note"></div>
+        <div class="favhead hidden" id="bn-loghead">Your bean diary</div>
+        <ul id="bn-log" class="hidden"></ul>
+        <div class="favhead">How a bean grows</div>
+        <ul id="bn-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bean">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.73: the water bear hunt (src/game/moss.js fills it) -->
   <div class="panel hidden" id="screen-moss">
     <div class="sheet">
@@ -1407,6 +1425,7 @@
 <script src="src/game/socks.js"></script>
 <script src="src/game/wind.js"></script>
 <script src="src/game/moss.js"></script>
+<script src="src/game/bean.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -282,6 +282,7 @@
     if (GG.Socks) GG.Socks.update(dt);           // v1.71: the sock walk
     if (GG.Wind) GG.Wind.update(dt);             // v1.72: the wind watch
     if (GG.Moss) GG.Moss.update(dt);             // v1.73: the water bear hunt
+    if (GG.Bean) GG.Bean.update(dt);             // v1.74: the bean jar
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -338,6 +339,7 @@
       else if (GG.Socks && GG.Socks.at(tap.x, tap.y)) { var sk0 = GG.Socks.front(); GG.Input.walkTo(sk0.x, sk0.y); }
       else if (GG.Wind && GG.Wind.at(tap.x, tap.y)) { var wd0 = GG.Wind.front(); GG.Input.walkTo(wd0.x, wd0.y); }
       else if (GG.Moss && GG.Moss.at(tap.x, tap.y)) { var mo0 = GG.Moss.front(); GG.Input.walkTo(mo0.x, mo0.y); }
+      else if (GG.Bean && GG.Bean.at(tap.x, tap.y)) { var bn0 = GG.Bean.front(); GG.Input.walkTo(bn0.x, bn0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -644,6 +646,11 @@
     if (mossAt && GG.Critters.catchableNear(P, 34)) mossAt = null;
     if (mossAt && pickable && pickable === GG.Orchard.wanted) mossAt = null;
     if (mossAt) { pickable = null; yardAt = null; }
+    var beanAt = (GG.Bean && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Bean.near(P) : null;
+    if (beanAt && GG.Critters.catchableNear(P, 34)) beanAt = null;
+    if (beanAt && pickable && pickable === GG.Orchard.wanted) beanAt = null;
+    if (beanAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -718,6 +725,7 @@
       if (sockAt) { GG.Socks.act(sockAt); return; }
       if (windAt) { GG.Wind.act(windAt); return; }
       if (mossAt) { GG.Moss.act(mossAt); return; }
+      if (beanAt) { GG.Bean.act(beanAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -797,8 +805,9 @@
             : (sockAt ? GG.Socks.promptOf()
             : (windAt ? GG.Wind.promptOf()
             : (mossAt ? GG.Moss.promptOf()
+            : (beanAt ? GG.Bean.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -846,6 +855,7 @@
     else if (sockAt) { var skl = GG.Socks.labelOf(); setActionLabel(skl[0], skl[1]); }
     else if (windAt) { var wdl = GG.Wind.labelOf(); setActionLabel(wdl[0], wdl[1]); }
     else if (mossAt) { var mol = GG.Moss.labelOf(); setActionLabel(mol[0], mol[1]); }
+    else if (beanAt) { var bnl = GG.Bean.labelOf(); setActionLabel(bnl[0], bnl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -907,6 +917,7 @@
     if (GG.Socks) GG.Socks.collect(drawables, cam);           // v1.71: the sock walk
     if (GG.Wind) GG.Wind.collect(drawables, cam);             // v1.72: the wind watch
     if (GG.Moss) GG.Moss.collect(drawables, cam);             // v1.73: the water bear hunt
+    if (GG.Bean) GG.Bean.collect(drawables, cam);             // v1.74: the bean jar
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -962,6 +973,8 @@
         GG.Wind.drawEntry(ctx, d, cam);
       } else if (d.moss) {
         GG.Moss.drawEntry(ctx, d, cam);
+      } else if (d.bean) {
+        GG.Bean.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2260,6 +2273,7 @@
     if (GG.Socks) GG.Socks.init();           // v1.71: the sock walk
     if (GG.Wind) GG.Wind.init();             // v1.72: the wind watch
     if (GG.Moss) GG.Moss.init();             // v1.73: the water bear hunt
+    if (GG.Bean) GG.Bean.init();             // v1.74: the bean jar
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
