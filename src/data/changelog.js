@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.44.1';
+  GG.VERSION = '1.45.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.45.0', title: 'Pine cone feeders',
+      lines: [
+        'All winter, pine cones lie under some of the pines in the woods. Stand by one and the big button says CONE: pick it up. You can carry three.',
+        'Take them to the big tree next to your house and the button says MAKE. Make a pine cone bird feeder just as you would at home: warm the lard, mix in birdseed, push it in between the scales, and let it set. Then hang it on the tree. Three can hang there, and making one is worth 3 sparkles (twice a day).',
+        'Chickadees and nuthatches come to eat, and a junco hops about underneath for the seeds they drop. Each new kind of visitor is worth 2 sparkles. When the birds have eaten every bit, you take the feeder down and fill the cone again.'
+      ]
+    },
     {
       v: '1.44.1', title: 'Fewer stutters on long walks',
       lines: [

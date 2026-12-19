@@ -502,6 +502,23 @@
       <footer><button class="btn primary grow" id="fw-back" data-close="screen-feeder">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.45: make a pine cone bird feeder (src/game/conefeeder.js fills it) -->
+  <div class="panel hidden" id="screen-cone">
+    <div class="sheet">
+      <header><h2>Make a Pine Cone Feeder</h2><button class="x" data-close="screen-cone">&times;</button></header>
+      <div class="body">
+        <div id="cf-card">
+          <canvas id="cf-stage" width="600" height="300"></canvas>
+          <div id="cf-step"></div>
+          <div id="cf-say"></div>
+          <div id="cf-fact"></div>
+          <button class="btn primary" id="cf-go">Warm the lard</button>
+        </div>
+        <div class="note" id="cf-count" style="margin:6px 2px 8px"></div>
+      </div>
+      <footer><button class="btn grow" id="cf-back" data-close="screen-cone">Not now</button></footer>
+    </div>
+  </div>
   <!-- v1.42: under the ice (src/game/icepond.js fills it) -->
   <div class="panel hidden" id="screen-ice">
     <div class="sheet">
@@ -841,6 +858,7 @@
 <script src="src/game/feederwatch.js"></script>
 <script src="src/game/icepond.js"></script>
 <script src="src/game/brush.js"></script>
+<script src="src/game/conefeeder.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

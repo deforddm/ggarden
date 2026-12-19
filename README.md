@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.44.1)
+## Since v1.24 (to v1.45.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -197,6 +197,19 @@ checks something happens.
   forced each frame (`tests142/hitch.js` in the build notes): frames over
   50 ms about 24 to 3; script time per frame about 15% lower. Pictures and
   ground chunks identical.
+* **Pine cone feeders (v1.45)** - `src/game/conefeeder.js` (`GG.ConeFeeder`).
+  From December to February (`GG.Snow.season()`) about two pines in five
+  have a cone under them each day (CONE, carry three). By the tree nearest
+  the house the button says MAKE: a card (`#screen-cone`) walks through the
+  Natural History Museum's method (warm the lard, mix in seed, push it
+  between the scales, let it set, hang it). Up to three hang on hooks under
+  the crown, drawn as a drawable just in front of the tree; they last 36
+  game hours, then come down and the cone goes back in her pocket.
+  Chickadees and nuthatches (some clinging head first) visit in the daytime
+  while she is near; a junco feeds underneath. 3 sparkles a feeder (two a
+  day), 2 for each new kind of visitor. Sources: NHM, RSPB Cymru (turkey
+  fat), Cornell Lab (suet), Project FeederWatch (suet cage).
+  `Save.data.cones`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
