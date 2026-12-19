@@ -96,9 +96,9 @@
   }
 
   var _fishLabel = '';
-  function updateFishButton(fishing, castable, fetchable, lensable) {
+  function updateFishButton(fishing, castable, fetchable, lensable, angelable) {
     var btn = $('btn-fish');
-    var show = fishing || castable || fetchable || lensable;
+    var show = fishing || castable || fetchable || lensable || angelable;
     btn.classList.toggle('hidden', !show);
     if (!show) { _fishLabel = ''; btn.classList.remove('ready'); return; }
     var st = GG.Fishing.state;
@@ -107,12 +107,14 @@
     if (!fishing && !castable && fetchable) { main = 'THROW'; sub = 'the ball'; st = ''; }
     /* v1.36: while it snows, the same round button catches a snowflake */
     else if (!fishing && !castable && lensable) { var lz = GG.Flakes.labelOf(); main = lz[0]; sub = lz[1]; st = ''; }
+    /* v1.38: and once it has stopped, in deep snow, it makes a snow angel */
+    else if (!fishing && !castable && angelable) { var la = GG.Snow.angelLabel(); main = la[0]; sub = la[1]; st = ''; }
     if (st === 'bite') { main = 'CATCH'; sub = 'now!'; ready = true; }
     else if (st === 'nibble') { main = 'WAIT'; sub = 'nibble\u2026'; }
     else if (st === 'wait') { main = 'WAIT'; sub = 'for the !'; }
     else if (st === 'cast' || st === 'reel') { main = '\u2026'; sub = ''; }
     btn.classList.toggle('ready', ready);
-    btn.setAttribute('data-icon', main === 'THROW' ? 'ball' : (main === 'LENS' ? 'flake' : 'fish'));   // v1.24.2: a ball for the ball, not a fish
+    btn.setAttribute('data-icon', main === 'THROW' ? 'ball' : (main === 'LENS' ? 'flake' : main === 'ANGEL' ? 'angel' : 'fish'));   // v1.24.2: a ball for the ball, not a fish
     var key = main + '|' + sub;
     if (key !== _fishLabel) {
       _fishLabel = key;
@@ -303,6 +305,8 @@
       var dot = In.x * B.dx + In.y * B.dy;
       if (Math.abs(dot) > 0.35) { var sg = dot > 0 ? 1 : -1; In.x = B.dx * sg; In.y = B.dy * sg; }
     }
+    /* v1.38: lying in the snow making an angel, she stays put */
+    if (GG.Snow && GG.Snow.making) { In.x = 0; In.y = 0; In.mag = 0; In.clearTarget(); P.dir = 'down'; }
     P.update(dt, function (x, y, r) { return W.blocked(x, y, r); });
 
     GG.Friends.update(dt, P, 'world');
@@ -414,7 +418,8 @@
     if (GG.Fetch) GG.Fetch.update(dt, P);
     var fetchable = !fishing && !castable && !atDoor && GG.Fetch ? GG.Fetch.offer(P) : false;
     var lensable = !fishing && !castable && !fetchable && !atDoor && !GG.Friends.busy && GG.Flakes ? GG.Flakes.ready() : false;   // v1.36
-    updateFishButton(fishing, !!castable, fetchable, lensable);
+    var angelable = !fishing && !castable && !fetchable && !lensable && !atDoor && !GG.Friends.busy && !GG.Friends.riding && GG.Snow ? GG.Snow.angelReady(P) : false;   // v1.38
+    updateFishButton(fishing, !!castable, fetchable, lensable, angelable);
     var friendly = updateFriendButton(P);
     if (fishing) friendly = null;
 
@@ -430,6 +435,7 @@
       else if (castable) Fi.cast(P);
       else if (fetchable) { GG.Input.clearTarget(); GG.Fetch.throwBall(P); }
       else if (lensable) GG.Flakes.catchOne();   // v1.36: a snowflake on her mitten
+      else if (angelable) GG.Snow.makeAngel(P);   // v1.38: a snow angel
     } else if (GG.Input.actionPressed) {
       if (atDoor) { enterHouse(); return; }
       if (atCave) {

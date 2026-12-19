@@ -390,11 +390,14 @@
       /* the soil, darker when it is wet */
       c.fillStyle = wet ? '#3d2719' : '#6e4a31';
       c.fillRect(x - HALF + 2, top + 1, HALF * 2 - 4, front - top - 1);
+      /* v1.38: the clods as one path (they never touch) */
       c.fillStyle = wet ? '#4b3020' : '#7d5638';
+      c.beginPath();
       for (var k = 0; k < 6; k++) {
-        var sx = x - HALF + 5 + k * ((HALF * 2 - 10) / 5);
-        ell(c, sx, top + 4 + (k % 2) * 4, 2.2, 0.9);
+        var sx = x - HALF + 5 + k * ((HALF * 2 - 10) / 5), sy = top + 4 + (k % 2) * 4;
+        c.moveTo(sx + 2.2, sy); c.ellipse(sx, sy, 2.2, 0.9, 0, 0, TAU);
       }
+      c.fill();
       if (wet) {
         c.fillStyle = 'rgba(160,200,255,0.18)';
         ell(c, x - 4, top + 6, 7, 1.6);
@@ -414,7 +417,8 @@
       c.strokeStyle = 'rgba(80,45,20,0.45)'; c.lineWidth = 0.6;
       c.beginPath(); c.moveTo(x - HALF + 4, front + 3.5); c.lineTo(x + HALF - 6, front + 3.5); c.stroke();
       c.fillStyle = '#6e4626';
-      ell(c, x - HALF + 1.5, front + 3, 0.7, 0.7); ell(c, x + HALF - 0.5, front + 3, 0.7, 0.7);
+      c.beginPath(); c.moveTo(x - HALF + 2.2, front + 3); c.ellipse(x - HALF + 1.5, front + 3, 0.7, 0.7, 0, 0, TAU);
+      c.moveTo(x + HALF + 0.2, front + 3); c.ellipse(x + HALF - 0.5, front + 3, 0.7, 0.7, 0, 0, TAU); c.fill();
       /* the seed-packet stake, so she can see what she planted before it comes up */
       if (def) {
         var kx = x + HALF - 5, ky = front - 1;

@@ -249,10 +249,15 @@
       c.strokeStyle = '#e8e2d2'; c.lineWidth = 2;
       c.beginPath(); c.ellipse(2, 0, r, r * 0.92, 0, 0, Math.PI * 2); c.stroke();
       c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 0.8;
-      for (var i = -2; i <= 2; i++) {
-        c.beginPath(); c.moveTo(2 + i * 3.6, -r * 0.86); c.lineTo(2 + i * 3.6, r * 0.86); c.stroke();
-        c.beginPath(); c.moveTo(2 - r * 0.92, i * 3.6); c.lineTo(2 + r * 0.92, i * 3.6); c.stroke();
-      }
+      /* v1.38: the mesh as two paths, one each way, instead of ten; lines
+         going the same way never touch, so it looks just the same */
+      var i;
+      c.beginPath();
+      for (i = -2; i <= 2; i++) { c.moveTo(2 + i * 3.6, -r * 0.86); c.lineTo(2 + i * 3.6, r * 0.86); }
+      c.stroke();
+      c.beginPath();
+      for (i = -2; i <= 2; i++) { c.moveTo(2 - r * 0.92, i * 3.6); c.lineTo(2 + r * 0.92, i * 3.6); }
+      c.stroke();
       c.restore();
 
       if (this.swing > 0 && p < 0.6) {

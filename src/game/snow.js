@@ -58,7 +58,8 @@
   var FEET = { cat: 'paw', dog: 'paw', fox: 'paw', ocelot: 'paw', raccoon: 'paw', bear: 'paw', panda: 'paw', redpanda: 'paw',
     rabbit: 'paw', groundsquirrel: 'paw', treesquirrel: 'paw', otter: 'paw', koala: 'paw',
     cow: 'hoof', deer: 'hoof', horse: 'hoof', moose: 'hoof', sheep: 'hoof', chicken: 'bird', duck: 'bird' };
-  var RING = 110;   // how many prints are kept, hers and her friend's
+  var RING = 110;
+  var ANGEL_T = 1.8;   // seconds she lies in the snow making an angel   // how many prints are kept, hers and her friend's
   var STAND = { sign: 1, house: 1, telescope: 1, noticeboard: 1, fence: 1, leafSpot: 1, rockSpot: 1, trackMud: 1, logPile: 1, dipRail: 1, mushroom: 1 };
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -76,6 +77,10 @@
     drifts: null,       // made the first time the snow is deep
     tapped: null,
     rolling: null,      // { m, t }
+    angels: [],         // v1.38: snow angels: { x, y, s (0..1 how far the arms swept), melt }
+    making: null,       // the angel she is lying in now: { a, t }
+    paidA: 0,           // sparkles paid for angels this snowfall
+    _still: 0,          // how long she has stood still
     paid: 0,            // sparkles paid this snowfall
     _cache: new Map(),
     _t: 0,
@@ -128,8 +133,9 @@
         var night = T.isDark ? T.isDark() : false;
         this.level = Math.max(0, this.level - dt / (night ? 900 : 300));
       }
-      if (this.level < 0.05) this.paid = 0;
+      if (this.level < 0.05) { this.paid = 0; this.paidA = 0; }
       this.stepFlakes(dt);
+      this.stepAngels(dt);
       /* the prints fade */
       for (var i = 0; i < this.prints.length; i++) { var p = this.prints[i]; if (p.a > 0) p.a -= dt / 40; }
       this.stepFriend();
@@ -268,6 +274,7 @@
       }
       c.imageSmoothingEnabled = was;
       this.drawDrifts(c, cam, vw, vh);
+      this.drawAngels(c, cam, vw, vh);
       this.drawPrints(c, cam);
     },
 
@@ -461,6 +468,96 @@
       GG.UI.toast((n === 0 ? 'Your first snowman!' : 'Snowman number ' + (n + 1) + '!') + (pay ? ' \u2726 ' + pay : '') + '\n' + FACTS[m.fact], 7000);
     },
     facts: function () { return FACTS.slice(); },
+
+    /* ---------- snow angels (v1.38) ---------- */
+    /* the round button offers ANGEL when she has stopped in deep, open snow
+       and it is not snowing (then the button is the snowflake lens) */
+    angelReady: function (P) {
+      if (!P || this.making || GG.Time.snow || this.level < 0.45 || this._still < 0.35) return false;
+      if (this.coverAt(P.x, P.y) < 0.75 || this.coverAt(P.x, P.y - 14) < 0.75) return false;
+      var W = GG.World;
+      if (W && (W.blocked(P.x - 26, P.y - 20, 6) || W.blocked(P.x + 26, P.y - 20, 6))) return false;
+      for (var i = 0; i < this.angels.length; i++) {
+        var a = this.angels[i];
+        if (Math.abs(a.x - P.x) < 40 && Math.abs(a.y - (P.y - 18)) < 46) return false;
+      }
+      return true;
+    },
+    angelLabel: function () { return ['ANGEL', 'lie back']; },
+    makeAngel: function (P) {
+      if (!this.angelReady(P)) return false;
+      GG.Input.clearTarget();
+      P.dir = 'down'; P.angle = Math.PI / 2;
+      var a = { x: P.x, y: P.y - 18, s: 0, melt: 0 };
+      this.angels.push(a);
+      if (this.angels.length > 8) this.angels.shift();
+      this.making = { a: a, t: 0 };
+      if (GG.Sfx) { GG.Sfx.step('snow'); setTimeout(function () { if (GG.Sfx) GG.Sfx.step('snow'); }, 600); setTimeout(function () { if (GG.Sfx) GG.Sfx.step('snow'); }, 1200); }
+      return true;
+    },
+    stepAngels: function (dt) {
+      var P = GG.Player;
+      if (P && P.speed < 5) this._still += dt; else this._still = 0;
+      var M = this.making;
+      if (M) {
+        M.t += dt;
+        /* the arms and legs sweep out and back twice; the shape left behind
+           is as wide as the widest sweep */
+        M.a.s = Math.max(M.a.s, Math.abs(Math.sin(Math.min(1, M.t / ANGEL_T) * Math.PI * 1.5)));
+        if (M.t >= ANGEL_T) {
+          M.a.s = 1;
+          this.making = null;
+          /* she gets up and steps out of it, so it shows */
+          var W = GG.World, steps = [[0, 30], [-34, 6], [34, 6], [0, 18]];
+          for (var k = 0; P && W && k < steps.length; k++) {
+            var nx = P.x + steps[k][0], ny = P.y + steps[k][1];
+            if (!W.blocked(nx, ny, 8) && !W.isWater(nx, ny)) { P.x = nx; P.y = ny; break; }
+          }
+          this.angelDone();
+        }
+      }
+      for (var i = this.angels.length - 1; i >= 0; i--) {
+        var a = this.angels[i];
+        if (this.level < 0.3) a.melt += dt / 30;
+        if (a.melt >= 1) this.angels.splice(i, 1);
+      }
+    },
+    angelDone: function () {
+      var S = GG.Save.data, n = (S.angels | 0);
+      S.angels = n + 1;
+      var pay = this.paidA < 3 ? 5 : 0;
+      if (pay) { this.paidA++; S.sparkles += pay; }
+      GG.Save.save();
+      if (GG.Sfx && GG.Sfx.coin && pay) GG.Sfx.coin();
+      GG.UI.toast((n === 0 ? 'Your first snow angel!' : 'Snow angel number ' + (n + 1) + '!') + (pay ? ' \u2726 ' + pay : '') +
+        '\n' + FACTS[(n + 3) % FACTS.length], 6500);
+    },
+    /* she lies in the one she is making: drawn under her, on the snow */
+    drawAngels: function (c, cam, vw, vh) {
+      var L = this.angels;
+      if (!L.length) return;
+      var fade = Math.min(1, this.level * 2);
+      for (var i = 0; i < L.length; i++) {
+        var a = L[i], x = a.x - cam.x, y = a.y - cam.y;
+        if (x < -40 || y < -40 || x > vw + 40 || y > vh + 40) continue;
+        var al = fade * (1 - a.melt), s = a.s;
+        if (al <= 0.01) continue;
+        var lo = Math.PI * 0.62, sw = Math.PI * 0.55 * s, leg = 5 + 8 * s;
+        c.beginPath();
+        /* the wings: a fan from each shoulder */
+        c.moveTo(x - 6, y - 8); c.arc(x - 6, y - 8, 22, lo, lo + sw); c.closePath();
+        c.moveTo(x + 6, y - 8); c.arc(x + 6, y - 8, 22, Math.PI - lo - sw, Math.PI - lo); c.closePath();
+        /* the body and the skirt the legs sweep out */
+        c.moveTo(x - 6.5, y - 9); c.lineTo(x + 6.5, y - 9); c.lineTo(x + leg, y + 19);
+        c.quadraticCurveTo(x, y + 23, x - leg, y + 19); c.closePath();
+        /* the head */
+        c.moveTo(x + 7, y - 17); c.arc(x, y - 17, 7, 0, TAU);
+        c.globalAlpha = al;
+        c.fillStyle = 'rgba(150,170,208,0.42)'; c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 1.2; c.stroke();
+      }
+      c.globalAlpha = 1;
+    },
 
     drawDrifts: function (c, cam, vw, vh) {
       var L = this.list();

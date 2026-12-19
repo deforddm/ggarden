@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.37.0)
+## Since v1.24 (to v1.38.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -125,6 +125,12 @@ checks something happens.
   roof and window boxes (`roofSnow` in `propart.js`). `coverAt` is 0 on
   beaches; the snow fades softly at a beach edge; a level change only
   rewrites alpha.
+* **Snow angels (v1.38)** - when it is not snowing and she has stood still
+  0.35 s in deep open snow (`Snow.angelReady`), the round button becomes
+  ANGEL (`data-icon="angel"`). `Snow.makeAngel` keeps her still for 1.8 s
+  while the arms and legs sweep, then she steps out; 5 sparkles for the
+  first three of a snowfall, `Save.data.angels`, a snow fact. Angels melt
+  with the snow (`Snow.angels`, at most 8).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

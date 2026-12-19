@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.37.0';
+  GG.VERSION = '1.38.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.38.0', title: 'Snow angels',
+      lines: [
+        'When the snow has stopped and lies deep, stand still in an open spot and the round button says ANGEL. Tap it to lie back in the snow and sweep your arms and legs. Then you get up and step out, and there is your snow angel!',
+        'Your first three snow angels in each snowfall are worth 5 sparkles each, and every one comes with something true about snow. They melt away when the snow does.',
+        'Your net and the soil in the garden beds now take fewer steps to draw. They look the same.'
+      ]
+    },
     {
       v: '1.37.0', title: 'Tracks in the snow',
       lines: [
