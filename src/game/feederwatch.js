@@ -94,7 +94,7 @@
       KINDS.forEach(function (K, ki) {
         var n = Math.round(rnd(R, K.visits[0], K.visits[1] + 0.99) - 0.5);
         for (var i = 0; i < n; i++) {
-          var land = rnd(R, 0.8, LEN - 4), leave = Math.min(LEN - 0.4, land + rnd(R, K.stay[0], K.stay[1]));
+          var land = rnd(R, 0.8, LEN - 4), leave = Math.min(LEN - FLY - 0.2, land + rnd(R, K.stay[0], K.stay[1]));
           /* a free spot for the whole stay, with a moment to spare */
           var S = SPOTS[K.where], spot = -1, start = Math.floor(R() * S.length);
           for (var j = 0; j < S.length && spot < 0; j++) {
@@ -149,6 +149,7 @@
     loop: function () {
       var self = this;
       if (this._raf) cancelAnimationFrame(this._raf);
+      this._drawn = '';
       var step = function (now) {
         if (!self.open_ || !self.cur) { self._raf = 0; return; }
         var c = self.cur;
@@ -159,7 +160,13 @@
           var bar = $('fw-bar');
           if (bar) bar.style.width = (100 * c.t / LEN).toFixed(1) + '%';
         }
-        self.drawStage($('fw-stage'), c, now / 1000);
+        /* before Start and after time is up nothing moves, so the stage
+           is drawn once and left; while watching it is drawn every frame */
+        var key = (c.t < 0 ? 'wait' : c.done ? 'done' : 'run') + (GG.Snow && GG.Snow.level > 0.35 ? 's' : '');
+        if (key === 'run' || key === 'runs' || key !== self._drawn) {
+          self.drawStage($('fw-stage'), c, now / 1000);
+          self._drawn = key;
+        }
         self._raf = requestAnimationFrame(step);
       };
       this._raf = requestAnimationFrame(step);
@@ -252,12 +259,25 @@
       if (!cv) return;
       var g = cv.getContext('2d'), t = c.t < 0 ? -1 : c.t;
       var snow = GG.Snow && GG.Snow.level > 0.35;
+      /* the sky, hedge, ground and feeder never move: paint them once into
+         a picture of their own (one for snow, one without) and copy it in */
+      var bk = snow ? 'bgS' : 'bg', bg = this[bk];
+      if (!bg) {
+        bg = this[bk] = document.createElement('canvas');
+        bg.width = W; bg.height = H;
+        this.drawBack(bg.getContext('2d'), snow);
+      }
+      g.drawImage(bg, 0, 0);
+      this.drawBirds(g, c, t, now);
+    },
+    drawBack: function (g, snow) {
+      var i;
       var sky = g.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, snow ? '#dfe9f5' : '#cfe9fb'); sky.addColorStop(1, snow ? '#f4f7fb' : '#eef8e4');
       g.fillStyle = sky; g.fillRect(0, 0, W, H);
       /* a hedge at the back */
       g.fillStyle = snow ? '#9db3a2' : '#7fb070';
-      for (var i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 228, 60, 38, 0, 0, Math.PI * 2); g.fill(); }
+      for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 228, 60, 38, 0, 0, Math.PI * 2); g.fill(); }
       if (snow) { g.fillStyle = '#f7faff'; for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 198, 44, 12, 0, 0, Math.PI * 2); g.fill(); } }
       g.fillStyle = snow ? '#f5f8fd' : '#9fd07c'; g.fillRect(0, 250, W, H - 250);
       g.fillStyle = snow ? 'rgba(160,178,210,0.35)' : 'rgba(80,130,60,0.25)';
@@ -275,8 +295,9 @@
       g.fillStyle = '#c45a3e';
       g.beginPath(); g.moveTo(222, 100); g.lineTo(300, 66); g.lineTo(378, 100); g.closePath(); g.fill();
       if (snow) { g.fillStyle = '#f7faff'; g.beginPath(); g.moveTo(226, 96); g.lineTo(300, 62); g.lineTo(374, 96); g.lineTo(300, 74); g.closePath(); g.fill(); }
-      /* the birds */
-      var V = c.V;
+    },
+    drawBirds: function (g, c, t, now) {
+      var i, V = c.V;
       for (i = 0; i < V.length; i++) {
         var v = V[i], A = def(KINDS[v.k].id);
         if (!A || t < 0 || t < v.land - FLY || t > v.leave + FLY) continue;

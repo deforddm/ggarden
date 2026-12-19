@@ -3919,6 +3919,7 @@
     for (i = 0; i < all.length && STAMP_PX > STAMP_PX_MAX * 0.7; i++) {
       if (all[i][2] >= stampTick - 2) break;   // in use right now
       var st = all[i][0], sp = st.store[all[i][1]];
+      sp.dead = true;   // v1.41.1: a prop that remembers this picture must look again
       for (k = 0; k < sp.length; k++) { STAMP_PX -= sp[k].cv.width * sp[k].cv.height; sp[k].cv.width = sp[k].cv.height = 1; }
       delete st.store[all[i][1]]; st.count--;
     }
@@ -3926,7 +3927,7 @@
   /* v1.33.1: forget every stamp; each is painted again as it is needed */
   GG.onFreshPictures(function () {
     for (var i = 0; i < STORES.length; i++) {
-      for (var k in STORES[i].store) delete STORES[i].store[k];
+      for (var k in STORES[i].store) { STORES[i].store[k].dead = true; delete STORES[i].store[k]; }
       STORES[i].count = 0;
     }
     STAMP_PX = 0;
@@ -3944,6 +3945,12 @@
   /* box: null = let it measure itself (a roomy scratch picture, trimmed)
      opts (v1.25.1): step = size steps in px (default 3), max = most
      pictures kept for this prop (default SPRITE_MAX) */
+  /* v1.41.1: each prop remembers which picture it was stamped with last
+     time, under a key that is never saved or listed. Working the picture
+     out again - its size, its look, the screen's scale written out as
+     text - for every plant and stone on screen, sixty times a second, was
+     the biggest single cost of drawing them. */
+  var MEMO = typeof Symbol === 'function' ? Symbol('stamp') : '__stamp';
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
     var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
@@ -4006,18 +4013,28 @@
       var m = c.getTransform();
       if (m.b || m.c || m.a !== m.d) return paint(c, x, y, r, t, seed, col, p);   // only for a plain, upright canvas
       var sc = m.a;
-      var rb = Math.max(STEP * 2, Math.round(r / STEP) * STEP);   // v1.25.3: a tennis ball is only 4 across
-      var look = Math.floor((((seed || 0) % 1) + 1) % 1 * SPRITE_LOOKS);
       var extra = '';
       if (keyOf) { extra = keyOf(p, col); if (extra == null) return paint(c, x, y, r, t, seed, col, p); }
-      var key = rb + '|' + look + '|' + sc.toFixed(3) + '|' + extra, sp = store[key];
-      if (!sp) {
-        if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return paint(c, x, y, r, t, seed, col, p);
-        if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) stampEvict();
-        if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return paint(c, x, y, r, t, seed, col, p);
-        buildsNow++;
-        sp = store[key] = build(rb, look, sc, col, p);
-        self.count++;
+      var mo = (p && typeof p === 'object') ? p[MEMO] : null, sp, rb;
+      if (mo && mo.st === self && mo.sc === sc && mo.r === r && mo.seed === seed && mo.x === extra && !mo.sp.dead) {
+        sp = mo.sp; rb = mo.rb;
+      } else {
+        rb = Math.max(STEP * 2, Math.round(r / STEP) * STEP);   // v1.25.3: a tennis ball is only 4 across
+        var look = Math.floor((((seed || 0) % 1) + 1) % 1 * SPRITE_LOOKS);
+        var key = rb + '|' + look + '|' + sc.toFixed(3) + '|' + extra;
+        sp = store[key];
+        if (!sp) {
+          if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return paint(c, x, y, r, t, seed, col, p);
+          if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) stampEvict();
+          if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return paint(c, x, y, r, t, seed, col, p);
+          buildsNow++;
+          sp = store[key] = build(rb, look, sc, col, p);
+          self.count++;
+        }
+        if (p && typeof p === 'object' && (mo || Object.isExtensible(p))) {
+          if (!mo) mo = p[MEMO] = {};
+          mo.st = self; mo.sc = sc; mo.r = r; mo.seed = seed; mo.x = extra; mo.sp = sp; mo.rb = rb;
+        }
       }
       sp.used = stampTick;
       var sw = sway ? sway(t, seed, r) : null;

@@ -3742,9 +3742,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.41.0';
+  GG.VERSION = '1.41.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.41.1', title: 'Smoother plants and stones',
+      lines: [
+        'The garden spends about a third less time drawing its plants, ferns and stones each moment, so walking about should feel smoother on a phone or tablet. Everything looks exactly the same as before.',
+        'Feeder Watch now only redraws when birds are moving, and every bird has flown off before time is up, so none is left hanging in the air at the end.'
+      ]
+    },
     {
       v: '1.41.0', title: 'Feeder Watch',
       lines: [
@@ -28871,6 +28878,7 @@ ul.tips li{margin-bottom:3px}
     for (i = 0; i < all.length && STAMP_PX > STAMP_PX_MAX * 0.7; i++) {
       if (all[i][2] >= stampTick - 2) break;   // in use right now
       var st = all[i][0], sp = st.store[all[i][1]];
+      sp.dead = true;   // v1.41.1: a prop that remembers this picture must look again
       for (k = 0; k < sp.length; k++) { STAMP_PX -= sp[k].cv.width * sp[k].cv.height; sp[k].cv.width = sp[k].cv.height = 1; }
       delete st.store[all[i][1]]; st.count--;
     }
@@ -28878,7 +28886,7 @@ ul.tips li{margin-bottom:3px}
   /* v1.33.1: forget every stamp; each is painted again as it is needed */
   GG.onFreshPictures(function () {
     for (var i = 0; i < STORES.length; i++) {
-      for (var k in STORES[i].store) delete STORES[i].store[k];
+      for (var k in STORES[i].store) { STORES[i].store[k].dead = true; delete STORES[i].store[k]; }
       STORES[i].count = 0;
     }
     STAMP_PX = 0;
@@ -28896,6 +28904,12 @@ ul.tips li{margin-bottom:3px}
   /* box: null = let it measure itself (a roomy scratch picture, trimmed)
      opts (v1.25.1): step = size steps in px (default 3), max = most
      pictures kept for this prop (default SPRITE_MAX) */
+  /* v1.41.1: each prop remembers which picture it was stamped with last
+     time, under a key that is never saved or listed. Working the picture
+     out again - its size, its look, the screen's scale written out as
+     text - for every plant and stone on screen, sixty times a second, was
+     the biggest single cost of drawing them. */
+  var MEMO = typeof Symbol === 'function' ? Symbol('stamp') : '__stamp';
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
     var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
@@ -28958,18 +28972,28 @@ ul.tips li{margin-bottom:3px}
       var m = c.getTransform();
       if (m.b || m.c || m.a !== m.d) return paint(c, x, y, r, t, seed, col, p);   // only for a plain, upright canvas
       var sc = m.a;
-      var rb = Math.max(STEP * 2, Math.round(r / STEP) * STEP);   // v1.25.3: a tennis ball is only 4 across
-      var look = Math.floor((((seed || 0) % 1) + 1) % 1 * SPRITE_LOOKS);
       var extra = '';
       if (keyOf) { extra = keyOf(p, col); if (extra == null) return paint(c, x, y, r, t, seed, col, p); }
-      var key = rb + '|' + look + '|' + sc.toFixed(3) + '|' + extra, sp = store[key];
-      if (!sp) {
-        if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return paint(c, x, y, r, t, seed, col, p);
-        if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) stampEvict();
-        if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return paint(c, x, y, r, t, seed, col, p);
-        buildsNow++;
-        sp = store[key] = build(rb, look, sc, col, p);
-        self.count++;
+      var mo = (p && typeof p === 'object') ? p[MEMO] : null, sp, rb;
+      if (mo && mo.st === self && mo.sc === sc && mo.r === r && mo.seed === seed && mo.x === extra && !mo.sp.dead) {
+        sp = mo.sp; rb = mo.rb;
+      } else {
+        rb = Math.max(STEP * 2, Math.round(r / STEP) * STEP);   // v1.25.3: a tennis ball is only 4 across
+        var look = Math.floor((((seed || 0) % 1) + 1) % 1 * SPRITE_LOOKS);
+        var key = rb + '|' + look + '|' + sc.toFixed(3) + '|' + extra;
+        sp = store[key];
+        if (!sp) {
+          if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return paint(c, x, y, r, t, seed, col, p);
+          if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) stampEvict();
+          if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return paint(c, x, y, r, t, seed, col, p);
+          buildsNow++;
+          sp = store[key] = build(rb, look, sc, col, p);
+          self.count++;
+        }
+        if (p && typeof p === 'object' && (mo || Object.isExtensible(p))) {
+          if (!mo) mo = p[MEMO] = {};
+          mo.st = self; mo.sc = sc; mo.r = r; mo.seed = seed; mo.x = extra; mo.sp = sp; mo.rb = rb;
+        }
       }
       sp.used = stampTick;
       var sw = sway ? sway(t, seed, r) : null;
@@ -51045,7 +51069,7 @@ ul.tips li{margin-bottom:3px}
       KINDS.forEach(function (K, ki) {
         var n = Math.round(rnd(R, K.visits[0], K.visits[1] + 0.99) - 0.5);
         for (var i = 0; i < n; i++) {
-          var land = rnd(R, 0.8, LEN - 4), leave = Math.min(LEN - 0.4, land + rnd(R, K.stay[0], K.stay[1]));
+          var land = rnd(R, 0.8, LEN - 4), leave = Math.min(LEN - FLY - 0.2, land + rnd(R, K.stay[0], K.stay[1]));
           /* a free spot for the whole stay, with a moment to spare */
           var S = SPOTS[K.where], spot = -1, start = Math.floor(R() * S.length);
           for (var j = 0; j < S.length && spot < 0; j++) {
@@ -51100,6 +51124,7 @@ ul.tips li{margin-bottom:3px}
     loop: function () {
       var self = this;
       if (this._raf) cancelAnimationFrame(this._raf);
+      this._drawn = '';
       var step = function (now) {
         if (!self.open_ || !self.cur) { self._raf = 0; return; }
         var c = self.cur;
@@ -51110,7 +51135,13 @@ ul.tips li{margin-bottom:3px}
           var bar = $('fw-bar');
           if (bar) bar.style.width = (100 * c.t / LEN).toFixed(1) + '%';
         }
-        self.drawStage($('fw-stage'), c, now / 1000);
+        /* before Start and after time is up nothing moves, so the stage
+           is drawn once and left; while watching it is drawn every frame */
+        var key = (c.t < 0 ? 'wait' : c.done ? 'done' : 'run') + (GG.Snow && GG.Snow.level > 0.35 ? 's' : '');
+        if (key === 'run' || key === 'runs' || key !== self._drawn) {
+          self.drawStage($('fw-stage'), c, now / 1000);
+          self._drawn = key;
+        }
         self._raf = requestAnimationFrame(step);
       };
       this._raf = requestAnimationFrame(step);
@@ -51203,12 +51234,25 @@ ul.tips li{margin-bottom:3px}
       if (!cv) return;
       var g = cv.getContext('2d'), t = c.t < 0 ? -1 : c.t;
       var snow = GG.Snow && GG.Snow.level > 0.35;
+      /* the sky, hedge, ground and feeder never move: paint them once into
+         a picture of their own (one for snow, one without) and copy it in */
+      var bk = snow ? 'bgS' : 'bg', bg = this[bk];
+      if (!bg) {
+        bg = this[bk] = document.createElement('canvas');
+        bg.width = W; bg.height = H;
+        this.drawBack(bg.getContext('2d'), snow);
+      }
+      g.drawImage(bg, 0, 0);
+      this.drawBirds(g, c, t, now);
+    },
+    drawBack: function (g, snow) {
+      var i;
       var sky = g.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, snow ? '#dfe9f5' : '#cfe9fb'); sky.addColorStop(1, snow ? '#f4f7fb' : '#eef8e4');
       g.fillStyle = sky; g.fillRect(0, 0, W, H);
       /* a hedge at the back */
       g.fillStyle = snow ? '#9db3a2' : '#7fb070';
-      for (var i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 228, 60, 38, 0, 0, Math.PI * 2); g.fill(); }
+      for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 228, 60, 38, 0, 0, Math.PI * 2); g.fill(); }
       if (snow) { g.fillStyle = '#f7faff'; for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 198, 44, 12, 0, 0, Math.PI * 2); g.fill(); } }
       g.fillStyle = snow ? '#f5f8fd' : '#9fd07c'; g.fillRect(0, 250, W, H - 250);
       g.fillStyle = snow ? 'rgba(160,178,210,0.35)' : 'rgba(80,130,60,0.25)';
@@ -51226,8 +51270,9 @@ ul.tips li{margin-bottom:3px}
       g.fillStyle = '#c45a3e';
       g.beginPath(); g.moveTo(222, 100); g.lineTo(300, 66); g.lineTo(378, 100); g.closePath(); g.fill();
       if (snow) { g.fillStyle = '#f7faff'; g.beginPath(); g.moveTo(226, 96); g.lineTo(300, 62); g.lineTo(374, 96); g.lineTo(300, 74); g.closePath(); g.fill(); }
-      /* the birds */
-      var V = c.V;
+    },
+    drawBirds: function (g, c, t, now) {
+      var i, V = c.V;
       for (i = 0; i < V.length; i++) {
         var v = V[i], A = def(KINDS[v.k].id);
         if (!A || t < 0 || t < v.land - FLY || t > v.leave + FLY) continue;

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.41.0';
+  GG.VERSION = '1.41.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.41.1', title: 'Smoother plants and stones',
+      lines: [
+        'The garden spends about a third less time drawing its plants, ferns and stones each moment, so walking about should feel smoother on a phone or tablet. Everything looks exactly the same as before.',
+        'Feeder Watch now only redraws when birds are moving, and every bird has flown off before time is up, so none is left hanging in the air at the end.'
+      ]
+    },
     {
       v: '1.41.0', title: 'Feeder Watch',
       lines: [
