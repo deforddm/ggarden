@@ -289,6 +289,18 @@
       for (var i = 0; i < 4; i++) noise(0.08, 0.030, 900 + i * 60, i * 0.11);
     },
 
+    /* v1.46: a great horned owl's deep hoo-h'HOO-hoo-hoo. The female of a
+       pair hoots first and higher; the smaller male answers lower (he has
+       the bigger voice box). */
+    hoot: function (high, delay, vol) {
+      var f = high ? 300 : 236, d = delay || 0, v = vol == null ? 1 : vol;
+      tone(f, 0.26, 'sine', 0.07 * v, f * 0.94, d);
+      tone(f * 1.04, 0.16, 'sine', 0.06 * v, f, d + 0.42);
+      tone(f * 1.08, 0.38, 'sine', 0.075 * v, f * 1.02, d + 0.62);
+      tone(f * 0.98, 0.3, 'sine', 0.06 * v, f * 0.92, d + 1.12);
+      tone(f * 0.96, 0.32, 'sine', 0.055 * v, f * 0.9, d + 1.56);
+    },
+
     /* A fish going. One flick and it is gone. */
     fishDart: function () { noise(0.07, 0.045, 380); tone(220, 0.07, 'sine', 0.04, 150); },
 

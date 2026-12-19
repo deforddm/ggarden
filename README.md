@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.45.1)
+## Since v1.24 (to v1.46.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -218,6 +218,17 @@ checks something happens.
   beds (beds.js `paintBack`/`paintFront`, `bedPic`) are two cached pictures
   per bed in the world, the plant live between them: costly calls at home
   40 to 8 for the beds.
+* **Owl prowl (v1.46)** - `src/game/owlprowl.js` (`GG.OwlProwl`), card
+  `#screen-owl`. In winter (`GG.Snow.season()`), evening and night, a pair
+  of great horned owls sits in one of the 16 pines nearest the house (a
+  different one each night, by `hash2(night)`). Within 760 px she hears
+  them (`GG.Sfx.hoot(high, delay, vol)`, louder nearer), with a one-time
+  hint. By the pine LISTEN: keep still 2.6 s (moving spoils it), then the
+  female hoots and the male answers 2.1 s later and lower; the card has six
+  facts. 5 sparkles the first time, 2 a night after. The owls (an owl def
+  with `tufts` and `perched`, new options in `S.owl`) are drawn after all
+  props for the rest of the night. Sources: The Nature Conservancy,
+  Audubon/BirdNote, Cornell All About Birds. `Save.data.owls`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.45.1';
+  GG.VERSION = '1.46.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.46.0', title: 'Owl prowl',
+      lines: [
+        'It is the hooting season! On winter evenings and nights, a pair of great horned owls calls from one of the pines at the edge of the woods, a different pine each night. Go near the woods and listen: the closer you get, the louder they hoot.',
+        'Find their pine and the big button says LISTEN. Keep very still, and you will hear the female hoot first and the male answer in a lower voice. Then there they are, up on a branch.',
+        'Finding them the first time is worth 5 sparkles, and 2 on any night after that. The owls stay in their pine for the rest of the night.'
+      ]
+    },
     {
       v: '1.45.1', title: 'Less painting every moment',
       lines: [

@@ -502,6 +502,20 @@
       <footer><button class="btn primary grow" id="fw-back" data-close="screen-feeder">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.46: owl prowl (src/game/owlprowl.js fills it) -->
+  <div class="panel hidden" id="screen-owl">
+    <div class="sheet">
+      <header><h2>Owl Prowl</h2><button class="x" data-close="screen-owl">&times;</button></header>
+      <div class="body">
+        <canvas id="ow-stage" width="600" height="300"></canvas>
+        <div id="ow-say"></div>
+        <div class="favhead">Great horned owls</div>
+        <ul id="ow-facts"></ul>
+        <div class="note" id="ow-count" style="margin:6px 2px 8px"></div>
+      </div>
+      <footer><button class="btn primary grow" id="ow-back" data-close="screen-owl">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.45: make a pine cone bird feeder (src/game/conefeeder.js fills it) -->
   <div class="panel hidden" id="screen-cone">
     <div class="sheet">
@@ -859,6 +873,7 @@
 <script src="src/game/icepond.js"></script>
 <script src="src/game/brush.js"></script>
 <script src="src/game/conefeeder.js"></script>
+<script src="src/game/owlprowl.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

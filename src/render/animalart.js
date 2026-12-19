@@ -2755,11 +2755,15 @@
       tail: '#7a6244', eye: '#f2c230' });
     var disc = a.disc || p.face;
     var brow = a.brow || '#f5efdf';
-    var bob = Math.abs(Math.sin(t * 2.6)) * 1.8;
+    /* v1.46: a.perched (a great horned owl on a branch) sits still, with
+       its feet hidden in its feathers and the branch */
+    var bob = a.perched ? 0 : Math.abs(Math.sin(t * 2.6)) * 1.8;
+    if (a.perched) c.translate(0, 8);   // its belly sits on the branch, where its feet would be
     var strut = Math.min(1, gait || 0);
     var fa = Math.sin(t * 6.8) * 2.2 * strut, fb = -fa;
 
     /* THE long legs */
+    if (!a.perched) {
     c.strokeStyle = GG.shade(p.leg, -0.2); c.lineWidth = 1.9; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-1.4, 4.4 - bob); c.lineTo(-2 + fb, 12.6); c.stroke();
     c.strokeStyle = p.leg; c.lineWidth = 2;
@@ -2770,6 +2774,7 @@
         c.beginPath(); c.moveTo(q[0], 12.6); c.lineTo(q[0] + 1.4 + k * 1.5, 14); c.stroke();
       }
     });
+    }
 
     c.save(); c.translate(0, -bob);
 
@@ -2821,8 +2826,15 @@
     c.fillStyle = p.accent;
     for (var s2 = 0; s2 < 5; s2++) ell(c, -3.4 + (s2 % 2) * 2.4, -4.4 + s2 * 1.5, 0.75, 0.6);
 
-    /* the big round head - NO tufts */
+    /* the big round head - NO tufts (v1.46: unless a.tufts, for the
+       great horned owl's long ear-like tufts of feathers) */
     c.fillStyle = p.head === p.body ? p.body : p.head;
+    if (a.tufts) {
+      c.beginPath();
+      c.moveTo(-3.2, -17.4); c.lineTo(-4.6, -24.2); c.lineTo(0.2, -19.4);
+      c.moveTo(3.4, -19.6); c.lineTo(5.6, -25.4); c.lineTo(7.2, -17.8);
+      c.fill();
+    }
     ell(c, 1.4, -14.4, 6.4, 5.8);
     /* the facial disc */
     c.fillStyle = disc;

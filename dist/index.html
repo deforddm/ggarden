@@ -1268,6 +1268,12 @@ ul.tips li{margin-bottom:3px}
 #cf-fact{font-size:13px;line-height:1.45;color:#5a4a2e;background:#fff7e6;border-radius:10px;padding:7px 10px;margin-top:8px}
 #cf-go{margin-top:10px;width:100%}
 
+/* v1.46: the owl prowl card */
+#ow-stage{width:100%;height:auto;border-radius:14px;display:block;background:#0e1730}
+#ow-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 2px}
+#ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#ow-facts li{margin-bottom:4px}
+
 </style>
 </head>
 <body>
@@ -1756,6 +1762,20 @@ ul.tips li{margin-bottom:3px}
         <div class="note" id="fw-count" style="margin:0 2px 8px"></div>
       </div>
       <footer><button class="btn primary grow" id="fw-back" data-close="screen-feeder">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.46: owl prowl (src/game/owlprowl.js fills it) -->
+  <div class="panel hidden" id="screen-owl">
+    <div class="sheet">
+      <header><h2>Owl Prowl</h2><button class="x" data-close="screen-owl">&times;</button></header>
+      <div class="body">
+        <canvas id="ow-stage" width="600" height="300"></canvas>
+        <div id="ow-say"></div>
+        <div class="favhead">Great horned owls</div>
+        <ul id="ow-facts"></ul>
+        <div class="note" id="ow-count" style="margin:6px 2px 8px"></div>
+      </div>
+      <footer><button class="btn primary grow" id="ow-back" data-close="screen-owl">Back to the garden</button></footer>
     </div>
   </div>
   <!-- v1.45: make a pine cone bird feeder (src/game/conefeeder.js fills it) -->
@@ -3219,6 +3239,18 @@ ul.tips li{margin-bottom:3px}
       for (var i = 0; i < 4; i++) noise(0.08, 0.030, 900 + i * 60, i * 0.11);
     },
 
+    /* v1.46: a great horned owl's deep hoo-h'HOO-hoo-hoo. The female of a
+       pair hoots first and higher; the smaller male answers lower (he has
+       the bigger voice box). */
+    hoot: function (high, delay, vol) {
+      var f = high ? 300 : 236, d = delay || 0, v = vol == null ? 1 : vol;
+      tone(f, 0.26, 'sine', 0.07 * v, f * 0.94, d);
+      tone(f * 1.04, 0.16, 'sine', 0.06 * v, f, d + 0.42);
+      tone(f * 1.08, 0.38, 'sine', 0.075 * v, f * 1.02, d + 0.62);
+      tone(f * 0.98, 0.3, 'sine', 0.06 * v, f * 0.92, d + 1.12);
+      tone(f * 0.96, 0.32, 'sine', 0.055 * v, f * 0.9, d + 1.56);
+    },
+
     /* A fish going. One flick and it is gone. */
     fishDart: function () { noise(0.07, 0.045, 380); tone(220, 0.07, 'sine', 0.04, 150); },
 
@@ -3809,9 +3841,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.45.1';
+  GG.VERSION = '1.46.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.46.0', title: 'Owl prowl',
+      lines: [
+        'It is the hooting season! On winter evenings and nights, a pair of great horned owls calls from one of the pines at the edge of the woods, a different pine each night. Go near the woods and listen: the closer you get, the louder they hoot.',
+        'Find their pine and the big button says LISTEN. Keep very still, and you will hear the female hoot first and the male answer in a lower voice. Then there they are, up on a branch.',
+        'Finding them the first time is worth 5 sparkles, and 2 on any night after that. The owls stay in their pine for the rest of the night.'
+      ]
+    },
     {
       v: '1.45.1', title: 'Less painting every moment',
       lines: [
@@ -22472,11 +22512,15 @@ ul.tips li{margin-bottom:3px}
       tail: '#7a6244', eye: '#f2c230' });
     var disc = a.disc || p.face;
     var brow = a.brow || '#f5efdf';
-    var bob = Math.abs(Math.sin(t * 2.6)) * 1.8;
+    /* v1.46: a.perched (a great horned owl on a branch) sits still, with
+       its feet hidden in its feathers and the branch */
+    var bob = a.perched ? 0 : Math.abs(Math.sin(t * 2.6)) * 1.8;
+    if (a.perched) c.translate(0, 8);   // its belly sits on the branch, where its feet would be
     var strut = Math.min(1, gait || 0);
     var fa = Math.sin(t * 6.8) * 2.2 * strut, fb = -fa;
 
     /* THE long legs */
+    if (!a.perched) {
     c.strokeStyle = GG.shade(p.leg, -0.2); c.lineWidth = 1.9; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-1.4, 4.4 - bob); c.lineTo(-2 + fb, 12.6); c.stroke();
     c.strokeStyle = p.leg; c.lineWidth = 2;
@@ -22487,6 +22531,7 @@ ul.tips li{margin-bottom:3px}
         c.beginPath(); c.moveTo(q[0], 12.6); c.lineTo(q[0] + 1.4 + k * 1.5, 14); c.stroke();
       }
     });
+    }
 
     c.save(); c.translate(0, -bob);
 
@@ -22538,8 +22583,15 @@ ul.tips li{margin-bottom:3px}
     c.fillStyle = p.accent;
     for (var s2 = 0; s2 < 5; s2++) ell(c, -3.4 + (s2 % 2) * 2.4, -4.4 + s2 * 1.5, 0.75, 0.6);
 
-    /* the big round head - NO tufts */
+    /* the big round head - NO tufts (v1.46: unless a.tufts, for the
+       great horned owl's long ear-like tufts of feathers) */
     c.fillStyle = p.head === p.body ? p.body : p.head;
+    if (a.tufts) {
+      c.beginPath();
+      c.moveTo(-3.2, -17.4); c.lineTo(-4.6, -24.2); c.lineTo(0.2, -19.4);
+      c.moveTo(3.4, -19.6); c.lineTo(5.6, -25.4); c.lineTo(7.2, -17.8);
+      c.fill();
+    }
     ell(c, 1.4, -14.4, 6.4, 5.8);
     /* the facial disc */
     c.fillStyle = disc;
@@ -52821,6 +52873,211 @@ ul.tips li{margin-bottom:3px}
   };
 })(window.GG = window.GG || {});
 
+/* ==== src/game/owlprowl.js ==== */
+/* Guin's Garden - v1.46: Owl prowl.
+
+   In winter (December to February, as for the snow), at dusk and at night,
+   a pair of great horned owls calls from one of the pines at the edge of
+   the woods - a different pine each night. She can hear their hoots when
+   she is near the woods, louder as she gets closer. By their pine the big
+   button says LISTEN: she keeps very still, the female hoots and the male
+   answers lower, and there they are on a branch. A card tells her about
+   them. Then they stay on their pine for the rest of the night.
+
+   Sources:
+   - The Nature Conservancy, Cool Green Science, "The Hooting Season:
+     Enjoying Great Horned Owls" (Matthew L. Miller): "Most great horned
+     owls mate for life, but in the fall the pair begin a courtship display,
+     loudly calling to each other"; "Come January, they'll begin setting in
+     the nest - far earlier than most other birds"; "a chorus of hoots
+     provides the soundtrack to dawn and dusk"; "the easiest way to spot
+     owls is not by looking, but listening. Those haunting hoots carry a
+     long way"; "Focus on the edges".
+   - Audubon / BirdNote, "Can You Recognize the Call of a Great Horned
+     Owl?": "When a pair of Great Horned Owls calls in a duet, the female
+     usually hoots first, and the male replies at a lower pitch"; "the
+     smaller male has a bigger voice box, or syrinx".
+   - Cornell Lab of Ornithology, All About Birds, Great Horned Owl life
+     history: active "mostly during the night - especially at dusk and
+     before dawn"; they "usually adopt a nest that was built by another
+     species" (hawks, crows, ravens, herons, squirrels); "long, earlike
+     tufts"; "the most diverse diet of all North American raptors".
+
+   Saved: Save.data.owls = { heard, day, paidDay, hinted }. */
+(function (GG) {
+  'use strict';
+  var REACH = 110, HEAR = 760, STILL = 2.6, FIRST_PAY = 5, PAY = 2;
+  var FACTS = [
+    'Great horned owls call to each other most in autumn and winter, when they are courting. Most pairs stay together for life, and by January they are already sitting on their nest, far earlier than most other birds.',
+    'When a pair hoots together, the female usually hoots first and the male answers in a lower voice. He is the smaller owl, but he has the bigger voice box.',
+    'They do not build nests of their own. They move into one that somebody else built, like a hawk, a crow, a raven, a heron or a squirrel.',
+    'Those \u201chorns\u201d are not horns, and they are not ears either. They are just long tufts of feathers.',
+    'They eat more different kinds of food than any other bird of prey in North America.',
+    'Owls are easiest to find by listening, not looking, because their hoots carry a long way. Try the edges of woods, and always go owling with a grown-up.'
+  ];
+  var OWL = {
+    id: 'great_horned_owl', name: 'Great Horned Owl', family: 'owl', size: 0.62,
+    art: { shape: 'owl', tufts: true, perched: true, body: '#76624c', body2: '#574535', belly: '#b9a487',
+      head: '#76624c', face: '#c08752', disc: '#c08752', brow: '#efe6d2', leg: '#8c7a62',
+      tail: '#574535', accent: '#e9dfc8', eye: '#f2c230', nose: '#3a3028' }
+  };
+
+  var OP = GG.OwlProwl = {
+    owl: OWL,
+    listening: null,     // { t } while she keeps still
+    shown: 0,            // how long the owls have been in sight, for their arrival
+    _cand: null, _hootT: 4,
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.owls || typeof d.owls !== 'object') d.owls = {};
+      var o = d.owls;
+      if (!(o.heard >= 0)) o.heard = 0;
+      if (typeof o.day !== 'number') o.day = -1;
+      return o;
+    },
+    season: function () { return !!(GG.Snow && GG.Snow.season()); },
+    /* dusk and night, as owls are */
+    dark: function () { var ph = GG.Time.phase(); return ph === 'evening' || ph === 'night'; },
+    /* a game night runs from one evening to the next morning */
+    night: function () { return GG.Time.minutes < 12 * 60 ? GG.Time.day - 1 : GG.Time.day; },
+    on: function () { return this.season() && this.dark(); },
+    heardTonight: function () { return this.data().day === this.night(); },
+    /* the pines nearest the house are the edge of the woods; the owls pick
+       one of them each night */
+    tree: function () {
+      if (!this._cand) {
+        var W = GG.World, H = W && W.HOUSE;
+        if (!H) return null;
+        this._cand = (W.props || []).filter(function (p) { return p.type === 'pine'; })
+          .sort(function (a, b) { return Math.hypot(a.x - H.x, a.y - H.y) - Math.hypot(b.x - H.x, b.y - H.y); })
+          .slice(0, 16);
+      }
+      if (!this._cand.length) return null;
+      return this._cand[Math.floor(GG.hash2(this.night(), 17, 7301) * this._cand.length) % this._cand.length];
+    },
+    perches: function (T) {
+      return [{ x: T.x - T.r * 0.42, y: T.y - T.r * 0.9, left: false }, { x: T.x + T.r * 0.36, y: T.y - T.r * 1.38, left: true }];
+    },
+    near: function (P) {
+      if (!this.on() || this.heardTonight()) return null;
+      var T = this.tree();
+      if (!T) return null;
+      if (this.listening) return T;
+      var dx = P.x - T.x, dy = P.y - T.y;
+      return dx * dx + dy * dy < REACH * REACH ? T : null;
+    },
+    labelOf: function () { return this.listening ? ['\u2014', 'keep still'] : ['LISTEN', 'for owls']; },
+    promptOf: function () { return this.listening ? 'Keep very still and listen\u2026' : 'Tap, then keep very still and listen'; },
+    act: function () {
+      GG.Input.clearTarget();
+      if (this.listening) return;
+      this.listening = { t: 0, played: false };
+      GG.UI.toast('You keep very still and listen\u2026', 2600);
+    },
+    update: function (dt) {
+      if (!GG.World) return;
+      var P = GG.Player;
+      if (this.listening) {
+        var L = this.listening;
+        L.t += dt;
+        if (L.t < STILL && P.speed > 25) {
+          this.listening = null;
+          GG.UI.toast('The owls have gone quiet. Owls are easier to hear if you keep very still.', 3600);
+          return;
+        }
+        if (L.t >= STILL && !L.played) {
+          L.played = true;
+          if (GG.Sfx.hoot) { GG.Sfx.hoot(true, 0); GG.Sfx.hoot(false, 2.1); }
+          var D = this.data();
+          D.day = this.night();
+          this.shown = 0;
+          GG.Save.save();
+        }
+        if (L.t >= STILL + 4.2) { this.listening = null; this.found(); }
+      }
+      if (this.heardTonight() && this.on()) this.shown += dt;
+      if (!this.on()) return;
+      /* the owls calling in the distance: louder the closer she is */
+      var T = this.tree();
+      if (!T || this.heardTonight() || this.listening) return;
+      var d = Math.hypot(P.x - T.x, P.y - T.y);
+      if (d > HEAR) return;
+      this.hint();
+      this._hootT -= dt;
+      if (this._hootT > 0) return;
+      this._hootT = 9 + Math.random() * 6;
+      if (GG.Sfx.hoot && !GG.UI.anyOpen()) GG.Sfx.hoot(Math.random() < 0.5, 0, GG.clamp(1.15 - d / HEAR, 0.2, 1));
+    },
+    hint: function () {
+      var D = this.data();
+      if (D.hinted || GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+      D.hinted = true;
+      GG.Save.save();
+      GG.UI.toast('Listen! It is the hooting season. A pair of great horned owls is calling from a pine at the edge of the woods. Follow the hoots, and when you find their tree, stand still and listen.', 7000);
+    },
+    found: function () {
+      var D = this.data();
+      D.heard++;
+      var pay = 0;
+      if (D.heard === 1) pay = FIRST_PAY;
+      else if (D.paidDay !== D.day) pay = PAY;
+      if (pay) { D.paidDay = D.day; GG.Save.data.sparkles += pay; }
+      GG.Save.save();
+      if (pay && GG.Sfx.coin) GG.Sfx.coin();
+      this.open(pay);
+    },
+
+    /* ---- the card ---- */
+    open: function (pay) {
+      var $ = GG.$, D = this.data();
+      $('ow-say').textContent = 'You found them! A pair of great horned owls, calling to each other from their pine. The female hooted first, and the male answered lower.' + (pay ? ' \u2726 +' + pay : '');
+      var ul = $('ow-facts');
+      if (ul && !ul.children.length) FACTS.forEach(function (f) { var li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
+      $('ow-count').textContent = 'Nights you have heard the owls: ' + D.heard + '.';
+      this.drawStage($('ow-stage'));
+      GG.UI.open('screen-owl');
+    },
+    drawStage: function (cv) {
+      if (!cv || !cv.getContext) return;
+      var g = cv.getContext('2d'), W = cv.width, H = cv.height;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      var gr = g.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0, '#0e1730'); gr.addColorStop(1, '#2a3b5c');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      /* stars and a moon */
+      g.fillStyle = '#ffffff';
+      for (var i = 0; i < 40; i++) { var a = GG.hash2(i, 1, 7311), b = GG.hash2(i, 2, 7312); g.globalAlpha = 0.4 + GG.hash2(i, 3, 7313) * 0.6; g.fillRect(a * W, b * H * 0.7, 2, 2); }
+      g.globalAlpha = 1;
+      g.fillStyle = '#f4eecf'; g.beginPath(); g.arc(W * 0.82, H * 0.22, 30, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#0e1730'; g.beginPath(); g.arc(W * 0.82 + 12, H * 0.22 - 6, 27, 0, Math.PI * 2); g.fill();
+      /* the pine's branch */
+      g.fillStyle = '#1d3a2c';
+      g.beginPath(); g.moveTo(0, H * 0.66); g.quadraticCurveTo(W * 0.5, H * 0.6, W, H * 0.7); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+      g.strokeStyle = '#4a3423'; g.lineWidth = 12; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-10, H * 0.72); g.quadraticCurveTo(W * 0.45, H * 0.64, W * 0.9, H * 0.74); g.stroke();
+      /* the pair: the bigger female and the smaller male */
+      if (GG.AnimalArt) {
+        GG.AnimalArt.draw(g, OWL, W * 0.33, H * 0.68, 2.4 / OWL.size * 1.05, false, 0, 0, null);
+        GG.AnimalArt.draw(g, OWL, W * 0.6, H * 0.68, 2.4 / OWL.size * 0.9, true, 0, 0, null);
+      }
+    },
+
+    /* ---- the owls on their pine, for the rest of the night. They are
+       drawn after everything else, so a crown in front never hides them. */
+    draw: function (c, cam, t) {
+      if (!this.on() || !this.heardTonight() || !GG.AnimalArt) return;
+      var T = this.tree();
+      if (!T || T.x < cam.x - 120 || T.x > cam.x + GG.view.w + 120 || T.y < cam.y - 60 || T.y > cam.y + GG.view.h + 240) return;
+      var k = GG.clamp(this.shown / 1.2, 0, 1), ps = this.perches(T);
+      for (var i = 0; i < ps.length; i++) {
+        var q = ps[i], ox = (q.left ? 1 : -1) * 90 * (1 - k), oy = -70 * (1 - k);
+        GG.AnimalArt.draw(c, OWL, q.x - cam.x + ox, q.y - cam.y + oy, i ? 0.92 : 1.05, q.left, t, 0, null);
+      }
+    },
+    init: function () {}
+  };
+})(window.GG = window.GG || {});
+
 /* ==== src/game/snow.js ==== */
 /* Guin's Garden - v1.35: snow days.
 
@@ -59910,6 +60167,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Brush) GG.Brush.step(dt);
     if (GG.FeederWatch && GG.FeederWatch.update) GG.FeederWatch.update();   // v1.44: news of the Christmas Bird Count
     if (GG.ConeFeeder) GG.ConeFeeder.update(dt);   // v1.45: birds at her pine cone feeders
+    if (GG.OwlProwl) GG.OwlProwl.update(dt);   // v1.46: owls calling on winter nights
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
@@ -60099,6 +60357,13 @@ ul.tips li{margin-bottom:3px}
     if (coneAt && GG.Critters.catchableNear(P, 34)) coneAt = null;
     if (coneAt && pickable && pickable === GG.Orchard.wanted) coneAt = null;
     if (coneAt) { pickable = null; yardAt = null; }
+    /* v1.46: the owls' pine on a winter night - unless a bug is right there
+       (NET), or she tapped a flower to pick it */
+    var owlAt = (GG.OwlProwl && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.OwlProwl.near(P) : null;
+    if (owlAt && !GG.OwlProwl.listening && GG.Critters.catchableNear(P, 34)) owlAt = null;
+    if (owlAt && pickable && pickable === GG.Orchard.wanted) owlAt = null;
+    if (owlAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -60148,6 +60413,7 @@ ul.tips li{margin-bottom:3px}
       if (iceAt) { GG.IcePond.act(iceAt); return; }
       if (brushAt) { GG.Brush.act(brushAt); return; }
       if (coneAt) { GG.ConeFeeder.act(coneAt); return; }
+      if (owlAt) { GG.OwlProwl.act(owlAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -60202,8 +60468,9 @@ ul.tips li{margin-bottom:3px}
             : (iceAt ? GG.IcePond.promptOf()
             : (brushAt ? GG.Brush.promptOf(brushAt)
             : (coneAt ? GG.ConeFeeder.promptOf(coneAt)
+            : (owlAt ? GG.OwlProwl.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -60226,6 +60493,7 @@ ul.tips li{margin-bottom:3px}
     else if (iceAt) { var il = GG.IcePond.labelOf(); setActionLabel(il[0], il[1]); }
     else if (brushAt) { var brl = GG.Brush.labelOf(); setActionLabel(brl[0], brl[1]); }
     else if (coneAt) { var cfl = GG.ConeFeeder.labelOf(coneAt); setActionLabel(cfl[0], cfl[1]); }
+    else if (owlAt) { var owl = GG.OwlProwl.labelOf(); setActionLabel(owl[0], owl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -60303,6 +60571,7 @@ ul.tips li{margin-bottom:3px}
     }
     GG.Friends.drawHearts(ctx, cam);
     if (GG.Brush) GG.Brush.draw(ctx, cam);   // v1.43: snow falling off a brushed plant
+    if (GG.OwlProwl) GG.OwlProwl.draw(ctx, cam, t);   // v1.46: the owls high in their pine, over the crowns in front
     if (GG.Fetch) GG.Fetch.draw(ctx, cam, t);   // v1.20: the tennis ball
     GG.Orchard.drawSparkles(ctx, cam, P, t, GG.view.w, GG.view.h);
     GG.Orchard.drawPops(ctx, cam);
