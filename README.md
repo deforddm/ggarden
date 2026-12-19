@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.77.0)
+## Since v1.24 (to v1.77.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1033,6 +1033,16 @@ checks something happens.
   pts, hinted }. Sources in the file (Science Buddies; US National Park
   Service; British Geological Survey; Royal Museums Greenwich; UNC Chapel
   Hill). `tests177/compass.js` (outside the repo).
+* **Smaller steps for new ground (v1.77.1)** - `world.js`: `_bioGrid(cx,
+  cy, out, y0, y1)` fills only some rows; chunk step 1 works out the top
+  half of the places, the new step 21 (after step 2's colours for the top
+  half) the bottom half. Every chunk is identical (chunk, paint and job
+  hashes unchanged; a chunk now takes 12 steps). `propart.js`
+  `GG.isCachedProp` (tree, pine, willow, mushroom, log, stump), which
+  `warmSprites` now includes, so the title makes their shared pictures too
+  (7 fewer to make in the first garden frame of the seed-7 start). Harness:
+  the heaviest place-working step in the first seconds about 13 to 6 ms
+  (`/tmp/startprobe.js`); every frame identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.77.0';
+  GG.VERSION = '1.77.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.77.1', title: 'Smaller steps for new ground',
+      lines: [
+        'When you walk somewhere new, the game paints the ground there a step at a time, a little in each moment, so the garden keeps moving smoothly.',
+        'The heaviest step left was working out which place, like meadow, beach or wood, each bit of the new ground belongs to. Now it is done in two halves, in two moments. On a test, the slowest of those moments went from about 13 thousandths of a second to about 6.',
+        'And while the title is showing, the game now also makes the pictures of the trees, willows, pines, logs, stumps and mushrooms near your house, so your first moment in the garden does not have to. Everything looks exactly the same.'
+      ]
+    },
     {
       v: '1.77.0', title: 'The leaf compass',
       lines: [

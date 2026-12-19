@@ -38,6 +38,10 @@
      and one drawImage to stamp. They are shared: one picture per kind,
      variant and size, so a whole forest uses a handful. */
   var SPR = new Map(), SPR_CAP = 260, sprS = 0;
+  /* v1.77.1: the kinds drawn from these shared pictures, so the title can
+     get them ready too (World.warmSprites) */
+  var CACHED = { tree: 1, pine: 1, willow: 1, mushroom: 1, log: 1, stump: 1 };
+  GG.isCachedProp = function (type) { return CACHED[type] === 1; };
   function sprScale() {
     var s = Math.min(window.devicePixelRatio || 1, 2) * ((GG.view && GG.view.zoom) || 1);
     return Math.min(3, Math.round(s * 4) / 4);

@@ -2346,8 +2346,11 @@
     /* The biome of every GSTEP-sized cell of a chunk (plus a margin of GPADC
        cells all round), worked out once and shared by the ground colour and
        the blotches. */
-    _bioGrid: function (cx, cy) {
-      var C = this.CHUNK, n = C / GSTEP + GPADC * 2, out = new Array(n * n);
+    /* v1.77.1: rows y0 to y1 of it (all of them if not given) into out */
+    _bioGrid: function (cx, cy, out, y0, y1) {
+      var C = this.CHUNK, n = C / GSTEP + GPADC * 2;
+      if (!out) out = new Array(n * n);
+      if (y0 === undefined) { y0 = 0; y1 = n; }
       /* v1.47.1: the answer at every sample is kept, one byte each, for the
          whole visit. It never changes, so a chunk painted again when she
          walks back - and the strip each chunk shares with the next - is
@@ -2361,7 +2364,7 @@
       }
       var M = this._bioMemo, NM = this._bioNames, CD = this._bioCodes, cols = this._bioCols, rows = this._bioRows;
       var g0x = cx * C / GSTEP, g0y = cy * C / GSTEP;
-      for (var y = 0; y < n; y++) {
+      for (var y = y0; y < y1; y++) {
         var gy = g0y + y, inY = gy >= 0 && gy < rows;
         for (var x = 0; x < n; x++) {
           var gx = g0x + x, idx = inY && gx >= 0 && gx < cols ? gy * cols + gx : -1, code = idx >= 0 ? M[idx] : 0;
@@ -2827,7 +2830,10 @@
         /* v1.64.1: and the garden's own plants to pick (plantart.js), which
            keep a picture each */
         var spr = GG.isSprited || function () { return false; };
-        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type)) && GG.Props[all[i].type]) list.push(all[i]);
+        /* v1.77.1: and the trees, willows, pines, logs, stumps and
+           mushrooms, which share pictures of their own (propart.js) */
+        var shr = GG.isCachedProp || function () { return false; };
+        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type) || shr(all[i].type)) && GG.Props[all[i].type]) list.push(all[i]);
         var cv = document.createElement('canvas');
         cv.width = cv.height = 2;
         S = this._ws = { sc: sc, x: cam.x, y: cam.y, props: this.props, list: list, i: 0, c: cv.getContext('2d') };
@@ -2878,8 +2884,11 @@
            the edge between two places blends over a few pixels. A slow swell
            of light and shade across the land keeps a big meadow from looking
            like a bedsheet. The damp sand at the water's edge goes in here too. */
-        J.bio = this._bioGrid(cx, cy);
+        /* v1.77.1: the places under the top half of the samples here, and
+           under the bottom half on a step of their own after the top half's
+           colours (working them all out at once was the heaviest step left) */
         n = J.n = C / GSTEP + GPADC * 2;
+        J.bio = this._bioGrid(cx, cy, new Array(n * n), 0, n >> 1);
         J.glay = document.createElement('canvas');
         J.glay.width = n; J.glay.height = n;
         J.gimg = J.glay.getContext('2d').createImageData(n, n);
@@ -2887,6 +2896,11 @@
         return;
       }
       c = J.c; bio = J.bio; n = J.n;
+      if (J.step === 21) {
+        this._bioGrid(cx, cy, bio, n >> 1, n);
+        J.step = 3;
+        return;
+      }
       if (J.step === 2 || J.step === 3) {
         /* the colour samples, half the rows on each step */
         var gp = J.gimg.data, half = n >> 1, NSH = GG.noiseCache(21), NLF = GG.noiseCache(29), NDM = GG.noiseCache(41);
@@ -2915,7 +2929,7 @@
             gp[o4] = r0; gp[o4 + 1] = g0; gp[o4 + 2] = b0; gp[o4 + 3] = 255;
           }
         }
-        if (J.step === 2) { J.step = 3; return; }
+        if (J.step === 2) { J.step = 21; return; }
         J.glay.getContext('2d').putImageData(J.gimg, 0, 0);
         J.gimg = null;
         /* v1.74.1: the colours are blown up smoothly onto the chunk in two
