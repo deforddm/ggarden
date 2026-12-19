@@ -1406,6 +1406,29 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.58: winter plans */
+#wp-prog{font-weight:800;font-size:13px;opacity:.75;margin:0 2px 6px}
+#wp-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 300));height:auto;border-radius:14px;background:#e8f4fb;-webkit-user-select:none;user-select:none}
+#wp-q{font-size:16px;font-weight:900;line-height:1.35;margin:10px 2px 6px}
+#wp-acts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+#wp-acts .btn{flex:1 1 30%;min-width:96px}
+#wp-acts .btn:disabled{opacity:.6}
+#wp-acts .btn.right{opacity:1;background:var(--gloss),linear-gradient(#9be39a,#4fbf55);border-color:#e4ffe0}
+#wp-acts .btn.wrong{opacity:1;background:var(--gloss),linear-gradient(#ffb3a8,#ea6a5a);border-color:#ffe2dc}
+#wp-say{font-size:15px;font-weight:700;line-height:1.45;margin:6px 2px 6px;min-height:20px}
+#wp-next{display:block;width:100%;margin:2px 0 10px}
+#wp-next.hidden{display:none}
+#wp-sum{font-size:14px;line-height:1.55;background:#fff8e6;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
+#wp-sum .wp-big{font-weight:800;font-size:15px;margin:2px 0 4px}
+#wp-sum .wp-tomorrow{margin-top:6px;font-weight:700}
+#wp-board{display:flex;gap:6px;margin:4px 0 6px;align-items:stretch}
+#wp-board .wp-col{flex:1 1 0;border-radius:10px;overflow:hidden;font-size:12.5px;min-width:0}
+#wp-board .wp-colhead{color:#fff;font-weight:900;padding:5px 6px;font-size:12.5px;text-align:center}
+#wp-board .wp-name{padding:3px 7px;line-height:1.3;font-weight:700}
+#wp-board .wp-empty{opacity:.55;font-style:italic;font-weight:600}
+#wp-count{margin:0 2px 8px}
+#wp-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#wp-facts li{margin-bottom:4px}
 /* v1.57: tree rings */
 #tr-stage{display:block;margin:0 auto;width:min(100%, calc(52vh * 600 / 430));height:auto;border-radius:14px;background:#6f9a4a;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
 #tr-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px;min-height:42px}

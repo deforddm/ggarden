@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.57.1';
+  GG.VERSION = '1.58.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.58.0', title: 'Winter plans',
+      lines: [
+        'Near your house there is a new board called Winter Plans. Every day it has six animals for you to sort: does each one fly south for the winter, hibernate, or stay out in the cold all winter?',
+        'After every answer, right or wrong, you find out what that animal really does. A hoary bat flies south, but a little brown bat hibernates in a cave!',
+        'Each animal you get right first time goes up on your winter board for good and is worth 1 sparkle. Get all 13 on the board for 3 more.',
+        'Come back each day for a new mix. The animals you have not got yet come round first.'
+      ]
+    },
     {
       v: '1.57.1', title: 'Quicker ground',
       lines: [

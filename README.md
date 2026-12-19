@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.57.1)
+## Since v1.24 (to v1.58.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -486,6 +486,19 @@ checks something happens.
   `_blotch` use it. Every chunk's pixels identical. Plain node: the ground
   samples' noise for 220 chunks 54 to 29 ms; the patches' noise 155 to
   134 ms.
+* **Winter plans (v1.58)** - `src/game/winterplans.js` (`GG.WinterPlans`,
+  `GG.WINTER_PLANS`, `GG.WINTER_SORT`, `GG.WINTER_PLAN_FACTS`). A little
+  roofed board in an open spot near the house (`where`, clear of the snow
+  board, the shadow stick, the seed tower and the holes in the snow) gets
+  SORT: `#screen-winter` (`wp-` ids) shows one of the day's six friends
+  (two per plan, the ones not on her board first, then a mix by date) and
+  she answers Flies south, Hibernates or Stays out all winter; each answer
+  gets the true story. `Save.data.winter` { got, k, set, i, res, all,
+  hinted }; 1 sparkle for each animal right first time, 3 for all 13.
+  Sources: NPS "Hibernate or Migrate", "Moose: Did you know", "Species
+  Spotlight: Red Fox" and Yellowstone "River Otter"; Bat Conservation
+  International; Cornell Lab All About Birds; Audubon; WDFW.
+  `tests158/winter.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
