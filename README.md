@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.68.0)
+## Since v1.24 (to v1.68.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -760,6 +760,19 @@ checks something happens.
   all right, 4 for the first compost, 3 after. Sources in the file (US EPA;
   RHS; Cornell Waste Management Institute; Clemson HGIC; Penn State
   Extension). `tests168/compost.js` (outside the repo).
+* **Quicker into the garden (v1.68.1)** - `GG.ringBioKnown(W)` (util.js)
+  hands a finder the places `GG.ringBiome` has kept so far (or null). Each
+  of the ten ring finders (clouds, compost, galls, iceart, seedtower,
+  shadowstick, snowdepth, stash, trailcam, winterplans) turns a spot down
+  straight after the cottage test when its place is already kept and is not
+  one it wants; a spot whose place is not kept yet goes on to every test as
+  before. Clouds, compost, galls, iceart and stash also make their
+  `houseSolid` test before the loops over the other stations and the yard
+  slots. Every test is still made and none has side effects, so every spot
+  is the same (checked against 1.68.0 in four seasons, with 3, 9, 12 and 60
+  title frames, and with and without habitats). Harness:
+  first garden frame about 108 to 94 ms, the ice art frame 25 to 19 ms, and
+  a frame after the props list changes 73 to 42 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

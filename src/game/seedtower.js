@@ -140,10 +140,11 @@
          and a spot with a solid thing plainly in the way is turned down
          first; every test is still made, so the spot is the same */
       var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W);
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 380, 1100);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 380, 1100), RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1]; k++) {
         var x = Hs.x + cand[k][1], y = Hs.y + cand[k][2];
         if (Math.abs(x - Hs.x) < 300 && y > Hs.y - 300 && y < Hs.y + 140) continue;   // the cottage and its beds
+        if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
         if (NF.inside(x - 60, x + 70, y - 170, y + 40)) continue;
         if (stick && Math.hypot(stick.x - x, stick.y - y) < 360) continue;
         if (board && Math.hypot(board.x - x, board.y - y) < 280) continue;

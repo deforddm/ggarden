@@ -146,6 +146,15 @@
     if (v === undefined) { var R = RING || GG.houseRing(), H = W.HOUSE; v = m.b[k] = W.biomeAt(H.x + R[k][1], H.y + R[k][2]); }
     return v;
   };
+  /* v1.68.1: the places worked out so far (null if none yet). A finder
+     looks here first and turns a spot down at once when the place there is
+     already known and is not one it wants, before its slower tests. A spot
+     whose place is not known yet goes on to every test as before, so each
+     finder still picks exactly the same spot. */
+  GG.ringBioKnown = function (W) {
+    var m = W._ringBio;
+    return m && m.mask === W.mask ? m.b : null;
+  };
   /* up to ms milliseconds of them; true while there are more to do */
   GG.warmRingBiome = function (W, ms) {
     if (!W || !W.mask || !W.HOUSE) return false;

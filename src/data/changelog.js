@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.68.0';
+  GG.VERSION = '1.68.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.68.1', title: 'Quicker into the garden',
+      lines: [
+        'The things to do near your house each look round it for a good place to stand. Now each one first skips any place that is the wrong sort of ground, which most of them are, before its slower checks.',
+        'So the first moment in the garden after you press Play is quicker, and so is the moment a new habitat is set up in your yard. Every one of them is exactly where it was.'
+      ]
+    },
     {
       v: '1.68.0', title: 'The compost heap',
       lines: [

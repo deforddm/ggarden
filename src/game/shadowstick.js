@@ -97,10 +97,11 @@
          and a spot with a solid thing plainly on the tape is turned down
          first; every test is still made, so the spot is the same */
       var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W);
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 320, 900);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 320, 900), RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1]; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;   // the cottage and its beds
+        if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
         if (NF.inside(x - 70, x + 70, y - 150, y + 60)) continue;
         if (board && Math.hypot(board.x - x, board.y - y) < 260) continue;
         var bad = false;

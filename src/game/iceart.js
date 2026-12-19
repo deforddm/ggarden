@@ -252,10 +252,12 @@
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
       for (i = 0; i < holes.length; i++) add(holes[i], 220);
       var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1 };
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null;
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1] && !found; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;
+        if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
+        if (NF.inside(x - 46, x + 46, y - 24, y + 16)) continue;
         var bad = false;
         for (i = 0; i < others.length && !bad; i++) {
           var ox = others[i][0] - x, oy = others[i][1] - y;
@@ -266,7 +268,6 @@
           if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
         }
         if (bad) continue;
-        if (NF.inside(x - 46, x + 46, y - 24, y + 16)) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
         var un = [];

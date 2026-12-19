@@ -101,10 +101,11 @@
          is turned down first; every test is still made, so the spot is the
          same */
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), BS = 80;
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 300, 700);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 300, 700), RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1]; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 260 && y > H.y - 260 && y < H.y + 90) continue;   // the cottage and its beds
+        if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
         if (NF.inside(x - 53, x + 53, y - 53, y + 53)) continue;
         var inSlot = false;
         for (i = 0; i < S.length; i++) {

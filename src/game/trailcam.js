@@ -217,10 +217,11 @@
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
       for (i = 0; i < holes.length; i++) add(holes[i], 180);
       var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W);
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 380, 900);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 380, 900), RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1]; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;   // the cottage and its beds
+        if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
         if (NF.inside(x - 70, x + 70, y - 90, y + 50)) continue;
         var bad = false;
         for (i = 0; i < others.length && !bad; i++) {
