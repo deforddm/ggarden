@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.42.0)
+## Since v1.24 (to v1.42.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -161,6 +161,10 @@ checks something happens.
   main button says PEEK: a cross-section card (`#screen-ice`) of five things
   to tap (ice, water, fish, painted turtle, bullfrog), facts sourced in the
   file; all five pays 8 once a game day; `Save.data.ice`.
+* **Lighter grass and flowers (v1.42.1)** - a stamped prop sets its whole
+  matrix (foot, lean, FIT size) with one `setTransform` and puts the
+  canvas's own back, in place of save, translate, transform and restore:
+  about 400 fewer canvas calls a frame (2317 to 1926 at home).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

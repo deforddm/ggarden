@@ -4039,14 +4039,17 @@
       sp.used = stampTick;
       var sw = sway ? sway(t, seed, r) : null;
       var ys = (Math.round(m.f + y * sc) - m.f) / sc;   // foot on a whole pixel row
-      c.save();
-      c.translate(x + (sw ? sw[2] : 0), ys);
-      if (sw && sw[0]) c.transform(1, 0, -sw[0] / sw[1], 1, 0, 0);
-      /* a picture that something live has to meet exactly (the feeder on its
-         hook) is drawn at her true size, not the nearest picture size */
-      if (FIT && rb !== r) c.scale(r / rb, r / rb);
+      /* v1.42.1: the whole placing - move to the foot, lean, and (for a
+         picture that something live has to meet exactly, like the feeder on
+         its hook) her true size - is one matrix set straight on the canvas,
+         then the canvas's own matrix is put back. Saving and restoring the
+         canvas for every grass tuft and flower was most of the cost of
+         drawing them. */
+      var tx = x + (sw ? sw[2] : 0), k = (sw && sw[0]) ? -sw[0] / sw[1] : 0;
+      var s2 = (FIT && rb !== r) ? sc * r / rb : sc;
+      c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
       for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
-      c.restore();
+      c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
     };
     P[name]._paint = paint;
     P[name]._sprites = function () { return self.count; };

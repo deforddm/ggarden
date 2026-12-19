@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.42.0';
+  GG.VERSION = '1.42.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.42.1', title: 'Lighter grass and flowers',
+      lines: [
+        'Every grass tuft and flower is now put in its place in one step instead of three, so the garden asks the screen to do about a fifth less work each moment. It should feel smoother on a phone or tablet, and it looks the same as before.'
+      ]
+    },
     {
       v: '1.42.0', title: 'Under the ice',
       lines: [
