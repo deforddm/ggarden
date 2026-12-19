@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.71.1';
+  GG.VERSION = '1.72.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.72.0', title: 'The wind watch',
+      lines: [
+        'In the orchard south-east of your house, not far from the beak buffet, there is a wind watch post with a little flag, a weather vane and a notebook.',
+        'Look at the smoke from the chimney, the weather vane, the flag, a bush and two trees, and work out how strong the wind is on the Beaufort scale, from force 0 (calm) to force 7 (a near gale).',
+        'The wind changes every two hours of the garden\u2019s day, so come back and read it again. Every reading goes in your wind log.',
+        'Each force you read right for the first time is worth a sparkle, and all eight are worth 2 more. Your first right reading each day is worth 1 sparkle too.'
+      ]
+    },
     {
       v: '1.71.1', title: 'A smoother step into the garden',
       lines: [

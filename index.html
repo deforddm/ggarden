@@ -563,6 +563,23 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.72: the wind watch (src/game/wind.js fills it) -->
+  <div class="panel hidden" id="screen-wind">
+    <div class="sheet">
+      <header><h2>The Wind Watch</h2><button class="x" data-close="screen-wind">&times;</button></header>
+      <div class="body">
+        <canvas id="wd-stage" width="600" height="340"></canvas>
+        <div id="wd-say"></div>
+        <div id="wd-scale" class="hidden"></div>
+        <div class="note" id="wd-note"></div>
+        <div class="favhead hidden" id="wd-loghead">Your wind log</div>
+        <ul id="wd-log" class="hidden"></ul>
+        <div class="favhead">About the Beaufort scale</div>
+        <ul id="wd-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-wind">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.71: the sock walk (src/game/socks.js fills it) -->
   <div class="panel hidden" id="screen-socks">
     <div class="sheet">
@@ -1369,6 +1386,7 @@
 <script src="src/game/beaks.js"></script>
 <script src="src/game/bark.js"></script>
 <script src="src/game/socks.js"></script>
+<script src="src/game/wind.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

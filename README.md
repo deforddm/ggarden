@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.71.1)
+## Since v1.24 (to v1.72.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -867,6 +867,23 @@ checks something happens.
   (checked with 5 to 60 title frames, three seeds and with habitats). If
   Play comes first, the rest are made in the first frame as before.
   Harness: first garden frame 87 to 55 ms; title frames unchanged.
+* **The wind watch (v1.72.0)** - `src/game/wind.js`, `GG.Wind`. A post with a
+  flag, a weather vane and a notebook box, found like the other stations
+  (clear of the sock walk too). Seed-7 world: 900,440 (the orchard), with
+  and without habitats. Worked out at 225 garden frames (`WAIT`). The
+  force of the wind is `forceAt(day, block)`, one for each two hours of the
+  game day (weights 8/14/20/20/16/11/7/4 per cent for forces 0 to 7); the
+  post's flag in the world flies out as far as it says. Card
+  `#screen-wind` (`wd-` ids): `drawScene` animates the chimney smoke,
+  vane, flag, a bush, a small tree, a big tree, paper and dust, and someone
+  with an umbrella, by the land Beaufort descriptions (its own
+  requestAnimationFrame loop while open, stopped on close); she picks the
+  force from the scale 0 to 7, and a wrong pick says what that force looks
+  like and whether it is windier or calmer. `Save.data.wind` { got, days,
+  day, log (last 8), hinted }; 1 sparkle per new force, 2 for all eight, 1
+  for the first right reading of a game day. Sources in the file (NOAA
+  NCEI Land Beaufort Scale; Royal Meteorological Society).
+  `tests172/wind.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
