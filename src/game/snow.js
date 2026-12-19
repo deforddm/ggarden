@@ -257,6 +257,25 @@
       E.q = q;
       return E.cv;
     },
+    /* v1.49.1: on the title screen, make the snow pictures for the ground
+       she will see first, one a frame. False when they are all made. */
+    warm: function (cam, vw, vh) {
+      if (this.level < 0.02 || !GG.World || !GG.World.W) return false;
+      var W = GG.World, C = W.CHUNK, q = Math.round(this.level * 20) / 20;
+      if (q <= 0) q = 0.05;
+      var x0 = Math.floor(cam.x / C), x1 = Math.floor((cam.x + vw) / C);
+      var y0 = Math.floor(cam.y / C), y1 = Math.floor((cam.y + vh) / C);
+      for (var cy = y0; cy <= y1; cy++) {
+        for (var cx = x0; cx <= x1; cx++) {
+          if (cx < 0 || cy < 0 || cx * C >= W.W || cy * C >= W.H) continue;
+          var E = this._cache.get(cy * 1000 + cx);
+          if (E && E.q === q) continue;
+          this._chunk(cx, cy, q, { n: 1, fresh: 1 });
+          return true;
+        }
+      }
+      return false;
+    },
     drawCover: function (c, cam, vw, vh) {
       if (this.level < 0.02) return;
       var W = GG.World, C = W.CHUNK, q = Math.round(this.level * 20) / 20, budget = { n: 4, fresh: 1 };

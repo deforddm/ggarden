@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.49.0)
+## Since v1.24 (to v1.49.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -301,6 +301,14 @@ checks something happens.
   time (once a day). Sources: CoCoRaHS "Measuring Snow", NSIDC, NCAR & UCAR
   News, Colorado State University, NWS Pendleton. `Save.data.snowdepth`;
   `tests146/depth.js`.
+* **A quicker start (v1.49.1)** - while the title shows (and keeps up: the
+  last title frame under 34 ms), `warmStart` in `main.js` paints the ground
+  chunks for the camera she will start with, one `_chunkStep` a frame,
+  nearest the middle first and then the ring round it (`World.warmAhead`,
+  never past the chunk cap), then the snow pictures (`Snow.warm`). In the
+  harness with a 3 s title, Play-to-garden went from 455 to 270 ms and the
+  ground painted in the first second from 512 to 284 ms; with 5 s nothing
+  is painted after Play. World frames identical (16 of 16, 0 px).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

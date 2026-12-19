@@ -1272,6 +1272,10 @@
       if ((scr.clientWidth && scr.clientWidth !== W) || (scr.clientHeight && scr.clientHeight !== H) || !sky) build();
       var t = (now - start) / 1000;
       if (GG.stampFrame) GG.stampFrame();   // v1.25.3: the title's flowers and trees get their pictures too
+      /* v1.49.1: and the garden's first ground gets painted while she is
+         here, a step a frame, only while the title is keeping up */
+      if (now - _titleLast < 34) warmStart();
+      _titleLast = now;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.drawImage(sky, 0, 0);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1351,6 +1355,20 @@
         .observe(scr, { attributes: true, attributeFilter: ['class'] });
     }
     go();
+  }
+
+  /* v1.49.1: the ground (and its snow) where she will stand when she
+     presses Play, painted a step at a time while the title shows */
+  var _warmDone = false, _titleLast = 0;
+  function warmStart() {
+    var W = GG.World, P = GG.Player;
+    if (started || _warmDone || !W || !W.warmAhead || !W.mask || !P) return;
+    var vw = GG.view.w, vh = GG.view.h;
+    if (!(vw > 0) || !(vh > 0)) return;
+    var c0 = { x: GG.clamp(P.x - vw / 2, 0, W.W - vw), y: GG.clamp(P.y - vh / 2 - 12, 0, W.H - vh) };
+    if (W.warmAhead(c0, vw, vh)) return;
+    if (GG.Snow && GG.Snow.warm && GG.Snow.warm(c0, vw, vh)) return;
+    _warmDone = true;
   }
 
   /* ---------- loop ---------- */

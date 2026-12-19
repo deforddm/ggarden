@@ -2367,7 +2367,7 @@
       return J.cv;
     },
     _keepChunk: function (key, cv) {
-      var M = this.chunks;
+      var M = this.chunks || (this.chunks = new Map());   // v1.49.1: the title may paint the first one
       M.set(key, cv);
       while (M.size > this._chunkCap()) {
         var old = M.keys().next().value;
@@ -2441,6 +2441,37 @@
       if (cand[0].s === 2 && this.chunks && this.chunks.size >= this._chunkCap()) return false;
       if (cand[0].s === 0) { this.chunkCanvas(cand[0].cx, cand[0].cy); return true; }
       this._job = this._chunkJob(cand[0].cx, cand[0].cy);
+      this._chunkStep(this._job);
+      return true;
+    },
+
+    /* v1.49.1: while the title is showing, paint the ground she will see
+       first, one step a frame, nearest the middle of the screen first, and
+       then the ring round it. The title has time to spare, so the first
+       moments in the garden no longer have to paint it all at once.
+       Returns false when there is nothing left to paint. */
+    warmAhead: function (cam, vw, vh) {
+      this._checkScale();
+      var J = this._job;
+      if (J) {
+        this._chunkStep(J);
+        if (J.cv) this._settle(J.cv);
+        if (J.done) { this._job = null; if (!this.hasChunk(J.cx, J.cy)) this._keepChunk(J.key, J.cv); }
+        return true;
+      }
+      var C = this.CHUNK, mx = (cam.x + vw / 2) / C - 0.5, my = (cam.y + vh / 2) / C - 0.5;
+      var x0 = Math.floor(cam.x / C) - 1, x1 = Math.floor((cam.x + vw) / C) + 1;
+      var y0 = Math.floor(cam.y / C) - 1, y1 = Math.floor((cam.y + vh) / C) + 1;
+      var best = null, bd = 1e9;
+      for (var cy = y0; cy <= y1; cy++) {
+        for (var cx = x0; cx <= x1; cx++) {
+          if (cx < 0 || cy < 0 || cx * C >= this.W || cy * C >= this.H || this.hasChunk(cx, cy)) continue;
+          var d = (cx - mx) * (cx - mx) + (cy - my) * (cy - my);
+          if (d < bd) { bd = d; best = [cx, cy]; }
+        }
+      }
+      if (!best || (this.chunks && this.chunks.size >= this._chunkCap())) return false;
+      this._job = this._chunkJob(best[0], best[1]);
       this._chunkStep(this._job);
       return true;
     },
