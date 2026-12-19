@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.64.1)
+## Since v1.24 (to v1.65.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -645,6 +645,23 @@ checks something happens.
   budget per title frame. Harness: the first garden frame 135 to 113 ms;
   the first and a later garden frame pixel-identical; title frames median
   6.2 to 6.4 ms, max unchanged.
+* **The feather finder (v1.65)** - `src/game/feathers.js` (`GG.Feathers`,
+  `GG.FEATHER_FACTS`, `GG.FEATHER_LOOK`, `GG.paintFeather`). Each game day
+  one feather (`today()`, picked once a day and kept in the save; on most
+  days one not yet in the book) lies on the grass of Bird Town by the bird
+  bath, at the first spot on rings round the bath that is in Bird Town,
+  dry, 72 px from the bath, boxes, poles and sign, with nothing growing
+  over it (seed-7 world: 91,0 from the bath). Its spot and hint are only
+  worked out once she is near Bird Town. Card `#screen-feather` (`fe-`
+  ids): the feather big on the grass; she picks its kind from its shape
+  (wing, tail, body, down; one retry), then whose from three field notes
+  (one retry; down has no second step), draws it in the feather book and
+  leaves it (the law note). Ten feathers: flicker, Steller's jay, mallard
+  and great horned owl wing; red-tailed hawk, magpie and junco tail; robin
+  and flicker body; down. `Save.data.feathers` { day, kind, done, n, found,
+  all, hinted }; 3 sparkles a new feather, 1 a known one, 5 for all ten.
+  Sources in the file (USFWS Feather Atlas; Cornell Lab; NPS; Audubon).
+  `tests165/feathers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

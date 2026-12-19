@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.65: the feather finder (src/game/feathers.js fills it) -->
+  <div class="panel hidden" id="screen-feather">
+    <div class="sheet">
+      <header><h2>The Feather Finder</h2><button class="x" data-close="screen-feather">&times;</button></header>
+      <div class="body">
+        <canvas id="fe-stage" width="600" height="380"></canvas>
+        <div id="fe-say"></div>
+        <div id="fe-acts" class="hidden"></div>
+        <div class="note" id="fe-note"></div>
+        <div class="favhead">Your feather book</div>
+        <div id="fe-book"></div>
+        <div id="fe-look"></div>
+        <div class="favhead">About feathers</div>
+        <ul id="fe-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-feather">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.64: the gall detective (src/game/galls.js fills it) -->
   <div class="panel hidden" id="screen-gall">
     <div class="sheet">
@@ -1244,6 +1262,7 @@
 <script src="src/game/evergreens.js"></script>
 <script src="src/game/clouds.js"></script>
 <script src="src/game/galls.js"></script>
+<script src="src/game/feathers.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

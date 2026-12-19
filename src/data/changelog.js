@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.64.1';
+  GG.VERSION = '1.65.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.65.0', title: 'The feather finder',
+      lines: [
+        'Every day in the game, a feather lies on the grass by the bird bath in Bird Town, where birds come to bathe and preen.',
+        'First work out what kind of feather it is from its shape: a lopsided wing feather, an even tail feather, a short body feather, or a fluffy bit of down.',
+        'Then read the field notes and work out whose it is. Is that blue from a Steller\u2019s jay? Is that red underside from a flicker?',
+        'Draw it in your feather book, then leave it where it lies: in the United States you need a permit to keep a feather from a wild native bird. There are ten feathers to find, 3 sparkles for each new one, 1 for one you have found before, and 5 more for all ten.'
+      ]
+    },
     {
       v: '1.64.1', title: 'Quicker first steps',
       lines: [
