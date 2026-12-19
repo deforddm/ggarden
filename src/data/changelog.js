@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.49.1';
+  GG.VERSION = '1.50.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.50.0', title: 'Life under the snow',
+      lines: [
+        'When the snow is deep (six inches or more on your measuring stick), look for little holes in the snow round your house, with tiny tracks beside them. Stand by one and the big button says PEEK.',
+        'You look down the air shaft into the secret world under the snow, where it stays close to freezing however cold it is above. Find six things down there: a vole, a mouse, a shrew, a grass nest, a store of seeds and the air shaft itself. Each one tells you something true.',
+        'Finding all six is worth 4 sparkles the first time, then 1 on each new day. The things are in different places down each hole, and every day.'
+      ]
+    },
     {
       v: '1.49.1', title: 'A quicker start',
       lines: [

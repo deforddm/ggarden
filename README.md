@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.49.1)
+## Since v1.24 (to v1.50.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -309,6 +309,20 @@ checks something happens.
   harness with a 3 s title, Play-to-garden went from 455 to 270 ms and the
   ground painted in the first second from 512 to 284 ms; with 5 s nothing
   is painted after Play. World frames identical (16 of 16, 0 px).
+* **Life under the snow (v1.50)** - `src/game/undersnow.js`
+  (`GG.UnderSnow`), card `#screen-undersnow`. In winter with snow at 0.5 or
+  deeper (six inches at the snow station), four holes show where the snow
+  lies first (`Snow.fieldAt` under 0.36, cover 0.45 or more there), on open
+  garden or meadow ground 260-900 px from the house, 220 px apart, clear of
+  the cottage, the yard slots and the snow station. They are drawn on the
+  snow with tiny tracks (`drawGround`, after the flat props). PEEK opens a
+  cut-away: snow in layers, the air shaft, tunnels, the gap above the frozen
+  ground, two thermometers, and five things placed by the day and the hole
+  (vole, mouse, shrew, grass nest, store of seeds) plus the shaft; each tap
+  that finds one says something true. Sparkles: 4 the first time all six
+  are found, then 1 each new day. Sources: MSU Extension (Crick 2014),
+  Northern Woodlands (Mackay 2014), Illinois DNR. `Save.data.undersnow`;
+  `tests146/under.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

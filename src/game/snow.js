@@ -104,6 +104,8 @@
       if (GG.World && GG.World.props) this.makeDrifts();
     },
     falling: function () { return !!GG.Time.snow; },
+    /* v1.50: how early the snow lies at a spot (lower: snowy sooner) */
+    fieldAt: function (x, y) { return field(x, y); },
     cover: function () { return this.level; },
     coverAt: function (x, y) {
       if (this.level < 0.02) return 0;

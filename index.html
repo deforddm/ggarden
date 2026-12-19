@@ -516,6 +516,20 @@
       <footer><button class="btn primary grow" data-close="screen-bath">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.50: life under the snow (src/game/undersnow.js fills it) -->
+  <div class="panel hidden" id="screen-undersnow">
+    <div class="sheet">
+      <header><h2>Life Under the Snow</h2><button class="x" data-close="screen-undersnow">&times;</button></header>
+      <div class="body">
+        <canvas id="un-stage" width="600" height="440"></canvas>
+        <div id="un-count"></div>
+        <div id="un-say"></div>
+        <div class="favhead">The world under the snow</div>
+        <ul id="un-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-undersnow">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.49: measuring the snow (src/game/snowdepth.js fills it) -->
   <div class="panel hidden" id="screen-snowdepth">
     <div class="sheet">
@@ -919,6 +933,7 @@
 <script src="src/game/sledge.js"></script>
 <script src="src/game/winterbath.js"></script>
 <script src="src/game/snowdepth.js"></script>
+<script src="src/game/undersnow.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
