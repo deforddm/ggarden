@@ -563,6 +563,27 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.59: the trail camera (src/game/trailcam.js fills it) -->
+  <div class="panel hidden" id="screen-cam">
+    <div class="sheet">
+      <header><h2>Trail Camera</h2><button class="x" data-close="screen-cam">&times;</button></header>
+      <div class="body">
+        <div id="tc-prog"></div>
+        <canvas id="tc-stage" width="600" height="380"></canvas>
+        <div id="tc-q"></div>
+        <div id="tc-acts"></div>
+        <div id="tc-say"></div>
+        <button class="btn primary hidden" id="tc-next">Next picture</button>
+        <div id="tc-sum" class="hidden"></div>
+        <div class="favhead">My camera log</div>
+        <div id="tc-log"></div>
+        <div class="note" id="tc-count"></div>
+        <div class="favhead">How trail cameras work</div>
+        <ul id="tc-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-cam">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.58: winter plans (src/game/winterplans.js fills it) -->
   <div class="panel hidden" id="screen-winter">
     <div class="sheet">
@@ -1119,6 +1140,7 @@
 <script src="src/game/seedtower.js"></script>
 <script src="src/game/treerings.js"></script>
 <script src="src/game/winterplans.js"></script>
+<script src="src/game/trailcam.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

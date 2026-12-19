@@ -1406,6 +1406,25 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.59: the trail camera */
+#tc-prog{font-weight:800;font-size:13px;opacity:.75;margin:0 2px 6px}
+#tc-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 380));height:auto;border-radius:10px;background:#222;-webkit-user-select:none;user-select:none}
+#tc-q{font-size:16px;font-weight:900;line-height:1.35;margin:10px 2px 6px}
+#tc-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 6px}
+#tc-acts .btn{min-width:0;white-space:normal;line-height:1.2}
+#tc-acts .btn:disabled{opacity:.6}
+#tc-acts .btn.right{opacity:1;background:var(--gloss),linear-gradient(#9be39a,#4fbf55);border-color:#e4ffe0}
+#tc-acts .btn.wrong{opacity:1;background:var(--gloss),linear-gradient(#ffb3a8,#ea6a5a);border-color:#ffe2dc}
+#tc-say{font-size:15px;font-weight:700;line-height:1.45;margin:6px 2px 6px;min-height:20px}
+#tc-next{display:block;width:100%;margin:2px 0 10px}
+#tc-sum{font-size:14px;line-height:1.55;background:#fff8e6;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
+#tc-sum .tc-big{font-weight:800;font-size:15px;margin:2px 0 4px}
+#tc-sum .tc-tomorrow{margin-top:6px;font-weight:700}
+#tc-log{background:#fffaf0;border-radius:10px;padding:6px 10px;margin:4px 0 6px;font-size:13.5px;line-height:1.5}
+#tc-log .tc-empty{opacity:.6;font-style:italic}
+#tc-count{margin:0 2px 8px}
+#tc-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#tc-facts li{margin-bottom:4px}
 /* v1.58: winter plans */
 #wp-prog{font-weight:800;font-size:13px;opacity:.75;margin:0 2px 6px}
 #wp-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 300));height:auto;border-radius:14px;background:#e8f4fb;-webkit-user-select:none;user-select:none}

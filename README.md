@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.58.1)
+## Since v1.24 (to v1.59.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -509,6 +509,21 @@ checks something happens.
   ask `inside` first; each keeps its own range test on every prop. Every
   spot and hole identical on four days. Harness: the five finders 61 to
   18 ms.
+* **The trail camera (v1.59)** - `src/game/trailcam.js` (`GG.TrailCam`,
+  `GG.CAM_VISITORS`, `GG.CAM_FACTS`). A camera on a post near the house
+  (found with the shared `houseRing`/`houseBins`/`houseSolid`, clear of the
+  other near-house things) gets CHECK: `#screen-cam` (`tc-` ids) shows
+  yesterday's four pictures in time order, one night animal always, nobody
+  (plants in the sun or wind) on about half the days, the ones not in her
+  log first. Times come from yesterday's real sunrise and sunset; pictures
+  in the dark are drawn black and white with an infrared look (a
+  `saturation` fill, a light in the middle, grain) and stamped with date
+  and time. She picks who set it off from four buttons and is told when
+  that animal is out. `Save.data.cam` { got, k, set, i, res, y, rs, all,
+  hinted }; 1 sparkle per visitor right first time, 3 for all nine.
+  Sources: UF/IFAS Extension "Camera Traps"; Texas Parks and Wildlife and
+  The Nature Conservancy on eyeshine; Montana FWP; Cornell Lab; NPS; WDFW;
+  Animal Diversity Web. `tests159/cam.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

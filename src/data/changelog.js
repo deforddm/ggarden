@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.58.1';
+  GG.VERSION = '1.59.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.59.0', title: 'The trail camera',
+      lines: [
+        'Near your house there is now a trail camera on a little post. It takes pictures by itself whenever something warm moves in front of it, by day and by night.',
+        'Every day you can look at its pictures from the day before. The ones taken in the dark are black and white, because the camera lights them up with infrared light that people cannot see.',
+        'Say who set the camera off each time. Sometimes it was nobody at all, just the plants moving in the sun or the wind! Then find out whether that animal comes out at night, at dawn and dusk, or by day.',
+        'Each visitor you get right first time goes into your camera log and is worth 1 sparkle. Fill the whole log for 3 more.'
+      ]
+    },
     {
       v: '1.58.1', title: 'Quicker start',
       lines: [
