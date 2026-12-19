@@ -230,10 +230,7 @@
           var ox = others[i][0] - x, oy = others[i][1] - y, orr = others[i][2];
           if (ox * ox + oy * oy < orr * orr) bad = true;
         }
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 60 && x < s.cx + s.mw / 2 + 60 && y > s.by - s.mh - 120 && y < s.by + 60) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 60, 120)) bad = true;
         if (bad) continue;
         /* the board, and room to stand in front of it */
         if (W.isWater(x, y) || W.isWater(x - 34, y) || W.isWater(x + 34, y) || W.isWater(x, y + 26)) continue;

@@ -350,14 +350,8 @@
         if (RB && (bkn = RB[k]) !== undefined && bkn !== 'garden' && bkn !== 'meadow' && bkn !== 'orchard') continue;
         if (NF.inside(x - 30, x + 30, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;

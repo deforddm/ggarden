@@ -136,14 +136,8 @@
            the cheapest go first */
         if (NF.inside(x - 40, x + 40, y - 24, y + 20)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 70 && x < sl.cx + sl.mw / 2 + 70 && y > sl.by - sl.mh - 120 && y < sl.by + 70) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 70, 120)) bad = true;
         if (bad) continue;
         if (GG.ringBiome(W, k) !== 'meadow') continue;
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);

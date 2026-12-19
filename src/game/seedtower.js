@@ -150,10 +150,7 @@
         if (board && Math.hypot(board.x - x, board.y - y) < 280) continue;
         var bad = false;
         for (i = 0; i < holes.length && !bad; i++) if (Math.hypot(holes[i].x - x, holes[i].y - y) < 200) bad = true;
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 70 && x < s.cx + s.mw / 2 + 70 && y > s.by - s.mh - 170 && y < s.by + 70) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 70, 170)) bad = true;
         if (bad) continue;
         var b = GG.ringBiome(W, k), b2 = W.biomeAt(x, y - 150);
         if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;

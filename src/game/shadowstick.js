@@ -106,10 +106,7 @@
         if (board && Math.hypot(board.x - x, board.y - y) < 260) continue;
         var bad = false;
         for (i = 0; i < holes.length && !bad; i++) if (Math.hypot(holes[i].x - x, holes[i].y - y) < 180) bad = true;
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 50 && x < s.cx + s.mw / 2 + 50 && y > s.by - s.mh - 140 && y < s.by + 50) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 50, 140)) bad = true;
         if (bad) continue;
         /* v1.54.1: every test is still made and all must pass, so the spot
            is the same; the cheaper place test now goes before the tape's */

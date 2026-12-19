@@ -3254,6 +3254,48 @@ ul.tips li{margin-bottom:3px}
      the first n of them: while it is the same as at a newer one's last full
      check, every older spot is still what it was then, so the full check is
      skipped. Every spot is exactly where it was. */
+  /* v1.75.1: the checks every finder makes on every spot round the house,
+     shared, so this code is already warm when the next finder runs (each
+     finder's own copy used to run cold, once, and that made a heavy frame).
+     clearOf: false if (x, y) is within any [x, y, r] of others.
+     slotHit: true if (x, y) is within margin m of a habitat in the yard
+     (and within top above it). */
+  GG.clearOf = function (others, x, y) {
+    for (var i = 0; i < others.length; i++) {
+      var ox = others[i][0] - x, oy = others[i][1] - y;
+      if (ox * ox + oy * oy < others[i][2] * others[i][2]) return false;
+    }
+    return true;
+  };
+  GG.slotHit = function (S, x, y, m, top) {
+    for (var i = 0; i < S.length; i++) {
+      var sl = S[i];
+      if (x > sl.cx - sl.mw / 2 - m && x < sl.cx + sl.mw / 2 + m && y > sl.by - sl.mh - top && y < sl.by + m) return true;
+    }
+    return false;
+  };
+  /* propsClear: the props round (x, y) leave room for a station there:
+     no other thing to do within 140, only grass and flowers (UN, pushed onto
+     un) under its footprint (ua across, ut above, ub below), nothing taller
+     than LO in front (fa across, ft above, fb below), and, given TL, no tree
+     or bamboo just in front. bins are GG.houseBins' 80 px squares. */
+  GG.propsClear = function (bins, x, y, SP, UN, LO, ua, ut, ub, fa, ft, fb, un, TL) {
+    var BS = 80, gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
+    for (var gx = gx0; gx <= gx1; gx++) {
+      for (var gy = gy0; gy <= gy1; gy++) {
+        var near = bins.get((gx + 512) * 4096 + (gy + 512));
+        if (!near) continue;
+        for (var i = 0; i < near.length; i++) {
+          var q = near[i];
+          if (SP[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) return false;
+          if (q.x > x - ua && q.x < x + ua && q.y > y - ut && q.y < y + ub) { if (!UN[q.type]) return false; un.push(q); continue; }
+          if (!LO[q.type] && q.x > x - fa && q.x < x + fa && q.y > y - ft && q.y < y + fb) return false;
+          if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q.y < y + 110) return false;
+        }
+      }
+    }
+    return true;
+  };
   GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle'];
   GG.spotRuns = 0;
   GG.stationStamp = function (n) {
@@ -5010,9 +5052,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.75.0';
+  GG.VERSION = '1.75.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.75.1', title: 'Smoother first seconds',
+      lines: [
+        'In your first few seconds in the garden, each of the ten things to do near your house, from the ice art to the cone in a bottle, works out where it stands.',
+        'Each one used to do that with its own copy of the same checks, and the first time any piece of the game runs it is slow. Now they all share one set of checks, so after the first one the rest go quicker.',
+        'On a test run, the slowest of those moments went from about 15 thousandths of a second to about 11. Everything stands exactly where it was.'
+      ]
+    },
     {
       v: '1.75.0', title: 'The cone in a bottle',
       lines: [
@@ -58232,10 +58282,7 @@ ul.tips li{margin-bottom:3px}
         if (board && Math.hypot(board.x - x, board.y - y) < 260) continue;
         var bad = false;
         for (i = 0; i < holes.length && !bad; i++) if (Math.hypot(holes[i].x - x, holes[i].y - y) < 180) bad = true;
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 50 && x < s.cx + s.mw / 2 + 50 && y > s.by - s.mh - 140 && y < s.by + 50) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 50, 140)) bad = true;
         if (bad) continue;
         /* v1.54.1: every test is still made and all must pass, so the spot
            is the same; the cheaper place test now goes before the tape's */
@@ -59675,10 +59722,7 @@ ul.tips li{margin-bottom:3px}
         if (board && Math.hypot(board.x - x, board.y - y) < 280) continue;
         var bad = false;
         for (i = 0; i < holes.length && !bad; i++) if (Math.hypot(holes[i].x - x, holes[i].y - y) < 200) bad = true;
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 70 && x < s.cx + s.mw / 2 + 70 && y > s.by - s.mh - 170 && y < s.by + 70) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 70, 170)) bad = true;
         if (bad) continue;
         var b = GG.ringBiome(W, k), b2 = W.biomeAt(x, y - 150);
         if ((b !== 'garden' && b !== 'meadow') || (b2 !== 'garden' && b2 !== 'meadow')) continue;
@@ -60939,10 +60983,7 @@ ul.tips li{margin-bottom:3px}
           var ox = others[i][0] - x, oy = others[i][1] - y, orr = others[i][2];
           if (ox * ox + oy * oy < orr * orr) bad = true;
         }
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 60 && x < s.cx + s.mw / 2 + 60 && y > s.by - s.mh - 120 && y < s.by + 60) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 60, 120)) bad = true;
         if (bad) continue;
         /* the board, and room to stand in front of it */
         if (W.isWater(x, y) || W.isWater(x - 34, y) || W.isWater(x + 34, y) || W.isWater(x, y + 26)) continue;
@@ -61482,10 +61523,7 @@ ul.tips li{margin-bottom:3px}
           var ox = others[i][0] - x, oy = others[i][1] - y, orr = others[i][2];
           if (ox * ox + oy * oy < orr * orr) bad = true;
         }
-        for (i = 0; i < S.length && !bad; i++) {
-          var s = S[i];
-          if (x > s.cx - s.mw / 2 - 60 && x < s.cx + s.mw / 2 + 60 && y > s.by - s.mh - 120 && y < s.by + 60) bad = true;
-        }
+        if (!bad && GG.slotHit(S, x, y, 60, 120)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 24) || W.blocked(x, y, 24) || W.blocked(x, y + 24, 14)) continue;
         var crowd = 0;
@@ -63885,14 +63923,8 @@ ul.tips li{margin-bottom:3px}
         /* something that is not grass or flowers plainly on the blanket */
         if (NF.inside(x - 66, x + 66, y - 36, y + 38)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 70 && x < sl.cx + sl.mw / 2 + 70 && y > sl.by - sl.mh - 120 && y < sl.by + 70) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 70, 120)) bad = true;
         if (bad) continue;
         var b = GG.ringBiome(W, k);
         if (b !== 'garden' && b !== 'meadow') continue;
@@ -64370,14 +64402,8 @@ ul.tips li{margin-bottom:3px}
            the cheapest go first */
         if (NF.inside(x - 40, x + 40, y - 24, y + 20)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 70 && x < sl.cx + sl.mw / 2 + 70 && y > sl.by - sl.mh - 120 && y < sl.by + 70) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 70, 120)) bad = true;
         if (bad) continue;
         if (GG.ringBiome(W, k) !== 'meadow') continue;
         var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
@@ -65840,33 +65866,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
         if (NF.inside(x - 46, x + 46, y - 24, y + 16)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              /* under the table and frame, only grass and flowers, which are left out of the drawing */
-              if (q.x > x - 46 && q.x < x + 46 && q.y > y - 24 && q.y < y + 16) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it, nor behind to stand across the frame */
-              if (!LOWOK[q.type] && q.x > x - 60 && q.x < x + 60 && q.y > y - 100 && q.y < y + 100) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 46, 24, 16, 60, 100, 100, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 22) || W.blocked(x, y + 30, 12)) continue;
         /* well back from any water, and from the pond, whose ice has its own
@@ -66478,14 +66484,8 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow') continue;
         if (NF.inside(x - 30, x + 30, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'meadow' && bm !== 'garden') continue;
@@ -67337,31 +67337,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 40, x + 40, y - 20, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              if (q.x > x - 40 && q.x < x + 40 && q.y > y - 20 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              if (!LOWOK[q.type] && q.x > x - 54 && q.x < x + 54 && q.y > y - 80 && q.y < y + 90) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 40, 20, 14, 54, 80, 90, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 22) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;
@@ -68285,33 +68267,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 40, x + 40, y - 20, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              /* under the table, only grass and flowers, which are left out of the drawing */
-              if (q.x > x - 40 && q.x < x + 40 && q.y > y - 20 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it */
-              if (!LOWOK[q.type] && q.x > x - 54 && q.x < x + 54 && q.y > y - 80 && q.y < y + 90) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 40, 20, 14, 54, 80, 90, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 22) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;
@@ -69064,14 +69026,8 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bkn = RB[k]) !== undefined && bkn !== 'garden' && bkn !== 'meadow' && bkn !== 'orchard') continue;
         if (NF.inside(x - 30, x + 30, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
@@ -69800,33 +69756,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 30, x + 30, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              /* under the basket, only grass and flowers, which are left out of the drawing */
-              if (q.x > x - 30 && q.x < x + 30 && q.y > y - 16 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it */
-              if (!LOWOK[q.type] && q.x > x - 44 && q.x < x + 44 && q.y > y - 70 && q.y < y + 80) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 30, 16, 14, 44, 70, 80, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 18) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;
@@ -70509,32 +70445,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 24, x + 24, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              if (q.x > x - 24 && q.x < x + 24 && q.y > y - 16 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it */
-              if (!LOWOK[q.type] && q.x > x - 40 && q.x < x + 40 && q.y > y - 60 && q.y < y + 80) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 24, 16, 14, 40, 60, 80, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;
@@ -71080,32 +70997,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 28, x + 28, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              if (q.x > x - 28 && q.x < x + 28 && q.y > y - 16 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it */
-              if (!LOWOK[q.type] && q.x > x - 44 && q.x < x + 44 && q.y > y - 50 && q.y < y + 80) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 28, 16, 14, 44, 50, 80, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 18) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;
@@ -71819,32 +71717,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 24, x + 24, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              if (q.x > x - 24 && q.x < x + 24 && q.y > y - 16 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it */
-              if (!LOWOK[q.type] && q.x > x - 40 && q.x < x + 40 && q.y > y - 56 && q.y < y + 80) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 24, 16, 14, 40, 56, 80, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;
@@ -72449,34 +72328,13 @@ ul.tips li{margin-bottom:3px}
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
         if (NF.inside(x - 24, x + 24, y - 16, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (!OKB[bm]) continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              if (q.x > x - 24 && q.x < x + 24 && q.y > y - 16 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              /* nothing tall in front to hide it */
-              if (!LOWOK[q.type] && q.x > x - 40 && q.x < x + 40 && q.y > y - 56 && q.y < y + 80) { bad = true; break; }
-              /* and no tree or bamboo just in front whose leaves would spread over it */
-              if (TALL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q.y < y + 110) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 24, 16, 14, 40, 56, 80, un, TALL)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;

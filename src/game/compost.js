@@ -308,31 +308,13 @@
         if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
         if (NF.inside(x - 40, x + 40, y - 20, y + 14)) continue;
         var bad = false;
-        for (i = 0; i < others.length && !bad; i++) {
-          var ox = others[i][0] - x, oy = others[i][1] - y;
-          if (ox * ox + oy * oy < others[i][2] * others[i][2]) bad = true;
-        }
-        for (i = 0; i < S.length && !bad; i++) {
-          var sl = S[i];
-          if (x > sl.cx - sl.mw / 2 - 80 && x < sl.cx + sl.mw / 2 + 80 && y > sl.by - sl.mh - 130 && y < sl.by + 80) bad = true;
-        }
+        if (!GG.clearOf(others, x, y)) bad = true;
+        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
         if (bad) continue;
         var bm = GG.ringBiome(W, k);
         if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
         var un = [];
-        var gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
-        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
-          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
-            var near = bins.get((gx + 512) * 4096 + (gy + 512));
-            if (!near) continue;
-            for (i = 0; i < near.length; i++) {
-              var q = near[i];
-              if (SPOTS[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) { bad = true; break; }
-              if (q.x > x - 40 && q.x < x + 40 && q.y > y - 20 && q.y < y + 14) { if (!UNDER[q.type]) { bad = true; break; } un.push(q); continue; }
-              if (!LOWOK[q.type] && q.x > x - 54 && q.x < x + 54 && q.y > y - 80 && q.y < y + 90) { bad = true; break; }
-            }
-          }
-        }
+        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 40, 20, 14, 54, 80, 90, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 22) || W.blocked(x, y + 30, 12)) continue;
         var E = W.pond, wet = false;

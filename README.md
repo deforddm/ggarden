@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.75.0)
+## Since v1.24 (to v1.75.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -982,6 +982,17 @@ checks something happens.
   Science 2022; Nature 1997; Science Buddies; the Bloomfield Science Museum,
   Jerusalem; Farmers' Almanac; US National Park Service).
   `tests175/bottle.js` (outside the repo).
+* **Smoother first seconds (v1.75.1)** - `core/util.js`: `GG.clearOf`
+  (clear of every [x, y, r] in a list), `GG.slotHit` (within a margin of a
+  habitat in the yard) and `GG.propsClear` (the props round a spot leave
+  room: nothing to do within 140, only grass and flowers under the
+  footprint, nothing tall in front, optionally no tree or bamboo just in
+  front). The station finders (ice art to the cone in a bottle, and the
+  older finders that had the same loops) call these instead of their own
+  copies, so the shared code is warm after the first finder; each copy used
+  to run cold once, in its own frame. Every spot is identical (all seeds and
+  habitats checked). Harness (`/tmp/finderprof.js`): the ten finder frames
+  averaged 11.3 ms (max 15.9), now about 8.7 ms (max 12.5).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

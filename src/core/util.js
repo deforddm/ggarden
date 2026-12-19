@@ -181,6 +181,48 @@
      the first n of them: while it is the same as at a newer one's last full
      check, every older spot is still what it was then, so the full check is
      skipped. Every spot is exactly where it was. */
+  /* v1.75.1: the checks every finder makes on every spot round the house,
+     shared, so this code is already warm when the next finder runs (each
+     finder's own copy used to run cold, once, and that made a heavy frame).
+     clearOf: false if (x, y) is within any [x, y, r] of others.
+     slotHit: true if (x, y) is within margin m of a habitat in the yard
+     (and within top above it). */
+  GG.clearOf = function (others, x, y) {
+    for (var i = 0; i < others.length; i++) {
+      var ox = others[i][0] - x, oy = others[i][1] - y;
+      if (ox * ox + oy * oy < others[i][2] * others[i][2]) return false;
+    }
+    return true;
+  };
+  GG.slotHit = function (S, x, y, m, top) {
+    for (var i = 0; i < S.length; i++) {
+      var sl = S[i];
+      if (x > sl.cx - sl.mw / 2 - m && x < sl.cx + sl.mw / 2 + m && y > sl.by - sl.mh - top && y < sl.by + m) return true;
+    }
+    return false;
+  };
+  /* propsClear: the props round (x, y) leave room for a station there:
+     no other thing to do within 140, only grass and flowers (UN, pushed onto
+     un) under its footprint (ua across, ut above, ub below), nothing taller
+     than LO in front (fa across, ft above, fb below), and, given TL, no tree
+     or bamboo just in front. bins are GG.houseBins' 80 px squares. */
+  GG.propsClear = function (bins, x, y, SP, UN, LO, ua, ut, ub, fa, ft, fb, un, TL) {
+    var BS = 80, gx0 = Math.floor((x - 140) / BS), gx1 = Math.floor((x + 140) / BS), gy0 = Math.floor((y - 140) / BS), gy1 = Math.floor((y + 140) / BS);
+    for (var gx = gx0; gx <= gx1; gx++) {
+      for (var gy = gy0; gy <= gy1; gy++) {
+        var near = bins.get((gx + 512) * 4096 + (gy + 512));
+        if (!near) continue;
+        for (var i = 0; i < near.length; i++) {
+          var q = near[i];
+          if (SP[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) return false;
+          if (q.x > x - ua && q.x < x + ua && q.y > y - ut && q.y < y + ub) { if (!UN[q.type]) return false; un.push(q); continue; }
+          if (!LO[q.type] && q.x > x - fa && q.x < x + fa && q.y > y - ft && q.y < y + fb) return false;
+          if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q.y < y + 110) return false;
+        }
+      }
+    }
+    return true;
+  };
   GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle'];
   GG.spotRuns = 0;
   GG.stationStamp = function (n) {

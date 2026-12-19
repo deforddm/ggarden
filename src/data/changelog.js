@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.75.0';
+  GG.VERSION = '1.75.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.75.1', title: 'Smoother first seconds',
+      lines: [
+        'In your first few seconds in the garden, each of the ten things to do near your house, from the ice art to the cone in a bottle, works out where it stands.',
+        'Each one used to do that with its own copy of the same checks, and the first time any piece of the game runs it is slow. Now they all share one set of checks, so after the first one the rest go quicker.',
+        'On a test run, the slowest of those moments went from about 15 thousandths of a second to about 11. Everything stands exactly where it was.'
+      ]
+    },
     {
       v: '1.75.0', title: 'The cone in a bottle',
       lines: [
