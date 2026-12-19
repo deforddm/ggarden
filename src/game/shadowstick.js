@@ -92,24 +92,16 @@
       var board = GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null;
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
       /* v1.54.1: the props near the house, sorted into squares, so each
-         spot looks only at the ones close enough to count */
-      var BS = 80, bins = new Map();
-      W.props.forEach(function (q) {
-        if (Math.abs(q.x - H.x) >= 1100 || Math.abs(q.y - H.y) >= 1100) return;
-        var key = (Math.floor(q.x / BS) + 512) * 4096 + (Math.floor(q.y / BS) + 512), L = bins.get(key);
-        if (L) L.push(q); else bins.set(key, [q]);
-      });
-      var cand = [];
-      for (var dx = -900; dx <= 900; dx += 20) {
-        for (var dy = -900; dy <= 900; dy += 20) {
-          var d = Math.hypot(dx, dy);
-          if (d >= 320 && d <= 900) cand.push([d, dx, dy]);
-        }
-      }
-      cand.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-      for (var k = 0; k < cand.length; k++) {
+         spot looks only at the ones close enough to count. v1.58.1: the
+         squares and the spots are shared with the other finders (util.js),
+         and a spot with a solid thing plainly on the tape is turned down
+         first; every test is still made, so the spot is the same */
+      var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 320, 900);
+      for (var k = span[0]; k < span[1]; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;   // the cottage and its beds
+        if (NF.inside(x - 70, x + 70, y - 150, y + 60)) continue;
         if (board && Math.hypot(board.x - x, board.y - y) < 260) continue;
         var bad = false;
         for (i = 0; i < holes.length && !bad; i++) if (Math.hypot(holes[i].x - x, holes[i].y - y) < 180) bad = true;
@@ -135,6 +127,7 @@
             if (!near) continue;
             for (i = 0; i < near.length; i++) {
               var q = near[i];
+              if (Math.abs(q.x - H.x) >= 1100 || Math.abs(q.y - H.y) >= 1100) continue;
               /* nothing else she can use close by, so the button is the stick's */
               if (SPOT[q.type] && Math.abs(q.x - x) < 160 && q.y > y - 170 && q.y < y + 130) { bad = true; break; }
               if (q.x < x - 70 || q.x > x + 70 || q.y < y - 150 || q.y > y + 60) continue;

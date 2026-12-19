@@ -135,24 +135,16 @@
       var stick = GG.Shadow && GG.Shadow.where ? GG.Shadow.where() : null;
       var board = GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null;
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
-      /* the props round the house, sorted into squares */
-      var BS = 80, bins = new Map();
-      W.props.forEach(function (q) {
-        if (Math.abs(q.x - Hs.x) >= 1300 || Math.abs(q.y - Hs.y) >= 1300) return;
-        var key = (Math.floor(q.x / BS) + 512) * 4096 + (Math.floor(q.y / BS) + 512), L = bins.get(key);
-        if (L) L.push(q); else bins.set(key, [q]);
-      });
-      var cand = [];
-      for (var dx = -1100; dx <= 1100; dx += 20) {
-        for (var dy = -1100; dy <= 1100; dy += 20) {
-          var d = Math.hypot(dx, dy);
-          if (d >= 380 && d <= 1100) cand.push([d, dx, dy]);
-        }
-      }
-      cand.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-      for (var k = 0; k < cand.length; k++) {
+      /* the props round the house, sorted into squares. v1.58.1: the
+         squares and the spots are shared with the other finders (util.js),
+         and a spot with a solid thing plainly in the way is turned down
+         first; every test is still made, so the spot is the same */
+      var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 380, 1100);
+      for (var k = span[0]; k < span[1]; k++) {
         var x = Hs.x + cand[k][1], y = Hs.y + cand[k][2];
         if (Math.abs(x - Hs.x) < 300 && y > Hs.y - 300 && y < Hs.y + 140) continue;   // the cottage and its beds
+        if (NF.inside(x - 60, x + 70, y - 170, y + 40)) continue;
         if (stick && Math.hypot(stick.x - x, stick.y - y) < 360) continue;
         if (board && Math.hypot(board.x - x, board.y - y) < 280) continue;
         var bad = false;
@@ -179,6 +171,7 @@
             if (!near) continue;
             for (i = 0; i < near.length; i++) {
               var q = near[i];
+              if (Math.abs(q.x - Hs.x) >= 1300 || Math.abs(q.y - Hs.y) >= 1300) continue;
               /* nothing else she can use close by, so the button is the tower's */
               if (SPOT[q.type] && Math.abs(q.x - x) < 200 && q.y > y - 200 && q.y < y + 150) { bad = true; break; }
               /* nothing tall in front to hide it */

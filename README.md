@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.58.0)
+## Since v1.24 (to v1.58.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -499,6 +499,16 @@ checks something happens.
   Spotlight: Red Fox" and Yellowstone "River Otter"; Bat Conservation
   International; Cornell Lab All About Birds; Audubon; WDFW.
   `tests158/winter.js`.
+* **Quicker start (v1.58.1)** - `util.js` gains `GG.houseRing` (every
+  spot 20 px apart from 300 to 1100 px round the house, sorted once;
+  `GG.ringSpan` finds each finder's own run of it), `GG.houseBins` (the
+  props within 1400 px of the house in 80 px buckets, made again when
+  `W.props` changes) and `GG.houseSolid` (non-flower props counted on a
+  10 px grid with running totals; `inside` can only count too few). The
+  snow board, shadow stick, seed tower and winter board use all three and
+  ask `inside` first; each keeps its own range test on every prop. Every
+  spot and hole identical on four days. Harness: the five finders 61 to
+  18 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

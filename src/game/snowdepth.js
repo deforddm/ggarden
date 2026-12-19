@@ -96,18 +96,16 @@
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props) return null;
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i;
-      var near = W.props.filter(function (q) { return Math.abs(q.x - H.x) < 800 && Math.abs(q.y - H.y) < 800; });
-      var cand = [];
-      for (var dx = -700; dx <= 700; dx += 20) {
-        for (var dy = -700; dy <= 700; dy += 20) {
-          var d = Math.hypot(dx, dy);
-          if (d >= 300 && d <= 700) cand.push([d, dx, dy]);
-        }
-      }
-      cand.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-      for (var k = 0; k < cand.length; k++) {
+      /* v1.58.1: the spots and the props' buckets are shared with the other
+         finders (util.js), and a spot with a solid thing plainly too close
+         is turned down first; every test is still made, so the spot is the
+         same */
+      var bins = GG.houseBins(W), NF = GG.houseSolid(W), BS = 80;
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 300, 700);
+      for (var k = span[0]; k < span[1]; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 260 && y > H.y - 260 && y < H.y + 90) continue;   // the cottage and its beds
+        if (NF.inside(x - 53, x + 53, y - 53, y + 53)) continue;
         var inSlot = false;
         for (i = 0; i < S.length; i++) {
           var s = S[i];
@@ -117,11 +115,19 @@
         var b = W.biomeAt(x, y);
         if (b !== 'garden' && b !== 'meadow') continue;
         var crowd = 0, bad = false;
-        for (i = 0; i < near.length; i++) {
-          var q = near[i];
-          if (Math.abs(q.x - x) > 75 || Math.abs(q.y - y) > 75 || Math.hypot(q.x - x, q.y - y) >= 75) continue;
-          if (!FLORA[q.type]) { bad = true; break; }
-          crowd++;
+        var gx0 = Math.floor((x - 75) / BS), gx1 = Math.floor((x + 75) / BS), gy0 = Math.floor((y - 75) / BS), gy1 = Math.floor((y + 75) / BS);
+        for (var gx = gx0; gx <= gx1 && !bad; gx++) {
+          for (var gy = gy0; gy <= gy1 && !bad; gy++) {
+            var L = bins.get((gx + 512) * 4096 + (gy + 512));
+            if (!L) continue;
+            for (i = 0; i < L.length; i++) {
+              var q = L[i];
+              if (Math.abs(q.x - H.x) >= 800 || Math.abs(q.y - H.y) >= 800) continue;
+              if (Math.abs(q.x - x) > 75 || Math.abs(q.y - y) > 75 || Math.hypot(q.x - x, q.y - y) >= 75) continue;
+              if (!FLORA[q.type]) { bad = true; break; }
+              crowd++;
+            }
+          }
         }
         if (bad || crowd > 14) continue;
         this.spot = { x: x, y: y };

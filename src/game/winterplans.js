@@ -214,23 +214,16 @@
       add(GG.SeedTower && GG.SeedTower.where ? GG.SeedTower.where() : null, 300);
       var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
       for (i = 0; i < holes.length; i++) add(holes[i], 180);
-      var BS = 80, bins = new Map();
-      W.props.forEach(function (q) {
-        if (Math.abs(q.x - H.x) >= 1100 || Math.abs(q.y - H.y) >= 1100) return;
-        var key = (Math.floor(q.x / BS) + 512) * 4096 + (Math.floor(q.y / BS) + 512), L = bins.get(key);
-        if (L) L.push(q); else bins.set(key, [q]);
-      });
-      var cand = [];
-      for (var dx = -800; dx <= 800; dx += 20) {
-        for (var dy = -800; dy <= 800; dy += 20) {
-          var d = Math.hypot(dx, dy);
-          if (d >= 340 && d <= 800) cand.push([d, dx, dy]);
-        }
-      }
-      cand.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-      for (var k = 0; k < cand.length; k++) {
+      /* v1.58.1: the props' squares and the spots are shared with the other
+         finders (util.js), and a spot with a solid thing plainly too close
+         is turned down first; every test is still made, so the spot is the
+         same */
+      var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 340, 800);
+      for (var k = span[0]; k < span[1]; k++) {
         var x = H.x + cand[k][1], y = H.y + cand[k][2];
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;   // the cottage and its beds
+        if (NF.inside(x - 80, x + 80, y - 104, y + 54)) continue;
         var bad = false;
         for (i = 0; i < others.length && !bad; i++) {
           var ox = others[i][0] - x, oy = others[i][1] - y, orr = others[i][2];
@@ -252,6 +245,7 @@
             if (!near) continue;
             for (i = 0; i < near.length; i++) {
               var q = near[i];
+              if (Math.abs(q.x - H.x) >= 1100 || Math.abs(q.y - H.y) >= 1100) continue;
               /* nothing else she can use close by, so the button is the board's */
               if (SPOT[q.type] && Math.abs(q.x - x) < 160 && q.y > y - 170 && q.y < y + 130) { bad = true; break; }
               if (q.x < x - 80 || q.x > x + 80 || q.y < y - 104 || q.y > y + 54) continue;

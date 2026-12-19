@@ -108,6 +108,98 @@
     return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
   }
 
+  /* v1.58.1: shared by the finders that pick a spot near the house (the snow
+     board, the shadow stick, the seed tower and the winter board). Each
+     used to make its own list of spots and its own
+     buckets of the props round the house; now they are made once. Every
+     finder still makes every one of its own tests, so every spot is exactly
+     where it was.
+
+     houseRing: every spot 20 px apart round the house, from 300 to 1100 px
+     out, as [distance, dx, dy], nearest first (then by dx, then dy), which
+     is the order each finder sorted its own list into. A finder's own list
+     is one unbroken run of it; ringSpan finds where the run starts and ends. */
+  var RING = null;
+  GG.houseRing = function () {
+    if (RING) return RING;
+    var c = [], hypot = Math.hypot;
+    for (var dx = -1100; dx <= 1100; dx += 20) {
+      for (var dy = -1100; dy <= 1100; dy += 20) {
+        var d = hypot(dx, dy);
+        if (d >= 300 && d <= 1100) c.push([d, dx, dy]);
+      }
+    }
+    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    RING = c;
+    return c;
+  };
+  /* [first, one past the last] of the spots with dmin <= d <= dmax */
+  GG.ringSpan = function (R, dmin, dmax) {
+    var lo = 0, hi = R.length, m;
+    while (lo < hi) { m = (lo + hi) >> 1; if (R[m][0] >= dmin) hi = m; else lo = m + 1; }
+    var a = lo;
+    hi = R.length;
+    while (lo < hi) { m = (lo + hi) >> 1; if (R[m][0] > dmax) hi = m; else lo = m + 1; }
+    return [a, lo];
+  };
+  /* the props within 1400 px of the house, in buckets 80 px square, in the
+     order they come in W.props (made again whenever W.props changes) */
+  var FLORA_T = { flower: 1, grassTuft: 1, clover: 1 };
+  GG.houseBins = function (W) {
+    var c = W._houseBins;
+    if (c && c.props === W.props && c.n === W.props.length) return c.bins;
+    var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
+    for (var i = 0; i < P.length; i++) {
+      var q = P[i];
+      if (abs(q.x - H.x) >= 1400 || abs(q.y - H.y) >= 1400) continue;
+      var key = (floor(q.x / BS) + 512) * 4096 + (floor(q.y / BS) + 512), L = bins.get(key);
+      if (L) L.push(q); else bins.set(key, [q]);
+    }
+    W._houseBins = { props: P, n: P.length, bins: bins };
+    return bins;
+  };
+  /* How many props that are not flowers, tufts or clover are surely inside
+     the box from x0 to x1 and y0 to y1. They are counted on a 10 px grid
+     with running totals, so it takes one step; only the squares wholly
+     inside the box, with a square to spare all round, are counted, so it
+     can only ever count too few. A finder that turns a spot down when any
+     such prop is in that box can ask this first and turn it down at once:
+     the answer is the same, without its slower tests. (The holes in the
+     snow do not use it: their box is too small to turn many down.) */
+  GG.houseSolid = function (W) {
+    var c = W._houseSolid;
+    if (c && c.props === W.props && c.n === W.props.length) return c;
+    var H = W.HOUSE, C = 10, N = 280, ox = H.x - 1400, oy = H.y - 1400, N1 = N + 1, floor = Math.floor, ceil = Math.ceil;
+    var cnt = new Int32Array(N * N), S = new Int32Array(N1 * N1), P = W.props, i, j;
+    for (i = 0; i < P.length; i++) {
+      var q = P[i];
+      if (FLORA_T[q.type]) continue;
+      var cx = floor((q.x - ox) / C), cy = floor((q.y - oy) / C);
+      if (cx >= 0 && cx < N && cy >= 0 && cy < N) cnt[cy * N + cx]++;
+    }
+    for (j = 0; j < N; j++) {
+      var run = 0;
+      for (i = 0; i < N; i++) {
+        run += cnt[j * N + i];
+        S[(j + 1) * N1 + i + 1] = S[j * N1 + i + 1] + run;
+      }
+    }
+    c = W._houseSolid = {
+      props: P, n: P.length,
+      inside: function (x0, x1, y0, y1) {
+        var i0 = ceil((x0 - ox) / C) + 1, i1 = floor((x1 - ox) / C) - 2;
+        var j0 = ceil((y0 - oy) / C) + 1, j1 = floor((y1 - oy) / C) - 2;
+        if (i0 < 0) i0 = 0;
+        if (j0 < 0) j0 = 0;
+        if (i1 > N - 1) i1 = N - 1;
+        if (j1 > N - 1) j1 = N - 1;
+        if (i1 < i0 || j1 < j0) return 0;
+        return S[(j1 + 1) * N1 + i1 + 1] - S[j0 * N1 + i1 + 1] - S[(j1 + 1) * N1 + i0] + S[j0 * N1 + i0];
+      }
+    };
+    return c;
+  };
+
   GG.el = function (tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.58.0';
+  GG.VERSION = '1.58.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.58.1', title: 'Quicker start',
+      lines: [
+        'When you start playing, the game works out where the snow board, the shadow stick, the seed tower and the Winter Plans board stand near your house.',
+        'Each of them now shares the same map of what is near the house, so working it out takes about a third as long and the garden is ready sooner. Everything stands exactly where it did.'
+      ]
+    },
     {
       v: '1.58.0', title: 'Winter plans',
       lines: [
