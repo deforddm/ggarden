@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.68.1';
+  GG.VERSION = '1.69.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.69.0', title: 'The beak buffet',
+      lines: [
+        'In the orchard, east of your house, a picnic table is laid with six dishes of bird food and a jar of kitchen tools: tweezers, a nutcracker, a straw, a sieve and long tongs.',
+        'At each dish, try the tools one at a time and see what each one gets. When you find the tool that works, pick the bird whose beak works the same way.',
+        'The last dish is a tightly closed pine cone, and none of the tools can open it. Which bird can?',
+        'Each new bird is worth a sparkle, and your first whole buffet 2 more. After that, a whole buffet is worth 1 sparkle once a day. The dishes come in a new order every day.'
+      ]
+    },
     {
       v: '1.68.1', title: 'Quicker into the garden',
       lines: [

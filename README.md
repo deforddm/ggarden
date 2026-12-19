@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.68.1)
+## Since v1.24 (to v1.69.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -773,6 +773,28 @@ checks something happens.
   title frames, and with and without habitats). Harness:
   first garden frame about 108 to 94 ms, the ice art frame 25 to 19 ms, and
   a frame after the props list changes 73 to 42 ms.
+* **The beak buffet (v1.69)** - `src/game/beaks.js` (`GG.Beaks`,
+  `GG.BEAK_FACTS`, `GG.BEAK_TOOLS`, `GG.BEAK_FOODS`, `GG.BEAK_BIRDS`,
+  `GG.drawBeakHead`, `GG.drawBeakTool`). All year, a picnic table with six
+  dishes and a jar of tools, on the first garden, meadow or orchard spot
+  360-1100 px from the house in the ring, clear of the other stations (the
+  ice art table, the stash and the compost bin included), Bird Town, the
+  door, the yard, the snow holes, track/rock spots, water and the pond.
+  Seed-7 world: 820,120 (the orchard), with and without habitats. Worked
+  out at 135 garden frames (`WAIT`). Card `#screen-beaks` (`bk-` ids):
+  `runFor(day)` puts seeds, nectar, pond water, bark bugs and a fish in a
+  daily order with the pine cone last, and offers three birds per dish
+  (the right one and two others). Each try of a tool animates for 1.3 s
+  and records the count from the dish's `tries` table (a game, not a
+  fact); once the dish's best tool has been tried (for the cone, any three
+  tools), the birds appear; a wrong bird says what its beak is for.
+  Birds: Evening Grosbeak, hummingbird, Northern Shoveler, Brown Creeper,
+  Great Blue Heron, Red Crossbill. `Save.data.beaks` { got, rounds, day,
+  hinted }; 1 sparkle per new bird, 2 for the first whole buffet, then 1
+  for a whole buffet once a game day. Sources in the file (Cornell Lab All
+  About Birds; Ducks Unlimited; Rico-Guevara & Rubega 2011, PNAS;
+  University of Washington News 2024; American Bird Conservancy;
+  Washington State Legislature). `tests169/beaks.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
