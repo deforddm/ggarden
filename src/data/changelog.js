@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.67.1';
+  GG.VERSION = '1.68.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.68.0', title: 'The compost heap',
+      lines: [
+        'In the orchard, north-east of your house, there is a wooden compost bin with a kitchen caddy beside it and a sack of dry leaves.',
+        'Every day the caddy has six things in it. Decide which belong in the heap and which do not: sort all six right for a sparkle.',
+        'Then look after the heap: two to three armfuls of brown for every green, damp like a squeezed-out sponge, and turned with the fork to let air in. When it is all right, the heap warms up.',
+        'Keep it going and the bottom turns into dark, crumbly compost to dig out, worth 4 sparkles the first time and 3 after that. Real compost takes months, so the garden\u2019s is much quicker!'
+      ]
+    },
     {
       v: '1.67.1', title: 'Smoother first seconds',
       lines: [

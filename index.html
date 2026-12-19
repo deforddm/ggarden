@@ -563,6 +563,23 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.68: the compost heap (src/game/compost.js fills it) -->
+  <div class="panel hidden" id="screen-compost">
+    <div class="sheet">
+      <header><h2>The Compost Heap</h2><button class="x" data-close="screen-compost">&times;</button></header>
+      <div class="body">
+        <canvas id="cp-stage" width="600" height="340"></canvas>
+        <div id="cp-say"></div>
+        <div class="favhead">Today&rsquo;s kitchen caddy</div>
+        <div id="cp-caddy"></div>
+        <div id="cp-acts"></div>
+        <div class="note" id="cp-note"></div>
+        <div class="favhead">About compost</div>
+        <ul id="cp-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-compost">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.67: the squirrel's stash (src/game/stash.js fills it) -->
   <div class="panel hidden" id="screen-stash">
     <div class="sheet">
@@ -1297,6 +1314,7 @@
 <script src="src/game/feathers.js"></script>
 <script src="src/game/iceart.js"></script>
 <script src="src/game/stash.js"></script>
+<script src="src/game/compost.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -1410,6 +1410,22 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.68: the compost heap */
+#cp-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 340));height:auto;border-radius:12px;background:#e8f2e2;-webkit-user-select:none;user-select:none}
+#cp-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#cp-caddy{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 8px}
+#cp-caddy .btn{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;line-height:1.1;white-space:normal;min-width:0}
+#cp-caddy .btn canvas{display:block;margin:0 0 3px}
+#cp-caddy .btn b{font-size:11.5px}
+#cp-caddy .btn.sel{outline:3px solid var(--green-d);outline-offset:-3px}
+#cp-caddy .btn.right{opacity:.5;background:#e4f4dc}
+#cp-caddy .btn.wrong{opacity:.5;background:#f8e4e0}
+#cp-acts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+#cp-acts .btn{flex:1 1 0;min-width:30%}
+#cp-acts .btn:disabled{opacity:.55}
+#cp-note{margin:0 2px 8px}
+#cp-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#cp-facts li{margin-bottom:4px}
 /* v1.67: the squirrel's stash */
 #sq-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7a9a52;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #sq-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

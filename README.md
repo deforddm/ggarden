@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.67.1)
+## Since v1.24 (to v1.68.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -737,6 +737,29 @@ checks something happens.
   all kept before Play after 60 title frames, and every station's spot is
   the same as 1.67.0 with and without habitats and after 3, 8 or 60 title
   frames.
+* **The compost heap (v1.68)** - `src/game/compost.js` (`GG.Compost`,
+  `GG.COMPOST_FACTS`, `GG.drawCompostItem`). All year, a slatted bin with a
+  caddy, a fork and a sack of leaves, on the first garden, meadow or orchard
+  spot 360-1000 px from the house in the ring (using `GG.ringBiome`), clear
+  of the other stations (the ice art table and the stash included), Bird
+  Town, the door, the yard, the snow holes, track/rock spots, water and the
+  pond, with only grass and flowers under it. Seed-7 world: 560,-420 (the
+  orchard), with and without habitats. Worked out at 105 garden frames
+  (`WAIT`), after the ice art table (45) and the stash (75). Card
+  `#screen-compost` (`cp-` ids): a daily caddy of six (`caddyFor(day)`:
+  three greens, a brown, a not-for-compost and one green or no, no repeats,
+  shuffled) to sort with Into the heap / Not for compost (a compostable
+  thing said no to goes in anyway, with why; a no-go said yes to does not,
+  with why); then Add dry leaves (2 browns), Water it (damp for a game
+  day), Turn it (air for 12 game hours). Mix good at 2-3 browns per green.
+  Working (6+ units, good mix, damp, turned) warms it towards 58 C over
+  about 3 game hours; it rots a game day's worth while hot (`advance()`, in
+  steps of an hour, at most three days at once); ready at 100% with 10+
+  units. `Save.data.compost` { g, b, warm, done, t, wet, turned, cday,
+  caddy, right, wrong, paidSort, n, hinted }; 1 sparkle for a day's caddy
+  all right, 4 for the first compost, 3 after. Sources in the file (US EPA;
+  RHS; Cornell Waste Management Institute; Clemson HGIC; Penn State
+  Extension). `tests168/compost.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
