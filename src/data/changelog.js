@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.62.0';
+  GG.VERSION = '1.62.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.62.1', title: 'Quicker loading',
+      lines: [
+        'When the game opens, it builds the whole island. Finding a good spot at the marsh\u2019s edge for each muskrat lodge, sunk log and boardwalk now looks at the nearest spots first and stops at the first one that fits.',
+        'So building the island takes a little less time, and every lodge, log, boardwalk and plant is exactly where it was.'
+      ]
+    },
     {
       v: '1.62.0', title: 'Pine, spruce or fir?',
       lines: [

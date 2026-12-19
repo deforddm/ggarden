@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.62.0)
+## Since v1.24 (to v1.62.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -585,6 +585,14 @@ checks something happens.
   others are (direction from the house and place name). Sources: Ohio State
   University Extension, "Is it a Pine, Spruce, or Fir?"; Audubon magazine.
   `tests162/evergreens.js`.
+* **Quicker loading (v1.62.1)** - `_settleMarsh` used to scan every 8 px
+  step out to 900 px each way for each marsh prop, keeping the nearest spot
+  that fits. It now walks the same steps nearest first (a counting sort by
+  distance, ties in the old row-by-row order, made once and kept on the
+  World), so the first spot that fits is the one the old search kept. The
+  track patches and the rock spots no longer look at a place's edges when
+  that place already has all its patches or spots. World hash unchanged.
+  Harness, first build (best of 6): 306 to 290 ms; `_settleMarsh` 24 to 7 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

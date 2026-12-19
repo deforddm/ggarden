@@ -1282,15 +1282,29 @@
         }
         return clear(p, x, y);
       }
+      /* v1.62.1: the 8 px steps out to 900 px each way, nearest first (and,
+         at the same distance, in the order the old row-by-row search met
+         them), so the first spot that fits is the very one that search
+         kept, and nothing farther needs testing */
+      var OFF = self._marshOffsets || (self._marshOffsets = (function () {
+        /* sorted by counting: a step of (4u, 4v) px is (u*u + v*v) * 16 px
+           squared away, so each whole u*u + v*v is one bucket, filled in
+           row-by-row order */
+        var N = 226, M = 2 * 225 * 225 + 1, cnt = new Int32Array(M + 1), o = new Int16Array(N * N * 2), iy, ix, u, v, k;
+        for (iy = 0; iy < N; iy++) for (ix = 0; ix < N; ix++) { u = 2 * ix - 225; v = 2 * iy - 225; cnt[u * u + v * v + 1]++; }
+        for (k = 1; k <= M; k++) cnt[k] += cnt[k - 1];
+        for (iy = 0; iy < N; iy++) for (ix = 0; ix < N; ix++) {
+          u = 2 * ix - 225; v = 2 * iy - 225;
+          k = cnt[u * u + v * v]++;
+          o[2 * k] = -900 + ix * 8; o[2 * k + 1] = -900 + iy * 8;
+        }
+        return o;
+      })());
       list.forEach(function (p) {
-        var best = null, bd = Infinity, pass, dx, dy;
+        var best = null, pass;
         for (pass = 0; pass < 2 && !best; pass++) {
-          for (dy = -900; dy <= 900; dy += 8) {
-            for (dx = -900; dx <= 900; dx += 8) {
-              var d2 = dx * dx + dy * dy;
-              if (d2 >= bd) continue;
-              if (fits(p, p.x + dx, p.y + dy, pass === 1)) { bd = d2; best = [p.x + dx, p.y + dy]; }
-            }
+          for (var k = 0; k < OFF.length; k += 2) {
+            if (fits(p, p.x + OFF[k], p.y + OFF[k + 1], pass === 1)) { best = [p.x + OFF[k], p.y + OFF[k + 1]]; break; }
           }
         }
         if (!best) return;
@@ -1770,6 +1784,9 @@
         if (near) return near;
         if (bm === undefined) bm = self.biomeAt(x, y);
         if (!PL[bm]) return null;
+        /* v1.62.1: a place that has all its patches already cannot take
+           this one whatever its edges are, so they are not looked at */
+        if ((got[bm] || 0) >= (CAP[bm] || 0)) return null;
         /* all of it in the one place */
         if (self.biomeAt(x - RX, y) !== bm || self.biomeAt(x + RX, y) !== bm || self.biomeAt(x, y - RY) !== bm || self.biomeAt(x, y + RY) !== bm) return null;
         return bm;
@@ -1883,6 +1900,8 @@
       function poolOf(x, y) {
         var bm = self.biomeAt(x, y);
         if (!PL[bm]) return null;
+        /* v1.62.1: a full place cannot take it, whatever its edges are */
+        if ((got[bm] || 0) >= CAP[bm]) return null;
         var d = R + 22;
         if (self.biomeAt(x - d, y) !== bm || self.biomeAt(x + d, y) !== bm || self.biomeAt(x, y - d) !== bm || self.biomeAt(x, y + d) !== bm) return null;
         return bm;
