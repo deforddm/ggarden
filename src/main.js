@@ -279,6 +279,7 @@
     if (GG.Compost) GG.Compost.update(dt);           // v1.68: the compost heap
     if (GG.Beaks) GG.Beaks.update(dt);           // v1.69: the beak buffet
     if (GG.Bark) GG.Bark.update(dt);             // v1.70: bark rubbings
+    if (GG.Socks) GG.Socks.update(dt);           // v1.71: the sock walk
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -332,6 +333,7 @@
       else if (GG.Compost && GG.Compost.at(tap.x, tap.y)) { var cp0 = GG.Compost.front(); GG.Input.walkTo(cp0.x, cp0.y); }
       else if (GG.Beaks && GG.Beaks.at(tap.x, tap.y)) { var bk0 = GG.Beaks.front(); GG.Input.walkTo(bk0.x, bk0.y); }
       else if (GG.Bark && GG.Bark.at(tap.x, tap.y)) { var bx0 = GG.Bark.front(); GG.Input.walkTo(bx0.x, bx0.y); }
+      else if (GG.Socks && GG.Socks.at(tap.x, tap.y)) { var sk0 = GG.Socks.front(); GG.Input.walkTo(sk0.x, sk0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -623,6 +625,11 @@
     if (barkAt && GG.Critters.catchableNear(P, 34)) barkAt = null;
     if (barkAt && pickable && pickable === GG.Orchard.wanted) barkAt = null;
     if (barkAt) { pickable = null; yardAt = null; }
+    var sockAt = (GG.Socks && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Socks.near(P) : null;
+    if (sockAt && GG.Critters.catchableNear(P, 34)) sockAt = null;
+    if (sockAt && pickable && pickable === GG.Orchard.wanted) sockAt = null;
+    if (sockAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -694,6 +701,7 @@
       if (compAt) { GG.Compost.act(compAt); return; }
       if (beakAt) { GG.Beaks.act(beakAt); return; }
       if (barkAt) { GG.Bark.act(barkAt); return; }
+      if (sockAt) { GG.Socks.act(sockAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -770,8 +778,9 @@
             : (compAt ? GG.Compost.promptOf()
             : (beakAt ? GG.Beaks.promptOf()
             : (barkAt ? GG.Bark.promptOf()
+            : (sockAt ? GG.Socks.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -816,6 +825,7 @@
     else if (compAt) { var cpl = GG.Compost.labelOf(); setActionLabel(cpl[0], cpl[1]); }
     else if (beakAt) { var bkl = GG.Beaks.labelOf(); setActionLabel(bkl[0], bkl[1]); }
     else if (barkAt) { var bxl = GG.Bark.labelOf(); setActionLabel(bxl[0], bxl[1]); }
+    else if (sockAt) { var skl = GG.Socks.labelOf(); setActionLabel(skl[0], skl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -874,6 +884,7 @@
     if (GG.Compost) GG.Compost.collect(drawables, cam);           // v1.68: the compost bin
     if (GG.Beaks) GG.Beaks.collect(drawables, cam);           // v1.69: the beak buffet
     if (GG.Bark) GG.Bark.collect(drawables, cam);             // v1.70: bark rubbings
+    if (GG.Socks) GG.Socks.collect(drawables, cam);           // v1.71: the sock walk
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -923,6 +934,8 @@
         GG.Beaks.drawEntry(ctx, d, cam);
       } else if (d.bark) {
         GG.Bark.drawEntry(ctx, d, cam);
+      } else if (d.socks) {
+        GG.Socks.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2193,6 +2206,7 @@
     if (GG.Compost) GG.Compost.init();           // v1.68: the compost heap
     if (GG.Beaks) GG.Beaks.init();           // v1.69: the beak buffet
     if (GG.Bark) GG.Bark.init();             // v1.70: bark rubbings
+    if (GG.Socks) GG.Socks.init();           // v1.71: the sock walk
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

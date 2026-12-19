@@ -6,9 +6,19 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.70.1';
+  GG.VERSION = '1.71.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.71.0', title: 'The sock walk',
+      lines: [
+        'In the orchard north-east of your house, not far from the compost heap, there is a basket of woolly socks and a magnifying glass.',
+        'Pull a sock over your shoe, then walk through the long grass and weeds of the meadow, the garden or the orchard. Seeds will hitch a ride on the wool, just as they do on animals.',
+        'Take the sock back to the basket and look at each seed through the magnifying glass. Can you tell which plant it came from? There are five kinds to find, and one of them gave someone the idea for Velcro.',
+        'Then hang the damp sock in a bag in a sunny window, and come back in about a week to see what has sprouted.',
+        'Each new kind of seed is worth a sparkle, and all five are worth 2 more. A full sock with every seed named is worth 1 sparkle, once a day, and a sock garden that sprouts is worth 1 more.'
+      ]
+    },
     {
       v: '1.70.1', title: 'The garden loads a little faster',
       lines: [

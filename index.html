@@ -563,6 +563,23 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.71: the sock walk (src/game/socks.js fills it) -->
+  <div class="panel hidden" id="screen-socks">
+    <div class="sheet">
+      <header><h2>The Sock Walk</h2><button class="x" data-close="screen-socks">&times;</button></header>
+      <div class="body">
+        <canvas id="sk-stage" width="600" height="340"></canvas>
+        <div id="sk-say"></div>
+        <div id="sk-seeds" class="hidden"></div>
+        <div id="sk-names" class="hidden"></div>
+        <div id="sk-acts"></div>
+        <div class="note" id="sk-note"></div>
+        <div class="favhead">How seeds travel</div>
+        <ul id="sk-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-socks">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.70: bark rubbings (src/game/bark.js fills it) -->
   <div class="panel hidden" id="screen-bark">
     <div class="sheet">
@@ -1351,6 +1368,7 @@
 <script src="src/game/compost.js"></script>
 <script src="src/game/beaks.js"></script>
 <script src="src/game/bark.js"></script>
+<script src="src/game/socks.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

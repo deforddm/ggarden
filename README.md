@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.70.1)
+## Since v1.24 (to v1.71.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -837,6 +837,25 @@ checks something happens.
   distance field is identical. Harness: world build 213 to 184 ms warm,
   338 to 310 ms at boot (track mud 36 to 23, rock spots 14 to 10, leaf
   spots 10 to 6).
+* **The sock walk (v1.71.0)** - `src/game/socks.js`, `GG.Socks`. A basket of
+  woolly socks and a magnifying glass, found like the other stations
+  (clear of the bark rubbings too). Seed-7 world: 880,-380 (the orchard),
+  with and without habitats. Worked out at 195 garden frames (`WAIT`).
+  "Put on a woolly sock" starts `Save.data.socks.walk`; while it is on,
+  `track` adds up her walking (the ground is looked at every 0.25 s) in
+  the meadow, garden, orchard or farmyard, and every 380 px a seed sticks
+  (`nextSeed`: no kind twice in a row, at most two of a kind), five to a
+  sock. Card `#screen-socks` (`sk-` ids): part way she can look now or
+  keep walking; each seed goes under the glass with three plants to choose
+  from. Then the sock goes in a bag in the window (`bag.day`), or in the
+  wash if one is there; after 7 game days the bag has sprouted. Seeds:
+  burdock, houndstongue, cleavers, devil's beggarticks, cheatgrass.
+  `Save.data.socks` { got, walks, day, hinted, walk, bag, gardens }; 1
+  sparkle per new kind, 2 for all five, 1 for a full sock named (once a
+  game day), 1 for a sock garden. Sources in the file (Nature Canada; WSU
+  Extension and HortSense; National Inventors Hall of Fame; King County;
+  Minnesota Wildflowers; Colorado Department of Agriculture).
+  `tests171/socks.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
