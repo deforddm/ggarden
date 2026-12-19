@@ -8,6 +8,15 @@
    Fish, the National Wildlife Federation, BioKIDS at the University of
    Michigan, Audubon, the North American Bear Center).
 
+   v1.37: winter, for the animals that sleep through it, so their tracks do
+   not turn up from December to February. Sources: Washington Department of
+   Fish and Wildlife (black bear handout: "All black bears hibernate in some
+   form"; its spring news that bears "emerge from winter dens"; its common
+   gartersnake page: at low elevations "activity starts in March and
+   continues into early November", at "terrestrial overwintering sites"),
+   and Carleton College's Cowling Arboretum (painted turtles spend "a long
+   winter beneath the ice").
+
    credit: which Friends Book pages it fills in.
    tell:   what gives it away, shown when she picks the wrong animal.
    size:   how big the print really is, in words (only when a guide gave it).
@@ -87,11 +96,13 @@
       name: 'Black Bear', credit: ['black_bear'], show: 'black_bear',
       size: 'Back print about 7 inches long.',
       tell: 'Five toes and a wide pad, and the biggest toe is on the outside of the foot.',
+      winter: 'Asleep in its den for the winter. Look for its tracks in spring.',
       front: 4.4, hind: 7.0, gait: 'over', alike: ['raccoon', 'dog', 'moose'],
       facts: [
         'A bear’s biggest toe is on the outside of its foot, and the small inside toe may not show at all. That is the other way round from your feet!',
         'The back print is longer than the front one, because the bear puts its heel down.',
-        'A walking bear often puts its back foot down a little in front of its front print.'
+        'A walking bear often puts its back foot down a little in front of its front print.',
+        'All black bears hibernate in some way. They spend the winter in a den and come out again in spring.'
       ]
     },
     river_otter: {
@@ -161,21 +172,25 @@
       name: 'Painted Turtle', credit: ['painted_turtle'], show: 'painted_turtle',
       size: '',
       tell: 'Two lines of claw scratches, one on each side, like the tracks of a little tank.',
+      winter: 'Down in its pond under the ice for the winter. Look for its tracks in spring.',
       front: 1.2, hind: 1.2, gait: 'turtle', alike: ['garter_snake', 'mallard'],
       facts: [
         'Painted turtles have big claws and five toes on every foot, though usually only four show in the back prints.',
-        'A turtle takes such short steps that its prints join up into an almost unbroken line on each side, like tank treads.'
+        'A turtle takes such short steps that its prints join up into an almost unbroken line on each side, like tank treads.',
+        'In winter, painted turtles stay down in their pond, even under the ice, until spring.'
       ]
     },
     garter_snake: {
       name: 'Garter Snake', credit: ['garter_snake'], show: 'garter_snake',
       size: '',
       tell: 'No footprints at all, just a wavy line.',
+      winter: 'Tucked away in a winter hiding place. Look for its trail in spring.',
       front: 1, hind: 1, gait: 'snake', alike: ['painted_turtle', 'river_otter'],
       facts: [
         'A snake leaves a wavy smudge instead of footprints.',
         'You can tell which way it went: in each bend, the soil is pushed back, away from the way the snake was going.',
-        'Snake trails show up best in fine, soft soil.'
+        'Snake trails show up best in fine, soft soil.',
+        'Garter snakes spend the winter in a hiding place on land. In the low parts of Washington they come out again in March.'
       ]
     }
   };

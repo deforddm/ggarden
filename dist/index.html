@@ -3691,9 +3691,20 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.36.1';
+  GG.VERSION = '1.37.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.37.0', title: 'Tracks in the snow',
+      lines: [
+        'When snow lies on a track patch, the tracks are pressed into the snow instead of the mud. Who walked across the snow today?',
+        'In winter, black bears are asleep in their dens, painted turtles are down in their ponds under the ice, and garter snakes are tucked away until spring, so you will not find their tracks until spring comes. Your track list tells you where they are.',
+        'A friend who walks with you leaves footprints in the snow too: paw prints, hoof prints or little bird toes, right beside yours.',
+        'Snow settles on the cottage roof and the window boxes, and icicles hang from the eaves when it lies deep.',
+        'No more snowy footprints on the bare sand, and the snow now thins out softly at the edge of the beach instead of in steps.',
+        'Snow that is melting or settling now redraws about four times faster.'
+      ]
+    },
     {
       v: '1.36.1', title: 'Smoother by the water',
       lines: [
@@ -10450,6 +10461,15 @@ ul.tips li{margin-bottom:3px}
    Fish, the National Wildlife Federation, BioKIDS at the University of
    Michigan, Audubon, the North American Bear Center).
 
+   v1.37: winter, for the animals that sleep through it, so their tracks do
+   not turn up from December to February. Sources: Washington Department of
+   Fish and Wildlife (black bear handout: "All black bears hibernate in some
+   form"; its spring news that bears "emerge from winter dens"; its common
+   gartersnake page: at low elevations "activity starts in March and
+   continues into early November", at "terrestrial overwintering sites"),
+   and Carleton College's Cowling Arboretum (painted turtles spend "a long
+   winter beneath the ice").
+
    credit: which Friends Book pages it fills in.
    tell:   what gives it away, shown when she picks the wrong animal.
    size:   how big the print really is, in words (only when a guide gave it).
@@ -10529,11 +10549,13 @@ ul.tips li{margin-bottom:3px}
       name: 'Black Bear', credit: ['black_bear'], show: 'black_bear',
       size: 'Back print about 7 inches long.',
       tell: 'Five toes and a wide pad, and the biggest toe is on the outside of the foot.',
+      winter: 'Asleep in its den for the winter. Look for its tracks in spring.',
       front: 4.4, hind: 7.0, gait: 'over', alike: ['raccoon', 'dog', 'moose'],
       facts: [
         'A bear’s biggest toe is on the outside of its foot, and the small inside toe may not show at all. That is the other way round from your feet!',
         'The back print is longer than the front one, because the bear puts its heel down.',
-        'A walking bear often puts its back foot down a little in front of its front print.'
+        'A walking bear often puts its back foot down a little in front of its front print.',
+        'All black bears hibernate in some way. They spend the winter in a den and come out again in spring.'
       ]
     },
     river_otter: {
@@ -10603,21 +10625,25 @@ ul.tips li{margin-bottom:3px}
       name: 'Painted Turtle', credit: ['painted_turtle'], show: 'painted_turtle',
       size: '',
       tell: 'Two lines of claw scratches, one on each side, like the tracks of a little tank.',
+      winter: 'Down in its pond under the ice for the winter. Look for its tracks in spring.',
       front: 1.2, hind: 1.2, gait: 'turtle', alike: ['garter_snake', 'mallard'],
       facts: [
         'Painted turtles have big claws and five toes on every foot, though usually only four show in the back prints.',
-        'A turtle takes such short steps that its prints join up into an almost unbroken line on each side, like tank treads.'
+        'A turtle takes such short steps that its prints join up into an almost unbroken line on each side, like tank treads.',
+        'In winter, painted turtles stay down in their pond, even under the ice, until spring.'
       ]
     },
     garter_snake: {
       name: 'Garter Snake', credit: ['garter_snake'], show: 'garter_snake',
       size: '',
       tell: 'No footprints at all, just a wavy line.',
+      winter: 'Tucked away in a winter hiding place. Look for its trail in spring.',
       front: 1, hind: 1, gait: 'snake', alike: ['painted_turtle', 'river_otter'],
       facts: [
         'A snake leaves a wavy smudge instead of footprints.',
         'You can tell which way it went: in each bend, the soil is pushed back, away from the way the snake was going.',
-        'Snake trails show up best in fine, soft soil.'
+        'Snake trails show up best in fine, soft soil.',
+        'Garter snakes spend the winter in a hiding place on land. In the low parts of Washington they come out again in March.'
       ]
     }
   };
@@ -16739,6 +16765,8 @@ ul.tips li{margin-bottom:3px}
 
   var MUD = { base: '#7a5a3d', wet: '#684b32', deep: '#3a281a', rim: '#a8875f', fleck: '#8c6c4c', sheen: 'rgba(232,224,205,0.22)' };
   var SAND = { base: '#d8c29b', wet: '#cdb48a', deep: '#7f6446', rim: '#f6ebd2', fleck: '#c4ab83', sheen: 'rgba(255,250,235,0.25)' };
+  /* v1.37: fresh snow, where a print is a cold blue hollow with a bright rim */
+  var SNOW = { base: '#eef3fc', wet: '#e6edf9', deep: '#8d9fc4', rim: '#ffffff', fleck: '#d6e0f1', sheen: 'rgba(255,255,255,0.55)' };
 
   function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill(); }
   /* a toe: a little capsule from r0 to r1 along an angle from (ox, oy) */
@@ -16925,7 +16953,7 @@ ul.tips li{margin-bottom:3px}
   }
 
   var TA = GG.TrackArt = {
-    MUD: MUD, SAND: SAND,
+    MUD: MUD, SAND: SAND, SNOW: SNOW,
     has: function (k) { return !!PRINT[k] || k === 'painted_turtle' || k === 'garter_snake'; },
     /* one print, pressed into the ground, at (x, y), L pixels long */
     print: function (c, k, hind, x, y, L, dir, side, pal) {
@@ -25545,6 +25573,9 @@ ul.tips li{margin-bottom:3px}
     c.beginPath();
     c.moveTo(x, y - h - w * 0.46); c.lineTo(x + w * 0.6, y - h); c.lineTo(x + w * 0.52, y - h); c.lineTo(x, y - h - w * 0.4);
     c.closePath(); c.fill();
+    /* v1.37: snow on the roof, deeper as more lies about */
+    var sl = GG.Snow ? GG.Snow.level : 0;
+    if (sl > 0.2) roofSnow(c, x, y - h, w, Math.min(1, (sl - 0.2) / 0.4));
     c.fillStyle = '#8a5a34';
     GG.roundRect(c, x - w * 0.14 - 1.5, y - h * 0.66 - 1.5, w * 0.28 + 3, h * 0.66 + 1.5, 5); c.fill();
     c.fillStyle = '#a8703f';
@@ -25579,11 +25610,62 @@ ul.tips li{margin-bottom:3px}
       c.fillStyle = fc[(f + 2) % 4];
       ell(c, x + w * 0.21 + f * w * 0.045, y - h * 0.78 + w * 0.18 - 1, 2.4, 2.4);
     }
+    if (sl > 0.35) {
+      /* and a cap of it on each window box */
+      c.globalAlpha = Math.min(1, (sl - 0.35) / 0.3);
+      c.fillStyle = '#f4f8ff';
+      GG.roundRect(c, x - w * 0.42, y - h * 0.78 + w * 0.18 - 4, w * 0.24, 5, 2.5); c.fill();
+      GG.roundRect(c, x + w * 0.18, y - h * 0.78 + w * 0.18 - 4, w * 0.24, 5, 2.5); c.fill();
+      c.globalAlpha = 1;
+    }
     c.fillStyle = '#7fc26a';
     GG.roundRect(c, x - w * 0.24, y - 6, w * 0.48, 8, 3); c.fill();
     c.fillStyle = '#a4dc88';
     GG.roundRect(c, x - w * 0.22, y - 6, w * 0.44, 3, 2); c.fill();
   };
+
+  /* The roof's snow: a blanket from the ridge down, that reaches the eaves
+     once it is deep, with a soft lower edge, the shaded side a little blue,
+     and icicles along the eaves when there is plenty. a is 0..1. */
+  function roofSnow(c, x, ey, w, a) {
+    var ay = ey - w * 0.46, hw = w * 0.62, th = 1.5 + a * 3.5;
+    var f = 0.42 + a * 0.58, lx = x - hw * f, rx = x + hw * f, ly = ay + (ey - ay) * f + a * 2;
+    c.save();
+    c.globalAlpha = Math.min(1, a * 1.6);
+    c.fillStyle = '#f6f9ff';
+    c.beginPath();
+    c.moveTo(lx, ly);
+    c.lineTo(x - 3, ay - th); c.quadraticCurveTo(x, ay - th - 1.2, x + 3, ay - th);
+    c.lineTo(rx, ly);
+    /* the soft lower edge, back from right to left */
+    var n = 6, i;
+    for (i = n - 1; i >= 0; i--) {
+      var px = lx + (rx - lx) * i / n, mx = lx + (rx - lx) * (i + 0.5) / n;
+      c.quadraticCurveTo(mx, ly + 2.2 + a * 1.2, px, ly);
+    }
+    c.closePath(); c.fill();
+    /* the shaded left side of the roof */
+    c.fillStyle = 'rgba(150,172,214,0.24)';
+    c.beginPath();
+    c.moveTo(lx, ly); c.lineTo(x - 3, ay - th); c.lineTo(x, ay - th + 2); c.lineTo(x, ly + 1.5);
+    for (i = n / 2 - 1; i >= 0; i--) {
+      c.quadraticCurveTo(lx + (rx - lx) * (i + 0.5) / n, ly + 2.2 + a * 1.2, lx + (rx - lx) * i / n, ly);
+    }
+    c.closePath(); c.fill();
+    /* icicles under the eaves */
+    if (a > 0.6) {
+      var L = (a - 0.6) / 0.4;
+      c.globalAlpha = 0.85 * L;
+      c.fillStyle = '#dceaff';
+      c.beginPath();
+      for (i = 0; i < 9; i++) {
+        var ix = x - w * 0.54 + i * w * 0.135, il = (3 + ((i * 7) % 5) * 1.3) * L, iy = ey + 1.5;
+        c.moveTo(ix - 1.6, iy); c.lineTo(ix + 1.6, iy); c.lineTo(ix, iy + il); c.closePath();
+      }
+      c.fill();
+    }
+    c.restore();
+  }
 
   /* ---------- the river, the beach and the tidepools ---------- */
 
@@ -48969,6 +49051,13 @@ ul.tips li{margin-bottom:3px}
   function art(name) { return (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name; }
   function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function showDef(k) { var T = K(k); return T && GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[T.show] : null; }
+  /* v1.37: in the winter months some animals are asleep (see data/tracks.js) */
+  function winter() { return !!(GG.Snow && GG.Snow.season()); }
+  function asleep(k) { var T = K(k); return !!(T && T.winter && winter()); }
+  /* a patch under lying snow shows its tracks in the snow */
+  function snowy(p) { return !!(GG.Snow && GG.Snow.level >= 0.3 && GG.Snow.coverAt(p.x, p.y) > 0.5); }
+  function ground(p) { return snowy(p) ? 'snow' : p.sand ? 'sand' : 'mud'; }
+  function palOf(p) { var TA = GG.TrackArt; return snowy(p) ? TA.SNOW : p.sand ? TA.SAND : TA.MUD; }
 
   var Tr = GG.Tracks = {
     open_: false,
@@ -48976,6 +49065,7 @@ ul.tips li{margin-bottom:3px}
     view: null,         // the kind shown in the info box (may be one from the list)
     tapped: null,       // she tapped this patch, so it wins over NET there
     hinted: false,
+    snowHinted: false,  // v1.37: the first tracks in the snow, once a session
     _day: -1, _kinds: null,
 
     /* ---------- the saved part ---------- */
@@ -49015,12 +49105,14 @@ ul.tips li{margin-bottom:3px}
       if (this._day === day && this._kinds && this._n === list.length) return this._kinds;
       var D = this.peek(), kinds = {}, i;
       if (D && D.day === day && D.today && typeof D.today === 'object') {
-        for (i in D.today) if (K(D.today[i])) kinds[i] = D.today[i];
+        /* a sleeper picked before the winter rule came in goes, unless she
+           has already worked it out today */
+        for (i in D.today) if (K(D.today[i]) && (!asleep(D.today[i]) || (D.done && D.done[i]))) kinds[i] = D.today[i];
       }
       for (i = 0; i < list.length; i++) {
         var p = list[i];
         if (kinds[p.tIdx]) continue;
-        var pool = ((GG.TRACK_PLACES || {})[p.pool] || []).filter(function (k) { return !!K(k); });
+        var pool = ((GG.TRACK_PLACES || {})[p.pool] || []).filter(function (k) { return !!K(k) && !asleep(k); });
         if (!pool.length) continue;
         var un = pool.filter(function (k) { return !(D && D.seen[k] > 0); });
         var use = un.length && GG.hash2(day, p.tIdx, 5101) < 0.7 ? un : pool;
@@ -49079,7 +49171,7 @@ ul.tips li{margin-bottom:3px}
         var T = K(this.kindOf(p));
         return 'You worked these out today: ' + (T ? T.name : 'an animal') + ' tracks. Fresh ones tomorrow';
       }
-      return p.sand ? 'Tap to look at the tracks in the sand' : 'Tap to look at the tracks in the mud';
+      return 'Tap to look at the tracks in the ' + ground(p);
     },
     act: function (p) {
       GG.Input.clearTarget();
@@ -49100,7 +49192,15 @@ ul.tips li{margin-bottom:3px}
         var h = this.near(P);
         if (h && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
           this.hinted = true;
-          GG.UI.toast('Look, animal tracks in the ' + (h.sand ? 'sand' : 'mud') + '! Tap them to work out who walked here.', 4400);
+          GG.UI.toast('Look, animal tracks in the ' + ground(h) + '! Tap them to work out who walked here.', 4400);
+        }
+      }
+      /* v1.37: once a session, the first tracks she comes to in the snow */
+      if (!this.snowHinted && GG.Snow && GG.Snow.level >= 0.3) {
+        var s = this.near(P);
+        if (s && snowy(s) && !this.doneToday(s) && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+          this.snowHinted = true;
+          GG.UI.toast('Tracks in the snow! Tap them to work out who walked here.', 3600);
         }
       }
     },
@@ -49168,10 +49268,10 @@ ul.tips li{margin-bottom:3px}
     render: function () {
       var c = this.cur, self = this;
       if (!this.open_ || !c || !$('screen-tracks')) return;
-      var D = this.peek() || this.data(), T = K(c.k), pal = c.p.sand ? GG.TrackArt.SAND : GG.TrackArt.MUD;
+      var D = this.peek() || this.data(), T = K(c.k), pal = palOf(c.p);
       this.drawMud($('tk-mud'), c.k, pal, c.dir, c.p.seed);
       this.drawLens($('tk-lens'), c.k, pal);
-      $('tk-kick').textContent = c.solved ? (c.fresh ? 'New tracks worked out!' : 'Tracks worked out') : ('Fresh in the ' + (c.p.sand ? 'sand' : 'mud') + ' today');
+      $('tk-kick').textContent = c.solved ? (c.fresh ? 'New tracks worked out!' : 'Tracks worked out') : ('Fresh in the ' + ground(c.p) + ' today');
       $('tk-kick').classList.toggle('new', !!(c.solved && c.fresh));
       $('tk-q').textContent = c.solved ? T.name + ' tracks' : 'Who walked here?';
       $('tk-hint').textContent = c.solved ? (T.size || T.tell) : 'Count the toes, look for claw marks, and measure a print with the ruler.';
@@ -49233,7 +49333,7 @@ ul.tips li{margin-bottom:3px}
         var tx = GG.el('div', 'grow');
         tx.appendChild(GG.el('div', 'who', has ? (D.seen[k] === 1 ? 'worked out once' : 'worked out ' + D.seen[k] + ' times') : 'not found yet'));
         tx.appendChild(GG.el('div', 'what', has ? O.name : '???'));
-        tx.appendChild(GG.el('div', 'why', has ? O.tell : 'Keep looking in soft mud and sand.'));
+        tx.appendChild(GG.el('div', 'why', asleep(k) ? O.winter : has ? O.tell : 'Keep looking in soft mud and sand.'));
         row.appendChild(tx);
         row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
         if (has) row.addEventListener('click', function () { self.show(k); });
@@ -49364,8 +49464,9 @@ ul.tips li{margin-bottom:3px}
           (n === 1 ? 'once.' : n + ' times.')));
       } else {
         tx.appendChild(GG.el('div', 'fcline', 'You have not worked out its tracks yet.'));
-        tx.appendChild(GG.el('div', 'fcnote', 'Look for patches of soft mud and sand. Fresh tracks turn up in them every day.'));
+        tx.appendChild(GG.el('div', 'fcnote', asleep(k) ? T.winter : 'Look for patches of soft mud and sand. Fresh tracks turn up in them every day.'));
       }
+      if (has && asleep(k)) tx.appendChild(GG.el('div', 'fcnote', T.winter));
       row.appendChild(tx);
       box.appendChild(row);
       return box;
@@ -49378,21 +49479,21 @@ ul.tips li{margin-bottom:3px}
       var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
       s = Math.round(s * 4) / 4;
       if (!(s >= 0.5 && s <= 8)) s = 1;
-      var key = p.tIdx + '|' + (k || '-') + '|' + s, e = this._pics.get(key);
+      var sn = snowy(p), key = p.tIdx + '|' + (k || '-') + '|' + s + (sn ? '|s' : ''), e = this._pics.get(key);
       var w = p.rx * 2 + 8, h = p.ry * 2 + 8;
       if (!e) {
         e = document.createElement('canvas');
         e.width = Math.max(1, Math.ceil(w * s)); e.height = Math.max(1, Math.ceil(h * s));
         var g = e.getContext('2d');
         g.setTransform(s, 0, 0, s, 0, 0);
-        this.paintPatch(g, w / 2, h / 2, p, k);
+        this.paintPatch(g, w / 2, h / 2, p, k, sn);
         this._pics.set(key, e);
         if (this._pics.size > 48) this._pics.delete(this._pics.keys().next().value);
       }
       c.drawImage(e, x - w / 2, y - h / 2, w, h);
     },
-    paintPatch: function (g, x, y, p, k) {
-      var TA = GG.TrackArt, pal = p.sand ? TA.SAND : TA.MUD;
+    paintPatch: function (g, x, y, p, k, sn) {
+      var TA = GG.TrackArt, pal = sn ? TA.SNOW : p.sand ? TA.SAND : TA.MUD;
       TA.ground(g, x, y, p.rx, p.ry, pal, p.seed);
       if (!k) return;
       var T = K(k), units = WORLD_UNITS[T.gait] || 3, len = TA.span(k, units);
@@ -50763,6 +50864,12 @@ ul.tips li{margin-bottom:3px}
   var GARDENS = WOODS.concat(['meadow', 'garden', 'pond', 'swamp', 'birdtown', 'farmyard', 'dogpark', 'tundra']);
   var BUGS = { snow_flea: GARDENS, snow_fly: WOODS, snow_scorpionfly: WOODS };
   var NOSNOW = { beach: 1, shore: 1, tidepool: 1, river: 1 };
+  /* v1.37: what kind of print her companion leaves: paws, hooves, or a
+     bird's toes. Animals that fly, slither or swim leave none. */
+  var FEET = { cat: 'paw', dog: 'paw', fox: 'paw', ocelot: 'paw', raccoon: 'paw', bear: 'paw', panda: 'paw', redpanda: 'paw',
+    rabbit: 'paw', groundsquirrel: 'paw', treesquirrel: 'paw', otter: 'paw', koala: 'paw',
+    cow: 'hoof', deer: 'hoof', horse: 'hoof', moose: 'hoof', sheep: 'hoof', chicken: 'bird', duck: 'bird' };
+  var RING = 110;   // how many prints are kept, hers and her friend's
   var STAND = { sign: 1, house: 1, telescope: 1, noticeboard: 1, fence: 1, leafSpot: 1, rockSpot: 1, trackMud: 1, logPile: 1, dipRail: 1, mushroom: 1 };
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -50808,6 +50915,8 @@ ul.tips li{margin-bottom:3px}
       if (this.level < 0.02) return 0;
       var W = GG.World;
       if (!W || !W.mask || W.isWater(x, y)) return 0;
+      /* v1.37: and none on the beach, where none is drawn */
+      if (NOSNOW[W.biomeAt(x, y)]) return 0;
       return depth(field(x, y), this.level);
     },
     /* the snow animals out on it now, for the critters */
@@ -50834,6 +50943,7 @@ ul.tips li{margin-bottom:3px}
       this.stepFlakes(dt);
       /* the prints fade */
       for (var i = 0; i < this.prints.length; i++) { var p = this.prints[i]; if (p.a > 0) p.a -= dt / 40; }
+      this.stepFriend();
       /* a ball being rolled */
       var R = this.rolling;
       if (R) {
@@ -50895,17 +51005,36 @@ ul.tips li{margin-bottom:3px}
       var W = GG.World, C = W.CHUNK, n = C / CELL, N = n + 2, i, x, y;
       if (!E) {
         budget.fresh--;
-        var fld = new Float32Array(N * N), ox = cx * C - CELL, oy = cy * C - CELL;
+        var fld = new Float32Array(N * N), keep = null, ox = cx * C - CELL, oy = cy * C - CELL;
         /* the noise on a coarse grid (every other cell) and the place on a
            coarser one (every fourth), filled in between */
         var m = (N >> 1) + 2, nz = new Float32Array(m * m), bl = (N + 3) >> 2, no = new Uint8Array(bl * bl);
         for (y = 0; y < m; y++) for (x = 0; x < m; x++) nz[y * m + x] = field(ox + (x * 2 + 0.5) * CELL, oy + (y * 2 + 0.5) * CELL);
-        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) no[y * bl + x] = NOSNOW[W.biomeAt(ox + (x * 4 + 2) * CELL, oy + (y * 4 + 2) * CELL)] ? 1 : 0;
+        var nNo = 0;
+        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) nNo += (no[y * bl + x] = NOSNOW[W.biomeAt(ox + (x * 4 + 2) * CELL, oy + (y * 4 + 2) * CELL)] ? 1 : 0);
+        /* only a chunk with a beach edge in it needs the soft slope */
+        if (nNo) keep = new Float32Array(N * N);
+        /* v1.37: how much snow a cell may hold, blended between the coarse
+           places, so the edge of a beach is a soft slope and not steps */
+        function room(bx, by) {
+          bx = bx < 0 ? 0 : bx >= bl ? bl - 1 : bx; by = by < 0 ? 0 : by >= bl ? bl - 1 : by;
+          return 1 - no[by * bl + bx];
+        }
         for (y = 0; y < N; y++) {
-          var y0 = y >> 1, fy = (y & 1) * 0.5;
+          var y0 = y >> 1, fy = (y & 1) * 0.5, vy = (y - 1.5) / 4, by0 = Math.floor(vy), ty = vy - by0;
           for (x = 0; x < N; x++) {
             var wx = ox + (x + 0.5) * CELL, wy = oy + (y + 0.5) * CELL;
-            if (no[(y >> 2) * bl + (x >> 2)] || W.isWater(wx, wy)) { fld[y * N + x] = -1; continue; }
+            if (keep) {
+              var vx = (x - 1.5) / 4, bx0 = Math.floor(vx), tx = vx - bx0;
+              var rm = (room(bx0, by0) * (1 - tx) + room(bx0 + 1, by0) * tx) * (1 - ty) +
+                (room(bx0, by0 + 1) * (1 - tx) + room(bx0 + 1, by0 + 1) * tx) * ty;
+              /* full up to halfway between the two places, then thinning
+                 out over the sand, so no strip of bare grass shows */
+              rm = rm * 2 > 1 ? 1 : rm * 2;
+              if (rm <= 0.02) { fld[y * N + x] = -1; continue; }
+              keep[y * N + x] = rm * 228;
+            }
+            if (W.isWater(wx, wy)) { fld[y * N + x] = -1; continue; }
             var x0 = x >> 1, fx = (x & 1) * 0.5, o = y0 * m + x0;
             var top = nz[o] + (nz[o + 1] - nz[o]) * fx, bot = nz[o + m] + (nz[o + m + 1] - nz[o + m]) * fx;
             fld[y * N + x] = top + (bot - top) * fy;
@@ -50913,20 +51042,22 @@ ul.tips li{margin-bottom:3px}
         }
         var cv = document.createElement('canvas');
         cv.width = cv.height = N;
-        E = { fld: fld, cv: cv, q: -1, img: null };
+        E = { fld: fld, keep: keep, cv: cv, q: -1, img: null };
         this._cache.set(key, E);
         if (this._cache.size > CAP) this._cache.delete(this._cache.keys().next().value);
       }
       var g = E.cv.getContext('2d');
       if (!E.img) E.img = g.createImageData(N, N);
-      var d = E.img.data, f = E.fld;
-      for (i = 0; i < N * N; i++) {
-        var v = f[i], o4 = i * 4;
-        if (v < 0) { d[o4 + 3] = 0; continue; }
-        var a = depth(v, q);
-        d[o4] = 238 + (1 - v) * 14; d[o4 + 1] = 243 + (1 - v) * 10; d[o4 + 2] = 255;
-        d[o4 + 3] = a * 228;
+      var d = E.img.data, f = E.fld, kp = E.keep, v, o4;
+      /* the colour only changes when the picture is new */
+      if (E.q < 0) for (i = 0; i < N * N; i++) {
+        v = f[i]; o4 = i * 4;
+        if (v >= 0) { d[o4] = 238 + (1 - v) * 14; d[o4 + 1] = 243 + (1 - v) * 10; d[o4 + 2] = 255; }
       }
+      /* how thick it lies; on a chunk with a beach edge it thins towards the sand */
+      var lo = q * 1.55 - 0.25;
+      if (kp) for (i = 0; i < N * N; i++) { v = f[i]; d[i * 4 + 3] = v < 0 ? 0 : clamp((lo - v) * 5, 0, 1) * kp[i]; }
+      else for (i = 0; i < N * N; i++) { v = f[i]; d[i * 4 + 3] = v < 0 ? 0 : clamp((lo - v) * 5, 0, 1) * 228; }
       g.putImageData(E.img, 0, 0);
       E.q = q;
       return E.cv;
@@ -50953,13 +51084,37 @@ ul.tips li{margin-bottom:3px}
 
     /* ---------- footprints ---------- */
     step: function (x, y, dir) {
+      /* up on her horse, it is the horse's feet that touch the snow */
+      if (GG.Friends && GG.Friends.riding) return;
       if (this.coverAt(x, y) < 0.35) return;
-      var P = this.prints, side = (this._side = !this._side) ? 1 : -1;
+      var side = (this._side = !this._side) ? 1 : -1;
       var ox = (dir === 'left' || dir === 'right') ? 0 : side * 3.2;
       var oy = (dir === 'left' || dir === 'right') ? side * 2.2 : 0;
-      var pr = P.length < 70 ? (P[P.length] = {}) : P[(this._pi = ((this._pi || 0) + 1) % 70)];
-      pr.x = x + ox; pr.y = y + oy; pr.a = 1;
+      var pr = this.addPrint(x + ox, y + oy, null, 0, 1);
       pr.h = (dir === 'left' || dir === 'right');
+    },
+    addPrint: function (x, y, k, ang, s) {
+      var P = this.prints;
+      var pr = P.length < RING ? (P[P.length] = {}) : P[(this._pi = ((this._pi || 0) + 1) % RING)];
+      pr.x = x; pr.y = y; pr.a = 1; pr.k = k; pr.ang = ang; pr.s = s; pr.h = false;
+      return pr;
+    },
+    /* v1.37: her companion's prints, one each time it has gone a stride */
+    stepFriend: function () {
+      var F = GG.Friends, comp = F && F.companion;
+      if (!comp || this.level < 0.3 || (F.sceneNow && F.sceneNow() !== 'world')) { this._cp = null; return; }
+      var def = GG.ANIMAL_BY_ID && GG.ANIMAL_BY_ID[comp.id], kind = def && def.art && FEET[def.art.shape];
+      if (!kind) return;
+      var L = this._cp;
+      if (!L) { this._cp = { x: comp.x, y: comp.y }; return; }
+      var dx = comp.x - L.x, dy = comp.y - L.y, d2 = dx * dx + dy * dy;
+      var sz = clamp(def.size || 1, 0.7, 1.6), stride = (kind === 'hoof' ? 14 : kind === 'bird' ? 7 : 9) * sz;
+      if (d2 < stride * stride) return;
+      L.x = comp.x; L.y = comp.y;
+      var d = Math.sqrt(d2);
+      if (d > 60 || this.coverAt(comp.x, comp.y) < 0.35) return;   // it jumped, or the snow is thin here
+      var ux = dx / d, uy = dy / d, side = (this._cs = !this._cs) ? 1 : -1, w = (kind === 'hoof' ? 3.4 : 2.4) * sz;
+      this.addPrint(comp.x - uy * side * w, comp.y + ux * side * w * 0.7, kind, Math.atan2(uy, ux), sz);
     },
     drawPrints: function (c, cam) {
       var P = this.prints, any = false;
@@ -50969,11 +51124,31 @@ ul.tips li{margin-bottom:3px}
         if (!any) { c.fillStyle = 'rgb(168,182,210)'; any = true; }
         c.globalAlpha = Math.min(0.55, p.a * 0.55) * Math.min(1, this.level * 2);
         c.beginPath();
-        if (p.h) c.ellipse(p.x - cam.x, p.y - cam.y, 3.2, 1.7, 0, 0, TAU);
+        if (p.k) this.pathPrint(c, p.k, p.x - cam.x, p.y - cam.y, p.ang, p.s);
+        else if (p.h) c.ellipse(p.x - cam.x, p.y - cam.y, 3.2, 1.7, 0, 0, TAU);
         else c.ellipse(p.x - cam.x, p.y - cam.y, 1.7, 3, 0, 0, TAU);
         c.fill();
       }
       c.globalAlpha = 1;
+    },
+
+    /* a companion's print, as one path: a paw is a pad and three toes, a
+       hoof two halves side by side, a bird three thin toes */
+    pathPrint: function (c, k, x, y, a, s) {
+      var ca = Math.cos(a), sa = Math.sin(a);
+      function oval(f, r, rx, ry, rot) {   // f ahead, r to the right, in pixels
+        var ex = x + ca * f - sa * r, ey = y + sa * f + ca * r;
+        c.moveTo(ex + Math.cos(rot) * rx, ey + Math.sin(rot) * rx);
+        c.ellipse(ex, ey, rx, ry, rot, 0, TAU);
+      }
+      if (k === 'paw') {
+        oval(-0.5 * s, 0, 1.5 * s, 1.3 * s, a);
+        oval(1.5 * s, -1.2 * s, 0.6 * s, 0.6 * s, 0); oval(1.9 * s, 0, 0.6 * s, 0.6 * s, 0); oval(1.5 * s, 1.2 * s, 0.6 * s, 0.6 * s, 0);
+      } else if (k === 'hoof') {
+        oval(0, -1.05 * s, 2.3 * s, 0.95 * s, a); oval(0, 1.05 * s, 2.3 * s, 0.95 * s, a);
+      } else {
+        oval(1.3 * s, -0.75 * s, 1.5 * s, 0.4 * s, a - 0.55); oval(1.5 * s, 0, 1.6 * s, 0.4 * s, a); oval(1.3 * s, 0.75 * s, 1.5 * s, 0.4 * s, a + 0.55);
+      }
     },
 
     /* ---------- drifts and snowmen ---------- */

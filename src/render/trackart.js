@@ -15,6 +15,8 @@
 
   var MUD = { base: '#7a5a3d', wet: '#684b32', deep: '#3a281a', rim: '#a8875f', fleck: '#8c6c4c', sheen: 'rgba(232,224,205,0.22)' };
   var SAND = { base: '#d8c29b', wet: '#cdb48a', deep: '#7f6446', rim: '#f6ebd2', fleck: '#c4ab83', sheen: 'rgba(255,250,235,0.25)' };
+  /* v1.37: fresh snow, where a print is a cold blue hollow with a bright rim */
+  var SNOW = { base: '#eef3fc', wet: '#e6edf9', deep: '#8d9fc4', rim: '#ffffff', fleck: '#d6e0f1', sheen: 'rgba(255,255,255,0.55)' };
 
   function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill(); }
   /* a toe: a little capsule from r0 to r1 along an angle from (ox, oy) */
@@ -201,7 +203,7 @@
   }
 
   var TA = GG.TrackArt = {
-    MUD: MUD, SAND: SAND,
+    MUD: MUD, SAND: SAND, SNOW: SNOW,
     has: function (k) { return !!PRINT[k] || k === 'painted_turtle' || k === 'garter_snake'; },
     /* one print, pressed into the ground, at (x, y), L pixels long */
     print: function (c, k, hind, x, y, L, dir, side, pal) {

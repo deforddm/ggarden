@@ -53,6 +53,12 @@
   var GARDENS = WOODS.concat(['meadow', 'garden', 'pond', 'swamp', 'birdtown', 'farmyard', 'dogpark', 'tundra']);
   var BUGS = { snow_flea: GARDENS, snow_fly: WOODS, snow_scorpionfly: WOODS };
   var NOSNOW = { beach: 1, shore: 1, tidepool: 1, river: 1 };
+  /* v1.37: what kind of print her companion leaves: paws, hooves, or a
+     bird's toes. Animals that fly, slither or swim leave none. */
+  var FEET = { cat: 'paw', dog: 'paw', fox: 'paw', ocelot: 'paw', raccoon: 'paw', bear: 'paw', panda: 'paw', redpanda: 'paw',
+    rabbit: 'paw', groundsquirrel: 'paw', treesquirrel: 'paw', otter: 'paw', koala: 'paw',
+    cow: 'hoof', deer: 'hoof', horse: 'hoof', moose: 'hoof', sheep: 'hoof', chicken: 'bird', duck: 'bird' };
+  var RING = 110;   // how many prints are kept, hers and her friend's
   var STAND = { sign: 1, house: 1, telescope: 1, noticeboard: 1, fence: 1, leafSpot: 1, rockSpot: 1, trackMud: 1, logPile: 1, dipRail: 1, mushroom: 1 };
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -98,6 +104,8 @@
       if (this.level < 0.02) return 0;
       var W = GG.World;
       if (!W || !W.mask || W.isWater(x, y)) return 0;
+      /* v1.37: and none on the beach, where none is drawn */
+      if (NOSNOW[W.biomeAt(x, y)]) return 0;
       return depth(field(x, y), this.level);
     },
     /* the snow animals out on it now, for the critters */
@@ -124,6 +132,7 @@
       this.stepFlakes(dt);
       /* the prints fade */
       for (var i = 0; i < this.prints.length; i++) { var p = this.prints[i]; if (p.a > 0) p.a -= dt / 40; }
+      this.stepFriend();
       /* a ball being rolled */
       var R = this.rolling;
       if (R) {
@@ -185,17 +194,36 @@
       var W = GG.World, C = W.CHUNK, n = C / CELL, N = n + 2, i, x, y;
       if (!E) {
         budget.fresh--;
-        var fld = new Float32Array(N * N), ox = cx * C - CELL, oy = cy * C - CELL;
+        var fld = new Float32Array(N * N), keep = null, ox = cx * C - CELL, oy = cy * C - CELL;
         /* the noise on a coarse grid (every other cell) and the place on a
            coarser one (every fourth), filled in between */
         var m = (N >> 1) + 2, nz = new Float32Array(m * m), bl = (N + 3) >> 2, no = new Uint8Array(bl * bl);
         for (y = 0; y < m; y++) for (x = 0; x < m; x++) nz[y * m + x] = field(ox + (x * 2 + 0.5) * CELL, oy + (y * 2 + 0.5) * CELL);
-        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) no[y * bl + x] = NOSNOW[W.biomeAt(ox + (x * 4 + 2) * CELL, oy + (y * 4 + 2) * CELL)] ? 1 : 0;
+        var nNo = 0;
+        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) nNo += (no[y * bl + x] = NOSNOW[W.biomeAt(ox + (x * 4 + 2) * CELL, oy + (y * 4 + 2) * CELL)] ? 1 : 0);
+        /* only a chunk with a beach edge in it needs the soft slope */
+        if (nNo) keep = new Float32Array(N * N);
+        /* v1.37: how much snow a cell may hold, blended between the coarse
+           places, so the edge of a beach is a soft slope and not steps */
+        function room(bx, by) {
+          bx = bx < 0 ? 0 : bx >= bl ? bl - 1 : bx; by = by < 0 ? 0 : by >= bl ? bl - 1 : by;
+          return 1 - no[by * bl + bx];
+        }
         for (y = 0; y < N; y++) {
-          var y0 = y >> 1, fy = (y & 1) * 0.5;
+          var y0 = y >> 1, fy = (y & 1) * 0.5, vy = (y - 1.5) / 4, by0 = Math.floor(vy), ty = vy - by0;
           for (x = 0; x < N; x++) {
             var wx = ox + (x + 0.5) * CELL, wy = oy + (y + 0.5) * CELL;
-            if (no[(y >> 2) * bl + (x >> 2)] || W.isWater(wx, wy)) { fld[y * N + x] = -1; continue; }
+            if (keep) {
+              var vx = (x - 1.5) / 4, bx0 = Math.floor(vx), tx = vx - bx0;
+              var rm = (room(bx0, by0) * (1 - tx) + room(bx0 + 1, by0) * tx) * (1 - ty) +
+                (room(bx0, by0 + 1) * (1 - tx) + room(bx0 + 1, by0 + 1) * tx) * ty;
+              /* full up to halfway between the two places, then thinning
+                 out over the sand, so no strip of bare grass shows */
+              rm = rm * 2 > 1 ? 1 : rm * 2;
+              if (rm <= 0.02) { fld[y * N + x] = -1; continue; }
+              keep[y * N + x] = rm * 228;
+            }
+            if (W.isWater(wx, wy)) { fld[y * N + x] = -1; continue; }
             var x0 = x >> 1, fx = (x & 1) * 0.5, o = y0 * m + x0;
             var top = nz[o] + (nz[o + 1] - nz[o]) * fx, bot = nz[o + m] + (nz[o + m + 1] - nz[o + m]) * fx;
             fld[y * N + x] = top + (bot - top) * fy;
@@ -203,20 +231,22 @@
         }
         var cv = document.createElement('canvas');
         cv.width = cv.height = N;
-        E = { fld: fld, cv: cv, q: -1, img: null };
+        E = { fld: fld, keep: keep, cv: cv, q: -1, img: null };
         this._cache.set(key, E);
         if (this._cache.size > CAP) this._cache.delete(this._cache.keys().next().value);
       }
       var g = E.cv.getContext('2d');
       if (!E.img) E.img = g.createImageData(N, N);
-      var d = E.img.data, f = E.fld;
-      for (i = 0; i < N * N; i++) {
-        var v = f[i], o4 = i * 4;
-        if (v < 0) { d[o4 + 3] = 0; continue; }
-        var a = depth(v, q);
-        d[o4] = 238 + (1 - v) * 14; d[o4 + 1] = 243 + (1 - v) * 10; d[o4 + 2] = 255;
-        d[o4 + 3] = a * 228;
+      var d = E.img.data, f = E.fld, kp = E.keep, v, o4;
+      /* the colour only changes when the picture is new */
+      if (E.q < 0) for (i = 0; i < N * N; i++) {
+        v = f[i]; o4 = i * 4;
+        if (v >= 0) { d[o4] = 238 + (1 - v) * 14; d[o4 + 1] = 243 + (1 - v) * 10; d[o4 + 2] = 255; }
       }
+      /* how thick it lies; on a chunk with a beach edge it thins towards the sand */
+      var lo = q * 1.55 - 0.25;
+      if (kp) for (i = 0; i < N * N; i++) { v = f[i]; d[i * 4 + 3] = v < 0 ? 0 : clamp((lo - v) * 5, 0, 1) * kp[i]; }
+      else for (i = 0; i < N * N; i++) { v = f[i]; d[i * 4 + 3] = v < 0 ? 0 : clamp((lo - v) * 5, 0, 1) * 228; }
       g.putImageData(E.img, 0, 0);
       E.q = q;
       return E.cv;
@@ -243,13 +273,37 @@
 
     /* ---------- footprints ---------- */
     step: function (x, y, dir) {
+      /* up on her horse, it is the horse's feet that touch the snow */
+      if (GG.Friends && GG.Friends.riding) return;
       if (this.coverAt(x, y) < 0.35) return;
-      var P = this.prints, side = (this._side = !this._side) ? 1 : -1;
+      var side = (this._side = !this._side) ? 1 : -1;
       var ox = (dir === 'left' || dir === 'right') ? 0 : side * 3.2;
       var oy = (dir === 'left' || dir === 'right') ? side * 2.2 : 0;
-      var pr = P.length < 70 ? (P[P.length] = {}) : P[(this._pi = ((this._pi || 0) + 1) % 70)];
-      pr.x = x + ox; pr.y = y + oy; pr.a = 1;
+      var pr = this.addPrint(x + ox, y + oy, null, 0, 1);
       pr.h = (dir === 'left' || dir === 'right');
+    },
+    addPrint: function (x, y, k, ang, s) {
+      var P = this.prints;
+      var pr = P.length < RING ? (P[P.length] = {}) : P[(this._pi = ((this._pi || 0) + 1) % RING)];
+      pr.x = x; pr.y = y; pr.a = 1; pr.k = k; pr.ang = ang; pr.s = s; pr.h = false;
+      return pr;
+    },
+    /* v1.37: her companion's prints, one each time it has gone a stride */
+    stepFriend: function () {
+      var F = GG.Friends, comp = F && F.companion;
+      if (!comp || this.level < 0.3 || (F.sceneNow && F.sceneNow() !== 'world')) { this._cp = null; return; }
+      var def = GG.ANIMAL_BY_ID && GG.ANIMAL_BY_ID[comp.id], kind = def && def.art && FEET[def.art.shape];
+      if (!kind) return;
+      var L = this._cp;
+      if (!L) { this._cp = { x: comp.x, y: comp.y }; return; }
+      var dx = comp.x - L.x, dy = comp.y - L.y, d2 = dx * dx + dy * dy;
+      var sz = clamp(def.size || 1, 0.7, 1.6), stride = (kind === 'hoof' ? 14 : kind === 'bird' ? 7 : 9) * sz;
+      if (d2 < stride * stride) return;
+      L.x = comp.x; L.y = comp.y;
+      var d = Math.sqrt(d2);
+      if (d > 60 || this.coverAt(comp.x, comp.y) < 0.35) return;   // it jumped, or the snow is thin here
+      var ux = dx / d, uy = dy / d, side = (this._cs = !this._cs) ? 1 : -1, w = (kind === 'hoof' ? 3.4 : 2.4) * sz;
+      this.addPrint(comp.x - uy * side * w, comp.y + ux * side * w * 0.7, kind, Math.atan2(uy, ux), sz);
     },
     drawPrints: function (c, cam) {
       var P = this.prints, any = false;
@@ -259,11 +313,31 @@
         if (!any) { c.fillStyle = 'rgb(168,182,210)'; any = true; }
         c.globalAlpha = Math.min(0.55, p.a * 0.55) * Math.min(1, this.level * 2);
         c.beginPath();
-        if (p.h) c.ellipse(p.x - cam.x, p.y - cam.y, 3.2, 1.7, 0, 0, TAU);
+        if (p.k) this.pathPrint(c, p.k, p.x - cam.x, p.y - cam.y, p.ang, p.s);
+        else if (p.h) c.ellipse(p.x - cam.x, p.y - cam.y, 3.2, 1.7, 0, 0, TAU);
         else c.ellipse(p.x - cam.x, p.y - cam.y, 1.7, 3, 0, 0, TAU);
         c.fill();
       }
       c.globalAlpha = 1;
+    },
+
+    /* a companion's print, as one path: a paw is a pad and three toes, a
+       hoof two halves side by side, a bird three thin toes */
+    pathPrint: function (c, k, x, y, a, s) {
+      var ca = Math.cos(a), sa = Math.sin(a);
+      function oval(f, r, rx, ry, rot) {   // f ahead, r to the right, in pixels
+        var ex = x + ca * f - sa * r, ey = y + sa * f + ca * r;
+        c.moveTo(ex + Math.cos(rot) * rx, ey + Math.sin(rot) * rx);
+        c.ellipse(ex, ey, rx, ry, rot, 0, TAU);
+      }
+      if (k === 'paw') {
+        oval(-0.5 * s, 0, 1.5 * s, 1.3 * s, a);
+        oval(1.5 * s, -1.2 * s, 0.6 * s, 0.6 * s, 0); oval(1.9 * s, 0, 0.6 * s, 0.6 * s, 0); oval(1.5 * s, 1.2 * s, 0.6 * s, 0.6 * s, 0);
+      } else if (k === 'hoof') {
+        oval(0, -1.05 * s, 2.3 * s, 0.95 * s, a); oval(0, 1.05 * s, 2.3 * s, 0.95 * s, a);
+      } else {
+        oval(1.3 * s, -0.75 * s, 1.5 * s, 0.4 * s, a - 0.55); oval(1.5 * s, 0, 1.6 * s, 0.4 * s, a); oval(1.3 * s, 0.75 * s, 1.5 * s, 0.4 * s, a + 0.55);
+      }
     },
 
     /* ---------- drifts and snowmen ---------- */

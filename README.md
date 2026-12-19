@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.36.0)
+## Since v1.24 (to v1.37.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -116,6 +116,15 @@ checks something happens.
   a new kind; `Save.data.flakes`. `flakes.js`. The service worker now
   installs with `cache: 'reload'` so a new version never stores an older
   version's files.
+* **Tracks in the snow (v1.37)** - a track patch under lying snow
+  (`Snow.coverAt > 0.5`) is drawn in `TrackArt.SNOW` and says "in the
+  snow". From December to February (`Snow.season()`) the three kinds with
+  a `winter` line in `src/data/tracks.js` (black bear, painted turtle,
+  garter snake) leave no tracks; sources in its header. The companion
+  leaves paw, hoof or bird prints (`Snow.stepFriend`); snow on the cottage
+  roof and window boxes (`roofSnow` in `propart.js`). `coverAt` is 0 on
+  beaches; the snow fades softly at a beach edge; a level change only
+  rewrites alpha.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

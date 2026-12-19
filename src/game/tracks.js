@@ -27,6 +27,13 @@
   function art(name) { return (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name; }
   function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function showDef(k) { var T = K(k); return T && GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[T.show] : null; }
+  /* v1.37: in the winter months some animals are asleep (see data/tracks.js) */
+  function winter() { return !!(GG.Snow && GG.Snow.season()); }
+  function asleep(k) { var T = K(k); return !!(T && T.winter && winter()); }
+  /* a patch under lying snow shows its tracks in the snow */
+  function snowy(p) { return !!(GG.Snow && GG.Snow.level >= 0.3 && GG.Snow.coverAt(p.x, p.y) > 0.5); }
+  function ground(p) { return snowy(p) ? 'snow' : p.sand ? 'sand' : 'mud'; }
+  function palOf(p) { var TA = GG.TrackArt; return snowy(p) ? TA.SNOW : p.sand ? TA.SAND : TA.MUD; }
 
   var Tr = GG.Tracks = {
     open_: false,
@@ -34,6 +41,7 @@
     view: null,         // the kind shown in the info box (may be one from the list)
     tapped: null,       // she tapped this patch, so it wins over NET there
     hinted: false,
+    snowHinted: false,  // v1.37: the first tracks in the snow, once a session
     _day: -1, _kinds: null,
 
     /* ---------- the saved part ---------- */
@@ -73,12 +81,14 @@
       if (this._day === day && this._kinds && this._n === list.length) return this._kinds;
       var D = this.peek(), kinds = {}, i;
       if (D && D.day === day && D.today && typeof D.today === 'object') {
-        for (i in D.today) if (K(D.today[i])) kinds[i] = D.today[i];
+        /* a sleeper picked before the winter rule came in goes, unless she
+           has already worked it out today */
+        for (i in D.today) if (K(D.today[i]) && (!asleep(D.today[i]) || (D.done && D.done[i]))) kinds[i] = D.today[i];
       }
       for (i = 0; i < list.length; i++) {
         var p = list[i];
         if (kinds[p.tIdx]) continue;
-        var pool = ((GG.TRACK_PLACES || {})[p.pool] || []).filter(function (k) { return !!K(k); });
+        var pool = ((GG.TRACK_PLACES || {})[p.pool] || []).filter(function (k) { return !!K(k) && !asleep(k); });
         if (!pool.length) continue;
         var un = pool.filter(function (k) { return !(D && D.seen[k] > 0); });
         var use = un.length && GG.hash2(day, p.tIdx, 5101) < 0.7 ? un : pool;
@@ -137,7 +147,7 @@
         var T = K(this.kindOf(p));
         return 'You worked these out today: ' + (T ? T.name : 'an animal') + ' tracks. Fresh ones tomorrow';
       }
-      return p.sand ? 'Tap to look at the tracks in the sand' : 'Tap to look at the tracks in the mud';
+      return 'Tap to look at the tracks in the ' + ground(p);
     },
     act: function (p) {
       GG.Input.clearTarget();
@@ -158,7 +168,15 @@
         var h = this.near(P);
         if (h && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
           this.hinted = true;
-          GG.UI.toast('Look, animal tracks in the ' + (h.sand ? 'sand' : 'mud') + '! Tap them to work out who walked here.', 4400);
+          GG.UI.toast('Look, animal tracks in the ' + ground(h) + '! Tap them to work out who walked here.', 4400);
+        }
+      }
+      /* v1.37: once a session, the first tracks she comes to in the snow */
+      if (!this.snowHinted && GG.Snow && GG.Snow.level >= 0.3) {
+        var s = this.near(P);
+        if (s && snowy(s) && !this.doneToday(s) && !GG.UI.anyOpen() && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+          this.snowHinted = true;
+          GG.UI.toast('Tracks in the snow! Tap them to work out who walked here.', 3600);
         }
       }
     },
@@ -226,10 +244,10 @@
     render: function () {
       var c = this.cur, self = this;
       if (!this.open_ || !c || !$('screen-tracks')) return;
-      var D = this.peek() || this.data(), T = K(c.k), pal = c.p.sand ? GG.TrackArt.SAND : GG.TrackArt.MUD;
+      var D = this.peek() || this.data(), T = K(c.k), pal = palOf(c.p);
       this.drawMud($('tk-mud'), c.k, pal, c.dir, c.p.seed);
       this.drawLens($('tk-lens'), c.k, pal);
-      $('tk-kick').textContent = c.solved ? (c.fresh ? 'New tracks worked out!' : 'Tracks worked out') : ('Fresh in the ' + (c.p.sand ? 'sand' : 'mud') + ' today');
+      $('tk-kick').textContent = c.solved ? (c.fresh ? 'New tracks worked out!' : 'Tracks worked out') : ('Fresh in the ' + ground(c.p) + ' today');
       $('tk-kick').classList.toggle('new', !!(c.solved && c.fresh));
       $('tk-q').textContent = c.solved ? T.name + ' tracks' : 'Who walked here?';
       $('tk-hint').textContent = c.solved ? (T.size || T.tell) : 'Count the toes, look for claw marks, and measure a print with the ruler.';
@@ -291,7 +309,7 @@
         var tx = GG.el('div', 'grow');
         tx.appendChild(GG.el('div', 'who', has ? (D.seen[k] === 1 ? 'worked out once' : 'worked out ' + D.seen[k] + ' times') : 'not found yet'));
         tx.appendChild(GG.el('div', 'what', has ? O.name : '???'));
-        tx.appendChild(GG.el('div', 'why', has ? O.tell : 'Keep looking in soft mud and sand.'));
+        tx.appendChild(GG.el('div', 'why', asleep(k) ? O.winter : has ? O.tell : 'Keep looking in soft mud and sand.'));
         row.appendChild(tx);
         row.appendChild(GG.el('div', 'tick', has ? '✓' : '?'));
         if (has) row.addEventListener('click', function () { self.show(k); });
@@ -422,8 +440,9 @@
           (n === 1 ? 'once.' : n + ' times.')));
       } else {
         tx.appendChild(GG.el('div', 'fcline', 'You have not worked out its tracks yet.'));
-        tx.appendChild(GG.el('div', 'fcnote', 'Look for patches of soft mud and sand. Fresh tracks turn up in them every day.'));
+        tx.appendChild(GG.el('div', 'fcnote', asleep(k) ? T.winter : 'Look for patches of soft mud and sand. Fresh tracks turn up in them every day.'));
       }
+      if (has && asleep(k)) tx.appendChild(GG.el('div', 'fcnote', T.winter));
       row.appendChild(tx);
       box.appendChild(row);
       return box;
@@ -436,21 +455,21 @@
       var s = m ? Math.max(Math.sqrt(m.a * m.a + m.b * m.b), Math.sqrt(m.c * m.c + m.d * m.d)) : 1;
       s = Math.round(s * 4) / 4;
       if (!(s >= 0.5 && s <= 8)) s = 1;
-      var key = p.tIdx + '|' + (k || '-') + '|' + s, e = this._pics.get(key);
+      var sn = snowy(p), key = p.tIdx + '|' + (k || '-') + '|' + s + (sn ? '|s' : ''), e = this._pics.get(key);
       var w = p.rx * 2 + 8, h = p.ry * 2 + 8;
       if (!e) {
         e = document.createElement('canvas');
         e.width = Math.max(1, Math.ceil(w * s)); e.height = Math.max(1, Math.ceil(h * s));
         var g = e.getContext('2d');
         g.setTransform(s, 0, 0, s, 0, 0);
-        this.paintPatch(g, w / 2, h / 2, p, k);
+        this.paintPatch(g, w / 2, h / 2, p, k, sn);
         this._pics.set(key, e);
         if (this._pics.size > 48) this._pics.delete(this._pics.keys().next().value);
       }
       c.drawImage(e, x - w / 2, y - h / 2, w, h);
     },
-    paintPatch: function (g, x, y, p, k) {
-      var TA = GG.TrackArt, pal = p.sand ? TA.SAND : TA.MUD;
+    paintPatch: function (g, x, y, p, k, sn) {
+      var TA = GG.TrackArt, pal = sn ? TA.SNOW : p.sand ? TA.SAND : TA.MUD;
       TA.ground(g, x, y, p.rx, p.ry, pal, p.seed);
       if (!k) return;
       var T = K(k), units = WORLD_UNITS[T.gait] || 3, len = TA.span(k, units);

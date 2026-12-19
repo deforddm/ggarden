@@ -750,6 +750,9 @@
     c.beginPath();
     c.moveTo(x, y - h - w * 0.46); c.lineTo(x + w * 0.6, y - h); c.lineTo(x + w * 0.52, y - h); c.lineTo(x, y - h - w * 0.4);
     c.closePath(); c.fill();
+    /* v1.37: snow on the roof, deeper as more lies about */
+    var sl = GG.Snow ? GG.Snow.level : 0;
+    if (sl > 0.2) roofSnow(c, x, y - h, w, Math.min(1, (sl - 0.2) / 0.4));
     c.fillStyle = '#8a5a34';
     GG.roundRect(c, x - w * 0.14 - 1.5, y - h * 0.66 - 1.5, w * 0.28 + 3, h * 0.66 + 1.5, 5); c.fill();
     c.fillStyle = '#a8703f';
@@ -784,11 +787,62 @@
       c.fillStyle = fc[(f + 2) % 4];
       ell(c, x + w * 0.21 + f * w * 0.045, y - h * 0.78 + w * 0.18 - 1, 2.4, 2.4);
     }
+    if (sl > 0.35) {
+      /* and a cap of it on each window box */
+      c.globalAlpha = Math.min(1, (sl - 0.35) / 0.3);
+      c.fillStyle = '#f4f8ff';
+      GG.roundRect(c, x - w * 0.42, y - h * 0.78 + w * 0.18 - 4, w * 0.24, 5, 2.5); c.fill();
+      GG.roundRect(c, x + w * 0.18, y - h * 0.78 + w * 0.18 - 4, w * 0.24, 5, 2.5); c.fill();
+      c.globalAlpha = 1;
+    }
     c.fillStyle = '#7fc26a';
     GG.roundRect(c, x - w * 0.24, y - 6, w * 0.48, 8, 3); c.fill();
     c.fillStyle = '#a4dc88';
     GG.roundRect(c, x - w * 0.22, y - 6, w * 0.44, 3, 2); c.fill();
   };
+
+  /* The roof's snow: a blanket from the ridge down, that reaches the eaves
+     once it is deep, with a soft lower edge, the shaded side a little blue,
+     and icicles along the eaves when there is plenty. a is 0..1. */
+  function roofSnow(c, x, ey, w, a) {
+    var ay = ey - w * 0.46, hw = w * 0.62, th = 1.5 + a * 3.5;
+    var f = 0.42 + a * 0.58, lx = x - hw * f, rx = x + hw * f, ly = ay + (ey - ay) * f + a * 2;
+    c.save();
+    c.globalAlpha = Math.min(1, a * 1.6);
+    c.fillStyle = '#f6f9ff';
+    c.beginPath();
+    c.moveTo(lx, ly);
+    c.lineTo(x - 3, ay - th); c.quadraticCurveTo(x, ay - th - 1.2, x + 3, ay - th);
+    c.lineTo(rx, ly);
+    /* the soft lower edge, back from right to left */
+    var n = 6, i;
+    for (i = n - 1; i >= 0; i--) {
+      var px = lx + (rx - lx) * i / n, mx = lx + (rx - lx) * (i + 0.5) / n;
+      c.quadraticCurveTo(mx, ly + 2.2 + a * 1.2, px, ly);
+    }
+    c.closePath(); c.fill();
+    /* the shaded left side of the roof */
+    c.fillStyle = 'rgba(150,172,214,0.24)';
+    c.beginPath();
+    c.moveTo(lx, ly); c.lineTo(x - 3, ay - th); c.lineTo(x, ay - th + 2); c.lineTo(x, ly + 1.5);
+    for (i = n / 2 - 1; i >= 0; i--) {
+      c.quadraticCurveTo(lx + (rx - lx) * (i + 0.5) / n, ly + 2.2 + a * 1.2, lx + (rx - lx) * i / n, ly);
+    }
+    c.closePath(); c.fill();
+    /* icicles under the eaves */
+    if (a > 0.6) {
+      var L = (a - 0.6) / 0.4;
+      c.globalAlpha = 0.85 * L;
+      c.fillStyle = '#dceaff';
+      c.beginPath();
+      for (i = 0; i < 9; i++) {
+        var ix = x - w * 0.54 + i * w * 0.135, il = (3 + ((i * 7) % 5) * 1.3) * L, iy = ey + 1.5;
+        c.moveTo(ix - 1.6, iy); c.lineTo(ix + 1.6, iy); c.lineTo(ix, iy + il); c.closePath();
+      }
+      c.fill();
+    }
+    c.restore();
+  }
 
   /* ---------- the river, the beach and the tidepools ---------- */
 

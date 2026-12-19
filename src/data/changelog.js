@@ -6,9 +6,20 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.36.1';
+  GG.VERSION = '1.37.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.37.0', title: 'Tracks in the snow',
+      lines: [
+        'When snow lies on a track patch, the tracks are pressed into the snow instead of the mud. Who walked across the snow today?',
+        'In winter, black bears are asleep in their dens, painted turtles are down in their ponds under the ice, and garter snakes are tucked away until spring, so you will not find their tracks until spring comes. Your track list tells you where they are.',
+        'A friend who walks with you leaves footprints in the snow too: paw prints, hoof prints or little bird toes, right beside yours.',
+        'Snow settles on the cottage roof and the window boxes, and icicles hang from the eaves when it lies deep.',
+        'No more snowy footprints on the bare sand, and the snow now thins out softly at the edge of the beach instead of in steps.',
+        'Snow that is melting or settling now redraws about four times faster.'
+      ]
+    },
     {
       v: '1.36.1', title: 'Smoother by the water',
       lines: [
