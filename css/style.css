@@ -1406,6 +1406,21 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.66: ice suncatchers */
+#ic-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#dceaf3;-webkit-user-select:none;user-select:none}
+#ic-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ic-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 8px}
+#ic-tray .btn{display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;line-height:1.1;white-space:normal;min-width:0}
+#ic-tray .btn canvas{display:block;margin:0 0 3px}
+#ic-tray .btn b{font-size:11.5px}
+#ic-tray .btn:disabled{opacity:.55}
+#ic-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ic-acts .btn{flex:1 1 0}
+#ic-acts .btn:disabled{opacity:.55}
+#ic-note{margin:0 2px 8px}
+#ic-look{font-size:13.5px;line-height:1.45;font-weight:700;background:#e8f2f8;border-left:4px solid #7fa8c8;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+#ic-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#ic-facts li{margin-bottom:4px}
 /* v1.65: the feather finder */
 #fe-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7fb456;-webkit-user-select:none;user-select:none}
 #fe-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.65.1)
+## Since v1.24 (to v1.66.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -673,6 +673,23 @@ checks something happens.
   frame that has already had 30 ms of work. Harness: first garden frame
   about 124 to 112 ms after a 4 s title (207 to 197 after 1 s); frames
   pixel-identical.
+* **Ice suncatchers (v1.66)** - `src/game/iceart.js` (`GG.IceArt`,
+  `GG.ICE_FACTS`, `GG.ICE_LOOK`, `GG.drawIceArt`). In the snow months
+  (`Snow.season()`; `force` for tests) a drawn table with a tin, under a
+  wooden hanging frame, on the first open meadow or garden spot 360-1100 px
+  from the house in the shared ring order, clear of the other stations, the
+  door, the yard, the snow holes, track/rock spots, water and the pond
+  (the ice pond has its own button), with only grass and flowers under it
+  (hidden). Seed-7 world: -1040,-140. Worked out only after 45 garden
+  frames (`_ticks`), so the first frame is not touched. Card `#screen-ice`
+  (`ic-` ids): lay up to six of eight bits in the tin (tray), put it out;
+  it freezes after 360 game minutes (3 real minutes); pop it out (a short
+  slide, `tick()`), hang it on the frame (three at once, the oldest makes
+  way). `Save.data.ice` { mould: { items, seed, t }, hung, n, hinted };
+  2 sparkles the first, 1 each after. The main.js variable is `artAt`
+  (`iceAt` is the ice pond's). Sources in the file (RHS; U-M Matthaei
+  Botanical Gardens; National Geographic Kids; USGS; Scientific American).
+  `tests166/ice.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

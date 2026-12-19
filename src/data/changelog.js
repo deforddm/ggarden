@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.65.1';
+  GG.VERSION = '1.66.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.66.0', title: 'Ice suncatchers',
+      lines: [
+        'In the snowy months there is a little wooden table with a tin on it in the meadow west of your house, under a frame for hanging things.',
+        'Lay up to six bits from the garden in the tin of water: leaves, a pine sprig, a cone, rose hips, a dried orange slice, a fern or a twig. Then leave it out in the frost.',
+        'A few hours later in the game it has frozen solid. Pop it out and hang it on the frame, where the light shines through it. Three can hang there at once.',
+        'Your first suncatcher is worth 2 sparkles, and every one after that 1 more. You can make real ones at home on a night below freezing, with a grown-up to help.'
+      ]
+    },
     {
       v: '1.65.1', title: 'A quicker first moment',
       lines: [

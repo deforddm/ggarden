@@ -274,6 +274,7 @@
     if (GG.Clouds) GG.Clouds.update(dt);             // v1.63: cloud spotting
     if (GG.Galls) GG.Galls.update(dt);               // v1.64: the gall detective
     if (GG.Feathers) GG.Feathers.update(dt);         // v1.65: the feather finder
+    if (GG.IceArt) GG.IceArt.update(dt);             // v1.66: ice suncatchers
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -322,6 +323,7 @@
       else if (GG.Clouds && GG.Clouds.at(tap.x, tap.y)) { var cl0 = GG.Clouds.front(); GG.Input.walkTo(cl0.x, cl0.y); }
       else if (GG.Galls && GG.Galls.at(tap.x, tap.y)) { var gl0 = GG.Galls.front(); GG.Input.walkTo(gl0.x, gl0.y); }
       else if (GG.Feathers && GG.Feathers.at(tap.x, tap.y)) { var fe0 = GG.Feathers.front(); GG.Input.walkTo(fe0.x, fe0.y); }
+      else if (GG.IceArt && GG.IceArt.at(tap.x, tap.y)) { var ia0 = GG.IceArt.front(); GG.Input.walkTo(ia0.x, ia0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -588,6 +590,11 @@
     if (featherAt && GG.Critters.catchableNear(P, 34)) featherAt = null;
     if (featherAt && pickable && pickable === GG.Orchard.wanted) featherAt = null;
     if (featherAt) { pickable = null; yardAt = null; }
+    var artAt = (GG.IceArt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.IceArt.near(P) : null;
+    if (artAt && GG.Critters.catchableNear(P, 34)) artAt = null;
+    if (artAt && pickable && pickable === GG.Orchard.wanted) artAt = null;
+    if (artAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -654,6 +661,7 @@
       if (cloudAt) { GG.Clouds.act(cloudAt); return; }
       if (gallAt) { GG.Galls.act(gallAt); return; }
       if (featherAt) { GG.Feathers.act(featherAt); return; }
+      if (artAt) { GG.IceArt.act(artAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -725,8 +733,9 @@
             : (cloudAt ? GG.Clouds.promptOf()
             : (gallAt ? GG.Galls.promptOf()
             : (featherAt ? GG.Feathers.promptOf()
+            : (artAt ? GG.IceArt.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -766,6 +775,7 @@
     else if (cloudAt) { var cll = GG.Clouds.labelOf(); setActionLabel(cll[0], cll[1]); }
     else if (gallAt) { var gll = GG.Galls.labelOf(); setActionLabel(gll[0], gll[1]); }
     else if (featherAt) { var fel = GG.Feathers.labelOf(); setActionLabel(fel[0], fel[1]); }
+    else if (artAt) { var ial = GG.IceArt.labelOf(); setActionLabel(ial[0], ial[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -819,6 +829,7 @@
     if (GG.Clouds) GG.Clouds.collect(drawables, cam);             // v1.63: the picnic blanket
     if (GG.Galls) GG.Galls.collect(drawables, cam);               // v1.64: the goldenrod galls
     if (GG.Feathers) GG.Feathers.collect(drawables, cam);         // v1.65: the feather in Bird Town
+    if (GG.IceArt) GG.IceArt.collect(drawables, cam);             // v1.66: the ice art table
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -858,6 +869,8 @@
         GG.Galls.drawEntry(ctx, d, cam);
       } else if (d.feather) {
         GG.Feathers.drawEntry(ctx, d, cam);
+      } else if (d.iceArt) {
+        GG.IceArt.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2090,6 +2103,7 @@
     if (GG.Clouds) GG.Clouds.init();             // v1.63: cloud spotting
     if (GG.Galls) GG.Galls.init();               // v1.64: the gall detective
     if (GG.Feathers) GG.Feathers.init();         // v1.65: the feather finder
+    if (GG.IceArt) GG.IceArt.init();             // v1.66: ice suncatchers
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

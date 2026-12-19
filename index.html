@@ -563,6 +563,23 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.66: ice suncatchers (src/game/iceart.js fills it) -->
+  <div class="panel hidden" id="screen-ice">
+    <div class="sheet">
+      <header><h2>Ice Suncatchers</h2><button class="x" data-close="screen-ice">&times;</button></header>
+      <div class="body">
+        <canvas id="ic-stage" width="600" height="380"></canvas>
+        <div id="ic-say"></div>
+        <div id="ic-tray" class="hidden"></div>
+        <div id="ic-acts" class="hidden"></div>
+        <div class="note" id="ic-note"></div>
+        <div id="ic-look"></div>
+        <div class="favhead">About ice</div>
+        <ul id="ic-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-ice">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.65: the feather finder (src/game/feathers.js fills it) -->
   <div class="panel hidden" id="screen-feather">
     <div class="sheet">
@@ -1263,6 +1280,7 @@
 <script src="src/game/clouds.js"></script>
 <script src="src/game/galls.js"></script>
 <script src="src/game/feathers.js"></script>
+<script src="src/game/iceart.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
