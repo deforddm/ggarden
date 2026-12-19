@@ -6,9 +6,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.35.0';
+  GG.VERSION = '1.35.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.35.1', title: 'Smooth snow',
+      lines: [
+        'The snow on the ground no longer shows faint straight lines across it.'
+      ]
+    },
     {
       v: '1.35.0', title: 'Snow days',
       lines: [

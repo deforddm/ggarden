@@ -3631,9 +3631,15 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.35.0';
+  GG.VERSION = '1.35.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.35.1', title: 'Smooth snow',
+      lines: [
+        'The snow on the ground no longer shows faint straight lines across it.'
+      ]
+    },
     {
       v: '1.35.0', title: 'Snow days',
       lines: [
@@ -50682,40 +50688,43 @@ ul.tips li{margin-bottom:3px}
          level on one already made is cheap */
       if (budget.n <= 0 || (!E && budget.fresh <= 0)) return E && E.q >= 0 ? E.cv : null;
       budget.n--;
-      var W = GG.World, C = W.CHUNK, n = C / CELL, i, x, y;
+      /* each picture has a border of one cell taken from its neighbours,
+         so that when it is stretched its edges blend into theirs instead of
+         showing a seam */
+      var W = GG.World, C = W.CHUNK, n = C / CELL, N = n + 2, i, x, y;
       if (!E) {
         budget.fresh--;
-        var fld = new Float32Array(n * n);
+        var fld = new Float32Array(N * N), ox = cx * C - CELL, oy = cy * C - CELL;
         /* the noise on a coarse grid (every other cell) and the place on a
            coarser one (every fourth), filled in between */
-        var m = n / 2 + 1, nz = new Float32Array(m * m), bl = n / 4, no = new Uint8Array(bl * bl);
-        for (y = 0; y < m; y++) for (x = 0; x < m; x++) nz[y * m + x] = field(cx * C + x * CELL * 2, cy * C + y * CELL * 2);
-        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) no[y * bl + x] = NOSNOW[W.biomeAt(cx * C + (x + 0.5) * CELL * 4, cy * C + (y + 0.5) * CELL * 4)] ? 1 : 0;
-        for (y = 0; y < n; y++) {
-          var gy = (y + 0.5) / 2, y0 = Math.floor(gy), fy = gy - y0;
-          for (x = 0; x < n; x++) {
-            var wx = cx * C + (x + 0.5) * CELL, wy = cy * C + (y + 0.5) * CELL;
-            if (no[(y >> 2) * bl + (x >> 2)] || W.isWater(wx, wy)) { fld[y * n + x] = -1; continue; }
-            var gx = (x + 0.5) / 2, x0 = Math.floor(gx), fx = gx - x0, o = y0 * m + x0;
+        var m = (N >> 1) + 2, nz = new Float32Array(m * m), bl = (N + 3) >> 2, no = new Uint8Array(bl * bl);
+        for (y = 0; y < m; y++) for (x = 0; x < m; x++) nz[y * m + x] = field(ox + (x * 2 + 0.5) * CELL, oy + (y * 2 + 0.5) * CELL);
+        for (y = 0; y < bl; y++) for (x = 0; x < bl; x++) no[y * bl + x] = NOSNOW[W.biomeAt(ox + (x * 4 + 2) * CELL, oy + (y * 4 + 2) * CELL)] ? 1 : 0;
+        for (y = 0; y < N; y++) {
+          var y0 = y >> 1, fy = (y & 1) * 0.5;
+          for (x = 0; x < N; x++) {
+            var wx = ox + (x + 0.5) * CELL, wy = oy + (y + 0.5) * CELL;
+            if (no[(y >> 2) * bl + (x >> 2)] || W.isWater(wx, wy)) { fld[y * N + x] = -1; continue; }
+            var x0 = x >> 1, fx = (x & 1) * 0.5, o = y0 * m + x0;
             var top = nz[o] + (nz[o + 1] - nz[o]) * fx, bot = nz[o + m] + (nz[o + m + 1] - nz[o + m]) * fx;
-            fld[y * n + x] = top + (bot - top) * fy;
+            fld[y * N + x] = top + (bot - top) * fy;
           }
         }
         var cv = document.createElement('canvas');
-        cv.width = cv.height = n;
+        cv.width = cv.height = N;
         E = { fld: fld, cv: cv, q: -1, img: null };
         this._cache.set(key, E);
         if (this._cache.size > CAP) this._cache.delete(this._cache.keys().next().value);
       }
       var g = E.cv.getContext('2d');
-      if (!E.img) E.img = g.createImageData(n, n);
+      if (!E.img) E.img = g.createImageData(N, N);
       var d = E.img.data, f = E.fld;
-      for (i = 0; i < n * n; i++) {
-        var v = f[i], o = i * 4;
-        if (v < 0) { d[o + 3] = 0; continue; }
+      for (i = 0; i < N * N; i++) {
+        var v = f[i], o4 = i * 4;
+        if (v < 0) { d[o4 + 3] = 0; continue; }
         var a = depth(v, q);
-        d[o] = 238 + (1 - v) * 14; d[o + 1] = 243 + (1 - v) * 10; d[o + 2] = 255;
-        d[o + 3] = a * 228;
+        d[o4] = 238 + (1 - v) * 14; d[o4 + 1] = 243 + (1 - v) * 10; d[o4 + 2] = 255;
+        d[o4 + 3] = a * 228;
       }
       g.putImageData(E.img, 0, 0);
       E.q = q;
@@ -50733,7 +50742,7 @@ ul.tips li{margin-bottom:3px}
         for (var cx = x0; cx <= x1; cx++) {
           if (cx < 0 || cy < 0 || cx * C >= W.W || cy * C >= W.H) continue;
           var cv = this._chunk(cx, cy, q, budget);
-          if (cv) c.drawImage(cv, cx * C - cam.x, cy * C - cam.y, C + 1, C + 1);
+          if (cv) c.drawImage(cv, 1, 1, cv.width - 2, cv.height - 2, cx * C - cam.x, cy * C - cam.y, C, C);
         }
       }
       c.imageSmoothingEnabled = was;
