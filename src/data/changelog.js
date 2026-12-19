@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.70.0';
+  GG.VERSION = '1.70.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.70.1', title: 'The garden loads a little faster',
+      lines: [
+        'When the game starts, it lays out the whole island: the water, the muddy patches for animal tracks, the rock spots and the fallen leaves. Each of those now checks the quickest things first, and looks things up in a simple list instead of a slower one.',
+        'So the game is ready to play a little sooner after you open it. The island, and everything on it, is exactly where it was.'
+      ]
+    },
     {
       v: '1.70.0', title: 'Bark rubbings',
       lines: [

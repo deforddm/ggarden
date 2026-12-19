@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.70.0)
+## Since v1.24 (to v1.70.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -824,6 +824,19 @@ checks something happens.
   Portland; US National Park Service; PBS KIDS for Parents; BBC Discover
   Wildlife; New York Botanical Garden). `tests170/bark.js` (outside the
   repo).
+* **The garden loads a little faster (v1.70.1)** - in the world build:
+  `buildTrackMud`, `buildRockSpots` and `buildLeafSpots` test the props
+  on and in front of a spot before their `blocked` calls (a spot must
+  still pass every test, so the answers are the same), and the leaf spots
+  walk `propsNear.lists` instead of copying the props into a new list;
+  `propBuckets` keeps the squares over the world in a plain array (a Map
+  only for any square beyond it); `_fillMask` keeps one row of plain
+  sea-or-land cells, turned to sea as the rows pass each cell's tide line,
+  copies it into each row and works out only the stretches the water can
+  reach, with `GG.noiseCache` for the four wobbles. Every prop, mask and
+  distance field is identical. Harness: world build 213 to 184 ms warm,
+  338 to 310 ms at boot (track mud 36 to 23, rock spots 14 to 10, leaf
+  spots 10 to 6).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

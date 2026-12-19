@@ -300,16 +300,33 @@
      words, which is slow to make and slow to look up; numbers are quick.
      The props come back in exactly the same order as before. */
   function propBuckets(props, CS) {
-    var B = new Map(), OFF = 512, M = 4096;
-    for (var i = 0; i < props.length; i++) {
-      var q = props[i], k = (Math.floor(q.x / CS) + OFF) * M + (Math.floor(q.y / CS) + OFF), L = B.get(k);
-      if (!L) B.set(k, L = []);
+    /* v1.70.1: the squares over the world (and two more all round) are a
+       plain list, not a Map; anything further out still goes in a Map. The
+       lists and the order of the props in them are exactly as before. */
+    var PAD = 2, BW = Math.ceil(COLS * CELL / CS) + PAD * 2, BH = Math.ceil(ROWS * CELL / CS) + PAD * 2;
+    var A = new Array(BW * BH), X = null, OFF = 512, M = 4096, floor = Math.floor, i, L;
+    function at(a, b) {
+      var u = a + PAD, v = b + PAD;
+      if (u >= 0 && u < BW && v >= 0 && v < BH) return A[v * BW + u];
+      return X ? X.get((a + OFF) * M + (b + OFF)) : undefined;
+    }
+    for (i = 0; i < props.length; i++) {
+      var q = props[i], ga = floor(q.x / CS), gb = floor(q.y / CS), u = ga + PAD, v = gb + PAD;
+      if (u >= 0 && u < BW && v >= 0 && v < BH) {
+        L = A[v * BW + u];
+        if (!L) A[v * BW + u] = L = [];
+      } else {
+        if (!X) X = new Map();
+        var k = (ga + OFF) * M + (gb + OFF);
+        L = X.get(k);
+        if (!L) X.set(k, L = []);
+      }
       L.push(q);
     }
     var get = function (x, y) {
-      var r = [], gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+      var r = [], gx = floor(x / CS), gy = floor(y / CS);
       for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-        var L = B.get((a + OFF) * M + (b + OFF));
+        var L = at(a, b);
         if (L) for (var j = 0; j < L.length; j++) r.push(L[j]);
       }
       return r;
@@ -318,10 +335,10 @@
        copying them into a new list each time (the list it gives is reused) */
     var LS = [];
     get.lists = function (x, y) {
-      var gx = Math.floor(x / CS), gy = Math.floor(y / CS);
+      var gx = floor(x / CS), gy = floor(y / CS);
       LS.length = 0;
       for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-        var L = B.get((a + OFF) * M + (b + OFF));
+        var L = at(a, b);
         if (L) LS.push(L);
       }
       return LS;
@@ -329,10 +346,10 @@
     /* the lists holding every prop with x0 <= x <= x1 and y0 <= y <= y1
        (and others round them) */
     get.box = function (x0, y0, x1, y1) {
-      var ga = Math.floor(x0 / CS), gb = Math.floor(x1 / CS), ha = Math.floor(y0 / CS), hb = Math.floor(y1 / CS);
+      var ga = floor(x0 / CS), gb = floor(x1 / CS), ha = floor(y0 / CS), hb = floor(y1 / CS);
       LS.length = 0;
       for (var a = ga; a <= gb; a++) for (var b = ha; b <= hb; b++) {
-        var L = B.get((a + OFF) * M + (b + OFF));
+        var L = at(a, b);
         if (L) LS.push(L);
       }
       return LS;
@@ -457,7 +474,20 @@
       var x, y, i, n, row = 0;
       var sy = new Float64Array(mw);
       for (x = 0; x < mw; x++) sy[x] = shoreY(x * MS + MS / 2);
+      /* v1.70.1: a plain cell is the sea below the tide line and land above
+         it. Going down the rows, a cell only ever turns from land to sea, so
+         one row of plain cells is kept and the cells whose tide line the row
+         has just passed are turned; each row starts as a copy of it, and
+         only the stretches that the water can reach are worked out. */
+      var base = new Uint8Array(mw), byShore = [], turned = 0;
+      for (x = 0; x < mw; x++) byShore.push(x);
+      byShore.sort(function (a, b) { var p = sy[a] === sy[a] ? sy[a] : Infinity, q = sy[b] === sy[b] ? sy[b] : Infinity; return p - q || a - b; });
       var tp = [], sg = [], mp = [], span = [], sp = new Int32Array(2 * (TIDEPOOLS.length + FLOW.length + MARSH_POOLS.length + 2));
+      /* v1.70.1: the same wobble, each kept by its own noise that remembers
+         the square it used last; along a row the cells, 8 px apart, mostly
+         fall in the square before, so its corners are not worked out again.
+         Every value is exactly what GG.noise2 gives. */
+      var nTide = GG.noiseCache(19), nFlow = GG.noiseCache(11), nPond = GG.noiseCache(3), nMarsh = GG.noiseCache(29);
       for (y = 0; y < mh; y++) {
         var cy = y * MS + MS / 2;
         tp.length = 0; sg.length = 0; mp.length = 0;
@@ -503,18 +533,16 @@
           if (nm > 0 && sp[n * 2] <= sp[nm * 2 - 1] + 1) { if (sp[n * 2 + 1] > sp[nm * 2 - 1]) sp[nm * 2 - 1] = sp[n * 2 + 1]; }
           else { sp[nm * 2] = sp[n * 2]; sp[nm * 2 + 1] = sp[n * 2 + 1]; nm++; }
         }
-        var si = 0, sa = nm > 0 ? sp[0] : mw, sb = nm > 0 ? sp[1] : mw;
-        for (x = 0; x < mw; x++) {
-          if (x < sa) { kind[row + x] = cy > sy[x] ? SEA : NONE; continue; }
-          /* the last cell of this stretch: after it, wait for the next one */
-          if (x === sb) { si++; sa = si < nm ? sp[si * 2] : mw; sb = si < nm ? sp[si * 2 + 1] : mw; }
+        while (turned < mw && sy[byShore[turned]] < cy) base[byShore[turned++]] = SEA;
+        kind.set(base, row);
+        for (var si = 0; si < nm; si++) for (x = sp[si * 2]; x <= sp[si * 2 + 1]; x++) {
           var cx = x * MS + MS / 2, k = -1;
           /* tidepools first, as in _kindAtRaw */
           for (n = 0; n < tp.length; n += 3) {
             if (cx < tp[n + 1] || cx > tp[n + 2]) continue;
             var q = tp[n], ex = (cx - q.x) / q.rx, ey = (cy - q.y) / q.ry, e2 = ex * ex + ey * ey;
             if (e2 >= 1.15) continue;
-            if (e2 < 1 + (GG.noise2(cx / 40, cy / 40, 19) - 0.5) * 0.3) { k = TIDEPOOL; break; }
+            if (e2 < 1 + (nTide(cx / 40, cy / 40) - 0.5) * 0.3) { k = TIDEPOOL; break; }
           }
           if (k < 0) {
             /* v1.55.1: the wobble depends only on the spot, so it is worked
@@ -531,7 +559,7 @@
               var d = Math.sqrt((cx - qx) * (cx - qx) + (cy - qy) * (cy - qy));
               var w = A.w + (B.w - A.w) * t;
               if (d - w * 1.17 >= Math.min(best, 0)) continue;
-              if (sw === 0) sw = 1 + (GG.noise2(cx / 70, cy / 70, 11) - 0.5) * 0.34;
+              if (sw === 0) sw = 1 + (nFlow(cx / 70, cy / 70) - 0.5) * 0.34;
               w *= sw;
               if (d - w < best) { best = d - w; bestKind = (t > 0.5 ? B.kind : A.kind); }
             }
@@ -539,14 +567,14 @@
           }
           if (k < 0 && pondRow && cx >= px0 && cx <= px1) {
             var dx = (cx - POND_E.cx) / POND_E.rx, dy = (cy - POND_E.cy) / POND_E.ry, pd2 = dx * dx + dy * dy;
-            if (pd2 < 1.08 && pd2 < 1 + (GG.noise2(cx / 90, cy / 90, 3) - 0.5) * 0.16) k = POND;
+            if (pd2 < 1.08 && pd2 < 1 + (nPond(cx / 90, cy / 90) - 0.5) * 0.16) k = POND;
           }
           if (k < 0) {
             for (n = 0; n < mp.length; n += 3) {
               if (cx < mp[n + 1] || cx > mp[n + 2]) continue;
               var M = mp[n], mx = (cx - M.x) / M.rx, my = (cy - M.y) / M.ry, m2 = mx * mx + my * my;
               if (m2 >= 1.21) continue;
-              if (m2 < 1 + (GG.noise2(cx / 46, cy / 46, 29) - 0.5) * 0.42) { k = MARSH; break; }
+              if (m2 < 1 + (nMarsh(cx / 46, cy / 46) - 0.5) * 0.42) { k = MARSH; break; }
             }
           }
           if (k < 0) k = cy > sy[x] ? SEA : NONE;
@@ -1817,11 +1845,6 @@
         for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
           if (self.isWater(x + i * (RX + 14) / 2, y + j * (RY + 12))) return false;
         }
-        for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
-          if (self.blocked(x + i * RX / 2, y + j * RY * 0.7, 6)) return false;
-        }
-        /* room to stand beside it, one side or the other */
-        if (self.blocked(x - RX - 16, y + 4, 8) && self.blocked(x + RX + 16, y + 4, 8)) return false;
         /* only the props that could fail one of the tests below: a solid
            one reaching in front, or any one on the patch itself */
         var LS = propsNear.box(x - BX, y - RY - 30, x + BX, y + BY);
@@ -1836,6 +1859,11 @@
             if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
           }
         }
+        for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) {
+          if (self.blocked(x + i * RX / 2, y + j * RY * 0.7, 6)) return false;
+        }
+        /* room to stand beside it, one side or the other */
+        if (self.blocked(x - RX - 16, y + 4, 8) && self.blocked(x + RX + 16, y + 4, 8)) return false;
         return true;
       }
       var STEP = 70, cand = [];
@@ -1936,11 +1964,6 @@
         for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.isWater(x + i * (R + 16), y + j * (R + 10))) return false;
         }
-        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
-          if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
-        }
-        /* room to stand beside it, one side or the other */
-        if (self.blocked(x - R - 22, y + 4, 8) && self.blocked(x + R + 22, y + 4, 8)) return false;
         var LS = propsNear.box(x - BX, y - BY0, x + BX, y + BY);
         for (k = 0; k < LS.length; k++) {
           var L = LS[k];
@@ -1954,6 +1977,11 @@
             if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
           }
         }
+        for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
+          if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
+        }
+        /* room to stand beside it, one side or the other */
+        if (self.blocked(x - R - 22, y + 4, 8) && self.blocked(x + R + 22, y + 4, 8)) return false;
         return true;
       }
       var STEP = 60, cand = [];
@@ -2021,6 +2049,21 @@
         for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.isWater(x + i * (R + 14), y + j * (R + 8))) return false;
         }
+        var LS = propsNear.lists(x, y);
+        for (var k = 0; k < LS.length; k++) {
+          var L = LS[k];
+          for (i = 0; i < L.length; i++) {
+            var q = L[i];
+            if (q === tree) continue;
+            /* a tree or bush in front would hide it */
+            if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
+                q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
+            if (q.pick && Math.hypot(q.x - x, (q.y - y) * 1.15) < 96) return false;
+            if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 90 && Math.abs(q.y - y) < q.ry + 70) return false;
+            if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
+            if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
+          }
+        }
         for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) {
           if (self.blocked(x + i * R, y + j * R * 0.7, 6)) return false;
         }
@@ -2028,18 +2071,6 @@
         /* room to stand beside it, one side or the other */
         if ((self.blocked(x - R - 22, y + 4, 8) || self.isWater(x - R - 22, y + 4)) &&
             (self.blocked(x + R + 22, y + 4, 8) || self.isWater(x + R + 22, y + 4))) return false;
-        var L = propsNear(x, y);
-        for (i = 0; i < L.length; i++) {
-          var q = L[i];
-          if (q === tree) continue;
-          /* a tree or bush in front would hide it */
-          if (q.solid && q.y > y && Math.abs(q.x - x) < R + q.r * 0.7 &&
-              q.y - q.r * (q.r >= 30 ? 2.3 : 1.3) < y + R) return false;
-          if (q.pick && Math.hypot(q.x - x, (q.y - y) * 1.15) < 96) return false;
-          if (q.type === 'trackMud' && Math.abs(q.x - x) < q.rx + 90 && Math.abs(q.y - y) < q.ry + 70) return false;
-          if (Math.abs(q.x - x) > R + 26 || q.y < y - R - 30 || q.y > y + R + 22) continue;
-          if (q.solid || q.pick || q.type === 'sign' || q.type === 'house' || FLAT[q.type] === 1 || q.type === 'dipRail') return false;
-        }
         return true;
       }
       /* v1.52.1: once every kind of tree has all the spots it can take, no
