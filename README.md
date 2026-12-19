@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.72.0)
+## Since v1.24 (to v1.72.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -884,6 +884,23 @@ checks something happens.
   for the first right reading of a game day. Sources in the file (NOAA
   NCEI Land Beaufort Scale; Royal Meteorological Society).
   `tests172/wind.js` (outside the repo).
+* **Less checking near the house (v1.72.1)** - `GG.STATIONS`, `GG.spotRuns`
+  and `GG.stationStamp(n)` in `core/util.js`, and `spotReady()` on each yard
+  station (IceArt, Stash, Compost, Beaks, Bark, Socks, Wind; not `ready`,
+  which Compost already uses for the heap). A newer station's `spot()`
+  used to call every older station's `spot()` for its cache key, and each
+  of those did the same, so the calls doubled with each station (130 ice
+  art calls a frame; `Wind.spot` 20.7 us a call). Now it first compares a
+  stamp: the older stations' `spotReady()` bits plus a count of spots
+  worked out afresh. An older spot can only change when one is worked out
+  afresh (counted), when one becomes ready or stops (the bits) or when the
+  props change (checked as before), so while the stamp holds the full key
+  check is skipped; when it changes, the old check runs as it did. Every
+  spot the same (8 title/day/seed variants, the ice art switched off and on,
+  new props). Harness: 2 calls a frame each; `Wind.spot` 0.6 us. Also four
+  more title steps in `WARM_CACHES`: `Evergreens.trees`, `ConeFeeder.tree`,
+  `Rings.ensure` and her standing picture (`PlayerArt.sprite` at the
+  world's scale); first garden frame 53 to 44 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

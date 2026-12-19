@@ -227,7 +227,7 @@
 
   /* ------------------------------------------------------------------ */
   var SK = GG.Socks = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, socks: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, socks: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null,
     _lx: NaN, _ly: NaN, _bt: 0, _weedy: false,
     data: function () {
       var d = GG.Save.data;
@@ -262,15 +262,19 @@
     },
 
     /* ---------- where it is ---------- */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(5);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
       var cp = GG.Compost && GG.Compost.spot ? GG.Compost.spot() : null, bk2 = GG.Beaks && GG.Beaks.spot ? GG.Beaks.spot() : null;
       var bx = GG.Bark && GG.Bark.spot ? GG.Bark.spot() : null;
       var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
       var key = at(ice) + '|' + at(st) + '|' + at(cp) + '|' + at(bk2) + '|' + at(bx);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(5); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -336,6 +340,7 @@
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x - 520, y: H.y - 480 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(5);
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;

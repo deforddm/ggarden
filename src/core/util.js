@@ -169,6 +169,25 @@
     }
     return m.next < R.length;
   };
+  /* v1.72.1: the things to do near the house that keep away from the ones
+     made before them, oldest first. A newer one keeps its spot until an
+     older one's spot changes, so it used to ask every older one for its
+     spot each time it was asked for its own - and each of those asked all
+     of theirs, so the asking doubled with every new one (the wind watch
+     asked the ice art 64 times, every time). An older one's spot can only
+     change when it works its spot out again (GG.spotRuns counts those),
+     when it starts or stops being ready, or when the props change (each one
+     checks those itself). stationStamp(n) puts the first two together for
+     the first n of them: while it is the same as at a newer one's last full
+     check, every older spot is still what it was then, so the full check is
+     skipped. Every spot is exactly where it was. */
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind'];
+  GG.spotRuns = 0;
+  GG.stationStamp = function (n) {
+    var m = 0, L = GG.STATIONS;
+    for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }
+    return GG.spotRuns * 256 + m;
+  };
   /* [first, one past the last] of the spots with dmin <= d <= dmax */
   GG.ringSpan = function (R, dmin, dmax) {
     var lo = 0, hi = R.length, m;

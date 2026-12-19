@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.72.0';
+  GG.VERSION = '1.72.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.72.1', title: 'Less checking near the house',
+      lines: [
+        'Each of the things to do near your house, from the ice art to the wind watch, keeps a little way away from the ones that came before it.',
+        'To be sure, each one kept asking all the older ones where they were, many times a second, and each of those asked all of theirs. With every new thing to do, the asking doubled.',
+        'Now each one asks again only when something has really changed, so the garden does far less work every moment and has room for more. Every one of them is exactly where it was.',
+        'Your own picture, and some of the trees the game looks for, are now got ready while the title screen is showing, so stepping into the garden is a little smoother too.'
+      ]
+    },
     {
       v: '1.72.0', title: 'The wind watch',
       lines: [

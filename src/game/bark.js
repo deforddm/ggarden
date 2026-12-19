@@ -265,7 +265,7 @@
 
   /* ------------------------------------------------------------------ */
   var BR = GG.Bark = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, bark: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null, _run: null,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, bark: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _run: null,
     data: function () {
       var d = GG.Save.data;
       if (!d.bark || typeof d.bark !== 'object') d.bark = {};
@@ -311,14 +311,18 @@
     /* an open patch of garden, meadow or orchard near the house with a tree
        close by, clear of the other things to do. Worked out only once she
        has been in the garden a moment, and again only if the props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(4);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
       var cp = GG.Compost && GG.Compost.spot ? GG.Compost.spot() : null, bk2 = GG.Beaks && GG.Beaks.spot ? GG.Beaks.spot() : null;
       var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
       var key = at(ice) + '|' + at(st) + '|' + at(cp) + '|' + at(bk2);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(4); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -385,6 +389,7 @@
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x - 520, y: H.y + 480 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(4);
       this._fallback = !found;
       this._tree = tree;
       this._under = under && under.length ? new Set(under) : null;

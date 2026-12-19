@@ -1674,7 +1674,18 @@
     function () { if (GG.Pellets && GG.Pellets.spot) GG.Pellets.spot(); },
     function () { if (GG.Lichens && GG.Lichens.spot) GG.Lichens.spot(); },
     function () { if (GG.Clouds && GG.Clouds.spot) GG.Clouds.spot(); },
-    function () { if (GG.Galls && GG.Galls.spot) GG.Galls.spot(); }
+    function () { if (GG.Galls && GG.Galls.spot) GG.Galls.spot(); },
+    /* v1.72.1: the three evergreens, the big tree by the house and the
+       stumps, kept the same way */
+    function () { if (GG.Evergreens && GG.Evergreens.trees) GG.Evergreens.trees(); },
+    function () { if (GG.ConeFeeder && GG.ConeFeeder.tree) GG.ConeFeeder.tree(); },
+    function () { if (GG.Rings && GG.Rings.ensure) GG.Rings.ensure(); },
+    /* v1.72.1: and her own picture, standing, at the size the garden draws
+       her, which the first frame in the garden would otherwise draw */
+    function () {
+      var PA = GG.PlayerArt, P = GG.Player;
+      if (PA && PA.sprite && GG.playerLook && P) PA.sprite(GG.playerLook(), P.dir || 'down', -1, false, PA._deviceScale(ctx), false);
+    }
   ];
 
   /* ---------- loop ---------- */

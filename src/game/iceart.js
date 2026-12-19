@@ -233,6 +233,8 @@
        things to do. Only worked out once she has been in the garden for a
        moment (the first frames have plenty to do already), and only in the
        snowy months; worked out again only if the world's props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return !!this.season() && this._ticks >= 45; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || !this.season() || this._ticks < 45) return null;
@@ -298,6 +300,7 @@
       }
       this._spotProps = W.props;
       this._spot = found || { x: H.x - 520, y: H.y + 300 };
+      GG.spotRuns++;
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;

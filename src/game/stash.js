@@ -169,7 +169,7 @@
 
   /* ------------------------------------------------------------------ */
   var ST = GG.Stash = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, stash: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '',
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, stash: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1,
     data: function () {
       var d = GG.Save.data;
       if (!d.stash || typeof d.stash !== 'object') d.stash = {};
@@ -188,12 +188,16 @@
     /* an open patch of garden or meadow near the house with a tree close
        by, clear of the other things to do. Worked out only once she has
        been in the garden a moment, and again only if the props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(1);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null;
       var key = ice ? Math.round(ice.x) + ',' + Math.round(ice.y) : '';
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(1); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -257,6 +261,7 @@
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x + 520, y: H.y + 300 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(1);
       this._fallback = !found;
       this._tree = tree;
       this._under = under && under.length ? new Set(under) : null;

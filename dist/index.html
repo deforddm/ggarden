@@ -3161,6 +3161,25 @@ ul.tips li{margin-bottom:3px}
     }
     return m.next < R.length;
   };
+  /* v1.72.1: the things to do near the house that keep away from the ones
+     made before them, oldest first. A newer one keeps its spot until an
+     older one's spot changes, so it used to ask every older one for its
+     spot each time it was asked for its own - and each of those asked all
+     of theirs, so the asking doubled with every new one (the wind watch
+     asked the ice art 64 times, every time). An older one's spot can only
+     change when it works its spot out again (GG.spotRuns counts those),
+     when it starts or stops being ready, or when the props change (each one
+     checks those itself). stationStamp(n) puts the first two together for
+     the first n of them: while it is the same as at a newer one's last full
+     check, every older spot is still what it was then, so the full check is
+     skipped. Every spot is exactly where it was. */
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind'];
+  GG.spotRuns = 0;
+  GG.stationStamp = function (n) {
+    var m = 0, L = GG.STATIONS;
+    for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }
+    return GG.spotRuns * 256 + m;
+  };
   /* [first, one past the last] of the spots with dmin <= d <= dmax */
   GG.ringSpan = function (R, dmin, dmax) {
     var lo = 0, hi = R.length, m;
@@ -4910,9 +4929,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.72.0';
+  GG.VERSION = '1.72.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.72.1', title: 'Less checking near the house',
+      lines: [
+        'Each of the things to do near your house, from the ice art to the wind watch, keeps a little way away from the ones that came before it.',
+        'To be sure, each one kept asking all the older ones where they were, many times a second, and each of those asked all of theirs. With every new thing to do, the asking doubled.',
+        'Now each one asks again only when something has really changed, so the garden does far less work every moment and has room for more. Every one of them is exactly where it was.',
+        'Your own picture, and some of the trees the game looks for, are now got ready while the title screen is showing, so stepping into the garden is a little smoother too.'
+      ]
+    },
     {
       v: '1.72.0', title: 'The wind watch',
       lines: [
@@ -65591,6 +65619,8 @@ ul.tips li{margin-bottom:3px}
        things to do. Only worked out once she has been in the garden for a
        moment (the first frames have plenty to do already), and only in the
        snowy months; worked out again only if the world's props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return !!this.season() && this._ticks >= 45; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || !this.season() || this._ticks < 45) return null;
@@ -65656,6 +65686,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props;
       this._spot = found || { x: H.x - 520, y: H.y + 300 };
+      GG.spotRuns++;
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
@@ -66201,7 +66232,7 @@ ul.tips li{margin-bottom:3px}
 
   /* ------------------------------------------------------------------ */
   var ST = GG.Stash = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, stash: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '',
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, stash: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1,
     data: function () {
       var d = GG.Save.data;
       if (!d.stash || typeof d.stash !== 'object') d.stash = {};
@@ -66220,12 +66251,16 @@ ul.tips li{margin-bottom:3px}
     /* an open patch of garden or meadow near the house with a tree close
        by, clear of the other things to do. Worked out only once she has
        been in the garden a moment, and again only if the props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(1);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null;
       var key = ice ? Math.round(ice.x) + ',' + Math.round(ice.y) : '';
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(1); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -66289,6 +66324,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x + 520, y: H.y + 300 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(1);
       this._fallback = !found;
       this._tree = tree;
       this._under = under && under.length ? new Set(under) : null;
@@ -66999,7 +67035,7 @@ ul.tips li{margin-bottom:3px}
 
   /* ------------------------------------------------------------------ */
   var CP = GG.Compost = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _upT: 0, _entry: { y: 0, compost: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _upT: 0, _entry: { y: 0, compost: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null,
     items: ITEMS,
     data: function () {
       var d = GG.Save.data;
@@ -67073,12 +67109,16 @@ ul.tips li{margin-bottom:3px}
     },
 
     /* ---------- where it is ---------- */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(2);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
       var key = (ice ? Math.round(ice.x) + ',' + Math.round(ice.y) : '') + '|' + (st ? Math.round(st.x) + ',' + Math.round(st.y) : '');
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(2); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -67139,6 +67179,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x - 520, y: H.y + 300 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(2);
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
@@ -67984,7 +68025,7 @@ ul.tips li{margin-bottom:3px}
 
   /* ------------------------------------------------------------------ */
   var BK = GG.Beaks = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, beaks: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null, _run: null,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, beaks: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _run: null,
     data: function () {
       var d = GG.Save.data;
       if (!d.beaks || typeof d.beaks !== 'object') d.beaks = {};
@@ -68013,14 +68054,18 @@ ul.tips li{margin-bottom:3px}
     /* an open patch of garden or meadow near the house, clear of the other
        things to do. Worked out only once she has been in the garden a
        moment, and again only if the props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(3);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
       var cp = GG.Compost && GG.Compost.spot ? GG.Compost.spot() : null;
       var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
       var key = at(ice) + '|' + at(st) + '|' + at(cp);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(3); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -68084,6 +68129,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x + 520, y: H.y + 480 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(3);
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
@@ -68740,7 +68786,7 @@ ul.tips li{margin-bottom:3px}
 
   /* ------------------------------------------------------------------ */
   var BR = GG.Bark = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, bark: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null, _run: null,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, bark: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _run: null,
     data: function () {
       var d = GG.Save.data;
       if (!d.bark || typeof d.bark !== 'object') d.bark = {};
@@ -68786,14 +68832,18 @@ ul.tips li{margin-bottom:3px}
     /* an open patch of garden, meadow or orchard near the house with a tree
        close by, clear of the other things to do. Worked out only once she
        has been in the garden a moment, and again only if the props change */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(4);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
       var cp = GG.Compost && GG.Compost.spot ? GG.Compost.spot() : null, bk2 = GG.Beaks && GG.Beaks.spot ? GG.Beaks.spot() : null;
       var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
       var key = at(ice) + '|' + at(st) + '|' + at(cp) + '|' + at(bk2);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(4); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -68860,6 +68910,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x - 520, y: H.y + 480 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(4);
       this._fallback = !found;
       this._tree = tree;
       this._under = under && under.length ? new Set(under) : null;
@@ -69480,7 +69531,7 @@ ul.tips li{margin-bottom:3px}
 
   /* ------------------------------------------------------------------ */
   var SK = GG.Socks = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, socks: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, socks: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null,
     _lx: NaN, _ly: NaN, _bt: 0, _weedy: false,
     data: function () {
       var d = GG.Save.data;
@@ -69515,15 +69566,19 @@ ul.tips li{margin-bottom:3px}
     },
 
     /* ---------- where it is ---------- */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(5);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
       var cp = GG.Compost && GG.Compost.spot ? GG.Compost.spot() : null, bk2 = GG.Beaks && GG.Beaks.spot ? GG.Beaks.spot() : null;
       var bx = GG.Bark && GG.Bark.spot ? GG.Bark.spot() : null;
       var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
       var key = at(ice) + '|' + at(st) + '|' + at(cp) + '|' + at(bk2) + '|' + at(bx);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(5); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -69589,6 +69644,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x - 520, y: H.y - 480 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(5);
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
@@ -70201,7 +70257,7 @@ ul.tips li{margin-bottom:3px}
 
   /* ------------------------------------------------------------------ */
   var WD = GG.Wind = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, wind: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spr: null, _raf: 0,
+    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, wind: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     data: function () {
       var d = GG.Save.data;
       if (!d.wind || typeof d.wind !== 'object') d.wind = {};
@@ -70225,13 +70281,17 @@ ul.tips li{margin-bottom:3px}
     },
 
     /* ---------- where it is ---------- */
+    /* v1.72.1: ready to have a spot (see GG.stationStamp) */
+    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () {
       var W = GG.World, H = W && W.HOUSE;
       if (!W || !H || !W.props || this._ticks < WAIT) return null;
+      var stamp = GG.stationStamp(6);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
       var olds = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks'].map(function (k) { return GG[k] && GG[k].spot ? GG[k].spot() : null; });
       var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
       var key = olds.map(at).join('|');
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) return this._spot;
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(6); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
       var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
       add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -70292,6 +70352,7 @@ ul.tips li{margin-bottom:3px}
       }
       this._spotProps = W.props; this._spotKey = key;
       this._spot = found || { x: H.x + 520, y: H.y - 480 };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(6);
       this._fallback = !found;
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
@@ -79392,7 +79453,18 @@ ul.tips li{margin-bottom:3px}
     function () { if (GG.Pellets && GG.Pellets.spot) GG.Pellets.spot(); },
     function () { if (GG.Lichens && GG.Lichens.spot) GG.Lichens.spot(); },
     function () { if (GG.Clouds && GG.Clouds.spot) GG.Clouds.spot(); },
-    function () { if (GG.Galls && GG.Galls.spot) GG.Galls.spot(); }
+    function () { if (GG.Galls && GG.Galls.spot) GG.Galls.spot(); },
+    /* v1.72.1: the three evergreens, the big tree by the house and the
+       stumps, kept the same way */
+    function () { if (GG.Evergreens && GG.Evergreens.trees) GG.Evergreens.trees(); },
+    function () { if (GG.ConeFeeder && GG.ConeFeeder.tree) GG.ConeFeeder.tree(); },
+    function () { if (GG.Rings && GG.Rings.ensure) GG.Rings.ensure(); },
+    /* v1.72.1: and her own picture, standing, at the size the garden draws
+       her, which the first frame in the garden would otherwise draw */
+    function () {
+      var PA = GG.PlayerArt, P = GG.Player;
+      if (PA && PA.sprite && GG.playerLook && P) PA.sprite(GG.playerLook(), P.dir || 'down', -1, false, PA._deviceScale(ctx), false);
+    }
   ];
 
   /* ---------- loop ---------- */
