@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.46.1)
+## Since v1.24 (to v1.47.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -238,6 +238,20 @@ checks something happens.
   store drop its own oldest picture. Costly calls at home 703 to 664 a
   frame; elsewhere pixels unchanged (`tests146/house-same.js`,
   `tests146/hotel-same.js`).
+* **Sledging (v1.47)** - `src/game/sledge.js` (`GG.Sledge`), card
+  `#screen-sledge`. In winter with snow at 0.45 or deeper, a red sledge lies
+  at the clear spot in the Pebble Hills nearest the house (`where()`, by the
+  Hills sign); one hint toast within 560 px; a tap on it walks her there.
+  SLEDGE opens a top-down slalom on `#sl-stage` (600 x 760, drawn at the
+  screen's sharpness): 10 pairs of flags (gap 130) and 16 snowflakes, new
+  each run (`hash2(runs)`), snowbanks at the sides, then a 900 px flat
+  run-out where she glides to a stop. A finger on the picture or the arrow
+  keys steer (`_ptr`, `_keys`); `step(dt)` runs the physics and the run
+  stops if the card is closed. 5 sparkles for the first run, 2 for the
+  first run each day through every flag. Facts from Nemours KidsHealth,
+  Children's Minnesota, the Government of Canada Language Portal
+  (toboggan) and the USPTO (Flexible Flyer). `Save.data.sledge`;
+  `tests146/sledge.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

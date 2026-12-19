@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.46.1';
+  GG.VERSION = '1.47.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.47.0', title: 'Sledging',
+      lines: [
+        'When the snow lies deep, a red sledge waits at the top of the slope in the Pebble Hills, by the Hills sign. Stand by it and the big button says SLEDGE.',
+        'Sit facing forward with your feet downhill and your helmet on, then whoosh down the hill! Slide your finger left and right (or use the arrow keys) to steer through the pairs of flags and catch the snowflakes. At the bottom you glide to a stop on the long flat bit, then walk back up at the side of the hill.',
+        'Your first run is worth 5 sparkles, and getting through every pair of flags is worth 2 more, once a day. Every run tells you something true about sledging safely, or about sledges long ago.'
+      ]
+    },
     {
       v: '1.46.1', title: 'A quicker house and bee hotel',
       lines: [

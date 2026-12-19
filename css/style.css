@@ -1253,6 +1253,10 @@ ul.tips li{margin-bottom:3px}
 #cf-fact{font-size:13px;line-height:1.45;color:#5a4a2e;background:#fff7e6;border-radius:10px;padding:7px 10px;margin-top:8px}
 #cf-go{margin-top:10px;width:100%}
 
+/* v1.47: the sledging card - the hill fits the screen, and a finger on it steers */
+#sl-stage{display:block;margin:0 auto;width:min(100%, calc(54vh * 600 / 760));height:auto;border-radius:14px;background:#eef4fb;touch-action:none;-webkit-user-select:none;user-select:none}
+#sl-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px}
+#sl-fact{font-size:13px;line-height:1.45;margin:0 2px 8px}
 /* v1.46: the owl prowl card */
 #ow-stage{width:100%;height:auto;border-radius:14px;display:block;background:#0e1730}
 #ow-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 2px}
