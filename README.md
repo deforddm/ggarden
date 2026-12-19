@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.73.0)
+## Since v1.24 (to v1.73.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -919,6 +919,17 @@ checks something happens.
   School; SERC Carleton; Buglife; AMNH; UC Museum of Paleontology; NSF;
   Nature; Frontiers for Young Minds; Australian National Botanic Gardens).
   `tests173/moss.js` (outside the repo).
+* **Fewer stutters by the water (v1.73.1)** - `world.js`: a chunk's water
+  is now two steps of `_chunkStep`: step 7 paints the mesa and works out
+  `_waterPrep` (which cells are water, their colour layer, the outline
+  segments and its Path2D), step 8 draws it (`_waterDraw`), in the same
+  order as before. `_paintWater` still does both at once. `_blotch` paints
+  a quarter of the patch layers a go (was a half). Every chunk identical,
+  painted all at once or a step at a time with `_settle` between (110
+  chunks round the house), and every frame the same. Harness: blotch step
+  median 9.8 to 5.1 ms, water step max 11.8 to 6.1 ms; on the long walk
+  (`tests142/hitch.js`, FLUSH) frames over 50 ms 2 to 1, and 5 to 1 in snow;
+  the frame at 44 in the garden 18 to 13 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

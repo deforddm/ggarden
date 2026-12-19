@@ -2473,6 +2473,7 @@
        frame, the rest on the next), in the same order as before, so the
        ground looks exactly the same. It was the heaviest of a chunk's steps.
        part: undefined = all at once; 0 = the first half; 1 = the rest.
+       v1.73.1: in four goes: any part paints the next quarter.
        Returns true when every layer is painted. */
     _blotch: function (c, cx, cy, bio, J, part) {
       var C = this.CHUNK, PS = GSTEP, pad = GPADC;
@@ -2495,7 +2496,8 @@
         B = { V: new Float32Array(n * n), JX: JX, JY: JY, todo: todo, i: 0 };
         if (J) J.blot = B;
       }
-      var V = B.V, todoL = B.todo, end = part === 0 ? Math.ceil(todoL.length / 2) : todoL.length;
+      /* v1.73.1: a quarter of the layers a go now, not a half */
+      var V = B.V, todoL = B.todo, end = part === undefined ? todoL.length : Math.min(todoL.length, B.i + Math.ceil(todoL.length / 4));
       var o = -pad * PS + PS / 2;
       c.save();
       c.globalAlpha = 0.8;
@@ -2944,9 +2946,17 @@
         J.step++;
         return;
       }
-      this._paintMesa(c, cx, cy);
-      this._paintWater(c, cx, cy);
-      J.step = 8; J.done = true; J.c = null; J.bio = null; J.sc = null;
+      /* v1.73.1: the water in two goes: its sums on this step (which cells
+         are water, their colours, the outline) and its drawing on the next,
+         so a chunk of river or sea no longer costs one frame both */
+      if (J.step === 7) {
+        this._paintMesa(c, cx, cy);
+        J.wp = this._waterPrep(cx, cy);
+        J.step = 8;
+        if (J.wp) return;
+      }
+      if (J.wp) this._waterDraw(c, J.wp);
+      J.step = 8; J.done = true; J.c = null; J.bio = null; J.sc = null; J.wp = null;
     },
     /* the biome at a world point, read from the chunk's own sample grid */
     _bioAtGrid: function (bio, n, cx, cy, x, y) {
@@ -2961,6 +2971,11 @@
        crisp outline), a pale shallow band just inside the edge, and a thin
        line of foam where it meets the land. */
     _paintWater: function (c, cx, cy) {
+      var P = this._waterPrep(cx, cy);
+      if (P) this._waterDraw(c, P);
+    },
+    /* the sums for the water of a chunk (null if it has none) */
+    _waterPrep: function (cx, cy) {
       var C = this.CHUNK, pad = 3, x, y, i;
       var mw = Math.ceil(C / MS) + pad * 2, mh = mw, N = mw * mh;
       var KIND = new Uint8Array(N), any = false;
@@ -2972,7 +2987,7 @@
           if (kk !== NONE && x >= pad - 1 && y >= pad - 1 && x <= mw - pad && y <= mh - pad) any = true;
         }
       }
-      if (!any) return;
+      if (!any) return null;
       /* colours, bled one cell out onto the land so the smooth blow-up never
          fades to nothing inside the outline */
       var lay = document.createElement('canvas'), MW = this.MW, MH = this.MH, DS = this.dShore;
@@ -3051,11 +3066,15 @@
         }
       }
       var o = -pad * MS + MS / 2, seg = [];
-      c.beginPath();
-      this._march(c, V, mw, MS, o, o, 0.5, seg);
+      this._march(new Path2D(), V, mw, MS, o, o, 0.5, seg);
       var water = new Path2D();
       /* the same outline again as a Path2D, to clip to */
       this._march(water, V, mw, MS, o, o, 0.5, null);
+      return { lay: lay, mw: mw, mh: mh, pad: pad, o: o, seg: seg, water: water, MV: MV };
+    },
+    /* and its drawing, from those sums */
+    _waterDraw: function (c, P) {
+      var lay = P.lay, mw = P.mw, mh = P.mh, pad = P.pad, o = P.o, seg = P.seg, water = P.water, MV = P.MV, i;
 
       c.lineCap = 'round'; c.lineJoin = 'round';
       /* the damp bank */

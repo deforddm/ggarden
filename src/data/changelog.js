@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.73.0';
+  GG.VERSION = '1.73.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.73.1', title: 'Fewer stutters by the water',
+      lines: [
+        'While you walk, the game paints the ground just ahead of you a little at a time, so it is ready before you get there.',
+        'The rivers, ponds and sea, and the patches of straw, lichen and turf, used to come in big pieces that could make the garden stutter for a moment. Now they come in smaller pieces, spread over more moments.',
+        'On a long test walk in the snow, the big stutters went from five to one. The ground looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.73.0', title: 'The water bear hunt',
       lines: [
