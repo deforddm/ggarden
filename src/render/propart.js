@@ -4070,6 +4070,12 @@
     c.__mHook = true;
     watched = c;
   };
+  /* v1.47.1: a plant's lean is handed back in this one array, filled in
+     afresh each time and read at once, instead of a new array for every
+     plant on the screen every frame (hundreds of them, all rubbish a
+     moment later for the phone to tidy away) */
+  var SWAY = [0, 1, 0];
+  function sway3(a, b, c) { SWAY[0] = a; SWAY[1] = b; SWAY[2] = c; return SWAY; }
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
     var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
@@ -4187,11 +4193,11 @@
     P[name]._sprites = function () { return self.count; };
     P[name]._pixels = function () { var n = 0; for (var k in store) store[k].forEach(function (b) { n += b.cv.width * b.cv.height; }); return n; };
   }
-  stamped('bamboo', [1.7, 3.5, 0.5], function (t, seed, r) { return [Math.sin(t * 0.85 + seed * 6) * r * 0.06, r * 3.1, 0]; });
+  stamped('bamboo', [1.7, 3.5, 0.5], function (t, seed, r) { return sway3(Math.sin(t * 0.85 + seed * 6) * r * 0.06, r * 3.1, 0); });
   stamped('bambooShoot', [0.9, 1.45, 0.45], null);
-  stamped('duckweed', [1.2, 0.7, 0.7], function (t, seed, r) { return [0, 1, Math.sin(t * 0.35 + seed * 5) * r * 0.05]; });
-  stamped('bulrush', [1.4, 2.3, 0.3], function (t, seed, r) { return [Math.sin(t * 1.0 + seed * 7) * 1.5, r * 2, 0]; });
-  stamped('cattail', [1.6, 2.1, 0.3], function (t, seed, r) { return [Math.sin(t * 1.1 + seed * 8) * 1.9, r * 1.7, 0]; });
+  stamped('duckweed', [1.2, 0.7, 0.7], function (t, seed, r) { return sway3(0, 1, Math.sin(t * 0.35 + seed * 5) * r * 0.05); });
+  stamped('bulrush', [1.4, 2.3, 0.3], function (t, seed, r) { return sway3(Math.sin(t * 1.0 + seed * 7) * 1.5, r * 2, 0); });
+  stamped('cattail', [1.6, 2.1, 0.3], function (t, seed, r) { return sway3(Math.sin(t * 1.1 + seed * 8) * 1.9, r * 1.7, 0); });
 
   /* v1.24.5: the same again for every other busy plant and stone that
      does not change - found by counting the shapes each one asks for and
@@ -4199,7 +4205,7 @@
      pick are left alone: they change. The swaying ones lean from the foot
      by the same amount, at the same speed, as they used to bend. */
   function leans(speed, phase, px, tall, still) {
-    var f = function (t, seed, r) { return [Math.sin(t * speed + seed * phase) * px, r * tall, 0]; };
+    var f = function (t, seed, r) { return sway3(Math.sin(t * speed + seed * phase) * px, r * tall, 0); };
     /* still: paint it at the moment its own sway is zero */
     if (still) f.rest = function (seed) { return -seed * phase / speed; };
     return f;
@@ -4284,9 +4290,9 @@
   stamped('devilsClub', [0.79, 1.59, 0.35], leans(0.9, 8, 0.56, 1.0, true), 1, null, { step: 2 });
   stamped('_vineMaple', [1.42, 1.52, 0.45], leans(0.8, 6, 0.8, 1.0, true), 1, function (p, col) { return col; }, { step: 2 });
   stamped('_lilypad', [1.08, 1.06, 1.08], null, 16, null, { step: 2 });
-  stamped('_garryTrunk', [1.58, 0.92, 0.64], function (sw, a, r) { return [sw * 0.4, r * 0.76, 0]; }, 1, null, { step: 2 });
-  stamped('_garryCrown', [1.77, 1.67, 0.06], function (sw) { return [0, 1, sw]; }, 4, null, { step: 2 });
-  stamped('_cliffOak', [1.47, 1.2, 0.42], function (sw, a, r) { return [sw * 0.5, r * 0.85, 0]; }, 2, null, { step: 2 });
+  stamped('_garryTrunk', [1.58, 0.92, 0.64], function (sw, a, r) { return sway3(sw * 0.4, r * 0.76, 0); }, 1, null, { step: 2 });
+  stamped('_garryCrown', [1.77, 1.67, 0.06], function (sw) { return sway3(0, 1, sw); }, 4, null, { step: 2 });
+  stamped('_cliffOak', [1.47, 1.2, 0.42], function (sw, a, r) { return sway3(sw * 0.5, r * 0.85, 0); }, 2, null, { step: 2 });
   /* v1.25.3: for the props drawn in other files (the dog park) */
   GG.stampProp = stamped;
   GG.stampedProps = function () { return { names: STAMPED.slice(), pixels: STAMP_PX }; };

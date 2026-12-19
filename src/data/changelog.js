@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.47.0';
+  GG.VERSION = '1.47.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.47.1', title: 'Quicker on the way back',
+      lines: [
+        'The ground is painted in big squares as you walk, and each one used to work out again, spot by spot, which place every bit of it belongs to. Now the game remembers the answers, so a square painted again when you walk back (or when you come back to the game) is about a fifth quicker to paint.',
+        'The plants that sway in the wind no longer leave a little bit of rubbish behind every frame for your phone to tidy away. Everything looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.47.0', title: 'Sledging',
       lines: [

@@ -3857,9 +3857,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.47.0';
+  GG.VERSION = '1.47.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.47.1', title: 'Quicker on the way back',
+      lines: [
+        'The ground is painted in big squares as you walk, and each one used to work out again, spot by spot, which place every bit of it belongs to. Now the game remembers the answers, so a square painted again when you walk back (or when you come back to the game) is about a fifth quicker to paint.',
+        'The plants that sway in the wind no longer leave a little bit of rubbish behind every frame for your phone to tidy away. Everything looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.47.0', title: 'Sledging',
       lines: [
@@ -29236,6 +29243,12 @@ ul.tips li{margin-bottom:3px}
     c.__mHook = true;
     watched = c;
   };
+  /* v1.47.1: a plant's lean is handed back in this one array, filled in
+     afresh each time and read at once, instead of a new array for every
+     plant on the screen every frame (hundreds of them, all rubbish a
+     moment later for the phone to tidy away) */
+  var SWAY = [0, 1, 0];
+  function sway3(a, b, c) { SWAY[0] = a; SWAY[1] = b; SWAY[2] = c; return SWAY; }
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
     var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
@@ -29353,11 +29366,11 @@ ul.tips li{margin-bottom:3px}
     P[name]._sprites = function () { return self.count; };
     P[name]._pixels = function () { var n = 0; for (var k in store) store[k].forEach(function (b) { n += b.cv.width * b.cv.height; }); return n; };
   }
-  stamped('bamboo', [1.7, 3.5, 0.5], function (t, seed, r) { return [Math.sin(t * 0.85 + seed * 6) * r * 0.06, r * 3.1, 0]; });
+  stamped('bamboo', [1.7, 3.5, 0.5], function (t, seed, r) { return sway3(Math.sin(t * 0.85 + seed * 6) * r * 0.06, r * 3.1, 0); });
   stamped('bambooShoot', [0.9, 1.45, 0.45], null);
-  stamped('duckweed', [1.2, 0.7, 0.7], function (t, seed, r) { return [0, 1, Math.sin(t * 0.35 + seed * 5) * r * 0.05]; });
-  stamped('bulrush', [1.4, 2.3, 0.3], function (t, seed, r) { return [Math.sin(t * 1.0 + seed * 7) * 1.5, r * 2, 0]; });
-  stamped('cattail', [1.6, 2.1, 0.3], function (t, seed, r) { return [Math.sin(t * 1.1 + seed * 8) * 1.9, r * 1.7, 0]; });
+  stamped('duckweed', [1.2, 0.7, 0.7], function (t, seed, r) { return sway3(0, 1, Math.sin(t * 0.35 + seed * 5) * r * 0.05); });
+  stamped('bulrush', [1.4, 2.3, 0.3], function (t, seed, r) { return sway3(Math.sin(t * 1.0 + seed * 7) * 1.5, r * 2, 0); });
+  stamped('cattail', [1.6, 2.1, 0.3], function (t, seed, r) { return sway3(Math.sin(t * 1.1 + seed * 8) * 1.9, r * 1.7, 0); });
 
   /* v1.24.5: the same again for every other busy plant and stone that
      does not change - found by counting the shapes each one asks for and
@@ -29365,7 +29378,7 @@ ul.tips li{margin-bottom:3px}
      pick are left alone: they change. The swaying ones lean from the foot
      by the same amount, at the same speed, as they used to bend. */
   function leans(speed, phase, px, tall, still) {
-    var f = function (t, seed, r) { return [Math.sin(t * speed + seed * phase) * px, r * tall, 0]; };
+    var f = function (t, seed, r) { return sway3(Math.sin(t * speed + seed * phase) * px, r * tall, 0); };
     /* still: paint it at the moment its own sway is zero */
     if (still) f.rest = function (seed) { return -seed * phase / speed; };
     return f;
@@ -29450,9 +29463,9 @@ ul.tips li{margin-bottom:3px}
   stamped('devilsClub', [0.79, 1.59, 0.35], leans(0.9, 8, 0.56, 1.0, true), 1, null, { step: 2 });
   stamped('_vineMaple', [1.42, 1.52, 0.45], leans(0.8, 6, 0.8, 1.0, true), 1, function (p, col) { return col; }, { step: 2 });
   stamped('_lilypad', [1.08, 1.06, 1.08], null, 16, null, { step: 2 });
-  stamped('_garryTrunk', [1.58, 0.92, 0.64], function (sw, a, r) { return [sw * 0.4, r * 0.76, 0]; }, 1, null, { step: 2 });
-  stamped('_garryCrown', [1.77, 1.67, 0.06], function (sw) { return [0, 1, sw]; }, 4, null, { step: 2 });
-  stamped('_cliffOak', [1.47, 1.2, 0.42], function (sw, a, r) { return [sw * 0.5, r * 0.85, 0]; }, 2, null, { step: 2 });
+  stamped('_garryTrunk', [1.58, 0.92, 0.64], function (sw, a, r) { return sway3(sw * 0.4, r * 0.76, 0); }, 1, null, { step: 2 });
+  stamped('_garryCrown', [1.77, 1.67, 0.06], function (sw) { return sway3(0, 1, sw); }, 4, null, { step: 2 });
+  stamped('_cliffOak', [1.47, 1.2, 0.42], function (sw, a, r) { return sway3(sw * 0.5, r * 0.85, 0); }, 2, null, { step: 2 });
   /* v1.25.3: for the props drawn in other files (the dog park) */
   GG.stampProp = stamped;
   GG.stampedProps = function () { return { names: STAMPED.slice(), pixels: STAMP_PX }; };
@@ -38035,6 +38048,7 @@ ul.tips li{margin-bottom:3px}
 
     /* ---------- building ---------- */
     build: function () {
+      this._bioMemo = null;   // v1.47.1: the painted places are worked out afresh for a new world
       this.buildWater();
       this.props = []; this.solids = []; this.grid = {}; this.gridN = []; this._colliders = [];
       var rnd = GG.mulberry32(20260912);
@@ -39524,10 +39538,31 @@ ul.tips li{margin-bottom:3px}
        the blotches. */
     _bioGrid: function (cx, cy) {
       var C = this.CHUNK, n = C / GSTEP + GPADC * 2, out = new Array(n * n);
+      /* v1.47.1: the answer at every sample is kept, one byte each, for the
+         whole visit. It never changes, so a chunk painted again when she
+         walks back - and the strip each chunk shares with the next - is
+         looked up instead of worked out afresh (about a fifth of the cost
+         of painting a chunk). Every answer is exactly what it was. */
+      if (!this._bioMemo) {
+        this._bioCols = Math.ceil(this.W / GSTEP) + GPADC * 2 + 1;
+        this._bioRows = Math.ceil(this.H / GSTEP) + GPADC * 2 + 1;
+        this._bioMemo = new Uint8Array(this._bioCols * this._bioRows);
+        this._bioNames = [null]; this._bioCodes = {};
+      }
+      var M = this._bioMemo, NM = this._bioNames, CD = this._bioCodes, cols = this._bioCols, rows = this._bioRows;
+      var g0x = cx * C / GSTEP, g0y = cy * C / GSTEP;
       for (var y = 0; y < n; y++) {
+        var gy = g0y + y, inY = gy >= 0 && gy < rows;
         for (var x = 0; x < n; x++) {
-          out[y * n + x] = this._paintBiome(cx * C + (x - GPADC) * GSTEP + GSTEP / 2,
-                                            cy * C + (y - GPADC) * GSTEP + GSTEP / 2);
+          var gx = g0x + x, idx = inY && gx >= 0 && gx < cols ? gy * cols + gx : -1, code = idx >= 0 ? M[idx] : 0;
+          if (code) { out[y * n + x] = NM[code]; continue; }
+          var b = this._paintBiome(cx * C + (x - GPADC) * GSTEP + GSTEP / 2,
+                                   cy * C + (y - GPADC) * GSTEP + GSTEP / 2);
+          out[y * n + x] = b;
+          if (idx < 0) continue;
+          code = CD[b];
+          if (!code && NM.length < 255) { code = NM.length; NM.push(b); CD[b] = code; }
+          if (code) M[idx] = code;
         }
       }
       return out;
@@ -40375,8 +40410,10 @@ ul.tips li{margin-bottom:3px}
        reused from frame to frame - copy it if you need to keep it. */
     sortedProps: function (cam, vw, vh) {
       if (this._pcount !== this.props.length) this.reindex();
-      var out = this._pout || (this._pout = []);
-      out.length = 0;
+      /* v1.47.1: filled in place, and only cut to length at the end, so
+         the list keeps its room from one frame to the next (emptying it
+         first threw that room away, to be made again every frame) */
+      var out = this._pout || (this._pout = []), n = 0;
       var x0 = cam.x - CULL_SIDE, x1 = cam.x + vw + CULL_SIDE;
       var y0 = cam.y - CULL_UP, y1 = cam.y + vh + CULL_DOWN;
       var cols = this._pcols, colY = this._pcolY;
@@ -40388,9 +40425,10 @@ ul.tips li{margin-bottom:3px}
           var p = L[i];
           if (p.y > y1) break;
           if (p.x < x0 || p.x > x1) continue;
-          out.push(p);
+          out[n++] = p;
         }
       }
+      if (out.length !== n) out.length = n;
       return out;
     }
   };

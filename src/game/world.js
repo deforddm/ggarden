@@ -577,6 +577,7 @@
 
     /* ---------- building ---------- */
     build: function () {
+      this._bioMemo = null;   // v1.47.1: the painted places are worked out afresh for a new world
       this.buildWater();
       this.props = []; this.solids = []; this.grid = {}; this.gridN = []; this._colliders = [];
       var rnd = GG.mulberry32(20260912);
@@ -2066,10 +2067,31 @@
        the blotches. */
     _bioGrid: function (cx, cy) {
       var C = this.CHUNK, n = C / GSTEP + GPADC * 2, out = new Array(n * n);
+      /* v1.47.1: the answer at every sample is kept, one byte each, for the
+         whole visit. It never changes, so a chunk painted again when she
+         walks back - and the strip each chunk shares with the next - is
+         looked up instead of worked out afresh (about a fifth of the cost
+         of painting a chunk). Every answer is exactly what it was. */
+      if (!this._bioMemo) {
+        this._bioCols = Math.ceil(this.W / GSTEP) + GPADC * 2 + 1;
+        this._bioRows = Math.ceil(this.H / GSTEP) + GPADC * 2 + 1;
+        this._bioMemo = new Uint8Array(this._bioCols * this._bioRows);
+        this._bioNames = [null]; this._bioCodes = {};
+      }
+      var M = this._bioMemo, NM = this._bioNames, CD = this._bioCodes, cols = this._bioCols, rows = this._bioRows;
+      var g0x = cx * C / GSTEP, g0y = cy * C / GSTEP;
       for (var y = 0; y < n; y++) {
+        var gy = g0y + y, inY = gy >= 0 && gy < rows;
         for (var x = 0; x < n; x++) {
-          out[y * n + x] = this._paintBiome(cx * C + (x - GPADC) * GSTEP + GSTEP / 2,
-                                            cy * C + (y - GPADC) * GSTEP + GSTEP / 2);
+          var gx = g0x + x, idx = inY && gx >= 0 && gx < cols ? gy * cols + gx : -1, code = idx >= 0 ? M[idx] : 0;
+          if (code) { out[y * n + x] = NM[code]; continue; }
+          var b = this._paintBiome(cx * C + (x - GPADC) * GSTEP + GSTEP / 2,
+                                   cy * C + (y - GPADC) * GSTEP + GSTEP / 2);
+          out[y * n + x] = b;
+          if (idx < 0) continue;
+          code = CD[b];
+          if (!code && NM.length < 255) { code = NM.length; NM.push(b); CD[b] = code; }
+          if (code) M[idx] = code;
         }
       }
       return out;
@@ -2917,8 +2939,10 @@
        reused from frame to frame - copy it if you need to keep it. */
     sortedProps: function (cam, vw, vh) {
       if (this._pcount !== this.props.length) this.reindex();
-      var out = this._pout || (this._pout = []);
-      out.length = 0;
+      /* v1.47.1: filled in place, and only cut to length at the end, so
+         the list keeps its room from one frame to the next (emptying it
+         first threw that room away, to be made again every frame) */
+      var out = this._pout || (this._pout = []), n = 0;
       var x0 = cam.x - CULL_SIDE, x1 = cam.x + vw + CULL_SIDE;
       var y0 = cam.y - CULL_UP, y1 = cam.y + vh + CULL_DOWN;
       var cols = this._pcols, colY = this._pcolY;
@@ -2930,9 +2954,10 @@
           var p = L[i];
           if (p.y > y1) break;
           if (p.x < x0 || p.x > x1) continue;
-          out.push(p);
+          out[n++] = p;
         }
       }
+      if (out.length !== n) out.length = n;
       return out;
     }
   };

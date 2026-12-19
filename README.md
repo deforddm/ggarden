@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.47.0)
+## Since v1.24 (to v1.47.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -252,6 +252,14 @@ checks something happens.
   Children's Minnesota, the Government of Canada Language Portal
   (toboggan) and the USPTO (Flexible Flyer). `Save.data.sledge`;
   `tests146/sledge.js`.
+* **Quicker on the way back (v1.47.1)** - `World._bioGrid` keeps each
+  ground sample's `_paintBiome` answer in a byte grid (`_bioMemo`, one byte
+  per 8 px sample, about 0.5 MB, reset in `build`), so a chunk painted
+  again costs no biome work (48 chunks repainted 1080 to 884 ms in the
+  harness) and neighbours share their border samples. Stamped plants'
+  sway functions fill one shared array (`sway3`) instead of making one per
+  plant per frame, and `sortedProps` fills its list in place. Ground
+  pictures on the long walk (482) and world frames (16) are identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
