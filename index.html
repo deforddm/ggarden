@@ -563,6 +563,25 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.73: the water bear hunt (src/game/moss.js fills it) -->
+  <div class="panel hidden" id="screen-moss">
+    <div class="sheet">
+      <header><h2>The Water Bear Hunt</h2><button class="x" data-close="screen-moss">&times;</button></header>
+      <div class="body">
+        <canvas id="mo-stage" width="600" height="340"></canvas>
+        <div id="mo-say"></div>
+        <div id="mo-finds" class="hidden"></div>
+        <div id="mo-names" class="hidden"></div>
+        <div id="mo-acts"></div>
+        <div class="note" id="mo-note"></div>
+        <div class="favhead hidden" id="mo-loghead">Your moss notebook</div>
+        <ul id="mo-log" class="hidden"></ul>
+        <div class="favhead">About moss and its tiny animals</div>
+        <ul id="mo-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-moss">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.72: the wind watch (src/game/wind.js fills it) -->
   <div class="panel hidden" id="screen-wind">
     <div class="sheet">
@@ -1387,6 +1406,7 @@
 <script src="src/game/bark.js"></script>
 <script src="src/game/socks.js"></script>
 <script src="src/game/wind.js"></script>
+<script src="src/game/moss.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

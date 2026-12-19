@@ -181,7 +181,7 @@
      the first n of them: while it is the same as at a newer one's last full
      check, every older spot is still what it was then, so the full check is
      skipped. Every spot is exactly where it was. */
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss'];
   GG.spotRuns = 0;
   GG.stationStamp = function (n) {
     var m = 0, L = GG.STATIONS;

@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.72.1';
+  GG.VERSION = '1.73.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.73.0', title: 'The water bear hunt',
+      lines: [
+        'In the meadow south-east of your house, by a willow not far from the wind watch, there is a little table with a microscope, a jar of rainwater and a clump of moss.',
+        'Soak the moss in the rainwater, then come back three hours later in the garden\u2019s day, squeeze the water out and look at a drop under the microscope.',
+        'Tiny animals live in moss: water bears, rotifers, nematodes and moss mites. Tap each one you see and work out what it is from the clues. Sometimes a water bear has dried up into a tiny barrel called a tun, and wakes up in the water.',
+        'Each new kind is worth a sparkle, and all four are worth 2 more. Naming everything in a day\u2019s drop is worth 1 sparkle too.'
+      ]
+    },
     {
       v: '1.72.1', title: 'Less checking near the house',
       lines: [

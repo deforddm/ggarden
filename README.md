@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.72.1)
+## Since v1.24 (to v1.73.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -901,6 +901,24 @@ checks something happens.
   more title steps in `WARM_CACHES`: `Evergreens.trees`, `ConeFeeder.tree`,
   `Rings.ensure` and her standing picture (`PlayerArt.sprite` at the
   world's scale); first garden frame 53 to 44 ms.
+* **The water bear hunt (v1.73.0)** - `src/game/moss.js`, `GG.Moss`. A
+  little table with a microscope, a jar of rainwater and a clump of moss,
+  found like the other stations (eighth in `GG.STATIONS`, clear of the wind
+  watch too). Seed-7 world: 620,900 (the meadow, by a willow), with and
+  without habitats. Worked out at 255 garden frames (`WAIT`). She soaks the
+  moss (`Save.data.moss.cur` = { day, at, list, named, sq }), and three game
+  hours later squeezes it three times and looks at the drop at 40 times:
+  `sampleFor(day)` gives 3 to 8 animals of 2 to 4 kinds (water bear,
+  rotifer, nematode, moss mite; rotifers and nematodes the most often),
+  each wandering near a home of its own in the circle. On some days a
+  water bear starts as a tun and uncurls after `TUN_T` seconds; it cannot
+  be named until then. Tap an animal (or its button) and pick its name
+  from the four, with clues. `Save.data.moss` { got, days, day, cur, log
+  (last 8), hinted }; 1 sparkle per new kind, 2 for all four, 1 for naming
+  everything in a drop once a game day. Sources in the file (Science in
+  School; SERC Carleton; Buglife; AMNH; UC Museum of Paleontology; NSF;
+  Nature; Frontiers for Young Minds; Australian National Botanic Gardens).
+  `tests173/moss.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
