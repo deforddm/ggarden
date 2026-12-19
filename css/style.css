@@ -1406,6 +1406,16 @@ ul.tips li{margin-bottom:3px}
 #ow-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ow-facts li{margin-bottom:4px}
 /* v1.53: the noon shadow stick */
+/* v1.57: tree rings */
+#tr-stage{display:block;margin:0 auto;width:min(100%, calc(52vh * 600 / 430));height:auto;border-radius:14px;background:#6f9a4a;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+#tr-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px;min-height:42px}
+#tr-countbar{display:flex;gap:8px;align-items:center;margin:4px 0 8px}
+#tr-count{font-weight:900;font-size:16px;min-width:96px}
+#tr-sum{font-size:14px;line-height:1.5;background:#fff8e6;border-radius:12px;padding:8px 12px;margin:4px 0 8px}
+#tr-sum .tr-big{font-weight:800;font-size:15px;margin:2px 0 4px}
+#tr-note{margin:0 2px 8px}
+#tr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#tr-facts li{margin-bottom:4px}
 /* v1.56: the seed tower */
 #sdr-stage{display:block;margin:0 auto;width:min(100%, calc(46vh * 600 / 340));height:auto;border-radius:14px;background:#e4f3fc;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #sdr-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px;min-height:42px}

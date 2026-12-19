@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.56.1';
+  GG.VERSION = '1.57.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.57.0', title: 'Tree rings',
+      lines: [
+        'Out in the woods there are old tree stumps. Stand beside one and press COUNT to count its rings. Every ring is one year of growing, so the rings tell you how old the tree was!',
+        'Tap each dark line on the big strip to number it, then find a hard year: a very thin ring, from a year when the tree hardly grew. Every stump has its own rings.',
+        'Your first stump is worth 2 sparkles, then 1 for each new one, for up to 3 stumps a day.'
+      ]
+    },
     {
       v: '1.56.1', title: 'Smoother water',
       lines: [

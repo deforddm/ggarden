@@ -563,6 +563,22 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.57: counting tree rings (src/game/treerings.js fills it) -->
+  <div class="panel hidden" id="screen-rings">
+    <div class="sheet">
+      <header><h2>Tree Rings</h2><button class="x" data-close="screen-rings">&times;</button></header>
+      <div class="body">
+        <canvas id="tr-stage" width="600" height="430"></canvas>
+        <div id="tr-say"></div>
+        <div id="tr-countbar"><span id="tr-count"></span><button class="btn small" id="tr-clear">Start again</button><button class="btn primary grow" id="tr-done">That is all of them!</button></div>
+        <div id="tr-sum" class="hidden"></div>
+        <div class="note" id="tr-note"></div>
+        <div class="favhead">Reading tree rings</div>
+        <ul id="tr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-rings">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.56: the seed tower (src/game/seedtower.js fills it) -->
   <div class="panel hidden" id="screen-seeds">
     <div class="sheet">
@@ -1080,6 +1096,7 @@
 <script src="src/game/shadowstick.js"></script>
 <script src="src/game/nests.js"></script>
 <script src="src/game/seedtower.js"></script>
+<script src="src/game/treerings.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

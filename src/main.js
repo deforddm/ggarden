@@ -265,10 +265,11 @@
     if (GG.Shadow) GG.Shadow.update(dt);         // v1.53: the noon shadow stick
     if (GG.Nests) GG.Nests.update(dt);           // v1.54: old nests in the winter trees
     if (GG.SeedTower) GG.SeedTower.update(dt);   // v1.56: the seed tower
+    if (GG.Rings) GG.Rings.update(dt);           // v1.57: tree rings on the stumps
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null, tapHole = null, tapNest = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null, tapHole = null, tapNest = null, tapStump = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -300,6 +301,8 @@
       else if (GG.Nests && (tapNest = GG.Nests.at(tap.x, tap.y))) { var nf0 = GG.Nests.front(tapNest); GG.Input.walkTo(nf0.x, nf0.y); }
       /* v1.56: and a tap on the seed tower walks her up to its ladder */
       else if (GG.SeedTower && GG.SeedTower.at(tap.x, tap.y)) { var st0 = GG.SeedTower.front(); GG.Input.walkTo(st0.x, st0.y); }
+      /* v1.57: and a tap on an old stump walks her up beside it */
+      else if (GG.Rings && (tapStump = GG.Rings.at(tap.x, tap.y))) { var rs0 = GG.Rings.front(tapStump, P); GG.Rings.tapped = tapStump; GG.Input.walkTo(rs0.x, rs0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -517,6 +520,12 @@
     if (towerAt && GG.Critters.catchableNear(P, 34)) towerAt = null;
     if (towerAt && pickable && pickable === GG.Orchard.wanted) towerAt = null;
     if (towerAt) { pickable = null; yardAt = null; }
+    /* v1.57: the rings on an old stump */
+    var ringAt = (GG.Rings && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Rings.near(P) : null;
+    if (ringAt && ringAt !== GG.Rings.tapped && GG.Critters.catchableNear(P, 34)) ringAt = null;
+    if (ringAt && pickable && pickable === GG.Orchard.wanted) ringAt = null;
+    if (ringAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -574,6 +583,7 @@
       if (shadowAt) { GG.Shadow.act(shadowAt); return; }
       if (nestAt) { GG.Nests.act(nestAt); return; }
       if (towerAt) { GG.SeedTower.act(towerAt); return; }
+      if (ringAt) { GG.Rings.act(ringAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -636,8 +646,9 @@
             : (shadowAt ? GG.Shadow.promptOf()
             : (nestAt ? GG.Nests.promptOf(nestAt)
             : (towerAt ? GG.SeedTower.promptOf()
+            : (ringAt ? GG.Rings.promptOf(ringAt)
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -668,6 +679,7 @@
     else if (shadowAt) { var ssl = GG.Shadow.labelOf(); setActionLabel(ssl[0], ssl[1]); }
     else if (nestAt) { var nsl = GG.Nests.labelOf(); setActionLabel(nsl[0], nsl[1]); }
     else if (towerAt) { var stl = GG.SeedTower.labelOf(); setActionLabel(stl[0], stl[1]); }
+    else if (ringAt) { var rgl = GG.Rings.labelOf(); setActionLabel(rgl[0], rgl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1938,6 +1950,7 @@
     if (GG.Shadow) GG.Shadow.init();         // v1.53: the noon shadow stick
     if (GG.Nests) GG.Nests.init();           // v1.54: old nests in the winter trees
     if (GG.SeedTower) GG.SeedTower.init();   // v1.56: the seed tower
+    if (GG.Rings) GG.Rings.init();           // v1.57: tree rings on the stumps
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

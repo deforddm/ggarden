@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.56.1)
+## Since v1.24 (to v1.57.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -467,6 +467,18 @@ checks something happens.
   once for all eight nests. Every chunk's pixels, the nests and the spots
   identical. Harness: water painting for the whole map 359 to 139 ms, all
   ground chunks 3,270 to 3,020 ms.
+* **Tree rings (v1.57)** - `src/game/treerings.js` (`GG.Rings`,
+  `GG.RING_FACTS`). The forest's stump props (78 on the island) get COUNT:
+  `#screen-rings` (`tr-` ids) draws the stump's top and, below it, a strip
+  from the pith to the bark, made big. Each stump's rings come from its
+  position (`pattern`: 9 to 16 rings, the first three wider, 2 or 3 thin
+  hard years never side by side). A tap on the strip numbers the nearest
+  dark line (again to take it off); after three wrong goes they are shown.
+  Then she taps a thin ring for a hard year. `Save.data.rings` { done,
+  count, oldest, payKey, paid, hinted }; 2 sparkles for the first stump,
+  then 1 each, for up to 3 stumps a real day. Sources: NOAA Ocean Service
+  "Tree Detective", NPS Great Basin "The Prometheus Story".
+  `tests157/rings.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
