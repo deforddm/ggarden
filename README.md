@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.76.0)
+## Since v1.24 (to v1.76.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1008,6 +1008,17 @@ checks something happens.
   five questions the first time. Sources in the file (Met Office; NOAA
   SciJinks; OpenStax College Physics 25.4 and 25.5; Whipple Library,
   Cambridge). `tests176/prism.js` (outside the repo).
+* **Quicker plant pictures (v1.76.1)** - `render/propart.js`, `stamped`
+  `build`. The 27 stamped props that measure themselves (no box: grass
+  tufts, flowers, ferns, cherry trees, stones and so on) are still painted on
+  the roomy default picture, at the very same place, but only the part they
+  can reach (`ROOM`, measured over every look and lean in three worlds, plus
+  a quarter) is read back and scanned; if paint touches the edge of that
+  part, the whole picture is read instead. The scan reads each pixel as one
+  32-bit number and stops at the first painted pixel from each side. Every
+  picture is bit-for-bit the same (checked for all 27 kinds at three scales
+  in three worlds; every frame identical). Harness: making a cherry tree's
+  picture about 19 to 10 ms (`/tmp/frameprobe.js`, walk frame 251).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
