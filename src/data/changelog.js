@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.69.1';
+  GG.VERSION = '1.70.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.70.0', title: 'Bark rubbings',
+      lines: [
+        'In the meadow north-west of your house, by a willow, there is a crate with a clipboard of paper and a tin of crayons.',
+        'Rub the crayon over the paper with your finger, and the pattern of a tree\u2019s bark comes up where you rub. When enough of it shows, work out which tree it came from. Each tree has a clue about its bark to help you.',
+        'There are three trees to rub every day, out of eight. Each tree you name goes into your bark book, with a fact about its bark.',
+        'Each new tree is worth a sparkle, and all eight in your book are worth 2 more. Rubbing all three of the day\u2019s trees is worth 1 sparkle, once a day.'
+      ]
+    },
     {
       v: '1.69.1', title: 'A quicker start in winter',
       lines: [

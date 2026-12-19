@@ -1442,6 +1442,19 @@ ul.tips li{margin-bottom:3px}
 #bk-note{margin:0 2px 8px}
 #bk-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #bk-facts li{margin-bottom:4px}
+/* v1.70: bark rubbings */
+#bx-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 360));height:auto;border-radius:12px;background:#6e5038;cursor:crosshair;-webkit-user-select:none;user-select:none;touch-action:none}
+#bx-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#bx-names{display:grid;grid-template-columns:1fr;gap:6px;margin:2px 0 8px}
+#bx-names .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 12px;line-height:1.25;white-space:normal}
+#bx-names .btn b{font-size:15px}
+#bx-names .btn span{font-size:13px;font-weight:600;opacity:.85}
+#bx-names .btn.wrong{opacity:.45;background:#f8e4e0}
+#bx-acts{display:flex;gap:6px;margin:2px 0 10px}
+#bx-acts .btn{flex:1 1 0}
+#bx-note{margin:0 2px 8px}
+#bx-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#bx-facts li{margin-bottom:4px}
 /* v1.67: the squirrel's stash */
 #sq-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7a9a52;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #sq-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

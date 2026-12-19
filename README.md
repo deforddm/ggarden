@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.69.1)
+## Since v1.24 (to v1.70.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -804,6 +804,26 @@ checks something happens.
   `biomeAt` (each attempt still takes the same three random numbers). The
   grid, the drifts and the props hash are identical. Harness: grid 19 to
   10 ms, drifts 20 to 10 ms (first build), pickables 23 to 19 ms.
+* **Bark rubbings (v1.70.0)** - `src/game/bark.js`, `GG.Bark`. A crate with
+  a clipboard and a tin of crayons, found like the other stations: an open
+  patch of garden, meadow or orchard 360-1100 px from the house in the
+  ring, with a tree 90-220 px away, clear of the other stations (the beak
+  buffet included). Seed-7 world: -700,-500 (the meadow, by a willow),
+  with and without habitats. Worked out at 165 garden frames (`WAIT`).
+  Card `#screen-bark` (`bx-` ids): `runFor(day)` gives three trees a
+  day (each run of eight days covers all eight) and three names for each.
+  `paintBark` draws each bark as a crayon would pick it up (colour on the
+  ridges, white in the furrows); a rub paints a soft mask and the bark is
+  drawn through it, and a 22x20 grid counts what has been rubbed (60%
+  opens the names). Drawing waits for the next frame, so a fast drag costs
+  one draw a frame. Trees: Western redcedar, Douglas-fir, red alder, sweet
+  cherry, ponderosa pine, Garry oak, black cottonwood, bigleaf maple.
+  `Save.data.bark` { got, days, day, hinted }; 1 sparkle per new tree, 2
+  for all eight, 1 for the day's three once a game day. Sources in the
+  file (Natural Resources Canada; Virginia Tech Dendrology; City of
+  Portland; US National Park Service; PBS KIDS for Parents; BBC Discover
+  Wildlife; New York Botanical Garden). `tests170/bark.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
