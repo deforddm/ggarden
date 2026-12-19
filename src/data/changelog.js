@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.40.0';
+  GG.VERSION = '1.41.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.41.0', title: 'Feeder Watch',
+      lines: [
+        'Stand by a bird feeder in the daytime and the big button says WATCH. Sit and watch for thirty seconds while chickadees and nuthatches visit the tray and juncos feed on the ground underneath.',
+        'Count the way real bird scientists do for Project FeederWatch: for each kind of bird, the most you could see at one time, and not every bird that lands. That way you never count the same bird twice.',
+        'Your first count each day is worth 3 sparkles for every kind you get right, and 5 more if you get them all.'
+      ]
+    },
     {
       v: '1.40.0', title: 'The shortest day',
       lines: [

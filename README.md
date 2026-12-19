@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.40.0)
+## Since v1.24 (to v1.41.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -143,6 +143,13 @@ checks something happens.
   sunrise-sunset.org for Pasco, and finds solstices and equinoxes from the
   Sun's ecliptic longitude. The Star Book shows "The Sun today"; on the day
   of one, a toast once (`Save.data.sunSaid`).
+* **Feeder Watch (v1.41)** - by a `feederPole` in the morning or day the
+  main button says WATCH (`src/game/feederwatch.js`, panel
+  `#screen-feeder`). A 30-second watch of planned visits (juncos on the
+  ground, chickadees and nuthatches on the tray); she sets the most of each
+  kind seen at one time, the Project FeederWatch rule (sources in the
+  file). The answer is computed from the visits. First count each game day
+  pays 3 a kind right plus 5 for all; `Save.data.feeder`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
