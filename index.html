@@ -765,6 +765,7 @@
     <canvas id="sky-canvas"></canvas>
     <div id="sky-top">
       <div class="grow"><div id="sky-title">Tonight&rsquo;s sky</div><div id="sky-date"></div></div>
+      <button id="sky-moon" aria-label="My Moon diary">Moon diary</button>
       <span id="sky-count"></span>
       <button class="x" id="sky-close" aria-label="Back to the garden">&times;</button>
     </div>
@@ -790,6 +791,20 @@
         <div id="sky-card-extra"></div>
         <div id="sky-card-reward"></div>
         <button class="btn primary" id="sky-card-ok">Wow!</button>
+      </div>
+    </div>
+    <!-- v1.55: the Moon diary (src/ui/moondiary.js fills it) -->
+    <div id="moon-wrap" class="hidden">
+      <div id="moon-card">
+        <div id="moon-head"><div class="grow" id="moon-title">My Moon diary</div><button class="x" id="moon-close" aria-label="Close the Moon diary">&times;</button></div>
+        <canvas id="moon-art" width="260" height="220"></canvas>
+        <div id="moon-say"></div>
+        <div id="moon-picks"></div>
+        <div id="moon-sum" class="hidden"></div>
+        <canvas id="moon-log" class="hidden" width="600" height="110"></canvas>
+        <div id="moon-fhead">About the Moon</div>
+        <ul id="moon-facts"></ul>
+        <button class="btn primary" id="moon-ok">Back to the stars</button>
       </div>
     </div>
   </div>
@@ -1047,6 +1062,7 @@
 <script src="src/ui/charselect.js"></script>
 <script src="src/ui/homedecor.js"></script>
 <script src="src/ui/sky.js"></script>
+<script src="src/ui/moondiary.js"></script>
 <script src="src/game/sun.js"></script>
 <script src="src/game/favours.js"></script>
 <script src="src/main.js"></script>

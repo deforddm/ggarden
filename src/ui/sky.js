@@ -1151,6 +1151,7 @@
       CON.forEach(function (c) { c.drawAt = 0; c.verts.forEach(function (q) { q.lit = false; }); });
       $('sky-card-wrap').classList.add('hidden');
       $('sky-wish').classList.add('hidden');
+      if (GG.MoonDiary) GG.MoonDiary.close();   // v1.55
       GG.UI.open('screen-sky');
       $('screen-sky').setAttribute('data-site', site);
       resize();

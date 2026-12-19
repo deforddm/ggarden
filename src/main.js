@@ -1903,6 +1903,7 @@
     GG.Input.init($('app'), $('stick'), $('knob'), $('btn-a'), $('btn-fish'), $('btn-friend'));
     GG.UI.init();
     if (GG.Sky) GG.Sky.init();   // v1.21
+    if (GG.MoonDiary) GG.MoonDiary.init();   // v1.55: the Moon diary, in the night sky
     if (GG.Favours) GG.Favours.init();   // v1.22
     if (GG.Beds) { GG.Beds.init(); GG.Beds.onPick = bedPicked; }   // v1.25
     if (GG.MothSheet) GG.MothSheet.init();   // v1.26

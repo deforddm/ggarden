@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.54.1)
+## Since v1.24 (to v1.55.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -419,6 +419,18 @@ checks something happens.
   spot and the nests identical. Harness: Bird Town 15 to 1.7 ms, signs 7.5
   to 2 ms, the whole island build 237 to 215 ms, the stick's spot 21 to
   13 ms.
+* **The Moon diary (v1.55)** - `src/ui/moondiary.js` (`GG.MoonDiary`,
+  `GG.MOON_FACTS`), a **Moon diary** button in the night sky's top bar
+  (`#sky-moon`) and an overlay inside `#screen-sky` (`#moon-wrap`, `moon-`
+  ids). The Moon's angle from the Sun at 9 pm Pacific on the real date comes
+  from sky.js's own `moonPos` (`GG.Sky._astro`); she picks which of the 8
+  phases it is (3 tries, a tip on the side lit or the amount lit), and it
+  goes in `Save.data.moon` { days, log (40 max) of { k, e, n }, lastKey,
+  paidKey }; 3 sparkles the first time, 1 per new real day. The page gives
+  the days to the next full and new Moon and the last 10 diary Moons.
+  Drawn as seen from the northern half of the world (waxing lit on the
+  right). Sources: NASA Space Place and NASA Science (Moon Phases, Top Moon
+  Questions). `tests155/moon.js` (also checks 23 and 8 December 2026).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.54.1';
+  GG.VERSION = '1.55.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.55.0', title: 'The Moon diary',
+      lines: [
+        'Look through a telescope after dark and you will find a new Moon diary button at the top of the night sky.',
+        'It shows the real Moon for tonight. Work out which of the 8 phases it is: is it a thin crescent, a half, or more than half, and is it getting bigger or smaller? Then it goes in your diary, so you can watch the Moon change from night to night.',
+        'The diary also tells you how many days until the next full Moon and the next new Moon. Your first Moon is worth 3 sparkles, then 1 on each new day.'
+      ]
+    },
     {
       v: '1.54.1', title: 'Quicker set-up',
       lines: [
