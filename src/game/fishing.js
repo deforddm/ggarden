@@ -76,7 +76,8 @@
     /* Fish do not live in the tidepools - those are for the net. Nor under
        the pond-dipping platform (v1.30): they swim round it. */
     fishable: function (x, y) {
-      return !!this.waterAt(x, y) && !(GG.World.dipDeck && GG.World.onDeck(x, y, 4));
+      return !!this.waterAt(x, y) && !(GG.World.dipDeck && GG.World.onDeck(x, y, 4)) &&
+        !(GG.IcePond && GG.IcePond.isIce(x, y));   // v1.42: not onto the ice
     },
 
     eligible: function (water) {
@@ -447,6 +448,7 @@
         var s = this.swimmers[i];
         var sx = s.x - cam.x, sy = s.y - cam.y;
         if (sx < -90 || sy < -90 || sx > GG.view.w + 90 || sy > GG.view.h + 90) continue;
+        if (GG.IcePond && GG.IcePond.w && GG.IcePond.isIce(s.x, s.y)) continue;   // v1.42: out of sight under the shore ice
         var F = s._form || (s._form = this._form(s.def));
         var len = (8 + s.def.shadow * 5.2) * (F.k || 1);
         /* the C-start: for two frames the whole fish is bent into a C */

@@ -497,6 +497,26 @@
       <footer><button class="btn primary grow" id="fw-back" data-close="screen-feeder">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.42: under the ice (src/game/icepond.js fills it) -->
+  <div class="panel hidden" id="screen-ice">
+    <div class="sheet">
+      <header><h2>Under the Ice</h2><button class="x" data-close="screen-ice">&times;</button></header>
+      <div class="body">
+        <div id="ip-card">
+          <canvas id="ip-stage" width="600" height="340"></canvas>
+          <div id="ip-chips"></div>
+          <div id="ip-box">
+            <div id="ip-name"></div>
+            <div id="ip-fact"></div>
+            <div id="ip-more"></div>
+          </div>
+          <div id="ip-say"></div>
+        </div>
+        <div class="note" id="ip-count" style="margin:6px 2px 8px"></div>
+      </div>
+      <footer><button class="btn primary grow" id="ip-back" data-close="screen-ice">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.34: leaf detective (src/game/leaves.js fills it) -->
   <div class="panel hidden" id="screen-leaves">
     <div class="sheet">
@@ -814,6 +834,7 @@
 <script src="src/game/rocks.js"></script>
 <script src="src/game/leaves.js"></script>
 <script src="src/game/feederwatch.js"></script>
+<script src="src/game/icepond.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

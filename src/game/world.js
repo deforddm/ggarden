@@ -2703,6 +2703,7 @@
       c.lineCap = 'round';
       /* strokes of one look are gathered into one path each */
       var glint = this._glintPts || (this._glintPts = []), ng = 0;
+      var ICE = GG.IcePond && GG.IcePond.w ? GG.IcePond : null;   // v1.42: no ripples on the ice
       c.beginPath();
       var nWave = 0;
       for (var pass = 0; pass < 2; pass++) {
@@ -2715,6 +2716,7 @@
             var i = this.maskIndex(x, y);
             var k = M[i];
             if (k === NONE) continue;
+            if (ICE && k === POND && ICE.isIce(x, y)) continue;
             var sx = x - cam.x, sy = y - cam.y;
             var h = GG.hash2(x / step | 0, y / step | 0, 5);
             var edge = dS[i];

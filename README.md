@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.41.0)
+## Since v1.24 (to v1.42.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -150,6 +150,17 @@ checks something happens.
   kind seen at one time, the Project FeederWatch rule (sources in the
   file). The answer is computed from the visits. First count each game day
   pays 3 a kind right plus 5 for all; `Save.data.feeder`.
+* **Smoother plants and stones (v1.41.1)** - each stamped prop remembers its
+  last picture under a Symbol key (`propart.js`), so the key is not worked
+  out again every frame; forgotten pictures are marked `dead`.
+* **Under the ice (v1.42)** - `src/game/icepond.js` (`GG.IcePond`). With
+  `Snow.level >= 0.45` the Lily Pond freezes 2 to 6 water cells out from the
+  bank (Euclidean distance, a little noise on the edge); one picture of the
+  ice, cut to the same outline the ground paints, is drawn after the fish
+  shadows. No ripples, bobber or fish shadows on the ice. By the ice the
+  main button says PEEK: a cross-section card (`#screen-ice`) of five things
+  to tap (ice, water, fish, painted turtle, bullfrog), facts sourced in the
+  file; all five pays 8 once a game day; `Save.data.ice`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

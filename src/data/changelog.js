@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.41.1';
+  GG.VERSION = '1.42.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.42.0', title: 'Under the ice',
+      lines: [
+        'When the snow lies deep, the Lily Pond starts to freeze at its edges. Ice creeps out from the bank, white and cracked near the shore and clearer at its edge, while the middle stays open for fishing.',
+        'Stand on the bank by the ice and the big button says PEEK. Peek under the ice to see who is spending the winter in the pond: fish resting in the deep water, a painted turtle half buried in the mud, and a bullfrog lying on the bottom.',
+        'Tap the ice, the water and each animal to find out how it gets through the winter. Find out about all five for 8 sparkles, once a day.'
+      ]
+    },
     {
       v: '1.41.1', title: 'Smoother plants and stones',
       lines: [

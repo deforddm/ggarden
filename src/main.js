@@ -253,6 +253,7 @@
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     if (GG.Sun) GG.Sun.update();   // v1.40: a solstice or an equinox today
+    if (GG.IcePond) GG.IcePond.update();   // v1.42: the pond freezes at its edges in deep snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
@@ -420,6 +421,13 @@
     if (feedAt && feedAt !== GG.FeederWatch.tapped && GG.Critters.catchableNear(P, 34)) feedAt = null;
     if (feedAt && pickable && pickable === GG.Orchard.wanted) feedAt = null;   // she tapped a flower to pick it
     if (feedAt) { pickable = null; yardAt = null; }
+    /* v1.42: the ice at the edge of the pond to peek under - unless a bug
+       is right there (NET), or she tapped a flower to pick it */
+    var iceAt = (GG.IcePond && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.IcePond.near(P) : null;
+    if (iceAt && GG.Critters.catchableNear(P, 34)) iceAt = null;
+    if (iceAt && pickable && pickable === GG.Orchard.wanted) iceAt = null;
+    if (iceAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -466,6 +474,7 @@
       if (leafAt) { GG.Leaves.act(leafAt); return; }
       if (driftAt) { GG.Snow.act(driftAt); return; }
       if (feedAt) { GG.FeederWatch.act(feedAt); return; }
+      if (iceAt) { GG.IcePond.act(iceAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -517,8 +526,9 @@
             : (leafAt ? GG.Leaves.promptOf(leafAt)
             : (driftAt ? GG.Snow.promptOf(driftAt)
             : (feedAt ? GG.FeederWatch.promptOf()
+            : (iceAt ? GG.IcePond.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -538,6 +548,7 @@
     else if (leafAt) { var ll = GG.Leaves.labelOf(leafAt); setActionLabel(ll[0], ll[1]); }
     else if (driftAt) { var sl = GG.Snow.labelOf(driftAt); setActionLabel(sl[0], sl[1]); }
     else if (feedAt) { var fl = GG.FeederWatch.labelOf(); setActionLabel(fl[0], fl[1]); }
+    else if (iceAt) { var il = GG.IcePond.labelOf(); setActionLabel(il[0], il[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -552,6 +563,7 @@
     canvas._vw = GG.view.w;
     W.drawWater(ctx, cam, t, GG.view.w, GG.view.h);
     GG.Fishing.drawShadows(ctx, cam, t);
+    if (GG.IcePond) GG.IcePond.draw(ctx, cam, GG.view.w, GG.view.h);   // v1.42: ice at the pond's edge
     W.drawBridge(ctx, cam, t);
     W.drawProps(ctx, cam, GG.view.w, GG.view.h, t, 'flat');
     if (GG.FX) { GG.FX.update(t, cam, GG.view.w, GG.view.h); GG.FX.drawGround(ctx, cam, t, GG.view.w, GG.view.h); }   // v1.20 art
@@ -1753,6 +1765,7 @@
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
     if (GG.FeederWatch) GG.FeederWatch.init();   // v1.41: Feeder Watch
+    if (GG.IcePond) GG.IcePond.init();   // v1.42: under the ice
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
     GG.UI.openPanels.push('screen-title');
