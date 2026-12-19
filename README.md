@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.48.1)
+## Since v1.24 (to v1.49.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -285,6 +285,22 @@ checks something happens.
   chunks are fully opaque: `tests146/chunk-alpha.js`). `World.propBuckets`
   uses number keys for the logs, rocks and leaves lookups (props identical:
   `tests146/props-sig.js`). World frames identical apart from bug-leg edges.
+* **Measuring the snow (v1.49)** - `src/game/snowdepth.js`
+  (`GG.SnowDepth`), card `#screen-snowdepth`. In winter (`Snow.season()`) a
+  snow board with a red flag and a measuring stick stand at the nearest open
+  spot 300-700 px from the house (clear of the cottage, beds, every yard
+  slot, water and anything but flowers and tufts; 180,-360 from the house in
+  the real world). Flowers and tufts just in front of it are taken out of
+  `W.props` in winter so the board shows. With snow at 0.1 or deeper,
+  MEASURE opens three spots, each `level x 12` inches give or take 18%, to
+  the half inch; she taps the stick (snapped to half inches, buttons nudge
+  by half an inch), wrong once gives the eye-level tip, twice a range,
+  three times the answer. The card shows the sum and the share by three,
+  rounded to the nearest half inch, and the notebook keeps ten days.
+  Sparkles: 4 the first time, 1 each new day, 1 for all three right first
+  time (once a day). Sources: CoCoRaHS "Measuring Snow", NSIDC, NCAR & UCAR
+  News, Colorado State University, NWS Pendleton. `Save.data.snowdepth`;
+  `tests146/depth.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

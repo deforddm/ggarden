@@ -261,6 +261,7 @@
     if (GG.OwlProwl) GG.OwlProwl.update(dt);   // v1.46: owls calling on winter nights
     if (GG.Sledge) GG.Sledge.update(dt);   // v1.47: a sledge waiting on the Pebble Hills
     if (GG.WinterBath) GG.WinterBath.update(dt);   // v1.48: birds drinking at the bird bath in winter
+    if (GG.SnowDepth) GG.SnowDepth.update(dt);   // v1.49: the snow board and measuring stick
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
@@ -285,6 +286,8 @@
       else if (GG.Snow && (tapDrift = GG.Snow.at(tap.x, tap.y))) { var sf = GG.Snow.front(tapDrift, P); GG.Input.walkTo(sf.x, sf.y); GG.Snow.tapped = tapDrift; }
       /* v1.47: and a tap on the waiting sledge walks her up to it */
       else if (GG.Sledge && GG.Sledge.at(tap.x, tap.y)) { var sl0 = GG.Sledge.where(); GG.Input.walkTo(sl0.x, sl0.y + 30); }
+      /* v1.49: and a tap on the snow board walks her up to it */
+      else if (GG.SnowDepth && GG.SnowDepth.at(tap.x, tap.y)) { var sd0 = GG.SnowDepth.where(); GG.Input.walkTo(sd0.x - 34, sd0.y + 30); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -471,6 +474,12 @@
     if (bathAt && GG.Critters.catchableNear(P, 34)) bathAt = null;
     if (bathAt && pickable && pickable === GG.Orchard.wanted) bathAt = null;
     if (bathAt) { pickable = null; yardAt = null; }
+    /* v1.49: the snow board and measuring stick near the house, in winter */
+    var depthAt = (GG.SnowDepth && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.SnowDepth.near(P) : null;
+    if (depthAt && GG.Critters.catchableNear(P, 34)) depthAt = null;
+    if (depthAt && pickable && pickable === GG.Orchard.wanted) depthAt = null;
+    if (depthAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -523,6 +532,7 @@
       if (owlAt) { GG.OwlProwl.act(owlAt); return; }
       if (sledAt) { GG.Sledge.act(sledAt); return; }
       if (bathAt) { GG.WinterBath.act(bathAt); return; }
+      if (depthAt) { GG.SnowDepth.act(depthAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -580,8 +590,9 @@
             : (owlAt ? GG.OwlProwl.promptOf()
             : (sledAt ? GG.Sledge.promptOf()
             : (bathAt ? GG.WinterBath.promptOf()
+            : (depthAt ? GG.SnowDepth.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -607,6 +618,7 @@
     else if (owlAt) { var owl = GG.OwlProwl.labelOf(); setActionLabel(owl[0], owl[1]); }
     else if (sledAt) { var sll = GG.Sledge.labelOf(); setActionLabel(sll[0], sll[1]); }
     else if (bathAt) { var wbl = GG.WinterBath.labelOf(); setActionLabel(wbl[0], wbl[1]); }
+    else if (depthAt) { var sdl = GG.SnowDepth.labelOf(); setActionLabel(sdl[0], sdl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -647,6 +659,7 @@
     if (GG.Beds) GG.Beds.collect(drawables, cam);   // v1.25: her garden beds
     if (GG.Snow) GG.Snow.collect(drawables, cam);   // v1.35: her snowmen
     if (GG.ConeFeeder) GG.ConeFeeder.collect(drawables, cam);   // v1.45: her pine cone feeders
+    if (GG.SnowDepth) GG.SnowDepth.collect(drawables, cam);   // v1.49: the snow board and measuring stick
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -664,6 +677,8 @@
         GG.Snow.drawEntry(ctx, d, cam);
       } else if (d.cone) {
         GG.ConeFeeder.drawEntry(ctx, d, cam, t);
+      } else if (d.sdepth) {
+        GG.SnowDepth.drawEntry(ctx, d, cam);
       } else {
         var p = d.p, fn = GG.Props[p.type];
         if (!fn) continue;
@@ -1838,6 +1853,7 @@
     if (GG.ConeFeeder) GG.ConeFeeder.init();   // v1.45: pine cone feeders
     if (GG.Sledge) GG.Sledge.init();   // v1.47: sledging
     if (GG.WinterBath) GG.WinterBath.init();   // v1.48: the bird bath in winter
+    if (GG.SnowDepth) GG.SnowDepth.init();   // v1.49: measuring the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
     GG.UI.openPanels.push('screen-title');

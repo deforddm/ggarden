@@ -1258,6 +1258,19 @@ ul.tips li{margin-bottom:3px}
 #wb-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 2px}
 #wb-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #wb-facts li{margin-bottom:4px}
+/* v1.49: measuring the snow */
+#sm-stage{display:block;margin:0 auto;width:min(100%, calc(46vh * 600 / 420));height:auto;border-radius:14px;background:#eef4fb;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+#sm-spots{display:flex;gap:6px;justify-content:center;margin:8px 0 2px;flex-wrap:wrap}
+.sm-spot{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eef4fb;color:#5a6a84}
+.sm-spot.cur{background:#ffe3e1;color:#c23a33}
+.sm-spot.done{background:#dcf2dc;color:#2f7a3a}
+#sm-say{font-size:15px;font-weight:800;line-height:1.4;margin:6px 0 4px}
+#sm-ctrl{display:flex;gap:8px;margin:6px 0 8px}
+#sm-ctrl .btn{min-width:64px}
+#sm-sum{font-size:14px;line-height:1.5;background:#fff8e6;border-radius:12px;padding:8px 12px;margin:4px 0 8px}
+#sm-sum .sm-big{font-weight:800;font-size:15px;margin-top:4px}
+#sm-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sm-facts li{margin-bottom:4px}
 /* v1.47: the sledging card - the hill fits the screen, and a finger on it steers */
 #sl-stage{display:block;margin:0 auto;width:min(100%, calc(54vh * 600 / 760));height:auto;border-radius:14px;background:#eef4fb;touch-action:none;-webkit-user-select:none;user-select:none}
 #sl-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px}

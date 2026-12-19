@@ -516,6 +516,22 @@
       <footer><button class="btn primary grow" data-close="screen-bath">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.49: measuring the snow (src/game/snowdepth.js fills it) -->
+  <div class="panel hidden" id="screen-snowdepth">
+    <div class="sheet">
+      <header><h2>Measuring the Snow</h2><button class="x" data-close="screen-snowdepth">&times;</button></header>
+      <div class="body">
+        <canvas id="sm-stage" width="600" height="420"></canvas>
+        <div id="sm-spots"></div>
+        <div id="sm-say"></div>
+        <div id="sm-ctrl"><button class="btn" id="sm-down">&minus; &frac12;</button><button class="btn" id="sm-up">+ &frac12;</button><button class="btn primary grow" id="sm-write">Write it down</button></div>
+        <div id="sm-sum" class="hidden"></div>
+        <div class="favhead">Measuring snow like a weather watcher</div>
+        <ul id="sm-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-snowdepth">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.47: sledging down the Pebble Hills (src/game/sledge.js fills it) -->
   <div class="panel hidden" id="screen-sledge">
     <div class="sheet">
@@ -902,6 +918,7 @@
 <script src="src/game/owlprowl.js"></script>
 <script src="src/game/sledge.js"></script>
 <script src="src/game/winterbath.js"></script>
+<script src="src/game/snowdepth.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

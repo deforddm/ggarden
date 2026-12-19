@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.48.1';
+  GG.VERSION = '1.49.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.49.0', title: 'Measuring the snow',
+      lines: [
+        'In winter a snow station stands out in the open behind your house: a square white snow board with a little red flag, and a measuring stick. When snow is lying, stand by it and the big button says MEASURE.',
+        'Push the stick down to the ground in three places, and tap where the top of the snow meets it, to the nearest half inch. Bend down so your eye is level with the snow, or you will read it wrong! Then the card helps you work out the average, and it goes in your snow notebook.',
+        'Your first measurement is worth 4 sparkles, then 1 each new day, and 1 more when all three readings are right first time. The card tells you how real weather volunteers measure snow, and why fresh snow keeps the ground warm.'
+      ]
+    },
     {
       v: '1.48.1', title: 'Fewer drawing steps',
       lines: [
