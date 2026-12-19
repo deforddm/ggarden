@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.47.1';
+  GG.VERSION = '1.48.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.48.0', title: 'Water for winter birds',
+      lines: [
+        'When it is cold enough for the snow to lie, the bird bath in Bird Town freezes solid every night. Stand by it and the big button says REFILL: you lift out the ice, pour in fresh water, and put in some dark stones and a stick for the birds to stand on.',
+        'Then, while you are nearby, the birds come down to drink: dark-eyed juncos, chickadees, red-breasted nuthatches, and American goldfinches in their plain brown winter feathers.',
+        'Your first morning is worth 4 sparkles, every morning after that 1, and you get 1 more for each kind of bird you see drinking there. A card tells you why fresh water helps birds in winter, and what never to put in a bird bath.'
+      ]
+    },
     {
       v: '1.47.1', title: 'Quicker on the way back',
       lines: [

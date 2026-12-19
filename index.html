@@ -502,6 +502,20 @@
       <footer><button class="btn primary grow" id="fw-back" data-close="screen-feeder">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.48: water for winter birds (src/game/winterbath.js fills it) -->
+  <div class="panel hidden" id="screen-bath">
+    <div class="sheet">
+      <header><h2>Water for Winter Birds</h2><button class="x" data-close="screen-bath">&times;</button></header>
+      <div class="body">
+        <canvas id="wb-stage" width="600" height="300"></canvas>
+        <div id="wb-say"></div>
+        <div class="favhead">Why it helps</div>
+        <ul id="wb-facts"></ul>
+        <div class="note" id="wb-count" style="margin:6px 2px 8px"></div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bath">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.47: sledging down the Pebble Hills (src/game/sledge.js fills it) -->
   <div class="panel hidden" id="screen-sledge">
     <div class="sheet">
@@ -887,6 +901,7 @@
 <script src="src/game/conefeeder.js"></script>
 <script src="src/game/owlprowl.js"></script>
 <script src="src/game/sledge.js"></script>
+<script src="src/game/winterbath.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

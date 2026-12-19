@@ -260,6 +260,7 @@
     if (GG.ConeFeeder) GG.ConeFeeder.update(dt);   // v1.45: birds at her pine cone feeders
     if (GG.OwlProwl) GG.OwlProwl.update(dt);   // v1.46: owls calling on winter nights
     if (GG.Sledge) GG.Sledge.update(dt);   // v1.47: a sledge waiting on the Pebble Hills
+    if (GG.WinterBath) GG.WinterBath.update(dt);   // v1.48: birds drinking at the bird bath in winter
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
@@ -464,6 +465,12 @@
     if (sledAt && GG.Critters.catchableNear(P, 34)) sledAt = null;
     if (sledAt && pickable && pickable === GG.Orchard.wanted) sledAt = null;
     if (sledAt) { pickable = null; yardAt = null; }
+    /* v1.48: the frozen bird bath in Bird Town */
+    var bathAt = (GG.WinterBath && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.WinterBath.near(P) : null;
+    if (bathAt && GG.Critters.catchableNear(P, 34)) bathAt = null;
+    if (bathAt && pickable && pickable === GG.Orchard.wanted) bathAt = null;
+    if (bathAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -515,6 +522,7 @@
       if (coneAt) { GG.ConeFeeder.act(coneAt); return; }
       if (owlAt) { GG.OwlProwl.act(owlAt); return; }
       if (sledAt) { GG.Sledge.act(sledAt); return; }
+      if (bathAt) { GG.WinterBath.act(bathAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -571,8 +579,9 @@
             : (coneAt ? GG.ConeFeeder.promptOf(coneAt)
             : (owlAt ? GG.OwlProwl.promptOf()
             : (sledAt ? GG.Sledge.promptOf()
+            : (bathAt ? GG.WinterBath.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -597,6 +606,7 @@
     else if (coneAt) { var cfl = GG.ConeFeeder.labelOf(coneAt); setActionLabel(cfl[0], cfl[1]); }
     else if (owlAt) { var owl = GG.OwlProwl.labelOf(); setActionLabel(owl[0], owl[1]); }
     else if (sledAt) { var sll = GG.Sledge.labelOf(); setActionLabel(sll[0], sll[1]); }
+    else if (bathAt) { var wbl = GG.WinterBath.labelOf(); setActionLabel(wbl[0], wbl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1824,6 +1834,7 @@
     if (GG.IcePond) GG.IcePond.init();   // v1.42: under the ice
     if (GG.ConeFeeder) GG.ConeFeeder.init();   // v1.45: pine cone feeders
     if (GG.Sledge) GG.Sledge.init();   // v1.47: sledging
+    if (GG.WinterBath) GG.WinterBath.init();   // v1.48: the bird bath in winter
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
     GG.UI.openPanels.push('screen-title');

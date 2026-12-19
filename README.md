@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.47.1)
+## Since v1.24 (to v1.48.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -260,6 +260,18 @@ checks something happens.
   sway functions fill one shared array (`sway3`) instead of making one per
   plant per frame, and `sortedProps` fills its list in place. Ground
   pictures on the long walk (482) and world frames (16) are identical.
+* **Water for winter birds (v1.48)** - `src/game/winterbath.js`
+  (`GG.WinterBath`), card `#screen-bath`. In winter with snow at 0.3 or
+  deeper, every bird bath is frozen until refilled that game day (ice drawn
+  over the basin by `decorate`, which wraps `P.birdBath`; the plain paint is
+  `P.birdBath._plain`). REFILL by the bath (reach 62) marks it filled for
+  today: dark stones, a stick, the lifted ice on the snow. By day, while she
+  is within 430 px, up to two birds at a time (junco, chickadee, goldfinch in
+  winter colours, nuthatch) fly to the rim or the stick and sip. Sparkles:
+  4 the first morning, 1 each new morning, 1 per new kind seen drinking.
+  Sources: The Nature Conservancy (Cool Green Science), National Wildlife
+  Federation, Cornell Lab (All About Birds). `Save.data.bath`;
+  `tests146/bath.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

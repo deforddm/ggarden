@@ -1253,6 +1253,11 @@ ul.tips li{margin-bottom:3px}
 #cf-fact{font-size:13px;line-height:1.45;color:#5a4a2e;background:#fff7e6;border-radius:10px;padding:7px 10px;margin-top:8px}
 #cf-go{margin-top:10px;width:100%}
 
+/* v1.48: the winter bird bath card */
+#wb-stage{width:100%;height:auto;border-radius:14px;display:block;background:#eef5fb}
+#wb-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 2px}
+#wb-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#wb-facts li{margin-bottom:4px}
 /* v1.47: the sledging card - the hill fits the screen, and a finger on it steers */
 #sl-stage{display:block;margin:0 auto;width:min(100%, calc(54vh * 600 / 760));height:auto;border-radius:14px;background:#eef4fb;touch-action:none;-webkit-user-select:none;user-select:none}
 #sl-say{font-size:15px;font-weight:800;line-height:1.4;margin:8px 0 4px}
