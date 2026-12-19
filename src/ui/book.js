@@ -807,6 +807,7 @@
         rows = [['Found in', GG.animalPlaces(def)], ['Out and about', times],
           ['Size', def.measure], ['Rarity', GG.RARITY_NAMES[def.rarity]],
           [def.lookOnly ? 'Met' : 'Said hello', n + ' time' + (n === 1 ? '' : 's')]];
+        if (GG.WINTER && GG.WINTER[def.id]) rows.splice(2, 0, ['In winter', GG.WINTER[def.id]]);   // v1.39
       } else if (isFish) {
         var waters = (def.waters || ['pond']).map(function (w) { return GG.WATER_NAMES[w]; }).join(', ');
         rows = [['Found in', waters], ['Bites', times], ['Size', def.measure],

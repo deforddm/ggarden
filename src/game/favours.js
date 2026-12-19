@@ -113,10 +113,12 @@
       var R = GG.mulberry32(seedOf(day + '|' + (GG.Save.data.name || '')));
       function pick(arr) { return arr[Math.floor(R() * arr.length)]; }
       /* who asks: friends she has made, or else a few who live nearby */
-      var mine = GG.ANIMALS.filter(function (a) { return !a.lookOnly && GG.Save.hasFriend(a.id); });
+      /* v1.39: not one who is asleep or away for the winter */
+      function awake(a) { return !(GG.winterAway && GG.winterAway(a)); }
+      var mine = GG.ANIMALS.filter(function (a) { return !a.lookOnly && GG.Save.hasFriend(a.id) && awake(a); });
       if (mine.length < 3) {
         mine = mine.concat(GG.ANIMALS.filter(function (a) {
-          return !a.lookOnly && mine.indexOf(a) < 0 && a.places && (a.places.indexOf('garden') >= 0 || a.places.indexOf('meadow') >= 0);
+          return !a.lookOnly && mine.indexOf(a) < 0 && awake(a) && a.places && (a.places.indexOf('garden') >= 0 || a.places.indexOf('meadow') >= 0);
         }));
       }
       var who = [];

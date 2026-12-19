@@ -1707,4 +1707,49 @@
   GG.animalPlaces = function (def) {
     return def.places.map(function (p) { return GG.HABITAT_NAMES[p] || p; }).join(', ');
   };
+
+  /* v1.39: the friends who are not out in the winter months (December to
+     February, by the phone's own date), because they sleep through it or
+     fly south. They do not turn up in the wild then; the Friends Book says
+     where they are. Sources:
+     - Washington Department of Fish and Wildlife (WDFW) species pages:
+       little brown myotis ("Hibernation generally occurs from September or
+       October until March or April", in caves, abandoned mines and lava
+       tubes); big brown bat ("Hibernation lasts from November to April",
+       and it "can hibernate in relatively exposed situations in
+       buildings"); hoary bat (winter range "presumed to be located in
+       southern California and Mexico", with "a few records" in winter);
+       yellow-bellied marmot ("hibernate without eating or drinking for
+       seven to eight consecutive months from fall to late spring");
+       western rattlesnake (overwinters in talus and basalt; in the
+       Columbia Basin emerges "in April"); gopher snake (in the Columbia
+       Basin emerges "in late March or early April"); rubber boa
+       ("overwintering sites"); common gartersnake (low elevations: active
+       March to early November, "terrestrial overwintering sites").
+     - WDFW black bear handout: "All black bears hibernate in some form."
+     - Carleton College Cowling Arboretum: painted turtles spend "a long
+       winter beneath the ice".
+     - Audubon Guide to North American Birds: rufous hummingbird "Winters
+       mostly in pine-oak woods in Mexico"; ruby-throated hummingbird
+       winters "from Mexico to Costa Rica or Panama"; violet-green swallow
+       "Very rarely overwinters north of Mexico". */
+  GG.WINTER = {
+    black_bear: 'asleep in a den until spring',
+    painted_turtle: 'down in its pond under the ice until spring',
+    garter_snake: 'tucked away in a winter hiding place on land until spring',
+    gopher_snake: 'tucked away in a winter hiding place until late March or April',
+    rubber_boa: 'tucked away in a winter hiding place until spring',
+    western_rattlesnake: 'in a winter den among the rocks until April',
+    little_brown_bat: 'hibernating in a cave, an old mine or a lava tube until spring',
+    big_brown_bat: 'hibernating from November to April, sometimes in a building',
+    yellow_bellied_marmot: 'hibernating for seven or eight months, from autumn to late spring',
+    hoary_bat: 'gone south, probably to southern California and Mexico',
+    rufous_hummingbird: 'gone south, mostly to the pine and oak woods of Mexico',
+    ruby_hummingbird: 'gone south, somewhere between Mexico and Costa Rica or Panama',
+    violet_green_swallow: 'gone south: almost none stay north of Mexico'
+  };
+  /* is this friend away for the winter right now? */
+  GG.winterAway = function (def) {
+    return !!(def && GG.WINTER[def.id] && GG.Snow && GG.Snow.season());
+  };
 })(window.GG = window.GG || {});

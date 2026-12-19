@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.38.0)
+## Since v1.24 (to v1.39.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -131,6 +131,12 @@ checks something happens.
   while the arms and legs sweep, then she steps out; 5 sparkles for the
   first three of a snowfall, `Save.data.angels`, a snow fact. Angels melt
   with the snow (`Snow.angels`, at most 8).
+* **Who is out in winter (v1.39)** - `GG.WINTER` in `src/data/animals.js`
+  (sources in the comment above it) lists 13 friends that hibernate or
+  migrate. `GG.winterAway(def)` is true for them from December to February
+  (`Snow.season()`): they are left out of `Friends.eligible`, out of who
+  asks a favour, yard bats roost all night, and the Friends Book shows an
+  "In winter" line all year.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

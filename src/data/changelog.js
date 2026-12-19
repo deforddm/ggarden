@@ -6,9 +6,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.38.0';
+  GG.VERSION = '1.39.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.39.0', title: 'Who is out in winter',
+      lines: [
+        'From December to February, the friends who sleep through the winter or fly south for it no longer turn up in the wild. Black bears, marmots, little brown bats and big brown bats are hibernating, the snakes are tucked away in their winter hiding places, and painted turtles are down in their ponds under the ice.',
+        'Rufous and ruby-throated hummingbirds, violet-green swallows and hoary bats have flown south, some of them all the way to Mexico or Central America.',
+        'Every one of them has a new In winter line in the Friends Book that tells you where it is, and they all come back in spring.',
+        'Bats living in your yard sleep through the winter nights too.'
+      ]
+    },
     {
       v: '1.38.0', title: 'Snow angels',
       lines: [

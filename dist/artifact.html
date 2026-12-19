@@ -3679,9 +3679,18 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.38.0';
+  GG.VERSION = '1.39.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.39.0', title: 'Who is out in winter',
+      lines: [
+        'From December to February, the friends who sleep through the winter or fly south for it no longer turn up in the wild. Black bears, marmots, little brown bats and big brown bats are hibernating, the snakes are tucked away in their winter hiding places, and painted turtles are down in their ponds under the ice.',
+        'Rufous and ruby-throated hummingbirds, violet-green swallows and hoary bats have flown south, some of them all the way to Mexico or Central America.',
+        'Every one of them has a new In winter line in the Friends Book that tells you where it is, and they all come back in spring.',
+        'Bats living in your yard sleep through the winter nights too.'
+      ]
+    },
     {
       v: '1.38.0', title: 'Snow angels',
       lines: [
@@ -8887,6 +8896,51 @@ ul.tips li{margin-bottom:3px}
   /* Which family lives where, for the Friends Book */
   GG.animalPlaces = function (def) {
     return def.places.map(function (p) { return GG.HABITAT_NAMES[p] || p; }).join(', ');
+  };
+
+  /* v1.39: the friends who are not out in the winter months (December to
+     February, by the phone's own date), because they sleep through it or
+     fly south. They do not turn up in the wild then; the Friends Book says
+     where they are. Sources:
+     - Washington Department of Fish and Wildlife (WDFW) species pages:
+       little brown myotis ("Hibernation generally occurs from September or
+       October until March or April", in caves, abandoned mines and lava
+       tubes); big brown bat ("Hibernation lasts from November to April",
+       and it "can hibernate in relatively exposed situations in
+       buildings"); hoary bat (winter range "presumed to be located in
+       southern California and Mexico", with "a few records" in winter);
+       yellow-bellied marmot ("hibernate without eating or drinking for
+       seven to eight consecutive months from fall to late spring");
+       western rattlesnake (overwinters in talus and basalt; in the
+       Columbia Basin emerges "in April"); gopher snake (in the Columbia
+       Basin emerges "in late March or early April"); rubber boa
+       ("overwintering sites"); common gartersnake (low elevations: active
+       March to early November, "terrestrial overwintering sites").
+     - WDFW black bear handout: "All black bears hibernate in some form."
+     - Carleton College Cowling Arboretum: painted turtles spend "a long
+       winter beneath the ice".
+     - Audubon Guide to North American Birds: rufous hummingbird "Winters
+       mostly in pine-oak woods in Mexico"; ruby-throated hummingbird
+       winters "from Mexico to Costa Rica or Panama"; violet-green swallow
+       "Very rarely overwinters north of Mexico". */
+  GG.WINTER = {
+    black_bear: 'asleep in a den until spring',
+    painted_turtle: 'down in its pond under the ice until spring',
+    garter_snake: 'tucked away in a winter hiding place on land until spring',
+    gopher_snake: 'tucked away in a winter hiding place until late March or April',
+    rubber_boa: 'tucked away in a winter hiding place until spring',
+    western_rattlesnake: 'in a winter den among the rocks until April',
+    little_brown_bat: 'hibernating in a cave, an old mine or a lava tube until spring',
+    big_brown_bat: 'hibernating from November to April, sometimes in a building',
+    yellow_bellied_marmot: 'hibernating for seven or eight months, from autumn to late spring',
+    hoary_bat: 'gone south, probably to southern California and Mexico',
+    rufous_hummingbird: 'gone south, mostly to the pine and oak woods of Mexico',
+    ruby_hummingbird: 'gone south, somewhere between Mexico and Costa Rica or Panama',
+    violet_green_swallow: 'gone south: almost none stay north of Mexico'
+  };
+  /* is this friend away for the winter right now? */
+  GG.winterAway = function (def) {
+    return !!(def && GG.WINTER[def.id] && GG.Snow && GG.Snow.season());
   };
 })(window.GG = window.GG || {});
 
@@ -41454,6 +41508,7 @@ ul.tips li{margin-bottom:3px}
         var a = GG.ANIMALS[i];
         if (a.places.indexOf(place) < 0) continue;
         if (a.times.indexOf('any') < 0 && a.times.indexOf(phase) < 0) continue;
+        if (GG.winterAway && GG.winterAway(a)) continue;   // v1.39: asleep or gone south for the winter
         out.push({ a: a, w: 1 / Math.pow(a.rarity, 1.7) });
       }
       return out;
@@ -44150,8 +44205,9 @@ ul.tips li{margin-bottom:3px}
       a.away = comp === def.id;           // out walking with her today
       var b = this.box(e, def);
       var fly = !!FLY[fam];
-      /* bats sleep the day away: tucked up under the back rail */
-      if (fam === 'bat' && !night) {
+      /* bats sleep the day away: tucked up under the back rail. v1.39: and
+         in the winter months they sleep all night too */
+      if (fam === 'bat' && (!night || (GG.winterAway && GG.winterAway(def)))) {
         a.roost = true; a.gait = 0;
         a.x += (GG.clamp(a.x, b.x0, b.x1) - a.x);
         a.y += (e.y0 + 3 - a.y) * Math.min(1, dt * 2);
@@ -53444,6 +53500,7 @@ ul.tips li{margin-bottom:3px}
         rows = [['Found in', GG.animalPlaces(def)], ['Out and about', times],
           ['Size', def.measure], ['Rarity', GG.RARITY_NAMES[def.rarity]],
           [def.lookOnly ? 'Met' : 'Said hello', n + ' time' + (n === 1 ? '' : 's')]];
+        if (GG.WINTER && GG.WINTER[def.id]) rows.splice(2, 0, ['In winter', GG.WINTER[def.id]]);   // v1.39
       } else if (isFish) {
         var waters = (def.waters || ['pond']).map(function (w) { return GG.WATER_NAMES[w]; }).join(', ');
         rows = [['Found in', waters], ['Bites', times], ['Size', def.measure],
@@ -57267,10 +57324,12 @@ ul.tips li{margin-bottom:3px}
       var R = GG.mulberry32(seedOf(day + '|' + (GG.Save.data.name || '')));
       function pick(arr) { return arr[Math.floor(R() * arr.length)]; }
       /* who asks: friends she has made, or else a few who live nearby */
-      var mine = GG.ANIMALS.filter(function (a) { return !a.lookOnly && GG.Save.hasFriend(a.id); });
+      /* v1.39: not one who is asleep or away for the winter */
+      function awake(a) { return !(GG.winterAway && GG.winterAway(a)); }
+      var mine = GG.ANIMALS.filter(function (a) { return !a.lookOnly && GG.Save.hasFriend(a.id) && awake(a); });
       if (mine.length < 3) {
         mine = mine.concat(GG.ANIMALS.filter(function (a) {
-          return !a.lookOnly && mine.indexOf(a) < 0 && a.places && (a.places.indexOf('garden') >= 0 || a.places.indexOf('meadow') >= 0);
+          return !a.lookOnly && mine.indexOf(a) < 0 && awake(a) && a.places && (a.places.indexOf('garden') >= 0 || a.places.indexOf('meadow') >= 0);
         }));
       }
       var who = [];

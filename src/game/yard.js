@@ -500,8 +500,9 @@
       a.away = comp === def.id;           // out walking with her today
       var b = this.box(e, def);
       var fly = !!FLY[fam];
-      /* bats sleep the day away: tucked up under the back rail */
-      if (fam === 'bat' && !night) {
+      /* bats sleep the day away: tucked up under the back rail. v1.39: and
+         in the winter months they sleep all night too */
+      if (fam === 'bat' && (!night || (GG.winterAway && GG.winterAway(def)))) {
         a.roost = true; a.gait = 0;
         a.x += (GG.clamp(a.x, b.x0, b.x1) - a.x);
         a.y += (e.y0 + 3 - a.y) * Math.min(1, dt * 2);

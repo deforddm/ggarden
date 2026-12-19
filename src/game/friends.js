@@ -111,6 +111,7 @@
         var a = GG.ANIMALS[i];
         if (a.places.indexOf(place) < 0) continue;
         if (a.times.indexOf('any') < 0 && a.times.indexOf(phase) < 0) continue;
+        if (GG.winterAway && GG.winterAway(a)) continue;   // v1.39: asleep or gone south for the winter
         out.push({ a: a, w: 1 / Math.pow(a.rarity, 1.7) });
       }
       return out;
