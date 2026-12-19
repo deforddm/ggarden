@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.65.0)
+## Since v1.24 (to v1.65.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -662,6 +662,17 @@ checks something happens.
   all, hinted }; 3 sparkles a new feather, 1 a known one, 5 for all ten.
   Sources in the file (USFWS Feather Atlas; Cornell Lab; NPS; Audubon).
   `tests165/feathers.js` (outside the repo).
+* **A quicker first moment (v1.65.1)** - from the title's third frame,
+  once the plants above have put the props in order, `warmStart` makes one
+  cached list a frame (`WARM_CACHES` in main.js: `GG.Sun.today`,
+  `GG.Sun.noon`, `GG.houseBins`, `GG.houseSolid`); each depends only on the
+  date or the props and remakes itself if they change (`tests165/binsame.js`
+  checks the first frame gets exactly a fresh build, with and without
+  habitats). `GG.Feathers.near`/`at` look only near Bird Town, so its spot
+  is not worked out on the first frame; and the ground prewarm waits on a
+  frame that has already had 30 ms of work. Harness: first garden frame
+  about 124 to 112 ms after a 4 s title (207 to 197 after 1 s); frames
+  pixel-identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

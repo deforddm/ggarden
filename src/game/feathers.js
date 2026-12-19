@@ -415,13 +415,21 @@
       this._fallback = !found;
       return this._spot;
     },
+    /* is she (or a tap) anywhere near Bird Town? Until she is, the spot is
+       not worked out at all (v1.65.1) */
+    nearTown: function (x, y) {
+      var B = GG.World && GG.World.BIRDTOWN;
+      return !!B && Math.abs(x - B.cx) < 420 && Math.abs(y - B.cy) < 420;
+    },
     near: function (P) {
+      if (!this.nearTown(P.x, P.y)) return null;
       var s = this.spot();
       if (!s) return null;
       var dx = P.x - s.x, dy = (P.y - (s.y + 12)) * 1.2;
       return dx * dx + dy * dy < REACH * REACH ? s : null;
     },
     at: function (x, y) {
+      if (!this.nearTown(x, y)) return null;
       var s = this.spot();
       return s && x > s.x - 30 && x < s.x + 30 && y > s.y - 26 && y < s.y + 14 ? s : null;
     },

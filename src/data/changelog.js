@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.65.0';
+  GG.VERSION = '1.65.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.65.1', title: 'A quicker first moment',
+      lines: [
+        'While the title is showing, the game now also works out today\u2019s sunrise, sunset and noon, and makes its lists of what is near your house, a little at a time.',
+        'So the first moment in the garden after you press Play has about a tenth less work to do, and every spot and picture is exactly where it was.'
+      ]
+    },
     {
       v: '1.65.0', title: 'The feather finder',
       lines: [

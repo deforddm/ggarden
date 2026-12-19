@@ -1553,12 +1553,25 @@
     /* v1.61.1: and, alongside, the pictures of the plants and stones in
        that view, so the first frames in the garden only stamp them */
     if (W.warmSprites && W.warmSprites(c0, vw, vh, GG.matOf ? GG.matOf(ctx).a : 0)) busy = true;
+    /* v1.65.1: and, from the title's third frame (after the plants above
+       have put the props in order), one a frame, the lists the first moment
+       in the garden would otherwise make all at once. Each depends only on
+       the date or on the world's props, and is made again by itself if they
+       change, so every answer is exactly what it would have been. */
+    if (++_titleN > 2 && _cacheStep < WARM_CACHES.length) { WARM_CACHES[_cacheStep++](W); busy = true; }
     if (!busy) _warmDone = true;
   }
+  var _cacheStep = 0, _titleN = 0, WARM_CACHES = [
+    function () { if (GG.Sun && GG.Sun.today) GG.Sun.today(); },
+    function () { if (GG.Sun && GG.Sun.noon) GG.Sun.noon(); },
+    function (W) { if (GG.houseBins) GG.houseBins(W); },
+    function (W) { if (GG.houseSolid) GG.houseSolid(W); }
+  ];
 
   /* ---------- loop ---------- */
   function loop(now) {
     requestAnimationFrame(loop);
+    var _frameT0 = performance.now();
     var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
     lastTime = now;
     if (!started) return;
@@ -1610,7 +1623,9 @@
       ctx.restore();
     }
     /* paint the next patch of ground before she walks onto it */
-    if (!paused && scene === 'world' && GG.World.prewarm && dt < 0.034) {
+    /* v1.65.1: not on a frame that has already had a lot to do (the very
+       first one in the garden, say): the ground ahead waits a frame */
+    if (!paused && scene === 'world' && GG.World.prewarm && dt < 0.034 && performance.now() - _frameT0 < 30) {
       var pdx = lastCamX === null ? 0 : cam.x - lastCamX, pdy = lastCamY === null ? 0 : cam.y - lastCamY;
       lastCamX = cam.x; lastCamY = cam.y;
       GG.World.prewarm(cam, GG.view.w, GG.view.h, pdx, pdy);
