@@ -559,7 +559,7 @@
        round about. */
     nearestTree: function (x, y, radius, from) {
       var W = GG.World, best = null, bd = radius || 300;
-      if (!W || !W.grid) return null;
+      if (!W || !W.solidCell) return null;
       var gx = Math.floor(x / 200), gy = Math.floor(y / 200);
       /* which way the dog is, so the squirrel does not pick a tree that is
          on the far side of it - nobody runs a chase THROUGH the thing
@@ -568,7 +568,7 @@
       var awayD = from ? GG.dist(x, y, from.x, from.y) : 0;
       for (var i = -2; i <= 2; i++) {
         for (var j = -2; j <= 2; j++) {
-          var cell = W.grid[(gx + i) + ',' + (gy + j)];
+          var cell = W.solidCell(gx + i, gy + j);   // v1.50.1
           if (!cell) continue;
           for (var k = 0; k < cell.length; k++) {
             var p = cell[k];
@@ -594,11 +594,11 @@
       var tree = this.nearestTree(x, y, 420, from);
       if (tree) return tree;
       var W = GG.World, best = null, bd = 230;
-      if (!W || !W.grid) return null;
+      if (!W || !W.solidCell) return null;
       var gx = Math.floor(x / 200), gy = Math.floor(y / 200);
       for (var i = -1; i <= 1; i++) {
         for (var j = -1; j <= 1; j++) {
-          var cell = W.grid[(gx + i) + ',' + (gy + j)];
+          var cell = W.solidCell(gx + i, gy + j);   // v1.50.1
           if (!cell) continue;
           for (var k = 0; k < cell.length; k++) {
             var p = cell[k];

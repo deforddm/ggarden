@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.50.0)
+## Since v1.24 (to v1.50.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -323,6 +323,15 @@ checks something happens.
   are found, then 1 each new day. Sources: MSU Extension (Crick 2014),
   Northern Woodlands (Mackay 2014), Illinois DNR. `Save.data.undersnow`;
   `tests146/under.js`.
+* **A lighter world build (v1.50.1)** - `buildWater`'s chamfer passes keep
+  their own counters (they were closure variables) and step the index along
+  the row: 51 to 37 ms steady, the same distances (`tests146/water-same2.js`).
+  `_settleMarsh` files the solids under number keys. The string-keyed solid
+  grid (`World.grid`, kept only for friends.js) is gone: `World.solidCell(gx,
+  gy)` returns the same lists from `gridN`, with bounds checks so no square
+  wraps into the next row (`tests146/trees-same.js`: 11,703 squirrel tree
+  searches give the same answers). World build in the harness 507-521 to
+  468-480 ms; world frames identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

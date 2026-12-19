@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.50.0';
+  GG.VERSION = '1.50.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.50.1', title: 'A lighter world build',
+      lines: [
+        'When the game starts, it builds your whole island: the water, the marsh, the places where tracks and rocks are waiting. Some of that work has been tidied up, so the island is built a little faster each time you open the game.',
+        'The squirrels still run up exactly the same trees when a dog chases them, and everything looks just as it did.'
+      ]
+    },
     {
       v: '1.50.0', title: 'Life under the snow',
       lines: [

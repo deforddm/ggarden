@@ -484,27 +484,41 @@
       var kind = this.mask = new Uint8Array(mw * mh);
       var x, y, i;
       this._fillMask(kind, mw, mh);
+      /* v1.50.1: its own counters (the outer ones lived in the closure, and
+         every read and write of them went through it), and the cell index
+         stepped along the row instead of worked out again: the same sums in
+         the same order, so the same answers */
       function chamfer(test) {
         var d = new Uint16Array(mw * mh);
-        var BIG = 9999, T = new Uint16Array(8);
+        var BIG = 9999, T = new Uint16Array(8), n = d.length, cx, cy, ci, v;
         /* asked once for each of the eight kinds, not once for every cell */
-        for (i = 0; i < 8; i++) T[i] = test(i) ? 0 : BIG;
-        for (i = 0; i < d.length; i++) d[i] = T[kind[i]];
-        for (y = 0; y < mh; y++) for (x = 0; x < mw; x++) {
-          i = y * mw + x; var v = d[i];
-          if (x > 0 && d[i - 1] + 1 < v) v = d[i - 1] + 1;
-          if (y > 0 && d[i - mw] + 1 < v) v = d[i - mw] + 1;
-          if (x > 0 && y > 0 && d[i - mw - 1] + 2 < v) v = d[i - mw - 1] + 2;
-          if (x < mw - 1 && y > 0 && d[i - mw + 1] + 2 < v) v = d[i - mw + 1] + 2;
-          d[i] = v;
+        for (ci = 0; ci < 8; ci++) T[ci] = test(ci) ? 0 : BIG;
+        for (ci = 0; ci < n; ci++) d[ci] = T[kind[ci]];
+        for (cy = 0; cy < mh; cy++) {
+          ci = cy * mw;
+          for (cx = 0; cx < mw; cx++, ci++) {
+            v = d[ci];
+            if (cx > 0 && d[ci - 1] + 1 < v) v = d[ci - 1] + 1;
+            if (cy > 0) {
+              if (d[ci - mw] + 1 < v) v = d[ci - mw] + 1;
+              if (cx > 0 && d[ci - mw - 1] + 2 < v) v = d[ci - mw - 1] + 2;
+              if (cx < mw - 1 && d[ci - mw + 1] + 2 < v) v = d[ci - mw + 1] + 2;
+            }
+            d[ci] = v;
+          }
         }
-        for (y = mh - 1; y >= 0; y--) for (x = mw - 1; x >= 0; x--) {
-          i = y * mw + x; var v2 = d[i];
-          if (x < mw - 1 && d[i + 1] + 1 < v2) v2 = d[i + 1] + 1;
-          if (y < mh - 1 && d[i + mw] + 1 < v2) v2 = d[i + mw] + 1;
-          if (x < mw - 1 && y < mh - 1 && d[i + mw + 1] + 2 < v2) v2 = d[i + mw + 1] + 2;
-          if (x > 0 && y < mh - 1 && d[i + mw - 1] + 2 < v2) v2 = d[i + mw - 1] + 2;
-          d[i] = v2;
+        for (cy = mh - 1; cy >= 0; cy--) {
+          ci = cy * mw + mw - 1;
+          for (cx = mw - 1; cx >= 0; cx--, ci--) {
+            v = d[ci];
+            if (cx < mw - 1 && d[ci + 1] + 1 < v) v = d[ci + 1] + 1;
+            if (cy < mh - 1) {
+              if (d[ci + mw] + 1 < v) v = d[ci + mw] + 1;
+              if (cx < mw - 1 && d[ci + mw + 1] + 2 < v) v = d[ci + mw + 1] + 2;
+              if (cx > 0 && d[ci + mw - 1] + 2 < v) v = d[ci + mw - 1] + 2;
+            }
+            d[ci] = v;
+          }
         }
         return d;
       }
@@ -600,7 +614,7 @@
     build: function () {
       this._bioMemo = null;   // v1.47.1: the painted places are worked out afresh for a new world
       this.buildWater();
-      this.props = []; this.solids = []; this.grid = {}; this.gridN = []; this._colliders = [];
+      this.props = []; this.solids = []; this.gridN = []; this._colliders = [];
       var rnd = GG.mulberry32(20260912);
       var self = this;
 
@@ -919,20 +933,24 @@
       this.reindex();
     },
 
-    /* the solid props go into a 200 px grid for the collision test. Both a
-       string-keyed one (friends.js walks it) and a numbered one (blocked()
-       is called thousands of times a frame) are kept. */
+    /* the solid props go into a 200 px grid for the collision test
+       (blocked() is called thousands of times a frame). v1.50.1: the second
+       grid with a string for every key, kept only for friends.js, has gone:
+       friends.js asks solidCell for the very same lists. */
     _addSolid: function (p) {
       this.solids.push(p);
       var gx = Math.floor(p.x / GS), gy = Math.floor(p.y / GS);
-      var key = gx + ',' + gy;
-      (this.grid[key] = this.grid[key] || []).push(p);
       var n = gkey(gx, gy);
       (this.gridN[n] = this.gridN[n] || []).push(p);
     },
+    /* the solid things filed in one 200 px square of the grid, or null */
+    solidCell: function (gx, gy) {
+      if (gx + GPAD < 0 || gx + GPAD >= GCOLS || gy + GPAD < 0) return null;
+      return this.gridN[gkey(gx, gy)] || null;
+    },
     /* rebuild the collision lists from this.props (after props are taken out) */
     _rebuildSolids: function () {
-      this.solids = []; this.grid = {}; this.gridN = [];
+      this.solids = []; this.gridN = [];
       for (var i = 0; i < this.props.length; i++) if (this.props[i].solid) this._addSolid(this.props[i]);
       var C = this._colliders || [];
       for (var j = 0; j < C.length; j++) this._addSolid(C[j]);
@@ -1053,7 +1071,7 @@
         /* v1.32.1: only the solid things in the squares round here, not all of them */
         var gx = Math.floor(x / SB), gy = Math.floor(y / SB);
         for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
-          var S = sBin[a + ',' + b];
+          var S = sBin.get((a + 512) * 4096 + (b + 512));   // v1.50.1: a number for a key, not a new string
           if (!S) continue;
           for (var j = 0; j < S.length; j++) {
             var q = S[j];
@@ -1066,10 +1084,10 @@
       }
       /* the solid things, sorted into squares bigger than the 120 px reach above
          (none of them move while this runs: the ones that do are skipped) */
-      var SB = 128, sBin = {};
+      var SB = 128, sBin = new Map();
       self.solids.forEach(function (q) {
-        var key = Math.floor(q.x / SB) + ',' + Math.floor(q.y / SB);
-        (sBin[key] = sBin[key] || []).push(q);
+        var key = (Math.floor(q.x / SB) + 512) * 4096 + (Math.floor(q.y / SB) + 512), L = sBin.get(key);
+        if (L) L.push(q); else sBin.set(key, [q]);
       });
       function fits(p, x, y, relaxed) {
         var d = edgeDepth(x, y);
