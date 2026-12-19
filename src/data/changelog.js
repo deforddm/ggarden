@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.71.0';
+  GG.VERSION = '1.71.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.71.1', title: 'A smoother step into the garden',
+      lines: [
+        'The first moment in the garden used to work out where ten of the things to do are, all at once: the holes in the snow, the shadow stick, the old nests, the seed tower and more.',
+        'Now the game works them out one at a time while the title screen is showing, so stepping into the garden is smoother. Every one of them is exactly where it was.'
+      ]
+    },
     {
       v: '1.71.0', title: 'The sock walk',
       lines: [

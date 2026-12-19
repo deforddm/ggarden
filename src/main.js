@@ -1647,7 +1647,21 @@
     function (W) { if (GG.houseBins) GG.houseBins(W); },
     function (W) { if (GG.houseSolid) GG.houseSolid(W); },
     /* v1.67.1: the place at each spot round the house, a few ms a frame */
-    function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); }
+    function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); },
+    /* v1.71.1: and the places of the things to do that the first moment in
+       the garden would otherwise work out all at once, one a frame, in the
+       order it would. Each is kept until the props change (or, for the
+       owl pellets, the day), so every one is exactly where it would be. */
+    function () { if (GG.UnderSnow && GG.UnderSnow.holes) GG.UnderSnow.holes(); },
+    function () { if (GG.Shadow && GG.Shadow.where) GG.Shadow.where(); },
+    function () { if (GG.Nests && GG.Nests.all && GG.Snow && GG.Snow.season && GG.Snow.season()) GG.Nests.all(); },
+    function () { if (GG.SeedTower && GG.SeedTower.where) GG.SeedTower.where(); },
+    function () { if (GG.WinterPlans && GG.WinterPlans.where) GG.WinterPlans.where(); },
+    function () { if (GG.TrailCam && GG.TrailCam.where) GG.TrailCam.where(); },
+    function () { if (GG.Pellets && GG.Pellets.spot) GG.Pellets.spot(); },
+    function () { if (GG.Lichens && GG.Lichens.spot) GG.Lichens.spot(); },
+    function () { if (GG.Clouds && GG.Clouds.spot) GG.Clouds.spot(); },
+    function () { if (GG.Galls && GG.Galls.spot) GG.Galls.spot(); }
   ];
 
   /* ---------- loop ---------- */

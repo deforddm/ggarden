@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.71.0)
+## Since v1.24 (to v1.71.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -856,6 +856,17 @@ checks something happens.
   Extension and HortSense; National Inventors Hall of Fame; King County;
   Minnesota Wildflowers; Colorado Department of Agriculture).
   `tests171/socks.js` (outside the repo).
+* **A smoother step into the garden (v1.71.1)** - `WARM_CACHES` in main.js
+  gets ten more steps, one a title frame after the ring places, in the
+  order the first garden frame would make them: `UnderSnow.holes`,
+  `Shadow.where`, `Nests.all` (in the snowy months), `SeedTower.where`,
+  `WinterPlans.where`, `TrailCam.where`, `Pellets.spot`, `Lichens.spot`,
+  `Clouds.spot` and `Galls.spot`. Each is kept until the props change
+  (the pellets' spot until the day changes), and nothing changes the props
+  between the title and the first garden frame, so every spot is the same
+  (checked with 5 to 60 title frames, three seeds and with habitats). If
+  Play comes first, the rest are made in the first frame as before.
+  Harness: first garden frame 87 to 55 ms; title frames unchanged.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
