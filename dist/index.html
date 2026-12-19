@@ -4041,9 +4041,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.53.0';
+  GG.VERSION = '1.53.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.53.1', title: 'Quicker water',
+      lines: [
+        'When you press Play, the game draws a map of every bit of water on the island, from the sea to the smallest tide pool, and then works out how far every spot is from the shore, the sea, the river and the pools.',
+        'Now it skips the dry land that no water can reach, and does the measuring in simpler sweeps across and down. The water is ready in about half the time, and every pond, beach and riverbank is exactly where it was.'
+      ]
+    },
     {
       v: '1.53.0', title: 'The shadow stick',
       lines: [
@@ -38221,7 +38228,7 @@ ul.tips li{margin-bottom:3px}
       var x, y, i, n, row = 0;
       var sy = new Float64Array(mw);
       for (x = 0; x < mw; x++) sy[x] = shoreY(x * MS + MS / 2);
-      var tp = [], sg = [], mp = [];
+      var tp = [], sg = [], mp = [], span = [], sp = new Int32Array(2 * (TIDEPOOLS.length + FLOW.length + MARSH_POOLS.length + 2));
       for (y = 0; y < mh; y++) {
         var cy = y * MS + MS / 2;
         tp.length = 0; sg.length = 0; mp.length = 0;
@@ -38241,7 +38248,37 @@ ul.tips li{margin-bottom:3px}
           if (Math.abs(cy - m.y) < m.ry * 1.1 + 1) mp.push(m, m.x - m.rx * 1.1 - 1, m.x + m.rx * 1.1 + 1);
         }
         row = y * mw;
+        /* v1.53.1: the stretches of this row that any tidepool, bit of
+           stream, the pond or a marsh pool can reach, in cells, a cell wider
+           each side to be safe and merged where they overlap. Every cell
+           outside them would skip all of those checks anyway, so it is the
+           sea below the tide line or plain land, set straight away. */
+        span.length = 0;
+        for (n = 0; n < tp.length; n += 3) span.push(tp[n + 1], tp[n + 2]);
+        for (n = 0; n < sg.length; n += 4) span.push(sg[n + 2], sg[n + 3]);
+        if (pondRow) span.push(px0, px1);
+        for (n = 0; n < mp.length; n += 3) span.push(mp[n + 1], mp[n + 2]);
+        var ns = 0;
+        for (n = 0; n < span.length; n += 2) {
+          var lo = Math.floor((span[n] - MS / 2) / MS) - 1, hi = Math.ceil((span[n + 1] - MS / 2) / MS) + 1;
+          if (lo < 0) lo = 0;
+          if (hi > mw - 1) hi = mw - 1;
+          if (hi < lo) continue;
+          /* insertion into the sorted, merged list in sp */
+          var j = ns;
+          while (j > 0 && sp[j * 2 - 2] > lo) { sp[j * 2] = sp[j * 2 - 2]; sp[j * 2 + 1] = sp[j * 2 - 1]; j--; }
+          sp[j * 2] = lo; sp[j * 2 + 1] = hi; ns++;
+        }
+        var nm = 0;
+        for (n = 0; n < ns; n++) {
+          if (nm > 0 && sp[n * 2] <= sp[nm * 2 - 1] + 1) { if (sp[n * 2 + 1] > sp[nm * 2 - 1]) sp[nm * 2 - 1] = sp[n * 2 + 1]; }
+          else { sp[nm * 2] = sp[n * 2]; sp[nm * 2 + 1] = sp[n * 2 + 1]; nm++; }
+        }
+        var si = 0, sa = nm > 0 ? sp[0] : mw, sb = nm > 0 ? sp[1] : mw;
         for (x = 0; x < mw; x++) {
+          if (x < sa) { kind[row + x] = cy > sy[x] ? SEA : NONE; continue; }
+          /* the last cell of this stretch: after it, wait for the next one */
+          if (x === sb) { si++; sa = si < nm ? sp[si * 2] : mw; sb = si < nm ? sp[si * 2 + 1] : mw; }
           var cx = x * MS + MS / 2, k = -1;
           /* tidepools first, as in _kindAtRaw */
           for (n = 0; n < tp.length; n += 3) {
@@ -38290,42 +38327,32 @@ ul.tips li{margin-bottom:3px}
       var kind = this.mask = new Uint8Array(mw * mh);
       var x, y, i;
       this._fillMask(kind, mw, mh);
-      /* v1.50.1: its own counters (the outer ones lived in the closure, and
-         every read and write of them went through it), and the cell index
-         stepped along the row instead of worked out again: the same sums in
-         the same order, so the same answers */
+      /* v1.53.1: a diagonal step here costs 2, the same as one step across
+         and one down, so every distance is just the cells across plus the
+         cells up or down to the nearest matching cell. That can be worked
+         out in two easy goes: along each row both ways, then down and back
+         up the columns, a row at a time. Each go is one simple sweep, and
+         the distances come out exactly as before. */
       function chamfer(test) {
         var d = new Uint16Array(mw * mh);
-        var BIG = 9999, T = new Uint16Array(8), n = d.length, cx, cy, ci, v;
+        var BIG = 9999, T = new Uint16Array(8), n = d.length, ci, v, run, end;
         /* asked once for each of the eight kinds, not once for every cell */
         for (ci = 0; ci < 8; ci++) T[ci] = test(ci) ? 0 : BIG;
-        for (ci = 0; ci < n; ci++) d[ci] = T[kind[ci]];
-        for (cy = 0; cy < mh; cy++) {
-          ci = cy * mw;
-          for (cx = 0; cx < mw; cx++, ci++) {
+        for (var row = 0; row < n; row += mw) {
+          end = row + mw;
+          for (run = BIG, ci = row; ci < end; ci++) {
+            v = T[kind[ci]];
+            if (run + 1 < v) v = run + 1;
+            d[ci] = run = v;
+          }
+          for (run = BIG, ci = end - 1; ci >= row; ci--) {
             v = d[ci];
-            if (cx > 0 && d[ci - 1] + 1 < v) v = d[ci - 1] + 1;
-            if (cy > 0) {
-              if (d[ci - mw] + 1 < v) v = d[ci - mw] + 1;
-              if (cx > 0 && d[ci - mw - 1] + 2 < v) v = d[ci - mw - 1] + 2;
-              if (cx < mw - 1 && d[ci - mw + 1] + 2 < v) v = d[ci - mw + 1] + 2;
-            }
-            d[ci] = v;
+            if (run + 1 < v) v = run + 1;
+            d[ci] = run = v;
           }
         }
-        for (cy = mh - 1; cy >= 0; cy--) {
-          ci = cy * mw + mw - 1;
-          for (cx = mw - 1; cx >= 0; cx--, ci--) {
-            v = d[ci];
-            if (cx < mw - 1 && d[ci + 1] + 1 < v) v = d[ci + 1] + 1;
-            if (cy < mh - 1) {
-              if (d[ci + mw] + 1 < v) v = d[ci + mw] + 1;
-              if (cx < mw - 1 && d[ci + mw + 1] + 2 < v) v = d[ci + mw + 1] + 2;
-              if (cx > 0 && d[ci + mw - 1] + 2 < v) v = d[ci + mw - 1] + 2;
-            }
-            d[ci] = v;
-          }
-        }
+        for (ci = mw; ci < n; ci++) { v = d[ci - mw] + 1; if (v < d[ci]) d[ci] = v; }
+        for (ci = n - mw - 1; ci >= 0; ci--) { v = d[ci + mw] + 1; if (v < d[ci]) d[ci] = v; }
         return d;
       }
       this.dShore = chamfer(function (k) { return k === NONE; });          // water: how deep

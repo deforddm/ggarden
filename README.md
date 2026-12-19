@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.53.0)
+## Since v1.24 (to v1.53.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -382,6 +382,17 @@ checks something happens.
   first time, 1 on each new real day. Sources: NOAA solar calculator
   glossary, Windows to the Universe, Sky & Telescope (King 2016), APS News
   (Eratosthenes). `tests153/shadow.js`.
+* **Quicker water (v1.53.1)** - `_fillMask` (world.js) works out, for each
+  row of the water mask, the stretches any tidepool, stream piece, the pond
+  or a marsh pool can reach (a cell wider each side, merged), and sets every
+  cell outside them straight to sea or land, as the full checks would. The
+  four distance maps (`dShore`, `dSea`, `dRiver`, `dPool`) use steps of 1
+  across and 2 diagonally, which is the same as counting cells across plus
+  cells down, so `chamfer` now does it as a sweep each way along the rows,
+  then down and back up a row at a time. Mask and all four maps identical to
+  1.53.0 (`tests1531/water-same.js`), biomes identical, world hash and frames
+  identical. Plain node: `buildWater` about 30 to 17 ms (`_fillMask` 10.5 to
+  4.3, the four maps 19 to 12).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

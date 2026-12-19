@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.53.0';
+  GG.VERSION = '1.53.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.53.1', title: 'Quicker water',
+      lines: [
+        'When you press Play, the game draws a map of every bit of water on the island, from the sea to the smallest tide pool, and then works out how far every spot is from the shore, the sea, the river and the pools.',
+        'Now it skips the dry land that no water can reach, and does the measuring in simpler sweeps across and down. The water is ready in about half the time, and every pond, beach and riverbank is exactly where it was.'
+      ]
+    },
     {
       v: '1.53.0', title: 'The shadow stick',
       lines: [
