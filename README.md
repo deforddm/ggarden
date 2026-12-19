@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.62.1)
+## Since v1.24 (to v1.63.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -593,6 +593,24 @@ checks something happens.
   track patches and the rock spots no longer look at a place's edges when
   that place already has all its patches or spots. World hash unchanged.
   Harness, first build (best of 6): 306 to 290 ms; `_settleMarsh` 24 to 7 ms.
+* **Cloud spotting (v1.63)** - `src/game/clouds.js` (`GG.Clouds`). A
+  picnic blanket on the first open bit of garden or meadow 360-1100 px from
+  the house (in the shared ring order) that is clear of the other stations,
+  the yard and any track or rock spot, with only grass, flowers or clover
+  under it (those few props are left out of the draw list while it is on
+  screen) and nothing tall just in front of it. In the daytime the card
+  (`#screen-cloud`, `cl-` ids) draws the sky looking up past the treetops
+  with one of nine clouds, drifting: three high (cirrus, cirrocumulus,
+  cirrostratus with a halo), three middle (altocumulus, altostratus with a
+  frosted-glass Sun, nimbostratus with rain or snow) and three low
+  (cumulus, stratocumulus, stratus). She picks the height, then which of
+  three (each with a small picture); one retry each. The sky changes three
+  times a game day; rain or snow in the garden makes it nimbostratus; no
+  cumulus before 8 or after 5. `Save.data.clouds` { k, n, found, all,
+  hinted }; 3 sparkles a new kind, 1 for a known one on a new sky, 5 for
+  all nine. Sources: NOAA JetStream "Ten Basic Clouds"; NOAA SciJinks
+  "Types of Clouds"; Met Office "Cloud names and classifications"; WMO
+  International Cloud Atlas, etymology. `tests163/clouds.js`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

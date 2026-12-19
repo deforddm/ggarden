@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.63: cloud spotting (src/game/clouds.js fills it) -->
+  <div class="panel hidden" id="screen-cloud">
+    <div class="sheet">
+      <header><h2>Cloud Spotting</h2><button class="x" data-close="screen-cloud">&times;</button></header>
+      <div class="body">
+        <canvas id="cl-stage" width="600" height="380"></canvas>
+        <div id="cl-say"></div>
+        <div id="cl-acts" class="hidden"></div>
+        <div class="note" id="cl-note"></div>
+        <div class="favhead">Your cloud book</div>
+        <div id="cl-book"></div>
+        <div id="cl-look"></div>
+        <div class="favhead">About clouds</div>
+        <ul id="cl-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-cloud">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.62: the evergreen trail (src/game/evergreens.js fills it) -->
   <div class="panel hidden" id="screen-evergreen">
     <div class="sheet">
@@ -1205,6 +1223,7 @@
 <script src="src/game/pellets.js"></script>
 <script src="src/game/lichens.js"></script>
 <script src="src/game/evergreens.js"></script>
+<script src="src/game/clouds.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

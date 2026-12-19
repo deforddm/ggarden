@@ -6,9 +6,19 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.62.1';
+  GG.VERSION = '1.63.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.63.0', title: 'Cloud spotting',
+      lines: [
+        'There is a red-and-white picnic blanket in the meadow south of your house, beside the farmyard. In the daytime, lie on it and look up at the sky!',
+        'What kind of cloud is up there? First work out how high it is: high, middle or low. Then pick which of the three clouds at that height it is.',
+        'There are nine kinds to find, and each one goes in your cloud book with what its name means. Cumulus is Latin for a heap!',
+        'The sky changes in the morning, the middle of the day and the afternoon, and when it rains or snows there is a special cloud to find.',
+        'Each new kind of cloud is worth 3 sparkles, spotting one you know again is worth 1, and finding all nine is worth 5 more.'
+      ]
+    },
     {
       v: '1.62.1', title: 'Quicker loading',
       lines: [
