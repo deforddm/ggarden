@@ -2740,7 +2740,10 @@
         var all = this.sortedProps(cam, vw, vh).slice();
         this._flatVisible(cam, vw, vh, all);
         var list = [];
-        for (var i = 0; i < all.length; i++) if (GG.isStamped(all[i].type) && GG.Props[all[i].type]) list.push(all[i]);
+        /* v1.64.1: and the garden's own plants to pick (plantart.js), which
+           keep a picture each */
+        var spr = GG.isSprited || function () { return false; };
+        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type)) && GG.Props[all[i].type]) list.push(all[i]);
         var cv = document.createElement('canvas');
         cv.width = cv.height = 2;
         S = this._ws = { sc: sc, x: cam.x, y: cam.y, props: this.props, list: list, i: 0, c: cv.getContext('2d') };
@@ -2752,6 +2755,8 @@
          title itself never stutters; it keeps the rest of the room */
       while (S.i < S.list.length && GG.stampRoom() > 8 && performance.now() - t0 < 4) {
         var p = S.list[S.i++];
+        /* a plant's own picture: only while its store has room to keep it */
+        if (GG.isSprited && GG.isSprited(p.type) && !(GG.spriteRoom && GG.spriteRoom() > 4)) continue;
         P[p.type](c, p.x - cam.x, p.y - cam.y, p.r, 0, p.seed, p.col || p.label, p);
       }
       return true;

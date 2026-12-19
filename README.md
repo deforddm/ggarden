@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.64.0)
+## Since v1.24 (to v1.64.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -638,6 +638,13 @@ checks something happens.
   sparkles the first day, then 1 a day. Sources: UW-Madison Extension,
   Wisconsin Horticulture, "Goldenrod gall fly"; Northern Woodlands, "The
   Outside Story: Goldenrod galls". `tests164/galls.js`.
+* **Quicker first steps (v1.64.1)** - `World.warmSprites` now also takes
+  the plants to pick (`vegPatch`, `wildBerry`, `pickFlower`, which keep a
+  picture each in plantart.js: `GG.isSprited`, `GG.spriteRoom`) in the
+  first view, while their store has room, under the same few-milliseconds
+  budget per title frame. Harness: the first garden frame 135 to 113 ms;
+  the first and a later garden frame pixel-identical; title frames median
+  6.2 to 6.4 ms, max unchanged.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

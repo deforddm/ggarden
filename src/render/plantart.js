@@ -995,6 +995,10 @@
   P.vegPatch = sprited(vegPatchLive, [1.3, 2.35, 0.6]);
   P.wildBerry = sprited(wildBerryLive, [1.35, 2.4, 0.5]);
   P.pickFlower = sprited(pickFlowerLive, [1.5, 2.05, 0.4]);
+  /* v1.64.1: so the title can get their pictures ready (World.warmSprites);
+     room for a few more while the cap is not reached */
+  GG.isSprited = function (type) { return type === 'vegPatch' || type === 'wildBerry' || type === 'pickFlower'; };
+  GG.spriteRoom = function () { return SPR_CAP - sprUsed.size; };
   /* the unsprited versions, for anything that wants them moving */
   GG.PlantLive = { vegPatch: vegPatchLive, wildBerry: wildBerryLive, pickFlower: pickFlowerLive };
 })(window.GG = window.GG || {});

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.64.0';
+  GG.VERSION = '1.64.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.64.1', title: 'Quicker first steps',
+      lines: [
+        'While the title is showing, the game now also gets the pictures of the flowers, berries and vegetables you can pick near your house ready.',
+        'So the very first moment in the garden after you press Play takes about a sixth less work, and everything looks exactly as it did.'
+      ]
+    },
     {
       v: '1.64.0', title: 'The gall detective',
       lines: [
