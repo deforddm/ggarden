@@ -13,7 +13,7 @@
       v: '1.49.1', title: 'A quicker start',
       lines: [
         'While the title is on the screen, the game now quietly paints the ground (and the snow on it) where you will be standing when you press Play, a little bit each moment.',
-        'So when you press Play, the garden is already waiting: it opens nearly twice as fast, and the first steps are smoother. Everything looks just the same as before.'
+        'So when you press Play, the garden is already waiting: it opens much faster, and the first steps are smoother. Everything looks just the same as before.'
       ]
     },
     {
