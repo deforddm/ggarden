@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.51.0)
+## Since v1.24 (to v1.51.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -338,6 +338,17 @@ checks something happens.
   moth sheet's visitor pick outside November to January; the book page adds a
   Season row and the sheet card says "winter nights only". Sources: UMass
   Extension winter moth fact sheet, Natural Resources Canada. `tests151/wmoth.js`.
+* **Quicker place look-ups (v1.51.1)** - `biomeAt` asks the plain place
+  first and returns the water-led ones before working out the wobble;
+  `biomeRaw` only works out its shore wobble within reach of the sea, the
+  pools or the river (it is under 10 either way). `_buildSoftBox` (end of
+  `buildWater`) marks each 32 px square whose squares four either way lie in
+  one map place with no pond or marsh water (only the pond's and marsh
+  pools' boxes are scanned); there the wobbled look-up can only give that
+  place or one biomeAt throws away, so it is skipped. 710,718 points give
+  the same answers (`tests1511/biome-same.js`, `tests1511/softbox.js`);
+  biomeAt about half the time; Play-to-garden in the harness 513-523 to
+  426-437 ms; world props and frames identical.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

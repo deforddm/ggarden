@@ -526,7 +526,86 @@
       this.dSea = chamfer(function (k) { return k === SEA || k === ESTUARY; });
       this.dRiver = chamfer(function (k) { return k === STREAM || k === RIVER; });
       this.dPool = chamfer(function (k) { return k === TIDEPOOL; });
+      this._buildSoftBox();
     },
+    /* v1.51.1: biomeAt looks up the place again at a point up to 97 px away
+       (the wobble), and keeps that answer only when it is a plain place from
+       the map, a pond or the marsh. So in a 32 px square whose squares up to
+       four away all lie in the same map place, with no pond or marsh water
+       in any of them, the wobbled answer is always that place or one biomeAt
+       throws away: the answer is the plain one, with no wobble to work out.
+       _softMemo holds, for each square, that place (an index into
+       _softNames) or 1 where the wobble must be worked out. */
+    _buildSoftBox: function () {
+      var SG = 32, per = CELL / SG, SC = this._softCols = Math.ceil(this.W / SG), SR = this._softRows = Math.ceil(this.H / SG);
+      var memo = this._softMemo = new Uint8Array(SC * SR);
+      var names = this._softNames = [null, null], codes = {}, sx, sy, r, c, i, v;
+      /* the map places, as numbers */
+      var code = new Uint8Array(COLS * ROWS);
+      for (r = 0; r < ROWS; r++) {
+        for (c = 0; c < COLS; c++) {
+          var L = MAP[r][c];
+          if (!codes[L]) { codes[L] = names.length; names.push(LETTER[L]); }
+          code[r * COLS + c] = codes[L];
+        }
+      }
+      /* the map columns and rows that the squares four either way reach */
+      var c0 = new Int16Array(SC), c1 = new Int16Array(SC), r0 = new Int16Array(SR), r1 = new Int16Array(SR);
+      for (sx = 0; sx < SC; sx++) { c0[sx] = Math.min(COLS - 1, Math.floor(Math.max(0, sx - 4) / per)); c1[sx] = Math.min(COLS - 1, Math.floor(Math.min(SC - 1, sx + 4) / per)); }
+      for (sy = 0; sy < SR; sy++) { r0[sy] = Math.min(ROWS - 1, Math.floor(Math.max(0, sy - 4) / per)); r1[sy] = Math.min(ROWS - 1, Math.floor(Math.min(SR - 1, sy + 4) / per)); }
+      /* along each map row: the one place across each square's reach, or 1 */
+      var hu = new Uint8Array(ROWS * SC);
+      for (r = 0; r < ROWS; r++) {
+        for (sx = 0; sx < SC; sx++) {
+          v = code[r * COLS + c0[sx]];
+          for (c = c0[sx] + 1; c <= c1[sx]; c++) if (code[r * COLS + c] !== v) { v = 1; break; }
+          hu[r * SC + sx] = v;
+        }
+      }
+      /* down: rows of squares that reach the same map rows come out the same,
+         so each is worked out once and copied */
+      var line = new Uint8Array(SC), lastA = -1, lastB = -1;
+      for (sy = 0; sy < SR; sy++) {
+        if (r0[sy] !== lastA || r1[sy] !== lastB) {
+          lastA = r0[sy]; lastB = r1[sy];
+          for (sx = 0; sx < SC; sx++) {
+            v = hu[lastA * SC + sx];
+            for (r = lastA + 1; r <= lastB && v > 1; r++) if (hu[r * SC + sx] !== v) v = 1;
+            line[sx] = v;
+          }
+        }
+        memo.set(line, sy * SC);
+      }
+      /* pond and marsh water is only ever put down inside the pond's and the
+         marsh pools' own boxes (_fillMask), so only those are looked through;
+         a square with some in it, and every square four round it, is out */
+      var M = this.mask, mw = this.MW, mh = this.MH, mper = SG / MS, done = new Uint8Array(SC * SR), k, a, b;
+      var boxes = [POND_E.cx, POND_E.cy, POND_E.rx * 1.04 + 1, POND_E.ry * 1.04 + 1];
+      for (i = 0; i < MARSH_POOLS.length; i++) {
+        var mq = MARSH_POOLS[i];
+        boxes.push(mq.x, mq.y, mq.rx * 1.1 + 1, mq.ry * 1.1 + 1);
+      }
+      for (i = 0; i < boxes.length; i += 4) {
+        var x0 = Math.max(0, Math.floor((boxes[i] - boxes[i + 2]) / MS) - 1), x1 = Math.min(mw - 1, Math.ceil((boxes[i] + boxes[i + 2]) / MS) + 1);
+        var y0 = Math.max(0, Math.floor((boxes[i + 1] - boxes[i + 3]) / MS) - 1), y1 = Math.min(mh - 1, Math.ceil((boxes[i + 1] + boxes[i + 3]) / MS) + 1);
+        for (var my = y0; my <= y1; my++) {
+          for (var mx = x0; mx <= x1; mx++) {
+            k = M[my * mw + mx];
+            if (k !== POND && k !== MARSH) continue;
+            sx = Math.min(SC - 1, (mx / mper) | 0); sy = Math.min(SR - 1, (my / mper) | 0);
+            /* the rest of this square's cells on this row need no look */
+            var to = (sx + 1) * mper - 1;
+            if (!done[sy * SC + sx]) {
+              done[sy * SC + sx] = 1;
+              a = Math.max(0, sx - 4); b = Math.min(SC - 1, sx + 4) + 1;
+              for (var ry = Math.max(0, sy - 4); ry <= Math.min(SR - 1, sy + 4); ry++) memo.fill(1, ry * SC + a, ry * SC + b);
+            }
+            if (to > mx) mx = to;
+          }
+        }
+      }
+    },
+    _softAt: function (sx, sy) { return this._softMemo[sy * this._softCols + sx]; },
 
     maskIndex: function (x, y) {
       var mx = (x / MS) | 0, my = (y / MS) | 0;
@@ -569,7 +648,11 @@
       /* The inland edges of the sand and the rock wander about a bit, so the
          shore does not end in a ruler-straight line. The water edge itself
          stays exact. */
-      var wob = (GG.noise2(x / 78, y / 78, 31) - 0.5) * 20;
+      /* v1.51.1: the wobble is under 10 either way, so well away from the
+         sea, the pools and the river it cannot change the answer, and the
+         noise is only worked out near them */
+      var wob = 0;
+      if (!(this.dSea[i] >= 40 && this.dPool[i] >= 18 && this.dRiver[i] >= 22)) wob = (GG.noise2(x / 78, y / 78, 31) - 0.5) * 20;
       if (x > SHELF.x0 - 120 && this.dSea[i] < 30 + wob) return 'shore';
       if (this.dPool[i] < 13 + wob * 0.5) return 'shore';
       if (this.dSea[i] < 26 + wob) return 'beach';
@@ -578,11 +661,21 @@
       return LETTER[this.biomeLetter(x, y)];
     },
     biomeAt: function (x, y) {
-      var wx = x + (GG.noise2(x / 110, y / 110, 7) - 0.5) * 150 + (GG.noise2(x / 34, y / 34, 17) - 0.5) * 44;
-      var wy = y + (GG.noise2(x / 110, y / 110, 13) - 0.5) * 150 + (GG.noise2(x / 34, y / 34, 23) - 0.5) * 44;
       // the water-led biomes must not wobble, or the sand walks into the sea
       var hard = this.biomeRaw(x, y);
       if (hard === 'beach' || hard === 'shore' || hard === 'riverbank' || hard === 'pond' || hard === 'mesa') return hard;
+      /* v1.51.1: the wobble only after that, so the sea, the beach and the
+         river skip its four noise sums; and none at all where it cannot
+         change the answer (see _buildSoftBox) */
+      if (this._softMemo) {
+        var sx = (x / 32) | 0, sy = (y / 32) | 0, SC = this._softCols;
+        if (sx < 0) sx = 0; else if (sx >= SC) sx = SC - 1;
+        if (sy < 0) sy = 0; else if (sy >= this._softRows) sy = this._softRows - 1;
+        var sv = this._softMemo[sy * SC + sx];
+        if (sv > 1 && this._softNames[sv] === hard) return hard;
+      }
+      var wx = x + (GG.noise2(x / 110, y / 110, 7) - 0.5) * 150 + (GG.noise2(x / 34, y / 34, 17) - 0.5) * 44;
+      var wy = y + (GG.noise2(x / 110, y / 110, 13) - 0.5) * 150 + (GG.noise2(x / 34, y / 34, 23) - 0.5) * 44;
       var soft = this.biomeRaw(wx, wy);
       if (soft === 'beach' || soft === 'shore' || soft === 'riverbank' || soft === 'mesa') return hard;
       return soft;

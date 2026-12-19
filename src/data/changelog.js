@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.51.0';
+  GG.VERSION = '1.51.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.51.1', title: 'Quicker look-ups',
+      lines: [
+        'The game is always asking which part of the island a spot is in: when it builds the island, and when it picks which bugs to send out near you. The edges between places wiggle, and it used to work out the wiggle every single time.',
+        'Now it knows where the wiggle cannot reach, so in the middle of a place it skips that sum. The island is built faster when you press Play, and every place is exactly where it was.'
+      ]
+    },
     {
       v: '1.51.0', title: 'The winter moth',
       lines: [
