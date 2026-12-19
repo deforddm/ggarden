@@ -451,6 +451,28 @@
       <footer><button class="btn primary grow" id="rk-back" data-close="screen-rocks">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.36: the snowflake lens (src/game/flakes.js fills it) -->
+  <div class="panel hidden" id="screen-flake">
+    <div class="sheet">
+      <header><h2>Snowflake Lens</h2><button class="x" data-close="screen-flake">&times;</button></header>
+      <div class="body">
+        <div id="fl-card">
+          <canvas id="fl-stage" width="600" height="320"></canvas>
+          <div id="fl-kick"></div>
+          <div id="fl-name"></div>
+          <div id="fl-look"></div>
+          <ul id="fl-facts"></ul>
+          <div id="fl-cloud"></div>
+        </div>
+        <div class="favhead">Your snowflakes</div>
+        <div class="note" id="fl-count" style="margin:0 2px 8px"></div>
+        <div id="fl-kinds"></div>
+        <div class="favhead">Good to know</div>
+        <ul id="fl-tips"></ul>
+      </div>
+      <footer><button class="btn grow" id="fl-again">Catch another</button><button class="btn primary grow" id="fl-back" data-close="screen-flake">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.34: leaf detective (src/game/leaves.js fills it) -->
   <div class="panel hidden" id="screen-leaves">
     <div class="sheet">
@@ -723,6 +745,7 @@
 <script src="src/data/tracks.js"></script>
 <script src="src/data/rocks.js"></script>
 <script src="src/data/leaves.js"></script>
+<script src="src/data/snowflakes.js"></script>
 <script src="src/data/looks.js"></script>
 <script src="src/data/homedecor.js"></script>
 <script src="src/data/stars.js"></script>
@@ -767,6 +790,8 @@
 <script src="src/game/rocks.js"></script>
 <script src="src/game/leaves.js"></script>
 <script src="src/game/snow.js"></script>
+<script src="src/render/flakeart.js"></script>
+<script src="src/game/flakes.js"></script>
 <script src="src/ui/ui.js"></script>
 <script src="src/ui/fx-ui.js"></script>
 <script src="src/ui/book.js"></script>

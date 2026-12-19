@@ -96,21 +96,23 @@
   }
 
   var _fishLabel = '';
-  function updateFishButton(fishing, castable, fetchable) {
+  function updateFishButton(fishing, castable, fetchable, lensable) {
     var btn = $('btn-fish');
-    var show = fishing || castable || fetchable;
+    var show = fishing || castable || fetchable || lensable;
     btn.classList.toggle('hidden', !show);
     if (!show) { _fishLabel = ''; btn.classList.remove('ready'); return; }
     var st = GG.Fishing.state;
     var main = 'FISH', sub = 'cast', ready = false;
     /* v1.20: at Dog's Paradise the same round button throws the ball */
     if (!fishing && !castable && fetchable) { main = 'THROW'; sub = 'the ball'; st = ''; }
+    /* v1.36: while it snows, the same round button catches a snowflake */
+    else if (!fishing && !castable && lensable) { var lz = GG.Flakes.labelOf(); main = lz[0]; sub = lz[1]; st = ''; }
     if (st === 'bite') { main = 'CATCH'; sub = 'now!'; ready = true; }
     else if (st === 'nibble') { main = 'WAIT'; sub = 'nibble\u2026'; }
     else if (st === 'wait') { main = 'WAIT'; sub = 'for the !'; }
     else if (st === 'cast' || st === 'reel') { main = '\u2026'; sub = ''; }
     btn.classList.toggle('ready', ready);
-    btn.setAttribute('data-icon', main === 'THROW' ? 'ball' : 'fish');   // v1.24.2: a ball for the ball, not a fish
+    btn.setAttribute('data-icon', main === 'THROW' ? 'ball' : (main === 'LENS' ? 'flake' : 'fish'));   // v1.24.2: a ball for the ball, not a fish
     var key = main + '|' + sub;
     if (key !== _fishLabel) {
       _fishLabel = key;
@@ -248,6 +250,7 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
     if (tap && !GG.Fishing.active()) {
@@ -410,7 +413,8 @@
     /* v1.20: fetch at Dog's Paradise */
     if (GG.Fetch) GG.Fetch.update(dt, P);
     var fetchable = !fishing && !castable && !atDoor && GG.Fetch ? GG.Fetch.offer(P) : false;
-    updateFishButton(fishing, !!castable, fetchable);
+    var lensable = !fishing && !castable && !fetchable && !atDoor && !GG.Friends.busy && GG.Flakes ? GG.Flakes.ready() : false;   // v1.36
+    updateFishButton(fishing, !!castable, fetchable, lensable);
     var friendly = updateFriendButton(P);
     if (fishing) friendly = null;
 
@@ -425,6 +429,7 @@
       if (fishing) Fi.tap();
       else if (castable) Fi.cast(P);
       else if (fetchable) { GG.Input.clearTarget(); GG.Fetch.throwBall(P); }
+      else if (lensable) GG.Flakes.catchOne();   // v1.36: a snowflake on her mitten
     } else if (GG.Input.actionPressed) {
       if (atDoor) { enterHouse(); return; }
       if (atCave) {
@@ -629,6 +634,7 @@
     var H = GG.House, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.20: if she has just put something solid down where she stands,
@@ -727,6 +733,7 @@
     var C = GG.Cave, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedCave;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     P.update(dt, function (x, y, r) { return C.blocked(x, y, r); });
@@ -1729,6 +1736,7 @@
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

@@ -1193,6 +1193,29 @@ ul.tips li{margin-bottom:3px}
 .bugcell.leaf canvas{display:block;margin:0 auto}
 #leaf-art{width:100%;height:auto;border-radius:18px;border:4px solid #fff;box-shadow:0 4px 0 #e4f1d6,0 8px 18px rgba(0,0,0,.12);display:block}
 
+/* v1.36: the snowflake lens */
+:root{--i-flake:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10%22/%3E%3Cpath d=%22M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4 10.6l3.4-.9-.9-3.4M20 13.4l-3.4.9.9 3.4M4 13.4l3.4.9-.9 3.4M20 10.6l-3.4-.9.9-3.4%22/%3E%3C/g%3E%3C/svg%3E")}
+#btn-fish[data-icon="flake"]::before{-webkit-mask-image:var(--i-flake);mask-image:var(--i-flake)}
+#btn-fish[data-icon="flake"]{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.95) 0,rgba(255,255,255,.4) 18%,rgba(255,255,255,0) 34%),linear-gradient(#f2f8ff,#9fc3f2);color:#24406e}
+#fl-card{background:#fff;border:2px solid var(--line);border-left:6px solid #5b86c9;border-radius:18px;padding:8px 10px 10px;margin-bottom:12px}
+#fl-stage{display:block;width:100%;max-width:460px;height:auto;margin:0 auto 6px;border-radius:12px}
+#fl-kick{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin:4px 2px 0}
+#fl-kick.new{color:#d23a7a}
+#fl-name{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink);margin:1px 2px 4px}
+#fl-look{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.4;margin:0 2px 4px}
+#fl-facts{margin:0 2px 6px;padding-left:20px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#fl-facts li{margin:3px 0}
+#fl-cloud{font-size:12.5px;font-weight:800;color:#2f4f86;background:#eaf2ff;border-radius:10px;padding:6px 9px;line-height:1.4}
+#fl-kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:12px}
+#fl-kinds .fl-k{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px 7px;background:#fff;border:2px solid var(--line);border-radius:14px;font:inherit;cursor:pointer}
+#fl-kinds .fl-k canvas{width:56px;height:56px}
+#fl-kinds .fl-k span{font-size:11px;font-weight:800;line-height:1.15;text-align:center;color:var(--ink)}
+#fl-kinds .fl-k:disabled{cursor:default;opacity:.7}
+#fl-kinds .fl-k:disabled span{color:var(--ink2)}
+#fl-tips{margin:0 2px 10px;padding-left:20px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4}
+#fl-tips li{margin:3px 0}
+#screen-flake footer{gap:8px}
+
 </style>
 </head>
 <body>
@@ -1630,6 +1653,28 @@ ul.tips li{margin-bottom:3px}
         <div id="rk-kinds"></div>
       </div>
       <footer><button class="btn primary grow" id="rk-back" data-close="screen-rocks">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.36: the snowflake lens (src/game/flakes.js fills it) -->
+  <div class="panel hidden" id="screen-flake">
+    <div class="sheet">
+      <header><h2>Snowflake Lens</h2><button class="x" data-close="screen-flake">&times;</button></header>
+      <div class="body">
+        <div id="fl-card">
+          <canvas id="fl-stage" width="600" height="320"></canvas>
+          <div id="fl-kick"></div>
+          <div id="fl-name"></div>
+          <div id="fl-look"></div>
+          <ul id="fl-facts"></ul>
+          <div id="fl-cloud"></div>
+        </div>
+        <div class="favhead">Your snowflakes</div>
+        <div class="note" id="fl-count" style="margin:0 2px 8px"></div>
+        <div id="fl-kinds"></div>
+        <div class="favhead">Good to know</div>
+        <ul id="fl-tips"></ul>
+      </div>
+      <footer><button class="btn grow" id="fl-again">Catch another</button><button class="btn primary grow" id="fl-back" data-close="screen-flake">Back to the garden</button></footer>
     </div>
   </div>
   <!-- v1.34: leaf detective (src/game/leaves.js fills it) -->
@@ -3646,9 +3691,19 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.35.1';
+  GG.VERSION = '1.36.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.36.0', title: 'The snowflake lens',
+      lines: [
+        'While it snows, the round blue button turns into LENS. Tap it to catch a snowflake on your dark mitten and look at it through your hand lens.',
+        'There are eleven real kinds of snow crystal to find: stars with branches, stars like ferns, flat plates and plain hexagons, needles, hollow columns, capped columns like cotton reels, rare triangles, even rarer twelve-armed ones, and graupel, which looks like a tiny snowball.',
+        'Every kind tells you true things about how it grows. Look at which kinds fall from which clouds: a cloud about 5 \u00b0F (\u221215 \u00b0C) makes big stars, one just below freezing makes flat plates, and one in between makes needles and columns.',
+        'A new kind is worth 20 sparkles, and your collection is on the lens card.',
+        'Updates now always fetch every file fresh, so a new version can never get mixed up with an older one.'
+      ]
+    },
     {
       v: '1.35.1', title: 'Smooth snow',
       lines: [
@@ -11235,6 +11290,107 @@ ul.tips li{margin-bottom:3px}
     'Look up at the whole tree, and make a bark rubbing: press paper on the trunk and rub with a crayon.',
     'Look down! Seeds, cones and fruit are some of the best clues of all.',
     'Leave the leaves on the tree. A fallen one is the one to keep.'
+  ];
+})(window.GG = window.GG || {});
+
+/* ==== src/data/snowflakes.js ==== */
+/* Guin's Garden - v1.36: the snowflake lens - the words.
+
+   While it snows she can catch a flake on her dark mitten and look at it
+   through her hand lens. Every kind here is a real kind of snow crystal.
+   Sources, read December 2026:
+   - Kenneth Libbrecht (Caltech), "A Guide to Snowflakes"
+     (its.caltech.edu/~atomic/snowcrystals/class/class-old.htm): the kinds,
+     what each looks like, sizes, which are common or rare, and the
+     temperatures it gives (stellar plates near -2 C or -15 C, needles
+     around -5 C, triangular crystals near -2 C)
+   - Kenneth Libbrecht, "Snow crystal science" (snowcrystals.com): the
+     biggest stars only near -15 C; needles and columns around -6 C;
+     capped columns when the temperature changes as they grow; more
+     branches when the air is damp, simple prisms when it is dry; snow
+     crystals are not frozen raindrops (that is sleet); a snow crystal is
+     a single crystal of ice made straight from water vapour
+   - Science News Explores, "Explainer: The making of a snowflake": six
+     sides because of how water molecules fit together; a speck of dust or
+     pollen to start on; Wilson Bentley's first photograph, 1885
+   Temperatures are only given where a source gives them. */
+(function (GG) {
+  'use strict';
+
+  /* the kinds, in the order they sit in her collection */
+  GG.FLAKES = [
+    { id: 'stellar_dendrite', name: 'Stellar Dendrite', shape: 'dendrite',
+      look: 'Six arms, and every arm has little side branches, like a tiny tree.',
+      grows: 'The biggest, best stars only grow when the cloud is about 5 \u00b0F (\u221215 \u00b0C), and they grow more branches when the air is damp.',
+      fact: 'This is the snowflake most people picture. Some snowfalls are almost nothing else.',
+      size: 'usually 2 to 4 millimetres across' },
+    { id: 'fernlike', name: 'Fernlike Stellar Dendrite', shape: 'fern',
+      look: 'So many side branches that each arm looks like a little fern.',
+      grows: 'Like the stellar dendrite, it grows big only when the cloud is about 5 \u00b0F (\u221215 \u00b0C) and the air is damp.',
+      fact: 'These are the largest snow crystals of all, and each one is still one single crystal of ice.',
+      size: 'often 5 millimetres across or more' },
+    { id: 'stellar_plate', name: 'Stellar Plate', shape: 'starplate',
+      look: 'A thin, flat star with six broad arms, often with neat patterns drawn on them.',
+      grows: 'It grows when the cloud is near 28 \u00b0F (\u22122 \u00b0C), or near 5 \u00b0F (\u221215 \u00b0C).',
+      fact: 'A common kind. Its markings are symmetrical: look closely and each arm matches the others.' },
+    { id: 'sectored_plate', name: 'Sectored Plate', shape: 'sectored',
+      look: 'A flat star with raised ridges running out to its corners. The simplest ones are hexagons cut into six equal slices.',
+      grows: 'It is a kind of stellar plate, the flat crystals that grow near 28 \u00b0F (\u22122 \u00b0C) or 5 \u00b0F (\u221215 \u00b0C).',
+      fact: 'The ridges are why it is called sectored: they cut it into sectors, like the slices of a pie.' },
+    { id: 'hex_plate', name: 'Hexagonal Plate', shape: 'hexplate',
+      look: 'A plain, flat hexagon: six straight sides and nothing else.',
+      grows: 'Simple shapes like this grow when the air is dry, or when the crystal is still tiny.',
+      fact: 'It is the simplest shape a snow crystal can be: a six-sided prism, cut thin.',
+      size: 'so small you can hardly see it without a lens' },
+    { id: 'needle', name: 'Needle', shape: 'needle',
+      look: 'Long, thin crystals, like little bits of white hair on your sleeve.',
+      grows: 'Needles grow when the cloud is about 23 \u00b0F (\u22125 \u00b0C), only a little below freezing.',
+      fact: 'So a snowfall from a warmer cloud can be made of needles, while one from a colder cloud is made of stars.' },
+    { id: 'hollow_column', name: 'Hollow Column', shape: 'column',
+      look: 'A six-sided column, like a tiny pencil, with a hollow shaped like a cone in each end.',
+      grows: 'Columns, like needles, are best found when the cloud is about 21 \u00b0F (\u22126 \u00b0C).',
+      fact: 'They are so small that you need a good lens to see the hollows at all.' },
+    { id: 'capped_column', name: 'Capped Column', shape: 'capped',
+      look: 'A short column with a flat plate on each end, like a cotton reel.',
+      grows: 'It forms when the temperature changes while it grows: first a column, then plates on the ends.',
+      fact: 'They are not in every snowfall, but you can find them if you look for them.' },
+    { id: 'triangular', name: 'Triangular Crystal', shape: 'triangle',
+      look: 'A flat plate that grew as a triangle with its corners cut off. Sometimes little arms sprout from the corners.',
+      grows: 'They form near 28 \u00b0F (\u22122 \u00b0C).',
+      fact: 'They are fairly rare, so a triangle on your mitten is a lucky find.' },
+    { id: 'twelve', name: 'Twelve-Branched Snowflake', shape: 'twelve',
+      look: 'Two six-armed stars stuck to the ends of one tiny column, one turned a little, so it looks as if it has twelve arms.',
+      grows: 'It starts as a capped column whose two plates both grow into stars.',
+      fact: 'Quite rare, but now and then one snowfall brings lots of them.' },
+    { id: 'graupel', name: 'Graupel', shape: 'graupel',
+      look: 'A soft white pellet, like a tiny snowball.',
+      grows: 'Tiny cloud droplets freeze onto a snow crystal as it falls, until the crystal is buried. That frozen coat is called rime.',
+      fact: 'Any kind of snow crystal can get rimed. Graupel is one that got so much rime you cannot see the crystal any more.' }
+  ];
+  GG.FLAKE_BY_ID = {};
+  GG.FLAKES.forEach(function (f, i) { f.i = i; GG.FLAKE_BY_ID[f.id] = f; });
+
+  /* The cloud a snowfall came from, and how likely each kind is from it.
+     The weights are the game's; which kinds belong to which cloud follows
+     the sources above. */
+  GG.FLAKE_CLOUDS = {
+    cold: { say: 'These crystals grew in a cloud at about 5 \u00b0F (\u221215 \u00b0C), the temperature for big stars.',
+      w: { stellar_dendrite: 30, fernlike: 10, stellar_plate: 14, sectored_plate: 12, hex_plate: 5, graupel: 5, twelve: 1.5 } },
+    warm: { say: 'These crystals grew in a cloud only just below freezing, near 28 \u00b0F (\u22122 \u00b0C), where flat plates grow.',
+      w: { stellar_plate: 24, sectored_plate: 14, hex_plate: 16, triangular: 4, graupel: 8 } },
+    mid: { say: 'These crystals grew in a cloud at about 23 \u00b0F (\u22125 \u00b0C), where needles and columns grow.',
+      w: { needle: 30, hollow_column: 24, hex_plate: 8, graupel: 6, capped_column: 4 } },
+    change: { say: 'These crystals fell through cloud of different temperatures, so they changed shape as they grew.',
+      w: { capped_column: 26, twelve: 6, hollow_column: 10, stellar_plate: 10, stellar_dendrite: 10, graupel: 6 } }
+  };
+  GG.FLAKE_CLOUD_ODDS = { cold: 0.4, warm: 0.25, mid: 0.2, change: 0.15 };
+
+  GG.FLAKE_TIPS = [
+    'Snow crystals are not frozen raindrops. Frozen rain is called sleet. A snow crystal grows when the water vapour in a cloud turns straight into ice.',
+    'Every snow crystal has six sides or six arms, because of the way water molecules fit together when they freeze.',
+    'It starts on a speck of dust or pollen high in the cloud.',
+    'Catch them on something dark, and look quickly, before they melt.',
+    'In 1885 Wilson Bentley fixed a microscope to his camera and became the first person to photograph a snowflake.'
   ];
 })(window.GG = window.GG || {});
 
@@ -51002,6 +51158,388 @@ ul.tips li{margin-bottom:3px}
   if (GG.onFreshPictures) GG.onFreshPictures(function () { Sn._cache.forEach(function (E) { E.q = -1; E.img = null; }); });
 })(window.GG = window.GG || {});
 
+/* ==== src/render/flakeart.js ==== */
+/* Guin's Garden - v1.36: snow crystals, drawn in code.
+
+   Every kind is drawn from its real shape (see src/data/snowflakes.js):
+   six-fold for the stars and plates, a prism seen from the side for the
+   columns, a triangle with its corners cut, and a lumpy ball of rime for
+   graupel. A seed varies the side branches and markings a little, the
+   same on every arm, because a real crystal grows all six arms in the
+   same air at the same time. */
+(function (GG) {
+  'use strict';
+  var TAU = Math.PI * 2, SIX = Math.PI / 3;
+  var ICE = 'rgba(214,236,255,0.55)', EDGE = 'rgba(255,255,255,0.96)', LINE = 'rgba(255,255,255,0.7)';
+
+  function rng(seed) { return GG.mulberry32 ? GG.mulberry32((seed * 1e6) | 0) : Math.random; }
+  function hexPath(c, x, y, r, rot, sy) {
+    c.beginPath();
+    for (var k = 0; k < 6; k++) {
+      var a = (rot || 0) + k * SIX;
+      var px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * (sy || 1);
+      if (k) c.lineTo(px, py); else c.moveTo(px, py);
+    }
+    c.closePath();
+  }
+  function six(c, x, y, rot, fn) {
+    for (var k = 0; k < 6; k++) {
+      c.save(); c.translate(x, y); c.rotate((rot || 0) + k * SIX - Math.PI / 2); fn(k); c.restore();
+    }
+  }
+
+  /* ---------- the arms ---------- */
+  function dendriteArm(c, R, rn, dense) {
+    /* the spine */
+    c.lineWidth = Math.max(1, R * (dense ? 0.035 : 0.045));
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(R, 0);
+    var n = rn.branches;
+    for (var i = 0; i < n.length; i++) {
+      var t = n[i][0], L = n[i][1] * R, bx = t * R;
+      c.moveTo(bx, 0); c.lineTo(bx + Math.cos(SIX) * L, -Math.sin(SIX) * L);
+      c.moveTo(bx, 0); c.lineTo(bx + Math.cos(SIX) * L, Math.sin(SIX) * L);
+      if (dense && L > R * 0.14) {
+        /* little branches on the branches, as on a fern */
+        for (var j = 0.35; j < 0.95; j += 0.22) {
+          var sx = bx + Math.cos(SIX) * L * j, sy = Math.sin(SIX) * L * j, l2 = L * (1 - j) * 0.45;
+          c.moveTo(sx, -sy); c.lineTo(sx + l2, -sy);
+          c.moveTo(sx, sy); c.lineTo(sx + l2, sy);
+        }
+      }
+    }
+    c.stroke();
+  }
+  function plateArm(c, R, rn) {
+    var w = R * 0.11, tip = rn.tip;
+    c.beginPath();
+    c.moveTo(0, -w); c.lineTo(R * 0.52, -w * 0.85); c.lineTo(R * 0.66, -w * tip);
+    c.lineTo(R * 0.97, -w * 1.15); c.lineTo(R * 0.97, w * 1.15); c.lineTo(R * 0.66, w * tip);
+    c.lineTo(R * 0.52, w * 0.85); c.lineTo(0, w); c.closePath();
+    c.fillStyle = ICE; c.fill();
+    c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); c.stroke();
+    /* the markings: a ridge up the middle and a few bars across */
+    c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.014);
+    c.beginPath(); c.moveTo(R * 0.1, 0); c.lineTo(R * 0.9, 0);
+    for (var i = 0; i < rn.bars.length; i++) { var b = rn.bars[i] * R; c.moveTo(b, -w * 0.6); c.lineTo(b, w * 0.6); }
+    c.moveTo(R * 0.7, -w * tip * 0.7); c.lineTo(R * 0.9, 0); c.lineTo(R * 0.7, w * tip * 0.7);
+    c.stroke();
+  }
+
+  function seedParts(seed) {
+    var r = rng(seed), br = [], fb = [];
+    for (var t = 0.28; t < 0.92; t += 0.11 + r() * 0.05) br.push([t, (1 - t) * (0.38 + r() * 0.22)]);
+    for (t = 0.14; t < 0.97; t += 0.05) fb.push([t, Math.pow(Math.sin(Math.PI * t), 0.8) * (0.24 + r() * 0.05) * (1 - t * 0.3)]);
+    return { branches: br, fern: fb, tip: 1.8 + r() * 0.9, bars: [0.3 + r() * 0.1, 0.5 + r() * 0.1], r: r };
+  }
+
+  var FA = GG.FlakeArt = {
+    /* a dark knitted mitten, and the round bright window of the lens */
+    mitten: function (c, W, H, lx, ly, lr) {
+      var g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#26335c'); g.addColorStop(1, '#18213f');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      /* rows of knitted stitches */
+      c.strokeStyle = 'rgba(120,140,200,0.16)'; c.lineWidth = 2; c.lineCap = 'round';
+      c.beginPath();
+      for (var y = 6; y < H + 10; y += 13) {
+        for (var x = (y / 13) % 2 ? 0 : 6; x < W + 10; x += 12) { c.moveTo(x - 4, y - 4); c.lineTo(x, y + 2); c.lineTo(x + 4, y - 4); }
+      }
+      c.stroke();
+      if (lr) {
+        c.save();
+        c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
+        c.fillStyle = 'rgba(160,190,255,0.12)'; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        c.restore();
+        c.strokeStyle = '#d9dee8'; c.lineWidth = 7;
+        c.beginPath(); c.arc(lx, ly, lr + 3, 0, TAU); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(lx, ly, lr + 3, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+      }
+    },
+
+    draw: function (c, id, x, y, R, seed) {
+      var F = GG.FLAKE_BY_ID[id];
+      if (!F) return;
+      var rn = seedParts(seed || 0.37);
+      c.save();
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.shadowColor = 'rgba(190,220,255,0.55)'; c.shadowBlur = Math.max(2, R * 0.06);
+      var sh = F.shape;
+      if (sh === 'dendrite' || sh === 'fern') {
+        c.fillStyle = ICE; hexPath(c, x, y, R * 0.15, 0); c.fill();
+        c.strokeStyle = EDGE;
+        var parts = { branches: sh === 'fern' ? rn.fern : rn.branches };
+        six(c, x, y, 0, function () { dendriteArm(c, R, parts, sh === 'fern'); });
+        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.012); hexPath(c, x, y, R * 0.15, 0); c.stroke();
+      } else if (sh === 'starplate') {
+        six(c, x, y, 0, function () { plateArm(c, R, rn); });
+        c.fillStyle = ICE; hexPath(c, x, y, R * 0.2, 0); c.fill();
+        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.02); hexPath(c, x, y, R * 0.2, 0); c.stroke();
+      } else if (sh === 'sectored' || sh === 'hexplate') {
+        var big = sh === 'sectored' ? R * 0.9 : R * 0.72;
+        c.fillStyle = ICE; hexPath(c, x, y, big, 0); c.fill();
+        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.03); hexPath(c, x, y, big, 0); c.stroke();
+        c.shadowBlur = 0;
+        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.016);
+        if (sh === 'sectored') {
+          c.beginPath();
+          for (var k = 0; k < 6; k++) { c.moveTo(x, y); c.lineTo(x + Math.cos(k * SIX) * big, y + Math.sin(k * SIX) * big); }
+          c.stroke();
+          hexPath(c, x, y, big * (0.32 + rn.bars[0] * 0.2), 0); c.stroke();
+          hexPath(c, x, y, big * 0.78, 0); c.stroke();
+        } else {
+          hexPath(c, x, y, big * 0.62, 0); c.stroke();
+          c.fillStyle = 'rgba(255,255,255,0.5)'; hexPath(c, x, y, big * 0.12, 0); c.fill();
+        }
+      } else if (sh === 'needle') {
+        var r = rn.r, nN = 4;
+        for (var i = 0; i < nN; i++) {
+          var a = -0.9 + i * 0.55 + r() * 0.3, L = R * (1.1 + r() * 0.6), ox = (r() - 0.5) * R * 0.7, oy = (r() - 0.5) * R * 0.7;
+          c.save(); c.translate(x + ox, y + oy); c.rotate(a);
+          c.fillStyle = ICE; c.fillRect(-L / 2, -R * 0.035, L, R * 0.07);
+          c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.018); c.strokeRect(-L / 2, -R * 0.035, L, R * 0.07);
+          c.restore();
+        }
+      } else if (sh === 'column' || sh === 'capped') {
+        var cw = sh === 'capped' ? R * 0.3 : R * 0.36, chh = sh === 'capped' ? R * 0.42 : R * 0.8, sq = 0.42;
+        c.translate(x, y); c.rotate(sh === 'capped' ? 0.18 : -0.25);
+        /* the side faces */
+        c.fillStyle = ICE;
+        c.beginPath();
+        c.moveTo(-cw, -chh); c.lineTo(-cw, chh); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq);
+        c.lineTo(cw, chh); c.lineTo(cw, -chh); c.closePath(); c.fill();
+        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); c.stroke();
+        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.014);
+        c.beginPath(); c.moveTo(-cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq);
+        c.moveTo(cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq); c.stroke();
+        /* the top end, and its hollow */
+        c.fillStyle = 'rgba(230,244,255,0.7)'; hexPath(c, 0, -chh, cw, 0, sq); c.fill();
+        c.strokeStyle = EDGE; hexPath(c, 0, -chh, cw, 0, sq); c.stroke();
+        if (sh === 'column') {
+          c.fillStyle = 'rgba(40,60,110,0.45)'; hexPath(c, 0, -chh, cw * 0.62, 0, sq); c.fill();
+          c.strokeStyle = LINE; c.beginPath(); c.moveTo(-cw * 0.62, -chh); c.lineTo(0, -chh + R * 0.3); c.lineTo(cw * 0.62, -chh); c.stroke();
+          c.strokeStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.moveTo(-cw * 0.62, chh); c.lineTo(0, chh - R * 0.3); c.lineTo(cw * 0.62, chh); c.stroke();
+        } else {
+          /* a thin flat plate on each end */
+          for (var e = -1; e <= 1; e += 2) {
+            var py = e * chh;
+            c.fillStyle = ICE; hexPath(c, 0, py, R * 0.95, 0, 0.3); c.fill();
+            c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); hexPath(c, 0, py, R * 0.95, 0, 0.3); c.stroke();
+            c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.012); hexPath(c, 0, py, R * 0.6, 0, 0.3); c.stroke();
+          }
+        }
+      } else if (sh === 'triangle') {
+        var T = R * 0.95, cut = 0.24, pts = [];
+        for (var q = 0; q < 3; q++) {
+          var a0 = -Math.PI / 2 + q * TAU / 3, a1 = a0 + TAU / 3;
+          var Ax = Math.cos(a0) * T, Ay = Math.sin(a0) * T, Bx = Math.cos(a1) * T, By = Math.sin(a1) * T;
+          pts.push([Ax + (Bx - Ax) * cut, Ay + (By - Ay) * cut], [Ax + (Bx - Ax) * (1 - cut), Ay + (By - Ay) * (1 - cut)]);
+        }
+        c.translate(x, y);
+        c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath();
+        c.fillStyle = ICE; c.fill(); c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.03); c.stroke();
+        c.shadowBlur = 0;
+        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.015);
+        c.beginPath(); pts.forEach(function (p, i) { var px = p[0] * 0.55, py = p[1] * 0.55; if (i) c.lineTo(px, py); else c.moveTo(px, py); }); c.closePath(); c.stroke();
+        /* little arms sprouting from the cut corners */
+        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.03);
+        c.beginPath();
+        for (q = 0; q < 3; q++) {
+          var aa = -Math.PI / 2 + q * TAU / 3, cx0 = Math.cos(aa) * T * (1 - cut * 1.5), cy0 = Math.sin(aa) * T * (1 - cut * 1.5);
+          c.moveTo(cx0, cy0); c.lineTo(Math.cos(aa) * T * 0.98, Math.sin(aa) * T * 0.98);
+        }
+        c.stroke();
+      } else if (sh === 'twelve') {
+        c.globalAlpha = 0.85;
+        six(c, x + R * 0.03, y + R * 0.03, Math.PI / 6, function () { dendriteArm(c, R * 0.92, { branches: rn.branches.slice(0, 3) }, false); });
+        c.globalAlpha = 1; c.strokeStyle = EDGE;
+        six(c, x, y, 0, function () { dendriteArm(c, R, { branches: rn.branches.slice(0, 3) }, false); });
+        c.fillStyle = ICE; hexPath(c, x, y, R * 0.14, 0); c.fill();
+      } else if (sh === 'graupel') {
+        var g = c.createRadialGradient(x - R * 0.2, y - R * 0.2, R * 0.1, x, y, R * 0.62);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#c9d8ee');
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, R * 0.55, 0, TAU); c.fill();
+        c.shadowBlur = 0;
+        var rr = rn.r;
+        c.fillStyle = 'rgba(255,255,255,0.92)';
+        c.beginPath();
+        for (var b = 0; b < 46; b++) {
+          var ang = rr() * TAU, dist = R * (0.3 + rr() * 0.28), br2 = R * (0.06 + rr() * 0.07);
+          var bx = x + Math.cos(ang) * dist, by = y + Math.sin(ang) * dist;
+          c.moveTo(bx + br2, by); c.arc(bx, by, br2, 0, TAU);
+        }
+        c.fill();
+        c.strokeStyle = 'rgba(150,170,210,0.35)'; c.lineWidth = Math.max(0.7, R * 0.012);
+        c.beginPath(); c.arc(x, y, R * 0.6, 0, TAU); c.stroke();
+      }
+      c.restore();
+    },
+
+    /* a small round picture for her collection; a kind she has not found
+       yet is a grey hexagon with a question mark */
+    icon: function (cv, id, found, seed) {
+      var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.clearRect(0, 0, W, H);
+      c.save();
+      c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 1, 0, TAU); c.clip();
+      c.fillStyle = found ? '#22305a' : '#d9dde6'; c.fillRect(0, 0, W, H);
+      c.restore();
+      if (found) this.draw(c, id, W / 2, H / 2, W * 0.4, seed);
+      else {
+        c.fillStyle = '#b7bfcd'; hexPath(c, W / 2, H / 2, W * 0.3, 0); c.fill();
+        c.fillStyle = '#fff'; c.font = 'bold ' + Math.round(W * 0.32) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('?', W / 2, H / 2 + 1);
+      }
+    }
+  };
+})(window.GG = window.GG || {});
+
+/* ==== src/game/flakes.js ==== */
+/* Guin's Garden - v1.36: the snowflake lens.
+
+   While it snows (GG.Time.snow) the round blue button by the NET button
+   becomes LENS. She holds out her dark mitten, a snowflake lands on it,
+   and she looks at it through her hand lens: a real kind of snow crystal
+   (src/data/snowflakes.js), drawn in code (src/render/flakeart.js), with
+   true words about it.
+
+   Which kinds fall depends on the cloud the snow came from, picked when
+   each snowfall starts: about 5 F makes big stars, just below freezing
+   makes plates, a little colder makes needles and columns, and a cloud of
+   changing temperatures makes capped columns. The card says which cloud
+   it was, so she can work out the pattern herself.
+
+   Save.data.flakes = { seen: { id: n }, n: total } - made the first time
+   she catches one, so an older save does not have it yet. */
+(function (GG) {
+  'use strict';
+  var $ = GG.$ || function (id) { return document.getElementById(id); };
+  var NEW_PAY = 20, COOL = 1.2;
+
+  var Fl = GG.Flakes = {
+    cloud: null,
+    cool: 0,
+    cur: null,          // { id, seed, isNew }
+    _was: false,
+
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.flakes || typeof d.flakes !== 'object') d.flakes = {};
+      var D = d.flakes;
+      if (!D.seen || typeof D.seen !== 'object') D.seen = {};
+      if (!(D.n >= 0)) D.n = 0;
+      return D;
+    },
+    peek: function () { var D = GG.Save.data.flakes; return D && D.seen ? D : null; },
+    has: function (id) { var D = this.peek(); return !!(D && D.seen[id] > 0); },
+    foundCount: function () { var self = this; return GG.FLAKES.filter(function (f) { return self.has(f.id); }).length; },
+
+    /* a new cloud for every snowfall */
+    pickCloud: function () {
+      var r = Math.random(), O = GG.FLAKE_CLOUD_ODDS, k;
+      for (k in O) { r -= O[k]; if (r <= 0) return k; }
+      return 'cold';
+    },
+    update: function (dt) {
+      var s = !!GG.Time.snow;
+      if (s && !this._was) this.cloud = this.pickCloud();
+      this._was = s;
+      if (this.cool > 0) this.cool -= dt;
+    },
+    ready: function () { return !!GG.Time.snow; },
+    labelOf: function () { return this.cool > 0 ? ['LENS', '\u2026'] : ['LENS', 'snowflake']; },
+
+    pick: function () {
+      var C = GG.FLAKE_CLOUDS[this.cloud || (this.cloud = this.pickCloud())], W = C.w, tot = 0, k;
+      for (k in W) tot += W[k];
+      var r = Math.random() * tot;
+      for (k in W) { r -= W[k]; if (r <= 0) return k; }
+      return 'hex_plate';
+    },
+
+    catchOne: function () {
+      if (!this.ready() || this.cool > 0) return;
+      GG.Input.clearTarget();
+      this.cool = COOL;
+      var id = this.pick(), D = this.data(), isNew = !(D.seen[id] > 0);
+      D.seen[id] = (D.seen[id] | 0) + 1;
+      D.n++;
+      var pay = isNew ? NEW_PAY : 0;
+      if (pay) GG.Save.data.sparkles += pay;
+      GG.Save.save();
+      if (GG.Sfx) { if (isNew && GG.Sfx.catchNew) GG.Sfx.catchNew(); else if (GG.Sfx.click) GG.Sfx.click(); }
+      this.cur = { id: id, seed: Math.random(), isNew: isNew, pay: pay };
+      this.show(id);
+      GG.UI.open('screen-flake');
+    },
+
+    /* ---------- the card ---------- */
+    show: function (id, fromList) {
+      var F = GG.FLAKE_BY_ID[id];
+      if (!F) return;
+      var cur = this.cur || { id: id, seed: 0.37 };
+      if (fromList) cur = { id: id, seed: 0.37, isNew: false, pay: 0, look: true };
+      var cv = $('fl-stage'), c = cv.getContext('2d'), W = cv.width, H = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.clearRect(0, 0, W, H);
+      var lr = H * 0.44;
+      GG.FlakeArt.mitten(c, W, H, W / 2, H / 2, lr);
+      c.save(); c.beginPath(); c.arc(W / 2, H / 2, lr, 0, Math.PI * 2); c.clip();
+      GG.FlakeArt.draw(c, id, W / 2, H / 2, lr * 0.8, cur.seed);
+      c.restore();
+      var kick = $('fl-kick');
+      kick.textContent = cur.look ? 'From your collection' : (cur.isNew ? 'New snowflake! \u2726 ' + cur.pay : 'On your mitten');
+      kick.classList.toggle('new', !!cur.isNew);
+      $('fl-name').textContent = F.name;
+      $('fl-look').textContent = F.look;
+      var ul = $('fl-facts');
+      ul.textContent = '';
+      [F.grows, F.fact, F.size ? 'Size: ' + F.size + '.' : null].forEach(function (s) {
+        if (!s) return;
+        var li = document.createElement('li'); li.textContent = s; ul.appendChild(li);
+      });
+      var cl = $('fl-cloud');
+      var C = !cur.look && this.cloud ? GG.FLAKE_CLOUDS[this.cloud] : null;
+      cl.textContent = C ? 'Today\u2019s snow: ' + C.say : '';
+      cl.style.display = C ? '' : 'none';
+      var again = $('fl-again');
+      if (again) again.style.display = this.ready() ? '' : 'none';
+      this.list();
+    },
+    list: function () {
+      var box = $('fl-kinds'), self = this;
+      if (!box) return;
+      box.textContent = '';
+      GG.FLAKES.forEach(function (F) {
+        var b = document.createElement('button');
+        b.className = 'fl-k' + (self.has(F.id) ? ' got' : '');
+        var cv = document.createElement('canvas');
+        cv.width = cv.height = 112;
+        GG.FlakeArt.icon(cv, F.id, self.has(F.id), 0.37);
+        b.appendChild(cv);
+        var n = document.createElement('span');
+        n.textContent = self.has(F.id) ? F.name : '???';
+        b.appendChild(n);
+        if (self.has(F.id)) b.addEventListener('click', function () { GG.Sfx.click(); self.show(F.id, true); var s = $('fl-card'); if (s && s.scrollIntoView) s.scrollIntoView({ block: 'nearest' }); });
+        else b.disabled = true;
+        box.appendChild(b);
+      });
+      $('fl-count').textContent = 'You have found ' + this.foundCount() + ' of the ' + GG.FLAKES.length + ' kinds of snow crystal. Catch them while it snows, and look at the shapes: different clouds make different kinds.';
+    },
+
+    init: function () {
+      var self = this, ul = $('fl-tips');
+      if (ul) GG.FLAKE_TIPS.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+      var again = $('fl-again');
+      if (again) again.addEventListener('click', function () {
+        if (!self.ready()) return;
+        self.cool = 0;
+        self.catchOne();
+      });
+    }
+  };
+})(window.GG = window.GG || {});
+
 /* ==== src/ui/ui.js ==== */
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
@@ -56746,21 +57284,23 @@ ul.tips li{margin-bottom:3px}
   }
 
   var _fishLabel = '';
-  function updateFishButton(fishing, castable, fetchable) {
+  function updateFishButton(fishing, castable, fetchable, lensable) {
     var btn = $('btn-fish');
-    var show = fishing || castable || fetchable;
+    var show = fishing || castable || fetchable || lensable;
     btn.classList.toggle('hidden', !show);
     if (!show) { _fishLabel = ''; btn.classList.remove('ready'); return; }
     var st = GG.Fishing.state;
     var main = 'FISH', sub = 'cast', ready = false;
     /* v1.20: at Dog's Paradise the same round button throws the ball */
     if (!fishing && !castable && fetchable) { main = 'THROW'; sub = 'the ball'; st = ''; }
+    /* v1.36: while it snows, the same round button catches a snowflake */
+    else if (!fishing && !castable && lensable) { var lz = GG.Flakes.labelOf(); main = lz[0]; sub = lz[1]; st = ''; }
     if (st === 'bite') { main = 'CATCH'; sub = 'now!'; ready = true; }
     else if (st === 'nibble') { main = 'WAIT'; sub = 'nibble\u2026'; }
     else if (st === 'wait') { main = 'WAIT'; sub = 'for the !'; }
     else if (st === 'cast' || st === 'reel') { main = '\u2026'; sub = ''; }
     btn.classList.toggle('ready', ready);
-    btn.setAttribute('data-icon', main === 'THROW' ? 'ball' : 'fish');   // v1.24.2: a ball for the ball, not a fish
+    btn.setAttribute('data-icon', main === 'THROW' ? 'ball' : (main === 'LENS' ? 'flake' : 'fish'));   // v1.24.2: a ball for the ball, not a fish
     var key = main + '|' + sub;
     if (key !== _fishLabel) {
       _fishLabel = key;
@@ -56898,6 +57438,7 @@ ul.tips li{margin-bottom:3px}
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;
     if (tap && !GG.Fishing.active()) {
@@ -57060,7 +57601,8 @@ ul.tips li{margin-bottom:3px}
     /* v1.20: fetch at Dog's Paradise */
     if (GG.Fetch) GG.Fetch.update(dt, P);
     var fetchable = !fishing && !castable && !atDoor && GG.Fetch ? GG.Fetch.offer(P) : false;
-    updateFishButton(fishing, !!castable, fetchable);
+    var lensable = !fishing && !castable && !fetchable && !atDoor && !GG.Friends.busy && GG.Flakes ? GG.Flakes.ready() : false;   // v1.36
+    updateFishButton(fishing, !!castable, fetchable, lensable);
     var friendly = updateFriendButton(P);
     if (fishing) friendly = null;
 
@@ -57075,6 +57617,7 @@ ul.tips li{margin-bottom:3px}
       if (fishing) Fi.tap();
       else if (castable) Fi.cast(P);
       else if (fetchable) { GG.Input.clearTarget(); GG.Fetch.throwBall(P); }
+      else if (lensable) GG.Flakes.catchOne();   // v1.36: a snowflake on her mitten
     } else if (GG.Input.actionPressed) {
       if (atDoor) { enterHouse(); return; }
       if (atCave) {
@@ -57279,6 +57822,7 @@ ul.tips li{margin-bottom:3px}
     var H = GG.House, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.20: if she has just put something solid down where she stands,
@@ -57377,6 +57921,7 @@ ul.tips li{margin-bottom:3px}
     var C = GG.Cave, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedCave;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     P.update(dt, function (x, y, r) { return C.blocked(x, y, r); });
@@ -58379,6 +58924,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Rocks) GG.Rocks.init();   // v1.33: rock hounding
     if (GG.Leaves) GG.Leaves.init();   // v1.34: leaf detective
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
+    if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
     GG.UI.openPanels.push('screen-title');
     GG.UI.refreshHud();
     GG.Terrarium.initEvents();

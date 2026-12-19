@@ -6,9 +6,19 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.35.1';
+  GG.VERSION = '1.36.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.36.0', title: 'The snowflake lens',
+      lines: [
+        'While it snows, the round blue button turns into LENS. Tap it to catch a snowflake on your dark mitten and look at it through your hand lens.',
+        'There are eleven real kinds of snow crystal to find: stars with branches, stars like ferns, flat plates and plain hexagons, needles, hollow columns, capped columns like cotton reels, rare triangles, even rarer twelve-armed ones, and graupel, which looks like a tiny snowball.',
+        'Every kind tells you true things about how it grows. Look at which kinds fall from which clouds: a cloud about 5 \u00b0F (\u221215 \u00b0C) makes big stars, one just below freezing makes flat plates, and one in between makes needles and columns.',
+        'A new kind is worth 20 sparkles, and your collection is on the lens card.',
+        'Updates now always fetch every file fresh, so a new version can never get mixed up with an older one.'
+      ]
+    },
     {
       v: '1.35.1', title: 'Smooth snow',
       lines: [

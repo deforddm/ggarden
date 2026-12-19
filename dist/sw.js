@@ -1,9 +1,12 @@
 /* Guin's Garden service worker */
-const CACHE = 'guins-garden-v1.35.1';
+const CACHE = 'guins-garden-v1.36.0';
 const ASSETS = ['./', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  /* v1.36: fetch every file fresh from the site (cache: 'reload'), not
+     from the browser's own short-term copy, so a new version can never
+     be stored with an older version's files in it */
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
