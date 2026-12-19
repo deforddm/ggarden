@@ -317,6 +317,15 @@
           + 'It shows the real sky for tonight.';
       row.appendChild(txt);
       grid.appendChild(row);
+      /* v1.40: the Sun today */
+      var sun = GG.Sun ? GG.Sun.lines() : null;
+      if (sun) {
+        var srow = GG.el('div', 'sun-today');
+        srow.style.gridColumn = '1/-1';
+        srow.appendChild(GG.el('b', null, '\u2600 The Sun today'));
+        sun.forEach(function (l) { if (l) srow.appendChild(GG.el('div', 'fcline', l)); });
+        grid.appendChild(srow);
+      }
       var shelf = null;
       all.forEach(function (def) {
         var kind = def.treasure ? 'Sky treasures' : 'Constellations';

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.39.0)
+## Since v1.24 (to v1.40.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -137,6 +137,12 @@ checks something happens.
   (`Snow.season()`): they are left out of `Friends.eligible`, out of who
   asks a favour, yard bats roost all night, and the Friends Book shows an
   "In winter" line all year.
+* **The shortest day (v1.40)** - `src/game/sun.js` (`GG.Sun`) works out
+  today's sunrise, sunset and day length for `GG.SKY_PLACE` with the sky's
+  own astronomy (`GG.Sky._astro`), within a few seconds of
+  sunrise-sunset.org for Pasco, and finds solstices and equinoxes from the
+  Sun's ecliptic longitude. The Star Book shows "The Sun today"; on the day
+  of one, a toast once (`Save.data.sunSaid`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -252,6 +252,7 @@
     var W = GG.World, P = GG.Player;
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
+    if (GG.Sun) GG.Sun.update();   // v1.40: a solstice or an equinox today
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
     var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null;

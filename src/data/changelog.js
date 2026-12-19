@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.39.0';
+  GG.VERSION = '1.40.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.40.0', title: 'The shortest day',
+      lines: [
+        'The Star Book now has The Sun today: when the real Sun comes up and goes down where you live, how long it is up, and how much shorter or longer that is than yesterday. It is worked out to within a few seconds.',
+        'It also tells you when the next solstice or equinox is. The winter solstice in 2026 is on Monday 21 December: the shortest day of the year here, and the longest night. After it, the days start to get longer again.',
+        'On the day of a solstice or an equinox, the garden tells you when you arrive.'
+      ]
+    },
     {
       v: '1.39.0', title: 'Who is out in winter',
       lines: [
