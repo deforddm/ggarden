@@ -801,7 +801,7 @@
     c.moveTo(x, y - h - w * 0.46); c.lineTo(x + w * 0.6, y - h); c.lineTo(x + w * 0.52, y - h); c.lineTo(x, y - h - w * 0.4);
     c.closePath(); c.fill();
     /* v1.37: snow on the roof, deeper as more lies about */
-    var sl = GG.Snow ? GG.Snow.level : 0;
+    var sl = houseSnow();
     if (sl > 0.2) roofSnow(c, x, y - h, w, Math.min(1, (sl - 0.2) / 0.4));
     c.fillStyle = '#8a5a34';
     GG.roundRect(c, x - w * 0.14 - 1.5, y - h * 0.66 - 1.5, w * 0.28 + 3, h * 0.66 + 1.5, 5); c.fill();
@@ -849,6 +849,20 @@
     GG.roundRect(c, x - w * 0.24, y - 6, w * 0.48, 8, 3); c.fill();
     c.fillStyle = '#a4dc88';
     GG.roundRect(c, x - w * 0.22, y - 6, w * 0.44, 3, 2); c.fill();
+  };
+
+  /* v1.46.1: how much snow the house shows. It moves in twentieths, as
+     the snow on the ground does, and only between the first snow on the
+     roof and the deepest it gets - so the house is a few pictures, made
+     once, not ninety shapes painted afresh every frame. */
+  function houseSnow() {
+    var sl = GG.Snow ? GG.Snow.level : 0;
+    if (sl <= 0.2) return 0;
+    if (sl >= 0.65) return 0.65;
+    return Math.round(sl * 20) / 20;
+  }
+  P.house._key = function () {
+    return (GG.Time && GG.Time.isDark && GG.Time.isDark() ? 'n' : 'd') + houseSnow();
   };
 
   /* The roof's snow: a blanket from the ridge down, that reaches the eaves
@@ -3974,6 +3988,17 @@
       delete st.store[all[i][1]]; st.count--;
     }
   }
+  /* v1.46.1: let go of the one picture of this kind not looked at for
+     longest (never one on the screen right now) */
+  function ownEvict(st) {
+    var best = null, bu = Infinity, k;
+    for (k in st.store) { var u = st.store[k].used; if (u < bu && u < stampTick - 2) { bu = u; best = k; } }
+    if (best == null) return;
+    var sp = st.store[best];
+    sp.dead = true;
+    for (k = 0; k < sp.length; k++) { STAMP_PX -= sp[k].cv.width * sp[k].cv.height; sp[k].cv.width = sp[k].cv.height = 1; }
+    delete st.store[best]; st.count--;
+  }
   /* v1.33.1: forget every stamp; each is painted again as it is needed */
   GG.onFreshPictures(function () {
     for (var i = 0; i < STORES.length; i++) {
@@ -4048,6 +4073,11 @@
   function stamped(name, box, sway, looks, keyOf, opts) {
     var paint = P[name], self = { store: {}, count: 0 }, store = self.store, SPRITE_LOOKS = looks || 4;
     var STEP = (opts && opts.step) || 3, MAX = (opts && opts.max) || SPRITE_MAX, FIT = !!(opts && opts.fit);
+    /* v1.46.1: OWN - a thing whose look moves on over the days (the bee
+       hotel as its tunnels fill) keeps its own few pictures, the oldest
+       let go first; AFTER - something small that moves, drawn on top of
+       the picture where it really stands */
+    var OWN = !!(opts && opts.own), AFTER = (opts && opts.after) || null;
     if (!paint) return;
     STORES.push(self);
     box = box || [3, 4.6, 1.4];
@@ -4102,13 +4132,13 @@
       cv.width = cv.height = 1;
       return bands;
     }
-    P[name] = function (c, x, y, r, t, seed, col, p) {
-      if (GG.noSprites || !c.getTransform) return paint(c, x, y, r, t, seed, col, p);
+    var drawIt = function (c, x, y, r, t, seed, col, p) {
+      if (GG.noSprites || !c.getTransform) return (paint(c, x, y, r, t, seed, col, p), y);
       var m = matOf(c);
-      if (m.b || m.c || m.a !== m.d) return paint(c, x, y, r, t, seed, col, p);   // only for a plain, upright canvas
+      if (m.b || m.c || m.a !== m.d) return (paint(c, x, y, r, t, seed, col, p), y);   // only for a plain, upright canvas
       var sc = m.a;
       var extra = '';
-      if (keyOf) { extra = keyOf(p, col); if (extra == null) return paint(c, x, y, r, t, seed, col, p); }
+      if (keyOf) { extra = keyOf(p, col); if (extra == null) return (paint(c, x, y, r, t, seed, col, p), y); }
       var mo = (p && typeof p === 'object') ? p[MEMO] : null, sp, rb;
       if (mo && mo.st === self && mo.sc === sc && mo.r === r && mo.seed === seed && mo.x === extra && !mo.sp.dead) {
         sp = mo.sp; rb = mo.rb;
@@ -4118,9 +4148,10 @@
         var key = rb + '|' + look + '|' + sc.toFixed(3) + '|' + extra;
         sp = store[key];
         if (!sp) {
-          if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return paint(c, x, y, r, t, seed, col, p);
+          if (!(sc > 0.3 && sc < 5) || buildsNow >= BUILDS_PER_FRAME) return (paint(c, x, y, r, t, seed, col, p), y);
+          if (OWN && self.count >= MAX) ownEvict(self);
           if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) stampEvict();
-          if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return paint(c, x, y, r, t, seed, col, p);
+          if (STAMP_PX > STAMP_PX_MAX || self.count >= MAX) return (paint(c, x, y, r, t, seed, col, p), y);
           buildsNow++;
           sp = store[key] = build(rb, look, sc, col, p);
           self.count++;
@@ -4147,7 +4178,11 @@
       for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
       if (raw) { raw.call(c, m.a, m.b, m.c, m.d, m.e, m.f); c.__m = m; c.__mOK = true; }   // put back exactly as it was
       else c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
+      return ys;
     };
+    P[name] = AFTER ? function (c, x, y, r, t, seed, col, p) {
+      AFTER(c, x, drawIt(c, x, y, r, t, seed, col, p), r, t, seed, col, p);
+    } : drawIt;
     P[name]._paint = paint;
     P[name]._sprites = function () { return self.count; };
     P[name]._pixels = function () { var n = 0; for (var k in store) store[k].forEach(function (b) { n += b.cv.width * b.cv.height; }); return n; };
@@ -4180,6 +4215,8 @@
   ['reindeerLichen', 'woodSorrel', 'mossHummock', 'talus', 'acorns', 'mossCampion', 'scabRubble', 'dryas',
     'soilCrust', 'arcticWillow', 'pricklyPear', 'pebbles', 'nurseLog', 'oakSnag'].forEach(function (k) { stamped(k, null, null, 6); });
   stamped('petalDrift', null, null, 4);
+  /* v1.46.1: the house - by day or lit up, with however much snow */
+  stamped('house', [0.8, 1.26, 0.22], null, 1, P.house._key, { step: 1, max: 8, own: true });
   /* a cherry tree is two trees: in bloom, and not */
   stamped('cherryTree', null, leans(0.7, 6, 1.6, 2.2), 2, function (p, col) { return (p && p.bloom != null) ? (p.bloom ? 'b' : 'g') : (col === false || col === 'fruit') ? 'g' : 'b'; });
   /* v1.25.1: the four plants there are most of on every screen - grass

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.46.0';
+  GG.VERSION = '1.46.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.46.1', title: 'A quicker house and bee hotel',
+      lines: [
+        'Your house used to be painted from about ninety little shapes, sixty times a second. Now it is painted once as a picture and simply put down, with a fresh picture only when its windows light up at night or more snow settles on the roof.',
+        'The bee hotel is the same: one picture, made again only when a tunnel changes, with the grass tufts in the wasps\u2019 doors still swaying on top. Being at home is a little lighter work for your phone, and everything looks just as it did.'
+      ]
+    },
     {
       v: '1.46.0', title: 'Owl prowl',
       lines: [

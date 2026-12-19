@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.46.0)
+## Since v1.24 (to v1.46.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -229,6 +229,15 @@ checks something happens.
   with `tufts` and `perched`, new options in `S.owl`) are drawn after all
   props for the rest of the night. Sources: The Nature Conservancy,
   Audubon/BirdNote, Cornell All About Birds. `Save.data.owls`.
+* **A quicker house and bee hotel (v1.46.1)** - the house is a stamped
+  picture (`stamped('house')`, keyed by lit or not and the roof snow, which
+  `houseSnow()` moves in twentieths between 0.2 and 0.65). The bee hotel is
+  one too (`GG.stampProp('beeHotel')`, keyed by `Hotel.pictureKey`), with
+  the swaying grass tufts drawn live on top by `Hotel.drawTufts` through
+  the new `after` option of `stamped`; the new `own` option lets such a
+  store drop its own oldest picture. Costly calls at home 703 to 664 a
+  frame; elsewhere pixels unchanged (`tests146/house-same.js`,
+  `tests146/hotel-same.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -374,7 +374,7 @@
 
     /* ---------- drawing ---------- */
     /* the hotel's face: x, y is the foot of the post */
-    drawFace: function (c, x, y, H, t, big) {
+    drawFace: function (c, x, y, H, t, big, still) {
       var i, T, q, st, mx, my;
       for (i = 0; i < N; i++) {
         T = TUBES[i]; q = H ? H.t[i] : null; st = this.stage(q);
@@ -409,10 +409,40 @@
           continue;
         }
         /* sealed */
-        this.plug(c, q.k, mx, my, w, t, i, st === 'ready');
+        this.plug(c, q.k, mx, my, w, t, i, st === 'ready', still ? 'base' : null);
       }
     },
-    plug: function (c, k, mx, my, w, t, i, ready) {
+    /* v1.46.1: the hotel standing in her garden is one ready-made picture,
+       made again only when a tunnel changes; the grass tufts that sway in
+       the wasps' doors are drawn on top, where they stand */
+    pictureKey: function (H) {
+      if (!H) return '-';
+      var s = '', i, q, st, k;
+      for (i = 0; i < N; i++) {
+        q = H.t[i]; st = this.stage(q);
+        k = !q ? '' : (q.k === 'mason_bee' ? 'm' : (q.k === 'leafcutter_bee' ? 'l' : 'g'));
+        if (st === 'empty') s += '0';
+        else if (st === 'build') s += 'b' + k + (q.c / q.n > 0.7 ? q.c + '/' + q.n : '') + ',';
+        else if (st === 'used') s += 'u' + k;
+        else if (st === 'ready') s += 'r' + k;
+        else s += 's' + k;
+      }
+      return s;
+    },
+    drawTufts: function (c, x, y, H, t) {
+      if (!H) return;
+      for (var i = 0; i < N; i++) {
+        var q = H.t[i];
+        if (!q || q.k === 'mason_bee' || q.k === 'leafcutter_bee') continue;
+        var st = this.stage(q);
+        if (st === 'empty' || st === 'build' || st === 'used') continue;
+        var T = TUBES[i];
+        this.plug(c, q.k, x + T.x, y - T.z, T.w, t, i, st === 'ready', 'tuft');
+      }
+    },
+    /* part: 'base' leaves out a grass tuft's swaying stems (and the hole
+       chewed in it), 'tuft' draws only those; nothing draws all of it */
+    plug: function (c, k, mx, my, w, t, i, ready, part) {
       if (k === 'mason_bee') {
         c.fillStyle = '#8b7458'; ell(c, mx, my, w, w * 0.92);
         c.fillStyle = '#a08a6a'; ell(c, mx - w * 0.28, my - w * 0.3, w * 0.42, w * 0.3);
@@ -424,7 +454,8 @@
         c.beginPath(); c.moveTo(mx - w * 0.55, my - w * 0.1); c.quadraticCurveTo(mx, my + w * 0.25, mx + w * 0.55, my - w * 0.1); c.stroke();
       } else {
         /* a tuft of grass, stuffed in and sticking out */
-        c.fillStyle = '#9aa75a'; ell(c, mx, my, w, w * 0.92);
+        if (part !== 'tuft') { c.fillStyle = '#9aa75a'; ell(c, mx, my, w, w * 0.92); }
+        if (part === 'base') return;
         c.strokeStyle = '#b7c46c'; c.lineWidth = Math.max(0.4, w * 0.22); c.lineCap = 'round';
         var sw = Math.sin(t * 1.3 + i) * 0.4;
         c.beginPath();
@@ -441,7 +472,7 @@
         c.fillStyle = '#2d1f14'; ell(c, mx + w * 0.15, my - w * 0.05, w * 0.36, w * 0.32);
       }
     },
-    drawProp: function (c, x, y, r, t, H) {
+    drawProp: function (c, x, y, r, t, H, still) {
       /* shadow */
       c.fillStyle = 'rgba(30,50,20,0.2)';
       ell(c, x + 1, y + 2, 9, 3);
@@ -460,7 +491,7 @@
       c.fillRect(x - 13, y - 47.2, 26, 0.6);
       c.fillStyle = '#b98a4f'; c.fillRect(x - 13, y - 39.6, 26, 1);
       c.fillStyle = '#a77a46'; c.fillRect(x - 13, y - 38.6, 26, 5.2);
-      this.drawFace(c, x, y, H, t);
+      this.drawFace(c, x, y, H, t, false, still);
       /* the roof */
       c.fillStyle = '#c9553e';
       c.beginPath();
@@ -807,5 +838,13 @@
     GG.Props.beeHotel = function (c, x, y, r, t) {
       Hotel.drawProp(c, x, y, r, t, Hotel.peek());
     };
+    /* v1.46.1: as one picture, with the grass tufts drawn live on top */
+    if (GG.stampProp) {
+      GG.Props.beeHotel = function (c, x, y, r, t) {
+        Hotel.drawProp(c, x, y, r, t, Hotel.peek(), true);
+      };
+      GG.stampProp('beeHotel', [1.1, 3.35, 0.35], null, 1, function () { return Hotel.pictureKey(Hotel.peek()); },
+        { step: 1, max: 6, own: true, after: function (c, x, y, r, t) { Hotel.drawTufts(c, x, y, Hotel.peek(), t); } });
+    }
   }
 })(window.GG = window.GG || {});
