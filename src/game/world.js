@@ -2418,13 +2418,13 @@
         for (x = 0; x < bio.length; x++) if (PATCH[bio[x]] && !seen[bio[x]]) { seen[bio[x]] = 1; list.push(bio[x]); }
         if (!list.length) return true;
         for (var b0 = 0; b0 < list.length; b0++) for (var q0 = PATCH[list[b0]].length - 1; q0 >= 0; q0--) todo.push([list[b0], q0]);
-        var JX = new Float32Array(n * n), JY = new Float32Array(n * n);
+        var JX = new Float32Array(n * n), JY = new Float32Array(n * n), NJX = GG.noiseCache(53), NJY = GG.noiseCache(59);
         for (y = 0; y < n; y++) {
           for (x = 0; x < n; x++) {
             var wx = cx * C + (x - pad) * PS + PS / 2, wy = cy * C + (y - pad) * PS + PS / 2;
             /* a wobble on the sample point, so a patch ends in a crumbly line */
-            JX[y * n + x] = wx + (GG.noise2(wx / 11, wy / 11, 53) - 0.5) * 26;
-            JY[y * n + x] = wy + (GG.noise2(wx / 11, wy / 11, 59) - 0.5) * 26;
+            JX[y * n + x] = wx + (NJX(wx / 11, wy / 11) - 0.5) * 26;
+            JY[y * n + x] = wy + (NJY(wx / 11, wy / 11) - 0.5) * 26;
           }
         }
         B = { V: new Float32Array(n * n), JX: JX, JY: JY, todo: todo, i: 0 };
@@ -2435,10 +2435,10 @@
       c.save();
       c.globalAlpha = 0.8;
       for (; B.i < end; B.i++) {
-        var bn = todoL[B.i][0], L = PATCH[bn][todoL[B.i][1]], any = false;
+        var bn = todoL[B.i][0], L = PATCH[bn][todoL[B.i][1]], any = false, NL = GG.noiseCache(L[5]);
         for (y = 0; y < n * n; y++) {
           if (bio[y] !== bn) { V[y] = -0.3; continue; }
-          V[y] = GG.noise2(B.JX[y] / L[3], B.JY[y] / L[3], L[5]) - L[4];
+          V[y] = NL(B.JX[y] / L[3], B.JY[y] / L[3]) - L[4];
           if (V[y] > 0) any = true;
         }
         if (!any) continue;
@@ -2750,7 +2750,7 @@
       c = J.c; bio = J.bio; n = J.n;
       if (J.step === 2 || J.step === 3) {
         /* the colour samples, half the rows on each step */
-        var gp = J.gimg.data, half = n >> 1;
+        var gp = J.gimg.data, half = n >> 1, NSH = GG.noiseCache(21), NLF = GG.noiseCache(29), NDM = GG.noiseCache(41);
         for (y = J.step === 2 ? 0 : half; y < (J.step === 2 ? half : n); y++) {
           for (x = 0; x < n; x++) {
             k = y * n + x;
@@ -2759,14 +2759,14 @@
             var pal = GROUND_RGB[bio[k]] || GROUND_RGB.meadow;
             /* the three shades, blended smoothly (dark - mid - light) rather
                than stepped, so the mottle never shows the sample squares */
-            var sh3 = GG.clamp((GG.noise2(wx / 30, wy / 30, 21) - 0.5) * 2.6, -1, 1);
+            var sh3 = GG.clamp((NSH(wx / 30, wy / 30) - 0.5) * 2.6, -1, 1);
             var pa = pal[0], pb = sh3 < 0 ? pal[1] : pal[2], at = sh3 < 0 ? -sh3 : sh3;
-            var lift = (GG.noise2(wx / 150, wy / 150, 29) - 0.5) * 18;
+            var lift = (NLF(wx / 150, wy / 150) - 0.5) * 18;
             var r0 = pa[0] + (pb[0] - pa[0]) * at + lift, g0 = pa[1] + (pb[1] - pa[1]) * at + lift,
                 b0 = pa[2] + (pb[2] - pa[2]) * at + lift * 0.6;
             var mi = this.maskIndex(wx, wy);
             if (this.mask[mi] === NONE) {
-              var damp = (GG.noise2(wx / 30, wy / 30, 41) - 0.5) * 3.4;
+              var damp = (NDM(wx / 30, wy / 30) - 0.5) * 3.4;
               /* shaded in over a couple of cells, not stepped */
               var wet = Math.max(GG.clamp((5.5 + damp - this.dSea[mi]) / 2.5, 0, 1),
                                  GG.clamp((3.5 + damp - this.dPool[mi]) / 2, 0, 1)) * 0.55;

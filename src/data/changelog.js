@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.57.0';
+  GG.VERSION = '1.57.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.57.1', title: 'Quicker ground',
+      lines: [
+        'When you walk somewhere new, the game paints the ground there: its colours, its light and shade, and its patches of straw, moss and lichen.',
+        'Working out the light and shade now takes about half as long, so new places appear more smoothly. Everything looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.57.0', title: 'Tree rings',
       lines: [

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.57.0)
+## Since v1.24 (to v1.57.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -479,6 +479,13 @@ checks something happens.
   then 1 each, for up to 3 stumps a real day. Sources: NOAA Ocean Service
   "Tree Detective", NPS Great Basin "The Prometheus Story".
   `tests157/rings.js`.
+* **Quicker ground (v1.57.1)** - `GG.noiseCache(seed)` (util.js) gives
+  exactly `GG.noise2`'s value but keeps the four corner hashes of the last
+  square, so samples close together reuse them. The ground's colour samples
+  (three noise layers) and the patches' sample wobble and layers in
+  `_blotch` use it. Every chunk's pixels identical. Plain node: the ground
+  samples' noise for 220 chunks 54 to 29 ms; the patches' noise 155 to
+  134 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

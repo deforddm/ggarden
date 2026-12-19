@@ -48,6 +48,25 @@
     var top = a + (b - a) * u, bot = c + (d - c) * u;
     return top + (bot - top) * v;
   };
+  /* v1.57.1: the same noise as GG.noise2 for one seed, for a run of
+     samples that sit close together (a chunk of ground, row by row). It
+     keeps the four corner values of the square it used last, so a sample in
+     the same square needs no new ones. The sums are the very same, in the
+     same order, so every value is exactly what GG.noise2 gives. */
+  GG.noiseCache = function (seed) {
+    var lx = NaN, ly = NaN, a = 0, b = 0, c = 0, d = 0;
+    return function (x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      if (xi !== lx || yi !== ly) {
+        a = hash2(xi, yi, seed); b = hash2(xi + 1, yi, seed);
+        c = hash2(xi, yi + 1, seed); d = hash2(xi + 1, yi + 1, seed);
+        lx = xi; ly = yi;
+      }
+      var top = a + (b - a) * u, bot = c + (d - c) * u;
+      return top + (bot - top) * v;
+    };
+  };
   GG.mulberry32 = function (a) {
     return function () {
       a |= 0; a = (a + 0x6D2B79F5) | 0;
