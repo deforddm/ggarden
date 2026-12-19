@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.56.0';
+  GG.VERSION = '1.56.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.56.1', title: 'Smoother water',
+      lines: [
+        'When you walk somewhere new, the game paints that bit of ground and its water. Painting the water is now much quicker, so walking along the shore, the river and the ponds is smoother.',
+        'The winter nests also find their trees a little sooner. Everything looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.56.0', title: 'The seed tower',
       lines: [

@@ -268,12 +268,19 @@
         }
         return true;
       }
+      /* v1.56.1: each tree's place is worked out once and kept for the
+         other nests, not looked up again for every kind of nest */
+      var BM = new Array(W.props.length);
       PLACE_ORDER.forEach(function (id) {
         var R = N(id), PL = R.place, cand = [];
         for (var n = 0; n < W.props.length; n++) {
           var q = W.props[n];
           if (!PL.types[q.type] || leafTree.has(q.x + ',' + q.y)) continue;
-          if (PL.biomes) { var bm = W.biomeAt(q.x, q.y); if (!PL.biomes[bm]) continue; }
+          if (PL.biomes) {
+            var bm = BM[n];
+            if (bm === undefined) bm = BM[n] = W.biomeAt(q.x, q.y);
+            if (!PL.biomes[bm]) continue;
+          }
           cand.push([GG.hash2(Math.round(q.x), Math.round(q.y), 5471 + id.length), q]);
         }
         cand.sort(function (a, b) { return a[0] - b[0]; });

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.56.0)
+## Since v1.24 (to v1.56.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -458,6 +458,15 @@ checks something happens.
   Service Silvics, Illinois and Penn State Extension, National Inventors
   Hall of Fame and Lemelson-MIT, Met Office and National Weather Service.
   `tests156/seeds.js`.
+* **Smoother water (v1.56.1)** - `_paintWater` softens each water cell's
+  depth over the 25 cells round it by reading them straight from `dShore`
+  when the cell is two or more from the map's edge (the sums are whole
+  numbers, so the result is exact), and keeps the old lookups at the edge;
+  the eight-neighbour offsets and the water colours (`WATER_RGB`) are made
+  once, not for every cell. `GG.Nests.all()` works out each tree's place
+  once for all eight nests. Every chunk's pixels, the nests and the spots
+  identical. Harness: water painting for the whole map 359 to 139 ms, all
+  ground chunks 3,270 to 3,020 ms.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

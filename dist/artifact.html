@@ -4201,9 +4201,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.56.0';
+  GG.VERSION = '1.56.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.56.1', title: 'Smoother water',
+      lines: [
+        'When you walk somewhere new, the game paints that bit of ground and its water. Painting the water is now much quicker, so walking along the shore, the river and the ponds is smoother.',
+        'The winter nests also find their trees a little sooner. Everything looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.56.0', title: 'The seed tower',
       lines: [
@@ -38029,6 +38036,20 @@ ul.tips li{margin-bottom:3px}
 
   /* water kinds */
   var NONE = 0, POND = 1, STREAM = 2, RIVER = 3, ESTUARY = 4, SEA = 5, TIDEPOOL = 6, MARSH = 7;
+  /* the shallow and deep colour of each kind of water, by its number above
+     (no colours of its own for the pond: it takes the plain ones) */
+  var WATER_PLAIN = [[118, 214, 230], [50, 152, 206]];
+  var WATER_RGB = [WATER_PLAIN, WATER_PLAIN,
+    [[150, 232, 240], [80, 186, 222]],    // stream
+    [[118, 214, 232], [48, 142, 196]],    // river
+    [[138, 214, 204], [46, 130, 160]],    // estuary
+    [[112, 226, 232], [28, 116, 196]],    // sea
+    [[140, 232, 226], [60, 178, 196]],    // tidepools
+    [[126, 160, 108], [54, 92, 70]]];     // the marsh, tea-dark
+  /* v1.56.1: the eight cells round a cell, across and then down */
+  var NB_X = [1, -1, 0, 0, 1, 1, -1, -1], NB_Y = [0, 0, 1, -1, 1, -1, 1, -1];
+  /* and the weights for softening the depth over the 5 x 5 cells round one */
+  var SOFT_W = [1, 2, 3, 2, 1];
 
   /* v1.20: a sunnier, more saturated set (David: "more bright, more
      vibrant, more fun"), each place still itself - the desert dry, the
@@ -40232,16 +40253,10 @@ ul.tips li{margin-bottom:3px}
 
     /* ---------- painting the ground ---------- */
     waterRGB: function (kind, depth) {
-      var shallow, deep;
       /* v1.20: clearer, brighter water - turquoise shallows over a deep
-         blue, the marsh still tea-dark */
-      if (kind === SEA) { shallow = [112, 226, 232]; deep = [28, 116, 196]; }
-      else if (kind === ESTUARY) { shallow = [138, 214, 204]; deep = [46, 130, 160]; }
-      else if (kind === RIVER) { shallow = [118, 214, 232]; deep = [48, 142, 196]; }
-      else if (kind === STREAM) { shallow = [150, 232, 240]; deep = [80, 186, 222]; }
-      else if (kind === TIDEPOOL) { shallow = [140, 232, 226]; deep = [60, 178, 196]; }
-      else if (kind === MARSH) { shallow = [126, 160, 108]; deep = [54, 92, 70]; }   // tea-dark marsh water
-      else { shallow = [118, 214, 230]; deep = [50, 152, 206]; }
+         blue, the marsh still tea-dark (v1.56.1: the colours are kept in
+         WATER_RGB, not made afresh for every cell) */
+      var P = (kind >= 0 && kind < 8 && WATER_RGB[kind]) || WATER_RGB[0], shallow = P[0], deep = P[1];
       var t = GG.clamp(depth, 0, 1);
       return [shallow[0] + (deep[0] - shallow[0]) * t,
               shallow[1] + (deep[1] - shallow[1]) * t,
@@ -40849,7 +40864,7 @@ ul.tips li{margin-bottom:3px}
       if (!any) return;
       /* colours, bled one cell out onto the land so the smooth blow-up never
          fades to nothing inside the outline */
-      var lay = document.createElement('canvas');
+      var lay = document.createElement('canvas'), MW = this.MW, MH = this.MH, DS = this.dShore;
       lay.width = mw; lay.height = mh;
       var lc = lay.getContext('2d');
       var img = lc.createImageData(mw, mh), px = img.data;
@@ -40862,11 +40877,22 @@ ul.tips li{margin-bottom:3px}
           var idx = this.maskIndex(wx2, wy2);
           /* the depth, softened over a few cells: the raw distance steps a
              whole cell at a time and drew straight lines across the sea */
-          var ds = 0, dw = 0;
-          for (var qy = -2; qy <= 2; qy++) {
-            for (var qx = -2; qx <= 2; qx++) {
-              var qw = (3 - Math.abs(qx)) * (3 - Math.abs(qy));
-              ds += this.dShore[this.maskIndex(wx2 + qx * MS, wy2 + qy * MS)] * qw; dw += qw;
+          var ds = 0, dw = 0, qx, qy, qw;
+          var my0 = (idx / MW) | 0, mx0 = idx - my0 * MW;
+          if (mx0 >= 2 && mx0 < MW - 2 && my0 >= 2 && my0 < MH - 2) {
+            /* v1.56.1: well inside the map, the 25 cells are read straight
+               from the list; the sums are whole numbers, so they come out
+               exactly as before */
+            for (qy = 0; qy < 5; qy++) {
+              var row = idx + (qy - 2) * MW, wq = SOFT_W[qy];
+              for (qx = 0; qx < 5; qx++) { qw = SOFT_W[qx] * wq; ds += DS[row + qx - 2] * qw; dw += qw; }
+            }
+          } else {
+            for (qy = -2; qy <= 2; qy++) {
+              for (qx = -2; qx <= 2; qx++) {
+                qw = (3 - Math.abs(qx)) * (3 - Math.abs(qy));
+                ds += this.dShore[this.maskIndex(wx2 + qx * MS, wy2 + qy * MS)] * qw; dw += qw;
+              }
             }
           }
           var rgb = this.waterRGB(k, Math.min(1, ds / dw / 10));
@@ -40881,7 +40907,7 @@ ul.tips li{margin-bottom:3px}
           i = y * mw + x;
           if (KIND[i] !== NONE) continue;
           for (var q = 0; q < 8; q++) {
-            var ax = x + [1, -1, 0, 0, 1, 1, -1, -1][q], ay = y + [0, 0, 1, -1, 1, -1, 1, -1][q];
+            var ax = x + NB_X[q], ay = y + NB_Y[q];
             if (ax < 0 || ay < 0 || ax >= mw || ay >= mh) continue;
             var j = ay * mw + ax;
             if (KIND[j] === NONE) continue;
@@ -57517,12 +57543,19 @@ ul.tips li{margin-bottom:3px}
         }
         return true;
       }
+      /* v1.56.1: each tree's place is worked out once and kept for the
+         other nests, not looked up again for every kind of nest */
+      var BM = new Array(W.props.length);
       PLACE_ORDER.forEach(function (id) {
         var R = N(id), PL = R.place, cand = [];
         for (var n = 0; n < W.props.length; n++) {
           var q = W.props[n];
           if (!PL.types[q.type] || leafTree.has(q.x + ',' + q.y)) continue;
-          if (PL.biomes) { var bm = W.biomeAt(q.x, q.y); if (!PL.biomes[bm]) continue; }
+          if (PL.biomes) {
+            var bm = BM[n];
+            if (bm === undefined) bm = BM[n] = W.biomeAt(q.x, q.y);
+            if (!PL.biomes[bm]) continue;
+          }
           cand.push([GG.hash2(Math.round(q.x), Math.round(q.y), 5471 + id.length), q]);
         }
         cand.sort(function (a, b) { return a[0] - b[0]; });
