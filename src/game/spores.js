@@ -365,7 +365,7 @@
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -536,6 +536,11 @@
         add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-spores'); self.close(); });
       }
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (the cap is not being lifted) */
+    still: function (now) {
+      var v = this.v;
+      return !(v.lift0 && now - v.lift0 < 1200);
     },
     draw: function () {
       var v = this.v, cv = GG.$('spr-stage');

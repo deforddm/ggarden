@@ -331,7 +331,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -440,6 +440,12 @@
       if (!(id in G)) return 0;
       var t0 = v && v.pourAt[id];
       return t0 ? clamp01((Date.now() - t0) / 900) : 1;
+    },
+    /* v1.87.1: nothing on the card is moving (no glass still changing colour) */
+    still: function (now) {
+      var P = this.v.pourAt;
+      for (var k in P) if (P[k] && now - P[k] < 1200) return false;
+      return true;
     },
     draw: function () {
       var v = this.v, cv = GG.$('cb-stage');

@@ -5486,9 +5486,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.87.0';
+  GG.VERSION = '1.87.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.87.1', title: 'Cards rest when nothing moves',
+      lines: [
+        'Six cards (the static balloon, the cabbage colour test, the pill bug box, the density tower, the soil jar and the spore print table) now stop drawing their picture over and over while nothing in it is moving. While you read, they draw it twice a second instead of sixty times, which saves battery.',
+        'As soon as you tap, click or turn the screen, they wake up, and every animation plays just as before. On a test that tapped all the way through each of the six, the pictures were exactly the same at every moment.'
+      ]
+    },
     {
       v: '1.87.0', title: 'The static balloon',
       lines: [
@@ -75638,7 +75645,7 @@ ul.tips li{margin-bottom:3px}
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -75745,6 +75752,8 @@ ul.tips li{margin-bottom:3px}
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' ? 'primary' : '', function () { GG.UI.close('screen-pillbox'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
+    /* v1.87.1: nothing on the card is moving (the pill bugs are only walking during a run) */
+    still: function () { return this.v.stage !== 'run'; },
     draw: function () {
       var v = this.v, cv = GG.$('pb-stage');
       if (!v || !cv) return;
@@ -76218,7 +76227,7 @@ ul.tips li{margin-bottom:3px}
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -76389,6 +76398,11 @@ ul.tips li{margin-bottom:3px}
         add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-spores'); self.close(); });
       }
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (the cap is not being lifted) */
+    still: function (now) {
+      var v = this.v;
+      return !(v.lift0 && now - v.lift0 < 1200);
     },
     draw: function () {
       var v = this.v, cv = GG.$('spr-stage');
@@ -76911,7 +76925,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -77069,6 +77083,11 @@ ul.tips li{margin-bottom:3px}
         add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-soil'); self.close(); });
       }
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (no shake wobbling, no sand dropping) */
+    still: function (now) {
+      var v = this.v;
+      return !(v.shakeT && now - v.shakeT < 650) && !(v.set0 && now - v.set0 < 1800);
     },
     draw: function () {
       var v = this.v, cv = GG.$('sj-stage');
@@ -78799,7 +78818,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -78908,6 +78927,12 @@ ul.tips li{margin-bottom:3px}
       if (!(id in G)) return 0;
       var t0 = v && v.pourAt[id];
       return t0 ? clamp01((Date.now() - t0) / 900) : 1;
+    },
+    /* v1.87.1: nothing on the card is moving (no glass still changing colour) */
+    still: function (now) {
+      var P = this.v.pourAt;
+      for (var k in P) if (P[k] && now - P[k] < 1200) return false;
+      return true;
     },
     draw: function () {
       var v = this.v, cv = GG.$('cb-stage');
@@ -79352,7 +79377,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -79494,6 +79519,13 @@ ul.tips li{margin-bottom:3px}
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-layers'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (no pouring or settling, nothing falling) */
+    still: function (now) {
+      var v = this.v;
+      if (v.pourT0 && (!v.shown || now - v.pourT0 < POUR * 4 + SETTLE + 300)) return false;
+      for (var k in v.dropAt) if (v.dropAt[k] && now - v.dropAt[k] < FALL + 300) return false;
+      return true;
     },
     draw: function () {
       var v = this.v, cv = GG.$('ly-stage');
@@ -79981,7 +80013,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -80099,6 +80131,11 @@ ul.tips li{margin-bottom:3px}
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-balloon'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (no rubbing, and no thing still being shown) */
+    still: function (now) {
+      var v = this.v;
+      return v.stage !== 'rubbing' && !(v.last && v.showAt[v.last] && now - v.showAt[v.last] < SHOW + 1200);
     },
     draw: function () {
       var v = this.v, cv = GG.$('bl-stage');
@@ -81373,6 +81410,28 @@ ul.tips li{margin-bottom:3px}
      it opens), and the character maker, whose tiles are drawn again on
      every open */
   ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
+  /* v1.87.1: a card whose picture is standing still is not drawn again
+     sixty times a second. A card with a still() says when nothing on it is
+     moving; then its loop draws it only twice a second, just in case. A
+     touch, a click, a key, turning the screen or opening a card wakes every
+     card for a moment, so whatever she does shows at once. */
+  var _poke = 0;
+  GG.pokeCards = function () { _poke = Date.now(); };
+  GG.cardRests = function (card) {
+    if (!card || !card.still || !card.v) return false;
+    var n = Date.now();
+    if (n - _poke < 700 || !card.still(n)) return false;
+    if (n - (card._restDrawn || 0) < 500) return true;
+    card._restDrawn = n;
+    return false;
+  };
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'mousedown', 'click', 'keydown', 'wheel'].forEach(function (ev) {
+      document.addEventListener(ev, GG.pokeCards, { capture: true, passive: true });
+    });
+    window.addEventListener('resize', GG.pokeCards);
+    window.addEventListener('orientationchange', GG.pokeCards);
+  }
   var UI = GG.UI = {
     openPanels: [],
     pendingCatch: null,
@@ -81409,6 +81468,7 @@ ul.tips li{margin-bottom:3px}
       el.classList.remove('hidden');
       if (this.openPanels.indexOf(id) < 0) this.openPanels.push(id);
       this._panelClass();
+      GG.pokeCards();
     },
     close: function (id) {
       var el = $(id); if (!el) return;

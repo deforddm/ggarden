@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.87.0';
+  GG.VERSION = '1.87.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.87.1', title: 'Cards rest when nothing moves',
+      lines: [
+        'Six cards (the static balloon, the cabbage colour test, the pill bug box, the density tower, the soil jar and the spore print table) now stop drawing their picture over and over while nothing in it is moving. While you read, they draw it twice a second instead of sixty times, which saves battery.',
+        'As soon as you tap, click or turn the screen, they wake up, and every animation plays just as before. On a test that tapped all the way through each of the six, the pictures were exactly the same at every moment.'
+      ]
+    },
     {
       v: '1.87.0', title: 'The static balloon',
       lines: [

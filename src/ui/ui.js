@@ -16,6 +16,28 @@
      it opens), and the character maker, whose tiles are drawn again on
      every open */
   ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
+  /* v1.87.1: a card whose picture is standing still is not drawn again
+     sixty times a second. A card with a still() says when nothing on it is
+     moving; then its loop draws it only twice a second, just in case. A
+     touch, a click, a key, turning the screen or opening a card wakes every
+     card for a moment, so whatever she does shows at once. */
+  var _poke = 0;
+  GG.pokeCards = function () { _poke = Date.now(); };
+  GG.cardRests = function (card) {
+    if (!card || !card.still || !card.v) return false;
+    var n = Date.now();
+    if (n - _poke < 700 || !card.still(n)) return false;
+    if (n - (card._restDrawn || 0) < 500) return true;
+    card._restDrawn = n;
+    return false;
+  };
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'mousedown', 'click', 'keydown', 'wheel'].forEach(function (ev) {
+      document.addEventListener(ev, GG.pokeCards, { capture: true, passive: true });
+    });
+    window.addEventListener('resize', GG.pokeCards);
+    window.addEventListener('orientationchange', GG.pokeCards);
+  }
   var UI = GG.UI = {
     openPanels: [],
     pendingCatch: null,
@@ -52,6 +74,7 @@
       el.classList.remove('hidden');
       if (this.openPanels.indexOf(id) < 0) this.openPanels.push(id);
       this._panelClass();
+      GG.pokeCards();
     },
     close: function (id) {
       var el = $(id); if (!el) return;

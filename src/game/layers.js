@@ -344,7 +344,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -486,6 +486,13 @@
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-layers'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (no pouring or settling, nothing falling) */
+    still: function (now) {
+      var v = this.v;
+      if (v.pourT0 && (!v.shown || now - v.pourT0 < POUR * 4 + SETTLE + 300)) return false;
+      for (var k in v.dropAt) if (v.dropAt[k] && now - v.dropAt[k] < FALL + 300) return false;
+      return true;
     },
     draw: function () {
       var v = this.v, cv = GG.$('ly-stage');

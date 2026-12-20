@@ -349,7 +349,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -507,6 +507,11 @@
         add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-soil'); self.close(); });
       }
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (no shake wobbling, no sand dropping) */
+    still: function (now) {
+      var v = this.v;
+      return !(v.shakeT && now - v.shakeT < 650) && !(v.set0 && now - v.set0 < 1800);
     },
     draw: function () {
       var v = this.v, cv = GG.$('sj-stage');

@@ -338,7 +338,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -456,6 +456,11 @@
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-balloon'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+    },
+    /* v1.87.1: nothing on the card is moving (no rubbing, and no thing still being shown) */
+    still: function (now) {
+      var v = this.v;
+      return v.stage !== 'rubbing' && !(v.last && v.showAt[v.last] && now - v.showAt[v.last] < SHOW + 1200);
     },
     draw: function () {
       var v = this.v, cv = GG.$('bl-stage');

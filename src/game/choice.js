@@ -346,7 +346,7 @@
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -453,6 +453,8 @@
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' ? 'primary' : '', function () { GG.UI.close('screen-pillbox'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
+    /* v1.87.1: nothing on the card is moving (the pill bugs are only walking during a run) */
+    still: function () { return this.v.stage !== 'run'; },
     draw: function () {
       var v = this.v, cv = GG.$('pb-stage');
       if (!v || !cv) return;
