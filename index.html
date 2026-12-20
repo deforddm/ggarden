@@ -1138,6 +1138,23 @@
       <footer><button class="btn primary grow" data-close="screen-loudness">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.121: separating mixtures (src/game/separate.js fills it) -->
+  <div class="panel hidden" id="screen-separate">
+    <div class="sheet">
+      <header><h2>Separating Mixtures</h2><button class="x" data-close="screen-separate">&times;</button></header>
+      <div class="body">
+        <canvas id="sx-stage" width="600" height="400"></canvas>
+        <div id="sx-say"></div>
+        <div id="sx-guess" class="hidden"></div>
+        <div id="sx-pick" class="hidden"></div>
+        <div id="sx-acts"></div>
+        <div class="note" id="sx-note"></div>
+        <div class="favhead">Separating mixtures</div>
+        <ul id="sx-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-separate">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2199,6 +2216,7 @@
   <script src="src/game/washing.js"></script>
   <script src="src/game/symbols.js"></script>
   <script src="src/game/loudness.js"></script>
+  <script src="src/game/separate.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

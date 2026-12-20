@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.120.1';
+  GG.VERSION = '1.121.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.121.0', title: 'Separating mixtures',
+      lines: [
+        'Far to the east of your house, just past the washing line, in the meadow by Shell Beach, there is a table with a sieve, a funnel lined with filter paper, a dish by a sunny window and a magnet.',
+        'Every day three mixtures come out, one at a time: soil with stones, pebbles in water, sand in water, muddy water, salt water, sugar water, iron filings in sand, or paper clips in rice. Say the best way to take each one apart, then watch it separate.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about mixtures, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.120.1', title: 'A smaller game, part six',
       lines: [

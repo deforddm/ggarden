@@ -2130,6 +2130,22 @@ checks something happens.
   about 39 KB smaller. `tests19310/picksame6.js` (outside the repo) plays
   four days at each of the nine on the old and new builds and compares
   every word, button and save: the same.
+* **Separating mixtures (v1.121)** - `GG.Separate` (`src/game/separate.js`),
+  built on `GG.pickTable`: eight `MIXES` (soil and stones, pebbles in water:
+  sieve; sand in water, muddy water: filter paper; salt water, sugar water:
+  evaporating; iron filings in sand, steel paper clips in rice: magnet),
+  three a day, each with a different best way; she picks from the four
+  `WAYS`. The card pours the jug into the best way and shows it working
+  (`drawWay`): the sieve keeping the stones, the filter paper keeping the
+  sand while water drips into a beaker, the water going from a dish by a
+  sunny window and crystals appearing, the magnet lifting the iron or the
+  clips. Grains are placed by `rnd(i)`, so every frame is the same.
+  `GG.tableSpot(this, 49, -1180, -300, 3, true, 2)`. Seed-7 world: 2300,640
+  (east of the house, past the washing line), worked out at 1515 garden
+  frames. +1 a day's three, +1 when all three were right, +1 for one
+  question a day (seven). Card ids `sx-`, on the `FREE` list, in the
+  notebook's materials topic. Sources in the file (Oak National Academy).
+  `tests19320/separate.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -2379,6 +2379,22 @@ ul.tips li{margin-bottom:3px}
 #ld-note{margin:0 2px 8px}
 #ld-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ld-facts li{margin-bottom:4px}
+#sx-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#sx-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sx-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sx-guess .btn{flex:1 1 30%}
+#sx-guess .btn.wide{flex:1 1 100%}
+#sx-guess .btn.half{flex:1 1 40%}
+#sx-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#sx-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sx-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sx-pick .btn{flex:1 1 100%}
+#sx-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sx-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sx-acts .btn{flex:1 1 0}
+#sx-note{margin:0 2px 8px}
+#sx-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sx-facts li{margin-bottom:4px}
 
 </style>
 <div id="app">
@@ -3504,6 +3520,23 @@ ul.tips li{margin-bottom:3px}
       <footer><button class="btn primary grow" data-close="screen-loudness">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.121: separating mixtures (src/game/separate.js fills it) -->
+  <div class="panel hidden" id="screen-separate">
+    <div class="sheet">
+      <header><h2>Separating Mixtures</h2><button class="x" data-close="screen-separate">&times;</button></header>
+      <div class="body">
+        <canvas id="sx-stage" width="600" height="400"></canvas>
+        <div id="sx-say"></div>
+        <div id="sx-guess" class="hidden"></div>
+        <div id="sx-pick" class="hidden"></div>
+        <div id="sx-acts"></div>
+        <div class="note" id="sx-note"></div>
+        <div class="favhead">Separating mixtures</div>
+        <ul id="sx-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-separate">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -4590,7 +4623,7 @@ if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q
 }
 return true;
 };
-GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness'];
+GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate'];
 GG.tableTapped = function (x, y) {
 var L = GG.STATIONS;
 for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.at(x, y)) return T; }
@@ -6537,8 +6570,16 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.120.1';
+GG.VERSION = '1.121.0';
 GG.CHANGELOG = [
+{
+v: '1.121.0', title: 'Separating mixtures',
+lines: [
+'Far to the east of your house, just past the washing line, in the meadow by Shell Beach, there is a table with a sieve, a funnel lined with filter paper, a dish by a sunny window and a magnet.',
+'Every day three mixtures come out, one at a time: soil with stones, pebbles in water, sand in water, muddy water, salt water, sugar water, iron filings in sand, or paper clips in rice. Say the best way to take each one apart, then watch it separate.',
+'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about mixtures, worth a sparkle too.'
+]
+},
 {
 v: '1.120.1', title: 'A smaller game, part six',
 lines: [
@@ -65914,7 +65955,7 @@ var PLACES = [
 ['IceArt', 'the ice art table'], ['Stash', 'the squirrel\u2019s stash'], ['Compost', 'the compost heap'],
 ['Beaks', 'the beak buffet'], ['Bark', 'the bark rubbing tree'], ['Socks', 'the sock walk'],
 ['Wind', 'the wind watch'], ['Moss', 'the water bear hunt'], ['Bean', 'the bean jar'],
-['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train'], ['Pulley', 'the pulley lift'], ['Changes', 'the change-back table'], ['AnimalGroups', 'the animal groups table'], ['Planets', 'the planet line-up'], ['Puppet', 'the shadow puppet'], ['Washing', 'the washing line'], ['Symbols', 'the circuit symbols'], ['Loudness', 'the sound meter']
+['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train'], ['Pulley', 'the pulley lift'], ['Changes', 'the change-back table'], ['AnimalGroups', 'the animal groups table'], ['Planets', 'the planet line-up'], ['Puppet', 'the shadow puppet'], ['Washing', 'the washing line'], ['Symbols', 'the circuit symbols'], ['Loudness', 'the sound meter'], ['Separate', 'the separating table']
 ];
 GG.COMPASS_FACTS = [
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -79055,6 +79096,377 @@ note: function (D, qn) { return 'Days at the sound meter: ' + D.days + '. Days w
 GG.tableBase(LD, { key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});
 
+/* ==== src/game/separate.js ==== */
+(function (GG) {
+'use strict';
+var TAU = Math.PI * 2;
+var WAIT = 1515;
+var CW = 600, CH = 400;
+var PER_DAY = 3;
+var TOP = 330, JX = 112, MX = 380;
+var WAYS = [
+{ id: 'sieve', name: 'Sieve it', tool: 'sieve', done: 'Separated with a sieve' },
+{ id: 'filter', name: 'Filter it', tool: 'filter paper', done: 'Separated with filter paper' },
+{ id: 'evaporate', name: 'Let the water evaporate', tool: 'dish', done: 'Separated by evaporating' },
+{ id: 'magnet', name: 'Use a magnet', tool: 'magnet', done: 'Separated with a magnet' }
+];
+var MIXES = [
+{ id: 'soil', name: 'Soil and stones', ans: 'sieve', dry: true, fine: '#6a4a2a', big: '#8a8a88',
+set: 'A tub of dry, crumbly soil with stones mixed in it.',
+says: 'The crumbs of soil fall through the holes in the sieve, and the stones are too big to get through, so they stay behind.' },
+{ id: 'pebbles', name: 'Pebbles in water', ans: 'sieve', water: 'clear', big: '#8a8a88',
+set: 'A jug of water with pebbles in it.',
+says: 'A sieve is the best way for big bits like pebbles: the water runs through its holes, and the pebbles are too big to follow.' },
+{ id: 'sand', name: 'Sand in water', ans: 'filter', water: 'sandy', fine: '#d8b870',
+set: 'A jug of water with sand stirred into it. Sand does not dissolve.',
+says: 'The water drips through the filter paper, and the sand stays on the paper. Filtering separates small bits of a solid that does not dissolve from a liquid.' },
+{ id: 'mud', name: 'Muddy water', ans: 'filter', water: 'muddy', fine: '#6a4a2a',
+set: 'A jug of muddy water from a puddle.',
+says: 'The water that drips through the filter paper is clearer, and the mud stays on the paper. The bits of mud are too small for a sieve to catch.' },
+{ id: 'salt', name: 'Salt water', ans: 'evaporate', water: 'clear', crystal: '#ffffff',
+set: 'A jug of water with salt dissolved in it. You cannot see the salt any more.',
+says: 'The water evaporates into the air as water vapour, and the salt is left behind in the dish. Filter paper could not do it: dissolved salt goes straight through with the water.' },
+{ id: 'sugar', name: 'Sugar water', ans: 'evaporate', water: 'clear', crystal: '#fff6e0',
+set: 'A jug of water with sugar dissolved in it. You cannot see the sugar any more.',
+says: 'The water evaporates into the air, and the sugar is left behind in the dish. A solid that has dissolved is still there, even when you cannot see it.' },
+{ id: 'iron', name: 'Iron and sand', ans: 'magnet', dry: true, fine: '#d8b870', bits: '#3a3a40',
+set: 'A dish of sand with iron filings, tiny bits of iron, mixed in.',
+says: 'The iron filings jump up onto the magnet, and the sand is left behind. Iron is magnetic.' },
+{ id: 'clips', name: 'Clips in rice', ans: 'magnet', dry: true, fine: '#f4efe0', clips: true,
+set: 'A bowl of rice with steel paper clips mixed in.',
+says: 'The paper clips jump up onto the magnet, and the rice is left behind. Steel is magnetic, because it is made with iron.' }
+];
+var RUN = 3.2, HOLD = 2.4;
+var QS = [
+{ id: 'mixture', q: 'How many different things are mixed together in a mixture?',
+opts: ['Two or more', 'Only one', 'Always exactly three'], right: 0,
+why: 'A mixture has two or more different things mixed together.' },
+{ id: 'iron', q: 'Why can a magnet pull iron filings out of sand?',
+opts: ['Iron is magnetic', 'Iron dissolves in sand', 'Iron is lighter than sand'], right: 0,
+why: 'Iron is magnetic, so a magnet pulls the iron filings out and leaves the sand.' },
+{ id: 'salt', q: 'How can you get the salt back out of salt water?',
+opts: ['Let the water evaporate', 'Pour it through filter paper', 'Pour it through a sieve'], right: 0,
+why: 'Soluble solids like salt can be got back by evaporation. Filtering cannot do it.' },
+{ id: 'filtersalt', q: 'What happens when salt water is poured through filter paper?',
+opts: ['The salt goes through with the water', 'The salt stays on the paper', 'The salt turns into water'], right: 0,
+why: 'Dissolved salt goes straight through filter paper with the water. It does not turn into water: it is still there, dissolved.' },
+{ id: 'sieve', q: 'What is a sieve?',
+opts: ['A tool with a mesh of holes', 'A kind of magnet', 'A dish for evaporating'], right: 0,
+why: 'A sieve is a tool with a mesh of holes. Smaller pieces pass through, and larger pieces stay behind.' },
+{ id: 'left', q: 'When the water in a solution evaporates, what is left behind?',
+opts: ['The solid that was dissolved in it', 'Nothing at all', 'Only water'], right: 0,
+why: 'When the liquid part of a solution evaporates, the solid that was dissolved in it is left behind.' },
+{ id: 'insoluble', q: 'What do we call a solid that does not dissolve?',
+opts: ['Insoluble', 'Soluble', 'A solution'], right: 0,
+why: 'A solid that does not dissolve is insoluble, like sand. One that does, like salt or sugar, is soluble.' }
+];
+GG.SEPARATE_FACTS = [
+'A mixture has two or more different things mixed together, and many mixtures can be separated again.',
+'A sieve is a tool with a mesh of holes. Smaller pieces pass through, and larger pieces stay behind, so it separates big insoluble bits, like stones or pebbles.',
+'Filtering separates small bits of an insoluble solid, like sand, from a liquid: the liquid runs through the filter paper, and the solid stays on it.',
+'Filtering cannot take out a solid that has dissolved, like salt or sugar: it goes straight through with the water.',
+'A dissolved solid can be got back by evaporation: the water changes into invisible water vapour in the air, and the solid is left behind.',
+'A dissolved solid does not turn into water. It is still there in the solution, even when you cannot see it.',
+'Iron is magnetic, and so is steel, because it contains iron, so a magnet can pull them out of a mixture.',
+'Magnets are used at recycling centres and scrap yards to separate magnetic materials from non-magnetic ones.'
+];
+function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+function span(f, a, b) { return ease((f - a) / (b - a)); }
+function rnd(i) { var s = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); }
+function mixOf(id) { for (var i = 0; i < MIXES.length; i++) if (MIXES[i].id === id) return MIXES[i]; return null; }
+function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return null; }
+function order() {
+var o = GG.answerOrder ? GG.answerOrder('separate-order', MIXES.length) : MIXES.map(function (x, i) { return i; }), out = [], skip = [];
+for (var i = 0; i < o.length && out.length < PER_DAY; i++) {
+var M = MIXES[o[i]];
+if (out.some(function (U) { return U.ans === M.ans; })) { skip.push(M); continue; }
+out.push(M);
+}
+for (var j = 0; out.length < PER_DAY && j < skip.length; j++) out.push(skip[j]);
+return out;
+}
+function waterCol(M, a) {
+var w = M.water;
+return w === 'muddy' ? 'rgba(120,90,50,' + a + ')' : w === 'sandy' ? 'rgba(150,170,190,' + a + ')' : 'rgba(110,170,230,' + a + ')';
+}
+function drawClip(c, x, y, a) {
+c.save(); c.translate(x, y); c.rotate(a);
+c.strokeStyle = '#8a9098'; c.lineWidth = 1.6;
+c.beginPath(); c.moveTo(-6, -2); c.lineTo(5, -2); c.arc(5, 0, 2, -Math.PI / 2, Math.PI / 2); c.lineTo(-4, 2); c.arc(-4, 0.5, 1.5, Math.PI / 2, -Math.PI / 2); c.lineTo(3, -0.5); c.stroke();
+c.restore();
+}
+function drawJug(c, M, k, tilt) {
+c.save();
+c.translate(JX, TOP);
+c.rotate(tilt);
+var w = 92, h = 112, top = -h, i;
+var lv = top + 14 + (h - 18) * (1 - k);
+if (k > 0.01) {
+c.save();
+c.beginPath(); c.rect(-w / 2 + 3, lv, w - 6, -lv - 3); c.clip();
+if (M.dry) {
+c.fillStyle = M.fine; c.fillRect(-w / 2, lv, w, -lv);
+for (i = 0; i < 26; i++) {
+var gx = -w / 2 + 8 + rnd(i) * (w - 16), gy = lv + 6 + rnd(i + 50) * (-lv - 12);
+if (M.big) { c.fillStyle = M.big; ell(c, gx, gy, 6 + rnd(i + 9) * 4, 4 + rnd(i + 7) * 3); }
+else if (M.bits) { c.fillStyle = M.bits; c.fillRect(gx, gy, 2.4, 2.4); c.fillRect(gx + 5, gy + 3, 2, 2); }
+else if (M.clips && i % 3 === 0) drawClip(c, gx, gy, rnd(i) * 3);
+else if (M.clips) { c.fillStyle = '#ddd3b8'; ell(c, gx, gy, 3.2, 1.4); }
+}
+} else {
+c.fillStyle = waterCol(M, 0.55); c.fillRect(-w / 2, lv, w, -lv);
+c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-w / 2 + 6, lv, w - 12, 3);
+if (M.fine) for (i = 0; i < 30; i++) { c.fillStyle = M.fine; c.fillRect(-w / 2 + 8 + rnd(i) * (w - 16), lv + 4 + rnd(i + 31) * (-lv - 10), 2, 2); }
+if (M.big) for (i = 0; i < 6; i++) { c.fillStyle = M.big; ell(c, -w / 2 + 16 + rnd(i + 3) * (w - 32), -12 - rnd(i + 70) * 10, 9, 6); }
+}
+c.restore();
+}
+c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; c.lineJoin = 'round';
+c.beginPath(); c.moveTo(-w / 2, top); c.lineTo(-w / 2, -6); c.quadraticCurveTo(-w / 2, 0, -w / 2 + 6, 0); c.lineTo(w / 2 - 6, 0);
+c.quadraticCurveTo(w / 2, 0, w / 2, -6); c.lineTo(w / 2, top); c.lineTo(w / 2 + 10, top - 8); c.stroke();
+c.beginPath(); c.moveTo(-w / 2, top + 12); c.bezierCurveTo(-w / 2 - 22, top + 14, -w / 2 - 22, top + 60, -w / 2, top + 62); c.stroke();
+c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(-w / 2 + 8, top + 8, 8, h - 20);
+c.restore();
+}
+function drawPour(c, M, tilt, x, y, a) {
+if (a <= 0) return;
+var lx = 56, ly = -120, sx = JX + lx * Math.cos(tilt) - ly * Math.sin(tilt), sy = TOP + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+c.strokeStyle = M.dry ? M.fine : waterCol(M, 0.75); c.lineWidth = 7; c.lineCap = 'round';
+c.globalAlpha = a;
+c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo((sx + x) / 2, Math.min(sy, y) - 50, x, y); c.stroke();
+c.globalAlpha = 1;
+}
+function funnel(c, x, y, s) {
+c.save(); c.translate(x, y); c.scale(s, s);
+c.fillStyle = 'rgba(200,215,225,0.55)'; c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3 / s;
+c.beginPath(); c.moveTo(-60, 0); c.lineTo(60, 0); c.lineTo(8, 66); c.lineTo(8, 110); c.lineTo(-8, 110); c.lineTo(-8, 66); c.closePath(); c.fill(); c.stroke();
+c.fillStyle = '#fbfbf6'; c.beginPath(); c.moveTo(-50, 4); c.lineTo(50, 4); c.lineTo(0, 64); c.closePath(); c.fill();
+c.strokeStyle = 'rgba(160,160,150,0.7)'; c.lineWidth = 1 / s; c.beginPath(); c.moveTo(0, 6); c.lineTo(0, 62); c.stroke();
+c.restore();
+}
+function barMagnet(c, x, y, s) {
+c.save(); c.translate(x, y); c.scale(s, s);
+c.fillStyle = '#c0392b'; c.fillRect(-40, -12, 40, 24);
+c.fillStyle = '#2e5e9e'; c.fillRect(0, -12, 40, 24);
+c.fillStyle = '#fff'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+c.fillText('N', -20, 1); c.fillText('S', 20, 1);
+c.restore();
+}
+function label(c, s, x, y) {
+c.fillStyle = '#5a4a38'; c.font = '700 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+c.fillText(s, x, y, 150);
+}
+function drawShelf(c) {
+var X = [262, 362, 452, 540], y = TOP - 40, i;
+c.fillStyle = 'rgba(210,210,215,0.4)'; c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.fill();
+c.strokeStyle = 'rgba(100,100,110,0.5)'; c.lineWidth = 1;
+for (i = -28; i <= 28; i += 7) { c.beginPath(); c.moveTo(X[0] + i, y - 34); c.lineTo(X[0] + i * 0.85, y - 34 + Math.sqrt(1024 - i * i) * 0.96); c.stroke(); }
+c.strokeStyle = '#6a6a70'; c.lineWidth = 3; c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.stroke();
+c.beginPath(); c.moveTo(X[0] + 32, y - 34); c.lineTo(X[0] + 50, y - 38); c.stroke();
+funnel(c, X[1], y - 96, 0.62);
+c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 2; c.strokeRect(X[1] - 22, y - 26, 44, 36);
+c.fillStyle = '#f4f4f0'; ell(c, X[2], y + 2, 36, 10); c.fillStyle = '#d8d8d4'; ell(c, X[2], y - 1, 28, 6);
+barMagnet(c, X[3], y - 6, 0.9);
+for (i = 0; i < 4; i++) label(c, WAYS[i].tool, X[i], TOP + 22);
+}
+function drawWay(c, M, f, now, poured) {
+var i, n, x, y, k;
+if (M.ans === 'sieve') {
+var sy = TOP - 160, by = TOP - 4;
+c.fillStyle = '#e8e2d4'; c.strokeStyle = '#a89878'; c.lineWidth = 3;
+c.beginPath(); c.moveTo(MX - 84, by - 60); c.quadraticCurveTo(MX, by + 26, MX + 84, by - 60); c.closePath(); c.fill(); c.stroke();
+k = span(f, 0.1, 0.95);
+if (M.dry) { c.fillStyle = M.fine; for (i = 0; i < 44 * k; i++) ell(c, MX - 52 + rnd(i) * 104, by - 14 - rnd(i + 40) * 30 * (0.4 + 0.6 * k), 4, 3); }
+else if (k > 0.02) { c.fillStyle = waterCol(M, 0.6); c.beginPath(); c.moveTo(MX - 34 - 40 * k, by - 18 - 30 * k); c.quadraticCurveTo(MX, by + 8, MX + 34 + 40 * k, by - 18 - 30 * k); c.closePath(); c.fill(); }
+if (f > 0.05 && f < 0.97) for (i = 0; i < 12; i++) {
+var ph = ((now / 600) + rnd(i)) % 1;
+x = MX - 40 + rnd(i + 3) * 80; y = sy + 56 + ph * 40;
+if (M.dry) { c.fillStyle = M.fine; ell(c, x, y, 3, 2.4); } else { c.fillStyle = waterCol(M, 0.7); ell(c, x, y, 2.2, 4); }
+}
+c.fillStyle = 'rgba(210,210,215,0.35)'; c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.fill();
+c.strokeStyle = 'rgba(100,100,110,0.55)'; c.lineWidth = 1;
+for (i = -56; i <= 56; i += 8) { c.beginPath(); c.moveTo(MX + i, sy); c.lineTo(MX + i * 0.85, sy + Math.sqrt(3844 - i * i) * 0.97); c.stroke(); }
+for (i = 1; i < 7; i++) { var yy = sy + i * 8.5, hw = Math.sqrt(Math.max(0, 3844 - (yy - sy) * (yy - sy))); c.beginPath(); c.moveTo(MX - hw, yy); c.lineTo(MX + hw, yy); c.stroke(); }
+c.strokeStyle = '#6a6a70'; c.lineWidth = 4; c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.stroke();
+c.beginPath(); c.moveTo(MX + 62, sy); c.lineTo(MX + 116, sy - 10); c.stroke();
+c.beginPath(); c.moveTo(MX - 62, sy); c.lineTo(MX - 74, sy - 4); c.stroke();
+c.fillStyle = M.big;
+for (i = 0; i < 7 * clamp(f * 1.6, 0, 1); i++) ell(c, MX - 32 + rnd(i + 11) * 64, sy + 40 + rnd(i + 21) * 12, 9, 6);
+label(c, 'sieve', MX + 150, sy - 12);
+label(c, M.dry ? 'soil' : 'water', MX + 128, TOP - 40);
+label(c, M.dry ? 'stones' : 'pebbles', MX - 118, sy + 40);
+} else if (M.ans === 'filter') {
+var fy = TOP - 250, bx = MX, bTop = TOP - 96;
+k = span(f, 0.12, 1);
+var clear = M.id === 'mud' ? 'rgba(170,150,110,0.45)' : 'rgba(110,170,230,0.5)';
+c.fillStyle = 'rgba(200,215,225,0.3)'; c.fillRect(bx - 44, bTop, 88, 92);
+c.fillStyle = clear; c.fillRect(bx - 41, TOP - 6 - 60 * k, 82, 60 * k);
+c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx - 44, bTop); c.lineTo(bx - 44, TOP - 4); c.lineTo(bx + 44, TOP - 4); c.lineTo(bx + 44, bTop); c.stroke();
+funnel(c, bx, fy, 1);
+var lv = 1 - k, sh = 8 + 14 * k;
+if (lv > 0.02) { c.fillStyle = waterCol(M, 0.55); c.beginPath(); c.moveTo(bx - 46 * lv, fy + 60 - 54 * lv); c.lineTo(bx + 46 * lv, fy + 60 - 54 * lv); c.lineTo(bx, fy + 62); c.closePath(); c.fill(); }
+c.fillStyle = M.fine; c.beginPath(); c.moveTo(bx - sh * 0.8, fy + 62 - sh); c.lineTo(bx + sh * 0.8, fy + 62 - sh); c.lineTo(bx, fy + 63); c.closePath(); c.fill();
+c.fillStyle = 'rgba(0,0,0,0.18)';
+for (i = 0; i < 10; i++) c.fillRect(bx - sh * 0.5 + rnd(i) * sh, fy + 61 - sh * 0.9 * rnd(i + 5), 1.6, 1.6);
+if (f > 0.1 && f < 0.98) for (i = 0; i < 3; i++) {
+var dp = ((now / 500) + i / 3) % 1, d0 = fy + 112, d1 = TOP - 8 - 60 * k;
+c.fillStyle = clear; ell(c, bx, d0 + dp * (d1 - d0), 2.6, 4);
+}
+label(c, 'filter paper', bx + 136, fy + 22);
+c.strokeStyle = 'rgba(90,74,56,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + 84, fy + 24); c.lineTo(bx + 38, fy + 26); c.stroke();
+label(c, M.id === 'mud' ? 'mud' : 'sand', bx - 120, fy + 52);
+c.beginPath(); c.moveTo(bx - 98, fy + 52); c.lineTo(bx - 14, fy + 52); c.stroke();
+label(c, 'water', bx + 96, TOP - 40);
+} else if (M.ans === 'evaporate') {
+var dx = MX, dy = TOP - 22;
+c.fillStyle = '#d4eaf8'; c.fillRect(MX - 150, 96, 300, 170);
+c.strokeStyle = '#a08060'; c.lineWidth = 6; c.strokeRect(MX - 150, 96, 300, 170);
+c.beginPath(); c.moveTo(MX, 96); c.lineTo(MX, 266); c.stroke();
+c.fillStyle = '#f6d24a'; ell(c, MX + 96, 140, 22, 22);
+c.strokeStyle = 'rgba(230,190,60,0.8)'; c.lineWidth = 3;
+for (i = 0; i < 8; i++) { var a = i * TAU / 8; c.beginPath(); c.moveTo(MX + 96 + Math.cos(a) * 28, 140 + Math.sin(a) * 28); c.lineTo(MX + 96 + Math.cos(a) * 38, 140 + Math.sin(a) * 38); c.stroke(); }
+c.fillStyle = '#a08060'; c.fillRect(MX - 170, 266, 340, 8);
+c.fillStyle = '#f4f4f0'; ell(c, dx, dy, 96, 18);
+c.fillStyle = '#e2e2dc'; ell(c, dx, dy - 3, 86, 12);
+k = span(f, 0.08, 0.92);
+if (k < 0.98 && poured > 0) { c.fillStyle = waterCol(M, 0.55 * (1 - k) + 0.1); ell(c, dx, dy - 3, 84 * (1 - 0.35 * k) * poured, 11 * (1 - 0.6 * k) * poured); }
+n = Math.round(40 * span(f, 0.35, 1));
+c.strokeStyle = 'rgba(140,140,150,0.8)'; c.lineWidth = 0.8;
+for (i = 0; i < n; i++) {
+x = dx - 66 + rnd(i + 3) * 132; y = dy - 9 + rnd(i + 9) * 9;
+c.fillStyle = M.crystal; c.fillRect(x, y, 4, 4); c.strokeRect(x, y, 4, 4);
+}
+if (f > 0.05 && f < 0.95) {
+c.strokeStyle = 'rgba(120,140,180,0.5)'; c.lineWidth = 2.5;
+for (i = 0; i < 4; i++) {
+var vp = ((now / 1600) + i / 4) % 1, vx = dx - 54 + i * 36;
+c.globalAlpha = 1 - vp;
+c.beginPath(); c.moveTo(vx, dy - 20 - vp * 90);
+c.bezierCurveTo(vx + 8, dy - 34 - vp * 90, vx - 8, dy - 48 - vp * 90, vx, dy - 62 - vp * 90); c.stroke();
+}
+c.globalAlpha = 1;
+}
+label(c, 'water vapour', dx - 84, 124);
+label(c, f >= 0.5 ? (M.id === 'salt' ? 'salt' : 'sugar') : 'dish', dx, TOP + 22);
+} else {
+var dx2 = MX, dy2 = TOP - 20;
+c.fillStyle = '#f0ece4'; ell(c, dx2, dy2, 100, 20);
+c.globalAlpha = poured;
+c.fillStyle = M.fine; ell(c, dx2, dy2 - 2, 86, 13);
+if (M.clips) { c.fillStyle = '#ddd3b8'; for (i = 0; i < 30; i++) ell(c, dx2 - 70 + rnd(i + 30) * 140, dy2 - 9 + rnd(i + 60) * 12, 3.2, 1.4); }
+var down = span(f, 0.05, 0.45), up = span(f, 0.7, 1), my = 120 + 130 * down - 110 * up, jump = span(f, 0.4, 0.7);
+n = M.clips ? 6 : 28;
+for (i = 0; i < n; i++) {
+var x0 = dx2 - 70 + rnd(i + 4) * 140, y0 = dy2 - 8 + rnd(i + 8) * 10;
+var x1 = dx2 - 56 + rnd(i + 12) * 112, y1 = my + 22 + rnd(i + 15) * (M.clips ? 8 : 5);
+var j = clamp(jump * 1.4 - rnd(i + 2) * 0.4, 0, 1);
+x = x0 + (x1 - x0) * j; y = y0 + (y1 - y0) * j;
+if (M.clips) drawClip(c, x, y, rnd(i) * 3 * (1 - j) + j * 1.57);
+else { c.fillStyle = M.bits; c.fillRect(x - 1.5, y - 1.5, 3, 3); c.fillRect(x + 3, y + 1, 2, 2); }
+}
+c.globalAlpha = 1;
+barMagnet(c, dx2, my, 1.6);
+label(c, 'magnet', dx2 + 118, my);
+if (f >= 0.7) label(c, M.clips ? 'rice' : 'sand', dx2, TOP + 22);
+}
+}
+var SX = GG.Separate = {
+v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, separate: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
+MIXES: MIXES, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
+order: order,
+spotReady: function () { return this._ticks >= WAIT; },
+spot: function () { return GG.tableSpot(this, 49, -1180, -300, 3, true, 2); },
+labelOf: function () { return ['SORT', 'separating table']; },
+promptOf: function () {
+return this.canStart() ? 'Tap to try the separating table' : 'Tap to look at today\u2019s separating table';
+},
+sprite: function () {
+if (this._spr) return this._spr;
+var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
+cv.width = 52 * S; cv.height = 50 * S;
+var c = cv.getContext('2d');
+if (c) {
+c.setTransform(S, 0, 0, S, OX * S, OY * S);
+c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
+c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+c.fillStyle = 'rgba(120,90,50,0.7)'; c.fillRect(-18, -23, 11, 9);
+c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 0.8; c.strokeRect(-18, -27, 11, 13);
+c.strokeStyle = '#6a6a70'; c.lineWidth = 1; c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
+c.beginPath(); c.moveTo(8, -21); c.lineTo(12, -22); c.stroke();
+c.fillStyle = '#8a8a88'; ell(c, 1, -18, 1.6, 1.1); ell(c, 4, -17.6, 1.4, 1);
+c.fillStyle = '#c0392b'; c.fillRect(11, -18, 5, 3); c.fillStyle = '#2e5e9e'; c.fillRect(16, -18, 5, 3);
+}
+this._spr = cv;
+return cv;
+},
+draw: function () {
+var v = this.v, cv = GG.$('sx-stage');
+if (!v || !cv) return;
+var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+if (!c) return;
+c.setTransform(dpr, 0, 0, dpr, 0, 0);
+var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+c.fillStyle = '#eee8dc'; c.fillRect(0, 0, CW, CH);
+c.fillStyle = '#c49a68'; c.fillRect(0, TOP, CW, CH - TOP);
+c.fillStyle = '#a87c50'; c.fillRect(0, TOP, CW, 5);
+var M = v.run || (v.stage === 'guess' ? this.nextTry() : null), t = -1;
+if (!M && v.last) M = mixOf(v.last);
+if (!M) M = order()[0];
+if (v.stage === 'run' && v.run) {
+var el = (now - v.runT0) / 1000;
+t = Math.min(el, RUN);
+if (el >= RUN) this.tell();
+if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+} else if (v.last === M.id) t = RUN;
+var f = t < 0 ? 0 : t / RUN;
+if (t < 0) {
+drawJug(c, M, 1, 0);
+drawShelf(c);
+} else {
+var pour = span(f, 0, 0.3), g = span(f, 0.22, 1), pa = Math.sin(Math.PI * clamp(f / 0.3, 0, 1));
+var into = M.ans === 'sieve' ? [MX - 20, TOP - 150] : M.ans === 'filter' ? [MX - 10, TOP - 240] : [MX - 30, TOP - 28];
+drawWay(c, M, g, now, pour);
+drawJug(c, M, 1 - pour, 0.5 * pa);
+if (f < 0.3) drawPour(c, M, 0.5 * pa, into[0], into[1], pa);
+}
+label(c, M.name.toLowerCase(), JX, TOP + 22);
+if (t >= 0 && f >= 1) {
+var said = this.got()[M.id], ok = said === M.ans, W = wayOf(M.ans);
+c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center';
+c.fillText(W.done + (ok ? '  \u2713' : '  \u2717'), 300, 56, 420);
+}
+var G = this.got(), O = order(), running = v.stage === 'run';
+c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+for (i = 0; i < O.length; i++) {
+var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
+c.fillStyle = o2 === M ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';
+c.fillRect(tx - 92, 6, 184, 24);
+c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
+if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
+}
+if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+}
+};
+GG.pickTable(SX, {
+key: 'separate', pre: 'sx', per: PER_DAY, order: order, qs: QS, facts: GG.SEPARATE_FACTS, next: 'nextTry',
+right: function (M) { return M.ans; },
+choices: function () { return WAYS.map(function (w) { return { id: w.id, label: w.name }; }); },
+ask: function (n, M) {
+return (n === 1 ? 'A mixture can be taken apart again: with a sieve, with filter paper in a funnel, by leaving the water to evaporate from a dish in the sunshine, or with a magnet. ' : '') +
+'Mixture ' + n + ' of 3: ' + M.set + ' What is the best way to separate it?';
+},
+run: 'Watch it separate\u2026', more: 'And a question about mixtures:',
+rest: 'Those were today\u2019s three mixtures. Come back tomorrow for three more.',
+done: function (n, pay) { return 'That is all three mixtures for today. You picked the best way for ' + n + ' of 3. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the separating table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
+GG.tableBase(SX, { key: 'separate', pre: 'sx', hint: 'Near here there is a table with a sieve, a funnel, a dish and a magnet. Which is the best way to take each mixture apart?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+})(window.GG = window.GG || {});
+
 /* ==== src/game/snow.js ==== */
 (function (GG) {
 'use strict';
@@ -79981,7 +80393,7 @@ self.catchOne();
 'use strict';
 var $ = GG.$;
 var FREE = {};
-['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pulley', 'screen-changes', 'screen-animalgroups', 'screen-planets', 'screen-puppet', 'screen-washing', 'screen-symbols', 'screen-loudness', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
+['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pulley', 'screen-changes', 'screen-animalgroups', 'screen-planets', 'screen-puppet', 'screen-washing', 'screen-symbols', 'screen-loudness', 'screen-separate', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
 ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
 FREE['screen-iceart'] = ['ic-stage'];
 ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
@@ -85167,12 +85579,12 @@ Bean: 'BEAN_FACTS', Bottle: 'BOTTLE_FACTS', Prism: 'PRISM_FACTS', Compass: 'COMP
 Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
 Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
 Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS', Loudness: 'LOUD_FACTS'
+Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS', Loudness: 'LOUD_FACTS', Separate: 'SEPARATE_FACTS'
 };
 var TOPICS = [
 ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts']],
 ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey', 'AnimalGroups']],
-['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing']],
+['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing', 'Separate']],
 ['Weather and ice', ['IceArt', 'Wind', 'Melt']],
 ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley']],
 ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet', 'Loudness']],
