@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.104.0';
+  GG.VERSION = '1.104.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.104.1', title: 'A smaller game, part two',
+      lines: [
+        'Sixteen of the things to do near your house each had their own copy of the same few parts: where you stand to use them, the hint when you first come near, and getting their pictures going and stopping. Now they share one copy, so the game is about 40 KB smaller again.',
+        'Each of them works just as before.'
+      ]
+    },
     {
       v: '1.104.0', title: 'The mirror puzzle',
       lines: [

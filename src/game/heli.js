@@ -45,7 +45,7 @@
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pendulum race */
   var WAIT = 705;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a drop */
@@ -140,71 +140,22 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.heli; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextDrop: function () { var G = this.got(); for (var i = 0; i < DROPS.length; i++) if (!(DROPS[i].id in G)) return DROPS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < DROPS.length; i++) if (G[DROPS[i].id] === rightGuess(DROPS[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 22, 300, 1180, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['DROP', 'helicopter drop']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to drop the paper helicopters' : 'Tap to look at today\u2019s helicopter drops';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a tall stand with a paper helicopter on top, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -256,27 +207,6 @@
       var body = document.querySelector('#screen-heli .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('hl-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('hl-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no drop on (when one ends, the picture stops with both landed) */
     still: function () { return this.v.stage !== 'race'; },
@@ -461,6 +391,7 @@
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(HD, { key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a paper helicopter seen from the side: a strip of paper, paper clips at the bottom, and two
      blades at the top that look longer and shorter as they spin round */

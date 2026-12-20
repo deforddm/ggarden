@@ -363,6 +363,90 @@
     Tb._under = under && under.length ? new Set(under) : null;
     return Tb._spot;
   };
+  /* v1.104.1: the parts that every table of things to do from the cabbage
+     test on had a copy of, the same in each but for a few names: where she
+     stands to use it, the hint when she first comes near, drawing it in the
+     garden, and its card's picture getting going and stopping. A table
+     keeps any it has of its own. o: key (its save), pre (its card's ids),
+     hint, wait (garden frames before it works out where it stands), qs
+     (its questions) and cw, ch (its card's picture size) */
+  GG.tableBase = function (T, o) {
+    var REACH = 50, HINT = 380;
+    var def = {
+      peek: function () { var s = GG.Save.data[o.key]; return s && typeof s === 'object' ? s : null; },
+      doneToday: function () { var D = this.peek(); return !!(D && D.day === (GG.Time ? GG.Time.day : 0)); },
+      canStart: function () { return !this.doneToday(); },
+      busy: function () { return this.canStart(); },
+      near: function (P) {
+        var s = this.spot();
+        if (!s) return null;
+        var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
+        return dx * dx + dy * dy < REACH * REACH ? s : null;
+      },
+      front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+      act: function () {
+        GG.Input.clearTarget();
+        this.open();
+      },
+      update: function (dt) {
+        if (!GG.World) return;
+        if (this._ticks < o.wait) { this._ticks++; return; }
+        var D = this.peek();
+        if (D && (D.hinted || D.days)) return;
+        this._hintT -= dt;
+        if (this._hintT > 0) return;
+        this._hintT = 1;
+        var s = this.spot(), P = GG.Player;
+        if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
+        if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+        this.data().hinted = true;
+        GG.Save.save();
+        GG.UI.toast(o.hint, 6000);
+      },
+      question: function () {
+        var D = this.data();
+        for (var i = 0; i < o.qs.length; i++) if (!D.q[o.qs[i].id]) return o.qs[i];
+        return null;
+      },
+      collect: function (list, cam) {
+        var s = this.spot();
+        if (!s || !cam) return;
+        var vw = GG.view.w, vh = GG.view.h;
+        if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
+        this._entry.y = s.y;
+        var U = this._under;
+        if (U && U.size) {
+          var j = 0;
+          for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
+          list.length = j;
+        }
+        list.push(this._entry);
+      },
+      close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+      say: function (s) { var e = GG.$(o.pre + '-say'); if (e) e.textContent = s; },
+      fit: function () {
+        var cv = GG.$(o.pre + '-stage');
+        if (!cv) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = Math.round(o.cw * dpr), hh = Math.round(o.ch * dpr);
+        if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+        this._dpr = dpr;
+      },
+      loop: function () {
+        var self = this;
+        if (!window.requestAnimationFrame || this._raf) return;
+        var step = function () {
+          self._raf = 0;
+          if (!self.open_) return;
+          if (!GG.cardRests || !GG.cardRests(self)) self.draw();
+          self._raf = window.requestAnimationFrame(step);
+        };
+        this._raf = window.requestAnimationFrame(step);
+      }
+    };
+    for (var k in def) if (!(k in T)) T[k] = def[k];
+    return T;
+  };
   GG.stationStamp = function (n) {
     var m = 0, b = 1, L = GG.STATIONS;
     for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }

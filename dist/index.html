@@ -4312,6 +4312,90 @@ ul.tips li{margin-bottom:3px}
     Tb._under = under && under.length ? new Set(under) : null;
     return Tb._spot;
   };
+  /* v1.104.1: the parts that every table of things to do from the cabbage
+     test on had a copy of, the same in each but for a few names: where she
+     stands to use it, the hint when she first comes near, drawing it in the
+     garden, and its card's picture getting going and stopping. A table
+     keeps any it has of its own. o: key (its save), pre (its card's ids),
+     hint, wait (garden frames before it works out where it stands), qs
+     (its questions) and cw, ch (its card's picture size) */
+  GG.tableBase = function (T, o) {
+    var REACH = 50, HINT = 380;
+    var def = {
+      peek: function () { var s = GG.Save.data[o.key]; return s && typeof s === 'object' ? s : null; },
+      doneToday: function () { var D = this.peek(); return !!(D && D.day === (GG.Time ? GG.Time.day : 0)); },
+      canStart: function () { return !this.doneToday(); },
+      busy: function () { return this.canStart(); },
+      near: function (P) {
+        var s = this.spot();
+        if (!s) return null;
+        var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
+        return dx * dx + dy * dy < REACH * REACH ? s : null;
+      },
+      front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+      act: function () {
+        GG.Input.clearTarget();
+        this.open();
+      },
+      update: function (dt) {
+        if (!GG.World) return;
+        if (this._ticks < o.wait) { this._ticks++; return; }
+        var D = this.peek();
+        if (D && (D.hinted || D.days)) return;
+        this._hintT -= dt;
+        if (this._hintT > 0) return;
+        this._hintT = 1;
+        var s = this.spot(), P = GG.Player;
+        if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
+        if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+        this.data().hinted = true;
+        GG.Save.save();
+        GG.UI.toast(o.hint, 6000);
+      },
+      question: function () {
+        var D = this.data();
+        for (var i = 0; i < o.qs.length; i++) if (!D.q[o.qs[i].id]) return o.qs[i];
+        return null;
+      },
+      collect: function (list, cam) {
+        var s = this.spot();
+        if (!s || !cam) return;
+        var vw = GG.view.w, vh = GG.view.h;
+        if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
+        this._entry.y = s.y;
+        var U = this._under;
+        if (U && U.size) {
+          var j = 0;
+          for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
+          list.length = j;
+        }
+        list.push(this._entry);
+      },
+      close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+      say: function (s) { var e = GG.$(o.pre + '-say'); if (e) e.textContent = s; },
+      fit: function () {
+        var cv = GG.$(o.pre + '-stage');
+        if (!cv) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        var w = Math.round(o.cw * dpr), hh = Math.round(o.ch * dpr);
+        if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+        this._dpr = dpr;
+      },
+      loop: function () {
+        var self = this;
+        if (!window.requestAnimationFrame || this._raf) return;
+        var step = function () {
+          self._raf = 0;
+          if (!self.open_) return;
+          if (!GG.cardRests || !GG.cardRests(self)) self.draw();
+          self._raf = window.requestAnimationFrame(step);
+        };
+        this._raf = window.requestAnimationFrame(step);
+      }
+    };
+    for (var k in def) if (!(k in T)) T[k] = def[k];
+    return T;
+  };
   GG.stationStamp = function (n) {
     var m = 0, b = 1, L = GG.STATIONS;
     for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }
@@ -6173,9 +6257,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.104.0';
+  GG.VERSION = '1.104.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.104.1', title: 'A smaller game, part two',
+      lines: [
+        'Sixteen of the things to do near your house each had their own copy of the same few parts: where you stand to use them, the hint when you first come near, and getting their pictures going and stopping. Now they share one copy, so the game is about 40 KB smaller again.',
+        'Each of them works just as before.'
+      ]
+    },
     {
       v: '1.104.0', title: 'The mirror puzzle',
       lines: [
@@ -79530,7 +79621,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* worked out after the blubber glove (555 garden frames) */
   var WAIT = 585;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1, GOOD = 4;
 
   /* the colours she can say, and what each shows */
@@ -79615,10 +79706,6 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.cabbage; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     /* the day's results so far, { bottle id: guessed colour id } */
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     /* the next bottle to test today, or null once all five are done */
@@ -79627,61 +79714,16 @@ ul.tips li{margin-bottom:3px}
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 18, 920, -620, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['COLOURS', 'cabbage test']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to test five liquids with cabbage water' : 'Tap to look at today\u2019s cabbage rainbow';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a purple jug and a row of coloured glasses, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -79732,27 +79774,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-cabbage .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('cb-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('cb-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
 
     /* ---------- what she does ---------- */
@@ -79931,6 +79952,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(CB, { key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {
@@ -79991,7 +80013,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* worked out after the cabbage colour test (585 garden frames) */
   var WAIT = 615;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* the four liquids, densest first (rank 0 ends up at the bottom) */
@@ -80087,10 +80109,7 @@ ul.tips li{margin-bottom:3px}
       if (s.dgot && (typeof s.dgot !== 'object' || Array.isArray(s.dgot))) s.dgot = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.layers; return s && typeof s === 'object' ? s : null; },
     doneToday: function () { var D = this.peek(); return !!(D && D.day === day() && Array.isArray(D.pick)); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     /* the day's drop guesses so far, { thing id: stop id } */
     dgot: function () { var D = this.data(); return D.dDay === day() && D.dgot ? D.dgot : {}; },
     nextObj: function () { var G = this.dgot(); for (var i = 0; i < OBJS.length; i++) if (!(OBJS[i].id in G)) return OBJS[i]; return null; },
@@ -80099,61 +80118,16 @@ ul.tips li{margin-bottom:3px}
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 19, 1180, -300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 50 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['LAYERS', 'density tower']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to build a tower of four liquids' : 'Tap to look at today\u2019s density tower';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a tall jar of four layers and a row of bottles, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -80207,27 +80181,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-layers .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('ly-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('ly-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* the order the liquids went in today (hers), and whether it has all been poured and settled */
     order: function () { var v = this.v, D = this.data(); return v && v.stage === 'order' ? v.pick : (D.pick || []); },
@@ -80476,6 +80429,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(LY, { key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {
@@ -80556,7 +80510,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* worked out after the density tower (615 garden frames) */
   var WAIT = 645;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what the balloon can do to a thing */
@@ -80637,10 +80591,6 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.balloon; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     /* the day's guesses so far, { thing id: what she said } */
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextThing: function () { var G = this.got(); for (var i = 0; i < THINGS.length; i++) if (!(THINGS[i].id in G)) return THINGS[i]; return null; },
@@ -80648,61 +80598,16 @@ ul.tips li{margin-bottom:3px}
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 20, -1180, 300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['STATIC', 'balloon']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the static balloon' : 'Tap to look at today\u2019s balloon tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little stand with a balloon on a string and a woolly jumper on a peg, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -80758,27 +80663,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-balloon .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('bl-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('bl-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
 
     /* ---------- what she does ---------- */
@@ -80967,6 +80851,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(BL, { key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the woolly jumper on its peg; plus signs once it has given up electrons */
   function drawJumper(c, x, y, plus) {
@@ -81098,7 +80983,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the static balloon */
   var WAIT = 675;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a race */
@@ -81196,10 +81081,6 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.pendulum; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     /* the day's guesses so far, { race id: what she said } */
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextRace: function () { var G = this.got(); for (var i = 0; i < RACES.length; i++) if (!(RACES[i].id in G)) return RACES[i]; return null; },
@@ -81207,61 +81088,16 @@ ul.tips li{margin-bottom:3px}
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 21, 1180, -300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['SWING', 'pendulum race']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to race the pendulums' : 'Tap to look at today\u2019s pendulum races';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* the wooden frame, painted once; the two pendulums are drawn on it, swinging gently */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -81314,27 +81150,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-pendulum .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('pd-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('pd-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no race on (when one ends, the picture stops at the finish) */
     still: function () { return this.v.stage !== 'race'; },
@@ -81518,6 +81333,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(PD, { key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the weight on the end: a little wooden bead, a middling brass weight, or a heavy iron one,
      each centred where the string ends, so every pendulum is as long as its string */
@@ -81585,7 +81401,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pendulum race */
   var WAIT = 705;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a drop */
@@ -81680,71 +81496,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.heli; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextDrop: function () { var G = this.got(); for (var i = 0; i < DROPS.length; i++) if (!(DROPS[i].id in G)) return DROPS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < DROPS.length; i++) if (G[DROPS[i].id] === rightGuess(DROPS[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 22, 300, 1180, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['DROP', 'helicopter drop']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to drop the paper helicopters' : 'Tap to look at today\u2019s helicopter drops';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a tall stand with a paper helicopter on top, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -81796,27 +81563,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-heli .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('hl-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('hl-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no drop on (when one ends, the picture stops with both landed) */
     still: function () { return this.v.stage !== 'race'; },
@@ -82001,6 +81747,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(HD, { key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a paper helicopter seen from the side: a strip of paper, paper clips at the bottom, and two
      blades at the top that look longer and shorter as they spin round */
@@ -82080,7 +81827,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the helicopter drop */
   var WAIT = 735;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -82179,71 +81926,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.tele; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < TRIES.length; i++) if (G[TRIES[i].id] === rightGuess(TRIES[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 23, -300, 1180, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 40 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TALK', 'cup telephone']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the cup telephone' : 'Tap to look at today\u2019s cup telephone tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* two little posts with a paper cup on each and a string between, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -82290,27 +81988,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-tele .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('tp-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('tp-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -82528,6 +82205,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(TP, { key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a paper cup on its side: its bottom at (x, y), its open end facing
      out (-1 left, 1 right), its outline lw wide */
@@ -82629,7 +82307,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the cup telephone */
   var WAIT = 765;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -82754,71 +82432,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.tub; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 24, 1180, -300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['DROP', 'sink or float tub']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the sink or float tub' : 'Tap to look at today\u2019s sink or float tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a clear tub of water on it and an orange bobbing in it, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -82869,27 +82498,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-tub .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('tb-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('tb-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -83087,6 +82695,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(TB, { key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* each thing that goes in the tub, centred on (x, y); t turns it a little as it settles */
   function drawThing(c, R, x, y, t) {
@@ -83185,7 +82794,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the sink or float tub */
   var WAIT = 795;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say, for the pepper and for the pin */
@@ -83291,71 +82900,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.pepper; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 25, -1180, 300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 40 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['DIP', 'pepper dish']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the pepper dish' : 'Tap to look at today\u2019s pepper dish tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a white dish of peppery water and a pepper pot, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -83405,27 +82965,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-pepper .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('pp-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('pp-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -83667,6 +83206,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(PP, { key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void PP;
 })(window.GG = window.GG || {});
 
@@ -83725,7 +83265,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pepper dish */
   var WAIT = 825;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a pen */
@@ -83847,71 +83387,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.chroma; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 26, 1180, -300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TEST', 'colour detective']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to be the colour detective' : 'Tap to look at today\u2019s colour detective tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a glass of water, a paper strip with bands of colour in it, and two pens, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -83970,27 +83461,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-chroma .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('cr-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('cr-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -84199,6 +83669,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(CR, { key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the pen lying on the table, its body in its colour and its kind written on a white band */
   function drawPen(c, R, x, y) {
@@ -84275,7 +83746,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the colour detective */
   var WAIT = 855;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -84373,71 +83844,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.ramp; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 27, 1180, -300, true, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['RACE', 'ramp race']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the ramp race' : 'Tap to look at today\u2019s ramp race tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a pile of books with a wooden ramp from it down to a board on the grass, and a little red car, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -84491,27 +83913,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-ramp .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('rp-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('rp-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -84712,6 +84113,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(RP, { key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the little red toy car, its wheels on the ground at (x, y), tipped by a; t turns its wheels */
   function drawCar(c, x, y, a, t) {
@@ -84790,7 +84192,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the ramp race */
   var WAIT = 885;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -84907,71 +84309,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.bulb; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 28, 1180, -300, true, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TEST', 'bulb tester']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the bulb tester' : 'Tap to look at today\u2019s bulb tester tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a battery, a bulb in its holder and wires, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -85031,27 +84384,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-bulb .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('bu-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('bu-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -85277,6 +84609,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(BT, { key: 'bulb', pre: 'bu', hint: 'Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
   /* the loop of wire with the clips d px either side of the middle of the
@@ -85419,7 +84752,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the bulb tester */
   var WAIT = 915;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -85531,71 +84864,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.dissolve; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 29, 1180, -300, true, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['MIX', 'dissolving glass']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the dissolving glass' : 'Tap to look at today\u2019s dissolving tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a glass of water, a spoon and jars, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -85650,27 +84934,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-dissolve .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('dv-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('dv-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -85857,6 +85120,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(DV, { key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 
@@ -85976,7 +85240,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the dissolving glass */
   var WAIT = 945;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -86096,71 +85360,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.magnet; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 30, 1180, -300, true, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TRY', 'magnet test']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the magnet test' : 'Tap to look at today\u2019s magnet tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a stand, a magnet on a string and a tray, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -86211,27 +85426,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-magnet .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('mg-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('mg-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -86424,6 +85618,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(MG, { key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 
@@ -86530,7 +85725,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the magnet test */
   var WAIT = 975;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -86665,71 +85860,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.soak; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 31, -1180, 300, true, false, true); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TRY', 'soak test']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the soak test' : 'Tap to look at today\u2019s soak tests';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a saucer, a square of cloth and a dropper bottle, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -86784,27 +85930,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-soak .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('ab-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('ab-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -87020,6 +86145,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(SK, { key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 
@@ -87155,7 +86281,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the soak test */
   var WAIT = 1005;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try: how much of the light gets through */
@@ -87281,71 +86407,22 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.torch; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 32, 300, 1180, true, true, true); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TRY', 'torch test']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the torch test' : 'Tap to look at today\u2019s torch tests';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a little dark tent with a torch inside. Which things will let its light through?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a torch, a sheet in a holder and a white screen, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -87399,27 +86476,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-torch .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('lt-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('lt-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -87647,6 +86703,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(LT, { key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 
@@ -87760,7 +86817,7 @@ ul.tips li{margin-bottom:3px}
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the torch test */
   var WAIT = 1035;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_NEAT = 1, PAY_Q = 1;
 
   /* the board: COLS x ROWS squares of SQ px, its top left at (BX, BY) */
@@ -87883,70 +86940,21 @@ ul.tips li{margin-bottom:3px}
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.mirror; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextLevel: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 33, -300, -1180, true, true, true); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TRY', 'mirror puzzle']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the mirror puzzle' : 'Tap to look at today\u2019s mirror puzzles';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a board, a torch, a star card and two mirrors, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -87999,27 +87007,6 @@ ul.tips li{margin-bottom:3px}
       var body = document.querySelector('#screen-mirror .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('rf-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('rf-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving, except for a moment after the star lights up */
     still: function () { return !(this.v.flash && Date.now() - this.v.flash < 1600); },
@@ -88102,11 +87089,6 @@ ul.tips li{margin-bottom:3px}
       v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
       v.asked = null; v.wrong = {};
       this.render(true);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
     },
     render: function (keepSay) {
       var v = this.v;
@@ -88234,6 +87216,7 @@ ul.tips li{margin-bottom:3px}
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(RF, { key: 'mirror', pre: 'rf', hint: 'Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a way to set the mirrors that lights the star, with the fewest turns from the start */
   function solvedSlants(L) {

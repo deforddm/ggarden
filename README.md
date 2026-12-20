@@ -1703,6 +1703,15 @@ checks something happens.
   (seven). Card ids `rf-`, and on the `FREE` list. Sources in the file
   (Oak National Academy, two lessons). `tests19140/mirror.js` (outside the
   repo).
+* **A smaller game, part two (v1.104.1)** - `GG.tableBase(T, o)`
+  (`src/core/util.js`) gives a table the methods that all sixteen tables
+  from the cabbage test on had word for word but for names: `peek`,
+  `doneToday`, `canStart`, `busy`, `near`, `front`, `act`, `update` (the
+  first-time hint), `question`, `collect`, `close`, `say`, `fit` and `loop`.
+  `o` is `{ key, pre, hint, wait, qs, cw, ch }`; a table keeps any method of
+  its own (the layer jar keeps its `doneToday`). Each file's now unused
+  `REACH` and `HINT` went too. About 40 KB less.
+  `tests19141/tablebase.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

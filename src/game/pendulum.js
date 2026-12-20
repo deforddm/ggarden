@@ -49,7 +49,7 @@
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the static balloon */
   var WAIT = 675;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a race */
@@ -147,10 +147,6 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.pendulum; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     /* the day's guesses so far, { race id: what she said } */
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextRace: function () { var G = this.got(); for (var i = 0; i < RACES.length; i++) if (!(RACES[i].id in G)) return RACES[i]; return null; },
@@ -158,61 +154,16 @@
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 21, 1180, -300, false, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['SWING', 'pendulum race']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to race the pendulums' : 'Tap to look at today\u2019s pendulum races';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* the wooden frame, painted once; the two pendulums are drawn on it, swinging gently */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -265,27 +216,6 @@
       var body = document.querySelector('#screen-pendulum .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('pd-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('pd-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no race on (when one ends, the picture stops at the finish) */
     still: function () { return this.v.stage !== 'race'; },
@@ -469,6 +399,7 @@
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(PD, { key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the weight on the end: a little wooden bead, a middling brass weight, or a heavy iron one,
      each centred where the string ends, so every pendulum is as long as its string */

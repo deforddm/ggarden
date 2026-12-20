@@ -48,7 +48,7 @@
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the dissolving glass */
   var WAIT = 945;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
 
   /* what she can say about a try */
@@ -168,71 +168,22 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    peek: function () { var s = GG.Save.data.magnet; return s && typeof s === 'object' ? s : null; },
-    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    canStart: function () { return !this.doneToday(); },
-    busy: function () { return this.canStart(); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 30, 1180, -300, true, false); },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
     labelOf: function () { return ['TRY', 'magnet test']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the magnet test' : 'Tap to look at today\u2019s magnet tries';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
-    update: function (dt) {
-      if (!GG.World) return;
-      if (this._ticks < WAIT) { this._ticks++; return; }
-      var D = this.peek();
-      if (D && (D.hinted || D.days)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', 6000);
-    },
-    question: function () {
-      var D = this.data();
-      for (var i = 0; i < QS.length; i++) if (!D.q[QS[i].id]) return QS[i];
-      return null;
-    },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
     /* a little table with a stand, a magnet on a string and a tray, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -283,27 +234,6 @@
       var body = document.querySelector('#screen-magnet .body');
       if (body) body.scrollTop = 0;
       this.loop();
-    },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
-    say: function (s) { var e = GG.$('mg-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('mg-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
     },
     /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
     still: function () { return this.v.stage !== 'run'; },
@@ -496,6 +426,7 @@
     },
     init: function () { this.bind(); }
   };
+  GG.tableBase(MG, { key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 
