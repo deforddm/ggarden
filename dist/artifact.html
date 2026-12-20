@@ -2347,6 +2347,22 @@ ul.tips li{margin-bottom:3px}
 #wl-note{margin:0 2px 8px}
 #wl-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #wl-facts li{margin-bottom:4px}
+#sy-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#sy-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sy-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sy-guess .btn{flex:1 1 30%}
+#sy-guess .btn.wide{flex:1 1 100%}
+#sy-guess .btn.half{flex:1 1 40%}
+#sy-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#sy-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sy-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sy-pick .btn{flex:1 1 100%}
+#sy-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sy-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sy-acts .btn{flex:1 1 0}
+#sy-note{margin:0 2px 8px}
+#sy-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sy-facts li{margin-bottom:4px}
 
 </style>
 <div id="app">
@@ -3438,6 +3454,23 @@ ul.tips li{margin-bottom:3px}
       <footer><button class="btn primary grow" data-close="screen-washing">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.119: circuit symbols (src/game/symbols.js fills it) -->
+  <div class="panel hidden" id="screen-symbols">
+    <div class="sheet">
+      <header><h2>Circuit Symbols</h2><button class="x" data-close="screen-symbols">&times;</button></header>
+      <div class="body">
+        <canvas id="sy-stage" width="600" height="400"></canvas>
+        <div id="sy-say"></div>
+        <div id="sy-guess" class="hidden"></div>
+        <div id="sy-pick" class="hidden"></div>
+        <div id="sy-acts"></div>
+        <div class="note" id="sy-note"></div>
+        <div class="favhead">Circuit symbols</div>
+        <ul id="sy-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-symbols">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -4524,7 +4557,7 @@ if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q
 }
 return true;
 };
-GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing'];
+GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols'];
 GG.tableTapped = function (x, y) {
 var L = GG.STATIONS;
 for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.at(x, y)) return T; }
@@ -6345,8 +6378,16 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.118.1';
+GG.VERSION = '1.119.0';
 GG.CHANGELOG = [
+{
+v: '1.119.0', title: 'Circuit symbols',
+lines: [
+'Far to the south-west of your house, just past the planet line-up, in the meadow south of the Cattail Marsh, there is a table with a sheet of squared paper and a tray of circuit parts.',
+'Every day four circuit symbols are drawn on the paper, one at a time, the way scientists draw them. Say which part each one stands for: a cell, a battery, a bulb, a buzzer, a motor, or a switch that is open or closed. Then the real part appears in the tray.',
+'Each day\u2019s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about circuits, worth a sparkle too.'
+]
+},
 {
 v: '1.118.1', title: 'Less memory, part five',
 lines: [
@@ -65692,7 +65733,7 @@ var PLACES = [
 ['IceArt', 'the ice art table'], ['Stash', 'the squirrel\u2019s stash'], ['Compost', 'the compost heap'],
 ['Beaks', 'the beak buffet'], ['Bark', 'the bark rubbing tree'], ['Socks', 'the sock walk'],
 ['Wind', 'the wind watch'], ['Moss', 'the water bear hunt'], ['Bean', 'the bean jar'],
-['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train'], ['Pulley', 'the pulley lift'], ['Changes', 'the change-back table'], ['AnimalGroups', 'the animal groups table'], ['Planets', 'the planet line-up'], ['Puppet', 'the shadow puppet'], ['Washing', 'the washing line']
+['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train'], ['Pulley', 'the pulley lift'], ['Changes', 'the change-back table'], ['AnimalGroups', 'the animal groups table'], ['Planets', 'the planet line-up'], ['Puppet', 'the shadow puppet'], ['Washing', 'the washing line'], ['Symbols', 'the circuit symbols']
 ];
 GG.COMPASS_FACTS = [
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -79790,6 +79831,343 @@ GG.tableBase(WL, { key: 'washing', pre: 'wl', hint: 'Near here there is a washin
 void WL;
 })(window.GG = window.GG || {});
 
+/* ==== src/game/symbols.js ==== */
+(function (GG) {
+'use strict';
+var TAU = Math.PI * 2;
+var WAIT = 1455;
+var CW = 600, CH = 400;
+var PAY_DAY = 1, PAY_RIGHT = 1, PER_DAY = 4;
+var PARTS = [
+{ id: 'cell', name: 'Cell', says: 'A cell! A long thin line and a short thick line. The long line is the positive end, and the short one the negative end.' },
+{ id: 'battery', name: 'Battery', says: 'A battery! Two cells joined together, each a long line and a short line. Two or more cells joined like this make a battery.' },
+{ id: 'bulb', name: 'Bulb', says: 'A bulb! A circle with a cross in it.' },
+{ id: 'buzzer', name: 'Buzzer', says: 'A buzzer! A half circle, with the wires joined to its flat side.' },
+{ id: 'motor', name: 'Motor', says: 'A motor! A circle with the letter M in it.' },
+{ id: 'open', name: 'Open switch', says: 'An open switch! There is a gap, and the lever is lifted, so the circuit is broken and it is off.' },
+{ id: 'closed', name: 'Closed switch', says: 'A closed switch! The lever lies down across the gap, so the circuit is complete and it is on.' }
+];
+var RUN = 1.4, HOLD = 2.4;
+var QS = [
+{ id: 'what', q: 'What are circuit symbols?',
+opts: ['Simple pictures that stand for the parts of a circuit', 'Drawings of where to buy the parts', 'Maps of the wires in a house'], right: 0,
+why: 'Circuit symbols are small, simple pictures that stand for the components, the parts, of a circuit.' },
+{ id: 'why', q: 'Why do people use circuit symbols?',
+opts: ['So everyone can understand how a circuit is made', 'To make the bulb brighter', 'To make circuits look pretty'], right: 0,
+why: 'Circuit symbols let everybody in the world understand how a circuit is made. They are also quicker to draw than pictures, and take up less space.' },
+{ id: 'diagram', q: 'What shows how the parts of a circuit are joined together?',
+opts: ['A circuit diagram', 'A single circuit symbol', 'A map'], right: 0,
+why: 'A circuit diagram uses the symbols to show how the components in a circuit are joined together.' },
+{ id: 'plus', q: 'In the symbol for a cell, which line is the positive end?',
+opts: ['The long thin line', 'The short thick line', 'Neither of them'], right: 0,
+why: 'The long thin line is the positive end, and the short thick line is the negative end.' },
+{ id: 'battery', q: 'What is a battery?',
+opts: ['Two or more cells joined together', 'A very big bulb', 'A kind of switch'], right: 0,
+why: 'Two or more cells joined together make a battery.' },
+{ id: 'open', q: 'What does an open switch do?',
+opts: ['It breaks the circuit, so it is off', 'It makes the bulb brighter', 'It completes the circuit, so it is on'], right: 0,
+why: 'An open switch leaves a gap, which breaks the circuit, so it is off. A closed switch completes the circuit, so it is on.' },
+{ id: 'lines', q: 'How are the wires drawn in a circuit diagram?',
+opts: ['As straight lines', 'As wiggly lines, like real wires', 'In 3D, just as they look'], right: 0,
+why: 'In a circuit diagram the wires are drawn as straight lines. It does not need to look like the real circuit, only to show how the parts are joined.' }
+];
+GG.SYMBOL_FACTS = [
+'Circuit symbols are small, simple pictures that stand for the parts, or components, of a circuit.',
+'Circuit symbols let everybody in the world understand how a circuit is made.',
+'Symbols are easier to understand than pictures, take up less space and are quicker to draw.',
+'A circuit diagram shows how the components in a circuit are joined together. The wires are drawn as straight lines.',
+'A cell is drawn as a long thin line and a short thick line. The long line is the positive end.',
+'Two or more cells joined together make a battery.',
+'A bulb is drawn as a circle with a cross in it, and a motor as a circle with an M in it.',
+'An open switch breaks the circuit, so it is off. A closed switch completes the circuit, so it is on.'
+];
+function day() { return GG.Time ? GG.Time.day : 0; }
+function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+function partOf(id) { for (var i = 0; i < PARTS.length; i++) if (PARTS[i].id === id) return PARTS[i]; return null; }
+function order() {
+var o = GG.answerOrder ? GG.answerOrder('symbols-order', PARTS.length) : PARTS.map(function (x, i) { return i; }), out = [];
+for (var i = 0; i < o.length && out.length < PER_DAY; i++) out.push(PARTS[o[i]]);
+return out;
+}
+function drawSymbol(c, id, x, y, w, col) {
+c.save();
+c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 4; c.lineCap = 'round';
+function wire(a, b) { c.beginPath(); c.moveTo(a, y); c.lineTo(b, y); c.stroke(); }
+function cell(cx) {
+c.lineWidth = 4; c.beginPath(); c.moveTo(cx - 8, y - 34); c.lineTo(cx - 8, y + 34); c.stroke();
+c.lineWidth = 10; c.beginPath(); c.moveTo(cx + 8, y - 17); c.lineTo(cx + 8, y + 17); c.stroke();
+c.lineWidth = 4;
+}
+if (id === 'cell') { wire(x - w, x - 8); wire(x + 8, x + w); cell(x); }
+else if (id === 'battery') { wire(x - w, x - 40); wire(x - 24, x + 24); wire(x + 40, x + w); cell(x - 32); cell(x + 32); }
+else if (id === 'bulb') {
+wire(x - w, x - 34); wire(x + 34, x + w);
+c.beginPath(); c.arc(x, y, 34, 0, TAU); c.stroke();
+var k = 34 * Math.SQRT1_2;
+c.beginPath(); c.moveTo(x - k, y - k); c.lineTo(x + k, y + k); c.moveTo(x + k, y - k); c.lineTo(x - k, y + k); c.stroke();
+} else if (id === 'buzzer') {
+wire(x - w, x - 18); wire(x + 18, x + w);
+c.beginPath(); c.moveTo(x - 18, y); c.lineTo(x - 18, y - 14); c.moveTo(x + 18, y); c.lineTo(x + 18, y - 14); c.stroke();
+c.beginPath(); c.moveTo(x - 36, y - 14); c.lineTo(x + 36, y - 14); c.arc(x, y - 14, 36, 0, Math.PI, true); c.closePath(); c.stroke();
+} else if (id === 'motor') {
+wire(x - w, x - 34); wire(x + 34, x + w);
+c.beginPath(); c.arc(x, y, 34, 0, TAU); c.stroke();
+c.font = '800 40px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M', x, y + 2);
+} else if (id === 'open' || id === 'closed') {
+wire(x - w, x - 30); wire(x + 30, x + w);
+ell(c, x - 30, y, 5, 5); ell(c, x + 30, y, 5, 5);
+var a = id === 'open' ? -0.5 : 0;
+c.beginPath(); c.moveTo(x - 30, y); c.lineTo(x - 30 + 62 * Math.cos(a), y + 62 * Math.sin(a)); c.stroke();
+}
+c.restore();
+}
+function drawReal(c, id, x, y) {
+c.save();
+c.lineWidth = 2; c.lineCap = 'round';
+function aa(cx, cy) {
+c.fillStyle = '#2a2a2a'; GG.roundRect(c, cx - 36, cy - 12, 66, 24, 5); c.fill();
+c.fillStyle = '#d8a030'; GG.roundRect(c, cx + 8, cy - 12, 22, 24, 5); c.fill(); c.fillRect(cx + 8, cy - 12, 8, 24);
+c.fillStyle = '#b0b0b8'; c.fillRect(cx + 30, cy - 5, 5, 10); c.fillRect(cx - 38, cy - 9, 3, 18);
+c.fillStyle = '#fff'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('+', cx + 24, cy);
+}
+if (id === 'cell') aa(x, y);
+else if (id === 'battery') {
+c.fillStyle = '#3a3a44'; GG.roundRect(c, x - 46, y - 32, 92, 64, 6); c.fill();
+aa(x, y - 14); c.save(); c.translate(x, y + 14); c.scale(-1, 1); aa(0, 0); c.restore();
+c.strokeStyle = '#c0392b'; c.beginPath(); c.moveTo(x + 46, y - 14); c.quadraticCurveTo(x + 70, y - 20, x + 80, y - 40); c.stroke();
+c.strokeStyle = '#222'; c.beginPath(); c.moveTo(x + 46, y + 14); c.quadraticCurveTo(x + 70, y + 20, x + 80, y + 40); c.stroke();
+} else if (id === 'bulb') {
+c.fillStyle = '#5a7a4a'; GG.roundRect(c, x - 34, y + 14, 68, 20, 5); c.fill();
+c.fillStyle = '#c8c8c8'; c.fillRect(x - 12, y, 24, 16);
+c.fillStyle = 'rgba(255,248,200,0.9)'; c.strokeStyle = '#a8a890'; c.beginPath(); c.arc(x, y - 16, 22, 0, TAU); c.fill(); c.stroke();
+c.strokeStyle = '#d0802a'; c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x - 6, y - 18); c.lineTo(x, y - 24); c.lineTo(x + 6, y - 18); c.lineTo(x + 6, y); c.stroke();
+} else if (id === 'buzzer') {
+c.fillStyle = '#222'; GG.roundRect(c, x - 26, y - 20, 52, 40, 8); c.fill();
+c.fillStyle = '#444'; ell(c, x, y - 2, 6, 6);
+c.strokeStyle = '#c0392b'; c.beginPath(); c.moveTo(x - 10, y + 20); c.quadraticCurveTo(x - 20, y + 40, x - 44, y + 40); c.stroke();
+c.strokeStyle = '#111'; c.beginPath(); c.moveTo(x + 10, y + 20); c.quadraticCurveTo(x + 20, y + 40, x + 44, y + 40); c.stroke();
+} else if (id === 'motor') {
+c.fillStyle = '#b8b8c0'; GG.roundRect(c, x - 30, y - 22, 52, 44, 10); c.fill();
+c.fillStyle = '#8a8a94'; c.fillRect(x + 20, y - 14, 10, 28);
+c.fillStyle = '#d8d8e0'; c.fillRect(x + 30, y - 3, 22, 6);
+c.fillStyle = '#d07a2a'; c.fillRect(x - 34, y - 12, 6, 6); c.fillRect(x - 34, y + 6, 6, 6);
+} else if (id === 'open' || id === 'closed') {
+c.fillStyle = '#c8a070'; GG.roundRect(c, x - 44, y + 4, 88, 16, 4); c.fill();
+c.fillStyle = '#b0b0b8'; c.fillRect(x - 34, y - 6, 10, 12); c.fillRect(x + 24, y - 6, 10, 12);
+var a = id === 'open' ? -0.7 : 0;
+c.strokeStyle = '#9098a8'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 29, y - 2); c.lineTo(x - 29 + 62 * Math.cos(a), y - 2 + 62 * Math.sin(a)); c.stroke();
+c.fillStyle = '#222'; ell(c, x - 29 + 66 * Math.cos(a), y - 2 + 66 * Math.sin(a), 5, 5);
+}
+c.restore();
+}
+var SY = GG.Symbols = {
+v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, symbols: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
+PARTS: PARTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
+order: order, drawSymbol: drawSymbol, drawReal: drawReal,
+data: function () {
+var d = GG.Save.data;
+if (!d.symbols || typeof d.symbols !== 'object') d.symbols = {};
+var s = d.symbols;
+if (!s.q || typeof s.q !== 'object') s.q = {};
+if (!(s.days >= 0)) s.days = 0;
+if (!(s.right >= 0)) s.right = 0;
+if (!(s.best >= 0)) s.best = 0;
+if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
+return s;
+},
+got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+nextSymbol: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
+score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].id) n++; return n; },
+spotReady: function () { return this._ticks >= WAIT; },
+spot: function () { return GG.tableSpot(this, 47, -300, 1180, 3, true, 2); },
+labelOf: function () { return ['MATCH', 'circuit symbols']; },
+promptOf: function () {
+return this.canStart() ? 'Tap to try the circuit symbols' : 'Tap to look at today\u2019s circuit symbols';
+},
+sprite: function () {
+if (this._spr) return this._spr;
+var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
+cv.width = 52 * S; cv.height = 54 * S;
+var c = cv.getContext('2d');
+if (c) {
+c.setTransform(S, 0, 0, S, OX * S, OY * S);
+c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
+c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+c.fillStyle = '#f8f6ee'; c.fillRect(-16, -42, 26, 28);
+c.strokeStyle = 'rgba(120,150,200,0.35)'; c.lineWidth = 0.4;
+for (var g = -14; g < 10; g += 4) { c.beginPath(); c.moveTo(g, -42); c.lineTo(g, -14); c.stroke(); }
+for (var h = -40; h < -14; h += 4) { c.beginPath(); c.moveTo(-16, h); c.lineTo(10, h); c.stroke(); }
+c.strokeStyle = '#2a3a5a'; c.lineWidth = 0.9;
+c.beginPath(); c.moveTo(-13, -28); c.lineTo(-6, -28); c.moveTo(0, -28); c.lineTo(7, -28); c.stroke();
+c.beginPath(); c.arc(-3, -28, 3, 0, TAU); c.stroke();
+c.beginPath(); c.moveTo(-5, -30); c.lineTo(-1, -26); c.moveTo(-1, -30); c.lineTo(-5, -26); c.stroke();
+c.fillStyle = '#6a5a40'; c.fillRect(12, -20, 9, 6);
+c.fillStyle = '#2a2a2a'; c.fillRect(13, -22, 6, 2.5); c.fillStyle = '#d8a030'; c.fillRect(17, -22, 2, 2.5);
+}
+this._spr = cv;
+return cv;
+},
+open: function () {
+this.bind();
+this.open_ = true;
+this.fit();
+this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
+this.render();
+GG.UI.open('screen-symbols');
+var body = document.querySelector('#screen-symbols .body');
+if (body) body.scrollTop = 0;
+this.loop();
+},
+still: function () { return this.v.stage !== 'run'; },
+guess: function (k) {
+var v = this.v, S = this.nextSymbol();
+if (!v || v.stage !== 'guess' || !S || !partOf(k) || !this.canStart()) return;
+var D = this.data();
+if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
+D.got[S.id] = k;
+GG.Save.save();
+v.stage = 'run'; v.run = S; v.runT0 = Date.now(); v.last = S.id; v.told = false;
+if (GG.Sfx.click) GG.Sfx.click();
+this.render();
+},
+tell: function () {
+var v = this.v, S = v && v.run;
+if (!v || !S || v.told) return;
+v.told = true;
+var said = this.got()[S.id];
+v.said = (said === S.id ? 'Right! ' : 'Not quite. ') + S.says;
+this.say(v.said);
+},
+finished: function () {
+var v = this.v, S = v && v.run;
+if (!v || v.stage !== 'run' || !S) return;
+this.tell();
+v.run = null;
+if (!this.nextSymbol()) this.finish();
+else v.stage = 'guess';
+this.render(true);
+},
+finish: function () {
+var v = this.v, D = this.data(), G = this.got();
+if (this.doneToday()) return;
+var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
+D.days++; D.day = day();
+if (all) D.right++;
+if (n > D.best) D.best = n;
+GG.Save.data.sparkles += pay;
+if (GG.Sfx.coin) GG.Sfx.coin();
+if (GG.UI.refreshHud) GG.UI.refreshHud();
+GG.Save.save();
+v.stage = 'done';
+v.said = (v.said ? v.said + ' ' : '') + 'That is all four symbols for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
+},
+render: function (keepSay) {
+var v = this.v;
+if (!this.open_ || !v) return;
+var D = this.data();
+if (v.stage === 'done' && D.day === day() && !v.asked) {
+var Q = null, j;
+if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
+else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
+v.asked = Q;
+}
+var S = this.nextSymbol(), G0 = this.got(), n = S ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
+var ask = S ? (n === 1 ? ' Scientists draw each part of a circuit as a simple symbol.' : '') +
+' Symbol ' + n + ' of 4: which part does it stand for?' : '';
+if (v.stage === 'run') this.say('Let\u2019s find it in the tray\u2026');
+else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about circuits:' : '')));
+else if (v.stage === 'guess') this.say(ask.slice(1));
+else if (v.stage === 'done') this.say(v.asked ? 'And a question about circuits:' : 'Those were today\u2019s four symbols. Come back tomorrow for four more.');
+this.renderButtons();
+var note = GG.$('sy-note');
+if (note) {
+var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
+note.textContent = 'Days at the circuit symbols: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
+}
+var fl = GG.$('sy-facts');
+if (fl && !fl.children.length) GG.SYMBOL_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
+},
+renderButtons: function () {
+var self = this, v = this.v;
+var gs = GG.$('sy-guess'), pick = GG.$('sy-pick'), acts = GG.$('sy-acts');
+[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
+if (gs) {
+var S = v.stage === 'guess' && this.nextSymbol();
+gs.classList.toggle('hidden', !S);
+if (S) PARTS.forEach(function (p) { add(gs, p.name, '', function () { self.guess(p.id); }); });
+}
+var Q = v.asked;
+if (pick) {
+pick.classList.toggle('hidden', !Q);
+if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
+if (Q) GG.answerOrder('symbols-q-' + Q.id, Q.opts.length).forEach(function (k) {
+var o = Q.opts[k];
+var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
+b.disabled = !!v.wrong[k];
+});
+}
+if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-symbols'); self.close(); });
+function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+},
+draw: function () {
+var v = this.v, cv = GG.$('sy-stage');
+if (!v || !cv) return;
+var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+if (!c) return;
+c.setTransform(dpr, 0, 0, dpr, 0, 0);
+var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+c.fillStyle = '#e8e0cc'; c.fillRect(0, 0, CW, CH);
+var S = v.run || (v.stage === 'guess' ? this.nextSymbol() : null), t = -1;
+if (!S && v.last) S = partOf(v.last);
+if (!S) S = order()[0];
+if (v.stage === 'run' && v.run) {
+var el = (now - v.runT0) / 1000;
+t = Math.min(el, RUN);
+if (el >= RUN) this.tell();
+if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+} else if (v.last === S.id) t = RUN;
+var f = t < 0 ? 0 : ease(t / RUN), said = this.got()[S.id], ok = said === S.id;
+c.fillStyle = '#fbfaf4'; c.fillRect(20, 40, 330, 250);
+c.strokeStyle = 'rgba(110,150,210,0.25)'; c.lineWidth = 1;
+for (i = 30; i < 350; i += 20) { c.beginPath(); c.moveTo(i, 40); c.lineTo(i, 290); c.stroke(); }
+for (i = 50; i < 290; i += 20) { c.beginPath(); c.moveTo(20, i); c.lineTo(350, i); c.stroke(); }
+c.strokeStyle = '#a89a80'; c.lineWidth = 2; c.strokeRect(20, 40, 330, 250);
+drawSymbol(c, S.id, 185, 160, 130, t >= 0 && f >= 1 ? (ok ? '#2a6a2a' : '#2a3a5a') : '#2a3a5a');
+c.fillStyle = '#b89870'; GG.roundRect(c, 370, 60, 210, 210, 14); c.fill();
+c.fillStyle = '#d8c0a0'; GG.roundRect(c, 380, 70, 190, 190, 10); c.fill();
+if (t >= 0) {
+c.save(); c.globalAlpha = f; drawReal(c, S.id, 475, 160); c.restore();
+c.fillStyle = 'rgba(58,58,40,' + f + ')'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+c.fillText(S.name, 475, 236, 180);
+} else {
+c.fillStyle = 'rgba(90,70,50,0.55)'; c.font = '800 44px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 475, 160);
+}
+if (t >= 0 && said) {
+var P2 = partOf(said);
+c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+c.fillText('You said: ' + (P2 ? P2.name : said) + (ok ? '  \u2713' : '  \u2717'), 185, 320, 320);
+}
+var G = this.got(), O = order(), running = v.stage === 'run';
+c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+for (i = 0; i < O.length; i++) {
+var o2 = O[i], tx = 78 + i * 148, done = o2.id in G && !(running && o2 === v.run);
+c.fillStyle = o2 === S ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';
+c.fillRect(tx - 70, 6, 140, 24);
+c.fillStyle = '#3a3a28'; c.fillText('Symbol ' + (i + 1), done ? tx - 9 : tx, 18, done ? 112 : 130);
+if (done) { var ok2 = G[o2.id] === o2.id; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 56, 18); }
+}
+if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+},
+init: function () { this.bind(); }
+};
+GG.tableBase(SY, { key: 'symbols', pre: 'sy', hint: 'Near here there is a table of circuit symbols. Which part does each one stand for?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+void SY;
+})(window.GG = window.GG || {});
+
 /* ==== src/game/snow.js ==== */
 (function (GG) {
 'use strict';
@@ -80716,7 +81094,7 @@ self.catchOne();
 'use strict';
 var $ = GG.$;
 var FREE = {};
-['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pulley', 'screen-changes', 'screen-animalgroups', 'screen-planets', 'screen-puppet', 'screen-washing', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
+['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pulley', 'screen-changes', 'screen-animalgroups', 'screen-planets', 'screen-puppet', 'screen-washing', 'screen-symbols', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
 ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
 FREE['screen-iceart'] = ['ic-stage'];
 ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
@@ -85902,7 +86280,7 @@ Bean: 'BEAN_FACTS', Bottle: 'BOTTLE_FACTS', Prism: 'PRISM_FACTS', Compass: 'COMP
 Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
 Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
 Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS'
+Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS'
 };
 var TOPICS = [
 ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts']],
@@ -85911,7 +86289,7 @@ var TOPICS = [
 ['Weather and ice', ['IceArt', 'Wind', 'Melt']],
 ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley']],
 ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet']],
-['Electricity', ['Balloon', 'Bulb', 'Circuits']],
+['Electricity', ['Balloon', 'Bulb', 'Circuits', 'Symbols']],
 ['Earth and space', ['Planets']]
 ];
 var OTHER = 'More things to find out';

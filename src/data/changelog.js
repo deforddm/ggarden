@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.118.1';
+  GG.VERSION = '1.119.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.119.0', title: 'Circuit symbols',
+      lines: [
+        'Far to the south-west of your house, just past the planet line-up, in the meadow south of the Cattail Marsh, there is a table with a sheet of squared paper and a tray of circuit parts.',
+        'Every day four circuit symbols are drawn on the paper, one at a time, the way scientists draw them. Say which part each one stands for: a cell, a battery, a bulb, a buzzer, a motor, or a switch that is open or closed. Then the real part appears in the tray.',
+        'Each day\u2019s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about circuits, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.118.1', title: 'Less memory, part five',
       lines: [

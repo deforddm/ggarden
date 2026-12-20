@@ -2079,6 +2079,20 @@ checks something happens.
   pictures; after a minute at the house only the few on screen are held.
   The pictures are painted again the same. `tests19281/spritesweep.js`
   (outside the repo).
+* **Circuit symbols (v1.119)** - `GG.Symbols` (`src/game/symbols.js`):
+  seven `PARTS` (cell, battery, bulb, buzzer, motor, open and closed
+  switch), each drawn by `drawSymbol` on squared paper (the cell a long thin
+  and a short thick line, the battery two cells, the bulb a circle with a
+  cross, the buzzer a half circle, the motor a circle with an M, the switch
+  a hinged lever) and by `drawReal` as the part itself in a tray. Four a
+  day (`GG.answerOrder('symbols-order', 7)`); she picks from all seven
+  names. `GG.tableSpot(this, 47, -300, 1180, 3, true, 2)`. Seed-7 world:
+  -1840,1360 (south-west of the house, past the planet line-up), worked
+  out at 1455 garden frames. +1 a day's four, +1 when all four were right,
+  +1 for one question a day (seven). Card ids `sy-`, on the `FREE` list,
+  in the notebook's electricity topic. Sources in the file (Oak National
+  Academy; IET Education; Rapid Electronics' guide to BS EN 60617; Doc
+  Brown). `tests19290/symbols.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

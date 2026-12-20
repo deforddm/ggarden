@@ -1104,6 +1104,23 @@
       <footer><button class="btn primary grow" data-close="screen-washing">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.119: circuit symbols (src/game/symbols.js fills it) -->
+  <div class="panel hidden" id="screen-symbols">
+    <div class="sheet">
+      <header><h2>Circuit Symbols</h2><button class="x" data-close="screen-symbols">&times;</button></header>
+      <div class="body">
+        <canvas id="sy-stage" width="600" height="400"></canvas>
+        <div id="sy-say"></div>
+        <div id="sy-guess" class="hidden"></div>
+        <div id="sy-pick" class="hidden"></div>
+        <div id="sy-acts"></div>
+        <div class="note" id="sy-note"></div>
+        <div class="favhead">Circuit symbols</div>
+        <ul id="sy-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-symbols">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2163,6 +2180,7 @@
   <script src="src/game/planets.js"></script>
   <script src="src/game/puppet.js"></script>
   <script src="src/game/washing.js"></script>
+  <script src="src/game/symbols.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
