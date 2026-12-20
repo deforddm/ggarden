@@ -449,7 +449,8 @@
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('balloon-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });

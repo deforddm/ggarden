@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.87.1';
+  GG.VERSION = '1.87.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.87.2', title: 'Fairer questions',
+      lines: [
+        'On eight of the things to do near your house, the right answer to the daily question was always the first button. Now the answers come in a shuffled order, so you have to really know it! The order stays the same all day, so the buttons do not jump about.',
+        'Things to do today no longer says Done for today for something that is only resting. At night the squirrel\u2019s stash says the squirrel is only out in the daytime, the ice art table says when the ice is still freezing, and the wind watch says when you have read it for now.',
+        'The Things to do today button in the Garden Menu now has a round picture like the others: a little list with ticks.'
+      ]
+    },
     {
       v: '1.87.1', title: 'Cards rest when nothing moves',
       lines: [

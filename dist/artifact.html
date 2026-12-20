@@ -883,6 +883,7 @@ ul.tips li{margin-bottom:3px}
   --i-flower:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%223.4%22/%3E%3Ccircle cx=%226.2%22 cy=%2210.2%22 r=%223.4%22/%3E%3Ccircle cx=%2217.8%22 cy=%2210.2%22 r=%223.4%22/%3E%3Ccircle cx=%228.4%22 cy=%2217%22 r=%223.4%22/%3E%3Ccircle cx=%2215.6%22 cy=%2217%22 r=%223.4%22/%3E%3C/svg%3E");
   --i-eye:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.2%22/%3E%3C/svg%3E");
   --i-star:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z%22/%3E%3C/svg%3E");
+  --i-list:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3.5 6.2l1.7 1.7L8.4 4.6M3.5 12.2l1.7 1.7l3.2-3.3M3.5 18.2l1.7 1.7l3.2-3.3%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M11.5 6.5h9M11.5 12.5h9M11.5 18.5h9%22 stroke=%22black%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
   --i-house:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.5l10 9h-3V21h-5v-6h-4v6H5v-9.5H2z%22/%3E%3C/svg%3E");
   --i-moon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z%22/%3E%3C/svg%3E");
   --i-fish:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M1.5 12c3-5.2 8.5-6.3 12.5-4.2 2 1 3.5 2.5 4.5 4.2-1 1.7-2.5 3.2-4.5 4.2-4 2.1-9.5 1-12.5-4.2z%22/%3E%3Cpath d=%22M17 12l5.5-4.5v9z%22/%3E%3C/svg%3E");
@@ -908,13 +909,13 @@ ul.tips li{margin-bottom:3px}
 
 /* the menu buttons each get a round badge with a picture, so a child who
    cannot read the words yet can still find the one she wants */
-#btn-char,#btn-howto,#btn-settings,#btn-guest,#menu-favours,#menu-book,#menu-char,#menu-help,#menu-settings{
+#btn-char,#btn-howto,#btn-settings,#btn-guest,#menu-favours,#menu-today,#menu-book,#menu-char,#menu-help,#menu-settings{
   position:relative;padding-left:56px;padding-right:20px;text-align:left;--bc1:#ffc070;--bc2:#f07c16}
-#btn-char::before,#btn-howto::before,#btn-settings::before,#btn-guest::before,#menu-favours::before,#menu-book::before,
+#btn-char::before,#btn-howto::before,#btn-settings::before,#btn-guest::before,#menu-favours::before,#menu-today::before,#menu-book::before,
 #menu-char::before,#menu-help::before,#menu-settings::before{content:"";position:absolute;left:8px;top:50%;width:36px;height:36px;
   margin-top:-19px;border-radius:50%;background:linear-gradient(var(--bc1),var(--bc2));
   box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.55),0 2px 0 rgba(255,255,255,.9)}
-#btn-char::after,#btn-howto::after,#btn-settings::after,#btn-guest::after,#menu-favours::after,#menu-book::after,
+#btn-char::after,#btn-howto::after,#btn-settings::after,#btn-guest::after,#menu-favours::after,#menu-today::after,#menu-book::after,
 #menu-char::after,#menu-help::after,#menu-settings::after{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;
   margin-top:-11px;background:#fff;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 #btn-char,#menu-char{--ico:var(--i-person);--bc1:#ffa6c6;--bc2:#e65089}
@@ -923,6 +924,7 @@ ul.tips li{margin-bottom:3px}
 #btn-guest{--ico:var(--i-friends);--bc1:#c3a8ff;--bc2:#8062ea}
 #menu-favours{--ico:var(--i-heart);--bc1:#ffc070;--bc2:#f07c16}
 #menu-book{--ico:var(--i-book);--bc1:#8fe57f;--bc2:#34a02f}
+#menu-today{--ico:var(--i-list);--bc1:#8fe6d6;--bc2:#22a890}
 #btn-play{padding-left:14px}
 
 /* the big round button: a picture of what it will do above the word, a
@@ -1908,6 +1910,8 @@ ul.tips li{margin-bottom:3px}
 #td-list li.done{opacity:.6;background:#f4f1ea;border-color:#e4ddd0}
 #td-list .mark{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#f0b030;color:#fff}
 #td-list li.done .mark{background:#7fae6a}
+#td-list li.later{background:#f2f5f8;border-color:#d8e0e8}
+#td-list li.later .mark{background:#8aa4bc}
 #td-list .what{display:flex;flex-direction:column;line-height:1.3}
 #td-list .where{font-size:13px;color:#6a5a44}
 
@@ -2087,7 +2091,7 @@ ul.tips li{margin-bottom:3px}
         <canvas id="minimap" width="640" height="480"></canvas>
         <div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>.</div>
         <button class="btn grow" id="menu-favours" style="width:100%;margin-bottom:8px">Favour Board</button>
-        <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">&#10022; Things to do today</button>
+        <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">Things to do today</button>
         <button class="btn grow" id="menu-book" style="width:100%;margin-bottom:8px">Critter Compendium</button>
         <button class="btn grow" id="menu-char" style="width:100%;margin-bottom:8px">My character</button>
         <button class="btn grow" id="menu-help" style="width:100%;margin-bottom:8px">How to play</button>
@@ -3530,6 +3534,18 @@ ul.tips li{margin-bottom:3px}
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+  };
+  /* v1.87.2: the order to show a question's answers in. It is shuffled, so
+     the right answer is not always the first one, and stays the same all
+     day, so the buttons do not jump about if she closes the card and comes
+     back. Returns the answers' own numbers in the order to show them. */
+  GG.answerOrder = function (key, n) {
+    var s = key + '|' + ((GG.Time && GG.Time.day) || 0), h = 2166136261, i;
+    for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var r = GG.mulberry32(h >>> 0), o = [];
+    for (i = 0; i < n; i++) o.push(i);
+    for (i = n - 1; i > 0; i--) { var k = Math.floor(r() * (i + 1)), t = o[i]; o[i] = o[k]; o[k] = t; }
+    return o;
   };
 
   GG.roundRect = function (ctx, x, y, w, h, r) {
@@ -5471,9 +5487,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.87.1';
+  GG.VERSION = '1.87.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.87.2', title: 'Fairer questions',
+      lines: [
+        'On eight of the things to do near your house, the right answer to the daily question was always the first button. Now the answers come in a shuffled order, so you have to really know it! The order stays the same all day, so the buttons do not jump about.',
+        'Things to do today no longer says Done for today for something that is only resting. At night the squirrel\u2019s stash says the squirrel is only out in the daytime, the ice art table says when the ice is still freezing, and the wind watch says when you have read it for now.',
+        'The Things to do today button in the Garden Menu now has a round picture like the others: a little list with ticks.'
+      ]
+    },
     {
       v: '1.87.1', title: 'Cards rest when nothing moves',
       lines: [
@@ -66718,6 +66742,8 @@ ul.tips li{margin-bottom:3px}
     /* the table with its tin, under a wooden frame with the hung pieces */
     /* v1.86: whether it is still waiting for her today: the same test as
        the twinkle drawn over it below (Things to do today reads it) */
+    /* v1.87.2: not waiting, but not done either: for Things to do today */
+    later: function () { return this.state() === 'freezing' ? 'The ice is still freezing' : null; },
     busy: function () { var D = this.peek(), st = this.state(), H = D && D.hung || []; return st !== 'freezing' && !(GG.Time && GG.Time.isDark && GG.Time.isDark() && st === 'empty' && H.length >= KEEP); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -67379,6 +67405,8 @@ ul.tips li{margin-bottom:3px}
     /* v1.86: whether it is still waiting for her today: the same test as
        the twinkle drawn over it below (Things to do today reads it) */
     busy: function () { var D = this.peek(); return !dark() && (!D || !D.n); },
+    /* v1.87.2: not waiting, but not done either: for Things to do today */
+    later: function () { var D = this.peek(); return dark() && (!D || !D.n) ? 'The squirrel is only out in the daytime' : null; },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -71323,6 +71351,8 @@ ul.tips li{margin-bottom:3px}
     /* v1.86: whether it is still waiting for her today: the same test as
        the twinkle drawn over it below (Things to do today reads it) */
     busy: function () { return !this.readNow(); },
+    /* v1.87.2: not waiting, but not done either: for Things to do today */
+    later: function () { return this.readNow() ? 'Read for now. The wind can change every two hours' : null; },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -75116,7 +75146,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('band-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -76368,7 +76399,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('spores-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -77053,7 +77085,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('soil-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -77704,7 +77737,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('melt-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -78323,7 +78357,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('blubber-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.qwrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.qwrong[k];
         });
@@ -78898,7 +78933,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('cabbage-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -79497,7 +79533,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('layers-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -80109,7 +80146,8 @@ ul.tips li{margin-bottom:3px}
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('balloon-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.wrong[k];
         });
@@ -87086,25 +87124,28 @@ ul.tips li{margin-bottom:3px}
         var s = S.spot(), nm = nameOf(k);
         if (!s || !nm) return;
         var d = Math.hypot(s.x - P.x, s.y - P.y);
-        out.push({ k: k, name: nm, todo: !!(S.busy && S.busy()), d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
+        var todo = !!(S.busy && S.busy()), later = !todo && S.later ? S.later() : null;
+        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
       });
-      out.sort(function (a, b) { return (b.todo - a.todo) || (a.d - b.d); });
+      /* waiting first, nearest first; then the ones that will be ready later; then the ones done */
+      out.sort(function (a, b) { return (b.todo - a.todo) || (!!b.later - !!a.later) || (a.d - b.d); });
       return out;
     },
     open: function () {
       var R = this.rows(), head = GG.$('td-head'), ul = GG.$('td-list');
-      var n = R.filter(function (r) { return r.todo; }).length;
+      var n = R.filter(function (r) { return r.todo; }).length, nl = R.filter(function (r) { return r.later; }).length;
       if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
         (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
-          'You have done all ' + R.length + ' today. Come back tomorrow for more!');
+          (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
+            'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
       if (ul) {
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         R.forEach(function (r) {
-          var li = GG.el('li', r.todo ? 'todo' : 'done');
-          li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : '\u2713'));
+          var li = GG.el('li', r.todo ? 'todo' : r.later ? 'later' : 'done');
+          li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : r.later ? '\u2026' : '\u2713'));
           var t = GG.el('span', 'what');
           t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
-          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : 'Done for today'));
+          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : (r.later || 'Done for today')));
           li.appendChild(t);
           ul.appendChild(li);
         });

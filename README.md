@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.87.1)
+## Since v1.24 (to v1.87.2)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1297,6 +1297,18 @@ checks something happens.
   goes from 60 draws a second to 2. `/tmp/restsame.js` (outside the repo)
   hashes each card every 100 ms through a tapped run in the old and new
   builds: identical, with 70 to 90 per cent fewer draws.
+* **Fairer questions (v1.87.2)** - `GG.answerOrder(key, n)` in util.js: a
+  shuffle of a question's answers seeded by the station, the question id
+  and the day, so the right one is first, second or third about a third of
+  the time each (it had always been first on the balloon, band, blubber,
+  cabbage, layers, melt, soil and spores questions) and the order holds all
+  day. Things to do today: a station may have `later()`, a phrase for when
+  it is resting rather than done (the stash at night, ice art while the ice
+  freezes, the wind watch once read for the block); those rows sit between
+  the waiting and the done ones, with a grey-blue mark. The menu button
+  `#menu-today` gets a round badge like the others (`--i-list`). `tests1872/fair.js`
+  (outside the repo); the station tests now find the right answer by its
+  words.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

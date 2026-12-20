@@ -463,7 +463,8 @@
       if (pick) {
         pick.classList.toggle('hidden', !Q);
         if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) Q.opts.forEach(function (o, k) {
+        if (Q) GG.answerOrder('blubber-' + Q.id, Q.opts.length).forEach(function (k) {
+          var o = Q.opts[k];
           var b = add(pick, o, v.qwrong[k] ? 'wrong' : '', function () { self.answer(k); });
           b.disabled = !!v.qwrong[k];
         });

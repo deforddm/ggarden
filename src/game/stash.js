@@ -353,6 +353,8 @@
     /* v1.86: whether it is still waiting for her today: the same test as
        the twinkle drawn over it below (Things to do today reads it) */
     busy: function () { var D = this.peek(); return !dark() && (!D || !D.n); },
+    /* v1.87.2: not waiting, but not done either: for Things to do today */
+    later: function () { var D = this.peek(); return dark() && (!D || !D.n) ? 'The squirrel is only out in the daytime' : null; },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;

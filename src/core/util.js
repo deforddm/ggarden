@@ -75,6 +75,18 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   };
+  /* v1.87.2: the order to show a question's answers in. It is shuffled, so
+     the right answer is not always the first one, and stays the same all
+     day, so the buttons do not jump about if she closes the card and comes
+     back. Returns the answers' own numbers in the order to show them. */
+  GG.answerOrder = function (key, n) {
+    var s = key + '|' + ((GG.Time && GG.Time.day) || 0), h = 2166136261, i;
+    for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var r = GG.mulberry32(h >>> 0), o = [];
+    for (i = 0; i < n; i++) o.push(i);
+    for (i = n - 1; i > 0; i--) { var k = Math.floor(r() * (i + 1)), t = o[i]; o[i] = o[k]; o[k] = t; }
+    return o;
+  };
 
   GG.roundRect = function (ctx, x, y, w, h, r) {
     var rr = Math.min(r, w / 2, h / 2);

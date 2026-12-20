@@ -31,25 +31,28 @@
         var s = S.spot(), nm = nameOf(k);
         if (!s || !nm) return;
         var d = Math.hypot(s.x - P.x, s.y - P.y);
-        out.push({ k: k, name: nm, todo: !!(S.busy && S.busy()), d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
+        var todo = !!(S.busy && S.busy()), later = !todo && S.later ? S.later() : null;
+        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
       });
-      out.sort(function (a, b) { return (b.todo - a.todo) || (a.d - b.d); });
+      /* waiting first, nearest first; then the ones that will be ready later; then the ones done */
+      out.sort(function (a, b) { return (b.todo - a.todo) || (!!b.later - !!a.later) || (a.d - b.d); });
       return out;
     },
     open: function () {
       var R = this.rows(), head = GG.$('td-head'), ul = GG.$('td-list');
-      var n = R.filter(function (r) { return r.todo; }).length;
+      var n = R.filter(function (r) { return r.todo; }).length, nl = R.filter(function (r) { return r.later; }).length;
       if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
         (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
-          'You have done all ' + R.length + ' today. Come back tomorrow for more!');
+          (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
+            'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
       if (ul) {
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         R.forEach(function (r) {
-          var li = GG.el('li', r.todo ? 'todo' : 'done');
-          li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : '\u2713'));
+          var li = GG.el('li', r.todo ? 'todo' : r.later ? 'later' : 'done');
+          li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : r.later ? '\u2026' : '\u2713'));
           var t = GG.el('span', 'what');
           t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
-          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : 'Done for today'));
+          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : (r.later || 'Done for today')));
           li.appendChild(t);
           ul.appendChild(li);
         });

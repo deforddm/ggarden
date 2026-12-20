@@ -345,6 +345,8 @@
     /* v1.86: whether it is still waiting for her today: the same test as
        the twinkle drawn over it below (Things to do today reads it) */
     busy: function () { return !this.readNow(); },
+    /* v1.87.2: not waiting, but not done either: for Things to do today */
+    later: function () { return this.readNow() ? 'Read for now. The wind can change every two hours' : null; },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;

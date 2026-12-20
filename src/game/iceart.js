@@ -352,6 +352,8 @@
     /* the table with its tin, under a wooden frame with the hung pieces */
     /* v1.86: whether it is still waiting for her today: the same test as
        the twinkle drawn over it below (Things to do today reads it) */
+    /* v1.87.2: not waiting, but not done either: for Things to do today */
+    later: function () { return this.state() === 'freezing' ? 'The ice is still freezing' : null; },
     busy: function () { var D = this.peek(), st = this.state(), H = D && D.hung || []; return st !== 'freezing' && !(GG.Time && GG.Time.isDark && GG.Time.isDark() && st === 'empty' && H.length >= KEEP); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
