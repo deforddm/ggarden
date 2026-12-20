@@ -764,6 +764,23 @@
       <footer><button class="btn primary grow" data-close="screen-chroma">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.98: the ramp race (src/game/ramp.js fills it) -->
+  <div class="panel hidden" id="screen-ramp">
+    <div class="sheet">
+      <header><h2>The Ramp Race</h2><button class="x" data-close="screen-ramp">&times;</button></header>
+      <div class="body">
+        <canvas id="rp-stage" width="600" height="400"></canvas>
+        <div id="rp-say"></div>
+        <div id="rp-guess" class="hidden"></div>
+        <div id="rp-pick" class="hidden"></div>
+        <div id="rp-acts"></div>
+        <div class="note" id="rp-note"></div>
+        <div class="favhead">Friction and slopes</div>
+        <ul id="rp-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-ramp">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1802,6 +1819,7 @@
   <script src="src/game/tub.js"></script>
   <script src="src/game/pepper.js"></script>
   <script src="src/game/chroma.js"></script>
+  <script src="src/game/ramp.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

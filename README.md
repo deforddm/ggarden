@@ -1533,6 +1533,24 @@ checks something happens.
   worker was waiting) and its Update button posts `SKIP_WAITING`, then
   reloads on `controllerchange`; or it takes over when every tab of the
   game has closed. `tests1972/swwait.js` (outside the repo).
+* **The ramp race (v1.98)** - `GG.Ramp` (`src/game/ramp.js`): a wooden
+  ramp on a pile of books, a smooth board along the floor with a ruler, a
+  toy car and a yellow flag where the first run (ramp on three books,
+  smooth board) stopped. Three tries a day in a new order
+  (`GG.answerOrder('ramp-order', 3)`): carpet on the floor (stops at half
+  the flag's distance), a steeper ramp on five books (1.42 times, past the
+  flag) and a gentler ramp on one book (0.6 times). The guess is further
+  than the flag or not as far; `carAt(R, t)` gives the car's place. Found
+  like the other stations (twenty-eighth in `GG.STATIONS`,
+  `stationStamp(27)`), but its outer ring runs out to 1600 px, as the
+  space to 1340 px is full; up to 1340 px each spot keeps its index, so
+  the shared answers still match. Seed-7 world: 1340,280 (east of the
+  house, 170 px from the pepper dish), worked out at 855 garden frames.
+  +1 a day's tries, +1 for all three right, +1 for one question a day
+  (seven). Card ids `rp-`, and on the `FREE` list. Sources in the file
+  (Science Buddies, which Scientific American also runs; Science Sparks;
+  PBS KIDS for Parents; Australian Geographic). `tests1980/ramp.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

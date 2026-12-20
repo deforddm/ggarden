@@ -303,6 +303,7 @@
     if (GG.Tub) GG.Tub.update(dt);   // v1.93: the sink or float tub
     if (GG.Pepper) GG.Pepper.update(dt);   // v1.94: the pepper dish
     if (GG.Chroma) GG.Chroma.update(dt);   // v1.96: the colour detective
+    if (GG.Ramp) GG.Ramp.update(dt);   // v1.98: the ramp race
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -378,6 +379,7 @@
       else if (GG.Tub && GG.Tub.at(tap.x, tap.y)) { var tb0 = GG.Tub.front(); GG.Input.walkTo(tb0.x, tb0.y); }
       else if (GG.Pepper && GG.Pepper.at(tap.x, tap.y)) { var pp0 = GG.Pepper.front(); GG.Input.walkTo(pp0.x, pp0.y); }
       else if (GG.Chroma && GG.Chroma.at(tap.x, tap.y)) { var cr0 = GG.Chroma.front(); GG.Input.walkTo(cr0.x, cr0.y); }
+      else if (GG.Ramp && GG.Ramp.at(tap.x, tap.y)) { var rp0 = GG.Ramp.front(); GG.Input.walkTo(rp0.x, rp0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -779,6 +781,11 @@
     if (crAt && GG.Critters.catchableNear(P, 34)) crAt = null;
     if (crAt && pickable && pickable === GG.Orchard.wanted) crAt = null;
     if (crAt) { pickable = null; yardAt = null; }
+    var rpAt = (GG.Ramp && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Ramp.near(P) : null;
+    if (rpAt && GG.Critters.catchableNear(P, 34)) rpAt = null;
+    if (rpAt && pickable && pickable === GG.Orchard.wanted) rpAt = null;
+    if (rpAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -872,6 +879,7 @@
       if (tubAt) { GG.Tub.act(tubAt); return; }
       if (pepAt) { GG.Pepper.act(pepAt); return; }
       if (crAt) { GG.Chroma.act(crAt); return; }
+      if (rpAt) { GG.Ramp.act(rpAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -970,8 +978,9 @@
             : (tubAt ? GG.Tub.promptOf()
             : (pepAt ? GG.Pepper.promptOf()
             : (crAt ? GG.Chroma.promptOf()
+            : (rpAt ? GG.Ramp.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -1038,6 +1047,7 @@
     else if (tubAt) { var tbl = GG.Tub.labelOf(); setActionLabel(tbl[0], tbl[1]); }
     else if (pepAt) { var ppl = GG.Pepper.labelOf(); setActionLabel(ppl[0], ppl[1]); }
     else if (crAt) { var crl = GG.Chroma.labelOf(); setActionLabel(crl[0], crl[1]); }
+    else if (rpAt) { var rpl = GG.Ramp.labelOf(); setActionLabel(rpl[0], rpl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1118,6 +1128,7 @@
     if (GG.Tub) GG.Tub.collect(drawables, cam);   // v1.93: the sink or float tub
     if (GG.Pepper) GG.Pepper.collect(drawables, cam);   // v1.94: the pepper dish
     if (GG.Chroma) GG.Chroma.collect(drawables, cam);   // v1.96: the colour detective
+    if (GG.Ramp) GG.Ramp.collect(drawables, cam);   // v1.98: the ramp race
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1211,6 +1222,8 @@
         GG.Pepper.drawEntry(ctx, d, cam);
       } else if (d.chroma) {
         GG.Chroma.drawEntry(ctx, d, cam);
+      } else if (d.ramp) {
+        GG.Ramp.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2632,6 +2645,7 @@
     if (GG.Tub) GG.Tub.init();   // v1.93: the sink or float tub
     if (GG.Pepper) GG.Pepper.init();   // v1.94: the pepper dish
     if (GG.Chroma) GG.Chroma.init();   // v1.96: the colour detective
+    if (GG.Ramp) GG.Ramp.init();   // v1.98: the ramp race
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.Notebook) GG.Notebook.init();   // v1.95: my science notebook, in the Garden Menu
     if (GG.Quiz) GG.Quiz.init();   // v1.97: the quiz of the day, in the notebook

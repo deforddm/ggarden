@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.97.2';
+  GG.VERSION = '1.98.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.98.0', title: 'The ramp race',
+      lines: [
+        'East of your house, just past the pepper dish, there is a wooden ramp propped on a pile of books, with a little red toy car at the top and a yellow flag along the board at the bottom.',
+        'The flag shows where the car stopped on its first run. Every day there are three tries: carpet on the floor, a steeper ramp and a gentler ramp. Before each one, say whether the car will roll further than the flag or not as far, then let it go.',
+        'It is all about friction and slopes. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about friction, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.97.2', title: 'Updates wait their turn',
       lines: [
