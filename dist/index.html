@@ -5657,9 +5657,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.92.0';
+  GG.VERSION = '1.92.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.92.1', title: 'Smaller updates',
+      lines: [
+        'Until now, every new version of the game downloaded the whole game again, about five megabytes, even when only a few of its files had changed. From the next version on, only the files that changed are downloaded, usually a few hundred kilobytes, and the rest are copied across from the version you already have.',
+        'Every file that is downloaded is checked against a list of exactly what it should hold. If one does not match, it is downloaded again with the next version, so an old file is never kept by mistake.',
+        'This version still downloads everything once, while it makes that list for the first time.'
+      ]
+    },
     {
       v: '1.92.0', title: 'The cup telephone',
       lines: [

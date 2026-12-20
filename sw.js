@@ -1,5 +1,5 @@
 /* Guin's Garden service worker - lets the game work with no internet. */
-const CACHE = 'guins-garden-v1.92.0';
+const CACHE = 'guins-garden-v1.92.1';
 const ASSETS = [
   /* v1.20: every script the page loads, so the whole game works offline
      from the first visit (the list had not been updated since v1.1) */
@@ -22,11 +22,59 @@ const ASSETS = [
   './icons/icon-512-maskable.png'
 ];
 
+/* v1.92.1: what each file holds, as the first 16 hex digits of its SHA-256
+   (tests/build.js writes this line), so an update only downloads the files
+   that changed */
+const HASHES = {"./":"eba7b645bcfa3425","./index.html":"eba7b645bcfa3425","./manifest.json":"0d6ef7d776efb047","./css/style.css":"8a970be78bae684b","./src/core/util.js":"79739883490e42c1","./src/core/save.js":"99a90e020e728e40","./src/core/input.js":"20ef4f8132d71a35","./src/core/audio.js":"1e5295c79443d962","./src/core/music.js":"604bb076de45df20","./src/core/ambience.js":"ff13d1507452e8f8","./src/data/changelog.js":"4a205e1783a2b106","./src/data/bugs.js":"ef1f0571e416c13d","./src/data/fish.js":"6651132abac30865","./src/data/animals.js":"5b33dea2525e4c5a","./src/data/foodchain.js":"72bf22db0f68c5de","./src/data/fruit.js":"c2e4f4a8cbfee75c","./src/data/pickables.js":"fe67b2da96554a52","./src/data/beds.js":"dd3a3c0687551d8e","./src/data/lifecycle.js":"f175959cd1050cd9","./src/data/beehotel.js":"810585dfa5e0e3dc","./src/data/dipping.js":"549dda33150b1a98","./src/data/tracks.js":"3f13d5aebefff9b1","./src/data/rocks.js":"25fa88f26c4ad9a7","./src/data/leaves.js":"aae14cd273875222","./src/data/snowflakes.js":"3c01caa22d39fe56","./src/data/looks.js":"17bef4476e67926f","./src/data/homedecor.js":"923848fd11bbc188","./src/data/stars.js":"92ffa36fd06c2586","./src/data/sky.js":"e87132887bcc499f","./src/render/bugart.js":"e64ecd5ca0d9fa36","./src/render/pondart.js":"984e89ec61b26ddc","./src/render/trackart.js":"d8a5aac83bb83b77","./src/render/rockart.js":"e09cec4ecbe860d6","./src/render/leafart.js":"b08e143c2c5f1f25","./src/render/fishart.js":"244a4ec729e2d3af","./src/render/animalart.js":"b8cddf4ae1106e17","./src/render/playerart.js":"232f9af4cc9863aa","./src/render/propart.js":"2f733fd14bd49783","./src/render/decorart.js":"b98372d7ef7a6557","./src/render/homeart.js":"bc6a47c90330e415","./src/render/fruitart.js":"40c131c6883c6b90","./src/render/flowerart.js":"d95c1fb209e24a4b","./src/render/plantart.js":"cef3d7ab3e0a724c","./src/render/pickdecor.js":"37ea74f410470fb2","./src/render/dogparkart.js":"6e83c13a30ac6cd8","./src/render/fx.js":"1c70955fce2f2227","./src/render/yardart.js":"f633beb9be383ff4","./src/render/polish.js":"4507126ece29b3a2","./src/game/time.js":"ebb46fc5573f8559","./src/game/world.js":"116ade97ade89573","./src/game/player.js":"ea636fcc3f5c6953","./src/game/critters.js":"ff5ccf355fa649a8","./src/game/fishing.js":"6696b9385dc8c7ae","./src/game/friends.js":"0a2a070069299aa2","./src/game/fetch.js":"113a724d709e966a","./src/game/orchard.js":"f35f69949a169f21","./src/game/yard.js":"f5a11d6900f1c42d","./src/game/house.js":"96a9525ec7935f30","./src/game/cave.js":"712e9d570aec4ac4","./src/game/beds.js":"ffd4c683cc1964a2","./src/game/lifecycle.js":"889a8b1b9b4e2811","./src/game/mothsheet.js":"112a92e6fa05bb70","./src/game/underlogs.js":"a366f7c5fc1c8985","./src/game/beehotel.js":"98d67eeb3810f19c","./src/game/dipping.js":"13219bc2a4de74ab","./src/game/tracks.js":"6b1bd789ef181991","./src/game/rocks.js":"e582874fd65c895f","./src/game/leaves.js":"c0d45e7d2cd4a2e5","./src/game/twigs.js":"e647bca3dbaf1377","./src/game/feederwatch.js":"42fb67798e4fef2c","./src/game/icepond.js":"b5091222f39f9107","./src/game/brush.js":"f168eefe9383cbaf","./src/game/conefeeder.js":"3ba2bf77c4710b94","./src/game/owlprowl.js":"2b88fd847ddad5ab","./src/game/sledge.js":"b78f340462ed5dfb","./src/game/winterbath.js":"71a31f40dcd8f58f","./src/game/snowdepth.js":"c00e43eb99eeaaf1","./src/game/undersnow.js":"ce608963dbe76b38","./src/game/shadowstick.js":"73d57dbc3322e4f9","./src/game/nests.js":"750294993d8f0d8f","./src/game/seedtower.js":"ddb0345f201873c8","./src/game/treerings.js":"0135a4c5adaa6d2b","./src/game/winterplans.js":"29a1082f6dafa0dc","./src/game/trailcam.js":"ae3ba86078961099","./src/game/pellets.js":"8665fa2db7be9769","./src/game/lichens.js":"6aeb414e16994359","./src/game/evergreens.js":"c91bbfa6a69c81f9","./src/game/clouds.js":"237808a3051bf655","./src/game/galls.js":"c708bf0d8d41c5a9","./src/game/feathers.js":"5bc650f0a7132e5d","./src/game/iceart.js":"ddf50512a47d91c3","./src/game/stash.js":"9cd66c78b21df3e9","./src/game/compost.js":"ac16ca3cd520ef4b","./src/game/beaks.js":"f220785adab052cd","./src/game/bark.js":"2b7f597773d39232","./src/game/socks.js":"931439a79607b040","./src/game/wind.js":"9ea8f1af7c07a59c","./src/game/moss.js":"38cdf40e35be09ca","./src/game/bean.js":"4457e35d346a3856","./src/game/bottle.js":"09bc5207bb2a5151","./src/game/prism.js":"758c6c36d758d839","./src/game/compass.js":"7a11aa4fbc45ce8e","./src/game/band.js":"cfc477542bd5e088","./src/game/choice.js":"c0ef2d3e5cfa676d","./src/game/spores.js":"84b88fa6d56ebe70","./src/game/soil.js":"115e565ec6c7ae3d","./src/game/melt.js":"dfc611a798674706","./src/game/blubber.js":"c27e9afc9acd1409","./src/game/cabbage.js":"0987b00abc3e9704","./src/game/layers.js":"feb97b393dbeda04","./src/game/balloon.js":"a5c0387cbeff0624","./src/game/pendulum.js":"6c93f35c8878ea95","./src/game/heli.js":"ae735492b0e6a802","./src/game/tele.js":"0eca8ea4668f2acd","./src/game/snow.js":"486ac65bfc76e9f9","./src/render/flakeart.js":"65b9bce3a6da7daf","./src/game/flakes.js":"d2b969bdf9376ec3","./src/ui/ui.js":"cfb2ebbddc6c5eb0","./src/ui/fx-ui.js":"5f0f2165897d965b","./src/ui/book.js":"3fc475364c2dfb23","./src/ui/terrarium.js":"fe4178d4928712c1","./src/ui/shop.js":"e35306f082080800","./src/ui/charselect.js":"6bbdb142c337773f","./src/ui/homedecor.js":"08ac50b5951b303f","./src/ui/sky.js":"86504b380349fb36","./src/ui/moondiary.js":"91c2fa5791386119","./src/ui/today.js":"fefe9f1516c4f5a1","./src/game/sun.js":"30dce639c8998737","./src/game/favours.js":"61190a28726a490c","./src/main.js":"7baa28ac19da8dc9","./fonts/fredoka-latin.woff2":"99d6c78e043710d4","./fonts/nunito-latin.woff2":"ba344451eab25b21","./icons/icon-192.png":"172a2d2788b490bf","./icons/icon-512.png":"ce201868ab7aacf2","./icons/icon-512-maskable.png":"91cafc7fb82a6a1f"};
+/* the note, kept in the cache with the files, of which files were checked
+   against HASHES when they were stored */
+const MANIFEST = './__hashes.json';
+
+function hashOf(res) {
+  return res.clone().arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(d =>
+    Array.from(new Uint8Array(d).slice(0, 8)).map(x => (x < 16 ? '0' : '') + x.toString(16)).join(''));
+}
+/* The newest older cache that has its note, and the note itself */
+function lastChecked() {
+  return caches.keys().then(keys => {
+    const olds = keys.filter(k => k !== CACHE && k.indexOf('guins-garden-') === 0).reverse();
+    const next = i => i >= olds.length ? Promise.resolve({ cache: null, had: {} }) :
+      caches.open(olds[i]).then(o => o.match(MANIFEST).then(m => m ? m.json().then(had => ({ cache: o, had: had || {} })) : next(i + 1)))
+        .catch(() => next(i + 1));
+    return next(0);
+  });
+}
+/* v1.92.1: a file that has not changed since the last version (the same
+   hash, and that version checked the file it stored against its hash) is
+   copied across from the last version's cache. Every other file is fetched
+   fresh from the site (cache: 'reload', as since v1.36, so a new version is
+   never stored with an older version's files in it), and its hash checked:
+   only a file that matches goes in the note, so a file that came back
+   different (an old copy from somewhere on the way) is stored as before
+   but fetched again next time. If any file cannot be fetched at all, the
+   update stops and the game carries on with the version it has. */
+function install() {
+  return Promise.all([caches.open(CACHE), lastChecked()]).then(([c, last]) => {
+    const sure = {};
+    const one = u => {
+      const want = HASHES[u];
+      const copy = last.cache && want && last.had[u] === want ? last.cache.match(u) : Promise.resolve(null);
+      return copy.then(hit => {
+        if (hit) return c.put(u, hit).then(() => { sure[u] = want; });
+        return fetch(new Request(u, { cache: 'reload' })).then(res => {
+          if (!res.ok) throw new Error('could not fetch ' + u);
+          const check = want && self.crypto && crypto.subtle ? hashOf(res).then(h => { if (h === want) sure[u] = want; }, () => {}) : Promise.resolve();
+          return check.then(() => c.put(u, res));
+        });
+      });
+    };
+    return Promise.all(ASSETS.map(one)).then(() =>
+      c.put(MANIFEST, new Response(JSON.stringify(sure), { headers: { 'Content-Type': 'application/json' } })));
+  });
+}
+
 self.addEventListener('install', e => {
-  /* v1.36: fetch every file fresh from the site (cache: 'reload'), not
-     from the browser's own short-term copy, so a new version can never
-     be stored with an older version's files in it */
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(install().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

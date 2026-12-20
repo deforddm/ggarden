@@ -1408,6 +1408,17 @@ checks something happens.
   question a day (seven). Card ids `tp-`, and on the `FREE` list. Sources
   in the file (Scientific American; Let's Talk Science; NASA).
   `tests1920/tele.js` (outside the repo).
+* **Smaller updates (v1.92.1)** - `sw.js`: `HASHES` holds the first 16 hex
+  digits of each asset's SHA-256 (written by `tests/build.js`, which also
+  stops if a page script is missing from `ASSETS`). On install, an asset
+  whose hash matches the one in the newest older cache's note
+  (`./__hashes.json`, kept in the cache) is copied from that cache; every
+  other asset is fetched with `cache: 'reload'` and its hash checked, and
+  only matching ones go in the new note, so a stale copy is fetched again
+  next time. A failed fetch still stops the install. An update downloads
+  only the changed files (a few hundred KB instead of about 5 MB).
+  `tests1921/swdelta.js` (outside the repo) runs `sw.js` against a pretend
+  cache and site.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -130,7 +130,22 @@ console.log('dist/artifact.html', kb('artifact.html'));
 {
   const swPath = path.join(ROOT, 'sw.js');
   const sw = fs.readFileSync(swPath, 'utf8');
-  const fixed = sw.replace(/const CACHE = '[^']*';/, "const CACHE = '" + CACHE_NAME + "';");
+  let fixed = sw.replace(/const CACHE = '[^']*';/, "const CACHE = '" + CACHE_NAME + "';");
+  /* v1.92.1: the hash of every file in ASSETS (the first 16 hex digits of
+     its SHA-256), so an update only downloads the files that changed. './'
+     is the page itself. A file of the page that is missing from ASSETS
+     stops the build, since it would not work offline. */
+  const am = fixed.match(/const ASSETS = (\[[\s\S]*?\]);/);
+  if (!am) { console.error('could not find ASSETS in sw.js'); process.exit(1); }
+  const assets = new Function('return ' + am[1])();
+  const missing = scripts.map(s => './' + s).filter(s => assets.indexOf(s) < 0);
+  if (missing.length) { console.error('missing from ASSETS in sw.js: ' + missing.join(', ')); process.exit(1); }
+  const crypto = require('crypto'), hashes = {};
+  assets.forEach(u => {
+    const f = path.join(ROOT, u === './' ? 'index.html' : u.replace(/^\.\//, ''));
+    hashes[u] = crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16);
+  });
+  fixed = fixed.replace(/const HASHES = \{[^}]*\};/, 'const HASHES = ' + JSON.stringify(hashes) + ';');
   if (fixed !== sw) fs.writeFileSync(swPath, fixed);
 }
 
