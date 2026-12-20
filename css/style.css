@@ -2313,3 +2313,19 @@ ul.tips li{margin-bottom:3px}
 #pl-note{margin:0 2px 8px}
 #pl-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pl-facts li{margin-bottom:4px}
+#pz-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#pz-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#pz-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#pz-guess .btn{flex:1 1 30%}
+#pz-guess .btn.wide{flex:1 1 100%}
+#pz-guess .btn.half{flex:1 1 40%}
+#pz-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#pz-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#pz-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#pz-pick .btn{flex:1 1 100%}
+#pz-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#pz-acts{display:flex;gap:6px;margin:2px 0 10px}
+#pz-acts .btn{flex:1 1 0}
+#pz-note{margin:0 2px 8px}
+#pz-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#pz-facts li{margin-bottom:4px}

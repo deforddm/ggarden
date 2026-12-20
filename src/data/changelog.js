@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.116.1';
+  GG.VERSION = '1.117.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.117.0', title: 'The shadow puppet',
+      lines: [
+        'Far to the east of your house, in the woods just past the gear train, there is a table with a torch at one end, a white screen at the other, and a hare cut out of card on a stick in between. The torch shines on the hare, and its shadow falls on the screen.',
+        'Every day there are three things to try: sliding the hare nearer the torch or further away, moving the torch, turning the hare round, or swapping it for one cut from tracing paper. Say whether the shadow will get bigger, smaller or stay the same size, then watch it change.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about shadows, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.116.1', title: 'Bigger words on the older tables',
       lines: [

@@ -2030,6 +2030,22 @@ checks something happens.
   boxes 52 px wide. The one-line caption at bulb, chroma, dissolve, ramp,
   tub and torch (centred at 300, maxWidth 560) and at magnet and soak
   (centred at 260, maxWidth 480) went from 14 to 16 px.
+* **The shadow puppet (v1.117)** - `GG.Puppet` (`src/game/puppet.js`): a
+  torch, a card hare on a stick and a screen (its surface at `WX` 530). Six
+  `TRIES` (puppet nearer or further, torch nearer or further, turned round,
+  tracing paper), two of each answer, three a day
+  (`GG.answerOrder('puppet-order', 6)`); she says bigger, smaller or the
+  same size, then `pose(T, f)` slides the torch or puppet, turns it or
+  fades it to paper while the shadow is drawn live at `scaleAt(tx, px)` =
+  (WX - tx) / (px - tx) times the hare, clipped to the lit patch. The
+  shadow has no painted eye; the turned hare's back has none either.
+  `GG.tableSpot(this, 45, -1180, 300, 3, true, 2)`. Seed-7 world: 2260,0
+  (east of the house, in the woods past the gear train), worked out at
+  1395 garden frames. +1 a day's three, +1 when all three were right, +1
+  for one question a day (seven). Card ids `pz-`, on the `FREE` list, in
+  the notebook's light and sound topic. Sources in the file (Oak National
+  Academy, "How shadows form" and "Shadow size: review").
+  `tests19270/puppet.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

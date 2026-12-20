@@ -1070,6 +1070,23 @@
       <footer><button class="btn primary grow" data-close="screen-planets">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.117: the shadow puppet (src/game/puppet.js fills it) -->
+  <div class="panel hidden" id="screen-puppet">
+    <div class="sheet">
+      <header><h2>The Shadow Puppet</h2><button class="x" data-close="screen-puppet">&times;</button></header>
+      <div class="body">
+        <canvas id="pz-stage" width="600" height="400"></canvas>
+        <div id="pz-say"></div>
+        <div id="pz-guess" class="hidden"></div>
+        <div id="pz-pick" class="hidden"></div>
+        <div id="pz-acts"></div>
+        <div class="note" id="pz-note"></div>
+        <div class="favhead">Shadows</div>
+        <ul id="pz-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-puppet">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2127,6 +2144,7 @@
   <script src="src/game/changes.js"></script>
   <script src="src/game/animalgroups.js"></script>
   <script src="src/game/planets.js"></script>
+  <script src="src/game/puppet.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
