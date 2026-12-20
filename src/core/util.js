@@ -283,6 +283,64 @@
   var TB_SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
   /* a small table keeps half as far from the others as they keep from each other */
   var TB_FAR = 0.5;
+  /* v1.110.1: what tableSpot asks about a spot, apart from how near it is
+     to the other things to do (out of tableSpot, word for word, so the
+     title can work the answers out ahead, GG.warmSpots): none near the
+     house, its yard or a garden bed; a place a table can go; nothing but
+     low plants under it and nothing tall just in front; dry, open ground
+     with no water close by. The answer is the list of low plants under it,
+     or null. wide as for GG.houseBins */
+  GG.spotStillFn = function (W, wide) {
+    var H = W.HOUSE, S = (GG.Yard && GG.Yard.SLOTS) || [], bins = GG.houseBins(W, wide), NF = GG.houseSolid(W), E = W.pond;
+    return function (x, y, bm) {
+      if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
+      if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
+      if (GG.slotHit(S, x, y, 80, 130)) return null;
+      if (!TB_OKB[bm()]) return null;
+      var un = [];
+      if (!GG.propsClear(bins, x, y, TB_SPOTP, TB_UNDER, TB_LOWOK, 26, 16, 14, 40, 56, 80, un, TB_TALL)) return null;
+      if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) return null;
+      if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) return null; }
+      for (var j = 0; j < 12; j++) { var a2 = j * Math.PI * 2 / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
+      return un;
+    };
+  };
+  /* v1.110.1: on the title, the answers above for the spots the tables
+     that look widest search (the ring round the house, the far spots and
+     the further ones, with the props out to 2040 px), worked out a few
+     hundred at a time, so the tables' own looks on later frames find them
+     ready. Each answer is the very one a table would have worked out for
+     itself. Returns true while there are more to do. */
+  var WARM_JOBS = ['ringW', 'outerW', 'farW'];
+  GG.warmSpots = function (W, n) {
+    var H = W && W.HOUSE;
+    if (!H || !W.props) return false;
+    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), still = null, done = 0;
+    while (st.job < WARM_JOBS.length) {
+      var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []);
+      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : GG.farRing();
+      var lo = 0, hi = R.n;
+      if (kind === 'ringW') { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
+      if (st.i < lo) st.i = lo;
+      var RB = kind === 'ringW' ? GG.ringBioKnown(W) : null;
+      for (; st.i < hi; st.i++) {
+        var k = st.i;
+        if (L[k] !== undefined) continue;
+        if (RB && RB[k] !== undefined && !TB_OKB[RB[k]]) continue;
+        if (done >= n) return true;
+        if (!still) still = GG.spotStillFn(W, true);
+        var x, y, bm;
+        if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; bm = ringBm(W, k); }
+        else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; bm = placeBm(W, x, y); }
+        L[k] = still(x, y, bm);
+        done++;
+      }
+      st.job++; st.i = -1;
+    }
+    return false;
+  };
+  function ringBm(W, k) { return function () { return GG.ringBiome(W, k); }; }
+  function placeBm(W, x, y) { return function () { return W.biomeAt(x, y); }; }
   GG.tableSpot = function (Tb, n, fbx, fby, all, underToo, wide) {
     var W = GG.World, H = W && W.HOUSE;
     if (!W || !H || !W.props || !Tb.spotReady()) return null;
@@ -316,23 +374,10 @@
     add(W.DOOR, 300);
     var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
     for (i = 0; i < holes.length; i++) add(holes[i], 220);
-    var bins = GG.houseBins(W, wide), NF = GG.houseSolid(W);
     var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
-    var E = W.pond;
     /* (v1.96.1) everything asked about a spot, except how near it is to the
        other things to do, is shared between the tables (GG.spotShared) */
-    var still = function (x, y, bm) {
-      if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
-      if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-      if (GG.slotHit(S, x, y, 80, 130)) return null;
-      if (!TB_OKB[bm()]) return null;
-      var un = [];
-      if (!GG.propsClear(bins, x, y, TB_SPOTP, TB_UNDER, TB_LOWOK, 26, 16, 14, 40, 56, 80, un, TB_TALL)) return null;
-      if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) return null;
-      if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) return null; }
-      for (var j = 0; j < 12; j++) { var a2 = j * Math.PI * 2 / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
-      return un;
-    };
+    var still = GG.spotStillFn(W, wide);
     /* (v1.98.1) a spot already known to be no good for any table is passed
        over before asking how near it is to the other things to do */
     var KN = GG.spotSharedLists(W), RK = wide ? 'ringW' : 'ring', OK2 = wide ? 'outerW' : 'outer';
@@ -555,55 +600,58 @@
      offset from the house; near is how many lie within 1340 px, the part
      most of them look in, which comes first in just the order they had */
   var OUTER = null;
-  GG.outerRing = function () {
-    if (OUTER) return OUTER;
-    var c = [], dx, dy, i;
-    for (dx = -1600; dx <= 1600; dx += 20) {
-      for (dy = -1600; dy <= 1600; dy += 20) {
-        var d = Math.hypot(dx, dy);
-        if (d > 1100 && d <= 1600) c.push([d, dx, dy]);
+  /* v1.110.1: the spots on a 20 px grid more than r0 and up to r1 px from
+     the house, nearest first (then by dx, then by dy), as two lists of
+     offsets. Each spot is sorted by one number that holds its distance
+     squared, then dx, then dy, all whole numbers, so the order is exactly
+     the order the rings below had when they were sorted as lists of
+     [distance, dx, dy], and it takes a fraction of the time (the spots
+     from 1900 to 2600 px out made one moment of the title 20 ms long) */
+  function gridRing(r0, r1) {
+    var a2 = r0 * r0, b2 = r1 * r1, keys = [], dx, dy, i;
+    for (dx = -r1; dx <= r1; dx += 20) {
+      for (dy = -r1; dy <= r1; dy += 20) {
+        var d2 = dx * dx + dy * dy;
+        if (d2 > a2 && d2 <= b2) keys.push(d2 * 67108864 + (dx + 4096) * 8192 + (dy + 4096));
       }
     }
-    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-    var n = c.length, X = new Int16Array(n), Y = new Int16Array(n), near = 0;
-    for (i = 0; i < n; i++) { X[i] = c[i][1]; Y[i] = c[i][2]; if (c[i][0] <= 1340) near = i + 1; }
-    OUTER = { n: n, near: near, dx: X, dy: Y };
+    var K = new Float64Array(keys).sort(), n = K.length, X = new Int16Array(n), Y = new Int16Array(n);
+    for (i = 0; i < n; i++) { var lo = K[i] % 67108864; X[i] = Math.floor(lo / 8192) - 4096; Y[i] = lo % 8192 - 4096; }
+    /* spots the same distance squared apart are put in just the order the
+       old sort gave them, by Math.hypot (which can differ in its last
+       place between them), then dx, then dy */
+    for (i = 0; i < n;) {
+      var j = i + 1, q = Math.floor(K[i] / 67108864);
+      while (j < n && Math.floor(K[j] / 67108864) === q) j++;
+      if (j - i > 1) {
+        var run = [];
+        for (var k = i; k < j; k++) run.push([Math.hypot(X[k], Y[k]), X[k], Y[k]]);
+        run.sort(function (u, v) { return u[0] - v[0] || u[1] - v[1] || u[2] - v[2]; });
+        for (k = i; k < j; k++) { X[k] = run[k - i][1]; Y[k] = run[k - i][2]; }
+      }
+      i = j;
+    }
+    return { n: n, dx: X, dy: Y };
+  }
+  GG.outerRing = function () {
+    if (OUTER) return OUTER;
+    var R = gridRing(1100, 1600), near = 0;
+    for (var i = 0; i < R.n; i++) if (R.dx[i] * R.dx[i] + R.dy[i] * R.dy[i] <= 1340 * 1340) near = i + 1;
+    OUTER = { n: R.n, near: near, dx: R.dx, dy: R.dy };
     return OUTER;
   };
   /* v1.105: the spots further out still, past 1600 and up to 1900 px, in
      the same order, for the tables that find no room nearer in */
   var FARR = null;
   GG.farRing = function () {
-    if (FARR) return FARR;
-    var c = [], dx, dy, i;
-    for (dx = -1900; dx <= 1900; dx += 20) {
-      for (dy = -1900; dy <= 1900; dy += 20) {
-        var d = Math.hypot(dx, dy);
-        if (d > 1600 && d <= 1900) c.push([d, dx, dy]);
-      }
-    }
-    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-    var n = c.length, X = new Int16Array(n), Y = new Int16Array(n);
-    for (i = 0; i < n; i++) { X[i] = c[i][1]; Y[i] = c[i][2]; }
-    FARR = { n: n, dx: X, dy: Y };
+    if (!FARR) FARR = gridRing(1600, 1900);
     return FARR;
   };
   /* v1.110: the spots from 1900 to 2600 px out, on the same 20 px grid,
      nearest first, made once (for the tables that find no room nearer in) */
   var FARR2 = null;
   GG.fartherRing = function () {
-    if (FARR2) return FARR2;
-    var c = [], dx, dy, i;
-    for (dx = -2600; dx <= 2600; dx += 20) {
-      for (dy = -2600; dy <= 2600; dy += 20) {
-        var d = Math.hypot(dx, dy);
-        if (d > 1900 && d <= 2600) c.push([d, dx, dy]);
-      }
-    }
-    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-    var n = c.length, X = new Int16Array(n), Y = new Int16Array(n);
-    for (i = 0; i < n; i++) { X[i] = c[i][1]; Y[i] = c[i][2]; }
-    FARR2 = { n: n, dx: X, dy: Y };
+    if (!FARR2) FARR2 = gridRing(1900, 2600);
     return FARR2;
   };
   GG.spotSharedLists = function (W) {

@@ -1858,6 +1858,18 @@ checks something happens.
   `cd-`, and on the `FREE` list. Sources in the file (Oak National Academy,
   two lessons; UK Power Networks; Science Buddies).
   `tests19200/circuits.js` (outside the repo).
+* **A smoother title, part four (v1.110.1)** - what `GG.tableSpot` asks
+  about a spot (apart from how near it is to the other things to do) is now
+  `GG.spotStillFn(W, wide)`, word for word, and `GG.warmSpots(W, n)` works
+  the answers out on the title for the widest searches (`ringW`, `outerW`,
+  `farW`), 400 spots a frame, after their own frames for `GG.farRing`,
+  `GG.fartherRing` and `GG.houseBins(W, true)` / `(W, 2)` (main.js
+  `WARM_CACHES`). `gridRing` makes the far rings by sorting one number per
+  spot (distance squared, dx, dy), then puts spots the same distance apart
+  in Math.hypot's order, so the lists are exactly the old ones; the
+  further ring took about 20 ms to make, now a few. Spots unchanged (md5
+  6bc8e911... for all 39 on seed 7). `tests19201/titlewarm.js` (outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.110.0';
+  GG.VERSION = '1.110.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.110.1', title: 'A smoother title, part four',
+      lines: [
+        'While the title screen shows, the game quietly works out where each science table in the garden will stand. A few of them, like the soak test, plant parts and the circuit detective, had a great many places to look at, and each made the title stutter for a moment.',
+        'Now that looking is shared out over many little moments, and the long lists of places far from your house are made much faster, so the title runs more smoothly. Every table stands exactly where it did.'
+      ]
+    },
     {
       v: '1.110.0', title: 'The circuit detective',
       lines: [

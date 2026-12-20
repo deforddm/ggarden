@@ -2198,6 +2198,18 @@
        own; it was made in the middle of the first of them to look there,
        which made that the slowest moment of the title */
     function () { if (GG.outerRing) GG.outerRing(); },
+    /* v1.110.1: and the other shared lists the widest-looking tables use
+       (the far spots, the further spots, and the props out to 2040 and
+       2740 px), each in a moment of its own; then what each spot they
+       search is like, a few hundred spots a moment (util.js,
+       GG.warmSpots). The tables that used to make the slowest moments of
+       the title (the soak test, plant parts, the circuit detective) find
+       these ready, and so stand exactly where they would have. */
+    function () { if (GG.farRing) GG.farRing(); },
+    function () { if (GG.fartherRing) GG.fartherRing(); },
+    function (W) { if (GG.houseBins) GG.houseBins(W, true); },
+    function (W) { if (GG.houseBins) GG.houseBins(W, 2); },
+    function (W) { return !!(GG.warmSpots && GG.warmSpots(W, 400)); },
     /* v1.79.1: and last, one a frame, where each of the things to do round
        the house will stand (util.js, GG.prefindStations). Each still shows
        only after its own few seconds in the garden, as before; it is just
