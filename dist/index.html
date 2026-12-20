@@ -6674,8 +6674,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.124.0';
+GG.VERSION = '1.124.1';
 GG.CHANGELOG = [
+{
+v: '1.124.1', title: 'Finding the way',
+lines: [
+'The Go button got stuck on the way to the water bear hunt, the rainbow maker, the soil jar and the blubber glove, south of your house, because the river is in the way and it kept trying to walk straight across.',
+'Now it works out the whole way before you set off, so it goes round and crosses higher up, where the river is still a little stream you can wade through. It gets to every one of the things to do now.'
+]
+},
 {
 v: '1.124.0', title: 'Go there',
 lines: [
@@ -85733,6 +85740,7 @@ if (ON[n]) return 'on ' + n;
 if (NOART[n]) return 'in ' + n;
 return 'in the ' + n.replace(/^The /, '');
 }
+var NOWAY = 'I can\u2019t find the way there from here. Try walking round a different way.';
 function far(d) { return d < 80 ? 'right here' : (d < 400 ? 'close by' : (d < 1000 ? 'a short walk' : 'a long walk')); }
 function nameOf(k) {
 if (k === 'Compass') return 'the leaf compass';
@@ -85853,10 +85861,11 @@ if (s) out.push({ k: k, x: s.x, y: s.y });
 return out;
 },
 guideTo: function (k) {
-var S = GG[k];
-if (!S || !S.front || !S.spotReady || !S.spotReady()) return false;
+var S = GG[k], P = GG.Player;
+if (!S || !S.front || !S.spotReady || !S.spotReady() || !P) return false;
 var f = S.front();
-this._go = { k: k, x: f.x, y: f.y, leg: null, best: 1e9, fails: 0, f: GG.frameNo | 0 };
+this._go = { k: k, x: f.x, y: f.y, pts: this.route(P.x, P.y, f.x, f.y), i: 0, leg: null, stuck: 0, f: GG.frameNo | 0 };
+if (!this._go.pts) { this._go = null; GG.UI.toast(NOWAY, 4200); return false; }
 return true;
 },
 going: function () { return this._go ? this._go.k : null; },
@@ -85872,28 +85881,99 @@ for (var kk in I.keys) if (I.keys[kk]) keyed = true;
 if ((I.stick && I.stick.active) || keyed || (I.moveTarget && I.moveTarget !== G.leg)) { this._go = null; return; }
 if (I.moveTarget) return;
 if (GG.UI && GG.UI.anyOpen && GG.UI.anyOpen()) return;
-var dx = G.x - P.x, dy = G.y - P.y, D = Math.sqrt(dx * dx + dy * dy);
-if (D < 24) { this._go = null; return; }
-if (G.leg) G.fails = D > G.best - 60 ? G.fails + 1 : 0;
-if (D < G.best) G.best = D;
-if (G.fails >= 2) {
-this._go = null;
-GG.UI.toast('I can\u2019t find the way there from here. Try walking round a different way.', 4200);
-return;
+var last = G.pts.length - 1, T = G.pts[G.i], dT = Math.hypot(T.x - P.x, T.y - P.y);
+if (dT < 30) {
+if (G.i >= last) { this._go = null; return; }
+G.i++; G.stuck = 0; T = G.pts[G.i];
+} else if (G.leg) {
+if (++G.stuck >= 2 || !(G.pts = this.route(P.x, P.y, G.x, G.y))) { this._go = null; GG.UI.toast(NOWAY, 4200); return; }
+G.i = 0; T = G.pts[0];
 }
-var L = D <= 520 ? { x: G.x, y: G.y } : this.legPoint(P, G, D);
-I.walkTo(L.x, L.y);
+I.walkTo(T.x, T.y);
 G.leg = I.moveTarget;
 },
-legPoint: function (P, G, D) {
-var B = GG.Input.blockedFn, ux = (G.x - P.x) / D, uy = (G.y - P.y) / D;
-var lens = [420, 320, 220], angs = [0, 0.26, -0.26, 0.52, -0.52, 0.79, -0.79];
-for (var i = 0; i < lens.length; i++) for (var j = 0; j < angs.length; j++) {
-var cs = Math.cos(angs[j]), sn = Math.sin(angs[j]);
-var x = P.x + (ux * cs - uy * sn) * lens[i], y = P.y + (ux * sn + uy * cs) * lens[i];
-if (!B || !B(x, y, 14)) return { x: x, y: y };
+route: function (sx, sy, tx, ty) {
+var W = GG.World;
+if (!W || !W.blocked) return null;
+var CELL = 24, RAD = 13, nx = Math.ceil(W.W / CELL), ny = Math.ceil(W.H / CELL), N = nx * ny;
+var state = new Uint8Array(N);
+function free(i) {
+if (!state[i]) state[i] = W.blocked((i % nx) * CELL + CELL / 2, ((i / nx) | 0) * CELL + CELL / 2, RAD) ? 2 : 1;
+return state[i] === 1;
 }
-return { x: P.x + ux * 420, y: P.y + uy * 420 };
+function cell(x, y) { return GG.clamp(Math.floor(y / CELL), 0, ny - 1) * nx + GG.clamp(Math.floor(x / CELL), 0, nx - 1); }
+function near(i) {
+if (free(i)) return i;
+var x0 = i % nx, y0 = (i / nx) | 0, best = -1, bd = 1e9;
+for (var r = 1; r <= 3 && best < 0; r++) for (var oy = -r; oy <= r; oy++) for (var ox = -r; ox <= r; ox++) {
+var ax = x0 + ox, ay = y0 + oy;
+if (ax < 0 || ay < 0 || ax >= nx || ay >= ny) continue;
+if (free(ay * nx + ax) && ox * ox + oy * oy < bd) { best = ay * nx + ax; bd = ox * ox + oy * oy; }
+}
+return best;
+}
+var si = near(cell(sx, sy)), gi = near(cell(tx, ty));
+if (si < 0 || gi < 0) return null;
+var gx = gi % nx, gy = (gi / nx) | 0;
+var g = new Float32Array(N).fill(1e9), from = new Int32Array(N).fill(-1), shut = new Uint8Array(N), heap = [], hf = [];
+function push(i, fv) {
+heap.push(i); hf.push(fv);
+for (var k = heap.length - 1; k > 0;) {
+var q = (k - 1) >> 1;
+if (hf[q] <= hf[k]) break;
+var t = heap[q]; heap[q] = heap[k]; heap[k] = t; t = hf[q]; hf[q] = hf[k]; hf[k] = t; k = q;
+}
+}
+function pop() {
+var top = heap[0], li = heap.pop(), lf = hf.pop();
+if (heap.length) {
+heap[0] = li; hf[0] = lf;
+for (var k = 0, n = heap.length;;) {
+var a = 2 * k + 1, b = a + 1, m = k;
+if (a < n && hf[a] < hf[m]) m = a;
+if (b < n && hf[b] < hf[m]) m = b;
+if (m === k) break;
+var t = heap[m]; heap[m] = heap[k]; heap[k] = t; t = hf[m]; hf[m] = hf[k]; hf[k] = t; k = m;
+}
+}
+return top;
+}
+function h(i) { var ax = Math.abs(i % nx - gx), ay = Math.abs(((i / nx) | 0) - gy); return Math.max(ax, ay) + 0.414 * Math.min(ax, ay); }
+var DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1], work = 0, found = false;
+g[si] = 0; push(si, h(si));
+while (heap.length && work < 40000) {
+var cur = pop();
+if (shut[cur]) continue;
+shut[cur] = 1; work++;
+if (cur === gi) { found = true; break; }
+var ux = cur % nx, uy = (cur / nx) | 0;
+for (var k = 0; k < 8; k++) {
+var vx = ux + DX[k], vy = uy + DY[k];
+if (vx < 0 || vy < 0 || vx >= nx || vy >= ny) continue;
+var vi = vy * nx + vx;
+if (shut[vi] || !free(vi)) continue;
+if (k >= 4 && (!free(uy * nx + vx) || !free(vy * nx + ux))) continue;
+var ng = g[cur] + (k < 4 ? 1 : 1.414);
+if (ng < g[vi]) { g[vi] = ng; from[vi] = cur; push(vi, ng + h(vi)); }
+}
+}
+if (!found) return null;
+var pts = [];
+for (var c = gi; c >= 0 && c !== si; c = from[c]) pts.push({ x: (c % nx) * CELL + CELL / 2, y: ((c / nx) | 0) * CELL + CELL / 2 });
+pts.reverse();
+pts.push({ x: tx, y: ty });
+function clear(ax, ay, bx, by) {
+var L = Math.hypot(bx - ax, by - ay), n = Math.ceil(L / 6);
+for (var i = 1; i <= n; i++) if (W.blocked(ax + (bx - ax) * i / n, ay + (by - ay) * i / n, RAD)) return false;
+return true;
+}
+var out = [], ax0 = sx, ay0 = sy, at = 0;
+while (at < pts.length) {
+var far = at;
+for (var j = Math.min(pts.length - 1, at + 60); j > at; j--) if (clear(ax0, ay0, pts[j].x, pts[j].y)) { far = j; break; }
+out.push(pts[far]); ax0 = pts[far].x; ay0 = pts[far].y; at = far + 1;
+}
+return out;
 },
 init: function () {
 var self = this, b = GG.$('menu-today');

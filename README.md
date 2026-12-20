@@ -2206,6 +2206,15 @@ checks something happens.
   and stops on the stick, a key, a tap or a jump in frames (going indoors).
   After two legs with no progress it stops and says so.
   `tests19360/gothere.js` (outside the repo).
+* **Finding the way (v1.124.1)** - `GG.Today.route(sx, sy, tx, ty)` works
+  out the whole walk first: A* over 24 px squares of the garden (open if
+  `World.blocked` is clear at the middle, radius 13, at most 40000 squares
+  looked at), pulled tight into straight legs, so the Go button crosses the
+  stream upstream, where it can be waded, instead of walking at the river. Each leg is then walked with
+  `Input.walkTo`; a leg that ends short makes it look again once. From the
+  house every one of the 52 things to do is reached (it was 48), and no
+  route takes more than about 15 ms. `tests19370/gosweep.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

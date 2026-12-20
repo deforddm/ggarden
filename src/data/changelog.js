@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.124.0';
+  GG.VERSION = '1.124.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.124.1', title: 'Finding the way',
+      lines: [
+        'The Go button got stuck on the way to the water bear hunt, the rainbow maker, the soil jar and the blubber glove, south of your house, because the river is in the way and it kept trying to walk straight across.',
+        'Now it works out the whole way before you set off, so it goes round and crosses higher up, where the river is still a little stream you can wade through. It gets to every one of the things to do now.'
+      ]
+    },
     {
       v: '1.124.0', title: 'Go there',
       lines: [
