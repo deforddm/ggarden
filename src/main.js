@@ -2022,6 +2022,14 @@
   var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
   function loop(now) {
     requestAnimationFrame(loop);
+    /* v1.93.1: a screen that refreshes 120 times a second (or more) asks
+       for a new picture every 8 ms or so. The garden only needs one about
+       every 16 ms to look smooth, so a frame that comes less than 9.5 ms
+       after the last one is skipped, and the next one simply takes the
+       whole time since. A screen that refreshes 60 or 90 times a second
+       never has a frame that close, so nothing changes there. */
+    var _gap = now - lastTime;
+    if (_gap > 0 && _gap < 9.5) return;
     var _frameT0 = performance.now();
     var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
     lastTime = now;

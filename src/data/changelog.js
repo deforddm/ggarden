@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.93.0';
+  GG.VERSION = '1.93.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.93.1', title: 'Kinder to fast screens',
+      lines: [
+        'On phones and tablets whose screens refresh 120 times a second, the garden was being drawn 120 times a second, twice as often as it needs to look smooth. Now it is drawn about 60 times a second on those screens, which saves battery. On other screens nothing changes.',
+        'The Critter Compendium now lets go of its little drawings when you close it. A page of the Bug Book holds a drawing for every bug, about 13 megabytes of pictures, and that memory used to stay taken while you played. The terrarium\u2019s drawing lets go too. Both are drawn again the moment you open them.'
+      ]
+    },
     {
       v: '1.93.0', title: 'The sink or float tub',
       lines: [

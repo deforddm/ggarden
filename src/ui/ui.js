@@ -23,6 +23,12 @@
   FREE['screen-menu'] = ['minimap'];
   FREE['screen-news'] = ['news-art'];
   FREE['screen-sky'] = ['sky-canvas'];
+  /* v1.93.1: the Critter Compendium, whose pages are made afresh every time
+     it opens (a book's page holds a little drawing for every one of its
+     critters, found or not), and the drawing of the habitat in the
+     terrarium (sized again when it opens) */
+  FREE['screen-book'] = 1;
+  FREE['screen-terrarium'] = ['tank-canvas'];
   /* v1.87.1: a card whose picture is standing still is not drawn again
      sixty times a second. A card with a still() says when nothing on it is
      moving; then its loop draws it only twice a second, just in case. A

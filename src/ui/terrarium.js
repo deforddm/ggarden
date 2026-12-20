@@ -87,6 +87,9 @@
 
     open: function () {
       if (this._resetClear) this._resetClear();
+      /* v1.93.1: its drawing lets go of its memory when the card closes */
+      var tcv = $('tank-canvas');
+      if (tcv && (tcv.width !== CW || tcv.height !== CH)) { tcv.width = CW; tcv.height = CH; }
       GG.UI.open('screen-terrarium');
       this.sel = null;
       var tk = this.tank();

@@ -1435,6 +1435,15 @@ checks something happens.
   `tb-`, and on the `FREE` list. Sources in the file (CSIRO Double Helix;
   Science Buddies; Scientific American). `tests1930/tub.js` (outside the
   repo).
+* **Kinder to fast screens (v1.93.1)** - `src/main.js` `loop()`: a frame
+  that comes less than 9.5 ms after the last one is skipped (no update, no
+  drawing), and the next frame takes the whole time since, so a 120 Hz
+  screen draws 60 times a second and a 144 Hz one 72; 60 and 90 Hz are
+  untouched, and the first frame (a gap of 0) is never skipped. `ui.js`
+  `FREE`: the whole Compendium (`screen-book`, made afresh on every open;
+  a Bug Book page is about 190 drawings, 13 MB) and the terrarium's
+  `tank-canvas` (sized again in `Terrarium.open`). `tests1931/fastfree.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
