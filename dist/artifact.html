@@ -5610,9 +5610,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.91.0';
+  GG.VERSION = '1.91.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.91.1', title: 'Less memory, part three',
+      lines: [
+        'Three more drawings now let go of their memory when you close them: the map in the Garden Menu (and the picture it is painted from), the strip of bugs on the What\u2019s new card, and the big drawing of the night sky. Together that is a few megabytes the phone gets back while you play.',
+        'Each one is drawn again the moment you open it, and looks just the same. The map remembers its colours, so it still opens straight away.'
+      ]
+    },
     {
       v: '1.91.0', title: 'Badges for things to do',
       lines: [
@@ -82802,6 +82809,13 @@ ul.tips li{margin-bottom:3px}
      it opens), and the character maker, whose tiles are drawn again on
      every open */
   ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
+  /* v1.91.1: the map in the Garden Menu (and the picture it is painted
+     from), the strip of bugs on the What's new card, and the night sky's
+     big drawing. Each is sized and painted again when it opens: the map
+     from colours it keeps as plain numbers, so that takes a blink. */
+  FREE['screen-menu'] = ['minimap'];
+  FREE['screen-news'] = ['news-art'];
+  FREE['screen-sky'] = ['sky-canvas'];
   /* v1.87.1: a card whose picture is standing still is not drawn again
      sixty times a second. A card with a still() says when nothing on it is
      moving; then its loop draws it only twice a second, just in case. A
@@ -82869,8 +82883,10 @@ ul.tips li{margin-bottom:3px}
       if (i >= 0) this.openPanels.splice(i, 1);
       this._panelClass();
       if (id === 'screen-news' && this._hold) this.releaseToasts();
-      if (FREE[id]) this.freeCanvases(el);
+      if (FREE[id]) { this.freeCanvases(el); if (this.whenFreed[id]) this.whenFreed[id](); }
     },
+    /* v1.91.1: something else to let go of when a card's drawing is freed */
+    whenFreed: {},
     /* v1.84.1: a card's drawing kept all its memory after the card was
        closed (about 3.7 MB for each card on a phone, more on a tablet), so
        after a few days of visiting the things to do near the house the
@@ -90637,9 +90653,13 @@ ul.tips li{margin-bottom:3px}
      (v1.19: re-sampling 83,000 cells every time the menu opened froze it
      for half a second). */
   var _mapBase = null, _mapDots = null;
+  /* v1.91.1: and the picture the map is painted from goes too */
+  if (GG.UI && GG.UI.whenFreed) GG.UI.whenFreed['screen-menu'] = function () { if (_mapBase) { _mapBase.width = _mapBase.height = 1; } _mapBase = null; };
   function drawMinimap() {
     var cv = $('minimap'); if (!cv) return;
     var W = GG.World;
+    /* v1.91.1: the map lets go of its drawing when the menu closes */
+    if (cv.width !== 640 || cv.height !== 480) { cv.width = 640; cv.height = 480; }
     if (!_mapBase) {
       _mapBase = document.createElement('canvas');
       _mapBase.width = cv.width; _mapBase.height = cv.height;
@@ -91495,6 +91515,7 @@ ul.tips li{margin-bottom:3px}
 
   function newsAnim() {
     var cv = $('news-art'); if (!cv) return;
+    if (cv.width !== 640 || cv.height !== 180) { cv.width = 640; cv.height = 180; }   // v1.91.1: freed when the card closes
     var c = cv.getContext('2d');
     var start = performance.now();
     var picks = ['monarch', 'firefly', 'dragonfly', 'ladybug', 'hermit_crab', 'sea_star']

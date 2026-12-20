@@ -16,6 +16,13 @@
      it opens), and the character maker, whose tiles are drawn again on
      every open */
   ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
+  /* v1.91.1: the map in the Garden Menu (and the picture it is painted
+     from), the strip of bugs on the What's new card, and the night sky's
+     big drawing. Each is sized and painted again when it opens: the map
+     from colours it keeps as plain numbers, so that takes a blink. */
+  FREE['screen-menu'] = ['minimap'];
+  FREE['screen-news'] = ['news-art'];
+  FREE['screen-sky'] = ['sky-canvas'];
   /* v1.87.1: a card whose picture is standing still is not drawn again
      sixty times a second. A card with a still() says when nothing on it is
      moving; then its loop draws it only twice a second, just in case. A
@@ -83,8 +90,10 @@
       if (i >= 0) this.openPanels.splice(i, 1);
       this._panelClass();
       if (id === 'screen-news' && this._hold) this.releaseToasts();
-      if (FREE[id]) this.freeCanvases(el);
+      if (FREE[id]) { this.freeCanvases(el); if (this.whenFreed[id]) this.whenFreed[id](); }
     },
+    /* v1.91.1: something else to let go of when a card's drawing is freed */
+    whenFreed: {},
     /* v1.84.1: a card's drawing kept all its memory after the card was
        closed (about 3.7 MB for each card on a phone, more on a tablet), so
        after a few days of visiting the things to do near the house the

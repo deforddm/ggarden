@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.91.0';
+  GG.VERSION = '1.91.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.91.1', title: 'Less memory, part three',
+      lines: [
+        'Three more drawings now let go of their memory when you close them: the map in the Garden Menu (and the picture it is painted from), the strip of bugs on the What\u2019s new card, and the big drawing of the night sky. Together that is a few megabytes the phone gets back while you play.',
+        'Each one is drawn again the moment you open it, and looks just the same. The map remembers its colours, so it still opens straight away.'
+      ]
+    },
     {
       v: '1.91.0', title: 'Badges for things to do',
       lines: [

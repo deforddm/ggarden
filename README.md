@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.91.0)
+## Since v1.24 (to v1.91.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1386,6 +1386,14 @@ checks something happens.
   `later()` (it needs sunshine) and the wind watch a `didToday()` (read at
   least once today), so neither counts wrongly. `tests1910/badges.js`
   (outside the repo).
+* **Less memory, part three (v1.91.1)** - `FREE` gains the Garden Menu's
+  `minimap`, What's new's `news-art` and the sky's `sky-canvas` (each listed
+  by id, so only that drawing goes), and `GG.UI.whenFreed[id]` runs after a
+  panel's drawings are freed: the menu drops `_mapBase` too. `drawMinimap`
+  and `newsAnim` put their canvas back to 640 x 480 and 640 x 180; the sky
+  sizes its own on open. About 2.4 MB for the map and its base, 0.46 MB for
+  the strip, and the sky's drawing (its panel's size at up to twice the
+  pixels). `tests1911/freemore.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

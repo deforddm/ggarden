@@ -1523,9 +1523,13 @@
      (v1.19: re-sampling 83,000 cells every time the menu opened froze it
      for half a second). */
   var _mapBase = null, _mapDots = null;
+  /* v1.91.1: and the picture the map is painted from goes too */
+  if (GG.UI && GG.UI.whenFreed) GG.UI.whenFreed['screen-menu'] = function () { if (_mapBase) { _mapBase.width = _mapBase.height = 1; } _mapBase = null; };
   function drawMinimap() {
     var cv = $('minimap'); if (!cv) return;
     var W = GG.World;
+    /* v1.91.1: the map lets go of its drawing when the menu closes */
+    if (cv.width !== 640 || cv.height !== 480) { cv.width = 640; cv.height = 480; }
     if (!_mapBase) {
       _mapBase = document.createElement('canvas');
       _mapBase.width = cv.width; _mapBase.height = cv.height;
@@ -2381,6 +2385,7 @@
 
   function newsAnim() {
     var cv = $('news-art'); if (!cv) return;
+    if (cv.width !== 640 || cv.height !== 180) { cv.width = 640; cv.height = 180; }   // v1.91.1: freed when the card closes
     var c = cv.getContext('2d');
     var start = performance.now();
     var picks = ['monarch', 'firefly', 'dragonfly', 'ladybug', 'hermit_crab', 'sea_star']
