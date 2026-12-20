@@ -111,6 +111,33 @@
       var body = document.querySelector('#screen-notebook .body');
       if (body) body.scrollTop = 0;
     },
+    /* v1.97.1: a little note when a new page is added, and once when the
+       quiz of the day first opens, so she knows to look. The pages she
+       already had when this came in are counted quietly. Only when nothing
+       else is on the screen, a few times a minute at most. */
+    tick: function (dt) {
+      this._t = (this._t || 0) + dt;
+      if (this._t < 2) return;
+      this._t = 0;
+      if (!GG.Save || !GG.Save.data || !GG.UI || GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+      var S = GG.Save.data, N = S.nbnews, P = this.pages(), i;
+      if (!N || typeof N !== 'object' || !N.had || typeof N.had !== 'object') {
+        N = S.nbnews = { had: {}, quiz: N && N.quiz ? 1 : 0 };
+        for (i = 0; i < P.length; i++) N.had[P[i].k] = 1;
+        GG.Save.save();
+        return;
+      }
+      for (i = 0; i < P.length; i++) {
+        if (N.had[P[i].k]) continue;
+        N.had[P[i].k] = 1; GG.Save.save();
+        GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + '. Open it from the Garden Menu.', 5200);
+        return;
+      }
+      if (!N.quiz && GG.Quiz && GG.Quiz.pool().length >= GG.Quiz.PER_DAY) {
+        N.quiz = 1; GG.Save.save();
+        GG.UI.toast('The quiz of the day is ready in your science notebook, in the Garden Menu.', 5200);
+      }
+    },
     init: function () {
       var self = this, b = GG.$('menu-notebook');
       if (b) b.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-menu'); self.open(); });

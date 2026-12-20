@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.97.0';
+  GG.VERSION = '1.97.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.97.1', title: 'Notebook news',
+      lines: [
+        'When you try a thing to do near your house for the first time, a little note now tells you that your science notebook has a new page for it.',
+        'And the first time the quiz of the day is ready, a note says so too. The pages you already have are not announced again.'
+      ]
+    },
     {
       v: '1.97.0', title: 'The quiz of the day',
       lines: [

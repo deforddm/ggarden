@@ -1517,6 +1517,11 @@ checks something happens.
   tries again. +1 a day, +1 more when all three were right first time.
   Opens once the pool holds three. Saved as `Save.data.quiz`.
   `tests1970/quiz.js` (outside the repo).
+* **Notebook news (v1.97.1)** - `GG.Notebook.tick` (every 2 s, only with
+  no card open and no toast showing) toasts once for each new notebook
+  page and once when the quiz of the day first opens. `Save.data.nbnews =
+  { had: { station: 1 }, quiz }`; the first time it runs, the pages she
+  already has are noted quietly. `tests1971/nbnews.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
