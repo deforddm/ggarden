@@ -1812,6 +1812,25 @@ checks something happens.
   the first time (`UI.showCatch`: "new page in your Bug Book: it is an
   insect!"). In the Bug Book, a group button with every one found gets the
   class `full` and a star. `tests19181/catchgroup.js` (outside the repo).
+* **Solid, liquid or gas? (v1.109)** - `GG.States` (`src/game/states.js`):
+  a closed glass box and eleven `THINGS`, each a `kind` (lump, grains,
+  liquid or gas) and a `state`: pebble, ice cube, sponge, sand and sugar
+  (solids; sand and sugar pour but heap up, with a close-up of the grains),
+  water, cooking oil, milk and honey (liquids; honey piles up for a moment
+  before it settles flat), and the air in a balloon and the gas from fizzy
+  water (gases, coloured on the card so she can see them, spreading to fill
+  the whole box). Each day three (`order()`, from
+  `GG.answerOrder('states-order', 11)`, never all three the same state).
+  She puts each in the box (`lumpAt`, `heapAt`, `poured`/`moundAt`,
+  `spreadAt`; the game's own picture, not measured), then says solid,
+  liquid or gas. Found with `GG.tableSpot(this, 37, -1180, -300, 2, true,
+  true)`. Seed-7 world: 1820,380 (east of the house, in the meadow at the
+  edge of the Cherry Grove, 244 px from the minibeast key), worked out at
+  1155 garden frames. +1 a day's three, +1 when all three were right, +1
+  for one question a day (seven). Card ids `sg-`, and on the `FREE` list.
+  Sources in the file (Oak National Academy, Curriculum Visions, Science
+  Learning Hub, RSC, Wellcome Explorify). `tests19190/states.js` (outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

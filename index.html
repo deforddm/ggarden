@@ -934,6 +934,23 @@
       <footer><button class="btn primary grow" data-close="screen-shaperace">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.109: solid, liquid or gas (src/game/states.js fills it) -->
+  <div class="panel hidden" id="screen-states">
+    <div class="sheet">
+      <header><h2>Solid, Liquid or Gas?</h2><button class="x" data-close="screen-states">&times;</button></header>
+      <div class="body">
+        <canvas id="sg-stage" width="600" height="400"></canvas>
+        <div id="sg-say"></div>
+        <div id="sg-guess" class="hidden"></div>
+        <div id="sg-pick" class="hidden"></div>
+        <div id="sg-acts"></div>
+        <div class="note" id="sg-note"></div>
+        <div class="favhead">Solids, liquids and gases</div>
+        <ul id="sg-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-states">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1983,6 +2000,7 @@
   <script src="src/game/parts.js"></script>
   <script src="src/game/bugkey.js"></script>
   <script src="src/game/shaperace.js"></script>
+  <script src="src/game/states.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

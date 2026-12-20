@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.108.1';
+  GG.VERSION = '1.109.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.109.0', title: 'Solid, liquid or gas?',
+      lines: [
+        'Far to the east of your house, just past the minibeast key, in the meadow at the edge of the Cherry Grove, there is a table with a closed glass box and some everyday things to test, like a pebble, an ice cube, a sponge, sand, honey, milk and the air in a balloon.',
+        'Every day there are three of them. Put each one into the glass box and watch what it does. Does it keep its own shape? Does it flow and settle flat across the bottom of the box? Or does it spread out to fill the whole box, right up to the lid? Then say whether it is a solid, a liquid or a gas.',
+        'Watch out for the tricky ones: sand and sugar can be poured, but look closely! Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about solids, liquids and gases, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.108.1', title: 'Groups when you catch',
       lines: [
