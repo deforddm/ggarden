@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.114.1';
+  GG.VERSION = '1.115.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.115.0', title: 'Which animal group?',
+      lines: [
+        'Far to the south-west of your house, just past the change-back table, in the meadow south of the Cattail Marsh, there is a table with a chart of the five groups of animals with a backbone: fish, amphibians, reptiles, birds and mammals, and what to look for in each.',
+        'Every day four animals from the garden and the island come up, each from a different group. Look closely, read the chart and say which group each one belongs to. Watch out for the tricky ones: a bat can fly, an otter can swim, and an axolotl has gills!',
+        'Each day\u2019s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about animal groups, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.114.1', title: 'A smaller game, part four',
       lines: [

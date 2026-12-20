@@ -1979,6 +1979,23 @@ checks something happens.
   `GG.STATIONS` (with its script, card, compass name, notebook facts and
   `FREE` entry as before). `tests19241/oneloop.js`
   (outside the repo).
+* **Which animal group? (v1.115)** - `GG.AnimalGroups`
+  (`src/game/animalgroups.js`): a chart of the five `GROUPS` of vertebrates
+  (fish, amphibian, reptile, bird, mammal, each with what to look for) and
+  18 `ANIMALS` drawn from the game's own books (`GG.FISH_BY_ID` with
+  `GG.drawAny`, `GG.ANIMAL_BY_ID` with `GG.AnimalArt` and `GG.animalFit`),
+  among them the tricky ones: the bat, the otter, the axolotl and the
+  snakes. Each day four, each from a different group
+  (`GG.answerOrder('animalgroups-order', n)`); she picks a group, and the
+  right row lights up with the group's full line. `GG.tableSpot(this, 43,
+  -300, -1180, 3, true, 2)`. Seed-7 world: -1420,1580 (south-west of the
+  house, in the meadow south of the Cattail Marsh, near the change-back
+  table), worked out at 1335 garden frames. +1 a day's four, +1 when all
+  four were right, +1 for one question a day (seven). Card ids `ag-`, on
+  the `FREE` list, and in the notebook's animals topic; it needed no lines
+  in main.js. Sources in the file (Oak National Academy; Oxford University
+  Museum of Natural History; US National Park Service).
+  `tests19250/animalgroups.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

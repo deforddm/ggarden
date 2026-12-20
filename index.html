@@ -1036,6 +1036,23 @@
       <footer><button class="btn primary grow" data-close="screen-changes">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.115: which animal group? (src/game/animalgroups.js fills it) -->
+  <div class="panel hidden" id="screen-animalgroups">
+    <div class="sheet">
+      <header><h2>Which Animal Group?</h2><button class="x" data-close="screen-animalgroups">&times;</button></header>
+      <div class="body">
+        <canvas id="ag-stage" width="600" height="400"></canvas>
+        <div id="ag-say"></div>
+        <div id="ag-guess" class="hidden"></div>
+        <div id="ag-pick" class="hidden"></div>
+        <div id="ag-acts"></div>
+        <div class="note" id="ag-note"></div>
+        <div class="favhead">Animal groups</div>
+        <ul id="ag-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-animalgroups">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2091,6 +2108,7 @@
   <script src="src/game/gears.js"></script>
   <script src="src/game/pulley.js"></script>
   <script src="src/game/changes.js"></script>
+  <script src="src/game/animalgroups.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
