@@ -255,8 +255,10 @@
     if (S && S.spot && S.spotReady && !S.spotReady() && GG.World && GG.World.props) {
       var keep = [], j, T;
       for (j = 0; j < L.length; j++) { T = GG[L[j]]; keep.push(T ? T._ticks : 0); if (T) T._ticks = 1e9; }
+      GG.stampFresh();
       try { S.spot(); } finally {
         for (j = 0; j < L.length; j++) { T = GG[L[j]]; if (T) T._ticks = keep[j]; }
+        GG.stampFresh();
       }
     }
     return GG._prefound < L.length;
@@ -457,11 +459,24 @@
     for (var k in def) if (!(k in T)) T[k] = def[k];
     return T;
   };
+  /* v1.106.1: every table asks for this several times a frame, and each
+     used to add up the tables before it afresh. Now the sums for all of
+     them are made once a frame (GG.frameNo) and kept, along with the
+     powers of two; a table that becomes ready partway through a frame is
+     seen the next frame, and a table that looks again for its place
+     (GG.spotRuns) is seen at once. */
+  var stampPre = null, stampPow = null, stampF = -1;
   GG.stationStamp = function (n) {
-    var m = 0, b = 1, L = GG.STATIONS;
-    for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }
-    return GG.spotRuns * b + m;
+    var L = GG.STATIONS, f = GG.frameNo;
+    if (!stampPre || stampF !== f || f === undefined || stampPre.length !== L.length + 1) {
+      var m = 0, b = 1;
+      stampPre = [0]; stampPow = [1];
+      for (var i = 0; i < L.length; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; stampPre.push(m); stampPow.push(b * 2); }
+      stampF = f === undefined ? -1 : f;
+    }
+    return GG.spotRuns * stampPow[n] + stampPre[n];
   };
+  GG.stampFresh = function () { stampF = -1; };
   /* v1.96.1: the answers about each spot round the house that do not
      depend on the other things to do (the house, the yard, the props there,
      water, the ground), shared by the tables that all ask the very same

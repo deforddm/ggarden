@@ -1758,6 +1758,16 @@ checks something happens.
   Whipsnade Zoo, the Natural History Museum, the Australian Museum and the
   Missouri Department of Conservation). `tests19160/bugkey.js` (outside the
   repo).
+* **Fewer sums each moment (v1.106.1)** - `GG.stationStamp(n)` (asked several
+  times a frame by every table, through `spot()`) added up the readiness of
+  the n tables before it each time. Now the sums for every n, and the powers
+  of two, are made once a frame (`GG.frameNo`, counted in `loop()`) and kept;
+  `GG.stampFresh()` forgets them (the title's `prefindStations` calls it
+  round each look). A table that becomes ready partway through a frame is
+  seen the next frame; a look again (`GG.spotRuns`) is seen at once. The
+  tables' share of a frame's work (update, near, collect) went from about
+  185 ms to 115 ms over 600 frames in `/tmp/stationcost.js` (outside the
+  repo). `tests19161/stampcache.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

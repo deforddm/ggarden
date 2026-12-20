@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.106.0';
+  GG.VERSION = '1.106.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.106.1', title: 'Fewer sums each moment',
+      lines: [
+        'There are now so many things to do around the garden that every moment each one was doing the same little sum, again and again, to check its place. Now the sum is done once each moment and shared.',
+        'That takes about a third off the work the things to do need while you walk around, which helps a little on slower phones. Nothing moves, and your save is just the same.'
+      ]
+    },
     {
       v: '1.106.0', title: 'The minibeast key',
       lines: [

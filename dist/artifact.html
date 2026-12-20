@@ -4166,8 +4166,10 @@ var S = GG[L[i]];
 if (S && S.spot && S.spotReady && !S.spotReady() && GG.World && GG.World.props) {
 var keep = [], j, T;
 for (j = 0; j < L.length; j++) { T = GG[L[j]]; keep.push(T ? T._ticks : 0); if (T) T._ticks = 1e9; }
+GG.stampFresh();
 try { S.spot(); } finally {
 for (j = 0; j < L.length; j++) { T = GG[L[j]]; if (T) T._ticks = keep[j]; }
+GG.stampFresh();
 }
 }
 return GG._prefound < L.length;
@@ -4337,11 +4339,18 @@ this._raf = window.requestAnimationFrame(step);
 for (var k in def) if (!(k in T)) T[k] = def[k];
 return T;
 };
+var stampPre = null, stampPow = null, stampF = -1;
 GG.stationStamp = function (n) {
-var m = 0, b = 1, L = GG.STATIONS;
-for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }
-return GG.spotRuns * b + m;
+var L = GG.STATIONS, f = GG.frameNo;
+if (!stampPre || stampF !== f || f === undefined || stampPre.length !== L.length + 1) {
+var m = 0, b = 1;
+stampPre = [0]; stampPow = [1];
+for (var i = 0; i < L.length; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; stampPre.push(m); stampPow.push(b * 2); }
+stampF = f === undefined ? -1 : f;
+}
+return GG.spotRuns * stampPow[n] + stampPre[n];
 };
+GG.stampFresh = function () { stampF = -1; };
 var OUTER = null;
 GG.outerRing = function () {
 if (OUTER) return OUTER;
@@ -5826,8 +5835,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.106.0';
+GG.VERSION = '1.106.1';
 GG.CHANGELOG = [
+{
+v: '1.106.1', title: 'Fewer sums each moment',
+lines: [
+'There are now so many things to do around the garden that every moment each one was doing the same little sum, again and again, to check its place. Now the sum is done once each moment and shared.',
+'That takes about a third off the work the things to do need while you walk around, which helps a little on slower phones. Nothing moves, and your save is just the same.'
+]
+},
 {
 v: '1.106.0', title: 'The minibeast key',
 lines: [
@@ -84405,6 +84421,7 @@ requestAnimationFrame(loop);
 var _gap = now - lastTime;
 if (_gap > 0 && _gap < 9.5) return;
 var _frameT0 = performance.now();
+GG.frameNo = (GG.frameNo | 0) + 1;
 var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
 lastTime = now;
 if (!started) return;

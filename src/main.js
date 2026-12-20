@@ -2180,6 +2180,7 @@
     var _gap = now - lastTime;
     if (_gap > 0 && _gap < 9.5) return;
     var _frameT0 = performance.now();
+    GG.frameNo = (GG.frameNo | 0) + 1;   // v1.106.1: for the sums kept once a frame (GG.stationStamp)
     var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
     lastTime = now;
     if (!started) return;
