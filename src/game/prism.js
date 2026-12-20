@@ -382,11 +382,14 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
     },
+    /* v1.90.1: nothing on the card moves by itself except falling rain or
+       snow (the prism only turns when she taps), so it rests otherwise */
+    still: function () { var T = GG.Time || {}; return this.sunny() || !(T.rain || T.snow); },
 
     /* ---------- what she does ---------- */
     turn: function (dir) {

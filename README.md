@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.90.0)
+## Since v1.24 (to v1.90.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1365,6 +1365,16 @@ checks something happens.
   Guin's dot. The note under the map and the head of Things to do today
   say what the dots are. `tests1900/map.js` (outside the repo) reads the
   map's pixels at each spot.
+* **The map opens straight away (v1.90.1)** - `paintMapBase` writes one
+  pixel per 20 px square into an `ImageData` (400 x 208), puts it on a
+  small canvas and draws that scaled up with smoothing off, instead of
+  83,200 `fillRect` calls; the colour of each square is kept as palette
+  indices (`_mapDots`, keyed on `W.mask`), so repainting after
+  `freshPictures()` needs no look-ups. In the harness the first open went
+  from about 500 ms to 80 ms and a repaint to about 15 ms; the map differs
+  from the old painting by 0.8 of 255 on average. The prism card rests
+  (`still()`: sunny, or no rain or snow). `tests1901/mapfast.js` (outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

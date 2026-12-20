@@ -1521,7 +1521,7 @@
   /* The land and water never change, so they are painted once and kept
      (v1.19: re-sampling 83,000 cells every time the menu opened froze it
      for half a second). */
-  var _mapBase = null;
+  var _mapBase = null, _mapDots = null;
   function drawMinimap() {
     var cv = $('minimap'); if (!cv) return;
     var W = GG.World;
@@ -1548,20 +1548,59 @@
       dogpark: '#c8f79a', mesa: '#e6d592' };
     var WCOL = { 1: '#4cc0f2', 2: '#9fe8f8', 3: '#62cdf2', 4: '#5ccabf', 5: '#2f9be6', 6: '#8aeedd', 7: '#5aa892' };
     var cw = c.canvas.width, ch = c.canvas.height;
+    var step = 20;
+    /* v1.90.1: one dot for each 20 px square of the world, written straight
+       into a little picture and then stretched over the map, instead of
+       eighty thousand little rectangles painted one at a time (which made
+       the Garden Menu take about half a second to open the first time, and
+       again each time she came back to the game) */
+    var nx = Math.ceil(W.W / step), ny = Math.ceil(W.H / step);
     var raw = document.createElement('canvas');
     raw.width = cw; raw.height = ch;
     var r = raw.getContext('2d');
-    var step = 20;
-    for (var y = 0; y < W.H; y += step) {
-      for (var x = 0; x < W.W; x += step) {
-        var k = W.waterKind(x + 10, y + 10);
-        r.fillStyle = k ? WCOL[k] : (COLS[W.biomeAt(x + 10, y + 10)] || '#a8e878');
-        r.fillRect(x * sx, y * sy, step * sx + 1, step * sy + 1);
+    var dots = document.createElement('canvas');
+    dots.width = nx; dots.height = ny;
+    var dc = dots.getContext('2d'), img = dc && dc.createImageData ? dc.createImageData(nx, ny) : null;
+    if (img && img.data && img.data.length === nx * ny * 4 && _mapDots && _mapDots.mask === W.mask && _mapDots.ix.length === nx * ny) {
+      /* the colours were worked out before, for this same world: kept as
+         plain numbers (which colour each dot is), which a phone cannot
+         spoil the way it can a picture */
+      var D = _mapDots, pd = img.data;
+      for (var di = 0; di < D.ix.length; di++) { var pc = D.pal[D.ix[di]]; pd[di * 4] = pc[0]; pd[di * 4 + 1] = pc[1]; pd[di * 4 + 2] = pc[2]; pd[di * 4 + 3] = 255; }
+      dc.putImageData(img, 0, 0);
+      r.imageSmoothingEnabled = false;
+      r.drawImage(dots, 0, 0, nx * step * sx, ny * step * sy);
+    } else if (img && img.data && img.data.length === nx * ny * 4) {
+      var rgb = {}, px = img.data, pal = [], ix = new Uint8Array(nx * ny);
+      var toRGB = function (hex) {
+        if (!rgb[hex]) { rgb[hex] = [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]; rgb[hex].i = pal.length; pal.push(rgb[hex]); }
+        return rgb[hex];
+      };
+      for (var gy = 0; gy < ny; gy++) {
+        for (var gx = 0; gx < nx; gx++) {
+          var X = gx * step + 10, Y = gy * step + 10, k = W.waterKind(X, Y);
+          var q = toRGB(k ? WCOL[k] : (COLS[W.biomeAt(X, Y)] || '#a8e878')), o = (gy * nx + gx) * 4;
+          px[o] = q[0]; px[o + 1] = q[1]; px[o + 2] = q[2]; px[o + 3] = 255; ix[o >> 2] = q.i;
+        }
+      }
+      if (W.mask && pal.length < 256) _mapDots = { mask: W.mask, ix: ix, pal: pal };
+      dc.putImageData(img, 0, 0);
+      r.imageSmoothingEnabled = false;
+      r.drawImage(dots, 0, 0, nx * step * sx, ny * step * sy);
+    } else {
+      for (var y = 0; y < W.H; y += step) {
+        for (var x = 0; x < W.W; x += step) {
+          var k2 = W.waterKind(x + 10, y + 10);
+          r.fillStyle = k2 ? WCOL[k2] : (COLS[W.biomeAt(x + 10, y + 10)] || '#a8e878');
+          r.fillRect(x * sx, y * sy, step * sx + 1, step * sy + 1);
+        }
       }
     }
+    dots.width = dots.height = 1;
     /* a touch of blur rounds off the staircase edges between places */
     c.drawImage(raw, 0, 0);
     if ('filter' in c) { c.filter = 'blur(1.1px)'; c.drawImage(raw, 0, 0); c.filter = 'none'; }
+    raw.width = raw.height = 1;
     /* sunlight from the top left, a soft shade round the edges */
     var g = c.createRadialGradient(cw * 0.25, ch * 0.1, 10, cw * 0.4, ch * 0.3, cw * 0.9);
     g.addColorStop(0, 'rgba(255,255,230,0.28)'); g.addColorStop(0.6, 'rgba(255,255,230,0)'); g.addColorStop(1, 'rgba(30,60,20,0.16)');

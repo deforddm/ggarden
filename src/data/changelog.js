@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.90.0';
+  GG.VERSION = '1.90.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.90.1', title: 'The map opens straight away',
+      lines: [
+        'The first time you opened the Garden Menu, and again each time you came back to the game, the map was painted as more than eighty thousand tiny squares, one at a time, which took about half a second. Now it is made from one little picture that is stretched to fit, and the colours are remembered, so the menu opens straight away. The map looks just the same.',
+        'The prism card now rests while nothing on it moves, like the other cards. The rain and snow at the window still fall.'
+      ]
+    },
     {
       v: '1.90.0', title: 'Things to do on the map',
       lines: [
