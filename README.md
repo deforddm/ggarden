@@ -1587,6 +1587,21 @@ checks something happens.
   counted, as in v1.66.1. Show everything now rebuilds the card with every
   missed version in full, newest first. `tests1991/news.js` (outside the
   repo; it takes the place of `tests1661/news-short.js` in the full check).
+* **Will it dissolve? (v1.100)** - `GG.Dissolve` (`src/game/dissolve.js`):
+  a glass of warm water, a spoon and six jars (sugar, salt, instant coffee
+  dissolve; sand, flour, pepper do not). Three a day
+  (`GG.answerOrder('dissolve-order', 6)`, at least one of each kind). The
+  guess is dissolves or not; `left(R, t)` is how much of a soluble
+  spoonful still shows while it is stirred, `settle(R, t)` how far an
+  insoluble one has settled (sand sinks, flour clouds and settles, pepper
+  mostly floats). Found like the other stations (thirtieth in
+  `GG.STATIONS`, `stationStamp(29)`, out to 1600 px). Seed-7 world:
+  1320,-460 (east of the house, in the forest, 447 px from the sock walk),
+  worked out at 915 garden frames. +1 a day's tries, +1 for all three
+  right, +1 for one question a day (seven). Card ids `dv-`, and on the
+  `FREE` list. Sources in the file (Science Sparks; Science World;
+  Scientific American with Science Buddies). `tests19100/dissolve.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.99.1';
+  GG.VERSION = '1.100.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.100.0', title: 'Will it dissolve?',
+      lines: [
+        'In the woods east of your house, past the sock walk, there is a little table with a tall glass of warm water, a spoon and six jars: sugar, salt, instant coffee, sand, flour and pepper.',
+        'Every day there are three to try. Before each one, say whether it will dissolve or not, then watch a spoonful go into a fresh glass of warm water and get stirred round.',
+        'It is all about dissolving, and which things are soluble and which are insoluble. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about dissolving, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.99.1', title: 'New things first',
       lines: [

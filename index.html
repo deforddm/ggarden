@@ -798,6 +798,23 @@
       <footer><button class="btn primary grow" data-close="screen-bulb">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.100: will it dissolve? (src/game/dissolve.js fills it) -->
+  <div class="panel hidden" id="screen-dissolve">
+    <div class="sheet">
+      <header><h2>Will It Dissolve?</h2><button class="x" data-close="screen-dissolve">&times;</button></header>
+      <div class="body">
+        <canvas id="dv-stage" width="600" height="400"></canvas>
+        <div id="dv-say"></div>
+        <div id="dv-guess" class="hidden"></div>
+        <div id="dv-pick" class="hidden"></div>
+        <div id="dv-acts"></div>
+        <div class="note" id="dv-note"></div>
+        <div class="favhead">Soluble and insoluble</div>
+        <ul id="dv-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-dissolve">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1838,6 +1855,7 @@
   <script src="src/game/chroma.js"></script>
   <script src="src/game/ramp.js"></script>
   <script src="src/game/bulb.js"></script>
+  <script src="src/game/dissolve.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
