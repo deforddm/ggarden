@@ -225,6 +225,30 @@
   };
   GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice'];
   GG.spotRuns = 0;
+  /* v1.79.1: the next station's spot, worked out now (on the title). Each
+     station waits a few seconds into the garden before it looks for its spot
+     (its _ticks), and it looks only once the ones before it have; so for a
+     moment every station's wait is set aside, the next one in the list looks
+     (the ones before it have already looked, and give the same answers they
+     always do), and the waits are put back. Nothing it uses changes between
+     the title and the garden (the props, the yard, the other things to do),
+     so the spot is the one it would have found there, and in the garden it
+     is simply found waiting. Returns true while there are more to do. */
+  GG._prefound = 0;
+  GG.prefindStations = function () {
+    var L = GG.STATIONS, i = GG._prefound | 0;
+    if (i >= L.length) return false;
+    GG._prefound = i + 1;
+    var S = GG[L[i]];
+    if (S && S.spot && S.spotReady && !S.spotReady() && GG.World && GG.World.props) {
+      var keep = [], j, T;
+      for (j = 0; j < L.length; j++) { T = GG[L[j]]; keep.push(T ? T._ticks : 0); if (T) T._ticks = 1e9; }
+      try { S.spot(); } finally {
+        for (j = 0; j < L.length; j++) { T = GG[L[j]]; if (T) T._ticks = keep[j]; }
+      }
+    }
+    return GG._prefound < L.length;
+  };
   GG.stationStamp = function (n) {
     var m = 0, L = GG.STATIONS;
     for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }

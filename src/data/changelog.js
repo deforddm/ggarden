@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.79.0';
+  GG.VERSION = '1.79.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.79.1', title: 'Settled in before you start',
+      lines: [
+        'Each of the things to do round your house, like the bottle band or the pill bug box, has to find its own clear patch of ground. Until now each one looked for its spot in turn during your first few seconds in the garden, one every second, and each search made that moment a little slower.',
+        'Now they all find their spots while the title is showing, one in each moment, so your first walk is smooth from the start. On a test, the fourteen slow moments in the garden each lost about 3 thousandths of a second, and every spot came out exactly the same.'
+      ]
+    },
     {
       v: '1.79.0', title: 'The pill bug choice box',
       lines: [

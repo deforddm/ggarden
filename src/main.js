@@ -1783,7 +1783,13 @@
     function () {
       var PA = GG.PlayerArt, P = GG.Player;
       if (PA && PA.sprite && GG.playerLook && P) PA.sprite(GG.playerLook(), P.dir || 'down', -1, false, PA._deviceScale(ctx), false);
-    }
+    },
+    /* v1.79.1: and last, one a frame, where each of the things to do round
+       the house will stand (util.js, GG.prefindStations). Each still shows
+       only after its own few seconds in the garden, as before; it is just
+       already worked out by then, from the very same things, so it stands
+       exactly where it would have. */
+    function () { return !!(GG.prefindStations && GG.prefindStations()); }
   ];
 
   /* ---------- loop ---------- */

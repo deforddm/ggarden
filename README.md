@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.79.0)
+## Since v1.24 (to v1.79.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1088,6 +1088,22 @@ checks something happens.
   difference (as the Nuffield guidance says). Sources in the file (Nuffield
   Foundation; Missouri Department of Conservation; Clemson Cooperative
   Extension). `tests179/choice.js` (outside the repo).
+* **Settled in before you start (v1.79.1)** - `GG.prefindStations` (util.js)
+  is the title's last warm step (`WARM_CACHES` in main.js): one station a
+  frame, it sets every station's `_ticks` past its wait, calls that
+  station's `spot()` and puts the ticks back. The props do not change from
+  the title through the first 500 garden frames (`/tmp/propchanges.js`),
+  and earlier stations' spots are cached, so each spot is the one the
+  garden would have found; in the garden each station then takes its cached
+  or key path. Checked: every `GG.STATIONS` spot, `_fallback` and `_under`
+  identical to 1.79.0 after 480 garden frames over ten variants (title 2,
+  5, 14, 18, 25, 60 frames; day 200; seeds 3 and 11; HAB) with
+  `/tmp/allspots3.js`. The fourteen finder frames in the garden (frames 44
+  to 434) lost their 1 to 6 ms extra (`/tmp/finderprof.js`); the title's 60
+  frames total about the same (478 to 488 ms, none newly over 16 ms).
+  `/tmp/stamptoggle.js` gives the same spots at every step; only the
+  `_under` counts of stations not yet shown are known sooner, and `collect`
+  does not use them until `spot()` returns the place.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
