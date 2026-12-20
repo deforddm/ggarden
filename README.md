@@ -1791,6 +1791,21 @@ checks something happens.
   once, as before. In jsdom the Bug Book opened in about 20 ms instead of
   about 100 (270 the first time). `tests19171/lazythumbs.js` (outside the
   repo) checks that every thumbnail comes out exactly as before.
+* **The shape race (v1.108)** - `GG.ShapeRace` (`src/game/shaperace.js`): two
+  tall jars of water and lumps of modelling clay, the same amount each:
+  `SHAPES` torpedo, ball, folded pancake and flat pancake, each with its fall
+  time (1.7, 2.2, 2.9 and 3.8 s; the game's own model, not measured). Four
+  `RACES`, each a shape in the left jar and one in the right; each day three
+  of them (`GG.answerOrder('shaperace-order', 4)`). She says which reaches
+  the bottom first, or both together (never right: `winner(R)` is 'L' or
+  'R'); `lumpAt(shape, t)` drops each lump (a moment speeding up, then a
+  steady speed; the flat pancake wobbles). Found with `GG.tableSpot(this,
+  36, 300, -1180, 2, true, true)`. Seed-7 world: -1040,1480 (south-west of
+  the house, in the meadow just south of the Cattail Marsh, 728 px from the
+  density tower), worked out at 1125 garden frames. +1 a day's three, +1
+  when all three were right, +1 for one question a day (seven). Card ids
+  `sr-`, and on the `FREE` list. Sources in the file (Oak National Academy,
+  two lessons). `tests19180/shaperace.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

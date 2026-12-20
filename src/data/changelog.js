@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.107.1';
+  GG.VERSION = '1.108.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.108.0', title: 'The shape race',
+      lines: [
+        'Far to the south-west of your house, in the meadow just south of the Cattail Marsh, there is a table with two tall jars of water and some lumps of orange modelling clay, each the same amount of clay but a different shape: a ball, a pointed torpedo, a flat pancake and a pancake folded in half.',
+        'Every day there are three races. Two shapes are dropped into the jars at the same moment. Before each race, say which will reach the bottom first, or whether they will get there together. Then let go and see.',
+        'It is all about water resistance, and why a streamlined shape slips through the water. Each day\u2019s three races are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about water resistance, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.107.1', title: 'A quicker Bug Book',
       lines: [

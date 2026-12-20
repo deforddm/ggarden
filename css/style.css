@@ -2168,3 +2168,17 @@ ul.tips li{margin-bottom:3px}
 #mk-note{margin:0 2px 8px}
 #mk-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #mk-facts li{margin-bottom:4px}
+#sr-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#sr-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sr-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sr-guess .btn{flex:1 1 30%}
+#sr-guess .btn.wide{flex:1 1 100%}
+#sr-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sr-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sr-pick .btn{flex:1 1 100%}
+#sr-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sr-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sr-acts .btn{flex:1 1 0}
+#sr-note{margin:0 2px 8px}
+#sr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sr-facts li{margin-bottom:4px}

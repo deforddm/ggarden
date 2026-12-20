@@ -2170,6 +2170,20 @@ ul.tips li{margin-bottom:3px}
 #mk-note{margin:0 2px 8px}
 #mk-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #mk-facts li{margin-bottom:4px}
+#sr-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#sr-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sr-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sr-guess .btn{flex:1 1 30%}
+#sr-guess .btn.wide{flex:1 1 100%}
+#sr-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sr-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sr-pick .btn{flex:1 1 100%}
+#sr-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sr-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sr-acts .btn{flex:1 1 0}
+#sr-note{margin:0 2px 8px}
+#sr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sr-facts li{margin-bottom:4px}
 
 </style>
 <div id="app">
@@ -3072,6 +3086,23 @@ ul.tips li{margin-bottom:3px}
         <ul id="mk-facts"></ul>
       </div>
       <footer><button class="btn primary grow" data-close="screen-bugkey">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.108: the shape race (src/game/shaperace.js fills it) -->
+  <div class="panel hidden" id="screen-shaperace">
+    <div class="sheet">
+      <header><h2>The Shape Race</h2><button class="x" data-close="screen-shaperace">&times;</button></header>
+      <div class="body">
+        <canvas id="sr-stage" width="600" height="400"></canvas>
+        <div id="sr-say"></div>
+        <div id="sr-guess" class="hidden"></div>
+        <div id="sr-pick" class="hidden"></div>
+        <div id="sr-acts"></div>
+        <div class="note" id="sr-note"></div>
+        <div class="favhead">Water resistance</div>
+        <ul id="sr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-shaperace">Back to the garden</button></footer>
     </div>
   </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
@@ -4160,7 +4191,7 @@ if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q
 }
 return true;
 };
-GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey'];
+GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace'];
 GG.spotRuns = 0;
 GG._prefound = 0;
 GG.prefindStations = function () {
@@ -5840,8 +5871,16 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.107.1';
+GG.VERSION = '1.108.0';
 GG.CHANGELOG = [
+{
+v: '1.108.0', title: 'The shape race',
+lines: [
+'Far to the south-west of your house, in the meadow just south of the Cattail Marsh, there is a table with two tall jars of water and some lumps of orange modelling clay, each the same amount of clay but a different shape: a ball, a pointed torpedo, a flat pancake and a pancake folded in half.',
+'Every day there are three races. Two shapes are dropped into the jars at the same moment. Before each race, say which will reach the bottom first, or whether they will get there together. Then let go and see.',
+'It is all about water resistance, and why a streamlined shape slips through the water. Each day\u2019s three races are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about water resistance, worth a sparkle too.'
+]
+},
 {
 v: '1.107.1', title: 'A quicker Bug Book',
 lines: [
@@ -65016,7 +65055,7 @@ var PLACES = [
 ['IceArt', 'the ice art table'], ['Stash', 'the squirrel\u2019s stash'], ['Compost', 'the compost heap'],
 ['Beaks', 'the beak buffet'], ['Bark', 'the bark rubbing tree'], ['Socks', 'the sock walk'],
 ['Wind', 'the wind watch'], ['Moss', 'the water bear hunt'], ['Bean', 'the bean jar'],
-['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key']
+['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race']
 ];
 GG.COMPASS_FACTS = [
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -75864,6 +75903,352 @@ line(c, p[0] + nx, p[1] + ny, p[0] - nx, p[1] - ny);
 MK.DRAW = DRAW;
 })(window.GG = window.GG || {});
 
+/* ==== src/game/shaperace.js ==== */
+(function (GG) {
+'use strict';
+var TAU = Math.PI * 2;
+var WAIT = 1125;
+var CW = 600, CH = 400;
+var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var SHAPES = {
+torpedo: { name: 'the torpedo', fall: 1.7 },
+ball: { name: 'the ball', fall: 2.2 },
+folded: { name: 'the folded pancake', fall: 2.9 },
+pancake: { name: 'the flat pancake', fall: 3.8 }
+};
+var RACES = [
+{ id: 'ball_torpedo', name: 'Ball and torpedo', L: 'ball', R: 'torpedo',
+says: 'The torpedo gets there first. Its pointed, streamlined shape pushes less water out of its way, so there is less water resistance on it.' },
+{ id: 'torpedo_pancake', name: 'Torpedo and pancake', L: 'torpedo', R: 'pancake',
+says: 'The torpedo gets there first, and the pancake wobbles down slowly. The flat pancake has a big surface pushing on the water, so there is much more water resistance on it.' },
+{ id: 'pancake_ball', name: 'Pancake and ball', L: 'pancake', R: 'ball',
+says: 'The ball gets there first. The same clay squashed flat has a much bigger surface to push against the water, and a greater surface area means more water resistance.' },
+{ id: 'folded_pancake', name: 'Folded and flat', L: 'folded', R: 'pancake',
+says: 'The folded pancake gets there first. Folded in half, it has a smaller surface pushing on the water than when it is flat, so there is less water resistance on it.' }
+];
+var QS = [
+{ id: 'what', q: 'What is water resistance?',
+opts: ['A force that slows things moving through water', 'A kind of magnet under the water', 'How heavy the water is'], right: 0,
+why: 'Water resistance is a kind of friction between the water and the surface of something moving through it, and it slows it down.' },
+{ id: 'where', q: 'Which part of a moving thing does water resistance act on?',
+opts: ['Its surface', 'Only the middle of it', 'Its colour'], right: 0,
+why: 'Water resistance acts on the surface of the thing that is moving through the water.' },
+{ id: 'area', q: 'Which has more water resistance on it?',
+opts: ['A big flat surface moving through the water', 'A small surface moving through the water', 'They always have the same'], right: 0,
+why: 'A greater surface area on a moving thing can increase water resistance.' },
+{ id: 'stream', q: 'What does streamlined mean?',
+opts: ['Shaped to move through water or air more easily', 'Painted with long stripes', 'Very heavy'], right: 0,
+why: 'A streamlined thing is shaped to reduce the drag on it, so it moves through water or air more easily.' },
+{ id: 'air', q: 'What is the drag on something moving through air called?',
+opts: ['Air resistance', 'Water resistance', 'Gravity'], right: 0,
+why: 'The drag on something moving through air is called air resistance, and through water it is called water resistance.' },
+{ id: 'speed', q: 'What happens to the drag on something as it moves faster?',
+opts: ['It gets bigger', 'It gets smaller', 'It stays just the same'], right: 0,
+why: 'The drag on something moving through a liquid or a gas gets bigger as it moves faster.' },
+{ id: 'same', q: 'Does everything moving through water have the same water resistance on it?',
+opts: ['No, its size and shape make a difference', 'Yes, always the same', 'Only things that float have any'], right: 0,
+why: 'It is a mistake to think everything has the same water resistance: the size and shape of a thing make a difference.' }
+];
+GG.SHAPE_FACTS = [
+'Water resistance is a force that slows things down as they move through water. It acts between the water and the surface of the moving thing.',
+'Drag is the force on something moving through a liquid or a gas, as it pushes them out of its way. In water it is called water resistance, and in air, air resistance.',
+'A greater surface area on a moving thing can increase water resistance, so a flat shape falls through water more slowly than a ball of the same clay.',
+'A streamlined shape is one made to reduce the drag on it, so it moves through water or air more easily.',
+'The faster something moves through water or air, the bigger the drag on it.',
+'Not everything has the same water resistance on it: its size and shape make a difference. A submarine moving through the sea has water resistance on it too.',
+'Try it with a grown-up: make two lumps of modelling clay the same size, roll one into a ball and squash the other flat, and drop them together into two tall jars of water. Which reaches the bottom first?'
+];
+function day() { return GG.Time ? GG.Time.day : 0; }
+function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
+function raceOf(id) { for (var i = 0; i < RACES.length; i++) if (RACES[i].id === id) return RACES[i]; return null; }
+function order() {
+var o = GG.answerOrder ? GG.answerOrder('shaperace-order', RACES.length) : [0, 1, 2, 3];
+return o.slice(0, 3).map(function (k) { return RACES[k]; });
+}
+function winner(R) { return SHAPES[R.L].fall < SHAPES[R.R].fall ? 'L' : 'R'; }
+function guesses(R) {
+return [['L', cap(SHAPES[R.L].name) + ' first'], ['R', cap(SHAPES[R.R].name) + ' first'], ['same', 'Both at the same time']];
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+var JL = 190, JR = 410, TOP = 78, BOT = 322, JW = 46;
+var HOLD = 2.4;
+function runTime(R) { return Math.max(SHAPES[R.L].fall, SHAPES[R.R].fall) + 0.5; }
+function lumpAt(shape, t) {
+var S = SHAPES[shape], f = Math.max(0, Math.min(1, t / S.fall));
+var k = f < 0.12 ? (f * f) / 0.24 : 0.06 + (f - 0.12) * (0.94 / 0.88);
+var y = TOP - 26 + (BOT - 14 - (TOP - 26)) * Math.min(1, k);
+var wob = shape === 'pancake' && f > 0.1 && f < 1 ? Math.sin(t * 5.2) : 0;
+return [y, wob * 7, wob * 0.35];
+}
+var SR = GG.ShapeRace = {
+v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, shaperace: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
+SHAPES: SHAPES, RACES: RACES, QS: QS, HOLD: HOLD,
+order: order, winner: winner, guesses: guesses, lumpAt: lumpAt, runTime: runTime,
+data: function () {
+var d = GG.Save.data;
+if (!d.shaperace || typeof d.shaperace !== 'object') d.shaperace = {};
+var s = d.shaperace;
+if (!s.q || typeof s.q !== 'object') s.q = {};
+if (!(s.days >= 0)) s.days = 0;
+if (!(s.right >= 0)) s.right = 0;
+if (!(s.best >= 0)) s.best = 0;
+if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
+return s;
+},
+got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+nextRace: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
+score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === winner(O[i])) n++; return n; },
+spotReady: function () { return this._ticks >= WAIT; },
+spot: function () { return GG.tableSpot(this, 36, 300, -1180, 2, true, true); },
+at: function (x, y) {
+var s = this.spot();
+return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
+},
+labelOf: function () { return ['RACE', 'shape race']; },
+promptOf: function () {
+return this.canStart() ? 'Tap to try the shape race' : 'Tap to look at today\u2019s shape races';
+},
+sprite: function () {
+if (this._spr) return this._spr;
+var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
+cv.width = 52 * S; cv.height = 54 * S;
+var c = cv.getContext('2d');
+if (c) {
+c.setTransform(S, 0, 0, S, OX * S, OY * S);
+c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
+c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+[-9, 5].forEach(function (x) {
+c.fillStyle = 'rgba(200,230,245,0.55)'; c.fillRect(x - 4, -40, 8, 26);
+c.fillStyle = 'rgba(120,180,220,0.55)'; c.fillRect(x - 4, -34, 8, 20);
+c.strokeStyle = 'rgba(110,140,160,0.9)'; c.lineWidth = 0.7; c.strokeRect(x - 4, -40, 8, 26);
+});
+c.fillStyle = '#e06a4a'; ell(c, -9, -24, 2, 2);
+c.fillStyle = '#e06a4a'; ell(c, 5, -30, 3, 1);
+c.fillStyle = '#4a9ad0'; ell(c, 15, -16, 2.4, 2);
+}
+this._spr = cv;
+return cv;
+},
+drawEntry: function (c, d, cam) {
+var s = this.spot();
+if (!s) return;
+var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
+c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
+if (this.busy()) {
+var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
+c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
+var sx = x, sy = y - 54;
+c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+}
+},
+open: function () {
+this.bind();
+this.open_ = true;
+this.fit();
+this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
+this.render();
+GG.UI.open('screen-shaperace');
+var body = document.querySelector('#screen-shaperace .body');
+if (body) body.scrollTop = 0;
+this.loop();
+},
+still: function () { return this.v.stage !== 'run'; },
+guess: function (id) {
+var v = this.v, R = this.nextRace();
+if (!v || v.stage !== 'guess' || !R || ['L', 'R', 'same'].indexOf(id) < 0 || !this.canStart()) return;
+var D = this.data();
+if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
+D.got[R.id] = id;
+GG.Save.save();
+v.stage = 'run'; v.run = R; v.runT0 = Date.now(); v.last = R.id; v.told = false;
+if (GG.Sfx.click) GG.Sfx.click();
+this.render();
+},
+tell: function () {
+var v = this.v, R = v && v.run;
+if (!v || !R || v.told) return;
+v.told = true;
+var said = this.got()[R.id], right = said === winner(R);
+v.said = (right ? 'Just as you said! ' : (said === 'same' ? 'Not together: one is faster. ' : 'Not what you said. ')) + R.says;
+this.say(v.said);
+},
+finished: function () {
+var v = this.v, R = v && v.run;
+if (!v || v.stage !== 'run' || !R) return;
+this.tell();
+v.run = null;
+if (!this.nextRace()) this.finish();
+else v.stage = 'guess';
+this.render(true);
+},
+finish: function () {
+var v = this.v, D = this.data(), G = this.got();
+if (this.doneToday()) return;
+var n = this.score(G), all = n === 3, pay = PAY_DAY + (all ? PAY_GUESS : 0);
+D.days++; D.day = day();
+if (all) D.right++;
+if (n > D.best) D.best = n;
+GG.Save.data.sparkles += pay;
+if (GG.Sfx.coin) GG.Sfx.coin();
+if (GG.UI.refreshHud) GG.UI.refreshHud();
+GG.Save.save();
+v.stage = 'done';
+v.said = (v.said ? v.said + ' ' : '') + 'That is all three races. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
+},
+answer: function (k) {
+var v = this.v, Q = v && v.asked;
+if (!v || !Q) return;
+var D = this.data();
+if (k !== Q.right) {
+v.wrong[k] = 1;
+if (GG.Sfx.click) GG.Sfx.click();
+this.say('Not quite. ' + Q.why);
+this.renderButtons();
+return;
+}
+D.q[Q.id] = 1;
+GG.Save.data.sparkles += PAY_Q;
+if (GG.Sfx.coin) GG.Sfx.coin();
+if (GG.UI.refreshHud) GG.UI.refreshHud();
+GG.Save.save();
+v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
+v.asked = null; v.wrong = {};
+this.render(true);
+},
+render: function (keepSay) {
+var v = this.v;
+if (!this.open_ || !v) return;
+var D = this.data();
+if (v.stage === 'done' && D.day === day() && !v.asked) {
+var Q = null, j;
+if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
+else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
+v.asked = Q;
+}
+var R = this.nextRace(), G0 = this.got(), n = R ? order().filter(function (T) { return T.id in G0; }).length + 1 : 0;
+var ask = R ? (n === 1 ? ' Every lump is the same amount of modelling clay, so they all weigh the same: only their shapes are different.' : '') +
+' Race ' + n + ' of 3: ' + SHAPES[R.L].name + ' in the left jar, and ' + SHAPES[R.R].name + ' in the right. Which will reach the bottom first?' : '';
+if (v.stage === 'run') this.say('Let go! Down they go\u2026');
+else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about water resistance:' : '')));
+else if (v.stage === 'guess') this.say(ask.slice(1));
+else if (v.stage === 'done') this.say(v.asked ? 'And a question about water resistance:' : 'Those were today\u2019s races. Come back tomorrow to race again.');
+this.renderButtons();
+var note = GG.$('sr-note');
+if (note) {
+var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
+note.textContent = 'Days of races: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
+}
+var fl = GG.$('sr-facts');
+if (fl && !fl.children.length) GG.SHAPE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
+},
+renderButtons: function () {
+var self = this, v = this.v;
+var gs = GG.$('sr-guess'), pick = GG.$('sr-pick'), acts = GG.$('sr-acts');
+[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
+if (gs) {
+var R = v.stage === 'guess' && this.nextRace();
+gs.classList.toggle('hidden', !R);
+if (R) guesses(R).forEach(function (G) { add(gs, G[1], '', function () { self.guess(G[0]); }); });
+}
+var Q = v.asked;
+if (pick) {
+pick.classList.toggle('hidden', !Q);
+if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
+if (Q) GG.answerOrder('shaperace-q-' + Q.id, Q.opts.length).forEach(function (k) {
+var o = Q.opts[k];
+var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
+b.disabled = !!v.wrong[k];
+});
+}
+if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-shaperace'); self.close(); });
+function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+},
+draw: function () {
+var v = this.v, cv = GG.$('sr-stage');
+if (!v || !cv) return;
+var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+if (!c) return;
+c.setTransform(dpr, 0, 0, dpr, 0, 0);
+var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+c.fillStyle = '#f1ead8'; c.fillRect(0, 0, CW, CH);
+c.fillStyle = 'rgba(160,130,80,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
+c.fillStyle = '#c49a68'; c.fillRect(0, BOT + 14, CW, CH - BOT - 14);
+c.fillStyle = '#a87c50'; c.fillRect(0, BOT + 14, CW, 4);
+var R = v.run || (v.stage === 'guess' ? this.nextRace() : null), running = v.stage === 'run' && v.run, t = -1;
+if (!R && v.last) R = raceOf(v.last);
+if (!R) R = order()[0];
+var RT = runTime(R);
+if (running) {
+var el = (now - v.runT0) / 1000;
+t = Math.min(el, RT);
+if (el >= RT) this.tell();
+if (el >= RT + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+} else if (v.last === R.id && v.runT0) t = RT;
+var fresh = t < 0, ended = !fresh && t >= RT;
+[[JL, R.L], [JR, R.R]].forEach(function (J) {
+var x = J[0];
+c.fillStyle = 'rgba(225,240,248,0.9)'; c.fillRect(x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
+c.fillStyle = 'rgba(120,180,225,0.55)'; c.fillRect(x - JW, TOP, JW * 2, BOT - TOP + 14);
+c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - JW + 6, TOP - 30, 7, BOT - TOP + 40);
+c.strokeStyle = 'rgba(90,120,140,0.9)'; c.lineWidth = 3; c.strokeRect(x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
+c.fillStyle = 'rgba(90,150,200,0.7)'; c.fillRect(x - JW, TOP - 1, JW * 2, 3);
+var P = lumpAt(J[1], fresh ? 0 : t);
+drawLump(c, J[1], x + P[1], fresh ? TOP - 26 : P[0], P[2]);
+if (ended && winner(R) === (x === JL ? 'L' : 'R')) {
+c.strokeStyle = '#6a5a44'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + JW + 10, BOT + 12); c.lineTo(x + JW + 10, BOT - 24); c.stroke();
+c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(x + JW + 10, BOT - 24); c.lineTo(x + JW + 28, BOT - 18); c.lineTo(x + JW + 10, BOT - 12); c.closePath(); c.fill();
+}
+});
+c.fillStyle = '#f4e8b0'; c.fillRect(290, TOP, 20, BOT - TOP + 14);
+c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1; c.beginPath();
+for (i = 0; TOP + i <= BOT + 14; i += 12) { var hi = i % 60 === 0 ? 10 : 5; c.moveTo(290, TOP + i + 0.5); c.lineTo(290 + hi, TOP + i + 0.5); }
+c.stroke();
+c.textAlign = 'center'; c.textBaseline = 'middle';
+c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
+c.fillText(cap(SHAPES[R.L].name), JL, BOT + 36); c.fillText(cap(SHAPES[R.R].name), JR, BOT + 36);
+if (ended) { c.fillStyle = '#3e5a2a'; c.fillText(cap(SHAPES[winner(R) === 'L' ? R.L : R.R].name) + ' got there first', CW / 2, BOT + 60); }
+var G = this.got(), O = order();
+c.font = '800 12px Nunito, sans-serif';
+for (i = 0; i < O.length; i++) {
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
+c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17);
+if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
+}
+if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+},
+bind: function () {
+if (this._bound) return;
+this._bound = true;
+var self = this;
+document.querySelectorAll('[data-close="screen-shaperace"]').forEach(function (e) {
+e.addEventListener('click', function () { self.close(); });
+});
+if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
+},
+init: function () { this.bind(); }
+};
+GG.tableBase(SR, { key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+function drawLump(c, shape, x, y, a) {
+c.save(); c.translate(x, y); c.rotate(a || 0);
+c.fillStyle = '#e06a4a';
+if (shape === 'ball') { ell(c, 0, 0, 13, 13); }
+else if (shape === 'torpedo') {
+c.beginPath(); c.moveTo(0, 22); c.quadraticCurveTo(10, 4, 8, -10); c.quadraticCurveTo(6, -18, 0, -19); c.quadraticCurveTo(-6, -18, -8, -10); c.quadraticCurveTo(-10, 4, 0, 22); c.closePath(); c.fill();
+}
+else if (shape === 'pancake') { ell(c, 0, 0, 30, 5); }
+else { c.beginPath(); c.moveTo(-16, -4); c.quadraticCurveTo(0, -12, 16, -4); c.lineTo(16, 3); c.quadraticCurveTo(0, -4, -16, 3); c.closePath(); c.fill(); ell(c, 0, 2, 16, 5); }
+c.fillStyle = 'rgba(255,255,255,0.3)';
+if (shape === 'ball') ell(c, -4, -5, 4, 3); else if (shape === 'torpedo') ell(c, -3, -8, 2, 5); else ell(c, -8, -2, 8, 1.5);
+c.restore();
+}
+void SR;
+})(window.GG = window.GG || {});
+
 /* ==== src/game/snow.js ==== */
 (function (GG) {
 'use strict';
@@ -76790,7 +77175,7 @@ self.catchOne();
 'use strict';
 var $ = GG.$;
 var FREE = {};
-['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
+['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
 ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
 FREE['screen-iceart'] = ['ic-stage'];
 ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
@@ -81974,7 +82359,7 @@ Bean: 'BEAN_FACTS', Bottle: 'BOTTLE_FACTS', Prism: 'PRISM_FACTS', Compass: 'COMP
 Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
 Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
 Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS'
+Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS'
 };
 var COUNTS = ['days', 'n', 'rounds', 'walks', 'races', 'dips', 'jars'];
 var TRY = /^(Try it|Try this|Only use|Ask a grown-up|Ask an adult)/;
@@ -82929,6 +83314,7 @@ if (GG.Torch) GG.Torch.update(dt);
 if (GG.Mirror) GG.Mirror.update(dt);
 if (GG.Parts) GG.Parts.update(dt);
 if (GG.BugKey) GG.BugKey.update(dt);
+if (GG.ShapeRace) GG.ShapeRace.update(dt);
 if (GG.UnderSnow) GG.UnderSnow.update(dt);
 if (GG.Flakes) GG.Flakes.update(dt);
 GG.Input.blockedFn = _blockedWorld;
@@ -82994,6 +83380,7 @@ else if (GG.Torch && GG.Torch.at(tap.x, tap.y)) { var torch0 = GG.Torch.front();
 else if (GG.Mirror && GG.Mirror.at(tap.x, tap.y)) { var mirror0 = GG.Mirror.front(); GG.Input.walkTo(mirror0.x, mirror0.y); }
 else if (GG.Parts && GG.Parts.at(tap.x, tap.y)) { var parts0 = GG.Parts.front(); GG.Input.walkTo(parts0.x, parts0.y); }
 else if (GG.BugKey && GG.BugKey.at(tap.x, tap.y)) { var mk0 = GG.BugKey.front(); GG.Input.walkTo(mk0.x, mk0.y); }
+else if (GG.ShapeRace && GG.ShapeRace.at(tap.x, tap.y)) { var sr0 = GG.ShapeRace.front(); GG.Input.walkTo(sr0.x, sr0.y); }
 else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
 else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
 else if ((tapScope = scopeAt(tap.x, tap.y))) { GG.Input.walkTo(tapScope.x, tapScope.y + 26); wantScope = tapScope; }
@@ -83380,6 +83767,11 @@ var mkAt = (GG.BugKey && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt &
 if (mkAt && GG.Critters.catchableNear(P, 34)) mkAt = null;
 if (mkAt && pickable && pickable === GG.Orchard.wanted) mkAt = null;
 if (mkAt) { pickable = null; yardAt = null; }
+var srAt = (GG.ShapeRace && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+!GG.Friends.busy && !GG.Friends.riding) ? GG.ShapeRace.near(P) : null;
+if (srAt && GG.Critters.catchableNear(P, 34)) srAt = null;
+if (srAt && pickable && pickable === GG.Orchard.wanted) srAt = null;
+if (srAt) { pickable = null; yardAt = null; }
 lastPickable = pickable;
 var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
 if (GG.Fetch) GG.Fetch.update(dt, P);
@@ -83477,6 +83869,7 @@ if (torchAt) { GG.Torch.act(torchAt); return; }
 if (mirrorAt) { GG.Mirror.act(mirrorAt); return; }
 if (partsAt) { GG.Parts.act(partsAt); return; }
 if (mkAt) { GG.BugKey.act(mkAt); return; }
+if (srAt) { GG.ShapeRace.act(srAt); return; }
 if (yardAt) { visitYard(yardAt); return; }
 if (pickable) { pickFruit(pickable); return; }
 if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -83575,8 +83968,9 @@ GG.UI.prompt(atDoor ? 'Tap to go inside'
 : (mirrorAt ? GG.Mirror.promptOf()
 : (partsAt ? GG.Parts.promptOf()
 : (mkAt ? GG.BugKey.promptOf()
+: (srAt ? GG.ShapeRace.promptOf()
 : (yardAt ? GG.Yard.promptOf(yardAt)
-: (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+: (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
 if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
 else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
 else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -83652,6 +84046,7 @@ else if (torchAt) { var torchl = GG.Torch.labelOf(); setActionLabel(torchl[0], t
 else if (mirrorAt) { var mirrorl = GG.Mirror.labelOf(); setActionLabel(mirrorl[0], mirrorl[1]); }
 else if (partsAt) { var partsl = GG.Parts.labelOf(); setActionLabel(partsl[0], partsl[1]); }
 else if (mkAt) { var mkl = GG.BugKey.labelOf(); setActionLabel(mkl[0], mkl[1]); }
+else if (srAt) { var srl = GG.ShapeRace.labelOf(); setActionLabel(srl[0], srl[1]); }
 else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
 else if (pickable) {
 var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -83738,6 +84133,7 @@ if (GG.Torch) GG.Torch.collect(drawables, cam);
 if (GG.Mirror) GG.Mirror.collect(drawables, cam);
 if (GG.Parts) GG.Parts.collect(drawables, cam);
 if (GG.BugKey) GG.BugKey.collect(drawables, cam);
+if (GG.ShapeRace) GG.ShapeRace.collect(drawables, cam);
 drawables.sort(byY);
 var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
 for (var j = 0; j < drawables.length; j++) {
@@ -83849,6 +84245,8 @@ GG.Mirror.drawEntry(ctx, d, cam);
 GG.Parts.drawEntry(ctx, d, cam);
 } else if (d.bugkey) {
 GG.BugKey.drawEntry(ctx, d, cam);
+} else if (d.shaperace) {
+GG.ShapeRace.drawEntry(ctx, d, cam);
 } else if (d.nest) {
 var nt = d.nest.t;
 GG.Nests.drawEntry(ctx, d, cam, seen && TALL[nt.type] && Math.abs(nt.x - P.x) < nt.r * 0.95 && nt.y - ply < nt.r * 2.4 && nt.y > ply);
@@ -85056,6 +85454,7 @@ if (GG.Torch) GG.Torch.init();
 if (GG.Mirror) GG.Mirror.init();
 if (GG.Parts) GG.Parts.init();
 if (GG.BugKey) GG.BugKey.init();
+if (GG.ShapeRace) GG.ShapeRace.init();
 if (GG.Today) GG.Today.init();
 if (GG.Notebook) GG.Notebook.init();
 if (GG.Quiz) GG.Quiz.init();

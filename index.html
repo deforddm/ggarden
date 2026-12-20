@@ -917,6 +917,23 @@
       <footer><button class="btn primary grow" data-close="screen-bugkey">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.108: the shape race (src/game/shaperace.js fills it) -->
+  <div class="panel hidden" id="screen-shaperace">
+    <div class="sheet">
+      <header><h2>The Shape Race</h2><button class="x" data-close="screen-shaperace">&times;</button></header>
+      <div class="body">
+        <canvas id="sr-stage" width="600" height="400"></canvas>
+        <div id="sr-say"></div>
+        <div id="sr-guess" class="hidden"></div>
+        <div id="sr-pick" class="hidden"></div>
+        <div id="sr-acts"></div>
+        <div class="note" id="sr-note"></div>
+        <div class="favhead">Water resistance</div>
+        <ul id="sr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-shaperace">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1965,6 +1982,7 @@
   <script src="src/game/mirror.js"></script>
   <script src="src/game/parts.js"></script>
   <script src="src/game/bugkey.js"></script>
+  <script src="src/game/shaperace.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
