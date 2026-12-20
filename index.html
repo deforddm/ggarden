@@ -849,6 +849,23 @@
       <footer><button class="btn primary grow" data-close="screen-soak">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.103: the torch test (src/game/torch.js fills it) -->
+  <div class="panel hidden" id="screen-torch">
+    <div class="sheet">
+      <header><h2>The Torch Test</h2><button class="x" data-close="screen-torch">&times;</button></header>
+      <div class="body">
+        <canvas id="lt-stage" width="600" height="400"></canvas>
+        <div id="lt-say"></div>
+        <div id="lt-guess" class="hidden"></div>
+        <div id="lt-pick" class="hidden"></div>
+        <div id="lt-acts"></div>
+        <div class="note" id="lt-note"></div>
+        <div class="favhead">Transparent, translucent and opaque</div>
+        <ul id="lt-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-torch">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1892,6 +1909,7 @@
   <script src="src/game/dissolve.js"></script>
   <script src="src/game/magnet.js"></script>
   <script src="src/game/soak.js"></script>
+  <script src="src/game/torch.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

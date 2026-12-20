@@ -1651,6 +1651,23 @@ checks something happens.
   and `1 << i` wraps from i = 32); plain doubles, exact to 2^53, so nothing
   is allocated each frame. Spots unchanged. `tests19121/stamp.js` (outside
   the repo).
+* **The torch test (v1.103)** - `GG.Torch` (`src/game/torch.js`): a torch,
+  a sheet in a holder and a white screen, in a little dark tent. Eight
+  sheets (glass and cling film transparent; tissue, waxed and printer
+  paper translucent; cardboard, wood and kitchen foil opaque); three a day
+  (`GG.answerOrder('torch-order', 8)`, never all one kind). Three guesses:
+  all of it clearly, some but blurry, none at all. `reachAt(R, t)` takes
+  the beam to the sheet and, if any light gets through (`through(R)`: 1,
+  0.4 or 0), on to the screen; `glowAt` is how bright the middle of the
+  screen gets. Found like the other stations (thirty-third in
+  `GG.STATIONS`, `stationStamp(32)`, out to 1600 px), and also kept clear
+  of the logs and stones in `GG.Under` (its first spot had a log beside
+  it, so the button there said LOOK). Seed-7 world: -660,-1320 (north-west
+  of the house, in the meadow, 321 px from the bulb tester and 322 px
+  from the helicopter drop), worked out at 1005 garden frames. +1 a day's
+  tries, +1 for all three right, +1 for one question a day (seven). Card
+  ids `lt-`, and on the `FREE` list. Sources in the file (Oak National
+  Academy; Science Buddies). `tests19130/torch.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.102.1';
+  GG.VERSION = '1.103.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.103.0', title: 'The torch test',
+      lines: [
+        'In the meadow far to the north-west of your house, between the helicopter drop and the bulb tester, there is a little dark tent with a torch, a holder and a white screen inside.',
+        'Every day there are three sheets to test, out of eight, like glass, tissue paper, cardboard or kitchen foil. Before each one, say how much of the torch\u2019s light will get through: all of it, clearly; some, but blurry; or none at all. Then switch the torch on and see.',
+        'It is all about transparent, translucent and opaque materials. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about light, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.102.1', title: 'Room for more',
       lines: [
