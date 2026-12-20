@@ -581,6 +581,24 @@
       <footer><button class="btn primary grow" data-close="screen-soil">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.82: the ice melt race (src/game/melt.js fills it) -->
+  <div class="panel hidden" id="screen-melt">
+    <div class="sheet">
+      <header><h2>The Ice Melt Race</h2><button class="x" data-close="screen-melt">&times;</button></header>
+      <div class="body">
+        <canvas id="mr-stage" width="600" height="400"></canvas>
+        <div id="mr-say"></div>
+        <div id="mr-make" class="hidden"></div>
+        <div id="mr-guess" class="hidden"></div>
+        <div id="mr-pick" class="hidden"></div>
+        <div id="mr-acts"></div>
+        <div class="note" id="mr-note"></div>
+        <div class="favhead">Why salt melts ice</div>
+        <ul id="mr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-melt">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.80: spore prints (src/game/spores.js fills it) -->
   <div class="panel hidden" id="screen-spores">
     <div class="sheet">
@@ -1557,6 +1575,7 @@
 <script src="src/game/choice.js"></script>
 <script src="src/game/spores.js"></script>
 <script src="src/game/soil.js"></script>
+<script src="src/game/melt.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.81.1';
+  GG.VERSION = '1.82.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.82.0', title: 'The ice melt race',
+      lines: [
+        'In the meadow west of your house there is a little table with a tray of four ice cubes and three shakers: salt, sugar and sand.',
+        'Take the tray indoors and choose a place for the race: the sunny windowsill or the shady shelf. Sprinkle salt on one cube, sugar on the next and sand on the third, and leave the fourth plain. Then say which cube will melt away first, and watch the race on the stopwatch.',
+        'Each day\u2019s race is worth a sparkle, picking the winner beforehand is worth one more, and after each race there is a question about ice and salt, worth a sparkle too. Try both places: the sand cube does something different in the sunshine.'
+      ]
+    },
     {
       v: '1.81.1', title: 'Smoother nests on the title',
       lines: [

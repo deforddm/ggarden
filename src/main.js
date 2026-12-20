@@ -290,6 +290,7 @@
     if (GG.Choice) GG.Choice.update(dt);         // v1.79: the pill bug choice box
     if (GG.Spores) GG.Spores.update(dt);         // v1.80: spore prints
     if (GG.Soil) GG.Soil.update(dt);         // v1.81: the soil jar
+    if (GG.Melt) GG.Melt.update(dt);         // v1.82: the ice melt race
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -354,6 +355,7 @@
       else if (GG.Choice && GG.Choice.at(tap.x, tap.y)) { var pb0 = GG.Choice.front(); GG.Input.walkTo(pb0.x, pb0.y); }
       else if (GG.Spores && GG.Spores.at(tap.x, tap.y)) { var spr0 = GG.Spores.front(); GG.Input.walkTo(spr0.x, spr0.y); }
       else if (GG.Soil && GG.Soil.at(tap.x, tap.y)) { var sj0 = GG.Soil.front(); GG.Input.walkTo(sj0.x, sj0.y); }
+      else if (GG.Melt && GG.Melt.at(tap.x, tap.y)) { var mr0 = GG.Melt.front(); GG.Input.walkTo(mr0.x, mr0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -700,6 +702,11 @@
     if (soilAt && GG.Critters.catchableNear(P, 34)) soilAt = null;
     if (soilAt && pickable && pickable === GG.Orchard.wanted) soilAt = null;
     if (soilAt) { pickable = null; yardAt = null; }
+    var meltAt = (GG.Melt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Melt.near(P) : null;
+    if (meltAt && GG.Critters.catchableNear(P, 34)) meltAt = null;
+    if (meltAt && pickable && pickable === GG.Orchard.wanted) meltAt = null;
+    if (meltAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -782,6 +789,7 @@
       if (choiceAt) { GG.Choice.act(choiceAt); return; }
       if (sporeAt) { GG.Spores.act(sporeAt); return; }
       if (soilAt) { GG.Soil.act(soilAt); return; }
+      if (meltAt) { GG.Melt.act(meltAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -869,8 +877,9 @@
             : (choiceAt ? GG.Choice.promptOf()
             : (sporeAt ? GG.Spores.promptOf()
             : (soilAt ? GG.Soil.promptOf()
+            : (meltAt ? GG.Melt.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -926,6 +935,7 @@
     else if (choiceAt) { var pbl = GG.Choice.labelOf(); setActionLabel(pbl[0], pbl[1]); }
     else if (sporeAt) { var sprl = GG.Spores.labelOf(); setActionLabel(sprl[0], sprl[1]); }
     else if (soilAt) { var sjl = GG.Soil.labelOf(); setActionLabel(sjl[0], sjl[1]); }
+    else if (meltAt) { var mrl = GG.Melt.labelOf(); setActionLabel(mrl[0], mrl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -995,6 +1005,7 @@
     if (GG.Choice) GG.Choice.collect(drawables, cam);         // v1.79: the pill bug choice box
     if (GG.Spores) GG.Spores.collect(drawables, cam);         // v1.80: spore prints
     if (GG.Soil) GG.Soil.collect(drawables, cam);         // v1.81: the soil jar
+    if (GG.Melt) GG.Melt.collect(drawables, cam);         // v1.82: the ice melt race
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1066,6 +1077,8 @@
         GG.Spores.drawEntry(ctx, d, cam);
       } else if (d.soiljar) {
         GG.Soil.drawEntry(ctx, d, cam);
+      } else if (d.meltrace) {
+        GG.Melt.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2388,6 +2401,7 @@
     if (GG.Choice) GG.Choice.init();         // v1.79: the pill bug choice box
     if (GG.Spores) GG.Spores.init();         // v1.80: spore prints
     if (GG.Soil) GG.Soil.init();         // v1.81: the soil jar
+    if (GG.Melt) GG.Melt.init();         // v1.82: the ice melt race
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

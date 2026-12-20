@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.81.1)
+## Since v1.24 (to v1.82.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1163,6 +1163,23 @@ checks something happens.
   identical (`/tmp/nestsame.js`: nest list hashed at twenty title lengths,
   with part-done jobs and with Play part way, against 1.81.0). The slowest
   nest frame went from about 17 ms to 10 (`/tmp/titleprof.js`).
+* **The ice melt race (v1.82.0)** - `src/game/melt.js`, `GG.Melt`. A
+  little table with a tray of four ice cubes and three shakers, found like
+  the other stations (seventeenth in `GG.STATIONS`, `stationStamp(16)`, half
+  the usual distance, as the ring round the house is filling up, and 400 px
+  from the tall seed tower). Seed-7 world: -860,-60 (the meadow west of the
+  house), worked out at 525 garden frames (or on the title). She picks the
+  sunny windowsill or the shady shelf (no sun at night), sprinkles salt,
+  sugar and sand on three cubes and leaves the fourth plain, and says which
+  will melt first; the race then runs on the card for `SPM` = 0.3 real
+  seconds a stopwatch minute (the times are the game's own: shade 26, 40,
+  54, 54; sun 20, 31, 36, 44). A race left part way is kept in
+  `Save.data.melt.race` and ends when the card opens again. +1 a race, +1
+  for picking salt, +1 for one question a day (seven; the sunshine question
+  waits for a race in the sun). One race a day. Card ids `mr-`. Sources in
+  the file (Scientific American and Science Buddies; Science News Explores;
+  University of Minnesota MnLTAP; NASA Earth Observatory; UCAR; Minnesota
+  Pollution Control Agency). `tests182/melt.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
