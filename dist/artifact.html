@@ -6249,8 +6249,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.116.0';
+GG.VERSION = '1.116.1';
 GG.CHANGELOG = [
+{
+v: '1.116.1', title: 'Bigger words on the older tables',
+lines: [
+'On a phone, the pictures at the tables are shrunk to fit the screen, and on eighteen of the older tables the names along the top, which show what you have tried today, came out very small.',
+'Those names are bigger now, and so is the line that says what happened at eight of the tables, like the bulb tester and the ramp race. Nothing else has changed.'
+]
+},
 {
 v: '1.116.0', title: 'The planet line-up',
 lines: [
@@ -70182,12 +70189,12 @@ var ph = ((now - v.rubT0) / 500 + i / 4) % 1;
 c.fillText('\u2013', 120 + (bx - 120) * ph, 150 - Math.sin(ph * Math.PI) * 30);
 }
 }
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 14px Nunito, sans-serif';
 for (i = 0; i < THINGS.length; i++) {
 var th = THINGS[i], tx = 380 + i * 54, has = th.id in G, done = has && (!(th.id === v.last && k < 1));
 c.fillStyle = th.id === showId ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.6)';
-c.fillRect(tx - 24, 14, 48, 34);
-c.fillStyle = '#4a3a28'; c.fillText(['Paper', 'Water', 'Can', 'Balloon'][i], tx, 24);
+c.fillRect(tx - 26, 14, 52, 34);
+c.fillStyle = '#4a3a28'; c.fillText(['Paper', 'Water', 'Can', 'Balloon'][i], tx, 24, 48);
 if (done) {
 var ok = G[th.id] === th.does;
 c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx, 39);
@@ -70546,12 +70553,12 @@ c.fillText(n + (n === 1 ? ' swing' : ' swings'), x, 330);
 if (n >= SWINGS) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713 ten!', x, 312); }
 });
 var G = this.got();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < RACES.length; i++) {
 var rr = RACES[i], tx = 210 + i * 90, has = rr.id in G, done = has && !(running && rr === v.race);
 c.fillStyle = rr === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.7)';
 c.fillRect(tx - 40, 6, 80, 22);
-c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
 if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -70852,12 +70859,12 @@ order.sort(function (a, b) { return a[0] - b[0]; });
 c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
 order.forEach(function (o, k) { c.fillText(order.length === 2 && Math.abs(order[0][0] - order[1][0]) < 0.05 ? 'Landed together' : (k ? 'Landed second' : 'Landed first'), o[1], FLOOR + 30); });
 var G = this.got();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < DROPS.length; i++) {
 var rr = DROPS[i], tx = 210 + i * 90, has = rr.id in G, done = has && !(running && rr === v.race);
 c.fillStyle = rr === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 40, 6, 80, 22);
-c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
 if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -71195,12 +71202,12 @@ if (R.string === 'sag') c.fillText('The string sags', MID, FLOOR + 30);
 else if (R.string === 'pinch') c.fillText('A hand pinches it', MID, FLOOR + 30);
 else c.fillText('The string is tight', MID, FLOOR + 30);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var rr2 = O[i], tx = 210 + i * 90, has = rr2.id in G, done = has && !(running && rr2 === v.run);
 c.fillStyle = rr2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 40, 6, 80, 22);
-c.fillStyle = '#4a3a28'; c.fillText(rr2.name, done ? tx - 8 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(rr2.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
 if (done) { var ok = G[rr2.id] === rightGuess(rr2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 30, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -71535,17 +71542,17 @@ c.strokeStyle = 'rgba(80,120,150,0.85)'; c.lineWidth = 3;
 c.strokeRect(TL, TTOP, TR - TL, TBOT - TTOP);
 c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(TL + 10, TTOP + 8, 8, TBOT - TTOP - 16);
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
 var ended = !fresh && t >= RUN;
-c.fillText(ended ? (R.floats ? R.name + ': it floats' : R.name + ': it sinks') : (R.salty ? 'Very salty water' : 'Tap water'), 300, FLOOR + 28);
+c.fillText(ended ? (R.floats ? R.name + ': it floats' : R.name + ': it sinks') : (R.salty ? 'Very salty water' : 'Tap water'), 300, FLOOR + 28, 560);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -71884,12 +71891,12 @@ var ended = !fresh && t >= RUN;
 var said = R.fam === 'pepper' ? (R.right === 'move' ? 'The pepper darted away' : 'The pepper stayed put') : (R.right === 'float' ? 'The pin floats' : 'The pin sank');
 c.fillText(ended ? said : (R.fam === 'pepper' ? 'Pepper on water' : 'A fresh dish of water'), DX, FLOOR + 28);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var r2 = O[i], tx = 90 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 62, 6, 124, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17, done ? 100 : 114);
 if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 50, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -72255,17 +72262,17 @@ c.beginPath(); c.moveTo(GL, GTOP); c.lineTo(GL, TBOT); c.lineTo(GR, TBOT); c.lin
 c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(GL + 10, GTOP + 8, 8, TBOT - GTOP - 16);
 drawPencil(c, 300, STOP - 4);
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
 var ended = !fresh && t >= RUN;
-c.fillText(ended ? (R.washable ? R.name + ': the colours spread' : R.name + ': the ink stayed put') : (R.washable ? 'A washable felt-tip pen' : 'A permanent marker'), 300, FLOOR + 28);
+c.fillText(ended ? (R.washable ? R.name + ': the colours spread' : R.name + ': the ink stayed put') : (R.washable ? 'A washable felt-tip pen' : 'A permanent marker'), 300, FLOOR + 28, 560);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 56, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -72566,17 +72573,17 @@ c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(fx, TOPT - 44); c.lineTo(fx + 2
 var P = carAt(R, fresh ? 0 : t);
 drawCar(c, P[0], P[1], P[2], !fresh && t > 0 && t < RUN ? t : 0);
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
 var ended = !fresh && t >= RUN;
-c.fillText(ended ? R.name + (R.further ? ': further than the flag' : ': not as far as the flag') : (R.carpet ? 'Carpet on the floor' : (R.books > 3 ? 'A steeper ramp' : 'A gentler ramp')), 300, FLOOR + 28);
+c.fillText(ended ? R.name + (R.further ? ': further than the flag' : ': not as far as the flag') : (R.carpet ? 'Carpet on the floor' : (R.books > 3 ? 'A steeper ramp' : 'A gentler ramp')), 300, FLOOR + 28, 560);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -72923,17 +72930,17 @@ var L = loopLen(P), off = ((now - v.runT0) / 1000) * 70 % 26;
 c.fillStyle = 'rgba(70,140,255,' + (0.9 * lit).toFixed(2) + ')';
 for (var s = off; s < L; s += 26) { var q = along(P, s); ell(c, q[0], q[1], 3, 3); }
 }
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
 var ended = t >= RUN;
-c.fillText(ended ? R.name + (R.conducts ? ': the bulb lights up' : ': the bulb stays dark') : R.name, 300, 364);
+c.fillText(ended ? R.name + (R.conducts ? ': the bulb lights up' : ': the bulb stays dark') : R.name, 300, 364, 560);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -73300,16 +73307,16 @@ c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(GX - GW + 12, GTOP + 16, 8, G
 c.strokeStyle = 'rgba(110,140,160,0.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(GX, GTOP, GW, 8, 0, 0, TAU); c.stroke();
 spoon(c, R, fresh ? -1 : tt);
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
-c.fillText(tt >= RUN ? R.name + (R.dissolves ? ': it dissolves' : ': it does not dissolve') : R.name, 300, 372);
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
+c.fillText(tt >= RUN ? R.name + (R.dissolves ? ': it dissolves' : ': it does not dissolve') : R.name, 300, 372, 560);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -73658,16 +73665,16 @@ c.beginPath();
 for (i = 0; i < 3; i++) { var yy = mb + 6 + i * 2; c.moveTo(MX - 84 - i * 8, yy - 12); c.lineTo(MX - 76 - i * 8, yy); c.moveTo(MX + 84 + i * 8, yy - 12); c.lineTo(MX + 76 + i * 8, yy); }
 c.stroke();
 }
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
-c.fillText(tt >= RUN ? R.name + (R.magnetic ? ': the magnet picks it up' : ': it stays in the tray') : R.name, 260, 364);
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
+c.fillText(tt >= RUN ? R.name + (R.magnetic ? ': the magnet picks it up' : ': it stays in the tray') : R.name, 260, 364, 480);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -74045,16 +74052,16 @@ c.fillStyle = 'rgba(70,130,225,0.75)'; c.fillRect(dx - 3.5, 86 + gone * 9, 7, TI
 c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(dx - 4, 80, 2, TIP - 84);
 c.fillStyle = 'rgba(235,245,250,0.85)'; c.beginPath(); c.moveTo(dx - 5, TIP - 2); c.lineTo(dx, TIP + 3); c.lineTo(dx + 5, TIP - 2); c.closePath(); c.fill();
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
-c.fillText(tt >= RUN ? R.name + (R.absorbent ? ': it soaks the water up' : ': the drops stay on top') : R.name, 260, 364);
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
+c.fillText(tt >= RUN ? R.name + (R.absorbent ? ': it soaks the water up' : ': the drops stay on top') : R.name, 260, 364, 480);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
@@ -74459,16 +74466,16 @@ c.fillStyle = on ? '#e0b040' : '#2a3a70'; c.fillRect(76, BY - 23, 16, 6);
 c.fillStyle = on ? '#fff8d8' : '#b8bcc8'; ell(c, TX, BY, 4, 23);
 if (on) { var hg = c.createRadialGradient(TX, BY, 2, TX, BY, 40); hg.addColorStop(0, 'rgba(255,248,216,0.7)'); hg.addColorStop(1, 'rgba(255,248,216,0)'); c.fillStyle = hg; ell(c, TX, BY, 40, 40); }
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#f4ead8';
-c.fillText(tt >= RUN ? R.name + (k >= 1 ? ': all the light gets through' : k > 0 ? ': some light, blurry' : ': no light gets through') : R.name, 300, 364);
+c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#f4ead8';
+c.fillText(tt >= RUN ? R.name + (k >= 1 ? ': all the light gets through' : k > 0 ? ': some light, blurry' : ': no light gets through') : R.name, 300, 364, 560);
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
-var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.8)';
-c.fillRect(tx - 64, 6, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 },
 init: function () { this.bind(); }
@@ -74833,13 +74840,13 @@ c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(10, ty - 9, 38, 5);
 c.fillStyle = '#2a4a98'; c.beginPath(); c.moveTo(50, ty - 11); c.lineTo(BX - 8, ty - 16); c.lineTo(BX - 8, ty + 16); c.lineTo(50, ty + 11); c.closePath(); c.fill();
 c.fillStyle = '#fff8d8'; ell(c, BX - 8, ty, 3, 14);
 var G2 = this.got(), O2 = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O2.length; i++) {
-var L2 = O2[i], tx = 160 + i * 140, done = L2.id in G2;
+var L2 = O2[i], tx = 104 + i * 196, done = L2.id in G2;
 c.fillStyle = L2 === L ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.8)';
-c.fillRect(tx - 64, 14, 128, 22);
-c.fillStyle = '#4a3a28'; c.fillText(['Easy', 'Harder', 'Hardest'][L2.tier] + ' puzzle', done ? tx - 8 : tx, 25);
-if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 52, 25); }
+c.fillRect(tx - 92, 14, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(['Easy', 'Harder', 'Hardest'][L2.tier] + ' puzzle', done ? tx - 10 : tx, 25, done ? 160 : 174);
+if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 78, 25); }
 }
 },
 bind: function () {
@@ -76029,12 +76036,12 @@ c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
 c.fillText(cap(SHAPES[R.L].name), JL, BOT + 36); c.fillText(cap(SHAPES[R.R].name), JR, BOT + 36);
 if (ended) { c.fillStyle = '#3e5a2a'; c.fillText(cap(SHAPES[winner(R) === 'L' ? R.L : R.R].name) + ' got there first', CW / 2, BOT + 60); }
 var G = this.got(), O = order();
-c.font = '800 12px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
 c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 92, 6, 184, 22);
-c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
 if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -76375,12 +76382,12 @@ var said = this.got()[T.id];
 if (said) { c.font = '800 15px Nunito, sans-serif'; c.fillStyle = said === T.state ? '#3e6a2a' : '#8a4a2a'; c.fillText('It is ' + stateName(T.state), MID, BOT + 54); }
 }
 var G = this.got(), O = order();
-c.font = '800 13px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 104 + i * 196, done = o2.id in G;
 c.fillStyle = o2 === T ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 92, 6, 184, 22);
-c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^(a|an|some|the) /, '')), done ? tx - 10 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^(a|an|some|the) /, '')), done ? tx - 10 : tx, 17, done ? 160 : 174);
 if (done) { var ok = G[o2.id] === o2.state; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -76831,12 +76838,12 @@ var f = t < 0 ? 0 : ease(t / FIXT), on = t >= FIXT;
 this.board(c, F, f, on, t < 0 ? 0 : t);
 var G = this.got(), O = order();
 c.textAlign = 'center'; c.textBaseline = 'middle';
-c.font = '800 13px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(v.stage === 'run' && o2 === v.run && !on);
 c.fillStyle = o2 === F ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 92, 6, 184, 22);
-c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
 if (done) { var ok = G[o2.id] === true; c.fillStyle = ok ? '#4a9a3a' : '#c08a2a'; c.fillText(ok ? '\u2713' : '\u25cb', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -77252,12 +77259,12 @@ c.fillText('Load: ' + L.name.replace(/^the /, ''), 170, GY + 58);
 c.fillText('Pivot', px, GY + 26);
 c.fillText('Your push', 470, GY + 58);
 var G = this.got(), O = order();
-c.font = '800 13px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 104 + i * 196, done = o2.id in G;
 c.fillStyle = o2 === L ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
 c.fillRect(tx - 92, 6, 184, 22);
-c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^the /, '')), done ? tx - 10 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^the /, '')), done ? tx - 10 : tx, 17, done ? 160 : 174);
 if (done) { var ok = G[o2.id] <= 2; c.fillStyle = ok ? '#4a9a3a' : '#c08a2a'; c.fillText(ok ? '\u2713' : '\u25cb', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

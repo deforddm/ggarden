@@ -357,12 +357,12 @@
       c.fillText(ended ? said : (R.fam === 'pepper' ? 'Pepper on water' : 'A fresh dish of water'), DX, FLOOR + 28);
       /* the four tries along the top, with a tick or a cross once done */
       var G = this.got(), O = order();
-      c.font = '800 12px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < O.length; i++) {
         var r2 = O[i], tx = 90 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
         c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
         c.fillRect(tx - 62, 6, 124, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
+        c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17, done ? 100 : 114);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 50, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

@@ -2019,6 +2019,17 @@ checks something happens.
   `pl-`, on the `FREE` list, in a new notebook topic, Earth and space.
   Sources in the file (Oak National Academy; NASA Science; NASA's
   Planetary Fact Sheet). `tests19260/planets.js` (outside the repo).
+* **Bigger words on the older tables (v1.116.1)** - the row of tags along
+  the top of 17 older cards (bulb, chroma, circuits, dissolve, heli, lever,
+  magnet, mirror, pendulum, pepper, ramp, shaperace, soak, states, tele,
+  torch, tub) went from 12 or 13 px to 16 px, each name with a maxWidth so
+  it stays clear of its tick; the nine tables with three 128 px tags
+  (bulb, chroma, dissolve, magnet, mirror, ramp, soak, torch, tub) now use
+  three 184 px tags at 104 + 196 i, like the shape race, so long names
+  such as "Egg in salt water" fit; the balloon's four tags went to 14 px in
+  boxes 52 px wide. The one-line caption at bulb, chroma, dissolve, ramp,
+  tub and torch (centred at 300, maxWidth 560) and at magnet and soak
+  (centred at 260, maxWidth 480) went from 14 to 16 px.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

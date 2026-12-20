@@ -409,17 +409,17 @@
       if (on) { var hg = c.createRadialGradient(TX, BY, 2, TX, BY, 40); hg.addColorStop(0, 'rgba(255,248,216,0.7)'); hg.addColorStop(1, 'rgba(255,248,216,0)'); c.fillStyle = hg; ell(c, TX, BY, 40, 40); }
       /* what is on test */
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#f4ead8';
-      c.fillText(tt >= RUN ? R.name + (k >= 1 ? ': all the light gets through' : k > 0 ? ': some light, blurry' : ': no light gets through') : R.name, 300, 364);
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#f4ead8';
+      c.fillText(tt >= RUN ? R.name + (k >= 1 ? ': all the light gets through' : k > 0 ? ': some light, blurry' : ': no light gets through') : R.name, 300, 364, 560);
       /* the three tries along the top, with a tick or a cross once done */
       var G = this.got(), O = order();
-      c.font = '800 12px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < O.length; i++) {
-        var r2 = O[i], tx = 160 + i * 140, has = r2.id in G, done = has && !(running && r2 === v.run);
+        var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
         c.fillStyle = r2 === R ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.8)';
-        c.fillRect(tx - 64, 6, 128, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
-        if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
+        c.fillRect(tx - 92, 6, 184, 22);
+        c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+        if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
     },
     init: function () { this.bind(); }

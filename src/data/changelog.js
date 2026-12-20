@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.116.0';
+  GG.VERSION = '1.116.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.116.1', title: 'Bigger words on the older tables',
+      lines: [
+        'On a phone, the pictures at the tables are shrunk to fit the screen, and on eighteen of the older tables the names along the top, which show what you have tried today, came out very small.',
+        'Those names are bigger now, and so is the line that says what happened at eight of the tables, like the bulb tester and the ramp race. Nothing else has changed.'
+      ]
+    },
     {
       v: '1.116.0', title: 'The planet line-up',
       lines: [

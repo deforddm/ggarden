@@ -415,12 +415,12 @@
       }
       /* the three things along the top, with a tick or a cross once sorted */
       var G = this.got(), O = order();
-      c.font = '800 13px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G;
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
         c.fillRect(tx - 92, 6, 184, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^(a|an|some|the) /, '')), done ? tx - 10 : tx, 17);
+        c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^(a|an|some|the) /, '')), done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[o2.id] === o2.state; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

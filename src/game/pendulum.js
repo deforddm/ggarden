@@ -358,12 +358,12 @@
       });
       /* the three races along the top, with a tick or a cross once raced */
       var G = this.got();
-      c.font = '800 12px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < RACES.length; i++) {
         var rr = RACES[i], tx = 210 + i * 90, has = rr.id in G, done = has && !(running && rr === v.race);
         c.fillStyle = rr === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.7)';
         c.fillRect(tx - 40, 6, 80, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17);
+        c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
         if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

@@ -380,13 +380,13 @@
       c.fillStyle = '#fff8d8'; ell(c, BX - 8, ty, 3, 14);
       /* the three puzzles along the top, with a tick once done */
       var G2 = this.got(), O2 = order();
-      c.font = '800 12px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < O2.length; i++) {
-        var L2 = O2[i], tx = 160 + i * 140, done = L2.id in G2;
+        var L2 = O2[i], tx = 104 + i * 196, done = L2.id in G2;
         c.fillStyle = L2 === L ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.8)';
-        c.fillRect(tx - 64, 14, 128, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(['Easy', 'Harder', 'Hardest'][L2.tier] + ' puzzle', done ? tx - 8 : tx, 25);
-        if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 52, 25); }
+        c.fillRect(tx - 92, 14, 184, 22);
+        c.fillStyle = '#4a3a28'; c.fillText(['Easy', 'Harder', 'Hardest'][L2.tier] + ' puzzle', done ? tx - 10 : tx, 25, done ? 160 : 174);
+        if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 78, 25); }
       }
     },
     bind: function () {

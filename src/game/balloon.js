@@ -347,12 +347,12 @@
         }
       }
       /* her four guesses along the top, with a tick or a cross once tried */
-      c.font = '800 12px Nunito, sans-serif';
+      c.font = '800 14px Nunito, sans-serif';
       for (i = 0; i < THINGS.length; i++) {
         var th = THINGS[i], tx = 380 + i * 54, has = th.id in G, done = has && (!(th.id === v.last && k < 1));
         c.fillStyle = th.id === showId ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.6)';
-        c.fillRect(tx - 24, 14, 48, 34);
-        c.fillStyle = '#4a3a28'; c.fillText(['Paper', 'Water', 'Can', 'Balloon'][i], tx, 24);
+        c.fillRect(tx - 26, 14, 52, 34);
+        c.fillStyle = '#4a3a28'; c.fillText(['Paper', 'Water', 'Can', 'Balloon'][i], tx, 24, 48);
         if (done) {
           var ok = G[th.id] === th.does;
           c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx, 39);
