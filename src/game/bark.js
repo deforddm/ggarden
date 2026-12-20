@@ -501,6 +501,10 @@
     close: function () {
       this.open_ = false; this.v = null;
       this._rubbing = false;
+      /* v1.84.1: the sheet of paper and its two helpers (about 4.5 MB on
+         a phone) are let go too; a fresh sheet is made for the next tree
+         anyway, and the notebook does not use them */
+      this._ink = this._mask = this._tmp = null;
     },
     say: function (s) { var e = GG.$('bx-say'); if (e) e.textContent = s; },
     fit: function () {

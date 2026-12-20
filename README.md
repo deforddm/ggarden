@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.84.0)
+## Since v1.24 (to v1.84.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1226,6 +1226,17 @@ checks something happens.
   (`GOOD`), +1 for one question a day (seven). Card ids `cb-`. Sources in
   the file (Royal Society of Chemistry; Science Buddies; Science World).
   `tests184/cabbage.js` (outside the repo).
+* **Less memory for pictures (v1.84.1)** - `GG.UI.close` now shrinks to
+  1 x 1 every canvas in a closed card on the `FREE` list in ui.js (27
+  station cards, each of which sizes its stage again in `fit()` and draws it
+  afresh on every open; the ice art, shadow stick and evergreen cards are
+  left out because they size or paint some of theirs only once). The
+  title's sky, hills and own canvas are let go once the title is hidden (and
+  painted again if it ever shows again), and the bark card drops its paper
+  canvases on close. With every card opened once, live canvas memory went
+  from about 220 MB to 114 on a 411 x 845 phone at 2x (`/tmp/canvasmem2.js`);
+  `/tmp/freetest.js` checks each listed card comes back the same size with
+  the same drawing.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -1698,7 +1698,18 @@
 
     var start = performance.now();
     function frame(now) {
-      if (scr.classList.contains('hidden')) { running = false; return; }
+      if (scr.classList.contains('hidden')) {
+        running = false;
+        /* v1.84.1: once she is in the garden the title's pictures (the
+           screen-sized sky, hills and the title's own drawing, about 16 MB
+           on a phone and more on a tablet) let go of their memory. W = 0
+           means they are all painted again if the title ever shows again. */
+        if (sky) sky.width = sky.height = 1;
+        if (hills) hills.width = hills.height = 1;
+        sky = hills = cloud = null; W = H = 0;
+        cv.width = cv.height = 1;
+        return;
+      }
       if ((scr.clientWidth && scr.clientWidth !== W) || (scr.clientHeight && scr.clientHeight !== H) || !sky) build();
       var t = (now - start) / 1000;
       if (GG.stampFrame) GG.stampFrame();   // v1.25.3: the title's flowers and trees get their pictures too

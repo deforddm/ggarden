@@ -3,6 +3,10 @@
   'use strict';
   var $ = GG.$;
 
+  /* v1.84.1: the cards whose drawings are let go when they close (each one
+     sizes and draws its drawing again whenever it opens) */
+  var FREE = {};
+  ['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
   var UI = GG.UI = {
     openPanels: [],
     pendingCatch: null,
@@ -47,6 +51,18 @@
       if (i >= 0) this.openPanels.splice(i, 1);
       this._panelClass();
       if (id === 'screen-news' && this._hold) this.releaseToasts();
+      if (FREE[id]) this.freeCanvases(el);
+    },
+    /* v1.84.1: a card's drawing kept all its memory after the card was
+       closed (about 3.7 MB for each card on a phone, more on a tablet), so
+       after a few days of visiting the things to do near the house the
+       closed cards held tens of megabytes between them. Now each card on
+       this list lets go of its drawing when it closes. Its own code sizes
+       the drawing again, and draws it afresh, every time it opens, so
+       nothing looks any different. */
+    freeCanvases: function (el) {
+      var cvs = el.querySelectorAll ? el.querySelectorAll('canvas') : [];
+      for (var i = 0; i < cvs.length; i++) if (cvs[i].width > 1 || cvs[i].height > 1) { cvs[i].width = 1; cvs[i].height = 1; }
     },
     /* with a panel open the toast drops to the bottom, clear of the header
        and its close button */

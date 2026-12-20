@@ -5381,9 +5381,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.84.0';
+  GG.VERSION = '1.84.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.84.1', title: 'Less memory for pictures',
+      lines: [
+        'Each of the things to do near your house has its own card with a big drawing on it. When you closed a card, its drawing still kept all its memory, so after visiting lots of them the closed cards were holding on to a lot of memory between them. The title\u2019s sky and hills held on to theirs too, long after you pressed Play.',
+        'Now a card lets go of its drawing\u2019s memory when you close it, and draws it again when you open it, and the title lets go of its pictures once you are in the garden. On a test with every card opened once, about 100 megabytes were freed on a phone. Everything looks exactly the same, and a tablet with less memory to spare is less likely to run short.'
+      ]
+    },
     {
       v: '1.84.0', title: 'The cabbage colour test',
       lines: [
@@ -69797,6 +69804,10 @@ ul.tips li{margin-bottom:3px}
     close: function () {
       this.open_ = false; this.v = null;
       this._rubbing = false;
+      /* v1.84.1: the sheet of paper and its two helpers (about 4.5 MB on
+         a phone) are let go too; a fresh sheet is made for the next tree
+         anyway, and the notebook does not use them */
+      this._ink = this._mask = this._tmp = null;
     },
     say: function (s) { var e = GG.$('bx-say'); if (e) e.textContent = s; },
     fit: function () {
@@ -79927,6 +79938,10 @@ ul.tips li{margin-bottom:3px}
   'use strict';
   var $ = GG.$;
 
+  /* v1.84.1: the cards whose drawings are let go when they close (each one
+     sizes and draws its drawing again whenever it opens) */
+  var FREE = {};
+  ['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
   var UI = GG.UI = {
     openPanels: [],
     pendingCatch: null,
@@ -79971,6 +79986,18 @@ ul.tips li{margin-bottom:3px}
       if (i >= 0) this.openPanels.splice(i, 1);
       this._panelClass();
       if (id === 'screen-news' && this._hold) this.releaseToasts();
+      if (FREE[id]) this.freeCanvases(el);
+    },
+    /* v1.84.1: a card's drawing kept all its memory after the card was
+       closed (about 3.7 MB for each card on a phone, more on a tablet), so
+       after a few days of visiting the things to do near the house the
+       closed cards held tens of megabytes between them. Now each card on
+       this list lets go of its drawing when it closes. Its own code sizes
+       the drawing again, and draws it afresh, every time it opens, so
+       nothing looks any different. */
+    freeCanvases: function (el) {
+      var cvs = el.querySelectorAll ? el.querySelectorAll('canvas') : [];
+      for (var i = 0; i < cvs.length; i++) if (cvs[i].width > 1 || cvs[i].height > 1) { cvs[i].width = 1; cvs[i].height = 1; }
     },
     /* with a panel open the toast drops to the bottom, clear of the header
        and its close button */
@@ -87756,7 +87783,18 @@ ul.tips li{margin-bottom:3px}
 
     var start = performance.now();
     function frame(now) {
-      if (scr.classList.contains('hidden')) { running = false; return; }
+      if (scr.classList.contains('hidden')) {
+        running = false;
+        /* v1.84.1: once she is in the garden the title's pictures (the
+           screen-sized sky, hills and the title's own drawing, about 16 MB
+           on a phone and more on a tablet) let go of their memory. W = 0
+           means they are all painted again if the title ever shows again. */
+        if (sky) sky.width = sky.height = 1;
+        if (hills) hills.width = hills.height = 1;
+        sky = hills = cloud = null; W = H = 0;
+        cv.width = cv.height = 1;
+        return;
+      }
       if ((scr.clientWidth && scr.clientWidth !== W) || (scr.clientHeight && scr.clientHeight !== H) || !sky) build();
       var t = (now - start) / 1000;
       if (GG.stampFrame) GG.stampFrame();   // v1.25.3: the title's flowers and trees get their pictures too

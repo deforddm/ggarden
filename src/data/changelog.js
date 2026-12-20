@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.84.0';
+  GG.VERSION = '1.84.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.84.1', title: 'Less memory for pictures',
+      lines: [
+        'Each of the things to do near your house has its own card with a big drawing on it. When you closed a card, its drawing still kept all its memory, so after visiting lots of them the closed cards were holding on to a lot of memory between them. The title\u2019s sky and hills held on to theirs too, long after you pressed Play.',
+        'Now a card lets go of its drawing\u2019s memory when you close it, and draws it again when you open it, and the title lets go of its pictures once you are in the garden. On a test with every card opened once, about 100 megabytes were freed on a phone. Everything looks exactly the same, and a tablet with less memory to spare is less likely to run short.'
+      ]
+    },
     {
       v: '1.84.0', title: 'The cabbage colour test',
       lines: [
