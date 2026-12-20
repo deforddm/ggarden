@@ -401,6 +401,18 @@
         tone(f * 2, 0.4, 'triangle', 0.015, null, k * 0.11);
       });
     },
+    /* v1.78, the bottle band: a tapped glass bottle rings and dies away; a
+       bottle blown across hums, with the breath in it */
+    bottleTap: function (f, delay) {
+      tone(f, 0.9, 'sine', 0.08, null, delay);
+      tone(f * 2.7, 0.22, 'sine', 0.016, null, delay);
+      noise(0.04, 0.03, 3200, delay);
+    },
+    bottleBlow: function (f, delay) {
+      tone(f, 0.8, 'sine', 0.075, null, delay);
+      tone(f * 2, 0.6, 'sine', 0.012, null, delay);
+      noise(0.7, 0.02, f * 3, delay);
+    },
     shootingStar: function () { tone(2400, 0.5, 'sine', 0.03, 700); noise(0.35, 0.012, 5200); },
     ouch: function () {
       tone(560, 0.13, 'square', 0.11, 170);

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.77.1';
+  GG.VERSION = '1.78.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.78.0', title: 'The bottle band',
+      lines: [
+        'In the garden west of your house, near the stream, there is a table with five glass bottles and a jug of water.',
+        'Tap a bottle with the spoon to hear its note, and a dot shows where that note sits on the tune card. Pour water in or out until every dot lands in its ring, and the five bottles play the day\u2019s little tune. Each day\u2019s tune is worth a sparkle.',
+        'The next time, you blow across the tops instead of tapping them. Does the water work the same way? After each tune there is a question about sounds, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.77.1', title: 'Smaller steps for new ground',
       lines: [

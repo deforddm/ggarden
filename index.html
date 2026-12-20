@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.78: the bottle band (src/game/band.js fills it) -->
+  <div class="panel hidden" id="screen-band">
+    <div class="sheet">
+      <header><h2>The Bottle Band</h2><button class="x" data-close="screen-band">&times;</button></header>
+      <div class="body">
+        <canvas id="bb-stage" width="600" height="400"></canvas>
+        <div id="bb-say"></div>
+        <div id="bb-water" class="hidden"></div>
+        <div id="bb-play"></div>
+        <div id="bb-pick" class="hidden"></div>
+        <div id="bb-acts"></div>
+        <div class="note" id="bb-note"></div>
+        <div class="favhead">Sound and music</div>
+        <ul id="bb-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-band">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.77: the leaf compass (src/game/compass.js fills it) -->
   <div class="panel hidden" id="screen-compass">
     <div class="sheet">
@@ -1481,6 +1499,7 @@
 <script src="src/game/bottle.js"></script>
 <script src="src/game/prism.js"></script>
 <script src="src/game/compass.js"></script>
+<script src="src/game/band.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

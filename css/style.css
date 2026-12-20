@@ -1539,6 +1539,20 @@ ul.tips li{margin-bottom:3px}
 #pr-note{margin:0 2px 8px}
 #pr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pr-facts li{margin-bottom:4px}
+/* v1.78: the bottle band */
+#bb-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f3e6cc;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#bb-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#bb-water,#bb-play,#bb-pick{display:flex;gap:6px;margin:2px 0 8px}
+#bb-water .btn,#bb-play .btn{flex:1 1 0}
+#bb-pick{flex-wrap:wrap}
+#bb-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#bb-pick .btn{flex:1 1 30%}
+#bb-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#bb-acts{display:flex;gap:6px;margin:2px 0 10px}
+#bb-acts .btn{flex:1 1 0}
+#bb-note{margin:0 2px 8px}
+#bb-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#bb-facts li{margin-bottom:4px}
 /* v1.77: the leaf compass */
 #lfc-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#b88a58;-webkit-user-select:none;user-select:none}
 #lfc-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

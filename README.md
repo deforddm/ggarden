@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.77.1)
+## Since v1.24 (to v1.78.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1043,6 +1043,24 @@ checks something happens.
   (7 fewer to make in the first garden frame of the seed-7 start). Harness:
   the heaviest place-working step in the first seconds about 13 to 6 ms
   (`/tmp/startprobe.js`); every frame identical.
+* **The bottle band (v1.78.0)** - `src/game/band.js`, `GG.Band`. A table
+  with five glass bottles and a jug, found like the other stations
+  (thirteenth in `GG.STATIONS`; keeps half the usual distance from the
+  others, as at 0.6 nothing was left). Seed-7 world: -500,120 (the garden
+  west of the house), worked out at 405 garden frames (`WAIT`). Each bottle
+  has eight water marks; a tapped bottle plays note `7 - mark` (more water,
+  lower), a blown one note `mark` (more water, higher), C to C. The day's
+  tune (`tune()`, the twelve come round in turn) is five rings on the tune
+  card; tapping a bottle shows its note as a dot and says too high or too
+  low and what to do; when all five match, the tune plays, +1 a day. Days
+  alternate tapping and blowing (`mode()`, by the days she has played).
+  After each tune one question (five in all, each waiting for the way of
+  playing it is about), +1 each. `Save.data.band` { days, day, tunes, modes,
+  q, qDay, qId, lv, lvDay, hinted }. `GG.Sfx.bottleTap` / `bottleBlow`. The
+  compass can point to it. `GG.stationStamp` now counts runs in steps of
+  65536 (with 13 stations the ready bits went past 256). Sources in the file
+  (Questacon; Science Buddies; Science World; Science News Explores; The
+  Franklin Institute). `tests178/band.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
