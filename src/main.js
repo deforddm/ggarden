@@ -278,6 +278,7 @@
     if (GG.Feathers) GG.Feathers.update(dt);         // v1.65: the feather finder
     /* v1.114.1: the things to do near the house, in the order they came (GG.STATIONS) */
     for (var sti = 0; sti < GG.STATIONS.length; sti++) { var stU = GG[GG.STATIONS[sti]]; if (stU) stU.update(dt); }
+    if (GG.spriteSweep) GG.spriteSweep();   // v1.118.1: pictures of tables long off screen let go of their memory
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -2322,7 +2323,7 @@
     if (GG.Galls) GG.Galls.init();               // v1.64: the gall detective
     if (GG.Feathers) GG.Feathers.init();         // v1.65: the feather finder
     /* v1.114.1: the things to do near the house; each one's drawing entry knows which it is */
-    GG.STATIONS.forEach(function (k) { var T = GG[k]; if (!T) return; if (T._entry) T._entry.tbl = T; T.init(); });
+    GG.STATIONS.forEach(function (k) { var T = GG[k]; if (!T) return; if (T._entry) T._entry.tbl = T; if (GG.wrapSprite) GG.wrapSprite(T); T.init(); });
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.Notebook) GG.Notebook.init();   // v1.95: my science notebook, in the Garden Menu
     if (GG.Quiz) GG.Quiz.init();   // v1.97: the quiz of the day, in the notebook

@@ -4545,6 +4545,36 @@ var L = GG.STATIONS;
 for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.at(x, y)) return T; }
 return null;
 };
+var SPRITE_IDLE = 1800, SPRITE_SWEEP = 120;
+GG.SPRITE_IDLE = SPRITE_IDLE;
+GG.wrapSprite = function (T) {
+if (!T || typeof T.sprite !== 'function' || T._sprWrapped) return;
+var raw = T.sprite;
+T.sprite = function () { this._sprF = GG.frameNo | 0; return raw.apply(this, arguments); };
+T._sprWrapped = true;
+};
+function letGo(cv) { if (cv && cv.getContext) { cv.width = 1; cv.height = 1; } }
+GG.dropSprite = function (T) {
+var s = T && T._spr;
+if (!s) return;
+if (s.getContext) { letGo(s); T._spr = null; return; }
+for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) letGo(s[k]);
+T._spr = {};
+};
+function hasSprite(s) {
+if (!s) return false;
+if (s.getContext) return true;
+for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k) && s[k]) return true;
+return false;
+}
+GG.spriteSweep = function () {
+var f = GG.frameNo | 0, L = GG.STATIONS;
+if (f % SPRITE_SWEEP) return;
+for (var i = 0; i < L.length; i++) {
+var T = GG[L[i]];
+if (T && T._sprWrapped && hasSprite(T._spr) && f - (T._sprF | 0) > SPRITE_IDLE) GG.dropSprite(T);
+}
+};
 GG.spotRuns = 0;
 GG._prefound = 0;
 GG.prefindStations = function () {
@@ -6330,8 +6360,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.118.0';
+GG.VERSION = '1.118.1';
 GG.CHANGELOG = [
+{
+v: '1.118.1', title: 'Less memory, part five',
+lines: [
+'Each of the forty-seven tables of things to do has a little picture in the garden. Once you had walked past them all, the game was holding nearly five megabytes of those pictures, even for tables far away.',
+'Now a table\u2019s picture is let go once it has been off the screen for a while, and painted again, just the same, when you come back. Phones with less memory should find the garden a little lighter.'
+]
+},
 {
 v: '1.118.0', title: 'The washing line',
 lines: [
@@ -86846,6 +86883,7 @@ if (GG.Clouds) GG.Clouds.update(dt);
 if (GG.Galls) GG.Galls.update(dt);
 if (GG.Feathers) GG.Feathers.update(dt);
 for (var sti = 0; sti < GG.STATIONS.length; sti++) { var stU = GG[GG.STATIONS[sti]]; if (stU) stU.update(dt); }
+if (GG.spriteSweep) GG.spriteSweep();
 if (GG.UnderSnow) GG.UnderSnow.update(dt);
 if (GG.Flakes) GG.Flakes.update(dt);
 GG.Input.blockedFn = _blockedWorld;
@@ -88527,7 +88565,7 @@ if (GG.Evergreens) GG.Evergreens.init();
 if (GG.Clouds) GG.Clouds.init();
 if (GG.Galls) GG.Galls.init();
 if (GG.Feathers) GG.Feathers.init();
-GG.STATIONS.forEach(function (k) { var T = GG[k]; if (!T) return; if (T._entry) T._entry.tbl = T; T.init(); });
+GG.STATIONS.forEach(function (k) { var T = GG[k]; if (!T) return; if (T._entry) T._entry.tbl = T; if (GG.wrapSprite) GG.wrapSprite(T); T.init(); });
 if (GG.Today) GG.Today.init();
 if (GG.Notebook) GG.Notebook.init();
 if (GG.Quiz) GG.Quiz.init();

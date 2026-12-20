@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.118.0';
+  GG.VERSION = '1.118.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.118.1', title: 'Less memory, part five',
+      lines: [
+        'Each of the forty-seven tables of things to do has a little picture in the garden. Once you had walked past them all, the game was holding nearly five megabytes of those pictures, even for tables far away.',
+        'Now a table\u2019s picture is let go once it has been off the screen for a while, and painted again, just the same, when you come back. Phones with less memory should find the garden a little lighter.'
+      ]
+    },
     {
       v: '1.118.0', title: 'The washing line',
       lines: [

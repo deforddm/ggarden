@@ -243,6 +243,44 @@
     for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.at(x, y)) return T; }
     return null;
   };
+  /* v1.118.1: each table's little picture in the garden is painted the
+     first time it is drawn and used to be kept for good: with forty-seven
+     tables, several megabytes once she had walked round them all. Now each
+     table notes the frame its picture was last asked for (wrapSprite, on
+     init), and once a table has been off screen for SPRITE_IDLE frames its
+     picture lets go of its memory (dropSprite); it is painted again, just
+     the same, the next time it comes into view. The check runs once every
+     SPRITE_SWEEP frames (spriteSweep, from the garden loop). */
+  var SPRITE_IDLE = 1800, SPRITE_SWEEP = 120;
+  GG.SPRITE_IDLE = SPRITE_IDLE;
+  GG.wrapSprite = function (T) {
+    if (!T || typeof T.sprite !== 'function' || T._sprWrapped) return;
+    var raw = T.sprite;
+    T.sprite = function () { this._sprF = GG.frameNo | 0; return raw.apply(this, arguments); };
+    T._sprWrapped = true;
+  };
+  function letGo(cv) { if (cv && cv.getContext) { cv.width = 1; cv.height = 1; } }
+  GG.dropSprite = function (T) {
+    var s = T && T._spr;
+    if (!s) return;
+    if (s.getContext) { letGo(s); T._spr = null; return; }
+    for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) letGo(s[k]);
+    T._spr = {};
+  };
+  function hasSprite(s) {
+    if (!s) return false;
+    if (s.getContext) return true;
+    for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k) && s[k]) return true;
+    return false;
+  }
+  GG.spriteSweep = function () {
+    var f = GG.frameNo | 0, L = GG.STATIONS;
+    if (f % SPRITE_SWEEP) return;
+    for (var i = 0; i < L.length; i++) {
+      var T = GG[L[i]];
+      if (T && T._sprWrapped && hasSprite(T._spr) && f - (T._sprF | 0) > SPRITE_IDLE) GG.dropSprite(T);
+    }
+  };
   GG.spotRuns = 0;
   /* v1.79.1: the next station's spot, worked out now (on the title). Each
      station waits a few seconds into the garden before it looks for its spot

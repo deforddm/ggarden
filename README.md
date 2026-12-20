@@ -2068,6 +2068,17 @@ checks something happens.
   the file (Oak National Academy; NSTA, Science and Children; New Zealand
   Council for Educational Research). `tests19280/washing.js` (outside the
   repo).
+* **Less memory, part five (v1.118.1)** - every table in `GG.STATIONS` has
+  its `sprite()` wrapped on init (`GG.wrapSprite`) so it notes the frame
+  it was last asked for (`_sprF`). `GG.spriteSweep()`, called from the
+  garden loop after the tables' updates, looks once every 120 frames and
+  lets go of the picture of any table not drawn for `GG.SPRITE_IDLE` (1800)
+  frames (`GG.dropSprite`: each canvas shrunk to 1 by 1, then `_spr` null,
+  or `{}` for the tables that keep a picture per key, like the stash's day
+  and night ones). With seed 7, walking past every table held 4.7 MB of
+  pictures; after a minute at the house only the few on screen are held.
+  The pictures are painted again the same. `tests19281/spritesweep.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
