@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.89.0';
+  GG.VERSION = '1.89.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.89.1', title: 'All sound off means off',
+      lines: [
+        'Turn all sound off in Settings now really switches the sound off. Before, the music box went on playing its notes and the wind and birds went on too, just turned down to nothing, so the phone kept busy making sounds nobody could hear. Now the sound goes to sleep until you turn it back on.',
+        'Each slider works the same way: with the music at nothing, no notes are played at all, and with the sounds of the place at nothing, the wind, water and birds switch themselves off. With every slider at nothing, the sound goes to sleep.',
+        'Footsteps, swishes of the net and splashes now use the same few little bursts of sound again and again, instead of making a brand new one for every single step.'
+      ]
+    },
     {
       v: '1.89.0', title: 'The helicopter drop',
       lines: [

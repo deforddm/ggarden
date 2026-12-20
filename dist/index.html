@@ -4673,6 +4673,13 @@ ul.tips li{margin-bottom:3px}
     var v = s[which];
     return (v == null ? (which === 'music' ? 0.5 : 0.7) : v);
   }
+  /* v1.89.1: with all sound off (or every slider at nothing), and while the
+     game is out of sight, the sound is stopped altogether: the phone's sound
+     maker is put to sleep instead of working away at sounds turned down to
+     nothing. */
+  var away = false;
+  function silent() { return vol('music') <= 0 && vol('ambience') <= 0 && vol('sfx') <= 0; }
+  function sleepWanted() { return away || silent(); }
 
   /* Everything between a sound and the speaker, built on whichever
      context is given - the real one, or (for the tests) an offline one
@@ -4735,7 +4742,7 @@ ul.tips li{margin-bottom:3px}
       try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); }
       wire(ctx);
     }
-    if (ctx.state === 'suspended' && ctx.resume && !ctx.startRendering) ctx.resume();   // not an offline one
+    if (ctx.state === 'suspended' && ctx.resume && !ctx.startRendering && !sleepWanted()) ctx.resume();   // not an offline one
     return ctx;
   }
 
@@ -4795,16 +4802,25 @@ ul.tips li{margin-bottom:3px}
       busSfx.gain.setTargetAtTime(vol('sfx'), t, 0.05);
       busMusic.gain.setTargetAtTime(vol('music') * 0.8, t, 0.3);
       busAmb.gain.setTargetAtTime(vol('ambience') * 0.75, t, 0.3);
+      this.sync();
+    },
+    /* v1.89.1: how loud each part is set to (0 when all sound is off) */
+    level: function (which) { return vol(which); },
+    /* v1.89.1: asleep when nothing could be heard, awake otherwise */
+    sync: function () {
+      if (!ctx || ctx.startRendering) return null;
+      if (GG.Music && GG.Music.hold) GG.Music.hold(sleepWanted());
+      try {
+        if (sleepWanted()) { if (ctx.state === 'running' && ctx.suspend) return ctx.suspend(); }
+        else if (ctx.state !== 'running' && ctx.resume) return ctx.resume();
+      } catch (e) { /* not allowed yet */ }
+      return null;
     },
     /* v1.34.1: hush everything while the game is out of sight, and wake it
        when she comes back (a tap wakes it too, if the phone says no) */
     pause: function (on) {
-      if (!ctx) return null;
-      try {
-        if (on) { if (ctx.state === 'running' && ctx.suspend) return ctx.suspend(); }
-        else if (ctx.state !== 'running' && ctx.resume) return ctx.resume();
-      } catch (e) { /* not allowed yet */ }
-      return null;
+      away = !!on;
+      return this.sync();
     },
     _hp: function () { return HP_HZ; },
     /* Ducked while a panel is open, so menus are quiet. */
@@ -4825,6 +4841,7 @@ ul.tips li{margin-bottom:3px}
      before it stops. */
   var LEAD = 0.03;
   function tone(freq, dur, type, vol, slideTo, delay, wobble) {
+    if (sfxOff()) return;
     var a = ac(); if (!a) return;
     var t0 = a.currentTime + LEAD + (delay || 0);
     var peak = vol == null ? 0.12 : vol;
@@ -4848,9 +4865,20 @@ ul.tips li{margin-bottom:3px}
     o.connect(g); g.connect(busSfx);
     o.start(t0); o.stop(t0 + dur + 0.03);
   }
-  function noise(dur, vol, freq, delay) {
-    var a = ac(); if (!a) return;
-    if (dur < 0.03) dur = 0.03;
+  /* v1.89.1: no sound effects are made at all while they are turned down to nothing */
+  function sfxOff() { return vol('sfx') <= 0; }
+  /* v1.89.1: a short burst of noise is made once and kept (three of each
+     length, picked at random, so footsteps do not all sound the same),
+     instead of a new one being worked out sample by sample for every single
+     footstep, swish and splash */
+  var bursts = {}, burstsOf = null;
+  function burst(a, dur) {
+    if (dur > 0.25) return makeBurst(a, dur);   // the long ones are rare: made each time, not kept
+    if (burstsOf !== a) { bursts = {}; burstsOf = a; }
+    var key = Math.round(dur * 1000), L = bursts[key] || (bursts[key] = []), k = Math.floor(Math.random() * 3);
+    return L[k] || (L[k] = makeBurst(a, dur));
+  }
+  function makeBurst(a, dur) {
     var n = Math.floor(a.sampleRate * dur), up = Math.max(8, Math.floor(a.sampleRate * Math.min(0.006, dur * 0.2)));
     var buf = a.createBuffer(1, n, a.sampleRate);
     var d = buf.getChannelData(0);
@@ -4859,7 +4887,13 @@ ul.tips li{margin-bottom:3px}
       var env = (i < up ? 0.5 - 0.5 * Math.cos(Math.PI * i / up) : 1) * Math.pow(1 - i / n, 1.4);
       d[i] = (Math.random() * 2 - 1) * env;
     }
-    var s = a.createBufferSource(); s.buffer = buf;
+    return buf;
+  }
+  function noise(dur, vol, freq, delay) {
+    if (sfxOff()) return;
+    var a = ac(); if (!a) return;
+    if (dur < 0.03) dur = 0.03;
+    var s = a.createBufferSource(); s.buffer = burst(a, dur);
     var f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 1400;
     /* A plain gain, with nothing else connected to it - an AudioParam adds up
        everything wired into it, so a volume control must never have a
@@ -5137,11 +5171,22 @@ ul.tips li{margin-bottom:3px}
       var self = this;
       this._timer = setInterval(function () { self._schedule(); }, 120);
       this._schedule();
+      if (GG.Audio.sync) GG.Audio.sync();   // v1.89.1: and straight back to sleep if all sound is off
     },
 
     stop: function () {
       this.playing = false;
       if (this._timer) { clearInterval(this._timer); this._timer = null; }
+    },
+    /* v1.89.1: while the sound sleeps (all sound off, or the game out of
+       sight) the music box's own clock stops too, instead of waking eight
+       times a second to find nothing to play; it starts again on waking */
+    hold: function (on) {
+      if (on) { if (this._timer) { clearInterval(this._timer); this._timer = null; } return; }
+      if (!this.playing || this._timer) return;
+      var self = this;
+      this._next = 0;
+      this._timer = setInterval(function () { self._schedule(); }, 120);
     },
 
     /* Called whenever the place or the hour changes. Takes effect at the
@@ -5160,6 +5205,10 @@ ul.tips li{margin-bottom:3px}
     _schedule: function () {
       var a = GG.Audio.ctx();
       if (!a || !this.playing) return;
+      /* v1.89.1: with the music turned down to nothing, no notes are made at
+         all; it picks up again from the start when it is turned back up */
+      if (GG.Audio.level && GG.Audio.level('music') <= 0) { this._next = 0; this._step = 0; return; }
+      if (!this._next) this._next = a.currentTime + 0.15;
       var mood = MOODS[this.mood] || MOODS.day;
       var spb = 60 / mood.bpm;          // one beat
       var stepLen = spb / 2;            // eighth notes
@@ -5378,6 +5427,7 @@ ul.tips li{margin-bottom:3px}
   /* little shaped tones */
   function blip(freq, dur, type, gain, slide, delay, wobble) {
     var a = GG.Audio.ctx(); if (!a || gain <= 0.0005) return;
+    if (GG.Audio.level && GG.Audio.level('ambience') <= 0) return;   // v1.89.1: turned down to nothing
     /* v1.25: a moment ahead, never "now" - see WHY THE SOUNDS CLICKED in audio.js */
     var t = a.currentTime + 0.03 + (delay || 0);
     if (dur < 0.05) dur = 0.05;
@@ -5480,7 +5530,9 @@ ul.tips li{margin-bottom:3px}
       var want = { wind: 0, leaves: 0, stream: 0, river: 0, surf: 0, rain: 0, hearth: 0 };
       var call = { birds: 0, dove: 0, crickets: 0, frogs: 0, gulls: 0, hum: 0 };
 
-      if (!this.on) {
+      /* v1.89.1: turned down to nothing, every sound of the place fades out
+         and switches itself off, and no birds or crickets are made */
+      if (!this.on || (GG.Audio.level && GG.Audio.level('ambience') <= 0)) {
         for (var z in b) b[z].set(0);
         for (var z2 in c) c[z2].set(0);
         this._step(dt);
@@ -5564,9 +5616,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.89.0';
+  GG.VERSION = '1.89.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.89.1', title: 'All sound off means off',
+      lines: [
+        'Turn all sound off in Settings now really switches the sound off. Before, the music box went on playing its notes and the wind and birds went on too, just turned down to nothing, so the phone kept busy making sounds nobody could hear. Now the sound goes to sleep until you turn it back on.',
+        'Each slider works the same way: with the music at nothing, no notes are played at all, and with the sounds of the place at nothing, the wind, water and birds switch themselves off. With every slider at nothing, the sound goes to sleep.',
+        'Footsteps, swishes of the net and splashes now use the same few little bursts of sound again and again, instead of making a brand new one for every single step.'
+      ]
+    },
     {
       v: '1.89.0', title: 'The helicopter drop',
       lines: [

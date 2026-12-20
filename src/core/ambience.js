@@ -115,6 +115,7 @@
   /* little shaped tones */
   function blip(freq, dur, type, gain, slide, delay, wobble) {
     var a = GG.Audio.ctx(); if (!a || gain <= 0.0005) return;
+    if (GG.Audio.level && GG.Audio.level('ambience') <= 0) return;   // v1.89.1: turned down to nothing
     /* v1.25: a moment ahead, never "now" - see WHY THE SOUNDS CLICKED in audio.js */
     var t = a.currentTime + 0.03 + (delay || 0);
     if (dur < 0.05) dur = 0.05;
@@ -217,7 +218,9 @@
       var want = { wind: 0, leaves: 0, stream: 0, river: 0, surf: 0, rain: 0, hearth: 0 };
       var call = { birds: 0, dove: 0, crickets: 0, frogs: 0, gulls: 0, hum: 0 };
 
-      if (!this.on) {
+      /* v1.89.1: turned down to nothing, every sound of the place fades out
+         and switches itself off, and no birds or crickets are made */
+      if (!this.on || (GG.Audio.level && GG.Audio.level('ambience') <= 0)) {
         for (var z in b) b[z].set(0);
         for (var z2 in c) c[z2].set(0);
         this._step(dt);

@@ -12,6 +12,13 @@
     var v = s[which];
     return (v == null ? (which === 'music' ? 0.5 : 0.7) : v);
   }
+  /* v1.89.1: with all sound off (or every slider at nothing), and while the
+     game is out of sight, the sound is stopped altogether: the phone's sound
+     maker is put to sleep instead of working away at sounds turned down to
+     nothing. */
+  var away = false;
+  function silent() { return vol('music') <= 0 && vol('ambience') <= 0 && vol('sfx') <= 0; }
+  function sleepWanted() { return away || silent(); }
 
   /* Everything between a sound and the speaker, built on whichever
      context is given - the real one, or (for the tests) an offline one
@@ -74,7 +81,7 @@
       try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); }
       wire(ctx);
     }
-    if (ctx.state === 'suspended' && ctx.resume && !ctx.startRendering) ctx.resume();   // not an offline one
+    if (ctx.state === 'suspended' && ctx.resume && !ctx.startRendering && !sleepWanted()) ctx.resume();   // not an offline one
     return ctx;
   }
 
@@ -134,16 +141,25 @@
       busSfx.gain.setTargetAtTime(vol('sfx'), t, 0.05);
       busMusic.gain.setTargetAtTime(vol('music') * 0.8, t, 0.3);
       busAmb.gain.setTargetAtTime(vol('ambience') * 0.75, t, 0.3);
+      this.sync();
+    },
+    /* v1.89.1: how loud each part is set to (0 when all sound is off) */
+    level: function (which) { return vol(which); },
+    /* v1.89.1: asleep when nothing could be heard, awake otherwise */
+    sync: function () {
+      if (!ctx || ctx.startRendering) return null;
+      if (GG.Music && GG.Music.hold) GG.Music.hold(sleepWanted());
+      try {
+        if (sleepWanted()) { if (ctx.state === 'running' && ctx.suspend) return ctx.suspend(); }
+        else if (ctx.state !== 'running' && ctx.resume) return ctx.resume();
+      } catch (e) { /* not allowed yet */ }
+      return null;
     },
     /* v1.34.1: hush everything while the game is out of sight, and wake it
        when she comes back (a tap wakes it too, if the phone says no) */
     pause: function (on) {
-      if (!ctx) return null;
-      try {
-        if (on) { if (ctx.state === 'running' && ctx.suspend) return ctx.suspend(); }
-        else if (ctx.state !== 'running' && ctx.resume) return ctx.resume();
-      } catch (e) { /* not allowed yet */ }
-      return null;
+      away = !!on;
+      return this.sync();
     },
     _hp: function () { return HP_HZ; },
     /* Ducked while a panel is open, so menus are quiet. */
@@ -164,6 +180,7 @@
      before it stops. */
   var LEAD = 0.03;
   function tone(freq, dur, type, vol, slideTo, delay, wobble) {
+    if (sfxOff()) return;
     var a = ac(); if (!a) return;
     var t0 = a.currentTime + LEAD + (delay || 0);
     var peak = vol == null ? 0.12 : vol;
@@ -187,9 +204,20 @@
     o.connect(g); g.connect(busSfx);
     o.start(t0); o.stop(t0 + dur + 0.03);
   }
-  function noise(dur, vol, freq, delay) {
-    var a = ac(); if (!a) return;
-    if (dur < 0.03) dur = 0.03;
+  /* v1.89.1: no sound effects are made at all while they are turned down to nothing */
+  function sfxOff() { return vol('sfx') <= 0; }
+  /* v1.89.1: a short burst of noise is made once and kept (three of each
+     length, picked at random, so footsteps do not all sound the same),
+     instead of a new one being worked out sample by sample for every single
+     footstep, swish and splash */
+  var bursts = {}, burstsOf = null;
+  function burst(a, dur) {
+    if (dur > 0.25) return makeBurst(a, dur);   // the long ones are rare: made each time, not kept
+    if (burstsOf !== a) { bursts = {}; burstsOf = a; }
+    var key = Math.round(dur * 1000), L = bursts[key] || (bursts[key] = []), k = Math.floor(Math.random() * 3);
+    return L[k] || (L[k] = makeBurst(a, dur));
+  }
+  function makeBurst(a, dur) {
     var n = Math.floor(a.sampleRate * dur), up = Math.max(8, Math.floor(a.sampleRate * Math.min(0.006, dur * 0.2)));
     var buf = a.createBuffer(1, n, a.sampleRate);
     var d = buf.getChannelData(0);
@@ -198,7 +226,13 @@
       var env = (i < up ? 0.5 - 0.5 * Math.cos(Math.PI * i / up) : 1) * Math.pow(1 - i / n, 1.4);
       d[i] = (Math.random() * 2 - 1) * env;
     }
-    var s = a.createBufferSource(); s.buffer = buf;
+    return buf;
+  }
+  function noise(dur, vol, freq, delay) {
+    if (sfxOff()) return;
+    var a = ac(); if (!a) return;
+    if (dur < 0.03) dur = 0.03;
+    var s = a.createBufferSource(); s.buffer = burst(a, dur);
     var f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 1400;
     /* A plain gain, with nothing else connected to it - an AudioParam adds up
        everything wired into it, so a volume control must never have a

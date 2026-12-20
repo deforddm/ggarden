@@ -51,11 +51,22 @@
       var self = this;
       this._timer = setInterval(function () { self._schedule(); }, 120);
       this._schedule();
+      if (GG.Audio.sync) GG.Audio.sync();   // v1.89.1: and straight back to sleep if all sound is off
     },
 
     stop: function () {
       this.playing = false;
       if (this._timer) { clearInterval(this._timer); this._timer = null; }
+    },
+    /* v1.89.1: while the sound sleeps (all sound off, or the game out of
+       sight) the music box's own clock stops too, instead of waking eight
+       times a second to find nothing to play; it starts again on waking */
+    hold: function (on) {
+      if (on) { if (this._timer) { clearInterval(this._timer); this._timer = null; } return; }
+      if (!this.playing || this._timer) return;
+      var self = this;
+      this._next = 0;
+      this._timer = setInterval(function () { self._schedule(); }, 120);
     },
 
     /* Called whenever the place or the hour changes. Takes effect at the
@@ -74,6 +85,10 @@
     _schedule: function () {
       var a = GG.Audio.ctx();
       if (!a || !this.playing) return;
+      /* v1.89.1: with the music turned down to nothing, no notes are made at
+         all; it picks up again from the start when it is turned back up */
+      if (GG.Audio.level && GG.Audio.level('music') <= 0) { this._next = 0; this._step = 0; return; }
+      if (!this._next) this._next = a.currentTime + 0.15;
       var mood = MOODS[this.mood] || MOODS.day;
       var spb = 60 / mood.bpm;          // one beat
       var stepLen = spb / 2;            // eighth notes

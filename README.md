@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.89.0)
+## Since v1.24 (to v1.89.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1347,6 +1347,17 @@ checks something happens.
   day (seven). Card ids `hl-`, and on the `FREE` list. Sources in the file
   (Woodland Trust; Science Buddies; Scientific American).
   `tests189/heli.js` (outside the repo).
+* **All sound off means off (v1.89.1)** - `src/core/audio.js`:
+  `GG.Audio.sync()` suspends the context whenever nothing could be heard
+  (all sound off, every slider at 0, or the page hidden) and resumes it
+  otherwise; `ac()` no longer wakes it while it should sleep, and
+  `pause()` only sets the hidden flag and syncs. `GG.Audio.level(which)`.
+  The music box makes no notes with the music at 0 (`_schedule`), the
+  ambience beds release and the callers stay quiet with the ambience at 0,
+  and no sound effect is made with effects at 0. Noise bursts of 0.25 s or
+  less are kept (three of each length, per context) instead of made for
+  every footstep. `tests1891/quiet.js` (outside the repo) uses a pretend
+  AudioContext that counts what is made.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
