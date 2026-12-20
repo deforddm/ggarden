@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.105.1';
+  GG.VERSION = '1.106.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.106.0', title: 'The minibeast key',
+      lines: [
+        'Far to the east of your house, past the ramp race, in the meadow at the edge of the Cherry Grove, there is a table with a magnifying glass and a minibeast key: a list of questions that sorts minibeasts into their groups by what you can see.',
+        'Every day there are three mystery minibeasts, each from a different group. Look at each one under the glass and answer the key\u2019s questions: does it have legs? How many? Can you see a shell? The key ends at its group: an insect, an arachnid, a crustacean, a centipede or a millipede, a mollusc or an annelid worm.',
+        'Each day\u2019s three minibeasts are worth a sparkle, keying out all three with no wrong answer is worth one more, and afterwards there is a question about minibeasts, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.105.1', title: 'A lighter one-file copy',
       lines: [

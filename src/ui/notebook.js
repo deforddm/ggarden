@@ -17,7 +17,7 @@
     Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
     Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
     Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-    Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS'
+    Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS'
   };
   /* the counts each thing keeps of the goes she has finished */
   var COUNTS = ['days', 'n', 'rounds', 'walks', 'races', 'dips', 'jars'];

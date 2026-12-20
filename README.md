@@ -1740,6 +1740,24 @@ checks something happens.
   same before and after (acorn), and `tests19151/distsame.js` plays the same
   steps from the scripts and from both one-file pages (same frames, save and
   no errors).
+* **The minibeast key (v1.106)** - `GG.BugKey` (`src/game/bugkey.js`): a big
+  drawing of one minibeast under a magnifying glass, and beside it a
+  classification key in five numbered couplets (`STEPS`, listed on the card
+  from `LINES`): legs or no legs; 6, 8, 14 or more than 14 legs; one or two
+  pairs of legs on each body part; a shell or not; a body of rings or not.
+  It ends at insect, arachnid, crustacean, centipede, millipede, mollusc or
+  annelid (`GROUPS`). Ten minibeasts (`BEASTS`, Bug Book names, drawn with
+  the right number of legs in `DRAW`), each with its answers; each day three
+  from three different families (`GG.answerOrder('bugkey-order', 10)`). The
+  answers are buttons; a wrong one is struck out on the key and says what to
+  look at again (`lookAgain`). Found with `GG.tableSpot(this, 35, -300,
+  1180, 2, true, true)`. Seed-7 world: 1680,580 (east of the house, in the
+  meadow at the edge of the Cherry Grove, 453 px from the ramp race), worked out at 1095 garden frames. +1 a
+  day's three, +1 when there was no wrong answer, +1 for one question a day
+  (seven). Card ids `mk-`, and on the `FREE` list. Sources in the file (ZSL
+  Whipsnade Zoo, the Natural History Museum, the Australian Museum and the
+  Missouri Department of Conservation). `tests19160/bugkey.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

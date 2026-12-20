@@ -900,6 +900,23 @@
       <footer><button class="btn primary grow" data-close="screen-parts">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.106: the minibeast key (src/game/bugkey.js fills it) -->
+  <div class="panel hidden" id="screen-bugkey">
+    <div class="sheet">
+      <header><h2>The Minibeast Key</h2><button class="x" data-close="screen-bugkey">&times;</button></header>
+      <div class="body">
+        <canvas id="mk-stage" width="600" height="400"></canvas>
+        <div id="mk-say"></div>
+        <div id="mk-guess" class="hidden"></div>
+        <div id="mk-pick" class="hidden"></div>
+        <div id="mk-acts"></div>
+        <div class="note" id="mk-note"></div>
+        <div class="favhead">Which group is it?</div>
+        <ul id="mk-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bugkey">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1946,6 +1963,7 @@
   <script src="src/game/torch.js"></script>
   <script src="src/game/mirror.js"></script>
   <script src="src/game/parts.js"></script>
+  <script src="src/game/bugkey.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
