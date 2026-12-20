@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.80.1)
+## Since v1.24 (to v1.81.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1138,6 +1138,22 @@ checks something happens.
   drift list and grid arrays hashed, eight title lengths, with partial jobs
   finished either way, against 1.79.0). Title frames 6 and 7 went from
   about 18 and 20 ms to 11 and 13 (`/tmp/titleprof.js`).
+* **The soil jar (v1.81.0)** - `src/game/soil.js`, `GG.Soil`. A potting
+  table with a jar and three buckets, found like the other stations
+  (sixteenth in `GG.STATIONS`, `stationStamp(15)`, 0.55 of the usual
+  distance). Seed-7 world: 180,1040 (the meadow south of the house), worked
+  out at 495 garden frames (or on the title). The buckets in turn (garden
+  bed 45/35/20, beach 90/5/5, stream bank 15/35/50, sand/silt/clay, the
+  game's own mixes). Spoon, water, six shakes, a guess of the thickest
+  layer; the jar is kept in `Save.data.soiljar.jar` and settles by the
+  garden clock: sand at once, silt over `SILT` = 120 minutes, clay over
+  `CLAY` = 1440 (a day; real clay can take longer, as the facts say). Then
+  she measures it: 20 marks on the ruler, 5 in a hundred each. +1 a jar,
+  +1 for the right thickest layer, +1 for one question a day (seven; the
+  loam question waits for the garden bed). One jar settling at a time, one
+  started a day. Card ids `sj-`. Sources in the file (Clemson HGIC 1656;
+  WSU Extension; CSU Extension GardenNotes #214; OSU Extension; United
+  States Botanic Garden). `tests181/soil.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

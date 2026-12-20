@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.80.1';
+  GG.VERSION = '1.81.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.81.0', title: 'The soil jar',
+      lines: [
+        'In the meadow south of your house there is a potting table with a tall glass jar and three buckets of soil: from the vegetable bed, the beach and the stream bank.',
+        'Spoon some soil into the jar, add water, and shake it into one even mud. Then watch it settle: the sand drops at once, the silt takes about two hours on the garden clock, and the clay stays in the water until the next day. Then measure the layers against the ruler to find out what that soil is made of.',
+        'Each jar you measure is worth a sparkle, and saying beforehand which layer will be thickest is worth one more. After each one there is a question about soil, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.80.1', title: 'A smoother title in winter',
       lines: [

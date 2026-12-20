@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.81: the soil jar (src/game/soil.js fills it) -->
+  <div class="panel hidden" id="screen-soil">
+    <div class="sheet">
+      <header><h2>The Soil Jar</h2><button class="x" data-close="screen-soil">&times;</button></header>
+      <div class="body">
+        <canvas id="sj-stage" width="600" height="400"></canvas>
+        <div id="sj-say"></div>
+        <div id="sj-make" class="hidden"></div>
+        <div id="sj-guess" class="hidden"></div>
+        <div id="sj-pick" class="hidden"></div>
+        <div id="sj-acts"></div>
+        <div class="note" id="sj-note"></div>
+        <div class="favhead">What soil is made of</div>
+        <ul id="sj-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-soil">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.80: spore prints (src/game/spores.js fills it) -->
   <div class="panel hidden" id="screen-spores">
     <div class="sheet">
@@ -1538,6 +1556,7 @@
 <script src="src/game/band.js"></script>
 <script src="src/game/choice.js"></script>
 <script src="src/game/spores.js"></script>
+<script src="src/game/soil.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

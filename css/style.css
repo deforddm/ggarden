@@ -1568,6 +1568,22 @@ ul.tips li{margin-bottom:3px}
 #spr-note{margin:0 2px 8px}
 #spr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #spr-facts li{margin-bottom:4px}
+#sj-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#c9b48e;-webkit-user-select:none;user-select:none}
+#sj-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sj-make,#sj-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sj-make .btn{flex:1 1 40%}
+#sj-make .btn.wide{flex:1 1 100%}
+#sj-make .btn.on{box-shadow:0 0 0 3px #f0b030}
+#sj-guess .btn{flex:1 1 30%}
+#sj-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sj-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sj-pick .btn{flex:1 1 100%}
+#sj-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sj-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sj-acts .btn{flex:1 1 0}
+#sj-note{margin:0 2px 8px}
+#sj-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#sj-facts li{margin-bottom:4px}
 /* v1.78: the bottle band */
 #bb-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f3e6cc;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #bb-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
