@@ -223,7 +223,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber'];
   GG.spotRuns = 0;
   /* v1.79.1: the next station's spot, worked out now (on the title). Each
      station waits a few seconds into the garden before it looks for its spot

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.82.1';
+  GG.VERSION = '1.83.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.83.0', title: 'The blubber glove',
+      lines: [
+        'In the meadow south of your house, not far from the soil jar, there is a bench with a bucket of icy water and a blubber glove: a mitten with a thick layer of fat all round it.',
+        'Each day you meet an animal that swims in icy water, like a seal, a sea otter or a duck, and say how it keeps warm. Then put one hand in the blubber glove and the other in an empty bag, dip them both in, and feel the difference.',
+        'Each day\u2019s dip is worth a sparkle, saying how the animal keeps warm at the first try is worth one more, and after the dip there is a question about keeping warm, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.82.1', title: 'A lighter first moment in the garden',
       lines: [

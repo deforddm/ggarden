@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.82.1)
+## Since v1.24 (to v1.83.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1188,6 +1188,21 @@ checks something happens.
   the pine list come out the same at every title length tried, before and
   after the steps run (`/tmp/firstsame.js`, against 1.82.0); the first
   garden frame went from about 42 ms to 38 (`/tmp/firstwrap.js`).
+* **The blubber glove (v1.83.0)** - `src/game/blubber.js`, `GG.Blubber`. A
+  bench with a bucket of icy water and a blubber glove, found like the
+  other stations (eighteenth in `GG.STATIONS`, `stationStamp(17)`, half the
+  usual distance and 400 px from the seed tower, as for the ice race).
+  Seed-7 world: -40,1000 (the meadow south of the house), worked out at 555
+  garden frames (or on the title). Each day an animal in turn (Weddell
+  seal, sea otter, bowhead whale, duck, polar bear; the next one after each
+  dip) and four ways to keep warm; then the dip on the card: the bare hand
+  wants out after `BARE` = 3 real seconds, the dip ends at `LONG` = 10 (the
+  game's own times). +1 a dip, +1 for the animal's way at the first try
+  that day, +1 for one question a day (seven). One dip a day. Card ids
+  `bg-`. Sources in the file (NOAA Office of Education; National Park
+  Service, Glacier Bay; NOAA Fisheries; U.S. Department of the Interior;
+  Missouri Department of Conservation; SeaWorld; National Weather Service).
+  `tests183/blubber.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

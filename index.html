@@ -599,6 +599,24 @@
       <footer><button class="btn primary grow" data-close="screen-melt">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.83: the blubber glove (src/game/blubber.js fills it) -->
+  <div class="panel hidden" id="screen-blubber">
+    <div class="sheet">
+      <header><h2>The Blubber Glove</h2><button class="x" data-close="screen-blubber">&times;</button></header>
+      <div class="body">
+        <canvas id="bg-stage" width="600" height="400"></canvas>
+        <div id="bg-say"></div>
+        <div id="bg-make" class="hidden"></div>
+        <div id="bg-guess" class="hidden"></div>
+        <div id="bg-pick" class="hidden"></div>
+        <div id="bg-acts"></div>
+        <div class="note" id="bg-note"></div>
+        <div class="favhead">How animals keep warm in icy water</div>
+        <ul id="bg-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-blubber">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.80: spore prints (src/game/spores.js fills it) -->
   <div class="panel hidden" id="screen-spores">
     <div class="sheet">
@@ -1576,6 +1594,7 @@
 <script src="src/game/spores.js"></script>
 <script src="src/game/soil.js"></script>
 <script src="src/game/melt.js"></script>
+<script src="src/game/blubber.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
