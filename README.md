@@ -1941,6 +1941,14 @@ checks something happens.
   Card ids `pu-`, on the `FREE` list, and in the notebook's forces and
   magnets topic. Sources in the file (Oak National Academy; Explain that
   Stuff). `tests19230/pulley.js` (outside the repo).
+* **Quiz variety (v1.113.1)** - `GG.Quiz.today()` walks the day's own
+  order (`GG.answerOrder('quiz', n)`) three times: first taking only
+  questions from a new table and a new notebook topic
+  (`GG.Notebook.topicOf`), then from a new table, then any; questions she
+  has already answered today are kept first, so an update part way through
+  a day does not change her quiz. It reads the save with `peek()`, so
+  opening the notebook still saves nothing. The new-page note names the
+  page's topic. `tests19231/quizmix.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

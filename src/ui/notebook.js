@@ -166,7 +166,7 @@
       for (i = 0; i < P.length; i++) {
         if (N.had[P[i].k]) continue;
         N.had[P[i].k] = 1; GG.Save.save();
-        GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + '. Open it from the Garden Menu.', 5200);
+        GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + ', under ' + topicOf(P[i].k).toLowerCase() + '. Open it from the Garden Menu.', 5200);
         return;
       }
       if (!N.quiz && GG.Quiz && GG.Quiz.pool().length >= GG.Quiz.PER_DAY) {

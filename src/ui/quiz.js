@@ -49,12 +49,29 @@
       });
       return out;
     },
-    /* today's three, the same all day, a new three tomorrow */
+    /* today's three, the same all day, a new three tomorrow. v1.113.1: in
+       the day's own order, but from three different things to do, and from
+       three different topics of the notebook when she has questions in
+       that many; any she has already answered today stay in */
     today: function () {
       var P = this.pool();
       if (P.length < PER_DAY) return [];
       var o = GG.answerOrder ? GG.answerOrder('quiz', P.length) : P.map(function (x, i) { return i; });
-      return o.slice(0, PER_DAY).map(function (i) { return P[i]; });
+      var D = this.peek(), G = D && D.gotDay === day() && D.got && typeof D.got === 'object' ? D.got : {};
+      var out = [], used = {}, tops = {}, NB = GG.Notebook;
+      var topic = function (k) { return NB && NB.topicOf ? NB.topicOf(k) : k; };
+      var take = function (x) { out.push(x); used[x.k] = 1; tops[topic(x.k)] = 1; };
+      o.forEach(function (i) { if (out.length < PER_DAY && G[P[i].key]) take(P[i]); });
+      [2, 1, 0].forEach(function (strict) {
+        o.forEach(function (i) {
+          var x = P[i];
+          if (out.length >= PER_DAY || out.indexOf(x) >= 0) return;
+          if (strict >= 1 && used[x.k]) return;
+          if (strict >= 2 && tops[topic(x.k)]) return;
+          take(x);
+        });
+      });
+      return out;
     },
     doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },

@@ -6145,8 +6145,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.113.0';
+GG.VERSION = '1.113.1';
 GG.CHANGELOG = [
+{
+v: '1.113.1', title: 'A quiz with more variety',
+lines: [
+'The quiz of the day used to pick its three questions at random, so sometimes two of them came from the same table, like two questions about magnets.',
+'Now the three always come from three different things to do near your house, and from three different topics of your science notebook when you have answered questions in that many. And when a new page goes into your notebook, the note says which topic it is under.'
+]
+},
 {
 v: '1.113.0', title: 'The pulley lift',
 lines: [
@@ -84080,7 +84087,7 @@ return;
 for (i = 0; i < P.length; i++) {
 if (N.had[P[i].k]) continue;
 N.had[P[i].k] = 1; GG.Save.save();
-GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + '. Open it from the Garden Menu.', 5200);
+GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + ', under ' + topicOf(P[i].k).toLowerCase() + '. Open it from the Garden Menu.', 5200);
 return;
 }
 if (!N.quiz && GG.Quiz && GG.Quiz.pool().length >= GG.Quiz.PER_DAY) {
@@ -84132,7 +84139,21 @@ today: function () {
 var P = this.pool();
 if (P.length < PER_DAY) return [];
 var o = GG.answerOrder ? GG.answerOrder('quiz', P.length) : P.map(function (x, i) { return i; });
-return o.slice(0, PER_DAY).map(function (i) { return P[i]; });
+var D = this.peek(), G = D && D.gotDay === day() && D.got && typeof D.got === 'object' ? D.got : {};
+var out = [], used = {}, tops = {}, NB = GG.Notebook;
+var topic = function (k) { return NB && NB.topicOf ? NB.topicOf(k) : k; };
+var take = function (x) { out.push(x); used[x.k] = 1; tops[topic(x.k)] = 1; };
+o.forEach(function (i) { if (out.length < PER_DAY && G[P[i].key]) take(P[i]); });
+[2, 1, 0].forEach(function (strict) {
+o.forEach(function (i) {
+var x = P[i];
+if (out.length >= PER_DAY || out.indexOf(x) >= 0) return;
+if (strict >= 1 && used[x.k]) return;
+if (strict >= 2 && tops[topic(x.k)]) return;
+take(x);
+});
+});
+return out;
 },
 doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
 got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },

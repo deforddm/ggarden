@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.113.0';
+  GG.VERSION = '1.113.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.113.1', title: 'A quiz with more variety',
+      lines: [
+        'The quiz of the day used to pick its three questions at random, so sometimes two of them came from the same table, like two questions about magnets.',
+        'Now the three always come from three different things to do near your house, and from three different topics of your science notebook when you have answered questions in that many. And when a new page goes into your notebook, the note says which topic it is under.'
+      ]
+    },
     {
       v: '1.113.0', title: 'The pulley lift',
       lines: [
