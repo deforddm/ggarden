@@ -1870,6 +1870,25 @@ checks something happens.
   further ring took about 20 ms to make, now a few. Spots unchanged (md5
   6bc8e911... for all 39 on seed 7). `tests19201/titlewarm.js` (outside
   the repo).
+* **The lever lift (v1.111)** - `GG.Lever` (`src/game/lever.js`): a plank
+  10 steps long on a pivot block that slides from step 2 to step 6 (from
+  the load's end); her push (`PUSH` 10) on the far end is always the same.
+  Five `LOADS` (watering can, big pumpkin, sack of compost, big stone, log;
+  weights 6, 9, 14, 20, 35, the game's own), each day three
+  (`GG.answerOrder('lever-order', 5)`). `lifts(L, p)`: push x (10 - p) >=
+  weight x p; `best(L)`: the furthest step that still lifts (6, 5, 4, 3, 2).
+  `tiltAt` swings the plank from resting (`restTilt`, the load down) to
+  pushed right down (`downTilt`), or only strains; `rise(p)` grows the
+  further the pivot is from the load (what you gain in force, you lose in
+  distance), shown with a flag on a measuring stick. A load is done when
+  pushed at its best step; right when found in two pushes or fewer.
+  `GG.tableSpot(this, 39, -1180, 300, 3, true, 2)`. Seed-7 world: 1920,520
+  (east of the house, in the meadow at the edge of the Cherry Grove, 172 px
+  from solid, liquid or gas), worked out at 1215 garden frames. +1 a day's
+  three, +1 when all three were found in two pushes or fewer, +1 for one
+  question a day (seven). Card ids `lv-`, and on the `FREE` list. Sources in
+  the file (Oak National Academy; Science Buddies).
+  `tests19210/lever.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

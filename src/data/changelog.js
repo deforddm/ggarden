@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.110.1';
+  GG.VERSION = '1.111.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.111.0', title: 'The lever lift',
+      lines: [
+        'Far to the east of your house, in the meadow at the edge of the Cherry Grove, between the solid, liquid or gas table and the circuit detective, there is a long plank on a wooden pivot, with something heavy sitting on one end.',
+        'You always push down on the other end just as hard, but you can slide the pivot along under the plank. Too far from the load and your push is not enough. Nearer the load it lifts, but not so high. Every day there are three loads, like a big pumpkin, a sack of compost or a log: find where the pivot lifts each one as high as it can go.',
+        'Each day\u2019s three loads are worth a sparkle, finding every one in two pushes or fewer is worth one more, and afterwards there is a question about levers, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.110.1', title: 'A smoother title, part four',
       lines: [
