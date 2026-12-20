@@ -1730,6 +1730,16 @@ checks something happens.
   (seven). Card ids `pt-`, and on the `FREE` list. Sources in the file
   (Oak National Academy, three lessons). `tests19150/parts.js` (outside the
   repo).
+* **A lighter one-file copy (v1.105.1)** - `tests/build.js` runs each script
+  through `bare()` before it goes into `dist/index.html` and
+  `dist/artifact.html`: comments, blank lines and the spaces at the start
+  and end of lines go; strings, regular expressions and every line break where code was
+  stay, so no statement changes. A file it cannot read stays as it is.
+  5.25 MB down to 4.05 MB. The scripts the site serves keep their comments.
+  Checked outside the repo: every script's tokens and syntax tree are the
+  same before and after (acorn), and `tests19151/distsame.js` plays the same
+  steps from the scripts and from both one-file pages (same frames, save and
+  no errors).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
@@ -1737,7 +1747,7 @@ checks something happens.
 
 The Compendium now has eight books: Bug, Fish, Friends, Garden, Star, Pond,
 Rock and Tree. The roster is 189 bugs, 36 fish, 62 friends, 63 things to pick,
-15 rocks, 15 trees and 107 decorations; the single-file build is about 4.4 MB.
+15 rocks, 15 trees and 107 decorations; the single-file build is about 4 MB.
 
 ## How the game works
 

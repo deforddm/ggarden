@@ -18,8 +18,53 @@ if (!versionMatch) { console.error('could not find GG.VERSION in src/data/change
 const VERSION = versionMatch[1];
 const CACHE_NAME = 'guins-garden-v' + VERSION;
 
+/* v1.105.1: the single-file pages leave out the scripts' comments and
+   indenting (about a quarter of their size). The scripts on the site itself
+   keep theirs. bare() only drops comments, blank lines and the spaces at the
+   start and end of lines, never anything inside a string or a regular
+   expression, and keeps every line break where code was, so the code is
+   exactly the same. If it cannot read a file it leaves that file as it is. */
+function bare(src) {
+  var out = [], i = 0, n = src.length, line = '';
+  function nl() { line = line.replace(/[ \t]+$/, ''); if (line) out.push(line); line = ''; while (i < n && (src[i] === ' ' || src[i] === '\t')) i++; }
+  function prevSig() { var t = line.replace(/\s+$/, ''); if (t) return t; for (var k = out.length - 1; k >= 0; k--) if (out[k]) return out[k]; return ''; }
+  var reBefore = /[(,=:[!&|?{};+\-*%<>~^]$/, kwBefore = /(^|[^\w$.])(return|typeof|case|do|else|in|instanceof|void|delete|new|throw)$/;
+  while (i < n && (src[i] === ' ' || src[i] === '\t')) i++;
+  while (i < n) {
+    var c = src[i], d = src[i + 1], j;
+    if (c === '\r') { i++; continue; }
+    if (c === '\n') { i++; nl(); continue; }
+    if (c === '/' && d === '/') { while (i < n && src[i] !== '\n') i++; continue; }
+    if (c === '/' && d === '*') {
+      j = src.indexOf('*/', i + 2); if (j < 0) throw new Error('unclosed comment at ' + i);
+      var multi = src.slice(i, j).indexOf('\n') >= 0; i = j + 2;
+      if (multi) nl(); else if (line && !/\s$/.test(line)) line += ' ';
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      j = i + 1; while (j < n && src[j] !== c) { if (src[j] === '\\') j++; else if (c !== '`' && src[j] === '\n') throw new Error('newline in string at ' + i); j++; }
+      line += src.slice(i, j + 1); i = j + 1; continue;
+    }
+    if (c === '/') {
+      var p = prevSig();
+      if (p === '' || reBefore.test(p) || kwBefore.test(p)) {
+        j = i + 1; var cls = false;
+        while (j < n) { var x = src[j]; if (x === '\\') { j += 2; continue; } if (x === '\n') throw new Error('newline in regex at ' + i); if (x === '[') cls = true; else if (x === ']') cls = false; else if (x === '/' && !cls) break; j++; }
+        j++; while (j < n && /[a-z]/.test(src[j])) j++;
+        line += src.slice(i, j); i = j; continue;
+      }
+    }
+    line += c; i++;
+  }
+  nl();
+  return out.join('\n') + '\n';
+}
+function bareOr(s, name) {
+  try { return bare(s); } catch (e) { console.warn('kept ' + name + ' as it is: ' + e.message); return s; }
+}
+
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-const js = scripts.map(s => '/* ==== ' + s + ' ==== */\n' + read(s)).join('\n');
+const js = scripts.map(s => '/* ==== ' + s + ' ==== */\n' + bareOr(read(s), s)).join('\n');
 
 // body markup only (between <body> and the first <script>)
 const bodyStart = html.indexOf('<body>') + '<body>'.length;

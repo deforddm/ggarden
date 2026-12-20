@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.105.0';
+  GG.VERSION = '1.105.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.105.1', title: 'A lighter one-file copy',
+      lines: [
+        'The copy of the game that comes all in one file, the one in Claude, is now more than a fifth smaller, so it has less to load before it starts.',
+        'It leaves out the notes written in the game\u2019s code for whoever works on it next, and the spaces at the start of its lines. The game itself is exactly the same, and so is your save.'
+      ]
+    },
     {
       v: '1.105.0', title: 'Parts of a plant',
       lines: [
