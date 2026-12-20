@@ -185,10 +185,6 @@
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 35, -300, 1180, 2, true, true); },
-    at: function (x, y) {
-      var s = this.spot();
-      return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-    },
     labelOf: function () { return ['TRY', 'minibeast key']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the minibeast key' : 'Tap to look at today\u2019s minibeasts';
@@ -222,19 +218,6 @@
       }
       this._spr = cv;
       return cv;
-    },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-      if (this.busy()) {
-        var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 54;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-      }
     },
 
     /* ---------- the card ---------- */
@@ -447,15 +430,6 @@
         c.fillStyle = '#4a3a28'; c.fillText('Minibeast ' + (i + 1), done ? tx - 7 : tx, 386);
         if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 38, 386); }
       }
-    },
-    bind: function () {
-      if (this._bound) return;
-      this._bound = true;
-      var self = this;
-      document.querySelectorAll('[data-close="screen-bugkey"]').forEach(function (e) {
-        e.addEventListener('click', function () { self.close(); });
-      });
-      if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
     init: function () { this.bind(); }
   };

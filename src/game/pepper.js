@@ -46,7 +46,7 @@
   /* garden frames before it works out where it stands, one slot after the sink or float tub */
   var WAIT = 795;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+  var PAY_DAY = 1, PAY_GUESS = 1;
 
   /* what she can say, for the pepper and for the pin */
   var SAYS = {
@@ -265,26 +265,6 @@
       v.stage = 'done';
       v.said = (v.said ? v.said + ' ' : '') + 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
     },
-    answer: function (k) {
-      var v = this.v, Q = v && v.asked;
-      if (!v || !Q) return;
-      var D = this.data();
-      if (k !== Q.right) {
-        v.wrong[k] = 1;
-        if (GG.Sfx.click) GG.Sfx.click();
-        this.say('Not quite. ' + Q.why);
-        this.renderButtons();
-        return;
-      }
-      D.q[Q.id] = 1;
-      GG.Save.data.sparkles += PAY_Q;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-      v.asked = null; v.wrong = {};
-      this.render(true);
-    },
     render: function (keepSay) {
       var v = this.v;
       if (!this.open_ || !v) return;
@@ -445,15 +425,6 @@
           c.beginPath(); c.ellipse(DX + 107, DY + 18, 20 + 120 * act, 6 + 40 * act, 0, 0, TAU); c.stroke();
         }
       }
-    },
-    bind: function () {
-      if (this._bound) return;
-      this._bound = true;
-      var self = this;
-      document.querySelectorAll('[data-close="screen-pepper"]').forEach(function (e) {
-        e.addEventListener('click', function () { self.close(); });
-      });
-      if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
     init: function () { this.bind(); }
   };

@@ -1831,6 +1831,13 @@ checks something happens.
   Sources in the file (Oak National Academy, Curriculum Visions, Science
   Learning Hub, RSC, Wellcome Explorify). `tests19190/states.js` (outside
   the repo).
+* **A smaller game, part three (v1.109.1)** - `GG.tableBase` (util.js) now
+  also installs `at` (fourteen tables had it word for word), `answer` (the
+  day's question; eighteen), `bind` (the card's close buttons, from
+  `'screen-' + key`; eighteen) and `drawEntry` (the table's sprite and its
+  glowing star; thirteen). Each file that had the very same text lost it,
+  and its unused `PAY_Q`; the rest keep their own. dist 4154320 -> 4131316
+  bytes. `tests19191/shared.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

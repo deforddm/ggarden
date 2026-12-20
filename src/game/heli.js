@@ -46,7 +46,7 @@
   /* garden frames before it works out where it stands, one slot after the pendulum race */
   var WAIT = 705;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+  var PAY_DAY = 1, PAY_GUESS = 1;
 
   /* what she can say about a drop */
   var GUESS = [
@@ -256,26 +256,6 @@
       v.stage = 'done';
       v.said = (v.said ? v.said + ' ' : '') + 'That is all three drops. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
     },
-    answer: function (k) {
-      var v = this.v, Q = v && v.asked;
-      if (!v || !Q) return;
-      var D = this.data();
-      if (k !== Q.right) {
-        v.wrong[k] = 1;
-        if (GG.Sfx.click) GG.Sfx.click();
-        this.say('Not quite. ' + Q.why);
-        this.renderButtons();
-        return;
-      }
-      D.q[Q.id] = 1;
-      GG.Save.data.sparkles += PAY_Q;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-      v.asked = null; v.wrong = {};
-      this.render(true);
-    },
     render: function (keepSay) {
       var v = this.v;
       if (!this.open_ || !v) return;
@@ -379,15 +359,6 @@
         if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
-    },
-    bind: function () {
-      if (this._bound) return;
-      this._bound = true;
-      var self = this;
-      document.querySelectorAll('[data-close="screen-heli"]').forEach(function (e) {
-        e.addEventListener('click', function () { self.close(); });
-      });
-      if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
     init: function () { this.bind(); }
   };

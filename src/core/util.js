@@ -383,7 +383,7 @@
      hint, wait (garden frames before it works out where it stands), qs
      (its questions) and cw, ch (its card's picture size) */
   GG.tableBase = function (T, o) {
-    var REACH = 50, HINT = 380;
+    var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
     var def = {
       peek: function () { var s = GG.Save.data[o.key]; return s && typeof s === 'object' ? s : null; },
       doneToday: function () { var D = this.peek(); return !!(D && D.day === (GG.Time ? GG.Time.day : 0)); },
@@ -396,6 +396,10 @@
         return dx * dx + dy * dy < REACH * REACH ? s : null;
       },
       front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+      at: function (x, y) {
+        var s = this.spot();
+        return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
+      },
       act: function () {
         GG.Input.clearTarget();
         this.open();
@@ -443,6 +447,53 @@
         var w = Math.round(o.cw * dpr), hh = Math.round(o.ch * dpr);
         if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
         this._dpr = dpr;
+      },
+      /* v1.109.1: the parts that most of the tables wrote out word for
+         word live here once (with at, above): the answer to the day's
+         question (eighteen tables), the close buttons (eighteen), and the
+         table in the garden with its glowing star while something waits
+         there (thirteen) */
+      answer: function (k) {
+        var v = this.v, Q = v && v.asked;
+        if (!v || !Q) return;
+        var D = this.data();
+        if (k !== Q.right) {
+          v.wrong[k] = 1;
+          if (GG.Sfx.click) GG.Sfx.click();
+          this.say('Not quite. ' + Q.why);
+          this.renderButtons();
+          return;
+        }
+        D.q[Q.id] = 1;
+        GG.Save.data.sparkles += PAY_Q;
+        if (GG.Sfx.coin) GG.Sfx.coin();
+        if (GG.UI.refreshHud) GG.UI.refreshHud();
+        GG.Save.save();
+        v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
+        v.asked = null; v.wrong = {};
+        this.render(true);
+      },
+      bind: function () {
+        if (this._bound) return;
+        this._bound = true;
+        var self = this;
+        document.querySelectorAll('[data-close="' + SCREEN + '"]').forEach(function (e) {
+          e.addEventListener('click', function () { self.close(); });
+        });
+        if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
+      },
+      drawEntry: function (c, d, cam) {
+        var s = this.spot();
+        if (!s) return;
+        var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
+        c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
+        if (this.busy()) {
+          var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
+          c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
+          var sx = x, sy = y - 54;
+          c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+          c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        }
       },
       loop: function () {
         var self = this;

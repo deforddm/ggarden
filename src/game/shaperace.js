@@ -44,7 +44,7 @@
   /* garden frames before it works out where it stands, one slot after the minibeast key */
   var WAIT = 1125;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+  var PAY_DAY = 1, PAY_GUESS = 1;
 
   /* the shapes: what each is called, and how long it takes to fall to the bottom (seconds) */
   var SHAPES = {
@@ -151,10 +151,6 @@
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 36, 300, -1180, 2, true, true); },
-    at: function (x, y) {
-      var s = this.spot();
-      return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-    },
     labelOf: function () { return ['RACE', 'shape race']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the shape race' : 'Tap to look at today\u2019s shape races';
@@ -187,19 +183,6 @@
       }
       this._spr = cv;
       return cv;
-    },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-      if (this.busy()) {
-        var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 54;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-      }
     },
 
     /* ---------- the card ---------- */
@@ -261,26 +244,6 @@
       GG.Save.save();
       v.stage = 'done';
       v.said = (v.said ? v.said + ' ' : '') + 'That is all three races. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-    },
-    answer: function (k) {
-      var v = this.v, Q = v && v.asked;
-      if (!v || !Q) return;
-      var D = this.data();
-      if (k !== Q.right) {
-        v.wrong[k] = 1;
-        if (GG.Sfx.click) GG.Sfx.click();
-        this.say('Not quite. ' + Q.why);
-        this.renderButtons();
-        return;
-      }
-      D.q[Q.id] = 1;
-      GG.Save.data.sparkles += PAY_Q;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-      v.asked = null; v.wrong = {};
-      this.render(true);
     },
     render: function (keepSay) {
       var v = this.v;
@@ -391,15 +354,6 @@
         if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
-    },
-    bind: function () {
-      if (this._bound) return;
-      this._bound = true;
-      var self = this;
-      document.querySelectorAll('[data-close="screen-shaperace"]').forEach(function (e) {
-        e.addEventListener('click', function () { self.close(); });
-      });
-      if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
     init: function () { this.bind(); }
   };

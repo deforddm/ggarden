@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.109.0';
+  GG.VERSION = '1.109.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.109.1', title: 'A smaller game, part three',
+      lines: [
+        'Most of the science tables in the garden each kept their own copy of the very same few pieces of the game: checking your answer to the day\u2019s question, the buttons that close their cards, knowing when you tap on them, and drawing the table with its glowing star.',
+        'Now they all share one copy of each, so the game is a little smaller. Everything looks and works just as it did before.'
+      ]
+    },
     {
       v: '1.109.0', title: 'Solid, liquid or gas?',
       lines: [

@@ -4331,7 +4331,7 @@ Tb._under = under && under.length ? new Set(under) : null;
 return Tb._spot;
 };
 GG.tableBase = function (T, o) {
-var REACH = 50, HINT = 380;
+var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
 var def = {
 peek: function () { var s = GG.Save.data[o.key]; return s && typeof s === 'object' ? s : null; },
 doneToday: function () { var D = this.peek(); return !!(D && D.day === (GG.Time ? GG.Time.day : 0)); },
@@ -4344,6 +4344,10 @@ var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
 return dx * dx + dy * dy < REACH * REACH ? s : null;
 },
 front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+at: function (x, y) {
+var s = this.spot();
+return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
+},
 act: function () {
 GG.Input.clearTarget();
 this.open();
@@ -4391,6 +4395,48 @@ var dpr = Math.min(2, window.devicePixelRatio || 1);
 var w = Math.round(o.cw * dpr), hh = Math.round(o.ch * dpr);
 if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
 this._dpr = dpr;
+},
+answer: function (k) {
+var v = this.v, Q = v && v.asked;
+if (!v || !Q) return;
+var D = this.data();
+if (k !== Q.right) {
+v.wrong[k] = 1;
+if (GG.Sfx.click) GG.Sfx.click();
+this.say('Not quite. ' + Q.why);
+this.renderButtons();
+return;
+}
+D.q[Q.id] = 1;
+GG.Save.data.sparkles += PAY_Q;
+if (GG.Sfx.coin) GG.Sfx.coin();
+if (GG.UI.refreshHud) GG.UI.refreshHud();
+GG.Save.save();
+v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
+v.asked = null; v.wrong = {};
+this.render(true);
+},
+bind: function () {
+if (this._bound) return;
+this._bound = true;
+var self = this;
+document.querySelectorAll('[data-close="' + SCREEN + '"]').forEach(function (e) {
+e.addEventListener('click', function () { self.close(); });
+});
+if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
+},
+drawEntry: function (c, d, cam) {
+var s = this.spot();
+if (!s) return;
+var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
+c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
+if (this.busy()) {
+var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
+c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
+var sx = x, sy = y - 54;
+c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+}
 },
 loop: function () {
 var self = this;
@@ -5903,8 +5949,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.109.0';
+GG.VERSION = '1.109.1';
 GG.CHANGELOG = [
+{
+v: '1.109.1', title: 'A smaller game, part three',
+lines: [
+'Most of the science tables in the garden each kept their own copy of the very same few pieces of the game: checking your answer to the day\u2019s question, the buttons that close their cards, knowing when you tap on them, and drawing the table with its glowing star.',
+'Now they all share one copy of each, so the game is a little smaller. Everything looks and works just as it did before.'
+]
+},
 {
 v: '1.109.0', title: 'Solid, liquid or gas?',
 lines: [
@@ -68800,7 +68853,7 @@ void BG;
 var TAU = Math.PI * 2;
 var WAIT = 585;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1, GOOD = 4;
+var PAY_DAY = 1, PAY_GUESS = 1, GOOD = 4;
 var COLS = [
 { id: 'red', name: 'Red', rgb: [214, 48, 82] },
 { id: 'purple', name: 'Purple', rgb: [118, 62, 150] },
@@ -68879,10 +68932,6 @@ nextBottle: function () { var G = this.got(); for (var i = 0; i < BOTTLES.length
 score: function (G) { var n = 0; for (var i = 0; i < BOTTLES.length; i++) if (G[BOTTLES[i].id] === BOTTLES[i].col) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 18, 920, -620, false, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['COLOURS', 'cabbage test']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to test five liquids with cabbage water' : 'Tap to look at today\u2019s cabbage rainbow';
@@ -68960,26 +69009,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all five: a cabbage rainbow, from red acids to a green-yellow alkali. You said ' + n + ' of 5 colours right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -69088,15 +69117,6 @@ c.textAlign = 'left';
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 void now;
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-cabbage"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(CB, { key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -69119,7 +69139,7 @@ void CB;
 var TAU = Math.PI * 2;
 var WAIT = 615;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var LIQS = [
 { id: 'honey', name: 'Honey', rank: 0, col: '#d48a26', bottle: '#e7a23a',
 says: 'Honey is the densest of the four, so it sinks to the very bottom.' },
@@ -69320,26 +69340,6 @@ if (!this.nextObj()) v.stage = 'done';
 GG.Save.save();
 this.render(true);
 },
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
-},
 render: function (keepSay) {
 var v = this.v;
 if (!this.open_ || !v) return;
@@ -69487,15 +69487,6 @@ c.fillText('1 goes at the bottom, 4 at the top', BX0 + BDX * 1.5, 116);
 if (!v.shown && v.pourT0 && k >= 1) { v.shown = true; this.render(true); }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-layers"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(LY, { key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -69529,7 +69520,7 @@ void LY;
 var TAU = Math.PI * 2;
 var WAIT = 645;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var DOES = [
 { id: 'pull', name: 'Pulls it closer' },
 { id: 'push', name: 'Pushes it away' },
@@ -69703,26 +69694,6 @@ GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all four. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
 },
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
-},
 render: function (keepSay) {
 var v = this.v;
 if (!this.open_ || !v) return;
@@ -69826,15 +69797,6 @@ c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', t
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-balloon"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(BL, { key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -69915,7 +69877,7 @@ void BL;
 var TAU = Math.PI * 2;
 var WAIT = 675;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'left', name: 'The left one' },
 { id: 'right', name: 'The right one' },
@@ -70098,26 +70060,6 @@ GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three races. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
 },
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
-},
 render: function (keepSay) {
 var v = this.v;
 if (!this.open_ || !v) return;
@@ -70216,15 +70158,6 @@ if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-pendulum"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(PD, { key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -70250,7 +70183,7 @@ void PD;
 var TAU = Math.PI * 2;
 var WAIT = 705;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'left', name: 'The left one' },
 { id: 'right', name: 'The right one' },
@@ -70432,26 +70365,6 @@ GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three drops. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
 },
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
-},
 render: function (keepSay) {
 var v = this.v;
 if (!this.open_ || !v) return;
@@ -70551,15 +70464,6 @@ if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-heli"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(HD, { key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -70595,7 +70499,7 @@ void HD;
 var TAU = Math.PI * 2;
 var WAIT = 735;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'hear', name: 'My friend will hear me' },
 { id: 'not', name: 'My friend won\u2019t hear me' }
@@ -70776,26 +70680,6 @@ GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
 },
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
-},
 render: function (keepSay) {
 var v = this.v;
 if (!this.open_ || !v) return;
@@ -70923,15 +70807,6 @@ if (done) { var ok = G[rr2.id] === rightGuess(rr2); c.fillStyle = ok ? '#4a9a3a'
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-tele"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(TP, { key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -70978,7 +70853,7 @@ void TP;
 var TAU = Math.PI * 2;
 var WAIT = 765;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'float', name: 'It will float' },
 { id: 'sink', name: 'It will sink' }
@@ -71088,10 +70963,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 24, 1180, -300, false, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['DROP', 'sink or float tub']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the sink or float tub' : 'Tap to look at today\u2019s sink or float tries';
@@ -71117,19 +70988,6 @@ c.fillStyle = '#f2e2c4'; ell(c, 6, -21, 3, 3.8);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -71184,26 +71042,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -71313,15 +71151,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-tub"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(TB, { key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -71377,7 +71206,7 @@ void TB;
 var TAU = Math.PI * 2;
 var WAIT = 795;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var SAYS = {
 pepper: [{ id: 'move', name: 'The pepper will rush away' }, { id: 'stay', name: 'The pepper will stay put' }],
 pin: [{ id: 'float', name: 'It will float' }, { id: 'sink', name: 'It will sink' }]
@@ -71570,26 +71399,6 @@ GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
 },
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
-},
 render: function (keepSay) {
 var v = this.v;
 if (!this.open_ || !v) return;
@@ -71739,15 +71548,6 @@ c.beginPath(); c.ellipse(DX + 107, DY + 18, 20 + 120 * act, 6 + 40 * act, 0, 0, 
 }
 }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-pepper"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(PP, { key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -71760,7 +71560,7 @@ void PP;
 var TAU = Math.PI * 2;
 var WAIT = 825;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'spread', name: 'The colours will spread up the paper' },
 { id: 'stay', name: 'The ink will stay where it is' }
@@ -71867,10 +71667,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 26, 1180, -300, false, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TEST', 'colour detective']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to be the colour detective' : 'Tap to look at today\u2019s colour detective tries';
@@ -71903,19 +71699,6 @@ c.restore();
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -71970,26 +71753,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -72108,15 +71871,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-chroma"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(CR, { key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -72148,7 +71902,7 @@ void CR;
 var TAU = Math.PI * 2;
 var WAIT = 855;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'further', name: 'Further than the flag' },
 { id: 'less', name: 'Not as far as the flag' }
@@ -72236,10 +71990,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 27, 1180, -300, true, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['RACE', 'ramp race']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the ramp race' : 'Tap to look at today\u2019s ramp race tries';
@@ -72265,19 +72015,6 @@ c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(21, -13); c.lineTo(26, -11); c.
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -72332,26 +72069,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -72465,15 +72182,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-ramp"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(RP, { key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -72503,7 +72211,7 @@ void RP;
 var TAU = Math.PI * 2;
 var WAIT = 885;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'on', name: 'It lights up' },
 { id: 'off', name: 'It stays dark' }
@@ -72609,10 +72317,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 28, 1180, -300, true, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TEST', 'bulb tester']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the bulb tester' : 'Tap to look at today\u2019s bulb tester tries';
@@ -72645,19 +72349,6 @@ c.fillStyle = '#2a2a2a'; c.fillRect(16, -16.5, 3, 2);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -72712,26 +72403,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -72868,15 +72539,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-bulb"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(BT, { key: 'bulb', pre: 'bu', hint: 'Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -72973,7 +72635,7 @@ void BT;
 var TAU = Math.PI * 2;
 var WAIT = 915;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'yes', name: 'It dissolves' },
 { id: 'no', name: 'It does not dissolve' }
@@ -73073,10 +72735,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 29, 1180, -300, true, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['MIX', 'dissolving glass']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the dissolving glass' : 'Tap to look at today\u2019s dissolving tries';
@@ -73105,19 +72763,6 @@ c.strokeStyle = '#a8aeb8'; c.lineWidth = 1; c.beginPath(); c.moveTo(12, -17); c.
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -73172,26 +72817,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -73290,15 +72915,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-dissolve"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(DV, { key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -73367,7 +72983,7 @@ void DV;
 var TAU = Math.PI * 2;
 var WAIT = 945;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'yes', name: 'It picks it up' },
 { id: 'no', name: 'It does not' }
@@ -73475,10 +73091,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 30, 1180, -300, true, false); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TRY', 'magnet test']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the magnet test' : 'Tap to look at today\u2019s magnet tries';
@@ -73503,19 +73115,6 @@ c.fillStyle = '#3a6ad0'; c.fillRect(-2, -31, 6, 5);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -73570,26 +73169,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -73694,15 +73273,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-magnet"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(MG, { key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -73765,7 +73335,7 @@ void MG;
 var TAU = Math.PI * 2;
 var WAIT = 975;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'yes', name: 'It soaks it up' },
 { id: 'no', name: 'The drops stay on top' }
@@ -73884,10 +73454,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 31, -1180, 300, true, false, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TRY', 'soak test']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the soak test' : 'Tap to look at today\u2019s soak tests';
@@ -73915,19 +73481,6 @@ c.fillStyle = '#fbfbf6'; c.fillRect(2, -16, 5, 2);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -73982,26 +73535,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -74127,15 +73660,6 @@ if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-soak"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(SK, { key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -74221,7 +73745,7 @@ void SK;
 var TAU = Math.PI * 2;
 var WAIT = 1005;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var GUESS = [
 { id: 'clear', name: 'All of it, clearly' },
 { id: 'some', name: 'Some, but blurry' },
@@ -74334,10 +73858,6 @@ nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.le
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 32, 300, 1180, true, true, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TRY', 'torch test']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the torch test' : 'Tap to look at today\u2019s torch tests';
@@ -74364,19 +73884,6 @@ c.fillStyle = '#c8ccd4'; c.fillRect(17.5, -36, 1.5, 21);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -74431,26 +73938,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -74586,15 +74073,6 @@ c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17);
 if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 52, 17); }
 }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-torch"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(LT, { key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -74663,7 +74141,7 @@ void LT;
 var TAU = Math.PI * 2;
 var WAIT = 1035;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_NEAT = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_NEAT = 1;
 var COLS = 7, ROWS = 4, SQ = 66, BX = 76, BY = 70;
 var LEVELS = [
 { id: 'e1', tier: 0, row: 1, star: [4, 3], boxes: [], m: [[4, 1, 1]] },
@@ -74772,10 +74250,6 @@ got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.g
 nextLevel: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 33, -300, -1180, true, true, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TRY', 'mirror puzzle']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the mirror puzzle' : 'Tap to look at today\u2019s mirror puzzles';
@@ -74801,19 +74275,6 @@ c.fillStyle = '#e8b020'; star(c, 12.5, -26.5, 3.4, 1.5);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -74881,26 +74342,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three puzzles' + (all ? ', every one with the fewest turns' : '') + '. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -75163,10 +74604,6 @@ got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.g
 nextJob: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 34, 300, 1180, 2, true, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TRY', 'plant parts']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the plant parts game' : 'Tap to look at today\u2019s plant parts';
@@ -75195,19 +74632,6 @@ c.fillStyle = '#f0c030'; ell(c, 5, -38, 1.3, 1); ell(c, 11, -38, 1.3, 1);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -75554,10 +74978,6 @@ got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.g
 nextBeast: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 35, -300, 1180, 2, true, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['TRY', 'minibeast key']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the minibeast key' : 'Tap to look at today\u2019s minibeasts';
@@ -75587,19 +75007,6 @@ c.strokeStyle = '#5a5a60'; c.lineWidth = 0.8; c.beginPath(); c.ellipse(7, -16, 4
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -75802,15 +75209,6 @@ c.fillStyle = '#4a3a28'; c.fillText('Minibeast ' + (i + 1), done ? tx - 7 : tx, 
 if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 38, 386); }
 }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-bugkey"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(MK, { key: 'bugkey', pre: 'mk', hint: 'Near here there is a minibeast key on a table. Can you work out which group each minibeast belongs to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -75962,7 +75360,7 @@ MK.DRAW = DRAW;
 var TAU = Math.PI * 2;
 var WAIT = 1125;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_GUESS = 1;
 var SHAPES = {
 torpedo: { name: 'the torpedo', fall: 1.7 },
 ball: { name: 'the ball', fall: 2.2 },
@@ -76053,10 +75451,6 @@ nextRace: function () { var G = this.got(), O = order(); for (var i = 0; i < O.l
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === winner(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 36, 300, -1180, 2, true, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['RACE', 'shape race']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to try the shape race' : 'Tap to look at today\u2019s shape races';
@@ -76083,19 +75477,6 @@ c.fillStyle = '#4a9ad0'; ell(c, 15, -16, 2.4, 2);
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -76150,26 +75531,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three races. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -76274,15 +75635,6 @@ if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-shaperace"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
-},
 init: function () { this.bind(); }
 };
 GG.tableBase(SR, { key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
@@ -76308,7 +75660,7 @@ void SR;
 var TAU = Math.PI * 2;
 var WAIT = 1155;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_RIGHT = 1, PAY_Q = 1;
+var PAY_DAY = 1, PAY_RIGHT = 1;
 var THINGS = [
 { id: 'pebble', name: 'a pebble', kind: 'lump', state: 'solid',
 saw: 'It kept its own shape and size at the bottom of the box.',
@@ -76446,10 +75798,6 @@ nextThing: function () { var G = this.got(), O = order(); for (var i = 0; i < O.
 score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].state) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 37, -1180, -300, 2, true, true); },
-at: function (x, y) {
-var s = this.spot();
-return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
-},
 labelOf: function () { return ['SORT', 'solid, liquid or gas table']; },
 promptOf: function () {
 return this.canStart() ? 'Tap to sort solids, liquids and gases' : 'Tap to look at today\u2019s solids, liquids and gases';
@@ -76476,19 +75824,6 @@ c.strokeStyle = '#8a7a6a'; c.lineWidth = 0.5; c.beginPath(); c.moveTo(-8, -26.6)
 }
 this._spr = cv;
 return cv;
-},
-drawEntry: function (c, d, cam) {
-var s = this.spot();
-if (!s) return;
-var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-if (this.busy()) {
-var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-var sx = x, sy = y - 54;
-c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
-}
 },
 open: function () {
 this.bind();
@@ -76543,26 +75878,6 @@ if (GG.UI.refreshHud) GG.UI.refreshHud();
 GG.Save.save();
 v.stage = 'done';
 v.said = (v.said ? v.said + ' ' : '') + 'That is all three for today. You sorted ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-answer: function (k) {
-var v = this.v, Q = v && v.asked;
-if (!v || !Q) return;
-var D = this.data();
-if (k !== Q.right) {
-v.wrong[k] = 1;
-if (GG.Sfx.click) GG.Sfx.click();
-this.say('Not quite. ' + Q.why);
-this.renderButtons();
-return;
-}
-D.q[Q.id] = 1;
-GG.Save.data.sparkles += PAY_Q;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-v.asked = null; v.wrong = {};
-this.render(true);
 },
 render: function (keepSay) {
 var v = this.v;
@@ -76806,15 +76121,6 @@ c.strokeStyle = 'rgba(90,120,140,0.95)'; c.lineWidth = 2.5; jug(); c.stroke();
 c.beginPath(); c.moveTo(-22, -50); c.quadraticCurveTo(-40, -30, -21, -14); c.stroke();
 }
 c.restore();
-},
-bind: function () {
-if (this._bound) return;
-this._bound = true;
-var self = this;
-document.querySelectorAll('[data-close="screen-states"]').forEach(function (e) {
-e.addEventListener('click', function () { self.close(); });
-});
-if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
 },
 init: function () { this.bind(); }
 };
