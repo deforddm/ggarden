@@ -2376,6 +2376,22 @@ ul.tips li{margin-bottom:3px}
 #sy-note{margin:0 2px 8px}
 #sy-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #sy-facts li{margin-bottom:4px}
+#ld-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#ld-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ld-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ld-guess .btn{flex:1 1 30%}
+#ld-guess .btn.wide{flex:1 1 100%}
+#ld-guess .btn.half{flex:1 1 40%}
+#ld-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#ld-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ld-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#ld-pick .btn{flex:1 1 100%}
+#ld-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#ld-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ld-acts .btn{flex:1 1 0}
+#ld-note{margin:0 2px 8px}
+#ld-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#ld-facts li{margin-bottom:4px}
 
 </style>
 </head>
@@ -3486,6 +3502,23 @@ ul.tips li{margin-bottom:3px}
       <footer><button class="btn primary grow" data-close="screen-symbols">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.120: louder or quieter? (src/game/loudness.js fills it) -->
+  <div class="panel hidden" id="screen-loudness">
+    <div class="sheet">
+      <header><h2>Louder or Quieter?</h2><button class="x" data-close="screen-loudness">&times;</button></header>
+      <div class="body">
+        <canvas id="ld-stage" width="600" height="400"></canvas>
+        <div id="ld-say"></div>
+        <div id="ld-guess" class="hidden"></div>
+        <div id="ld-pick" class="hidden"></div>
+        <div id="ld-acts"></div>
+        <div class="note" id="ld-note"></div>
+        <div class="favhead">Sound</div>
+        <ul id="ld-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-loudness">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -4572,7 +4605,7 @@ if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q
 }
 return true;
 };
-GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols'];
+GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness'];
 GG.tableTapped = function (x, y) {
 var L = GG.STATIONS;
 for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.at(x, y)) return T; }
@@ -6519,8 +6552,16 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.119.1';
+GG.VERSION = '1.120.0';
 GG.CHANGELOG = [
+{
+v: '1.120.0', title: 'Louder or quieter?',
+lines: [
+'Far to the south-west of your house, just past the circuit symbols, in the meadow south of the Cattail Marsh, there is a drum on a stand, a drumstick, and a sound meter on a tripod a few steps away. Its bar rises and falls with how loud each beat is when it reaches the meter.',
+'Every day there are three things to try: carrying the meter further away or bringing it nearer, hitting the drum harder or tapping it gently, putting a cardboard box over it, or swapping the stick for a red one. Say whether the drum will sound louder, quieter or just the same at the meter, then watch the rings of sound and the bar.',
+'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about sound, worth a sparkle too.'
+]
+},
 {
 v: '1.119.1', title: 'A smaller game, part five',
 lines: [
@@ -65881,7 +65922,7 @@ var PLACES = [
 ['IceArt', 'the ice art table'], ['Stash', 'the squirrel\u2019s stash'], ['Compost', 'the compost heap'],
 ['Beaks', 'the beak buffet'], ['Bark', 'the bark rubbing tree'], ['Socks', 'the sock walk'],
 ['Wind', 'the wind watch'], ['Moss', 'the water bear hunt'], ['Bean', 'the bean jar'],
-['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train'], ['Pulley', 'the pulley lift'], ['Changes', 'the change-back table'], ['AnimalGroups', 'the animal groups table'], ['Planets', 'the planet line-up'], ['Puppet', 'the shadow puppet'], ['Washing', 'the washing line'], ['Symbols', 'the circuit symbols']
+['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train'], ['Pulley', 'the pulley lift'], ['Changes', 'the change-back table'], ['AnimalGroups', 'the animal groups table'], ['Planets', 'the planet line-up'], ['Puppet', 'the shadow puppet'], ['Washing', 'the washing line'], ['Symbols', 'the circuit symbols'], ['Loudness', 'the sound meter']
 ];
 GG.COMPASS_FACTS = [
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -79792,6 +79833,217 @@ GG.tableBase(SY, { key: 'symbols', pre: 'sy', hint: 'Near here there is a table 
 void SY;
 })(window.GG = window.GG || {});
 
+/* ==== src/game/loudness.js ==== */
+(function (GG) {
+'use strict';
+var TAU = Math.PI * 2;
+var WAIT = 1485;
+var CW = 600, CH = 400;
+var PER_DAY = 3;
+var DX = 110, DY = 232, FLOOR = 330, BEAT = 0.9;
+var GUESSES = [
+{ id: 'louder', name: 'Louder' },
+{ id: 'quieter', name: 'Quieter' },
+{ id: 'same', name: 'Just the same' }
+];
+var TRIES = [
+{ id: 'away', name: 'Meter further', m0: 260, m1: 500, h0: 1, h1: 1, ans: 'quieter',
+ask: 'The sound meter is going to be carried further away from the drum. The drum is hit just as hard.',
+says: 'Quieter! The greater the distance from the sound source, the quieter the sound.' },
+{ id: 'nearer', name: 'Meter nearer', m0: 500, m1: 250, h0: 1, h1: 1, ans: 'louder',
+ask: 'The sound meter is going to be brought nearer to the drum. The drum is hit just as hard.',
+says: 'Louder! Nearer the sound source, the sound is louder.' },
+{ id: 'hard', name: 'Hit harder', m0: 380, m1: 380, h0: 0.6, h1: 1.2, ans: 'louder',
+ask: 'The meter stays where it is, and the drum is going to be hit harder.',
+says: 'Louder! Hitting the drum harder makes bigger vibrations, and large vibrations make loud sounds.' },
+{ id: 'gentle', name: 'Tapped gently', m0: 380, m1: 380, h0: 1.2, h1: 0.5, ans: 'quieter',
+ask: 'The meter stays where it is, and the drum is going to be tapped gently.',
+says: 'Quieter! A gentle tap makes small vibrations, and small vibrations make quiet sounds.' },
+{ id: 'box', name: 'Box over it', m0: 380, m1: 380, h0: 1, h1: 1, box: true, ans: 'quieter',
+ask: 'The meter stays where it is, and a cardboard box is going to be put over the drum. It is hit just as hard.',
+says: 'Quieter! A cardboard box makes good sound insulation: it muffles the sound of the drum inside it.' },
+{ id: 'colour', name: 'A red stick', m0: 380, m1: 380, h0: 1, h1: 1, red: true, ans: 'same',
+ask: 'The meter stays where it is, and the drumstick is going to be swapped for one painted red. The drum is hit just as hard.',
+says: 'Just the same! The colour of the stick does not change the vibrations or the distance, so the sound is just as loud.' }
+];
+var RUN = 2.6, HOLD = 2.4;
+var QS = [
+{ id: 'source', q: 'What is an object that vibrates to make a sound called?',
+opts: ['A sound source', 'A sound meter', 'An echo'], right: 0,
+why: 'An object that vibrates to make a sound is called a sound source, like the drum.' },
+{ id: 'volume', q: 'What does the volume of a sound mean?',
+opts: ['How loud or quiet it is', 'How high or low it is', 'How fast it travels'], right: 0,
+why: 'The volume of a sound is how loud or quiet it is.' },
+{ id: 'big', q: 'What do large vibrations make?',
+opts: ['Loud sounds', 'Quiet sounds', 'No sound at all'], right: 0,
+why: 'Large vibrations make loud sounds, and small vibrations make quiet sounds.' },
+{ id: 'far', q: 'What happens to a sound as you walk away from it?',
+opts: ['It gets quieter', 'It gets louder', 'It stays just as loud'], right: 0,
+why: 'The greater the distance from the sound source, the quieter the sound.' },
+{ id: 'unit', q: 'What are the units for measuring the volume of sounds?',
+opts: ['Decibels', 'Metres', 'Newtons'], right: 0,
+why: 'The volume of sounds is measured in decibels, with a sound meter.' },
+{ id: 'space', q: 'Where can you not hear sounds?',
+opts: ['In outer space', 'Under water', 'Through a wall'], right: 0,
+why: 'Sound has to travel through something, like air, water or a solid. Sounds cannot be heard in outer space.' },
+{ id: 'insulate', q: 'Which of these makes good sound insulation?',
+opts: ['A cardboard box', 'An open window', 'A metal drum'], right: 0,
+why: 'A cardboard box makes good sound insulation: put over something noisy, it muffles the sound.' }
+];
+GG.LOUD_FACTS = [
+'Sounds are made when an object vibrates. An object that vibrates to make a sound is called a sound source.',
+'The volume of a sound is how loud or quiet it is.',
+'Large vibrations make loud sounds, and small vibrations make quiet sounds: hit a drum harder and it sounds louder.',
+'The greater the distance from the sound source, the quieter the sound.',
+'Sound travels in waves, like ripples in water, in all directions.',
+'The volume of sounds is measured in decibels, with a sound meter.',
+'A cardboard box makes good sound insulation: it muffles a sound inside it.',
+'Sound has to travel through something, like air, water or a solid. Sounds cannot be heard in outer space.'
+];
+function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+function order() {
+var o = GG.answerOrder ? GG.answerOrder('loudness-order', TRIES.length) : TRIES.map(function (x, i) { return i; }), out = [], skip = [];
+for (var i = 0; i < o.length && out.length < PER_DAY; i++) {
+var T = TRIES[o[i]];
+if (out.length === 2 && out[0].ans === out[1].ans && T.ans === out[0].ans) { skip.push(T); continue; }
+out.push(T);
+}
+for (var j = 0; out.length < PER_DAY && j < skip.length; j++) out.push(skip[j]);
+return out;
+}
+function level(h, m, box) { return clamp(h * 170 / (m - DX) * (box ? 0.45 : 1), 0, 1); }
+function pose(T, f) {
+var e = ease(f);
+return { m: T.m0 + (T.m1 - T.m0) * e, h: T.h0 + (T.h1 - T.h0) * e, box: T.box ? e : 0, red: T.red ? e : 0 };
+}
+function levelOf(P) { return level(P.h, P.m, P.box > 0.5); }
+var LD = GG.Loudness = {
+v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, loudness: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
+TRIES: TRIES, GUESSES: GUESSES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
+order: order, level: level, pose: pose,
+spotReady: function () { return this._ticks >= WAIT; },
+spot: function () { return GG.tableSpot(this, 48, 300, -1180, 3, true, 2); },
+labelOf: function () { return ['LISTEN', 'sound meter']; },
+promptOf: function () {
+return this.canStart() ? 'Tap to try the sound meter' : 'Tap to look at today\u2019s sound meter';
+},
+sprite: function () {
+if (this._spr) return this._spr;
+var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
+cv.width = 52 * S; cv.height = 50 * S;
+var c = cv.getContext('2d');
+if (c) {
+c.setTransform(S, 0, 0, S, OX * S, OY * S);
+c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
+c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+c.fillStyle = '#c0392b'; c.fillRect(-18, -26, 16, 12);
+c.fillStyle = '#f4ead8'; ell(c, -10, -26, 8, 2.6);
+c.fillStyle = '#e8c070'; c.fillRect(-11, -27, 1, 1); c.fillRect(-18, -19, 16, 1.2);
+c.strokeStyle = '#6a5030'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-4, -34); c.lineTo(-9, -28); c.stroke();
+c.strokeStyle = '#555'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
+c.fillStyle = '#3a4a5a'; c.fillRect(10, -36, 8, 11);
+c.fillStyle = '#7ad07a'; c.fillRect(12, -31, 4, 4);
+c.strokeStyle = 'rgba(80,80,120,0.45)'; c.lineWidth = 0.6;
+for (var r = 4; r <= 10; r += 3) { c.beginPath(); c.arc(-10, -28, r, -1.2, -0.2); c.stroke(); }
+}
+this._spr = cv;
+return cv;
+},
+draw: function () {
+var v = this.v, cv = GG.$('ld-stage');
+if (!v || !cv) return;
+var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+if (!c) return;
+c.setTransform(dpr, 0, 0, dpr, 0, 0);
+var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+c.fillStyle = '#eef0e4'; c.fillRect(0, 0, CW, CH);
+c.fillStyle = '#c8b090'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
+var T = v.run || (v.stage === 'guess' ? this.nextTry() : null), t = -1;
+if (!T && v.last) T = tryOf(v.last);
+if (!T) T = order()[0];
+if (v.stage === 'run' && v.run) {
+var el = (now - v.runT0) / 1000;
+t = Math.min(el, RUN);
+if (el >= RUN) this.tell();
+if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+} else if (v.last === T.id) t = RUN;
+var f = t < 0 ? 0 : t / RUN, P = pose(T, f), L = levelOf(P), L0 = levelOf(pose(T, 0));
+var ph = ((now / 1000) % BEAT) / BEAT, hit = ph < 0.12;
+for (i = 0; i < 3; i++) {
+var rp = (ph + i / 3) % 1, rr = 30 + rp * 520, ra = (1 - rp) * 0.55 * clamp(P.h, 0, 1.3) * (P.box > 0.5 ? 0.4 : 1);
+c.strokeStyle = 'rgba(70,110,200,' + ra.toFixed(3) + ')'; c.lineWidth = 2 + 3 * P.h;
+c.beginPath(); c.arc(DX, DY - 30, rr, -1.1, 1.1); c.stroke();
+}
+c.fillStyle = '#6a5040'; c.fillRect(DX - 4, DY + 30, 8, FLOOR - DY - 30); c.fillRect(DX - 30, FLOOR - 6, 60, 6);
+c.fillStyle = '#c0392b'; c.fillRect(DX - 46, DY - 30, 92, 60);
+c.fillStyle = '#e8c070'; c.fillRect(DX - 46, DY - 30, 92, 6); c.fillRect(DX - 46, DY + 24, 92, 6);
+c.strokeStyle = '#e8c070'; c.lineWidth = 2;
+for (i = 0; i < 4; i++) { c.beginPath(); c.moveTo(DX - 40 + i * 26, DY - 24); c.lineTo(DX - 27 + i * 26, DY + 24); c.stroke(); }
+c.fillStyle = '#f4ead8'; ell(c, DX, DY - 30, 46, 10 - (hit ? 3 * P.h : 0));
+var sa = hit ? 0.15 : -0.5 - 0.35 * P.h;
+c.save(); c.translate(DX + 70, DY - 80); c.rotate(sa);
+c.strokeStyle = P.red > 0.5 ? '#c0392b' : '#b08a5a'; c.lineWidth = 6; c.lineCap = 'round';
+c.beginPath(); c.moveTo(0, 0); c.lineTo(-58, 46); c.stroke();
+c.fillStyle = P.red > 0.5 ? '#8a1a1a' : '#8a6440'; ell(c, -60, 48, 7, 7);
+c.restore();
+if (P.box > 0) {
+var by = DY - 50 - (1 - P.box) * 170;
+c.fillStyle = '#c89a5a'; c.fillRect(DX - 56, by, 112, FLOOR - 6 - by > 0 ? Math.min(140, FLOOR - 6 - by) : 0);
+c.strokeStyle = '#8a6430'; c.lineWidth = 2; c.strokeRect(DX - 56, by, 112, Math.min(140, FLOOR - 6 - by));
+c.beginPath(); c.moveTo(DX - 56, by + 20); c.lineTo(DX + 56, by + 20); c.stroke();
+}
+var mx = Math.round(P.m);
+c.strokeStyle = '#555'; c.lineWidth = 3;
+c.beginPath(); c.moveTo(mx - 22, FLOOR); c.lineTo(mx, DY - 10); c.lineTo(mx + 22, FLOOR); c.moveTo(mx, FLOOR); c.lineTo(mx, DY - 10); c.stroke();
+c.fillStyle = '#3a4a5a'; GG.roundRect(c, mx - 30, DY - 130, 60, 120, 8); c.fill();
+c.fillStyle = '#1a2430'; c.fillRect(mx - 18, DY - 118, 36, 96);
+var bh = 92 * L * (hit ? 1 : 0.85), bh0 = 92 * L0;
+c.fillStyle = L > 0.66 ? '#e05a3a' : L > 0.33 ? '#e0b03a' : '#6ac06a'; c.fillRect(mx - 15, DY - 24 - bh, 30, bh);
+if (t >= 0) { c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2; c.setLineDash ? c.setLineDash([4, 3]) : 0; c.beginPath(); c.moveTo(mx - 18, DY - 24 - bh0); c.lineTo(mx + 18, DY - 24 - bh0); c.stroke(); if (c.setLineDash) c.setLineDash([]); }
+c.fillStyle = '#e8eef4'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+c.fillText('meter', mx, FLOOR + 22);
+c.fillText('drum', DX, FLOOR + 22);
+c.strokeStyle = 'rgba(90,70,50,0.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(DX + 50, FLOOR + 44); c.lineTo(mx - 30, FLOOR + 44); c.stroke();
+c.fillStyle = 'rgba(90,70,50,0.8)'; c.font = '700 15px Nunito, sans-serif'; c.fillText('distance', (DX + 50 + mx - 30) / 2, FLOOR + 58);
+if (t >= 0 && f >= 1) {
+var said = this.got()[T.id], ok = said === T.ans, word = T.ans === 'louder' ? 'It sounded louder' : T.ans === 'quieter' ? 'It sounded quieter' : 'It sounded just the same';
+c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif';
+c.fillText(word + (ok ? '  \u2713' : '  \u2717'), 300, 54, 400);
+c.fillStyle = '#5a5240'; c.font = '700 15px Nunito, sans-serif'; c.fillText('The dashed line shows the level before.', 300, 76, 400);
+}
+var G = this.got(), O = order(), running = v.stage === 'run';
+c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+for (i = 0; i < O.length; i++) {
+var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
+c.fillStyle = o2 === T ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';
+c.fillRect(tx - 92, 6, 184, 24);
+c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
+if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
+}
+if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+}
+};
+GG.pickTable(LD, {
+key: 'loudness', pre: 'ld', per: PER_DAY, order: order, qs: QS, facts: GG.LOUD_FACTS, next: 'nextTry',
+right: function (T) { return T.ans; },
+choices: function () { return GUESSES.map(function (g) { return { id: g.id, label: g.name }; }); },
+ask: function (n, T) {
+return (n === 1 ? 'The drum is hit again and again, and the sound meter shows how loud it is where the meter stands. ' : '') +
+'Try ' + n + ' of 3: ' + T.ask + ' Will it sound louder, quieter, or just the same at the meter?';
+},
+run: 'Listen, and watch the meter\u2026', more: 'And a question about sound:',
+rest: 'Those were today\u2019s three tries. Come back tomorrow for three more.',
+done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the sound meter: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
+GG.tableBase(LD, { key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+})(window.GG = window.GG || {});
+
 /* ==== src/game/snow.js ==== */
 (function (GG) {
 'use strict';
@@ -80718,7 +80970,7 @@ self.catchOne();
 'use strict';
 var $ = GG.$;
 var FREE = {};
-['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pulley', 'screen-changes', 'screen-animalgroups', 'screen-planets', 'screen-puppet', 'screen-washing', 'screen-symbols', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
+['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pulley', 'screen-changes', 'screen-animalgroups', 'screen-planets', 'screen-puppet', 'screen-washing', 'screen-symbols', 'screen-loudness', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
 ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
 FREE['screen-iceart'] = ['ic-stage'];
 ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
@@ -85904,7 +86156,7 @@ Bean: 'BEAN_FACTS', Bottle: 'BOTTLE_FACTS', Prism: 'PRISM_FACTS', Compass: 'COMP
 Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
 Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
 Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS'
+Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS', Loudness: 'LOUD_FACTS'
 };
 var TOPICS = [
 ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts']],
@@ -85912,7 +86164,7 @@ var TOPICS = [
 ['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing']],
 ['Weather and ice', ['IceArt', 'Wind', 'Melt']],
 ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley']],
-['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet']],
+['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet', 'Loudness']],
 ['Electricity', ['Balloon', 'Bulb', 'Circuits', 'Symbols']],
 ['Earth and space', ['Planets']]
 ];

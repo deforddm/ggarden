@@ -1121,6 +1121,23 @@
       <footer><button class="btn primary grow" data-close="screen-symbols">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.120: louder or quieter? (src/game/loudness.js fills it) -->
+  <div class="panel hidden" id="screen-loudness">
+    <div class="sheet">
+      <header><h2>Louder or Quieter?</h2><button class="x" data-close="screen-loudness">&times;</button></header>
+      <div class="body">
+        <canvas id="ld-stage" width="600" height="400"></canvas>
+        <div id="ld-say"></div>
+        <div id="ld-guess" class="hidden"></div>
+        <div id="ld-pick" class="hidden"></div>
+        <div id="ld-acts"></div>
+        <div class="note" id="ld-note"></div>
+        <div class="favhead">Sound</div>
+        <ul id="ld-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-loudness">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2181,6 +2198,7 @@
   <script src="src/game/puppet.js"></script>
   <script src="src/game/washing.js"></script>
   <script src="src/game/symbols.js"></script>
+  <script src="src/game/loudness.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

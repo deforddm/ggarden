@@ -2106,6 +2106,19 @@ checks something happens.
   about 5 KB smaller each and dist 16 KB smaller. `tests19291/picksame.js`
   (outside the repo) plays four days at each of the five on the old and
   new builds and compares every word, button and save: the same.
+* **Louder or quieter? (v1.120)** - `GG.Loudness` (`src/game/loudness.js`),
+  built on `GG.pickTable`: a drum on a stand and a sound meter on a tripod.
+  Six `TRIES` (meter further, meter nearer, hit harder, tapped gently, a
+  cardboard box over the drum, a red stick), three a day and never all with
+  the same answer; she picks louder, quieter or just the same. The meter's
+  bar is `level(h, m, box)`, falling with distance from the drum and to
+  0.45 under the box, with a dashed line at the level before. Rings of sound
+  spread from each beat. `GG.tableSpot(this, 48, 300, -1180, 3, true, 2)`.
+  Seed-7 world: -1980,1280 (south-west of the house, past the circuit
+  symbols), worked out at 1485 garden frames. +1 a day's three, +1 when all
+  three were right, +1 for one question a day (seven). Card ids `ld-`, on
+  the `FREE` list, in the notebook's light and sound topic. Sources in the
+  file (Oak National Academy). `tests19300/loudness.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

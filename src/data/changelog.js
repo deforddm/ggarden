@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.119.1';
+  GG.VERSION = '1.120.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.120.0', title: 'Louder or quieter?',
+      lines: [
+        'Far to the south-west of your house, just past the circuit symbols, in the meadow south of the Cattail Marsh, there is a drum on a stand, a drumstick, and a sound meter on a tripod a few steps away. Its bar rises and falls with how loud each beat is when it reaches the meter.',
+        'Every day there are three things to try: carrying the meter further away or bringing it nearer, hitting the drum harder or tapping it gently, putting a cardboard box over it, or swapping the stick for a red one. Say whether the drum will sound louder, quieter or just the same at the meter, then watch the rings of sound and the bar.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about sound, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.119.1', title: 'A smaller game, part five',
       lines: [
