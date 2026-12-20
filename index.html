@@ -1155,6 +1155,23 @@
       <footer><button class="btn primary grow" data-close="screen-separate">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.122: the water cycle (src/game/watercycle.js fills it) -->
+  <div class="panel hidden" id="screen-watercycle">
+    <div class="sheet">
+      <header><h2>The Water Cycle</h2><button class="x" data-close="screen-watercycle">&times;</button></header>
+      <div class="body">
+        <canvas id="wc-stage" width="600" height="400"></canvas>
+        <div id="wc-say"></div>
+        <div id="wc-guess" class="hidden"></div>
+        <div id="wc-pick" class="hidden"></div>
+        <div id="wc-acts"></div>
+        <div class="note" id="wc-note"></div>
+        <div class="favhead">The water cycle</div>
+        <ul id="wc-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-watercycle">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2217,6 +2234,7 @@
   <script src="src/game/symbols.js"></script>
   <script src="src/game/loudness.js"></script>
   <script src="src/game/separate.js"></script>
+  <script src="src/game/watercycle.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

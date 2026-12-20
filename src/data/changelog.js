@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.121.1';
+  GG.VERSION = '1.122.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.122.0', title: 'The water cycle',
+      lines: [
+        'Far to the south-west of your house, just past the planet line-up, in the meadow south of the Cattail Marsh, there is a table with a little model of a mountain, a river running down to the sea, a path with a puddle, and the sun.',
+        'Every day three moments in the water\u2019s journey come up: the sun warming the sea, a puddle drying on a cool day, a cloud forming, a cloud growing over the sea, rain on the hills or snow on the mountain. Say whether it is evaporation, condensation or precipitation, then watch it happen.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about the water cycle, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.121.1', title: 'A smaller game, part seven',
       lines: [

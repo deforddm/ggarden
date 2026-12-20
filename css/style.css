@@ -2393,3 +2393,19 @@ ul.tips li{margin-bottom:3px}
 #sx-note{margin:0 2px 8px}
 #sx-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #sx-facts li{margin-bottom:4px}
+#wc-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#wc-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#wc-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#wc-guess .btn{flex:1 1 30%}
+#wc-guess .btn.wide{flex:1 1 100%}
+#wc-guess .btn.half{flex:1 1 40%}
+#wc-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#wc-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#wc-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#wc-pick .btn{flex:1 1 100%}
+#wc-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#wc-acts{display:flex;gap:6px;margin:2px 0 10px}
+#wc-acts .btn{flex:1 1 0}
+#wc-note{margin:0 2px 8px}
+#wc-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#wc-facts li{margin-bottom:4px}

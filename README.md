@@ -2155,6 +2155,21 @@ checks something happens.
   repo); dist is about 17 KB smaller. `tests19330/picksame7.js` (outside the
   repo) plays four days at each of the four on the old and new builds and
   compares every word, button and save: the same.
+* **The water cycle (v1.122)** - `GG.WaterCycle` (`src/game/watercycle.js`),
+  built on `GG.pickTable`: a model of a mountain, a river, a path with a
+  puddle and the sea. Six `MOMENTS` (the sea in the sun and a drying
+  puddle: evaporation; a cloud forming and a cloud growing over the sea:
+  condensation; rain on the hills and snow on the mountain: precipitation),
+  three a day, one of each; she picks from the three `NAMES`. Before, a
+  dashed ring shows where to look; then the moment plays: vapour rising,
+  specks drawn into a cloud, rain or snow falling (the mountain's snowy
+  top grows). `GG.tableSpot(this, 50, -300, -1180, 3, true, 2)`. Seed-7
+  world: -1820,1560 (south-west of the house, past the planet line-up),
+  worked out at 1545 garden frames. +1 a day's three, +1 when all three
+  were right, +1 for one question a day (seven). Card ids `wc-`, on the
+  `FREE` list, in the notebook's weather topic. Sources in the file (Oak
+  National Academy; NOAA SciJinks). `tests19340/watercycle.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
