@@ -1475,6 +1475,15 @@ checks something happens.
   say how to try it at home are shown in italics and not counted as facts.
   A fact to remember today is picked from her pages by the game day. It only
   reads; nothing is saved. `tests1950/notebook.js` (outside the repo).
+* **Smaller updates, part two (v1.95.1)** - in `sw.js`'s `install()`, a
+  file not copied from the last cache is fetched first with
+  `cache: 'no-cache'` (the site is asked whether the browser's own copy is
+  newest, so a file the page has just downloaded comes back as a 304 with
+  no body), and only if its hash does not match is it fetched again with
+  `cache: 'reload'`. On a first visit this saves downloading every file a
+  second time. Without `crypto.subtle` it makes the one `no-cache` fetch.
+  `tests1951/swrevalidate.js` (outside the repo; `tests1921/swdelta.js`
+  now accepts either mode).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.95.0';
+  GG.VERSION = '1.95.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.95.1', title: 'Smaller updates, part two',
+      lines: [
+        'When the game saves itself for playing with no internet, it now asks the website whether the copy the phone already has is still the newest, instead of downloading every part again. On the very first visit that saves downloading the whole game twice.',
+        'Anything new is still fetched fresh, and each part is still checked, so nothing old is ever kept by mistake.'
+      ]
+    },
     {
       v: '1.95.0', title: 'My science notebook',
       lines: [
