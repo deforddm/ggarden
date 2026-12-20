@@ -1782,6 +1782,15 @@ checks something happens.
   Sources in the file. `tests19170/buggroups.js` (outside the repo) also
   checks that nothing drawn as a spider, crab, snail or worm is left as an
   insect, and that the minibeast key agrees with the book.
+* **A quicker Bug Book (v1.107.1)** - the Bug, Fish, Friends and Garden
+  Books' grids make each thumbnail's canvas but paint it (`paintThumb`) only
+  when an `IntersectionObserver` on the book's scrolling page
+  (`#screen-book .body`, 240 px ahead) says it is in view or nearly
+  (`lazyThumb`); a grid filled afresh stops watching the old ones
+  (`lazyReset`). With no `IntersectionObserver` they are all painted at
+  once, as before. In jsdom the Bug Book opened in about 20 ms instead of
+  about 100 (270 the first time). `tests19171/lazythumbs.js` (outside the
+  repo) checks that every thumbnail comes out exactly as before.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

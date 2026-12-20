@@ -43,7 +43,42 @@
   function thumb(def, w, h, silhouette) {
     var cv = document.createElement('canvas');
     cv.width = w * 2; cv.height = h * 2;
+    paintThumb(cv, def, w, h, silhouette);
+    return cv;
+  }
+  /* v1.107.1: a book's grid of thumbnails is drawn as each one comes into
+     view (or nearly), not all at once when the book opens: the Bug Book has
+     190 of them and only a dozen or so show at a time. Where the browser
+     cannot tell what is in view, they are all drawn at once, as before. */
+  var lazyIO = null, lazyRoot = null;
+  function lazyThumb(def, w, h, silhouette) {
+    var IO = window.IntersectionObserver;
+    if (!IO) return thumb(def, w, h, silhouette);
+    var root = lazyRoot || document.querySelector('#screen-book .body');
+    if (!lazyIO) {
+      if (lazyIO) lazyIO.disconnect();
+      lazyRoot = root;
+      lazyIO = new IO(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var cv = en.target, a = cv._thumb;
+          lazyIO.unobserve(cv);
+          if (a) { cv._thumb = null; paintThumb(cv, a[0], a[1], a[2], a[3]); }
+        });
+      }, { root: root, rootMargin: '240px 0px' });
+    }
+    var cv = document.createElement('canvas');
+    cv.width = w * 2; cv.height = h * 2;
+    cv._thumb = [def, w, h, silhouette];
+    lazyIO.observe(cv);
+    return cv;
+  }
+  /* the grid is about to be filled afresh: stop watching the old thumbnails */
+  function lazyReset() { if (lazyIO) lazyIO.disconnect(); }
+  function paintThumb(cv, def, w, h, silhouette) {
     var c = cv.getContext('2d');
+    if (!c) return;
+    c.setTransform(1, 0, 0, 1, 0, 0);
     c.scale(2, 2);
     var scale = Math.min(w, h) / 34 * fitFor(def, w, h);
     GG.drawAny(c, def, w / 2, h / 2, scale * 1.05, -Math.PI / 2, 1.1);
@@ -55,7 +90,6 @@
       c.fillRect(0, 0, w, h);
       c.restore();
     }
-    return cv;
   }
 
   /* The books on the shelf, in shelf order. */
@@ -223,6 +257,7 @@
         el.classList.toggle('on', el.getAttribute('data-book') === tab);
       });
       grid.innerHTML = '';
+      lazyReset();
       var list = fruit ? (GG.fruitsInBookOrder ? GG.fruitsInBookOrder() : GG.FRUITS) : (friends ? GG.ANIMALS : (fish ? GG.FISH : GG.BUGS));
       /* the look-only friends are met, never befriended - but a page she has
          opened still counts towards the book, exactly as it does for bugs */
@@ -259,7 +294,7 @@
           : (friends ? (def.lookOnly ? GG.Save.hasSeen(def.id) : GG.Save.hasFriend(def.id))
             : (fish ? GG.Save.hasFish(def.id) : GG.Save.found(def)));
         var cell = GG.el('div', 'bugcell' + (got ? ' got' : ''));
-        var cv = thumb(def, 84, 54, !got);
+        var cv = lazyThumb(def, 84, 54, !got);
         cv.style.width = '100%'; cv.style.height = '54px';
         cell.appendChild(cv);
         cell.appendChild(GG.el('div', 'nm', got ? def.name : '???'));

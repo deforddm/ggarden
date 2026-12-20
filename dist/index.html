@@ -5855,8 +5855,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.107.0';
+GG.VERSION = '1.107.1';
 GG.CHANGELOG = [
+{
+v: '1.107.1', title: 'A quicker Bug Book',
+lines: [
+'The Bug Book has 190 little pictures, and it used to draw every one of them as soon as it opened, even the ones far down the page. Now it draws the ones you can see, and the others just before you scroll to them.',
+'So the Bug Book opens faster, and so do the Fish, Friends and Garden Books, and a tap on a group button is quicker too. The pictures look just the same.'
+]
+},
 {
 v: '1.107.0', title: 'Groups in the Bug Book',
 lines: [
@@ -77570,7 +77577,37 @@ return k;
 function thumb(def, w, h, silhouette) {
 var cv = document.createElement('canvas');
 cv.width = w * 2; cv.height = h * 2;
+paintThumb(cv, def, w, h, silhouette);
+return cv;
+}
+var lazyIO = null, lazyRoot = null;
+function lazyThumb(def, w, h, silhouette) {
+var IO = window.IntersectionObserver;
+if (!IO) return thumb(def, w, h, silhouette);
+var root = lazyRoot || document.querySelector('#screen-book .body');
+if (!lazyIO) {
+if (lazyIO) lazyIO.disconnect();
+lazyRoot = root;
+lazyIO = new IO(function (entries) {
+entries.forEach(function (en) {
+if (!en.isIntersecting) return;
+var cv = en.target, a = cv._thumb;
+lazyIO.unobserve(cv);
+if (a) { cv._thumb = null; paintThumb(cv, a[0], a[1], a[2], a[3]); }
+});
+}, { root: root, rootMargin: '240px 0px' });
+}
+var cv = document.createElement('canvas');
+cv.width = w * 2; cv.height = h * 2;
+cv._thumb = [def, w, h, silhouette];
+lazyIO.observe(cv);
+return cv;
+}
+function lazyReset() { if (lazyIO) lazyIO.disconnect(); }
+function paintThumb(cv, def, w, h, silhouette) {
 var c = cv.getContext('2d');
+if (!c) return;
+c.setTransform(1, 0, 0, 1, 0, 0);
 c.scale(2, 2);
 var scale = Math.min(w, h) / 34 * fitFor(def, w, h);
 GG.drawAny(c, def, w / 2, h / 2, scale * 1.05, -Math.PI / 2, 1.1);
@@ -77581,7 +77618,6 @@ c.fillStyle = 'rgba(120,132,112,0.55)';
 c.fillRect(0, 0, w, h);
 c.restore();
 }
-return cv;
 }
 var BOOKS = [
 { id: 'bugs', name: 'Bug Book', blurb: 'bugs and mini-beasts', col: '#45b33d',
@@ -77729,6 +77765,7 @@ document.querySelectorAll('#book-tabs .tab').forEach(function (el) {
 el.classList.toggle('on', el.getAttribute('data-book') === tab);
 });
 grid.innerHTML = '';
+lazyReset();
 var list = fruit ? (GG.fruitsInBookOrder ? GG.fruitsInBookOrder() : GG.FRUITS) : (friends ? GG.ANIMALS : (fish ? GG.FISH : GG.BUGS));
 var metOnly = 0;
 if (friends) {
@@ -77761,7 +77798,7 @@ var got = fruit ? GG.Save.hasFruit(def.id)
 : (friends ? (def.lookOnly ? GG.Save.hasSeen(def.id) : GG.Save.hasFriend(def.id))
 : (fish ? GG.Save.hasFish(def.id) : GG.Save.found(def)));
 var cell = GG.el('div', 'bugcell' + (got ? ' got' : ''));
-var cv = thumb(def, 84, 54, !got);
+var cv = lazyThumb(def, 84, 54, !got);
 cv.style.width = '100%'; cv.style.height = '54px';
 cell.appendChild(cv);
 cell.appendChild(GG.el('div', 'nm', got ? def.name : '???'));

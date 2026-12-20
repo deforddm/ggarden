@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.107.0';
+  GG.VERSION = '1.107.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.107.1', title: 'A quicker Bug Book',
+      lines: [
+        'The Bug Book has 190 little pictures, and it used to draw every one of them as soon as it opened, even the ones far down the page. Now it draws the ones you can see, and the others just before you scroll to them.',
+        'So the Bug Book opens faster, and so do the Fish, Friends and Garden Books, and a tap on a group button is quicker too. The pictures look just the same.'
+      ]
+    },
     {
       v: '1.107.0', title: 'Groups in the Bug Book',
       lines: [
