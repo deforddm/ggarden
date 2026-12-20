@@ -2004,6 +2004,21 @@ checks something happens.
   over a 21 px value) and the gear train (16 to 17 px) were made bigger;
   the drawings are unchanged. Long animal names drop to 17 px when they
   would not fit.
+* **The planet line-up (v1.116)** - `GG.Planets` (`src/game/planets.js`):
+  a model of the solar system, the Sun at the left and eight places in a
+  row (`slotX`, sizes `radius` = 6 + 6 x the square root of the width, not
+  to scale), with a strip under it drawn to scale (`stripX`, Neptune at
+  30.18 times the Earth's distance). The Earth is always in its place;
+  each day four of the other seven `POOL` planets come up
+  (`GG.answerOrder('planets-order', 7)`), she picks a place, 1st to 8th
+  (3rd is the Earth's and cannot be picked), and the planet glides into
+  its real place with a fact. `GG.tableSpot(this, 44, 1180, -300, 3, true,
+  2)`. Seed-7 world: -1680,1480 (south-west of the house, just west of the
+  change-back table), worked out at 1365 garden frames. +1 a day's four, +1
+  when all four were right, +1 for one question a day (seven). Card ids
+  `pl-`, on the `FREE` list, in a new notebook topic, Earth and space.
+  Sources in the file (Oak National Academy; NASA Science; NASA's
+  Planetary Fact Sheet). `tests19260/planets.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

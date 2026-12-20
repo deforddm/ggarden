@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.115.1';
+  GG.VERSION = '1.116.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.116.0', title: 'The planet line-up',
+      lines: [
+        'Far to the south-west of your house, just west of the change-back table, in the meadow south of the Cattail Marsh, there is a table with a model of the solar system: the Sun at one end and a place for each of the eight planets in a row. The Earth is already in its place, 3rd from the Sun.',
+        'Every day four of the other planets come up, one at a time. Say which place each one takes, counting out from the Sun, and watch it glide into its real place. A strip along the bottom shows the distances drawn to scale: the four rocky planets are squashed up close to the Sun, and the giants are a very long way out.',
+        'Each day\u2019s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about the planets, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.115.1', title: 'Bigger words on the newest tables',
       lines: [
