@@ -1645,6 +1645,12 @@ checks something happens.
   Card ids `ab-`, and on the `FREE` list. Sources in the file (Oak
   National Academy; American Chemical Society, Inquiry in Action; Science
   Foundation Ireland). `tests19120/soak.js` (outside the repo).
+* **Room for more (v1.102.1)** - `GG.stationStamp(n)` keeps one bit for
+  each of the first n stations and puts `GG.spotRuns` above them all (it
+  used to start the count at bit 16, sharing bits with stations 17 and up,
+  and `1 << i` wraps from i = 32); plain doubles, exact to 2^53, so nothing
+  is allocated each frame. Spots unchanged. `tests19121/stamp.js` (outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

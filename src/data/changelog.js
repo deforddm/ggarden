@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.102.0';
+  GG.VERSION = '1.102.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.102.1', title: 'Room for more',
+      lines: [
+        'Behind the scenes, the garden keeps better track of where each thing to do near your house stands. The old way of counting could get muddled once there were more than sixteen of them.',
+        'Nothing moves: every thing to do is just where it was, and there is room now for many more of them.'
+      ]
+    },
     {
       v: '1.102.0', title: 'The soak test',
       lines: [

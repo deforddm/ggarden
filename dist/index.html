@@ -4148,10 +4148,16 @@ ul.tips li{margin-bottom:3px}
     }
     return GG._prefound < L.length;
   };
+  /* v1.102.1: one number that changes whenever any of the first n things to
+     do becomes ready, or any of them looks again for its place. One bit for
+     each thing to do, then the count of looks above them all; it used to
+     put the count from bit 16 up, where the bits of the seventeenth thing
+     to do and later ones were too, and 1 << i stops working from i = 32.
+     Kept as plain numbers (exact up to 2^53), so nothing is made each frame */
   GG.stationStamp = function (n) {
-    var m = 0, L = GG.STATIONS;
-    for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }
-    return GG.spotRuns * 65536 + m;
+    var m = 0, b = 1, L = GG.STATIONS;
+    for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }
+    return GG.spotRuns * b + m;
   };
   /* v1.96.1: the answers about each spot round the house that do not
      depend on the other things to do (the house, the yard, the props there,
@@ -6005,9 +6011,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.102.0';
+  GG.VERSION = '1.102.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.102.1', title: 'Room for more',
+      lines: [
+        'Behind the scenes, the garden keeps better track of where each thing to do near your house stands. The old way of counting could get muddled once there were more than sixteen of them.',
+        'Nothing moves: every thing to do is just where it was, and there is room now for many more of them.'
+      ]
+    },
     {
       v: '1.102.0', title: 'The soak test',
       lines: [

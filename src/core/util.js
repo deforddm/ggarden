@@ -261,10 +261,16 @@
     }
     return GG._prefound < L.length;
   };
+  /* v1.102.1: one number that changes whenever any of the first n things to
+     do becomes ready, or any of them looks again for its place. One bit for
+     each thing to do, then the count of looks above them all; it used to
+     put the count from bit 16 up, where the bits of the seventeenth thing
+     to do and later ones were too, and 1 << i stops working from i = 32.
+     Kept as plain numbers (exact up to 2^53), so nothing is made each frame */
   GG.stationStamp = function (n) {
-    var m = 0, L = GG.STATIONS;
-    for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }
-    return GG.spotRuns * 65536 + m;
+    var m = 0, b = 1, L = GG.STATIONS;
+    for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }
+    return GG.spotRuns * b + m;
   };
   /* v1.96.1: the answers about each spot round the house that do not
      depend on the other things to do (the house, the yard, the props there,
