@@ -789,7 +789,9 @@
       function add(id, label) {
         var all = 0, have = 0;
         list.forEach(function (def) { if (!id || GG.bugGroup(def) === id) { all++; if (GG.Save.found(def)) have++; } });
-        var b = GG.el('button', 'chip' + ((grp || null) === id ? ' on' : ''), label + ' ' + have + '/' + all);
+        /* v1.108.1: a group she has found every one of is gold, with a star */
+        var full = !!id && all > 0 && have === all;
+        var b = GG.el('button', 'chip' + ((grp || null) === id ? ' on' : '') + (full ? ' full' : ''), (full ? '\u2605 ' : '') + label + ' ' + have + '/' + all);
         b.setAttribute('data-group', id || 'all');
         b.addEventListener('click', function () {
           GG.Sfx.click();

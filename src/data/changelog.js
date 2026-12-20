@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.108.0';
+  GG.VERSION = '1.108.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.108.1', title: 'Groups when you catch',
+      lines: [
+        'When you catch a minibeast you have never caught before, its card now says which group it is in, like an insect, an arachnid or a mollusc, as well as giving it a new page in your Bug Book.',
+        'And in the Bug Book, a group button turns gold, with a star, once you have found every minibeast in that group.'
+      ]
+    },
     {
       v: '1.108.0', title: 'The shape race',
       lines: [

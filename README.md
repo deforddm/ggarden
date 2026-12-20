@@ -1806,6 +1806,12 @@ checks something happens.
   when all three were right, +1 for one question a day (seven). Card ids
   `sr-`, and on the `FREE` list. Sources in the file (Oak National Academy,
   two lessons). `tests19180/shaperace.js` (outside the repo).
+* **Groups when you catch (v1.108.1)** - `GG.bugGroupA(def)` (in
+  `buggroups.js`: 'an insect', 'a young insect', 'an arachnid' ..., or ''
+  for the ones in no group) goes on the catch card of a minibeast caught for
+  the first time (`UI.showCatch`: "new page in your Bug Book: it is an
+  insect!"). In the Bug Book, a group button with every one found gets the
+  class `full` and a star. `tests19181/catchgroup.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

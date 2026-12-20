@@ -181,8 +181,10 @@
       } else {
         var fact = def.facts[Math.floor(Math.random() * def.facts.length)];
         $('catch-fact').textContent = isNew ? fact : ('You have caught ' + count + ' of these.');
+        /* v1.108.1: a new minibeast's card says which group it is in */
+        var grpA = !def.isFish && isNew && GG.bugGroupA ? GG.bugGroupA(def) : '';
         $('catch-reward').innerHTML = '&#10022; ' + reward + ' sparkles' +
-          (isNew ? ' &nbsp;+&nbsp; new page in your ' + (def.isFish ? 'Fish Book' : 'Bug Book') + '!' : '');
+          (isNew ? ' &nbsp;+&nbsp; new page in your ' + (def.isFish ? 'Fish Book' : 'Bug Book') + (grpA ? ': it is ' + grpA : '') + '!' : '');
       }
       $('catch-care').style.display = 'none';
       $('catch-ok').textContent = 'Nice!';

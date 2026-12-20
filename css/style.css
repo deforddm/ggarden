@@ -394,6 +394,7 @@ ul.tips li{margin-bottom:3px}
 /* v1.107: the Bug Book's groups */
 #group-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 2px 4px}
 #group-row .chip{font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
+#group-row .chip.full{background:linear-gradient(#fffbe6,#ffe58a);color:#7a5200}
 #group-row .chip.on{background:linear-gradient(#fff8cf,#ffd555);border-color:#fff6c2;color:#6e4700}
 .grouprule{font-size:13px;font-weight:700;color:#8a5a24;text-align:center;padding:0 6px 4px;line-height:1.35}
 .book-shelf{font-weight:bold;font-size:13px;color:#8a5a24;text-align:left;padding:8px 4px 2px;

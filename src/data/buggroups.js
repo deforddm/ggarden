@@ -65,6 +65,14 @@
     var id = def && (def.id || def);
     return OF[id] || 'insect';
   };
+  /* v1.108.1: the words for the catch card: 'an insect', 'a young insect',
+     'an arachnid' ... (none for the ones in no group) */
+  var A = { insect: 'an insect', arachnid: 'an arachnid', crustacean: 'a crustacean', myriapod: 'a myriapod', mollusc: 'a mollusc', annelid: 'an annelid worm' };
+  GG.bugGroupA = function (def) {
+    var id = def && (def.id || def), g = GG.bugGroup(id);
+    if (!A[g]) return '';
+    return YOUNG[id] ? 'a young insect' : A[g];
+  };
   /* the words for its page: 'Insect', 'Insect, a young one', 'Arachnid' ... */
   GG.bugGroupName = function (def) {
     var id = def && (def.id || def), g = BY[GG.bugGroup(id)];
