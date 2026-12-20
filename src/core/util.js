@@ -235,7 +235,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits'];
   GG.spotRuns = 0;
   /* v1.79.1: the next station's spot, worked out now (on the title). Each
      station waits a few seconds into the garden before it looks for its spot
@@ -359,13 +359,27 @@
       }
     }
     /* (v1.105) all 2: further out still, to 1900 px, if there is no room nearer in */
-    if (!found && all === 2 && wide) {
+    if (!found && all >= 2 && wide) {
       if (!KN.farW) KN.farW = [];
       var fr = GG.farRing();
       for (var q2 = 0; q2 < fr.n && !found; q2++) {
         var gx = H.x + fr.dx[q2], gy = H.y + fr.dy[q2];
         var un3 = tryAt(gx, gy, function () { return W.biomeAt(gx, gy); }, 'farW', q2);
         if (un3) { found = { x: gx, y: gy }; under = un3; }
+      }
+    }
+    /* (v1.110) all 3: the near rings are full of tables now, so further out
+       still, from 1900 to 2600 px, inside the edges of the world. Its
+       answers about each spot are kept under their own name, farW2; the
+       nearer rings' answers are the same with the wider props as without */
+    if (!found && all === 3 && wide) {
+      if (!KN.farW2) KN.farW2 = [];
+      var f2 = GG.fartherRing();
+      for (var q3 = 0; q3 < f2.n && !found; q3++) {
+        var hx = H.x + f2.dx[q3], hy = H.y + f2.dy[q3];
+        if (hx < 120 || hy < 120 || hx > W.W - 120 || hy > W.H - 120) { KN.farW2[q3] = null; continue; }
+        var un4 = tryAt(hx, hy, function () { return W.biomeAt(hx, hy); }, 'farW2', q3);
+        if (un4) { found = { x: hx, y: hy }; under = un4; }
       }
     }
     Tb._spotProps = W.props; Tb._spotKey = key;
@@ -574,6 +588,24 @@
     FARR = { n: n, dx: X, dy: Y };
     return FARR;
   };
+  /* v1.110: the spots from 1900 to 2600 px out, on the same 20 px grid,
+     nearest first, made once (for the tables that find no room nearer in) */
+  var FARR2 = null;
+  GG.fartherRing = function () {
+    if (FARR2) return FARR2;
+    var c = [], dx, dy, i;
+    for (dx = -2600; dx <= 2600; dx += 20) {
+      for (dy = -2600; dy <= 2600; dy += 20) {
+        var d = Math.hypot(dx, dy);
+        if (d > 1900 && d <= 2600) c.push([d, dx, dy]);
+      }
+    }
+    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    var n = c.length, X = new Int16Array(n), Y = new Int16Array(n);
+    for (i = 0; i < n; i++) { X[i] = c[i][1]; Y[i] = c[i][2]; }
+    FARR2 = { n: n, dx: X, dy: Y };
+    return FARR2;
+  };
   GG.spotSharedLists = function (W) {
     var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;
     if (!c || c.props !== W.props || c.n !== W.props.length || c.yn !== yn || c.slots !== (Y && Y.SLOTS)) c = W._spotShared = { props: W.props, n: W.props.length, yn: yn, slots: Y && Y.SLOTS, ring: [], outer: [] };
@@ -602,7 +634,8 @@
      140 px round it that it looks at); the usual ones stop at 1400, short
      of the outer ring */
   GG.houseBins = function (W, wide) {
-    var c = wide ? W._houseBinsW : W._houseBins, far = wide ? 2040 : 1400;
+    /* (v1.110) wide 2 reaches out to 2740 px, for the tables past the far ring */
+    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 2740 : wide ? 2040 : 1400;
     if (c && c.props === W.props && c.n === W.props.length) return c.bins;
     var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
     for (var i = 0; i < P.length; i++) {
@@ -612,7 +645,7 @@
       if (L) L.push(q); else bins.set(key, [q]);
     }
     c = { props: P, n: P.length, bins: bins };
-    if (wide) W._houseBinsW = c; else W._houseBins = c;
+    if (wide === 2) W._houseBinsW2 = c; else if (wide) W._houseBinsW = c; else W._houseBins = c;
     return bins;
   };
   /* How many props that are not flowers, tufts or clover are surely inside

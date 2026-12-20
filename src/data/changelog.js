@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.109.1';
+  GG.VERSION = '1.110.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.110.0', title: 'The circuit detective',
+      lines: [
+        'Far to the east of your house, just past the minibeast key, in the meadow between the Cherry Grove and Shell Beach, there is a table with some electrical circuits that do not work: each has a battery, wires with crocodile clips, a switch, and a bulb or a buzzer.',
+        'Every day there are three broken circuits, and each has one thing wrong with it. Is a wire not joined on? Are both wires on the same end of the battery? Is the switch open, or the buzzer the wrong way round? Look closely, then choose the fix. If you are right, the bulb lights up or the buzzer buzzes!',
+        'Each day\u2019s three circuits are worth a sparkle, finding all three at the first try is worth one more, and afterwards there is a question about circuits, worth a sparkle too. The table had to go a little further out than the others, because the garden near your house is getting full of things to do.'
+      ]
+    },
     {
       v: '1.109.1', title: 'A smaller game, part three',
       lines: [

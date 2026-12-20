@@ -951,6 +951,23 @@
       <footer><button class="btn primary grow" data-close="screen-states">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.110: the circuit detective (src/game/circuits.js fills it) -->
+  <div class="panel hidden" id="screen-circuits">
+    <div class="sheet">
+      <header><h2>The Circuit Detective</h2><button class="x" data-close="screen-circuits">&times;</button></header>
+      <div class="body">
+        <canvas id="cd-stage" width="600" height="400"></canvas>
+        <div id="cd-say"></div>
+        <div id="cd-guess" class="hidden"></div>
+        <div id="cd-pick" class="hidden"></div>
+        <div id="cd-acts"></div>
+        <div class="note" id="cd-note"></div>
+        <div class="favhead">Electrical circuits</div>
+        <ul id="cd-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-circuits">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2001,6 +2018,7 @@
   <script src="src/game/bugkey.js"></script>
   <script src="src/game/shaperace.js"></script>
   <script src="src/game/states.js"></script>
+  <script src="src/game/circuits.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

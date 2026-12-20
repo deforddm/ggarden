@@ -1838,6 +1838,26 @@ checks something happens.
   glowing star; thirteen). Each file that had the very same text lost it,
   and its unused `PAY_Q`; the rest keep their own. dist 4154320 -> 4131316
   bytes. `tests19191/shared.js` (outside the repo).
+* **The circuit detective (v1.110)** - `GG.Circuits` (`src/game/circuits.js`):
+  a board with a battery, two wires with crocodile clips, a switch, and a
+  bulb in a holder or a buzzer. Seven `FAULTS`, one thing wrong in each: a
+  loose wire, both wires on the same end of the battery, the switch open,
+  the buzzer the wrong way round, a clip on the holder's plastic, no
+  battery, a broken bulb. Each day three
+  (`GG.answerOrder('circuits-order', 7)`); `choices(F)` offers the right
+  fix and two that do not help (none for a part the circuit lacks); a wrong
+  one says why and is greyed, and only a first try counts as right. `board`
+  draws it `f` of the way from broken to fixed. The near rings had no room
+  left, so `GG.tableSpot(this, 38, 1180, -300, 3, true, 2)`: `all` 3 also
+  looks in `GG.fartherRing()` (1900 to 2600 px, inside the world's edges,
+  answers kept as `farW2`), and `wide` 2 bins props out to 2740 px
+  (`GG.houseBins`). Seed-7 world: 1800,700 (east of the house, in the meadow
+  between the Cherry Grove and Shell Beach, 170 px from the minibeast key),
+  worked out at 1185 garden frames. +1 a day's three, +1 when all three
+  were found at the first try, +1 for one question a day (seven). Card ids
+  `cd-`, and on the `FREE` list. Sources in the file (Oak National Academy,
+  two lessons; UK Power Networks; Science Buddies).
+  `tests19200/circuits.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
