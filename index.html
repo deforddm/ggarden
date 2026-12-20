@@ -781,6 +781,23 @@
       <footer><button class="btn primary grow" data-close="screen-ramp">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.99: the bulb tester (src/game/bulb.js fills it) -->
+  <div class="panel hidden" id="screen-bulb">
+    <div class="sheet">
+      <header><h2>The Bulb Tester</h2><button class="x" data-close="screen-bulb">&times;</button></header>
+      <div class="body">
+        <canvas id="bu-stage" width="600" height="400"></canvas>
+        <div id="bu-say"></div>
+        <div id="bu-guess" class="hidden"></div>
+        <div id="bu-pick" class="hidden"></div>
+        <div id="bu-acts"></div>
+        <div class="note" id="bu-note"></div>
+        <div class="favhead">Conductors and insulators</div>
+        <ul id="bu-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bulb">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1820,6 +1837,7 @@
   <script src="src/game/pepper.js"></script>
   <script src="src/game/chroma.js"></script>
   <script src="src/game/ramp.js"></script>
+  <script src="src/game/bulb.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.98.1';
+  GG.VERSION = '1.99.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.99.0', title: 'The bulb tester',
+      lines: [
+        'North of your house, next to the colour detective and close to Bird Town, there is a little table with a battery, a bulb in a holder and some wires. Two of the wires end in crocodile clips, with a gap between them.',
+        'Every day there are three things to put in the gap, out of eight, like a metal spoon, a coin, a wooden lolly stick or a glass marble. Before each one, say whether the bulb will light up or stay dark, then watch the clips close on it.',
+        'It is all about conductors and insulators. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about electricity, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.98.1', title: 'Less memory, part four',
       lines: [

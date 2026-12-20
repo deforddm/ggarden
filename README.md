@@ -1563,6 +1563,22 @@ checks something happens.
   over a spot already known to be no good before `clearOf` (about a quarter
   fewer `clearOf` calls on the title). `tests1981/outer.js` (outside the
   repo).
+* **The bulb tester (v1.99)** - `GG.Bulb` (`src/game/bulb.js`): a
+  battery, a bulb in a holder and wires with two crocodile clips and a gap.
+  Eight things (spoon, kitchen foil, paper clip, coin conduct; lolly stick,
+  plastic ruler, rubber band, glass marble do not); three a day
+  (`GG.answerOrder('bulb-order', 8)`, at least one of each kind). The
+  guess is lights up or stays dark; `clipAt(R, t)` closes the clips until
+  they bite on the thing (`half`), and `glow(R, t)` lights the bulb for a
+  conductor once they have, with dots for the electrons running round the
+  loop. Found like the other stations (twenty-ninth in `GG.STATIONS`,
+  `stationStamp(28)`, out to 1600 px with `GG.outerRing().n`). Seed-7
+  world: -340,-1340 (north of the house, 240 px from Bird Town, 165 px
+  from the colour detective), worked out at 885 garden frames. +1 a day's
+  tries, +1 for all three right, +1 for one question a day (seven). Card
+  ids `bu-` (`bt-` is the bottle band's), and on the `FREE` list. Sources
+  in the file (Science Buddies; Science World; UK Power Networks; Western
+  Power Distribution). `tests1990/bulb.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

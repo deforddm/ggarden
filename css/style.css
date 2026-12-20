@@ -2050,3 +2050,17 @@ ul.tips li{margin-bottom:3px}
 #rp-note{margin:0 2px 8px}
 #rp-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #rp-facts li{margin-bottom:4px}
+#bu-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#bu-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#bu-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#bu-guess .btn{flex:1 1 30%}
+#bu-guess .btn.wide{flex:1 1 100%}
+#bu-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#bu-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#bu-pick .btn{flex:1 1 100%}
+#bu-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#bu-acts{display:flex;gap:6px;margin:2px 0 10px}
+#bu-acts .btn{flex:1 1 0}
+#bu-note{margin:0 2px 8px}
+#bu-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#bu-facts li{margin-bottom:4px}
