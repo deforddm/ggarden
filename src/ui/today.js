@@ -42,7 +42,7 @@
       var R = this.rows(), head = GG.$('td-head'), ul = GG.$('td-list');
       var n = R.filter(function (r) { return r.todo; }).length, nl = R.filter(function (r) { return r.later; }).length;
       if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
-        (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
+        (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today. On the map in the Garden Menu, ' + (n === 1 ? 'it is the teal dot.' : 'they are the teal dots.') :
           (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
             'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
       if (ul) {
@@ -60,6 +60,17 @@
       GG.UI.open('screen-today');
       var body = document.querySelector('#screen-today .body');
       if (body) body.scrollTop = 0;
+    },
+    /* v1.90: where the ones still waiting today go on the map, scaled */
+    waiting: function () {
+      var out = [];
+      (GG.STATIONS || []).forEach(function (k) {
+        var S = GG[k];
+        if (!S || !S.spot || !S.spotReady || !S.spotReady() || !S.busy || !S.busy()) return;
+        var s = S.spot();
+        if (s) out.push({ k: k, x: s.x, y: s.y });
+      });
+      return out;
     },
     init: function () {
       var self = this, b = GG.$('menu-today');

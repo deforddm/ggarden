@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.89.1';
+  GG.VERSION = '1.90.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.90.0', title: 'Things to do on the map',
+      lines: [
+        'The map in the Garden Menu now shows the things to do near your house that are still waiting for you today. Each one is a teal dot with a little white sparkle, so you can see at a glance where to go next.',
+        'When you have done one for the day, its dot goes away. Things to do today tells you about the dots too.'
+      ]
+    },
     {
       v: '1.89.1', title: 'All sound off means off',
       lines: [

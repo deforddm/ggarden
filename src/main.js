@@ -1656,6 +1656,22 @@
       if (!M || !M.list || !M.doneToday || !M[k[2]]) return;
       M.list().forEach(function (p) { if (M[k[2]](p) && !M.doneToday(p)) twinkle(p.x * sx, p.y * sy, k[1]); });
     });
+    /* v1.90: the things to do near the house still waiting today (the same
+       ones Things to do today lists first), each a teal dot with a little
+       white sparkle, so she can see where to go next */
+    (GG.Today && GG.Today.waiting ? GG.Today.waiting() : []).forEach(function (w) {
+      var q = { x: w.x * sx, y: w.y * sy };
+      c.beginPath(); c.arc(q.x, q.y, 9, 0, Math.PI * 2);
+      c.fillStyle = '#22a890'; c.fill();
+      c.lineWidth = 2.5; c.strokeStyle = '#ffffff'; c.stroke();
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      for (var sp4 = 0; sp4 < 8; sp4++) {
+        var a4 = -Math.PI / 2 + sp4 * Math.PI / 4, r4 = sp4 % 2 ? 1.6 : 5.2;
+        c.lineTo(q.x + Math.cos(a4) * r4, q.y + Math.sin(a4) * r4);
+      }
+      c.closePath(); c.fill();
+    });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;
     c.fillStyle = 'rgba(255,95,146,0.28)';

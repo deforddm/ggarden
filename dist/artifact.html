@@ -2117,7 +2117,7 @@ ul.tips li{margin-bottom:3px}
           <div class="grow"><b id="menu-progress">0 of 31 bugs found</b><div class="note" id="menu-place"></div></div>
         </div>
         <canvas id="minimap" width="640" height="480"></canvas>
-        <div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>.</div>
+        <div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>. <b style="color:#1d8f7a">Teal dots</b> are things to do near your house that are waiting for you today.</div>
         <button class="btn grow" id="menu-favours" style="width:100%;margin-bottom:8px">Favour Board</button>
         <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">Things to do today</button>
         <button class="btn grow" id="menu-book" style="width:100%;margin-bottom:8px">Critter Compendium</button>
@@ -5601,9 +5601,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.89.1';
+  GG.VERSION = '1.90.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.90.0', title: 'Things to do on the map',
+      lines: [
+        'The map in the Garden Menu now shows the things to do near your house that are still waiting for you today. Each one is a teal dot with a little white sparkle, so you can see at a glance where to go next.',
+        'When you have done one for the day, its dot goes away. Things to do today tells you about the dots too.'
+      ]
+    },
     {
       v: '1.89.1', title: 'All sound off means off',
       lines: [
@@ -88461,7 +88468,7 @@ ul.tips li{margin-bottom:3px}
       var R = this.rows(), head = GG.$('td-head'), ul = GG.$('td-list');
       var n = R.filter(function (r) { return r.todo; }).length, nl = R.filter(function (r) { return r.later; }).length;
       if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
-        (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
+        (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today. On the map in the Garden Menu, ' + (n === 1 ? 'it is the teal dot.' : 'they are the teal dots.') :
           (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
             'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
       if (ul) {
@@ -88479,6 +88486,17 @@ ul.tips li{margin-bottom:3px}
       GG.UI.open('screen-today');
       var body = document.querySelector('#screen-today .body');
       if (body) body.scrollTop = 0;
+    },
+    /* v1.90: where the ones still waiting today go on the map, scaled */
+    waiting: function () {
+      var out = [];
+      (GG.STATIONS || []).forEach(function (k) {
+        var S = GG[k];
+        if (!S || !S.spot || !S.spotReady || !S.spotReady() || !S.busy || !S.busy()) return;
+        var s = S.spot();
+        if (s) out.push({ k: k, x: s.x, y: s.y });
+      });
+      return out;
     },
     init: function () {
       var self = this, b = GG.$('menu-today');
@@ -90654,6 +90672,22 @@ ul.tips li{margin-bottom:3px}
       var M = k[0];
       if (!M || !M.list || !M.doneToday || !M[k[2]]) return;
       M.list().forEach(function (p) { if (M[k[2]](p) && !M.doneToday(p)) twinkle(p.x * sx, p.y * sy, k[1]); });
+    });
+    /* v1.90: the things to do near the house still waiting today (the same
+       ones Things to do today lists first), each a teal dot with a little
+       white sparkle, so she can see where to go next */
+    (GG.Today && GG.Today.waiting ? GG.Today.waiting() : []).forEach(function (w) {
+      var q = { x: w.x * sx, y: w.y * sy };
+      c.beginPath(); c.arc(q.x, q.y, 9, 0, Math.PI * 2);
+      c.fillStyle = '#22a890'; c.fill();
+      c.lineWidth = 2.5; c.strokeStyle = '#ffffff'; c.stroke();
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      for (var sp4 = 0; sp4 < 8; sp4++) {
+        var a4 = -Math.PI / 2 + sp4 * Math.PI / 4, r4 = sp4 % 2 ? 1.6 : 5.2;
+        c.lineTo(q.x + Math.cos(a4) * r4, q.y + Math.sin(a4) * r4);
+      }
+      c.closePath(); c.fill();
     });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;

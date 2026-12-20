@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.89.1)
+## Since v1.24 (to v1.90.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1358,6 +1358,13 @@ checks something happens.
   less are kept (three of each length, per context) instead of made for
   every footstep. `tests1891/quiet.js` (outside the repo) uses a pretend
   AudioContext that counts what is made.
+* **Things to do on the map (v1.90.0)** - `GG.Today.waiting()` lists the
+  stations still waiting today (`spotReady()` and `busy()`, the same test
+  as the list's first group); `drawMapMarks` in `src/main.js` draws each
+  as a teal dot (#22a890, white ring and four-pointed sparkle) under
+  Guin's dot. The note under the map and the head of Things to do today
+  say what the dots are. `tests1900/map.js` (outside the repo) reads the
+  map's pixels at each spot.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
