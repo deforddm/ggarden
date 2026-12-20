@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.95.1';
+  GG.VERSION = '1.96.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.96.0', title: 'The colour detective',
+      lines: [
+        'North of your house, near Bird Town, there is a new table with a tall glass of water on it, and a strip of white paper hanging into the water from a pencil.',
+        'Every day there are three pens to test: a black one, a green one and a brown one. Each is either a washable felt-tip pen or a permanent marker. A dot of its ink goes on the paper just above the water. Say what you think the ink will do when the water climbs up past it, then watch.',
+        'It is all about chromatography. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about chromatography, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.95.1', title: 'Smaller updates, part two',
       lines: [

@@ -732,6 +732,23 @@
       <footer><button class="btn primary grow" data-close="screen-pepper">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.96: the colour detective (src/game/chroma.js fills it) -->
+  <div class="panel hidden" id="screen-chroma">
+    <div class="sheet">
+      <header><h2>The Colour Detective</h2><button class="x" data-close="screen-chroma">&times;</button></header>
+      <div class="body">
+        <canvas id="cr-stage" width="600" height="400"></canvas>
+        <div id="cr-say"></div>
+        <div id="cr-guess" class="hidden"></div>
+        <div id="cr-pick" class="hidden"></div>
+        <div id="cr-acts"></div>
+        <div class="note" id="cr-note"></div>
+        <div class="favhead">Chromatography</div>
+        <ul id="cr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-chroma">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1769,6 +1786,7 @@
   <script src="src/game/tele.js"></script>
   <script src="src/game/tub.js"></script>
   <script src="src/game/pepper.js"></script>
+  <script src="src/game/chroma.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

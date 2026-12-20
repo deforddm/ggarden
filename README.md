@@ -1484,6 +1484,20 @@ checks something happens.
   second time. Without `crypto.subtle` it makes the one `no-cache` fetch.
   `tests1951/swrevalidate.js` (outside the repo; `tests1921/swdelta.js`
   now accepts either mode).
+* **The colour detective (v1.96)** - `GG.Chroma` (`src/game/chroma.js`):
+  a tall glass of water with a paper strip hanging into it from a pencil.
+  Three pens a day, one black, one green and one brown (`GG.answerOrder`),
+  each a washable felt-tip (its dyes, `dyes`, climb the paper at their own
+  part of the water's climb once the water reaches the dot) or a permanent
+  marker (the dot stays put); at least one of each kind a day. The guess is
+  whether the colours spread or the ink stays. Found like the other
+  stations (twenty-seventh in `GG.STATIONS`, `stationStamp(26)`). Seed-7
+  world: -180,-1300 (north of the house, 256 px from Bird Town), worked out
+  at 825 garden frames. +1 a day's tries, +1 for all three right, +1 for
+  one question a day (seven). Card ids `cr-`, and on the `FREE` list.
+  Sources in the file (Science Buddies, twice; the Royal Institution; the
+  American Chemical Society; Scientific American; the Children's Museum of
+  Indianapolis). `tests1960/chroma.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

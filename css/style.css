@@ -2009,3 +2009,18 @@ ul.tips li{margin-bottom:3px}
 #pp-note{margin:0 2px 8px}
 #pp-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pp-facts li{margin-bottom:4px}
+/* v1.96: the colour detective */
+#cr-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e2f0f6;-webkit-user-select:none;user-select:none}
+#cr-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#cr-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cr-guess .btn{flex:1 1 30%}
+#cr-guess .btn.wide{flex:1 1 100%}
+#cr-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cr-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#cr-pick .btn{flex:1 1 100%}
+#cr-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#cr-acts{display:flex;gap:6px;margin:2px 0 10px}
+#cr-acts .btn{flex:1 1 0}
+#cr-note{margin:0 2px 8px}
+#cr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#cr-facts li{margin-bottom:4px}
