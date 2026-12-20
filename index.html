@@ -634,6 +634,23 @@
       <footer><button class="btn primary grow" data-close="screen-cabbage">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.85: the density tower (src/game/layers.js fills it) -->
+  <div class="panel hidden" id="screen-layers">
+    <div class="sheet">
+      <header><h2>The Density Tower</h2><button class="x" data-close="screen-layers">&times;</button></header>
+      <div class="body">
+        <canvas id="ly-stage" width="600" height="400"></canvas>
+        <div id="ly-say"></div>
+        <div id="ly-guess" class="hidden"></div>
+        <div id="ly-pick" class="hidden"></div>
+        <div id="ly-acts"></div>
+        <div class="note" id="ly-note"></div>
+        <div class="favhead">Density and layers</div>
+        <ul id="ly-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-layers">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.80: spore prints (src/game/spores.js fills it) -->
   <div class="panel hidden" id="screen-spores">
     <div class="sheet">
@@ -1613,6 +1630,7 @@
 <script src="src/game/melt.js"></script>
 <script src="src/game/blubber.js"></script>
 <script src="src/game/cabbage.js"></script>
+  <script src="src/game/layers.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

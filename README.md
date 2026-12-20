@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.84.1)
+## Since v1.24 (to v1.85.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1237,6 +1237,20 @@ checks something happens.
   from about 220 MB to 114 on a 411 x 845 phone at 2x (`/tmp/canvasmem2.js`);
   `/tmp/freetest.js` checks each listed card comes back the same size with
   the same drawing.
+* **The density tower (v1.85.0)** - `src/game/layers.js`, `GG.Layers`. A
+  table with a tall jar and four bottles (honey, washing-up liquid, water,
+  vegetable oil). She picks the order from the bottom up; they pour in her
+  order and then settle into the true one, with a tick or cross by each
+  layer; then a coin, a plastic bead and a bit of polystyrene are dropped
+  in, each with a guess of where it stops (the bottom, on the water, on top
+  of the oil). Found like the other stations (twentieth in `GG.STATIONS`,
+  `stationStamp(19)`, half the usual distance, 400 px from the seed tower,
+  the outer ring when the usual one is full). Seed-7 world: -460,1040 (the
+  meadow south of the house), worked out at 615 garden frames. +1 a tower,
+  +1 for all four layers right, +1 for one question a day (seven). Card ids
+  `ly-`, and on the `FREE` list. Sources in the file (Royal Society of
+  Chemistry; Science Buddies; RTE Learn). `tests185/layers.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.84.1';
+  GG.VERSION = '1.85.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.85.0', title: 'The density tower',
+      lines: [
+        'In the meadow south of your house, near the cone in a bottle, there is a little table with a tall glass jar and four bottles: honey, washing-up liquid, water and vegetable oil.',
+        'Say which one you think will end up at the bottom, then the next one up, and so on, and pour them in that order. Whatever order they go in, they sort themselves into layers by density, so you will see which ones you had right. Then drop in a coin, a plastic bead and a bit of polystyrene, and say where each one will stop.',
+        'Each day\u2019s tower is worth a sparkle, getting all four layers in the right order is worth one more, and afterwards there is a question about density, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.84.1', title: 'Less memory for pictures',
       lines: [
