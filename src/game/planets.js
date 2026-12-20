@@ -155,20 +155,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, planets: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     PLANETS: PLANETS, POOL: POOL, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, EARTH: EARTH,
     order: order, slotX: slotX, stripX: stripX, radius: radius,
-    data: function () {
-      var d = GG.Save.data;
-      if (!d.planets || typeof d.planets !== 'object') d.planets = {};
-      var s = d.planets;
-      if (!s.q || typeof s.q !== 'object') s.q = {};
-      if (!(s.days >= 0)) s.days = 0;
-      if (!(s.right >= 0)) s.right = 0;
-      if (!(s.best >= 0)) s.best = 0;
-      if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-      return s;
-    },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-    nextPlanet: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-    score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].at) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 44, 1180, -300, 3, true, 2); },
@@ -202,115 +188,6 @@
       return cv;
     },
 
-    /* ---------- the card ---------- */
-    open: function () {
-      this.bind();
-      this.open_ = true;
-      this.fit();
-      this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-      this.render();
-      GG.UI.open('screen-planets');
-      var body = document.querySelector('#screen-planets .body');
-      if (body) body.scrollTop = 0;
-      this.loop();
-    },
-    /* nothing on the card is moving */
-    still: function () { return this.v.stage !== 'run'; },
-
-    /* ---------- what she does ---------- */
-    guess: function (at) {
-      var v = this.v, P = this.nextPlanet();
-      if (!v || v.stage !== 'guess' || !P || !(at >= 1 && at <= 8) || at === EARTH || !this.canStart()) return;
-      var D = this.data();
-      if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-      D.got[P.id] = at;
-      GG.Save.save();
-      v.stage = 'run'; v.run = P; v.runT0 = Date.now(); v.last = P.id; v.told = false;
-      if (GG.Sfx.click) GG.Sfx.click();
-      this.render();
-    },
-    tell: function () {
-      var v = this.v, P = v && v.run;
-      if (!v || !P || v.told) return;
-      v.told = true;
-      var said = this.got()[P.id];
-      v.said = (said === P.at ? 'Right! ' : 'Not quite. ') + P.says;
-      this.say(v.said);
-    },
-    finished: function () {
-      var v = this.v, P = v && v.run;
-      if (!v || v.stage !== 'run' || !P) return;
-      this.tell();
-      v.run = null;
-      if (!this.nextPlanet()) this.finish();
-      else v.stage = 'guess';
-      this.render(true);
-    },
-    finish: function () {
-      var v = this.v, D = this.data(), G = this.got();
-      if (this.doneToday()) return;
-      var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-      D.days++; D.day = day();
-      if (all) D.right++;
-      if (n > D.best) D.best = n;
-      GG.Save.data.sparkles += pay;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.stage = 'done';
-      v.said = (v.said ? v.said + ' ' : '') + 'That is all four planets for today. You put ' + n + ' of 4 in the right place. \u2726 +' + pay + '.';
-    },
-    render: function (keepSay) {
-      var v = this.v;
-      if (!this.open_ || !v) return;
-      var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
-      var P = this.nextPlanet(), G0 = this.got(), n = P ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-      var ask = P ? (n === 1 ? ' The planets go round the Sun, each one farther out than the last. The Earth is already in its place, 3rd from the Sun.' : '') +
-        ' Planet ' + n + ' of 4: ' + P.name + '. Which place is it, counting out from the Sun?' : '';
-      if (v.stage === 'run') this.say('Let\u2019s see where it goes\u2026');
-      else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about the planets:' : '')));
-      else if (v.stage === 'guess') this.say(ask.slice(1));
-      else if (v.stage === 'done') this.say(v.asked ? 'And a question about the planets:' : 'Those were today\u2019s four planets. Come back tomorrow for four more.');
-      this.renderButtons();
-      var note = GG.$('pl-note');
-      if (note) {
-        var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-        note.textContent = 'Days at the planet line-up: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-      }
-      var fl = GG.$('pl-facts');
-      if (fl && !fl.children.length) GG.PLANET_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-    },
-    renderButtons: function () {
-      var self = this, v = this.v;
-      var gs = GG.$('pl-guess'), pick = GG.$('pl-pick'), acts = GG.$('pl-acts');
-      [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-      if (gs) {
-        var P = v.stage === 'guess' && this.nextPlanet();
-        gs.classList.toggle('hidden', !P);
-        if (P) PLACE.forEach(function (name, i) {
-          var at = i + 1, b = add(gs, at === EARTH ? '3rd: Earth' : name, at === EARTH ? 'wrong' : '', function () { self.guess(at); });
-          if (at === EARTH) b.disabled = true;
-        });
-      }
-      var Q = v.asked;
-      if (pick) {
-        pick.classList.toggle('hidden', !Q);
-        if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) GG.answerOrder('planets-q-' + Q.id, Q.opts.length).forEach(function (k) {
-          var o = Q.opts[k];
-          var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-          b.disabled = !!v.wrong[k];
-        });
-      }
-      if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-planets'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
-    },
     draw: function () {
       var v = this.v, cv = GG.$('pl-stage');
       if (!v || !cv) return;
@@ -390,8 +267,20 @@
         c.fillText(P.au < 1 ? 'Closer to the Sun than the Earth is.' : 'About ' + farOf(P) + ' as far from the Sun as the Earth.', 300, 381, 548);
       }
     },
-    init: function () { this.bind(); }
   };
+  GG.pickTable(PL, {
+    key: 'planets', pre: 'pl', per: PER_DAY, order: order, qs: QS, facts: GG.PLANET_FACTS, next: 'nextPlanet',
+    right: function (P) { return P.at; },
+    choices: function () { return PLACE.map(function (name, i) { return { id: i + 1, label: i + 1 === EARTH ? '3rd: Earth' : name, off: i + 1 === EARTH }; }); },
+    ask: function (n, P) {
+      return (n === 1 ? 'The planets go round the Sun, each one farther out than the last. The Earth is already in its place, 3rd from the Sun. ' : '') +
+        'Planet ' + n + ' of 4: ' + P.name + '. Which place is it, counting out from the Sun?';
+    },
+    run: 'Let\u2019s see where it goes\u2026', more: 'And a question about the planets:',
+    rest: 'Those were today\u2019s four planets. Come back tomorrow for four more.',
+    done: function (n, pay) { return 'That is all four planets for today. You put ' + n + ' of 4 in the right place. \u2726 +' + pay + '.'; },
+    note: function (D, qn) { return 'Days at the planet line-up: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+  });
   GG.tableBase(PL, { key: 'planets', pre: 'pl', hint: 'Near here there is a model of the solar system. Can you put the planets in order?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* how many times as far out as the Earth, in words */

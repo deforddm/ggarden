@@ -189,20 +189,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, washing: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     RACES: RACES, GUESS: GUESS, QS: QS, PER_DAY: PER_DAY, DRY: DRY,
     order: order, rightGuess: rightGuess, aLeft: aLeft, runTime: runTime, wet: wet, sides: sides,
-    data: function () {
-      var d = GG.Save.data;
-      if (!d.washing || typeof d.washing !== 'object') d.washing = {};
-      var s = d.washing;
-      if (!s.q || typeof s.q !== 'object') s.q = {};
-      if (!(s.days >= 0)) s.days = 0;
-      if (!(s.right >= 0)) s.right = 0;
-      if (!(s.best >= 0)) s.best = 0;
-      if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-      return s;
-    },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-    nextRace: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-    score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 46, 1180, 300, 3, true, 2); },
@@ -232,113 +218,6 @@
       return cv;
     },
 
-    /* ---------- the card ---------- */
-    open: function () {
-      this.bind();
-      this.open_ = true;
-      this.fit();
-      this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-      this.render();
-      GG.UI.open('screen-washing');
-      var body = document.querySelector('#screen-washing .body');
-      if (body) body.scrollTop = 0;
-      this.loop();
-    },
-    /* nothing on the card is moving */
-    still: function () { return this.v.stage !== 'run'; },
-
-    /* ---------- what she does ---------- */
-    guess: function (g) {
-      var v = this.v, R = this.nextRace();
-      if (!v || v.stage !== 'guess' || !R || !(g === 'left' || g === 'right' || g === 'same') || !this.canStart()) return;
-      var D = this.data();
-      if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-      D.got[R.id] = g;
-      GG.Save.save();
-      v.stage = 'run'; v.run = R; v.runT0 = Date.now(); v.last = R.id; v.told = false;
-      if (GG.Sfx.click) GG.Sfx.click();
-      this.render();
-    },
-    tell: function () {
-      var v = this.v, R = v && v.run;
-      if (!v || !R || v.told) return;
-      v.told = true;
-      var said = this.got()[R.id];
-      v.said = (said === rightGuess(R) ? 'Right! ' : 'Not quite. ') + R.says;
-      this.say(v.said);
-    },
-    finished: function () {
-      var v = this.v, R = v && v.run;
-      if (!v || v.stage !== 'run' || !R) return;
-      this.tell();
-      v.run = null;
-      if (!this.nextRace()) this.finish();
-      else v.stage = 'guess';
-      this.render(true);
-    },
-    finish: function () {
-      var v = this.v, D = this.data(), G = this.got();
-      if (this.doneToday()) return;
-      var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-      D.days++; D.day = day();
-      if (all) D.right++;
-      if (n > D.best) D.best = n;
-      GG.Save.data.sparkles += pay;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.stage = 'done';
-      v.said = (v.said ? v.said + ' ' : '') + 'That is all three races for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-    },
-    render: function (keepSay) {
-      var v = this.v;
-      if (!this.open_ || !v) return;
-      var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
-      var R = this.nextRace(), G0 = this.got(), n = R ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-      var setLine = R ? (function () { var S = sides(R), lw = { sun: 'in the sunshine', shade: 'in the shade', breeze: 'in the breeze', fence: 'behind the fence', flat: 'pegged out flat', bunched: 'bunched up' }; return R.win === 'same' ? R.set : 'The left cloth is ' + lw[S[0].look] + ', and the right one is ' + lw[S[1].look] + '.'; })() : '';
-      var ask = R ? (n === 1 ? ' Two cloths have just come out of the wash, both just as wet.' : '') +
-        ' Race ' + n + ' of 3: ' + setLine + ' Which will dry first?' : '';
-      if (v.stage === 'run') this.say('Watch them dry\u2026');
-      else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about drying:' : '')));
-      else if (v.stage === 'guess') this.say(ask.slice(1));
-      else if (v.stage === 'done') this.say(v.asked ? 'And a question about drying:' : 'Those were today\u2019s three races. Come back tomorrow for three more.');
-      this.renderButtons();
-      var note = GG.$('wl-note');
-      if (note) {
-        var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-        note.textContent = 'Days at the washing line: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-      }
-      var fl = GG.$('wl-facts');
-      if (fl && !fl.children.length) GG.WASHING_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-    },
-    renderButtons: function () {
-      var self = this, v = this.v;
-      var gs = GG.$('wl-guess'), pick = GG.$('wl-pick'), acts = GG.$('wl-acts');
-      [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-      if (gs) {
-        var R = v.stage === 'guess' && this.nextRace();
-        gs.classList.toggle('hidden', !R);
-        if (R) GUESS.forEach(function (g) { add(gs, g.name, '', function () { self.guess(g.id); }); });
-      }
-      var Q = v.asked;
-      if (pick) {
-        pick.classList.toggle('hidden', !Q);
-        if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) GG.answerOrder('washing-q-' + Q.id, Q.opts.length).forEach(function (k) {
-          var o = Q.opts[k];
-          var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-          b.disabled = !!v.wrong[k];
-        });
-      }
-      if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-washing'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
-    },
     draw: function () {
       var v = this.v, cv = GG.$('wl-stage');
       if (!v || !cv) return;
@@ -387,8 +266,21 @@
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); }
     },
-    init: function () { this.bind(); }
   };
+  GG.pickTable(WL, {
+    key: 'washing', pre: 'wl', per: PER_DAY, order: order, qs: QS, facts: GG.WASHING_FACTS, next: 'nextRace',
+    right: rightGuess,
+    choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
+    ask: function (n, R) {
+      var S = sides(R), lw = { sun: 'in the sunshine', shade: 'in the shade', breeze: 'in the breeze', fence: 'behind the fence', flat: 'pegged out flat', bunched: 'bunched up' };
+      var setLine = R.win === 'same' ? R.set : 'The left cloth is ' + lw[S[0].look] + ', and the right one is ' + lw[S[1].look] + '.';
+      return (n === 1 ? 'Two cloths have just come out of the wash, both just as wet. ' : '') + 'Race ' + n + ' of 3: ' + setLine + ' Which will dry first?';
+    },
+    run: 'Watch them dry\u2026', more: 'And a question about drying:',
+    rest: 'Those were today\u2019s three races. Come back tomorrow for three more.',
+    done: function (n, pay) { return 'That is all three races for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    note: function (D, qn) { return 'Days at the washing line: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+  });
   GG.tableBase(WL, { key: 'washing', pre: 'wl', hint: 'Near here there is a washing line with two wet cloths on it. Which will dry first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void WL;
 })(window.GG = window.GG || {});

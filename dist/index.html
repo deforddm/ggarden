@@ -4888,6 +4888,132 @@ this._raf = window.requestAnimationFrame(step);
 for (var k in def) if (!(k in T)) T[k] = def[k];
 return T;
 };
+GG.pickTable = function (T, o) {
+var SCREEN = 'screen-' + o.key, PER = o.per;
+function day() { return GG.Time ? GG.Time.day : 0; }
+var def = {
+data: function () {
+var d = GG.Save.data;
+if (!d[o.key] || typeof d[o.key] !== 'object') d[o.key] = {};
+var s = d[o.key];
+if (!s.q || typeof s.q !== 'object') s.q = {};
+if (!(s.days >= 0)) s.days = 0;
+if (!(s.right >= 0)) s.right = 0;
+if (!(s.best >= 0)) s.best = 0;
+if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
+return s;
+},
+got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+next: function () { var G = this.got(), O = o.order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
+score: function (G) { var n = 0, O = o.order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === o.right(O[i])) n++; return n; },
+open: function () {
+this.bind();
+this.open_ = true;
+this.fit();
+this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
+this.render();
+GG.UI.open(SCREEN);
+var body = document.querySelector('#' + SCREEN + ' .body');
+if (body) body.scrollTop = 0;
+this.loop();
+},
+still: function () { return this.v.stage !== 'run'; },
+guess: function (k) {
+var v = this.v, S = this.next();
+if (!v || v.stage !== 'guess' || !S || !this.canStart()) return;
+var C = o.choices(S), ok = false;
+for (var i = 0; i < C.length; i++) if (C[i].id === k && !C[i].off) ok = true;
+if (!ok) return;
+var D = this.data();
+if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
+D.got[S.id] = k;
+GG.Save.save();
+v.stage = 'run'; v.run = S; v.runT0 = Date.now(); v.last = S.id; v.told = false;
+if (GG.Sfx.click) GG.Sfx.click();
+this.render();
+},
+tell: function () {
+var v = this.v, S = v && v.run;
+if (!v || !S || v.told) return;
+v.told = true;
+v.said = (this.got()[S.id] === o.right(S) ? 'Right! ' : 'Not quite. ') + S.says;
+this.say(v.said);
+},
+finished: function () {
+var v = this.v, S = v && v.run;
+if (!v || v.stage !== 'run' || !S) return;
+this.tell();
+v.run = null;
+if (!this.next()) this.finish();
+else v.stage = 'guess';
+this.render(true);
+},
+finish: function () {
+var v = this.v, D = this.data(), G = this.got();
+if (this.doneToday()) return;
+var n = this.score(G), all = n === PER, pay = 1 + (all ? 1 : 0);
+D.days++; D.day = day();
+if (all) D.right++;
+if (n > D.best) D.best = n;
+GG.Save.data.sparkles += pay;
+if (GG.Sfx.coin) GG.Sfx.coin();
+if (GG.UI.refreshHud) GG.UI.refreshHud();
+GG.Save.save();
+v.stage = 'done';
+v.said = (v.said ? v.said + ' ' : '') + o.done(n, pay);
+},
+render: function (keepSay) {
+var v = this.v;
+if (!this.open_ || !v) return;
+var D = this.data(), QS = o.qs;
+if (v.stage === 'done' && D.day === day() && !v.asked) {
+var Q = null, j;
+if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
+else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
+v.asked = Q;
+}
+var S = this.next(), G0 = this.got(), n = S ? o.order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
+var ask = S ? ' ' + o.ask(n, S) : '';
+if (v.stage === 'run') this.say(o.run);
+else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' ' + o.more : '')));
+else if (v.stage === 'guess') this.say(ask.slice(1));
+else if (v.stage === 'done') this.say(v.asked ? o.more : o.rest);
+this.renderButtons();
+var note = GG.$(o.pre + '-note');
+if (note) note.textContent = o.note(D, QS.filter(function (q) { return D.q[q.id]; }).length);
+var fl = GG.$(o.pre + '-facts');
+if (fl && !fl.children.length) o.facts.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
+},
+renderButtons: function () {
+var self = this, v = this.v;
+var gs = GG.$(o.pre + '-guess'), pick = GG.$(o.pre + '-pick'), acts = GG.$(o.pre + '-acts');
+[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
+if (gs) {
+var S = v.stage === 'guess' && this.next();
+gs.classList.toggle('hidden', !S);
+if (S) o.choices(S).forEach(function (ch) {
+var b = add(gs, ch.label, ch.off ? 'wrong' : '', function () { self.guess(ch.id); });
+if (ch.off) b.disabled = true;
+});
+}
+var Q = v.asked;
+if (pick) {
+pick.classList.toggle('hidden', !Q);
+if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
+if (Q) GG.answerOrder(o.key + '-q-' + Q.id, Q.opts.length).forEach(function (k) {
+var b = add(pick, Q.opts[k], v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
+b.disabled = !!v.wrong[k];
+});
+}
+if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close(SCREEN); self.close(); });
+function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+},
+init: function () { this.bind(); }
+};
+for (var k in def) if (!(k in T)) T[k] = def[k];
+if (o.next && !(o.next in T)) T[o.next] = function () { return this.next(); };
+return T;
+};
 var stampPre = null, stampPow = null, stampF = -1;
 GG.stationStamp = function (n) {
 var L = GG.STATIONS, f = GG.frameNo;
@@ -6393,8 +6519,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.119.0';
+GG.VERSION = '1.119.1';
 GG.CHANGELOG = [
+{
+v: '1.119.1', title: 'A smaller game, part five',
+lines: [
+'Five of the newest tables, the animal groups, the planet line-up, the shadow puppet, the washing line and the circuit symbols, each carried its own copy of the same lines for keeping score, saving and showing the buttons.',
+'Now they share one copy, so the game is a little smaller, and new tables like them are quicker to make. They say and save exactly what they did before.'
+]
+},
 {
 v: '1.119.0', title: 'Circuit symbols',
 lines: [
@@ -78664,20 +78797,6 @@ var AG = GG.AnimalGroups = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, animalGroups: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 GROUPS: GROUPS, ANIMALS: ANIMALS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
 order: order, defOf: defOf,
-data: function () {
-var d = GG.Save.data;
-if (!d.animalgroups || typeof d.animalgroups !== 'object') d.animalgroups = {};
-var s = d.animalgroups;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextAnimal: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].g) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 43, -300, -1180, 3, true, 2); },
 labelOf: function () { return ['SORT', 'animal groups']; },
@@ -78702,108 +78821,6 @@ for (var i = 0; i < 5; i++) { c.fillStyle = RC[i]; c.fillRect(-13, -39 + i * 5, 
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-animalgroups');
-var body = document.querySelector('#screen-animalgroups .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (k) {
-var v = this.v, A = this.nextAnimal();
-if (!v || v.stage !== 'guess' || !A || !grOf(k) || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[A.id] = k;
-GG.Save.save();
-v.stage = 'run'; v.run = A; v.runT0 = Date.now(); v.last = A.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, A = v && v.run;
-if (!v || !A || v.told) return;
-v.told = true;
-var said = this.got()[A.id];
-v.said = (said === A.g ? 'Right! ' : 'Not quite. ') + A.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, A = v && v.run;
-if (!v || v.stage !== 'run' || !A) return;
-this.tell();
-v.run = null;
-if (!this.nextAnimal()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all four animals for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var A = this.nextAnimal(), G0 = this.got(), n = A ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = A ? (n === 1 ? ' Animals with a backbone are sorted into five groups. Look closely at each animal, read the chart, and say which group it belongs to.' : '') +
-' Animal ' + n + ' of 4: the ' + nameOf(A).toLowerCase().replace(/^the /, '') + '. Which group is it in?' : '';
-if (v.stage === 'run') this.say('Let\u2019s look at the chart\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about animal groups:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about animal groups:' : 'Those were today\u2019s four animals. Come back tomorrow for four more.');
-this.renderButtons();
-var note = GG.$('ag-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days at the animal groups table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('ag-facts');
-if (fl && !fl.children.length) GG.GROUP_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('ag-guess'), pick = GG.$('ag-pick'), acts = GG.$('ag-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var A = v.stage === 'guess' && this.nextAnimal();
-gs.classList.toggle('hidden', !A);
-if (A) GROUPS.forEach(function (g) { add(gs, g.name, '', function () { self.guess(g.id); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('animalgroups-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-animalgroups'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('ag-stage');
@@ -78867,8 +78884,20 @@ if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 360, 548); c.fillText(lin
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(AG, {
+key: 'animalgroups', pre: 'ag', per: PER_DAY, order: order, qs: QS, facts: GG.GROUP_FACTS, next: 'nextAnimal',
+right: function (A) { return A.g; },
+choices: function () { return GROUPS.map(function (g) { return { id: g.id, label: g.name }; }); },
+ask: function (n, A) {
+return (n === 1 ? 'Animals with a backbone are sorted into five groups. Look closely at each animal, read the chart, and say which group it belongs to. ' : '') +
+'Animal ' + n + ' of 4: the ' + nameOf(A).toLowerCase().replace(/^the /, '') + '. Which group is it in?';
+},
+run: 'Let\u2019s look at the chart\u2026', more: 'And a question about animal groups:',
+rest: 'Those were today\u2019s four animals. Come back tomorrow for four more.',
+done: function (n, pay) { return 'That is all four animals for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the animal groups table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(AG, { key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 function short(s) { return s.length > 13 ? s.split(' ').slice(-1)[0] : s; }
 void AG;
@@ -78970,20 +78999,6 @@ var PL = GG.Planets = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, planets: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 PLANETS: PLANETS, POOL: POOL, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, EARTH: EARTH,
 order: order, slotX: slotX, stripX: stripX, radius: radius,
-data: function () {
-var d = GG.Save.data;
-if (!d.planets || typeof d.planets !== 'object') d.planets = {};
-var s = d.planets;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextPlanet: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].at) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 44, 1180, -300, 3, true, 2); },
 labelOf: function () { return ['ORDER', 'planet line-up']; },
@@ -79011,111 +79026,6 @@ c.fillStyle = PLANETS[ids[i]].col; ell(c, xs[i], -17 - rs[i], rs[i], rs[i]);
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-planets');
-var body = document.querySelector('#screen-planets .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (at) {
-var v = this.v, P = this.nextPlanet();
-if (!v || v.stage !== 'guess' || !P || !(at >= 1 && at <= 8) || at === EARTH || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[P.id] = at;
-GG.Save.save();
-v.stage = 'run'; v.run = P; v.runT0 = Date.now(); v.last = P.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, P = v && v.run;
-if (!v || !P || v.told) return;
-v.told = true;
-var said = this.got()[P.id];
-v.said = (said === P.at ? 'Right! ' : 'Not quite. ') + P.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, P = v && v.run;
-if (!v || v.stage !== 'run' || !P) return;
-this.tell();
-v.run = null;
-if (!this.nextPlanet()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all four planets for today. You put ' + n + ' of 4 in the right place. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var P = this.nextPlanet(), G0 = this.got(), n = P ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = P ? (n === 1 ? ' The planets go round the Sun, each one farther out than the last. The Earth is already in its place, 3rd from the Sun.' : '') +
-' Planet ' + n + ' of 4: ' + P.name + '. Which place is it, counting out from the Sun?' : '';
-if (v.stage === 'run') this.say('Let\u2019s see where it goes\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about the planets:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about the planets:' : 'Those were today\u2019s four planets. Come back tomorrow for four more.');
-this.renderButtons();
-var note = GG.$('pl-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days at the planet line-up: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('pl-facts');
-if (fl && !fl.children.length) GG.PLANET_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('pl-guess'), pick = GG.$('pl-pick'), acts = GG.$('pl-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var P = v.stage === 'guess' && this.nextPlanet();
-gs.classList.toggle('hidden', !P);
-if (P) PLACE.forEach(function (name, i) {
-var at = i + 1, b = add(gs, at === EARTH ? '3rd: Earth' : name, at === EARTH ? 'wrong' : '', function () { self.guess(at); });
-if (at === EARTH) b.disabled = true;
-});
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('planets-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-planets'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('pl-stage');
@@ -79188,8 +79098,20 @@ c.fillText(P.name + ': ' + PLACE[P.at - 1] + ' from the Sun, ' + kind + '.', 300
 c.fillText(P.au < 1 ? 'Closer to the Sun than the Earth is.' : 'About ' + farOf(P) + ' as far from the Sun as the Earth.', 300, 381, 548);
 }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(PL, {
+key: 'planets', pre: 'pl', per: PER_DAY, order: order, qs: QS, facts: GG.PLANET_FACTS, next: 'nextPlanet',
+right: function (P) { return P.at; },
+choices: function () { return PLACE.map(function (name, i) { return { id: i + 1, label: i + 1 === EARTH ? '3rd: Earth' : name, off: i + 1 === EARTH }; }); },
+ask: function (n, P) {
+return (n === 1 ? 'The planets go round the Sun, each one farther out than the last. The Earth is already in its place, 3rd from the Sun. ' : '') +
+'Planet ' + n + ' of 4: ' + P.name + '. Which place is it, counting out from the Sun?';
+},
+run: 'Let\u2019s see where it goes\u2026', more: 'And a question about the planets:',
+rest: 'Those were today\u2019s four planets. Come back tomorrow for four more.',
+done: function (n, pay) { return 'That is all four planets for today. You put ' + n + ' of 4 in the right place. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the planet line-up: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(PL, { key: 'planets', pre: 'pl', hint: 'Near here there is a model of the solar system. Can you put the planets in order?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 function farOf(P) {
 var a = P.au;
@@ -79303,20 +79225,6 @@ var PZ = GG.Puppet = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, puppet: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 TRIES: TRIES, GUESSES: GUESSES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
 order: order, scaleAt: scaleAt, WX: WX,
-data: function () {
-var d = GG.Save.data;
-if (!d.puppet || typeof d.puppet !== 'object') d.puppet = {};
-var s = d.puppet;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].ans) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 45, -1180, 300, 3, true, 2); },
 labelOf: function () { return ['TRY', 'shadow puppet']; },
@@ -79344,108 +79252,6 @@ c.fillStyle = 'rgba(40,40,50,0.6)'; ell(c, 16, -27, 2.6, 4.4);
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-puppet');
-var body = document.querySelector('#screen-puppet .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (g) {
-var v = this.v, T = this.nextTry();
-if (!v || v.stage !== 'guess' || !T || !(g === 'bigger' || g === 'smaller' || g === 'same') || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[T.id] = g;
-GG.Save.save();
-v.stage = 'run'; v.run = T; v.runT0 = Date.now(); v.last = T.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, T = v && v.run;
-if (!v || !T || v.told) return;
-v.told = true;
-var said = this.got()[T.id];
-v.said = (said === T.ans ? 'Right! ' : 'Not quite. ') + T.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, T = v && v.run;
-if (!v || v.stage !== 'run' || !T) return;
-this.tell();
-v.run = null;
-if (!this.nextTry()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var T = this.nextTry(), G0 = this.got(), n = T ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = T ? (n === 1 ? ' The torch shines on the cut-out hare, and the hare\u2019s shadow falls on the screen.' : '') +
-' Try ' + n + ' of 3: ' + T.ask + ' Will its shadow get bigger, smaller, or stay the same size?' : '';
-if (v.stage === 'run') this.say('Watch the shadow on the screen\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about shadows:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about shadows:' : 'Those were today\u2019s three tries. Come back tomorrow for three more.');
-this.renderButtons();
-var note = GG.$('pz-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days at the shadow puppet: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('pz-facts');
-if (fl && !fl.children.length) GG.PUPPET_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('pz-guess'), pick = GG.$('pz-pick'), acts = GG.$('pz-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var T = v.stage === 'guess' && this.nextTry();
-gs.classList.toggle('hidden', !T);
-if (T) GUESSES.forEach(function (g) { add(gs, g.name, '', function () { self.guess(g.id); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('puppet-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-puppet'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 pose: function (T, f) {
 var e = ease(f);
@@ -79518,8 +79324,20 @@ c.fillStyle = '#2a2a3a'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 112
 if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 58, 18); }
 }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(PZ, {
+key: 'puppet', pre: 'pz', per: PER_DAY, order: order, qs: QS, facts: GG.PUPPET_FACTS, next: 'nextTry',
+right: function (T) { return T.ans; },
+choices: function () { return GUESSES.map(function (g) { return { id: g.id, label: g.name }; }); },
+ask: function (n, T) {
+return (n === 1 ? 'The torch shines on the cut-out hare, and the hare\u2019s shadow falls on the screen. ' : '') +
+'Try ' + n + ' of 3: ' + T.ask + ' Will its shadow get bigger, smaller, or stay the same size?';
+},
+run: 'Watch the shadow on the screen\u2026', more: 'And a question about shadows:',
+rest: 'Those were today\u2019s three tries. Come back tomorrow for three more.',
+done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the shadow puppet: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(PZ, { key: 'puppet', pre: 'pz', hint: 'Near here there is a torch, a screen and a cut-out hare. What happens to its shadow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 void PZ; void nameOf;
 })(window.GG = window.GG || {});
@@ -79656,20 +79474,6 @@ var WL = GG.Washing = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, washing: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 RACES: RACES, GUESS: GUESS, QS: QS, PER_DAY: PER_DAY, DRY: DRY,
 order: order, rightGuess: rightGuess, aLeft: aLeft, runTime: runTime, wet: wet, sides: sides,
-data: function () {
-var d = GG.Save.data;
-if (!d.washing || typeof d.washing !== 'object') d.washing = {};
-var s = d.washing;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextRace: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 46, 1180, 300, 3, true, 2); },
 labelOf: function () { return ['DRY', 'washing line']; },
@@ -79693,109 +79497,6 @@ c.fillStyle = 'rgba(90,150,220,0.8)'; ell(c, -10, -15, 0.9, 1.3); ell(c, -13, -1
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-washing');
-var body = document.querySelector('#screen-washing .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (g) {
-var v = this.v, R = this.nextRace();
-if (!v || v.stage !== 'guess' || !R || !(g === 'left' || g === 'right' || g === 'same') || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[R.id] = g;
-GG.Save.save();
-v.stage = 'run'; v.run = R; v.runT0 = Date.now(); v.last = R.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, R = v && v.run;
-if (!v || !R || v.told) return;
-v.told = true;
-var said = this.got()[R.id];
-v.said = (said === rightGuess(R) ? 'Right! ' : 'Not quite. ') + R.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, R = v && v.run;
-if (!v || v.stage !== 'run' || !R) return;
-this.tell();
-v.run = null;
-if (!this.nextRace()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all three races for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var R = this.nextRace(), G0 = this.got(), n = R ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var setLine = R ? (function () { var S = sides(R), lw = { sun: 'in the sunshine', shade: 'in the shade', breeze: 'in the breeze', fence: 'behind the fence', flat: 'pegged out flat', bunched: 'bunched up' }; return R.win === 'same' ? R.set : 'The left cloth is ' + lw[S[0].look] + ', and the right one is ' + lw[S[1].look] + '.'; })() : '';
-var ask = R ? (n === 1 ? ' Two cloths have just come out of the wash, both just as wet.' : '') +
-' Race ' + n + ' of 3: ' + setLine + ' Which will dry first?' : '';
-if (v.stage === 'run') this.say('Watch them dry\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about drying:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about drying:' : 'Those were today\u2019s three races. Come back tomorrow for three more.');
-this.renderButtons();
-var note = GG.$('wl-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days at the washing line: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('wl-facts');
-if (fl && !fl.children.length) GG.WASHING_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('wl-guess'), pick = GG.$('wl-pick'), acts = GG.$('wl-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var R = v.stage === 'guess' && this.nextRace();
-gs.classList.toggle('hidden', !R);
-if (R) GUESS.forEach(function (g) { add(gs, g.name, '', function () { self.guess(g.id); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('washing-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-washing'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('wl-stage');
@@ -79840,8 +79541,21 @@ if (done) { var ok = G[o2.id] === rightGuess(o2); c.fillStyle = ok ? '#3a8a2a' :
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(WL, {
+key: 'washing', pre: 'wl', per: PER_DAY, order: order, qs: QS, facts: GG.WASHING_FACTS, next: 'nextRace',
+right: rightGuess,
+choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
+ask: function (n, R) {
+var S = sides(R), lw = { sun: 'in the sunshine', shade: 'in the shade', breeze: 'in the breeze', fence: 'behind the fence', flat: 'pegged out flat', bunched: 'bunched up' };
+var setLine = R.win === 'same' ? R.set : 'The left cloth is ' + lw[S[0].look] + ', and the right one is ' + lw[S[1].look] + '.';
+return (n === 1 ? 'Two cloths have just come out of the wash, both just as wet. ' : '') + 'Race ' + n + ' of 3: ' + setLine + ' Which will dry first?';
+},
+run: 'Watch them dry\u2026', more: 'And a question about drying:',
+rest: 'Those were today\u2019s three races. Come back tomorrow for three more.',
+done: function (n, pay) { return 'That is all three races for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the washing line: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(WL, { key: 'washing', pre: 'wl', hint: 'Near here there is a washing line with two wet cloths on it. Which will dry first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 void WL;
 })(window.GG = window.GG || {});
@@ -79981,20 +79695,6 @@ var SY = GG.Symbols = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, symbols: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 PARTS: PARTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
 order: order, drawSymbol: drawSymbol, drawReal: drawReal,
-data: function () {
-var d = GG.Save.data;
-if (!d.symbols || typeof d.symbols !== 'object') d.symbols = {};
-var s = d.symbols;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextSymbol: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].id) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 47, -300, 1180, 3, true, 2); },
 labelOf: function () { return ['MATCH', 'circuit symbols']; },
@@ -80025,108 +79725,6 @@ c.fillStyle = '#2a2a2a'; c.fillRect(13, -22, 6, 2.5); c.fillStyle = '#d8a030'; c
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-symbols');
-var body = document.querySelector('#screen-symbols .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (k) {
-var v = this.v, S = this.nextSymbol();
-if (!v || v.stage !== 'guess' || !S || !partOf(k) || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[S.id] = k;
-GG.Save.save();
-v.stage = 'run'; v.run = S; v.runT0 = Date.now(); v.last = S.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, S = v && v.run;
-if (!v || !S || v.told) return;
-v.told = true;
-var said = this.got()[S.id];
-v.said = (said === S.id ? 'Right! ' : 'Not quite. ') + S.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, S = v && v.run;
-if (!v || v.stage !== 'run' || !S) return;
-this.tell();
-v.run = null;
-if (!this.nextSymbol()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all four symbols for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var S = this.nextSymbol(), G0 = this.got(), n = S ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = S ? (n === 1 ? ' Scientists draw each part of a circuit as a simple symbol.' : '') +
-' Symbol ' + n + ' of 4: which part does it stand for?' : '';
-if (v.stage === 'run') this.say('Let\u2019s find it in the tray\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about circuits:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about circuits:' : 'Those were today\u2019s four symbols. Come back tomorrow for four more.');
-this.renderButtons();
-var note = GG.$('sy-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days at the circuit symbols: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('sy-facts');
-if (fl && !fl.children.length) GG.SYMBOL_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('sy-guess'), pick = GG.$('sy-pick'), acts = GG.$('sy-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var S = v.stage === 'guess' && this.nextSymbol();
-gs.classList.toggle('hidden', !S);
-if (S) PARTS.forEach(function (p) { add(gs, p.name, '', function () { self.guess(p.id); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('symbols-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-symbols'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('sy-stage');
@@ -80177,8 +79775,19 @@ if (done) { var ok2 = G[o2.id] === o2.id; c.fillStyle = ok2 ? '#3a8a2a' : '#b048
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(SY, {
+key: 'symbols', pre: 'sy', per: PER_DAY, order: order, qs: QS, facts: GG.SYMBOL_FACTS, next: 'nextSymbol',
+right: function (S) { return S.id; },
+choices: function () { return PARTS.map(function (p) { return { id: p.id, label: p.name }; }); },
+ask: function (n) {
+return (n === 1 ? 'Scientists draw each part of a circuit as a simple symbol. ' : '') + 'Symbol ' + n + ' of 4: which part does it stand for?';
+},
+run: 'Let\u2019s find it in the tray\u2026', more: 'And a question about circuits:',
+rest: 'Those were today\u2019s four symbols. Come back tomorrow for four more.',
+done: function (n, pay) { return 'That is all four symbols for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the circuit symbols: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(SY, { key: 'symbols', pre: 'sy', hint: 'Near here there is a table of circuit symbols. Which part does each one stand for?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 void SY;
 })(window.GG = window.GG || {});

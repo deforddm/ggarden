@@ -2093,6 +2093,19 @@ checks something happens.
   in the notebook's electricity topic. Sources in the file (Oak National
   Academy; IET Education; Rapid Electronics' guide to BS EN 60617; Doc
   Brown). `tests19290/symbols.js` (outside the repo).
+* **A smaller game, part five (v1.119.1)** - `GG.pickTable(T, o)` (util.js,
+  after `GG.tableBase`) gives the tables that ask about one thing at a time
+  from a row of buttons their `data`, `got`, `next`, `score`, `open`,
+  `still`, `guess`, `tell`, `finished`, `finish`, `render`,
+  `renderButtons` and `init`. Each table passes only its own parts: `key`,
+  `pre`, `per`, `order`, `qs`, `facts`, `right(S)`, `choices(S)` (`{ id,
+  label, off }`), the lines `ask(n, S)`, `run`, `more`, `rest`, `done(n,
+  pay)` and `note(D, qn)`, and `next` (its old name for `next()`, such as
+  `nextAnimal`, kept as an alias). The animal groups, planet line-up,
+  shadow puppet, washing line and circuit symbols use it; their files are
+  about 5 KB smaller each and dist 16 KB smaller. `tests19291/picksame.js`
+  (outside the repo) plays four days at each of the five on the old and
+  new builds and compares every word, button and save: the same.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

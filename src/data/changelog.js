@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.119.0';
+  GG.VERSION = '1.119.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.119.1', title: 'A smaller game, part five',
+      lines: [
+        'Five of the newest tables, the animal groups, the planet line-up, the shadow puppet, the washing line and the circuit symbols, each carried its own copy of the same lines for keeping score, saving and showing the buttons.',
+        'Now they share one copy, so the game is a little smaller, and new tables like them are quicker to make. They say and save exactly what they did before.'
+      ]
+    },
     {
       v: '1.119.0', title: 'Circuit symbols',
       lines: [

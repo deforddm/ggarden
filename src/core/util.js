@@ -627,6 +627,144 @@
     for (var k in def) if (!(k in T)) T[k] = def[k];
     return T;
   };
+  /* v1.119.1: the tables where she answers one thing at a time, from a
+     row of buttons (the animal groups, the planet line-up, the shadow
+     puppet, the washing line and the circuit symbols), all had the same
+     score keeping, word by word. It lives here now, and each table gives
+     only what is its own (o): key and screen, per (things a day), order()
+     (today's things), right(S) (the right answer to S), choices(S) (the
+     buttons: { id, label, off }), the lines it says (ask(n, S, first),
+     run, more (before the question), rest, done(n, pay), note(D, qn)),
+     facts (its notebook facts) and, if it has one, next (the old name of
+     next(), kept for the tests and for its own drawing). The save is just
+     as it was. */
+  GG.pickTable = function (T, o) {
+    var SCREEN = 'screen-' + o.key, PER = o.per;
+    function day() { return GG.Time ? GG.Time.day : 0; }
+    var def = {
+      data: function () {
+        var d = GG.Save.data;
+        if (!d[o.key] || typeof d[o.key] !== 'object') d[o.key] = {};
+        var s = d[o.key];
+        if (!s.q || typeof s.q !== 'object') s.q = {};
+        if (!(s.days >= 0)) s.days = 0;
+        if (!(s.right >= 0)) s.right = 0;
+        if (!(s.best >= 0)) s.best = 0;
+        if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
+        return s;
+      },
+      got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+      next: function () { var G = this.got(), O = o.order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
+      score: function (G) { var n = 0, O = o.order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === o.right(O[i])) n++; return n; },
+      open: function () {
+        this.bind();
+        this.open_ = true;
+        this.fit();
+        this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
+        this.render();
+        GG.UI.open(SCREEN);
+        var body = document.querySelector('#' + SCREEN + ' .body');
+        if (body) body.scrollTop = 0;
+        this.loop();
+      },
+      /* nothing on the card is moving */
+      still: function () { return this.v.stage !== 'run'; },
+      guess: function (k) {
+        var v = this.v, S = this.next();
+        if (!v || v.stage !== 'guess' || !S || !this.canStart()) return;
+        var C = o.choices(S), ok = false;
+        for (var i = 0; i < C.length; i++) if (C[i].id === k && !C[i].off) ok = true;
+        if (!ok) return;
+        var D = this.data();
+        if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
+        D.got[S.id] = k;
+        GG.Save.save();
+        v.stage = 'run'; v.run = S; v.runT0 = Date.now(); v.last = S.id; v.told = false;
+        if (GG.Sfx.click) GG.Sfx.click();
+        this.render();
+      },
+      tell: function () {
+        var v = this.v, S = v && v.run;
+        if (!v || !S || v.told) return;
+        v.told = true;
+        v.said = (this.got()[S.id] === o.right(S) ? 'Right! ' : 'Not quite. ') + S.says;
+        this.say(v.said);
+      },
+      finished: function () {
+        var v = this.v, S = v && v.run;
+        if (!v || v.stage !== 'run' || !S) return;
+        this.tell();
+        v.run = null;
+        if (!this.next()) this.finish();
+        else v.stage = 'guess';
+        this.render(true);
+      },
+      finish: function () {
+        var v = this.v, D = this.data(), G = this.got();
+        if (this.doneToday()) return;
+        var n = this.score(G), all = n === PER, pay = 1 + (all ? 1 : 0);
+        D.days++; D.day = day();
+        if (all) D.right++;
+        if (n > D.best) D.best = n;
+        GG.Save.data.sparkles += pay;
+        if (GG.Sfx.coin) GG.Sfx.coin();
+        if (GG.UI.refreshHud) GG.UI.refreshHud();
+        GG.Save.save();
+        v.stage = 'done';
+        v.said = (v.said ? v.said + ' ' : '') + o.done(n, pay);
+      },
+      render: function (keepSay) {
+        var v = this.v;
+        if (!this.open_ || !v) return;
+        var D = this.data(), QS = o.qs;
+        if (v.stage === 'done' && D.day === day() && !v.asked) {
+          var Q = null, j;
+          if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
+          else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
+          v.asked = Q;
+        }
+        var S = this.next(), G0 = this.got(), n = S ? o.order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
+        var ask = S ? ' ' + o.ask(n, S) : '';
+        if (v.stage === 'run') this.say(o.run);
+        else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' ' + o.more : '')));
+        else if (v.stage === 'guess') this.say(ask.slice(1));
+        else if (v.stage === 'done') this.say(v.asked ? o.more : o.rest);
+        this.renderButtons();
+        var note = GG.$(o.pre + '-note');
+        if (note) note.textContent = o.note(D, QS.filter(function (q) { return D.q[q.id]; }).length);
+        var fl = GG.$(o.pre + '-facts');
+        if (fl && !fl.children.length) o.facts.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
+      },
+      renderButtons: function () {
+        var self = this, v = this.v;
+        var gs = GG.$(o.pre + '-guess'), pick = GG.$(o.pre + '-pick'), acts = GG.$(o.pre + '-acts');
+        [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
+        if (gs) {
+          var S = v.stage === 'guess' && this.next();
+          gs.classList.toggle('hidden', !S);
+          if (S) o.choices(S).forEach(function (ch) {
+            var b = add(gs, ch.label, ch.off ? 'wrong' : '', function () { self.guess(ch.id); });
+            if (ch.off) b.disabled = true;
+          });
+        }
+        var Q = v.asked;
+        if (pick) {
+          pick.classList.toggle('hidden', !Q);
+          if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
+          if (Q) GG.answerOrder(o.key + '-q-' + Q.id, Q.opts.length).forEach(function (k) {
+            var b = add(pick, Q.opts[k], v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
+            b.disabled = !!v.wrong[k];
+          });
+        }
+        if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close(SCREEN); self.close(); });
+        function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+      },
+      init: function () { this.bind(); }
+    };
+    for (var k in def) if (!(k in T)) T[k] = def[k];
+    if (o.next && !(o.next in T)) T[o.next] = function () { return this.next(); };
+    return T;
+  };
   /* v1.106.1: every table asks for this several times a frame, and each
      used to add up the tables before it afresh. Now the sums for all of
      them are made once a frame (GG.frameNo) and kept, along with the
