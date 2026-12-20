@@ -683,6 +683,23 @@
       <footer><button class="btn primary grow" data-close="screen-tele">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.93: the sink or float tub (src/game/tub.js fills it) -->
+  <div class="panel hidden" id="screen-tub">
+    <div class="sheet">
+      <header><h2>The Sink or Float Tub</h2><button class="x" data-close="screen-tub">&times;</button></header>
+      <div class="body">
+        <canvas id="tb-stage" width="600" height="400"></canvas>
+        <div id="tb-say"></div>
+        <div id="tb-guess" class="hidden"></div>
+        <div id="tb-pick" class="hidden"></div>
+        <div id="tb-acts"></div>
+        <div class="note" id="tb-note"></div>
+        <div class="favhead">Floating and sinking</div>
+        <ul id="tb-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-tub">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1718,6 +1735,7 @@
   <script src="src/game/pendulum.js"></script>
   <script src="src/game/heli.js"></script>
   <script src="src/game/tele.js"></script>
+  <script src="src/game/tub.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

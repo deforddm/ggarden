@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.92.1';
+  GG.VERSION = '1.93.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.93.0', title: 'The sink or float tub',
+      lines: [
+        'In the meadow north-west of your house, next to the cup telephone, there is a clear tub of water on a little wooden table.',
+        'Every day there are three things to drop in: an orange (with its peel, without it, or just a piece of peel), an egg (in tap water, or in very salty water) and some kitchen foil (crumpled loosely, or squeezed into a tiny, tight ball). Before each one, say whether it will float or sink, then drop it in and watch.',
+        'It is all about floating, sinking and density. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about floating, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.92.1', title: 'Smaller updates',
       lines: [

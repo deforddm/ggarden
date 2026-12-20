@@ -1419,6 +1419,22 @@ checks something happens.
   only the changed files (a few hundred KB instead of about 5 MB).
   `tests1921/swdelta.js` (outside the repo) runs `sw.js` against a pretend
   cache and site.
+* **The sink or float tub (v1.93.0)** - `src/game/tub.js`, `GG.Tub`. A
+  clear tub of water on a little table; three tries a day, one from each
+  family (an orange: with its peel, peeled, or a piece of peel; an egg: in
+  tap water or very salty water; kitchen foil: a loose ball or a tight
+  one), each with a guess of float or sink. The day's picks come from
+  `GG.answerOrder`, and if all three would float or all would sink the egg
+  goes in the other water. A floating thing dips and bobs up to where it
+  rests (`sit`, how much of it is under), a sinking one eases to the
+  bottom (`yAt()`); the water is drawn over the part under it. Found like
+  the other stations (twenty-fifth in `GG.STATIONS`, `stationStamp(24)`).
+  Seed-7 world: -1060,-660 (the meadow north-west of the house, next to
+  the cup telephone), worked out at 765 garden frames. +1 a day's tries,
+  +1 for all three right, +1 for one question a day (seven). Card ids
+  `tb-`, and on the `FREE` list. Sources in the file (CSIRO Double Helix;
+  Science Buddies; Scientific American). `tests1930/tub.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

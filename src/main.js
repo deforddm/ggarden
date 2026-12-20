@@ -299,6 +299,7 @@
     if (GG.Pendulum) GG.Pendulum.update(dt);   // v1.88: the pendulum race
     if (GG.Heli) GG.Heli.update(dt);   // v1.89: the helicopter drop
     if (GG.Tele) GG.Tele.update(dt);   // v1.92: the cup telephone
+    if (GG.Tub) GG.Tub.update(dt);   // v1.93: the sink or float tub
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -371,6 +372,7 @@
       else if (GG.Pendulum && GG.Pendulum.at(tap.x, tap.y)) { var pd0 = GG.Pendulum.front(); GG.Input.walkTo(pd0.x, pd0.y); }
       else if (GG.Heli && GG.Heli.at(tap.x, tap.y)) { var hd0 = GG.Heli.front(); GG.Input.walkTo(hd0.x, hd0.y); }
       else if (GG.Tele && GG.Tele.at(tap.x, tap.y)) { var tp0 = GG.Tele.front(); GG.Input.walkTo(tp0.x, tp0.y); }
+      else if (GG.Tub && GG.Tub.at(tap.x, tap.y)) { var tb0 = GG.Tub.front(); GG.Input.walkTo(tb0.x, tb0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -757,6 +759,11 @@
     if (teleAt && GG.Critters.catchableNear(P, 34)) teleAt = null;
     if (teleAt && pickable && pickable === GG.Orchard.wanted) teleAt = null;
     if (teleAt) { pickable = null; yardAt = null; }
+    var tubAt = (GG.Tub && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Tub.near(P) : null;
+    if (tubAt && GG.Critters.catchableNear(P, 34)) tubAt = null;
+    if (tubAt && pickable && pickable === GG.Orchard.wanted) tubAt = null;
+    if (tubAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -847,6 +854,7 @@
       if (pendAt) { GG.Pendulum.act(pendAt); return; }
       if (heliAt) { GG.Heli.act(heliAt); return; }
       if (teleAt) { GG.Tele.act(teleAt); return; }
+      if (tubAt) { GG.Tub.act(tubAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -942,8 +950,9 @@
             : (pendAt ? GG.Pendulum.promptOf()
             : (heliAt ? GG.Heli.promptOf()
             : (teleAt ? GG.Tele.promptOf()
+            : (tubAt ? GG.Tub.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -1007,6 +1016,7 @@
     else if (pendAt) { var pdl = GG.Pendulum.labelOf(); setActionLabel(pdl[0], pdl[1]); }
     else if (heliAt) { var hdl = GG.Heli.labelOf(); setActionLabel(hdl[0], hdl[1]); }
     else if (teleAt) { var tpl = GG.Tele.labelOf(); setActionLabel(tpl[0], tpl[1]); }
+    else if (tubAt) { var tbl = GG.Tub.labelOf(); setActionLabel(tbl[0], tbl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1084,6 +1094,7 @@
     if (GG.Pendulum) GG.Pendulum.collect(drawables, cam);   // v1.88: the pendulum race
     if (GG.Heli) GG.Heli.collect(drawables, cam);   // v1.89: the helicopter drop
     if (GG.Tele) GG.Tele.collect(drawables, cam);   // v1.92: the cup telephone
+    if (GG.Tub) GG.Tub.collect(drawables, cam);   // v1.93: the sink or float tub
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1171,6 +1182,8 @@
         GG.Heli.drawEntry(ctx, d, cam);
       } else if (d.tele) {
         GG.Tele.drawEntry(ctx, d, cam);
+      } else if (d.tub) {
+        GG.Tub.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2581,6 +2594,7 @@
     if (GG.Pendulum) GG.Pendulum.init();   // v1.88: the pendulum race
     if (GG.Heli) GG.Heli.init();   // v1.89: the helicopter drop
     if (GG.Tele) GG.Tele.init();   // v1.92: the cup telephone
+    if (GG.Tub) GG.Tub.init();   // v1.93: the sink or float tub
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
