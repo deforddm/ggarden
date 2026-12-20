@@ -883,6 +883,23 @@
       <footer><button class="btn primary grow" data-close="screen-mirror">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.105: parts of a plant (src/game/parts.js fills it) -->
+  <div class="panel hidden" id="screen-parts">
+    <div class="sheet">
+      <header><h2>Parts of a Plant</h2><button class="x" data-close="screen-parts">&times;</button></header>
+      <div class="body">
+        <canvas id="pt-stage" width="600" height="400"></canvas>
+        <div id="pt-say"></div>
+        <div id="pt-guess" class="hidden"></div>
+        <div id="pt-pick" class="hidden"></div>
+        <div id="pt-acts"></div>
+        <div class="note" id="pt-note"></div>
+        <div class="favhead">Roots, stems, leaves and flowers</div>
+        <ul id="pt-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-parts">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1928,6 +1945,7 @@
   <script src="src/game/soak.js"></script>
   <script src="src/game/torch.js"></script>
   <script src="src/game/mirror.js"></script>
+  <script src="src/game/parts.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

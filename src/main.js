@@ -310,6 +310,7 @@
     if (GG.Soak) GG.Soak.update(dt);   // v1.102: the soak test
     if (GG.Torch) GG.Torch.update(dt);   // v1.103: the torch test
     if (GG.Mirror) GG.Mirror.update(dt);   // v1.104: the mirror puzzle
+    if (GG.Parts) GG.Parts.update(dt);   // v1.105: parts of a plant
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -392,6 +393,7 @@
       else if (GG.Soak && GG.Soak.at(tap.x, tap.y)) { var soak0 = GG.Soak.front(); GG.Input.walkTo(soak0.x, soak0.y); }
       else if (GG.Torch && GG.Torch.at(tap.x, tap.y)) { var torch0 = GG.Torch.front(); GG.Input.walkTo(torch0.x, torch0.y); }
       else if (GG.Mirror && GG.Mirror.at(tap.x, tap.y)) { var mirror0 = GG.Mirror.front(); GG.Input.walkTo(mirror0.x, mirror0.y); }
+      else if (GG.Parts && GG.Parts.at(tap.x, tap.y)) { var parts0 = GG.Parts.front(); GG.Input.walkTo(parts0.x, parts0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -828,6 +830,11 @@
     if (mirrorAt && GG.Critters.catchableNear(P, 34)) mirrorAt = null;
     if (mirrorAt && pickable && pickable === GG.Orchard.wanted) mirrorAt = null;
     if (mirrorAt) { pickable = null; yardAt = null; }
+    var partsAt = (GG.Parts && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Parts.near(P) : null;
+    if (partsAt && GG.Critters.catchableNear(P, 34)) partsAt = null;
+    if (partsAt && pickable && pickable === GG.Orchard.wanted) partsAt = null;
+    if (partsAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -928,6 +935,7 @@
       if (soakAt) { GG.Soak.act(soakAt); return; }
       if (torchAt) { GG.Torch.act(torchAt); return; }
       if (mirrorAt) { GG.Mirror.act(mirrorAt); return; }
+      if (partsAt) { GG.Parts.act(partsAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -1033,8 +1041,9 @@
             : (soakAt ? GG.Soak.promptOf()
             : (torchAt ? GG.Torch.promptOf()
             : (mirrorAt ? GG.Mirror.promptOf()
+            : (partsAt ? GG.Parts.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -1108,6 +1117,7 @@
     else if (soakAt) { var soakl = GG.Soak.labelOf(); setActionLabel(soakl[0], soakl[1]); }
     else if (torchAt) { var torchl = GG.Torch.labelOf(); setActionLabel(torchl[0], torchl[1]); }
     else if (mirrorAt) { var mirrorl = GG.Mirror.labelOf(); setActionLabel(mirrorl[0], mirrorl[1]); }
+    else if (partsAt) { var partsl = GG.Parts.labelOf(); setActionLabel(partsl[0], partsl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1195,6 +1205,7 @@
     if (GG.Soak) GG.Soak.collect(drawables, cam);   // v1.102: the soak test
     if (GG.Torch) GG.Torch.collect(drawables, cam);   // v1.103: the torch test
     if (GG.Mirror) GG.Mirror.collect(drawables, cam);   // v1.104: the mirror puzzle
+    if (GG.Parts) GG.Parts.collect(drawables, cam);   // v1.105: parts of a plant
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1302,6 +1313,8 @@
         GG.Torch.drawEntry(ctx, d, cam);
       } else if (d.mirror) {
         GG.Mirror.drawEntry(ctx, d, cam);
+      } else if (d.parts) {
+        GG.Parts.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2761,6 +2774,7 @@
     if (GG.Soak) GG.Soak.init();   // v1.102: the soak test
     if (GG.Torch) GG.Torch.init();   // v1.103: the torch test
     if (GG.Mirror) GG.Mirror.init();   // v1.104: the mirror puzzle
+    if (GG.Parts) GG.Parts.init();   // v1.105: parts of a plant
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.Notebook) GG.Notebook.init();   // v1.95: my science notebook, in the Garden Menu
     if (GG.Quiz) GG.Quiz.init();   // v1.97: the quiz of the day, in the notebook

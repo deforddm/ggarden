@@ -1712,6 +1712,24 @@ checks something happens.
   its own (the layer jar keeps its `doneToday`). Each file's now unused
   `REACH` and `HINT` went too. About 40 KB less.
   `tests19141/tablebase.js` (outside the repo).
+* **Parts of a plant (v1.105)** - `GG.Parts` (`src/game/parts.js`): a big
+  picture on a stand, the whole plant (roots in a cut-away pot of soil) on
+  one side and its flower cut in half on the other. Eight jobs (`JOBS`),
+  four on the whole plant (roots, stem, leaf, flower) and four in the
+  close-up (petal, anther, stigma, ovary); each day three of them, with at
+  least one of each kind (`GG.answerOrder('parts-order', 8)`). `partAt(x,
+  y)` tries the small parts first (`TRY`) against hit ellipses (`AT`); a
+  wrong tap names the part and what it does. Found with `GG.tableSpot(this,
+  34, 300, 1180, 2, true, true)`: with the wide checks there was no clear
+  spot within 1600 px, so `all === 2` also tries a far ring out to 1900 px
+  (`GG.farRing()`, its own shared-answer list `farW`; `GG.houseBins(W,
+  true)` now bins out to 2040 px). Seed-7 world: -1620,600 (west of the
+  house, in the meadow near the foot of the mountains, 821 px from the spore
+  prints), worked out at 1065 garden frames. +1 a day's three jobs, +1 when
+  all three were found with the first tap, +1 for one question a day
+  (seven). Card ids `pt-`, and on the `FREE` list. Sources in the file
+  (Oak National Academy, three lessons). `tests19150/parts.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -235,7 +235,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts'];
   GG.spotRuns = 0;
   /* v1.79.1: the next station's spot, worked out now (on the title). Each
      station waits a few seconds into the garden before it looks for its spot
@@ -354,6 +354,16 @@
         var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
         var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, OK2, q);
         if (un2) { found = { x: fx, y: fy }; under = un2; }
+      }
+    }
+    /* (v1.105) all 2: further out still, to 1900 px, if there is no room nearer in */
+    if (!found && all === 2 && wide) {
+      if (!KN.farW) KN.farW = [];
+      var fr = GG.farRing();
+      for (var q2 = 0; q2 < fr.n && !found; q2++) {
+        var gx = H.x + fr.dx[q2], gy = H.y + fr.dy[q2];
+        var un3 = tryAt(gx, gy, function () { return W.biomeAt(gx, gy); }, 'farW', q2);
+        if (un3) { found = { x: gx, y: gy }; under = un3; }
       }
     }
     Tb._spotProps = W.props; Tb._spotKey = key;
@@ -480,6 +490,24 @@
     OUTER = { n: n, near: near, dx: X, dy: Y };
     return OUTER;
   };
+  /* v1.105: the spots further out still, past 1600 and up to 1900 px, in
+     the same order, for the tables that find no room nearer in */
+  var FARR = null;
+  GG.farRing = function () {
+    if (FARR) return FARR;
+    var c = [], dx, dy, i;
+    for (dx = -1900; dx <= 1900; dx += 20) {
+      for (dy = -1900; dy <= 1900; dy += 20) {
+        var d = Math.hypot(dx, dy);
+        if (d > 1600 && d <= 1900) c.push([d, dx, dy]);
+      }
+    }
+    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    var n = c.length, X = new Int16Array(n), Y = new Int16Array(n);
+    for (i = 0; i < n; i++) { X[i] = c[i][1]; Y[i] = c[i][2]; }
+    FARR = { n: n, dx: X, dy: Y };
+    return FARR;
+  };
   GG.spotSharedLists = function (W) {
     var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;
     if (!c || c.props !== W.props || c.n !== W.props.length || c.yn !== yn || c.slots !== (Y && Y.SLOTS)) c = W._spotShared = { props: W.props, n: W.props.length, yn: yn, slots: Y && Y.SLOTS, ring: [], outer: [] };
@@ -503,11 +531,12 @@
   /* the props within 1400 px of the house, in buckets 80 px square, in the
      order they come in W.props (made again whenever W.props changes) */
   var FLORA_T = { flower: 1, grassTuft: 1, clover: 1 };
-  /* v1.103.2: wide asks for the props out to 1760 px from the house (the
-     furthest spot a table looks at, 1600 px, and the 140 px round it that
-     it looks at); the usual ones stop at 1400, short of the outer ring */
+  /* v1.103.2: wide asks for the props further out from the house (v1.105:
+     out to 2040 px, the furthest spot a table looks at, 1900 px, and the
+     140 px round it that it looks at); the usual ones stop at 1400, short
+     of the outer ring */
   GG.houseBins = function (W, wide) {
-    var c = wide ? W._houseBinsW : W._houseBins, far = wide ? 1760 : 1400;
+    var c = wide ? W._houseBinsW : W._houseBins, far = wide ? 2040 : 1400;
     if (c && c.props === W.props && c.n === W.props.length) return c.bins;
     var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
     for (var i = 0; i < P.length; i++) {

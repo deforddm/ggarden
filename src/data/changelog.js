@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.104.1';
+  GG.VERSION = '1.105.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.105.0', title: 'Parts of a plant',
+      lines: [
+        'In the meadow far to the west of your house, near the foot of the mountains, there is a table with a big picture of a flowering plant: the whole plant, roots and all, and a close-up of its flower, cut in half.',
+        'Every day there are three jobs to find, like taking in water, making food or catching pollen. Tap the part of the plant that does each one. If you tap the wrong part, it tells you which part that is and what it does, so you can try again.',
+        'Each day\u2019s three jobs are worth a sparkle, finding all three with the first tap is worth one more, and afterwards there is a question about plants, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.104.1', title: 'A smaller game, part two',
       lines: [
