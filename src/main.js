@@ -267,6 +267,7 @@
     if (GG.SeedTower) GG.SeedTower.update(dt);   // v1.56: the seed tower
     if (GG.Rings) GG.Rings.update(dt);           // v1.57: tree rings on the stumps
     if (GG.WinterPlans) GG.WinterPlans.update(dt);   // v1.58: winter plans
+    if (GG.Today && GG.Today.tick) GG.Today.tick(dt);   // v1.91: badges for the things to do
     if (GG.TrailCam) GG.TrailCam.update(dt);         // v1.59: the trail camera
     if (GG.Pellets) GG.Pellets.update(dt);           // v1.60: owl pellets
     if (GG.Lichens) GG.Lichens.update(dt);           // v1.61: the lichen stone

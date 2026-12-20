@@ -19,7 +19,56 @@
     return null;
   }
 
+  /* v1.91: badges. A thing to do counts a day once she has done it that
+     day (it was waiting earlier in the day and now it is done, not just
+     resting); after 3 different days it earns a bronze badge, after 7 a
+     silver one and after 15 a gold one. Counting starts with this version. */
+  var LEVELS = [[3, 'bronze', 'Bronze', 1], [7, 'silver', 'Silver', 2], [15, 'gold', 'Gold', 3]];
+  function levelOf(n) { var L = null; for (var i = 0; i < LEVELS.length; i++) if (n >= LEVELS[i][0]) L = LEVELS[i]; return L; }
+  function nextOf(n) { for (var i = 0; i < LEVELS.length; i++) if (n < LEVELS[i][0]) return LEVELS[i]; return null; }
+
   GG.Today = {
+    LEVELS: LEVELS,
+    log: function () {
+      var S = GG.Save.data, L = S.todo;
+      if (!L || typeof L !== 'object') L = S.todo = {};
+      if (!L.seen) L.seen = {};
+      if (!L.done) L.done = {};
+      if (!L.n) L.n = {};
+      return L;
+    },
+    days: function (k) { return (this.log().n[k]) | 0; },
+    badge: function (k) { return levelOf(this.days(k)); },
+    /* a few times a second at most: which have been done today */
+    tick: function (dt) {
+      this._t = (this._t || 0) + dt;
+      if (this._t < 1.5) return;
+      this._t = 0;
+      if (!GG.Time || !GG.Save || !GG.Save.data) return;
+      var D = this.log(), day = GG.Time.day, self = this;
+      (GG.STATIONS || []).forEach(function (k) {
+        var S = GG[k];
+        if (!S || !S.spotReady || !S.spotReady() || !S.busy) return;
+        var busy = S.busy();
+        if (busy) D.seen[k] = day;
+        /* done today: not waiting and not only resting, or, for the wind
+           watch (read again every two hours), read at least once today */
+        var did = S.didToday ? S.didToday() : (!busy && !(S.later && S.later()));
+        if (did && D.seen[k] === day && D.done[k] !== day) {
+          D.done[k] = day;
+          var n = D.n[k] = (D.n[k] | 0) + 1;
+          for (var i = 0; i < LEVELS.length; i++) if (n === LEVELS[i][0]) self.earned(k, LEVELS[i], n);
+          GG.Save.save();
+        }
+      });
+    },
+    earned: function (k, L, n) {
+      var nm = nameOf(k) || 'this';
+      GG.Save.data.sparkles += L[3];
+      if (GG.UI.refreshHud) GG.UI.refreshHud();
+      if (GG.Sfx && GG.Sfx.unlocked) GG.Sfx.unlocked();
+      GG.UI.toast(L[2] + ' badge for ' + nm + '! You have done it on ' + n + ' different days. \u2726 +' + L[3], 5200);
+    },
     /* each thing that has found its place: its name, whether it is still
        waiting today, how far and which way it is from her */
     rows: function () {
@@ -32,7 +81,7 @@
         if (!s || !nm) return;
         var d = Math.hypot(s.x - P.x, s.y - P.y);
         var todo = !!(S.busy && S.busy()), later = !todo && S.later ? S.later() : null;
-        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
+        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8], days: GG.Today.days(k) });
       });
       /* waiting first, nearest first; then the ones that will be ready later; then the ones done */
       out.sort(function (a, b) { return (b.todo - a.todo) || (!!b.later - !!a.later) || (a.d - b.d); });
@@ -45,6 +94,11 @@
         (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today. On the map in the Garden Menu, ' + (n === 1 ? 'it is the teal dot.' : 'they are the teal dots.') :
           (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
             'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
+      var bs = { bronze: 0, silver: 0, gold: 0 }, any = 0;
+      R.forEach(function (r) { var B = levelOf(r.days); if (B) { bs[B[1]]++; any++; } });
+      var bh = GG.$('td-badges');
+      if (bh) bh.textContent = any ? 'Your badges: ' + [['gold', 'gold'], ['silver', 'silver'], ['bronze', 'bronze']].filter(function (b) { return bs[b[0]]; }).map(function (b) { return bs[b[0]] + ' ' + b[1]; }).join(', ') + '.' :
+        'Do a thing on 3 different days to earn a bronze badge for it, on 7 for silver and on 15 for gold.';
       if (ul) {
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         R.forEach(function (r) {
@@ -54,6 +108,13 @@
           t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
           t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : (r.later || 'Done for today')));
           li.appendChild(t);
+          /* v1.91: the badge so far, or how many days until the next one */
+          var B = levelOf(r.days), N = nextOf(r.days);
+          var m = GG.el('span', 'medal ' + (B ? B[1] : 'none'), r.days ? String(r.days) : '');
+          m.title = B ? B[2] + ' badge: done on ' + r.days + ' days' : 'Done on ' + r.days + (r.days === 1 ? ' day' : ' days') + ', no badge yet';
+          if (B || r.days) li.appendChild(m);
+          if (N) t.appendChild(GG.el('span', 'next', (N[0] - r.days) + ' more ' + (N[0] - r.days === 1 ? 'day' : 'days') + ' for a ' + N[1] + ' badge'));
+          else t.appendChild(GG.el('span', 'next', 'Gold badge: done on ' + r.days + ' days'));
           ul.appendChild(li);
         });
       }

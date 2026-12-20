@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.90.1)
+## Since v1.24 (to v1.91.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1375,6 +1375,17 @@ checks something happens.
   from the old painting by 0.8 of 255 on average. The prism card rests
   (`still()`: sunny, or no rain or snow). `tests1901/mapfast.js` (outside
   the repo).
+* **Badges for things to do (v1.91.0)** - `GG.Today.tick(dt)` (from
+  `updateWorld`, every 1.5 s) counts a station's day once it was `busy()`
+  earlier that day and is now not busy and not only resting (`later()`).
+  `Save.data.todo = { seen, done, n }`. Bronze at 3 days (+1), silver at 7
+  (+2), gold at 15 (+3), each with a toast; Things to do today shows a
+  medal (`.medal.bronze/.silver/.gold`, or a plain round with the count),
+  the days to the next badge, and a line counting the badges
+  (`#td-badges`). Counting starts with this version. The prism gets a
+  `later()` (it needs sunshine) and the wind watch a `didToday()` (read at
+  least once today), so neither counts wrongly. `tests1910/badges.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -1942,6 +1942,14 @@ ul.tips li{margin-bottom:3px}
 #td-list li.later .mark{background:#8aa4bc}
 #td-list .what{display:flex;flex-direction:column;line-height:1.3}
 #td-list .where{font-size:13px;color:#6a5a44}
+#td-list .next{font-size:12px;color:#9a8a70}
+#td-list .what{flex:1 1 auto}
+#td-list .medal{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#td-list .medal.none{background:#e6dccb;box-shadow:none}
+#td-list .medal.bronze{background:radial-gradient(circle at 35% 30%,#f0b47a,#b06a2c)}
+#td-list .medal.silver{background:radial-gradient(circle at 35% 30%,#f4f6f8,#9aa4ae);color:#4a5560}
+#td-list .medal.gold{background:radial-gradient(circle at 35% 30%,#ffe88a,#d6a010);color:#6a4a00}
+#td-badges{margin:-4px 2px 10px;text-align:left}
 
 </style>
 <div id="app">
@@ -2136,6 +2144,7 @@ ul.tips li{margin-bottom:3px}
       <header><h2>Things to Do Today</h2><button class="x" data-close="screen-today">&times;</button></header>
       <div class="body">
         <div id="td-head"></div>
+        <div id="td-badges" class="note"></div>
         <ul id="td-list"></ul>
         <div class="note">In the garden, a little twinkle over a table means it is still waiting for you today. The leaf compass can help you tell the eight ways apart.</div>
       </div>
@@ -5601,9 +5610,17 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.90.1';
+  GG.VERSION = '1.91.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.91.0', title: 'Badges for things to do',
+      lines: [
+        'Each of the things to do near your house now has a badge to earn. Do it on 3 different days for a bronze badge, on 7 for a silver one and on 15 for a gold one. Bronze is worth a sparkle, silver two and gold three.',
+        'Things to do today shows each badge as a little medal, with how many days you have done it, and how many more days until the next badge. Counting starts from today, so every thing to do begins at nought.',
+        'Things to do today no longer says Done for today for the prism when the sun is not out. It says the prism needs sunshine.'
+      ]
+    },
     {
       v: '1.90.1', title: 'The map opens straight away',
       lines: [
@@ -71512,6 +71529,8 @@ ul.tips li{margin-bottom:3px}
     busy: function () { return !this.readNow(); },
     /* v1.87.2: not waiting, but not done either: for Things to do today */
     later: function () { return this.readNow() ? 'Read for now. The wind can change every two hours' : null; },
+    /* v1.91: read at least once today, for the badges */
+    didToday: function () { var D = this.peek(), L = D && D.log; if (!L) return false; for (var i = L.length - 1; i >= 0; i--) if (L[i][0] === day()) return true; return false; },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -73883,6 +73902,13 @@ ul.tips li{margin-bottom:3px}
     madeToday: function () { var D = this.peek(); return !!D && D.day === day(); },
     askedToday: function () { var D = this.peek(); return !!D && D.qday === day(); },
     busy: function () { return this.sunny() && (!this.madeToday() || !this.askedToday()); },
+    /* v1.91: not waiting, but not done either, while the sun is not out: for
+       Things to do today and its badges */
+    later: function () {
+      if (this.sunny() || (this.madeToday() && this.askedToday())) return null;
+      var T = GG.Time || {};
+      return T.rain || T.snow ? 'The prism needs sunshine to make a rainbow' : 'The prism needs sunshine. Come back in the daytime';
+    },
 
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
@@ -88455,7 +88481,56 @@ ul.tips li{margin-bottom:3px}
     return null;
   }
 
+  /* v1.91: badges. A thing to do counts a day once she has done it that
+     day (it was waiting earlier in the day and now it is done, not just
+     resting); after 3 different days it earns a bronze badge, after 7 a
+     silver one and after 15 a gold one. Counting starts with this version. */
+  var LEVELS = [[3, 'bronze', 'Bronze', 1], [7, 'silver', 'Silver', 2], [15, 'gold', 'Gold', 3]];
+  function levelOf(n) { var L = null; for (var i = 0; i < LEVELS.length; i++) if (n >= LEVELS[i][0]) L = LEVELS[i]; return L; }
+  function nextOf(n) { for (var i = 0; i < LEVELS.length; i++) if (n < LEVELS[i][0]) return LEVELS[i]; return null; }
+
   GG.Today = {
+    LEVELS: LEVELS,
+    log: function () {
+      var S = GG.Save.data, L = S.todo;
+      if (!L || typeof L !== 'object') L = S.todo = {};
+      if (!L.seen) L.seen = {};
+      if (!L.done) L.done = {};
+      if (!L.n) L.n = {};
+      return L;
+    },
+    days: function (k) { return (this.log().n[k]) | 0; },
+    badge: function (k) { return levelOf(this.days(k)); },
+    /* a few times a second at most: which have been done today */
+    tick: function (dt) {
+      this._t = (this._t || 0) + dt;
+      if (this._t < 1.5) return;
+      this._t = 0;
+      if (!GG.Time || !GG.Save || !GG.Save.data) return;
+      var D = this.log(), day = GG.Time.day, self = this;
+      (GG.STATIONS || []).forEach(function (k) {
+        var S = GG[k];
+        if (!S || !S.spotReady || !S.spotReady() || !S.busy) return;
+        var busy = S.busy();
+        if (busy) D.seen[k] = day;
+        /* done today: not waiting and not only resting, or, for the wind
+           watch (read again every two hours), read at least once today */
+        var did = S.didToday ? S.didToday() : (!busy && !(S.later && S.later()));
+        if (did && D.seen[k] === day && D.done[k] !== day) {
+          D.done[k] = day;
+          var n = D.n[k] = (D.n[k] | 0) + 1;
+          for (var i = 0; i < LEVELS.length; i++) if (n === LEVELS[i][0]) self.earned(k, LEVELS[i], n);
+          GG.Save.save();
+        }
+      });
+    },
+    earned: function (k, L, n) {
+      var nm = nameOf(k) || 'this';
+      GG.Save.data.sparkles += L[3];
+      if (GG.UI.refreshHud) GG.UI.refreshHud();
+      if (GG.Sfx && GG.Sfx.unlocked) GG.Sfx.unlocked();
+      GG.UI.toast(L[2] + ' badge for ' + nm + '! You have done it on ' + n + ' different days. \u2726 +' + L[3], 5200);
+    },
     /* each thing that has found its place: its name, whether it is still
        waiting today, how far and which way it is from her */
     rows: function () {
@@ -88468,7 +88543,7 @@ ul.tips li{margin-bottom:3px}
         if (!s || !nm) return;
         var d = Math.hypot(s.x - P.x, s.y - P.y);
         var todo = !!(S.busy && S.busy()), later = !todo && S.later ? S.later() : null;
-        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
+        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8], days: GG.Today.days(k) });
       });
       /* waiting first, nearest first; then the ones that will be ready later; then the ones done */
       out.sort(function (a, b) { return (b.todo - a.todo) || (!!b.later - !!a.later) || (a.d - b.d); });
@@ -88481,6 +88556,11 @@ ul.tips li{margin-bottom:3px}
         (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today. On the map in the Garden Menu, ' + (n === 1 ? 'it is the teal dot.' : 'they are the teal dots.') :
           (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
             'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
+      var bs = { bronze: 0, silver: 0, gold: 0 }, any = 0;
+      R.forEach(function (r) { var B = levelOf(r.days); if (B) { bs[B[1]]++; any++; } });
+      var bh = GG.$('td-badges');
+      if (bh) bh.textContent = any ? 'Your badges: ' + [['gold', 'gold'], ['silver', 'silver'], ['bronze', 'bronze']].filter(function (b) { return bs[b[0]]; }).map(function (b) { return bs[b[0]] + ' ' + b[1]; }).join(', ') + '.' :
+        'Do a thing on 3 different days to earn a bronze badge for it, on 7 for silver and on 15 for gold.';
       if (ul) {
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         R.forEach(function (r) {
@@ -88490,6 +88570,13 @@ ul.tips li{margin-bottom:3px}
           t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
           t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : (r.later || 'Done for today')));
           li.appendChild(t);
+          /* v1.91: the badge so far, or how many days until the next one */
+          var B = levelOf(r.days), N = nextOf(r.days);
+          var m = GG.el('span', 'medal ' + (B ? B[1] : 'none'), r.days ? String(r.days) : '');
+          m.title = B ? B[2] + ' badge: done on ' + r.days + ' days' : 'Done on ' + r.days + (r.days === 1 ? ' day' : ' days') + ', no badge yet';
+          if (B || r.days) li.appendChild(m);
+          if (N) t.appendChild(GG.el('span', 'next', (N[0] - r.days) + ' more ' + (N[0] - r.days === 1 ? 'day' : 'days') + ' for a ' + N[1] + ' badge'));
+          else t.appendChild(GG.el('span', 'next', 'Gold badge: done on ' + r.days + ' days'));
           ul.appendChild(li);
         });
       }
@@ -89294,6 +89381,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.SeedTower) GG.SeedTower.update(dt);   // v1.56: the seed tower
     if (GG.Rings) GG.Rings.update(dt);           // v1.57: tree rings on the stumps
     if (GG.WinterPlans) GG.WinterPlans.update(dt);   // v1.58: winter plans
+    if (GG.Today && GG.Today.tick) GG.Today.tick(dt);   // v1.91: badges for the things to do
     if (GG.TrailCam) GG.TrailCam.update(dt);         // v1.59: the trail camera
     if (GG.Pellets) GG.Pellets.update(dt);           // v1.60: owl pellets
     if (GG.Lichens) GG.Lichens.update(dt);           // v1.61: the lichen stone

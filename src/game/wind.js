@@ -347,6 +347,8 @@
     busy: function () { return !this.readNow(); },
     /* v1.87.2: not waiting, but not done either: for Things to do today */
     later: function () { return this.readNow() ? 'Read for now. The wind can change every two hours' : null; },
+    /* v1.91: read at least once today, for the badges */
+    didToday: function () { var D = this.peek(), L = D && D.log; if (!L) return false; for (var i = L.length - 1; i >= 0; i--) if (L[i][0] === day()) return true; return false; },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;

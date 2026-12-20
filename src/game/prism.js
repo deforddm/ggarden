@@ -200,6 +200,13 @@
     madeToday: function () { var D = this.peek(); return !!D && D.day === day(); },
     askedToday: function () { var D = this.peek(); return !!D && D.qday === day(); },
     busy: function () { return this.sunny() && (!this.madeToday() || !this.askedToday()); },
+    /* v1.91: not waiting, but not done either, while the sun is not out: for
+       Things to do today and its badges */
+    later: function () {
+      if (this.sunny() || (this.madeToday() && this.askedToday())) return null;
+      var T = GG.Time || {};
+      return T.rain || T.snow ? 'The prism needs sunshine to make a rainbow' : 'The prism needs sunshine. Come back in the daytime';
+    },
 
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },

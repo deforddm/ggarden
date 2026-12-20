@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.90.1';
+  GG.VERSION = '1.91.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.91.0', title: 'Badges for things to do',
+      lines: [
+        'Each of the things to do near your house now has a badge to earn. Do it on 3 different days for a bronze badge, on 7 for a silver one and on 15 for a gold one. Bronze is worth a sparkle, silver two and gold three.',
+        'Things to do today shows each badge as a little medal, with how many days you have done it, and how many more days until the next badge. Counting starts from today, so every thing to do begins at nought.',
+        'Things to do today no longer says Done for today for the prism when the sun is not out. It says the prism needs sunshine.'
+      ]
+    },
     {
       v: '1.90.1', title: 'The map opens straight away',
       lines: [
