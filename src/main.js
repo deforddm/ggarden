@@ -2444,15 +2444,24 @@
         body.appendChild(d);
       });
     }
-    /* v1.66.1: after a long gap, the newest three in full and a short list of the rest */
+    /* v1.66.1: after a long gap, three in full and a short list of the rest.
+       v1.99.1: the three in full are the newest new things (the versions
+       ending in .0), so a speed-up does not take the place of something
+       new to do; the speed-ups and fixes are counted underneath. Only when
+       there are fewer than three new things do the newest fixes fill in,
+       after them. */
     if (entries.length <= NEWS_FULL + 1) { entries.forEach(full); }
     else {
-      entries.slice(0, NEWS_FULL).forEach(full);
-      var rest = entries.slice(NEWS_FULL), small = 0;
+      var isNew = function (e) { return String(e.v).split('.')[2] === '0'; };
+      var shown = entries.filter(isNew).slice(0, NEWS_FULL), k;
+      for (k = 0; k < entries.length && shown.length < NEWS_FULL; k++) if (shown.indexOf(entries[k]) < 0 && !isNew(entries[k])) shown.push(entries[k]);
+      shown.forEach(full);
+      var small = 0;
       var box = GG.el('div', 'newsmore');
       box.appendChild(GG.el('div', 'newsver', 'Also new since you last played'));
-      rest.forEach(function (e) {
-        if (String(e.v).split('.')[2] !== '0') { small++; return; }
+      entries.forEach(function (e) {
+        if (shown.indexOf(e) >= 0) return;
+        if (!isNew(e)) { small++; return; }
         box.appendChild(GG.el('div', 'newsbrief', 'Version ' + e.v.replace(/\.0$/, '') + ' \u00b7 ' + e.title));
       });
       if (small) box.appendChild(GG.el('div', 'newsbrief quiet',
@@ -2460,8 +2469,9 @@
       var more = GG.el('button', 'btn small', 'Show everything');
       more.id = 'news-more';
       more.addEventListener('click', function () {
-        box.remove();
-        rest.forEach(full);
+        body.innerHTML = '';
+        entries.forEach(full);
+        body.scrollTop = 0;
       });
       box.appendChild(more);
       body.appendChild(box);

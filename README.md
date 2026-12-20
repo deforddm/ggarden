@@ -1579,6 +1579,14 @@ checks something happens.
   ids `bu-` (`bt-` is the bottle band's), and on the `FREE` list. Sources
   in the file (Science Buddies; Science World; UK Power Networks; Western
   Power Distribution). `tests1990/bulb.js` (outside the repo).
+* **New things first (v1.99.1)** - the What's new card after a long gap
+  (more than four missed versions) shows in full the three newest versions
+  ending in `.0` (new things to do), not simply the three newest; when
+  fewer than three new things were missed, the newest fixes fill in after
+  them. The other new things get a short line each and the fixes are
+  counted, as in v1.66.1. Show everything now rebuilds the card with every
+  missed version in full, newest first. `tests1991/news.js` (outside the
+  repo; it takes the place of `tests1661/news-short.js` in the full check).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

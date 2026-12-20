@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.99.0';
+  GG.VERSION = '1.99.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.99.1', title: 'New things first',
+      lines: [
+        'When you come back after lots of updates, the card that says what has changed now shows the three newest new things to do in full, like the bulb tester and the ramp race. Before, a speed-up could take one of those three places.',
+        'The other new things are listed underneath in short, and the speed-ups and fixes are counted in one line, as before. Show everything still shows every change, newest first.'
+      ]
+    },
     {
       v: '1.99.0', title: 'The bulb tester',
       lines: [
