@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.87.2)
+## Since v1.24 (to v1.88.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1309,6 +1309,22 @@ checks something happens.
   `#menu-today` gets a round badge like the others (`--i-list`). `tests1872/fair.js`
   (outside the repo); the station tests now find the right answer by its
   words.
+* **The pendulum race (v1.88.0)** - `src/game/pendulum.js`,
+  `GG.Pendulum`. A frame with two pendulums; three races a day to ten
+  swings (short string against one four times as long, bead against heavy
+  weight, a little pull against a bigger one), each with a guess of left,
+  right or both together. Each pendulum is drawn from its own period, the
+  square root of its length, with the small extra time of a wider swing
+  (1 + amp^2/16), so the short string wins by half and the two pulls finish
+  0.5 per cent apart; the sides are shuffled each day (`GG.answerOrder`).
+  The picture stops at the finish, and the card rests between races
+  (`still()`). Found like the other stations (twenty-second in
+  `GG.STATIONS`, `stationStamp(21)`). Seed-7 world: -1180,-220 (the meadow
+  west of the house, by the ice art table), worked out at 675 garden
+  frames. +1 a day's races, +1 for all three right, +1 for one question a
+  day (seven). Card ids `pd-`, and on the `FREE` list. Sources in the file
+  (American Physical Society; Science Buddies; University of Virginia;
+  National Physical Laboratory). `tests188/pendulum.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

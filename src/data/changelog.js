@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.87.2';
+  GG.VERSION = '1.88.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.88.0', title: 'The pendulum race',
+      lines: [
+        'In the meadow west of your house, next to the ice art table, there is a wooden frame with two pendulums hanging side by side.',
+        'Every day there are three races to ten swings: a short string against a long one, a little wooden bead against a heavy metal weight, and one pulled back a little against one pulled back much further. Before each race, say which one you think will finish first, or whether they will finish together, then watch them swing. Some of the answers are surprising!',
+        'Each day\u2019s three races are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about pendulums, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.87.2', title: 'Fairer questions',
       lines: [
