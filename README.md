@@ -1522,6 +1522,17 @@ checks something happens.
   page and once when the quiz of the day first opens. `Save.data.nbnews =
   { had: { station: 1 }, quiz }`; the first time it runs, the pages she
   already has are noted quietly. `tests1971/nbnews.js` (outside the repo).
+* **Updates wait their turn (v1.97.2)** - `sw.js` no longer calls
+  `skipWaiting()` when its install finishes. The browser checks for a new
+  `sw.js` on every page load, and since the delta install (v1.92.1) an
+  install can finish while the page is still fetching its scripts; taking
+  over then (skipWaiting, then the old cache deleted in activate) served
+  the rest of the scripts from the new version and could break the title
+  (seen once on the live site, Dec 2026). A new version now waits: the
+  page shows the update bar (`showUpdate`, as it always could when a
+  worker was waiting) and its Update button posts `SKIP_WAITING`, then
+  reloads on `controllerchange`; or it takes over when every tab of the
+  game has closed. `tests1972/swwait.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -5809,9 +5809,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.97.1';
+  GG.VERSION = '1.97.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.97.2', title: 'Updates wait their turn',
+      lines: [
+        'When a new version of the game arrives, it now waits until you tap Update on the bar that says an update is ready, or until the game is closed and opened again. Before, it could take over while the game was still starting, and then the title could come up without its pictures until the game was opened again.',
+        'Nothing in your garden changes when it updates, and the update bar and the Update button in the Garden Menu work just as before.'
+      ]
+    },
     {
       v: '1.97.1', title: 'Notebook news',
       lines: [
