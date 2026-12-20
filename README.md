@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.88.1)
+## Since v1.24 (to v1.89.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1332,6 +1332,21 @@ checks something happens.
   cone) and moss (start and done only; moss draws from its `tick()`).
   `/tmp/restsame.js` with `CARDS`, `CLOCK` and `RAIN`: identical hashes,
   draws down by about two thirds through a tapped run.
+* **The helicopter drop (v1.89.0)** - `src/game/heli.js`, `GG.Heli`. A
+  stand with two paper helicopters on clothes pegs; three drops a day (long
+  blades against short, one paper clip against three, a helicopter against
+  the same paper crumpled into a ball), each with a guess of left, right or
+  both together. Each falls at its own steady speed after a short speed-up
+  (`fallen()`, time constant 0.3 s), and the landing time is found by
+  bisection; the sides are shuffled each day (`GG.answerOrder`). The
+  picture stops at the finish, and the card rests between drops
+  (`still()`). Found like the other stations (twenty-third in
+  `GG.STATIONS`, `stationStamp(22)`). Seed-7 world: -700,-1000 (the meadow
+  north-west of the house, near Bird Town), worked out at 705 garden
+  frames. +1 a day's drops, +1 for all three right, +1 for one question a
+  day (seven). Card ids `hl-`, and on the `FREE` list. Sources in the file
+  (Woodland Trust; Science Buddies; Scientific American).
+  `tests189/heli.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

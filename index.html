@@ -648,6 +648,23 @@
       <footer><button class="btn primary grow" data-close="screen-cabbage">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.89: the helicopter drop (src/game/heli.js fills it) -->
+  <div class="panel hidden" id="screen-heli">
+    <div class="sheet">
+      <header><h2>The Helicopter Drop</h2><button class="x" data-close="screen-heli">&times;</button></header>
+      <div class="body">
+        <canvas id="hl-stage" width="600" height="400"></canvas>
+        <div id="hl-say"></div>
+        <div id="hl-guess" class="hidden"></div>
+        <div id="hl-pick" class="hidden"></div>
+        <div id="hl-acts"></div>
+        <div class="note" id="hl-note"></div>
+        <div class="favhead">Helicopter seeds</div>
+        <ul id="hl-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-heli">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1681,6 +1698,7 @@
   <script src="src/game/layers.js"></script>
   <script src="src/game/balloon.js"></script>
   <script src="src/game/pendulum.js"></script>
+  <script src="src/game/heli.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

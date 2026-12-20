@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.88.1';
+  GG.VERSION = '1.89.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.89.0', title: 'The helicopter drop',
+      lines: [
+        'In the meadow north-west of your house, not far from Bird Town, there is a tall wooden stand with two paper helicopters held up by clothes pegs.',
+        'Every day there are three drops: long blades against short ones, one paper clip against three, and a paper helicopter against the same paper crumpled into a ball. Before each drop, say which one you think will stay in the air longer, or whether they will land together, then let them go and watch them spin down.',
+        'It is all about the winged seeds of sycamore, ash and maple trees, which spin in just the same way. Each day\u2019s three drops are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about helicopter seeds, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.88.1', title: 'Cards rest when nothing moves, part two',
       lines: [

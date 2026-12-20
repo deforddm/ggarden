@@ -296,6 +296,7 @@
     if (GG.Layers) GG.Layers.update(dt);   // v1.85: the density tower
     if (GG.Balloon) GG.Balloon.update(dt);   // v1.87: the static balloon
     if (GG.Pendulum) GG.Pendulum.update(dt);   // v1.88: the pendulum race
+    if (GG.Heli) GG.Heli.update(dt);   // v1.89: the helicopter drop
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -366,6 +367,7 @@
       else if (GG.Layers && GG.Layers.at(tap.x, tap.y)) { var ly0 = GG.Layers.front(); GG.Input.walkTo(ly0.x, ly0.y); }
       else if (GG.Balloon && GG.Balloon.at(tap.x, tap.y)) { var bl0 = GG.Balloon.front(); GG.Input.walkTo(bl0.x, bl0.y); }
       else if (GG.Pendulum && GG.Pendulum.at(tap.x, tap.y)) { var pd0 = GG.Pendulum.front(); GG.Input.walkTo(pd0.x, pd0.y); }
+      else if (GG.Heli && GG.Heli.at(tap.x, tap.y)) { var hd0 = GG.Heli.front(); GG.Input.walkTo(hd0.x, hd0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -742,6 +744,11 @@
     if (pendAt && GG.Critters.catchableNear(P, 34)) pendAt = null;
     if (pendAt && pickable && pickable === GG.Orchard.wanted) pendAt = null;
     if (pendAt) { pickable = null; yardAt = null; }
+    var heliAt = (GG.Heli && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Heli.near(P) : null;
+    if (heliAt && GG.Critters.catchableNear(P, 34)) heliAt = null;
+    if (heliAt && pickable && pickable === GG.Orchard.wanted) heliAt = null;
+    if (heliAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -830,6 +837,7 @@
       if (layAt) { GG.Layers.act(layAt); return; }
       if (balAt) { GG.Balloon.act(balAt); return; }
       if (pendAt) { GG.Pendulum.act(pendAt); return; }
+      if (heliAt) { GG.Heli.act(heliAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -923,8 +931,9 @@
             : (layAt ? GG.Layers.promptOf()
             : (balAt ? GG.Balloon.promptOf()
             : (pendAt ? GG.Pendulum.promptOf()
+            : (heliAt ? GG.Heli.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -986,6 +995,7 @@
     else if (layAt) { var lyl = GG.Layers.labelOf(); setActionLabel(lyl[0], lyl[1]); }
     else if (balAt) { var bll = GG.Balloon.labelOf(); setActionLabel(bll[0], bll[1]); }
     else if (pendAt) { var pdl = GG.Pendulum.labelOf(); setActionLabel(pdl[0], pdl[1]); }
+    else if (heliAt) { var hdl = GG.Heli.labelOf(); setActionLabel(hdl[0], hdl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1061,6 +1071,7 @@
     if (GG.Layers) GG.Layers.collect(drawables, cam);   // v1.85: the density tower
     if (GG.Balloon) GG.Balloon.collect(drawables, cam);   // v1.87: the static balloon
     if (GG.Pendulum) GG.Pendulum.collect(drawables, cam);   // v1.88: the pendulum race
+    if (GG.Heli) GG.Heli.collect(drawables, cam);   // v1.89: the helicopter drop
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1144,6 +1155,8 @@
         GG.Balloon.drawEntry(ctx, d, cam);
       } else if (d.pendulum) {
         GG.Pendulum.drawEntry(ctx, d, cam);
+      } else if (d.heli) {
+        GG.Heli.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2492,6 +2505,7 @@
     if (GG.Layers) GG.Layers.init();   // v1.85: the density tower
     if (GG.Balloon) GG.Balloon.init();   // v1.87: the static balloon
     if (GG.Pendulum) GG.Pendulum.init();   // v1.88: the pendulum race
+    if (GG.Heli) GG.Heli.init();   // v1.89: the helicopter drop
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days

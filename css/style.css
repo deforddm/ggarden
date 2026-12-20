@@ -1915,6 +1915,20 @@ ul.tips li{margin-bottom:3px}
 #pd-note{margin:0 2px 8px}
 #pd-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pd-facts li{margin-bottom:4px}
+#hl-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e2f0f6;-webkit-user-select:none;user-select:none}
+#hl-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#hl-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#hl-guess .btn{flex:1 1 30%}
+#hl-guess .btn.wide{flex:1 1 100%}
+#hl-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#hl-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#hl-pick .btn{flex:1 1 100%}
+#hl-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#hl-acts{display:flex;gap:6px;margin:2px 0 10px}
+#hl-acts .btn{flex:1 1 0}
+#hl-note{margin:0 2px 8px}
+#hl-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#hl-facts li{margin-bottom:4px}
 /* v1.86: things to do today */
 #td-head{font-size:15px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
 #td-list{list-style:none;margin:0 0 10px;padding:0}
