@@ -1002,6 +1002,23 @@
       <footer><button class="btn primary grow" data-close="screen-gears">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.113: the pulley lift (src/game/pulley.js fills it) -->
+  <div class="panel hidden" id="screen-pulley">
+    <div class="sheet">
+      <header><h2>The Pulley Lift</h2><button class="x" data-close="screen-pulley">&times;</button></header>
+      <div class="body">
+        <canvas id="pu-stage" width="600" height="400"></canvas>
+        <div id="pu-say"></div>
+        <div id="pu-guess" class="hidden"></div>
+        <div id="pu-pick" class="hidden"></div>
+        <div id="pu-acts"></div>
+        <div class="note" id="pu-note"></div>
+        <div class="favhead">Pulleys</div>
+        <ul id="pu-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-pulley">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2055,6 +2072,7 @@
   <script src="src/game/circuits.js"></script>
   <script src="src/game/lever.js"></script>
   <script src="src/game/gears.js"></script>
+  <script src="src/game/pulley.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

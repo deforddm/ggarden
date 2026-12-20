@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.112.1';
+  GG.VERSION = '1.113.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.113.0', title: 'The pulley lift',
+      lines: [
+        'Far to the east of your house, just past the circuit detective, at the edge of the meadow by Shell Beach, there is a tall wooden frame with a beam across the top, a crate of flowerpots underneath it, and a rope with a force meter on the end.',
+        'Every day there are three pulley puzzles, with one, two or four pulleys. Which way do you pull the rope to lift the crate? How hard do you have to pull? How much rope do you pull to lift the crate one metre? Say what you think, then pull the rope and watch the crate go up, the force meter, and a coloured tag coming over the wheel for every metre of rope you pull.',
+        'Each day\u2019s three puzzles are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about pulleys, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.112.1', title: 'A tidier science notebook',
       lines: [

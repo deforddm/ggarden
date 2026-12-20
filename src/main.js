@@ -317,6 +317,7 @@
     if (GG.Circuits) GG.Circuits.update(dt);   // v1.110: the circuit detective
     if (GG.Lever) GG.Lever.update(dt);   // v1.111: the lever lift
     if (GG.Gears) GG.Gears.update(dt);   // v1.112: the gear train
+    if (GG.Pulley) GG.Pulley.update(dt);   // v1.113: the pulley lift
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -406,6 +407,7 @@
       else if (GG.Circuits && GG.Circuits.at(tap.x, tap.y)) { var cd0 = GG.Circuits.front(); GG.Input.walkTo(cd0.x, cd0.y); }
       else if (GG.Lever && GG.Lever.at(tap.x, tap.y)) { var lv0 = GG.Lever.front(); GG.Input.walkTo(lv0.x, lv0.y); }
       else if (GG.Gears && GG.Gears.at(tap.x, tap.y)) { var gr0 = GG.Gears.front(); GG.Input.walkTo(gr0.x, gr0.y); }
+      else if (GG.Pulley && GG.Pulley.at(tap.x, tap.y)) { var pu0 = GG.Pulley.front(); GG.Input.walkTo(pu0.x, pu0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -877,6 +879,11 @@
     if (grAt && GG.Critters.catchableNear(P, 34)) grAt = null;
     if (grAt && pickable && pickable === GG.Orchard.wanted) grAt = null;
     if (grAt) { pickable = null; yardAt = null; }
+    var puAt = (GG.Pulley && !grAt && !lvAt && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Pulley.near(P) : null;
+    if (puAt && GG.Critters.catchableNear(P, 34)) puAt = null;
+    if (puAt && pickable && pickable === GG.Orchard.wanted) puAt = null;
+    if (puAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -984,6 +991,7 @@
       if (cdAt) { GG.Circuits.act(cdAt); return; }
       if (lvAt) { GG.Lever.act(lvAt); return; }
       if (grAt) { GG.Gears.act(grAt); return; }
+      if (puAt) { GG.Pulley.act(puAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -1096,8 +1104,9 @@
             : (cdAt ? GG.Circuits.promptOf()
             : (lvAt ? GG.Lever.promptOf()
             : (grAt ? GG.Gears.promptOf()
+            : (puAt ? GG.Pulley.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -1178,6 +1187,7 @@
     else if (cdAt) { var cdl = GG.Circuits.labelOf(); setActionLabel(cdl[0], cdl[1]); }
     else if (lvAt) { var lvl = GG.Lever.labelOf(); setActionLabel(lvl[0], lvl[1]); }
     else if (grAt) { var grl = GG.Gears.labelOf(); setActionLabel(grl[0], grl[1]); }
+    else if (puAt) { var pul = GG.Pulley.labelOf(); setActionLabel(pul[0], pul[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1272,6 +1282,7 @@
     if (GG.Circuits) GG.Circuits.collect(drawables, cam);   // v1.110: the circuit detective
     if (GG.Lever) GG.Lever.collect(drawables, cam);   // v1.111: the lever lift
     if (GG.Gears) GG.Gears.collect(drawables, cam);   // v1.112: the gear train
+    if (GG.Pulley) GG.Pulley.collect(drawables, cam);   // v1.113: the pulley lift
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1393,6 +1404,8 @@
         GG.Lever.drawEntry(ctx, d, cam);
       } else if (d.gears) {
         GG.Gears.drawEntry(ctx, d, cam);
+      } else if (d.pulley) {
+        GG.Pulley.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2872,6 +2885,7 @@
     if (GG.Circuits) GG.Circuits.init();   // v1.110: the circuit detective
     if (GG.Lever) GG.Lever.init();   // v1.111: the lever lift
     if (GG.Gears) GG.Gears.init();   // v1.112: the gear train
+    if (GG.Pulley) GG.Pulley.init();   // v1.113: the pulley lift
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.Notebook) GG.Notebook.init();   // v1.95: my science notebook, in the Garden Menu
     if (GG.Quiz) GG.Quiz.init();   // v1.97: the quiz of the day, in the notebook

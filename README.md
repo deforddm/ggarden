@@ -1922,6 +1922,25 @@ checks something happens.
   pages in yet. `#nb-list` now holds one `li.topic` per topic, with a
   `.topic-head` (name, 'n of m pages') and a `ul.pages` of the old page
   items (`li.page`). `tests19221/topics.js` (outside the repo).
+* **The pulley lift (v1.113)** - `GG.Pulley` (`src/game/pulley.js`): a
+  frame with a beam, a crate of flowerpots (`LOAD` 40 N lifted by hand) and
+  a rope with a force meter. Six `PUZZLES` (pulleys, `ask` 'dir', 'force'
+  or 'rope', `opts`, `right`): with one pulley which way to pull and how
+  hard, with two and four how hard and how much rope for one metre of lift.
+  `answerOf(P)` and `pullOf(P)` work each answer out from the number of
+  strands holding the crate; `layout(P)` places the strands, the wheels
+  (over each one on the beam, under each one on the block that goes up with
+  the crate) and the free end. Each day three (`GG.answerOrder('pulley-
+  order', 6)`, never all asking the same thing); she answers, then pulls for
+  3 s: the crate rises a metre by a metre stick, the meter shows the pull,
+  and a coloured tag comes over the wheel for every metre of rope.
+  `GG.tableSpot(this, 41, -300, 1180, 3, true, 2)`. Seed-7 world: 1880,840
+  (east of the house, at the edge of the meadow by Shell Beach, 161 px from
+  the circuit detective), worked out at 1275 garden frames. +1 a day's
+  three, +1 when all three were right, +1 for one question a day (seven).
+  Card ids `pu-`, on the `FREE` list, and in the notebook's forces and
+  magnets topic. Sources in the file (Oak National Academy; Explain that
+  Stuff). `tests19230/pulley.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
