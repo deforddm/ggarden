@@ -832,6 +832,23 @@
       <footer><button class="btn primary grow" data-close="screen-magnet">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.102: the soak test (src/game/soak.js fills it) -->
+  <div class="panel hidden" id="screen-soak">
+    <div class="sheet">
+      <header><h2>The Soak Test</h2><button class="x" data-close="screen-soak">&times;</button></header>
+      <div class="body">
+        <canvas id="ab-stage" width="600" height="400"></canvas>
+        <div id="ab-say"></div>
+        <div id="ab-guess" class="hidden"></div>
+        <div id="ab-pick" class="hidden"></div>
+        <div id="ab-acts"></div>
+        <div class="note" id="ab-note"></div>
+        <div class="favhead">Absorbent or not</div>
+        <ul id="ab-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-soak">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1874,6 +1891,7 @@
   <script src="src/game/bulb.js"></script>
   <script src="src/game/dissolve.js"></script>
   <script src="src/game/magnet.js"></script>
+  <script src="src/game/soak.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

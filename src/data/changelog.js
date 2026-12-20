@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.101.1';
+  GG.VERSION = '1.102.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.102.0', title: 'The soak test',
+      lines: [
+        'In the forest far to the north of your house, just past the colour detective, there is a little table with a dropper of blue water and a saucer.',
+        'Every day there are three things to test, out of eight, like kitchen roll, a sponge, a piece of plastic bag or kitchen foil. Before each one, say whether it will soak the water up or leave the drops sitting on top, then watch three drops fall on it.',
+        'It is all about absorbent materials, and why some soak water up and some do not. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about soaking up, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.101.1', title: 'A smoother title, part three',
       lines: [

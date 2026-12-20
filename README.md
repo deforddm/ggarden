@@ -1630,6 +1630,21 @@ checks something happens.
   title job of its own, just before the station finds; it used to be made
   inside the first outer-ring station's find (the cabbage test's), the
   slowest title frame. `tests19111/outerjob.js` (outside the repo).
+* **The soak test (v1.102)** - `GG.Soak` (`src/game/soak.js`): a dropper of
+  blue water over a saucer. Eight things (kitchen roll, cotton wool, tissue
+  paper, felt, sponge soak it up; plastic bag, kitchen foil, waxed paper do
+  not); three a day (`GG.answerOrder('soak-order', 8)`, at least one of
+  each kind). The guess is soaks it up or the drops stay on top; three
+  drops fall (`dropAt(R, i, t)`, landing on `topOf(R)`), and on an
+  absorbent one each spreads into a wet patch (`patchAt`) while its bead
+  sinks in (`beadAt`); on the rest the beads stay. Found like the other
+  stations (thirty-second in `GG.STATIONS`, `stationStamp(31)`, out to
+  1600 px). Seed-7 world: -140,-1460 (north of the house, in the forest,
+  165 px from the colour detective), worked out at 975 garden frames. +1 a
+  day's tries, +1 for all three right, +1 for one question a day (seven).
+  Card ids `ab-`, and on the `FREE` list. Sources in the file (Oak
+  National Academy; American Chemical Society, Inquiry in Action; Science
+  Foundation Ireland). `tests19120/soak.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
