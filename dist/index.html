@@ -5533,9 +5533,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.88.0';
+  GG.VERSION = '1.88.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.88.1', title: 'Cards rest when nothing moves, part two',
+      lines: [
+        'Six more cards stop drawing their picture over and over while nothing in it is moving: the blubber glove, the ice race, the bottle band, the bean jar, the cone in a bottle and the water bear hunt. While you read, they draw it twice a second instead of sixty times, which saves battery.',
+        'Anything that moves on its own still moves: rain and snow at the window, bubbles in the water, the breath when you blow across the bottles, and the animals under the lens. On a test that tapped through each card, by day, at night and in the rain, the pictures were exactly the same at every moment.'
+      ]
+    },
     {
       v: '1.88.0', title: 'The pendulum race',
       lines: [
@@ -72031,7 +72038,7 @@ ul.tips li{margin-bottom:3px}
       if (v.stage === 'soaking' && this.stageOf(this.peek()) !== 'soaking') { v.stage = this.stageOf(this.peek()); this.render(); return; }
       /* a tun that wakes up while she is looking at it */
       if (v.stage === 'look' && v.sel >= 0 && this.isTun(v.sel) !== v.selTun) { this.render(); return; }
-      this.draw();
+      if (!GG.cardRests || !GG.cardRests(this)) this.draw();
     },
     secs: function () { return this.v ? (Date.now() - this.v.t0) / 1000 : 0; },
     /* is animal i still a tun? (only a water bear, on some days, for its first few seconds) */
@@ -72197,6 +72204,8 @@ ul.tips li{margin-bottom:3px}
         acts.classList.toggle('hidden', !acts.children.length);
       }
     },
+    /* v1.88.1: nothing on the card is moving (bubbles while it soaks, drips while she squeezes, and the animals under the lens all move) */
+    still: function () { var s = this.v.stage; return s === 'start' || s === 'done'; },
     draw: function () {
       var v = this.v, cv = GG.$('mo-stage');
       if (!v || !cv) return;
@@ -72732,7 +72741,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -72896,6 +72905,8 @@ ul.tips li{margin-bottom:3px}
         if (!acts.children.length) add('Back to the garden', 'primary', function () { GG.UI.close('screen-bean'); self.close(); });
       }
     },
+    /* v1.88.1: nothing on the card is moving (the drip of water shows only just after it opens) */
+    still: function (now) { return now - this.v.t0 > 2600; },
     draw: function () {
       var v = this.v, cv = GG.$('bn-stage');
       if (!v || !cv) return;
@@ -73347,7 +73358,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -73473,6 +73484,11 @@ ul.tips li{margin-bottom:3px}
         else if (C.inDay >= 0 && this.dried(C) >= 1) add('Put it on the shelf', 'primary', function () { self.keep(); });
         if (!acts.children.length) add('Back to the garden', asking ? '' : 'primary', function () { GG.UI.close('screen-bottle'); self.close(); });
       }
+    },
+    /* v1.88.1: nothing on the card is moving: no rain or snow at the window, and no bubbles from a cone still closing in the bowl */
+    still: function () {
+      var T = GG.Time || {}, C = this.data().cur;
+      return !T.rain && !T.snow && !(C && C.inDay < 0 && this.shut(C) < 1);
     },
     draw: function () {
       var v = this.v, cv = GG.$('bt-stage');
@@ -75053,7 +75069,7 @@ ul.tips li{margin-bottom:3px}
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -75213,6 +75229,14 @@ ul.tips li{margin-bottom:3px}
     tapAt: function (x, y) {
       if (!this.v || y < 160) return;
       for (var i = 0; i < N; i++) if (Math.abs(x - BXS[i]) < 46) { this.play(i); return; }
+    },
+    /* v1.88.1: nothing on the card is moving: tapping day (blowing shows breath moving), no ring
+       of sound going out or still to come, no water pouring, and no tune playing */
+    still: function (now) {
+      var v = this.v, i;
+      if (this.mode() !== 'tap' || now - v.tuneT < N * 450 + 1000) return false;
+      for (i = 0; i < N; i++) if (now - v.ring[i] < 1200 || now - v.pour[i] < 700) return false;
+      return true;
     },
     draw: function () {
       var v = this.v, cv = GG.$('bb-stage');
@@ -77655,7 +77679,7 @@ ul.tips li{margin-bottom:3px}
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -77807,6 +77831,8 @@ ul.tips li{margin-bottom:3px}
       if (v.stage === 'done') return 0;
       return 1 - clamp01(this.elapsed() / v.spot.T[id]);
     },
+    /* v1.88.1: nothing on the card is moving (no race on, and no shaker still over a cube) */
+    still: function (now) { var v = this.v; return v.stage !== 'race' && !(v.shook && v.shakeT && now - v.shakeT < 1000); },
     draw: function () {
       var v = this.v, cv = GG.$('mr-stage');
       if (!v || !cv) return;
@@ -78282,7 +78308,7 @@ ul.tips li{margin-bottom:3px}
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -78420,6 +78446,8 @@ ul.tips li{margin-bottom:3px}
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-blubber'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
+    /* v1.88.1: nothing on the card is moving (no hands in the water, and not the sea animal's card, whose sea moves) */
+    still: function () { var s = this.v.stage; return s !== 'dipping' && s !== 'animal'; },
     draw: function () {
       var v = this.v, cv = GG.$('bg-stage');
       if (!v || !cv) return;

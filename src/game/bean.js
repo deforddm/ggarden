@@ -415,7 +415,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -579,6 +579,8 @@
         if (!acts.children.length) add('Back to the garden', 'primary', function () { GG.UI.close('screen-bean'); self.close(); });
       }
     },
+    /* v1.88.1: nothing on the card is moving (the drip of water shows only just after it opens) */
+    still: function (now) { return now - this.v.t0 > 2600; },
     draw: function () {
       var v = this.v, cv = GG.$('bn-stage');
       if (!v || !cv) return;

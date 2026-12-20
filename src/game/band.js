@@ -344,7 +344,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -504,6 +504,14 @@
     tapAt: function (x, y) {
       if (!this.v || y < 160) return;
       for (var i = 0; i < N; i++) if (Math.abs(x - BXS[i]) < 46) { this.play(i); return; }
+    },
+    /* v1.88.1: nothing on the card is moving: tapping day (blowing shows breath moving), no ring
+       of sound going out or still to come, no water pouring, and no tune playing */
+    still: function (now) {
+      var v = this.v, i;
+      if (this.mode() !== 'tap' || now - v.tuneT < N * 450 + 1000) return false;
+      for (i = 0; i < N; i++) if (now - v.ring[i] < 1200 || now - v.pour[i] < 700) return false;
+      return true;
     },
     draw: function () {
       var v = this.v, cv = GG.$('bb-stage');

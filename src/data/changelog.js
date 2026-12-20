@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.88.0';
+  GG.VERSION = '1.88.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.88.1', title: 'Cards rest when nothing moves, part two',
+      lines: [
+        'Six more cards stop drawing their picture over and over while nothing in it is moving: the blubber glove, the ice race, the bottle band, the bean jar, the cone in a bottle and the water bear hunt. While you read, they draw it twice a second instead of sixty times, which saves battery.',
+        'Anything that moves on its own still moves: rain and snow at the window, bubbles in the water, the breath when you blow across the bottles, and the animals under the lens. On a test that tapped through each card, by day, at night and in the rain, the pictures were exactly the same at every moment.'
+      ]
+    },
     {
       v: '1.88.0', title: 'The pendulum race',
       lines: [

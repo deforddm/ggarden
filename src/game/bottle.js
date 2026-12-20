@@ -356,7 +356,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -482,6 +482,11 @@
         else if (C.inDay >= 0 && this.dried(C) >= 1) add('Put it on the shelf', 'primary', function () { self.keep(); });
         if (!acts.children.length) add('Back to the garden', asking ? '' : 'primary', function () { GG.UI.close('screen-bottle'); self.close(); });
       }
+    },
+    /* v1.88.1: nothing on the card is moving: no rain or snow at the window, and no bubbles from a cone still closing in the bowl */
+    still: function () {
+      var T = GG.Time || {}, C = this.data().cur;
+      return !T.rain && !T.snow && !(C && C.inDay < 0 && this.shut(C) < 1);
     },
     draw: function () {
       var v = this.v, cv = GG.$('bt-stage');

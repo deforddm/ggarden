@@ -355,7 +355,7 @@
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -507,6 +507,8 @@
       if (v.stage === 'done') return 0;
       return 1 - clamp01(this.elapsed() / v.spot.T[id]);
     },
+    /* v1.88.1: nothing on the card is moving (no race on, and no shaker still over a cube) */
+    still: function (now) { var v = this.v; return v.stage !== 'race' && !(v.shook && v.shakeT && now - v.shakeT < 1000); },
     draw: function () {
       var v = this.v, cv = GG.$('mr-stage');
       if (!v || !cv) return;

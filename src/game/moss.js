@@ -467,7 +467,7 @@
       if (v.stage === 'soaking' && this.stageOf(this.peek()) !== 'soaking') { v.stage = this.stageOf(this.peek()); this.render(); return; }
       /* a tun that wakes up while she is looking at it */
       if (v.stage === 'look' && v.sel >= 0 && this.isTun(v.sel) !== v.selTun) { this.render(); return; }
-      this.draw();
+      if (!GG.cardRests || !GG.cardRests(this)) this.draw();
     },
     secs: function () { return this.v ? (Date.now() - this.v.t0) / 1000 : 0; },
     /* is animal i still a tun? (only a water bear, on some days, for its first few seconds) */
@@ -633,6 +633,8 @@
         acts.classList.toggle('hidden', !acts.children.length);
       }
     },
+    /* v1.88.1: nothing on the card is moving (bubbles while it soaks, drips while she squeezes, and the animals under the lens all move) */
+    still: function () { var s = this.v.stage; return s === 'start' || s === 'done'; },
     draw: function () {
       var v = this.v, cv = GG.$('mo-stage');
       if (!v || !cv) return;

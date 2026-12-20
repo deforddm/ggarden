@@ -334,7 +334,7 @@
         self._raf = 0;
         if (!self.open_) return;
         self.tick();
-        self.draw();
+        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
         self._raf = window.requestAnimationFrame(step);
       };
       this._raf = window.requestAnimationFrame(step);
@@ -472,6 +472,8 @@
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-blubber'); self.close(); });
       function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
+    /* v1.88.1: nothing on the card is moving (no hands in the water, and not the sea animal's card, whose sea moves) */
+    still: function () { var s = this.v.stage; return s !== 'dipping' && s !== 'animal'; },
     draw: function () {
       var v = this.v, cv = GG.$('bg-stage');
       if (!v || !cv) return;

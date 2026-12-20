@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.88.0)
+## Since v1.24 (to v1.88.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1325,6 +1325,13 @@ checks something happens.
   day (seven). Card ids `pd-`, and on the `FREE` list. Sources in the file
   (American Physical Society; Science Buddies; University of Virginia;
   National Physical Laboratory). `tests188/pendulum.js` (outside the repo).
+* **Cards rest when nothing moves, part two (v1.88.1)** - `still()` on
+  blubber (not while dipping, nor on the sea animal's card), melt (no race,
+  no shaker), band (tapping day only, no ring, pour or tune), bean (after
+  the opening drip), bottle (no rain or snow, no bubbles from a closing
+  cone) and moss (start and done only; moss draws from its `tick()`).
+  `/tmp/restsame.js` with `CARDS`, `CLOCK` and `RAIN`: identical hashes,
+  draws down by about two thirds through a tapped run.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
