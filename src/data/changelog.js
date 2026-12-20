@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.111.1';
+  GG.VERSION = '1.112.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.112.0', title: 'The gear train',
+      lines: [
+        'Far to the east of your house, past the lever lift, in the meadow at the edge of the woods by the Cherry Grove, there is a board of gears: wheels with teeth that slot together, each turning on its own axle, with a handle on the first one.',
+        'Every day there are three gear puzzles. Turn the handle clockwise: which way will the last gear turn? Or turn the big gear once: how many times will the little one go round? Say what you think, then turn the handle and watch the red dots, with each gear\u2019s turns counted underneath.',
+        'Each day\u2019s three puzzles are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about gears, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.111.1', title: 'Tries remembered',
       lines: [

@@ -1896,6 +1896,23 @@ checks something happens.
   detective its tried fixes (`restoreTried`), and the lever lift its pushes,
   highest rise and pivot step; each clears it when the puzzle is done, and
   another day's is ignored. `tests19211/remember.js` (outside the repo).
+* **The gear train (v1.112)** - `GG.Gears` (`src/game/gears.js`): gears in
+  a row on a board, a handle on the first. Seven `PUZZLES` (teeth per gear,
+  `ask` 'dir' or 'turns', `opts`, `right`): two, three and four in a row
+  (which way the last turns) and 40 to 20, 40 to 10, 20 to 40 and 30 to 30
+  (how far the second goes round). `answerOf(P)` works each answer out from
+  the teeth, and `angles(P, a)` turns each gear the other way to the one
+  before by the ratio of their teeth, its teeth in the other's gaps; a
+  gear's radius is 2.5 px a tooth (`layout`). Each day three
+  (`GG.answerOrder('gears-order', 7)`, never all of one kind); she answers,
+  then the handle goes round once in 3 s with each gear's turns counted.
+  `GG.tableSpot(this, 40, 300, 1180, 3, true, 2)`. Seed-7 world: 2000,340
+  (east of the house, in the meadow at the edge of the woods by the Cherry
+  Grove, 184 px from solid, liquid or gas), worked out at 1245 garden
+  frames. +1 a day's three, +1 when all three were right, +1 for one
+  question a day (seven). Card ids `gr-`, and on the `FREE` list. Sources in
+  the file (Oak National Academy; Explain that Stuff).
+  `tests19220/gears.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -2243,6 +2243,22 @@ ul.tips li{margin-bottom:3px}
 #lv-note{margin:0 2px 8px}
 #lv-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #lv-facts li{margin-bottom:4px}
+#gr-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#gr-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#gr-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#gr-guess .btn{flex:1 1 30%}
+#gr-guess .btn.wide{flex:1 1 100%}
+#gr-guess .btn.half{flex:1 1 40%}
+#gr-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#gr-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#gr-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#gr-pick .btn{flex:1 1 100%}
+#gr-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#gr-acts{display:flex;gap:6px;margin:2px 0 10px}
+#gr-acts .btn{flex:1 1 0}
+#gr-note{margin:0 2px 8px}
+#gr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#gr-facts li{margin-bottom:4px}
 
 </style>
 </head>
@@ -3215,6 +3231,23 @@ ul.tips li{margin-bottom:3px}
         <ul id="lv-facts"></ul>
       </div>
       <footer><button class="btn primary grow" data-close="screen-lever">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.112: the gear train (src/game/gears.js fills it) -->
+  <div class="panel hidden" id="screen-gears">
+    <div class="sheet">
+      <header><h2>The Gear Train</h2><button class="x" data-close="screen-gears">&times;</button></header>
+      <div class="body">
+        <canvas id="gr-stage" width="600" height="400"></canvas>
+        <div id="gr-say"></div>
+        <div id="gr-guess" class="hidden"></div>
+        <div id="gr-pick" class="hidden"></div>
+        <div id="gr-acts"></div>
+        <div class="note" id="gr-note"></div>
+        <div class="favhead">Gears</div>
+        <ul id="gr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-gears">Back to the garden</button></footer>
     </div>
   </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
@@ -4303,7 +4336,7 @@ if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q
 }
 return true;
 };
-GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever'];
+GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears'];
 GG.spotRuns = 0;
 GG._prefound = 0;
 GG.prefindStations = function () {
@@ -6089,8 +6122,16 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.111.1';
+GG.VERSION = '1.112.0';
 GG.CHANGELOG = [
+{
+v: '1.112.0', title: 'The gear train',
+lines: [
+'Far to the east of your house, past the lever lift, in the meadow at the edge of the woods by the Cherry Grove, there is a board of gears: wheels with teeth that slot together, each turning on its own axle, with a handle on the first one.',
+'Every day there are three gear puzzles. Turn the handle clockwise: which way will the last gear turn? Or turn the big gear once: how many times will the little one go round? Say what you think, then turn the handle and watch the red dots, with each gear\u2019s turns counted underneath.',
+'Each day\u2019s three puzzles are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about gears, worth a sparkle too.'
+]
+},
 {
 v: '1.111.1', title: 'Tries remembered',
 lines: [
@@ -65331,7 +65372,7 @@ var PLACES = [
 ['IceArt', 'the ice art table'], ['Stash', 'the squirrel\u2019s stash'], ['Compost', 'the compost heap'],
 ['Beaks', 'the beak buffet'], ['Bark', 'the bark rubbing tree'], ['Socks', 'the sock walk'],
 ['Wind', 'the wind watch'], ['Moss', 'the water bear hunt'], ['Bean', 'the bean jar'],
-['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift']
+['Bottle', 'the cone in a bottle'], ['Prism', 'the rainbow maker'], ['Band', 'the bottle band'], ['Choice', 'the pill bug box'], ['Spores', 'the spore print table'], ['Soil', 'the soil jar'], ['Melt', 'the ice race'], ['Blubber', 'the blubber glove'], ['Cabbage', 'the cabbage colour test'], ['Layers', 'the density tower'], ['Balloon', 'the static balloon'], ['Pendulum', 'the pendulum race'], ['Heli', 'the helicopter drop'], ['Tele', 'the cup telephone'], ['Tub', 'the sink or float tub'], ['Pepper', 'the pepper dish'], ['Chroma', 'the colour detective'], ['Ramp', 'the ramp race'], ['Bulb', 'the bulb tester'], ['Dissolve', 'the dissolving glass'], ['Magnet', 'the magnet test'], ['Soak', 'the soak test'], ['Torch', 'the torch test'], ['Mirror', 'the mirror puzzle'], ['Parts', 'the plant parts game'], ['BugKey', 'the minibeast key'], ['ShapeRace', 'the shape race'], ['States', 'the solid, liquid or gas table'], ['Circuits', 'the circuit detective'], ['Lever', 'the lever lift'], ['Gears', 'the gear train']
 ];
 GG.COMPASS_FACTS = [
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -77068,6 +77109,339 @@ c.restore();
 void LV;
 })(window.GG = window.GG || {});
 
+/* ==== src/game/gears.js ==== */
+(function (GG) {
+'use strict';
+var TAU = Math.PI * 2;
+var WAIT = 1245;
+var CW = 600, CH = 400;
+var PAY_DAY = 1, PAY_RIGHT = 1;
+var SAYS = { cw: 'Clockwise', acw: 'Anticlockwise', half: 'Half a turn', one: 'One turn', two: 'Two turns', four: 'Four turns' };
+var PUZZLES = [
+{ id: 'two', name: 'Two gears', teeth: [20, 20], ask: 'dir', opts: ['cw', 'acw'], right: 'acw',
+q: 'You turn the handle clockwise. Which way does the other gear turn?',
+says: 'Anticlockwise! When two gears mesh, the second one always turns the opposite way to the first.' },
+{ id: 'three', name: 'Three in a row', teeth: [20, 10, 20], ask: 'dir', opts: ['cw', 'acw'], right: 'cw',
+q: 'You turn the handle clockwise. Which way does the last gear turn?',
+says: 'Clockwise, the same way as the first! Each gear turns the opposite way to the one before it, so the middle one goes anticlockwise, and the last one clockwise again.' },
+{ id: 'four', name: 'Four in a row', teeth: [10, 20, 10, 20], ask: 'dir', opts: ['cw', 'acw'], right: 'acw',
+q: 'You turn the handle clockwise. Which way does the last gear turn?',
+says: 'Anticlockwise. Each gear turns the opposite way to the one before it: clockwise, anticlockwise, clockwise, anticlockwise.' },
+{ id: 'big2', name: 'Big turns small', teeth: [40, 20], ask: 'turns', opts: ['half', 'one', 'two'], right: 'two',
+q: 'The big gear has 40 teeth and the small one has 20. Turn the big gear once. How many times does the small gear go round?',
+says: 'Twice! As the big gear turns once, all 40 of its teeth push past, and that is two whole turns of the small gear\u2019s 20 teeth. The smaller gear turns faster, but with less force.' },
+{ id: 'big4', name: 'Big turns little', teeth: [40, 10], ask: 'turns', opts: ['one', 'two', 'four'], right: 'four',
+q: 'The big gear has 40 teeth and the little one has 10. Turn the big gear once. How many times does the little gear go round?',
+says: 'Four times! 40 teeth push past, and the little gear has only 10, so it goes round four times: fast, but with less force.' },
+{ id: 'small', name: 'Small turns big', teeth: [20, 40], ask: 'turns', opts: ['half', 'one', 'two'], right: 'half',
+q: 'The small gear has 20 teeth and the big one has 40. Turn the small gear once. How far does the big gear go round?',
+says: 'Half a turn. 20 teeth push past, but the big gear needs 40 to go all the way round. The larger gear turns more slowly, but with a greater force.' },
+{ id: 'same', name: 'The same size', teeth: [30, 30], ask: 'turns', opts: ['half', 'one', 'two'], right: 'one',
+q: 'Both gears have 30 teeth. Turn the first one once. How many times does the second go round?',
+says: 'Once, because they have the same number of teeth. It goes round as fast as the first one, but the opposite way.' }
+];
+var TURN = 3.0, HOLD = 2.0;
+var QS = [
+{ id: 'what', q: 'Gears are useful for what?',
+opts: ['Turning things', 'Lifting things up a rope', 'Keeping things cold'], right: 0,
+why: 'Gears are simple machines that are useful for turning things.' },
+{ id: 'axle', q: 'What is the rod through the middle of a gear, that holds it in place?',
+opts: ['An axle', 'A pivot', 'A tooth'], right: 0,
+why: 'An axle is a rod through the centre of a wheel that helps it turn and keeps it in place.' },
+{ id: 'teeth', q: 'What are the parts that stick out round the edge of a cog?',
+opts: ['Teeth', 'Wheels', 'Ridges'], right: 0,
+why: 'A cog is a wheel with teeth round its edge. The teeth of gears slot together, so one gear turns the next.' },
+{ id: 'dir', q: 'Two gears mesh. Which way does the second one turn?',
+opts: ['The opposite way to the first', 'The same way as the first', 'It depends how you turn it'], right: 0,
+why: 'When two gears mesh together, the second one always turns the opposite way to the first.' },
+{ id: 'size', q: 'A small gear turns a larger gear. How does the larger gear turn?',
+opts: ['More slowly, with a greater force', 'Faster, with less force', 'Just the same'], right: 0,
+why: 'A smaller gear turns quickly with less force, and a larger gear turns more slowly with a greater force.' },
+{ id: 'trade', q: 'If a gear gives you more force, what does it give you less of?',
+opts: ['Speed', 'Teeth', 'Nothing at all'], right: 0,
+why: 'If a gear gives you more force, it must give you less speed at the same time. And if it gives you more speed, it gives you less force.' },
+{ id: 'where', q: 'Where can you find gears?',
+opts: ['In lots of machines, not only bikes and cars', 'Only in bicycles', 'Only in cars'], right: 0,
+why: 'It is a mistake to think gears are only in bicycles and cars. Lots of machines use gears to turn things.' }
+];
+GG.GEAR_FACTS = [
+'Gears are simple machines that are useful for turning things. They are wheels with teeth that slot together, each turning on an axle.',
+'A cog is a wheel with teeth round its edge. An axle is a rod through the centre of a wheel that helps it turn and keeps it in place.',
+'When two gears mesh together, the second one always turns the opposite way to the first. So gears can change the direction of a force.',
+'Gears of different sizes can change the size of a force. A smaller gear turns quickly with less force, and a larger gear turns more slowly with a greater force.',
+'Count the teeth: a gear with 40 teeth turning once makes a gear with 20 teeth go round twice, and a gear with 10 teeth go round four times.',
+'If a gear gives you more force, it must give you less speed at the same time. If it gives you more speed, it gives you less force.',
+'Gears are not only in bicycles and cars: lots of machines use them to turn things.'
+];
+var COLS = ['#e8a030', '#4a90c8', '#6aa84f', '#c0504d'];
+function day() { return GG.Time ? GG.Time.day : 0; }
+function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+function puzOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+function order() {
+var o = GG.answerOrder ? GG.answerOrder('gears-order', PUZZLES.length) : [0, 1, 2, 3, 4, 5, 6], out = [];
+for (var i = 0; i < o.length && out.length < 3; i++) {
+var P = PUZZLES[o[i]];
+if (out.length === 2 && out[0].ask === out[1].ask && P.ask === out[0].ask) continue;
+out.push(P);
+}
+return out;
+}
+function answerOf(P) {
+var n = P.teeth, last = n.length - 1;
+if (P.ask === 'dir') return last % 2 ? 'acw' : 'cw';
+var r = n[0] / n[1];
+return r === 0.5 ? 'half' : r === 1 ? 'one' : r === 2 ? 'two' : r === 4 ? 'four' : '';
+}
+var GYC = 180;
+function radius(n) { return n * 2.5; }
+function layout(P) {
+var R = P.teeth.map(radius), w = 0, i, x, out = [];
+for (i = 0; i < R.length; i++) w += R[i] * 2;
+x = CW / 2 - w / 2;
+for (i = 0; i < R.length; i++) { x += R[i]; out.push({ x: x, y: GYC, r: R[i], n: P.teeth[i] }); x += R[i]; }
+return out;
+}
+function angles(P, a) {
+var n = P.teeth, A = [a];
+for (var i = 1; i < n.length; i++) A.push(Math.PI + Math.PI / n[i] - (n[i - 1] / n[i]) * A[i - 1]);
+return A;
+}
+function turnAt(t) { return TAU * ease(t / TURN); }
+var GR = GG.Gears = {
+v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, gears: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
+PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, TURN: TURN, HOLD: HOLD,
+order: order, answerOf: answerOf, angles: angles, layout: layout, turnAt: turnAt,
+data: function () {
+var d = GG.Save.data;
+if (!d.gears || typeof d.gears !== 'object') d.gears = {};
+var s = d.gears;
+if (!s.q || typeof s.q !== 'object') s.q = {};
+if (!(s.days >= 0)) s.days = 0;
+if (!(s.right >= 0)) s.right = 0;
+if (!(s.best >= 0)) s.best = 0;
+if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
+return s;
+},
+got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+nextPuzzle: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
+score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].right) n++; return n; },
+spotReady: function () { return this._ticks >= WAIT; },
+spot: function () { return GG.tableSpot(this, 40, 300, 1180, 3, true, 2); },
+labelOf: function () { return ['TURN', 'gear train']; },
+promptOf: function () {
+return this.canStart() ? 'Tap to try the gear train' : 'Tap to look at today\u2019s gear train';
+},
+sprite: function () {
+if (this._spr) return this._spr;
+var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
+cv.width = 52 * S; cv.height = 54 * S;
+var c = cv.getContext('2d');
+if (c) {
+c.setTransform(S, 0, 0, S, OX * S, OY * S);
+c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
+c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+c.fillStyle = '#e8dcc0'; c.fillRect(-18, -40, 36, 26);
+c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-18, -40, 36, 26);
+var G3 = [[-9, -27, 6, 10, COLS[0]], [2, -27, 5, 8, COLS[1]], [11.5, -27, 4.5, 8, COLS[2]]];
+G3.forEach(function (g) { gearShape(c, g[0], g[1], g[2], 1.4, g[3], 0, g[4]); });
+}
+this._spr = cv;
+return cv;
+},
+open: function () {
+this.bind();
+this.open_ = true;
+this.fit();
+this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
+this.render();
+GG.UI.open('screen-gears');
+var body = document.querySelector('#screen-gears .body');
+if (body) body.scrollTop = 0;
+this.loop();
+},
+still: function () { return this.v.stage !== 'run'; },
+guess: function (k) {
+var v = this.v, P = this.nextPuzzle();
+if (!v || v.stage !== 'guess' || !P || P.opts.indexOf(k) < 0 || !this.canStart()) return;
+var D = this.data();
+if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
+D.got[P.id] = k;
+GG.Save.save();
+v.stage = 'run'; v.run = P; v.runT0 = Date.now(); v.last = P.id; v.told = false;
+if (GG.Sfx.click) GG.Sfx.click();
+this.render();
+},
+tell: function () {
+var v = this.v, P = v && v.run;
+if (!v || !P || v.told) return;
+v.told = true;
+var said = this.got()[P.id];
+v.said = (said === P.right ? 'Just as you said! ' : 'Not quite. ') + P.says;
+this.say(v.said);
+},
+finished: function () {
+var v = this.v, P = v && v.run;
+if (!v || v.stage !== 'run' || !P) return;
+this.tell();
+v.run = null;
+if (!this.nextPuzzle()) this.finish();
+else v.stage = 'guess';
+this.render(true);
+},
+finish: function () {
+var v = this.v, D = this.data(), G = this.got();
+if (this.doneToday()) return;
+var n = this.score(G), all = n === 3, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
+D.days++; D.day = day();
+if (all) D.right++;
+if (n > D.best) D.best = n;
+GG.Save.data.sparkles += pay;
+if (GG.Sfx.coin) GG.Sfx.coin();
+if (GG.UI.refreshHud) GG.UI.refreshHud();
+GG.Save.save();
+v.stage = 'done';
+v.said = (v.said ? v.said + ' ' : '') + 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
+},
+render: function (keepSay) {
+var v = this.v;
+if (!this.open_ || !v) return;
+var D = this.data();
+if (v.stage === 'done' && D.day === day() && !v.asked) {
+var Q = null, j;
+if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
+else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
+v.asked = Q;
+}
+var P = this.nextPuzzle(), G0 = this.got(), n = P ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
+var ask = P ? (n === 1 ? ' The gears\u2019 teeth slot together, so turning the handle on the first gear turns them all. Say what will happen, then turn the handle and watch the red dots go round.' : '') +
+' Puzzle ' + n + ' of 3: ' + P.q : '';
+if (v.stage === 'run') this.say('Round goes the handle\u2026');
+else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about gears:' : '')));
+else if (v.stage === 'guess') this.say(ask.slice(1));
+else if (v.stage === 'done') this.say(v.asked ? 'And a question about gears:' : 'Those were today\u2019s gear puzzles. Come back tomorrow for three more.');
+this.renderButtons();
+var note = GG.$('gr-note');
+if (note) {
+var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
+note.textContent = 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
+}
+var fl = GG.$('gr-facts');
+if (fl && !fl.children.length) GG.GEAR_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
+},
+renderButtons: function () {
+var self = this, v = this.v;
+var gs = GG.$('gr-guess'), pick = GG.$('gr-pick'), acts = GG.$('gr-acts');
+[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
+if (gs) {
+var P = v.stage === 'guess' && this.nextPuzzle();
+gs.classList.toggle('hidden', !P);
+if (P) P.opts.forEach(function (k) { add(gs, SAYS[k], P.opts.length === 2 ? 'half' : '', function () { self.guess(k); }); });
+}
+var Q = v.asked;
+if (pick) {
+pick.classList.toggle('hidden', !Q);
+if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
+if (Q) GG.answerOrder('gears-q-' + Q.id, Q.opts.length).forEach(function (k) {
+var o = Q.opts[k];
+var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
+b.disabled = !!v.wrong[k];
+});
+}
+if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-gears'); self.close(); });
+function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
+},
+draw: function () {
+var v = this.v, cv = GG.$('gr-stage');
+if (!v || !cv) return;
+var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+if (!c) return;
+c.setTransform(dpr, 0, 0, dpr, 0, 0);
+var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+c.fillStyle = '#eceaf4'; c.fillRect(0, 0, CW, CH);
+c.fillStyle = 'rgba(110,100,150,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
+c.fillStyle = '#c49a68'; c.fillRect(0, 336, CW, CH - 336);
+c.fillStyle = '#a87c50'; c.fillRect(0, 336, CW, 4);
+c.fillStyle = '#efe3c6'; GG.roundRect(c, 40, 40, 520, 296, 14); c.fill();
+c.strokeStyle = '#b8996a'; c.lineWidth = 3; GG.roundRect(c, 40, 40, 520, 296, 14); c.stroke();
+var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
+if (!P && v.last) P = puzOf(v.last);
+if (!P) P = order()[0];
+if (v.stage === 'run' && v.run) {
+var el = (now - v.runT0) / 1000;
+t = Math.min(el, TURN);
+if (el >= TURN) this.tell();
+if (el >= TURN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+} else if (v.last === P.id) t = TURN;
+var turned = t < 0 ? 0 : turnAt(t), Ls = layout(P), A0 = angles(P, 0), A = angles(P, turned);
+for (i = 0; i < Ls.length; i++) {
+var g = Ls[i];
+gearShape(c, g.x, g.y, g.r, 6, g.n, A[i], COLS[i % COLS.length]);
+if (i) { c.fillStyle = '#c0392b'; ell(c, g.x + Math.cos(A[i]) * g.r * 0.62, g.y + Math.sin(A[i]) * g.r * 0.62, Math.max(4, g.r * 0.12), Math.max(4, g.r * 0.12)); }
+c.fillStyle = '#5a5e62'; ell(c, g.x, g.y, Math.max(4, g.r * 0.14), Math.max(4, g.r * 0.14));
+c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4a3a28';
+c.font = '800 13px Nunito, sans-serif'; c.fillText(g.n + ' teeth', g.x, 304);
+if (t > 0) {
+var turns = Math.abs(A[i] - A0[i]) / TAU, cw = A[i] > A0[i];
+c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+c.fillText(fmtTurns(turns), g.x, 323);
+arrowRound(c, g.x, g.y, g.r + 14, cw, COLS[i % COLS.length]);
+}
+}
+var h = Ls[0], ha = A[0];
+c.strokeStyle = '#6a5a44'; c.lineWidth = 6; c.lineCap = 'round';
+c.beginPath(); c.moveTo(h.x, h.y); c.lineTo(h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8); c.stroke();
+c.fillStyle = '#d04a2a'; ell(c, h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8, 8, 8);
+var G = this.got(), O = order(), running = v.stage === 'run';
+c.font = '800 13px Nunito, sans-serif';
+for (i = 0; i < O.length; i++) {
+var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
+c.fillStyle = o2 === P ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
+c.fillRect(tx - 92, 6, 184, 22);
+c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17);
+if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
+}
+if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+},
+init: function () { this.bind(); }
+};
+GG.tableBase(GR, { key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+function fmtTurns(x) {
+var q = Math.round(x * 4), w = Math.floor(q / 4), f = q % 4, s = (w ? String(w) : '') + ['', '\u00bc', '\u00bd', '\u00be'][f];
+if (!s) s = '0';
+return s + (q > 0 && q <= 4 ? ' turn' : ' turns');
+}
+function gearShape(c, x, y, r, h, n, a, col) {
+var p = TAU / n, i;
+c.beginPath();
+for (i = 0; i < n; i++) {
+var b = a + i * p;
+var pts = [[b - p * 0.5, r - h], [b - p * 0.22, r + h], [b + p * 0.22, r + h], [b + p * 0.5, r - h]];
+for (var k = 0; k < 4; k++) { var px = x + Math.cos(pts[k][0]) * pts[k][1], py = y + Math.sin(pts[k][0]) * pts[k][1]; if (i === 0 && k === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+}
+c.closePath();
+c.fillStyle = col; c.fill();
+c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = Math.max(0.6, h * 0.25); c.stroke();
+c.fillStyle = 'rgba(255,255,255,0.18)'; ell(c, x, y, r * 0.66, r * 0.66);
+}
+function arrowRound(c, x, y, R, cw, col) {
+var a0 = -Math.PI * 0.85, a1 = -Math.PI * 0.15;
+c.strokeStyle = col; c.lineWidth = 4; c.lineCap = 'round';
+c.beginPath(); c.arc(x, y, R, a0, a1); c.stroke();
+var e = cw ? a1 : a0, dir = cw ? 1 : -1, ex = x + Math.cos(e) * R, ey = y + Math.sin(e) * R;
+var tx = -Math.sin(e) * dir, ty = Math.cos(e) * dir;
+c.fillStyle = col; c.beginPath();
+c.moveTo(ex + tx * 10, ey + ty * 10);
+c.lineTo(ex - tx * 2 + Math.cos(e) * 7, ey - ty * 2 + Math.sin(e) * 7);
+c.lineTo(ex - tx * 2 - Math.cos(e) * 7, ey - ty * 2 - Math.sin(e) * 7);
+c.closePath(); c.fill();
+}
+void GR;
+})(window.GG = window.GG || {});
+
 /* ==== src/game/snow.js ==== */
 (function (GG) {
 'use strict';
@@ -77994,7 +78368,7 @@ self.catchOne();
 'use strict';
 var $ = GG.$;
 var FREE = {};
-['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
+['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-balloon', 'screen-pendulum', 'screen-heli', 'screen-tele', 'screen-tub', 'screen-pepper', 'screen-chroma', 'screen-ramp', 'screen-bulb', 'screen-dissolve', 'screen-magnet', 'screen-soak', 'screen-torch', 'screen-mirror', 'screen-parts', 'screen-bugkey', 'screen-shaperace', 'screen-states', 'screen-circuits', 'screen-lever', 'screen-gears', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
 ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
 FREE['screen-iceart'] = ['ic-stage'];
 ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
@@ -83180,7 +83554,7 @@ Bean: 'BEAN_FACTS', Bottle: 'BOTTLE_FACTS', Prism: 'PRISM_FACTS', Compass: 'COMP
 Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
 Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
 Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS'
+Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS'
 };
 var COUNTS = ['days', 'n', 'rounds', 'walks', 'races', 'dips', 'jars'];
 var TRY = /^(Try it|Try this|Only use|Ask a grown-up|Ask an adult)/;
@@ -84139,6 +84513,7 @@ if (GG.ShapeRace) GG.ShapeRace.update(dt);
 if (GG.States) GG.States.update(dt);
 if (GG.Circuits) GG.Circuits.update(dt);
 if (GG.Lever) GG.Lever.update(dt);
+if (GG.Gears) GG.Gears.update(dt);
 if (GG.UnderSnow) GG.UnderSnow.update(dt);
 if (GG.Flakes) GG.Flakes.update(dt);
 GG.Input.blockedFn = _blockedWorld;
@@ -84208,6 +84583,7 @@ else if (GG.ShapeRace && GG.ShapeRace.at(tap.x, tap.y)) { var sr0 = GG.ShapeRace
 else if (GG.States && GG.States.at(tap.x, tap.y)) { var sg0 = GG.States.front(); GG.Input.walkTo(sg0.x, sg0.y); }
 else if (GG.Circuits && GG.Circuits.at(tap.x, tap.y)) { var cd0 = GG.Circuits.front(); GG.Input.walkTo(cd0.x, cd0.y); }
 else if (GG.Lever && GG.Lever.at(tap.x, tap.y)) { var lv0 = GG.Lever.front(); GG.Input.walkTo(lv0.x, lv0.y); }
+else if (GG.Gears && GG.Gears.at(tap.x, tap.y)) { var gr0 = GG.Gears.front(); GG.Input.walkTo(gr0.x, gr0.y); }
 else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
 else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
 else if ((tapScope = scopeAt(tap.x, tap.y))) { GG.Input.walkTo(tapScope.x, tapScope.y + 26); wantScope = tapScope; }
@@ -84614,6 +84990,11 @@ var lvAt = (GG.Lever && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorA
 if (lvAt && GG.Critters.catchableNear(P, 34)) lvAt = null;
 if (lvAt && pickable && pickable === GG.Orchard.wanted) lvAt = null;
 if (lvAt) { pickable = null; yardAt = null; }
+var grAt = (GG.Gears && !lvAt && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+!GG.Friends.busy && !GG.Friends.riding) ? GG.Gears.near(P) : null;
+if (grAt && GG.Critters.catchableNear(P, 34)) grAt = null;
+if (grAt && pickable && pickable === GG.Orchard.wanted) grAt = null;
+if (grAt) { pickable = null; yardAt = null; }
 lastPickable = pickable;
 var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
 if (GG.Fetch) GG.Fetch.update(dt, P);
@@ -84715,6 +85096,7 @@ if (srAt) { GG.ShapeRace.act(srAt); return; }
 if (sgAt) { GG.States.act(sgAt); return; }
 if (cdAt) { GG.Circuits.act(cdAt); return; }
 if (lvAt) { GG.Lever.act(lvAt); return; }
+if (grAt) { GG.Gears.act(grAt); return; }
 if (yardAt) { visitYard(yardAt); return; }
 if (pickable) { pickFruit(pickable); return; }
 if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -84817,8 +85199,9 @@ GG.UI.prompt(atDoor ? 'Tap to go inside'
 : (sgAt ? GG.States.promptOf()
 : (cdAt ? GG.Circuits.promptOf()
 : (lvAt ? GG.Lever.promptOf()
+: (grAt ? GG.Gears.promptOf()
 : (yardAt ? GG.Yard.promptOf(yardAt)
-: (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+: (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
 if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
 else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
 else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -84898,6 +85281,7 @@ else if (srAt) { var srl = GG.ShapeRace.labelOf(); setActionLabel(srl[0], srl[1]
 else if (sgAt) { var sgl = GG.States.labelOf(); setActionLabel(sgl[0], sgl[1]); }
 else if (cdAt) { var cdl = GG.Circuits.labelOf(); setActionLabel(cdl[0], cdl[1]); }
 else if (lvAt) { var lvl = GG.Lever.labelOf(); setActionLabel(lvl[0], lvl[1]); }
+else if (grAt) { var grl = GG.Gears.labelOf(); setActionLabel(grl[0], grl[1]); }
 else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
 else if (pickable) {
 var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -84988,6 +85372,7 @@ if (GG.ShapeRace) GG.ShapeRace.collect(drawables, cam);
 if (GG.States) GG.States.collect(drawables, cam);
 if (GG.Circuits) GG.Circuits.collect(drawables, cam);
 if (GG.Lever) GG.Lever.collect(drawables, cam);
+if (GG.Gears) GG.Gears.collect(drawables, cam);
 drawables.sort(byY);
 var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
 for (var j = 0; j < drawables.length; j++) {
@@ -85107,6 +85492,8 @@ GG.States.drawEntry(ctx, d, cam);
 GG.Circuits.drawEntry(ctx, d, cam);
 } else if (d.lever) {
 GG.Lever.drawEntry(ctx, d, cam);
+} else if (d.gears) {
+GG.Gears.drawEntry(ctx, d, cam);
 } else if (d.nest) {
 var nt = d.nest.t;
 GG.Nests.drawEntry(ctx, d, cam, seen && TALL[nt.type] && Math.abs(nt.x - P.x) < nt.r * 0.95 && nt.y - ply < nt.r * 2.4 && nt.y > ply);
@@ -86323,6 +86710,7 @@ if (GG.ShapeRace) GG.ShapeRace.init();
 if (GG.States) GG.States.init();
 if (GG.Circuits) GG.Circuits.init();
 if (GG.Lever) GG.Lever.init();
+if (GG.Gears) GG.Gears.init();
 if (GG.Today) GG.Today.init();
 if (GG.Notebook) GG.Notebook.init();
 if (GG.Quiz) GG.Quiz.init();

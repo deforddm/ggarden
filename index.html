@@ -985,6 +985,23 @@
       <footer><button class="btn primary grow" data-close="screen-lever">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.112: the gear train (src/game/gears.js fills it) -->
+  <div class="panel hidden" id="screen-gears">
+    <div class="sheet">
+      <header><h2>The Gear Train</h2><button class="x" data-close="screen-gears">&times;</button></header>
+      <div class="body">
+        <canvas id="gr-stage" width="600" height="400"></canvas>
+        <div id="gr-say"></div>
+        <div id="gr-guess" class="hidden"></div>
+        <div id="gr-pick" class="hidden"></div>
+        <div id="gr-acts"></div>
+        <div class="note" id="gr-note"></div>
+        <div class="favhead">Gears</div>
+        <ul id="gr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-gears">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2037,6 +2054,7 @@
   <script src="src/game/states.js"></script>
   <script src="src/game/circuits.js"></script>
   <script src="src/game/lever.js"></script>
+  <script src="src/game/gears.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
