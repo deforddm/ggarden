@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.91.1';
+  GG.VERSION = '1.92.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.92.0', title: 'The cup telephone',
+      lines: [
+        'In the meadow north-west of your house, near the helicopter drop, there are two paper cups joined by a long string, each lying on a little post.',
+        'Every day there are three tries, in a new order each day: the string pulled tight, the string sagging in the middle, and the string pulled tight but pinched by a hand. Before each one, say whether your friend at the other cup will hear you, then speak into your cup and watch where the sound goes.',
+        'It is all about how sound travels. Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about sound, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.91.1', title: 'Less memory, part three',
       lines: [

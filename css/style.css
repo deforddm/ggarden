@@ -1948,3 +1948,18 @@ ul.tips li{margin-bottom:3px}
 #td-list .medal.silver{background:radial-gradient(circle at 35% 30%,#f4f6f8,#9aa4ae);color:#4a5560}
 #td-list .medal.gold{background:radial-gradient(circle at 35% 30%,#ffe88a,#d6a010);color:#6a4a00}
 #td-badges{margin:-4px 2px 10px;text-align:left}
+/* v1.92: the cup telephone */
+#tp-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e2f0f6;-webkit-user-select:none;user-select:none}
+#tp-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#tp-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#tp-guess .btn{flex:1 1 30%}
+#tp-guess .btn.wide{flex:1 1 100%}
+#tp-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#tp-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#tp-pick .btn{flex:1 1 100%}
+#tp-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#tp-acts{display:flex;gap:6px;margin:2px 0 10px}
+#tp-acts .btn{flex:1 1 0}
+#tp-note{margin:0 2px 8px}
+#tp-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#tp-facts li{margin-bottom:4px}

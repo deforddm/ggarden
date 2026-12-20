@@ -1394,6 +1394,20 @@ checks something happens.
   sizes its own on open. About 2.4 MB for the map and its base, 0.46 MB for
   the strip, and the sky's drawing (its panel's size at up to twice the
   pixels). `tests1911/freemore.js` (outside the repo).
+* **The cup telephone (v1.92.0)** - `src/game/tele.js`, `GG.Tele`. Two
+  paper cups joined by a string, on two little posts; three tries a day in
+  a new order each day (`GG.answerOrder('tele-order')`): the string tight,
+  sagging, and tight but pinched by a hand, each with a guess of whether
+  her friend will hear. Only the tight string carries the sound: the
+  vibration fades out along a sagging string and spreads out in rings at
+  the hand (`strength()`). A try takes 3.5 s, and the card rests between
+  tries (`still()`). Found like the other stations (twenty-fourth in
+  `GG.STATIONS`, `stationStamp(23)`). Seed-7 world: -940,-780 (the meadow
+  north-west of the house, near the helicopter drop), worked out at 735
+  garden frames. +1 a day's tries, +1 for all three right, +1 for one
+  question a day (seven). Card ids `tp-`, and on the `FREE` list. Sources
+  in the file (Scientific American; Let's Talk Science; NASA).
+  `tests1920/tele.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
