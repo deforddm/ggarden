@@ -428,7 +428,7 @@
       c.fillStyle = '#9aa0a6'; c.fillRect(-3, -(SWB - SWT) - 4, 6, SWB - SWT + 4);
       c.fillStyle = '#c0392b'; ell(c, 0, -(SWB - SWT) - 6, 6, 6);
       c.restore();
-      c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#5a4a30';
+      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#5a4a30';
       c.fillText(id === 'sw' && f < 1 ? 'Switch: open' : 'Switch: closed', SWX + 26, (SWT + SWB) / 2);
       /* --- the battery --- */
       if (cellIn) {
@@ -438,7 +438,7 @@
         c.fillStyle = '#b0b4b8'; c.fillRect(CX1, cellY - 7, 10, 14);
         c.fillStyle = '#fff'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center';
         c.fillText('+', CX1 - 11, cellY + 1); c.fillText('\u2212', CX0 + 14, cellY + 1);
-        c.fillStyle = '#5a4a30'; c.font = '800 13px Nunito, sans-serif'; c.fillText('Battery', (CX0 + CX1) / 2 - 6, cellY - 28);
+        c.fillStyle = '#5a4a30'; c.font = '800 15px Nunito, sans-serif'; c.fillText('Battery', (CX0 + CX1) / 2 - 6, cellY - 28);
         c.restore();
       }
       /* the clips on the battery's ends */

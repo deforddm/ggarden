@@ -465,7 +465,7 @@
           }
           c.restore();
           c.strokeStyle = '#6a5a44'; c.lineWidth = 4; c.beginPath(); c.arc(mx, my, R, 0, TAU); c.stroke();
-          c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4a3a28'; c.fillText('Close up', mx, my - R - 11);
+          c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4a3a28'; c.fillText('Close up', mx, my - R - 11);
           c.restore();
         }
         return;

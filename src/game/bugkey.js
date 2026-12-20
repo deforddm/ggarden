@@ -425,12 +425,12 @@
       });
       /* the three minibeasts along the bottom, with a tick once keyed out */
       var G2 = this.got(), O2 = order();
-      c.textAlign = 'center'; c.font = '800 12px Nunito, sans-serif';
+      c.textAlign = 'center'; c.font = '800 14px Nunito, sans-serif';
       for (i = 0; i < O2.length; i++) {
         var B2 = O2[i], tx = 52 + i * 108, done = B2.id in G2;
         c.fillStyle = B2 === B && v.stage === 'play' ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';
         c.fillRect(tx - 48, 376, 96, 20);
-        c.fillStyle = '#4a3a28'; c.fillText('Minibeast ' + (i + 1), done ? tx - 7 : tx, 386);
+        c.fillStyle = '#4a3a28'; c.fillText('Minibeast ' + (i + 1), done ? tx - 7 : tx, 386, done ? 70 : 88);
         if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 38, 386); }
       }
     },

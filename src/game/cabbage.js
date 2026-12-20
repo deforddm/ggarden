@@ -331,7 +331,7 @@
         c.fillStyle = g; c.fillRect(sx + i * sw / 5, 22, sw / 5 + 1, 18);
       }
       c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 1.5; c.strokeRect(sx, 22, sw, 18);
-      c.font = '800 13px Nunito, sans-serif'; c.fillStyle = '#4a3420';
+      c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#4a3420';
       c.textAlign = 'left'; c.fillText('Acid', sx, 54);
       c.textAlign = 'center'; c.fillText('Neutral', sx + sw * 0.47, 54);
       c.textAlign = 'right'; c.fillText('Alkali', sx + sw, 54);

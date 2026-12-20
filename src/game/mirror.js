@@ -438,7 +438,7 @@
     c.fillStyle = '#e4ecf4'; c.fillRect(-25, -3, 50, 6);
     c.fillStyle = 'rgba(255,255,255,0.85)'; c.fillRect(-20, -2.5, 14, 2);
     c.restore();
-    c.font = '900 13px Nunito, sans-serif';
+    c.font = '900 15px Nunito, sans-serif';
     c.fillStyle = live ? '#ffe9a0' : 'rgba(255,233,160,0.6)'; c.fillText(name, x + 22, y - 22);
   }
   void RF;

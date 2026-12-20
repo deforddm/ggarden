@@ -530,7 +530,7 @@
       c.fillStyle = '#c49a68'; c.fillRect(0, JBOT + 2, CW, 5);
       /* the three buckets on the bench, the one in use lifted */
       for (i = 0; i < PLACES.length; i++) drawBucket(c, BX0 + i * 70, JBOT, PLACES[i], PLACES[i] === P && (v.stage === 'fill'));
-      c.font = '700 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(60,35,15,0.85)';
+      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(60,35,15,0.85)';
       for (i = 0; i < PLACES.length; i++) c.fillText(cap(PLACES[i].short), BX0 + i * 70, JBOT + 28);
       /* the jar: what is in it */
       var wob = v.stage === 'shake' && now - v.shakeT < 350 ? Math.sin((now - v.shakeT) / 30) * 6 * (1 - (now - v.shakeT) / 350) : 0;
@@ -635,7 +635,7 @@
       var y = bot - i * MARK + 0.5, L = i % 5 === 0 ? 14 : 7;
       c.beginPath(); c.moveTo(x, y); c.lineTo(x + L, y); c.stroke();
     }
-    c.font = '700 10px Nunito, sans-serif'; c.fillStyle = 'rgba(90,60,30,0.9)'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.font = '700 12px Nunito, sans-serif'; c.fillStyle = 'rgba(90,60,30,0.9)'; c.textAlign = 'left'; c.textBaseline = 'middle';
     for (i = 5; i <= MARKS; i += 5) c.fillText(String(i), x + 15, bot - i * MARK);
   }
   function drawBucket(c, x, bot, Pl, up) {

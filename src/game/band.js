@@ -528,7 +528,7 @@
       /* the tune card: eight lines, one for each note, low at the bottom */
       c.fillStyle = 'rgba(80,50,20,0.18)'; roundRect(c, 18, 12, CW - 32, 146, 10); c.fill();
       c.fillStyle = '#fffdf6'; roundRect(c, 14, 8, CW - 32, 146, 10); c.fill();
-      c.font = '700 13px Nunito, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center';
+      c.font = '800 15px Nunito, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center';
       for (i = 0; i < MARKS; i++) {
         c.strokeStyle = 'rgba(90,70,50,0.16)'; c.lineWidth = 1;
         c.beginPath(); c.moveTo(58, ry(i)); c.lineTo(CW - 34, ry(i)); c.stroke();

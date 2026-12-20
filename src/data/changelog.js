@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.117.0';
+  GG.VERSION = '1.117.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.117.1', title: 'Bigger words, part three',
+      lines: [
+        'A few more labels on the tables were still very small on a phone: the parts of the plant and the jobs at the plant parts game, the names in the density tower, the switch and battery at the circuit detective, the close-up at the solid, liquid or gas table, the buckets at the soil jar, the notes on the bottle band, the colour scale at the cabbage test, the mirrors\u2019 letters and the minibeasts along the bottom of the minibeast key.',
+        'They are all a little bigger now, so they are easier to read. Nothing else has changed.'
+      ]
+    },
     {
       v: '1.117.0', title: 'The shadow puppet',
       lines: [

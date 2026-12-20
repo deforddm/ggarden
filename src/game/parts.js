@@ -350,7 +350,7 @@
       plant(c);
       closeUp(c);
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '800 13px Nunito, sans-serif'; c.fillStyle = '#6a5030';
+      c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#6a5030';
       c.fillText('The whole plant', 156, 20); c.fillText('Its flower, cut in half', 440, 20);
       /* the part just found glows; one tapped wrongly is shown and named */
       var J = v.J, glow = (v.stage === 'found' || v.stage === 'done') && J ? J.part : null;
@@ -360,7 +360,7 @@
       if (v.stage === 'done') TRY.forEach(function (p) { if (p !== glow) mark(c, p, 'rgba(90,140,200,0.35)', PARTS[p].name); });
       /* the three jobs along the bottom, with a tick once found */
       var G2 = this.got(), O2 = order();
-      c.font = '800 12px Nunito, sans-serif';
+      c.font = '800 15px Nunito, sans-serif';
       for (i = 0; i < O2.length; i++) {
         var J2 = O2[i], tx = 160 + i * 140, done = J2.id in G2;
         c.fillStyle = J2 === J && v.stage === 'play' ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';
@@ -443,7 +443,7 @@
     else if (p === 'ovary') { tx = e[0] + 66; ty = e[1] + 16; }
     else if (p === 'stigma') ty = e[1] - 24;
     else if (p === 'anther') { tx = e[0] - 62; ty = e[1]; }
-    c.font = '800 12px Nunito, sans-serif';
+    c.font = '800 14px Nunito, sans-serif';
     var w = c.measureText(name).width + 12;
     c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillRect(tx - w / 2, ty - 9, w, 18);
     c.fillStyle = '#4a3a28'; c.fillText(name, tx, ty);

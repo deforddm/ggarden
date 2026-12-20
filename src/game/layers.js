@@ -370,10 +370,10 @@
         c.fillRect(x0 + 4, ly[0] + LH - hh, JW - 8, hh);
         c.globalAlpha = 1;
         if (k >= 1) {
-          c.font = '800 12px Nunito, sans-serif';
+          c.font = '800 14px Nunito, sans-serif';
           c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,0.75)';
-          c.strokeText(ly[1].name, JX, ly[0] + LH / 2);
-          c.fillStyle = '#3a2a18'; c.fillText(ly[1].name, JX, ly[0] + LH / 2);
+          c.strokeText(ly[1].name, JX, ly[0] + LH / 2, JW - 14);
+          c.fillStyle = '#3a2a18'; c.fillText(ly[1].name, JX, ly[0] + LH / 2, JW - 14);
         }
       }
       /* the stream from the bottle while pouring */
@@ -395,8 +395,8 @@
           if (ok) { c.moveTo(tx - 5, ty); c.lineTo(tx - 1, ty + 5); c.lineTo(tx + 6, ty - 6); }
           else { c.moveTo(tx - 4, ty - 4); c.lineTo(tx + 4, ty + 4); c.moveTo(tx + 4, ty - 4); c.lineTo(tx - 4, ty + 4); }
           c.stroke();
-          c.font = '800 11px Nunito, sans-serif'; c.fillStyle = '#4a3420';
-          c.fillText(['1st', '2nd', '3rd', '4th'][i], tx, ty - 19);
+          c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#4a3420';
+          c.fillText(['1st', '2nd', '3rd', '4th'][i], tx, ty - 20);
         }
       }
       /* the things dropped in, falling to where they stop */
@@ -420,7 +420,7 @@
         }
       }
       if (v.stage === 'order') {
-        c.font = '800 13px Nunito, sans-serif'; c.fillStyle = '#4a3420';
+        c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#4a3420';
         c.fillText('1 goes at the bottom, 4 at the top', BX0 + BDX * 1.5, 116);
       }
       /* the stream ends: show the result once it has settled */

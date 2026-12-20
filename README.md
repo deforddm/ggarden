@@ -2046,6 +2046,14 @@ checks something happens.
   the notebook's light and sound topic. Sources in the file (Oak National
   Academy, "How shadows form" and "Shadow size: review").
   `tests19270/puppet.js` (outside the repo).
+* **Bigger words, part three (v1.117.1)** - the last small canvas labels on
+  the tables, found by measuring every fillText in the station tests: the
+  plant parts game (headings 15 px, part names 14 px, jobs 15 px), the
+  density tower (names and places 14 px, the hint 15 px), the circuit
+  detective (switch and battery 15 px), the solid, liquid or gas close-up
+  (15 px), the soil jar (buckets 15 px, scale 12 px), the bottle band
+  (notes 15 px), the cabbage scale (15 px), the mirror letters (15 px) and
+  the minibeast key's bottom row (14 px with a maxWidth).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
