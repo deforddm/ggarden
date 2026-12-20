@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.121.0';
+  GG.VERSION = '1.121.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.121.1', title: 'A smaller game, part seven',
+      lines: [
+        'Four more tables, the pulley lift, the gear train, the change-back table and the pepper dish, each carried its own copy of the same lines for keeping score, saving and showing the buttons.',
+        'Now they share the one copy too, so the game is about 17 kilobytes smaller. They say and save exactly what they did before.'
+      ]
+    },
     {
       v: '1.121.0', title: 'Separating mixtures',
       lines: [

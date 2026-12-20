@@ -641,7 +641,10 @@
      soak, dissolve, bulb, colour detective, tub and cup telephone tables,
      which say yes ('Just as you said! ') and no ('Not what you said. ') in
      their own words, and the cup telephone keeps its questions' order
-     under its old name (qkey). */
+     under its old name (qkey). (v1.121.1) Four more: the pulley lift, gear
+     train, change-back table and pepper dish. A button may carry its own
+     class (cls, such as 'half' for a pair side by side), and run may be a
+     function of the thing being tried, for words that depend on it. */
   GG.pickTable = function (T, o) {
     var SCREEN = 'screen-' + o.key, PER = o.per, YES = o.yes || 'Right! ', NO = o.no || 'Not quite. ', QK = o.qkey || o.key + '-q-';
     function day() { return GG.Time ? GG.Time.day : 0; }
@@ -729,7 +732,7 @@
         }
         var S = this.next(), G0 = this.got(), n = S ? o.order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
         var ask = S ? ' ' + o.ask(n, S) : '';
-        if (v.stage === 'run') this.say(o.run);
+        if (v.stage === 'run') this.say(typeof o.run === 'function' ? o.run(v.run) : o.run);
         else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' ' + o.more : '')));
         else if (v.stage === 'guess') this.say(ask.slice(1));
         else if (v.stage === 'done') this.say(v.asked ? o.more : o.rest);
@@ -747,7 +750,7 @@
           var S = v.stage === 'guess' && this.next();
           gs.classList.toggle('hidden', !S);
           if (S) o.choices(S).forEach(function (ch) {
-            var b = add(gs, ch.label, ch.off ? 'wrong' : '', function () { self.guess(ch.id); });
+            var b = add(gs, ch.label, ch.cls || (ch.off ? 'wrong' : ''), function () { self.guess(ch.id); });
             if (ch.off) b.disabled = true;
           });
         }

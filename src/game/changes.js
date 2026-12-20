@@ -56,7 +56,7 @@
   /* garden frames before it works out where it stands, one slot after the pulley lift */
   var WAIT = 1305;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_RIGHT = 1, PER_DAY = 4;
+  var PER_DAY = 4;
 
   /* the changes: what happens, whether it can be undone, how, and why */
   var CHANGES = [
@@ -114,7 +114,6 @@
     'Only try burning or heating things with a grown-up.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
@@ -134,20 +133,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, changes: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     CHANGES: CHANGES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    data: function () {
-      var d = GG.Save.data;
-      if (!d.changes || typeof d.changes !== 'object') d.changes = {};
-      var s = d.changes;
-      if (!s.q || typeof s.q !== 'object') s.q = {};
-      if (!(s.days >= 0)) s.days = 0;
-      if (!(s.right >= 0)) s.right = 0;
-      if (!(s.best >= 0)) s.best = 0;
-      if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-      return s;
-    },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-    nextChange: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-    score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === (O[i].rev ? 'yes' : 'no')) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 42, 300, -1180, 3, true, 2); },
@@ -180,113 +165,6 @@
       }
       this._spr = cv;
       return cv;
-    },
-
-    /* ---------- the card ---------- */
-    open: function () {
-      this.bind();
-      this.open_ = true;
-      this.fit();
-      this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-      this.render();
-      GG.UI.open('screen-changes');
-      var body = document.querySelector('#screen-changes .body');
-      if (body) body.scrollTop = 0;
-      this.loop();
-    },
-    /* nothing on the card is moving */
-    still: function () { return this.v.stage !== 'run'; },
-
-    /* ---------- what she does ---------- */
-    guess: function (k) {
-      var v = this.v, C = this.nextChange();
-      if (!v || v.stage !== 'guess' || !C || !SAYS[k] || !this.canStart()) return;
-      var D = this.data();
-      if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-      D.got[C.id] = k;
-      GG.Save.save();
-      v.stage = 'run'; v.run = C; v.runT0 = Date.now(); v.last = C.id; v.told = false;
-      if (GG.Sfx.click) GG.Sfx.click();
-      this.render();
-    },
-    tell: function () {
-      var v = this.v, C = v && v.run;
-      if (!v || !C || v.told) return;
-      v.told = true;
-      var said = this.got()[C.id];
-      v.said = (said === (C.rev ? 'yes' : 'no') ? 'Right! ' : 'Not quite. ') + C.says;
-      this.say(v.said);
-    },
-    finished: function () {
-      var v = this.v, C = v && v.run;
-      if (!v || v.stage !== 'run' || !C) return;
-      this.tell();
-      v.run = null;
-      if (!this.nextChange()) this.finish();
-      else v.stage = 'guess';
-      this.render(true);
-    },
-    finish: function () {
-      var v = this.v, D = this.data(), G = this.got();
-      if (this.doneToday()) return;
-      var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-      D.days++; D.day = day();
-      if (all) D.right++;
-      if (n > D.best) D.best = n;
-      GG.Save.data.sparkles += pay;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.stage = 'done';
-      v.said = (v.said ? v.said + ' ' : '') + 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
-    },
-    render: function (keepSay) {
-      var v = this.v;
-      if (!this.open_ || !v) return;
-      var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
-      var C = this.nextChange(), G0 = this.got(), n = C ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-      var ask = C ? (n === 1 ? ' Some changes can be undone, so the material goes back to how it was. Others make something new, and cannot. Look at each change, and say whether it can change back.' : '') +
-        ' Change ' + n + ' of 4: ' + C.what + ' Can it change back?' : '';
-      if (v.stage === 'run') this.say(v.run && v.run.rev ? 'Changing it back\u2026' : 'Trying to change it back\u2026');
-      else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about changes:' : '')));
-      else if (v.stage === 'guess') this.say(ask.slice(1));
-      else if (v.stage === 'done') this.say(v.asked ? 'And a question about changes:' : 'Those were today\u2019s four changes. Come back tomorrow for four more.');
-      this.renderButtons();
-      var note = GG.$('cn-note');
-      if (note) {
-        var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-        note.textContent = 'Days at the change-back table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-      }
-      var fl = GG.$('cn-facts');
-      if (fl && !fl.children.length) GG.CHANGE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-    },
-    renderButtons: function () {
-      var self = this, v = this.v;
-      var gs = GG.$('cn-guess'), pick = GG.$('cn-pick'), acts = GG.$('cn-acts');
-      [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-      if (gs) {
-        var C = v.stage === 'guess' && this.nextChange();
-        gs.classList.toggle('hidden', !C);
-        if (C) ['yes', 'no'].forEach(function (k) { add(gs, SAYS[k], 'half', function () { self.guess(k); }); });
-      }
-      var Q = v.asked;
-      if (pick) {
-        pick.classList.toggle('hidden', !Q);
-        if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) GG.answerOrder('changes-q-' + Q.id, Q.opts.length).forEach(function (k) {
-          var o = Q.opts[k];
-          var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-          b.disabled = !!v.wrong[k];
-        });
-      }
-      if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-changes'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('cn-stage');
@@ -349,8 +227,17 @@
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
-    init: function () { this.bind(); }
   };
+  GG.pickTable(CN, {
+    key: 'changes', pre: 'cn', per: PER_DAY, order: order, qs: QS, facts: GG.CHANGE_FACTS, next: 'nextChange',
+    right: function (C) { return C.rev ? 'yes' : 'no'; },
+    choices: function () { return ['yes', 'no'].map(function (k) { return { id: k, label: SAYS[k], cls: 'half' }; }); },
+    ask: function (n, C) { return (n === 1 ? 'Some changes can be undone, so the material goes back to how it was. Others make something new, and cannot. Look at each change, and say whether it can change back. ' : '') + 'Change ' + n + ' of 4: ' + C.what + ' Can it change back?'; },
+    run: function (S) { return S && S.rev ? 'Changing it back\u2026' : 'Trying to change it back\u2026'; }, more: 'And a question about changes:',
+    rest: 'Those were today\u2019s four changes. Come back tomorrow for four more.',
+    done: function (n, pay) { return 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
+    note: function (D, qn) { return 'Days at the change-back table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+  });
   GG.tableBase(CN, { key: 'changes', pre: 'cn', hint: 'Near here there is a table of things that change. Can they change back?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* where the pictures stand in their panels */

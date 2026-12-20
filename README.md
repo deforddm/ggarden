@@ -2146,6 +2146,15 @@ checks something happens.
   question a day (seven). Card ids `sx-`, on the `FREE` list, in the
   notebook's materials topic. Sources in the file (Oak National Academy).
   `tests19320/separate.js` (outside the repo).
+* **A smaller game, part seven (v1.121.1)** - the pulley lift, gear train,
+  change-back table and pepper dish moved onto `GG.pickTable` too. Two more
+  options: a button from `choices(S)` may carry its own class (`cls`, such
+  as 'half' for two buttons side by side), and `run` may be a function of
+  the thing being tried (the change-back table says 'Changing it back' or
+  'Trying to change it back'). The converter is `conv7/conv.js` (outside the
+  repo); dist is about 17 KB smaller. `tests19330/picksame7.js` (outside the
+  repo) plays four days at each of the four on the old and new builds and
+  compares every word, button and save: the same.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -5040,7 +5040,7 @@ v.asked = Q;
 }
 var S = this.next(), G0 = this.got(), n = S ? o.order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
 var ask = S ? ' ' + o.ask(n, S) : '';
-if (v.stage === 'run') this.say(o.run);
+if (v.stage === 'run') this.say(typeof o.run === 'function' ? o.run(v.run) : o.run);
 else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' ' + o.more : '')));
 else if (v.stage === 'guess') this.say(ask.slice(1));
 else if (v.stage === 'done') this.say(v.asked ? o.more : o.rest);
@@ -5058,7 +5058,7 @@ if (gs) {
 var S = v.stage === 'guess' && this.next();
 gs.classList.toggle('hidden', !S);
 if (S) o.choices(S).forEach(function (ch) {
-var b = add(gs, ch.label, ch.off ? 'wrong' : '', function () { self.guess(ch.id); });
+var b = add(gs, ch.label, ch.cls || (ch.off ? 'wrong' : ''), function () { self.guess(ch.id); });
 if (ch.off) b.disabled = true;
 });
 }
@@ -6585,8 +6585,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.121.0';
+GG.VERSION = '1.121.1';
 GG.CHANGELOG = [
+{
+v: '1.121.1', title: 'A smaller game, part seven',
+lines: [
+'Four more tables, the pulley lift, the gear train, the change-back table and the pepper dish, each carried its own copy of the same lines for keeping score, saving and showing the buttons.',
+'Now they share the one copy too, so the game is about 17 kilobytes smaller. They say and save exactly what they did before.'
+]
+},
 {
 v: '1.121.0', title: 'Separating mixtures',
 lines: [
@@ -71797,7 +71804,6 @@ void TB;
 var TAU = Math.PI * 2;
 var WAIT = 795;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_GUESS = 1;
 var SAYS = {
 pepper: [{ id: 'move', name: 'The pepper will rush away' }, { id: 'stay', name: 'The pepper will stay put' }],
 pin: [{ id: 'float', name: 'It will float' }, { id: 'sink', name: 'It will sink' }]
@@ -71853,7 +71859,6 @@ GG.PEPPER_FACTS = [
 'Small insects with long legs, like pond skaters (also called water striders), can walk about on top of water.',
 'Try it with a grown-up: sprinkle ground pepper on a plate of water, then touch the middle with a toothpick dipped in washing-up liquid. Keep the pepper away from your eyes, and wash your hands afterwards.'
 ];
-function day() { return GG.Time ? GG.Time.day : 0; }
 function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
 function optsOf(R) { return SAYS[R.fam]; }
@@ -71878,20 +71883,6 @@ var PP = GG.Pepper = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, pepper: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 TRIES: TRIES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD,
 rightGuess: rightGuess, order: order, optsOf: optsOf,
-data: function () {
-var d = GG.Save.data;
-if (!d.pepper || typeof d.pepper !== 'object') d.pepper = {};
-var s = d.pepper;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 25, -1180, 300, false, false); },
 at: function (x, y) {
@@ -71935,107 +71926,6 @@ var sx = x, sy = y - 46;
 c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
 c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
 }
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-pepper');
-var body = document.querySelector('#screen-pepper .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (id) {
-var v = this.v, R = this.nextTry();
-if (!v || v.stage !== 'guess' || !R || !this.canStart() || !optsOf(R).some(function (o) { return o.id === id; })) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[R.id] = id;
-GG.Save.save();
-v.stage = 'run'; v.run = R; v.runT0 = Date.now(); v.last = R.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, R = v && v.run;
-if (!v || !R || v.told) return;
-v.told = true;
-var right = this.got()[R.id] === rightGuess(R);
-v.said = (right ? 'Just as you said! ' : 'Not what you said. ') + R.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, R = v && v.run;
-if (!v || v.stage !== 'run' || !R) return;
-this.tell();
-v.run = null;
-if (!this.nextTry()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === 4, pay = PAY_DAY + (all ? PAY_GUESS : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var R = this.nextTry(), G0 = this.got(), n = R ? order().filter(function (T) { return T.id in G0; }).length + 1 : 0;
-var ask = R ? ' Try ' + n + ' of 4: ' + R.set + ' What will happen?' : '';
-if (v.stage === 'run') this.say('Watch closely\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about surface tension:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about surface tension:' : 'Those were today\u2019s tries. Come back tomorrow to try the pepper dish again.');
-this.renderButtons();
-var note = GG.$('pp-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days of tries: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('pp-facts');
-if (fl && !fl.children.length) GG.PEPPER_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('pp-guess'), pick = GG.$('pp-pick'), acts = GG.$('pp-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var R = v.stage === 'guess' ? this.nextTry() : null;
-gs.classList.toggle('hidden', !R);
-if (R) optsOf(R).forEach(function (G) { add(gs, G.name, '', function () { self.guess(G.id); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('pepper-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-pepper'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('pp-stage');
@@ -72139,8 +72029,17 @@ c.beginPath(); c.ellipse(DX + 107, DY + 18, 20 + 120 * act, 6 + 40 * act, 0, 0, 
 }
 }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(PP, {
+key: 'pepper', pre: 'pp', per: 4, order: order, qs: QS, facts: GG.PEPPER_FACTS, next: 'nextTry',
+right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
+choices: function (R) { return optsOf(R).map(function (G) { return { id: G.id, label: G.name }; }); },
+ask: function (n, R) { return 'Try ' + n + ' of 4: ' + R.set + ' What will happen?'; },
+run: 'Watch closely\u2026', more: 'And a question about surface tension:',
+rest: 'Those were today\u2019s tries. Come back tomorrow to try the pepper dish again.',
+done: function (n, pay) { return 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(PP, { key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 void PP;
 })(window.GG = window.GG || {});
@@ -76732,7 +76631,6 @@ void LV;
 var TAU = Math.PI * 2;
 var WAIT = 1245;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_RIGHT = 1;
 var SAYS = { cw: 'Clockwise', acw: 'Anticlockwise', half: 'Half a turn', one: 'One turn', two: 'Two turns', four: 'Four turns' };
 var PUZZLES = [
 { id: 'two', name: 'Two gears', teeth: [20, 20], ask: 'dir', opts: ['cw', 'acw'], right: 'acw',
@@ -76791,7 +76689,6 @@ GG.GEAR_FACTS = [
 'Gears are not only in bicycles and cars: lots of machines use them to turn things.'
 ];
 var COLS = ['#e8a030', '#4a90c8', '#6aa84f', '#c0504d'];
-function day() { return GG.Time ? GG.Time.day : 0; }
 function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
@@ -76830,20 +76727,6 @@ var GR = GG.Gears = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, gears: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, TURN: TURN, HOLD: HOLD,
 order: order, answerOf: answerOf, angles: angles, layout: layout, turnAt: turnAt,
-data: function () {
-var d = GG.Save.data;
-if (!d.gears || typeof d.gears !== 'object') d.gears = {};
-var s = d.gears;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextPuzzle: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].right) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 40, 300, 1180, 3, true, 2); },
 labelOf: function () { return ['TURN', 'gear train']; },
@@ -76868,108 +76751,6 @@ G3.forEach(function (g) { gearShape(c, g[0], g[1], g[2], 1.4, g[3], 0, g[4]); })
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-gears');
-var body = document.querySelector('#screen-gears .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (k) {
-var v = this.v, P = this.nextPuzzle();
-if (!v || v.stage !== 'guess' || !P || P.opts.indexOf(k) < 0 || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[P.id] = k;
-GG.Save.save();
-v.stage = 'run'; v.run = P; v.runT0 = Date.now(); v.last = P.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, P = v && v.run;
-if (!v || !P || v.told) return;
-v.told = true;
-var said = this.got()[P.id];
-v.said = (said === P.right ? 'Just as you said! ' : 'Not quite. ') + P.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, P = v && v.run;
-if (!v || v.stage !== 'run' || !P) return;
-this.tell();
-v.run = null;
-if (!this.nextPuzzle()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === 3, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var P = this.nextPuzzle(), G0 = this.got(), n = P ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = P ? (n === 1 ? ' The gears\u2019 teeth slot together, so turning the handle on the first gear turns them all. Say what will happen, then turn the handle and watch the red dots go round.' : '') +
-' Puzzle ' + n + ' of 3: ' + P.q : '';
-if (v.stage === 'run') this.say('Round goes the handle\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about gears:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about gears:' : 'Those were today\u2019s gear puzzles. Come back tomorrow for three more.');
-this.renderButtons();
-var note = GG.$('gr-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('gr-facts');
-if (fl && !fl.children.length) GG.GEAR_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('gr-guess'), pick = GG.$('gr-pick'), acts = GG.$('gr-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var P = v.stage === 'guess' && this.nextPuzzle();
-gs.classList.toggle('hidden', !P);
-if (P) P.opts.forEach(function (k) { add(gs, SAYS[k], P.opts.length === 2 ? 'half' : '', function () { self.guess(k); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('gears-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-gears'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('gr-stage');
@@ -77023,8 +76804,17 @@ if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b05
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(GR, {
+key: 'gears', pre: 'gr', per: 3, order: order, qs: QS, facts: GG.GEAR_FACTS, next: 'nextPuzzle',
+right: function (P) { return P.right; }, yes: 'Just as you said! ',
+choices: function (P) { return P.opts.map(function (k) { return { id: k, label: SAYS[k], cls: P.opts.length === 2 ? 'half' : '' }; }); },
+ask: function (n, P) { return (n === 1 ? 'The gears\u2019 teeth slot together, so turning the handle on the first gear turns them all. Say what will happen, then turn the handle and watch the red dots go round. ' : '') + 'Puzzle ' + n + ' of 3: ' + P.q; },
+run: 'Round goes the handle\u2026', more: 'And a question about gears:',
+rest: 'Those were today\u2019s gear puzzles. Come back tomorrow for three more.',
+done: function (n, pay) { return 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(GR, { key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 function fmtTurns(x) {
 var q = Math.round(x * 4), w = Math.floor(q / 4), f = q % 4, s = (w ? String(w) : '') + ['', '\u00bc', '\u00bd', '\u00be'][f];
@@ -77065,7 +76855,6 @@ void GR;
 var TAU = Math.PI * 2;
 var WAIT = 1275;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_RIGHT = 1;
 var LOAD = 40;
 var SAYS = { down: 'Down', up: 'Up', same: 'Just as hard', half: 'Half as hard', quarter: 'A quarter as hard',
 one: '1 metre', two: '2 metres', four: '4 metres' };
@@ -77123,7 +76912,6 @@ GG.PULLEY_FACTS = [
 'Forces are measured in newtons, named after Sir Isaac Newton. A force meter, or newton meter, measures them with a spring that stretches.',
 'Pulleys are not always hung from a ceiling. Lifts in tall buildings and garage doors often use them.'
 ];
-function day() { return GG.Time ? GG.Time.day : 0; }
 function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
@@ -77157,20 +76945,6 @@ var PU = GG.Pulley = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, pulley: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, PULL: PULL, HOLD: HOLD, LOAD: LOAD,
 order: order, answerOf: answerOf, pullOf: pullOf, layout: layout, liftAt: liftAt,
-data: function () {
-var d = GG.Save.data;
-if (!d.pulley || typeof d.pulley !== 'object') d.pulley = {};
-var s = d.pulley;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextPuzzle: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].right) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 41, -300, 1180, 3, true, 2); },
 labelOf: function () { return ['PULL', 'pulley lift']; },
@@ -77199,108 +76973,6 @@ c.fillStyle = '#c8643a'; c.fillRect(-11, -22, 5, 4); c.fillRect(-4, -22, 5, 4);
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-pulley');
-var body = document.querySelector('#screen-pulley .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (k) {
-var v = this.v, P = this.nextPuzzle();
-if (!v || v.stage !== 'guess' || !P || P.opts.indexOf(k) < 0 || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[P.id] = k;
-GG.Save.save();
-v.stage = 'run'; v.run = P; v.runT0 = Date.now(); v.last = P.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, P = v && v.run;
-if (!v || !P || v.told) return;
-v.told = true;
-var said = this.got()[P.id];
-v.said = (said === P.right ? 'Just as you said! ' : 'Not quite. ') + P.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, P = v && v.run;
-if (!v || v.stage !== 'run' || !P) return;
-this.tell();
-v.run = null;
-if (!this.nextPuzzle()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === 3, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all three pulley puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var P = this.nextPuzzle(), G0 = this.got(), n = P ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = P ? (n === 1 ? ' A pulley is a wheel with a rope running over it. Say what will happen, then pull the rope and watch the crate, the force meter and the coloured tags on the rope, one for each metre you pull.' : '') +
-' Puzzle ' + n + ' of 3: ' + P.q : '';
-if (v.stage === 'run') this.say('You pull the rope\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about pulleys:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about pulleys:' : 'Those were today\u2019s pulley puzzles. Come back tomorrow for three more.');
-this.renderButtons();
-var note = GG.$('pu-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days of pulley puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('pu-facts');
-if (fl && !fl.children.length) GG.PULLEY_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('pu-guess'), pick = GG.$('pu-pick'), acts = GG.$('pu-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var P = v.stage === 'guess' && this.nextPuzzle();
-gs.classList.toggle('hidden', !P);
-if (P) P.opts.forEach(function (k) { add(gs, SAYS[k], P.opts.length === 2 ? 'half' : '', function () { self.guess(k); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('pulley-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-pulley'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('pu-stage');
@@ -77387,8 +77059,17 @@ if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b05
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(PU, {
+key: 'pulley', pre: 'pu', per: 3, order: order, qs: QS, facts: GG.PULLEY_FACTS, next: 'nextPuzzle',
+right: function (P) { return P.right; }, yes: 'Just as you said! ',
+choices: function (P) { return P.opts.map(function (k) { return { id: k, label: SAYS[k], cls: P.opts.length === 2 ? 'half' : '' }; }); },
+ask: function (n, P) { return (n === 1 ? 'A pulley is a wheel with a rope running over it. Say what will happen, then pull the rope and watch the crate, the force meter and the coloured tags on the rope, one for each metre you pull. ' : '') + 'Puzzle ' + n + ' of 3: ' + P.q; },
+run: 'You pull the rope\u2026', more: 'And a question about pulleys:',
+rest: 'Those were today\u2019s pulley puzzles. Come back tomorrow for three more.',
+done: function (n, pay) { return 'That is all three pulley puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days of pulley puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(PU, { key: 'pulley', pre: 'pu', hint: 'Near here there is a tall frame with a pulley and a crate. How hard will you have to pull?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 function fmtM(x) { var r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : String(r)) + ' m'; }
 function wheel(c, x, y, r, low, a) {
@@ -77423,7 +77104,7 @@ void PU;
 var TAU = Math.PI * 2;
 var WAIT = 1305;
 var CW = 600, CH = 400;
-var PAY_DAY = 1, PAY_RIGHT = 1, PER_DAY = 4;
+var PER_DAY = 4;
 var CHANGES = [
 { id: 'ice', name: 'Ice cube', rev: true, what: 'An ice cube melts into a puddle of water.', did: 'melts', back: 'Freeze it',
 says: 'Yes! Melting is a change of state, and it can be undone: put the water in the freezer and it freezes back into ice. Ice and water are both water.' },
@@ -77475,7 +77156,6 @@ GG.CHANGE_FACTS = [
 'When vinegar meets bicarbonate of soda, the bubbles are a new material, carbon dioxide gas, not air. The carbon dioxide from bicarbonate of soda is what helps bread and cakes rise.',
 'Only try burning or heating things with a grown-up.'
 ];
-function day() { return GG.Time ? GG.Time.day : 0; }
 function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
@@ -77492,20 +77172,6 @@ var CN = GG.Changes = {
 v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, changes: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
 CHANGES: CHANGES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
 order: order,
-data: function () {
-var d = GG.Save.data;
-if (!d.changes || typeof d.changes !== 'object') d.changes = {};
-var s = d.changes;
-if (!s.q || typeof s.q !== 'object') s.q = {};
-if (!(s.days >= 0)) s.days = 0;
-if (!(s.right >= 0)) s.right = 0;
-if (!(s.best >= 0)) s.best = 0;
-if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-return s;
-},
-got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-nextChange: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === (O[i].rev ? 'yes' : 'no')) n++; return n; },
 spotReady: function () { return this._ticks >= WAIT; },
 spot: function () { return GG.tableSpot(this, 42, 300, -1180, 3, true, 2); },
 labelOf: function () { return ['TRY', 'change-back table']; },
@@ -77533,108 +77199,6 @@ c.fillStyle = '#a0522d'; c.fillRect(12.3, -23, 1.6, 8);
 }
 this._spr = cv;
 return cv;
-},
-open: function () {
-this.bind();
-this.open_ = true;
-this.fit();
-this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-this.render();
-GG.UI.open('screen-changes');
-var body = document.querySelector('#screen-changes .body');
-if (body) body.scrollTop = 0;
-this.loop();
-},
-still: function () { return this.v.stage !== 'run'; },
-guess: function (k) {
-var v = this.v, C = this.nextChange();
-if (!v || v.stage !== 'guess' || !C || !SAYS[k] || !this.canStart()) return;
-var D = this.data();
-if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-D.got[C.id] = k;
-GG.Save.save();
-v.stage = 'run'; v.run = C; v.runT0 = Date.now(); v.last = C.id; v.told = false;
-if (GG.Sfx.click) GG.Sfx.click();
-this.render();
-},
-tell: function () {
-var v = this.v, C = v && v.run;
-if (!v || !C || v.told) return;
-v.told = true;
-var said = this.got()[C.id];
-v.said = (said === (C.rev ? 'yes' : 'no') ? 'Right! ' : 'Not quite. ') + C.says;
-this.say(v.said);
-},
-finished: function () {
-var v = this.v, C = v && v.run;
-if (!v || v.stage !== 'run' || !C) return;
-this.tell();
-v.run = null;
-if (!this.nextChange()) this.finish();
-else v.stage = 'guess';
-this.render(true);
-},
-finish: function () {
-var v = this.v, D = this.data(), G = this.got();
-if (this.doneToday()) return;
-var n = this.score(G), all = n === PER_DAY, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-D.days++; D.day = day();
-if (all) D.right++;
-if (n > D.best) D.best = n;
-GG.Save.data.sparkles += pay;
-if (GG.Sfx.coin) GG.Sfx.coin();
-if (GG.UI.refreshHud) GG.UI.refreshHud();
-GG.Save.save();
-v.stage = 'done';
-v.said = (v.said ? v.said + ' ' : '') + 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.';
-},
-render: function (keepSay) {
-var v = this.v;
-if (!this.open_ || !v) return;
-var D = this.data();
-if (v.stage === 'done' && D.day === day() && !v.asked) {
-var Q = null, j;
-if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-v.asked = Q;
-}
-var C = this.nextChange(), G0 = this.got(), n = C ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-var ask = C ? (n === 1 ? ' Some changes can be undone, so the material goes back to how it was. Others make something new, and cannot. Look at each change, and say whether it can change back.' : '') +
-' Change ' + n + ' of 4: ' + C.what + ' Can it change back?' : '';
-if (v.stage === 'run') this.say(v.run && v.run.rev ? 'Changing it back\u2026' : 'Trying to change it back\u2026');
-else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about changes:' : '')));
-else if (v.stage === 'guess') this.say(ask.slice(1));
-else if (v.stage === 'done') this.say(v.asked ? 'And a question about changes:' : 'Those were today\u2019s four changes. Come back tomorrow for four more.');
-this.renderButtons();
-var note = GG.$('cn-note');
-if (note) {
-var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-note.textContent = 'Days at the change-back table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.';
-}
-var fl = GG.$('cn-facts');
-if (fl && !fl.children.length) GG.CHANGE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-},
-renderButtons: function () {
-var self = this, v = this.v;
-var gs = GG.$('cn-guess'), pick = GG.$('cn-pick'), acts = GG.$('cn-acts');
-[gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-if (gs) {
-var C = v.stage === 'guess' && this.nextChange();
-gs.classList.toggle('hidden', !C);
-if (C) ['yes', 'no'].forEach(function (k) { add(gs, SAYS[k], 'half', function () { self.guess(k); }); });
-}
-var Q = v.asked;
-if (pick) {
-pick.classList.toggle('hidden', !Q);
-if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-if (Q) GG.answerOrder('changes-q-' + Q.id, Q.opts.length).forEach(function (k) {
-var o = Q.opts[k];
-var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-b.disabled = !!v.wrong[k];
-});
-}
-if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-changes'); self.close(); });
-function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
 },
 draw: function () {
 var v = this.v, cv = GG.$('cn-stage');
@@ -77692,8 +77256,17 @@ if (done) { var ok = G[o2.id] === (o2.rev ? 'yes' : 'no'); c.fillStyle = ok ? '#
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
-init: function () { this.bind(); }
 };
+GG.pickTable(CN, {
+key: 'changes', pre: 'cn', per: PER_DAY, order: order, qs: QS, facts: GG.CHANGE_FACTS, next: 'nextChange',
+right: function (C) { return C.rev ? 'yes' : 'no'; },
+choices: function () { return ['yes', 'no'].map(function (k) { return { id: k, label: SAYS[k], cls: 'half' }; }); },
+ask: function (n, C) { return (n === 1 ? 'Some changes can be undone, so the material goes back to how it was. Others make something new, and cannot. Look at each change, and say whether it can change back. ' : '') + 'Change ' + n + ' of 4: ' + C.what + ' Can it change back?'; },
+run: function (S) { return S && S.rev ? 'Changing it back\u2026' : 'Trying to change it back\u2026'; }, more: 'And a question about changes:',
+rest: 'Those were today\u2019s four changes. Come back tomorrow for four more.',
+done: function (n, pay) { return 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
+note: function (D, qn) { return 'Days at the change-back table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+});
 GG.tableBase(CN, { key: 'changes', pre: 'cn', hint: 'Near here there is a table of things that change. Can they change back?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 var PY = 206;
 function panel(c, x, y, label) {

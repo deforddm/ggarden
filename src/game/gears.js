@@ -39,7 +39,6 @@
   /* garden frames before it works out where it stands, one slot after the lever lift */
   var WAIT = 1245;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_RIGHT = 1;
 
   /* the answers she can give */
   var SAYS = { cw: 'Clockwise', acw: 'Anticlockwise', half: 'Half a turn', one: 'One turn', two: 'Two turns', four: 'Four turns' };
@@ -105,7 +104,6 @@
   ];
 
   var COLS = ['#e8a030', '#4a90c8', '#6aa84f', '#c0504d'];
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
@@ -155,20 +153,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, gears: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, TURN: TURN, HOLD: HOLD,
     order: order, answerOf: answerOf, angles: angles, layout: layout, turnAt: turnAt,
-    data: function () {
-      var d = GG.Save.data;
-      if (!d.gears || typeof d.gears !== 'object') d.gears = {};
-      var s = d.gears;
-      if (!s.q || typeof s.q !== 'object') s.q = {};
-      if (!(s.days >= 0)) s.days = 0;
-      if (!(s.right >= 0)) s.right = 0;
-      if (!(s.best >= 0)) s.best = 0;
-      if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-      return s;
-    },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-    nextPuzzle: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-    score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].right) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 40, 300, 1180, 3, true, 2); },
@@ -197,113 +181,6 @@
       }
       this._spr = cv;
       return cv;
-    },
-
-    /* ---------- the card ---------- */
-    open: function () {
-      this.bind();
-      this.open_ = true;
-      this.fit();
-      this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-      this.render();
-      GG.UI.open('screen-gears');
-      var body = document.querySelector('#screen-gears .body');
-      if (body) body.scrollTop = 0;
-      this.loop();
-    },
-    /* nothing on the card is moving: the handle is not being turned */
-    still: function () { return this.v.stage !== 'run'; },
-
-    /* ---------- what she does ---------- */
-    guess: function (k) {
-      var v = this.v, P = this.nextPuzzle();
-      if (!v || v.stage !== 'guess' || !P || P.opts.indexOf(k) < 0 || !this.canStart()) return;
-      var D = this.data();
-      if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-      D.got[P.id] = k;
-      GG.Save.save();
-      v.stage = 'run'; v.run = P; v.runT0 = Date.now(); v.last = P.id; v.told = false;
-      if (GG.Sfx.click) GG.Sfx.click();
-      this.render();
-    },
-    tell: function () {
-      var v = this.v, P = v && v.run;
-      if (!v || !P || v.told) return;
-      v.told = true;
-      var said = this.got()[P.id];
-      v.said = (said === P.right ? 'Just as you said! ' : 'Not quite. ') + P.says;
-      this.say(v.said);
-    },
-    finished: function () {
-      var v = this.v, P = v && v.run;
-      if (!v || v.stage !== 'run' || !P) return;
-      this.tell();
-      v.run = null;
-      if (!this.nextPuzzle()) this.finish();
-      else v.stage = 'guess';
-      this.render(true);
-    },
-    finish: function () {
-      var v = this.v, D = this.data(), G = this.got();
-      if (this.doneToday()) return;
-      var n = this.score(G), all = n === 3, pay = PAY_DAY + (all ? PAY_RIGHT : 0);
-      D.days++; D.day = day();
-      if (all) D.right++;
-      if (n > D.best) D.best = n;
-      GG.Save.data.sparkles += pay;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.stage = 'done';
-      v.said = (v.said ? v.said + ' ' : '') + 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-    },
-    render: function (keepSay) {
-      var v = this.v;
-      if (!this.open_ || !v) return;
-      var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
-      var P = this.nextPuzzle(), G0 = this.got(), n = P ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
-      var ask = P ? (n === 1 ? ' The gears\u2019 teeth slot together, so turning the handle on the first gear turns them all. Say what will happen, then turn the handle and watch the red dots go round.' : '') +
-        ' Puzzle ' + n + ' of 3: ' + P.q : '';
-      if (v.stage === 'run') this.say('Round goes the handle\u2026');
-      else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about gears:' : '')));
-      else if (v.stage === 'guess') this.say(ask.slice(1));
-      else if (v.stage === 'done') this.say(v.asked ? 'And a question about gears:' : 'Those were today\u2019s gear puzzles. Come back tomorrow for three more.');
-      this.renderButtons();
-      var note = GG.$('gr-note');
-      if (note) {
-        var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-        note.textContent = 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-      }
-      var fl = GG.$('gr-facts');
-      if (fl && !fl.children.length) GG.GEAR_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-    },
-    renderButtons: function () {
-      var self = this, v = this.v;
-      var gs = GG.$('gr-guess'), pick = GG.$('gr-pick'), acts = GG.$('gr-acts');
-      [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-      if (gs) {
-        var P = v.stage === 'guess' && this.nextPuzzle();
-        gs.classList.toggle('hidden', !P);
-        if (P) P.opts.forEach(function (k) { add(gs, SAYS[k], P.opts.length === 2 ? 'half' : '', function () { self.guess(k); }); });
-      }
-      var Q = v.asked;
-      if (pick) {
-        pick.classList.toggle('hidden', !Q);
-        if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) GG.answerOrder('gears-q-' + Q.id, Q.opts.length).forEach(function (k) {
-          var o = Q.opts[k];
-          var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-          b.disabled = !!v.wrong[k];
-        });
-      }
-      if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-gears'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('gr-stage');
@@ -363,8 +240,17 @@
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
-    init: function () { this.bind(); }
   };
+  GG.pickTable(GR, {
+    key: 'gears', pre: 'gr', per: 3, order: order, qs: QS, facts: GG.GEAR_FACTS, next: 'nextPuzzle',
+    right: function (P) { return P.right; }, yes: 'Just as you said! ',
+    choices: function (P) { return P.opts.map(function (k) { return { id: k, label: SAYS[k], cls: P.opts.length === 2 ? 'half' : '' }; }); },
+    ask: function (n, P) { return (n === 1 ? 'The gears\u2019 teeth slot together, so turning the handle on the first gear turns them all. Say what will happen, then turn the handle and watch the red dots go round. ' : '') + 'Puzzle ' + n + ' of 3: ' + P.q; },
+    run: 'Round goes the handle\u2026', more: 'And a question about gears:',
+    rest: 'Those were today\u2019s gear puzzles. Come back tomorrow for three more.',
+    done: function (n, pay) { return 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    note: function (D, qn) { return 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+  });
   GG.tableBase(GR, { key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* how far a gear has gone round, in words: whole turns and quarters */
