@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.123.1';
+  GG.VERSION = '1.124.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.124.0', title: 'Go there',
+      lines: [
+        'Some of the things to do are a long walk away, and it is easy to get lost on the way.',
+        'Now each one in the list of Things to do today in the Garden Menu has a Go button. Tap it and you walk there by yourself, round the trees and ponds, and stop right in front of it.',
+        'To stop on the way, move the stick, press a key or tap anywhere, and you are in charge again.'
+      ]
+    },
     {
       v: '1.123.1', title: 'Where to find things',
       lines: [

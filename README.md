@@ -2199,6 +2199,13 @@ checks something happens.
   Taiga', 'on Shell Beach' or 'in Bird Town'), and the list adds it to a
   waiting row's direction when it is 400 px or more away.
   `tests19351/todayplace.js` (outside the repo).
+* **Go there (v1.124.0)** - a waiting row in Things to do today that is
+  80 px or more away gets a Go button. `GG.Today.guideTo(k)` walks there in
+  legs of up to about 420 px with `Input.walkTo`, ending at the station's
+  `front()`; `goStep` runs first in each tick, pauses while a panel is open,
+  and stops on the stick, a key, a tap or a jump in frames (going indoors).
+  After two legs with no progress it stops and says so.
+  `tests19360/gothere.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

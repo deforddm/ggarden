@@ -51,6 +51,7 @@
     badge: function (k) { return levelOf(this.days(k)); },
     /* a few times a second at most: which have been done today */
     tick: function (dt) {
+      if (this._go) this.goStep();
       this._t = (this._t || 0) + dt;
       if (this._t < 1.5) return;
       this._t = 0;
@@ -122,6 +123,17 @@
           var B = levelOf(r.days), N = nextOf(r.days);
           var m = GG.el('span', 'medal ' + (B ? B[1] : 'none'), r.days ? String(r.days) : '');
           m.title = B ? B[2] + ' badge: done on ' + r.days + ' days' : 'Done on ' + r.days + (r.days === 1 ? ' day' : ' days') + ', no badge yet';
+          /* v1.124: walk there */
+          if (r.d >= 80 && (r.todo || r.later)) {
+            var go = GG.el('button', 'go', 'Go');
+            go.setAttribute('aria-label', 'Walk to ' + r.name);
+            go.addEventListener('click', function () {
+              if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+              GG.UI.close('screen-today');
+              if (GG.Today.guideTo(r.k)) GG.UI.toast('Off to ' + r.name + '! Move or tap anywhere to stop.', 3600);
+            });
+            li.appendChild(go);
+          }
           if (B || r.days) li.appendChild(m);
           if (N) t.appendChild(GG.el('span', 'next', (N[0] - r.days) + ' more ' + (N[0] - r.days === 1 ? 'day' : 'days') + ' for a ' + N[1] + ' badge'));
           else t.appendChild(GG.el('span', 'next', 'Gold badge: done on ' + r.days + ' days'));
@@ -142,6 +154,59 @@
         if (s) out.push({ k: k, x: s.x, y: s.y });
       });
       return out;
+    },
+    /* v1.124: Go there. A tap on a row's Go button walks her all the way
+       to that thing to do, a leg of about 400 px at a time (each leg finds
+       its own way round trees with the tap-to-walk route finder), and stops
+       at the front of it, where its button shows. She can take over at any
+       moment with the stick, the keys or a tap of her own. If two legs in a
+       row bring her no nearer (a river with no bridge in reach, say), she
+       stops and is told so. */
+    guideTo: function (k) {
+      var S = GG[k];
+      if (!S || !S.front || !S.spotReady || !S.spotReady()) return false;
+      var f = S.front();
+      this._go = { k: k, x: f.x, y: f.y, leg: null, best: 1e9, fails: 0, f: GG.frameNo | 0 };
+      return true;
+    },
+    going: function () { return this._go ? this._go.k : null; },
+    stopGoing: function () { this._go = null; },
+    goStep: function () {
+      var G = this._go, I = GG.Input, P = GG.Player;
+      if (!G || !I || !P) return;
+      var f = GG.frameNo | 0;
+      /* she went indoors or into a cave and came out again: forget it */
+      if (f - G.f > 5) { this._go = null; return; }
+      G.f = f;
+      var keyed = false;
+      for (var kk in I.keys) if (I.keys[kk]) keyed = true;
+      if ((I.stick && I.stick.active) || keyed || (I.moveTarget && I.moveTarget !== G.leg)) { this._go = null; return; }
+      if (I.moveTarget) return;
+      if (GG.UI && GG.UI.anyOpen && GG.UI.anyOpen()) return;
+      var dx = G.x - P.x, dy = G.y - P.y, D = Math.sqrt(dx * dx + dy * dy);
+      if (D < 24) { this._go = null; return; }
+      if (G.leg) G.fails = D > G.best - 60 ? G.fails + 1 : 0;
+      if (D < G.best) G.best = D;
+      if (G.fails >= 2) {
+        this._go = null;
+        GG.UI.toast('I can\u2019t find the way there from here. Try walking round a different way.', 4200);
+        return;
+      }
+      var L = D <= 520 ? { x: G.x, y: G.y } : this.legPoint(P, G, D);
+      I.walkTo(L.x, L.y);
+      G.leg = I.moveTarget;
+    },
+    /* the end of the next leg: about 420 px on towards it, turned a little
+       either way, or shortened, if that spot is in a tree, a rock or water */
+    legPoint: function (P, G, D) {
+      var B = GG.Input.blockedFn, ux = (G.x - P.x) / D, uy = (G.y - P.y) / D;
+      var lens = [420, 320, 220], angs = [0, 0.26, -0.26, 0.52, -0.52, 0.79, -0.79];
+      for (var i = 0; i < lens.length; i++) for (var j = 0; j < angs.length; j++) {
+        var cs = Math.cos(angs[j]), sn = Math.sin(angs[j]);
+        var x = P.x + (ux * cs - uy * sn) * lens[i], y = P.y + (ux * sn + uy * cs) * lens[i];
+        if (!B || !B(x, y, 14)) return { x: x, y: y };
+      }
+      return { x: P.x + ux * 420, y: P.y + uy * 420 };
     },
     init: function () {
       var self = this, b = GG.$('menu-today');
