@@ -617,6 +617,23 @@
       <footer><button class="btn primary grow" data-close="screen-blubber">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.84: the cabbage colour test (src/game/cabbage.js fills it) -->
+  <div class="panel hidden" id="screen-cabbage">
+    <div class="sheet">
+      <header><h2>The Cabbage Colour Test</h2><button class="x" data-close="screen-cabbage">&times;</button></header>
+      <div class="body">
+        <canvas id="cb-stage" width="600" height="400"></canvas>
+        <div id="cb-say"></div>
+        <div id="cb-guess" class="hidden"></div>
+        <div id="cb-pick" class="hidden"></div>
+        <div id="cb-acts"></div>
+        <div class="note" id="cb-note"></div>
+        <div class="favhead">Acids, alkalis and cabbage</div>
+        <ul id="cb-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-cabbage">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.80: spore prints (src/game/spores.js fills it) -->
   <div class="panel hidden" id="screen-spores">
     <div class="sheet">
@@ -1595,6 +1612,7 @@
 <script src="src/game/soil.js"></script>
 <script src="src/game/melt.js"></script>
 <script src="src/game/blubber.js"></script>
+<script src="src/game/cabbage.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

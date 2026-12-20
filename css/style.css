@@ -1617,6 +1617,23 @@ ul.tips li{margin-bottom:3px}
 #bg-note{margin:0 2px 8px}
 #bg-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #bg-facts li{margin-bottom:4px}
+#cb-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#efe6d2;-webkit-user-select:none;user-select:none}
+#cb-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#cb-make,#cb-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cb-make .btn{flex:1 1 30%}
+#cb-make .btn.wide{flex:1 1 100%}
+#cb-make .btn.on{box-shadow:0 0 0 3px #f0b030}
+#cb-guess .btn{flex:1 1 45%;text-align:left}
+#cb-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#cb-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cb-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#cb-pick .btn{flex:1 1 100%}
+#cb-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#cb-acts{display:flex;gap:6px;margin:2px 0 10px}
+#cb-acts .btn{flex:1 1 0}
+#cb-note{margin:0 2px 8px}
+#cb-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#cb-facts li{margin-bottom:4px}
 /* v1.78: the bottle band */
 #bb-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f3e6cc;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #bb-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

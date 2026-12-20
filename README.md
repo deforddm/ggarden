@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.83.1)
+## Since v1.24 (to v1.84.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1211,6 +1211,21 @@ checks something happens.
   garden's scale (reading the save without tidying it). Same paintings at
   the same scale, so the frames are identical; the first garden frame went
   from about 40 ms to 36 (five runs each, `/tmp/firstwrap.js`).
+* **The cabbage colour test (v1.84.0)** - `src/game/cabbage.js`,
+  `GG.Cabbage`. A table with a jug of red cabbage water, five glasses and
+  five bottles (lemon juice and vinegar turn it red, plain water leaves it
+  purple, baking powder water blue-green, washing powder water
+  green-yellow). Found like the other stations (nineteenth in
+  `GG.STATIONS`, `stationStamp(18)`, half the usual distance and 400 px
+  from the seed tower), but the ring round the house had no room left at
+  that distance, so when the usual 360-1100 px ring has no spot it looks on
+  further out, 1100-1340 px, in the same order (`outerRing()`). Seed-7
+  world: -160,1120 (the meadow south of the house, by the beach), worked
+  out at 585 garden frames (or on the title). Each day a guess for every
+  bottle, then the splash; +1 a rainbow, +1 for four or more right
+  (`GOOD`), +1 for one question a day (seven). Card ids `cb-`. Sources in
+  the file (Royal Society of Chemistry; Science Buddies; Science World).
+  `tests184/cabbage.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

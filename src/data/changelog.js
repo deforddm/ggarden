@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.83.1';
+  GG.VERSION = '1.84.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.84.0', title: 'The cabbage colour test',
+      lines: [
+        'South of your house, past the blubber glove and close to the beach, there is a little table with a jug of purple cabbage water, five glasses and five bottles: lemon juice, vinegar, plain water, baking powder water and washing powder water.',
+        'Every glass gets some purple cabbage water. Then, one bottle at a time, say what colour you think it will turn the cabbage water, and add a splash. Acids like lemon juice turn it red, alkalis turn it blue-green or green-yellow, and plain water leaves it purple.',
+        'Each day\u2019s rainbow is worth a sparkle, getting at least four of the five colours right is worth one more, and afterwards there is a question about acids and alkalis, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.83.1', title: 'Pictures ready before you play',
       lines: [
