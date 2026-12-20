@@ -2119,6 +2119,17 @@ checks something happens.
   three were right, +1 for one question a day (seven). Card ids `ld-`, on
   the `FREE` list, in the notebook's light and sound topic. Sources in the
   file (Oak National Academy). `tests19300/loudness.js` (outside the repo).
+* **A smaller game, part six (v1.120.1)** - nine more tables moved onto
+  `GG.pickTable`: the ramp race, magnet, torch, soak, dissolve, bulb,
+  chroma, tub and cup telephone. `pickTable` takes three more options for
+  them: `yes` and `no` (the start of what it says after a try; default
+  'Right! ' and 'Not quite. '; these nine say 'Just as you said! ' and
+  'Not what you said. ') and `qkey` (the `GG.answerOrder` key before a
+  question's id; default `key + '-q-'`, the cup telephone's is 'tele-').
+  The converter is `conv6/conv.js` (outside the repo, using acorn); dist is
+  about 39 KB smaller. `tests19310/picksame6.js` (outside the repo) plays
+  four days at each of the nine on the old and new builds and compares
+  every word, button and save: the same.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

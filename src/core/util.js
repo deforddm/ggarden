@@ -637,9 +637,13 @@
      run, more (before the question), rest, done(n, pay), note(D, qn)),
      facts (its notebook facts) and, if it has one, next (the old name of
      next(), kept for the tests and for its own drawing). The save is just
-     as it was. */
+     as it was. (v1.120.1) Nine more use it: the ramp race, magnet, torch,
+     soak, dissolve, bulb, colour detective, tub and cup telephone tables,
+     which say yes ('Just as you said! ') and no ('Not what you said. ') in
+     their own words, and the cup telephone keeps its questions' order
+     under its old name (qkey). */
   GG.pickTable = function (T, o) {
-    var SCREEN = 'screen-' + o.key, PER = o.per;
+    var SCREEN = 'screen-' + o.key, PER = o.per, YES = o.yes || 'Right! ', NO = o.no || 'Not quite. ', QK = o.qkey || o.key + '-q-';
     function day() { return GG.Time ? GG.Time.day : 0; }
     var def = {
       data: function () {
@@ -687,7 +691,7 @@
         var v = this.v, S = v && v.run;
         if (!v || !S || v.told) return;
         v.told = true;
-        v.said = (this.got()[S.id] === o.right(S) ? 'Right! ' : 'Not quite. ') + S.says;
+        v.said = (this.got()[S.id] === o.right(S) ? YES : NO) + S.says;
         this.say(v.said);
       },
       finished: function () {
@@ -751,7 +755,7 @@
         if (pick) {
           pick.classList.toggle('hidden', !Q);
           if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-          if (Q) GG.answerOrder(o.key + '-q-' + Q.id, Q.opts.length).forEach(function (k) {
+          if (Q) GG.answerOrder(QK + Q.id, Q.opts.length).forEach(function (k) {
             var b = add(pick, Q.opts[k], v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
             b.disabled = !!v.wrong[k];
           });

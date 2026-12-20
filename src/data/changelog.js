@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.120.0';
+  GG.VERSION = '1.120.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.120.1', title: 'A smaller game, part six',
+      lines: [
+        'Nine of the older tables, the ramp race, the magnet, the torch in the tent, the soaking test, the dissolving test, the bulb test, the colour detective, the floating tub and the cup telephone, each still carried its own copy of the same lines for keeping score, saving and showing the buttons.',
+        'Now they share the one copy the newest tables use, so the game is about 40 kilobytes smaller. They say and save exactly what they did before.'
+      ]
+    },
     {
       v: '1.120.0', title: 'Louder or quieter?',
       lines: [

@@ -47,7 +47,6 @@
   /* garden frames before it works out where it stands, one slot after the magnet test */
   var WAIT = 975;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_GUESS = 1;
 
   /* what she can say about a try */
   var GUESS = [
@@ -118,9 +117,7 @@
     'Try it with a grown-up: drip water onto kitchen roll, a sponge and a piece of plastic bag. Which soak it up, and which leave the drops on top?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
-  function guessOf(id) { for (var i = 0; i < GUESS.length; i++) if (GUESS[i].id === id) return GUESS[i]; return null; }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three, in a new order every day, with at least one that soaks
      the water up and one that does not */
@@ -170,20 +167,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, soak: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, DROPT: DROPT, FALL: FALL, LAND: LAND,
     rightGuess: rightGuess, order: order, dropAt: dropAt, patchAt: patchAt, beadAt: beadAt, topOf: topOf,
-    data: function () {
-      var d = GG.Save.data;
-      if (!d.soak || typeof d.soak !== 'object') d.soak = {};
-      var s = d.soak;
-      if (!s.q || typeof s.q !== 'object') s.q = {};
-      if (!(s.days >= 0)) s.days = 0;
-      if (!(s.right >= 0)) s.right = 0;
-      if (!(s.best >= 0)) s.best = 0;
-      if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
-      return s;
-    },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
-    nextTry: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-    score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 31, -1180, 300, true, false, true); },
@@ -221,114 +204,6 @@
       }
       this._spr = cv;
       return cv;
-    },
-
-    /* ---------- the card ---------- */
-    open: function () {
-      this.bind();
-      this.open_ = true;
-      this.fit();
-      this.v = { stage: this.doneToday() ? 'done' : 'guess', run: null, runT0: 0, last: null, said: null, asked: null, wrong: {} };
-      this.render();
-      GG.UI.open('screen-soak');
-      var body = document.querySelector('#screen-soak .body');
-      if (body) body.scrollTop = 0;
-      this.loop();
-    },
-    /* nothing on the card is moving: no try on (when one ends, the picture holds how it ended) */
-    still: function () { return this.v.stage !== 'run'; },
-
-    /* ---------- what she does ---------- */
-    guess: function (id) {
-      var v = this.v, R = this.nextTry();
-      if (!v || v.stage !== 'guess' || !R || !guessOf(id) || !this.canStart()) return;
-      var D = this.data();
-      if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
-      D.got[R.id] = id;
-      GG.Save.save();
-      v.stage = 'run'; v.run = R; v.runT0 = Date.now(); v.last = R.id; v.told = false;
-      if (GG.Sfx.click) GG.Sfx.click();
-      this.render();
-    },
-    /* the try has just ended: say how it went, while the picture holds the end */
-    tell: function () {
-      var v = this.v, R = v && v.run;
-      if (!v || !R || v.told) return;
-      v.told = true;
-      var right = this.got()[R.id] === rightGuess(R);
-      v.said = (right ? 'Just as you said! ' : 'Not what you said. ') + R.says;
-      this.say(v.said);
-    },
-    /* a moment later: on to the next try, or the end */
-    finished: function () {
-      var v = this.v, R = v && v.run;
-      if (!v || v.stage !== 'run' || !R) return;
-      this.tell();
-      v.run = null;
-      if (!this.nextTry()) this.finish();
-      else v.stage = 'guess';
-      this.render(true);
-    },
-    finish: function () {
-      var v = this.v, D = this.data(), G = this.got();
-      if (this.doneToday()) return;
-      var n = this.score(G), all = n === 3, pay = PAY_DAY + (all ? PAY_GUESS : 0);
-      D.days++; D.day = day();
-      if (all) D.right++;
-      if (n > D.best) D.best = n;
-      GG.Save.data.sparkles += pay;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.stage = 'done';
-      v.said = (v.said ? v.said + ' ' : '') + 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.';
-    },
-    render: function (keepSay) {
-      var v = this.v;
-      if (!this.open_ || !v) return;
-      var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
-      var R = this.nextTry(), G0 = this.got(), n = R ? order().filter(function (T) { return T.id in G0; }).length + 1 : 0;
-      var ask = R ? (n === 1 ? ' The dropper is full of water with a little blue food colouring in it, so it shows. Each try, a square of something is put on the saucer and three drops fall on it.' : '') + ' Try ' + n + ' of 3: ' + R.set + ' Will it soak the water up, or will the drops stay on top?' : '';
-      if (v.stage === 'run') this.say('Drip, drip, drip\u2026');
-      else if (keepSay && v.said) this.say(v.said + (v.stage === 'guess' ? ask : (v.asked ? ' And a question about soaking up:' : '')));
-      else if (v.stage === 'guess') this.say(ask.slice(1));
-      else if (v.stage === 'done') this.say(v.asked ? 'And a question about soaking up:' : 'Those were today\u2019s tries. Come back tomorrow to test three more things.');
-      this.renderButtons();
-      var note = GG.$('ab-note');
-      if (note) {
-        var qn = QS.filter(function (q) { return D.q[q.id]; }).length;
-        note.textContent = 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.';
-      }
-      var fl = GG.$('ab-facts');
-      if (fl && !fl.children.length) GG.SOAK_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
-    },
-    renderButtons: function () {
-      var self = this, v = this.v;
-      var gs = GG.$('ab-guess'), pick = GG.$('ab-pick'), acts = GG.$('ab-acts');
-      [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
-      if (gs) {
-        var show = v.stage === 'guess' && this.nextTry();
-        gs.classList.toggle('hidden', !show);
-        if (show) GUESS.forEach(function (G) { add(gs, G.name, '', function () { self.guess(G.id); }); });
-      }
-      var Q = v.asked;
-      if (pick) {
-        pick.classList.toggle('hidden', !Q);
-        if (Q) pick.appendChild(GG.el('div', 'q', Q.q));
-        if (Q) GG.answerOrder('soak-q-' + Q.id, Q.opts.length).forEach(function (k) {
-          var o = Q.opts[k];
-          var b = add(pick, o, v.wrong[k] ? 'wrong' : '', function () { self.answer(k); });
-          b.disabled = !!v.wrong[k];
-        });
-      }
-      if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-soak'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('ab-stage');
@@ -418,8 +293,17 @@
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
-    init: function () { this.bind(); }
   };
+  GG.pickTable(SK, {
+    key: 'soak', pre: 'ab', per: 3, order: order, qs: QS, facts: GG.SOAK_FACTS, next: 'nextTry',
+    right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
+    choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
+    ask: function (n, R) { return (n === 1 ? 'The dropper is full of water with a little blue food colouring in it, so it shows. Each try, a square of something is put on the saucer and three drops fall on it. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' Will it soak the water up, or will the drops stay on top?'; },
+    run: 'Drip, drip, drip\u2026', more: 'And a question about soaking up:',
+    rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
+    done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+  });
   GG.tableBase(SK, { key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
