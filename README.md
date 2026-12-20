@@ -1949,6 +1949,22 @@ checks something happens.
   a day does not change her quiz. It reads the save with `peek()`, so
   opening the notebook still saves nothing. The new-page note names the
   page's topic. `tests19231/quizmix.js` (outside the repo).
+* **Can it change back? (v1.114)** - `GG.Changes` (`src/game/changes.js`):
+  seven `CHANGES` (`rev` true or false, `what`, `did`, `back` for the ones
+  that can be undone, `says`): an ice cube melting, salt dissolving, sand
+  mixed into water and water evaporating from a pan (freezing, evaporating,
+  sieving and condensing undo them), and paper burning, a nail rusting and
+  vinegar on bicarbonate of soda (new materials). Each day four
+  (`GG.answerOrder('changes-order', 7)`, two of each kind); she sees the
+  before and after, says yes or no, then for 3 s watches it change back
+  (`back()`) or a cross over the arrow. `GG.tableSpot(this, 42, 300, -1180,
+  3, true, 2)`. Seed-7 world: -1520,1440 (south-west of the house, in the
+  meadow just south of the Cattail Marsh, 482 px from the shape race),
+  worked out at 1305 garden frames. +1 a day's four, +1 when all four were
+  right, +1 for one question a day (seven). Card ids `cn-`, on the `FREE`
+  list, and in the notebook's materials topic. Sources in the file (Oak
+  National Academy; Royal Society of Chemistry). `tests19240/changes.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

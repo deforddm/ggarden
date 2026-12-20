@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.113.1';
+  GG.VERSION = '1.114.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.114.0', title: 'Can it change back?',
+      lines: [
+        'Far to the south-west of your house, past the shape race, in the meadow just south of the Cattail Marsh, there is a table of things that change: an ice cube that melts, salt that dissolves, sand stirred into water, a pan of water turning into steam, a strip of paper that burns, a nail that goes rusty, and vinegar that fizzes on bicarbonate of soda.',
+        'Every day there are four changes to look at. Say whether each one can change back, then watch: some can be undone, by freezing, evaporating, sieving or condensing, and some make a new material that cannot be turned back.',
+        'Each day\u2019s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about changes, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.113.1', title: 'A quiz with more variety',
       lines: [

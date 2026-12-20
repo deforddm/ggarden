@@ -2265,3 +2265,19 @@ ul.tips li{margin-bottom:3px}
 #pu-note{margin:0 2px 8px}
 #pu-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pu-facts li{margin-bottom:4px}
+#cn-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d2a873;-webkit-user-select:none;user-select:none}
+#cn-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#cn-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cn-guess .btn{flex:1 1 30%}
+#cn-guess .btn.wide{flex:1 1 100%}
+#cn-guess .btn.half{flex:1 1 40%}
+#cn-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#cn-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cn-pick .q{flex:1 1 100%;font-size:14px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#cn-pick .btn{flex:1 1 100%}
+#cn-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#cn-acts{display:flex;gap:6px;margin:2px 0 10px}
+#cn-acts .btn{flex:1 1 0}
+#cn-note{margin:0 2px 8px}
+#cn-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#cn-facts li{margin-bottom:4px}
