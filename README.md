@@ -1686,6 +1686,23 @@ checks something happens.
   out yet; the soak test moves 20 px, to -160,-1460 on seed 7); the ramp
   race, bulb tester, dissolving glass and magnet test keep their spots.
   `tests19132/widebins.js` (outside the repo).
+* **The mirror puzzle (v1.104)** - `GG.Mirror` (`src/game/mirror.js`): a
+  7 x 4 board with a torch at the left of one row, a star card, cardboard
+  boxes and mirrors on stands that turn between / and \ on a tap (on the
+  board, or the Turn mirror buttons). Nine puzzles (`LEVELS`), three each
+  with one, two and three mirrors; each day one of each, easiest first
+  (`GG.answerOrder('mirror-' + tier, 3)`). `trace(L, st)` follows the beam
+  square by square (a quarter turn at each mirror: the same angle out as
+  in) until it leaves the board, meets a box or lands on the star;
+  `fewest(L, st)` is the fewest turns that light the star (every puzzle
+  needs each of its mirrors turned once). Found with `GG.tableSpot(this,
+  33, -300, -1180, true, true, true)`. Seed-7 world: -480,-1420 (north of
+  the house, in the meadow, 161 px from the bulb tester and 206 px from
+  the torch test), worked out at 1035 garden frames. +1 a day's puzzles,
+  +1 when all three took the fewest turns, +1 for one question a day
+  (seven). Card ids `rf-`, and on the `FREE` list. Sources in the file
+  (Oak National Academy, two lessons). `tests19140/mirror.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

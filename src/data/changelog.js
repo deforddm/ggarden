@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.103.2';
+  GG.VERSION = '1.104.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.104.0', title: 'The mirror puzzle',
+      lines: [
+        'In the meadow far to the north of your house, between the bulb tester and the torch test, there is a table with a board on it: a torch, a gold star card, some cardboard boxes in the way, and little mirrors on stands.',
+        'Every day there are three puzzles: an easy one with one mirror, a harder one with two and the hardest with three. Tap a mirror to turn it, and bounce the torch\u2019s light on to the star.',
+        'It is all about how light travels in straight lines and bounces off mirrors at the same angle as it hits them. Each day\u2019s three puzzles are worth a sparkle, doing all three with the fewest turns of the mirrors is worth one more, and afterwards there is a question about light, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.103.2', title: 'Clearer spots far from the house',
       lines: [

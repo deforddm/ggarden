@@ -866,6 +866,23 @@
       <footer><button class="btn primary grow" data-close="screen-torch">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.104: the mirror puzzle (src/game/mirror.js fills it) -->
+  <div class="panel hidden" id="screen-mirror">
+    <div class="sheet">
+      <header><h2>The Mirror Puzzle</h2><button class="x" data-close="screen-mirror">&times;</button></header>
+      <div class="body">
+        <canvas id="rf-stage" width="600" height="400"></canvas>
+        <div id="rf-say"></div>
+        <div id="rf-guess" class="hidden"></div>
+        <div id="rf-pick" class="hidden"></div>
+        <div id="rf-acts"></div>
+        <div class="note" id="rf-note"></div>
+        <div class="favhead">How light is reflected</div>
+        <ul id="rf-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-mirror">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1910,6 +1927,7 @@
   <script src="src/game/magnet.js"></script>
   <script src="src/game/soak.js"></script>
   <script src="src/game/torch.js"></script>
+  <script src="src/game/mirror.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
