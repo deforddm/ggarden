@@ -1602,6 +1602,14 @@ checks something happens.
   `FREE` list. Sources in the file (Science Sparks; Science World;
   Scientific American with Science Buddies). `tests19100/dissolve.js`
   (outside the repo).
+* **Updates on the title (v1.100.1)** - `showUpdate()` puts a waiting
+  version in straight away (`applyUpdate(null, true)`: `SKIP_WAITING`, then
+  the reload on `controllerchange`) when the game has not started and no
+  panel but the title is open; it saves nothing first, as nothing has
+  changed. `sessionStorage['gg-auto-update']` keeps it to once every two
+  minutes, so a version that will not take cannot keep reloading the page.
+  While she is playing, the bar and the menu's Update button wait for her,
+  as in v1.97.2. `tests19101/autoupdate.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

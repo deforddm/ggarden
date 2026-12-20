@@ -2252,6 +2252,11 @@
   function showUpdate() {
     if (updateReady) return;
     updateReady = true;
+    /* v1.100.1: still on the title with nothing else open, a new version is
+       put in straight away (the page starts again on it), since nothing is
+       lost there; once she is playing it waits for the Update button. At
+       most once every two minutes, in case the new version will not take. */
+    if (!started && GG.UI.openPanels.every(function (p) { return p === 'screen-title'; }) && autoUpdateOk()) { applyUpdate(null, true); return; }
     var bar = $('update-bar');
     if (bar) { bar.hidden = false; drawUpdateIcon(); }
     var mb = $('menu-update');
@@ -2260,11 +2265,22 @@
     if (started) GG.UI.toast('An update is ready! It is in the menu.', 3200);
   }
 
-  function applyUpdate(btn) {
-    GG.Sfx.click();
-    GG.Save.data.clock = GG.Time.minutes;
-    GG.Save.data.day = GG.Time.day;
-    GG.Save.save();
+  function autoUpdateOk() {
+    try {
+      var t = +(window.sessionStorage.getItem('gg-auto-update') || 0);
+      if (Date.now() - t < 120000) return false;
+      window.sessionStorage.setItem('gg-auto-update', String(Date.now()));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function applyUpdate(btn, quiet) {
+    if (!quiet) {
+      GG.Sfx.click();
+      GG.Save.data.clock = GG.Time.minutes;
+      GG.Save.data.day = GG.Time.day;
+      GG.Save.save();
+    }
     updateAsked = true;
     if (btn) { btn.textContent = 'Updating\u2026'; btn.disabled = true; }
     if (swReg && swReg.waiting) swReg.waiting.postMessage({ type: 'SKIP_WAITING' });

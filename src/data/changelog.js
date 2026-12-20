@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.100.0';
+  GG.VERSION = '1.100.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.100.1', title: 'Updates on the title',
+      lines: [
+        'If a new version of the game arrives while the title is still showing, it now goes in straight away, and the game starts again on it in a moment. Nothing is lost, because you have not started playing yet.',
+        'Once you are playing, a new version still waits for you to tap Update, so the game never starts again in the middle of what you are doing.'
+      ]
+    },
     {
       v: '1.100.0', title: 'Will it dissolve?',
       lines: [
