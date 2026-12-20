@@ -1466,6 +1466,15 @@ checks something happens.
   frames at the very same moment, as the tests make, all draw. The
   terrarium's own loop skips such frames too. `tests1941/cardcap.js`
   (outside the repo).
+* **My science notebook (v1.95)** - `GG.Notebook` (`src/ui/notebook.js`),
+  opened from the Garden Menu (`menu-notebook`, panel `screen-notebook`).
+  One page for each station in `GG.STATIONS` she has tried (a badge day in
+  `GG.Today`, or one of its saved counts `days`, `n`, `rounds`, `walks`,
+  `races`, `dips` or `jars` above 0, or anything in `got`), holding that
+  station's own `*_FACTS` list, open and shut with `<details>`. Lines that
+  say how to try it at home are shown in italics and not counted as facts.
+  A fact to remember today is picked from her pages by the game day. It only
+  reads; nothing is saved. `tests1950/notebook.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

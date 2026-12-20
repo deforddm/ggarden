@@ -191,6 +191,7 @@
         <div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>. <b style="color:#1d8f7a">Teal dots</b> are things to do near your house that are waiting for you today.</div>
         <button class="btn grow" id="menu-favours" style="width:100%;margin-bottom:8px">Favour Board</button>
         <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">Things to do today</button>
+        <button class="btn grow" id="menu-notebook" style="width:100%;margin-bottom:8px">My science notebook</button>
         <button class="btn grow" id="menu-book" style="width:100%;margin-bottom:8px">Critter Compendium</button>
         <button class="btn grow" id="menu-char" style="width:100%;margin-bottom:8px">My character</button>
         <button class="btn grow" id="menu-help" style="width:100%;margin-bottom:8px">How to play</button>
@@ -198,6 +199,20 @@
         <button class="btn grow pink" id="menu-endguest" style="width:100%" hidden>Finish the visit</button>
       </div>
       <footer><button class="btn primary grow" data-close="screen-menu">Back to the garden</button></footer>
+    </div>
+  </div>
+
+  <!-- v1.95: my science notebook (src/ui/notebook.js fills it) -->
+  <div class="panel hidden" id="screen-notebook">
+    <div class="sheet">
+      <header><h2>My Science Notebook</h2><button class="x" data-close="screen-notebook">&times;</button></header>
+      <div class="body">
+        <div id="nb-head"></div>
+        <div id="nb-today" hidden></div>
+        <ul id="nb-list"></ul>
+        <div class="note">Every fact here comes from the card at that thing to do, where you can also see where each fact comes from.</div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-notebook">Back to the garden</button></footer>
     </div>
   </div>
 
@@ -1767,6 +1782,7 @@
 <script src="src/ui/sky.js"></script>
 <script src="src/ui/moondiary.js"></script>
   <script src="src/ui/today.js"></script>
+  <script src="src/ui/notebook.js"></script>
 <script src="src/game/sun.js"></script>
 <script src="src/game/favours.js"></script>
 <script src="src/main.js"></script>

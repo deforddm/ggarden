@@ -1,0 +1,103 @@
+/* Guin's Garden - v1.95: My Science Notebook.
+
+   A page in the Garden Menu that gathers up the facts from each of the
+   things to do near the house once she has tried it, so she can read back
+   over what she has found out without walking to each table. Things not
+   tried yet are counted but stay closed. At the top is one fact to remember
+   today, picked afresh each game day from the pages she has. Nothing here
+   changes the game: it only reads each thing's own facts and saved notes. */
+(function (GG) {
+  'use strict';
+
+  /* each thing to do and the list of facts its card shows */
+  var FACTS = {
+    IceArt: 'ICE_FACTS', Stash: 'STASH_FACTS', Compost: 'COMPOST_FACTS', Beaks: 'BEAK_FACTS',
+    Bark: 'BARK_FACTS', Socks: 'SOCK_FACTS', Wind: 'WIND_FACTS', Moss: 'MOSS_FACTS',
+    Bean: 'BEAN_FACTS', Bottle: 'BOTTLE_FACTS', Prism: 'PRISM_FACTS', Compass: 'COMPASS_FACTS',
+    Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
+    Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
+    Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
+    Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS'
+  };
+  /* the counts each thing keeps of the goes she has finished */
+  var COUNTS = ['days', 'n', 'rounds', 'walks', 'races', 'dips', 'jars'];
+  /* lines that tell her how to try it at home, not facts */
+  var TRY = /^(Try it|Try this|Only use|Ask a grown-up|Ask an adult)/;
+
+  function nameOf(k) {
+    if (k === 'Compass') return 'the leaf compass';
+    var L = (GG.Compass && GG.Compass.PLACES) || [];
+    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
+    return null;
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function factsOf(k) { var F = GG[FACTS[k]]; return Array.isArray(F) ? F : []; }
+
+  GG.Notebook = {
+    FACTS: FACTS,
+    /* has she finished at least one go at it? */
+    tried: function (k) {
+      if (GG.Today && GG.Today.days && GG.Today.days(k) > 0) return true;
+      var S = GG[k], s = S && S.peek ? S.peek() : null;
+      if (!s) return false;
+      for (var i = 0; i < COUNTS.length; i++) if (s[COUNTS[i]] > 0) return true;
+      return !!(s.got && typeof s.got === 'object' && Object.keys(s.got).length);
+    },
+    /* the pages she has, in the order the things to do came to the garden */
+    pages: function () {
+      var self = this, out = [];
+      (GG.STATIONS || []).forEach(function (k) {
+        var nm = nameOf(k), F = factsOf(k);
+        if (nm && F.length && self.tried(k)) out.push({ k: k, name: cap(nm), facts: F });
+      });
+      return out;
+    },
+    /* one fact a day from her pages: the same all day, a new one tomorrow */
+    today: function (P) {
+      var all = [];
+      P.forEach(function (p) { p.facts.forEach(function (f) { if (!TRY.test(f)) all.push({ name: p.name, fact: f }); }); });
+      if (!all.length) return null;
+      var d = GG.Time ? GG.Time.day : 0, h = (d * 2654435761) >>> 0;
+      return all[h % all.length];
+    },
+    open: function () {
+      var P = this.pages(), total = 0;
+      (GG.STATIONS || []).forEach(function (k) { if (nameOf(k) && factsOf(k).length) total++; });
+      var head = GG.$('nb-head'), tf = GG.$('nb-today'), ul = GG.$('nb-list');
+      if (head) head.textContent = !P.length ? 'Your notebook is empty for now. Each thing to do near your house adds a page here once you have tried it.' :
+        'You have ' + P.length + ' of ' + total + ' pages. Each thing to do near your house adds a page once you have tried it. Tap a page to read it.';
+      var T = this.today(P);
+      if (tf) {
+        while (tf.firstChild) tf.removeChild(tf.firstChild);
+        tf.hidden = !T;
+        if (T) {
+          tf.appendChild(GG.el('b', '', 'A fact to remember today'));
+          tf.appendChild(GG.el('span', 'fact', T.fact));
+          tf.appendChild(GG.el('span', 'from', 'From your page on ' + T.name.charAt(0).toLowerCase() + T.name.slice(1) + '.'));
+        }
+      }
+      if (ul) {
+        while (ul.firstChild) ul.removeChild(ul.firstChild);
+        P.forEach(function (p) {
+          var li = GG.el('li'), det = GG.el('details'), sm = GG.el('summary');
+          sm.appendChild(GG.el('b', '', p.name));
+          var nf = p.facts.filter(function (f) { return !TRY.test(f); }).length;
+          sm.appendChild(GG.el('span', 'count', nf + (nf === 1 ? ' fact' : ' facts')));
+          det.appendChild(sm);
+          var ol = GG.el('ul', 'facts');
+          p.facts.forEach(function (f) { ol.appendChild(GG.el('li', TRY.test(f) ? 'try' : '', f)); });
+          det.appendChild(ol);
+          li.appendChild(det);
+          ul.appendChild(li);
+        });
+      }
+      GG.UI.open('screen-notebook');
+      var body = document.querySelector('#screen-notebook .body');
+      if (body) body.scrollTop = 0;
+    },
+    init: function () {
+      var self = this, b = GG.$('menu-notebook');
+      if (b) b.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-menu'); self.open(); });
+    }
+  };
+})(window.GG = window.GG || {});

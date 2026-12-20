@@ -1948,6 +1948,22 @@ ul.tips li{margin-bottom:3px}
 #td-list .medal.silver{background:radial-gradient(circle at 35% 30%,#f4f6f8,#9aa4ae);color:#4a5560}
 #td-list .medal.gold{background:radial-gradient(circle at 35% 30%,#ffe88a,#d6a010);color:#6a4a00}
 #td-badges{margin:-4px 2px 10px;text-align:left}
+/* v1.95: my science notebook */
+#nb-head{font-size:15px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
+#nb-today{display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#eef7ea;border:2px solid #b9d9a8;line-height:1.4}
+#nb-today .fact{font-size:15px}
+#nb-today .from{font-size:12px;color:#5f7a50}
+#nb-list{list-style:none;margin:0 0 10px;padding:0}
+#nb-list > li{margin-bottom:6px;border-radius:12px;background:#fffaf0;border:2px solid #f0dcb4}
+#nb-list summary{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none}
+#nb-list summary::-webkit-details-marker{display:none}
+#nb-list summary::before{content:'\25B8';color:#c08a2a;font-weight:800;transition:transform .15s}
+#nb-list details[open] summary::before{transform:rotate(90deg)}
+#nb-list summary b{flex:1 1 auto}
+#nb-list .count{font-size:12px;color:#9a8a70}
+#nb-list .facts{margin:0;padding:0 14px 10px 34px;line-height:1.45}
+#nb-list .facts li{margin:0 0 6px}
+#nb-list .facts li.try{font-style:italic;color:#6a5a44}
 /* v1.92: the cup telephone */
 #tp-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e2f0f6;-webkit-user-select:none;user-select:none}
 #tp-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

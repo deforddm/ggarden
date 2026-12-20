@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.94.1';
+  GG.VERSION = '1.95.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.95.0', title: 'My science notebook',
+      lines: [
+        'In the Garden Menu there is a new button: My science notebook. Every thing to do near your house that you have tried adds a page to it, with all the facts from its card, so you can read back over what you have found out without walking to each table.',
+        'Tap a page to open it. At the top there is one fact to remember today, picked from your pages. Tomorrow there is a new one.'
+      ]
+    },
     {
       v: '1.94.1', title: 'Kinder to fast screens, part two',
       lines: [
