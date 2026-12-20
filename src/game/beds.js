@@ -120,6 +120,22 @@
     objs: [{}, {}, {}, {}],            // one drawing object per bed (it keeps its picture)
     openAt: -1,                        // which bed the panel is showing
 
+    /* v1.83.1: the pictures of each bed's boards and its seed-packet stake,
+       painted on the title (main.js) rather than on the first frame in the
+       garden; drawBed then finds them ready, at the same scale and from the
+       same painting, so they look exactly the same */
+    warmPics: function () {
+      if (GG.noSprites || !GG.view) return;
+      /* read the save as drawBed will see it, without tidying it here */
+      var D = GG.Save && GG.Save.data && GG.Save.data.beds, L = D && Array.isArray(D.list) ? D.list : [], sc = bedScale();
+      for (var i = 0; i < SPOTS.length; i++) {
+        var b = L[i], p = b && typeof b === 'object' && b.p && seedDef(b.p) ? b.p : null;
+        var def = plantDef(p), wet = p ? b.wet > 0 : false;
+        bedPic('b' + (wet ? 1 : 0), sc, function (g) { paintBack(g, 0, 0, wet); });
+        bedPic('f' + (def ? def.id : '-'), sc, function (g) { paintFront(g, 0, 0, def); });
+      }
+    },
+
     /* ---------- the saved state ---------- */
     data: function () {
       var d = GG.Save.data;

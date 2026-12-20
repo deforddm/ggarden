@@ -1840,6 +1840,8 @@
        which the first frame in the garden would otherwise make */
     function () { if (GG.ConeFeeder && GG.ConeFeeder.pines && GG.ConeFeeder.season && GG.ConeFeeder.season()) GG.ConeFeeder.pines(); },
     function () { if (GG.Rings && GG.Rings.ensure) GG.Rings.ensure(); },
+    /* v1.83.1: and the pictures of her garden beds */
+    function () { if (GG.Beds && GG.Beds.warmPics) GG.Beds.warmPics(); },
     /* v1.72.1: and her own picture, standing, at the size the garden draws
        her, which the first frame in the garden would otherwise draw */
     function () {

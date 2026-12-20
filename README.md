@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.83.0)
+## Since v1.24 (to v1.83.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1203,6 +1203,14 @@ checks something happens.
   Service, Glacier Bay; NOAA Fisheries; U.S. Department of the Interior;
   Missouri Department of Conservation; SeaWorld; National Weather Service).
   `tests183/blubber.js` (outside the repo).
+* **Pictures ready before you play (v1.83.1)** - the title's
+  `World.warmSprites` also warms the rock, leaf and track spots in the
+  starting view (`OWN_PICS` in world.js: `rockSpot`, `leafSpot`, `trackMud`,
+  whose drawings keep a picture each), and a new title step
+  `Beds.warmPics()` paints each bed's boards and stake pictures at the
+  garden's scale (reading the save without tidying it). Same paintings at
+  the same scale, so the frames are identical; the first garden frame went
+  from about 40 ms to 36 (five runs each, `/tmp/firstwrap.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

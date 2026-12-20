@@ -5347,9 +5347,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.83.0';
+  GG.VERSION = '1.83.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.83.1', title: 'Pictures ready before you play',
+      lines: [
+        'Some things in the garden keep a picture of themselves, so they are only painted once: your garden beds, and the spots where you find a rock, a leaf or animal tracks. Each one was painted the first time you saw it, which made your very first moment in the garden a little slower.',
+        'Now the ones you will see first are painted while the title is showing. On a test, that first moment got about 3 thousandths of a second quicker, and everything looks exactly the same.'
+      ]
+    },
     {
       v: '1.83.0', title: 'The blubber glove',
       lines: [
@@ -39640,6 +39647,8 @@ ul.tips li{margin-bottom:3px}
    a stream that becomes a river, an estuary, a beach and the sea. */
 (function (GG) {
   'use strict';
+  /* v1.83.1: prop types whose drawing keeps a picture of its own, warmed on the title */
+  var OWN_PICS = { rockSpot: 1, leafSpot: 1, trackMud: 1 };
 
   var CELL = 160, COLS = 50, ROWS = 26;
   /* H hill  M meadow  G garden  F forest  O orchard  P pond bank
@@ -42471,7 +42480,10 @@ ul.tips li{margin-bottom:3px}
         /* v1.77.1: and the trees, willows, pines, logs, stumps and
            mushrooms, which share pictures of their own (propart.js) */
         var shr = GG.isCachedProp || function () { return false; };
-        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type) || shr(all[i].type)) && GG.Props[all[i].type]) list.push(all[i]);
+        /* v1.83.1: and the spots where she finds a rock, a leaf or tracks,
+           which each keep a picture of their own (rocks.js, leaves.js,
+           tracks.js) */
+        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type) || shr(all[i].type) || OWN_PICS[all[i].type]) && GG.Props[all[i].type]) list.push(all[i]);
         var cv = document.createElement('canvas');
         cv.width = cv.height = 2;
         S = this._ws = { sc: sc, x: cam.x, y: cam.y, props: this.props, list: list, i: 0, c: cv.getContext('2d') };
@@ -48538,6 +48550,22 @@ ul.tips li{margin-bottom:3px}
     cool: [6, 12, 18, 24],             // seconds until the next visitor may come
     objs: [{}, {}, {}, {}],            // one drawing object per bed (it keeps its picture)
     openAt: -1,                        // which bed the panel is showing
+
+    /* v1.83.1: the pictures of each bed's boards and its seed-packet stake,
+       painted on the title (main.js) rather than on the first frame in the
+       garden; drawBed then finds them ready, at the same scale and from the
+       same painting, so they look exactly the same */
+    warmPics: function () {
+      if (GG.noSprites || !GG.view) return;
+      /* read the save as drawBed will see it, without tidying it here */
+      var D = GG.Save && GG.Save.data && GG.Save.data.beds, L = D && Array.isArray(D.list) ? D.list : [], sc = bedScale();
+      for (var i = 0; i < SPOTS.length; i++) {
+        var b = L[i], p = b && typeof b === 'object' && b.p && seedDef(b.p) ? b.p : null;
+        var def = plantDef(p), wet = p ? b.wet > 0 : false;
+        bedPic('b' + (wet ? 1 : 0), sc, function (g) { paintBack(g, 0, 0, wet); });
+        bedPic('f' + (def ? def.id : '-'), sc, function (g) { paintFront(g, 0, 0, def); });
+      }
+    },
 
     /* ---------- the saved state ---------- */
     data: function () {
@@ -87288,6 +87316,8 @@ ul.tips li{margin-bottom:3px}
        which the first frame in the garden would otherwise make */
     function () { if (GG.ConeFeeder && GG.ConeFeeder.pines && GG.ConeFeeder.season && GG.ConeFeeder.season()) GG.ConeFeeder.pines(); },
     function () { if (GG.Rings && GG.Rings.ensure) GG.Rings.ensure(); },
+    /* v1.83.1: and the pictures of her garden beds */
+    function () { if (GG.Beds && GG.Beds.warmPics) GG.Beds.warmPics(); },
     /* v1.72.1: and her own picture, standing, at the size the garden draws
        her, which the first frame in the garden would otherwise draw */
     function () {

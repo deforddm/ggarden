@@ -2,6 +2,8 @@
    a stream that becomes a river, an estuary, a beach and the sea. */
 (function (GG) {
   'use strict';
+  /* v1.83.1: prop types whose drawing keeps a picture of its own, warmed on the title */
+  var OWN_PICS = { rockSpot: 1, leafSpot: 1, trackMud: 1 };
 
   var CELL = 160, COLS = 50, ROWS = 26;
   /* H hill  M meadow  G garden  F forest  O orchard  P pond bank
@@ -2833,7 +2835,10 @@
         /* v1.77.1: and the trees, willows, pines, logs, stumps and
            mushrooms, which share pictures of their own (propart.js) */
         var shr = GG.isCachedProp || function () { return false; };
-        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type) || shr(all[i].type)) && GG.Props[all[i].type]) list.push(all[i]);
+        /* v1.83.1: and the spots where she finds a rock, a leaf or tracks,
+           which each keep a picture of their own (rocks.js, leaves.js,
+           tracks.js) */
+        for (var i = 0; i < all.length; i++) if ((GG.isStamped(all[i].type) || spr(all[i].type) || shr(all[i].type) || OWN_PICS[all[i].type]) && GG.Props[all[i].type]) list.push(all[i]);
         var cv = document.createElement('canvas');
         cv.width = cv.height = 2;
         S = this._ws = { sc: sc, x: cam.x, y: cam.y, props: this.props, list: list, i: 0, c: cv.getContext('2d') };

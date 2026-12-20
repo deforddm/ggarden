@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.83.0';
+  GG.VERSION = '1.83.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.83.1', title: 'Pictures ready before you play',
+      lines: [
+        'Some things in the garden keep a picture of themselves, so they are only painted once: your garden beds, and the spots where you find a rock, a leaf or animal tracks. Each one was painted the first time you saw it, which made your very first moment in the garden a little slower.',
+        'Now the ones you will see first are painted while the title is showing. On a test, that first moment got about 3 thousandths of a second quicker, and everything looks exactly the same.'
+      ]
+    },
     {
       v: '1.83.0', title: 'The blubber glove',
       lines: [
