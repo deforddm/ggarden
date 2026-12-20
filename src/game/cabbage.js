@@ -189,7 +189,11 @@
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      /* v1.98.1: a spot already known to be no good for any table is passed
+         over before asking how near it is to the other things to do */
+      var KN = GG.spotSharedLists(W);
       var tryAt = function (x, y, bm, kind, idx) {
+        if (KN[kind][idx] === null) return null;
         if (!GG.clearOf(others, x, y)) return null;
         return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
       };
@@ -202,9 +206,9 @@
          share it), so if no spot is left there the table looks a little
          further out, from 1100 to 1340 px, in the same order */
       if (!found) {
-        var far = outerRing();
-        for (var q = 0; q < far.length && !found; q++) {
-          var fx = H.x + far[q][1], fy = H.y + far[q][2];
+        var far = GG.outerRing();
+        for (var q = 0; q < far.near && !found; q++) {
+          var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
           var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
@@ -522,20 +526,6 @@
   };
   /* how far it keeps from the others, as a part of their usual distance */
   var FAR = 0.5;
-  var OUTER = null;
-  function outerRing() {
-    if (OUTER) return OUTER;
-    var c = [];
-    for (var dx = -1340; dx <= 1340; dx += 20) {
-      for (var dy = -1340; dy <= 1340; dy += 20) {
-        var d = Math.hypot(dx, dy);
-        if (d > 1100 && d <= 1340) c.push([d, dx, dy]);
-      }
-    }
-    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-    OUTER = c;
-    return c;
-  }
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {

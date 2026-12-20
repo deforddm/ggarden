@@ -205,7 +205,11 @@
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      /* v1.98.1: a spot already known to be no good for any table is passed
+         over before asking how near it is to the other things to do */
+      var KN = GG.spotSharedLists(W);
       var tryAt = function (x, y, bm, kind, idx) {
+        if (KN[kind][idx] === null) return null;
         if (!GG.clearOf(others, x, y)) return null;
         return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
       };
@@ -219,9 +223,9 @@
          further out, from 1100 px, in the same order as the others; the
          ramp race looks out to 1600 px, as the space to 1340 px is full too */
       if (!found) {
-        var far = outerRing();
-        for (var q = 0; q < far.length && !found; q++) {
-          var fx = H.x + far[q][1], fy = H.y + far[q][2];
+        var far = GG.outerRing();
+        for (var q = 0; q < far.n && !found; q++) {
+          var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
           var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
@@ -564,23 +568,6 @@
   };
   /* how far it keeps from the others, as a part of their usual distance */
   var FAR = 0.5;
-  /* v1.84: past the usual ring, from 1100 px out, in the same order (v1.98:
-     out to 1600 px; nearest first, so up to 1340 px each spot keeps the
-     same place in the list as for the other tables, and shares its answer) */
-  var OUTER = null;
-  function outerRing() {
-    if (OUTER) return OUTER;
-    var c = [];
-    for (var dx = -1600; dx <= 1600; dx += 20) {
-      for (var dy = -1600; dy <= 1600; dy += 20) {
-        var d = Math.hypot(dx, dy);
-        if (d > 1100 && d <= 1600) c.push([d, dx, dy]);
-      }
-    }
-    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
-    OUTER = c;
-    return c;
-  }
 
   /* the little red toy car, its wheels on the ground at (x, y), tipped by a; t turns its wheels */
   function drawCar(c, x, y, a, t) {

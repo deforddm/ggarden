@@ -272,9 +272,35 @@
      questions, so each spot is looked at once rather than once for each
      table. kind is 'ring' or 'outer' (which list of spots), idx the spot's
      place in it. Worked out afresh whenever the props or the yard change. */
-  GG.spotShared = function (W, kind, idx, fn) {
+  /* v1.98.1: the spots past the usual ring round the house, from 1100 to
+     1600 px out on a 20 px grid, nearest first (then by dx, then by dy),
+     made once and shared by every table that looks there (each used to
+     keep its own list, about 4 MB between them). dx and dy hold each spot's
+     offset from the house; near is how many lie within 1340 px, the part
+     most of them look in, which comes first in just the order they had */
+  var OUTER = null;
+  GG.outerRing = function () {
+    if (OUTER) return OUTER;
+    var c = [], dx, dy, i;
+    for (dx = -1600; dx <= 1600; dx += 20) {
+      for (dy = -1600; dy <= 1600; dy += 20) {
+        var d = Math.hypot(dx, dy);
+        if (d > 1100 && d <= 1600) c.push([d, dx, dy]);
+      }
+    }
+    c.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    var n = c.length, X = new Int16Array(n), Y = new Int16Array(n), near = 0;
+    for (i = 0; i < n; i++) { X[i] = c[i][1]; Y[i] = c[i][2]; if (c[i][0] <= 1340) near = i + 1; }
+    OUTER = { n: n, near: near, dx: X, dy: Y };
+    return OUTER;
+  };
+  GG.spotSharedLists = function (W) {
     var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;
     if (!c || c.props !== W.props || c.n !== W.props.length || c.yn !== yn || c.slots !== (Y && Y.SLOTS)) c = W._spotShared = { props: W.props, n: W.props.length, yn: yn, slots: Y && Y.SLOTS, ring: [], outer: [] };
+    return c;
+  };
+  GG.spotShared = function (W, kind, idx, fn) {
+    var c = GG.spotSharedLists(W);
     var L = c[kind] || (c[kind] = []), v = L[idx];
     if (v === undefined) v = L[idx] = fn();
     return v;

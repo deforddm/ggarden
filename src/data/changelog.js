@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.98.0';
+  GG.VERSION = '1.98.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.98.1', title: 'Less memory, part four',
+      lines: [
+        'Ten of the things to do near your house, from the static balloon to the ramp race, look for their place a little further out, because the ground close to the house is full. Each one used to keep its own long list of the places out there, about 4 megabytes between them. Now they share one small list, made once.',
+        'And a place that one of them has already found is no good, because of water, a tree or the house, is now passed over straight away by the others, so the title has a little less to do. Everything stands exactly where it did before.'
+      ]
+    },
     {
       v: '1.98.0', title: 'The ramp race',
       lines: [

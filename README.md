@@ -1551,6 +1551,18 @@ checks something happens.
   (Science Buddies, which Scientific American also runs; Science Sparks;
   PBS KIDS for Parents; Australian Geographic). `tests1980/ramp.js`
   (outside the repo).
+* **Less memory, part four (v1.98.1)** - `GG.outerRing()` (util.js): the
+  spots from 1100 to 1600 px round the house on a 20 px grid, nearest first
+  (then dx, then dy), made once as two `Int16Array`s (`dx`, `dy`) with `n`
+  and `near` (how many lie within 1340 px). The ten stations that look past
+  the ring (balloon, cabbage, colour detective, helicopter, layers,
+  pendulum, pepper, ramp, cup telephone, tub) each kept their own array of
+  `[d, dx, dy]` arrays before, about 4 MB between them; the first `near` are
+  in exactly their old order, so every spot and every shared answer is the
+  same. Their `tryAt` also checks `GG.spotSharedLists(W)` first and passes
+  over a spot already known to be no good before `clearOf` (about a quarter
+  fewer `clearOf` calls on the title). `tests1981/outer.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
