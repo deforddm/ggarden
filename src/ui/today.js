@@ -11,6 +11,16 @@
 (function (GG) {
   'use strict';
 
+  /* v1.123.1: where a thing to do stands, by the name on the map, for the
+     ones more than close by: 'in the Spruce Taiga', 'on Shell Beach' */
+  var ON = { 'Shell Beach': 1, 'Cloudtop Ridge': 1 }, NOART = { 'Bird Town': 1, 'Gull Inlet': 1, 'Dog\u2019s Paradise': 1 };
+  function placeOf(s) {
+    var W = GG.World, n = W && W.placeName ? W.placeName(s.x, s.y) : '';
+    if (!n) return '';
+    if (ON[n]) return 'on ' + n;
+    if (NOART[n]) return 'in ' + n;
+    return 'in the ' + n.replace(/^The /, '');
+  }
   function far(d) { return d < 80 ? 'right here' : (d < 400 ? 'close by' : (d < 1000 ? 'a short walk' : 'a long walk')); }
   function nameOf(k) {
     if (k === 'Compass') return 'the leaf compass';
@@ -81,7 +91,7 @@
         if (!s || !nm) return;
         var d = Math.hypot(s.x - P.x, s.y - P.y);
         var todo = !!(S.busy && S.busy()), later = !todo && S.later ? S.later() : null;
-        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8], days: GG.Today.days(k) });
+        out.push({ k: k, name: nm, todo: todo, later: later, d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8], days: GG.Today.days(k), place: placeOf(s) });
       });
       /* waiting first, nearest first; then the ones that will be ready later; then the ones done */
       out.sort(function (a, b) { return (b.todo - a.todo) || (!!b.later - !!a.later) || (a.d - b.d); });
@@ -106,7 +116,7 @@
           li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : r.later ? '\u2026' : '\u2713'));
           var t = GG.el('span', 'what');
           t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
-          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : (r.later || 'Done for today')));
+          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d) + (r.d >= 400 && r.place ? ', ' + r.place : '')) : (r.later || 'Done for today')));
           li.appendChild(t);
           /* v1.91: the badge so far, or how many days until the next one */
           var B = levelOf(r.days), N = nextOf(r.days);

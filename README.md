@@ -2194,6 +2194,11 @@ checks something happens.
   question a day (seven). Card ids `xr-`, on the `FREE` list, in the
   notebook's animals topic. Sources in the file (Oak National Academy;
   Smithsonian). `tests19350/skeleton.js` (outside the repo).
+* **Where to find things (v1.123.1)** - `GG.Today.rows()` gives each row
+  its `place` (`placeOf`: the map's `W.placeName` there, as 'in the Spruce
+  Taiga', 'on Shell Beach' or 'in Bird Town'), and the list adds it to a
+  waiting row's direction when it is 400 px or more away.
+  `tests19351/todayplace.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

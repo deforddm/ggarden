@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.123.0';
+  GG.VERSION = '1.123.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.123.1', title: 'Where to find things',
+      lines: [
+        'Some of the things to do are a long walk from your house now, like the skeleton table up in the Spruce Taiga.',
+        'So the list of Things to do today in the Garden Menu now says which place each one is in, as well as which way it is: \u201cNorth of you, a long walk, in the Spruce Taiga.\u201d The ones close by just say which way.'
+      ]
+    },
     {
       v: '1.123.0', title: 'Skeletons',
       lines: [
