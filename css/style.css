@@ -1885,3 +1885,12 @@ ul.tips li{margin-bottom:3px}
 #ly-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ly-facts li{margin-bottom:4px}
 #ly-guess .btn.wide{flex:1 1 100%}
+/* v1.86: things to do today */
+#td-head{font-size:15px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
+#td-list{list-style:none;margin:0 0 10px;padding:0}
+#td-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:#fffaf0;border:2px solid #f0dcb4}
+#td-list li.done{opacity:.6;background:#f4f1ea;border-color:#e4ddd0}
+#td-list .mark{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#f0b030;color:#fff}
+#td-list li.done .mark{background:#7fae6a}
+#td-list .what{display:flex;flex-direction:column;line-height:1.3}
+#td-list .where{font-size:13px;color:#6a5a44}

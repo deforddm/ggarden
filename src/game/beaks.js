@@ -614,6 +614,9 @@
       this._spr = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var R = this._run; return !(R && R.day === day() && R.fin); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;

@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.85.1';
+  GG.VERSION = '1.86.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.86.0', title: 'Things to do today',
+      lines: [
+        'There are now twenty things to do near your house, from the ice art table to the density tower. The Garden Menu has a new button, Things to do today, that lists them all.',
+        'The ones still waiting for you today come first, nearest first, and each one says which way it is from where you are standing, using the eight compass ways, and whether it is close by, a short walk or a long walk. The ones you have done today go to the bottom with a tick.'
+      ]
+    },
     {
       v: '1.85.1', title: 'Less memory for pictures, part two',
       lines: [

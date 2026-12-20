@@ -424,6 +424,9 @@
       this._spr[key] = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var D = this.peek(); return !D || D.cday !== day() || this.ready(D); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;

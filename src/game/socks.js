@@ -448,6 +448,9 @@
       this._spr = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var D = this.peek(); return !(D && D.day === day() && !(D.walk && D.walk.seeds.length)) || !!(D && D.bag && day() - D.bag.day >= SPROUT_DAYS); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;

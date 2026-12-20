@@ -1900,6 +1900,15 @@ ul.tips li{margin-bottom:3px}
 #ly-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #ly-facts li{margin-bottom:4px}
 #ly-guess .btn.wide{flex:1 1 100%}
+/* v1.86: things to do today */
+#td-head{font-size:15px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
+#td-list{list-style:none;margin:0 0 10px;padding:0}
+#td-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:#fffaf0;border:2px solid #f0dcb4}
+#td-list li.done{opacity:.6;background:#f4f1ea;border-color:#e4ddd0}
+#td-list .mark{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#f0b030;color:#fff}
+#td-list li.done .mark{background:#7fae6a}
+#td-list .what{display:flex;flex-direction:column;line-height:1.3}
+#td-list .where{font-size:13px;color:#6a5a44}
 
 </style>
 </head>
@@ -2079,6 +2088,7 @@ ul.tips li{margin-bottom:3px}
         <canvas id="minimap" width="640" height="480"></canvas>
         <div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>.</div>
         <button class="btn grow" id="menu-favours" style="width:100%;margin-bottom:8px">Favour Board</button>
+        <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">&#10022; Things to do today</button>
         <button class="btn grow" id="menu-book" style="width:100%;margin-bottom:8px">Critter Compendium</button>
         <button class="btn grow" id="menu-char" style="width:100%;margin-bottom:8px">My character</button>
         <button class="btn grow" id="menu-help" style="width:100%;margin-bottom:8px">How to play</button>
@@ -2086,6 +2096,19 @@ ul.tips li{margin-bottom:3px}
         <button class="btn grow pink" id="menu-endguest" style="width:100%" hidden>Finish the visit</button>
       </div>
       <footer><button class="btn primary grow" data-close="screen-menu">Back to the garden</button></footer>
+    </div>
+  </div>
+
+  <!-- v1.86: things to do today (src/ui/today.js fills it) -->
+  <div class="panel hidden" id="screen-today">
+    <div class="sheet">
+      <header><h2>Things to Do Today</h2><button class="x" data-close="screen-today">&times;</button></header>
+      <div class="body">
+        <div id="td-head"></div>
+        <ul id="td-list"></ul>
+        <div class="note">In the garden, a little twinkle over a table means it is still waiting for you today. The leaf compass can help you tell the eight ways apart.</div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-today">Back to the garden</button></footer>
     </div>
   </div>
 
@@ -5432,9 +5455,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.85.1';
+  GG.VERSION = '1.86.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.86.0', title: 'Things to do today',
+      lines: [
+        'There are now twenty things to do near your house, from the ice art table to the density tower. The Garden Menu has a new button, Things to do today, that lists them all.',
+        'The ones still waiting for you today come first, nearest first, and each one says which way it is from where you are standing, using the eight compass ways, and whether it is close by, a short walk or a long walk. The ones you have done today go to the bottom with a tick.'
+      ]
+    },
     {
       v: '1.85.1', title: 'Less memory for pictures, part two',
       lines: [
@@ -66648,6 +66678,9 @@ ul.tips li{margin-bottom:3px}
       return cv;
     },
     /* the table with its tin, under a wooden frame with the hung pieces */
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var D = this.peek(), st = this.state(), H = D && D.hung || []; return st !== 'freezing' && !(GG.Time && GG.Time.isDark && GG.Time.isDark() && st === 'empty' && H.length >= KEEP); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -67305,6 +67338,9 @@ ul.tips li{margin-bottom:3px}
       this._spr[key] = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var D = this.peek(); return !dark() && (!D || !D.n); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -68146,6 +68182,9 @@ ul.tips li{margin-bottom:3px}
       this._spr[key] = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var D = this.peek(); return !D || D.cday !== day() || this.ready(D); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -69071,6 +69110,9 @@ ul.tips li{margin-bottom:3px}
       this._spr = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var R = this._run; return !(R && R.day === day() && R.fin); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -69838,6 +69880,9 @@ ul.tips li{margin-bottom:3px}
       this._spr = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { return !this.doneToday(); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -70598,6 +70643,9 @@ ul.tips li{margin-bottom:3px}
       this._spr = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { var D = this.peek(); return !(D && D.day === day() && !(D.walk && D.walk.seeds.length)) || !!(D && D.bag && day() - D.bag.day >= SPROUT_DAYS); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -71234,6 +71282,9 @@ ul.tips li{margin-bottom:3px}
       this._spr = cv;
       return cv;
     },
+    /* v1.86: whether it is still waiting for her today: the same test as
+       the twinkle drawn over it below (Things to do today reads it) */
+    busy: function () { return !this.readNow(); },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -74075,6 +74126,7 @@ ul.tips li{margin-bottom:3px}
   var CP = GG.Compass = {
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, compass: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     WAYS: WAYS,
+    PLACES: PLACES,
     bearing: bearing,
     data: function () {
       var d = GG.Save.data;
@@ -86282,6 +86334,74 @@ ul.tips li{margin-bottom:3px}
   };
 })(window.GG = window.GG || {});
 
+/* ==== src/ui/today.js ==== */
+/* Guin's Garden - v1.86: Things to do today.
+
+   A list in the Garden Menu of the twenty things to do near the house (the
+   tables, jars and benches that each give a sparkle a day), saying which
+   are still waiting for her today and which way each one is from where she
+   stands, in the eight compass ways the leaf compass teaches, with how far
+   it is. The ones still waiting come first, nearest first. Nothing here
+   changes the game; it only reads what each thing already knows: where it
+   stands, and whether today's go is still to come (the same as the little
+   twinkle drawn over it in the garden). */
+(function (GG) {
+  'use strict';
+
+  function far(d) { return d < 80 ? 'right here' : (d < 400 ? 'close by' : (d < 1000 ? 'a short walk' : 'a long walk')); }
+  function nameOf(k) {
+    if (k === 'Compass') return 'the leaf compass';
+    var L = (GG.Compass && GG.Compass.PLACES) || [];
+    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
+    return null;
+  }
+
+  GG.Today = {
+    /* each thing that has found its place: its name, whether it is still
+       waiting today, how far and which way it is from her */
+    rows: function () {
+      var P = GG.Player, C = GG.Compass, out = [];
+      if (!P || !C) return out;
+      (GG.STATIONS || []).forEach(function (k) {
+        var S = GG[k];
+        if (!S || !S.spot || !S.spotReady || !S.spotReady()) return;
+        var s = S.spot(), nm = nameOf(k);
+        if (!s || !nm) return;
+        var d = Math.hypot(s.x - P.x, s.y - P.y);
+        out.push({ k: k, name: nm, todo: !!(S.busy && S.busy()), d: d, way: C.WAYS[Math.round(C.bearing(P.x, P.y, s.x, s.y) / 45) % 8] });
+      });
+      out.sort(function (a, b) { return (b.todo - a.todo) || (a.d - b.d); });
+      return out;
+    },
+    open: function () {
+      var R = this.rows(), head = GG.$('td-head'), ul = GG.$('td-list');
+      var n = R.filter(function (r) { return r.todo; }).length;
+      if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
+        (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
+          'You have done all ' + R.length + ' today. Come back tomorrow for more!');
+      if (ul) {
+        while (ul.firstChild) ul.removeChild(ul.firstChild);
+        R.forEach(function (r) {
+          var li = GG.el('li', r.todo ? 'todo' : 'done');
+          li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : '\u2713'));
+          var t = GG.el('span', 'what');
+          t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
+          t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d)) : 'Done for today'));
+          li.appendChild(t);
+          ul.appendChild(li);
+        });
+      }
+      GG.UI.open('screen-today');
+      var body = document.querySelector('#screen-today .body');
+      if (body) body.scrollTop = 0;
+    },
+    init: function () {
+      var self = this, b = GG.$('menu-today');
+      if (b) b.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-menu'); self.open(); });
+    }
+  };
+})(window.GG = window.GG || {});
+
 /* ==== src/game/sun.js ==== */
 /* Guin's Garden - v1.40: the Sun today.
 
@@ -89258,6 +89378,7 @@ ul.tips li{margin-bottom:3px}
     if (GG.Blubber) GG.Blubber.init();   // v1.83: the blubber glove
     if (GG.Cabbage) GG.Cabbage.init();   // v1.84: the cabbage colour test
     if (GG.Layers) GG.Layers.init();   // v1.85: the density tower
+    if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

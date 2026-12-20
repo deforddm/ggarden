@@ -190,6 +190,7 @@
         <canvas id="minimap" width="640" height="480"></canvas>
         <div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>.</div>
         <button class="btn grow" id="menu-favours" style="width:100%;margin-bottom:8px">Favour Board</button>
+        <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">&#10022; Things to do today</button>
         <button class="btn grow" id="menu-book" style="width:100%;margin-bottom:8px">Critter Compendium</button>
         <button class="btn grow" id="menu-char" style="width:100%;margin-bottom:8px">My character</button>
         <button class="btn grow" id="menu-help" style="width:100%;margin-bottom:8px">How to play</button>
@@ -197,6 +198,19 @@
         <button class="btn grow pink" id="menu-endguest" style="width:100%" hidden>Finish the visit</button>
       </div>
       <footer><button class="btn primary grow" data-close="screen-menu">Back to the garden</button></footer>
+    </div>
+  </div>
+
+  <!-- v1.86: things to do today (src/ui/today.js fills it) -->
+  <div class="panel hidden" id="screen-today">
+    <div class="sheet">
+      <header><h2>Things to Do Today</h2><button class="x" data-close="screen-today">&times;</button></header>
+      <div class="body">
+        <div id="td-head"></div>
+        <ul id="td-list"></ul>
+        <div class="note">In the garden, a little twinkle over a table means it is still waiting for you today. The leaf compass can help you tell the eight ways apart.</div>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-today">Back to the garden</button></footer>
     </div>
   </div>
 
@@ -1643,6 +1657,7 @@
 <script src="src/ui/homedecor.js"></script>
 <script src="src/ui/sky.js"></script>
 <script src="src/ui/moondiary.js"></script>
+  <script src="src/ui/today.js"></script>
 <script src="src/game/sun.js"></script>
 <script src="src/game/favours.js"></script>
 <script src="src/main.js"></script>

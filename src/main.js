@@ -2464,6 +2464,7 @@
     if (GG.Blubber) GG.Blubber.init();   // v1.83: the blubber glove
     if (GG.Cabbage) GG.Cabbage.init();   // v1.84: the cabbage colour test
     if (GG.Layers) GG.Layers.init();   // v1.85: the density tower
+    if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

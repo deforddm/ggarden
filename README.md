@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.85.1)
+## Since v1.24 (to v1.86.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1258,6 +1258,18 @@ checks something happens.
   ids; its little mould pictures are painted once and kept). About 22 MB
   more at 2x on a phone, each of the five opened once (`MORE=1
   /tmp/freetest.js` checks each comes back the same).
+* **Things to do today (v1.86.0)** - `src/ui/today.js`, `GG.Today`, opened
+  by `#menu-today` in the Garden Menu (`#screen-today`, ids `td-`). Lists
+  every placed station in `GG.STATIONS` by the name the leaf compass uses
+  (`GG.Compass.PLACES`, now exported; the compass itself is "the leaf
+  compass"), waiting ones first and nearest first, with the compass way
+  from the player (`GG.Compass.bearing`) and close by / a short walk / a
+  long walk (under 400, 1000 px). Waiting means `busy()`, the twinkle's own
+  test; the seven older stations that had their test only inside
+  `drawEntry` (ice art, stash, compost, beaks, bark, socks, wind) now have a
+  `busy()` with the same test (drawEntry unchanged). `tests186/today.js`
+  (outside the repo) also checks each older twinkle matches its `busy()` by
+  day and by night.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
