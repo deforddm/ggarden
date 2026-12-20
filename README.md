@@ -1507,6 +1507,16 @@ checks something happens.
   yard and slots), so each ring spot is checked once; `clearOf` the other
   stations is still asked by each. Every spot is the same as before.
   `tests1961/little.js` (outside the repo).
+* **The quiz of the day (v1.97)** - `GG.Quiz` (`src/ui/quiz.js`), opened
+  from My science notebook (`nb-quiz`, panel `screen-quiz`). Three
+  questions a day (`GG.answerOrder('quiz', n)`) from the pool of station
+  questions she has already answered right (each station's `QS` whose id
+  is set in its saved `q`; ninety-six questions over fourteen stations).
+  Nothing new is asked: the question, choices and reason are the
+  station's own. A wrong choice shows its reason and is greyed out; she
+  tries again. +1 a day, +1 more when all three were right first time.
+  Opens once the pool holds three. Saved as `Save.data.quiz`.
+  `tests1970/quiz.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

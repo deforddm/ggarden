@@ -2633,6 +2633,7 @@
     if (GG.Chroma) GG.Chroma.init();   // v1.96: the colour detective
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.Notebook) GG.Notebook.init();   // v1.95: my science notebook, in the Garden Menu
+    if (GG.Quiz) GG.Quiz.init();   // v1.97: the quiz of the day, in the notebook
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens

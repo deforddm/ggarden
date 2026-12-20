@@ -66,6 +66,22 @@
       var head = GG.$('nb-head'), tf = GG.$('nb-today'), ul = GG.$('nb-list');
       if (head) head.textContent = !P.length ? 'Your notebook is empty for now. Each thing to do near your house adds a page here once you have tried it.' :
         'You have ' + P.length + ' of ' + total + ' pages. Each thing to do near your house adds a page once you have tried it. Tap a page to read it.';
+      /* v1.97: the quiz of the day */
+      var qz = GG.$('nb-quiz');
+      if (qz) {
+        while (qz.firstChild) qz.removeChild(qz.firstChild);
+        var QS = GG.Quiz ? GG.Quiz.status() : null;
+        qz.hidden = !QS;
+        if (QS) {
+          qz.appendChild(GG.el('b', '', 'Quiz of the day'));
+          qz.appendChild(GG.el('span', 'line', QS.text));
+          if (QS.ready) {
+            var qb = GG.el('button', 'btn primary', 'Take today\u2019s quiz');
+            qb.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-notebook'); GG.Quiz.open(); });
+            qz.appendChild(qb);
+          }
+        }
+      }
       var T = this.today(P);
       if (tf) {
         while (tf.firstChild) tf.removeChild(tf.firstChild);

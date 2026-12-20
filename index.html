@@ -202,12 +202,27 @@
     </div>
   </div>
 
+  <!-- v1.97: the quiz of the day (src/ui/quiz.js fills it) -->
+  <div class="panel hidden" id="screen-quiz">
+    <div class="sheet">
+      <header><h2>Quiz of the Day</h2><button class="x" data-close="screen-quiz">&times;</button></header>
+      <div class="body">
+        <div id="qz-head"></div>
+        <div id="qz-q"></div>
+        <div id="qz-opts"></div>
+        <div id="qz-say"></div>
+        <div id="qz-acts"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- v1.95: my science notebook (src/ui/notebook.js fills it) -->
   <div class="panel hidden" id="screen-notebook">
     <div class="sheet">
       <header><h2>My Science Notebook</h2><button class="x" data-close="screen-notebook">&times;</button></header>
       <div class="body">
         <div id="nb-head"></div>
+        <div id="nb-quiz"></div>
         <div id="nb-today" hidden></div>
         <ul id="nb-list"></ul>
         <div class="note">Every fact here comes from the card at that thing to do, where you can also see where each fact comes from.</div>
@@ -1801,6 +1816,7 @@
 <script src="src/ui/moondiary.js"></script>
   <script src="src/ui/today.js"></script>
   <script src="src/ui/notebook.js"></script>
+  <script src="src/ui/quiz.js"></script>
 <script src="src/game/sun.js"></script>
 <script src="src/game/favours.js"></script>
 <script src="src/main.js"></script>

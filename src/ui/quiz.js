@@ -1,0 +1,160 @@
+/* Guin's Garden - v1.97: The quiz of the day.
+
+   In My science notebook: each day, three questions to answer again, picked
+   from the questions she has already got right at the things to do near the
+   house (the cup telephone, the pepper dish and the rest). A wrong answer
+   shows why, as the question did the first time, and she tries again. It
+   asks nothing new: every question, every answer and every reason is the
+   one that thing to do already asks and gives, so it is a way of going back
+   over what she has learnt.
+
+   Sparkles: 1 for each day's three questions, and 1 more when all three
+   were right first time. Saved: Save.data.quiz = { days, right (days with
+   all three right first time), day (the last day finished), got (that
+   day's answers: 'r' right first time, 'w' not), ok (that day's
+   questions answered right in the end), gotDay }. */
+(function (GG) {
+  'use strict';
+
+  var PER_DAY = 3, PAY_DAY = 1, PAY_ALL = 1;
+
+  function day() { return GG.Time ? GG.Time.day : 0; }
+  function nameOf(k) {
+    if (k === 'Compass') return 'the leaf compass';
+    var L = (GG.Compass && GG.Compass.PLACES) || [];
+    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
+    return null;
+  }
+
+  GG.Quiz = {
+    v: null, open_: false, _bound: false, PER_DAY: PER_DAY,
+    data: function () {
+      var d = GG.Save.data;
+      if (!d.quiz || typeof d.quiz !== 'object') d.quiz = {};
+      var s = d.quiz;
+      if (!(s.days >= 0)) s.days = 0;
+      if (!(s.right >= 0)) s.right = 0;
+      if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
+      if (s.ok && (typeof s.ok !== 'object' || Array.isArray(s.ok))) s.ok = null;
+      return s;
+    },
+    peek: function () { var s = GG.Save.data.quiz; return s && typeof s === 'object' ? s : null; },
+    /* every question she has already answered right at a thing to do */
+    pool: function () {
+      var out = [];
+      (GG.STATIONS || []).forEach(function (k) {
+        var S = GG[k], Q = S && S.QS, D = S && S.peek ? S.peek() : null;
+        if (!Array.isArray(Q) || !D || !D.q || typeof D.q !== 'object') return;
+        Q.forEach(function (q) { if (D.q[q.id] && q.q && q.opts && q.why) out.push({ key: k + ':' + q.id, k: k, Q: q }); });
+      });
+      return out;
+    },
+    /* today's three, the same all day, a new three tomorrow */
+    today: function () {
+      var P = this.pool();
+      if (P.length < PER_DAY) return [];
+      var o = GG.answerOrder ? GG.answerOrder('quiz', P.length) : P.map(function (x, i) { return i; });
+      return o.slice(0, PER_DAY).map(function (i) { return P[i]; });
+    },
+    doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
+    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    /* answered right today, at the first go or after a wrong one */
+    solvedToday: function (key) { var D = this.data(); return !!(D.gotDay === day() && D.ok && D.ok[key]); },
+    /* a line for the notebook: whether today's quiz is ready, done, or not open yet */
+    status: function () {
+      var n = this.pool().length;
+      if (n < PER_DAY) return { ready: false, text: 'The quiz of the day opens once you have answered ' + PER_DAY + ' questions right at the things to do near your house. So far: ' + n + '.' };
+      if (this.doneToday()) { var D = this.data(), G = this.got(), r = 0; for (var k in G) if (G[k] === 'r') r++; return { ready: false, done: true, text: 'Today\u2019s quiz is done: ' + r + ' of ' + PER_DAY + ' right first time. Come back tomorrow for three more.' }; }
+      return { ready: true, text: 'Three questions to answer again, from the things to do you have tried. \u2726 +' + PAY_DAY + ', and +' + PAY_ALL + ' more if all three are right first time.' };
+    },
+    open: function () {
+      this.bind();
+      if (!this.today().length) return;
+      this.open_ = true;
+      this.v = { wrong: {}, said: '', asked: null, solved: false };
+      this.render();
+      GG.UI.open('screen-quiz');
+    },
+    close: function () { this.open_ = false; this.v = null; },
+    answer: function (k) {
+      var v = this.v, A = v && v.asked;
+      if (!v || !A || v.solved || this.doneToday()) return;
+      var D = this.data();
+      if (D.gotDay !== day() || !D.got) { D.got = {}; D.ok = {}; D.gotDay = day(); }
+      if (!D.ok) D.ok = {};
+      var Q = A.Q;
+      if (k !== Q.right) {
+        if (!(A.key in D.got)) D.got[A.key] = 'w';
+        v.wrong[k] = 1;
+        GG.Save.save();
+        if (GG.Sfx.click) GG.Sfx.click();
+        v.said = 'Not quite. ' + Q.why;
+        this.render(true);
+        return;
+      }
+      if (!(A.key in D.got)) D.got[A.key] = 'r';
+      D.ok[A.key] = 1;
+      GG.Save.save();
+      if (GG.Sfx.coin) GG.Sfx.coin();
+      v.said = 'Yes! ' + Q.why;
+      v.solved = true;
+      if (!this.left()) this.finish();
+      this.render(true);
+    },
+    /* how many of today's three are still to be answered right */
+    left: function () { var self = this, n = 0; this.today().forEach(function (A) { if (!self.solvedToday(A.key)) n++; }); return n; },
+    finish: function () {
+      var D = this.data(), G = this.got(), T = this.today();
+      if (this.doneToday()) return;
+      var all = T.every(function (A) { return G[A.key] === 'r'; }), pay = PAY_DAY + (all ? PAY_ALL : 0);
+      D.days++; D.day = day();
+      if (all) D.right++;
+      GG.Save.data.sparkles += pay;
+      if (GG.UI.refreshHud) GG.UI.refreshHud();
+      GG.Save.save();
+      var r = T.filter(function (A) { return G[A.key] === 'r'; }).length;
+      this.v.said += ' That is today\u2019s quiz done: ' + r + ' of ' + PER_DAY + ' right first time. \u2726 +' + pay + '.';
+    },
+    nextQ: function () {
+      var v = this.v;
+      if (!v) return;
+      v.solved = false; v.wrong = {}; v.said = ''; v.asked = null;
+      this.render();
+    },
+    render: function (keepSay) {
+      var v = this.v, self = this;
+      if (!this.open_ || !v) return;
+      var T = this.today(), say = GG.$('qz-say'), head = GG.$('qz-head'), q = GG.$('qz-q'), opts = GG.$('qz-opts'), acts = GG.$('qz-acts');
+      if (!v.solved && !v.asked && !this.doneToday()) {
+        for (var i = 0; i < T.length; i++) if (!this.solvedToday(T[i].key)) { v.asked = T[i]; break; }
+      }
+      var A = v.asked, n = A ? T.indexOf(A) + 1 : T.length;
+      [opts, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
+      var done = this.doneToday();
+      if (head) head.textContent = done && !A ? 'Today\u2019s quiz' : 'Question ' + n + ' of ' + T.length + (A ? ', from ' + (nameOf(A.k) || 'a thing to do') : '');
+      if (q) q.textContent = A ? A.Q.q : '';
+      if (opts && A) {
+        var order = GG.answerOrder ? GG.answerOrder('quiz-o-' + A.key, A.Q.opts.length) : A.Q.opts.map(function (x, j) { return j; });
+        order.forEach(function (k) {
+          var b = GG.el('button', 'btn' + (v.wrong[k] ? ' wrong' : '') + (v.solved && k === A.Q.right ? ' right' : ''), A.Q.opts[k]);
+          b.disabled = !!v.wrong[k] || v.solved;
+          b.addEventListener('click', function () { self.answer(k); });
+          opts.appendChild(b);
+        });
+      }
+      if (say) say.textContent = keepSay && v.said ? v.said : (done && !A ? this.status().text : '');
+      if (acts) {
+        if (v.solved && !done) add('Next question', 'primary', function () { self.nextQ(); });
+        add('Back to the notebook', done && (!A || v.solved) ? 'primary' : '', function () { GG.UI.close('screen-quiz'); self.close(); if (GG.Notebook) GG.Notebook.open(); });
+      }
+      function add(label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); acts.appendChild(b); return b; }
+    },
+    bind: function () {
+      if (this._bound) return;
+      this._bound = true;
+      var self = this;
+      document.querySelectorAll('[data-close="screen-quiz"]').forEach(function (e) { e.addEventListener('click', function () { self.close(); }); });
+    },
+    init: function () { this.bind(); }
+  };
+})(window.GG = window.GG || {});

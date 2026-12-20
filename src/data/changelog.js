@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.96.1';
+  GG.VERSION = '1.97.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.97.0', title: 'The quiz of the day',
+      lines: [
+        'My science notebook now has a quiz of the day: three questions to answer again, picked from the questions you have already got right at the things to do near your house, like the cup telephone or the pepper dish.',
+        'If an answer is not right, it shows why, and you can try again. Today\u2019s three questions are worth a sparkle, and getting all three right first time is worth one more. Tomorrow there are three more.'
+      ]
+    },
     {
       v: '1.96.1', title: 'Little helps',
       lines: [
