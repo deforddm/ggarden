@@ -3971,6 +3971,19 @@ ul.tips li{margin-bottom:3px}
     for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }
     return GG.spotRuns * 65536 + m;
   };
+  /* v1.96.1: the answers about each spot round the house that do not
+     depend on the other things to do (the house, the yard, the props there,
+     water, the ground), shared by the tables that all ask the very same
+     questions, so each spot is looked at once rather than once for each
+     table. kind is 'ring' or 'outer' (which list of spots), idx the spot's
+     place in it. Worked out afresh whenever the props or the yard change. */
+  GG.spotShared = function (W, kind, idx, fn) {
+    var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;
+    if (!c || c.props !== W.props || c.n !== W.props.length || c.yn !== yn || c.slots !== (Y && Y.SLOTS)) c = W._spotShared = { props: W.props, n: W.props.length, yn: yn, slots: Y && Y.SLOTS, ring: [], outer: [] };
+    var L = c[kind] || (c[kind] = []), v = L[idx];
+    if (v === undefined) v = L[idx] = fn();
+    return v;
+  };
   /* [first, one past the last] of the spots with dmin <= d <= dmax */
   GG.ringSpan = function (R, dmin, dmax) {
     var lo = 0, hi = R.length, m;
@@ -5784,9 +5797,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.96.0';
+  GG.VERSION = '1.96.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.96.1', title: 'Little helps',
+      lines: [
+        'In the Garden Menu, the Things to do today button now says how many of the things to do near your house are still waiting for you today.',
+        'The game also works out where the things to do near your house stand a little faster when it starts, so the title screen stays smoother. Every one of them stands just where it did before.'
+      ]
+    },
     {
       v: '1.96.0', title: 'The colour detective',
       lines: [
@@ -79138,10 +79158,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -79151,9 +79174,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (nineteen things to do
@@ -79163,7 +79190,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -79695,10 +79722,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -79708,9 +79738,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty things to do
@@ -79720,7 +79754,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -80330,10 +80364,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -80343,9 +80380,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-one things to do
@@ -80355,7 +80396,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -80975,10 +81016,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -80988,9 +81032,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-two things to do
@@ -81000,7 +81048,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -81544,10 +81592,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -81557,9 +81608,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-three things to do
@@ -81569,7 +81624,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -82129,10 +82184,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -82142,9 +82200,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-four things to do
@@ -82154,7 +82216,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -82790,10 +82852,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -82803,9 +82868,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-five things to do
@@ -82815,7 +82884,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -83413,10 +83482,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -83426,9 +83498,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-six things to do
@@ -83438,7 +83514,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -84055,10 +84131,13 @@ ul.tips li{margin-bottom:3px}
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -84068,9 +84147,13 @@ ul.tips li{margin-bottom:3px}
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-six things to do
@@ -84080,7 +84163,7 @@ ul.tips li{margin-bottom:3px}
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }
@@ -94701,6 +94784,10 @@ ul.tips li{margin-bottom:3px}
       $('menu-place').textContent = 'Day ' + GG.Time.day + ' · ' + GG.Time.phaseName() +
         ' · ✦ ' + GG.Save.data.sparkles;
       if ($('map-me')) $('map-me').textContent = GG.playerName ? GG.playerName() : 'Guin';
+      /* v1.96.1: how many of the things to do near the house are still
+         waiting today, on the button for the list */
+      var tdb = $('menu-today'), tdn = GG.Today && GG.Today.waiting ? GG.Today.waiting().length : 0;
+      if (tdb) tdb.textContent = tdn ? 'Things to do today (' + tdn + ' waiting)' : 'Things to do today';
       GG.UI.open('screen-menu');
       drawMinimap();
     });

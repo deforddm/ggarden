@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.96.0';
+  GG.VERSION = '1.96.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.96.1', title: 'Little helps',
+      lines: [
+        'In the Garden Menu, the Things to do today button now says how many of the things to do near your house are still waiting for you today.',
+        'The game also works out where the things to do near your house stand a little faster when it starts, so the title screen stays smoother. Every one of them stands just where it did before.'
+      ]
+    },
     {
       v: '1.96.0', title: 'The colour detective',
       lines: [

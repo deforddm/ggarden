@@ -2671,6 +2671,10 @@
       $('menu-place').textContent = 'Day ' + GG.Time.day + ' · ' + GG.Time.phaseName() +
         ' · ✦ ' + GG.Save.data.sparkles;
       if ($('map-me')) $('map-me').textContent = GG.playerName ? GG.playerName() : 'Guin';
+      /* v1.96.1: how many of the things to do near the house are still
+         waiting today, on the button for the list */
+      var tdb = $('menu-today'), tdn = GG.Today && GG.Today.waiting ? GG.Today.waiting().length : 0;
+      if (tdb) tdb.textContent = tdn ? 'Things to do today (' + tdn + ' waiting)' : 'Things to do today';
       GG.UI.open('screen-menu');
       drawMinimap();
     });

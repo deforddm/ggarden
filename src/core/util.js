@@ -266,6 +266,19 @@
     for (var i = 0; i < n; i++) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += 1 << i; }
     return GG.spotRuns * 65536 + m;
   };
+  /* v1.96.1: the answers about each spot round the house that do not
+     depend on the other things to do (the house, the yard, the props there,
+     water, the ground), shared by the tables that all ask the very same
+     questions, so each spot is looked at once rather than once for each
+     table. kind is 'ring' or 'outer' (which list of spots), idx the spot's
+     place in it. Worked out afresh whenever the props or the yard change. */
+  GG.spotShared = function (W, kind, idx, fn) {
+    var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;
+    if (!c || c.props !== W.props || c.n !== W.props.length || c.yn !== yn || c.slots !== (Y && Y.SLOTS)) c = W._spotShared = { props: W.props, n: W.props.length, yn: yn, slots: Y && Y.SLOTS, ring: [], outer: [] };
+    var L = c[kind] || (c[kind] = []), v = L[idx];
+    if (v === undefined) v = L[idx] = fn();
+    return v;
+  };
   /* [first, one past the last] of the spots with dmin <= d <= dmax */
   GG.ringSpan = function (R, dmin, dmax) {
     var lo = 0, hi = R.length, m;

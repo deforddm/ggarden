@@ -175,10 +175,13 @@
       var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       var E = W.pond;
-      var tryAt = function (x, y, bm) {
+      /* v1.96.1: everything this asks about a spot, except how near it is
+         to the other things to do, is the same for each table that looks
+         for its place this way, so the answer for each spot is worked out
+         once and shared (GG.spotShared); the spot found is the same */
+      var still = function (x, y, bm) {
         if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
         if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (!GG.clearOf(others, x, y)) return null;
         if (GG.slotHit(S, x, y, 80, 130)) return null;
         if (!OKB[bm()]) return null;
         var un = [];
@@ -188,9 +191,13 @@
         for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
         return un;
       };
+      var tryAt = function (x, y, bm, kind, idx) {
+        if (!GG.clearOf(others, x, y)) return null;
+        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+      };
       for (var k = span[0]; k < span[1] && !found; k++) {
         if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); });
+        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
         if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
       }
       /* the ring round the house is full by now (twenty-one things to do
@@ -200,7 +207,7 @@
         var far = outerRing();
         for (var q = 0; q < far.length && !found; q++) {
           var fx = H.x + far[q][1], fy = H.y + far[q][2];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); });
+          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
           if (un2) { found = { x: fx, y: fy }; under = un2; }
         }
       }

@@ -1498,6 +1498,15 @@ checks something happens.
   Sources in the file (Science Buddies, twice; the Royal Institution; the
   American Chemical Society; Scientific American; the Children's Museum of
   Indianapolis). `tests1960/chroma.js` (outside the repo).
+* **Little helps (v1.96.1)** - the Garden Menu's Things to do today
+  button says how many are waiting (`GG.Today.waiting()`), set each time
+  the menu opens. And the nine stations whose spot finders ask exactly the
+  same questions (balloon, cabbage, colour detective, helicopter, layers,
+  pendulum, pepper, cup telephone, tub) share the answers that do not
+  depend on the other stations (`GG.spotShared`, kept per world props,
+  yard and slots), so each ring spot is checked once; `clearOf` the other
+  stations is still asked by each. Every spot is the same as before.
+  `tests1961/little.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
