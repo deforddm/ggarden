@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.82.0';
+  GG.VERSION = '1.82.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.82.1', title: 'A lighter first moment in the garden',
+      lines: [
+        'The very first moment after you press Play is the busiest one. Two small jobs were still waiting for it: clearing the flowers off the shadow stick\u2019s tape, and, in winter, listing the pine trees where cones can be found.',
+        'Now both are done while the title is showing, each in a moment of its own. On a test, that first moment got about 4 thousandths of a second quicker, and the tape and the pines are exactly as before.'
+      ]
+    },
     {
       v: '1.82.0', title: 'The ice melt race',
       lines: [

@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.82.0)
+## Since v1.24 (to v1.82.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1180,6 +1180,14 @@ checks something happens.
   the file (Scientific American and Science Buddies; Science News Explores;
   University of Minnesota MnLTAP; NASA Earth Observatory; UCAR; Minnesota
   Pollution Control Agency). `tests182/melt.js` (outside the repo).
+* **A lighter first moment in the garden (v1.82.1)** - two lazy jobs the
+  first garden frame still did now run as title steps of their own (main.js
+  `WARM_CACHES`): `Shadow.clearAround()` (about 2.8 ms; it looks once for
+  each build of the props) and, in season, `ConeFeeder.pines()` (about
+  1.1 ms; kept once made). Props, the shadow stick's spot and clearing, and
+  the pine list come out the same at every title length tried, before and
+  after the steps run (`/tmp/firstsame.js`, against 1.82.0); the first
+  garden frame went from about 42 ms to 38 (`/tmp/firstwrap.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

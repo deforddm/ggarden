@@ -1806,6 +1806,10 @@
        owl pellets, the day), so every one is exactly where it would be. */
     function () { if (GG.UnderSnow && GG.UnderSnow.holes) GG.UnderSnow.holes(); },
     function () { if (GG.Shadow && GG.Shadow.where) GG.Shadow.where(); },
+    /* v1.82.1: and the flowers on the shadow stick's tape taken away here,
+       in a frame of its own, not on the first frame in the garden (it looks
+       once for each build of the island) */
+    function () { if (GG.Shadow && GG.Shadow.where && GG.Shadow.clearAround) GG.Shadow.clearAround(); },
     /* v1.81.1: one kind of nest a frame (a step that returns true is called again) */
     function () { return !!(GG.Nests && GG.Nests.warmAll && GG.Snow && GG.Snow.season && GG.Snow.season() && GG.Nests.warmAll()); },
     function () { if (GG.SeedTower && GG.SeedTower.where) GG.SeedTower.where(); },
@@ -1819,6 +1823,9 @@
        stumps, kept the same way */
     function () { if (GG.Evergreens && GG.Evergreens.trees) GG.Evergreens.trees(); },
     function () { if (GG.ConeFeeder && GG.ConeFeeder.tree) GG.ConeFeeder.tree(); },
+    /* v1.82.1: and, in season, the list of pines she can find cones under,
+       which the first frame in the garden would otherwise make */
+    function () { if (GG.ConeFeeder && GG.ConeFeeder.pines && GG.ConeFeeder.season && GG.ConeFeeder.season()) GG.ConeFeeder.pines(); },
     function () { if (GG.Rings && GG.Rings.ensure) GG.Rings.ensure(); },
     /* v1.72.1: and her own picture, standing, at the size the garden draws
        her, which the first frame in the garden would otherwise draw */
