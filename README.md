@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.79.1)
+## Since v1.24 (to v1.80.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1104,6 +1104,27 @@ checks something happens.
   `/tmp/stamptoggle.js` gives the same spots at every step; only the
   `_under` counts of stations not yet shown are known sooner, and `collect`
   does not use them until `spot()` returns the place.
+* **Spore prints (v1.80.0)** - `src/game/spores.js`, `GG.Spores`. A table
+  with a basket of shop mushrooms, card and a glass bowl, found like the
+  other stations (fifteenth in `GG.STATIONS`, `stationStamp(14)`, keeps 0.55
+  of the usual distance). Seed-7 world: -1020,40 (the meadow west of the
+  house), worked out at 465 garden frames (and during the title since
+  1.79.1). Three mushrooms in turn by the days she has printed (portobello,
+  oyster, button). She picks white, black or half-and-half card and the bowl
+  on or off, lays the cap down, guesses the spore colour, and the print is
+  ready `READY` = 120 game minutes later (a minute of play), kept in
+  `Save.data.spores.set` across closing the card, leaving the garden and
+  midnight. `shows(K, paper)` says whether it is clear, faint or hidden (white
+  spores on white card, dark on black); without the bowl the print is drawn
+  thin and blurred. +1 for the day's first print (counted on the day it is
+  lifted), +1 for the right colour, +1 for one question a day (seven, two
+  waiting for the button and oyster prints); extra prints the same day are
+  practice. `Save.data.spores` { days, day, right, kinds, set, last, q, qDay,
+  qId, hinted }. Card ids `spr-`. Sources in the file (Wytham Woods,
+  University of Oxford; Fungi4Schools worksheet; Imperial College London;
+  MushroomExpert.com; Missouri Department of Conservation; UF/IFAS
+  Extension; Royal Botanic Gardens Victoria; North American Mycological
+  Association). `tests180/spores.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

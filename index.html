@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.80: spore prints (src/game/spores.js fills it) -->
+  <div class="panel hidden" id="screen-spores">
+    <div class="sheet">
+      <header><h2>Spore Prints</h2><button class="x" data-close="screen-spores">&times;</button></header>
+      <div class="body">
+        <canvas id="spr-stage" width="600" height="400"></canvas>
+        <div id="spr-say"></div>
+        <div id="spr-set" class="hidden"></div>
+        <div id="spr-guess" class="hidden"></div>
+        <div id="spr-pick" class="hidden"></div>
+        <div id="spr-acts"></div>
+        <div class="note" id="spr-note"></div>
+        <div class="favhead">Mushrooms and spores</div>
+        <ul id="spr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-spores">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.79: the pill bug choice box (src/game/choice.js fills it) -->
   <div class="panel hidden" id="screen-pillbox">
     <div class="sheet">
@@ -1519,6 +1537,7 @@
 <script src="src/game/compass.js"></script>
 <script src="src/game/band.js"></script>
 <script src="src/game/choice.js"></script>
+<script src="src/game/spores.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
