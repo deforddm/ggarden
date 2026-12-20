@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.93.1';
+  GG.VERSION = '1.94.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.94.0', title: 'The pepper dish',
+      lines: [
+        'East of your house, next to the static balloon, there is a white dish of water on a little table, with ground pepper sprinkled on top.',
+        'Every day there are four tries. Touch the middle of the peppery water with a toothpick dipped in washing-up liquid, and with one dipped in cooking oil or milk. Then, in a fresh dish, a metal sewing pin is placed carefully on the water, and after that a few drops of washing-up liquid go in. Before each one, say what you think will happen, then watch.',
+        'It is all about surface tension. Each day\u2019s four tries are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about surface tension, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.93.1', title: 'Kinder to fast screens',
       lines: [

@@ -700,6 +700,23 @@
       <footer><button class="btn primary grow" data-close="screen-tub">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.94: the pepper dish (src/game/pepper.js fills it) -->
+  <div class="panel hidden" id="screen-pepper">
+    <div class="sheet">
+      <header><h2>The Pepper Dish</h2><button class="x" data-close="screen-pepper">&times;</button></header>
+      <div class="body">
+        <canvas id="pp-stage" width="600" height="400"></canvas>
+        <div id="pp-say"></div>
+        <div id="pp-guess" class="hidden"></div>
+        <div id="pp-pick" class="hidden"></div>
+        <div id="pp-acts"></div>
+        <div class="note" id="pp-note"></div>
+        <div class="favhead">Surface tension</div>
+        <ul id="pp-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-pepper">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1736,6 +1753,7 @@
   <script src="src/game/heli.js"></script>
   <script src="src/game/tele.js"></script>
   <script src="src/game/tub.js"></script>
+  <script src="src/game/pepper.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

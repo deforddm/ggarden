@@ -1444,6 +1444,21 @@ checks something happens.
   a Bug Book page is about 190 drawings, 13 MB) and the terrarium's
   `tank-canvas` (sized again in `Terrarium.open`). `tests1931/fastfree.js`
   (outside the repo).
+* **The pepper dish (v1.94.0)** - `src/game/pepper.js`, `GG.Pepper`. A
+  white dish of water on a little table; four tries a day: a soapy
+  toothpick and an oily or milky one (which, and their order, from
+  `GG.answerOrder`) touch the peppery water, then a metal pin is placed on
+  a fresh dish and a few drops of washing-up liquid go in. The guesses
+  differ by family (`SAYS`: the pepper rushes away or stays put; it
+  floats or sinks). The pepper is 170 fixed flakes that ease out to the
+  rim for soap and barely jiggle otherwise; the pin rests in its dents,
+  then sinks under a tint of water. Found like the other stations
+  (twenty-sixth in `GG.STATIONS`, `stationStamp(25)`). Seed-7 world:
+  1220,400 (east of the house, next to the static balloon), worked out at
+  795 garden frames. +1 a day's tries, +1 for all four right, +1 for one
+  question a day (seven). Card ids `pp-`, and on the `FREE` list. Sources
+  in the file (Science Buddies; Scientific American, twice).
+  `tests1940/pepper.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
