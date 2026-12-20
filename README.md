@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.86.0)
+## Since v1.24 (to v1.86.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1270,6 +1270,11 @@ checks something happens.
   `busy()` with the same test (drawEntry unchanged). `tests186/today.js`
   (outside the repo) also checks each older twinkle matches its `busy()` by
   day and by night.
+* **Less memory for the shop and character maker (v1.86.1)** - the `FREE`
+  list in ui.js also takes `screen-shop` (`GG.Shop.refresh()` makes all its
+  item pictures afresh on every open, about 10 MB at 2x) and `screen-char`
+  (the character tiles and preview are sized and drawn again on every open,
+  about 5.5 MB).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

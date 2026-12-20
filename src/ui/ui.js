@@ -12,6 +12,10 @@
      the moulds are painted only once, so they stay) */
   ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
   FREE['screen-iceart'] = ['ic-stage'];
+  /* v1.86.1: the Decoration Box (it makes all its pictures afresh every time
+     it opens), and the character maker, whose tiles are drawn again on
+     every open */
+  ['screen-shop', 'screen-char'].forEach(function (id) { FREE[id] = 1; });
   var UI = GG.UI = {
     openPanels: [],
     pendingCatch: null,

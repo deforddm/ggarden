@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.86.0';
+  GG.VERSION = '1.86.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.86.1', title: 'Less memory for the shop and the character maker',
+      lines: [
+        'The Decoration Box and the character maker now let go of their pictures\u2019 memory when you close them, and draw them again when you open them. They already drew them again on every open, so they look exactly the same.',
+        'On a test that opened each of them once, about 15 megabytes more were freed on a phone.'
+      ]
+    },
     {
       v: '1.86.0', title: 'Things to do today',
       lines: [
