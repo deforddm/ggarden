@@ -1889,6 +1889,13 @@ checks something happens.
   question a day (seven). Card ids `lv-`, and on the `FREE` list. Sources in
   the file (Oak National Academy; Science Buddies).
   `tests19210/lever.js` (outside the repo).
+* **Tries remembered (v1.111.1)** - `GG.tableBase` adds `pendGet(id)`,
+  `pendSet(id, n, k)` and `pendClear()`: the tries on the puzzle she is part
+  way through today, kept in the table's save as `pend` { day, id, n, k }.
+  The minibeast key and plant parts keep their wrong answers, the circuit
+  detective its tried fixes (`restoreTried`), and the lever lift its pushes,
+  highest rise and pivot step; each clears it when the puzzle is done, and
+  another day's is ignored. `tests19211/remember.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

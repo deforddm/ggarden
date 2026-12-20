@@ -212,6 +212,7 @@
       this.open_ = true;
       this.fit();
       this.v = { stage: this.doneToday() ? 'done' : 'look', run: null, runT0: 0, last: null, tried: {}, said: null, asked: null, wrong: {} };
+      this.restoreTried();
       this.render();
       GG.UI.open('screen-circuits');
       var body = document.querySelector('#screen-circuits .body');
@@ -221,6 +222,12 @@
     /* nothing on the card is moving: no fix happening */
     still: function () { return this.v.stage !== 'run'; },
 
+    /* the fixes already tried on the circuit she is part way through today */
+    restoreTried: function () {
+      var F = this.v && this.v.stage === 'look' && this.nextFault(), P = F && this.pendGet(F.id), k;
+      this.v.tried = {};
+      if (P && P.k && typeof P.k === 'object') for (k in P.k) if (FIXES[k] && k !== F.id) this.v.tried[k] = 1;
+    },
     /* ---------- what she does ---------- */
     pick: function (fx) {
       var v = this.v, F = this.nextFault();
@@ -229,6 +236,7 @@
       if (fx !== F.id) {
         /* no help: say why, and she looks again */
         v.tried[fx] = 1;
+        this.pendSet(F.id, Object.keys(v.tried).length, v.tried);
         this.say('That is not it here. ' + FIXES[fx].not + ' Look closely again: what is wrong with this circuit?');
         this.renderButtons();
         return;
@@ -237,6 +245,7 @@
       if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
       D.got[F.id] = !Object.keys(v.tried).length;
       D.seen[F.id] = 1;
+      this.pendClear();
       GG.Save.save();
       v.stage = 'run'; v.run = F; v.runT0 = Date.now(); v.last = F.id; v.told = false;
       this.render();
@@ -255,7 +264,7 @@
       this.tell();
       v.run = null; v.tried = {};
       if (!this.nextFault()) this.finish();
-      else v.stage = 'look';
+      else { v.stage = 'look'; this.restoreTried(); }
       this.render(true);
     },
     finish: function () {

@@ -222,7 +222,8 @@
     begin: function () {
       var v = this.v, J = this.nextJob();
       if (!v || !J) return;
-      v.J = J; v.wrong = 0; v.miss = null; v.stage = 'play'; v.flash = 0;
+      var P = this.pendGet(J.id);
+      v.J = J; v.wrong = P ? P.n : 0; v.miss = null; v.stage = 'play'; v.flash = 0;
     },
     /* a tap on the picture */
     tapAt: function (x, y) {
@@ -232,6 +233,7 @@
       if (!p) return;
       if (p === J.part) { this.found(); return; }
       v.wrong++; v.miss = p;
+      this.pendSet(J.id, v.wrong);
       if (GG.Sfx.click) GG.Sfx.click();
       this.say('That is ' + PARTS[p].name + '. ' + PARTS[p].does + ' Try again: ' + J.ask.charAt(0).toLowerCase() + J.ask.slice(1));
       this.draw();
@@ -240,6 +242,7 @@
       var v = this.v, J = v.J, D = this.data();
       if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
       D.got[J.id] = v.wrong;
+      this.pendClear();
       GG.Save.save();
       v.stage = 'found'; v.flash = Date.now(); v.miss = null;
       if (GG.Sfx.coin) GG.Sfx.coin();

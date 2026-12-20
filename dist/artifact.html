@@ -4503,6 +4503,15 @@ var w = Math.round(o.cw * dpr), hh = Math.round(o.ch * dpr);
 if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
 this._dpr = dpr;
 },
+pendGet: function (id) {
+var P = this.data().pend;
+return P && typeof P === 'object' && P.day === (GG.Time ? GG.Time.day : 0) && P.id === id && P.n >= 0 ? P : null;
+},
+pendSet: function (id, n, k) {
+this.data().pend = { day: GG.Time ? GG.Time.day : 0, id: id, n: n, k: k || null };
+GG.Save.save();
+},
+pendClear: function () { var D = this.data(); if (D.pend) delete D.pend; },
 answer: function (k) {
 var v = this.v, Q = v && v.asked;
 if (!v || !Q) return;
@@ -6065,8 +6074,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.111.0';
+GG.VERSION = '1.111.1';
 GG.CHANGELOG = [
+{
+v: '1.111.1', title: 'Tries remembered',
+lines: [
+'If you closed the minibeast key, plant parts, the circuit detective or the lever lift part way through a puzzle, it used to forget the tries you had already made, so the next go started from nothing.',
+'Now each one remembers them until the end of the day: the wrong answers you have given, the fixes you have tried, and on the lever lift your pushes, how high the load went and where you left the pivot.'
+]
+},
 {
 v: '1.111.0', title: 'The lever lift',
 lines: [
@@ -74788,7 +74804,8 @@ still: function () { return !(this.v.flash && Date.now() - this.v.flash < 1200);
 begin: function () {
 var v = this.v, J = this.nextJob();
 if (!v || !J) return;
-v.J = J; v.wrong = 0; v.miss = null; v.stage = 'play'; v.flash = 0;
+var P = this.pendGet(J.id);
+v.J = J; v.wrong = P ? P.n : 0; v.miss = null; v.stage = 'play'; v.flash = 0;
 },
 tapAt: function (x, y) {
 var v = this.v, J = v && v.J;
@@ -74797,6 +74814,7 @@ var p = partAt(x, y);
 if (!p) return;
 if (p === J.part) { this.found(); return; }
 v.wrong++; v.miss = p;
+this.pendSet(J.id, v.wrong);
 if (GG.Sfx.click) GG.Sfx.click();
 this.say('That is ' + PARTS[p].name + '. ' + PARTS[p].does + ' Try again: ' + J.ask.charAt(0).toLowerCase() + J.ask.slice(1));
 this.draw();
@@ -74805,6 +74823,7 @@ found: function () {
 var v = this.v, J = v.J, D = this.data();
 if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
 D.got[J.id] = v.wrong;
+this.pendClear();
 GG.Save.save();
 v.stage = 'found'; v.flash = Date.now(); v.miss = null;
 if (GG.Sfx.coin) GG.Sfx.coin();
@@ -75163,7 +75182,8 @@ still: function () { return !(this.v.flash && Date.now() - this.v.flash < 1200);
 begin: function () {
 var v = this.v, B = this.nextBeast();
 if (!v || !B) return;
-v.B = B; v.step = 'legs'; v.trail = []; v.wrong = 0; v.miss = {}; v.stage = 'play'; v.flash = 0;
+var P = this.pendGet(B.id);
+v.B = B; v.step = 'legs'; v.trail = []; v.wrong = P ? P.n : 0; v.miss = {}; v.stage = 'play'; v.flash = 0;
 },
 pick: function (k) {
 var v = this.v, B = v && v.B;
@@ -75172,6 +75192,7 @@ var s = v.step, St = STEPS[s];
 if (!(k in St.next)) return;
 if (k !== B.a[s]) {
 v.wrong++; v.miss[k] = 1;
+this.pendSet(B.id, v.wrong);
 if (GG.Sfx.click) GG.Sfx.click();
 this.say('Not quite. ' + lookAgain(B, s) + ' ' + St.q);
 this.renderButtons();
@@ -75190,6 +75211,7 @@ keyed: function (g) {
 var v = this.v, B = v.B, D = this.data();
 if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
 D.got[B.id] = v.wrong;
+this.pendClear();
 GG.Save.save();
 v.stage = 'found'; v.step = null; v.flash = Date.now(); v.group = g;
 if (GG.Sfx.coin) GG.Sfx.coin();
@@ -76426,6 +76448,7 @@ this.bind();
 this.open_ = true;
 this.fit();
 this.v = { stage: this.doneToday() ? 'done' : 'look', run: null, runT0: 0, last: null, tried: {}, said: null, asked: null, wrong: {} };
+this.restoreTried();
 this.render();
 GG.UI.open('screen-circuits');
 var body = document.querySelector('#screen-circuits .body');
@@ -76433,12 +76456,18 @@ if (body) body.scrollTop = 0;
 this.loop();
 },
 still: function () { return this.v.stage !== 'run'; },
+restoreTried: function () {
+var F = this.v && this.v.stage === 'look' && this.nextFault(), P = F && this.pendGet(F.id), k;
+this.v.tried = {};
+if (P && P.k && typeof P.k === 'object') for (k in P.k) if (FIXES[k] && k !== F.id) this.v.tried[k] = 1;
+},
 pick: function (fx) {
 var v = this.v, F = this.nextFault();
 if (!v || v.stage !== 'look' || !F || !FIXES[fx] || !this.canStart() || v.tried[fx]) return;
 if (GG.Sfx.click) GG.Sfx.click();
 if (fx !== F.id) {
 v.tried[fx] = 1;
+this.pendSet(F.id, Object.keys(v.tried).length, v.tried);
 this.say('That is not it here. ' + FIXES[fx].not + ' Look closely again: what is wrong with this circuit?');
 this.renderButtons();
 return;
@@ -76447,6 +76476,7 @@ var D = this.data();
 if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
 D.got[F.id] = !Object.keys(v.tried).length;
 D.seen[F.id] = 1;
+this.pendClear();
 GG.Save.save();
 v.stage = 'run'; v.run = F; v.runT0 = Date.now(); v.last = F.id; v.told = false;
 this.render();
@@ -76464,7 +76494,7 @@ if (!v || v.stage !== 'run' || !F) return;
 this.tell();
 v.run = null; v.tried = {};
 if (!this.nextFault()) this.finish();
-else v.stage = 'look';
+else { v.stage = 'look'; this.restoreTried(); }
 this.render(true);
 },
 finish: function () {
@@ -76793,6 +76823,12 @@ this.bind();
 this.open_ = true;
 this.fit();
 this.v = { stage: this.doneToday() ? 'done' : 'try', p: PSTART, pushes: 0, high: 0, run: null, runT0: 0, runP: PSTART, last: null, said: null, asked: null, wrong: {} };
+var L0 = this.v.stage === 'try' && this.nextLoad(), P = L0 && this.pendGet(L0.id);
+if (P) {
+this.v.pushes = P.n;
+if (P.k && P.k.high > 0) this.v.high = +P.k.high;
+if (P.k && P.k.p >= PMIN && P.k.p <= PMAX) this.v.p = P.k.p | 0;
+}
 this.render();
 GG.UI.open('screen-lever');
 var body = document.querySelector('#screen-lever .body');
@@ -76813,6 +76849,7 @@ push: function () {
 var v = this.v, L = this.nextLoad();
 if (!v || v.stage !== 'try' || !L || !this.canStart()) return;
 v.pushes++;
+this.pendSet(L.id, v.pushes, { high: lifts(L, v.p) ? Math.max(v.high, rise(v.p)) : v.high, p: v.p });
 v.stage = 'run'; v.run = L; v.runT0 = Date.now(); v.runP = v.p; v.last = L.id; v.told = false;
 if (GG.Sfx.click) GG.Sfx.click();
 this.render();
@@ -76841,6 +76878,7 @@ var D = this.data();
 if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
 D.got[L.id] = v.pushes;
 D.seen[L.id] = 1;
+this.pendClear();
 GG.Save.save();
 v.pushes = 0; v.p = PSTART; v.high = 0;
 if (!this.nextLoad()) { this.finish(); this.render(true); return; }

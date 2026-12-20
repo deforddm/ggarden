@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.111.0';
+  GG.VERSION = '1.111.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.111.1', title: 'Tries remembered',
+      lines: [
+        'If you closed the minibeast key, plant parts, the circuit detective or the lever lift part way through a puzzle, it used to forget the tries you had already made, so the next go started from nothing.',
+        'Now each one remembers them until the end of the day: the wrong answers you have given, the fixes you have tried, and on the lever lift your pushes, how high the load went and where you left the pivot.'
+      ]
+    },
     {
       v: '1.111.0', title: 'The lever lift',
       lines: [

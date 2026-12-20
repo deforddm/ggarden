@@ -240,7 +240,8 @@
     begin: function () {
       var v = this.v, B = this.nextBeast();
       if (!v || !B) return;
-      v.B = B; v.step = 'legs'; v.trail = []; v.wrong = 0; v.miss = {}; v.stage = 'play'; v.flash = 0;
+      var P = this.pendGet(B.id);
+      v.B = B; v.step = 'legs'; v.trail = []; v.wrong = P ? P.n : 0; v.miss = {}; v.stage = 'play'; v.flash = 0;
     },
     /* an answer to the key's question on the drawing */
     pick: function (k) {
@@ -250,6 +251,7 @@
       if (!(k in St.next)) return;
       if (k !== B.a[s]) {
         v.wrong++; v.miss[k] = 1;
+        this.pendSet(B.id, v.wrong);
         if (GG.Sfx.click) GG.Sfx.click();
         this.say('Not quite. ' + lookAgain(B, s) + ' ' + St.q);
         this.renderButtons();
@@ -268,6 +270,7 @@
       var v = this.v, B = v.B, D = this.data();
       if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
       D.got[B.id] = v.wrong;
+      this.pendClear();
       GG.Save.save();
       v.stage = 'found'; v.step = null; v.flash = Date.now(); v.group = g;
       if (GG.Sfx.coin) GG.Sfx.coin();

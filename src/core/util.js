@@ -507,6 +507,19 @@
         if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
         this._dpr = dpr;
       },
+      /* v1.111.1: the tries she has made on the puzzle she is part way
+         through today (its id), kept in the save, so closing the card and
+         coming back does not forget them. n: how many, k: anything more
+         the table keeps (which answers were tried) */
+      pendGet: function (id) {
+        var P = this.data().pend;
+        return P && typeof P === 'object' && P.day === (GG.Time ? GG.Time.day : 0) && P.id === id && P.n >= 0 ? P : null;
+      },
+      pendSet: function (id, n, k) {
+        this.data().pend = { day: GG.Time ? GG.Time.day : 0, id: id, n: n, k: k || null };
+        GG.Save.save();
+      },
+      pendClear: function () { var D = this.data(); if (D.pend) delete D.pend; },
       /* v1.109.1: the parts that most of the tables wrote out word for
          word live here once (with at, above): the answer to the day's
          question (eighteen tables), the close buttons (eighteen), and the

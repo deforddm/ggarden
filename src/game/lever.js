@@ -190,6 +190,13 @@
       this.open_ = true;
       this.fit();
       this.v = { stage: this.doneToday() ? 'done' : 'try', p: PSTART, pushes: 0, high: 0, run: null, runT0: 0, runP: PSTART, last: null, said: null, asked: null, wrong: {} };
+      /* part way through a load today: its pushes so far, how high it went and where the pivot was */
+      var L0 = this.v.stage === 'try' && this.nextLoad(), P = L0 && this.pendGet(L0.id);
+      if (P) {
+        this.v.pushes = P.n;
+        if (P.k && P.k.high > 0) this.v.high = +P.k.high;
+        if (P.k && P.k.p >= PMIN && P.k.p <= PMAX) this.v.p = P.k.p | 0;
+      }
       this.render();
       GG.UI.open('screen-lever');
       var body = document.querySelector('#screen-lever .body');
@@ -213,6 +220,7 @@
       var v = this.v, L = this.nextLoad();
       if (!v || v.stage !== 'try' || !L || !this.canStart()) return;
       v.pushes++;
+      this.pendSet(L.id, v.pushes, { high: lifts(L, v.p) ? Math.max(v.high, rise(v.p)) : v.high, p: v.p });
       v.stage = 'run'; v.run = L; v.runT0 = Date.now(); v.runP = v.p; v.last = L.id; v.told = false;
       if (GG.Sfx.click) GG.Sfx.click();
       this.render();
@@ -243,6 +251,7 @@
         if (D.gotDay !== day() || !D.got) { D.got = {}; D.gotDay = day(); }
         D.got[L.id] = v.pushes;
         D.seen[L.id] = 1;
+        this.pendClear();
         GG.Save.save();
         v.pushes = 0; v.p = PSTART; v.high = 0;
         if (!this.nextLoad()) { this.finish(); this.render(true); return; }
