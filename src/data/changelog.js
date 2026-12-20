@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.85.0';
+  GG.VERSION = '1.85.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.85.1', title: 'Less memory for pictures, part two',
+      lines: [
+        'Five more cards now let go of their big drawing\u2019s memory when you close them: the evergreen key, the tree rings, the hole under the snow, the sledge run and the ice art. Each one draws its picture again when you open it.',
+        'On a test that opened each of the five once, about 22 megabytes more were freed on a phone. Everything looks exactly the same.'
+      ]
+    },
     {
       v: '1.85.0', title: 'The density tower',
       lines: [

@@ -7,6 +7,11 @@
      sizes and draws its drawing again whenever it opens) */
   var FREE = {};
   ['screen-band', 'screen-bark', 'screen-beaks', 'screen-bean', 'screen-blubber', 'screen-bottle', 'screen-cabbage', 'screen-layers', 'screen-pillbox', 'screen-cloud', 'screen-compass', 'screen-compost', 'screen-feather', 'screen-gall', 'screen-lichen', 'screen-melt', 'screen-moss', 'screen-pellet', 'screen-prism', 'screen-seeds', 'screen-snowdepth', 'screen-socks', 'screen-soil', 'screen-spores', 'screen-stash', 'screen-cam', 'screen-wind', 'screen-winter'].forEach(function (id) { FREE[id] = 1; });
+  /* v1.85.1: four more cards that size and draw their drawing every time
+     they open, and the ice art card's big drawing (its little pictures of
+     the moulds are painted only once, so they stay) */
+  ['screen-evergreen', 'screen-rings', 'screen-undersnow', 'screen-sledge'].forEach(function (id) { FREE[id] = 1; });
+  FREE['screen-iceart'] = ['ic-stage'];
   var UI = GG.UI = {
     openPanels: [],
     pendingCatch: null,
@@ -61,8 +66,11 @@
        the drawing again, and draws it afresh, every time it opens, so
        nothing looks any different. */
     freeCanvases: function (el) {
-      var cvs = el.querySelectorAll ? el.querySelectorAll('canvas') : [];
-      for (var i = 0; i < cvs.length; i++) if (cvs[i].width > 1 || cvs[i].height > 1) { cvs[i].width = 1; cvs[i].height = 1; }
+      var only = FREE[el.id], cvs = el.querySelectorAll ? el.querySelectorAll('canvas') : [];
+      for (var i = 0; i < cvs.length; i++) {
+        if (only !== 1 && only.indexOf(cvs[i].id) < 0) continue;
+        if (cvs[i].width > 1 || cvs[i].height > 1) { cvs[i].width = 1; cvs[i].height = 1; }
+      }
     },
     /* with a panel open the toast drops to the bottom, clear of the header
        and its close button */

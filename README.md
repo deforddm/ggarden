@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.85.0)
+## Since v1.24 (to v1.85.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1251,6 +1251,13 @@ checks something happens.
   `ly-`, and on the `FREE` list. Sources in the file (Royal Society of
   Chemistry; Science Buddies; RTE Learn). `tests185/layers.js` (outside the
   repo).
+* **Less memory for pictures, part two (v1.85.1)** - the `FREE` list in
+  ui.js also takes the evergreen key, tree rings, under the snow and sledge
+  cards (each sizes its stage in `fit()` and draws it on every open), and,
+  for the ice art card, only `ic-stage` (a value can now be a list of canvas
+  ids; its little mould pictures are painted once and kept). About 22 MB
+  more at 2x on a phone, each of the five opened once (`MORE=1
+  /tmp/freetest.js` checks each comes back the same).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
