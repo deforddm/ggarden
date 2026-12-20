@@ -276,53 +276,12 @@
     if (GG.Clouds) GG.Clouds.update(dt);             // v1.63: cloud spotting
     if (GG.Galls) GG.Galls.update(dt);               // v1.64: the gall detective
     if (GG.Feathers) GG.Feathers.update(dt);         // v1.65: the feather finder
-    if (GG.IceArt) GG.IceArt.update(dt);             // v1.66: ice suncatchers
-    if (GG.Stash) GG.Stash.update(dt);               // v1.67: the squirrel's stash
-    if (GG.Compost) GG.Compost.update(dt);           // v1.68: the compost heap
-    if (GG.Beaks) GG.Beaks.update(dt);           // v1.69: the beak buffet
-    if (GG.Bark) GG.Bark.update(dt);             // v1.70: bark rubbings
-    if (GG.Socks) GG.Socks.update(dt);           // v1.71: the sock walk
-    if (GG.Wind) GG.Wind.update(dt);             // v1.72: the wind watch
-    if (GG.Moss) GG.Moss.update(dt);             // v1.73: the water bear hunt
-    if (GG.Bean) GG.Bean.update(dt);             // v1.74: the bean jar
-    if (GG.Bottle) GG.Bottle.update(dt);         // v1.75: the cone in a bottle
-    if (GG.Prism) GG.Prism.update(dt);           // v1.76: the rainbow maker
-    if (GG.Compass) GG.Compass.update(dt);       // v1.77: the leaf compass
-    if (GG.Band) GG.Band.update(dt);             // v1.78: the bottle band
-    if (GG.Choice) GG.Choice.update(dt);         // v1.79: the pill bug choice box
-    if (GG.Spores) GG.Spores.update(dt);         // v1.80: spore prints
-    if (GG.Soil) GG.Soil.update(dt);         // v1.81: the soil jar
-    if (GG.Melt) GG.Melt.update(dt);         // v1.82: the ice melt race
-    if (GG.Blubber) GG.Blubber.update(dt);   // v1.83: the blubber glove
-    if (GG.Cabbage) GG.Cabbage.update(dt);   // v1.84: the cabbage colour test
-    if (GG.Layers) GG.Layers.update(dt);   // v1.85: the density tower
-    if (GG.Balloon) GG.Balloon.update(dt);   // v1.87: the static balloon
-    if (GG.Pendulum) GG.Pendulum.update(dt);   // v1.88: the pendulum race
-    if (GG.Heli) GG.Heli.update(dt);   // v1.89: the helicopter drop
-    if (GG.Tele) GG.Tele.update(dt);   // v1.92: the cup telephone
-    if (GG.Tub) GG.Tub.update(dt);   // v1.93: the sink or float tub
-    if (GG.Pepper) GG.Pepper.update(dt);   // v1.94: the pepper dish
-    if (GG.Chroma) GG.Chroma.update(dt);   // v1.96: the colour detective
-    if (GG.Ramp) GG.Ramp.update(dt);   // v1.98: the ramp race
-    if (GG.Bulb) GG.Bulb.update(dt);   // v1.99: the bulb tester
-    if (GG.Dissolve) GG.Dissolve.update(dt);   // v1.100: will it dissolve?
-    if (GG.Magnet) GG.Magnet.update(dt);   // v1.101: the magnet test
-    if (GG.Soak) GG.Soak.update(dt);   // v1.102: the soak test
-    if (GG.Torch) GG.Torch.update(dt);   // v1.103: the torch test
-    if (GG.Mirror) GG.Mirror.update(dt);   // v1.104: the mirror puzzle
-    if (GG.Parts) GG.Parts.update(dt);   // v1.105: parts of a plant
-    if (GG.BugKey) GG.BugKey.update(dt);   // v1.106: the minibeast key
-    if (GG.ShapeRace) GG.ShapeRace.update(dt);   // v1.108: the shape race
-    if (GG.States) GG.States.update(dt);   // v1.109: solid, liquid or gas
-    if (GG.Circuits) GG.Circuits.update(dt);   // v1.110: the circuit detective
-    if (GG.Lever) GG.Lever.update(dt);   // v1.111: the lever lift
-    if (GG.Gears) GG.Gears.update(dt);   // v1.112: the gear train
-    if (GG.Pulley) GG.Pulley.update(dt);   // v1.113: the pulley lift
-    if (GG.Changes) GG.Changes.update(dt);   // v1.114: can it change back?
+    /* v1.114.1: the things to do near the house, in the order they came (GG.STATIONS) */
+    for (var sti = 0; sti < GG.STATIONS.length; sti++) { var stU = GG[GG.STATIONS[sti]]; if (stU) stU.update(dt); }
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
-    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null, tapHole = null, tapNest = null, tapStump = null;
+    var tap = GG.Input.tapPressed, tapYard = null, tapScope = null, tapBed = null, tapSheet = null, tapUnder = null, tapHotel = null, tapDip = null, tapTracks = null, tapRock = null, tapLeaf = null, tapDrift = null, tapHole = null, tapNest = null, tapStump = null, tapTb = null;
     if (tap && !GG.Fishing.active()) {
       /* v1.25: a tap on one of her garden beds walks her round to its front */
       if (GG.Beds && (tapBed = GG.Beds.at(tap.x, tap.y))) { GG.Input.walkTo(tapBed.x, tapBed.y + 3); GG.Beds.tapped = tapBed; }
@@ -367,49 +326,7 @@
       else if (GG.Clouds && GG.Clouds.at(tap.x, tap.y)) { var cl0 = GG.Clouds.front(); GG.Input.walkTo(cl0.x, cl0.y); }
       else if (GG.Galls && GG.Galls.at(tap.x, tap.y)) { var gl0 = GG.Galls.front(); GG.Input.walkTo(gl0.x, gl0.y); }
       else if (GG.Feathers && GG.Feathers.at(tap.x, tap.y)) { var fe0 = GG.Feathers.front(); GG.Input.walkTo(fe0.x, fe0.y); }
-      else if (GG.IceArt && GG.IceArt.at(tap.x, tap.y)) { var ia0 = GG.IceArt.front(); GG.Input.walkTo(ia0.x, ia0.y); }
-      else if (GG.Stash && GG.Stash.at(tap.x, tap.y)) { var sq0 = GG.Stash.front(); GG.Input.walkTo(sq0.x, sq0.y); }
-      else if (GG.Compost && GG.Compost.at(tap.x, tap.y)) { var cp0 = GG.Compost.front(); GG.Input.walkTo(cp0.x, cp0.y); }
-      else if (GG.Beaks && GG.Beaks.at(tap.x, tap.y)) { var bk0 = GG.Beaks.front(); GG.Input.walkTo(bk0.x, bk0.y); }
-      else if (GG.Bark && GG.Bark.at(tap.x, tap.y)) { var bx0 = GG.Bark.front(); GG.Input.walkTo(bx0.x, bx0.y); }
-      else if (GG.Socks && GG.Socks.at(tap.x, tap.y)) { var sk0 = GG.Socks.front(); GG.Input.walkTo(sk0.x, sk0.y); }
-      else if (GG.Wind && GG.Wind.at(tap.x, tap.y)) { var wd0 = GG.Wind.front(); GG.Input.walkTo(wd0.x, wd0.y); }
-      else if (GG.Moss && GG.Moss.at(tap.x, tap.y)) { var mo0 = GG.Moss.front(); GG.Input.walkTo(mo0.x, mo0.y); }
-      else if (GG.Bean && GG.Bean.at(tap.x, tap.y)) { var bn0 = GG.Bean.front(); GG.Input.walkTo(bn0.x, bn0.y); }
-      else if (GG.Bottle && GG.Bottle.at(tap.x, tap.y)) { var bt0 = GG.Bottle.front(); GG.Input.walkTo(bt0.x, bt0.y); }
-      else if (GG.Prism && GG.Prism.at(tap.x, tap.y)) { var pr0 = GG.Prism.front(); GG.Input.walkTo(pr0.x, pr0.y); }
-      else if (GG.Compass && GG.Compass.at(tap.x, tap.y)) { var cp0 = GG.Compass.front(); GG.Input.walkTo(cp0.x, cp0.y); }
-      else if (GG.Band && GG.Band.at(tap.x, tap.y)) { var bb0 = GG.Band.front(); GG.Input.walkTo(bb0.x, bb0.y); }
-      else if (GG.Choice && GG.Choice.at(tap.x, tap.y)) { var pb0 = GG.Choice.front(); GG.Input.walkTo(pb0.x, pb0.y); }
-      else if (GG.Spores && GG.Spores.at(tap.x, tap.y)) { var spr0 = GG.Spores.front(); GG.Input.walkTo(spr0.x, spr0.y); }
-      else if (GG.Soil && GG.Soil.at(tap.x, tap.y)) { var sj0 = GG.Soil.front(); GG.Input.walkTo(sj0.x, sj0.y); }
-      else if (GG.Melt && GG.Melt.at(tap.x, tap.y)) { var mr0 = GG.Melt.front(); GG.Input.walkTo(mr0.x, mr0.y); }
-      else if (GG.Blubber && GG.Blubber.at(tap.x, tap.y)) { var bg0 = GG.Blubber.front(); GG.Input.walkTo(bg0.x, bg0.y); }
-      else if (GG.Cabbage && GG.Cabbage.at(tap.x, tap.y)) { var cb0 = GG.Cabbage.front(); GG.Input.walkTo(cb0.x, cb0.y); }
-      else if (GG.Layers && GG.Layers.at(tap.x, tap.y)) { var ly0 = GG.Layers.front(); GG.Input.walkTo(ly0.x, ly0.y); }
-      else if (GG.Balloon && GG.Balloon.at(tap.x, tap.y)) { var bl0 = GG.Balloon.front(); GG.Input.walkTo(bl0.x, bl0.y); }
-      else if (GG.Pendulum && GG.Pendulum.at(tap.x, tap.y)) { var pd0 = GG.Pendulum.front(); GG.Input.walkTo(pd0.x, pd0.y); }
-      else if (GG.Heli && GG.Heli.at(tap.x, tap.y)) { var hd0 = GG.Heli.front(); GG.Input.walkTo(hd0.x, hd0.y); }
-      else if (GG.Tele && GG.Tele.at(tap.x, tap.y)) { var tp0 = GG.Tele.front(); GG.Input.walkTo(tp0.x, tp0.y); }
-      else if (GG.Tub && GG.Tub.at(tap.x, tap.y)) { var tb0 = GG.Tub.front(); GG.Input.walkTo(tb0.x, tb0.y); }
-      else if (GG.Pepper && GG.Pepper.at(tap.x, tap.y)) { var pp0 = GG.Pepper.front(); GG.Input.walkTo(pp0.x, pp0.y); }
-      else if (GG.Chroma && GG.Chroma.at(tap.x, tap.y)) { var cr0 = GG.Chroma.front(); GG.Input.walkTo(cr0.x, cr0.y); }
-      else if (GG.Ramp && GG.Ramp.at(tap.x, tap.y)) { var rp0 = GG.Ramp.front(); GG.Input.walkTo(rp0.x, rp0.y); }
-      else if (GG.Bulb && GG.Bulb.at(tap.x, tap.y)) { var bt0 = GG.Bulb.front(); GG.Input.walkTo(bt0.x, bt0.y); }
-      else if (GG.Dissolve && GG.Dissolve.at(tap.x, tap.y)) { var dv0 = GG.Dissolve.front(); GG.Input.walkTo(dv0.x, dv0.y); }
-      else if (GG.Magnet && GG.Magnet.at(tap.x, tap.y)) { var mg0 = GG.Magnet.front(); GG.Input.walkTo(mg0.x, mg0.y); }
-      else if (GG.Soak && GG.Soak.at(tap.x, tap.y)) { var soak0 = GG.Soak.front(); GG.Input.walkTo(soak0.x, soak0.y); }
-      else if (GG.Torch && GG.Torch.at(tap.x, tap.y)) { var torch0 = GG.Torch.front(); GG.Input.walkTo(torch0.x, torch0.y); }
-      else if (GG.Mirror && GG.Mirror.at(tap.x, tap.y)) { var mirror0 = GG.Mirror.front(); GG.Input.walkTo(mirror0.x, mirror0.y); }
-      else if (GG.Parts && GG.Parts.at(tap.x, tap.y)) { var parts0 = GG.Parts.front(); GG.Input.walkTo(parts0.x, parts0.y); }
-      else if (GG.BugKey && GG.BugKey.at(tap.x, tap.y)) { var mk0 = GG.BugKey.front(); GG.Input.walkTo(mk0.x, mk0.y); }
-      else if (GG.ShapeRace && GG.ShapeRace.at(tap.x, tap.y)) { var sr0 = GG.ShapeRace.front(); GG.Input.walkTo(sr0.x, sr0.y); }
-      else if (GG.States && GG.States.at(tap.x, tap.y)) { var sg0 = GG.States.front(); GG.Input.walkTo(sg0.x, sg0.y); }
-      else if (GG.Circuits && GG.Circuits.at(tap.x, tap.y)) { var cd0 = GG.Circuits.front(); GG.Input.walkTo(cd0.x, cd0.y); }
-      else if (GG.Lever && GG.Lever.at(tap.x, tap.y)) { var lv0 = GG.Lever.front(); GG.Input.walkTo(lv0.x, lv0.y); }
-      else if (GG.Gears && GG.Gears.at(tap.x, tap.y)) { var gr0 = GG.Gears.front(); GG.Input.walkTo(gr0.x, gr0.y); }
-      else if (GG.Pulley && GG.Pulley.at(tap.x, tap.y)) { var pu0 = GG.Pulley.front(); GG.Input.walkTo(pu0.x, pu0.y); }
-      else if (GG.Changes && GG.Changes.at(tap.x, tap.y)) { var cn0 = GG.Changes.front(); GG.Input.walkTo(cn0.x, cn0.y); }
+      else if ((tapTb = GG.tableTapped(tap.x, tap.y))) { var tb0 = tapTb.front(); GG.Input.walkTo(tb0.x, tb0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -676,221 +593,20 @@
     if (featherAt && GG.Critters.catchableNear(P, 34)) featherAt = null;
     if (featherAt && pickable && pickable === GG.Orchard.wanted) featherAt = null;
     if (featherAt) { pickable = null; yardAt = null; }
-    var artAt = (GG.IceArt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.IceArt.near(P) : null;
-    if (artAt && GG.Critters.catchableNear(P, 34)) artAt = null;
-    if (artAt && pickable && pickable === GG.Orchard.wanted) artAt = null;
-    if (artAt) { pickable = null; yardAt = null; }
-    var stashAt = (GG.Stash && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Stash.near(P) : null;
-    if (stashAt && GG.Critters.catchableNear(P, 34)) stashAt = null;
-    if (stashAt && pickable && pickable === GG.Orchard.wanted) stashAt = null;
-    if (stashAt) { pickable = null; yardAt = null; }
-    var compAt = (GG.Compost && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Compost.near(P) : null;
-    if (compAt && GG.Critters.catchableNear(P, 34)) compAt = null;
-    if (compAt && pickable && pickable === GG.Orchard.wanted) compAt = null;
-    if (compAt) { pickable = null; yardAt = null; }
-    var beakAt = (GG.Beaks && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Beaks.near(P) : null;
-    if (beakAt && GG.Critters.catchableNear(P, 34)) beakAt = null;
-    if (beakAt && pickable && pickable === GG.Orchard.wanted) beakAt = null;
-    if (beakAt) { pickable = null; yardAt = null; }
-    var barkAt = (GG.Bark && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Bark.near(P) : null;
-    if (barkAt && GG.Critters.catchableNear(P, 34)) barkAt = null;
-    if (barkAt && pickable && pickable === GG.Orchard.wanted) barkAt = null;
-    if (barkAt) { pickable = null; yardAt = null; }
-    var sockAt = (GG.Socks && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Socks.near(P) : null;
-    if (sockAt && GG.Critters.catchableNear(P, 34)) sockAt = null;
-    if (sockAt && pickable && pickable === GG.Orchard.wanted) sockAt = null;
-    if (sockAt) { pickable = null; yardAt = null; }
-    var windAt = (GG.Wind && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Wind.near(P) : null;
-    if (windAt && GG.Critters.catchableNear(P, 34)) windAt = null;
-    if (windAt && pickable && pickable === GG.Orchard.wanted) windAt = null;
-    if (windAt) { pickable = null; yardAt = null; }
-    var mossAt = (GG.Moss && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Moss.near(P) : null;
-    if (mossAt && GG.Critters.catchableNear(P, 34)) mossAt = null;
-    if (mossAt && pickable && pickable === GG.Orchard.wanted) mossAt = null;
-    if (mossAt) { pickable = null; yardAt = null; }
-    var beanAt = (GG.Bean && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Bean.near(P) : null;
-    if (beanAt && GG.Critters.catchableNear(P, 34)) beanAt = null;
-    if (beanAt && pickable && pickable === GG.Orchard.wanted) beanAt = null;
-    if (beanAt) { pickable = null; yardAt = null; }
-    var bottleAt = (GG.Bottle && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Bottle.near(P) : null;
-    if (bottleAt && GG.Critters.catchableNear(P, 34)) bottleAt = null;
-    if (bottleAt && pickable && pickable === GG.Orchard.wanted) bottleAt = null;
-    if (bottleAt) { pickable = null; yardAt = null; }
-    var prismAt = (GG.Prism && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Prism.near(P) : null;
-    if (prismAt && GG.Critters.catchableNear(P, 34)) prismAt = null;
-    if (prismAt && pickable && pickable === GG.Orchard.wanted) prismAt = null;
-    if (prismAt) { pickable = null; yardAt = null; }
-    var compassAt = (GG.Compass && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Compass.near(P) : null;
-    if (compassAt && GG.Critters.catchableNear(P, 34)) compassAt = null;
-    if (compassAt && pickable && pickable === GG.Orchard.wanted) compassAt = null;
-    if (compassAt) { pickable = null; yardAt = null; }
-    var bandAt = (GG.Band && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Band.near(P) : null;
-    if (bandAt && GG.Critters.catchableNear(P, 34)) bandAt = null;
-    if (bandAt && pickable && pickable === GG.Orchard.wanted) bandAt = null;
-    if (bandAt) { pickable = null; yardAt = null; }
-    var choiceAt = (GG.Choice && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Choice.near(P) : null;
-    if (choiceAt && GG.Critters.catchableNear(P, 34)) choiceAt = null;
-    if (choiceAt && pickable && pickable === GG.Orchard.wanted) choiceAt = null;
-    if (choiceAt) { pickable = null; yardAt = null; }
-    var sporeAt = (GG.Spores && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Spores.near(P) : null;
-    if (sporeAt && GG.Critters.catchableNear(P, 34)) sporeAt = null;
-    if (sporeAt && pickable && pickable === GG.Orchard.wanted) sporeAt = null;
-    if (sporeAt) { pickable = null; yardAt = null; }
-    var soilAt = (GG.Soil && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Soil.near(P) : null;
-    if (soilAt && GG.Critters.catchableNear(P, 34)) soilAt = null;
-    if (soilAt && pickable && pickable === GG.Orchard.wanted) soilAt = null;
-    if (soilAt) { pickable = null; yardAt = null; }
-    var meltAt = (GG.Melt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Melt.near(P) : null;
-    if (meltAt && GG.Critters.catchableNear(P, 34)) meltAt = null;
-    if (meltAt && pickable && pickable === GG.Orchard.wanted) meltAt = null;
-    if (meltAt) { pickable = null; yardAt = null; }
-    var glovAt = (GG.Blubber && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Blubber.near(P) : null;
-    if (glovAt && GG.Critters.catchableNear(P, 34)) glovAt = null;
-    if (glovAt && pickable && pickable === GG.Orchard.wanted) glovAt = null;
-    if (glovAt) { pickable = null; yardAt = null; }
-    var cabAt = (GG.Cabbage && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Cabbage.near(P) : null;
-    if (cabAt && GG.Critters.catchableNear(P, 34)) cabAt = null;
-    if (cabAt && pickable && pickable === GG.Orchard.wanted) cabAt = null;
-    if (cabAt) { pickable = null; yardAt = null; }
-    var layAt = (GG.Layers && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Layers.near(P) : null;
-    if (layAt && GG.Critters.catchableNear(P, 34)) layAt = null;
-    if (layAt && pickable && pickable === GG.Orchard.wanted) layAt = null;
-    if (layAt) { pickable = null; yardAt = null; }
-    var balAt = (GG.Balloon && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Balloon.near(P) : null;
-    if (balAt && GG.Critters.catchableNear(P, 34)) balAt = null;
-    if (balAt && pickable && pickable === GG.Orchard.wanted) balAt = null;
-    if (balAt) { pickable = null; yardAt = null; }
-    var pendAt = (GG.Pendulum && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Pendulum.near(P) : null;
-    if (pendAt && GG.Critters.catchableNear(P, 34)) pendAt = null;
-    if (pendAt && pickable && pickable === GG.Orchard.wanted) pendAt = null;
-    if (pendAt) { pickable = null; yardAt = null; }
-    var heliAt = (GG.Heli && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Heli.near(P) : null;
-    if (heliAt && GG.Critters.catchableNear(P, 34)) heliAt = null;
-    if (heliAt && pickable && pickable === GG.Orchard.wanted) heliAt = null;
-    if (heliAt) { pickable = null; yardAt = null; }
-    var teleAt = (GG.Tele && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Tele.near(P) : null;
-    if (teleAt && GG.Critters.catchableNear(P, 34)) teleAt = null;
-    if (teleAt && pickable && pickable === GG.Orchard.wanted) teleAt = null;
-    if (teleAt) { pickable = null; yardAt = null; }
-    var tubAt = (GG.Tub && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Tub.near(P) : null;
-    if (tubAt && GG.Critters.catchableNear(P, 34)) tubAt = null;
-    if (tubAt && pickable && pickable === GG.Orchard.wanted) tubAt = null;
-    if (tubAt) { pickable = null; yardAt = null; }
-    var pepAt = (GG.Pepper && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Pepper.near(P) : null;
-    if (pepAt && GG.Critters.catchableNear(P, 34)) pepAt = null;
-    if (pepAt && pickable && pickable === GG.Orchard.wanted) pepAt = null;
-    if (pepAt) { pickable = null; yardAt = null; }
-    var crAt = (GG.Chroma && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Chroma.near(P) : null;
-    if (crAt && GG.Critters.catchableNear(P, 34)) crAt = null;
-    if (crAt && pickable && pickable === GG.Orchard.wanted) crAt = null;
-    if (crAt) { pickable = null; yardAt = null; }
-    var rpAt = (GG.Ramp && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Ramp.near(P) : null;
-    if (rpAt && GG.Critters.catchableNear(P, 34)) rpAt = null;
-    if (rpAt && pickable && pickable === GG.Orchard.wanted) rpAt = null;
-    if (rpAt) { pickable = null; yardAt = null; }
-    var btAt = (GG.Bulb && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Bulb.near(P) : null;
-    if (btAt && GG.Critters.catchableNear(P, 34)) btAt = null;
-    if (btAt && pickable && pickable === GG.Orchard.wanted) btAt = null;
-    if (btAt) { pickable = null; yardAt = null; }
-    var dvAt = (GG.Dissolve && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Dissolve.near(P) : null;
-    if (dvAt && GG.Critters.catchableNear(P, 34)) dvAt = null;
-    if (dvAt && pickable && pickable === GG.Orchard.wanted) dvAt = null;
-    if (dvAt) { pickable = null; yardAt = null; }
-    var mgAt = (GG.Magnet && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Magnet.near(P) : null;
-    if (mgAt && GG.Critters.catchableNear(P, 34)) mgAt = null;
-    if (mgAt && pickable && pickable === GG.Orchard.wanted) mgAt = null;
-    if (mgAt) { pickable = null; yardAt = null; }
-    var soakAt = (GG.Soak && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Soak.near(P) : null;
-    if (soakAt && GG.Critters.catchableNear(P, 34)) soakAt = null;
-    if (soakAt && pickable && pickable === GG.Orchard.wanted) soakAt = null;
-    if (soakAt) { pickable = null; yardAt = null; }
-    var torchAt = (GG.Torch && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Torch.near(P) : null;
-    if (torchAt && GG.Critters.catchableNear(P, 34)) torchAt = null;
-    if (torchAt && pickable && pickable === GG.Orchard.wanted) torchAt = null;
-    if (torchAt) { pickable = null; yardAt = null; }
-    var mirrorAt = (GG.Mirror && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Mirror.near(P) : null;
-    if (mirrorAt && GG.Critters.catchableNear(P, 34)) mirrorAt = null;
-    if (mirrorAt && pickable && pickable === GG.Orchard.wanted) mirrorAt = null;
-    if (mirrorAt) { pickable = null; yardAt = null; }
-    var partsAt = (GG.Parts && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Parts.near(P) : null;
-    if (partsAt && GG.Critters.catchableNear(P, 34)) partsAt = null;
-    if (partsAt && pickable && pickable === GG.Orchard.wanted) partsAt = null;
-    if (partsAt) { pickable = null; yardAt = null; }
-    var mkAt = (GG.BugKey && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.BugKey.near(P) : null;
-    if (mkAt && GG.Critters.catchableNear(P, 34)) mkAt = null;
-    if (mkAt && pickable && pickable === GG.Orchard.wanted) mkAt = null;
-    if (mkAt) { pickable = null; yardAt = null; }
-    var srAt = (GG.ShapeRace && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.ShapeRace.near(P) : null;
-    if (srAt && GG.Critters.catchableNear(P, 34)) srAt = null;
-    if (srAt && pickable && pickable === GG.Orchard.wanted) srAt = null;
-    if (srAt) { pickable = null; yardAt = null; }
-    var sgAt = (GG.States && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.States.near(P) : null;
-    if (sgAt && GG.Critters.catchableNear(P, 34)) sgAt = null;
-    if (sgAt && pickable && pickable === GG.Orchard.wanted) sgAt = null;
-    if (sgAt) { pickable = null; yardAt = null; }
-    var cdAt = (GG.Circuits && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Circuits.near(P) : null;
-    if (cdAt && GG.Critters.catchableNear(P, 34)) cdAt = null;
-    if (cdAt && pickable && pickable === GG.Orchard.wanted) cdAt = null;
-    if (cdAt) { pickable = null; yardAt = null; }
-    var lvAt = (GG.Lever && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Lever.near(P) : null;
-    if (lvAt && GG.Critters.catchableNear(P, 34)) lvAt = null;
-    if (lvAt && pickable && pickable === GG.Orchard.wanted) lvAt = null;
-    if (lvAt) { pickable = null; yardAt = null; }
-    var grAt = (GG.Gears && !lvAt && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Gears.near(P) : null;
-    if (grAt && GG.Critters.catchableNear(P, 34)) grAt = null;
-    if (grAt && pickable && pickable === GG.Orchard.wanted) grAt = null;
-    if (grAt) { pickable = null; yardAt = null; }
-    var puAt = (GG.Pulley && !grAt && !lvAt && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Pulley.near(P) : null;
-    if (puAt && GG.Critters.catchableNear(P, 34)) puAt = null;
-    if (puAt && pickable && pickable === GG.Orchard.wanted) puAt = null;
-    if (puAt) { pickable = null; yardAt = null; }
-    var cnAt = (GG.Changes && !puAt && !grAt && !lvAt && !cdAt && !sgAt && !srAt && !mkAt && !partsAt && !mirrorAt && !torchAt && !soakAt && !mgAt && !dvAt && !btAt && !rpAt && !crAt && !pepAt && !tubAt && !teleAt && !heliAt && !pendAt && !balAt && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
-      !GG.Friends.busy && !GG.Friends.riding) ? GG.Changes.near(P) : null;
-    if (cnAt && GG.Critters.catchableNear(P, 34)) cnAt = null;
-    if (cnAt && pickable && pickable === GG.Orchard.wanted) cnAt = null;
-    if (cnAt) { pickable = null; yardAt = null; }
+    /* v1.114.1: the things to do near the house, the first she is near in the
+       order they came, unless anything above already has this moment, a
+       friend is busy, or a bug she could catch or the fruit she was asked
+       for is right there (each one used to be its own five lines here) */
+    var tableAt = null, tableK = null;
+    if (!featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) {
+      for (var stn = 0; stn < GG.STATIONS.length && !tableAt; stn++) {
+        var stK = GG.STATIONS[stn], stT = GG[stK], stAt = stT ? stT.near(P) : null;
+        if (stAt && GG.Critters.catchableNear(P, 34)) stAt = null;
+        if (stAt && pickable && pickable === GG.Orchard.wanted) stAt = null;
+        if (stAt) { tableAt = stAt; tableK = stK; pickable = null; yardAt = null; }
+      }
+    }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -957,49 +673,7 @@
       if (cloudAt) { GG.Clouds.act(cloudAt); return; }
       if (gallAt) { GG.Galls.act(gallAt); return; }
       if (featherAt) { GG.Feathers.act(featherAt); return; }
-      if (artAt) { GG.IceArt.act(artAt); return; }
-      if (stashAt) { GG.Stash.act(stashAt); return; }
-      if (compAt) { GG.Compost.act(compAt); return; }
-      if (beakAt) { GG.Beaks.act(beakAt); return; }
-      if (barkAt) { GG.Bark.act(barkAt); return; }
-      if (sockAt) { GG.Socks.act(sockAt); return; }
-      if (windAt) { GG.Wind.act(windAt); return; }
-      if (mossAt) { GG.Moss.act(mossAt); return; }
-      if (beanAt) { GG.Bean.act(beanAt); return; }
-      if (bottleAt) { GG.Bottle.act(bottleAt); return; }
-      if (prismAt) { GG.Prism.act(prismAt); return; }
-      if (compassAt) { GG.Compass.act(compassAt); return; }
-      if (bandAt) { GG.Band.act(bandAt); return; }
-      if (choiceAt) { GG.Choice.act(choiceAt); return; }
-      if (sporeAt) { GG.Spores.act(sporeAt); return; }
-      if (soilAt) { GG.Soil.act(soilAt); return; }
-      if (meltAt) { GG.Melt.act(meltAt); return; }
-      if (glovAt) { GG.Blubber.act(glovAt); return; }
-      if (cabAt) { GG.Cabbage.act(cabAt); return; }
-      if (layAt) { GG.Layers.act(layAt); return; }
-      if (balAt) { GG.Balloon.act(balAt); return; }
-      if (pendAt) { GG.Pendulum.act(pendAt); return; }
-      if (heliAt) { GG.Heli.act(heliAt); return; }
-      if (teleAt) { GG.Tele.act(teleAt); return; }
-      if (tubAt) { GG.Tub.act(tubAt); return; }
-      if (pepAt) { GG.Pepper.act(pepAt); return; }
-      if (crAt) { GG.Chroma.act(crAt); return; }
-      if (rpAt) { GG.Ramp.act(rpAt); return; }
-      if (btAt) { GG.Bulb.act(btAt); return; }
-      if (dvAt) { GG.Dissolve.act(dvAt); return; }
-      if (mgAt) { GG.Magnet.act(mgAt); return; }
-      if (soakAt) { GG.Soak.act(soakAt); return; }
-      if (torchAt) { GG.Torch.act(torchAt); return; }
-      if (mirrorAt) { GG.Mirror.act(mirrorAt); return; }
-      if (partsAt) { GG.Parts.act(partsAt); return; }
-      if (mkAt) { GG.BugKey.act(mkAt); return; }
-      if (srAt) { GG.ShapeRace.act(srAt); return; }
-      if (sgAt) { GG.States.act(sgAt); return; }
-      if (cdAt) { GG.Circuits.act(cdAt); return; }
-      if (lvAt) { GG.Lever.act(lvAt); return; }
-      if (grAt) { GG.Gears.act(grAt); return; }
-      if (puAt) { GG.Pulley.act(puAt); return; }
-      if (cnAt) { GG.Changes.act(cnAt); return; }
+      if (tableAt) { GG[tableK].act(tableAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -1071,51 +745,9 @@
             : (cloudAt ? GG.Clouds.promptOf()
             : (gallAt ? GG.Galls.promptOf()
             : (featherAt ? GG.Feathers.promptOf()
-            : (artAt ? GG.IceArt.promptOf()
-            : (stashAt ? GG.Stash.promptOf()
-            : (compAt ? GG.Compost.promptOf()
-            : (beakAt ? GG.Beaks.promptOf()
-            : (barkAt ? GG.Bark.promptOf()
-            : (sockAt ? GG.Socks.promptOf()
-            : (windAt ? GG.Wind.promptOf()
-            : (mossAt ? GG.Moss.promptOf()
-            : (beanAt ? GG.Bean.promptOf()
-            : (bottleAt ? GG.Bottle.promptOf()
-            : (prismAt ? GG.Prism.promptOf()
-            : (compassAt ? GG.Compass.promptOf()
-            : (bandAt ? GG.Band.promptOf()
-            : (choiceAt ? GG.Choice.promptOf()
-            : (sporeAt ? GG.Spores.promptOf()
-            : (soilAt ? GG.Soil.promptOf()
-            : (meltAt ? GG.Melt.promptOf()
-            : (glovAt ? GG.Blubber.promptOf()
-            : (cabAt ? GG.Cabbage.promptOf()
-            : (layAt ? GG.Layers.promptOf()
-            : (balAt ? GG.Balloon.promptOf()
-            : (pendAt ? GG.Pendulum.promptOf()
-            : (heliAt ? GG.Heli.promptOf()
-            : (teleAt ? GG.Tele.promptOf()
-            : (tubAt ? GG.Tub.promptOf()
-            : (pepAt ? GG.Pepper.promptOf()
-            : (crAt ? GG.Chroma.promptOf()
-            : (rpAt ? GG.Ramp.promptOf()
-            : (btAt ? GG.Bulb.promptOf()
-            : (dvAt ? GG.Dissolve.promptOf()
-            : (mgAt ? GG.Magnet.promptOf()
-            : (soakAt ? GG.Soak.promptOf()
-            : (torchAt ? GG.Torch.promptOf()
-            : (mirrorAt ? GG.Mirror.promptOf()
-            : (partsAt ? GG.Parts.promptOf()
-            : (mkAt ? GG.BugKey.promptOf()
-            : (srAt ? GG.ShapeRace.promptOf()
-            : (sgAt ? GG.States.promptOf()
-            : (cdAt ? GG.Circuits.promptOf()
-            : (lvAt ? GG.Lever.promptOf()
-            : (grAt ? GG.Gears.promptOf()
-            : (puAt ? GG.Pulley.promptOf()
-            : (cnAt ? GG.Changes.promptOf()
+            : (tableAt ? GG[tableK].promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -1155,49 +787,7 @@
     else if (cloudAt) { var cll = GG.Clouds.labelOf(); setActionLabel(cll[0], cll[1]); }
     else if (gallAt) { var gll = GG.Galls.labelOf(); setActionLabel(gll[0], gll[1]); }
     else if (featherAt) { var fel = GG.Feathers.labelOf(); setActionLabel(fel[0], fel[1]); }
-    else if (artAt) { var ial = GG.IceArt.labelOf(); setActionLabel(ial[0], ial[1]); }
-    else if (stashAt) { var sql = GG.Stash.labelOf(); setActionLabel(sql[0], sql[1]); }
-    else if (compAt) { var cpl = GG.Compost.labelOf(); setActionLabel(cpl[0], cpl[1]); }
-    else if (beakAt) { var bkl = GG.Beaks.labelOf(); setActionLabel(bkl[0], bkl[1]); }
-    else if (barkAt) { var bxl = GG.Bark.labelOf(); setActionLabel(bxl[0], bxl[1]); }
-    else if (sockAt) { var skl = GG.Socks.labelOf(); setActionLabel(skl[0], skl[1]); }
-    else if (windAt) { var wdl = GG.Wind.labelOf(); setActionLabel(wdl[0], wdl[1]); }
-    else if (mossAt) { var mol = GG.Moss.labelOf(); setActionLabel(mol[0], mol[1]); }
-    else if (beanAt) { var bnl = GG.Bean.labelOf(); setActionLabel(bnl[0], bnl[1]); }
-    else if (bottleAt) { var btl = GG.Bottle.labelOf(); setActionLabel(btl[0], btl[1]); }
-    else if (prismAt) { var prl = GG.Prism.labelOf(); setActionLabel(prl[0], prl[1]); }
-    else if (compassAt) { var cpl = GG.Compass.labelOf(); setActionLabel(cpl[0], cpl[1]); }
-    else if (bandAt) { var bbl = GG.Band.labelOf(); setActionLabel(bbl[0], bbl[1]); }
-    else if (choiceAt) { var pbl = GG.Choice.labelOf(); setActionLabel(pbl[0], pbl[1]); }
-    else if (sporeAt) { var sprl = GG.Spores.labelOf(); setActionLabel(sprl[0], sprl[1]); }
-    else if (soilAt) { var sjl = GG.Soil.labelOf(); setActionLabel(sjl[0], sjl[1]); }
-    else if (meltAt) { var mrl = GG.Melt.labelOf(); setActionLabel(mrl[0], mrl[1]); }
-    else if (glovAt) { var bgl = GG.Blubber.labelOf(); setActionLabel(bgl[0], bgl[1]); }
-    else if (cabAt) { var cbl = GG.Cabbage.labelOf(); setActionLabel(cbl[0], cbl[1]); }
-    else if (layAt) { var lyl = GG.Layers.labelOf(); setActionLabel(lyl[0], lyl[1]); }
-    else if (balAt) { var bll = GG.Balloon.labelOf(); setActionLabel(bll[0], bll[1]); }
-    else if (pendAt) { var pdl = GG.Pendulum.labelOf(); setActionLabel(pdl[0], pdl[1]); }
-    else if (heliAt) { var hdl = GG.Heli.labelOf(); setActionLabel(hdl[0], hdl[1]); }
-    else if (teleAt) { var tpl = GG.Tele.labelOf(); setActionLabel(tpl[0], tpl[1]); }
-    else if (tubAt) { var tbl = GG.Tub.labelOf(); setActionLabel(tbl[0], tbl[1]); }
-    else if (pepAt) { var ppl = GG.Pepper.labelOf(); setActionLabel(ppl[0], ppl[1]); }
-    else if (crAt) { var crl = GG.Chroma.labelOf(); setActionLabel(crl[0], crl[1]); }
-    else if (rpAt) { var rpl = GG.Ramp.labelOf(); setActionLabel(rpl[0], rpl[1]); }
-    else if (btAt) { var btl = GG.Bulb.labelOf(); setActionLabel(btl[0], btl[1]); }
-    else if (dvAt) { var dvl = GG.Dissolve.labelOf(); setActionLabel(dvl[0], dvl[1]); }
-    else if (mgAt) { var mgl = GG.Magnet.labelOf(); setActionLabel(mgl[0], mgl[1]); }
-    else if (soakAt) { var soakl = GG.Soak.labelOf(); setActionLabel(soakl[0], soakl[1]); }
-    else if (torchAt) { var torchl = GG.Torch.labelOf(); setActionLabel(torchl[0], torchl[1]); }
-    else if (mirrorAt) { var mirrorl = GG.Mirror.labelOf(); setActionLabel(mirrorl[0], mirrorl[1]); }
-    else if (partsAt) { var partsl = GG.Parts.labelOf(); setActionLabel(partsl[0], partsl[1]); }
-    else if (mkAt) { var mkl = GG.BugKey.labelOf(); setActionLabel(mkl[0], mkl[1]); }
-    else if (srAt) { var srl = GG.ShapeRace.labelOf(); setActionLabel(srl[0], srl[1]); }
-    else if (sgAt) { var sgl = GG.States.labelOf(); setActionLabel(sgl[0], sgl[1]); }
-    else if (cdAt) { var cdl = GG.Circuits.labelOf(); setActionLabel(cdl[0], cdl[1]); }
-    else if (lvAt) { var lvl = GG.Lever.labelOf(); setActionLabel(lvl[0], lvl[1]); }
-    else if (grAt) { var grl = GG.Gears.labelOf(); setActionLabel(grl[0], grl[1]); }
-    else if (puAt) { var pul = GG.Pulley.labelOf(); setActionLabel(pul[0], pul[1]); }
-    else if (cnAt) { var cnl = GG.Changes.labelOf(); setActionLabel(cnl[0], cnl[1]); }
+    else if (tableAt) { var tbl = GG[tableK].labelOf(); setActionLabel(tbl[0], tbl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1251,49 +841,7 @@
     if (GG.Clouds) GG.Clouds.collect(drawables, cam);             // v1.63: the picnic blanket
     if (GG.Galls) GG.Galls.collect(drawables, cam);               // v1.64: the goldenrod galls
     if (GG.Feathers) GG.Feathers.collect(drawables, cam);         // v1.65: the feather in Bird Town
-    if (GG.IceArt) GG.IceArt.collect(drawables, cam);             // v1.66: the ice art table
-    if (GG.Stash) GG.Stash.collect(drawables, cam);               // v1.67: the squirrel's stump
-    if (GG.Compost) GG.Compost.collect(drawables, cam);           // v1.68: the compost bin
-    if (GG.Beaks) GG.Beaks.collect(drawables, cam);           // v1.69: the beak buffet
-    if (GG.Bark) GG.Bark.collect(drawables, cam);             // v1.70: bark rubbings
-    if (GG.Socks) GG.Socks.collect(drawables, cam);           // v1.71: the sock walk
-    if (GG.Wind) GG.Wind.collect(drawables, cam);             // v1.72: the wind watch
-    if (GG.Moss) GG.Moss.collect(drawables, cam);             // v1.73: the water bear hunt
-    if (GG.Bean) GG.Bean.collect(drawables, cam);             // v1.74: the bean jar
-    if (GG.Bottle) GG.Bottle.collect(drawables, cam);         // v1.75: the cone in a bottle
-    if (GG.Prism) GG.Prism.collect(drawables, cam);           // v1.76: the rainbow maker
-    if (GG.Compass) GG.Compass.collect(drawables, cam);       // v1.77: the leaf compass
-    if (GG.Band) GG.Band.collect(drawables, cam);             // v1.78: the bottle band
-    if (GG.Choice) GG.Choice.collect(drawables, cam);         // v1.79: the pill bug choice box
-    if (GG.Spores) GG.Spores.collect(drawables, cam);         // v1.80: spore prints
-    if (GG.Soil) GG.Soil.collect(drawables, cam);         // v1.81: the soil jar
-    if (GG.Melt) GG.Melt.collect(drawables, cam);         // v1.82: the ice melt race
-    if (GG.Blubber) GG.Blubber.collect(drawables, cam);   // v1.83: the blubber glove
-    if (GG.Cabbage) GG.Cabbage.collect(drawables, cam);   // v1.84: the cabbage colour test
-    if (GG.Layers) GG.Layers.collect(drawables, cam);   // v1.85: the density tower
-    if (GG.Balloon) GG.Balloon.collect(drawables, cam);   // v1.87: the static balloon
-    if (GG.Pendulum) GG.Pendulum.collect(drawables, cam);   // v1.88: the pendulum race
-    if (GG.Heli) GG.Heli.collect(drawables, cam);   // v1.89: the helicopter drop
-    if (GG.Tele) GG.Tele.collect(drawables, cam);   // v1.92: the cup telephone
-    if (GG.Tub) GG.Tub.collect(drawables, cam);   // v1.93: the sink or float tub
-    if (GG.Pepper) GG.Pepper.collect(drawables, cam);   // v1.94: the pepper dish
-    if (GG.Chroma) GG.Chroma.collect(drawables, cam);   // v1.96: the colour detective
-    if (GG.Ramp) GG.Ramp.collect(drawables, cam);   // v1.98: the ramp race
-    if (GG.Bulb) GG.Bulb.collect(drawables, cam);   // v1.99: the bulb tester
-    if (GG.Dissolve) GG.Dissolve.collect(drawables, cam);   // v1.100: will it dissolve?
-    if (GG.Magnet) GG.Magnet.collect(drawables, cam);   // v1.101: the magnet test
-    if (GG.Soak) GG.Soak.collect(drawables, cam);   // v1.102: the soak test
-    if (GG.Torch) GG.Torch.collect(drawables, cam);   // v1.103: the torch test
-    if (GG.Mirror) GG.Mirror.collect(drawables, cam);   // v1.104: the mirror puzzle
-    if (GG.Parts) GG.Parts.collect(drawables, cam);   // v1.105: parts of a plant
-    if (GG.BugKey) GG.BugKey.collect(drawables, cam);   // v1.106: the minibeast key
-    if (GG.ShapeRace) GG.ShapeRace.collect(drawables, cam);   // v1.108: the shape race
-    if (GG.States) GG.States.collect(drawables, cam);   // v1.109: solid, liquid or gas
-    if (GG.Circuits) GG.Circuits.collect(drawables, cam);   // v1.110: the circuit detective
-    if (GG.Lever) GG.Lever.collect(drawables, cam);   // v1.111: the lever lift
-    if (GG.Gears) GG.Gears.collect(drawables, cam);   // v1.112: the gear train
-    if (GG.Pulley) GG.Pulley.collect(drawables, cam);   // v1.113: the pulley lift
-    if (GG.Changes) GG.Changes.collect(drawables, cam);   // v1.114: can it change back?
+    for (var stc = 0; stc < GG.STATIONS.length; stc++) { var stC = GG[GG.STATIONS[stc]]; if (stC) stC.collect(drawables, cam); }   // v1.114.1: the things to do near the house
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1333,92 +881,8 @@
         GG.Galls.drawEntry(ctx, d, cam);
       } else if (d.feather) {
         GG.Feathers.drawEntry(ctx, d, cam);
-      } else if (d.iceArt) {
-        GG.IceArt.drawEntry(ctx, d, cam);
-      } else if (d.stash) {
-        GG.Stash.drawEntry(ctx, d, cam);
-      } else if (d.compost) {
-        GG.Compost.drawEntry(ctx, d, cam);
-      } else if (d.beaks) {
-        GG.Beaks.drawEntry(ctx, d, cam);
-      } else if (d.bark) {
-        GG.Bark.drawEntry(ctx, d, cam);
-      } else if (d.socks) {
-        GG.Socks.drawEntry(ctx, d, cam);
-      } else if (d.wind) {
-        GG.Wind.drawEntry(ctx, d, cam);
-      } else if (d.moss) {
-        GG.Moss.drawEntry(ctx, d, cam);
-      } else if (d.bean) {
-        GG.Bean.drawEntry(ctx, d, cam);
-      } else if (d.bottle) {
-        GG.Bottle.drawEntry(ctx, d, cam);
-      } else if (d.prism) {
-        GG.Prism.drawEntry(ctx, d, cam);
-      } else if (d.compass) {
-        GG.Compass.drawEntry(ctx, d, cam);
-      } else if (d.band) {
-        GG.Band.drawEntry(ctx, d, cam);
-      } else if (d.pillbox) {
-        GG.Choice.drawEntry(ctx, d, cam);
-      } else if (d.spores) {
-        GG.Spores.drawEntry(ctx, d, cam);
-      } else if (d.soiljar) {
-        GG.Soil.drawEntry(ctx, d, cam);
-      } else if (d.meltrace) {
-        GG.Melt.drawEntry(ctx, d, cam);
-      } else if (d.blubber) {
-        GG.Blubber.drawEntry(ctx, d, cam);
-      } else if (d.cabbage) {
-        GG.Cabbage.drawEntry(ctx, d, cam);
-      } else if (d.layers) {
-        GG.Layers.drawEntry(ctx, d, cam);
-      } else if (d.balloon) {
-        GG.Balloon.drawEntry(ctx, d, cam);
-      } else if (d.pendulum) {
-        GG.Pendulum.drawEntry(ctx, d, cam);
-      } else if (d.heli) {
-        GG.Heli.drawEntry(ctx, d, cam);
-      } else if (d.tele) {
-        GG.Tele.drawEntry(ctx, d, cam);
-      } else if (d.tub) {
-        GG.Tub.drawEntry(ctx, d, cam);
-      } else if (d.pepper) {
-        GG.Pepper.drawEntry(ctx, d, cam);
-      } else if (d.chroma) {
-        GG.Chroma.drawEntry(ctx, d, cam);
-      } else if (d.ramp) {
-        GG.Ramp.drawEntry(ctx, d, cam);
-      } else if (d.bulb) {
-        GG.Bulb.drawEntry(ctx, d, cam);
-      } else if (d.dissolve) {
-        GG.Dissolve.drawEntry(ctx, d, cam);
-      } else if (d.magnet) {
-        GG.Magnet.drawEntry(ctx, d, cam);
-      } else if (d.soak) {
-        GG.Soak.drawEntry(ctx, d, cam);
-      } else if (d.torch) {
-        GG.Torch.drawEntry(ctx, d, cam);
-      } else if (d.mirror) {
-        GG.Mirror.drawEntry(ctx, d, cam);
-      } else if (d.parts) {
-        GG.Parts.drawEntry(ctx, d, cam);
-      } else if (d.bugkey) {
-        GG.BugKey.drawEntry(ctx, d, cam);
-      } else if (d.shaperace) {
-        GG.ShapeRace.drawEntry(ctx, d, cam);
-      } else if (d.states) {
-        GG.States.drawEntry(ctx, d, cam);
-      } else if (d.circuits) {
-        GG.Circuits.drawEntry(ctx, d, cam);
-      } else if (d.lever) {
-        GG.Lever.drawEntry(ctx, d, cam);
-      } else if (d.gears) {
-        GG.Gears.drawEntry(ctx, d, cam);
-      } else if (d.pulley) {
-        GG.Pulley.drawEntry(ctx, d, cam);
-      } else if (d.changes) {
-        GG.Changes.drawEntry(ctx, d, cam);
+      } else if (d.tbl) {
+        d.tbl.drawEntry(ctx, d, cam);   // v1.114.1: any of the things to do near the house
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2857,49 +2321,8 @@
     if (GG.Clouds) GG.Clouds.init();             // v1.63: cloud spotting
     if (GG.Galls) GG.Galls.init();               // v1.64: the gall detective
     if (GG.Feathers) GG.Feathers.init();         // v1.65: the feather finder
-    if (GG.IceArt) GG.IceArt.init();             // v1.66: ice suncatchers
-    if (GG.Stash) GG.Stash.init();               // v1.67: the squirrel's stash
-    if (GG.Compost) GG.Compost.init();           // v1.68: the compost heap
-    if (GG.Beaks) GG.Beaks.init();           // v1.69: the beak buffet
-    if (GG.Bark) GG.Bark.init();             // v1.70: bark rubbings
-    if (GG.Socks) GG.Socks.init();           // v1.71: the sock walk
-    if (GG.Wind) GG.Wind.init();             // v1.72: the wind watch
-    if (GG.Moss) GG.Moss.init();             // v1.73: the water bear hunt
-    if (GG.Bean) GG.Bean.init();             // v1.74: the bean jar
-    if (GG.Bottle) GG.Bottle.init();         // v1.75: the cone in a bottle
-    if (GG.Prism) GG.Prism.init();           // v1.76: the rainbow maker
-    if (GG.Compass) GG.Compass.init();       // v1.77: the leaf compass
-    if (GG.Band) GG.Band.init();             // v1.78: the bottle band
-    if (GG.Choice) GG.Choice.init();         // v1.79: the pill bug choice box
-    if (GG.Spores) GG.Spores.init();         // v1.80: spore prints
-    if (GG.Soil) GG.Soil.init();         // v1.81: the soil jar
-    if (GG.Melt) GG.Melt.init();         // v1.82: the ice melt race
-    if (GG.Blubber) GG.Blubber.init();   // v1.83: the blubber glove
-    if (GG.Cabbage) GG.Cabbage.init();   // v1.84: the cabbage colour test
-    if (GG.Layers) GG.Layers.init();   // v1.85: the density tower
-    if (GG.Balloon) GG.Balloon.init();   // v1.87: the static balloon
-    if (GG.Pendulum) GG.Pendulum.init();   // v1.88: the pendulum race
-    if (GG.Heli) GG.Heli.init();   // v1.89: the helicopter drop
-    if (GG.Tele) GG.Tele.init();   // v1.92: the cup telephone
-    if (GG.Tub) GG.Tub.init();   // v1.93: the sink or float tub
-    if (GG.Pepper) GG.Pepper.init();   // v1.94: the pepper dish
-    if (GG.Chroma) GG.Chroma.init();   // v1.96: the colour detective
-    if (GG.Ramp) GG.Ramp.init();   // v1.98: the ramp race
-    if (GG.Bulb) GG.Bulb.init();   // v1.99: the bulb tester
-    if (GG.Dissolve) GG.Dissolve.init();   // v1.100: will it dissolve?
-    if (GG.Magnet) GG.Magnet.init();   // v1.101: the magnet test
-    if (GG.Soak) GG.Soak.init();   // v1.102: the soak test
-    if (GG.Torch) GG.Torch.init();   // v1.103: the torch test
-    if (GG.Mirror) GG.Mirror.init();   // v1.104: the mirror puzzle
-    if (GG.Parts) GG.Parts.init();   // v1.105: parts of a plant
-    if (GG.BugKey) GG.BugKey.init();   // v1.106: the minibeast key
-    if (GG.ShapeRace) GG.ShapeRace.init();   // v1.108: the shape race
-    if (GG.States) GG.States.init();   // v1.109: solid, liquid or gas
-    if (GG.Circuits) GG.Circuits.init();   // v1.110: the circuit detective
-    if (GG.Lever) GG.Lever.init();   // v1.111: the lever lift
-    if (GG.Gears) GG.Gears.init();   // v1.112: the gear train
-    if (GG.Pulley) GG.Pulley.init();   // v1.113: the pulley lift
-    if (GG.Changes) GG.Changes.init();   // v1.114: can it change back?
+    /* v1.114.1: the things to do near the house; each one's drawing entry knows which it is */
+    GG.STATIONS.forEach(function (k) { var T = GG[k]; if (!T) return; if (T._entry) T._entry.tbl = T; T.init(); });
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.Notebook) GG.Notebook.init();   // v1.95: my science notebook, in the Garden Menu
     if (GG.Quiz) GG.Quiz.init();   // v1.97: the quiz of the day, in the notebook

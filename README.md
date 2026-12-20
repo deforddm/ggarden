@@ -1965,6 +1965,20 @@ checks something happens.
   list, and in the notebook's materials topic. Sources in the file (Oak
   National Academy; Royal Society of Chemistry). `tests19240/changes.js`
   (outside the repo).
+* **A smaller game, part four (v1.114.1)** - `main.js` no longer names
+  each thing to do near the house. Where it used to say, for each of the
+  43, `update`, a tap on it, the five lines that check she is near it, its
+  `act`, `promptOf` and `labelOf`, `collect`, `drawEntry` and `init`, it now
+  loops over `GG.STATIONS` in order: the first table whose `near(P)` answers
+  (with the same checks on what else has the moment, a busy friend, a bug
+  to catch or the fruit she was asked for) is `tableAt` / `tableK`;
+  `GG.tableTapped(x, y)` (util.js) finds the first one a tap lands on; and
+  `init` sets each table's `_entry.tbl`, so `drawWorld` draws any of them
+  with `d.tbl.drawEntry`. main.js went from 196.6 KB to 132.7 KB. A new
+  table now needs no lines in main.js at all, only its name at the end of
+  `GG.STATIONS` (with its script, card, compass name, notebook facts and
+  `FREE` entry as before). `tests19241/oneloop.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

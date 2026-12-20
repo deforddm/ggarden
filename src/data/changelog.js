@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.114.0';
+  GG.VERSION = '1.114.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.114.1', title: 'A smaller game, part four',
+      lines: [
+        'Every moment in the garden, the game checked each of the forty-three things to do near your house in turn, to see whether you were standing by it, and each check was written out again in full: more than forty thousand letters of the same few lines.',
+        'Now one short loop does all of it, in the same order as before, so the game is smaller and quicker to load. Everything works just as it did.'
+      ]
+    },
     {
       v: '1.114.0', title: 'Can it change back?',
       lines: [
