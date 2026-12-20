@@ -1677,6 +1677,15 @@ checks something happens.
   and `under` whether it also keeps clear of `GG.Under` (torch test). Their
   unused `OKB`, `TALL`, `UNDER`, `LOWOK` and `FAR` went too. About 80 KB
   less; every station's spot the same (md5 of all 33 on seed 7).
+* **Clearer spots far from the house (v1.103.2)** - `GG.houseBins(W)` only
+  bins props within 1400 px of the house (in x and in y), but the outer
+  ring reaches 1600 px, so `propsClear` saw nothing past 1400. `GG.houseBins(W,
+  true)` bins them out to 1760 px (1600 plus the 140 px looked at), and
+  `GG.tableSpot(..., wide)` uses it, with its own shared-answer lists
+  (`ringW`, `outerW`). The soak test and the torch test use it (neither was
+  out yet; the soak test moves 20 px, to -160,-1460 on seed 7); the ramp
+  race, bulb tester, dissolving glass and magnet test keep their spots.
+  `tests19132/widebins.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -190,7 +190,7 @@
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
-    spot: function () { return GG.tableSpot(this, 31, -1180, 300, true, false); },
+    spot: function () { return GG.tableSpot(this, 31, -1180, 300, true, false, true); },
     near: function (P) {
       var s = this.spot();
       if (!s) return null;

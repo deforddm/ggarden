@@ -281,7 +281,7 @@
   var TB_SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
   /* a small table keeps half as far from the others as they keep from each other */
   var TB_FAR = 0.5;
-  GG.tableSpot = function (Tb, n, fbx, fby, all, underToo) {
+  GG.tableSpot = function (Tb, n, fbx, fby, all, underToo, wide) {
     var W = GG.World, H = W && W.HOUSE;
     if (!W || !H || !W.props || !Tb.spotReady()) return null;
     var stamp = GG.stationStamp(n);
@@ -314,7 +314,7 @@
     add(W.DOOR, 300);
     var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
     for (i = 0; i < holes.length; i++) add(holes[i], 220);
-    var bins = GG.houseBins(W), NF = GG.houseSolid(W);
+    var bins = GG.houseBins(W, wide), NF = GG.houseSolid(W);
     var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
     var E = W.pond;
     /* (v1.96.1) everything asked about a spot, except how near it is to the
@@ -333,7 +333,9 @@
     };
     /* (v1.98.1) a spot already known to be no good for any table is passed
        over before asking how near it is to the other things to do */
-    var KN = GG.spotSharedLists(W);
+    var KN = GG.spotSharedLists(W), RK = wide ? 'ringW' : 'ring', OK2 = wide ? 'outerW' : 'outer';
+    if (!KN[RK]) KN[RK] = [];
+    if (!KN[OK2]) KN[OK2] = [];
     var tryAt = function (x, y, bm, kind, idx) {
       if (KN[kind][idx] === null) return null;
       if (!GG.clearOf(others, x, y)) return null;
@@ -341,7 +343,7 @@
     };
     for (var k = span[0]; k < span[1] && !found; k++) {
       if (RB && (bk = RB[k]) !== undefined && !TB_OKB[bk]) continue;
-      var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
+      var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, RK, k);
       if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
     }
     /* the ring round the house is full, so the table looks further out,
@@ -350,7 +352,7 @@
       var far = GG.outerRing(), lim = all ? far.n : far.near;
       for (var q = 0; q < lim && !found; q++) {
         var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
-        var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
+        var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, OK2, q);
         if (un2) { found = { x: fx, y: fy }; under = un2; }
       }
     }
@@ -417,17 +419,21 @@
   /* the props within 1400 px of the house, in buckets 80 px square, in the
      order they come in W.props (made again whenever W.props changes) */
   var FLORA_T = { flower: 1, grassTuft: 1, clover: 1 };
-  GG.houseBins = function (W) {
-    var c = W._houseBins;
+  /* v1.103.2: wide asks for the props out to 1760 px from the house (the
+     furthest spot a table looks at, 1600 px, and the 140 px round it that
+     it looks at); the usual ones stop at 1400, short of the outer ring */
+  GG.houseBins = function (W, wide) {
+    var c = wide ? W._houseBinsW : W._houseBins, far = wide ? 1760 : 1400;
     if (c && c.props === W.props && c.n === W.props.length) return c.bins;
     var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
     for (var i = 0; i < P.length; i++) {
       var q = P[i];
-      if (abs(q.x - H.x) >= 1400 || abs(q.y - H.y) >= 1400) continue;
+      if (abs(q.x - H.x) >= far || abs(q.y - H.y) >= far) continue;
       var key = (floor(q.x / BS) + 512) * 4096 + (floor(q.y / BS) + 512), L = bins.get(key);
       if (L) L.push(q); else bins.set(key, [q]);
     }
-    W._houseBins = { props: P, n: P.length, bins: bins };
+    c = { props: P, n: P.length, bins: bins };
+    if (wide) W._houseBinsW = c; else W._houseBins = c;
     return bins;
   };
   /* How many props that are not flowers, tufts or clover are surely inside

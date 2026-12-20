@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.103.1';
+  GG.VERSION = '1.103.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.103.2', title: 'Clearer spots far from the house',
+      lines: [
+        'When a thing to do looks for a place to stand, it checks the plants and other things round about, so that nothing grows right up against it. Far from your house, past a certain distance, some of that checking was being skipped.',
+        'Now the soak test, the torch test and every new thing to do check the ground properly all round, however far out they are.'
+      ]
+    },
     {
       v: '1.103.1', title: 'A smaller game',
       lines: [
