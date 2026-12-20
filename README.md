@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.86.1)
+## Since v1.24 (to v1.87.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1275,6 +1275,20 @@ checks something happens.
   item pictures afresh on every open, about 10 MB at 2x) and `screen-char`
   (the character tiles and preview are sized and drawn again on every open,
   about 5.5 MB).
+* **The static balloon (v1.87.0)** - `src/game/balloon.js`, `GG.Balloon`. A
+  stand with a woolly jumper on a peg and a balloon. She rubs the balloon
+  on the jumper (electrons move onto the balloon), then for each of four
+  things says whether the charged balloon will pull it, push it or do
+  nothing, and sees it happen: paper scraps (pull), a thin stream of tap
+  water (pull, bends), an empty can (pull, rolls) and a second rubbed
+  balloon (push). Found like the other stations (twenty-first in
+  `GG.STATIONS`, `stationStamp(20)`, half the usual distance, the outer ring
+  when the usual one is full). Seed-7 world: 1060,460 (the meadow by the
+  wind watch), worked out at 645 garden frames. +1 a day's tries, +1 for
+  all four right, +1 for one question a day (seven). Card ids `bl-`, and on
+  the `FREE` list. Sources in the file (Royal Institution; Scientific
+  American; UCSB Physics Circus; Library of Congress; McGill Office for
+  Science and Society). `tests187/balloon.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

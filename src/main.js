@@ -294,6 +294,7 @@
     if (GG.Blubber) GG.Blubber.update(dt);   // v1.83: the blubber glove
     if (GG.Cabbage) GG.Cabbage.update(dt);   // v1.84: the cabbage colour test
     if (GG.Layers) GG.Layers.update(dt);   // v1.85: the density tower
+    if (GG.Balloon) GG.Balloon.update(dt);   // v1.87: the static balloon
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -362,6 +363,7 @@
       else if (GG.Blubber && GG.Blubber.at(tap.x, tap.y)) { var bg0 = GG.Blubber.front(); GG.Input.walkTo(bg0.x, bg0.y); }
       else if (GG.Cabbage && GG.Cabbage.at(tap.x, tap.y)) { var cb0 = GG.Cabbage.front(); GG.Input.walkTo(cb0.x, cb0.y); }
       else if (GG.Layers && GG.Layers.at(tap.x, tap.y)) { var ly0 = GG.Layers.front(); GG.Input.walkTo(ly0.x, ly0.y); }
+      else if (GG.Balloon && GG.Balloon.at(tap.x, tap.y)) { var bl0 = GG.Balloon.front(); GG.Input.walkTo(bl0.x, bl0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -728,6 +730,11 @@
     if (layAt && GG.Critters.catchableNear(P, 34)) layAt = null;
     if (layAt && pickable && pickable === GG.Orchard.wanted) layAt = null;
     if (layAt) { pickable = null; yardAt = null; }
+    var balAt = (GG.Balloon && !layAt && !cabAt && !glovAt && !meltAt && !soilAt && !sporeAt && !choiceAt && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Balloon.near(P) : null;
+    if (balAt && GG.Critters.catchableNear(P, 34)) balAt = null;
+    if (balAt && pickable && pickable === GG.Orchard.wanted) balAt = null;
+    if (balAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -814,6 +821,7 @@
       if (glovAt) { GG.Blubber.act(glovAt); return; }
       if (cabAt) { GG.Cabbage.act(cabAt); return; }
       if (layAt) { GG.Layers.act(layAt); return; }
+      if (balAt) { GG.Balloon.act(balAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -905,8 +913,9 @@
             : (glovAt ? GG.Blubber.promptOf()
             : (cabAt ? GG.Cabbage.promptOf()
             : (layAt ? GG.Layers.promptOf()
+            : (balAt ? GG.Balloon.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -966,6 +975,7 @@
     else if (glovAt) { var bgl = GG.Blubber.labelOf(); setActionLabel(bgl[0], bgl[1]); }
     else if (cabAt) { var cbl = GG.Cabbage.labelOf(); setActionLabel(cbl[0], cbl[1]); }
     else if (layAt) { var lyl = GG.Layers.labelOf(); setActionLabel(lyl[0], lyl[1]); }
+    else if (balAt) { var bll = GG.Balloon.labelOf(); setActionLabel(bll[0], bll[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -1039,6 +1049,7 @@
     if (GG.Blubber) GG.Blubber.collect(drawables, cam);   // v1.83: the blubber glove
     if (GG.Cabbage) GG.Cabbage.collect(drawables, cam);   // v1.84: the cabbage colour test
     if (GG.Layers) GG.Layers.collect(drawables, cam);   // v1.85: the density tower
+    if (GG.Balloon) GG.Balloon.collect(drawables, cam);   // v1.87: the static balloon
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1118,6 +1129,8 @@
         GG.Cabbage.drawEntry(ctx, d, cam);
       } else if (d.layers) {
         GG.Layers.drawEntry(ctx, d, cam);
+      } else if (d.balloon) {
+        GG.Balloon.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2464,6 +2477,7 @@
     if (GG.Blubber) GG.Blubber.init();   // v1.83: the blubber glove
     if (GG.Cabbage) GG.Cabbage.init();   // v1.84: the cabbage colour test
     if (GG.Layers) GG.Layers.init();   // v1.85: the density tower
+    if (GG.Balloon) GG.Balloon.init();   // v1.87: the static balloon
     if (GG.Today) GG.Today.init();   // v1.86: things to do today, in the Garden Menu
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days

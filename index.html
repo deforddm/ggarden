@@ -648,6 +648,23 @@
       <footer><button class="btn primary grow" data-close="screen-cabbage">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.87: the static balloon (src/game/balloon.js fills it) -->
+  <div class="panel hidden" id="screen-balloon">
+    <div class="sheet">
+      <header><h2>The Static Balloon</h2><button class="x" data-close="screen-balloon">&times;</button></header>
+      <div class="body">
+        <canvas id="bl-stage" width="600" height="400"></canvas>
+        <div id="bl-say"></div>
+        <div id="bl-guess" class="hidden"></div>
+        <div id="bl-pick" class="hidden"></div>
+        <div id="bl-acts"></div>
+        <div class="note" id="bl-note"></div>
+        <div class="favhead">Static electricity</div>
+        <ul id="bl-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-balloon">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.85: the density tower (src/game/layers.js fills it) -->
   <div class="panel hidden" id="screen-layers">
     <div class="sheet">
@@ -1645,6 +1662,7 @@
 <script src="src/game/blubber.js"></script>
 <script src="src/game/cabbage.js"></script>
   <script src="src/game/layers.js"></script>
+  <script src="src/game/balloon.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

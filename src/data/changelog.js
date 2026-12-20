@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.86.1';
+  GG.VERSION = '1.87.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.87.0', title: 'The static balloon',
+      lines: [
+        'In the meadow next to the wind watch, there is a little wooden stand with a woolly jumper on a peg and a balloon on a string.',
+        'Rub the balloon on the jumper to give it a charge of static electricity. Then try it on four things, one at a time: scraps of paper, a thin stream of water from a tap, an empty can and a second balloon. Before each one, say whether you think the balloon will pull it closer, push it away or do nothing, and watch what happens.',
+        'Each day\u2019s tries are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about static electricity, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.86.1', title: 'Less memory for the shop and the character maker',
       lines: [
