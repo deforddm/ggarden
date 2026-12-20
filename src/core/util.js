@@ -267,6 +267,100 @@
      put the count from bit 16 up, where the bits of the seventeenth thing
      to do and later ones were too, and 1 << i stops working from i = 32.
      Kept as plain numbers (exact up to 2^53), so nothing is made each frame */
+  /* v1.103.1: where a small table of things to do stands, worked out the
+     same way for each of the tables that look out past the usual ring round
+     the house (the cabbage test and every one after it). Each used to carry
+     its own copy of all this; the spots found are just the same. S is the
+     table, n its place in GG.STATIONS (it keeps clear of the n before it),
+     fbx, fby where it goes, from the house, if no spot is free, all whether
+     it looks right out to 1600 px (otherwise to 1340), and under whether it
+     also keeps well clear of the logs and stones she can look under */
+  var TB_OKB = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1 };
+  var TB_TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
+  var TB_UNDER = { flower: 1, grassTuft: 1, clover: 1 }, TB_LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
+  var TB_SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
+  /* a small table keeps half as far from the others as they keep from each other */
+  var TB_FAR = 0.5;
+  GG.tableSpot = function (Tb, n, fbx, fby, all, underToo) {
+    var W = GG.World, H = W && W.HOUSE;
+    if (!W || !H || !W.props || !Tb.spotReady()) return null;
+    var stamp = GG.stationStamp(n);
+    if (Tb._spotProps === W.props && Tb._spot !== undefined && Tb._spotStamp === stamp) return Tb._spot;
+    var L = GG.STATIONS, olds = [], i;
+    for (i = 0; i < n; i++) { var O = GG[L[i]]; olds.push(O && O.spot ? O.spot() : null); }
+    var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
+    var key = olds.map(at).join('|');
+    if (Tb._spotProps === W.props && Tb._spot !== undefined && Tb._spotKey === key) { Tb._spotStamp = GG.stationStamp(n); return Tb._spot; }
+    var S = (GG.Yard && GG.Yard.SLOTS) || [], others = [];
+    var add = function (o, r) { if (o) others.push([o.x, o.y, r * TB_FAR]); };
+    add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
+    add(GG.Shadow && GG.Shadow.where ? GG.Shadow.where() : null, 320);
+    /* the seed tower is tall, and a table would hide behind it: a little more room there */
+    add(GG.SeedTower && GG.SeedTower.where ? GG.SeedTower.where() : null, 400);
+    add(GG.WinterPlans && GG.WinterPlans.where ? GG.WinterPlans.where() : null, 320);
+    add(GG.TrailCam && GG.TrailCam.where ? GG.TrailCam.where() : null, 320);
+    add(GG.Clouds && GG.Clouds.spot ? GG.Clouds.spot() : null, 360);
+    add(GG.Galls && GG.Galls.spot ? GG.Galls.spot() : null, 320);
+    add(GG.Lichens && GG.Lichens.spot ? GG.Lichens.spot() : null, 260);
+    add(GG.Pellets && GG.Pellets.spot ? GG.Pellets.spot() : null, 260);
+    olds.forEach(function (o) { add(o, 320); });
+    /* (v1.103) the torch test, so the button in front of it is always its own */
+    if (underToo && GG.Under && GG.Under.ensure) {
+      GG.Under.ensure();
+      var UL = GG.Under.list || [];
+      for (i = 0; i < UL.length; i++) { var us = GG.Under.spot(UL[i]); others.push([us.x, us.y, GG.Under.edge(UL[i]) + 90]); }
+    }
+    if (W.BIRDTOWN) add({ x: W.BIRDTOWN.cx, y: W.BIRDTOWN.cy }, 480);
+    add(W.DOOR, 300);
+    var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
+    for (i = 0; i < holes.length; i++) add(holes[i], 220);
+    var bins = GG.houseBins(W), NF = GG.houseSolid(W);
+    var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
+    var E = W.pond;
+    /* (v1.96.1) everything asked about a spot, except how near it is to the
+       other things to do, is shared between the tables (GG.spotShared) */
+    var still = function (x, y, bm) {
+      if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
+      if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
+      if (GG.slotHit(S, x, y, 80, 130)) return null;
+      if (!TB_OKB[bm()]) return null;
+      var un = [];
+      if (!GG.propsClear(bins, x, y, TB_SPOTP, TB_UNDER, TB_LOWOK, 26, 16, 14, 40, 56, 80, un, TB_TALL)) return null;
+      if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) return null;
+      if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) return null; }
+      for (var j = 0; j < 12; j++) { var a2 = j * Math.PI * 2 / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
+      return un;
+    };
+    /* (v1.98.1) a spot already known to be no good for any table is passed
+       over before asking how near it is to the other things to do */
+    var KN = GG.spotSharedLists(W);
+    var tryAt = function (x, y, bm, kind, idx) {
+      if (KN[kind][idx] === null) return null;
+      if (!GG.clearOf(others, x, y)) return null;
+      return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
+    };
+    for (var k = span[0]; k < span[1] && !found; k++) {
+      if (RB && (bk = RB[k]) !== undefined && !TB_OKB[bk]) continue;
+      var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
+      if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
+    }
+    /* the ring round the house is full, so the table looks further out,
+       from 1100 px, in the same order as the others */
+    if (!found) {
+      var far = GG.outerRing(), lim = all ? far.n : far.near;
+      for (var q = 0; q < lim && !found; q++) {
+        var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
+        var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
+        if (un2) { found = { x: fx, y: fy }; under = un2; }
+      }
+    }
+    Tb._spotProps = W.props; Tb._spotKey = key;
+    Tb._spot = found || { x: H.x + fbx, y: H.y + fby };
+    GG.spotRuns++; Tb._spotStamp = GG.stationStamp(n);
+    Tb._fallback = !found;
+    Tb._under = under && under.length ? new Set(under) : null;
+    return Tb._spot;
+  };
   GG.stationStamp = function (n) {
     var m = 0, b = 1, L = GG.STATIONS;
     for (var i = 0; i < n; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; }

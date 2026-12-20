@@ -1668,6 +1668,15 @@ checks something happens.
   tries, +1 for all three right, +1 for one question a day (seven). Card
   ids `lt-`, and on the `FREE` list. Sources in the file (Oak National
   Academy; Science Buddies). `tests19130/torch.js` (outside the repo).
+* **A smaller game (v1.103.1)** - `GG.tableSpot(S, n, fbx, fby, all,
+  under)` (`src/core/util.js`) is the place finder that the fifteen
+  outer-ring stations (cabbage test to torch test) each had a copy of; `n`
+  is the station's place in `GG.STATIONS` (it keeps clear of the `n`
+  before it, which were its hand-written `olds` list), `fbx, fby` the
+  fallback offset, `all` whether it looks out to 1600 px (ramp race on)
+  and `under` whether it also keeps clear of `GG.Under` (torch test). Their
+  unused `OKB`, `TALL`, `UNDER`, `LOWOK` and `FAR` went too. About 80 KB
+  less; every station's spot the same (md5 of all 33 on seed 7).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

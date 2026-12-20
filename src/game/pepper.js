@@ -47,9 +47,6 @@
   var WAIT = 795;
   var REACH = 50, HINT = 380, CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, PAY_Q = 1;
-  var OKB = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1 };
-  var TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
-  var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
 
   /* what she can say, for the pepper and for the pin */
   var SAYS = {
@@ -163,84 +160,7 @@
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === rightGuess(O[i])) n++; return n; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
-    spot: function () {
-      var W = GG.World, H = W && W.HOUSE;
-      if (!W || !H || !W.props || this._ticks < WAIT) return null;
-      var stamp = GG.stationStamp(25);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
-      var olds = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub'].map(function (k) { return GG[k] && GG[k].spot ? GG[k].spot() : null; });
-      var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
-      var key = olds.map(at).join('|');
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(25); return this._spot; }
-      var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
-      /* a small table: it keeps half as far from the others as they keep
-         from each other, as the ice race does */
-      var add = function (o, r) { if (o) others.push([o.x, o.y, r * FAR]); };
-      add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
-      add(GG.Shadow && GG.Shadow.where ? GG.Shadow.where() : null, 320);
-      /* the seed tower is tall, and the table would hide behind it: a little more room there */
-      add(GG.SeedTower && GG.SeedTower.where ? GG.SeedTower.where() : null, 400);
-      add(GG.WinterPlans && GG.WinterPlans.where ? GG.WinterPlans.where() : null, 320);
-      add(GG.TrailCam && GG.TrailCam.where ? GG.TrailCam.where() : null, 320);
-      add(GG.Clouds && GG.Clouds.spot ? GG.Clouds.spot() : null, 360);
-      add(GG.Galls && GG.Galls.spot ? GG.Galls.spot() : null, 320);
-      add(GG.Lichens && GG.Lichens.spot ? GG.Lichens.spot() : null, 260);
-      add(GG.Pellets && GG.Pellets.spot ? GG.Pellets.spot() : null, 260);
-      olds.forEach(function (o) { add(o, 320); });
-      if (W.BIRDTOWN) add({ x: W.BIRDTOWN.cx, y: W.BIRDTOWN.cy }, 480);
-      add(W.DOOR, 300);
-      var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
-      for (i = 0; i < holes.length; i++) add(holes[i], 220);
-      var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
-      var E = W.pond;
-      /* v1.96.1: everything this asks about a spot, except how near it is
-         to the other things to do, is the same for each table that looks
-         for its place this way, so the answer for each spot is worked out
-         once and shared (GG.spotShared); the spot found is the same */
-      var still = function (x, y, bm) {
-        if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
-        if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
-        if (GG.slotHit(S, x, y, 80, 130)) return null;
-        if (!OKB[bm()]) return null;
-        var un = [];
-        if (!GG.propsClear(bins, x, y, SPOTP, UNDER, LOWOK, 26, 16, 14, 40, 56, 80, un, TALL)) return null;
-        if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) return null;
-        if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) return null; }
-        for (var j = 0; j < 12; j++) { var a2 = j * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
-        return un;
-      };
-      /* v1.98.1: a spot already known to be no good for any table is passed
-         over before asking how near it is to the other things to do */
-      var KN = GG.spotSharedLists(W);
-      var tryAt = function (x, y, bm, kind, idx) {
-        if (KN[kind][idx] === null) return null;
-        if (!GG.clearOf(others, x, y)) return null;
-        return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
-      };
-      for (var k = span[0]; k < span[1] && !found; k++) {
-        if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, 'ring', k);
-        if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
-      }
-      /* the ring round the house is full by now (twenty-six things to do
-         share it), so if no spot is left there the frame looks a little
-         further out, from 1100 to 1340 px, in the same order */
-      if (!found) {
-        var far = GG.outerRing();
-        for (var q = 0; q < far.near && !found; q++) {
-          var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
-          var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, 'outer', q);
-          if (un2) { found = { x: fx, y: fy }; under = un2; }
-        }
-      }
-      this._spotProps = W.props; this._spotKey = key;
-      this._spot = found || { x: H.x - 1180, y: H.y + 300 };
-      GG.spotRuns++; this._spotStamp = GG.stationStamp(25);
-      this._fallback = !found;
-      this._under = under && under.length ? new Set(under) : null;
-      return this._spot;
-    },
+    spot: function () { return GG.tableSpot(this, 25, -1180, 300, false, false); },
     near: function (P) {
       var s = this.spot();
       if (!s) return null;
@@ -607,7 +527,5 @@
     },
     init: function () { this.bind(); }
   };
-  /* how far it keeps from the others, as a part of their usual distance */
-  var FAR = 0.5;
   void PP;
 })(window.GG = window.GG || {});
