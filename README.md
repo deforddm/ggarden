@@ -1996,6 +1996,14 @@ checks something happens.
   in main.js. Sources in the file (Oak National Academy; Oxford University
   Museum of Natural History; US National Park Service).
   `tests19250/animalgroups.js` (outside the repo).
+* **Bigger words on the newest tables (v1.115.1)** - a card's picture is
+  600 px wide but shown about 350 px wide on a phone, so 13 px words came
+  out at about 8 px. The animal groups chart (names 19 px, what to look
+  for 16 px, shorter), the change-back table (panel titles 18 px, labels
+  16 px with a width cap), the pulley lift (each reading now a 16 px name
+  over a 21 px value) and the gear train (16 to 17 px) were made bigger;
+  the drawings are unchanged. Long animal names drop to 17 px when they
+  would not fit.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

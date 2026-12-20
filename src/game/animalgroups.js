@@ -55,10 +55,10 @@
 
   /* the five groups, in the chart's order, with what to look for */
   var GROUPS = [
-    { id: 'fish', name: 'Fish', look: 'fins, scales and gills', more: 'Cold-blooded, with fins, a tail and scales, and gills to breathe underwater. Most lay eggs.' },
-    { id: 'amph', name: 'Amphibian', look: 'moist skin, land and water', more: 'Cold-blooded, with moist skin. They lay eggs, and can live on land and in water.' },
+    { id: 'fish', name: 'Fish', look: 'fins, scales, gills', more: 'Cold-blooded, with fins, a tail and scales. They breathe underwater with gills, and most lay eggs.' },
+    { id: 'amph', name: 'Amphibian', look: 'moist skin', more: 'Cold-blooded, with moist skin. They lay eggs, and can live on land and in water.' },
     { id: 'rept', name: 'Reptile', look: 'dry, scaly skin', more: 'Cold-blooded, with dry, scaly skin. Most lay eggs.' },
-    { id: 'bird', name: 'Bird', look: 'feathers, wings and a beak', more: 'Warm-blooded, with feathers, wings and a beak. They lay hard-shelled eggs.' },
+    { id: 'bird', name: 'Bird', look: 'feathers and a beak', more: 'Warm-blooded, with feathers, wings and a beak. They lay hard-shelled eggs.' },
     { id: 'mamm', name: 'Mammal', look: 'hair or fur', more: 'Warm-blooded, with hair or fur. They give birth to live young and feed them on milk.' }
   ];
   /* the animals: from the garden's own animal and fish books */
@@ -324,40 +324,41 @@
         if (A.fish) { c.fillStyle = 'rgba(110,170,220,0.35)'; c.fillRect(32, 120, 236, 164); if (GG.drawAny) GG.drawAny(c, def, 150, 200, 4.2, 0, 1.1); }
         else if (GG.AnimalArt) GG.AnimalArt.draw(c, def, 150, 250, GG.animalFit ? GG.animalFit(def, 150) : 2, false, 1.2);
       }
-      c.fillStyle = '#3a4a2a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 17px Nunito, sans-serif';
-      c.fillText(nameOf(A), 150, 312);
+      c.fillStyle = '#3a4a2a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 22px Nunito, sans-serif';
+      if (c.measureText && c.measureText(nameOf(A)).width > 236) c.font = '800 17px Nunito, sans-serif';
+      c.fillText(nameOf(A), 150, 312, 240);
       /* the chart of the five groups: once she has said, the right one lights up */
       var RC = ['#4a90c8', '#6aa84f', '#c8a040', '#e07a40', '#a8643a'];
       c.fillStyle = 'rgba(255,255,255,0.75)'; GG.roundRect(c, 296, 40, 284, 300, 16); c.fill();
       c.strokeStyle = 'rgba(140,150,110,0.5)'; GG.roundRect(c, 296, 40, 284, 300, 16); c.stroke();
-      c.fillStyle = '#5a5a44'; c.font = '800 13px Nunito, sans-serif'; c.fillText('Animals with a backbone', 438, 58);
+      c.fillStyle = '#5a5a44'; c.font = '800 16px Nunito, sans-serif'; c.fillText('Animals with a backbone', 438, 58);
       for (i = 0; i < GROUPS.length; i++) {
         var g = GROUPS[i], y = 72 + i * 53, right = t >= 0 && g.id === A.g, picked = t >= 0 && said === g.id && !right;
         c.fillStyle = right ? 'rgba(106,168,79,' + (0.2 + 0.35 * f) + ')' : picked ? 'rgba(200,90,60,0.25)' : 'rgba(240,236,224,0.9)';
         GG.roundRect(c, 306, y, 264, 47, 10); c.fill();
         c.fillStyle = RC[i]; GG.roundRect(c, 312, y + 8, 10, 31, 4); c.fill();
-        c.textAlign = 'left'; c.fillStyle = '#3a3a2a'; c.font = '800 15px Nunito, sans-serif'; c.fillText(g.name, 330, y + 16);
-        c.font = '700 12px Nunito, sans-serif'; c.fillStyle = '#6a6250'; c.fillText(g.look, 330, y + 34);
-        if (right) { c.fillStyle = '#3e7a2a'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2713', 552, y + 24); }
-        else if (picked) { c.fillStyle = '#b0583a'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2717', 552, y + 24); }
+        c.textAlign = 'left'; c.fillStyle = '#3a3a2a'; c.font = '800 19px Nunito, sans-serif'; c.fillText(g.name, 330, y + 15);
+        c.font = '700 16px Nunito, sans-serif'; c.fillStyle = '#5a5240'; c.fillText(g.look, 330, y + 35, 212);
+        if (right) { c.fillStyle = '#3e7a2a'; c.font = '800 26px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2713', 552, y + 24); }
+        else if (picked) { c.fillStyle = '#b0583a'; c.font = '800 26px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2717', 552, y + 24); }
       }
       /* the four animals along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center';
+      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center';
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 78 + i * 148, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === A ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
         c.fillRect(tx - 70, 6, 140, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(short(nameOf(o2)), done ? tx - 8 : tx, 17);
+        c.fillStyle = '#4a3a28'; c.fillText(short(nameOf(o2)), done ? tx - 9 : tx, 17, done ? 112 : 130);
         if (done) { var ok = G[o2.id] === o2.g; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 56, 17); }
       }
       /* the group's full line under the chart, once she has said */
       if (t >= 0) {
         var G1 = grOf(A.g);
         c.fillStyle = 'rgba(255,255,255,' + (0.85 * f) + ')'; GG.roundRect(c, 20, 346, 560, 48, 10); c.fill();
-        c.fillStyle = 'rgba(58,74,42,' + f + ')'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center';
+        c.fillStyle = 'rgba(58,74,42,' + f + ')'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center';
         var line = (G1.id === 'fish' ? 'Fish' : G1.name + 's') + ': ' + G1.more.charAt(0).toLowerCase() + G1.more.slice(1), cut = line.indexOf('. ');
-        if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 362); c.fillText(line.slice(cut + 2), 300, 380); } else c.fillText(line, 300, 371);
+        if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 360, 548); c.fillText(line.slice(cut + 2), 300, 381, 548); } else c.fillText(line, 300, 371, 548);
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
@@ -366,6 +367,6 @@
   GG.tableBase(AG, { key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a long name cut to fit its little label */
-  function short(s) { return s.length > 17 ? s.split(' ').slice(-1)[0] : s; }
+  function short(s) { return s.length > 13 ? s.split(' ').slice(-1)[0] : s; }
   void AG;
 })(window.GG = window.GG || {});

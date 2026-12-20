@@ -391,23 +391,25 @@
       c.fillStyle = '#f0d890'; c.fillRect(sx, GROUND - CRATEH - M - 4, 14, M + 4);
       c.fillStyle = '#7a6030'; for (i = 0; i <= 10; i++) c.fillRect(sx, GROUND - CRATEH - i * M / 10, i % 5 ? 5 : 9, 1.5);
       c.fillStyle = 'rgba(208,74,42,0.9)'; c.fillRect(sx - 4, cTop - 1, 22, 3);
-      c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3e4a2a'; c.font = '800 13px Nunito, sans-serif';
+      c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3e4a2a'; c.font = '800 16px Nunito, sans-serif';
       c.fillText('1 m', sx - 4, GROUND - CRATEH - M);
       /* what the force meter and the rope say */
-      c.textAlign = 'left'; c.font = '800 15px Nunito, sans-serif';
-      c.fillText('Pull: ' + (t < 0 ? '?' : (f > 0.02 ? (n === 1 ? '' : 'about ') + pullOf(P) + ' newtons' : '0')), 410, 112);
-      c.fillText('Crate lifted: ' + fmtM(rise / M), 410, 140);
-      c.fillText('Rope pulled: ' + fmtM(pulled / M), 410, 168);
+      var RD = [['Pull', t < 0 ? '?' : (f > 0.02 ? (n === 1 ? '' : 'about ') + pullOf(P) + ' newtons' : '0')], ['Crate lifted', fmtM(rise / M)], ['Rope pulled', fmtM(pulled / M)]];
+      c.textAlign = 'left';
+      for (i = 0; i < RD.length; i++) {
+        c.fillStyle = '#5a6a5a'; c.font = '800 16px Nunito, sans-serif'; c.fillText(RD[i][0], 408, 92 + i * 56);
+        c.fillStyle = '#2e3e2a'; c.font = '800 21px Nunito, sans-serif'; c.fillText(RD[i][1], 408, 115 + i * 56, 186);
+      }
       /* arrows: which way the rope goes and which way the crate goes */
       if (t >= 0 && P.ask === 'dir') { arrow(c, fx + 26, handY - 30, 0, 1, '#d04a2a'); arrow(c, L.cx + 30, cTop - 40, 0, -1, '#4a90c8'); }
       /* the three puzzles along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center';
+      c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center';
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
         c.fillRect(tx - 92, 6, 184, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17);
+        c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17, done ? 160 : 178);
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

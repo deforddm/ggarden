@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.115.0';
+  GG.VERSION = '1.115.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.115.1', title: 'Bigger words on the newest tables',
+      lines: [
+        'On a phone, the pictures on the newest tables are shrunk to fit the screen, and some of their words came out very small: the animal groups chart, the labels at the change-back table, the readings at the pulley lift and the teeth under the gears.',
+        'Those words are bigger now, and a few are shorter, so they are easier to read without holding the screen close. Nothing else has changed.'
+      ]
+    },
     {
       v: '1.115.0', title: 'Which animal group?',
       lines: [

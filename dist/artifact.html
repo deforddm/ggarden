@@ -6216,8 +6216,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.115.0';
+GG.VERSION = '1.115.1';
 GG.CHANGELOG = [
+{
+v: '1.115.1', title: 'Bigger words on the newest tables',
+lines: [
+'On a phone, the pictures on the newest tables are shrunk to fit the screen, and some of their words came out very small: the animal groups chart, the labels at the change-back table, the readings at the pulley lift and the teeth under the gears.',
+'Those words are bigger now, and a few are shorter, so they are easier to read without holding the screen close. Nothing else has changed.'
+]
+},
 {
 v: '1.115.0', title: 'Which animal group?',
 lines: [
@@ -77522,11 +77529,11 @@ gearShape(c, g.x, g.y, g.r, 6, g.n, A[i], COLS[i % COLS.length]);
 if (i) { c.fillStyle = '#c0392b'; ell(c, g.x + Math.cos(A[i]) * g.r * 0.62, g.y + Math.sin(A[i]) * g.r * 0.62, Math.max(4, g.r * 0.12), Math.max(4, g.r * 0.12)); }
 c.fillStyle = '#5a5e62'; ell(c, g.x, g.y, Math.max(4, g.r * 0.14), Math.max(4, g.r * 0.14));
 c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4a3a28';
-c.font = '800 13px Nunito, sans-serif'; c.fillText(g.n + ' teeth', g.x, 304);
+c.font = '800 16px Nunito, sans-serif'; c.fillText(g.n + ' teeth', g.x, 304);
 if (t > 0) {
 var turns = Math.abs(A[i] - A0[i]) / TAU, cw = A[i] > A0[i];
-c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
-c.fillText(fmtTurns(turns), g.x, 323);
+c.font = '800 17px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+c.fillText(fmtTurns(turns), g.x, 325);
 arrowRound(c, g.x, g.y, g.r + 14, cw, COLS[i % COLS.length]);
 }
 }
@@ -77535,7 +77542,7 @@ c.strokeStyle = '#6a5a44'; c.lineWidth = 6; c.lineCap = 'round';
 c.beginPath(); c.moveTo(h.x, h.y); c.lineTo(h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8); c.stroke();
 c.fillStyle = '#d04a2a'; ell(c, h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8, 8, 8);
 var G = this.got(), O = order(), running = v.stage === 'run';
-c.font = '800 13px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
 c.fillStyle = o2 === P ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
@@ -77889,20 +77896,22 @@ var sx = crx - 30;
 c.fillStyle = '#f0d890'; c.fillRect(sx, GROUND - CRATEH - M - 4, 14, M + 4);
 c.fillStyle = '#7a6030'; for (i = 0; i <= 10; i++) c.fillRect(sx, GROUND - CRATEH - i * M / 10, i % 5 ? 5 : 9, 1.5);
 c.fillStyle = 'rgba(208,74,42,0.9)'; c.fillRect(sx - 4, cTop - 1, 22, 3);
-c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3e4a2a'; c.font = '800 13px Nunito, sans-serif';
+c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3e4a2a'; c.font = '800 16px Nunito, sans-serif';
 c.fillText('1 m', sx - 4, GROUND - CRATEH - M);
-c.textAlign = 'left'; c.font = '800 15px Nunito, sans-serif';
-c.fillText('Pull: ' + (t < 0 ? '?' : (f > 0.02 ? (n === 1 ? '' : 'about ') + pullOf(P) + ' newtons' : '0')), 410, 112);
-c.fillText('Crate lifted: ' + fmtM(rise / M), 410, 140);
-c.fillText('Rope pulled: ' + fmtM(pulled / M), 410, 168);
+var RD = [['Pull', t < 0 ? '?' : (f > 0.02 ? (n === 1 ? '' : 'about ') + pullOf(P) + ' newtons' : '0')], ['Crate lifted', fmtM(rise / M)], ['Rope pulled', fmtM(pulled / M)]];
+c.textAlign = 'left';
+for (i = 0; i < RD.length; i++) {
+c.fillStyle = '#5a6a5a'; c.font = '800 16px Nunito, sans-serif'; c.fillText(RD[i][0], 408, 92 + i * 56);
+c.fillStyle = '#2e3e2a'; c.font = '800 21px Nunito, sans-serif'; c.fillText(RD[i][1], 408, 115 + i * 56, 186);
+}
 if (t >= 0 && P.ask === 'dir') { arrow(c, fx + 26, handY - 30, 0, 1, '#d04a2a'); arrow(c, L.cx + 30, cTop - 40, 0, -1, '#4a90c8'); }
 var G = this.got(), O = order(), running = v.stage === 'run';
-c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center';
+c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
 c.fillStyle = o2 === P ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
 c.fillRect(tx - 92, 6, 184, 22);
-c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17, done ? 160 : 178);
 if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
@@ -78182,11 +78191,11 @@ panel(c, 350, 40, t < 0 ? 'After' : (C.rev ? (b < 1 ? 'Changing back' : 'Back ag
 pic(c, C.id, 135, PY, 0, 0);
 if (t < 0 || !C.rev) pic(c, C.id, 465, PY, 1, t < 0 ? 0 : b);
 else back(c, C.id, 465, PY, b);
-c.fillStyle = '#4a3a28'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 15px Nunito, sans-serif';
-c.fillText(C.did, 300, 116);
+c.fillStyle = '#4a3a28'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 18px Nunito, sans-serif';
+c.fillText(C.did, 300, 114, 104);
 arrowR(c, 268, 138, 332, '#c07a2a');
 if (t >= 0) {
-c.font = '800 16px Nunito, sans-serif';
+c.font = '800 19px Nunito, sans-serif';
 if (C.rev) {
 c.fillStyle = '#3e6a2a'; c.fillText(C.back + (b >= 1 ? ': it changes back!' : '\u2026'), 300, 290);
 arrowL(c, 332, 168, 268, '#4a9a3a', b);
@@ -78198,11 +78207,11 @@ c.beginPath(); c.moveTo(286, 156); c.lineTo(286 + 28 * k, 156 + 28 * k); c.strok
 if (k >= 1) { c.beginPath(); c.moveTo(314, 156); c.lineTo(286, 184); c.stroke(); }
 }
 } else {
-c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
+c.font = '800 21px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
 c.fillText('Can it change back?', 300, 290);
 }
 var G = this.got(), O = order(), running = v.stage === 'run';
-c.font = '800 13px Nunito, sans-serif';
+c.font = '800 16px Nunito, sans-serif';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 78 + i * 148, done = o2.id in G && !(running && o2 === v.run);
 c.fillStyle = o2 === C ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
@@ -78219,8 +78228,8 @@ var PY = 206;
 function panel(c, x, y, label) {
 c.fillStyle = 'rgba(255,255,255,0.55)'; GG.roundRect(c, x, y, 230, 204, 14); c.fill();
 c.strokeStyle = 'rgba(160,130,90,0.5)'; c.lineWidth = 2; GG.roundRect(c, x, y, 230, 204, 14); c.stroke();
-c.fillStyle = '#6a5a44'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 14px Nunito, sans-serif';
-c.fillText(label, x + 115, y + 16);
+c.fillStyle = '#6a5a44'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 18px Nunito, sans-serif';
+c.fillText(label, x + 115, y + 18);
 }
 function arrowR(c, x0, y, x1, col) {
 c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
@@ -78259,7 +78268,7 @@ if (s === 0) {
 if (sand) { c.fillStyle = '#d8b878'; c.beginPath(); c.moveTo(x - 80, y); c.quadraticCurveTo(x - 55, y - 44, x - 30, y); c.closePath(); c.fill(); grains(c, x - 55, y - 2, 40, 26, '#b89660', 5, 50); }
 else { c.fillStyle = '#9aa0a8'; c.fillRect(x - 84, y - 30, 40, 5); ell(c, x - 44, y - 28, 18, 9); c.fillStyle = '#ffffff'; ell(c, x - 44, y - 32, 14, 7); grains(c, x - 44, y - 30, 22, 8, '#e4e8ec', 9, 30); }
 } else if (!sand) {
-c.fillStyle = '#4a3a28'; c.font = '800 12px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('salty water', x + 30, y - 120);
+c.fillStyle = '#4a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('salty water', x + 30, y - 122);
 }
 } else if (id === 'steam') {
 c.fillStyle = '#5a5e62'; c.fillRect(x - 40, y - 16, 80, 16);
@@ -78294,7 +78303,7 @@ glass(c, x + 30, y, 110, s ? 56 : 40, 'rgba(230,220,180,0.55)');
 if (s) {
 c.fillStyle = 'rgba(255,255,255,0.9)';
 for (i = 0; i < 26; i++) { var a = GG.hash2 ? GG.hash2(i, 3, 5) : 0.5, h = GG.hash2 ? GG.hash2(5, i, 9) : 0.5; ell(c, x + 30 + (a - 0.5) * 54, y - 56 - h * 40 + Math.sin(f * 9 + i) * 3, 4 + h * 3, 4 + h * 3); }
-label(c, 'bubbles of carbon dioxide', x, y + 22);
+label(c, 'carbon dioxide bubbles', x, y + 22);
 } else {
 c.fillStyle = '#e8e4dc'; c.fillRect(x - 86, y - 40, 44, 40); c.fillStyle = '#4a90c8'; c.fillRect(x - 86, y - 30, 44, 14);
 c.fillStyle = '#ffffff'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('BICARB', x - 64, y - 23);
@@ -78322,7 +78331,7 @@ c.strokeStyle = 'rgba(122,126,132,0.5)'; c.lineWidth = 1;
 for (i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(x + i * 11, y - 92); c.lineTo(x + i * 9, y - 46); c.stroke(); }
 c.fillStyle = '#d8b878'; ell(c, x, y - 52 - 6 * r, 30 * (0.4 + 0.6 * r), 8 * (0.4 + 0.6 * r));
 if (r < 1) { c.fillStyle = 'rgba(90,150,210,0.6)'; for (i = 0; i < 4; i++) ell(c, x - 12 + i * 8, y - 38 + ((r * 4 + i * 0.3) % 1) * 24, 2.5, 3.5); }
-label(c, r >= 1 ? 'sand in the sieve, water in the bowl' : 'sieving', x, y + 22);
+label(c, r >= 1 ? 'sand and water apart' : 'sieving', x, y + 22);
 } else if (id === 'steam') {
 pic(c, 'steam', x, y, 1, 0);
 c.fillStyle = '#b8c4cc'; c.fillRect(x - 60, y - 120, 120, 10); c.fillRect(x - 8, y - 128, 16, 8);
@@ -78331,7 +78340,7 @@ for (i = 0; i < Math.round(9 * r); i++) ell(c, x - 48 + i * 12, y - 106 + (i % 2
 label(c, r >= 1 ? 'drops of water again' : 'condensing', x, y + 22);
 }
 }
-function label(c, s, x, y) { c.fillStyle = '#4a3a28'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function label(c, s, x, y) { c.fillStyle = '#4a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, 222); }
 void CN;
 })(window.GG = window.GG || {});
 
@@ -78343,10 +78352,10 @@ var WAIT = 1335;
 var CW = 600, CH = 400;
 var PAY_DAY = 1, PAY_RIGHT = 1, PER_DAY = 4;
 var GROUPS = [
-{ id: 'fish', name: 'Fish', look: 'fins, scales and gills', more: 'Cold-blooded, with fins, a tail and scales, and gills to breathe underwater. Most lay eggs.' },
-{ id: 'amph', name: 'Amphibian', look: 'moist skin, land and water', more: 'Cold-blooded, with moist skin. They lay eggs, and can live on land and in water.' },
+{ id: 'fish', name: 'Fish', look: 'fins, scales, gills', more: 'Cold-blooded, with fins, a tail and scales. They breathe underwater with gills, and most lay eggs.' },
+{ id: 'amph', name: 'Amphibian', look: 'moist skin', more: 'Cold-blooded, with moist skin. They lay eggs, and can live on land and in water.' },
 { id: 'rept', name: 'Reptile', look: 'dry, scaly skin', more: 'Cold-blooded, with dry, scaly skin. Most lay eggs.' },
-{ id: 'bird', name: 'Bird', look: 'feathers, wings and a beak', more: 'Warm-blooded, with feathers, wings and a beak. They lay hard-shelled eggs.' },
+{ id: 'bird', name: 'Bird', look: 'feathers and a beak', more: 'Warm-blooded, with feathers, wings and a beak. They lay hard-shelled eggs.' },
 { id: 'mamm', name: 'Mammal', look: 'hair or fur', more: 'Warm-blooded, with hair or fur. They give birth to live young and feed them on milk.' }
 ];
 var ANIMALS = [
@@ -78593,44 +78602,45 @@ if (def) {
 if (A.fish) { c.fillStyle = 'rgba(110,170,220,0.35)'; c.fillRect(32, 120, 236, 164); if (GG.drawAny) GG.drawAny(c, def, 150, 200, 4.2, 0, 1.1); }
 else if (GG.AnimalArt) GG.AnimalArt.draw(c, def, 150, 250, GG.animalFit ? GG.animalFit(def, 150) : 2, false, 1.2);
 }
-c.fillStyle = '#3a4a2a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 17px Nunito, sans-serif';
-c.fillText(nameOf(A), 150, 312);
+c.fillStyle = '#3a4a2a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 22px Nunito, sans-serif';
+if (c.measureText && c.measureText(nameOf(A)).width > 236) c.font = '800 17px Nunito, sans-serif';
+c.fillText(nameOf(A), 150, 312, 240);
 var RC = ['#4a90c8', '#6aa84f', '#c8a040', '#e07a40', '#a8643a'];
 c.fillStyle = 'rgba(255,255,255,0.75)'; GG.roundRect(c, 296, 40, 284, 300, 16); c.fill();
 c.strokeStyle = 'rgba(140,150,110,0.5)'; GG.roundRect(c, 296, 40, 284, 300, 16); c.stroke();
-c.fillStyle = '#5a5a44'; c.font = '800 13px Nunito, sans-serif'; c.fillText('Animals with a backbone', 438, 58);
+c.fillStyle = '#5a5a44'; c.font = '800 16px Nunito, sans-serif'; c.fillText('Animals with a backbone', 438, 58);
 for (i = 0; i < GROUPS.length; i++) {
 var g = GROUPS[i], y = 72 + i * 53, right = t >= 0 && g.id === A.g, picked = t >= 0 && said === g.id && !right;
 c.fillStyle = right ? 'rgba(106,168,79,' + (0.2 + 0.35 * f) + ')' : picked ? 'rgba(200,90,60,0.25)' : 'rgba(240,236,224,0.9)';
 GG.roundRect(c, 306, y, 264, 47, 10); c.fill();
 c.fillStyle = RC[i]; GG.roundRect(c, 312, y + 8, 10, 31, 4); c.fill();
-c.textAlign = 'left'; c.fillStyle = '#3a3a2a'; c.font = '800 15px Nunito, sans-serif'; c.fillText(g.name, 330, y + 16);
-c.font = '700 12px Nunito, sans-serif'; c.fillStyle = '#6a6250'; c.fillText(g.look, 330, y + 34);
-if (right) { c.fillStyle = '#3e7a2a'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2713', 552, y + 24); }
-else if (picked) { c.fillStyle = '#b0583a'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2717', 552, y + 24); }
+c.textAlign = 'left'; c.fillStyle = '#3a3a2a'; c.font = '800 19px Nunito, sans-serif'; c.fillText(g.name, 330, y + 15);
+c.font = '700 16px Nunito, sans-serif'; c.fillStyle = '#5a5240'; c.fillText(g.look, 330, y + 35, 212);
+if (right) { c.fillStyle = '#3e7a2a'; c.font = '800 26px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2713', 552, y + 24); }
+else if (picked) { c.fillStyle = '#b0583a'; c.font = '800 26px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('\u2717', 552, y + 24); }
 }
 var G = this.got(), O = order(), running = v.stage === 'run';
-c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center';
+c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center';
 for (i = 0; i < O.length; i++) {
 var o2 = O[i], tx = 78 + i * 148, done = o2.id in G && !(running && o2 === v.run);
 c.fillStyle = o2 === A ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
 c.fillRect(tx - 70, 6, 140, 22);
-c.fillStyle = '#4a3a28'; c.fillText(short(nameOf(o2)), done ? tx - 8 : tx, 17);
+c.fillStyle = '#4a3a28'; c.fillText(short(nameOf(o2)), done ? tx - 9 : tx, 17, done ? 112 : 130);
 if (done) { var ok = G[o2.id] === o2.g; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 56, 17); }
 }
 if (t >= 0) {
 var G1 = grOf(A.g);
 c.fillStyle = 'rgba(255,255,255,' + (0.85 * f) + ')'; GG.roundRect(c, 20, 346, 560, 48, 10); c.fill();
-c.fillStyle = 'rgba(58,74,42,' + f + ')'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center';
+c.fillStyle = 'rgba(58,74,42,' + f + ')'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center';
 var line = (G1.id === 'fish' ? 'Fish' : G1.name + 's') + ': ' + G1.more.charAt(0).toLowerCase() + G1.more.slice(1), cut = line.indexOf('. ');
-if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 362); c.fillText(line.slice(cut + 2), 300, 380); } else c.fillText(line, 300, 371);
+if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 360, 548); c.fillText(line.slice(cut + 2), 300, 381, 548); } else c.fillText(line, 300, 371, 548);
 }
 if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
 },
 init: function () { this.bind(); }
 };
 GG.tableBase(AG, { key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
-function short(s) { return s.length > 17 ? s.split(' ').slice(-1)[0] : s; }
+function short(s) { return s.length > 13 ? s.split(' ').slice(-1)[0] : s; }
 void AG;
 })(window.GG = window.GG || {});
 

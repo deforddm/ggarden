@@ -317,12 +317,12 @@
       pic(c, C.id, 135, PY, 0, 0);
       if (t < 0 || !C.rev) pic(c, C.id, 465, PY, 1, t < 0 ? 0 : b);
       else back(c, C.id, 465, PY, b);
-      c.fillStyle = '#4a3a28'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 15px Nunito, sans-serif';
-      c.fillText(C.did, 300, 116);
+      c.fillStyle = '#4a3a28'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 18px Nunito, sans-serif';
+      c.fillText(C.did, 300, 114, 104);
       arrowR(c, 268, 138, 332, '#c07a2a');
       /* the change back: how, and whether it worked */
       if (t >= 0) {
-        c.font = '800 16px Nunito, sans-serif';
+        c.font = '800 19px Nunito, sans-serif';
         if (C.rev) {
           c.fillStyle = '#3e6a2a'; c.fillText(C.back + (b >= 1 ? ': it changes back!' : '\u2026'), 300, 290);
           arrowL(c, 332, 168, 268, '#4a9a3a', b);
@@ -334,12 +334,12 @@
           if (k >= 1) { c.beginPath(); c.moveTo(314, 156); c.lineTo(286, 184); c.stroke(); }
         }
       } else {
-        c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
+        c.font = '800 21px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
         c.fillText('Can it change back?', 300, 290);
       }
       /* the four changes along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 13px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 78 + i * 148, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === C ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
@@ -358,8 +358,8 @@
   function panel(c, x, y, label) {
     c.fillStyle = 'rgba(255,255,255,0.55)'; GG.roundRect(c, x, y, 230, 204, 14); c.fill();
     c.strokeStyle = 'rgba(160,130,90,0.5)'; c.lineWidth = 2; GG.roundRect(c, x, y, 230, 204, 14); c.stroke();
-    c.fillStyle = '#6a5a44'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 14px Nunito, sans-serif';
-    c.fillText(label, x + 115, y + 16);
+    c.fillStyle = '#6a5a44'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 18px Nunito, sans-serif';
+    c.fillText(label, x + 115, y + 18);
   }
   function arrowR(c, x0, y, x1, col) {
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
@@ -401,7 +401,7 @@
         if (sand) { c.fillStyle = '#d8b878'; c.beginPath(); c.moveTo(x - 80, y); c.quadraticCurveTo(x - 55, y - 44, x - 30, y); c.closePath(); c.fill(); grains(c, x - 55, y - 2, 40, 26, '#b89660', 5, 50); }
         else { c.fillStyle = '#9aa0a8'; c.fillRect(x - 84, y - 30, 40, 5); ell(c, x - 44, y - 28, 18, 9); c.fillStyle = '#ffffff'; ell(c, x - 44, y - 32, 14, 7); grains(c, x - 44, y - 30, 22, 8, '#e4e8ec', 9, 30); }
       } else if (!sand) {
-        c.fillStyle = '#4a3a28'; c.font = '800 12px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('salty water', x + 30, y - 120);
+        c.fillStyle = '#4a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('salty water', x + 30, y - 122);
       }
     } else if (id === 'steam') {
       /* a little camping stove under a pan */
@@ -438,7 +438,7 @@
       if (s) {
         c.fillStyle = 'rgba(255,255,255,0.9)';
         for (i = 0; i < 26; i++) { var a = GG.hash2 ? GG.hash2(i, 3, 5) : 0.5, h = GG.hash2 ? GG.hash2(5, i, 9) : 0.5; ell(c, x + 30 + (a - 0.5) * 54, y - 56 - h * 40 + Math.sin(f * 9 + i) * 3, 4 + h * 3, 4 + h * 3); }
-        label(c, 'bubbles of carbon dioxide', x, y + 22);
+        label(c, 'carbon dioxide bubbles', x, y + 22);
       } else {
         /* a pot of bicarbonate of soda beside the vinegar */
         c.fillStyle = '#e8e4dc'; c.fillRect(x - 86, y - 40, 44, 40); c.fillStyle = '#4a90c8'; c.fillRect(x - 86, y - 30, 44, 14);
@@ -471,7 +471,7 @@
       for (i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(x + i * 11, y - 92); c.lineTo(x + i * 9, y - 46); c.stroke(); }
       c.fillStyle = '#d8b878'; ell(c, x, y - 52 - 6 * r, 30 * (0.4 + 0.6 * r), 8 * (0.4 + 0.6 * r));
       if (r < 1) { c.fillStyle = 'rgba(90,150,210,0.6)'; for (i = 0; i < 4; i++) ell(c, x - 12 + i * 8, y - 38 + ((r * 4 + i * 0.3) % 1) * 24, 2.5, 3.5); }
-      label(c, r >= 1 ? 'sand in the sieve, water in the bowl' : 'sieving', x, y + 22);
+      label(c, r >= 1 ? 'sand and water apart' : 'sieving', x, y + 22);
     } else if (id === 'steam') {
       /* the vapour meets a cold lid and drops of water form on it */
       pic(c, 'steam', x, y, 1, 0);
@@ -481,6 +481,6 @@
       label(c, r >= 1 ? 'drops of water again' : 'condensing', x, y + 22);
     }
   }
-  function label(c, s, x, y) { c.fillStyle = '#4a3a28'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+  function label(c, s, x, y) { c.fillStyle = '#4a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, 222); }
   void CN;
 })(window.GG = window.GG || {});

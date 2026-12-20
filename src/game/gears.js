@@ -338,11 +338,11 @@
         if (i) { c.fillStyle = '#c0392b'; ell(c, g.x + Math.cos(A[i]) * g.r * 0.62, g.y + Math.sin(A[i]) * g.r * 0.62, Math.max(4, g.r * 0.12), Math.max(4, g.r * 0.12)); }
         c.fillStyle = '#5a5e62'; ell(c, g.x, g.y, Math.max(4, g.r * 0.14), Math.max(4, g.r * 0.14));
         c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4a3a28';
-        c.font = '800 13px Nunito, sans-serif'; c.fillText(g.n + ' teeth', g.x, 304);
+        c.font = '800 16px Nunito, sans-serif'; c.fillText(g.n + ' teeth', g.x, 304);
         if (t > 0) {
           var turns = Math.abs(A[i] - A0[i]) / TAU, cw = A[i] > A0[i];
-          c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
-          c.fillText(fmtTurns(turns), g.x, 323);
+          c.font = '800 17px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+          c.fillText(fmtTurns(turns), g.x, 325);
           arrowRound(c, g.x, g.y, g.r + 14, cw, COLS[i % COLS.length]);
         }
       }
@@ -353,7 +353,7 @@
       c.fillStyle = '#d04a2a'; ell(c, h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8, 8, 8);
       /* the three puzzles along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 13px Nunito, sans-serif';
+      c.font = '800 16px Nunito, sans-serif';
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
