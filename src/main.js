@@ -2089,6 +2089,11 @@
       var PA = GG.PlayerArt, P = GG.Player;
       if (PA && PA.sprite && GG.playerLook && P) PA.sprite(GG.playerLook(), P.dir || 'down', -1, false, PA._deviceScale(ctx), false);
     },
+    /* v1.101.1: the list of far spots round the house that ten of the
+       things to do share (util.js, GG.outerRing), made in a moment of its
+       own; it was made in the middle of the first of them to look there,
+       which made that the slowest moment of the title */
+    function () { if (GG.outerRing) GG.outerRing(); },
     /* v1.79.1: and last, one a frame, where each of the things to do round
        the house will stand (util.js, GG.prefindStations). Each still shows
        only after its own few seconds in the garden, as before; it is just

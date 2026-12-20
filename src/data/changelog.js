@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.101.0';
+  GG.VERSION = '1.101.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.101.1', title: 'A smoother title, part three',
+      lines: [
+        'While the title is showing, the game works out where each thing to do near your house stands, one in each moment. The first of the ones out past the usual ring also made the shared list of places out there, which made its moment the slowest of the title.',
+        'Now that list is made in a moment of its own, just before. Everything stands exactly where it did.'
+      ]
+    },
     {
       v: '1.101.0', title: 'The magnet test',
       lines: [

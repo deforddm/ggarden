@@ -1626,6 +1626,10 @@ checks something happens.
   Sources in the file (Brookhaven National Laboratory; Oak National
   Academy; CIEC, University of York; University of Illinois Physics Van;
   Western Power Distribution). `tests19110/magnet.js` (outside the repo).
+* **A smoother title, part three (v1.101.1)** - `GG.outerRing()` gets a
+  title job of its own, just before the station finds; it used to be made
+  inside the first outer-ring station's find (the cabbage test's), the
+  slowest title frame. `tests19111/outerjob.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
