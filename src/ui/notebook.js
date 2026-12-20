@@ -19,6 +19,23 @@
     Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
     Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS'
   };
+  /* v1.112.1: the pages grouped by topic, in this order, each topic's pages
+     in the order they came to the garden. Anything not listed here goes in
+     a last group of its own, so a new page is never lost. */
+  var TOPICS = [
+    ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts']],
+    ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey']],
+    ['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States']],
+    ['Weather and ice', ['IceArt', 'Wind', 'Melt']],
+    ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears']],
+    ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror']],
+    ['Electricity', ['Balloon', 'Bulb', 'Circuits']]
+  ];
+  var OTHER = 'More things to find out';
+  function topicOf(k) {
+    for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i][1].indexOf(k) >= 0) return TOPICS[i][0];
+    return OTHER;
+  }
   /* the counts each thing keeps of the goes she has finished */
   var COUNTS = ['days', 'n', 'rounds', 'walks', 'races', 'dips', 'jars'];
   /* lines that tell her how to try it at home, not facts */
@@ -35,6 +52,17 @@
 
   GG.Notebook = {
     FACTS: FACTS,
+    TOPICS: TOPICS,
+    topicOf: topicOf,
+    /* the topics in order, each with the pages she has in it and how many
+       pages it has in all; topics with none of her pages yet are left out */
+    groups: function (P) {
+      var names = TOPICS.map(function (t) { return t[0]; }).concat([OTHER]), G = {};
+      names.forEach(function (n) { G[n] = { name: n, pages: [], total: 0 }; });
+      (GG.STATIONS || []).forEach(function (k) { if (nameOf(k) && factsOf(k).length) G[topicOf(k)].total++; });
+      P.forEach(function (p) { G[topicOf(p.k)].pages.push(p); });
+      return names.map(function (n) { return G[n]; }).filter(function (g) { return g.pages.length; });
+    },
     /* has she finished at least one go at it? */
     tried: function (k) {
       if (GG.Today && GG.Today.days && GG.Today.days(k) > 0) return true;
@@ -65,7 +93,7 @@
       (GG.STATIONS || []).forEach(function (k) { if (nameOf(k) && factsOf(k).length) total++; });
       var head = GG.$('nb-head'), tf = GG.$('nb-today'), ul = GG.$('nb-list');
       if (head) head.textContent = !P.length ? 'Your notebook is empty for now. Each thing to do near your house adds a page here once you have tried it.' :
-        'You have ' + P.length + ' of ' + total + ' pages. Each thing to do near your house adds a page once you have tried it. Tap a page to read it.';
+        'You have ' + P.length + ' of ' + total + ' pages, sorted by topic. Each thing to do near your house adds a page once you have tried it. Tap a page to read it.';
       /* v1.97: the quiz of the day */
       var qz = GG.$('nb-quiz');
       if (qz) {
@@ -94,8 +122,15 @@
       }
       if (ul) {
         while (ul.firstChild) ul.removeChild(ul.firstChild);
-        P.forEach(function (p) {
-          var li = GG.el('li'), det = GG.el('details'), sm = GG.el('summary');
+        this.groups(P).forEach(function (g) {
+         var gl = GG.el('li', 'topic'), hd = GG.el('div', 'topic-head'), pl = GG.el('ul', 'pages');
+         hd.appendChild(GG.el('b', '', g.name));
+         hd.appendChild(GG.el('span', 'count', g.pages.length + ' of ' + g.total + (g.total === 1 ? ' page' : ' pages')));
+         gl.appendChild(hd);
+         gl.appendChild(pl);
+         ul.appendChild(gl);
+         g.pages.forEach(function (p) {
+          var li = GG.el('li', 'page'), det = GG.el('details'), sm = GG.el('summary');
           sm.appendChild(GG.el('b', '', p.name));
           var nf = p.facts.filter(function (f) { return !TRY.test(f); }).length;
           sm.appendChild(GG.el('span', 'count', nf + (nf === 1 ? ' fact' : ' facts')));
@@ -104,7 +139,8 @@
           p.facts.forEach(function (f) { ol.appendChild(GG.el('li', TRY.test(f) ? 'try' : '', f)); });
           det.appendChild(ol);
           li.appendChild(det);
-          ul.appendChild(li);
+          pl.appendChild(li);
+         });
         });
       }
       GG.UI.open('screen-notebook');

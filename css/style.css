@@ -1973,6 +1973,11 @@ ul.tips li{margin-bottom:3px}
 #qz-acts .btn{flex:1 1 0}
 #nb-list{list-style:none;margin:0 0 10px;padding:0}
 #nb-list > li{margin-bottom:6px;border-radius:12px;background:#fffaf0;border:2px solid #f0dcb4}
+#nb-list > li.topic{margin:0 0 12px;border:0;background:none;border-radius:0}
+#nb-list .topic-head{display:flex;align-items:baseline;gap:10px;padding:2px 4px 6px;color:#6a4a1a}
+#nb-list .topic-head b{flex:1 1 auto;font-size:15px}
+#nb-list .pages{list-style:none;margin:0;padding:0}
+#nb-list .pages > li{margin-bottom:6px;border-radius:12px;background:#fffaf0;border:2px solid #f0dcb4}
 #nb-list summary{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;list-style:none}
 #nb-list summary::-webkit-details-marker{display:none}
 #nb-list summary::before{content:'\25B8';color:#c08a2a;font-weight:800;transition:transform .15s}

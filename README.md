@@ -1913,6 +1913,15 @@ checks something happens.
   question a day (seven). Card ids `gr-`, and on the `FREE` list. Sources in
   the file (Oak National Academy; Explain that Stuff).
   `tests19220/gears.js` (outside the repo).
+* **Notebook topics (v1.112.1)** - `GG.Notebook.TOPICS` lists seven topics
+  (plants and fungi, animals, materials, weather and ice, forces and
+  magnets, light and sound, electricity), each with its stations; a station
+  in none of them goes in a last group, 'More things to find out'.
+  `groups(P)` gives the topics in order, each with her pages (in garden
+  order) and how many pages it has in all, leaving out topics she has no
+  pages in yet. `#nb-list` now holds one `li.topic` per topic, with a
+  `.topic-head` (name, 'n of m pages') and a `ul.pages` of the old page
+  items (`li.page`). `tests19221/topics.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

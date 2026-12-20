@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.112.0';
+  GG.VERSION = '1.112.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.112.1', title: 'A tidier science notebook',
+      lines: [
+        'Your science notebook has grown to more than forty pages, which made one very long list to scroll through.',
+        'Now its pages are sorted into topics: plants and fungi, animals, materials, weather and ice, forces and magnets, light and sound, and electricity. Each topic says how many of its pages you have, so you can see which kinds of things you have not tried yet.'
+      ]
+    },
     {
       v: '1.112.0', title: 'The gear train',
       lines: [
