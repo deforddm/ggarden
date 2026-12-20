@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.78.0';
+  GG.VERSION = '1.78.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.78.1', title: 'The title shows sooner',
+      lines: [
+        'When the game starts, it gets the garden ready before the title can show. Two of those jobs, working out where the snowdrifts lie and the shape of the frozen pond, now wait until the title is showing, and are done in its first few moments instead.',
+        'On a test, the time before the title shows went from about 430 thousandths of a second to about 400. The snowdrifts and the pond come out exactly the same.'
+      ]
+    },
     {
       v: '1.78.0', title: 'The bottle band',
       lines: [

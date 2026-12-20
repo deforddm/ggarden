@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.78.0)
+## Since v1.24 (to v1.78.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1061,6 +1061,14 @@ checks something happens.
   65536 (with 13 stations the ready bits went past 256). Sources in the file
   (Questacon; Science Buddies; Science World; Science News Explores; The
   Franklin Institute). `tests178/band.js` (outside the repo).
+* **The title shows sooner (v1.78.1)** - `Snow.makeDrifts` and
+  `IcePond.grid` no longer run in `boot` (from `Snow.init` and
+  `IcePond.init`); they are two of the title's warm steps (`WARM_CACHES` in
+  main.js, after `houseSolid`), done by about the eighth title frame. Both
+  are kept once made and made lazily by `Snow.list()` / `IcePond.grid()` if
+  wanted first, from the same props and water, so the drifts and the pond
+  grid are identical (`/tmp/driftsame.js`, five variants including pressing
+  Play at once). Harness boot about 428 to 398 ms (`/tmp/boottime.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

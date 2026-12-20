@@ -100,8 +100,9 @@
       /* and the first shower of the session comes soon, and is snow */
       if (GG.Time.rainTimer > 45) GG.Time.rainTimer = 45;
       GG.Time.firstSnow = true;
-      /* the drifts now, while the garden is loading, not in the middle of play */
-      if (GG.World && GG.World.props) this.makeDrifts();
+      /* v1.78.1: the drifts are worked out while the title shows (a step
+         of the title's own, main.js), not while the garden loads, so the
+         title comes sooner; anything that wants them first makes them then */
     },
     falling: function () { return !!GG.Time.snow; },
     /* v1.50: how early the snow lies at a spot (lower: snowy sooner) */

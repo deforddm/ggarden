@@ -1737,6 +1737,13 @@
     function () { if (GG.Sun && GG.Sun.noon) GG.Sun.noon(); },
     function (W) { if (GG.houseBins) GG.houseBins(W); },
     function (W) { if (GG.houseSolid) GG.houseSolid(W); },
+    /* v1.78.1: the snowdrifts and the frozen pond, worked out here rather
+       than while the garden loads, so the title shows sooner. Each is kept
+       once made, and made from the same things as before, so each comes out
+       exactly as it did (and, should she press Play first, the drifts are
+       made the first time they are wanted, as they always could be). */
+    function (W) { if (GG.Snow && GG.Snow.makeDrifts && !GG.Snow.drifts && W.props && GG.Snow.season && GG.Snow.season()) GG.Snow.makeDrifts(); },
+    function () { if (GG.IcePond && GG.IcePond.grid && GG.Snow && GG.Snow.season && GG.Snow.season()) GG.IcePond.grid(); },
     /* v1.67.1: the place at each spot round the house, a few ms a frame */
     function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); },
     /* v1.71.1: and the places of the things to do that the first moment in

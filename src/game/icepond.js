@@ -501,9 +501,9 @@
 
     init: function () {
       var self = this, cv = $('ip-stage');
-      /* in winter, work the pond out while the garden is loading, not the
-         first time the ice shows */
-      if (GG.Snow && GG.Snow.season && GG.Snow.season()) this.grid();
+      /* v1.78.1: in winter the pond is worked out while the title shows (a
+         step of the title's own, main.js), not while the garden loads, and
+         never the first time the ice shows */
       if (cv) cv.addEventListener('click', function (e) {
         if (!self.cur) return;
         var r = cv.getBoundingClientRect();

@@ -5155,9 +5155,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.78.0';
+  GG.VERSION = '1.78.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.78.1', title: 'The title shows sooner',
+      lines: [
+        'When the game starts, it gets the garden ready before the title can show. Two of those jobs, working out where the snowdrifts lie and the shape of the frozen pond, now wait until the title is showing, and are done in its first few moments instead.',
+        'On a test, the time before the title shows went from about 430 thousandths of a second to about 400. The snowdrifts and the pond come out exactly the same.'
+      ]
+    },
     {
       v: '1.78.0', title: 'The bottle band',
       lines: [
@@ -55584,9 +55591,9 @@ ul.tips li{margin-bottom:3px}
 
     init: function () {
       var self = this, cv = $('ip-stage');
-      /* in winter, work the pond out while the garden is loading, not the
-         first time the ice shows */
-      if (GG.Snow && GG.Snow.season && GG.Snow.season()) this.grid();
+      /* v1.78.1: in winter the pond is worked out while the title shows (a
+         step of the title's own, main.js), not while the garden loads, and
+         never the first time the ice shows */
       if (cv) cv.addEventListener('click', function (e) {
         if (!self.cur) return;
         var r = cv.getBoundingClientRect();
@@ -74813,8 +74820,9 @@ ul.tips li{margin-bottom:3px}
       /* and the first shower of the session comes soon, and is snow */
       if (GG.Time.rainTimer > 45) GG.Time.rainTimer = 45;
       GG.Time.firstSnow = true;
-      /* the drifts now, while the garden is loading, not in the middle of play */
-      if (GG.World && GG.World.props) this.makeDrifts();
+      /* v1.78.1: the drifts are worked out while the title shows (a step
+         of the title's own, main.js), not while the garden loads, so the
+         title comes sooner; anything that wants them first makes them then */
     },
     falling: function () { return !!GG.Time.snow; },
     /* v1.50: how early the snow lies at a spot (lower: snowy sooner) */
@@ -83645,6 +83653,13 @@ ul.tips li{margin-bottom:3px}
     function () { if (GG.Sun && GG.Sun.noon) GG.Sun.noon(); },
     function (W) { if (GG.houseBins) GG.houseBins(W); },
     function (W) { if (GG.houseSolid) GG.houseSolid(W); },
+    /* v1.78.1: the snowdrifts and the frozen pond, worked out here rather
+       than while the garden loads, so the title shows sooner. Each is kept
+       once made, and made from the same things as before, so each comes out
+       exactly as it did (and, should she press Play first, the drifts are
+       made the first time they are wanted, as they always could be). */
+    function (W) { if (GG.Snow && GG.Snow.makeDrifts && !GG.Snow.drifts && W.props && GG.Snow.season && GG.Snow.season()) GG.Snow.makeDrifts(); },
+    function () { if (GG.IcePond && GG.IcePond.grid && GG.Snow && GG.Snow.season && GG.Snow.season()) GG.IcePond.grid(); },
     /* v1.67.1: the place at each spot round the house, a few ms a frame */
     function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); },
     /* v1.71.1: and the places of the things to do that the first moment in
