@@ -393,6 +393,11 @@ ul.tips li{margin-bottom:3px}
 #friend-unique b,#friend-riding b{display:block;color:#a8642a;margin-bottom:3px}
 #friend-unique span,#friend-riding span{display:block}
 /* v1.18: the Garden Book's shelves - fruit, berries, vegetables, flowers */
+/* v1.107: the Bug Book's groups */
+#group-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 2px 4px}
+#group-row .chip{font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
+#group-row .chip.on{background:linear-gradient(#fff8cf,#ffd555);border-color:#fff6c2;color:#6e4700}
+.grouprule{font-size:13px;font-weight:700;color:#8a5a24;text-align:center;padding:0 6px 4px;line-height:1.35}
 .book-shelf{font-weight:bold;font-size:13px;color:#8a5a24;text-align:left;padding:8px 4px 2px;
   border-bottom:2px dotted rgba(138,90,36,0.35);letter-spacing:0.02em}
 /* v1.19: How to play, short and picture-first */
@@ -5835,8 +5840,16 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.106.1';
+GG.VERSION = '1.107.0';
 GG.CHANGELOG = [
+{
+v: '1.107.0', title: 'Groups in the Bug Book',
+lines: [
+'The Bug Book now sorts every minibeast into its group, the same groups as the minibeast key: insects, arachnids, crustaceans, centipedes and millipedes, molluscs and annelid worms, and a few other animals that are in none of these.',
+'At the top of the Bug Book there is a button for each group, with how many of it you have found. Tap one to see just that group, or All to see them all again. And each minibeast\u2019s page says which group it is in.',
+'There are some surprises: a horseshoe crab is not a crustacean, a pear slug is a baby insect, and springtails have six legs but are not insects at all.'
+]
+},
 {
 v: '1.106.1', title: 'Fewer sums each moment',
 lines: [
@@ -9870,6 +9883,47 @@ farmyard: 'the Farmyard', dogpark: 'Dog\u2019s Paradise', mesa: 'the Mesa',
 anywhere: 'all over the garden'
 };
 GG.TIME_NAMES = { morning: 'morning', day: 'daytime', evening: 'evening', night: 'night', any: 'any time' };
+})(window.GG = window.GG || {});
+
+/* ==== src/data/buggroups.js ==== */
+(function (GG) {
+'use strict';
+GG.BUG_GROUPS = [
+{ id: 'insect', name: 'Insects', one: 'Insect', rule: 'Grown-up insects have six legs and three body parts.' },
+{ id: 'arachnid', name: 'Arachnids', one: 'Arachnid', rule: 'Arachnids, like spiders, harvestmen, scorpions and mites, have eight legs.' },
+{ id: 'crustacean', name: 'Crustaceans', one: 'Crustacean', rule: 'Crustaceans, like woodlice, crabs and shrimps, have bodies made in segments.' },
+{ id: 'myriapod', name: 'Centipedes and millipedes', one: 'Myriapod', rule: 'Centipedes and millipedes are myriapods, with lots of legs and lots of body parts.' },
+{ id: 'mollusc', name: 'Molluscs', one: 'Mollusc', rule: 'Molluscs, like snails and slugs, have soft bodies and no legs, and some have shells.' },
+{ id: 'annelid', name: 'Annelid worms', one: 'Annelid worm', rule: 'Annelid worms have soft bodies made of segments, like rings, and no legs.' },
+{ id: 'other', name: 'Other animals', one: 'None of these', rule: 'It is not in any of these groups: see its page to find out what it is.' }
+];
+var BY = {};
+GG.BUG_GROUPS.forEach(function (g) { BY[g.id] = g; });
+GG.BUG_GROUP_BY_ID = BY;
+var NOT = {
+arachnid: ['garden_spider', 'harvestman', 'cross_orbweaver', 'northern_scorpion', 'windscorpion', 'black_widow',
+'arctic_wolf_spider', 'wolf_spider', 'folding_door_spider', 'crab_spider', 'jumping_spider', 'cave_harvestman',
+'bamboo_mite', 'woodlouse_spider', 'zebra_jumper'],
+crustacean: ['pillbug', 'ghost_crab', 'sand_hopper', 'hermit_crab', 'shore_crab', 'scud', 'fairy_shrimp'],
+myriapod: ['centipede', 'millipede', 'yellow_millipede', 'cave_millipede'],
+mollusc: ['snail', 'limpet', 'periwinkle', 'sea_slug', 'banana_slug', 'sideband_snail', 'pond_snail', 'leopard_slug'],
+annelid: ['earthworm', 'ice_worm', 'leech'],
+other: ['horseshoe_crab', 'sea_star', 'anemone', 'urchin', 'snow_flea', 'arctic_springtail', 'cave_springtail',
+'garden_springtail', 'water_bear']
+};
+var YOUNG = { caterpillar: 1, tent_caterpillar: 1, arctic_woolly_bear: 1, dragonfly_nymph: 1, mosquito_larva: 1, fungus_gnat_larva: 1, pear_slug: 1 };
+var OF = {};
+Object.keys(NOT).forEach(function (g) { NOT[g].forEach(function (id) { OF[id] = g; }); });
+GG.BUG_GROUP_NOT = NOT;
+GG.BUG_YOUNG = YOUNG;
+GG.bugGroup = function (def) {
+var id = def && (def.id || def);
+return OF[id] || 'insect';
+};
+GG.bugGroupName = function (def) {
+var id = def && (def.id || def), g = BY[GG.bugGroup(id)];
+return g.one + (YOUNG[id] ? ', a young one' : '');
+};
 })(window.GG = window.GG || {});
 
 /* ==== src/data/fish.js ==== */
@@ -77585,6 +77639,7 @@ BOOKS: BOOKS,
 thumb: thumb,
 open: function (tab) {
 this.tab = tab || 'home';
+this._group = null;
 GG.UI.open('screen-book');
 this.showGrid();
 },
@@ -77672,6 +77727,9 @@ var found = fruit ? GG.Save.totalFruit()
 $('progress').textContent = found + ' / ' + list.length;
 if (friends) this.companionRow(grid);
 if (fruit) this.fruitRow(grid);
+var bugs = !fruit && !friends && !fish, grp = bugs && GG.bugGroup && GG.BUG_GROUP_BY_ID[this._group] ? this._group : null;
+if (bugs && GG.bugGroup) this.groupRow(grid, list, grp);
+if (grp) list = list.filter(function (def) { return GG.bugGroup(def) === grp; });
 var shelf = null;
 list.forEach(function (def) {
 if (fruit && GG.FRUIT_KINDS && def.kind !== shelf) {
@@ -78153,6 +78211,31 @@ tw.facts.forEach(function (f) { line('Twig fact', f); });
 }
 line('Be kind', 'Pick up leaves that have fallen, and leave the growing ones on the tree.');
 },
+groupRow: function (grid, list, grp) {
+var self = this, row = GG.el('div', '', null);
+row.id = 'group-row';
+row.style.gridColumn = '1/-1';
+function add(id, label) {
+var all = 0, have = 0;
+list.forEach(function (def) { if (!id || GG.bugGroup(def) === id) { all++; if (GG.Save.found(def)) have++; } });
+var b = GG.el('button', 'chip' + ((grp || null) === id ? ' on' : ''), label + ' ' + have + '/' + all);
+b.setAttribute('data-group', id || 'all');
+b.addEventListener('click', function () {
+GG.Sfx.click();
+self._group = id; self.showGrid();
+});
+row.appendChild(b);
+}
+add(null, 'All');
+GG.BUG_GROUPS.forEach(function (g) { add(g.id, g.name); });
+grid.appendChild(row);
+var G = grp && GG.BUG_GROUP_BY_ID[grp];
+if (G) {
+var r2 = GG.el('div', 'grouprule', G.rule);
+r2.style.gridColumn = '1/-1';
+grid.appendChild(r2);
+}
+},
 fruitRow: function (grid) {
 var row = GG.el('div', '', null);
 row.id = 'companion-row';
@@ -78252,6 +78335,7 @@ var places = def.habitats.map(function (x) { return GG.HABITAT_NAMES[x]; }).join
 if (GG.Snow && GG.Snow.bookNote(def.id)) places += ', ' + GG.Snow.bookNote(def.id);
 rows = [['Found in', places], ['Comes out', times], ['Size', def.measure],
 ['Rarity', GG.RARITY_NAMES[def.rarity]]];
+if (GG.bugGroupName) rows.splice(1, 0, ['Group', GG.bugGroupName(def)]);
 if (def.season) rows.splice(2, 0, ['Season', def.season]);
 if (def.lookOnly) {
 var seen = GG.Save.countOfSeen(def.id);

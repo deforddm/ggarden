@@ -1768,6 +1768,20 @@ checks something happens.
   tables' share of a frame's work (update, near, collect) went from about
   185 ms to 115 ms over 600 frames in `/tmp/stationcost.js` (outside the
   repo). `tests19161/stampcache.js` (outside the repo).
+* **Groups in the Bug Book (v1.107)** - `src/data/buggroups.js`:
+  `GG.BUG_GROUPS` (insects, arachnids, crustaceans, centipedes and
+  millipedes, molluscs, annelid worms, other animals), `GG.bugGroup(def)`
+  ('insect' unless listed in `GG.BUG_GROUP_NOT`) and `GG.bugGroupName(def)`
+  (with ', a young one' for the caterpillars, nymphs and grubs in
+  `GG.BUG_YOUNG`). 144 insects, 15 arachnids, 7 crustaceans, 4 myriapods,
+  8 molluscs, 3 annelids and 9 others (springtails, the water bear, the
+  horseshoe crab, the sea star, the urchin and the anemone). The Bug Book's
+  grid has a row of group buttons (`Book.groupRow`, `#group-row`) with how
+  many of each she has found; one shows just that group with what they have
+  in common, and the book opens on All. Each bug's page has a Group tag.
+  Sources in the file. `tests19170/buggroups.js` (outside the repo) also
+  checks that nothing drawn as a spider, crab, snail or worm is left as an
+  insect, and that the minibeast key agrees with the book.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

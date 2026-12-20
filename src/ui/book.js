@@ -141,6 +141,7 @@
     /* open() with no book named shows the contents page */
     open: function (tab) {
       this.tab = tab || 'home';
+      this._group = null;   // v1.107: the Bug Book opens on all its groups
       GG.UI.open('screen-book');
       this.showGrid();
     },
@@ -237,6 +238,10 @@
       $('progress').textContent = found + ' / ' + list.length;
       if (friends) this.companionRow(grid);
       if (fruit) this.fruitRow(grid);
+      /* v1.107: the Bug Book can show one group at a time */
+      var bugs = !fruit && !friends && !fish, grp = bugs && GG.bugGroup && GG.BUG_GROUP_BY_ID[this._group] ? this._group : null;
+      if (bugs && GG.bugGroup) this.groupRow(grid, list, grp);
+      if (grp) list = list.filter(function (def) { return GG.bugGroup(def) === grp; });
       var shelf = null;
       list.forEach(function (def) {
         /* the Garden Book has four shelves: fruit, berries, vegetables, flowers */
@@ -739,6 +744,35 @@
     },
 
     /* a little basket at the top of the Fruit tab, saying what picking is for */
+    /* v1.107: a row of buttons, one for each group of minibeasts, with how
+       many of each she has found; one tap shows just that group, and All
+       shows them all again */
+    groupRow: function (grid, list, grp) {
+      var self = this, row = GG.el('div', '', null);
+      row.id = 'group-row';
+      row.style.gridColumn = '1/-1';
+      function add(id, label) {
+        var all = 0, have = 0;
+        list.forEach(function (def) { if (!id || GG.bugGroup(def) === id) { all++; if (GG.Save.found(def)) have++; } });
+        var b = GG.el('button', 'chip' + ((grp || null) === id ? ' on' : ''), label + ' ' + have + '/' + all);
+        b.setAttribute('data-group', id || 'all');
+        b.addEventListener('click', function () {
+          GG.Sfx.click();
+          self._group = id; self.showGrid();
+        });
+        row.appendChild(b);
+      }
+      add(null, 'All');
+      GG.BUG_GROUPS.forEach(function (g) { add(g.id, g.name); });
+      grid.appendChild(row);
+      var G = grp && GG.BUG_GROUP_BY_ID[grp];
+      if (G) {
+        var r2 = GG.el('div', 'grouprule', G.rule);
+        r2.style.gridColumn = '1/-1';
+        grid.appendChild(r2);
+      }
+    },
+
     fruitRow: function (grid) {
       var row = GG.el('div', '', null);
       row.id = 'companion-row';
@@ -845,6 +879,7 @@
         if (GG.Snow && GG.Snow.bookNote(def.id)) places += ', ' + GG.Snow.bookNote(def.id);   // v1.35
         rows = [['Found in', places], ['Comes out', times], ['Size', def.measure],
           ['Rarity', GG.RARITY_NAMES[def.rarity]]];
+        if (GG.bugGroupName) rows.splice(1, 0, ['Group', GG.bugGroupName(def)]);   // v1.107
         if (def.season) rows.splice(2, 0, ['Season', def.season]);   // v1.51
         if (def.lookOnly) {
           var seen = GG.Save.countOfSeen(def.id);

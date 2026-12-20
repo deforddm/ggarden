@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.106.1';
+  GG.VERSION = '1.107.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.107.0', title: 'Groups in the Bug Book',
+      lines: [
+        'The Bug Book now sorts every minibeast into its group, the same groups as the minibeast key: insects, arachnids, crustaceans, centipedes and millipedes, molluscs and annelid worms, and a few other animals that are in none of these.',
+        'At the top of the Bug Book there is a button for each group, with how many of it you have found. Tap one to see just that group, or All to see them all again. And each minibeast\u2019s page says which group it is in.',
+        'There are some surprises: a horseshoe crab is not a crustacean, a pear slug is a baby insect, and springtails have six legs but are not insects at all.'
+      ]
+    },
     {
       v: '1.106.1', title: 'Fewer sums each moment',
       lines: [

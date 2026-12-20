@@ -391,6 +391,11 @@ ul.tips li{margin-bottom:3px}
 #friend-unique b,#friend-riding b{display:block;color:#a8642a;margin-bottom:3px}
 #friend-unique span,#friend-riding span{display:block}
 /* v1.18: the Garden Book's shelves - fruit, berries, vegetables, flowers */
+/* v1.107: the Bug Book's groups */
+#group-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 2px 4px}
+#group-row .chip{font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
+#group-row .chip.on{background:linear-gradient(#fff8cf,#ffd555);border-color:#fff6c2;color:#6e4700}
+.grouprule{font-size:13px;font-weight:700;color:#8a5a24;text-align:center;padding:0 6px 4px;line-height:1.35}
 .book-shelf{font-weight:bold;font-size:13px;color:#8a5a24;text-align:left;padding:8px 4px 2px;
   border-bottom:2px dotted rgba(138,90,36,0.35);letter-spacing:0.02em}
 /* v1.19: How to play, short and picture-first */
