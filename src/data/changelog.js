@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.117.1';
+  GG.VERSION = '1.118.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.118.0', title: 'The washing line',
+      lines: [
+        'Far to the east of your house, just past the pulley lift, in the meadow by Shell Beach, there is a washing line with two wet cloths pegged on it.',
+        'Every day there are three drying races. The cloths hang in two different ways: in the sunshine or in the shade, in the breeze or behind a fence, spread out flat or bunched up, or just the same. Say which will dry first, then watch the water evaporate.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about drying, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.117.1', title: 'Bigger words, part three',
       lines: [

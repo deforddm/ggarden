@@ -2054,6 +2054,20 @@ checks something happens.
   (15 px), the soil jar (buckets 15 px, scale 12 px), the bottle band
   (notes 15 px), the cabbage scale (15 px), the mirror letters (15 px) and
   the minibeast key's bottom row (14 px with a maxWidth).
+* **The washing line (v1.118)** - `GG.Washing` (`src/game/washing.js`): two
+  wet cloths on a line. Four `RACES` (sun or shade, breeze or fence, flat
+  or bunched, just the same), each with two ways of hanging a cloth and a
+  speed; which side `a` goes on is shuffled daily (`aLeft`), three races a
+  day. She says left, right or both together; then `wet(C, t)` fades each
+  cloth from soaking to dry over `DRY / speed` seconds (`DRY` 2.2), with
+  drips, wisps and a bar. `GG.tableSpot(this, 46, 1180, 300, 3, true, 2)`.
+  Seed-7 world: 2140,740 (east of the house, by Shell Beach, past the
+  pulley lift), worked out at 1425 garden frames. +1 a day's three, +1
+  when all three were right, +1 for one question a day (seven). Card ids
+  `wl-`, on the `FREE` list, in the notebook's materials topic. Sources in
+  the file (Oak National Academy; NSTA, Science and Children; New Zealand
+  Council for Educational Research). `tests19280/washing.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

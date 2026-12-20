@@ -1087,6 +1087,23 @@
       <footer><button class="btn primary grow" data-close="screen-puppet">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.118: the washing line (src/game/washing.js fills it) -->
+  <div class="panel hidden" id="screen-washing">
+    <div class="sheet">
+      <header><h2>The Washing Line</h2><button class="x" data-close="screen-washing">&times;</button></header>
+      <div class="body">
+        <canvas id="wl-stage" width="600" height="400"></canvas>
+        <div id="wl-say"></div>
+        <div id="wl-guess" class="hidden"></div>
+        <div id="wl-pick" class="hidden"></div>
+        <div id="wl-acts"></div>
+        <div class="note" id="wl-note"></div>
+        <div class="favhead">Drying</div>
+        <ul id="wl-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-washing">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2145,6 +2162,7 @@
   <script src="src/game/animalgroups.js"></script>
   <script src="src/game/planets.js"></script>
   <script src="src/game/puppet.js"></script>
+  <script src="src/game/washing.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
