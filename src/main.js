@@ -1768,8 +1768,10 @@
        once made, and made from the same things as before, so each comes out
        exactly as it did (and, should she press Play first, the drifts are
        made the first time they are wanted, as they always could be). */
-    function (W) { if (GG.Snow && GG.Snow.makeDrifts && !GG.Snow.drifts && W.props && GG.Snow.season && GG.Snow.season()) GG.Snow.makeDrifts(); },
-    function () { if (GG.IcePond && GG.IcePond.grid && GG.Snow && GG.Snow.season && GG.Snow.season()) GG.IcePond.grid(); },
+    /* v1.80.1: each now a few rows a frame, so neither makes one frame of
+       the title slow; a step that returns true is called again */
+    function (W) { return !!(GG.Snow && GG.Snow.warmDrifts && !GG.Snow.drifts && W.props && GG.Snow.season && GG.Snow.season() && GG.Snow.warmDrifts()); },
+    function () { return !!(GG.IcePond && GG.IcePond.warmGrid && GG.Snow && GG.Snow.season && GG.Snow.season() && GG.IcePond.warmGrid()); },
     /* v1.67.1: the place at each spot round the house, a few ms a frame */
     function (W) { return !!(GG.warmRingBiome && GG.warmRingBiome(W, 4)); },
     /* v1.71.1: and the places of the things to do that the first moment in

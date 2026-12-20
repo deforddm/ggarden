@@ -48,6 +48,7 @@
   var MS = 8;            // the world's water cells, in pixels
   var PX = 2;            // world pixels to one pixel of the ice picture
   var R = 7;             // how far to look for the bank, in cells
+  var GRID_ROWS = 8;     // v1.80.1: rows of the grid worked out in one title frame
   var SW = 600, SH = 340;
   var ICE_Y0 = 44, ICE_Y1 = 80, MUD_Y = 298;
 
@@ -95,34 +96,63 @@
        the ground is cut to (worked out once) */
     grid: function () {
       if (this._g) return this._g;
-      var W = GG.World, E = W && W.pond;
+      /* v1.80.1: a job of rows; here it is done all at once (carrying on
+         from the title's part done, if any) */
+      var J = this._gridJobNow();
+      if (!J) return null;
+      this._gridRows(J, 1e9);
+      return this._g;
+    },
+    /* v1.80.1: on the title, a few rows a frame (main.js WARM_CACHES), so
+       no one frame has the whole grid to work out. Every cell is worked out
+       exactly as before, in the same order, from the same water. */
+    warmGrid: function () {
+      if (this._g) return false;
+      var J = this._gridJobNow();
+      if (!J) return false;
+      return !this._gridRows(J, GRID_ROWS);
+    },
+    _gridJobNow: function () {
+      var W = GG.World, E = W && W.pond, J = this._gj;
       if (!W || !W.mask || !E) return null;
-      var POND = W.KIND.POND, NONE = W.KIND.NONE;
+      if (J && J.mask === W.mask && J.E === E) return J;
       var gx0 = Math.floor((E.cx - E.rx * 1.08) / MS) - 2, gy0 = Math.floor((E.cy - E.ry * 1.08) / MS) - 2;
       var nx = Math.ceil(E.rx * 2.16 / MS) + 5, ny = Math.ceil(E.ry * 2.16 / MS) + 5;
-      var N = nx * ny, K = new Uint8Array((nx + 2) * (ny + 2)), x, y, i, j;
-      /* the kinds, with one more cell all round for the outline */
-      for (y = -1; y <= ny; y++) for (x = -1; x <= nx; x++) {
-        K[(y + 1) * (nx + 2) + x + 1] = W.waterKind((gx0 + x) * MS + MS / 2, (gy0 + y) * MS + MS / 2);
+      return (this._gj = { mask: W.mask, E: E, gx0: gx0, gy0: gy0, nx: nx, ny: ny, POND: W.KIND.POND, NONE: W.KIND.NONE,
+        K: new Uint8Array((nx + 2) * (ny + 2)), D: new Float32Array(nx * ny), V: new Float32Array(nx * ny), S: null, ky: -1, y: 0 });
+    },
+    /* up to rows more rows; true once the grid is made */
+    _gridRows: function (J, rows) {
+      var W = GG.World, gx0 = J.gx0, gy0 = J.gy0, nx = J.nx, ny = J.ny, K = J.K, D = J.D, V = J.V, POND = J.POND, NONE = J.NONE, x, y, i, j;
+      /* the kinds, with one more cell all round for the outline (quick:
+         all of them make one step) */
+      if (J.ky <= ny) {
+        for (; J.ky <= ny; J.ky++) {
+          y = J.ky;
+          for (x = -1; x <= nx; x++) K[(y + 1) * (nx + 2) + x + 1] = W.waterKind((gx0 + x) * MS + MS / 2, (gy0 + y) * MS + MS / 2);
+        }
+        if (rows < 1e9) return false;
       }
       function kind(x, y) { return K[(y + 1) * (nx + 2) + x + 1]; }
-      var D = new Float32Array(N), V = new Float32Array(N);
       /* v1.69.1: running totals of the cells that are not pond, so a pond
          cell with no bank at all within R cells either way is known at once
          (it is R + 1 away, as before) without looking at each one */
-      var W2 = nx + 2, H2 = ny + 2, S = new Int32Array((W2 + 1) * (H2 + 1));
-      for (j = 0; j < H2; j++) {
-        var run = 0;
-        for (i = 0; i < W2; i++) {
-          run += K[j * W2 + i] === POND ? 0 : 1;
-          S[(j + 1) * (W2 + 1) + i + 1] = S[j * (W2 + 1) + i + 1] + run;
+      var W2 = nx + 2, H2 = ny + 2, S = J.S;
+      if (!S) {
+        S = J.S = new Int32Array((W2 + 1) * (H2 + 1));
+        for (j = 0; j < H2; j++) {
+          var run = 0;
+          for (i = 0; i < W2; i++) {
+            run += K[j * W2 + i] === POND ? 0 : 1;
+            S[(j + 1) * (W2 + 1) + i + 1] = S[j * (W2 + 1) + i + 1] + run;
+          }
         }
       }
       function bankNear(x, y) {
         var a0 = Math.max(0, x - R + 1), a1 = Math.min(W2 - 1, x + R + 1), b0 = Math.max(0, y - R + 1), b1 = Math.min(H2 - 1, y + R + 1);
         return S[(b1 + 1) * (W2 + 1) + a1 + 1] - S[b0 * (W2 + 1) + a1 + 1] - S[(b1 + 1) * (W2 + 1) + a0] + S[b0 * (W2 + 1) + a0] > 0;
       }
-      for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) {
+      for (; J.y < ny && rows > 0; J.y++, rows--) for (y = J.y, x = 0; x < nx; x++) {
         i = y * nx + x;
         /* the outline, exactly as the ground paints the water */
         var s = 0;
@@ -150,8 +180,10 @@
         }
         D[i] = best;
       }
+      if (J.y < ny) return false;
+      this._gj = null;
       this._g = { gx0: gx0, gy0: gy0, nx: nx, ny: ny, K: K, D: D, V: V, POND: POND, NONE: NONE };
-      return this._g;
+      return true;
     },
     /* how much ice a cell has: 1 near the bank, 0 out in the open water */
     cellIce: function (g, x, y, w) {

@@ -32,6 +32,7 @@
   var CELL = 4;              // ground cells of the snow picture, in world px
   var CAP = 48;              // chunk pictures kept at once
   var DEEP = 0.45;           // drifts show (and snowmen can be built) from here
+  var DRIFT_ROWS = 3;        // v1.80.1: rows of the drift search in one title frame
   var MELT_MEN = 0.3;        // snowmen start to melt below this
   var MAX_MEN = 6;           // standing at once
   var REACH = 30;
@@ -373,19 +374,47 @@
     /* Open places with room round them, chosen once, the same every time:
        no random numbers, so nothing else in the world moves. */
     makeDrifts: function () {
+      /* v1.80.1: the search is a job of rows; here it is done all at once */
+      var J = this._driftJob();
+      this._driftRows(J, 1e9);
+      this._dj = null;
+      this.drifts = J.out;
+      return J.out;
+    },
+    /* v1.80.1: on the title, a few rows a frame (main.js WARM_CACHES), so
+       no one frame has the whole search to do. The rows are looked at in the
+       same order, from the same props, so the drifts are exactly the ones
+       makeDrifts finds; if the props change part way, it starts again. */
+    warmDrifts: function () {
+      if (this.drifts) return false;
+      var W = GG.World, J = this._dj;
+      if (!W || !W.props) return false;
+      /* the buckets are one step, the rows the next ones */
+      if (!J || J.props !== W.props || J.n !== W.props.length) { this._dj = this._driftJob(); return true; }
+      if (!this._driftRows(J, DRIFT_ROWS)) return true;
+      this._dj = null;
+      this.drifts = J.out;
+      return false;
+    },
+    _driftJob: function () {
       /* v1.69.1: only the props that could keep a drift away (the ones
          that stand up, or that she uses) go in the buckets, and the buckets
          are found by a number, not by a string made for every prop. Each
          bucket holds the same props, in the same order, as before. */
-      var W = GG.World, out = [], CS = 60, B = new Map(), P = W.props, floor = Math.floor;
+      var W = GG.World, CS = 60, B = new Map(), P = W.props, floor = Math.floor;
       for (var n = 0; n < P.length; n++) {
         var p = P[n];
         if (!p.solid && !p.pick && !STAND[p.type]) continue;
         var key = (floor(p.x / CS) + 1024) * 8192 + floor(p.y / CS) + 1024, L0 = B.get(key);
         if (L0) L0.push(p); else B.set(key, [p]);
       }
-      var H = W.HOUSE, spec = [W.mothSheet, W.beeHotel, W.dipDeck, W.board].concat(W.rockSpots || [], W.leafSpots || [], W.telescopes || []);
+      var spec = [W.mothSheet, W.beeHotel, W.dipDeck, W.board].concat(W.rockSpots || [], W.leafSpots || [], W.telescopes || []);
       if (GG.Yard && GG.Yard.SLOTS) GG.Yard.SLOTS.forEach(function (s) { spec.push({ x: s.cx, y: s.by }); });
+      return { props: P, n: P.length, B: B, CS: CS, spec: spec, out: [], gy: 1 };
+    },
+    /* up to rows more rows of the search; true once every row is done */
+    _driftRows: function (J, rows) {
+      var W = GG.World, H = W.HOUSE, B = J.B, CS = J.CS, spec = J.spec, out = J.out;
       function clear(x, y) {
         var gx = Math.floor(x / CS), gy = Math.floor(y / CS);
         for (var a = gx - 1; a <= gx + 1; a++) for (var b = gy - 1; b <= gy + 1; b++) {
@@ -402,7 +431,8 @@
         return true;
       }
       var STEP = 230;
-      for (var gy = 1; gy * STEP < W.H - 100; gy++) {
+      for (var gy = J.gy; gy * STEP < W.H - 100 && rows > 0; gy++, rows--) {
+        J.gy = gy + 1;
         for (var gx = 1; gx * STEP < W.W - 100; gx++) {
           if (GG.hash2(gx, gy, 4411) > 0.7) continue;
           var x = Math.round(gx * STEP + (GG.hash2(gx, gy, 4412) - 0.5) * 140);
@@ -422,8 +452,7 @@
           out.push({ x: x, y: y, i: out.length, man: null, seed: GG.hash2(x, y, 4414) });
         }
       }
-      this.drifts = out;
-      return out;
+      return !(J.gy * STEP < W.H - 100);
     },
     list: function () { return this.level >= DEEP ? (this.drifts || this.makeDrifts()) : []; },
     near: function (P) {

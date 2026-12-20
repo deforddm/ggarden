@@ -6,15 +6,22 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.80.0';
+  GG.VERSION = '1.80.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.80.1', title: 'A smoother title in winter',
+      lines: [
+        'While the title is showing, the game gets the garden ready behind it. In winter two of those jobs were big: finding where the snowdrifts lie, and working out the shape of the frozen pond. Each was done all in one moment, so the bugs on the title could jerk.',
+        'Now each is done a few rows at a time, over several moments. On a test, the slowest moment of the title in winter went from about 20 thousandths of a second to about 13, and the drifts and the pond come out exactly the same.'
+      ]
+    },
     {
       v: '1.80.0', title: 'Spore prints',
       lines: [
         'In the meadow west of your house there is a table with a basket of mushrooms from the shop, some card and a glass bowl.',
         'Each day, take a mushroom, choose a card, and lay its cap gills down. Decide whether to put the bowl over it, and say what colour you think its spores are. Two hours later on the garden clock, lift the bowl and see the pattern of the gills, drawn in thousands of tiny spores.',
-        'Each day\u2019s print is worth a sparkle, saying its colour beforehand is worth one more, and after each print there is a question about mushrooms, worth a sparkle too. You can make one at home too, with a grown-up and a mushroom from the shop. Wash your hands afterwards!'
+        'Each day\u2019s print is worth a sparkle, saying its colour beforehand is worth one more, and after each print there is a question about mushrooms, worth a sparkle too. You can make one at home as well, with a grown-up and a mushroom from the shop. Wash your hands afterwards!'
       ]
     },
     {

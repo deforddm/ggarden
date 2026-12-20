@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.80.0)
+## Since v1.24 (to v1.80.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1125,6 +1125,19 @@ checks something happens.
   MushroomExpert.com; Missouri Department of Conservation; UF/IFAS
   Extension; Royal Botanic Gardens Victoria; North American Mycological
   Association). `tests180/spores.js` (outside the repo).
+* **A smoother title in winter (v1.80.1)** - the two winter warm steps
+  that 1.78.1 moved onto the title were one frame each (`makeDrifts` about
+  14 ms, `IcePond.grid` about 11 ms in the harness). Now each is a job:
+  `Snow.warmDrifts` builds the buckets in one step and then does
+  `DRIFT_ROWS` = 3 rows of the search a frame (`_driftJob`, `_driftRows`);
+  `IcePond.warmGrid` works out every cell's kind in one step and then
+  `GRID_ROWS` = 8 rows of the distances a frame (`_gridJobNow`,
+  `_gridRows`). `makeDrifts()` and `grid()` still finish at once if asked
+  first (grid carries on from the part done). Rows go in the same order from
+  the same props and water, so both are identical (`/tmp/gridsame.js`:
+  drift list and grid arrays hashed, eight title lengths, with partial jobs
+  finished either way, against 1.79.0). Title frames 6 and 7 went from
+  about 18 and 20 ms to 11 and 13 (`/tmp/titleprof.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
