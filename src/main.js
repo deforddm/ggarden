@@ -1793,7 +1793,8 @@
        owl pellets, the day), so every one is exactly where it would be. */
     function () { if (GG.UnderSnow && GG.UnderSnow.holes) GG.UnderSnow.holes(); },
     function () { if (GG.Shadow && GG.Shadow.where) GG.Shadow.where(); },
-    function () { if (GG.Nests && GG.Nests.all && GG.Snow && GG.Snow.season && GG.Snow.season()) GG.Nests.all(); },
+    /* v1.81.1: one kind of nest a frame (a step that returns true is called again) */
+    function () { return !!(GG.Nests && GG.Nests.warmAll && GG.Snow && GG.Snow.season && GG.Snow.season() && GG.Nests.warmAll()); },
     function () { if (GG.SeedTower && GG.SeedTower.where) GG.SeedTower.where(); },
     function () { if (GG.WinterPlans && GG.WinterPlans.where) GG.WinterPlans.where(); },
     function () { if (GG.TrailCam && GG.TrailCam.where) GG.TrailCam.where(); },

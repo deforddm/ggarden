@@ -231,8 +231,38 @@
       var W = GG.World;
       if (!W || !W.props) return [];
       if (this.spots && this._built === W.props) return this.spots;
-      this._built = W.props;
-      var out = this.spots = [], H = W.HOUSE, self = this;
+      /* v1.81.1: a job, one kind of nest after another; here done at once
+         (going on from the title's job if it was part way through) */
+      var J = this._aj;
+      if (!J || J.props !== W.props || J.n !== W.props.length) J = this._allJob();
+      this._allKinds(J, 1e9);
+      return this._allDone(J);
+    },
+    /* v1.81.1: on the title (main.js WARM_CACHES), the setting up in one
+       step and then one kind of nest a frame, so no one frame has them all
+       to place. Each kind is placed in the same order, from the same props
+       and the same places as before, so every nest is where it would be;
+       if the props change part way, it starts again. */
+    warmAll: function () {
+      var W = GG.World;
+      if (!W || !W.props) return false;
+      if (this.spots && this._built === W.props) return false;
+      var J = this._aj;
+      if (!J || J.props !== W.props || J.n !== W.props.length) { this._aj = this._allJob(); return true; }
+      if (!this._allKinds(J, 1)) return true;
+      this._allDone(J);
+      return false;
+    },
+    _allDone: function (J) {
+      var self = this;
+      this._aj = null;
+      this._built = J.props;
+      this.spots = J.out;
+      J.out.forEach(function (s) { var p = self.nestAt(s); s.nx = p.x; s.ny = p.y; s.ns = p.s; });
+      return J.out;
+    },
+    _allJob: function () {
+      var W = GG.World, H = W.HOUSE;
       var S = (GG.Yard && GG.Yard.SLOTS) || [];
       var leafTree = new Set((W.leafSpots || []).map(function (p) { return p.tx + ',' + p.ty; }));
       var keep = [];
@@ -243,6 +273,19 @@
       if (H) keep.push([H.x, H.y, 380]);
       (GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : []).forEach(function (h) { keep.push([h.x, h.y, 160]); });
       var spotProps = W.props.filter(function (q) { return SPOT[q.type] === 1; });
+      /* v1.56.1: each tree's place is worked out once and kept for the
+         other nests, not looked up again for every kind of nest */
+      var BM = new Array(W.props.length);
+      /* v1.59.1: the props that could hold any nest, picked out once (in
+         the same order) instead of every kind going through all of them */
+      var anyT = {}, TI = [];
+      PLACE_ORDER.forEach(function (id) { for (var ty in N(id).place.types) anyT[ty] = 1; });
+      for (var n0 = 0; n0 < W.props.length; n0++) if (anyT[W.props[n0].type]) TI.push(n0);
+      return { props: W.props, n: W.props.length, out: [], S: S, leafTree: leafTree, keep: keep, spotProps: spotProps, BM: BM, TI: TI, k: 0 };
+    },
+    /* up to kinds more kinds of nest; true once all are placed */
+    _allKinds: function (J, kinds) {
+      var W = GG.World, out = J.out, S = J.S, leafTree = J.leafTree, keep = J.keep, spotProps = J.spotProps, BM = J.BM, TI = J.TI;
       function fits(x, y, strict) {
         var i;
         if (x < 140 || y < 140 || x > W.W - 140 || y > W.H - 140) return false;
@@ -268,15 +311,8 @@
         }
         return true;
       }
-      /* v1.56.1: each tree's place is worked out once and kept for the
-         other nests, not looked up again for every kind of nest */
-      var BM = new Array(W.props.length);
-      /* v1.59.1: the props that could hold any nest, picked out once (in
-         the same order) instead of every kind going through all of them */
-      var anyT = {}, TI = [];
-      PLACE_ORDER.forEach(function (id) { for (var ty in N(id).place.types) anyT[ty] = 1; });
-      for (var n0 = 0; n0 < W.props.length; n0++) if (anyT[W.props[n0].type]) TI.push(n0);
-      PLACE_ORDER.forEach(function (id) {
+      for (; J.k < PLACE_ORDER.length && kinds > 0; J.k++, kinds--) {
+        var id = PLACE_ORDER[J.k];
         var R = N(id), PL = R.place, cand = [];
         for (var ti = 0; ti < TI.length; ti++) {
           var n = TI[ti], q = W.props[n];
@@ -299,9 +335,8 @@
           }
         }
         if (got) out.push(got);
-      });
-      out.forEach(function (s) { var p = self.nestAt(s); s.nx = p.x; s.ny = p.y; s.ns = p.s; });
-      return out;
+      }
+      return J.k >= PLACE_ORDER.length;
     },
     /* where the nest itself sits on its tree, in the world */
     nestAt: function (s) {

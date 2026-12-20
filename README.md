@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.81.0)
+## Since v1.24 (to v1.81.1)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1154,6 +1154,15 @@ checks something happens.
   started a day. Card ids `sj-`. Sources in the file (Clemson HGIC 1656;
   WSU Extension; CSU Extension GardenNotes #214; OSU Extension; United
   States Botanic Garden). `tests181/soil.js` (outside the repo).
+* **Smoother nests on the title (v1.81.1)** - in winter `Nests.all()` was
+  the slowest title step (about 9 ms). It is now a job (`_allJob`,
+  `_allKinds`, `_allDone`): the title's `warmAll()` sets it up in one frame
+  and places one kind of nest (`PLACE_ORDER`) a frame after that, starting
+  again if the props change; `all()` finishes a part-done job at once. Each
+  kind is placed in the same order from the same props, so the nests are
+  identical (`/tmp/nestsame.js`: nest list hashed at twenty title lengths,
+  with part-done jobs and with Play part way, against 1.81.0). The slowest
+  nest frame went from about 17 ms to 10 (`/tmp/titleprof.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

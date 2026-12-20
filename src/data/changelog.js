@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.81.0';
+  GG.VERSION = '1.81.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.81.1', title: 'Smoother nests on the title',
+      lines: [
+        'In winter the game works out, while the title is showing, which tree each old nest is in. It used to place all eight kinds of nest in one moment, the slowest moment of the title.',
+        'Now it places one kind of nest at a time, one in each moment. On a test, that moment went from about 17 thousandths of a second to about 10, and every nest is in exactly the same tree as before.'
+      ]
+    },
     {
       v: '1.81.0', title: 'The soil jar',
       lines: [
