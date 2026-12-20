@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.122.0';
+  GG.VERSION = '1.122.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.122.1', title: 'Bigger words, part four',
+      lines: [
+        'The words under the pictures, what each table says to you, its question for the day and its list of facts, were quite small on a phone.',
+        'They are all a little bigger now, at every table and in the other cards like the animal tracks, rock hounding and the leaf detective, so they are easier to read. Nothing else has changed.'
+      ]
+    },
     {
       v: '1.122.0', title: 'The water cycle',
       lines: [

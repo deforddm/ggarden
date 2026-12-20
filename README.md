@@ -2170,6 +2170,10 @@ checks something happens.
   `FREE` list, in the notebook's weather topic. Sources in the file (Oak
   National Academy; NOAA SciJinks). `tests19340/watercycle.js` (outside the
   repo).
+* **Bigger words, part four (v1.122.1)** - css only: every card's words
+  line (`#xx-say`) 15px to 16px (the bubble ones, 13px to 14px; the Moon
+  diary's 14px to 15px), each question (`#xx-pick .q`) 14px to 15px, and
+  each list of facts (`#xx-facts`) 13px to 15px.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
