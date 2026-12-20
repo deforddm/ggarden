@@ -235,7 +235,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton'];
   /* v1.114.1: the first of the things to do near the house (in the order
      they came) that a tap at x, y lands on, or null */
   GG.tableTapped = function (x, y) {
@@ -323,6 +323,8 @@
      it looks right out to 1600 px (otherwise to 1340), and under whether it
      also keeps well clear of the logs and stones she can look under */
   var TB_OKB = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1 };
+  /* (v1.123) the newest tables may also stand on the grassy hills and in the snowy pine woods */
+  var TB_OKB4 = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1, hill: 1, taiga: 1 };
   var TB_TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
   var TB_UNDER = { flower: 1, grassTuft: 1, clover: 1 }, TB_LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var TB_SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
@@ -335,13 +337,13 @@
      low plants under it and nothing tall just in front; dry, open ground
      with no water close by. The answer is the list of low plants under it,
      or null. wide as for GG.houseBins */
-  GG.spotStillFn = function (W, wide) {
-    var H = W.HOUSE, S = (GG.Yard && GG.Yard.SLOTS) || [], bins = GG.houseBins(W, wide), NF = GG.houseSolid(W), E = W.pond;
+  GG.spotStillFn = function (W, wide, okb) {
+    var H = W.HOUSE, S = (GG.Yard && GG.Yard.SLOTS) || [], bins = GG.houseBins(W, wide), NF = GG.houseSolid(W), E = W.pond, OKB = okb || TB_OKB;
     return function (x, y, bm) {
       if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
       if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
       if (GG.slotHit(S, x, y, 80, 130)) return null;
-      if (!TB_OKB[bm()]) return null;
+      if (!OKB[bm()]) return null;
       var un = [];
       if (!GG.propsClear(bins, x, y, TB_SPOTP, TB_UNDER, TB_LOWOK, 26, 16, 14, 40, 56, 80, un, TB_TALL)) return null;
       if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) return null;
@@ -462,7 +464,7 @@
        still, from 1900 to 2600 px, inside the edges of the world. Its
        answers about each spot are kept under their own name, farW2; the
        nearer rings' answers are the same with the wider props as without */
-    if (!found && all === 3 && wide) {
+    if (!found && all >= 3 && wide) {
       if (!KN.farW2) KN.farW2 = [];
       var f2 = GG.fartherRing();
       for (var q3 = 0; q3 < f2.n && !found; q3++) {
@@ -470,6 +472,26 @@
         if (hx < 120 || hy < 120 || hx > W.W - 120 || hy > W.H - 120) { KN.farW2[q3] = null; continue; }
         var un4 = tryAt(hx, hy, function () { return W.biomeAt(hx, hy); }, 'farW2', q3);
         if (un4) { found = { x: hx, y: hy }; under = un4; }
+      }
+    }
+    /* (v1.123) all 4: by the fifty-second table the meadows, gardens,
+       orchards and woods within 2600 px are full, so the newest also take the
+       grassy hills and the snowy pine woods, from 1900 px out (then on to
+       3400 px), inside the edges of the world. The tables before them pass 3
+       and never look here, so they stay just where they were */
+    if (!found && all === 4 && wide) {
+      var still4 = GG.spotStillFn(W, wide, TB_OKB4), RINGS = [['farW2b', GG.fartherRing()], ['farW3', GG.farthestRing()]];
+      for (var rr = 0; rr < RINGS.length && !found; rr++) {
+        var nm = RINGS[rr][0], RG = RINGS[rr][1], L4 = KN[nm] || (KN[nm] = []);
+        for (var q4 = 0; q4 < RG.n && !found; q4++) {
+          var jx = H.x + RG.dx[q4], jy = H.y + RG.dy[q4];
+          if (L4[q4] === null) continue;
+          if (jx < 240 || jy < 240 || jx > W.W - 240 || jy > W.H - 240) { L4[q4] = null; continue; }
+          if (!GG.clearOf(others, jx, jy)) continue;
+          var un5 = L4[q4];
+          if (un5 === undefined) un5 = L4[q4] = still4(jx, jy, function () { return W.biomeAt(jx, jy); });
+          if (un5) { found = { x: jx, y: jy }; under = un5; }
+        }
       }
     }
     Tb._spotProps = W.props; Tb._spotKey = key;
@@ -857,6 +879,12 @@
     if (!FARR2) FARR2 = gridRing(1900, 2600);
     return FARR2;
   };
+  /* v1.123: from 2600 to 3400 px out, the same way */
+  var FARR3 = null;
+  GG.farthestRing = function () {
+    if (!FARR3) FARR3 = gridRing(2600, 3400);
+    return FARR3;
+  };
   GG.spotSharedLists = function (W) {
     var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;
     if (!c || c.props !== W.props || c.n !== W.props.length || c.yn !== yn || c.slots !== (Y && Y.SLOTS)) c = W._spotShared = { props: W.props, n: W.props.length, yn: yn, slots: Y && Y.SLOTS, ring: [], outer: [] };
@@ -885,8 +913,11 @@
      140 px round it that it looks at); the usual ones stop at 1400, short
      of the outer ring */
   GG.houseBins = function (W, wide) {
-    /* (v1.110) wide 2 reaches out to 2740 px, for the tables past the far ring */
-    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 2740 : wide ? 2040 : 1400;
+    /* (v1.110) wide 2 reaches out to 2740 px, for the tables past the far
+       ring; (v1.123) and now to 3540 px, for the farthest ring. A spot nearer
+       in only ever asks about props within 80 px of it, so it sees just
+       what it saw before */
+    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 3540 : wide ? 2040 : 1400;
     if (c && c.props === W.props && c.n === W.props.length) return c.bins;
     var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
     for (var i = 0; i < P.length; i++) {

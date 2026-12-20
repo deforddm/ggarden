@@ -2174,6 +2174,26 @@ checks something happens.
   line (`#xx-say`) 15px to 16px (the bubble ones, 13px to 14px; the Moon
   diary's 14px to 15px), each question (`#xx-pick .q`) 14px to 15px, and
   each list of facts (`#xx-facts`) 13px to 15px.
+* **Skeletons (v1.123)** - `GG.Skeleton` (`src/game/skeleton.js`), built on
+  `GG.pickTable`: a light box. Ten `PUZZLES` of two kinds: four `body` ones
+  (brain: skull; heart, lungs: rib cage; spinal cord: spine), with the
+  organ lit on an X-ray of a human skeleton and the right bones glowing
+  after; six `animal` ones (snake, robin: a skeleton inside; beetle, ant: a
+  hard outside; earthworm, jellyfish: no bones, filled with fluid), with an
+  X-ray sliding across the animal. `choices(P)` gives each kind its own
+  three buttons. Three a day, both kinds, all different answers. It is the
+  first table to pass `all` 4 to `GG.tableSpot`: within 2600 px the
+  meadows, gardens, orchards and woods were full, so a table passing 4 also
+  takes the hills and the Spruce Taiga (`TB_OKB4`, via `GG.spotStillFn(W,
+  wide, okb)`), from 1900 px (`farW2b`) and on to 3400 px
+  (`GG.farthestRing`, `farW3`), at least 240 px inside the world's edges.
+  The wide props bins now reach 3540 px; nearer spots ask only about props
+  within 80 px, so every older table stays where it was. Seed-7 world:
+  -20,-1900 (north of the house, in the Spruce Taiga), worked out at 1575
+  garden frames. +1 a day's three, +1 when all three were right, +1 for one
+  question a day (seven). Card ids `xr-`, on the `FREE` list, in the
+  notebook's animals topic. Sources in the file (Oak National Academy;
+  Smithsonian). `tests19350/skeleton.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.122.1';
+  GG.VERSION = '1.123.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.123.0', title: 'Skeletons',
+      lines: [
+        'Far to the north of your house, in the Spruce Taiga, there is a table with a glowing light box, like the ones doctors use to look at X-rays.',
+        'Every day there are three puzzles. In some, a part of the body lights up, the brain, the heart, the lungs or the spinal cord, and you say which bones protect it. In others an animal comes up, a snake, a robin, a beetle, an ant, an earthworm or a jellyfish, and you say whether it has a skeleton inside, a hard outside, or no bones at all. Then the X-ray shows you.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about skeletons, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.122.1', title: 'Bigger words, part four',
       lines: [

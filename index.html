@@ -1172,6 +1172,23 @@
       <footer><button class="btn primary grow" data-close="screen-watercycle">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.123: skeletons (src/game/skeleton.js fills it) -->
+  <div class="panel hidden" id="screen-skeleton">
+    <div class="sheet">
+      <header><h2>Skeletons</h2><button class="x" data-close="screen-skeleton">&times;</button></header>
+      <div class="body">
+        <canvas id="xr-stage" width="600" height="400"></canvas>
+        <div id="xr-say"></div>
+        <div id="xr-guess" class="hidden"></div>
+        <div id="xr-pick" class="hidden"></div>
+        <div id="xr-acts"></div>
+        <div class="note" id="xr-note"></div>
+        <div class="favhead">Skeletons</div>
+        <ul id="xr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-skeleton">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2235,6 +2252,7 @@
   <script src="src/game/loudness.js"></script>
   <script src="src/game/separate.js"></script>
   <script src="src/game/watercycle.js"></script>
+  <script src="src/game/skeleton.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
