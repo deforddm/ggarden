@@ -5706,9 +5706,16 @@ ul.tips li{margin-bottom:3px}
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.94.0';
+  GG.VERSION = '1.94.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.94.1', title: 'Kinder to fast screens, part two',
+      lines: [
+        'The cards for the things to do, like the cup telephone, the sink or float tub and the pepper dish, and the terrarium too, are now drawn about 60 times a second on screens that refresh 120 times a second, instead of 120. They look just as smooth, and the battery lasts longer.',
+        'On screens that refresh 60 or 90 times a second, nothing changes.'
+      ]
+    },
     {
       v: '1.94.0', title: 'The pepper dish',
       lines: [
@@ -84859,7 +84866,15 @@ ul.tips li{margin-bottom:3px}
   var _poke = 0;
   GG.pokeCards = function () { _poke = Date.now(); };
   GG.cardRests = function (card) {
-    if (!card || !card.still || !card.v) return false;
+    if (!card) return false;
+    /* v1.94.1: on a screen that refreshes 120 times a second or more, a
+       frame that comes less than 9.5 ms after the card's last one is
+       skipped, as the garden does (a frame at the very same moment, as the
+       tests make, is not) */
+    var ft = window.performance && performance.now ? performance.now() : 0, gap = ft - (card._frameAt || -1e9);
+    if (gap > 0 && gap < 9.5) return true;
+    card._frameAt = ft;
+    if (!card.still || !card.v) return false;
     var n = Date.now();
     if (n - _poke < 700 || !card.still(n)) return false;
     if (n - (card._restDrawn || 0) < 500) return true;
@@ -87638,6 +87653,8 @@ ul.tips li{margin-bottom:3px}
       var start = performance.now(), last = start;
       function frame(now) {
         if ($('screen-terrarium').classList.contains('hidden')) return;
+        /* v1.94.1: at most about 60 pictures a second on very fast screens */
+        if (now - last > 0 && now - last < 9.5) { self._raf = requestAnimationFrame(frame); return; }
         var dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         self._ft = (now - start) / 1000;

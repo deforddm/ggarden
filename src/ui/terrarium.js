@@ -842,6 +842,8 @@
       var start = performance.now(), last = start;
       function frame(now) {
         if ($('screen-terrarium').classList.contains('hidden')) return;
+        /* v1.94.1: at most about 60 pictures a second on very fast screens */
+        if (now - last > 0 && now - last < 9.5) { self._raf = requestAnimationFrame(frame); return; }
         var dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         self._ft = (now - start) / 1000;

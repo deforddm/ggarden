@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.94.0';
+  GG.VERSION = '1.94.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.94.1', title: 'Kinder to fast screens, part two',
+      lines: [
+        'The cards for the things to do, like the cup telephone, the sink or float tub and the pepper dish, and the terrarium too, are now drawn about 60 times a second on screens that refresh 120 times a second, instead of 120. They look just as smooth, and the battery lasts longer.',
+        'On screens that refresh 60 or 90 times a second, nothing changes.'
+      ]
+    },
     {
       v: '1.94.0', title: 'The pepper dish',
       lines: [

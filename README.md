@@ -1459,6 +1459,13 @@ checks something happens.
   question a day (seven). Card ids `pp-`, and on the `FREE` list. Sources
   in the file (Science Buddies; Scientific American, twice).
   `tests1940/pepper.js` (outside the repo).
+* **Kinder to fast screens, part two (v1.94.1)** - `GG.cardRests(card)`
+  (`ui.js`) now first skips a frame that comes more than 0 and less than
+  9.5 ms after that card's last one (`card._frameAt`), so the cards that
+  rest (seventeen of them) draw about 60 times a second on a 120 Hz screen;
+  frames at the very same moment, as the tests make, all draw. The
+  terrarium's own loop skips such frames too. `tests1941/cardcap.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

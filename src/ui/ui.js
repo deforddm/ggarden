@@ -37,7 +37,15 @@
   var _poke = 0;
   GG.pokeCards = function () { _poke = Date.now(); };
   GG.cardRests = function (card) {
-    if (!card || !card.still || !card.v) return false;
+    if (!card) return false;
+    /* v1.94.1: on a screen that refreshes 120 times a second or more, a
+       frame that comes less than 9.5 ms after the card's last one is
+       skipped, as the garden does (a frame at the very same moment, as the
+       tests make, is not) */
+    var ft = window.performance && performance.now ? performance.now() : 0, gap = ft - (card._frameAt || -1e9);
+    if (gap > 0 && gap < 9.5) return true;
+    card._frameAt = ft;
+    if (!card.still || !card.v) return false;
     var n = Date.now();
     if (n - _poke < 700 || !card.still(n)) return false;
     if (n - (card._restDrawn || 0) < 500) return true;
