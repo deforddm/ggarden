@@ -563,6 +563,24 @@
       <footer><button class="btn primary grow" data-close="screen-shadow">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.79: the pill bug choice box (src/game/choice.js fills it) -->
+  <div class="panel hidden" id="screen-pillbox">
+    <div class="sheet">
+      <header><h2>The Pill Bug Choice Box</h2><button class="x" data-close="screen-pillbox">&times;</button></header>
+      <div class="body">
+        <div class="favhead" id="pb-q"></div>
+        <canvas id="pb-stage" width="600" height="400"></canvas>
+        <div id="pb-say"></div>
+        <div id="pb-set" class="hidden"></div>
+        <div id="pb-guess" class="hidden"></div>
+        <div id="pb-acts"></div>
+        <div class="note" id="pb-note"></div>
+        <div class="favhead">Pill bugs and fair tests</div>
+        <ul id="pb-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-pillbox">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.78: the bottle band (src/game/band.js fills it) -->
   <div class="panel hidden" id="screen-band">
     <div class="sheet">
@@ -1500,6 +1518,7 @@
 <script src="src/game/prism.js"></script>
 <script src="src/game/compass.js"></script>
 <script src="src/game/band.js"></script>
+<script src="src/game/choice.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

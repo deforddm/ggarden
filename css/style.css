@@ -1539,6 +1539,19 @@ ul.tips li{margin-bottom:3px}
 #pr-note{margin:0 2px 8px}
 #pr-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
 #pr-facts li{margin-bottom:4px}
+/* v1.79: the pill bug choice box */
+#pb-q{margin:0 2px 6px}
+#pb-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#b88a58;-webkit-user-select:none;user-select:none}
+#pb-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#pb-set,#pb-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#pb-set .btn{flex:1 1 40%}
+#pb-set .btn.wide{flex:1 1 100%}
+#pb-guess .btn{flex:1 1 30%}
+#pb-acts{display:flex;gap:6px;margin:2px 0 10px}
+#pb-acts .btn{flex:1 1 0}
+#pb-note{margin:0 2px 8px}
+#pb-facts{margin:0 0 8px;padding-left:20px;font-size:13px;line-height:1.45}
+#pb-facts li{margin-bottom:4px}
 /* v1.78: the bottle band */
 #bb-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f3e6cc;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #bb-say{font-size:15px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}

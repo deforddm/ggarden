@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.78.1';
+  GG.VERSION = '1.79.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.79.0', title: 'The pill bug choice box',
+      lines: [
+        'In the meadow north of your house there is a table with a shallow tray on it, called a choice box, and a log where pill bugs live.',
+        'Each day there is one question, like \u201cDo pill bugs like damp or dry?\u201d Set up the tray as a fair test, with wet paper or a cover on one side, so only one thing is different. Say where you think most of the pill bugs will go, then put ten in the middle and watch.',
+        'Each day\u2019s test is worth a sparkle, and saying beforehand where most of them will end up is worth one more. Afterwards the pill bugs go back under their log.'
+      ]
+    },
     {
       v: '1.78.1', title: 'The title shows sooner',
       lines: [

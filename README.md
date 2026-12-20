@@ -48,7 +48,7 @@ medal and a card when she goes up. An older save is told the rank it has
 already earned the first time it opens. Code: `src/game/favours.js`; test:
 `tests/v122favours.js`.
 
-## Since v1.24 (to v1.78.1)
+## Since v1.24 (to v1.79.0)
 
 Each of these has its words in `src/data/<name>.js` and its code in
 `src/game/<name>.js` (drawing in `src/render/` where it has its own art).
@@ -1069,6 +1069,25 @@ checks something happens.
   wanted first, from the same props and water, so the drifts and the pond
   grid are identical (`/tmp/driftsame.js`, five variants including pressing
   Play at once). Harness boot about 428 to 398 ms (`/tmp/boottime.js`).
+* **The pill bug choice box (v1.79.0)** - `src/game/choice.js`,
+  `GG.Choice`. A table with a tray (a choice box) and a log, found like the
+  other stations (fourteenth in `GG.STATIONS`; keeps 0.55 of the usual
+  distance: at 0.5 it stood behind the seed tower, at 0.6 nothing was left).
+  Seed-7 world: 180,-780 (the meadow north of the house), worked out at 435
+  garden frames. Three questions in turn by the days she has done (`test()`:
+  damp or dry, dark or light, which matters more); she wets or covers each
+  half, `fair()` says what is wrong until only the one thing differs, she
+  guesses, and ten pill bugs are run in a seeded model (`Sim`: each wanders
+  faster and turns more where it is dry and light, and now and then rests,
+  often and long where it is damp; `unease`), 140 model seconds played in
+  10 real ones, then counted (6 or more on a side is "most"). +1 a day, +1
+  for a right guess. `Save.data.pillbox` { days, day, right, tests, last,
+  hinted }. Card ids `pb-`. Over 300 days the model sends most to the damp
+  side every time, most to the dark side (both dry) about 97% of days, and
+  damp over dark about 97%; with both sides damp, the light makes little
+  difference (as the Nuffield guidance says). Sources in the file (Nuffield
+  Foundation; Missouri Department of Conservation; Clemson Cooperative
+  Extension). `tests179/choice.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

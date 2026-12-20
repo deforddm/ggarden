@@ -287,6 +287,7 @@
     if (GG.Prism) GG.Prism.update(dt);           // v1.76: the rainbow maker
     if (GG.Compass) GG.Compass.update(dt);       // v1.77: the leaf compass
     if (GG.Band) GG.Band.update(dt);             // v1.78: the bottle band
+    if (GG.Choice) GG.Choice.update(dt);         // v1.79: the pill bug choice box
     if (GG.UnderSnow) GG.UnderSnow.update(dt);   // v1.50: holes down to life under the snow
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedWorld;
@@ -348,6 +349,7 @@
       else if (GG.Prism && GG.Prism.at(tap.x, tap.y)) { var pr0 = GG.Prism.front(); GG.Input.walkTo(pr0.x, pr0.y); }
       else if (GG.Compass && GG.Compass.at(tap.x, tap.y)) { var cp0 = GG.Compass.front(); GG.Input.walkTo(cp0.x, cp0.y); }
       else if (GG.Band && GG.Band.at(tap.x, tap.y)) { var bb0 = GG.Band.front(); GG.Input.walkTo(bb0.x, bb0.y); }
+      else if (GG.Choice && GG.Choice.at(tap.x, tap.y)) { var pb0 = GG.Choice.front(); GG.Input.walkTo(pb0.x, pb0.y); }
       else if (onHouse(tap.x, tap.y)) GG.Input.walkTo(W.DOOR.x, W.DOOR.y + 40);
       /* v1.20: a tap on a habitat in the yard walks her to its gate */
       else if (GG.Yard && (tapYard = GG.Yard.at(tap.x, tap.y))) { GG.Input.walkTo(tapYard.gx, tapYard.gy); GG.Yard.tapped = tapYard; }
@@ -679,6 +681,11 @@
     if (bandAt && GG.Critters.catchableNear(P, 34)) bandAt = null;
     if (bandAt && pickable && pickable === GG.Orchard.wanted) bandAt = null;
     if (bandAt) { pickable = null; yardAt = null; }
+    var choiceAt = (GG.Choice && !bandAt && !compassAt && !prismAt && !bottleAt && !beanAt && !mossAt && !windAt && !sockAt && !barkAt && !beakAt && !compAt && !stashAt && !artAt && !featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
+      !GG.Friends.busy && !GG.Friends.riding) ? GG.Choice.near(P) : null;
+    if (choiceAt && GG.Critters.catchableNear(P, 34)) choiceAt = null;
+    if (choiceAt && pickable && pickable === GG.Orchard.wanted) choiceAt = null;
+    if (choiceAt) { pickable = null; yardAt = null; }
     lastPickable = pickable;
     var castable = !fishing && !atDoor ? Fi.castTarget(P) : null;
     /* v1.20: fetch at Dog's Paradise */
@@ -758,6 +765,7 @@
       if (prismAt) { GG.Prism.act(prismAt); return; }
       if (compassAt) { GG.Compass.act(compassAt); return; }
       if (bandAt) { GG.Band.act(bandAt); return; }
+      if (choiceAt) { GG.Choice.act(choiceAt); return; }
       if (yardAt) { visitYard(yardAt); return; }
       if (pickable) { pickFruit(pickable); return; }
       if (GG.Friends.busy) GG.UI.toast('Keep still — no net for this one', 1800);
@@ -842,8 +850,9 @@
             : (prismAt ? GG.Prism.promptOf()
             : (compassAt ? GG.Compass.promptOf()
             : (bandAt ? GG.Band.promptOf()
+            : (choiceAt ? GG.Choice.promptOf()
             : (yardAt ? GG.Yard.promptOf(yardAt)
-              : (pickable ? pickPrompt(pickable) : null))))))))))))))))))))))))))))))))))))))))))))))))));
+              : (pickable ? pickPrompt(pickable) : null)))))))))))))))))))))))))))))))))))))))))))))))))));
     if (P.stun > 0) setActionLabel('OUCH', 'dizzy');
     else if (GG.Friends.busy) setActionLabel('\u2014', 'keep still');
     else if (GG.Friends.riding) setActionLabel('\u2014', 'riding');
@@ -896,6 +905,7 @@
     else if (prismAt) { var prl = GG.Prism.labelOf(); setActionLabel(prl[0], prl[1]); }
     else if (compassAt) { var cpl = GG.Compass.labelOf(); setActionLabel(cpl[0], cpl[1]); }
     else if (bandAt) { var bbl = GG.Band.labelOf(); setActionLabel(bbl[0], bbl[1]); }
+    else if (choiceAt) { var pbl = GG.Choice.labelOf(); setActionLabel(pbl[0], pbl[1]); }
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
@@ -962,6 +972,7 @@
     if (GG.Prism) GG.Prism.collect(drawables, cam);           // v1.76: the rainbow maker
     if (GG.Compass) GG.Compass.collect(drawables, cam);       // v1.77: the leaf compass
     if (GG.Band) GG.Band.collect(drawables, cam);             // v1.78: the bottle band
+    if (GG.Choice) GG.Choice.collect(drawables, cam);         // v1.79: the pill bug choice box
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {
@@ -1027,6 +1038,8 @@
         GG.Compass.drawEntry(ctx, d, cam);
       } else if (d.band) {
         GG.Band.drawEntry(ctx, d, cam);
+      } else if (d.pillbox) {
+        GG.Choice.drawEntry(ctx, d, cam);
       } else if (d.nest) {
         /* see-through with its tree, when she is behind it */
         var nt = d.nest.t;
@@ -2337,6 +2350,7 @@
     if (GG.Prism) GG.Prism.init();           // v1.76: the rainbow maker
     if (GG.Compass) GG.Compass.init();       // v1.77: the leaf compass
     if (GG.Band) GG.Band.init();             // v1.78: the bottle band
+    if (GG.Choice) GG.Choice.init();         // v1.79: the pill bug choice box
     if (GG.UnderSnow) GG.UnderSnow.init();   // v1.50: life under the snow
     if (GG.Snow) GG.Snow.init();   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.init();   // v1.36: the snowflake lens
