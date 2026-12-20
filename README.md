@@ -1610,6 +1610,22 @@ checks something happens.
   minutes, so a version that will not take cannot keep reloading the page.
   While she is playing, the bar and the menu's Update button wait for her,
   as in v1.97.2. `tests19101/autoupdate.js` (outside the repo).
+* **The magnet test (v1.101)** - `GG.Magnet` (`src/game/magnet.js`): a bar
+  magnet on a string over a tray. Eight things (iron nail, steel paper
+  clip, steel food tin, steel screw are magnetic; aluminium drinks can,
+  kitchen foil, silver ring, wooden spoon are not); three a day
+  (`GG.answerOrder('magnet-order', 8)`, at least one of each kind). The
+  guess is picks it up or not; `magnetAt(R, t)` brings the magnet down to
+  touch the thing (`lowOf(R)`, from its height `h`) and back up, and
+  `liftAt(R, t)` lifts a magnetic one with it. Found like the other
+  stations (thirty-first in `GG.STATIONS`, `stationStamp(30)`, out to
+  1600 px). Seed-7 world: 1400,-100 (east of the house, in the orchard,
+  369 px from the dissolving glass and 385 px from the ramp race), worked
+  out at 945 garden frames. +1 a day's tries, +1 for all three right, +1
+  for one question a day (seven). Card ids `mg-`, and on the `FREE` list.
+  Sources in the file (Brookhaven National Laboratory; Oak National
+  Academy; CIEC, University of York; University of Illinois Physics Van;
+  Western Power Distribution). `tests19110/magnet.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

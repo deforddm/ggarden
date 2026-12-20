@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.100.1';
+  GG.VERSION = '1.101.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.101.0', title: 'The magnet test',
+      lines: [
+        'In the orchard far to the east of your house, between the ramp race and the dissolving glass, there is a bar magnet hanging on a string over a tray.',
+        'Every day there are three things to test, out of eight, like an iron nail, a drinks can, a silver ring or a steel food tin. Before each one, say whether the magnet will pick it up or not, then watch the magnet come down over it.',
+        'It is all about magnetic and non-magnetic materials. Not every metal is magnetic! Each day\u2019s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about magnets, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.100.1', title: 'Updates on the title',
       lines: [

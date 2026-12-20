@@ -815,6 +815,23 @@
       <footer><button class="btn primary grow" data-close="screen-dissolve">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.101: the magnet test (src/game/magnet.js fills it) -->
+  <div class="panel hidden" id="screen-magnet">
+    <div class="sheet">
+      <header><h2>The Magnet Test</h2><button class="x" data-close="screen-magnet">&times;</button></header>
+      <div class="body">
+        <canvas id="mg-stage" width="600" height="400"></canvas>
+        <div id="mg-say"></div>
+        <div id="mg-guess" class="hidden"></div>
+        <div id="mg-pick" class="hidden"></div>
+        <div id="mg-acts"></div>
+        <div class="note" id="mg-note"></div>
+        <div class="favhead">Magnetic and non-magnetic</div>
+        <ul id="mg-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-magnet">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -1856,6 +1873,7 @@
   <script src="src/game/ramp.js"></script>
   <script src="src/game/bulb.js"></script>
   <script src="src/game/dissolve.js"></script>
+  <script src="src/game/magnet.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
