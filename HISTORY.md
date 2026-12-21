@@ -1,6 +1,347 @@
 # Guin's Garden: the history
 
-What each version before 1.100 brought, as the game's What's new card said it at the time. From 1.100 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.130 brought, as the game's What's new card said it at the time. From 1.130 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.129.1: A smaller game, part nine
+
+- The copy of the game that comes as one single file was getting close to the size it is meant to stay under.
+- It already left out the notes in the code. Now it leaves out the spaces inside each line too, wherever the computer does not need them, so it is about half a megabyte smaller. The game itself is exactly the same.
+
+## 1.129.0: Reading the scales
+
+- Far to the north-east of your house, up in the Spruce Taiga, there is a measuring table with a ruler, a thermometer and a force meter on it.
+- Every day there are three things to read, one on each: something lying along the ruler (sometimes not starting at 0, sometimes so small it is measured in millimetres), a thermometer somewhere in the garden, and a force meter with something hanging from it.
+- Work out what each small mark is worth, pick the reading, and then the marks are counted out in steps so you can see how it works.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about measuring, worth a sparkle too.
+
+## 1.128.1: Finding the way, part two
+
+- From far up in the north, the Go button could lead you to a gap by the stream that was too narrow to squeeze through, and you would stop there.
+- Now, when it works out the way, it checks the ground between each step as well as the steps themselves, so it goes round gaps like that. It was tried from the house, the tundra, the desert and the beach to every one of the things to do.
+
+## 1.128.0: Alive, dead or never alive?
+
+- Far to the north-west of your house, at the edge of the Spruce Taiga, there is a table with a tray and three sorting boxes: alive, dead and never alive.
+- Every day three things come up on the tray, one for each box: a rabbit, a dandelion, an earthworm or some cress; fallen leaves, old bones or a fallen log; a teddy, a bicycle, an escalator or a wind-up toy ladybird. Say which box each one goes in, and watch it slide across. Careful: some things move but have never been alive, and some living things hardly seem to move at all.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about living things, worth a sparkle too.
+
+## 1.127.1: A smaller game, part eight
+
+- The game had grown past the size it is meant to stay under, mostly because it carried every word of What’s new since the very first version, more than a hundred and eighty of them.
+- Now the card keeps every version’s name, but the words for the versions before 1.100 have moved out of the game into a history page beside it. The game is about a hundred kilobytes smaller, so it loads and updates a little quicker. Nothing else has changed.
+
+## 1.127.0: Where does it live?
+
+- Far to the north of your house, in the Spruce Taiga, a little way west of the plant test, there is a table with a picture board of habitats.
+- Every day three animals come up. For most of them, a camel, a polar bear, a clownfish, a squirrel, an iguana or a crab, say which habitat it lives in, and the board fills in round it. For one of them, a hedgehog, a turtle, a stick insect or a bee, say how it keeps itself safe.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about habitats, worth a sparkle too.
+
+## 1.126.1: Go there from the map
+
+- On the map in the Garden Menu, the teal dots show the things to do that are waiting for you. Now you can tap a teal dot, and you walk there by yourself, just like the Go button in the list of Things to do today.
+- The Go buttons only work out in the garden. If you tap one inside your house or the lava tube, it tells you to go outside first, instead of saying you are off and then staying put.
+
+## 1.126.0: What do plants need?
+
+- Far to the north of your house, in the Spruce Taiga, beside the skeleton table, there is a table with little pots of plants and a calendar.
+- Every day three plant tests come up. A plant is kept without light, or without water, or without warmth, or with everything it needs: a bean plant shut in a box, a plant nobody waters, the lawn in winter, a cactus left dry. Say how it will look when the time is up, then watch the days go by on the calendar.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about plants, worth a sparkle too.
+
+## 1.125.1: A shorter list of things to do
+
+- There are more than fifty things to do in the garden now, so the list of Things to do today in the Garden Menu had become very long to scroll through.
+- Now it shows the ten nearest first, with the ones still waiting for you at the top, as before. To see the rest, tap Show all at the bottom, and tap it again to go back to the nearest ten.
+
+## 1.125.0: Fossils
+
+- Far to the north of your house, in the Spruce Taiga, just past the skeleton table, there is a table with a big slab of stone and a soft brush.
+- Every day three fossils come up in the stone: an ammonite, a trilobite, a shark tooth, a fern, a sea lily, a dinosaur footprint, an insect in amber, and more. For most of them, say which living thing today it is related to, and the brush sweeps the dust away to show you. For the others, say whether it is part of the living thing’s body or a sign it left behind, like a footprint.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about fossils, worth a sparkle too.
+
+## 1.124.2: Tables come first
+
+- When the snow is deep, there are snowdrifts all over the garden for building snowmen, and some lie right beside a table of things to do. Standing at the blubber glove, the sink or float tub or the changes table, the button said ROLL instead of the table’s own, so the table could not be opened. On some winter days the same happened at the water bear hunt by the frozen pond, where the button said PEEK.
+- Now, when you stand at a table, its own button always comes first. To roll a snowman from a drift by a table, tap the drift itself, and you can peek under the ice from anywhere else along the edge of the pond.
+
+## 1.124.1: Finding the way
+
+- The Go button got stuck on the way to the water bear hunt, the rainbow maker, the soil jar and the blubber glove, south of your house, because the river is in the way and it kept trying to walk straight across.
+- Now it works out the whole way before you set off, so it goes round and crosses higher up, where the river is still a little stream you can wade through. It gets to every one of the things to do now.
+
+## 1.124.0: Go there
+
+- Some of the things to do are a long walk away, and it is easy to get lost on the way.
+- Now each one in the list of Things to do today in the Garden Menu has a Go button. Tap it and you walk there by yourself, round the trees and ponds, and stop right in front of it.
+- To stop on the way, move the stick, press a key or tap anywhere, and you are in charge again.
+
+## 1.123.1: Where to find things
+
+- Some of the things to do are a long walk from your house now, like the skeleton table up in the Spruce Taiga.
+- So the list of Things to do today in the Garden Menu now says which place each one is in, as well as which way it is: “North of you, a long walk, in the Spruce Taiga.” The ones close by just say which way.
+
+## 1.123.0: Skeletons
+
+- Far to the north of your house, in the Spruce Taiga, there is a table with a glowing light box, like the ones doctors use to look at X-rays.
+- Every day there are three puzzles. In some, a part of the body lights up, the brain, the heart, the lungs or the spinal cord, and you say which bones protect it. In others an animal comes up, a snake, a robin, a beetle, an ant, an earthworm or a jellyfish, and you say whether it has a skeleton inside, a hard outside, or no bones at all. Then the X-ray shows you.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about skeletons, worth a sparkle too.
+
+## 1.122.1: Bigger words, part four
+
+- The words under the pictures, what each table says to you, its question for the day and its list of facts, were quite small on a phone.
+- They are all a little bigger now, at every table and in the other cards like the animal tracks, rock hounding and the leaf detective, so they are easier to read. Nothing else has changed.
+
+## 1.122.0: The water cycle
+
+- Far to the south-west of your house, just past the planet line-up, in the meadow south of the Cattail Marsh, there is a table with a little model of a mountain, a river running down to the sea, a path with a puddle, and the sun.
+- Every day three moments in the water’s journey come up: the sun warming the sea, a puddle drying on a cool day, a cloud forming, a cloud growing over the sea, rain on the hills or snow on the mountain. Say whether it is evaporation, condensation or precipitation, then watch it happen.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about the water cycle, worth a sparkle too.
+
+## 1.121.1: A smaller game, part seven
+
+- Four more tables, the pulley lift, the gear train, the change-back table and the pepper dish, each carried its own copy of the same lines for keeping score, saving and showing the buttons.
+- Now they share the one copy too, so the game is about 17 kilobytes smaller. They say and save exactly what they did before.
+
+## 1.121.0: Separating mixtures
+
+- Far to the east of your house, just past the washing line, in the meadow by Shell Beach, there is a table with a sieve, a funnel lined with filter paper, a dish by a sunny window and a magnet.
+- Every day three mixtures come out, one at a time: soil with stones, pebbles in water, sand in water, muddy water, salt water, sugar water, iron filings in sand, or paper clips in rice. Say the best way to take each one apart, then watch it separate.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about mixtures, worth a sparkle too.
+
+## 1.120.1: A smaller game, part six
+
+- Nine of the older tables, the ramp race, the magnet, the torch in the tent, the soaking test, the dissolving test, the bulb test, the colour detective, the floating tub and the cup telephone, each still carried its own copy of the same lines for keeping score, saving and showing the buttons.
+- Now they share the one copy the newest tables use, so the game is about 40 kilobytes smaller. They say and save exactly what they did before.
+
+## 1.120.0: Louder or quieter?
+
+- Far to the south-west of your house, just past the circuit symbols, in the meadow south of the Cattail Marsh, there is a drum on a stand, a drumstick, and a sound meter on a tripod a few steps away. Its bar rises and falls with how loud each beat is when it reaches the meter.
+- Every day there are three things to try: carrying the meter further away or bringing it nearer, hitting the drum harder or tapping it gently, putting a cardboard box over it, or swapping the stick for a red one. Say whether the drum will sound louder, quieter or just the same at the meter, then watch the rings of sound and the bar.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about sound, worth a sparkle too.
+
+## 1.119.1: A smaller game, part five
+
+- Five of the newest tables, the animal groups, the planet line-up, the shadow puppet, the washing line and the circuit symbols, each carried its own copy of the same lines for keeping score, saving and showing the buttons.
+- Now they share one copy, so the game is a little smaller, and new tables like them are quicker to make. They say and save exactly what they did before.
+
+## 1.119.0: Circuit symbols
+
+- Far to the south-west of your house, just past the planet line-up, in the meadow south of the Cattail Marsh, there is a table with a sheet of squared paper and a tray of circuit parts.
+- Every day four circuit symbols are drawn on the paper, one at a time, the way scientists draw them. Say which part each one stands for: a cell, a battery, a bulb, a buzzer, a motor, or a switch that is open or closed. Then the real part appears in the tray.
+- Each day’s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about circuits, worth a sparkle too.
+
+## 1.118.1: Less memory, part five
+
+- Each of the forty-seven tables of things to do has a little picture in the garden. Once you had walked past them all, the game was holding nearly five megabytes of those pictures, even for tables far away.
+- Now a table’s picture is let go once it has been off the screen for a while, and painted again, just the same, when you come back. Phones with less memory should find the garden a little lighter.
+
+## 1.118.0: The washing line
+
+- Far to the east of your house, just past the pulley lift, in the meadow by Shell Beach, there is a washing line with two wet cloths pegged on it.
+- Every day there are three drying races. The cloths hang in two different ways: in the sunshine or in the shade, in the breeze or behind a fence, spread out flat or bunched up, or just the same. Say which will dry first, then watch the water evaporate.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about drying, worth a sparkle too.
+
+## 1.117.1: Bigger words, part three
+
+- A few more labels on the tables were still very small on a phone: the parts of the plant and the jobs at the plant parts game, the names in the density tower, the switch and battery at the circuit detective, the close-up at the solid, liquid or gas table, the buckets at the soil jar, the notes on the bottle band, the colour scale at the cabbage test, the mirrors’ letters and the minibeasts along the bottom of the minibeast key.
+- They are all a little bigger now, so they are easier to read. Nothing else has changed.
+
+## 1.117.0: The shadow puppet
+
+- Far to the east of your house, in the woods just past the gear train, there is a table with a torch at one end, a white screen at the other, and a hare cut out of card on a stick in between. The torch shines on the hare, and its shadow falls on the screen.
+- Every day there are three things to try: sliding the hare nearer the torch or further away, moving the torch, turning the hare round, or swapping it for one cut from tracing paper. Say whether the shadow will get bigger, smaller or stay the same size, then watch it change.
+- Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about shadows, worth a sparkle too.
+
+## 1.116.1: Bigger words on the older tables
+
+- On a phone, the pictures at the tables are shrunk to fit the screen, and on eighteen of the older tables the names along the top, which show what you have tried today, came out very small.
+- Those names are bigger now, and so is the line that says what happened at eight of the tables, like the bulb tester and the ramp race. Nothing else has changed.
+
+## 1.116.0: The planet line-up
+
+- Far to the south-west of your house, just west of the change-back table, in the meadow south of the Cattail Marsh, there is a table with a model of the solar system: the Sun at one end and a place for each of the eight planets in a row. The Earth is already in its place, 3rd from the Sun.
+- Every day four of the other planets come up, one at a time. Say which place each one takes, counting out from the Sun, and watch it glide into its real place. A strip along the bottom shows the distances drawn to scale: the four rocky planets are squashed up close to the Sun, and the giants are a very long way out.
+- Each day’s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about the planets, worth a sparkle too.
+
+## 1.115.1: Bigger words on the newest tables
+
+- On a phone, the pictures on the newest tables are shrunk to fit the screen, and some of their words came out very small: the animal groups chart, the labels at the change-back table, the readings at the pulley lift and the teeth under the gears.
+- Those words are bigger now, and a few are shorter, so they are easier to read without holding the screen close. Nothing else has changed.
+
+## 1.115.0: Which animal group?
+
+- Far to the south-west of your house, just past the change-back table, in the meadow south of the Cattail Marsh, there is a table with a chart of the five groups of animals with a backbone: fish, amphibians, reptiles, birds and mammals, and what to look for in each.
+- Every day four animals from the garden and the island come up, each from a different group. Look closely, read the chart and say which group each one belongs to. Watch out for the tricky ones: a bat can fly, an otter can swim, and an axolotl has gills!
+- Each day’s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about animal groups, worth a sparkle too.
+
+## 1.114.1: A smaller game, part four
+
+- Every moment in the garden, the game checked each of the forty-three things to do near your house in turn, to see whether you were standing by it, and each check was written out again in full: more than forty thousand letters of the same few lines.
+- Now one short loop does all of it, in the same order as before, so the game is smaller and quicker to load. Everything works just as it did.
+
+## 1.114.0: Can it change back?
+
+- Far to the south-west of your house, past the shape race, in the meadow just south of the Cattail Marsh, there is a table of things that change: an ice cube that melts, salt that dissolves, sand stirred into water, a pan of water turning into steam, a strip of paper that burns, a nail that goes rusty, and vinegar that fizzes on bicarbonate of soda.
+- Every day there are four changes to look at. Say whether each one can change back, then watch: some can be undone, by freezing, evaporating, sieving or condensing, and some make a new material that cannot be turned back.
+- Each day’s four are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about changes, worth a sparkle too.
+
+## 1.113.1: A quiz with more variety
+
+- The quiz of the day used to pick its three questions at random, so sometimes two of them came from the same table, like two questions about magnets.
+- Now the three always come from three different things to do near your house, and from three different topics of your science notebook when you have answered questions in that many. And when a new page goes into your notebook, the note says which topic it is under.
+
+## 1.113.0: The pulley lift
+
+- Far to the east of your house, just past the circuit detective, at the edge of the meadow by Shell Beach, there is a tall wooden frame with a beam across the top, a crate of flowerpots underneath it, and a rope with a force meter on the end.
+- Every day there are three pulley puzzles, with one, two or four pulleys. Which way do you pull the rope to lift the crate? How hard do you have to pull? How much rope do you pull to lift the crate one metre? Say what you think, then pull the rope and watch the crate go up, the force meter, and a coloured tag coming over the wheel for every metre of rope you pull.
+- Each day’s three puzzles are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about pulleys, worth a sparkle too.
+
+## 1.112.1: A tidier science notebook
+
+- Your science notebook has grown to more than forty pages, which made one very long list to scroll through.
+- Now its pages are sorted into topics: plants and fungi, animals, materials, weather and ice, forces and magnets, light and sound, and electricity. Each topic says how many of its pages you have, so you can see which kinds of things you have not tried yet.
+
+## 1.112.0: The gear train
+
+- Far to the east of your house, past the lever lift, in the meadow at the edge of the woods by the Cherry Grove, there is a board of gears: wheels with teeth that slot together, each turning on its own axle, with a handle on the first one.
+- Every day there are three gear puzzles. Turn the handle clockwise: which way will the last gear turn? Or turn the big gear once: how many times will the little one go round? Say what you think, then turn the handle and watch the red dots, with each gear’s turns counted underneath.
+- Each day’s three puzzles are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about gears, worth a sparkle too.
+
+## 1.111.1: Tries remembered
+
+- If you closed the minibeast key, plant parts, the circuit detective or the lever lift part way through a puzzle, it used to forget the tries you had already made, so the next go started from nothing.
+- Now each one remembers them until the end of the day: the wrong answers you have given, the fixes you have tried, and on the lever lift your pushes, how high the load went and where you left the pivot.
+
+## 1.111.0: The lever lift
+
+- Far to the east of your house, in the meadow at the edge of the Cherry Grove, between the solid, liquid or gas table and the circuit detective, there is a long plank on a wooden pivot, with something heavy sitting on one end.
+- You always push down on the other end just as hard, but you can slide the pivot along under the plank. Too far from the load and your push is not enough. Nearer the load it lifts, but not so high. Every day there are three loads, like a big pumpkin, a sack of compost or a log: find where the pivot lifts each one as high as it can go.
+- Each day’s three loads are worth a sparkle, finding every one in two pushes or fewer is worth one more, and afterwards there is a question about levers, worth a sparkle too.
+
+## 1.110.1: A smoother title, part four
+
+- While the title screen shows, the game quietly works out where each science table in the garden will stand. A few of them, like the soak test, plant parts and the circuit detective, had a great many places to look at, and each made the title stutter for a moment.
+- Now that looking is shared out over many little moments, and the long lists of places far from your house are made much faster, so the title runs more smoothly. Every table stands exactly where it did.
+
+## 1.110.0: The circuit detective
+
+- Far to the east of your house, just past the minibeast key, in the meadow between the Cherry Grove and Shell Beach, there is a table with some electrical circuits that do not work: each has a battery, wires with crocodile clips, a switch, and a bulb or a buzzer.
+- Every day there are three broken circuits, and each has one thing wrong with it. Is a wire not joined on? Are both wires on the same end of the battery? Is the switch open, or the buzzer the wrong way round? Look closely, then choose the fix. If you are right, the bulb lights up or the buzzer buzzes!
+- Each day’s three circuits are worth a sparkle, finding all three at the first try is worth one more, and afterwards there is a question about circuits, worth a sparkle too. The table had to go a little further out than the others, because the garden near your house is getting full of things to do.
+
+## 1.109.1: A smaller game, part three
+
+- Most of the science tables in the garden each kept their own copy of the very same few pieces of the game: checking your answer to the day’s question, the buttons that close their cards, knowing when you tap on them, and drawing the table with its glowing star.
+- Now they all share one copy of each, so the game is a little smaller. Everything looks and works just as it did before.
+
+## 1.109.0: Solid, liquid or gas?
+
+- Far to the east of your house, just past the minibeast key, in the meadow at the edge of the Cherry Grove, there is a table with a closed glass box and some everyday things to test, like a pebble, an ice cube, a sponge, sand, honey, milk and the air in a balloon.
+- Every day there are three of them. Put each one into the glass box and watch what it does. Does it keep its own shape? Does it flow and settle flat across the bottom of the box? Or does it spread out to fill the whole box, right up to the lid? Then say whether it is a solid, a liquid or a gas.
+- Watch out for the tricky ones: sand and sugar can be poured, but look closely! Each day’s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about solids, liquids and gases, worth a sparkle too.
+
+## 1.108.1: Groups when you catch
+
+- When you catch a minibeast you have never caught before, its card now says which group it is in, like an insect, an arachnid or a mollusc, as well as giving it a new page in your Bug Book.
+- And in the Bug Book, a group button turns gold, with a star, once you have found every minibeast in that group.
+
+## 1.108.0: The shape race
+
+- Far to the south-west of your house, in the meadow just south of the Cattail Marsh, there is a table with two tall jars of water and some lumps of orange modelling clay, each the same amount of clay but a different shape: a ball, a pointed torpedo, a flat pancake and a pancake folded in half.
+- Every day there are three races. Two shapes are dropped into the jars at the same moment. Before each race, say which will reach the bottom first, or whether they will get there together. Then let go and see.
+- It is all about water resistance, and why a streamlined shape slips through the water. Each day’s three races are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about water resistance, worth a sparkle too.
+
+## 1.107.1: A quicker Bug Book
+
+- The Bug Book has 190 little pictures, and it used to draw every one of them as soon as it opened, even the ones far down the page. Now it draws the ones you can see, and the others just before you scroll to them.
+- So the Bug Book opens faster, and so do the Fish, Friends and Garden Books, and a tap on a group button is quicker too. The pictures look just the same.
+
+## 1.107.0: Groups in the Bug Book
+
+- The Bug Book now sorts every minibeast into its group, the same groups as the minibeast key: insects, arachnids, crustaceans, centipedes and millipedes, molluscs and annelid worms, and a few other animals that are in none of these.
+- At the top of the Bug Book there is a button for each group, with how many of it you have found. Tap one to see just that group, or All to see them all again. And each minibeast’s page says which group it is in.
+- There are some surprises: a horseshoe crab is not a crustacean, a pear slug is a baby insect, and springtails have six legs but are not insects at all.
+
+## 1.106.1: Fewer sums each moment
+
+- There are now so many things to do around the garden that every moment each one was doing the same little sum, again and again, to check its place. Now the sum is done once each moment and shared.
+- That takes about a third off the work the things to do need while you walk around, which helps a little on slower phones. Nothing moves, and your save is just the same.
+
+## 1.106.0: The minibeast key
+
+- Far to the east of your house, past the ramp race, in the meadow at the edge of the Cherry Grove, there is a table with a magnifying glass and a minibeast key: a list of questions that sorts minibeasts into their groups by what you can see.
+- Every day there are three mystery minibeasts, each from a different group. Look at each one under the glass and answer the key’s questions: does it have legs? How many? Can you see a shell? The key ends at its group: an insect, an arachnid, a crustacean, a centipede or a millipede, a mollusc or an annelid worm.
+- Each day’s three minibeasts are worth a sparkle, keying out all three with no wrong answer is worth one more, and afterwards there is a question about minibeasts, worth a sparkle too.
+
+## 1.105.1: A lighter one-file copy
+
+- The copy of the game that comes all in one file, the one in Claude, is now more than a fifth smaller, so it has less to load before it starts.
+- It leaves out the notes written in the game’s code for whoever works on it next, and the spaces at the start of its lines. The game itself is exactly the same, and so is your save.
+
+## 1.105.0: Parts of a plant
+
+- In the meadow far to the west of your house, near the foot of the mountains, there is a table with a big picture of a flowering plant: the whole plant, roots and all, and a close-up of its flower, cut in half.
+- Every day there are three jobs to find, like taking in water, making food or catching pollen. Tap the part of the plant that does each one. If you tap the wrong part, it tells you which part that is and what it does, so you can try again.
+- Each day’s three jobs are worth a sparkle, finding all three with the first tap is worth one more, and afterwards there is a question about plants, worth a sparkle too.
+
+## 1.104.1: A smaller game, part two
+
+- Sixteen of the things to do near your house each had their own copy of the same few parts: where you stand to use them, the hint when you first come near, and getting their pictures going and stopping. Now they share one copy, so the game is about 40 KB smaller again.
+- Each of them works just as before.
+
+## 1.104.0: The mirror puzzle
+
+- In the meadow far to the north of your house, between the bulb tester and the torch test, there is a table with a board on it: a torch, a gold star card, some cardboard boxes in the way, and little mirrors on stands.
+- Every day there are three puzzles: an easy one with one mirror, a harder one with two and the hardest with three. Tap a mirror to turn it, and bounce the torch’s light on to the star.
+- It is all about how light travels in straight lines and bounces off mirrors at the same angle as it hits them. Each day’s three puzzles are worth a sparkle, doing all three with the fewest turns of the mirrors is worth one more, and afterwards there is a question about light, worth a sparkle too.
+
+## 1.103.2: Clearer spots far from the house
+
+- When a thing to do looks for a place to stand, it checks the plants and other things round about, so that nothing grows right up against it. Far from your house, past a certain distance, some of that checking was being skipped.
+- Now the soak test, the torch test and every new thing to do check the ground properly all round, however far out they are.
+
+## 1.103.1: A smaller game
+
+- Fifteen of the things to do near your house each carried their own copy of the same long set of steps for finding where to stand. Now they all share one, so the game is about 80 KB smaller to download.
+- Every one of them stands exactly where it did before.
+
+## 1.103.0: The torch test
+
+- In the meadow far to the north-west of your house, between the helicopter drop and the bulb tester, there is a little dark tent with a torch, a holder and a white screen inside.
+- Every day there are three sheets to test, out of eight, like glass, tissue paper, cardboard or kitchen foil. Before each one, say how much of the torch’s light will get through: all of it, clearly; some, but blurry; or none at all. Then switch the torch on and see.
+- It is all about transparent, translucent and opaque materials. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about light, worth a sparkle too.
+
+## 1.102.1: Room for more
+
+- Behind the scenes, the garden keeps better track of where each thing to do near your house stands. The old way of counting could get muddled once there were more than sixteen of them.
+- Nothing moves: every thing to do is just where it was, and there is room now for many more of them.
+
+## 1.102.0: The soak test
+
+- In the forest far to the north of your house, just past the colour detective, there is a little table with a dropper of blue water and a saucer.
+- Every day there are three things to test, out of eight, like kitchen roll, a sponge, a piece of plastic bag or kitchen foil. Before each one, say whether it will soak the water up or leave the drops sitting on top, then watch three drops fall on it.
+- It is all about absorbent materials, and why some soak water up and some do not. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about soaking up, worth a sparkle too.
+
+## 1.101.1: A smoother title, part three
+
+- While the title is showing, the game works out where each thing to do near your house stands, one in each moment. The first of the ones out past the usual ring also made the shared list of places out there, which made its moment the slowest of the title.
+- Now that list is made in a moment of its own, just before. Everything stands exactly where it did.
+
+## 1.101.0: The magnet test
+
+- In the orchard far to the east of your house, between the ramp race and the dissolving glass, there is a bar magnet hanging on a string over a tray.
+- Every day there are three things to test, out of eight, like an iron nail, a drinks can, a silver ring or a steel food tin. Before each one, say whether the magnet will pick it up or not, then watch the magnet come down over it.
+- It is all about magnetic and non-magnetic materials. Not every metal is magnetic! Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about magnets, worth a sparkle too.
+
+## 1.100.1: Updates on the title
+
+- If a new version of the game arrives while the title is still showing, it now goes in straight away, and the game starts again on it in a moment. Nothing is lost, because you have not started playing yet.
+- Once you are playing, a new version still waits for you to tap Update, so the game never starts again in the middle of what you are doing.
+
+## 1.100.0: Will it dissolve?
+
+- In the woods east of your house, past the sock walk, there is a little table with a tall glass of warm water, a spoon and six jars: sugar, salt, instant coffee, sand, flour and pepper.
+- Every day there are three to try. Before each one, say whether it will dissolve or not, then watch a spoonful go into a fresh glass of warm water and get stirred round.
+- It is all about dissolving, and which things are soluble and which are insoluble. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about dissolving, worth a sparkle too.
 
 ## 1.99.1: New things first
 

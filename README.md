@@ -2768,6 +2768,19 @@ checks something happens.
   adaptations), San Diego Zoo Wildlife Alliance (Fennec fox; Elephant)
   and Scientific American (How geckos get a grip). Test:
   `tests19860/adapt.js` (outside the repo).
+* **A smaller game, part ten (v1.150.1)** - `tests/tidy.js`, used by
+  `tests/build.js` for the two single-file pages only: the style sheet
+  loses its comments, and rules written the same for every table
+  (`#ad-say`, `#mj-say` ...) are written once with all their selectors,
+  unless moving one could change which of two equally specific rules that
+  might reach the same element and set the same kind of property wins;
+  the markup loses its comments and indenting (line breaks kept). The
+  What's new words for 1.100 to 1.129 move to HISTORY.md, as 1.127.1 did
+  for the versions before them. dist/artifact.html 4.30 MB to 4.19 MB.
+  `tests19870/tidy.js` (outside the repo) checks that every selector keeps
+  its own settings and that, on every element of the page plus stand-ins
+  for what the scripts add, the settings of each kind come in the same
+  order; and that the tidied markup is the same tree with the same words.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

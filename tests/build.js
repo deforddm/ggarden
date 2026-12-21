@@ -7,7 +7,11 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const html = read('index.html');
 /* v1.20.1: the fonts go inside the bundle too, as data URIs, so the
    single-file page needs nothing from anywhere else */
-const css = read('css/style.css').replace(/url\("\.\.\/fonts\/([^"]+\.woff2)"\)/g, (m, f) =>
+/* v1.150.1: tidied first (tests/tidy.js): no notes, and rules written the
+   same for every table written once */
+const tidy = require('./tidy.js');
+const cssSrc = read('css/style.css');
+const fonts = c => c.replace(/url\("\.\.\/fonts\/([^"]+\.woff2)"\)/g, (m, f) =>
   'url("data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'fonts', f)).toString('base64') + '")');
 
 /* The cache name has to CHANGE every release or the browser never notices a
@@ -88,7 +92,9 @@ const js = scripts.map(s => '/* ==== ' + s + ' ==== */\n' + bareOr(read(s), s)).
 // body markup only (between <body> and the first <script>)
 const bodyStart = html.indexOf('<body>') + '<body>'.length;
 const bodyEnd = html.indexOf('<script src=');
-const markup = html.slice(bodyStart, bodyEnd).trim();
+const markupSrc = html.slice(bodyStart, bodyEnd).trim();
+const markup = tidy.tidyMarkup(markupSrc);
+const css = fonts(tidy.mergeCss(cssSrc, markupSrc));
 
 const iconData = {};
 ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png'].forEach(n => {
