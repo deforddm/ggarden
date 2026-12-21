@@ -1275,6 +1275,23 @@
       <footer><button class="btn primary grow" data-close="screen-scales">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.130: helping or harming nature (src/game/nature.js fills it) -->
+  <div class="panel hidden" id="screen-nature">
+    <div class="sheet">
+      <header><h2>Helping or Harming?</h2><button class="x" data-close="screen-nature">&times;</button></header>
+      <div class="body">
+        <canvas id="hn-stage" width="600" height="400"></canvas>
+        <div id="hn-say"></div>
+        <div id="hn-guess" class="hidden"></div>
+        <div id="hn-pick" class="hidden"></div>
+        <div id="hn-acts"></div>
+        <div class="note" id="hn-note"></div>
+        <div class="favhead">Looking after nature</div>
+        <ul id="hn-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-nature">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2344,6 +2361,7 @@
   <script src="src/game/wherelive.js"></script>
   <script src="src/game/living.js"></script>
   <script src="src/game/scales.js"></script>
+  <script src="src/game/nature.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

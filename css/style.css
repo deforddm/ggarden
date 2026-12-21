@@ -2509,3 +2509,19 @@ ul.tips li{margin-bottom:3px}
 #rs-note{margin:0 2px 8px}
 #rs-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #rs-facts li{margin-bottom:4px}
+#hn-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#c89a68;-webkit-user-select:none;user-select:none}
+#hn-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#hn-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#hn-guess .btn{flex:1 1 30%}
+#hn-guess .btn.wide{flex:1 1 100%}
+#hn-guess .btn.half{flex:1 1 40%}
+#hn-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#hn-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#hn-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#hn-pick .btn{flex:1 1 100%}
+#hn-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#hn-acts{display:flex;gap:6px;margin:2px 0 10px}
+#hn-acts .btn{flex:1 1 0}
+#hn-note{margin:0 2px 8px}
+#hn-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#hn-facts li{margin-bottom:4px}

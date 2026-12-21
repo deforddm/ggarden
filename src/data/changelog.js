@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.129.1';
+  GG.VERSION = '1.130.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.130.0', title: 'Helping or harming?',
+      lines: [
+        'Far to the north-east of your house, in the Spruce Taiga, just past the measuring table, there is a noticeboard with two trays under it: helps nature and harms nature.',
+        'Every day three cards come up, one at a time: things people do, like planting trees, putting up a bat box, digging a pond or picking up rubbish, and things like cutting down a forest, smoke from a car or a chimney, or a bag used once and thrown away. Which tray does each one go in?',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about looking after nature, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.129.1', title: 'A smaller game, part nine',
       lines: [

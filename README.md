@@ -2313,6 +2313,17 @@ checks something happens.
   `tests19450/tokens.js` (outside the repo) tokenises every script with
   acorn, the old way and the new, and finds the same tokens on the same
   lines; `tests19151/distsame.js` still plays the same.
+* **Helping or harming? (v1.130.0)** - `src/game/nature.js` (`GG.Nature`,
+  on `GG.pickTable`, save key and card `nature`): ten cards (five that help
+  nature: planting trees, a bat box, a pond, a meadow, picking up rubbish;
+  five that harm it: felling a forest, car exhaust, a smoky chimney, a bag
+  used once, litter), three a day with both trays among them, and each
+  slides into its tray. Seed-7 world 1100,-1760, in the Spruce Taiga,
+  worked out at 1755 garden frames. +1 a day's three, +1 when all three
+  were right, +1 for one question a day (eight). Card ids `hn-`, in the
+  notebook's animals topic. Sources in the file (Oak National Academy,
+  living things and the environment). `tests19460/nature.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
