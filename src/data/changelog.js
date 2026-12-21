@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.172.1';
+  GG.VERSION = '1.173.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.173.0', title: 'Which kind of storm?',
+      lines: [
+        'A new table in the garden: a little toy storm cloud with a yellow lightning bolt, and a snowflake beside it.',
+        'Each day three cards come up, like a rumble of thunder, a narrow spinning column of air, a calm eye in a giant storm or snow blown off the ground. Say whether it is a thunderstorm, a tornado, a hurricane or a blizzard, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.172.1', title: 'A clearer map, part two',
       lines: [

@@ -3300,6 +3300,19 @@ checks something happens.
   what the numbers mean. Test: `tests20310/mapgroups.js` (outside the
   repo); `tests19760/mapdots.js` and `tests19410/mapgo.js` updated for
   shared dots.
+* **Which kind of storm? (v1.173.0)** - `src/game/storms.js`
+  (`GG.Storms`, on `GG.pickTable`, save key and card `storms`, ids `sw-`):
+  a storm table in the garden's 100th table slot. Twelve cards, three each
+  for thunderstorms (a rumble of thunder, a flash in the cloud, a towering
+  cloud), tornadoes (a spinning column, on the plains, about 1,200 a year),
+  hurricanes (over warm sea, a calm eye, winds of 74 mph) and blizzards (a
+  white-out, snow off the ground, three hours or more); each day three,
+  never all one answer. Four buttons. Each card has its own gentle little
+  picture that comes alive once answered. Eight questions, one a day, and
+  nine facts in the notebook under Weather and ice. Facts from NOAA's
+  National Severe Storms Laboratory (Severe Weather 101: thunderstorms and
+  winter weather), NOAA's "Tornadoes 101" and NOAA SciJinks, "How does a
+  hurricane form?". Test: `tests20320/storms.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

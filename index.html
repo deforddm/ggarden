@@ -2006,6 +2006,23 @@
       <footer><button class="btn primary grow" data-close="screen-heatmove">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.173: which kind of storm? (src/game/storms.js fills it) -->
+  <div class="panel hidden" id="screen-storms">
+    <div class="sheet">
+      <header><h2>Which kind of storm?</h2><button class="x" data-close="screen-storms">&times;</button></header>
+      <div class="body">
+        <canvas id="sw-stage" width="600" height="400"></canvas>
+        <div id="sw-say"></div>
+        <div id="sw-guess" class="hidden"></div>
+        <div id="sw-pick" class="hidden"></div>
+        <div id="sw-acts"></div>
+        <div class="note" id="sw-note"></div>
+        <div class="favhead">Four kinds of storm</div>
+        <ul id="sw-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-storms">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3118,6 +3135,7 @@
   <script src="src/game/skylayers.js"></script>
   <script src="src/game/oceans.js"></script>
   <script src="src/game/heatmove.js"></script>
+  <script src="src/game/storms.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

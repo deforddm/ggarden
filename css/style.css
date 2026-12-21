@@ -3203,3 +3203,19 @@ ul.tips li{margin-bottom:3px}
 #hm-note{margin:0 2px 8px}
 #hm-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #hm-facts li{margin-bottom:4px}
+#sw-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#3a4a6a;-webkit-user-select:none;user-select:none}
+#sw-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sw-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sw-guess .btn{flex:1 1 30%}
+#sw-guess .btn.wide{flex:1 1 100%}
+#sw-guess .btn.half{flex:1 1 40%}
+#sw-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#sw-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sw-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sw-pick .btn{flex:1 1 100%}
+#sw-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sw-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sw-acts .btn{flex:1 1 0}
+#sw-note{margin:0 2px 8px}
+#sw-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#sw-facts li{margin-bottom:4px}

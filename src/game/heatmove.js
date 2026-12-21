@@ -183,7 +183,7 @@
         nib(c, 'rgba(248,208,64,0.7)', 3); for (i = 0; i < 4; i++) sline(c, 90 + i * 10, 104 + i * 6, 110 + i * 34, 240);
         h = e > 0 ? e : 0.2;
         for (i = 0; i < 30; i++) { x = 20 + (i * 37) % 380; y = 244 - (i % 5) * 6 - (e > 0 ? Math.sin(t * 6 + i) * 2 : 0); c.fillStyle = warm(clamp(h - (i % 5) * 0.18, 0.1, 1), 0.85); circ(c, x, y, 4); }
-        c.fillStyle = '#2a4a6a'; cfont(c, '800 14px Nunito, sans-serif'); c.fillText('only a few centimetres up', 270, 198);
+        c.fillStyle = '#2a4a6a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('only a few centimetres up', 270, 198);
         break;
       case 'night':
         rect(c, '#1e2850', 10, 40, 400, 210); rect(c, '#5a4a3a', 10, 250, 400, 86);
