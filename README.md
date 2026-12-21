@@ -2225,6 +2225,20 @@ checks something happens.
   table. A drift gives way when she stands at a table, unless she tapped
   the drift, and so does the ice. `tests19540/driftblock.js` and
   `tests19540/buttonsweep.js` (outside the repo, `DAY=` a day): none taken.
+* **Fossils (v1.125.0)** - `src/game/fossil.js` (`GG.Fossil`, on
+  `GG.pickTable`): twelve fossils on a stone slab, three a day. Eight ask
+  which living thing today each is related to (ammonite, belemnite,
+  trilobite, fossil sea urchin, sea lily, shark tooth, fern, Devil's
+  toenail), with three choices each, and a brush sweeps across to show the
+  living relative; one a day of the other four (dinosaur footprint,
+  burrows, dinosaur bone, insect in amber) asks whether it is part of the
+  body or a sign it left behind. Second table to pass `all` 4: seed-7 world
+  160,-1900, in the Spruce Taiga beside the skeleton table, worked out at
+  1605 garden frames. +1 a day's three, +1 when all three were right, +1 for
+  one question a day (seven). Card ids `fo-`, in the notebook's Earth and
+  space topic. Sources in the file (Oak National Academy; Natural History
+  Museum; British Geological Survey; American Museum of Natural History;
+  BBC Countryfile). `tests19380/fossil.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

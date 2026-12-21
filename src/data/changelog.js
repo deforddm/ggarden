@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.124.2';
+  GG.VERSION = '1.125.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.125.0', title: 'Fossils',
+      lines: [
+        'Far to the north of your house, in the Spruce Taiga, just past the skeleton table, there is a table with a big slab of stone and a soft brush.',
+        'Every day three fossils come up in the stone: an ammonite, a trilobite, a shark tooth, a fern, a sea lily, a dinosaur footprint, an insect in amber, and more. For most of them, say which living thing today it is related to, and the brush sweeps the dust away to show you. For the others, say whether it is part of the living thing\u2019s body or a sign it left behind, like a footprint.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about fossils, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.124.2', title: 'Tables come first',
       lines: [
