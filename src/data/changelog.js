@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.135.0';
+  GG.VERSION = '1.135.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.135.1', title: 'Snowmen out of the way',
+      lines: [
+        'When the snow is deep, a few of the snowdrifts for building snowmen lie right beside a table of things to do, such as the blubber glove and the heart rate watch. A snowman built there stood in front of the table and hid it.',
+        'Now you cannot start a snowman on a drift that close to a table. There are still more than a hundred drifts all over the garden for snowmen.'
+      ]
+    },
     {
       v: '1.135.0', title: 'The life cycle wheel',
       lines: [

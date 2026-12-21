@@ -2447,6 +2447,13 @@ checks something happens.
   question a day (eight). Card ids `lw-`, in the notebook's animals topic.
   Sources in the file (Oak National Academy KS1 and KS2 life cycle
   lessons). `tests19560/lifewheel.js` (outside the repo).
+* **Snowmen out of the way (v1.135.1)** - `GG.Snow.byTable(d)`: a drift
+  within 70 px of a ready table's spot. `GG.Snow.near` and `GG.Snow.at`
+  pass over such a drift unless a snowman is already begun on it, so no
+  snowman is started in front of a table (on the seed-7 world 8 of 114
+  drifts: by the heart rate watch, measuring table, spinning globe, sink
+  or float tub, sock walk, blubber glove, sound meter and changes table).
+  `tests19570/snowaway.js` (outside the repo; fails on 1.135.0).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

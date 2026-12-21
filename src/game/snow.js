@@ -455,12 +455,25 @@
       return !(J.gy * STEP < W.H - 100);
     },
     list: function () { return this.level >= DEEP ? (this.drifts || this.makeDrifts()) : []; },
+    /* v1.135.1: a drift right by a table of things to do (within 70 px of
+       where it stands) is left as it is: a snowman there would hide the
+       table, so no new one is started there. One already begun can still
+       be finished. */
+    byTable: function (d) {
+      var L = GG.STATIONS || [];
+      for (var i = 0; i < L.length; i++) {
+        var T = GG[L[i]], s = T && T.spotReady && T.spotReady() && T.spot ? T.spot() : null;
+        if (s && (s.x - d.x) * (s.x - d.x) + (s.y - d.y) * (s.y - d.y) < 70 * 70) return true;
+      }
+      return false;
+    },
     near: function (P) {
       var L = this.list(), best = null, bd = 1e9;
       for (var i = 0; i < L.length; i++) {
         var d = L[i], dx = P.x - d.x, dy = P.y - d.y;
         if (dx > 70 || dx < -70 || dy > 60 || dy < -60) continue;
         if (d.man && d.man.stage >= 3) continue;
+        if (!d.man && this.byTable(d)) continue;
         var dist = Math.sqrt(dx * dx + dy * dy * 1.3) - 16;
         if (dist < REACH && dist < bd) { bd = dist; best = d; }
       }
@@ -470,7 +483,7 @@
       var L = this.list();
       for (var i = 0; i < L.length; i++) {
         var d = L[i], dx = x - d.x, dy = y - d.y + 8;
-        if (dx * dx + dy * dy < 30 * 30 && !(d.man && d.man.stage >= 3)) return d;
+        if (dx * dx + dy * dy < 30 * 30 && !(d.man && d.man.stage >= 3) && (d.man || !this.byTable(d))) return d;
       }
       return null;
     },
