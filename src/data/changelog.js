@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.178.1';
+  GG.VERSION = '1.179.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.179.0', title: 'Which kind of weather front?',
+      lines: [
+        'A new table in the garden: a little weather map board, with a blue line of triangles and a red line of half circles across it.',
+        'Each day three cards come up, like cold air pushing in, clouds coming lower before the rain, rain that stays in one place for days or a fast front catching up with a slow one. Say whether it is a cold front, a warm front, a stationary front or an occluded front, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.178.1', title: 'Names that never sit on each other',
       lines: [

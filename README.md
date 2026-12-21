@@ -3442,6 +3442,19 @@ checks something happens.
   dots. Tests: `tests19550/maplabels.js` passes again, and
   `tests20430/maplabels2.js` counts names under the teal dots as they are
   drawn now (3) and checks no two names overlap (outside the repo).
+* **Which kind of weather front? (v1.179.0)** - `src/game/fronts.js`
+  (`GG.Fronts`, on `GG.pickTable`, save key and card `fronts`, ids `fr-`):
+  a weather map board in the garden's 106th table slot. Twelve cards, three
+  each for cold fronts (cold air pushes in, blue triangles, storms then
+  clear), warm fronts (warm air moves in, red half circles, clouds come
+  lower), stationary fronts (not moving, red and blue, rain that stays) and
+  occluded fronts (catching up, a purple line, a grown-up storm); each day
+  three, never all one answer. A shared `front()` draws each kind's map
+  symbol along a path, in the pictures and the key. Four half-width
+  buttons. Eight questions, one a day, and nine facts in the notebook under
+  Weather and ice. Facts from NOAA's JetStream ("How to read surface
+  weather maps") and NOAA NESDIS ("How to read a weather map"). Test:
+  `tests20440/fronts.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
