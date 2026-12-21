@@ -14,6 +14,8 @@
        today: { spot: id }, done: { spot: id } } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var REACH = 26;
@@ -397,7 +399,7 @@
       c.lineCap = 'round'; c.lineJoin = 'round';
       if (tool === 'lens') {
         c.strokeStyle = '#6b4a2c'; c.lineWidth = 7;
-        c.beginPath(); c.moveTo(40, 40); c.lineTo(56, 56); c.stroke();
+        pen(c, 40, 40); c.lineTo(56, 56); c.stroke();
         c.fillStyle = 'rgba(190,225,240,0.8)'; c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.fill();
         c.strokeStyle = '#4a5560'; c.lineWidth = 5; c.stroke();
         c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.5;
@@ -405,43 +407,43 @@
       } else if (tool === 'light') {
         c.fillStyle = '#ffe58a';
         c.globalAlpha = 0.55;
-        c.beginPath(); c.moveTo(26, 22); c.lineTo(58, 8); c.lineTo(58, 56); c.lineTo(26, 42); c.closePath(); c.fill();
+        pen(c, 26, 22); c.lineTo(58, 8); c.lineTo(58, 56); c.lineTo(26, 42); shut(c);
         c.globalAlpha = 1;
         c.fillStyle = '#3f6fb5'; GG.roundRect(c, 4, 20, 24, 24, 5); c.fill();
         c.fillStyle = '#fff6c8'; c.beginPath(); c.ellipse(28, 32, 4, 10, 0, 0, TAU); c.fill();
       } else if (tool === 'scratch') {
         c.strokeStyle = '#8b939c'; c.lineWidth = 5;
-        c.beginPath(); c.moveTo(14, 50); c.lineTo(50, 14); c.stroke();
+        pen(c, 14, 50); c.lineTo(50, 14); c.stroke();
         c.fillStyle = '#8b939c'; c.beginPath(); c.ellipse(14, 50, 8, 4, -Math.PI / 4, 0, TAU); c.fill();
         c.strokeStyle = '#c46a2a'; c.lineWidth = 6;
-        c.beginPath(); c.moveTo(8, 28); c.lineTo(28, 8); c.stroke();
+        pen(c, 8, 28); c.lineTo(28, 8); c.stroke();
         c.strokeStyle = '#a7b0b8'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(34, 58); c.lineTo(58, 46); c.moveTo(38, 62); c.lineTo(60, 52); c.stroke();
+        pen(c, 34, 58); c.lineTo(58, 46); c.moveTo(38, 62); c.lineTo(60, 52); c.stroke();
       } else if (tool === 'streak') {
         c.fillStyle = '#fbfaf6'; GG.roundRect(c, 6, 14, 52, 38, 5); c.fill();
         c.strokeStyle = '#c7bfae'; c.lineWidth = 2; c.stroke();
         c.strokeStyle = '#9a3b26'; c.lineWidth = 7;
-        c.beginPath(); c.moveTo(14, 38); c.quadraticCurveTo(30, 26, 50, 30); c.stroke();
+        pen(c, 14, 38); c.quadraticCurveTo(30, 26, 50, 30); c.stroke();
       } else if (tool === 'magnet') {
         c.lineCap = 'butt';
         c.strokeStyle = '#d23a32'; c.lineWidth = 11;
         c.beginPath(); c.arc(32, 28, 16, Math.PI, 0); c.lineTo(48, 46); c.moveTo(16, 28); c.lineTo(16, 46); c.stroke();
         c.strokeStyle = '#c9d0d6';
-        c.beginPath(); c.moveTo(16, 46); c.lineTo(16, 58); c.moveTo(48, 46); c.lineTo(48, 58); c.stroke();
+        pen(c, 16, 46); c.lineTo(16, 58); c.moveTo(48, 46); c.lineTo(48, 58); c.stroke();
       } else if (tool === 'vinegar') {
         c.fillStyle = 'rgba(230,236,240,0.9)'; GG.roundRect(c, 18, 22, 28, 36, 6); c.fill();
         c.strokeStyle = '#8aa0ac'; c.lineWidth = 2.5; c.stroke();
-        c.fillStyle = '#f4ecc8'; c.fillRect(20, 36, 24, 20);
+        rect(c, '#f4ecc8', 20, 36, 24, 20);
         c.fillStyle = '#7b4b8f'; GG.roundRect(c, 25, 6, 14, 18, 4); c.fill();
         c.fillStyle = '#6a5a2a'; c.font = '800 9px system-ui, sans-serif'; c.textAlign = 'center';
         c.fillText('V', 32, 50);
       } else if (tool === 'water') {
         c.fillStyle = 'rgba(120,190,230,0.75)';
-        c.beginPath(); c.moveTo(8, 34); c.lineTo(56, 34); c.quadraticCurveTo(56, 58, 32, 58); c.quadraticCurveTo(8, 58, 8, 34); c.fill();
+        pen(c, 8, 34); c.lineTo(56, 34); c.quadraticCurveTo(56, 58, 32, 58); c.quadraticCurveTo(8, 58, 8, 34); c.fill();
         c.strokeStyle = '#4a7f9e'; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(4, 24); c.lineTo(4, 30); c.quadraticCurveTo(4, 62, 32, 62); c.quadraticCurveTo(60, 62, 60, 30); c.lineTo(60, 24); c.stroke();
+        pen(c, 4, 24); c.lineTo(4, 30); c.quadraticCurveTo(4, 62, 32, 62); c.quadraticCurveTo(60, 62, 60, 30); c.lineTo(60, 24); c.stroke();
         c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(14, 40); c.lineTo(28, 40); c.stroke();
+        pen(c, 14, 40); c.lineTo(28, 40); c.stroke();
       }
       c.restore();
     },
@@ -463,24 +465,24 @@
         var lx = W * 0.64, ly = H * 0.45, lr = 108;
         c.save();
         c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
-        c.fillStyle = '#efe3c6'; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        rect(c, '#efe3c6', lx - lr, ly - lr, lr * 2, lr * 2);
         RA.draw(c, id, lx, ly + 10, 130 * 2.6, seed, true);
         var g = c.createRadialGradient(lx - lr * 0.4, ly - lr * 0.4, 4, lx, ly, lr);
         g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(0.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,150,170,0.25)');
-        c.fillStyle = g; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        rect(c, g, lx - lr, ly - lr, lr * 2, lr * 2);
         c.restore();
         c.strokeStyle = '#6b4a2c'; c.lineWidth = 18; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(lx + lr * 0.74, ly + lr * 0.74); c.lineTo(lx + lr * 1.05, ly + lr * 1.05); c.stroke();
+        pen(c, lx + lr * 0.74, ly + lr * 0.74); c.lineTo(lx + lr * 1.05, ly + lr * 1.05); c.stroke();
         c.strokeStyle = '#4a5560'; c.lineWidth = 10;
         c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
         caption = 'hand lens';
       } else if (tool === 'light') {
         /* the lamp behind the rock, in a dark room */
-        c.fillStyle = '#1d1b2a'; c.fillRect(0, 0, W, H);
+        rect(c, '#1d1b2a', 0, 0, W, H);
         var gx = W / 2, gy = H * 0.48;
         var gl = c.createRadialGradient(gx, gy, 10, gx, gy, 170);
         gl.addColorStop(0, 'rgba(255,246,200,1)'); gl.addColorStop(0.35, 'rgba(255,226,140,0.75)'); gl.addColorStop(1, 'rgba(255,200,90,0)');
-        c.fillStyle = gl; c.fillRect(0, 0, W, H);
+        rect(c, gl, 0, 0, W, H);
         var off = document.createElement('canvas'); off.width = W; off.height = H;
         var o = off.getContext('2d');
         RA.draw(o, id, gx, gy, 170, seed, true);
@@ -499,9 +501,9 @@
           var sx = rx - 34 + i * 30, sy = ry - 20 + i * 14;
           c.lineCap = 'round';
           c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3;
-          c.beginPath(); c.moveTo(sx - 20, sy + 6); c.lineTo(sx + 22, sy - 8); c.stroke();
+          pen(c, sx - 20, sy + 6); c.lineTo(sx + 22, sy - 8); c.stroke();
           c.strokeStyle = 'rgba(60,50,40,0.35)'; c.lineWidth = 1.2;
-          c.beginPath(); c.moveTo(sx - 20, sy + 8); c.lineTo(sx + 22, sy - 6); c.stroke();
+          pen(c, sx - 20, sy + 8); c.lineTo(sx + 22, sy - 6); c.stroke();
         }
         for (i = 0; i < 3; i++) {
           var tx = W * (0.2 + i * 0.3), ty = H * 0.8;
@@ -526,19 +528,19 @@
         if (col) {
           for (i = 0; i < 4; i++) {
             c.strokeStyle = col; c.globalAlpha = 0.35 + i * 0.15; c.lineWidth = 26 - i * 6;
-            c.beginPath(); c.moveTo(-tw * 0.34, th * 0.12); c.quadraticCurveTo(-tw * 0.05, -th * 0.12, tw * 0.34, -th * 0.02); c.stroke();
+            pen(c, -tw * 0.34, th * 0.12); c.quadraticCurveTo(-tw * 0.05, -th * 0.12, tw * 0.34, -th * 0.02); c.stroke();
           }
           c.globalAlpha = 1;
           /* a white streak on a white tile is hard to see: a faint edge round it */
           if (/^#f/i.test(col)) {
             c.strokeStyle = 'rgba(150,140,120,0.4)'; c.lineWidth = 1.2;
             [-13, 13].forEach(function (d) {
-              c.beginPath(); c.moveTo(-tw * 0.34, th * 0.12 + d); c.quadraticCurveTo(-tw * 0.05, -th * 0.12 + d, tw * 0.34, -th * 0.02 + d); c.stroke();
+              pen(c, -tw * 0.34, th * 0.12 + d); c.quadraticCurveTo(-tw * 0.05, -th * 0.12 + d, tw * 0.34, -th * 0.02 + d); c.stroke();
             });
           }
         } else {
           c.strokeStyle = 'rgba(120,120,120,0.16)'; c.lineWidth = 10;
-          c.beginPath(); c.moveTo(-tw * 0.3, th * 0.1); c.quadraticCurveTo(-tw * 0.05, -th * 0.08, tw * 0.3, 0); c.stroke();
+          pen(c, -tw * 0.3, th * 0.1); c.quadraticCurveTo(-tw * 0.05, -th * 0.08, tw * 0.3, 0); c.stroke();
         }
         c.restore();
         caption = col ? this.streakWord(R.streak[1]) : 'hardly any mark';
@@ -549,8 +551,8 @@
           RA.draw(c, id, mx, my + 140, 120, seed, true);
           c.strokeStyle = 'rgba(80,70,60,0.45)'; c.lineWidth = 2.5; c.lineCap = 'round';
           for (i = 0; i < 3; i++) {
-            c.beginPath(); c.moveTo(mx - 100 - i * 12, my + 118 + i * 18); c.lineTo(mx - 82 - i * 12, my + 118 + i * 18); c.stroke();
-            c.beginPath(); c.moveTo(mx + 82 + i * 12, my + 118 + i * 18); c.lineTo(mx + 100 + i * 12, my + 118 + i * 18); c.stroke();
+            pen(c, mx - 100 - i * 12, my + 118 + i * 18); c.lineTo(mx - 82 - i * 12, my + 118 + i * 18); c.stroke();
+            pen(c, mx + 82 + i * 12, my + 118 + i * 18); c.lineTo(mx + 100 + i * 12, my + 118 + i * 18); c.stroke();
           }
           c.fillStyle = 'rgba(0,0,0,0.12)'; c.beginPath(); c.ellipse(mx, H * 0.92, 50, 9, 0, 0, TAU); c.fill();
         } else {
@@ -580,7 +582,7 @@
         var rockY = floats ? wl + 2 : bot - 44;
         RA.draw(c, id, W / 2, rockY, 110, seed, true);
         c.fillStyle = 'rgba(110,180,225,0.42)';
-        c.beginPath(); c.moveTo(bx0 + 3, wl); c.lineTo(bx1 - 3, wl);
+        pen(c, bx0 + 3, wl); c.lineTo(bx1 - 3, wl);
         c.quadraticCurveTo(bx1 - 3, bot, W / 2, bot); c.quadraticCurveTo(bx0 + 3, bot, bx0 + 3, wl); c.fill();
         if (floats) {
           /* the part above the water stays bright */
@@ -590,11 +592,11 @@
           c.restore();
         }
         c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(bx0 + 14, wl); c.lineTo(W / 2 - 70, wl); c.moveTo(W / 2 + 70, wl); c.lineTo(bx1 - 14, wl); c.stroke();
+        pen(c, bx0 + 14, wl); c.lineTo(W / 2 - 70, wl); c.moveTo(W / 2 + 70, wl); c.lineTo(bx1 - 14, wl); c.stroke();
         c.strokeStyle = 'rgba(80,120,150,0.75)'; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(bx0, top); c.quadraticCurveTo(bx0, bot + 4, W / 2, bot + 4); c.quadraticCurveTo(bx1, bot + 4, bx1, top); c.stroke();
+        pen(c, bx0, top); c.quadraticCurveTo(bx0, bot + 4, W / 2, bot + 4); c.quadraticCurveTo(bx1, bot + 4, bx1, top); c.stroke();
         c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(bx0 + 12, top + 26); c.quadraticCurveTo(bx0 + 14, bot - 30, bx0 + 50, bot - 12); c.stroke();
+        pen(c, bx0 + 12, top + 26); c.quadraticCurveTo(bx0 + 14, bot - 30, bx0 + 50, bot - 12); c.stroke();
         caption = floats ? 'it floats!' : 'it sinks';
       }
       if (caption && tool !== 'scratch') {
@@ -606,7 +608,7 @@
     },
     /* a page of her field notebook, with squares on it */
     paper: function (c, W, H) {
-      c.fillStyle = '#f3ead2'; c.fillRect(0, 0, W, H);
+      rect(c, '#f3ead2', 0, 0, W, H);
       c.strokeStyle = 'rgba(120,150,170,0.18)'; c.lineWidth = 1;
       c.beginPath();
       for (var i = 20; i < W; i += 24) { c.moveTo(i, 0); c.lineTo(i, H); }
@@ -633,9 +635,9 @@
         /* a steel nail */
         c.rotate(-0.5);
         c.strokeStyle = '#8b939c'; c.lineWidth = 5;
-        c.beginPath(); c.moveTo(-24, 0); c.lineTo(20, 0); c.stroke();
+        pen(c, -24, 0); c.lineTo(20, 0); c.stroke();
         c.fillStyle = '#8b939c';
-        c.beginPath(); c.moveTo(20, -2.5); c.lineTo(30, 0); c.lineTo(20, 2.5); c.fill();
+        pen(c, 20, -2.5); c.lineTo(30, 0); c.lineTo(20, 2.5); c.fill();
         c.beginPath(); c.ellipse(-25, 0, 2.5, 8, 0, 0, TAU); c.fill();
       }
       c.restore();
@@ -646,7 +648,7 @@
       c.strokeStyle = '#d23a32'; c.lineWidth = 28;
       c.beginPath(); c.arc(x, y + 40, 46, Math.PI, 0, false); c.lineTo(x + 46, y + 72); c.moveTo(x - 46, y + 40); c.lineTo(x - 46, y + 72); c.stroke();
       c.strokeStyle = '#d0d6dc';
-      c.beginPath(); c.moveTo(x - 46, y + 72); c.lineTo(x - 46, y + 96); c.moveTo(x + 46, y + 72); c.lineTo(x + 46, y + 96); c.stroke();
+      pen(c, x - 46, y + 72); c.lineTo(x - 46, y + 96); c.moveTo(x + 46, y + 72); c.lineTo(x + 46, y + 96); c.stroke();
       c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 5;
       c.beginPath(); c.arc(x, y + 40, 52, Math.PI * 1.15, Math.PI * 1.45); c.stroke();
       c.restore();
@@ -657,7 +659,7 @@
       c.fillStyle = 'rgba(225,235,240,0.92)'; GG.roundRect(c, x - 8, y + 28, 16, 44, 4); c.fill();
       c.strokeStyle = 'rgba(120,140,150,0.8)'; c.lineWidth = 2; c.stroke();
       c.fillStyle = 'rgba(225,235,240,0.92)';
-      c.beginPath(); c.moveTo(x - 5, y + 72); c.lineTo(x - 2, y + 86); c.lineTo(x + 2, y + 86); c.lineTo(x + 5, y + 72); c.fill();
+      pen(c, x - 5, y + 72); c.lineTo(x - 2, y + 86); c.lineTo(x + 2, y + 86); c.lineTo(x + 5, y + 72); c.fill();
       c.fillStyle = 'rgba(200,225,240,0.95)';
       c.beginPath(); c.arc(x, y + 94, 4.5, 0, TAU); c.fill();
       c.restore();
@@ -694,10 +696,9 @@
         c.save();
         c.globalAlpha = 0.35 + k * 0.6;
         c.fillStyle = '#fffbe6';
-        c.beginPath();
-        c.moveTo(sx, sy - rr); c.lineTo(sx + rr * 0.28, sy - rr * 0.28); c.lineTo(sx + rr, sy); c.lineTo(sx + rr * 0.28, sy + rr * 0.28);
+        pen(c, sx, sy - rr); c.lineTo(sx + rr * 0.28, sy - rr * 0.28); c.lineTo(sx + rr, sy); c.lineTo(sx + rr * 0.28, sy + rr * 0.28);
         c.lineTo(sx, sy + rr); c.lineTo(sx - rr * 0.28, sy + rr * 0.28); c.lineTo(sx - rr, sy); c.lineTo(sx - rr * 0.28, sy - rr * 0.28);
-        c.closePath(); c.fill();
+        shut(c);
         c.restore();
       }
     },

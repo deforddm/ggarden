@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the sound meter */
@@ -155,7 +155,7 @@
   function drawClip(c, x, y, a) {
     c.save(); c.translate(x, y); c.rotate(a);
     c.strokeStyle = '#8a9098'; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(-6, -2); c.lineTo(5, -2); c.arc(5, 0, 2, -Math.PI / 2, Math.PI / 2); c.lineTo(-4, 2); c.arc(-4, 0.5, 1.5, Math.PI / 2, -Math.PI / 2); c.lineTo(3, -0.5); c.stroke();
+    pen(c, -6, -2); c.lineTo(5, -2); c.arc(5, 0, 2, -Math.PI / 2, Math.PI / 2); c.lineTo(-4, 2); c.arc(-4, 0.5, 1.5, Math.PI / 2, -Math.PI / 2); c.lineTo(3, -0.5); c.stroke();
     c.restore();
   }
   /* the jug (or tub) on the left, full (k = 1) to empty (k = 0), tipped by tilt */
@@ -169,28 +169,28 @@
       c.save();
       c.beginPath(); c.rect(-w / 2 + 3, lv, w - 6, -lv - 3); c.clip();
       if (M.dry) {
-        c.fillStyle = M.fine; c.fillRect(-w / 2, lv, w, -lv);
+        rect(c, M.fine, -w / 2, lv, w, -lv);
         for (i = 0; i < 26; i++) {
           var gx = -w / 2 + 8 + rnd(i) * (w - 16), gy = lv + 6 + rnd(i + 50) * (-lv - 12);
           if (M.big) { c.fillStyle = M.big; ell(c, gx, gy, 6 + rnd(i + 9) * 4, 4 + rnd(i + 7) * 3); }
-          else if (M.bits) { c.fillStyle = M.bits; c.fillRect(gx, gy, 2.4, 2.4); c.fillRect(gx + 5, gy + 3, 2, 2); }
+          else if (M.bits) { rect(c, M.bits, gx, gy, 2.4, 2.4); c.fillRect(gx + 5, gy + 3, 2, 2); }
           else if (M.clips && i % 3 === 0) drawClip(c, gx, gy, rnd(i) * 3);
           else if (M.clips) { c.fillStyle = '#ddd3b8'; ell(c, gx, gy, 3.2, 1.4); }
         }
       } else {
-        c.fillStyle = waterCol(M, 0.55); c.fillRect(-w / 2, lv, w, -lv);
-        c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-w / 2 + 6, lv, w - 12, 3);
-        if (M.fine) for (i = 0; i < 30; i++) { c.fillStyle = M.fine; c.fillRect(-w / 2 + 8 + rnd(i) * (w - 16), lv + 4 + rnd(i + 31) * (-lv - 10), 2, 2); }
+        rect(c, waterCol(M, 0.55), -w / 2, lv, w, -lv);
+        rect(c, 'rgba(255,255,255,0.35)', -w / 2 + 6, lv, w - 12, 3);
+        if (M.fine) for (i = 0; i < 30; i++) { rect(c, M.fine, -w / 2 + 8 + rnd(i) * (w - 16), lv + 4 + rnd(i + 31) * (-lv - 10), 2, 2); }
         if (M.big) for (i = 0; i < 6; i++) { c.fillStyle = M.big; ell(c, -w / 2 + 16 + rnd(i + 3) * (w - 32), -12 - rnd(i + 70) * 10, 9, 6); }
       }
       c.restore();
     }
     /* the glass, with a spout on the right and a handle on the left */
     c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(-w / 2, top); c.lineTo(-w / 2, -6); c.quadraticCurveTo(-w / 2, 0, -w / 2 + 6, 0); c.lineTo(w / 2 - 6, 0);
+    pen(c, -w / 2, top); c.lineTo(-w / 2, -6); c.quadraticCurveTo(-w / 2, 0, -w / 2 + 6, 0); c.lineTo(w / 2 - 6, 0);
     c.quadraticCurveTo(w / 2, 0, w / 2, -6); c.lineTo(w / 2, top); c.lineTo(w / 2 + 10, top - 8); c.stroke();
-    c.beginPath(); c.moveTo(-w / 2, top + 12); c.bezierCurveTo(-w / 2 - 22, top + 14, -w / 2 - 22, top + 60, -w / 2, top + 62); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(-w / 2 + 8, top + 8, 8, h - 20);
+    pen(c, -w / 2, top + 12); c.bezierCurveTo(-w / 2 - 22, top + 14, -w / 2 - 22, top + 60, -w / 2, top + 62); c.stroke();
+    rect(c, 'rgba(255,255,255,0.18)', -w / 2 + 8, top + 8, 8, h - 20);
     c.restore();
   }
   /* the stream from the jug's lip, with the jug tipped by tilt, to (x, y) */
@@ -199,21 +199,21 @@
     var lx = 56, ly = -120, sx = JX + lx * Math.cos(tilt) - ly * Math.sin(tilt), sy = TOP + lx * Math.sin(tilt) + ly * Math.cos(tilt);
     c.strokeStyle = M.dry ? M.fine : waterCol(M, 0.75); c.lineWidth = 7; c.lineCap = 'round';
     c.globalAlpha = a;
-    c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo((sx + x) / 2, Math.min(sy, y) - 50, x, y); c.stroke();
+    pen(c, sx, sy); c.quadraticCurveTo((sx + x) / 2, Math.min(sy, y) - 50, x, y); c.stroke();
     c.globalAlpha = 1;
   }
   function funnel(c, x, y, s) {
     c.save(); c.translate(x, y); c.scale(s, s);
     c.fillStyle = 'rgba(200,215,225,0.55)'; c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3 / s;
-    c.beginPath(); c.moveTo(-60, 0); c.lineTo(60, 0); c.lineTo(8, 66); c.lineTo(8, 110); c.lineTo(-8, 110); c.lineTo(-8, 66); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#fbfbf6'; c.beginPath(); c.moveTo(-50, 4); c.lineTo(50, 4); c.lineTo(0, 64); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(160,160,150,0.7)'; c.lineWidth = 1 / s; c.beginPath(); c.moveTo(0, 6); c.lineTo(0, 62); c.stroke();
+    pen(c, -60, 0); c.lineTo(60, 0); c.lineTo(8, 66); c.lineTo(8, 110); c.lineTo(-8, 110); c.lineTo(-8, 66); shut(c); c.stroke();
+    c.fillStyle = '#fbfbf6'; pen(c, -50, 4); c.lineTo(50, 4); c.lineTo(0, 64); shut(c);
+    c.strokeStyle = 'rgba(160,160,150,0.7)'; c.lineWidth = 1 / s; pen(c, 0, 6); c.lineTo(0, 62); c.stroke();
     c.restore();
   }
   function barMagnet(c, x, y, s) {
     c.save(); c.translate(x, y); c.scale(s, s);
-    c.fillStyle = '#c0392b'; c.fillRect(-40, -12, 40, 24);
-    c.fillStyle = '#2e5e9e'; c.fillRect(0, -12, 40, 24);
+    rect(c, '#c0392b', -40, -12, 40, 24);
+    rect(c, '#2e5e9e', 0, -12, 40, 24);
     c.fillStyle = '#fff'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText('N', -20, 1); c.fillText('S', 20, 1);
     c.restore();
@@ -228,9 +228,9 @@
     /* the sieve */
     c.fillStyle = 'rgba(210,210,215,0.4)'; c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.fill();
     c.strokeStyle = 'rgba(100,100,110,0.5)'; c.lineWidth = 1;
-    for (i = -28; i <= 28; i += 7) { c.beginPath(); c.moveTo(X[0] + i, y - 34); c.lineTo(X[0] + i * 0.85, y - 34 + Math.sqrt(1024 - i * i) * 0.96); c.stroke(); }
+    for (i = -28; i <= 28; i += 7) { pen(c, X[0] + i, y - 34); c.lineTo(X[0] + i * 0.85, y - 34 + Math.sqrt(1024 - i * i) * 0.96); c.stroke(); }
     c.strokeStyle = '#6a6a70'; c.lineWidth = 3; c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.stroke();
-    c.beginPath(); c.moveTo(X[0] + 32, y - 34); c.lineTo(X[0] + 50, y - 38); c.stroke();
+    pen(c, X[0] + 32, y - 34); c.lineTo(X[0] + 50, y - 38); c.stroke();
     /* the funnel with its paper, on a little beaker */
     funnel(c, X[1], y - 96, 0.62);
     c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 2; c.strokeRect(X[1] - 22, y - 26, 44, 36);
@@ -248,11 +248,11 @@
       var sy = TOP - 160, by = TOP - 4;
       /* the bowl below */
       c.fillStyle = '#e8e2d4'; c.strokeStyle = '#a89878'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(MX - 84, by - 60); c.quadraticCurveTo(MX, by + 26, MX + 84, by - 60); c.closePath(); c.fill(); c.stroke();
+      pen(c, MX - 84, by - 60); c.quadraticCurveTo(MX, by + 26, MX + 84, by - 60); shut(c); c.stroke();
       /* what has fallen through: soil crumbs, or water */
       k = span(f, 0.1, 0.95);
       if (M.dry) { c.fillStyle = M.fine; for (i = 0; i < 44 * k; i++) ell(c, MX - 52 + rnd(i) * 104, by - 14 - rnd(i + 40) * 30 * (0.4 + 0.6 * k), 4, 3); }
-      else if (k > 0.02) { c.fillStyle = waterCol(M, 0.6); c.beginPath(); c.moveTo(MX - 34 - 40 * k, by - 18 - 30 * k); c.quadraticCurveTo(MX, by + 8, MX + 34 + 40 * k, by - 18 - 30 * k); c.closePath(); c.fill(); }
+      else if (k > 0.02) { c.fillStyle = waterCol(M, 0.6); pen(c, MX - 34 - 40 * k, by - 18 - 30 * k); c.quadraticCurveTo(MX, by + 8, MX + 34 + 40 * k, by - 18 - 30 * k); shut(c); }
       /* falling through the mesh */
       if (f > 0.05 && f < 0.97) for (i = 0; i < 12; i++) {
         var ph = ((now / 600) + rnd(i)) % 1;
@@ -262,11 +262,11 @@
       /* the sieve, with the stones or pebbles kept in it */
       c.fillStyle = 'rgba(210,210,215,0.35)'; c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.fill();
       c.strokeStyle = 'rgba(100,100,110,0.55)'; c.lineWidth = 1;
-      for (i = -56; i <= 56; i += 8) { c.beginPath(); c.moveTo(MX + i, sy); c.lineTo(MX + i * 0.85, sy + Math.sqrt(3844 - i * i) * 0.97); c.stroke(); }
-      for (i = 1; i < 7; i++) { var yy = sy + i * 8.5, hw = Math.sqrt(Math.max(0, 3844 - (yy - sy) * (yy - sy))); c.beginPath(); c.moveTo(MX - hw, yy); c.lineTo(MX + hw, yy); c.stroke(); }
+      for (i = -56; i <= 56; i += 8) { pen(c, MX + i, sy); c.lineTo(MX + i * 0.85, sy + Math.sqrt(3844 - i * i) * 0.97); c.stroke(); }
+      for (i = 1; i < 7; i++) { var yy = sy + i * 8.5, hw = Math.sqrt(Math.max(0, 3844 - (yy - sy) * (yy - sy))); pen(c, MX - hw, yy); c.lineTo(MX + hw, yy); c.stroke(); }
       c.strokeStyle = '#6a6a70'; c.lineWidth = 4; c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.stroke();
-      c.beginPath(); c.moveTo(MX + 62, sy); c.lineTo(MX + 116, sy - 10); c.stroke();
-      c.beginPath(); c.moveTo(MX - 62, sy); c.lineTo(MX - 74, sy - 4); c.stroke();
+      pen(c, MX + 62, sy); c.lineTo(MX + 116, sy - 10); c.stroke();
+      pen(c, MX - 62, sy); c.lineTo(MX - 74, sy - 4); c.stroke();
       c.fillStyle = M.big;
       for (i = 0; i < 7 * clamp(f * 1.6, 0, 1); i++) ell(c, MX - 32 + rnd(i + 11) * 64, sy + 40 + rnd(i + 21) * 12, 9, 6);
       label(c, 'sieve', MX + 150, sy - 12);
@@ -277,14 +277,14 @@
       k = span(f, 0.12, 1);
       var clear = M.id === 'mud' ? 'rgba(170,150,110,0.45)' : 'rgba(110,170,230,0.5)';
       /* the beaker, filling */
-      c.fillStyle = 'rgba(200,215,225,0.3)'; c.fillRect(bx - 44, bTop, 88, 92);
-      c.fillStyle = clear; c.fillRect(bx - 41, TOP - 6 - 60 * k, 82, 60 * k);
-      c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx - 44, bTop); c.lineTo(bx - 44, TOP - 4); c.lineTo(bx + 44, TOP - 4); c.lineTo(bx + 44, bTop); c.stroke();
+      rect(c, 'rgba(200,215,225,0.3)', bx - 44, bTop, 88, 92);
+      rect(c, clear, bx - 41, TOP - 6 - 60 * k, 82, 60 * k);
+      c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; pen(c, bx - 44, bTop); c.lineTo(bx - 44, TOP - 4); c.lineTo(bx + 44, TOP - 4); c.lineTo(bx + 44, bTop); c.stroke();
       funnel(c, bx, fy, 1);
       /* the mixture in the paper, going down, and the sand or mud left on the paper */
       var lv = 1 - k, sh = 8 + 14 * k;
-      if (lv > 0.02) { c.fillStyle = waterCol(M, 0.55); c.beginPath(); c.moveTo(bx - 46 * lv, fy + 60 - 54 * lv); c.lineTo(bx + 46 * lv, fy + 60 - 54 * lv); c.lineTo(bx, fy + 62); c.closePath(); c.fill(); }
-      c.fillStyle = M.fine; c.beginPath(); c.moveTo(bx - sh * 0.8, fy + 62 - sh); c.lineTo(bx + sh * 0.8, fy + 62 - sh); c.lineTo(bx, fy + 63); c.closePath(); c.fill();
+      if (lv > 0.02) { c.fillStyle = waterCol(M, 0.55); pen(c, bx - 46 * lv, fy + 60 - 54 * lv); c.lineTo(bx + 46 * lv, fy + 60 - 54 * lv); c.lineTo(bx, fy + 62); shut(c); }
+      c.fillStyle = M.fine; pen(c, bx - sh * 0.8, fy + 62 - sh); c.lineTo(bx + sh * 0.8, fy + 62 - sh); c.lineTo(bx, fy + 63); shut(c);
       c.fillStyle = 'rgba(0,0,0,0.18)';
       for (i = 0; i < 10; i++) c.fillRect(bx - sh * 0.5 + rnd(i) * sh, fy + 61 - sh * 0.9 * rnd(i + 5), 1.6, 1.6);
       /* drips from the stem */
@@ -293,20 +293,20 @@
         c.fillStyle = clear; ell(c, bx, d0 + dp * (d1 - d0), 2.6, 4);
       }
       label(c, 'filter paper', bx + 136, fy + 22);
-      c.strokeStyle = 'rgba(90,74,56,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + 84, fy + 24); c.lineTo(bx + 38, fy + 26); c.stroke();
+      c.strokeStyle = 'rgba(90,74,56,0.6)'; c.lineWidth = 1.5; pen(c, bx + 84, fy + 24); c.lineTo(bx + 38, fy + 26); c.stroke();
       label(c, M.id === 'mud' ? 'mud' : 'sand', bx - 120, fy + 52);
-      c.beginPath(); c.moveTo(bx - 98, fy + 52); c.lineTo(bx - 14, fy + 52); c.stroke();
+      pen(c, bx - 98, fy + 52); c.lineTo(bx - 14, fy + 52); c.stroke();
       label(c, 'water', bx + 96, TOP - 40);
     } else if (M.ans === 'evaporate') {
       /* the sun through a window, the dish on the sill */
       var dx = MX, dy = TOP - 22;
-      c.fillStyle = '#d4eaf8'; c.fillRect(MX - 150, 96, 300, 170);
+      rect(c, '#d4eaf8', MX - 150, 96, 300, 170);
       c.strokeStyle = '#a08060'; c.lineWidth = 6; c.strokeRect(MX - 150, 96, 300, 170);
-      c.beginPath(); c.moveTo(MX, 96); c.lineTo(MX, 266); c.stroke();
+      pen(c, MX, 96); c.lineTo(MX, 266); c.stroke();
       c.fillStyle = '#f6d24a'; ell(c, MX + 96, 140, 22, 22);
       c.strokeStyle = 'rgba(230,190,60,0.8)'; c.lineWidth = 3;
-      for (i = 0; i < 8; i++) { var a = i * TAU / 8; c.beginPath(); c.moveTo(MX + 96 + Math.cos(a) * 28, 140 + Math.sin(a) * 28); c.lineTo(MX + 96 + Math.cos(a) * 38, 140 + Math.sin(a) * 38); c.stroke(); }
-      c.fillStyle = '#a08060'; c.fillRect(MX - 170, 266, 340, 8);
+      for (i = 0; i < 8; i++) { var a = i * TAU / 8; pen(c, MX + 96 + Math.cos(a) * 28, 140 + Math.sin(a) * 28); c.lineTo(MX + 96 + Math.cos(a) * 38, 140 + Math.sin(a) * 38); c.stroke(); }
+      rect(c, '#a08060', MX - 170, 266, 340, 8);
       /* the dish: the water going, the crystals coming */
       c.fillStyle = '#f4f4f0'; ell(c, dx, dy, 96, 18);
       c.fillStyle = '#e2e2dc'; ell(c, dx, dy - 3, 86, 12);
@@ -316,7 +316,7 @@
       c.strokeStyle = 'rgba(140,140,150,0.8)'; c.lineWidth = 0.8;
       for (i = 0; i < n; i++) {
         x = dx - 66 + rnd(i + 3) * 132; y = dy - 9 + rnd(i + 9) * 9;
-        c.fillStyle = M.crystal; c.fillRect(x, y, 4, 4); c.strokeRect(x, y, 4, 4);
+        rect(c, M.crystal, x, y, 4, 4); c.strokeRect(x, y, 4, 4);
       }
       /* water vapour rising */
       if (f > 0.05 && f < 0.95) {
@@ -324,7 +324,7 @@
         for (i = 0; i < 4; i++) {
           var vp = ((now / 1600) + i / 4) % 1, vx = dx - 54 + i * 36;
           c.globalAlpha = 1 - vp;
-          c.beginPath(); c.moveTo(vx, dy - 20 - vp * 90);
+          pen(c, vx, dy - 20 - vp * 90);
           c.bezierCurveTo(vx + 8, dy - 34 - vp * 90, vx - 8, dy - 48 - vp * 90, vx, dy - 62 - vp * 90); c.stroke();
         }
         c.globalAlpha = 1;
@@ -347,7 +347,7 @@
         var j = clamp(jump * 1.4 - rnd(i + 2) * 0.4, 0, 1);
         x = x0 + (x1 - x0) * j; y = y0 + (y1 - y0) * j;
         if (M.clips) drawClip(c, x, y, rnd(i) * 3 * (1 - j) + j * 1.57);
-        else { c.fillStyle = M.bits; c.fillRect(x - 1.5, y - 1.5, 3, 3); c.fillRect(x + 3, y + 1, 2, 2); }
+        else { rect(c, M.bits, x - 1.5, y - 1.5, 3, 3); c.fillRect(x + 3, y + 1, 2, 2); }
       }
       c.globalAlpha = 1;
       barMagnet(c, dx2, my, 1.6);
@@ -378,12 +378,12 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = 'rgba(120,90,50,0.7)'; c.fillRect(-18, -23, 11, 9);
+        rect(c, 'rgba(120,90,50,0.7)', -18, -23, 11, 9);
         c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 0.8; c.strokeRect(-18, -27, 11, 13);
         c.strokeStyle = '#6a6a70'; c.lineWidth = 1; c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
-        c.beginPath(); c.moveTo(8, -21); c.lineTo(12, -22); c.stroke();
+        pen(c, 8, -21); c.lineTo(12, -22); c.stroke();
         c.fillStyle = '#8a8a88'; ell(c, 1, -18, 1.6, 1.1); ell(c, 4, -17.6, 1.4, 1);
-        c.fillStyle = '#c0392b'; c.fillRect(11, -18, 5, 3); c.fillStyle = '#2e5e9e'; c.fillRect(16, -18, 5, 3);
+        rect(c, '#c0392b', 11, -18, 5, 3); rect(c, '#2e5e9e', 16, -18, 5, 3);
       }
       this._spr = cv;
       return cv;
@@ -395,9 +395,9 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
-      c.fillStyle = '#eee8dc'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#c49a68'; c.fillRect(0, TOP, CW, CH - TOP);
-      c.fillStyle = '#a87c50'; c.fillRect(0, TOP, CW, 5);
+      rect(c, '#eee8dc', 0, 0, CW, CH);
+      rect(c, '#c49a68', 0, TOP, CW, CH - TOP);
+      rect(c, '#a87c50', 0, TOP, CW, 5);
       /* which mixture is on show: the one running, else the next, else the last one done */
       var M = v.run || (v.stage === 'guess' ? this.nextTry() : null), t = -1;
       if (!M && v.last) M = mixOf(v.last);
@@ -434,7 +434,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     }
   };
   GG.pickTable(SX, {

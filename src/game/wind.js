@@ -36,7 +36,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the sock walk (195 garden frames) */
@@ -80,9 +80,9 @@
     /* sky and ground */
     var g = c.createLinearGradient(0, 0, 0, CH);
     g.addColorStop(0, dark ? '#3a4a6a' : '#a8d4f0'); g.addColorStop(1, dark ? '#5a6a7a' : '#e0f0f8');
-    c.fillStyle = g; c.fillRect(0, 0, CW, CH);
-    c.fillStyle = dark ? '#3e5a3a' : '#8cc070'; c.fillRect(0, 262, CW, CH - 262);
-    c.fillStyle = dark ? '#34502f' : '#7ab060'; c.fillRect(0, 262, CW, 6);
+    rect(c, g, 0, 0, CW, CH);
+    rect(c, dark ? '#3e5a3a' : '#8cc070', 0, 262, CW, CH - 262);
+    rect(c, dark ? '#34502f' : '#7ab060', 0, 262, CW, 6);
     /* clouds drift faster in a stronger wind */
     c.fillStyle = dark ? 'rgba(200,210,230,0.35)' : 'rgba(255,255,255,0.85)';
     for (i = 0; i < 3; i++) {
@@ -90,12 +90,12 @@
       ell(c, cx, cy, 34, 11); ell(c, cx + 22, cy - 6, 22, 11); ell(c, cx - 20, cy - 2, 18, 9);
     }
     /* the cottage, its chimney and its smoke */
-    c.fillStyle = dark ? '#8a8070' : '#f2e6d0'; c.fillRect(40, 186, 110, 76);
+    rect(c, dark ? '#8a8070' : '#f2e6d0', 40, 186, 110, 76);
     c.fillStyle = dark ? '#5a3030' : '#b04a40';
-    c.beginPath(); c.moveTo(30, 190); c.lineTo(95, 140); c.lineTo(160, 190); c.closePath(); c.fill();
-    c.fillStyle = '#8a5a44'; c.fillRect(124, 132, 14, 34);
-    c.fillStyle = dark ? '#d8c070' : '#7a9ab8'; c.fillRect(56, 204, 22, 22); c.fillRect(112, 204, 22, 22);
-    c.fillStyle = '#7a5038'; c.fillRect(84, 224, 22, 38);
+    pen(c, 30, 190); c.lineTo(95, 140); c.lineTo(160, 190); shut(c);
+    rect(c, '#8a5a44', 124, 132, 14, 34);
+    rect(c, dark ? '#d8c070' : '#7a9ab8', 56, 204, 22, 22); c.fillRect(112, 204, 22, 22);
+    rect(c, '#7a5038', 84, 224, 22, 38);
     for (i = 0; i < 9; i++) {
       var k = ((t * 0.5 + i / 9) % 1), up = k * 110;
       /* calm: straight up; then it leans with the wind */
@@ -106,15 +106,15 @@
     }
     /* the weather vane on the roof: still at force 0 and 1 */
     c.save(); c.translate(95, 140);
-    c.strokeStyle = '#3a3a3a'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -26); c.stroke();
+    c.strokeStyle = '#3a3a3a'; c.lineWidth = 2; pen(c, 0, 0); c.lineTo(0, -26); c.stroke();
     var va = f >= 2 ? 0.05 * Math.sin(t * (2 + f)) : 0.9;
     c.translate(0, -26); c.scale(Math.cos(va), 1);
-    c.fillStyle = '#3a3a3a'; c.beginPath(); c.moveTo(-16, 0); c.lineTo(10, -2); c.lineTo(10, 2); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(-16, 0); c.lineTo(-22, -6); c.lineTo(-18, 0); c.lineTo(-22, 6); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(10, -5); c.lineTo(17, 0); c.lineTo(10, 5); c.closePath(); c.fill();
+    c.fillStyle = '#3a3a3a'; pen(c, -16, 0); c.lineTo(10, -2); c.lineTo(10, 2); shut(c);
+    pen(c, -16, 0); c.lineTo(-22, -6); c.lineTo(-18, 0); c.lineTo(-22, 6); shut(c);
+    pen(c, 10, -5); c.lineTo(17, 0); c.lineTo(10, 5); shut(c);
     c.restore();
     /* the flag: limp, then stirring, then flying out (force 3 and up) */
-    c.strokeStyle = '#6a6a6a'; c.lineWidth = 3; c.beginPath(); c.moveTo(200, 262); c.lineTo(200, 120); c.stroke();
+    c.strokeStyle = '#6a6a6a'; c.lineWidth = 3; pen(c, 200, 262); c.lineTo(200, 120); c.stroke();
     flag(c, 201, 124, 52, 26, f, t);
     /* a leafy bush: still, then rustling, then always moving */
     var bj = f >= 2 ? (f >= 3 ? 1.6 + f * 0.25 : 0.7) : 0;
@@ -127,18 +127,18 @@
     var sa = f >= 5 ? sway(0.05 + (f - 5) * 0.04, 1.6, 1) + 0.04 * (f - 4) : 0;
     var st = f >= 3 ? sway(1.5 + f * 0.4, 6, 2) : 0;   // its twigs move from force 3
     c.save(); c.translate(360, 262); c.rotate(sa);
-    c.fillStyle = '#7a5434'; c.fillRect(-4, -80, 8, 80);
+    rect(c, '#7a5434', -4, -80, 8, 80);
     c.fillStyle = dark ? '#2a5030' : '#3a7a44';
     ell(c, st, -96, 30, 28); ell(c, -16 + st * 0.6, -80, 22, 18); ell(c, 16 + st * 0.8, -82, 22, 18);
     c.restore();
     /* a big tree: its large branches move from force 6, the whole tree at 7 */
     var ta = f >= 7 ? sway(0.06, 1.2, 0.4) + 0.05 : 0;
     c.save(); c.translate(500, 262); c.rotate(ta);
-    c.fillStyle = '#6a4630'; c.fillRect(-9, -150, 18, 150);
+    rect(c, '#6a4630', -9, -150, 18, 150);
     var lb = f >= 6 ? sway(0.12, 1.8, 0) : (f >= 4 ? sway(0.03, 2.4, 0) : 0);
     for (var s2 = -1; s2 <= 1; s2 += 2) {
       c.save(); c.translate(0, -110); c.rotate(s2 * 0.7 + lb * s2);
-      c.fillStyle = '#6a4630'; c.fillRect(-3, -56, 6, 56);
+      rect(c, '#6a4630', -3, -56, 6, 56);
       c.fillStyle = dark ? '#284a2c' : '#357040'; ell(c, 0, -60, 28, 22);
       c.restore();
     }
@@ -149,7 +149,7 @@
       for (i = 0; i < 2 + (f - 4); i++) {
         var px = ((t * (60 + f * 22) + i * 260) % (CW + 80)) - 40, py = 246 - Math.abs(Math.sin(t * 3 + i)) * (12 + f * 3);
         c.save(); c.translate(px, py); c.rotate(t * 4 + i);
-        c.fillStyle = '#fbfaf4'; c.fillRect(-7, -5, 14, 10);
+        rect(c, '#fbfaf4', -7, -5, 14, 10);
         c.restore();
       }
       c.fillStyle = 'rgba(190,170,130,0.35)';
@@ -159,13 +159,13 @@
     if (f >= 6) {
       var hx = 430 + (f >= 7 ? sway(3, 3, 0) - 4 : 0), hy = 262, lean2 = f >= 7 ? -0.18 : -0.08;
       c.save(); c.translate(hx, hy); c.rotate(lean2);
-      c.fillStyle = '#4a6a9a'; c.fillRect(-6, -40, 12, 26);
-      c.fillStyle = '#3a3a4a'; c.fillRect(-6, -14, 5, 14); c.fillRect(1, -14, 5, 14);
+      rect(c, '#4a6a9a', -6, -40, 12, 26);
+      rect(c, '#3a3a4a', -6, -14, 5, 14); c.fillRect(1, -14, 5, 14);
       c.fillStyle = '#f0d0b0'; ell(c, 0, -48, 8, 8);
-      c.strokeStyle = '#3a3a3a'; c.lineWidth = 2; c.beginPath(); c.moveTo(6, -36); c.lineTo(14, -66); c.stroke();
+      c.strokeStyle = '#3a3a3a'; c.lineWidth = 2; pen(c, 6, -36); c.lineTo(14, -66); c.stroke();
       c.save(); c.translate(14, -66); c.rotate(-0.5 + sway(0.25, 7, 1));
       c.fillStyle = '#e8b030';
-      c.beginPath(); c.moveTo(-20, 4); c.quadraticCurveTo(0, f >= 7 ? 10 : -16, 20, 4); c.closePath(); c.fill();
+      pen(c, -20, 4); c.quadraticCurveTo(0, f >= 7 ? 10 : -16, 20, 4); shut(c);
       c.restore();
       c.restore();
     }
@@ -182,12 +182,12 @@
       return [x + len * u * Math.cos(aa), y + len * u * Math.sin(aa) + edge * h + Math.sin(t * sp - u * 5 + edge) * rip * u];
     };
     c.fillStyle = '#e8584a';
-    c.beginPath(); c.moveTo(x, y);
+    pen(c, x, y);
     for (i = 1; i <= n; i++) { var p = pt(i / n, 0); c.lineTo(p[0], p[1]); }
     for (i = n; i >= 0; i--) { var q = pt(i / n, 1); c.lineTo(q[0], q[1]); }
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = 'rgba(0,0,0,0.12)';
-    c.beginPath(); var m0 = pt(0.5, 0), m1 = pt(0.5, 1); c.moveTo(m0[0], m0[1]); c.lineTo(m1[0], m1[1]); var e1 = pt(1, 1), e0 = pt(1, 0); c.lineTo(e1[0], e1[1]); c.lineTo(e0[0], e0[1]); c.closePath(); c.fill();
+    c.beginPath(); var m0 = pt(0.5, 0), m1 = pt(0.5, 1); c.moveTo(m0[0], m0[1]); c.lineTo(m1[0], m1[1]); var e1 = pt(1, 1), e0 = pt(1, 0); c.lineTo(e1[0], e1[1]); c.lineTo(e0[0], e0[1]); shut(c);
   }
 
   /* ------------------------------------------------------------------ */
@@ -330,15 +330,15 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 14, 4);
-        c.fillStyle = '#7a7a80'; c.fillRect(-2, -80, 4, 82);
+        rect(c, '#7a7a80', -2, -80, 4, 82);
         /* the notebook box */
-        c.fillStyle = '#4a7ab0'; c.fillRect(-9, -40, 18, 14);
-        c.fillStyle = '#fbfaf4'; c.fillRect(-6, -37, 12, 8);
-        c.fillStyle = '#4a4a44'; c.fillRect(-4, -35, 8, 1); c.fillRect(-4, -32, 6, 1);
+        rect(c, '#4a7ab0', -9, -40, 18, 14);
+        rect(c, '#fbfaf4', -6, -37, 12, 8);
+        rect(c, '#4a4a44', -4, -35, 8, 1); c.fillRect(-4, -32, 6, 1);
         /* the little vane on top */
-        c.fillStyle = '#3a3a3a'; c.fillRect(-10, -83, 20, 2);
-        c.beginPath(); c.moveTo(10, -85); c.lineTo(14, -82); c.lineTo(10, -79); c.closePath(); c.fill();
-        c.beginPath(); c.moveTo(-10, -82); c.lineTo(-14, -86); c.lineTo(-12, -82); c.lineTo(-14, -78); c.closePath(); c.fill();
+        rect(c, '#3a3a3a', -10, -83, 20, 2);
+        pen(c, 10, -85); c.lineTo(14, -82); c.lineTo(10, -79); shut(c);
+        pen(c, -10, -82); c.lineTo(-14, -86); c.lineTo(-12, -82); c.lineTo(-14, -78); shut(c);
       }
       this._spr = cv;
       return cv;
@@ -362,8 +362,8 @@
         var g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x - 14, sy = y - 54;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 

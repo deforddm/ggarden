@@ -39,7 +39,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the cabbage colour test (585 garden frames) */
@@ -166,19 +166,19 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -13, 44, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14.4, 44, 2);
+        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#a87c50', -22, -13, 44, 4);
+        rect(c, '#c49a68', -22, -14.4, 44, 2);
         /* the tall jar, its four layers from the bottom up */
-        c.fillStyle = 'rgba(225,238,244,0.85)'; c.fillRect(-16, -42, 12, 28);
+        rect(c, 'rgba(225,238,244,0.85)', -16, -42, 12, 28);
         ['#d48a26', '#5cbf56', '#4b9be0', '#efd677'].forEach(function (col, i) {
-          c.fillStyle = col; c.fillRect(-15, -19.5 - i * 5, 10, 5);
+          rect(c, col, -15, -19.5 - i * 5, 10, 5);
         });
         /* four little bottles */
         ['#e7a23a', '#7fd477', '#8cc4f0', '#f6e49a'].forEach(function (col, i) {
           var x = 1 + i * 5;
-          c.fillStyle = 'rgba(225,238,244,0.9)'; c.fillRect(x, -23, 4, 9); c.fillRect(x + 1.2, -26, 1.6, 3);
-          c.fillStyle = col; c.fillRect(x + 0.5, -20, 3, 5.5);
+          rect(c, 'rgba(225,238,244,0.9)', x, -23, 4, 9); c.fillRect(x + 1.2, -26, 1.6, 3);
+          rect(c, col, x + 0.5, -20, 3, 5.5);
         });
       }
       this._spr = cv;
@@ -193,8 +193,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 50;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -345,11 +345,11 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall and the table */
-      c.fillStyle = '#efe6d2'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#efe6d2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,90,0.12)';
       for (i = 0; i < 6; i++) c.fillRect(0, 26 + i * 52, CW, 2);
-      c.fillStyle = '#a87c50'; c.fillRect(0, JBOT + 10, CW, CH - JBOT - 10);
-      c.fillStyle = '#c49a68'; c.fillRect(0, JBOT + 10, CW, 6);
+      rect(c, '#a87c50', 0, JBOT + 10, CW, CH - JBOT - 10);
+      rect(c, '#c49a68', 0, JBOT + 10, CW, 6);
       c.textAlign = 'center'; c.textBaseline = 'middle';
       var ord = this.order(), k = this.settled();
       /* the layers: poured one after another in her order, then each moves to its own place */
@@ -379,12 +379,12 @@
       /* the stream from the bottle while pouring */
       if (v.pourT0 && now - v.pourT0 < POUR * 4) {
         var pi = Math.floor((now - v.pourT0) / POUR), pl = liq(ord[pi]);
-        if (pl) { c.fillStyle = pl.col; c.fillRect(JX - 3, 46, 6, slotY(pi) + LH - 46); }
+        if (pl) { rect(c, pl.col, JX - 3, 46, 6, slotY(pi) + LH - 46); }
       }
       /* the jar */
-      c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(x0 + 10, slotY(3) - 10, 8, LH * 4);
+      rect(c, 'rgba(255,255,255,0.25)', x0 + 10, slotY(3) - 10, 8, LH * 4);
       c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4;
-      c.beginPath(); c.moveTo(x0, 60); c.lineTo(x0, JBOT + 4); c.lineTo(x0 + JW, JBOT + 4); c.lineTo(x0 + JW, 60); c.stroke();
+      pen(c, x0, 60); c.lineTo(x0, JBOT + 4); c.lineTo(x0 + JW, JBOT + 4); c.lineTo(x0 + JW, 60); c.stroke();
       c.fillStyle = 'rgba(60,40,20,0.18)'; ell(c, JX + 4, JBOT + 10, JW / 2 + 8, 6);
       /* a tick or a cross beside each layer, once they have settled */
       if (k >= 1 && ord.length === 4) {
@@ -425,7 +425,7 @@
       }
       /* the stream ends: show the result once it has settled */
       if (!v.shown && v.pourT0 && k >= 1) { v.shown = true; this.render(true); }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     init: function () { this.bind(); }
   };
@@ -435,9 +435,9 @@
   function drawBottle(c, x, y, b) {
     c.fillStyle = 'rgba(225,238,244,0.9)';
     c.fillRect(x - 15, y - 50, 30, 52); c.fillRect(x - 6, y - 64, 12, 16);
-    c.fillStyle = b.bottle; c.fillRect(x - 13, y - 34, 26, 34);
-    c.fillStyle = '#6c7a86'; c.fillRect(x - 7, y - 70, 14, 8);
-    c.fillStyle = '#fffaf0'; c.fillRect(x - 14, y - 28, 28, 15);
+    rect(c, b.bottle, x - 13, y - 34, 26, 34);
+    rect(c, '#6c7a86', x - 7, y - 70, 14, 8);
+    rect(c, '#fffaf0', x - 14, y - 28, 28, 15);
     c.fillStyle = '#4a3420'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(b.id === 'soap' ? 'Washing' : b.name.split(' ')[0], x, y - 20.5);
   }
@@ -450,8 +450,8 @@
       c.fillStyle = '#d0384a'; ell(c, x, y, 6, 6);
       c.fillStyle = 'rgba(255,255,255,0.6)'; ell(c, x - 2, y - 2, 2, 2);
     } else {
-      c.fillStyle = '#ffffff'; c.fillRect(x - 8, y - 5, 16, 10);
-      c.fillStyle = 'rgba(160,170,180,0.6)'; c.fillRect(x - 8, y + 3, 16, 2);
+      rect(c, '#ffffff', x - 8, y - 5, 16, 10);
+      rect(c, 'rgba(160,170,180,0.6)', x - 8, y + 3, 16, 2);
     }
   }
   void LY;

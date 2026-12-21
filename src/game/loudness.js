@@ -34,7 +34,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the circuit symbols */
@@ -153,13 +153,13 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = '#c0392b'; c.fillRect(-18, -26, 16, 12);
+        rect(c, '#c0392b', -18, -26, 16, 12);
         c.fillStyle = '#f4ead8'; ell(c, -10, -26, 8, 2.6);
-        c.fillStyle = '#e8c070'; c.fillRect(-11, -27, 1, 1); c.fillRect(-18, -19, 16, 1.2);
-        c.strokeStyle = '#6a5030'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-4, -34); c.lineTo(-9, -28); c.stroke();
-        c.strokeStyle = '#555'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
-        c.fillStyle = '#3a4a5a'; c.fillRect(10, -36, 8, 11);
-        c.fillStyle = '#7ad07a'; c.fillRect(12, -31, 4, 4);
+        rect(c, '#e8c070', -11, -27, 1, 1); c.fillRect(-18, -19, 16, 1.2);
+        c.strokeStyle = '#6a5030'; c.lineWidth = 0.9; pen(c, -4, -34); c.lineTo(-9, -28); c.stroke();
+        c.strokeStyle = '#555'; c.lineWidth = 0.7; pen(c, 12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
+        rect(c, '#3a4a5a', 10, -36, 8, 11);
+        rect(c, '#7ad07a', 12, -31, 4, 4);
         c.strokeStyle = 'rgba(80,80,120,0.45)'; c.lineWidth = 0.6;
         for (var r = 4; r <= 10; r += 3) { c.beginPath(); c.arc(-10, -28, r, -1.2, -0.2); c.stroke(); }
       }
@@ -173,8 +173,8 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
-      c.fillStyle = '#eef0e4'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#c8b090'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#eef0e4', 0, 0, CW, CH);
+      rect(c, '#c8b090', 0, FLOOR, CW, CH - FLOOR);
       /* which try is on show: the one running, else the next, else the last one done */
       var T = v.run || (v.stage === 'guess' ? this.nextTry() : null), t = -1;
       if (!T && v.last) T = tryOf(v.last);
@@ -193,40 +193,40 @@
         c.beginPath(); c.arc(DX, DY - 30, rr, -1.1, 1.1); c.stroke();
       }
       /* the drum on its stand */
-      c.fillStyle = '#6a5040'; c.fillRect(DX - 4, DY + 30, 8, FLOOR - DY - 30); c.fillRect(DX - 30, FLOOR - 6, 60, 6);
-      c.fillStyle = '#c0392b'; c.fillRect(DX - 46, DY - 30, 92, 60);
-      c.fillStyle = '#e8c070'; c.fillRect(DX - 46, DY - 30, 92, 6); c.fillRect(DX - 46, DY + 24, 92, 6);
+      rect(c, '#6a5040', DX - 4, DY + 30, 8, FLOOR - DY - 30); c.fillRect(DX - 30, FLOOR - 6, 60, 6);
+      rect(c, '#c0392b', DX - 46, DY - 30, 92, 60);
+      rect(c, '#e8c070', DX - 46, DY - 30, 92, 6); c.fillRect(DX - 46, DY + 24, 92, 6);
       c.strokeStyle = '#e8c070'; c.lineWidth = 2;
-      for (i = 0; i < 4; i++) { c.beginPath(); c.moveTo(DX - 40 + i * 26, DY - 24); c.lineTo(DX - 27 + i * 26, DY + 24); c.stroke(); }
+      for (i = 0; i < 4; i++) { pen(c, DX - 40 + i * 26, DY - 24); c.lineTo(DX - 27 + i * 26, DY + 24); c.stroke(); }
       c.fillStyle = '#f4ead8'; ell(c, DX, DY - 30, 46, 10 - (hit ? 3 * P.h : 0));
       /* the stick, red once swapped */
       var sa = hit ? 0.15 : -0.5 - 0.35 * P.h;
       c.save(); c.translate(DX + 70, DY - 80); c.rotate(sa);
       c.strokeStyle = P.red > 0.5 ? '#c0392b' : '#b08a5a'; c.lineWidth = 6; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(-58, 46); c.stroke();
+      pen(c, 0, 0); c.lineTo(-58, 46); c.stroke();
       c.fillStyle = P.red > 0.5 ? '#8a1a1a' : '#8a6440'; ell(c, -60, 48, 7, 7);
       c.restore();
       /* the cardboard box, coming down over the drum */
       if (P.box > 0) {
         var by = DY - 50 - (1 - P.box) * 170;
-        c.fillStyle = '#c89a5a'; c.fillRect(DX - 56, by, 112, FLOOR - 6 - by > 0 ? Math.min(140, FLOOR - 6 - by) : 0);
+        rect(c, '#c89a5a', DX - 56, by, 112, FLOOR - 6 - by > 0 ? Math.min(140, FLOOR - 6 - by) : 0);
         c.strokeStyle = '#8a6430'; c.lineWidth = 2; c.strokeRect(DX - 56, by, 112, Math.min(140, FLOOR - 6 - by));
-        c.beginPath(); c.moveTo(DX - 56, by + 20); c.lineTo(DX + 56, by + 20); c.stroke();
+        pen(c, DX - 56, by + 20); c.lineTo(DX + 56, by + 20); c.stroke();
       }
       /* the sound meter on its tripod, with its bar */
       var mx = Math.round(P.m);
       c.strokeStyle = '#555'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(mx - 22, FLOOR); c.lineTo(mx, DY - 10); c.lineTo(mx + 22, FLOOR); c.moveTo(mx, FLOOR); c.lineTo(mx, DY - 10); c.stroke();
+      pen(c, mx - 22, FLOOR); c.lineTo(mx, DY - 10); c.lineTo(mx + 22, FLOOR); c.moveTo(mx, FLOOR); c.lineTo(mx, DY - 10); c.stroke();
       c.fillStyle = '#3a4a5a'; GG.roundRect(c, mx - 30, DY - 130, 60, 120, 8); c.fill();
-      c.fillStyle = '#1a2430'; c.fillRect(mx - 18, DY - 118, 36, 96);
+      rect(c, '#1a2430', mx - 18, DY - 118, 36, 96);
       var bh = 92 * L * (hit ? 1 : 0.85), bh0 = 92 * L0;
-      c.fillStyle = L > 0.66 ? '#e05a3a' : L > 0.33 ? '#e0b03a' : '#6ac06a'; c.fillRect(mx - 15, DY - 24 - bh, 30, bh);
-      if (t >= 0) { c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2; c.setLineDash ? c.setLineDash([4, 3]) : 0; c.beginPath(); c.moveTo(mx - 18, DY - 24 - bh0); c.lineTo(mx + 18, DY - 24 - bh0); c.stroke(); if (c.setLineDash) c.setLineDash([]); }
+      rect(c, L > 0.66 ? '#e05a3a' : L > 0.33 ? '#e0b03a' : '#6ac06a', mx - 15, DY - 24 - bh, 30, bh);
+      if (t >= 0) { c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2; c.setLineDash ? c.setLineDash([4, 3]) : 0; pen(c, mx - 18, DY - 24 - bh0); c.lineTo(mx + 18, DY - 24 - bh0); c.stroke(); if (c.setLineDash) c.setLineDash([]); }
       c.fillStyle = '#e8eef4'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText('meter', mx, FLOOR + 22);
       c.fillText('drum', DX, FLOOR + 22);
       /* how far apart they are */
-      c.strokeStyle = 'rgba(90,70,50,0.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(DX + 50, FLOOR + 44); c.lineTo(mx - 30, FLOOR + 44); c.stroke();
+      c.strokeStyle = 'rgba(90,70,50,0.6)'; c.lineWidth = 2; pen(c, DX + 50, FLOOR + 44); c.lineTo(mx - 30, FLOOR + 44); c.stroke();
       c.fillStyle = 'rgba(90,70,50,0.8)'; c.font = '700 15px Nunito, sans-serif'; c.fillText('distance', (DX + 50 + mx - 30) / 2, FLOOR + 58);
       if (t >= 0 && f >= 1) {
         var said = this.got()[T.id], ok = said === T.ans, word = T.ans === 'louder' ? 'It sounded louder' : T.ans === 'quieter' ? 'It sounded quieter' : 'It sounded just the same';
@@ -244,7 +244,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     }
   };
   GG.pickTable(LD, {

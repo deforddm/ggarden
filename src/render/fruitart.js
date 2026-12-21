@@ -4,6 +4,8 @@
    tree or a bush out in the garden. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   function ell(c, x, y, rx, ry, rot) {
     c.beginPath();
@@ -12,20 +14,19 @@
   }
   function stem(c, x, y, len, col, lean) {
     c.strokeStyle = col; c.lineWidth = 1.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x, y);
+    pen(c, x, y);
     c.quadraticCurveTo(x + (lean || 0), y - len * 0.6, x + (lean || 0) * 1.4, y - len);
     c.stroke();
   }
   function leafAt(c, x, y, r, col, rot) {
     c.save(); c.translate(x, y); c.rotate(rot || 0);
     c.fillStyle = col;
-    c.beginPath();
-    c.moveTo(0, 0);
+    pen(c, 0, 0);
     c.quadraticCurveTo(r * 0.9, -r * 0.7, r * 2, 0);
     c.quadraticCurveTo(r * 0.9, r * 0.7, 0, 0);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = GG.shade(col, -0.25); c.lineWidth = 0.5;
-    c.beginPath(); c.moveTo(0.2, 0); c.lineTo(r * 1.8, 0); c.stroke();
+    pen(c, 0.2, 0); c.lineTo(r * 1.8, 0); c.stroke();
     c.restore();
   }
   /* '#rrggbb' -> 'rgba(r,g,b,al)', for soft blushes and blooms */
@@ -49,11 +50,10 @@
     stem(c, 0, -7, 5, '#6a4a2a', 0.6);
     leafAt(c, 0.8, -10.4, 2.6, a.leaf, -0.5);
     c.fillStyle = a.skin2;
-    c.beginPath();
-    c.moveTo(0, -7.4);
+    pen(c, 0, -7.4);
     c.bezierCurveTo(-9, -8.6, -9.6, 5, -0.2, 8.6);
     c.bezierCurveTo(9.4, 5, 8.8, -8.6, 0, -7.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = a.skin;
     ell(c, -0.8, -0.4, 7.2, 7.4);
     if (a.speck) {
@@ -73,16 +73,14 @@
     stem(c, 0.4, -9, 5, '#6a4a2a', 0.3);
     leafAt(c, 1, -12.4, 2.4, a.leaf, -0.45);
     c.fillStyle = a.skin2;
-    c.beginPath();
-    c.moveTo(0, -9.4);
+    pen(c, 0, -9.4);
     c.bezierCurveTo(-4.4, -8.4, -4, -1.4, -6.4, 2.4);
     c.bezierCurveTo(-8.4, 7.4, -4, 10.4, 0, 10.4);
     c.bezierCurveTo(4, 10.4, 8.4, 7.4, 6.4, 2.4);
     c.bezierCurveTo(4, -1.4, 4.4, -8.4, 0, -9.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.save();
-    c.beginPath();
-    c.moveTo(0, -9.4);
+    pen(c, 0, -9.4);
     c.bezierCurveTo(-4.4, -8.4, -4, -1.4, -6.4, 2.4);
     c.bezierCurveTo(-8.4, 7.4, -4, 10.4, 0, 10.4);
     c.bezierCurveTo(4, 10.4, 8.4, 7.4, 6.4, 2.4);
@@ -100,8 +98,8 @@
   F.cherry = function (c, a, t) {
     var sway = Math.sin(t * 1.6) * 0.6;
     c.strokeStyle = '#7a9a4a'; c.lineWidth = 1.1; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, -12); c.quadraticCurveTo(-3, -6, -4.4 + sway, -0.6); c.stroke();
-    c.beginPath(); c.moveTo(0, -12); c.quadraticCurveTo(3.4, -5, 4.8 - sway, 2.4); c.stroke();
+    pen(c, 0, -12); c.quadraticCurveTo(-3, -6, -4.4 + sway, -0.6); c.stroke();
+    pen(c, 0, -12); c.quadraticCurveTo(3.4, -5, 4.8 - sway, 2.4); c.stroke();
     leafAt(c, 0.4, -12.6, 2.6, a.leaf, -0.7);
     [[-4.4 + sway, 2.6, 4.2], [4.8 - sway, 5.6, 4.6]].forEach(function (p) {
       if (a.blush) {
@@ -126,13 +124,13 @@
   /* a little drooping bunch of round berries */
   F.berry = function (c, a, t) {
     c.strokeStyle = '#7a6a4a'; c.lineWidth = 1; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -5); c.stroke();
+    pen(c, 0, -12); c.lineTo(0, -5); c.stroke();
     leafAt(c, 0.4, -11.6, 2.6, a.leaf, -0.6);
     leafAt(c, -0.4, -9.4, 2.2, a.leaf, Math.PI + 0.6);
     var spots = [[-4.4, -1.4, 3.4], [4.2, -0.4, 3.2], [-1.4, 4.6, 3.6], [3, 6.4, 2.9], [-5, 5.4, 2.6]];
     spots.forEach(function (p, i) {
       c.strokeStyle = '#7a6a4a'; c.lineWidth = 0.8;
-      c.beginPath(); c.moveTo(0, -5); c.lineTo(p[0], p[1] - p[2]); c.stroke();
+      pen(c, 0, -5); c.lineTo(p[0], p[1] - p[2]); c.stroke();
       c.fillStyle = a.skin2; ell(c, p[0], p[1], p[2], p[2]);
       c.fillStyle = a.skin; ell(c, p[0] - 0.3, p[1] - 0.4, p[2] * 0.82, p[2] * 0.8);
       if (a.crown) {
@@ -159,8 +157,7 @@
   F.spike = function (c, a, t) {
     var sway = Math.sin(t * 1.4) * 0.8;
     c.strokeStyle = '#6a7a3a'; c.lineWidth = 1.1; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(0, -12);
+    pen(c, 0, -12);
     c.quadraticCurveTo(sway, -2, sway * 1.6, 10.4);
     c.stroke();
     leafAt(c, 0.6, -12.2, 2.8, a.leaf, -0.5);
@@ -170,7 +167,7 @@
       var x = sway * f * 1.6 + (i % 2 ? 2.6 : -2.6) * (1 - f * 0.45);
       var r = 2.5 - f * 0.9;
       c.strokeStyle = '#6a7a3a'; c.lineWidth = 0.7;
-      c.beginPath(); c.moveTo(sway * f * 1.4, y - 1); c.lineTo(x, y); c.stroke();
+      pen(c, sway * f * 1.4, y - 1); c.lineTo(x, y); c.stroke();
       c.fillStyle = a.skin2; ell(c, x, y, r, r);
       c.fillStyle = a.skin; ell(c, x - 0.25, y - 0.3, r * 0.8, r * 0.78);
       c.fillStyle = 'rgba(255,255,255,0.28)';
@@ -189,8 +186,7 @@
     /* the little crown of dried sepals */
     c.strokeStyle = '#7a6a4a'; c.lineWidth = 0.85; c.lineCap = 'round';
     for (var i = -2; i <= 2; i++) {
-      c.beginPath();
-      c.moveTo(i * 0.9, 6.6);
+      pen(c, i * 0.9, 6.6);
       c.lineTo(i * 2.4, 10.4);
       c.stroke();
     }
@@ -204,7 +200,7 @@
   F.bramble = function (c, a, t) {
     var thimble = !!a.thimble;
     c.strokeStyle = '#7a8f42'; c.lineWidth = 1.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, -12.6); c.quadraticCurveTo(-0.8, -11, 0, -9.2); c.stroke();
+    pen(c, 0, -12.6); c.quadraticCurveTo(-0.8, -11, 0, -9.2); c.stroke();
     /* a solid body behind, so the gaps between the beads are not sky */
     c.fillStyle = GG.shade(a.skin2, -0.3);
     ell(c, 0, thimble ? -0.4 : 0.4, thimble ? 5.9 : 6.8, thimble ? 8.2 : 9.2);
@@ -239,7 +235,7 @@
       for (var h = 0; h < 11; h++) {
         var ang = h / 11 * Math.PI * 2;
         var hx = Math.cos(ang) * 5.4, hy = -0.4 + Math.sin(ang) * 7.6;
-        c.beginPath(); c.moveTo(hx, hy);
+        pen(c, hx, hy);
         c.lineTo(hx * 1.2, -0.4 + (hy + 0.4) * 1.16); c.stroke();
       }
     }
@@ -250,10 +246,10 @@
   F.strig = function (c, a, t) {
     var sway = Math.sin(t * 1.3) * 0.7;
     c.strokeStyle = '#7a6a52'; c.lineWidth = 1.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-9.6, -11.4); c.quadraticCurveTo(0, -9.4, 9.6, -12.2); c.stroke();
+    pen(c, -9.6, -11.4); c.quadraticCurveTo(0, -9.4, 9.6, -12.2); c.stroke();
     leafAt(c, 4.6, -12.4, 2.4, a.leaf, -0.75);
     c.strokeStyle = '#8a9a52'; c.lineWidth = 0.9;
-    c.beginPath(); c.moveTo(-1.4, -10.2);
+    pen(c, -1.4, -10.2);
     c.quadraticCurveTo(sway - 1, -1, sway * 1.6 + 0.6, 10.6);
     c.stroke();
     for (var i = 0; i < 8; i++) {
@@ -264,7 +260,7 @@
       var by = sy + 1.5;
       var r = 3.1 - f * 0.7;
       c.strokeStyle = '#8a9a52'; c.lineWidth = 0.6;
-      c.beginPath(); c.moveTo(sx, sy); c.lineTo(bx, by - r * 0.85); c.stroke();
+      pen(c, sx, sy); c.lineTo(bx, by - r * 0.85); c.stroke();
       c.fillStyle = a.skin2; ell(c, bx, by, r, r);
       c.fillStyle = a.skin; ell(c, bx, by, r * 0.84, r * 0.84);
       c.fillStyle = GG.shade(a.skin, 0.42);
@@ -283,7 +279,7 @@
      this one is a "careful". */
   F.goose = function (c, a, t) {
     c.strokeStyle = '#7a6a52'; c.lineWidth = 1.5; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-11.4, -10.2); c.quadraticCurveTo(0, -8.4, 11.4, -11.2); c.stroke();
+    pen(c, -11.4, -10.2); c.quadraticCurveTo(0, -8.4, 11.4, -11.2); c.stroke();
     /* a small crinkly maple-shaped leaf, with a stiff spine right beside it */
     c.fillStyle = a.leaf;
     c.beginPath();
@@ -293,13 +289,13 @@
       var lx = -8.2 + Math.cos(la) * lr, ly = -13.4 + Math.sin(la) * lr;
       if (q === 0) c.moveTo(lx, ly); else c.lineTo(lx, ly);
     }
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = '#efe2b4'; c.lineWidth = 1.1;
-    c.beginPath(); c.moveTo(-4.4, -9.4); c.lineTo(-6.6, -13.6); c.stroke();
-    c.beginPath(); c.moveTo(-4.4, -9.4); c.lineTo(-2.2, -13.4); c.stroke();
+    pen(c, -4.4, -9.4); c.lineTo(-6.6, -13.6); c.stroke();
+    pen(c, -4.4, -9.4); c.lineTo(-2.2, -13.4); c.stroke();
     c.strokeStyle = '#8a9a52'; c.lineWidth = 0.9;
-    c.beginPath(); c.moveTo(5.6, -9.4); c.lineTo(5.4, -6.2); c.stroke();
-    c.beginPath(); c.moveTo(-1.2, -8.8); c.lineTo(-1.4, -3.6); c.stroke();
+    pen(c, 5.6, -9.4); c.lineTo(5.4, -6.2); c.stroke();
+    pen(c, -1.2, -8.8); c.lineTo(-1.4, -3.6); c.stroke();
 
     function one(bx, by, rx, ry) {
       c.fillStyle = GG.shade(a.skin2, -0.32); ell(c, bx, by, rx * 1.1, ry * 1.1);
@@ -309,8 +305,7 @@
       ell(c, bx - rx * 0.06, by + ry * 0.14, rx * 0.58, ry * 0.56);
       c.strokeStyle = 'rgba(104,132,44,0.55)'; c.lineWidth = 0.55;
       for (var v = -2; v <= 2; v++) {
-        c.beginPath();
-        c.moveTo(bx + v * rx * 0.13, by - ry * 0.9);
+        pen(c, bx + v * rx * 0.13, by - ry * 0.9);
         c.quadraticCurveTo(bx + v * rx * 0.55, by, bx + v * rx * 0.15, by + ry * 0.9);
         c.stroke();
       }
@@ -320,8 +315,7 @@
       /* the little dried tuft on the bottom end */
       c.strokeStyle = '#9a8f66'; c.lineWidth = 0.6;
       for (var k = -1; k <= 1; k++) {
-        c.beginPath();
-        c.moveTo(bx + k * 0.5, by + ry * 0.92);
+        pen(c, bx + k * 0.5, by + ry * 0.92);
         c.lineTo(bx + k * 1.6, by + ry * 1.34);
         c.stroke();
       }
@@ -337,17 +331,16 @@
   F.straw = function (c, a, t) {
     var sway = Math.sin(t * 1.2) * 0.6;
     c.strokeStyle = '#7a9a4a'; c.lineWidth = 1.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-5.4, -12.8);
+    pen(c, -5.4, -12.8);
     c.quadraticCurveTo(-1.6 + sway, -11.2, 0.2 + sway * 0.4, -7.2);
     c.stroke();
     c.save();
     c.translate(sway * 0.3, 0);
     c.fillStyle = a.skin2;
-    c.beginPath();
-    c.moveTo(0, -7.2);
+    pen(c, 0, -7.2);
     c.bezierCurveTo(-8.2, -8.6, -8.6, 2.4, 0, 11);
     c.bezierCurveTo(8.6, 2.4, 8.2, -8.6, 0, -7.2);
-    c.closePath(); c.fill();
+    shut(c);
     c.save(); c.clip();
     c.fillStyle = a.skin; ell(c, -0.6, 0, 7.2, 9.4);
     c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, -3.4, -2.4, 1.9, 3.2, -0.4);
@@ -375,19 +368,18 @@
   F.nightshade = function (c, a, t) {
     var sway = Math.sin(t * 1.25) * 0.8;
     c.strokeStyle = '#6a7a4a'; c.lineWidth = 1.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-9.4, -13);
+    pen(c, -9.4, -13);
     c.quadraticCurveTo(-3, -11.6, -1.4 + sway * 0.3, -6.4);
     c.stroke();
     var fx = -7.8, fy = -10.4;
     c.fillStyle = '#7c4fbe';
     for (var k = 0; k < 5; k++) {
       var ang = -Math.PI / 2 + k / 5 * Math.PI * 2;
-      c.beginPath();
-      c.moveTo(fx, fy);
+      pen(c, fx, fy);
       c.lineTo(fx + Math.cos(ang - 0.34) * 3.5, fy + Math.sin(ang - 0.34) * 3.5);
       c.lineTo(fx + Math.cos(ang) * 5.4, fy + Math.sin(ang) * 5.4);
       c.lineTo(fx + Math.cos(ang + 0.34) * 3.5, fy + Math.sin(ang + 0.34) * 3.5);
-      c.closePath(); c.fill();
+      shut(c);
     }
     c.fillStyle = '#f2c62e'; ell(c, fx + 0.6, fy + 0.9, 1.5, 2.4, 0.3);
     var mix = ['#d81f28', '#e2892a', '#7fae46', '#d81f28', '#8fbb4e', '#e08a2c', '#c41a24'];
@@ -396,8 +388,7 @@
     spots.forEach(function (p, i) {
       var col = mix[i % mix.length];
       c.strokeStyle = '#6a7a4a'; c.lineWidth = 0.7;
-      c.beginPath();
-      c.moveTo(-1.4 + sway * 0.3, -6.4);
+      pen(c, -1.4 + sway * 0.3, -6.4);
       c.lineTo(p[0], p[1] - p[2] * 0.9);
       c.stroke();
       c.fillStyle = GG.shade(col, -0.32); ell(c, p[0], p[1], p[2] * 0.94, p[2] * 1.16);
@@ -416,8 +407,7 @@
     stem(c, 0, -6.6, 3.4, '#6a4a2a', 0.3);
     /* peach leaves are long and thin */
     leafAt(c, 0.6, -9, 3.4, a.leaf, -0.35);
-    c.beginPath();
-    c.moveTo(0, -6.6);
+    pen(c, 0, -6.6);
     c.bezierCurveTo(-4.4, -9.4, -9.2, -6.2, -9, 0.6);
     c.bezierCurveTo(-8.8, 6.8, -4.2, 9.6, 0, 9.6);
     c.bezierCurveTo(4.6, 9.6, 9.2, 6.4, 9, 0.2);
@@ -429,16 +419,16 @@
     g.addColorStop(0, rgba(a.skin2, 0.95));
     g.addColorStop(0.5, rgba(a.skin2, 0.6));
     g.addColorStop(1, rgba(a.skin2, 0));
-    c.fillStyle = g; c.fillRect(-10, -10, 20, 20);
+    rect(c, g, -10, -10, 20, 20);
     c.fillStyle = 'rgba(80,30,10,0.12)'; ell(c, 1.4, 5.4, 9, 5.4);
     /* the fuzz: a soft pale halo all round the edge */
     c.strokeStyle = 'rgba(255,236,214,0.5)'; c.lineWidth = 1.4; c.stroke();
     c.restore();
     /* the cleft */
     c.strokeStyle = rgba(a.skin2, 0.9); c.lineWidth = 0.9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0.2, -6.2); c.bezierCurveTo(5.4, -3, 5.6, 3.6, 2.4, 9.2); c.stroke();
+    pen(c, 0.2, -6.2); c.bezierCurveTo(5.4, -3, 5.6, 3.6, 2.4, 9.2); c.stroke();
     c.strokeStyle = 'rgba(255,232,200,0.45)'; c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(-0.6, -5.8); c.bezierCurveTo(4.2, -2.8, 4.4, 3.4, 1.4, 8.8); c.stroke();
+    pen(c, -0.6, -5.8); c.bezierCurveTo(4.2, -2.8, 4.4, 3.4, 1.4, 8.8); c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.26)';
     ell(c, -4, -2.4, 2.4, 3.2, -0.4);
     c.fillStyle = GG.shade(a.skin2, -0.35); ell(c, 0, -6.4, 0.9, 0.7);
@@ -456,7 +446,7 @@
     c.fillStyle = 'rgba(210,210,236,0.22)';
     for (var i = 0; i < 7; i++) ell(c, -3.4 + (i * 2.3) % 6, -5 + (i * 3.7) % 11, 1.3, 0.9, 0.4);
     c.strokeStyle = rgba(a.skin2, 0.9); c.lineWidth = 0.8; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0.4, -8); c.bezierCurveTo(4.6, -4, 4.8, 5, 1.8, 10.2); c.stroke();
+    pen(c, 0.4, -8); c.bezierCurveTo(4.6, -4, 4.8, 5, 1.8, 10.2); c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.4)'; ell(c, -3, -3.6, 1.3, 2.6, -0.2);
   };
 
@@ -464,10 +454,10 @@
   F.grapes = function (c, a, t) {
     var sway = Math.sin(t * 1.2) * 0.5;
     c.strokeStyle = '#6a5a3a'; c.lineWidth = 1.3; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-1, -13); c.quadraticCurveTo(0, -11, 0, -8.4); c.stroke();
+    pen(c, -1, -13); c.quadraticCurveTo(0, -11, 0, -8.4); c.stroke();
     /* the curly tendril */
     c.strokeStyle = '#8aa04a'; c.lineWidth = 0.7;
-    c.beginPath(); c.moveTo(-0.4, -11.4);
+    pen(c, -0.4, -11.4);
     c.bezierCurveTo(-4, -12.6, -7, -11.4, -7, -9);
     c.bezierCurveTo(-7, -7.4, -5, -7.2, -4.8, -8.6);
     c.bezierCurveTo(-4.6, -9.6, -6, -9.8, -6, -8.8);
@@ -481,9 +471,9 @@
       var lx = 4.6 + Math.cos(la) * lr, ly = -11.2 + Math.sin(la) * lr;
       if (q === 0) c.moveTo(lx, ly); else c.lineTo(lx, ly);
     }
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = GG.shade(a.leaf, -0.25); c.lineWidth = 0.4;
-    c.beginPath(); c.moveTo(4.6, -11.2); c.lineTo(4.6, -14.2);
+    pen(c, 4.6, -11.2); c.lineTo(4.6, -14.2);
     c.moveTo(4.6, -11.2); c.lineTo(7.4, -12); c.moveTo(4.6, -11.2); c.lineTo(2, -12.4); c.stroke();
     var rows = [[-6.4, 4], [-2.4, 4], [1.4, 3], [5, 3], [8.4, 2], [11.4, 1]];
     var r = 2.35;
@@ -509,7 +499,7 @@
     [[-5.4, -13], [-2, -14], [1.8, -14], [5.2, -12.6], [0, -13.6]].forEach(function (p, i) {
       var tx = p[0] + sway, ty = p[1];
       c.lineWidth = 0.9; c.strokeStyle = GG.shade(a.leaf, -0.12);
-      c.beginPath(); c.moveTo(0, -4.6); c.quadraticCurveTo(p[0] * 0.3, -9, tx, ty); c.stroke();
+      pen(c, 0, -4.6); c.quadraticCurveTo(p[0] * 0.3, -9, tx, ty); c.stroke();
       c.fillStyle = a.leaf;
       for (var k = 1; k <= 3; k++) {
         var f = 0.35 + k * 0.2;
@@ -520,8 +510,7 @@
       ell(c, tx, ty, 0.9, 1.3);
     });
     /* the root */
-    c.beginPath();
-    c.moveTo(-4.8, -4.4);
+    pen(c, -4.8, -4.4);
     c.bezierCurveTo(-5.2, 1, -2, 7, 0.2, 12.8);
     c.bezierCurveTo(2, 7, 5.2, 1, 4.8, -4.4);
     c.quadraticCurveTo(0, -6.4, -4.8, -4.4);
@@ -536,7 +525,7 @@
     [[-2.2, -1.6, 4.4], [0.6, 1.8, 4], [3.2, -1.4, 3.4], [5.8, 1.2, 2.8], [8.4, -0.6, 1.8]]
       .forEach(function (rg) {
         var hw = rg[2] * 0.5;
-        c.beginPath(); c.moveTo(rg[1] - hw, rg[0]); c.quadraticCurveTo(rg[1], rg[0] + 0.7, rg[1] + hw, rg[0]); c.stroke();
+        pen(c, rg[1] - hw, rg[0]); c.quadraticCurveTo(rg[1], rg[0] + 0.7, rg[1] + hw, rg[0]); c.stroke();
       });
     c.fillStyle = GG.shade(a.leaf, -0.2); ell(c, 0, -5, 2.4, 0.9);
   };
@@ -546,21 +535,20 @@
     var sway = Math.sin(t * 1.5) * 0.5;
     [[-4.8, -13, -0.5], [0.4, -14, 0], [5, -12.6, 0.5]].forEach(function (p) {
       c.strokeStyle = GG.shade(a.skin, -0.15); c.lineWidth = 0.8; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(0, -3.6); c.lineTo(p[0] * 0.5 + sway, -8); c.stroke();
+      pen(c, 0, -3.6); c.lineTo(p[0] * 0.5 + sway, -8); c.stroke();
       c.save(); c.translate(p[0] * 0.5 + sway, -8); c.rotate(p[2] - Math.PI / 2);
       c.fillStyle = a.leaf;
-      c.beginPath(); c.moveTo(0, 0);
+      pen(c, 0, 0);
       c.bezierCurveTo(2, -3.4, 7, -3.2, 6.8, 0);
       c.bezierCurveTo(7, 3.2, 2, 3.4, 0, 0); c.fill();
       c.strokeStyle = GG.shade(a.leaf, -0.25); c.lineWidth = 0.45;
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(6, 0); c.stroke();
+      pen(c, 0, 0); c.lineTo(6, 0); c.stroke();
       c.restore();
     });
     /* the white tail */
     c.strokeStyle = a.skin2; c.lineWidth = 1; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, 7); c.quadraticCurveTo(0.2, 10.6, 1.6, 13.4); c.stroke();
-    c.beginPath();
-    c.moveTo(0, -3.8);
+    pen(c, 0, 7); c.quadraticCurveTo(0.2, 10.6, 1.6, 13.4); c.stroke();
+    pen(c, 0, -3.8);
     c.bezierCurveTo(-8.4, -4.6, -8.2, 5.4, 0, 8.4);
     c.bezierCurveTo(8.2, 5.4, 8.4, -4.6, 0, -3.8);
     c.closePath();
@@ -607,17 +595,16 @@
   F.onion = function (c, a, t) {
     var sway = Math.sin(t * 1.4) * 0.5;
     c.strokeStyle = GG.shade(a.leaf, -0.1); c.lineWidth = 1.6; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-0.3, -6); c.quadraticCurveTo(-1.4, -10, -3 + sway, -13.6); c.stroke();
+    pen(c, -0.3, -6); c.quadraticCurveTo(-1.4, -10, -3 + sway, -13.6); c.stroke();
     c.strokeStyle = a.leaf;
-    c.beginPath(); c.moveTo(0.3, -6); c.quadraticCurveTo(1.6, -10.4, 3.6 + sway, -13); c.stroke();
+    pen(c, 0.3, -6); c.quadraticCurveTo(1.6, -10.4, 3.6 + sway, -13); c.stroke();
     /* the dry roots */
     c.strokeStyle = '#b89a6a'; c.lineWidth = 0.55;
     for (var k = -3; k <= 3; k++) {
-      c.beginPath(); c.moveTo(k * 0.6, 8.6);
+      pen(c, k * 0.6, 8.6);
       c.quadraticCurveTo(k * 1.2, 10.6, k * 1.6 + (k % 2) * 0.6, 12.6); c.stroke();
     }
-    c.beginPath();
-    c.moveTo(0, -7.4);
+    pen(c, 0, -7.4);
     c.bezierCurveTo(1.2, -5, 9.8, -5.2, 9.6, 1.6);
     c.bezierCurveTo(9.4, 7.6, 4, 9.6, 0, 9.6);
     c.bezierCurveTo(-4, 9.6, -9.4, 7.6, -9.6, 1.6);
@@ -629,7 +616,7 @@
     /* the papery lines of the skin */
     c.strokeStyle = rgba(a.skin2, 0.75); c.lineWidth = 0.5;
     [-5.6, -2.8, 0, 2.8, 5.6].forEach(function (x) {
-      c.beginPath(); c.moveTo(0, -6.8);
+      pen(c, 0, -6.8);
       c.bezierCurveTo(x * 1.5, -3, x * 1.5, 5.6, x * 0.25, 9.6); c.stroke();
     });
     c.fillStyle = 'rgba(255,255,244,0.5)'; ell(c, -4.6, -0.4, 1.7, 3.4, 0.3);
@@ -644,18 +631,17 @@
     /* the silk */
     c.strokeStyle = '#9a6a32'; c.lineWidth = 0.55; c.lineCap = 'round';
     for (var k = -3; k <= 3; k++) {
-      c.beginPath(); c.moveTo(k * 0.4, -10.6);
+      pen(c, k * 0.4, -10.6);
       c.quadraticCurveTo(k * 1.2, -12.4, k * 1.4 + sway + (k % 2) * 0.8, -14);
       c.stroke();
     }
     c.strokeStyle = '#c8964a'; c.lineWidth = 0.45;
     for (var j = -2; j <= 2; j++) {
-      c.beginPath(); c.moveTo(j * 0.5, -10.6);
+      pen(c, j * 0.5, -10.6);
       c.quadraticCurveTo(j * 1.4 - 0.6, -12, j * 1.8 + sway, -13.2); c.stroke();
     }
     /* the ear */
-    c.beginPath();
-    c.moveTo(0, -11);
+    pen(c, 0, -11);
     c.bezierCurveTo(3.6, -11, 4.8, -4, 4.6, 2);
     c.bezierCurveTo(4.4, 7, 3, 10, 0, 10);
     c.bezierCurveTo(-3, 10, -4.4, 7, -4.6, 2);
@@ -676,13 +662,12 @@
     /* the husk leaves, peeled back and flaring out at the bottom */
     function husk(side, spread, tipY, col) {
       c.fillStyle = col;
-      c.beginPath();
-      c.moveTo(side * 0.8, 13.4);
+      pen(c, side * 0.8, 13.4);
       c.bezierCurveTo(side * (spread * 0.8), 12, side * (spread + 1.2), 4, side * spread, tipY);
       c.bezierCurveTo(side * (spread - 2.8), tipY + 3.6, side * 4, 7, 0, 12.6);
-      c.closePath(); c.fill();
+      shut(c);
       c.strokeStyle = GG.shade(col, 0.28); c.lineWidth = 0.45;
-      c.beginPath(); c.moveTo(side * 0.8, 12.6);
+      pen(c, side * 0.8, 12.6);
       c.quadraticCurveTo(side * (spread * 0.9), 8, side * (spread - 0.3), tipY + 1.4); c.stroke();
     }
     husk(-1, 9.6, -3.4, GG.shade(a.leaf, -0.15));
@@ -699,14 +684,13 @@
     c.save(); c.rotate(0.35);
     /* the curly tendril and the stem */
     c.strokeStyle = GG.shade(a.leaf, -0.1); c.lineWidth = 0.9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-10.4, -2.4); c.quadraticCurveTo(-12.2, -5, -11 + sway, -7.4); c.stroke();
+    pen(c, -10.4, -2.4); c.quadraticCurveTo(-12.2, -5, -11 + sway, -7.4); c.stroke();
     c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(-11.4, -5);
+    pen(c, -11.4, -5);
     c.bezierCurveTo(-8, -9, -4.6, -8, -5.6, -6);
     c.bezierCurveTo(-6.4, -4.8, -7.6, -6, -6.6, -6.8); c.stroke();
     /* the pod */
-    c.beginPath();
-    c.moveTo(-10.4, -1.6);
+    pen(c, -10.4, -1.6);
     c.bezierCurveTo(-5, -4.2, 5, -4.4, 11.8, -2.4);
     c.bezierCurveTo(9, 2.8, 2, 4.4, -4, 3.8);
     c.bezierCurveTo(-8, 3.4, -10.6, 1.4, -10.4, -1.6);
@@ -724,7 +708,7 @@
     c.restore();
     /* the seam */
     c.strokeStyle = GG.shade(a.skin2, -0.15); c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(-10, -1.8); c.bezierCurveTo(-5, -4, 5, -4.2, 11.4, -2.4); c.stroke();
+    pen(c, -10, -1.8); c.bezierCurveTo(-5, -4, 5, -4.2, 11.4, -2.4); c.stroke();
     /* the little calyx at the stem end */
     for (var k = 0; k < 4; k++) leafAt(c, -10.4, -1.6, 1.4, a.leaf, -0.9 + k * 0.6);
     c.fillStyle = GG.shade(a.leaf, -0.15); ell(c, -10.4, -1.6, 1, 1);
@@ -737,24 +721,23 @@
     c.fillStyle = a.skin; ell(c, -0.7, 0.8, 8.4, 7.2);
     /* the soft lobes */
     c.strokeStyle = rgba(a.skin2, 0.5); c.lineWidth = 0.7; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-1.6, -5.4); c.quadraticCurveTo(-5, -3.4, -5.4, 1); c.stroke();
-    c.beginPath(); c.moveTo(1.6, -5.4); c.quadraticCurveTo(5, -3.4, 5.6, 1); c.stroke();
+    pen(c, -1.6, -5.4); c.quadraticCurveTo(-5, -3.4, -5.4, 1); c.stroke();
+    pen(c, 1.6, -5.4); c.quadraticCurveTo(5, -3.4, 5.6, 1); c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.5)'; ell(c, -4.2, -2, 1.9, 2.6, -0.6);
     c.fillStyle = 'rgba(255,255,255,0.8)'; ell(c, -4.6, -2.6, 0.6, 0.8, -0.6);
     /* the green star calyx */
     c.fillStyle = a.leaf;
     for (var k = 0; k < 6; k++) {
       var ang = k / 6 * Math.PI * 2 + 0.3;
-      c.beginPath();
-      c.moveTo(Math.cos(ang - 0.5) * 1.2, -6 + Math.sin(ang - 0.5) * 0.6);
+      pen(c, Math.cos(ang - 0.5) * 1.2, -6 + Math.sin(ang - 0.5) * 0.6);
       c.quadraticCurveTo(Math.cos(ang) * 3, -6 + Math.sin(ang) * 1.6 - 0.4,
         Math.cos(ang) * 5.4, -6 + Math.sin(ang) * 2.6 + 0.4);
       c.lineTo(Math.cos(ang + 0.5) * 1.2, -6 + Math.sin(ang + 0.5) * 0.6);
-      c.closePath(); c.fill();
+      shut(c);
     }
     c.fillStyle = GG.shade(a.leaf, -0.15); ell(c, 0, -6, 1.4, 0.8);
     c.strokeStyle = GG.shade(a.leaf, -0.1); c.lineWidth = 1.2;
-    c.beginPath(); c.moveTo(0, -6); c.quadraticCurveTo(0.4, -8.2, 1.6, -9.4); c.stroke();
+    pen(c, 0, -6); c.quadraticCurveTo(0.4, -8.2, 1.6, -9.4); c.stroke();
   };
 
   /* a zucchini: a long dark green cylinder with pale flecks */
@@ -762,10 +745,9 @@
     c.save(); c.rotate(0.5);
     /* the stem end */
     c.fillStyle = '#9ab86a';
-    c.beginPath(); c.moveTo(-1.4, -10.6); c.lineTo(-1.1, -13.6); c.lineTo(1.1, -13.6); c.lineTo(1.4, -10.6); c.fill();
+    pen(c, -1.4, -10.6); c.lineTo(-1.1, -13.6); c.lineTo(1.1, -13.6); c.lineTo(1.4, -10.6); c.fill();
     c.fillStyle = '#c8d89a'; ell(c, 0, -13.6, 1.1, 0.5);
-    c.beginPath();
-    c.moveTo(-2.8, -10);
+    pen(c, -2.8, -10);
     c.quadraticCurveTo(0, -12, 2.8, -10);
     c.bezierCurveTo(3.6, -2, 4.8, 6, 3.6, 10.4);
     c.quadraticCurveTo(0, 13.8, -3.6, 10.4);
@@ -782,7 +764,7 @@
     }
     c.strokeStyle = rgba(a.skin2, 0.6); c.lineWidth = 0.5;
     [-1.6, 1.2].forEach(function (x) {
-      c.beginPath(); c.moveTo(x * 0.7, -10); c.quadraticCurveTo(x * 1.4, 0, x, 11); c.stroke();
+      pen(c, x * 0.7, -10); c.quadraticCurveTo(x * 1.4, 0, x, 11); c.stroke();
     });
     c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, -2, -1, 0.8, 7);
     c.restore();
@@ -805,15 +787,14 @@
     c.fillStyle = dk; ell(c, 0, -5.8, 3.4, 1.2);
     /* the stem, and a curly tendril */
     c.fillStyle = '#6a7a3a';
-    c.beginPath();
-    c.moveTo(-1.8, -5.6); c.quadraticCurveTo(-1.8, -10, 0.6, -12.6);
+    pen(c, -1.8, -5.6); c.quadraticCurveTo(-1.8, -10, 0.6, -12.6);
     c.lineTo(3, -11.8); c.quadraticCurveTo(1.2, -9.4, 1.8, -5.6);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = '#8a8a4a'; ell(c, 1.8, -12.2, 1.4, 0.8, 0.4);
     c.strokeStyle = '#4f6a2a'; c.lineWidth = 0.4;
-    c.beginPath(); c.moveTo(-0.4, -6); c.quadraticCurveTo(-0.4, -9.6, 1.4, -12); c.stroke();
+    pen(c, -0.4, -6); c.quadraticCurveTo(-0.4, -9.6, 1.4, -12); c.stroke();
     c.strokeStyle = a.leaf; c.lineWidth = 0.6; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(1.4, -7.4);
+    pen(c, 1.4, -7.4);
     c.bezierCurveTo(4.6, -9.6, 7.6, -8, 6.6, -6.4);
     c.bezierCurveTo(5.8, -5.4, 4.8, -6.6, 5.6, -7.2); c.stroke();
     leafAt(c, -1.6, -8.6, 2.8, a.leaf, Math.PI + 0.35);
@@ -826,7 +807,7 @@
     c.fillStyle = a.skin; c.fill();
     c.save(); c.clip();
     /* the stripes, running end to end and meeting at the ends */
-    c.fillStyle = a.skin2; c.fillRect(-13, -9, 26, 20);
+    rect(c, a.skin2, -13, -9, 26, 20);
     c.fillStyle = a.skin;
     [-1.05, -0.36, 0.36, 1.05].forEach(function (v, k) {
       c.beginPath();
@@ -841,16 +822,16 @@
         var j2 = (q2 % 2 ? -0.1 : 0.45) + Math.sin(q2 * 1.3 + k * 2) * 0.15;
         c.lineTo(x2, 1 + (v * 8.4 + 1.7 + j2) * e2);
       }
-      c.closePath(); c.fill();
+      shut(c);
     });
     c.fillStyle = 'rgba(10,40,10,0.22)'; ell(c, 2, 6, 12, 5);
     c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, -4.6, -3.2, 4.4, 1.8, -0.1);
     c.restore();
     /* the stem nub and tendril */
     c.strokeStyle = '#6a7a3a'; c.lineWidth = 1.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-11.6, 0); c.lineTo(-13.4, -1.4); c.stroke();
+    pen(c, -11.6, 0); c.lineTo(-13.4, -1.4); c.stroke();
     c.strokeStyle = a.leaf; c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(-12.8, -1);
+    pen(c, -12.8, -1);
     c.bezierCurveTo(-12, -5, -8.4, -6.4, -8.6, -4.4);
     c.bezierCurveTo(-8.8, -3.2, -10.2, -3.8, -9.8, -4.6); c.stroke();
     c.restore();
@@ -864,42 +845,40 @@
       /* the stalk */
       c.fillStyle = GG.shade(a.skin, -0.3);
       c.fillRect(-w - 0.35, top + 3, w * 2 + 0.7, 12.6 - top - 3);
-      c.fillStyle = a.skin; c.fillRect(-w, top + 3, w * 2, 12.6 - top - 3);
-      c.fillStyle = GG.shade(a.skin, -0.14); c.fillRect(w * 0.2, top + 3, w * 0.8, 12.6 - top - 3);
-      c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(-w * 0.7, top + 5, w * 0.4, 12.6 - top - 7);
+      rect(c, a.skin, -w, top + 3, w * 2, 12.6 - top - 3);
+      rect(c, GG.shade(a.skin, -0.14), w * 0.2, top + 3, w * 0.8, 12.6 - top - 3);
+      rect(c, 'rgba(255,255,255,0.3)', -w * 0.7, top + 5, w * 0.4, 12.6 - top - 7);
       /* the pale cut end */
       c.fillStyle = '#e8ecc8'; ell(c, 0, 12.6, w + 0.3, 0.6);
       /* the little scales up the stalk */
       [top + 7.6, top + 12, top + 16.4].forEach(function (y, k) {
         var sd = k % 2 ? 1 : -1;
         c.fillStyle = a.skin2;
-        c.beginPath(); c.moveTo(sd * (w + 0.3), y + 0.4); c.quadraticCurveTo(sd * 0.5, y - 0.2, sd * 0.7, y - 1.8);
+        pen(c, sd * (w + 0.3), y + 0.4); c.quadraticCurveTo(sd * 0.5, y - 0.2, sd * 0.7, y - 1.8);
         c.quadraticCurveTo(sd * w * 0.9, y - 1.2, sd * (w + 0.3), y + 0.4); c.fill();
       });
       /* the tight tip, like a little closed bud of scales */
       c.fillStyle = GG.shade(a.skin, -0.25);
-      c.beginPath();
-      c.moveTo(-w - 0.4, top + 4.4);
+      pen(c, -w - 0.4, top + 4.4);
       c.quadraticCurveTo(-w - 0.6, top + 0.6, 0, top - 0.6);
       c.quadraticCurveTo(w + 0.6, top + 0.6, w + 0.4, top + 4.4);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = a.skin2;
-      c.beginPath();
-      c.moveTo(-w - 0.1, top + 4);
+      pen(c, -w - 0.1, top + 4);
       c.quadraticCurveTo(-w - 0.2, top + 0.8, 0, top - 0.2);
       c.quadraticCurveTo(w + 0.2, top + 0.8, w + 0.1, top + 4);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = GG.shade(a.skin, 0.1);
-      c.beginPath(); c.moveTo(-w, top + 4.6); c.quadraticCurveTo(-0.6, top + 2, 0, top + 1.2);
-      c.quadraticCurveTo(0.6, top + 2, w, top + 4.6); c.closePath(); c.fill();
+      pen(c, -w, top + 4.6); c.quadraticCurveTo(-0.6, top + 2, 0, top + 1.2);
+      c.quadraticCurveTo(0.6, top + 2, w, top + 4.6); shut(c);
       c.strokeStyle = GG.shade(a.skin2, -0.2); c.lineWidth = 0.4;
-      c.beginPath(); c.moveTo(-0.9, top + 1.6); c.lineTo(0, top + 3); c.lineTo(0.9, top + 1.6); c.stroke();
+      pen(c, -0.9, top + 1.6); c.lineTo(0, top + 3); c.lineTo(0.9, top + 1.6); c.stroke();
       c.restore();
     });
     /* tied with a bit of string */
-    c.fillStyle = '#c89a5a'; c.fillRect(-4.8, 6.4, 9.6, 1.5);
+    rect(c, '#c89a5a', -4.8, 6.4, 9.6, 1.5);
     c.strokeStyle = '#a07a3a'; c.lineWidth = 0.5;
-    c.beginPath(); c.moveTo(3.6, 7.2); c.quadraticCurveTo(6, 8.4, 5.4, 10.4); c.stroke();
+    pen(c, 3.6, 7.2); c.quadraticCurveTo(6, 8.4, 5.4, 10.4); c.stroke();
   };
 
   /* Red baneberry: a short upright cluster of glossy red berries on thick
@@ -909,26 +888,26 @@
     /* the toothed leaf at the base */
     c.save(); c.translate(-1, 9.4); c.rotate(Math.PI + 0.5);
     c.fillStyle = a.leaf;
-    c.beginPath(); c.moveTo(0, 0);
+    pen(c, 0, 0);
     for (var q = 0; q <= 8; q++) c.lineTo(q * 0.9, -2.2 * Math.sin(q / 8 * Math.PI) - (q % 2) * 0.6);
     for (var q2 = 8; q2 >= 0; q2--) c.lineTo(q2 * 0.9, 2.2 * Math.sin(q2 / 8 * Math.PI) + (q2 % 2) * 0.6);
     c.fill(); c.restore();
     c.save(); c.translate(1, 11); c.rotate(-0.45);
     c.fillStyle = GG.shade(a.leaf, -0.08);
-    c.beginPath(); c.moveTo(0, 0);
+    pen(c, 0, 0);
     for (var q3 = 0; q3 <= 8; q3++) c.lineTo(q3 * 0.9, -2 * Math.sin(q3 / 8 * Math.PI) - (q3 % 2) * 0.6);
     for (var q4 = 8; q4 >= 0; q4--) c.lineTo(q4 * 0.9, 2 * Math.sin(q4 / 8 * Math.PI) + (q4 % 2) * 0.6);
     c.fill(); c.restore();
     /* the main stalk, standing up */
     c.strokeStyle = '#6a8a3a'; c.lineWidth = 1.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, 13.4); c.lineTo(0, 5); c.stroke();
+    pen(c, 0, 13.4); c.lineTo(0, 5); c.stroke();
     c.strokeStyle = stalk; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(0, 5.4); c.lineTo(0, -6); c.stroke();
+    pen(c, 0, 5.4); c.lineTo(0, -6); c.stroke();
     var bs = [[-4.6, 3.4], [4.6, 2.2], [-5.4, -2], [5, -3.2], [-2.6, -7.4], [2.8, -8.6], [0, -12]];
     var hub = [[0, 4.6], [0, 3.4], [0, 1], [0, -0.6], [0, -4], [0, -5], [0, -6]];
     bs.forEach(function (p, i) {
       c.strokeStyle = stalk; c.lineWidth = 1.05;
-      c.beginPath(); c.moveTo(hub[i][0], hub[i][1]); c.lineTo(p[0], p[1]); c.stroke();
+      pen(c, hub[i][0], hub[i][1]); c.lineTo(p[0], p[1]); c.stroke();
     });
     bs.forEach(function (p) {
       var r = 2.5;
@@ -951,12 +930,12 @@
     leafAt(c, 0, 10.4, 3.4, a.leaf, -0.45);
     c.strokeStyle = stalkCol; c.lineCap = 'round';
     c.lineWidth = 1.3;
-    c.beginPath(); c.moveTo(0, 13.4); c.lineTo(sway, 4.4); c.stroke();
+    pen(c, 0, 13.4); c.lineTo(sway, 4.4); c.stroke();
     /* rays spreading out to a flat top */
     var ends = [-9, -5, -1, 3.4, 8.4];
     c.lineWidth = 0.75;
     ends.forEach(function (ex) {
-      c.beginPath(); c.moveTo(sway, 4.4);
+      pen(c, sway, 4.4);
       c.quadraticCurveTo(ex * 0.5 + sway, 0, ex + sway, -3.4 - (1 - Math.abs(ex) / 10) * 1.2); c.stroke();
     });
     /* the berries: a flat dome */
@@ -973,7 +952,7 @@
     c.lineWidth = 0.45;
     pts.forEach(function (p, k) {
       if (k % 3) return;
-      c.beginPath(); c.moveTo(p[0] * 0.8, p[1] + 3); c.lineTo(p[0], p[1]); c.stroke();
+      pen(c, p[0] * 0.8, p[1] + 3); c.lineTo(p[0], p[1]); c.stroke();
     });
     pts.forEach(function (p) {
       var r = 1.36;
@@ -995,8 +974,7 @@
     c.fillStyle = GG.shade(a.leaf, 0.2); ell(c, -2, 13.2, 6, 1.6);
     c.fillStyle = '#e8dca8';
     for (var p = 0; p < 4; p++) ell(c, -7 + p * 4.6, 13.2 + (p % 2) * 1.2, 0.5, 0.5);
-    c.beginPath();
-    c.moveTo(-5.4, -8.4);
+    pen(c, -5.4, -8.4);
     c.quadraticCurveTo(0, -6.6, 5.4, -8.4);
     c.bezierCurveTo(8.6, -6, 7.8, 5, 3.2, 10.4);
     c.quadraticCurveTo(0, 12, -3.2, 10.4);
@@ -1052,7 +1030,7 @@
   };
   B.strig = function (c, def, s) {
     c.strokeStyle = '#8a9a52'; c.lineWidth = Math.max(0.5, s * 0.12);
-    c.beginPath(); c.moveTo(0, -s); c.lineTo(0, s); c.stroke();
+    pen(c, 0, -s); c.lineTo(0, s); c.stroke();
     for (var q = 0; q < 4; q++) {
       var qy = -s * 0.6 + q * s * 0.6, qx = (q % 2 ? 1 : -1) * s * 0.42;
       c.fillStyle = def.skin2; ell(c, qx, qy, s * 0.36, s * 0.36);
@@ -1064,15 +1042,14 @@
     c.fillStyle = def.skin2; ell(c, 0, 0, s * 0.92, s * 0.88);
     c.fillStyle = def.skin; ell(c, 0, 0, s * 0.76, s * 0.72);
     c.strokeStyle = 'rgba(104,132,44,0.6)'; c.lineWidth = Math.max(0.4, s * 0.1);
-    c.beginPath(); c.moveTo(0, -s * 0.66); c.lineTo(0, s * 0.66); c.stroke();
+    pen(c, 0, -s * 0.66); c.lineTo(0, s * 0.66); c.stroke();
   };
   B.straw = function (c, def, s) {
     c.fillStyle = def.skin;
-    c.beginPath();
-    c.moveTo(0, -s * 0.7);
+    pen(c, 0, -s * 0.7);
     c.bezierCurveTo(-s * 0.95, -s * 0.85, -s, s * 0.2, 0, s * 1.1);
     c.bezierCurveTo(s, s * 0.2, s * 0.95, -s * 0.85, 0, -s * 0.7);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = def.leaf; ell(c, 0, -s * 0.74, s * 0.68, s * 0.3);
   };
   B.nightshade = function (c, def, s) {
@@ -1084,8 +1061,8 @@
   };
   B.cherry = function (c, def, s) {
     c.strokeStyle = '#7a9a4a'; c.lineWidth = Math.max(0.6, s * 0.14);
-    c.beginPath(); c.moveTo(0, -s * 1.6); c.lineTo(-s * 0.6, 0); c.stroke();
-    c.beginPath(); c.moveTo(0, -s * 1.6); c.lineTo(s * 0.7, s * 0.3); c.stroke();
+    pen(c, 0, -s * 1.6); c.lineTo(-s * 0.6, 0); c.stroke();
+    pen(c, 0, -s * 1.6); c.lineTo(s * 0.7, s * 0.3); c.stroke();
     c.fillStyle = def.skin; ell(c, -s * 0.6, s * 0.5, s * 0.58, s * 0.58);
     c.fillStyle = def.skin; ell(c, s * 0.7, s * 0.8, s * 0.6, s * 0.6);
     if (def.blush) {
@@ -1106,7 +1083,7 @@
     c.fillStyle = def.skin; ell(c, 0, 0, s * 0.92, s * 0.9);
     c.fillStyle = def.skin2; ell(c, s * 0.34, -s * 0.06, s * 0.5, s * 0.6);
     c.strokeStyle = GG.shade(def.skin2, -0.3); c.lineWidth = Math.max(0.45, s * 0.1);
-    c.beginPath(); c.moveTo(0, -s * 0.8); c.quadraticCurveTo(s * 0.55, 0, s * 0.2, s * 0.86); c.stroke();
+    pen(c, 0, -s * 0.8); c.quadraticCurveTo(s * 0.55, 0, s * 0.2, s * 0.86); c.stroke();
   };
   B.plum = function (c, def, s) {
     c.fillStyle = def.skin2; ell(c, 0, 0, s * 0.74, s * 0.98, 0.12);
@@ -1115,7 +1092,7 @@
   };
   B.grapes = function (c, def, s) {
     c.strokeStyle = '#6a5a3a'; c.lineWidth = Math.max(0.5, s * 0.12);
-    c.beginPath(); c.moveTo(0, -s * 1.4); c.lineTo(0, -s * 0.8); c.stroke();
+    pen(c, 0, -s * 1.4); c.lineTo(0, -s * 0.8); c.stroke();
     [[-0.6, -0.55], [0, -0.55], [0.6, -0.55], [-0.3, 0], [0.3, 0], [0, 0.55]].forEach(function (p) {
       c.fillStyle = def.skin2; ell(c, p[0] * s, p[1] * s, s * 0.36, s * 0.36);
       c.fillStyle = def.skin; ell(c, (p[0] - 0.06) * s, (p[1] - 0.07) * s, s * 0.26, s * 0.26);
@@ -1124,19 +1101,19 @@
   };
   B.carrot = function (c, def, s) {
     c.strokeStyle = def.leaf; c.lineWidth = Math.max(0.6, s * 0.2); c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, -s * 0.5); c.lineTo(-s * 0.5, -s * 1.3);
+    pen(c, 0, -s * 0.5); c.lineTo(-s * 0.5, -s * 1.3);
     c.moveTo(0, -s * 0.5); c.lineTo(s * 0.1, -s * 1.45);
     c.moveTo(0, -s * 0.5); c.lineTo(s * 0.6, -s * 1.25); c.stroke();
     c.fillStyle = def.skin;
-    c.beginPath(); c.moveTo(-s * 0.5, -s * 0.5); c.lineTo(s * 0.5, -s * 0.5); c.lineTo(0, s * 1.3); c.closePath(); c.fill();
+    pen(c, -s * 0.5, -s * 0.5); c.lineTo(s * 0.5, -s * 0.5); c.lineTo(0, s * 1.3); shut(c);
     c.fillStyle = def.skin2;
-    c.beginPath(); c.moveTo(s * 0.15, -s * 0.5); c.lineTo(s * 0.5, -s * 0.5); c.lineTo(0, s * 1.3); c.closePath(); c.fill();
+    pen(c, s * 0.15, -s * 0.5); c.lineTo(s * 0.5, -s * 0.5); c.lineTo(0, s * 1.3); shut(c);
   };
   B.radish = function (c, def, s) {
     c.fillStyle = def.leaf;
     ell(c, -s * 0.36, -s * 1.1, s * 0.3, s * 0.52, -0.4); ell(c, s * 0.36, -s * 1.1, s * 0.3, s * 0.52, 0.4);
     c.strokeStyle = def.skin2; c.lineWidth = Math.max(0.5, s * 0.14); c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, s * 0.6); c.lineTo(s * 0.12, s * 1.3); c.stroke();
+    pen(c, 0, s * 0.6); c.lineTo(s * 0.12, s * 1.3); c.stroke();
     c.fillStyle = def.skin; ell(c, 0, 0, s * 0.8, s * 0.74);
     c.fillStyle = def.skin2; ell(c, 0, s * 0.6, s * 0.3, s * 0.18);
   };
@@ -1148,9 +1125,9 @@
   };
   B.onion = function (c, def, s) {
     c.strokeStyle = def.leaf; c.lineWidth = Math.max(0.6, s * 0.2); c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, -s * 0.6); c.lineTo(s * 0.1, -s * 1.4); c.stroke();
+    pen(c, 0, -s * 0.6); c.lineTo(s * 0.1, -s * 1.4); c.stroke();
     c.fillStyle = def.skin2;
-    c.beginPath(); c.moveTo(0, -s * 0.85);
+    pen(c, 0, -s * 0.85);
     c.quadraticCurveTo(s * 1.1, -s * 0.2, s * 0.8, s * 0.5);
     c.quadraticCurveTo(0, s * 1.2, -s * 0.8, s * 0.5);
     c.quadraticCurveTo(-s * 1.1, -s * 0.2, 0, -s * 0.85); c.fill();
@@ -1160,7 +1137,7 @@
     c.fillStyle = def.skin; ell(c, 0, -s * 0.2, s * 0.44, s * 1.05);
     c.fillStyle = def.skin2; ell(c, s * 0.16, -s * 0.2, s * 0.2, s * 0.9);
     c.fillStyle = def.leaf;
-    c.beginPath(); c.moveTo(0, s * 1.2); c.quadraticCurveTo(-s * 0.9, s * 0.4, -s * 0.8, -s * 0.4);
+    pen(c, 0, s * 1.2); c.quadraticCurveTo(-s * 0.9, s * 0.4, -s * 0.8, -s * 0.4);
     c.quadraticCurveTo(-s * 0.3, s * 0.3, 0, s * 0.6); c.quadraticCurveTo(s * 0.3, s * 0.3, s * 0.8, -s * 0.4);
     c.quadraticCurveTo(s * 0.9, s * 0.4, 0, s * 1.2); c.fill();
   };
@@ -1191,14 +1168,14 @@
   B.pumpkin = function (c, def, s) {
     c.fillStyle = def.skin2; ell(c, -s * 0.48, s * 0.1, s * 0.62, s * 0.78); ell(c, s * 0.48, s * 0.1, s * 0.62, s * 0.78);
     c.fillStyle = def.skin; ell(c, 0, s * 0.08, s * 0.56, s * 0.8);
-    c.fillStyle = '#6a7a3a'; c.fillRect(-s * 0.12, -s * 1.08, s * 0.26, s * 0.5);
+    rect(c, '#6a7a3a', -s * 0.12, -s * 1.08, s * 0.26, s * 0.5);
   };
   B.melon = function (c, def, s) {
     c.fillStyle = def.skin; ell(c, 0, 0, s * 1.24, s * 0.86, -0.12);
     c.strokeStyle = def.skin2; c.lineWidth = Math.max(0.5, s * 0.18);
     c.save(); c.rotate(-0.12);
     [-0.4, 0, 0.4].forEach(function (y) {
-      c.beginPath(); c.moveTo(-s * 1.0, y * s * 1.1); c.quadraticCurveTo(0, y * s * 1.7, s * 1.0, y * s * 1.1); c.stroke();
+      pen(c, -s * 1.0, y * s * 1.1); c.quadraticCurveTo(0, y * s * 1.7, s * 1.0, y * s * 1.1); c.stroke();
     });
     c.restore();
   };
@@ -1207,15 +1184,15 @@
     [[-0.4, -0.1], [0.4, 0.1], [0, 0]].forEach(function (p, i) {
       var top = i === 2 ? -1.35 : -1.1;
       c.strokeStyle = GG.shade(def.skin, -0.45); c.lineWidth = Math.max(1.4, s * 0.44);
-      c.beginPath(); c.moveTo(p[0] * s * 0.5, s * 1.2); c.lineTo(p[0] * s + p[1] * s, top * s); c.stroke();
+      pen(c, p[0] * s * 0.5, s * 1.2); c.lineTo(p[0] * s + p[1] * s, top * s); c.stroke();
       c.strokeStyle = def.skin; c.lineWidth = Math.max(0.8, s * 0.28);
-      c.beginPath(); c.moveTo(p[0] * s * 0.5, s * 1.2); c.lineTo(p[0] * s + p[1] * s, top * s); c.stroke();
+      pen(c, p[0] * s * 0.5, s * 1.2); c.lineTo(p[0] * s + p[1] * s, top * s); c.stroke();
       c.fillStyle = def.skin2; ell(c, p[0] * s + p[1] * s, top * s, s * 0.2, s * 0.3);
     });
   };
   B.baneberry = function (c, def, s) {
     c.strokeStyle = GG.shade(def.skin, -0.2); c.lineWidth = Math.max(0.5, s * 0.14);
-    c.beginPath(); c.moveTo(0, s * 1.3); c.lineTo(0, -s * 0.5); c.stroke();
+    pen(c, 0, s * 1.3); c.lineTo(0, -s * 0.5); c.stroke();
     [[-0.5, 0.5], [0.5, 0.3], [-0.5, -0.3], [0.5, -0.5], [0, -1]].forEach(function (p) {
       c.fillStyle = GG.shade(def.skin, -0.3); ell(c, p[0] * s, p[1] * s, s * 0.34, s * 0.34);
       c.fillStyle = def.skin; ell(c, (p[0] - 0.05) * s, (p[1] - 0.05) * s, s * 0.26, s * 0.26);
@@ -1224,7 +1201,7 @@
   };
   B.umbel = function (c, def, s) {
     c.strokeStyle = def.stalk || '#7a5a4a'; c.lineWidth = Math.max(0.5, s * 0.12);
-    c.beginPath(); c.moveTo(0, s * 1.2); c.lineTo(0, s * 0.3);
+    pen(c, 0, s * 1.2); c.lineTo(0, s * 0.3);
     c.moveTo(0, s * 0.3); c.lineTo(-s * 0.9, -s * 0.2); c.moveTo(0, s * 0.3); c.lineTo(s * 0.9, -s * 0.2); c.stroke();
     [[-1, -0.2], [-0.5, -0.3], [0, -0.3], [0.5, -0.3], [1, -0.2], [-0.72, -0.72], [-0.24, -0.8], [0.24, -0.8], [0.72, -0.72], [0, -1.2]]
       .forEach(function (p) {

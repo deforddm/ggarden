@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the minibeast key */
@@ -167,13 +167,13 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* two tall jars of water */
         [-9, 5].forEach(function (x) {
-          c.fillStyle = 'rgba(200,230,245,0.55)'; c.fillRect(x - 4, -40, 8, 26);
-          c.fillStyle = 'rgba(120,180,220,0.55)'; c.fillRect(x - 4, -34, 8, 20);
+          rect(c, 'rgba(200,230,245,0.55)', x - 4, -40, 8, 26);
+          rect(c, 'rgba(120,180,220,0.55)', x - 4, -34, 8, 20);
           c.strokeStyle = 'rgba(110,140,160,0.9)'; c.lineWidth = 0.7; c.strokeRect(x - 4, -40, 8, 26);
         });
         /* a lump on its way down in each, and a ball of clay on the table */
@@ -301,10 +301,10 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall behind and the table top */
-      c.fillStyle = '#f1ead8'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#f1ead8', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
-      c.fillStyle = '#c49a68'; c.fillRect(0, BOT + 14, CW, CH - BOT - 14);
-      c.fillStyle = '#a87c50'; c.fillRect(0, BOT + 14, CW, 4);
+      rect(c, '#c49a68', 0, BOT + 14, CW, CH - BOT - 14);
+      rect(c, '#a87c50', 0, BOT + 14, CW, 4);
       /* which race is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextRace() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = raceOf(v.last);
@@ -320,21 +320,21 @@
       /* the two jars, with a ruler between them */
       [[JL, R.L], [JR, R.R]].forEach(function (J) {
         var x = J[0];
-        c.fillStyle = 'rgba(225,240,248,0.9)'; c.fillRect(x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
-        c.fillStyle = 'rgba(120,180,225,0.55)'; c.fillRect(x - JW, TOP, JW * 2, BOT - TOP + 14);
-        c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - JW + 6, TOP - 30, 7, BOT - TOP + 40);
+        rect(c, 'rgba(225,240,248,0.9)', x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
+        rect(c, 'rgba(120,180,225,0.55)', x - JW, TOP, JW * 2, BOT - TOP + 14);
+        rect(c, 'rgba(255,255,255,0.35)', x - JW + 6, TOP - 30, 7, BOT - TOP + 40);
         c.strokeStyle = 'rgba(90,120,140,0.9)'; c.lineWidth = 3; c.strokeRect(x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
-        c.fillStyle = 'rgba(90,150,200,0.7)'; c.fillRect(x - JW, TOP - 1, JW * 2, 3);
+        rect(c, 'rgba(90,150,200,0.7)', x - JW, TOP - 1, JW * 2, 3);
         /* the lump, held over the water until she lets go */
         var P = lumpAt(J[1], fresh ? 0 : t);
         drawLump(c, J[1], x + P[1], fresh ? TOP - 26 : P[0], P[2]);
         /* a little flag on the one that got there first, once the race is over */
         if (ended && winner(R) === (x === JL ? 'L' : 'R')) {
-          c.strokeStyle = '#6a5a44'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + JW + 10, BOT + 12); c.lineTo(x + JW + 10, BOT - 24); c.stroke();
-          c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(x + JW + 10, BOT - 24); c.lineTo(x + JW + 28, BOT - 18); c.lineTo(x + JW + 10, BOT - 12); c.closePath(); c.fill();
+          c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, x + JW + 10, BOT + 12); c.lineTo(x + JW + 10, BOT - 24); c.stroke();
+          c.fillStyle = '#f2c230'; pen(c, x + JW + 10, BOT - 24); c.lineTo(x + JW + 28, BOT - 18); c.lineTo(x + JW + 10, BOT - 12); shut(c);
         }
       });
-      c.fillStyle = '#f4e8b0'; c.fillRect(290, TOP, 20, BOT - TOP + 14);
+      rect(c, '#f4e8b0', 290, TOP, 20, BOT - TOP + 14);
       c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1; c.beginPath();
       for (i = 0; TOP + i <= BOT + 14; i += 12) { var hi = i % 60 === 0 ? 10 : 5; c.moveTo(290, TOP + i + 0.5); c.lineTo(290 + hi, TOP + i + 0.5); }
       c.stroke();
@@ -353,7 +353,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 12 : tx, 17, done ? 150 : 174);
         if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     init: function () { this.bind(); }
   };
@@ -365,10 +365,10 @@
     c.fillStyle = '#e06a4a';
     if (shape === 'ball') { ell(c, 0, 0, 13, 13); }
     else if (shape === 'torpedo') {
-      c.beginPath(); c.moveTo(0, 22); c.quadraticCurveTo(10, 4, 8, -10); c.quadraticCurveTo(6, -18, 0, -19); c.quadraticCurveTo(-6, -18, -8, -10); c.quadraticCurveTo(-10, 4, 0, 22); c.closePath(); c.fill();
+      pen(c, 0, 22); c.quadraticCurveTo(10, 4, 8, -10); c.quadraticCurveTo(6, -18, 0, -19); c.quadraticCurveTo(-6, -18, -8, -10); c.quadraticCurveTo(-10, 4, 0, 22); shut(c);
     }
     else if (shape === 'pancake') { ell(c, 0, 0, 30, 5); }
-    else { c.beginPath(); c.moveTo(-16, -4); c.quadraticCurveTo(0, -12, 16, -4); c.lineTo(16, 3); c.quadraticCurveTo(0, -4, -16, 3); c.closePath(); c.fill(); ell(c, 0, 2, 16, 5); }
+    else { pen(c, -16, -4); c.quadraticCurveTo(0, -12, 16, -4); c.lineTo(16, 3); c.quadraticCurveTo(0, -4, -16, 3); shut(c); ell(c, 0, 2, 16, 5); }
     c.fillStyle = 'rgba(255,255,255,0.3)';
     if (shape === 'ball') ell(c, -4, -5, 4, 3); else if (shape === 'torpedo') ell(c, -3, -8, 2, 5); else ell(c, -8, -2, 8, 1.5);
     c.restore();

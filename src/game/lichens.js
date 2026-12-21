@@ -40,6 +40,8 @@
      { n, k, forms: { crusty, leafy, shrubby }, clean, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 50, HINT = 380, FIRST_PAY = 2, PAY = 1, COUNT = 6;
   var CW = 600, CH = 380, GROUND = 286;
@@ -161,7 +163,7 @@
       c.fillStyle = 'rgba(30,30,20,0.2)';
       c.beginPath(); c.ellipse(x + 3, y + 2, 11, 3, 0, 0, TAU); c.fill();
       c.strokeStyle = '#7a4f2a'; c.lineWidth = 3; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x + 4, y - 1); c.lineTo(x + 13, y + 1); c.stroke();
+      pen(c, x + 4, y - 1); c.lineTo(x + 13, y + 1); c.stroke();
       c.fillStyle = 'rgba(190,225,240,0.85)';
       c.beginPath(); c.ellipse(x - 3, y - 2, 6, 4, -0.15, 0, TAU); c.fill();
       c.strokeStyle = '#3d3a36'; c.lineWidth = 1.6;
@@ -172,7 +174,7 @@
         /* a little glint, so it can be seen from a way off */
         var g = 0.5 + 0.5 * Math.sin((GG.Time && GG.Time.minutes || 0) * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,255,255,' + (0.35 + g * 0.5).toFixed(2) + ')';
-        c.beginPath(); c.moveTo(x - 3, y - 12); c.lineTo(x - 1.8, y - 8.5); c.lineTo(x - 3, y - 5); c.lineTo(x - 4.2, y - 8.5); c.closePath(); c.fill();
+        pen(c, x - 3, y - 12); c.lineTo(x - 1.8, y - 8.5); c.lineTo(x - 3, y - 5); c.lineTo(x - 4.2, y - 8.5); shut(c);
       }
     },
 
@@ -351,7 +353,7 @@
           var px = Math.cos(a) * rr, py = Math.sin(a) * rr * 0.72;
           if (i) c.lineTo(px, py); else c.moveTo(px, py);
         }
-        c.closePath(); c.fill();
+        shut(c);
         c.strokeStyle = 'rgba(30,30,25,0.55)'; c.lineWidth = 1.4; c.stroke();
         c.fillStyle = 'rgba(40,35,30,0.55)';
         for (i = 0; i < 9; i++) {
@@ -423,16 +425,16 @@
       /* the grey stone, speckled, and the mossy ground at its foot */
       var g = c.createLinearGradient(0, 0, 0, GROUND);
       g.addColorStop(0, '#9c958b'); g.addColorStop(1, '#7d766c');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       var rnd = GG.mulberry32(P.specks + 3);
       for (i = 0; i < 140; i++) {
         c.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.13)' : 'rgba(30,28,25,0.14)';
         c.beginPath(); c.arc(rnd() * CW, rnd() * GROUND, 1 + rnd() * 2.6, 0, TAU); c.fill();
       }
       c.fillStyle = '#5f6b3e';
-      c.beginPath(); c.moveTo(0, GROUND + 6);
+      pen(c, 0, GROUND + 6);
       for (i = 0; i <= 12; i++) c.lineTo(i * 50, GROUND + (i % 2 ? -4 : 8) + rnd() * 6);
-      c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+      c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
       c.strokeStyle = '#7c8a4c'; c.lineWidth = 2; c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < 46; i++) {

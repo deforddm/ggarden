@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the density tower (615 garden frames) */
@@ -158,20 +158,20 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         /* the stand: two posts and a bar */
-        c.fillStyle = '#7a5434'; c.fillRect(-18, -40, 3, 42); c.fillRect(15, -40, 3, 42);
-        c.fillStyle = '#a87c50'; c.fillRect(-20, -42, 40, 3);
+        rect(c, '#7a5434', -18, -40, 3, 42); c.fillRect(15, -40, 3, 42);
+        rect(c, '#a87c50', -20, -42, 40, 3);
         /* the jumper on a peg */
-        c.fillStyle = '#c8433a'; c.fillRect(-14, -38, 12, 13); c.fillRect(-17, -38, 3, 9); c.fillRect(-2, -38, 3, 9);
+        rect(c, '#c8433a', -14, -38, 12, 13); c.fillRect(-17, -38, 3, 9); c.fillRect(-2, -38, 3, 9);
         c.fillStyle = 'rgba(255,255,255,0.25)'; for (var k = 0; k < 3; k++) c.fillRect(-13 + k * 4, -36, 1, 10);
         /* the balloon on its string */
         c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 0.6;
-        c.beginPath(); c.moveTo(8, -39); c.lineTo(8, -24); c.stroke();
+        pen(c, 8, -39); c.lineTo(8, -24); c.stroke();
         c.fillStyle = '#e8508a'; ell(c, 8, -30, 6, 7);
         c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, 6, -33, 1.6, 2.2);
-        c.fillStyle = '#c83a70'; c.beginPath(); c.moveTo(8, -23.4); c.lineTo(6.6, -21.6); c.lineTo(9.4, -21.6); c.closePath(); c.fill();
+        c.fillStyle = '#c83a70'; pen(c, 8, -23.4); c.lineTo(6.6, -21.6); c.lineTo(9.4, -21.6); shut(c);
         /* a can and some paper scraps at the foot */
-        c.fillStyle = '#9aa6b0'; c.fillRect(-6, -6, 9, 5);
-        c.fillStyle = '#fffaf0'; c.fillRect(6, -3, 3, 2); c.fillRect(10, -2, 2.5, 2);
+        rect(c, '#9aa6b0', -6, -6, 9, 5);
+        rect(c, '#fffaf0', 6, -3, 3, 2); c.fillRect(10, -2, 2.5, 2);
       }
       this._spr = cv;
       return cv;
@@ -185,8 +185,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 62;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -312,11 +312,11 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall and the table */
-      c.fillStyle = '#e9eef2'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#e9eef2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(120,140,160,0.10)';
       for (i = 0; i < 6; i++) c.fillRect(0, 26 + i * 52, CW, 2);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 336, CW, CH - 336);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 336, CW, 6);
+      rect(c, '#a87c50', 0, 336, CW, CH - 336);
+      rect(c, '#c49a68', 0, 336, CW, 6);
       c.textAlign = 'center'; c.textBaseline = 'middle';
       var G = this.got(), charged = v.stage !== 'rub';
       /* the jumper on its peg, on the left */
@@ -358,7 +358,7 @@
           c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx, 39);
         }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     init: function () { this.bind(); }
   };
@@ -366,11 +366,11 @@
 
   /* the woolly jumper on its peg; plus signs once it has given up electrons */
   function drawJumper(c, x, y, plus) {
-    c.fillStyle = '#7a5434'; c.fillRect(x - 4, y - 70, 8, 16);
+    rect(c, '#7a5434', x - 4, y - 70, 8, 16);
     c.fillStyle = '#c8433a';
     c.fillRect(x - 44, y - 56, 88, 110);
     c.fillRect(x - 70, y - 56, 28, 70); c.fillRect(x + 42, y - 56, 28, 70);
-    c.fillStyle = '#a8352e'; c.fillRect(x - 44, y + 44, 88, 10); c.fillRect(x - 70, y + 6, 28, 8); c.fillRect(x + 42, y + 6, 28, 8);
+    rect(c, '#a8352e', x - 44, y + 44, 88, 10); c.fillRect(x - 70, y + 6, 28, 8); c.fillRect(x + 42, y + 6, 28, 8);
     c.fillStyle = 'rgba(255,255,255,0.18)';
     for (var i = 0; i < 7; i++) c.fillRect(x - 38 + i * 12, y - 48, 3, 88);
     c.fillStyle = '#8a2a24'; ell(c, x, y - 56, 16, 6);
@@ -385,13 +385,13 @@
     c.save(); c.translate(x, y); c.rotate((tilt || 0) + (hung ? Math.PI : 0));
     c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 1.5;
     if (!hung) {
-      c.beginPath(); c.moveTo(0, 38); c.quadraticCurveTo(6, 62, -2, 90); c.stroke();
+      pen(c, 0, 38); c.quadraticCurveTo(6, 62, -2, 90); c.stroke();
       /* a hand holding the string */
       c.fillStyle = '#f2c6a0'; ell(c, -2, 96, 9, 8); c.fillRect(-14, 92, 8, 8);
-      c.fillStyle = '#5fa8d8'; c.fillRect(-30, 89, 17, 14);
+      rect(c, '#5fa8d8', -30, 89, 17, 14);
     }
     c.fillStyle = col; ell(c, 0, 0, 30, 36);
-    c.fillStyle = 'rgba(0,0,0,0.12)'; c.beginPath(); c.moveTo(0, 36); c.lineTo(-6, 44); c.lineTo(6, 44); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.12)'; pen(c, 0, 36); c.lineTo(-6, 44); c.lineTo(6, 44); shut(c);
     c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, -10, -14, 6, 10, -0.4);
     if (minus > 0) {
       c.globalAlpha = minus; c.font = '800 18px Nunito, sans-serif'; c.fillStyle = '#ffffff';
@@ -408,18 +408,18 @@
         var px = 400 + i * 16 - 10, py = 330 - (i % 2) * 3;
         var tx = bx - 14 + (i % 3) * 14, ty = by + 34 + Math.floor(i / 3) * 6;
         var x = px + (tx - px) * e, y = py + (ty - py) * e;
-        c.fillStyle = '#fffaf0'; c.fillRect(x - 5, y - 3, 10, 6);
-        c.fillStyle = 'rgba(120,110,90,0.35)'; c.fillRect(x - 5, y + 2, 10, 1);
+        rect(c, '#fffaf0', x - 5, y - 3, 10, 6);
+        rect(c, 'rgba(120,110,90,0.35)', x - 5, y + 2, 10, 1);
       }
     } else if (id === 'water') {
       /* a tap on the right, running a thin stream into a bowl */
-      c.fillStyle = '#a9b4bc'; c.fillRect(470, 90, 130, 14); c.fillRect(447, 90, 26, 14); c.fillRect(448, 100, 14, 22);
-      c.fillStyle = '#c6cfd6'; c.fillRect(470, 92, 130, 3); c.fillRect(492, 78, 8, 12); c.fillRect(482, 74, 28, 6);
-      c.fillStyle = '#7aa0b8'; c.fillRect(420, 318, 70, 18);
-      c.fillStyle = '#8cc4f0'; c.fillRect(424, 318, 62, 4);
+      rect(c, '#a9b4bc', 470, 90, 130, 14); c.fillRect(447, 90, 26, 14); c.fillRect(448, 100, 14, 22);
+      rect(c, '#c6cfd6', 470, 92, 130, 3); c.fillRect(492, 78, 8, 12); c.fillRect(482, 74, 28, 6);
+      rect(c, '#7aa0b8', 420, 318, 70, 18);
+      rect(c, '#8cc4f0', 424, 318, 62, 4);
       var bend = (k >= 0 ? e : 0) * 34;
       c.strokeStyle = '#5aa8e6'; c.lineWidth = 4; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(455, 122); c.quadraticCurveTo(455 - bend * 1.6, 220, 455 - bend * 0.4, 318); c.stroke();
+      pen(c, 455, 122); c.quadraticCurveTo(455 - bend * 1.6, 220, 455 - bend * 0.4, 318); c.stroke();
     } else if (id === 'can') {
       /* an empty can lying on its side, seen end on, rolling towards the balloon */
       var cx = 500 - 80 * e, turn = -(80 * e) / 18;
@@ -431,9 +431,9 @@
     } else if (id === 'balloon') {
       /* the second balloon hangs from a hook and swings away */
       var sw = (k >= 0 ? e : 0) * 0.55;
-      c.strokeStyle = '#7a5434'; c.lineWidth = 3; c.beginPath(); c.moveTo(452, 58); c.lineTo(488, 58); c.moveTo(470, 58); c.lineTo(470, 64); c.stroke();
+      c.strokeStyle = '#7a5434'; c.lineWidth = 3; pen(c, 452, 58); c.lineTo(488, 58); c.moveTo(470, 58); c.lineTo(470, 64); c.stroke();
       c.save(); c.translate(470, 64); c.rotate(-sw);
-      c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 110); c.stroke();
+      c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 1.5; pen(c, 0, 0); c.lineTo(0, 110); c.stroke();
       c.restore();
       drawBalloon(c, 470 + Math.sin(sw) * 146, 64 + Math.cos(sw) * 146, 1, '#6a8ae8', -sw, true);
     }

@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pendulum race */
@@ -165,15 +165,15 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 20, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-16, -54, 3, 56); c.fillRect(13, -54, 3, 56);
-        c.fillStyle = '#5e3f26'; c.fillRect(-14, -36, 28, 2); c.fillRect(-14, -18, 28, 2);
-        c.fillStyle = '#a87c50'; c.fillRect(-19, -57, 38, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-19, -57, 38, 1.5);
+        rect(c, '#7a5434', -16, -54, 3, 56); c.fillRect(13, -54, 3, 56);
+        rect(c, '#5e3f26', -14, -36, 28, 2); c.fillRect(-14, -18, 28, 2);
+        rect(c, '#a87c50', -19, -57, 38, 4);
+        rect(c, '#c49a68', -19, -57, 38, 1.5);
         /* a paper helicopter on its peg */
-        c.fillStyle = '#d8b070'; c.fillRect(-1, -53, 2, 4);
-        c.fillStyle = '#ffe98a'; c.fillRect(-1.5, -49, 3, 12);
-        c.strokeStyle = '#ffe98a'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -49); c.lineTo(-9, -52); c.moveTo(0, -49); c.lineTo(9, -46); c.stroke();
-        c.fillStyle = '#9aa6b0'; c.fillRect(-1.5, -38, 3, 3);
+        rect(c, '#d8b070', -1, -53, 2, 4);
+        rect(c, '#ffe98a', -1.5, -49, 3, 12);
+        c.strokeStyle = '#ffe98a'; c.lineWidth = 2; pen(c, 0, -49); c.lineTo(-9, -52); c.moveTo(0, -49); c.lineTo(9, -46); c.stroke();
+        rect(c, '#9aa6b0', -1.5, -38, 3, 3);
         /* two winged seeds lying on the grass */
         c.fillStyle = '#b8864e';
         ell(c, -8, 0, 1.6, 1.6); ell(c, 9, -1, 1.6, 1.6);
@@ -191,8 +191,8 @@
         var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 72;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -313,14 +313,14 @@
       /* the sky, a maple at the side, the grass, and the stand */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#8a6a48'; c.fillRect(538, 150, 16, FLOOR - 150);
+      rect(c, g, 0, 0, CW, CH);
+      rect(c, '#8a6a48', 538, 150, 16, FLOOR - 150);
       c.fillStyle = '#6aa84a'; ell(c, 546, 120, 62, 70); c.fillStyle = '#7cba58'; ell(c, 528, 104, 34, 34);
-      c.fillStyle = '#8cc46a'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
-      c.fillStyle = '#7ab45a'; c.fillRect(0, FLOOR, CW, 4);
-      c.fillStyle = '#7a5434'; c.fillRect(112, BAR - 6, 10, FLOOR - BAR + 6); c.fillRect(478, BAR - 6, 10, FLOOR - BAR + 6);
-      c.fillStyle = '#a87c50'; c.fillRect(104, BAR - 12, 392, 12);
-      c.fillStyle = '#c49a68'; c.fillRect(104, BAR - 12, 392, 3);
+      rect(c, '#8cc46a', 0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#7ab45a', 0, FLOOR, CW, 4);
+      rect(c, '#7a5434', 112, BAR - 6, 10, FLOOR - BAR + 6); c.fillRect(478, BAR - 6, 10, FLOOR - BAR + 6);
+      rect(c, '#a87c50', 104, BAR - 12, 392, 12);
+      rect(c, '#c49a68', 104, BAR - 12, 392, 3);
       /* which drop is on show: the one running, else the next, else the last one done */
       var R = v.race || (v.stage === 'guess' ? this.nextDrop() : null), running = v.stage === 'race' && v.race, t = 0;
       if (!R && v.last) for (i = 0; i < DROPS.length; i++) if (DROPS[i].id === v.last) R = DROPS[i];
@@ -337,7 +337,7 @@
       [[LX, L], [RX, Rt]].forEach(function (pp) {
         var x = pp[0], P = pp[1], lt = landT(P), down = fresh ? 0 : Math.min(fallen(P, t), FLOOR - TOPY - (P.blade ? 36 : 16));
         /* the peg, open once it has let go */
-        c.fillStyle = '#d8b070'; c.fillRect(x - 3, BAR, 6, 14); c.fillRect(fresh ? x - 3 : x - 7, BAR + 10, 4, 10); c.fillRect(fresh ? x - 1 : x + 3, BAR + 10, 4, 10);
+        rect(c, '#d8b070', x - 3, BAR, 6, 14); c.fillRect(fresh ? x - 3 : x - 7, BAR + 10, 4, 10); c.fillRect(fresh ? x - 1 : x + 3, BAR + 10, 4, 10);
         var y = TOPY + down, spin = fresh ? 0 : down * (P.blade ? 0.09 : 0), landed = !fresh && t >= lt;
         if (landed) spin = (FLOOR - TOPY) * 0.09;
         if (P.blade) drawHeli(c, x, y, P.blade, P.clips, spin, landed);
@@ -358,7 +358,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
         if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     init: function () { this.bind(); }
   };
@@ -374,12 +374,12 @@
     c.fillRect(-4, -2, 8, 22); c.strokeRect(-4, -2, 8, 22);
     /* the two blades, folded opposite ways */
     c.fillStyle = cs > 0 ? PAPER : PAPER2;
-    c.beginPath(); c.moveTo(0, -2); c.lineTo(blade * cs, -6 - 4 * sn); c.lineTo(blade * cs, -0 - 4 * sn); c.lineTo(0, 3); c.closePath(); c.fill(); c.stroke();
+    pen(c, 0, -2); c.lineTo(blade * cs, -6 - 4 * sn); c.lineTo(blade * cs, -0 - 4 * sn); c.lineTo(0, 3); shut(c); c.stroke();
     c.fillStyle = cs > 0 ? PAPER2 : PAPER;
-    c.beginPath(); c.moveTo(0, -2); c.lineTo(-blade * cs, -6 + 4 * sn); c.lineTo(-blade * cs, 0 + 4 * sn); c.lineTo(0, 3); c.closePath(); c.fill(); c.stroke();
+    pen(c, 0, -2); c.lineTo(-blade * cs, -6 + 4 * sn); c.lineTo(-blade * cs, 0 + 4 * sn); c.lineTo(0, 3); shut(c); c.stroke();
     /* paper clips */
     c.strokeStyle = '#6d7880'; c.lineWidth = 1.3;
-    for (var k = 0; k < clips; k++) { c.beginPath(); c.moveTo(-3, 17 + k * 5); c.lineTo(3, 17 + k * 5); c.lineTo(3, 21 + k * 5); c.lineTo(-2, 21 + k * 5); c.stroke(); }
+    for (var k = 0; k < clips; k++) { pen(c, -3, 17 + k * 5); c.lineTo(3, 17 + k * 5); c.lineTo(3, 21 + k * 5); c.lineTo(-2, 21 + k * 5); c.stroke(); }
     c.restore();
   }
   /* the same paper crumpled into a ball, with a paper clip in it */
@@ -387,8 +387,8 @@
     c.save(); c.translate(x, y); c.scale(K, K);
     c.fillStyle = PAPER; ell(c, 0, landed ? 1 : 0, 9, 8.5);
     c.strokeStyle = 'rgba(120,90,40,0.7)'; c.lineWidth = 0.8;
-    c.beginPath(); c.moveTo(-6, -2); c.lineTo(-1, 1); c.lineTo(4, -3); c.moveTo(-3, 5); c.lineTo(2, 3); c.lineTo(6, 5); c.moveTo(-2, -7); c.lineTo(1, -4); c.stroke();
-    c.strokeStyle = '#6d7880'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(6, 6); c.lineTo(10, 9); c.stroke();
+    pen(c, -6, -2); c.lineTo(-1, 1); c.lineTo(4, -3); c.moveTo(-3, 5); c.lineTo(2, 3); c.lineTo(6, 5); c.moveTo(-2, -7); c.lineTo(1, -4); c.stroke();
+    c.strokeStyle = '#6d7880'; c.lineWidth = 1.3; pen(c, 6, 6); c.lineTo(10, 9); c.stroke();
     c.restore();
   }
   /* the paper they are all made of, and its folded side */

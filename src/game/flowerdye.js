@@ -46,7 +46,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the force finder */
@@ -146,16 +146,16 @@
   var TOP = 336;   // the table top
   /* a glass from x0 to x1, water up to wy (or none) */
   function glass(c, x0, x1, wy, col) {
-    if (col && wy < TOP) { c.fillStyle = rgb(col, 0.78); c.fillRect(x0 + 3, wy, x1 - x0 - 6, TOP - wy - 3); c.fillStyle = rgb([255, 255, 255], 0.35); c.fillRect(x0 + 3, wy, x1 - x0 - 6, 3); }
+    if (col && wy < TOP) { rect(c, rgb(col, 0.78), x0 + 3, wy, x1 - x0 - 6, TOP - wy - 3); rect(c, rgb([255, 255, 255], 0.35), x0 + 3, wy, x1 - x0 - 6, 3); }
     c.strokeStyle = 'rgba(120,150,170,0.9)'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(x0, 214); c.lineTo(x0 + 2, TOP); c.lineTo(x1 - 2, TOP); c.lineTo(x1, 214); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x0 + 6, 222, 5, 100);
+    pen(c, x0, 214); c.lineTo(x0 + 2, TOP); c.lineTo(x1 - 2, TOP); c.lineTo(x1, 214); c.stroke();
+    rect(c, 'rgba(255,255,255,0.35)', x0 + 6, 222, 5, 100);
   }
   /* a carnation's head at (x, y): frilly white petals; tint: the colour on the left half and right half, with how much at the edges and all over */
   function head(c, x, y, s, colL, colR, edge, all, droop) {
     var i, k;
     c.save(); c.translate(x, y); c.rotate(droop || 0); c.scale(s, s);
-    c.fillStyle = '#4f9a3a'; c.beginPath(); c.moveTo(-14, 22); c.lineTo(14, 22); c.lineTo(8, 40); c.lineTo(-8, 40); c.closePath(); c.fill();
+    c.fillStyle = '#4f9a3a'; pen(c, -14, 22); c.lineTo(14, 22); c.lineTo(8, 40); c.lineTo(-8, 40); shut(c);
     var grey = droop ? clamp(droop * 1.4, 0, 0.6) : 0;
     for (k = 0; k < 3; k++) {
       var r = 44 - k * 11, n = 16 - k * 3;
@@ -172,30 +172,30 @@
   }
   function caption(c, text) {
     c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
-    var w = c.measureText(text).width + 20; c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(14, 352, w, 30);
+    var w = c.measureText(text).width + 20; rect(c, 'rgba(255,255,255,0.92)', 14, 352, w, 30);
     c.fillStyle = '#5a3a10'; c.fillText(text, 24, 367);
   }
 
   /* each set-up at time f (0 to 1); show: it plays */
   function scene(c, S, f, show) {
     var g = show ? f : 0, rise = ease(g / 0.45), dye = ease((g - 0.35) / 0.6), D = DYE[S.dye], i;
-    c.fillStyle = '#f4efe6'; c.fillRect(0, 0, CW, CH);
+    rect(c, '#f4efe6', 0, 0, CW, CH);
     c.fillStyle = '#e8e0d0'; for (i = 0; i < 6; i++) c.fillRect(0, 40 + i * 50, CW, 2);
-    c.fillStyle = '#b8895a'; c.fillRect(0, TOP, CW, CH - TOP); c.fillStyle = '#a27448'; c.fillRect(0, TOP, CW, 5);
+    rect(c, '#b8895a', 0, TOP, CW, CH - TOP); rect(c, '#a27448', 0, TOP, CW, 5);
     /* the vase a little left of the middle, so the answer at the top right never covers the flower */
     c.save(); c.translate(-50, 0);
     if (S.id === 'split') {
       var BL = DYE.blue, YE = DYE.yellow;
       glass(c, 196, 276, 238, BL); glass(c, 324, 404, 238, YE);
       c.strokeStyle = '#4f9a3a'; c.lineWidth = 9;
-      c.beginPath(); c.moveTo(300, 120); c.lineTo(300, 214); c.lineTo(240, 322); c.moveTo(300, 214); c.lineTo(360, 322); c.stroke();
+      pen(c, 300, 120); c.lineTo(300, 214); c.lineTo(240, 322); c.moveTo(300, 214); c.lineTo(360, 322); c.stroke();
       c.lineWidth = 3;
       var top2 = 322 - rise * 202;
       if (rise > 0) {
         /* each colour up its own half of the stem, then side by side up the rest */
         var yb = Math.max(top2, 214), up = (322 - yb) * 0.556;
-        c.strokeStyle = rgb(BL, 0.9); c.beginPath(); c.moveTo(240, 322); c.lineTo(Math.min(297, 240 + up), yb); if (top2 < 214) c.lineTo(297, top2); c.stroke();
-        c.strokeStyle = rgb(YE, 0.95); c.beginPath(); c.moveTo(360, 322); c.lineTo(Math.max(303, 360 - up), yb); if (top2 < 214) c.lineTo(303, top2); c.stroke();
+        c.strokeStyle = rgb(BL, 0.9); pen(c, 240, 322); c.lineTo(Math.min(297, 240 + up), yb); if (top2 < 214) c.lineTo(297, top2); c.stroke();
+        c.strokeStyle = rgb(YE, 0.95); pen(c, 360, 322); c.lineTo(Math.max(303, 360 - up), yb); if (top2 < 214) c.lineTo(303, top2); c.stroke();
       }
       head(c, 300, 96, 1.2, BL, YE, dye, dye, 0);
     } else if (S.id === 'empty') {
@@ -203,19 +203,19 @@
       var dr = show ? ease(f) : 0;
       c.strokeStyle = 'rgb(' + Math.round(79 + 60 * dr) + ',' + Math.round(154 - 20 * dr) + ',' + Math.round(58 + 20 * dr) + ')'; c.lineWidth = 9;
       var hx = 300 + 110 * dr, hy = 110 + 120 * dr;
-      c.beginPath(); c.moveTo(300, 330); c.quadraticCurveTo(300, 120 + 40 * dr, hx, hy); c.stroke();
+      pen(c, 300, 330); c.quadraticCurveTo(300, 120 + 40 * dr, hx, hy); c.stroke();
       head(c, hx, hy, 1.2 - 0.15 * dr, null, null, 0, 0, 1.6 * dr);
       if (show && f > 0.6) { c.fillStyle = 'rgba(200,180,140,' + (f - 0.6) * 2 + ')'; ell(c, 380, 330, 10, 4, 0.4); ell(c, 420, 332, 8, 3, -0.3); }
     } else {
       var wy0 = 232, wy = S.id === 'level' ? wy0 + 30 * ease(g) : wy0;
       glass(c, 256, 344, wy, D);
       if (S.id === 'level') {
-        c.strokeStyle = '#1a1a1a'; c.lineWidth = 3; c.beginPath(); c.moveTo(250, wy0); c.lineTo(268, wy0); c.stroke();
+        c.strokeStyle = '#1a1a1a'; c.lineWidth = 3; pen(c, 250, wy0); c.lineTo(268, wy0); c.stroke();
         c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3a3a28'; c.fillText('the mark', 244, wy0);
       }
-      c.strokeStyle = '#4f9a3a'; c.lineWidth = 9; c.beginPath(); c.moveTo(300, 330); c.lineTo(300, 120); c.stroke();
+      c.strokeStyle = '#4f9a3a'; c.lineWidth = 9; pen(c, 300, 330); c.lineTo(300, 120); c.stroke();
       c.fillStyle = '#4f9a3a'; c.save(); c.translate(300, 200); c.rotate(-0.6); ell(c, 26, 0, 30, 6); c.restore(); c.save(); c.translate(300, 168); c.rotate(0.6 + Math.PI); ell(c, 26, 0, 30, 6); c.restore();
-      if (S.dye !== 'plain') { c.strokeStyle = rgb(D, 0.9); c.lineWidth = 3; c.beginPath(); c.moveTo(300, 330); c.lineTo(300, 330 - rise * 210); c.stroke(); }
+      if (S.dye !== 'plain') { c.strokeStyle = rgb(D, 0.9); c.lineWidth = 3; pen(c, 300, 330); c.lineTo(300, 330 - rise * 210); c.stroke(); }
       var edge = S.dye === 'plain' ? 0 : S.id === 'spots' ? ease((g - 0.35) / 0.4) * 0.8 : dye, all = S.dye === 'plain' || S.id === 'spots' ? 0 : dye;
       head(c, 300, 96, 1.2, S.dye === 'plain' ? null : D, S.dye === 'plain' ? null : D, edge, all, 0);
     }
@@ -246,9 +246,9 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
         GG.dr.stand(c);
-        c.fillStyle = 'rgba(58,110,224,0.8)'; c.fillRect(-6, -24, 12, 10);
+        rect(c, 'rgba(58,110,224,0.8)', -6, -24, 12, 10);
         c.strokeStyle = 'rgba(120,150,170,0.9)'; c.lineWidth = 1; c.strokeRect(-6.5, -28, 13, 14);
-        c.strokeStyle = '#4f9a3a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, -15); c.lineTo(0, -44); c.stroke();
+        c.strokeStyle = '#4f9a3a'; c.lineWidth = 1.5; pen(c, 0, -15); c.lineTo(0, -44); c.stroke();
         c.fillStyle = '#ffffff'; ell(c, 0, -47, 6, 4.5); c.fillStyle = 'rgba(58,110,224,0.55)'; ell(c, -4, -48, 2, 1.5); ell(c, 4, -48, 2, 1.5); ell(c, 0, -51, 2, 1.5);
       }
       this._spr = cv;
@@ -271,7 +271,7 @@
       c.save(); scene(c, S, f, t >= 0); c.restore();
       if (t >= RUN) {
         var ok = G[S.id] === S.right;
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(330, 42, 260, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 330, 42, 260, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(optOf(S, S.right).name + (ok ? '  \u2713' : '  \u2717'), 460, 59, 250);
       }

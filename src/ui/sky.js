@@ -25,6 +25,8 @@
    and a wrong planet is worse than none. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
   function mod(a, n) { return ((a % n) + n) % n; }
@@ -371,7 +373,7 @@
     gr.addColorStop(0, 'rgba(214,224,255,1)');
     gr.addColorStop(0.5, 'rgba(190,204,250,0.42)');
     gr.addColorStop(1, 'rgba(170,190,250,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    rect(g, gr, 0, 0, 64, 64);
   }
 
   function drawSky(t) {
@@ -382,7 +384,7 @@
     g.addColorStop(0, site === 'mesa' ? '#03061a' : '#060b26');
     g.addColorStop(0.62, site === 'mesa' ? '#0a1238' : '#101a48');
     g.addColorStop(1, site === 'mesa' ? '#16235a' : '#22306c');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    rect(c, g, 0, 0, W, H);
     /* the last (or first) light of the Sun, low down where it set */
     if (tw > 0.02) {
       var sa = azAltOf(eqVec(sun.ra, sun.dec));
@@ -392,7 +394,7 @@
         rg.addColorStop(0, 'rgba(255,170,110,' + (0.55 * tw).toFixed(3) + ')');
         rg.addColorStop(0.35, 'rgba(210,120,150,' + (0.28 * tw).toFixed(3) + ')');
         rg.addColorStop(1, 'rgba(90,80,170,0)');
-        c.fillStyle = rg; c.fillRect(0, 0, W, H);
+        rect(c, rg, 0, 0, W, H);
       }
     }
   }
@@ -631,7 +633,7 @@
     c.beginPath();
     c.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
     c.ellipse(0, 0, Math.abs(kk) * r, r, 0, Math.PI / 2, -Math.PI / 2, kk > 0);
-    c.closePath(); c.fill();
+    shut(c);
     /* a few seas, only on the lit side */
     c.globalAlpha = 0.16; c.fillStyle = '#7a86a8';
     c.beginPath(); c.arc(0, 0, r, 0, 6.2832); c.clip();
@@ -650,13 +652,12 @@
     }
     if (pts.length < 2) return;
     c.fillStyle = site === 'mesa' ? '#0b0d1c' : '#081410';
-    c.beginPath();
-    c.moveTo(pts[0][0] - 4000, pts[0][1] + 20);
+    pen(c, pts[0][0] - 4000, pts[0][1] + 20);
     c.lineTo(pts[0][0], pts[0][1]);
     for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
     c.lineTo(pts[pts.length - 1][0] + 4000, pts[pts.length - 1][1] + 20);
     c.lineTo(W + 4000, H + 4000); c.lineTo(-4000, H + 4000);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* things on the skyline: each has a compass bearing and a height in
        degrees, so they stay put as she turns */
@@ -680,15 +681,14 @@
       /* the cottage, due south, with a light in the window */
       var hx = _p.x, hy = _p.y, u = S * 0.008;
       if (hx > -200 && hx < W + 200) {
-        c.beginPath();
-        c.moveTo(hx - 5 * u, hy); c.lineTo(hx - 5 * u, hy - 4 * u); c.lineTo(hx - 6 * u, hy - 4 * u);
+        pen(c, hx - 5 * u, hy); c.lineTo(hx - 5 * u, hy - 4 * u); c.lineTo(hx - 6 * u, hy - 4 * u);
         c.lineTo(hx, hy - 8.4 * u); c.lineTo(hx + 2.6 * u, hy - 6.6 * u); c.lineTo(hx + 2.6 * u, hy - 8.6 * u);
         c.lineTo(hx + 3.9 * u, hy - 8.6 * u); c.lineTo(hx + 3.9 * u, hy - 5.6 * u);
         c.lineTo(hx + 6 * u, hy - 4 * u); c.lineTo(hx + 5 * u, hy - 4 * u); c.lineTo(hx + 5 * u, hy);
-        c.closePath(); c.fill();
+        shut(c);
         var wg = c.createRadialGradient(hx - 2 * u, hy - 2 * u, 0, hx - 2 * u, hy - 2 * u, 5 * u);
         wg.addColorStop(0, 'rgba(255,200,110,0.5)'); wg.addColorStop(1, 'rgba(255,190,100,0)');
-        c.fillStyle = wg; c.fillRect(hx - 7 * u, hy - 7 * u, 10 * u, 10 * u);
+        rect(c, wg, hx - 7 * u, hy - 7 * u, 10 * u, 10 * u);
         c.fillStyle = '#ffd98a';
         c.fillRect(hx - 2.9 * u, hy - 2.9 * u, 1.8 * u, 1.8 * u);
       }
@@ -718,7 +718,7 @@
     var c = ctx, g = c.createLinearGradient(x1, y1, x2, y2);
     g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,250,220,' + (1 - k * 0.6).toFixed(3) + ')');
     c.strokeStyle = g; c.lineWidth = 2.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
     c.fillStyle = 'rgba(255,255,240,' + (1 - k).toFixed(3) + ')';
     c.beginPath(); c.arc(x2, y2, 2.6, 0, 6.2832); c.fill();
   }
@@ -1215,7 +1215,7 @@
       c.clearRect(0, 0, w, h);
       var g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, bright ? '#0a1238' : '#2a3152'); g.addColorStop(1, bright ? '#1c2a66' : '#3a4168');
-      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      rect(c, g, 0, 0, w, h);
       var R = GG.mulberry32 ? GG.mulberry32(def.id.length * 131 + def.id.charCodeAt(0) * 7 + def.id.charCodeAt(1)) : Math.random;
       var i;
       c.fillStyle = bright ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.14)';

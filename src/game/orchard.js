@@ -8,6 +8,8 @@
    Nothing is ever used up. A picked plant grows its fruit back. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   var REGROW = 95;       // seconds before the fruit comes back
   var REACH = 62;        // how close she has to be
@@ -188,10 +190,9 @@
         y += Math.sin(ph * 0.5) * 2;
         c.globalAlpha = a;
         c.fillStyle = '#fff6c0';
-        c.beginPath();
-        c.moveTo(x, y - s * 1.6); c.lineTo(x + s * 0.4, y - s * 0.4); c.lineTo(x + s * 1.6, y);
+        pen(c, x, y - s * 1.6); c.lineTo(x + s * 0.4, y - s * 0.4); c.lineTo(x + s * 1.6, y);
         c.lineTo(x + s * 0.4, y + s * 0.4); c.lineTo(x, y + s * 1.6); c.lineTo(x - s * 0.4, y + s * 0.4);
-        c.lineTo(x - s * 1.6, y); c.lineTo(x - s * 0.4, y - s * 0.4); c.closePath(); c.fill();
+        c.lineTo(x - s * 1.6, y); c.lineTo(x - s * 0.4, y - s * 0.4); shut(c);
       }
       c.restore();
     },

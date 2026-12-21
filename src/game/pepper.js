@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the sink or float tub */
@@ -160,9 +160,9 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
-        c.fillStyle = '#a87c50'; c.fillRect(-20, -17, 40, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-20, -17, 40, 1.5);
+        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
+        rect(c, '#a87c50', -20, -17, 40, 4);
+        rect(c, '#c49a68', -20, -17, 40, 1.5);
         /* the dish */
         c.fillStyle = '#d8dee4'; ell(c, -2, -18.5, 14, 4.6);
         c.fillStyle = '#ffffff'; ell(c, -2, -20, 14, 4.6);
@@ -170,7 +170,7 @@
         c.fillStyle = '#3a3430';
         for (var k = 0; k < 14; k++) { var a = k * 2.4, d = (k % 5 + 1) * 1.9; c.fillRect(-2 + Math.cos(a) * d - 0.4, -20 + Math.sin(a) * d * 0.3 - 0.4, 0.8, 0.8); }
         /* the pepper pot */
-        c.fillStyle = '#3a3a40'; c.fillRect(11, -28, 6, 10); c.fillStyle = '#9aa0a8'; c.fillRect(10.5, -31, 7, 3.5);
+        rect(c, '#3a3a40', 11, -28, 6, 10); rect(c, '#9aa0a8', 10.5, -31, 7, 3.5);
       }
       this._spr = cv;
       return cv;
@@ -184,8 +184,8 @@
         var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 46;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
     draw: function () {
@@ -198,13 +198,13 @@
       /* the sky, a hedge far off, the grass and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       c.fillStyle = '#9ccc7a'; ell(c, 120, FLOOR + 4, 190, 50); ell(c, 500, FLOOR + 6, 200, 54); ell(c, 310, FLOOR + 8, 150, 34);
-      c.fillStyle = '#8cc46a'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
-      c.fillStyle = '#7ab45a'; c.fillRect(0, FLOOR, CW, 4);
-      c.fillStyle = '#7a5434'; c.fillRect(110, 300, 12, FLOOR - 296); c.fillRect(478, 300, 12, FLOOR - 296);
-      c.fillStyle = '#a87c50'; c.fillRect(80, 286, 440, 16);
-      c.fillStyle = '#c49a68'; c.fillRect(80, 286, 440, 4);
+      rect(c, '#8cc46a', 0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#7ab45a', 0, FLOOR, CW, 4);
+      rect(c, '#7a5434', 110, 300, 12, FLOOR - 296); c.fillRect(478, 300, 12, FLOOR - 296);
+      rect(c, '#a87c50', 80, 286, 440, 16);
+      rect(c, '#c49a68', 80, 286, 440, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -239,7 +239,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 8 : tx, 17, done ? 100 : 114);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 50, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     /* the pepper on the water, and the toothpick coming down into the middle */
     drawPepper: function (c, R, t, act) {
@@ -260,8 +260,8 @@
       var down = fresh ? 0 : Math.min(1, t / T_IN), up = act > 0.6 ? (act - 0.6) / 0.4 : 0;
       var tipY = DY - 150 + 150 * down - 110 * up;
       c.save(); c.translate(DX + 4, tipY); c.rotate(-0.16);
-      c.fillStyle = '#e2c48a'; c.fillRect(-2.5, -140, 5, 140);
-      c.fillStyle = '#c9a868'; c.fillRect(-2.5, -140, 1.5, 140);
+      rect(c, '#e2c48a', -2.5, -140, 5, 140);
+      rect(c, '#c9a868', -2.5, -140, 1.5, 140);
       c.fillStyle = R.tip; c.strokeStyle = 'rgba(80,70,50,0.4)'; c.lineWidth = 1;
       if (down < 1 || up > 0 || fresh) { c.beginPath(); c.ellipse(0, -4, 4, 6, 0, 0, TAU); c.fill(); c.stroke(); }
       c.restore();
@@ -280,9 +280,9 @@
       c.save(); c.globalAlpha = 1 - fade * 0.55;
       c.translate(DX, y); c.rotate(-0.05);
       c.strokeStyle = '#8a929c'; c.lineWidth = 4; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(-58, 0); c.lineTo(52, 0); c.stroke();
-      c.strokeStyle = '#d4d9df'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-56, -1); c.lineTo(50, -1); c.stroke();
-      c.fillStyle = '#8a929c'; c.beginPath(); c.moveTo(52, -2); c.lineTo(62, 0); c.lineTo(52, 2); c.closePath(); c.fill();
+      pen(c, -58, 0); c.lineTo(52, 0); c.stroke();
+      c.strokeStyle = '#d4d9df'; c.lineWidth = 1.5; pen(c, -56, -1); c.lineTo(50, -1); c.stroke();
+      c.fillStyle = '#8a929c'; pen(c, 52, -2); c.lineTo(62, 0); c.lineTo(52, 2); shut(c);
       c.fillStyle = '#c04848'; ell(c, -62, 0, 7, 7);
       c.fillStyle = 'rgba(255,255,255,0.6)'; ell(c, -64, -2, 2.2, 2.2);
       c.restore();
@@ -291,8 +291,8 @@
       if (R.id === 'pinsoap') {
         /* a dropper bottle, and the drop of washing-up liquid falling in */
         var drop = fresh ? 0 : Math.min(1, t / T_IN);
-        c.fillStyle = '#5ab8b0'; c.fillRect(DX + 96, DY - 168, 22, 40); c.fillStyle = '#f2f2f2'; c.fillRect(DX + 100, DY - 180, 14, 12);
-        c.fillStyle = '#3f8f88'; c.fillRect(DX + 104, DY - 128, 6, 10);
+        rect(c, '#5ab8b0', DX + 96, DY - 168, 22, 40); rect(c, '#f2f2f2', DX + 100, DY - 180, 14, 12);
+        rect(c, '#3f8f88', DX + 104, DY - 128, 6, 10);
         if (!fresh && drop < 1) { c.fillStyle = '#7fd0c8'; ell(c, DX + 107, DY - 112 + 130 * drop * drop, 4, 6); }
         if (!fresh && act > 0) {
           c.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - act)).toFixed(2) + ')'; c.lineWidth = 2;

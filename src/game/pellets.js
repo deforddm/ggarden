@@ -39,6 +39,8 @@
      { n, k, kinds: { rodent, shrew, bird }, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 46, HINT = 420, FIRST_PAY = 2, PAY = 1;
   var CW = 600, CH = 380, PX = 300, PY = 196, PRX = 250, PRY = 138;
@@ -415,32 +417,32 @@
       if (k === 'skull') {
         if (who === 'bird') {
           c.beginPath(); c.ellipse(-6, 0, 17, 15, 0, 0, TAU); c.fill(); c.stroke();
-          c.beginPath(); c.moveTo(8, -7); c.lineTo(34, 1); c.lineTo(8, 7); c.closePath(); c.fill(); c.stroke();
+          pen(c, 8, -7); c.lineTo(34, 1); c.lineTo(8, 7); shut(c); c.stroke();
           c.fillStyle = '#7a6d55'; c.beginPath(); c.ellipse(-2, -2, 6, 6, 0, 0, TAU); c.fill();
         } else if (who === 'shrew') {
-          c.beginPath(); c.moveTo(-26, -6); c.quadraticCurveTo(-24, -14, -8, -12); c.lineTo(24, -4); c.lineTo(30, 0); c.lineTo(24, 3); c.lineTo(-8, 8); c.quadraticCurveTo(-26, 9, -26, -6); c.closePath(); c.fill(); c.stroke();
+          pen(c, -26, -6); c.quadraticCurveTo(-24, -14, -8, -12); c.lineTo(24, -4); c.lineTo(30, 0); c.lineTo(24, 3); c.lineTo(-8, 8); c.quadraticCurveTo(-26, 9, -26, -6); shut(c); c.stroke();
           for (i = 0; i < 7; i++) {
             var tx = -4 + i * 4.2;
-            c.fillStyle = BONE; c.beginPath(); c.moveTo(tx, 5); c.lineTo(tx + 2, 10); c.lineTo(tx + 4, 5); c.closePath(); c.fill();
-            c.fillStyle = '#b5452f'; c.beginPath(); c.moveTo(tx + 1, 8); c.lineTo(tx + 2, 10.5); c.lineTo(tx + 3, 8); c.closePath(); c.fill();
+            c.fillStyle = BONE; pen(c, tx, 5); c.lineTo(tx + 2, 10); c.lineTo(tx + 4, 5); shut(c);
+            c.fillStyle = '#b5452f'; pen(c, tx + 1, 8); c.lineTo(tx + 2, 10.5); c.lineTo(tx + 3, 8); shut(c);
           }
           c.fillStyle = '#7a6d55'; c.beginPath(); c.ellipse(-12, -3, 3.5, 2.5, 0, 0, TAU); c.fill();
         } else {
-          c.beginPath(); c.moveTo(-24, -2); c.quadraticCurveTo(-22, -15, -2, -14); c.quadraticCurveTo(18, -12, 26, -2); c.lineTo(26, 4); c.quadraticCurveTo(6, 10, -8, 10); c.quadraticCurveTo(-24, 10, -24, -2); c.closePath(); c.fill(); c.stroke();
+          pen(c, -24, -2); c.quadraticCurveTo(-22, -15, -2, -14); c.quadraticCurveTo(18, -12, 26, -2); c.lineTo(26, 4); c.quadraticCurveTo(6, 10, -8, 10); c.quadraticCurveTo(-24, 10, -24, -2); shut(c); c.stroke();
           /* the two big front teeth, curving down */
           c.fillStyle = '#efe1b8';
-          c.beginPath(); c.moveTo(22, 2); c.quadraticCurveTo(30, 6, 24, 15); c.lineTo(20, 14); c.quadraticCurveTo(24, 8, 18, 4); c.closePath(); c.fill(); c.stroke();
+          pen(c, 22, 2); c.quadraticCurveTo(30, 6, 24, 15); c.lineTo(20, 14); c.quadraticCurveTo(24, 8, 18, 4); shut(c); c.stroke();
           /* the grinding teeth further back */
           c.fillStyle = BONE;
           for (i = 0; i < 3; i++) { c.beginPath(); c.rect(-10 + i * 5.5, 8, 4.5, 4); c.fill(); c.stroke(); }
           c.fillStyle = '#7a6d55'; c.beginPath(); c.ellipse(4, -4, 5, 4, 0, 0, TAU); c.fill();
         }
       } else if (k === 'jaw') {
-        c.beginPath(); c.moveTo(-18, -8); c.lineTo(-14, 2); c.quadraticCurveTo(0, 8, 18, 4); c.lineTo(18, -1); c.quadraticCurveTo(0, 2, -10, -2); c.lineTo(-12, -10); c.closePath(); c.fill(); c.stroke();
+        pen(c, -18, -8); c.lineTo(-14, 2); c.quadraticCurveTo(0, 8, 18, 4); c.lineTo(18, -1); c.quadraticCurveTo(0, 2, -10, -2); c.lineTo(-12, -10); shut(c); c.stroke();
         if (who === 'shrew') {
-          for (i = 0; i < 5; i++) { c.fillStyle = '#b5452f'; c.fillRect(-2 + i * 4, -2.5, 2, 2.4); }
+          for (i = 0; i < 5; i++) { rect(c, '#b5452f', -2 + i * 4, -2.5, 2, 2.4); }
         } else {
-          c.fillStyle = '#efe1b8'; c.beginPath(); c.moveTo(16, 0); c.quadraticCurveTo(24, -4, 26, -10); c.lineTo(23, -10); c.quadraticCurveTo(20, -4, 15, -3); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = '#efe1b8'; pen(c, 16, 0); c.quadraticCurveTo(24, -4, 26, -10); c.lineTo(23, -10); c.quadraticCurveTo(20, -4, 15, -3); shut(c); c.stroke();
         }
       } else if (k === 'long') {
         c.beginPath(); c.rect(-17, -2.2, 34, 4.4); c.fill(); c.stroke();
@@ -455,12 +457,12 @@
         /* three little backbones in a row, each with a ring and two side wings */
         for (i = -1; i <= 1; i++) {
           var vx = i * 12;
-          c.beginPath(); c.moveTo(vx - 9, -1); c.lineTo(vx - 4, -3); c.lineTo(vx + 4, -3); c.lineTo(vx + 9, -1); c.lineTo(vx + 4, 1.5); c.lineTo(vx - 4, 1.5); c.closePath(); c.fill(); c.stroke();
+          pen(c, vx - 9, -1); c.lineTo(vx - 4, -3); c.lineTo(vx + 4, -3); c.lineTo(vx + 9, -1); c.lineTo(vx + 4, 1.5); c.lineTo(vx - 4, 1.5); shut(c); c.stroke();
           c.beginPath(); c.ellipse(vx, 0, 4.2, 4.6, 0, 0, TAU); c.fill(); c.stroke();
           c.fillStyle = '#d9cfb4'; c.beginPath(); c.ellipse(vx, -0.5, 1.6, 1.8, 0, 0, TAU); c.fill(); c.fillStyle = BONE;
         }
       } else if (k === 'hip') {
-        c.beginPath(); c.moveTo(-16, -4); c.quadraticCurveTo(-4, -10, 10, -6); c.lineTo(18, 2); c.quadraticCurveTo(6, 6, -4, 3); c.quadraticCurveTo(-12, 6, -18, 2); c.closePath(); c.fill(); c.stroke();
+        pen(c, -16, -4); c.quadraticCurveTo(-4, -10, 10, -6); c.lineTo(18, 2); c.quadraticCurveTo(6, 6, -4, 3); c.quadraticCurveTo(-12, 6, -18, 2); shut(c); c.stroke();
         c.fillStyle = '#d9cfb4'; c.beginPath(); c.ellipse(4, -1, 3.5, 2.5, 0, 0, TAU); c.fill();
       }
       c.restore();
@@ -471,7 +473,7 @@
       var c = cv.getContext('2d'), dpr = this._dpr || 1, P = v.P, i;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* the table, and a white tray */
-      c.fillStyle = '#b98a55'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#b98a55', 0, 0, CW, CH);
       c.fillStyle = 'rgba(0,0,0,0.08)';
       for (i = 0; i < 9; i++) c.fillRect(0, i * 44 + 10, CW, 2);
       c.fillStyle = 'rgba(0,0,0,0.18)'; GG.roundRect(c, 22, 30, CW - 40, CH - 50, 18); c.fill();

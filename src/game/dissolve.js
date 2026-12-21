@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the bulb tester */
@@ -162,21 +162,21 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the jars */
         var J = ['#ffffff', '#d8b878', '#5a3418'];
         for (var i = 0; i < 3; i++) {
-          c.fillStyle = 'rgba(220,235,245,0.9)'; c.fillRect(-19 + i * 6, -21, 5, 7);
-          c.fillStyle = J[i]; c.fillRect(-18.5 + i * 6, -18, 4, 4);
-          c.fillStyle = '#c0504a'; c.fillRect(-19 + i * 6, -22, 5, 1.5);
+          rect(c, 'rgba(220,235,245,0.9)', -19 + i * 6, -21, 5, 7);
+          rect(c, J[i], -18.5 + i * 6, -18, 4, 4);
+          rect(c, '#c0504a', -19 + i * 6, -22, 5, 1.5);
         }
         /* the glass of water, and the spoon in it */
-        c.fillStyle = 'rgba(200,228,245,0.55)'; c.fillRect(4, -30, 11, 16);
-        c.fillStyle = 'rgba(150,200,235,0.75)'; c.fillRect(4.5, -26, 10, 11.5);
+        rect(c, 'rgba(200,228,245,0.55)', 4, -30, 11, 16);
+        rect(c, 'rgba(150,200,235,0.75)', 4.5, -26, 10, 11.5);
         c.strokeStyle = 'rgba(120,150,170,0.8)'; c.lineWidth = 0.6; c.strokeRect(4, -30, 11, 16);
-        c.strokeStyle = '#a8aeb8'; c.lineWidth = 1; c.beginPath(); c.moveTo(12, -17); c.lineTo(16, -33); c.stroke();
+        c.strokeStyle = '#a8aeb8'; c.lineWidth = 1; pen(c, 12, -17); c.lineTo(16, -33); c.stroke();
       }
       this._spr = cv;
       return cv;
@@ -191,10 +191,10 @@
       /* the garden behind, and the table */
       var g = c.createLinearGradient(0, 0, 0, GBOT);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#e6f2e2');
-      c.fillStyle = g; c.fillRect(0, 0, CW, GBOT);
+      rect(c, g, 0, 0, CW, GBOT);
       c.fillStyle = '#9ccc7a'; ell(c, 110, GBOT - 40, 190, 60); ell(c, 500, GBOT - 36, 200, 64);
-      c.fillStyle = '#c49a68'; c.fillRect(0, GBOT, CW, CH - GBOT);
-      c.fillStyle = '#a87c50'; c.fillRect(0, GBOT, CW, 4);
+      rect(c, '#c49a68', 0, GBOT, CW, CH - GBOT);
+      rect(c, '#a87c50', 0, GBOT, CW, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -209,16 +209,16 @@
       /* the water, tinted once coffee has dissolved */
       var top = WTOP, bot = GBOT - 10, half = function (y) { return GW - 8 - (y - GTOP) * 0.04; };
       c.save();
-      c.beginPath(); c.moveTo(GX - half(top), top); c.lineTo(GX + half(top), top); c.lineTo(GX + half(bot), bot); c.lineTo(GX - half(bot), bot); c.closePath(); c.clip();
-      c.fillStyle = 'rgba(170,215,240,0.55)'; c.fillRect(GX - GW, top, GW * 2, bot - top);
-      if (R.tint && !fresh) { c.globalAlpha = 1 - left(R, tt); c.fillStyle = R.tint; c.fillRect(GX - GW, top, GW * 2, bot - top); c.globalAlpha = 1; }
+      pen(c, GX - half(top), top); c.lineTo(GX + half(top), top); c.lineTo(GX + half(bot), bot); c.lineTo(GX - half(bot), bot); c.closePath(); c.clip();
+      rect(c, 'rgba(170,215,240,0.55)', GX - GW, top, GW * 2, bot - top);
+      if (R.tint && !fresh) { c.globalAlpha = 1 - left(R, tt); rect(c, R.tint, GX - GW, top, GW * 2, bot - top); c.globalAlpha = 1; }
       /* the spoonful in the water */
       if (!fresh && tt > POUR * 0.6) grains(c, R, tt, top, bot, half);
       c.restore();
       /* the glass itself */
       c.strokeStyle = 'rgba(110,140,160,0.85)'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(GX - GW, GTOP); c.lineTo(GX - GW + 10, GBOT - 2); c.lineTo(GX + GW - 10, GBOT - 2); c.lineTo(GX + GW, GTOP); c.stroke();
-      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(GX - GW + 12, GTOP + 16, 8, GBOT - GTOP - 40);
+      pen(c, GX - GW, GTOP); c.lineTo(GX - GW + 10, GBOT - 2); c.lineTo(GX + GW - 10, GBOT - 2); c.lineTo(GX + GW, GTOP); c.stroke();
+      rect(c, 'rgba(255,255,255,0.35)', GX - GW + 12, GTOP + 16, 8, GBOT - GTOP - 40);
       c.strokeStyle = 'rgba(110,140,160,0.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(GX, GTOP, GW, 8, 0, 0, TAU); c.stroke();
       /* the spoon: tipping the spoonful in, then stirring */
       spoon(c, R, fresh ? -1 : tt);
@@ -236,7 +236,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(DV, {
@@ -267,10 +267,10 @@
     if (R.how === 'cloud') {
       /* a white cloud while it is stirred, that settles to a layer at the bottom */
       var a = (1 - s) * 0.55 * fall;
-      c.fillStyle = 'rgba(250,248,240,' + a.toFixed(2) + ')'; c.fillRect(GX - GW, top + (bot - top) * s * 0.7, GW * 2, (bot - top) * (1 - s * 0.7));
-      c.fillStyle = 'rgba(246,242,234,' + (0.4 + 0.5 * s).toFixed(2) + ')'; c.fillRect(GX - GW, bot - 4 - 10 * s, GW * 2, 4 + 10 * s);
+      rect(c, 'rgba(250,248,240,' + a.toFixed(2) + ')', GX - GW, top + (bot - top) * s * 0.7, GW * 2, (bot - top) * (1 - s * 0.7));
+      rect(c, 'rgba(246,242,234,' + (0.4 + 0.5 * s).toFixed(2) + ')', GX - GW, bot - 4 - 10 * s, GW * 2, 4 + 10 * s);
     }
-    if (R.how === 'sink' && s > 0) { c.fillStyle = R.col; c.fillRect(GX - GW, bot - 12 * s, GW * 2, 12 * s); }
+    if (R.how === 'sink' && s > 0) { rect(c, R.col, GX - GW, bot - 12 * s, GW * 2, 12 * s); }
     c.fillStyle = R.col;
     for (i = 0; i < DOTS.length; i++) {
       D = DOTS[i];
@@ -297,21 +297,21 @@
     else if (t < STIR) { var w = (t - POUR) * 4.2; x = GX + Math.cos(w) * 40; y = WTOP + 70 + Math.sin(w) * 10; a = -1.3; }
     else { x = GX + 40; y = WTOP + 60; a = -1.2; }
     c.save(); c.translate(x, y); c.rotate(a);
-    c.fillStyle = '#b8bcc4'; c.fillRect(0, -2.5, 120, 5);
+    rect(c, '#b8bcc4', 0, -2.5, 120, 5);
     ell(c, -8, 0, 14, 9);
     if (t >= 0 && t < POUR * 0.8) { c.fillStyle = R.col; ell(c, -8, -2, 10, 5); }
-    c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(6, -1.5, 100, 1.2);
+    rect(c, 'rgba(255,255,255,0.5)', 6, -1.5, 100, 1.2);
     c.restore();
   }
   /* a jar of one of the six, on the table at (x, y); open: its lid is off */
   function jar(c, x, y, R, open) {
     c.fillStyle = 'rgba(80,50,20,0.18)'; ell(c, x, y + 4, 22, 5);
-    c.fillStyle = 'rgba(225,238,246,0.9)'; c.fillRect(x - 18, y - 46, 36, 46);
-    c.fillStyle = R.col; c.fillRect(x - 16, y - 28, 32, 26);
+    rect(c, 'rgba(225,238,246,0.9)', x - 18, y - 46, 36, 46);
+    rect(c, R.col, x - 16, y - 28, 32, 26);
     if (R.how === 'float' || R.id === 'coffee') { c.fillStyle = 'rgba(255,255,255,0.25)'; for (var i = 0; i < 6; i++) c.fillRect(x - 13 + i * 5, y - 26 + (i % 3) * 7, 2, 2); }
     c.strokeStyle = 'rgba(120,150,170,0.8)'; c.lineWidth = 1.5; c.strokeRect(x - 18, y - 46, 36, 46);
-    if (!open) { c.fillStyle = '#c0504a'; c.fillRect(x - 20, y - 52, 40, 7); }
-    c.fillStyle = '#fffaf0'; c.fillRect(x - 15, y - 40, 30, 10);
+    if (!open) { rect(c, '#c0504a', x - 20, y - 52, 40, 7); }
+    rect(c, '#fffaf0', x - 15, y - 40, 30, 10);
     c.fillStyle = '#5a3c20'; c.font = '800 8px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(R.name === 'Instant coffee' ? 'Coffee' : R.name, x, y - 35);
   }

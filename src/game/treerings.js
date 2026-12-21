@@ -28,6 +28,8 @@
      { done: { 'x,y': n }, count, oldest, payKey, paid, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 30, HINT = 300, GSZ = 200;   // GSZ: the world's collision squares (world.js GS)
   var FIRST_PAY = 2, PAY = 1, DAY_MAX = 3;
@@ -321,7 +323,7 @@
       var c = cv.getContext('2d'), R = v.R, dpr = this._dpr || 1, k;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* the forest floor */
-      c.fillStyle = '#6f9a4a'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#6f9a4a', 0, 0, CW, CH);
       c.fillStyle = 'rgba(40,70,20,0.25)';
       for (k = 0; k < 40; k++) {
         var lx = (k * 137) % CW, ly = (k * 89) % 270;
@@ -342,8 +344,7 @@
       c.beginPath(); c.arc(DX + R.ox * DR, DY + R.oy * DR, 3.5, 0, TAU); c.fill();
       /* two cracks from the middle, as old stumps have */
       c.strokeStyle = 'rgba(70,40,20,0.55)'; c.lineWidth = 1.4;
-      c.beginPath();
-      c.moveTo(DX + R.ox * DR, DY + R.oy * DR); c.lineTo(DX + Math.cos(R.ph + 2) * DR * 0.55, DY + Math.sin(R.ph + 2) * DR * 0.55);
+      pen(c, DX + R.ox * DR, DY + R.oy * DR); c.lineTo(DX + Math.cos(R.ph + 2) * DR * 0.55, DY + Math.sin(R.ph + 2) * DR * 0.55);
       c.moveTo(DX + R.ox * DR, DY + R.oy * DR); c.lineTo(DX + Math.cos(R.ph + 4.2) * DR * 0.4, DY + Math.sin(R.ph + 4.2) * DR * 0.4);
       c.stroke();
       /* where the strip comes from: the middle out to the bark, to the right */
@@ -353,19 +354,19 @@
       c.setLineDash([]);
       /* a pointer down to the strip */
       c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(ex, py + 8); c.quadraticCurveTo(ex + 20, (py + SY) / 2, SX1 + BARK / 2, SY - 26); c.stroke();
+      pen(c, ex, py + 8); c.quadraticCurveTo(ex + 20, (py + SY) / 2, SX1 + BARK / 2, SY - 26); c.stroke();
       /* the strip, made big */
-      c.fillStyle = 'rgba(0,0,0,0.2)'; c.fillRect(SX0 - 6, SY - 4, SX1 - SX0 + BARK + 12, SH + 8);
+      rect(c, 'rgba(0,0,0,0.2)', SX0 - 6, SY - 4, SX1 - SX0 + BARK + 12, SH + 8);
       for (k = 0; k < R.n; k++) {
         var x0 = k ? this.lineX(R, k - 1) : SX0, x1 = this.lineX(R, k), lwp = Math.max(3, Math.min((x1 - x0) * 0.3, 10));
-        c.fillStyle = EARLY[k % 3]; c.fillRect(x0, SY, x1 - x0, SH);
-        c.fillStyle = LATE; c.fillRect(x1 - lwp, SY, lwp, SH);
+        rect(c, EARLY[k % 3], x0, SY, x1 - x0, SH);
+        rect(c, LATE, x1 - lwp, SY, lwp, SH);
         if (v.stage === 'done' && R.hard.indexOf(k) >= 0) {
           c.strokeStyle = '#d23a32'; c.lineWidth = 2; c.strokeRect(x0 + 1, SY + 1, x1 - x0 - 2, SH - 2);
         }
       }
-      c.fillStyle = BARK_C; c.fillRect(SX1, SY - 3, BARK, SH + 6);
-      c.fillStyle = '#7a4a24'; c.fillRect(SX0 - 2, SY, 3, SH);
+      rect(c, BARK_C, SX1, SY - 3, BARK, SH + 6);
+      rect(c, '#7a4a24', SX0 - 2, SY, 3, SH);
       c.font = '800 12px system-ui, sans-serif'; c.textBaseline = 'alphabetic';
       c.fillStyle = 'rgba(255,255,255,0.92)'; c.textAlign = 'left'; c.fillText('middle', SX0 - 4, SY + SH + 18);
       c.textAlign = 'right'; c.fillText('bark', SX1 + BARK, SY + SH + 18);
@@ -377,7 +378,7 @@
         num++;
         var mx = this.lineX(R, k) - 2, my = SY - 14 - (num % 2) * 12;
         c.strokeStyle = '#fff'; c.lineWidth = 1.5;
-        c.beginPath(); c.moveTo(mx, my + 7); c.lineTo(mx, SY); c.stroke();
+        pen(c, mx, my + 7); c.lineTo(mx, SY); c.stroke();
         c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(mx, my, 8.5, 0, TAU); c.fill();
         c.fillStyle = '#fff'; c.font = '900 10px system-ui, sans-serif'; c.fillText(String(num), mx, my + 3.5);
       }

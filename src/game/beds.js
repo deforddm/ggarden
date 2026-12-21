@@ -12,6 +12,8 @@
    touched. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
 
@@ -73,15 +75,15 @@
     c.fillStyle = '#c48d58';
     c.fillRect(x - HALF - 1, front, HALF * 2 + 2, 1.5);
     c.strokeStyle = 'rgba(80,45,20,0.45)'; c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(x - HALF + 4, front + 3.5); c.lineTo(x + HALF - 6, front + 3.5); c.stroke();
+    pen(c, x - HALF + 4, front + 3.5); c.lineTo(x + HALF - 6, front + 3.5); c.stroke();
     c.fillStyle = '#6e4626';
-    c.beginPath(); c.moveTo(x - HALF + 2.2, front + 3); c.ellipse(x - HALF + 1.5, front + 3, 0.7, 0.7, 0, 0, TAU);
+    pen(c, x - HALF + 2.2, front + 3); c.ellipse(x - HALF + 1.5, front + 3, 0.7, 0.7, 0, 0, TAU);
     c.moveTo(x + HALF + 0.2, front + 3); c.ellipse(x + HALF - 0.5, front + 3, 0.7, 0.7, 0, 0, TAU); c.fill();
     /* the seed-packet stake, so she can see what she planted before it comes up */
     if (def) {
       var kx = x + HALF - 5, ky = front - 1;
-      c.fillStyle = '#d9c29a'; c.fillRect(kx - 0.6, ky - 9, 1.2, 9);
-      c.fillStyle = '#fff8e6'; c.fillRect(kx - 3.6, ky - 15, 7.2, 7);
+      rect(c, '#d9c29a', kx - 0.6, ky - 9, 1.2, 9);
+      rect(c, '#fff8e6', kx - 3.6, ky - 15, 7.2, 7);
       c.strokeStyle = 'rgba(120,90,50,0.6)'; c.lineWidth = 0.5; c.strokeRect(kx - 3.6, ky - 15, 7.2, 7);
       tinyIcon(c, def, kx, ky - 11.5, 2.4);
     }
@@ -487,11 +489,10 @@
         c.fillStyle = 'rgba(255,255,255,0.9)';
         ell(c, x, top - 18 + bob, 5.4, 6);
         c.fillStyle = '#4aa8f0';
-        c.beginPath();
-        c.moveTo(x, top - 24 + bob);
+        pen(c, x, top - 24 + bob);
         c.quadraticCurveTo(x + 4, top - 17 + bob, x, top - 14 + bob);
         c.quadraticCurveTo(x - 4, top - 17 + bob, x, top - 24 + bob);
-        c.closePath(); c.fill();
+        shut(c);
       } else if (st === 'pick' && Math.sin(t * 2.2 + i * 1.7) > 0.55) {
         c.save();
         c.globalAlpha = 0.85;
@@ -523,7 +524,7 @@
         for (k = -1; k <= 1; k++) {
           var sx = x + k * 9, sway = world ? Math.sin(t * 1.6 + k * 2 + i) * 0.6 : 0;
           c.strokeStyle = '#6aa63e'; c.lineWidth = 1;
-          c.beginPath(); c.moveTo(sx, y + 1); c.lineTo(sx + sway, y + 1 - h); c.stroke();
+          pen(c, sx, y + 1); c.lineTo(sx + sway, y + 1 - h); c.stroke();
           c.fillStyle = '#8fcf5a';
           ell(c, sx + sway - 1.8 - f, y + 1 - h, 1.8 + f, 1.1 + f * 0.4, -0.4);
           ell(c, sx + sway + 1.8 + f, y + 1 - h, 1.8 + f, 1.1 + f * 0.4, 0.4);

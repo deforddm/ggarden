@@ -8,6 +8,8 @@
    same air at the same time. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2, SIX = Math.PI / 3;
   var ICE = 'rgba(214,236,255,0.55)', EDGE = 'rgba(255,255,255,0.96)', LINE = 'rgba(255,255,255,0.7)';
 
@@ -31,7 +33,7 @@
   function dendriteArm(c, R, rn, dense) {
     /* the spine */
     c.lineWidth = Math.max(1, R * (dense ? 0.035 : 0.045));
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(R, 0);
+    pen(c, 0, 0); c.lineTo(R, 0);
     var n = rn.branches;
     for (var i = 0; i < n.length; i++) {
       var t = n[i][0], L = n[i][1] * R, bx = t * R;
@@ -50,15 +52,14 @@
   }
   function plateArm(c, R, rn) {
     var w = R * 0.11, tip = rn.tip;
-    c.beginPath();
-    c.moveTo(0, -w); c.lineTo(R * 0.52, -w * 0.85); c.lineTo(R * 0.66, -w * tip);
+    pen(c, 0, -w); c.lineTo(R * 0.52, -w * 0.85); c.lineTo(R * 0.66, -w * tip);
     c.lineTo(R * 0.97, -w * 1.15); c.lineTo(R * 0.97, w * 1.15); c.lineTo(R * 0.66, w * tip);
     c.lineTo(R * 0.52, w * 0.85); c.lineTo(0, w); c.closePath();
     c.fillStyle = ICE; c.fill();
     c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); c.stroke();
     /* the markings: a ridge up the middle and a few bars across */
     c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.014);
-    c.beginPath(); c.moveTo(R * 0.1, 0); c.lineTo(R * 0.9, 0);
+    pen(c, R * 0.1, 0); c.lineTo(R * 0.9, 0);
     for (var i = 0; i < rn.bars.length; i++) { var b = rn.bars[i] * R; c.moveTo(b, -w * 0.6); c.lineTo(b, w * 0.6); }
     c.moveTo(R * 0.7, -w * tip * 0.7); c.lineTo(R * 0.9, 0); c.lineTo(R * 0.7, w * tip * 0.7);
     c.stroke();
@@ -76,7 +77,7 @@
     mitten: function (c, W, H, lx, ly, lr) {
       var g = c.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#26335c'); g.addColorStop(1, '#18213f');
-      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      rect(c, g, 0, 0, W, H);
       /* rows of knitted stitches */
       c.strokeStyle = 'rgba(120,140,200,0.16)'; c.lineWidth = 2; c.lineCap = 'round';
       c.beginPath();
@@ -87,7 +88,7 @@
       if (lr) {
         c.save();
         c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
-        c.fillStyle = 'rgba(160,190,255,0.12)'; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+        rect(c, 'rgba(160,190,255,0.12)', lx - lr, ly - lr, lr * 2, lr * 2);
         c.restore();
         c.strokeStyle = '#d9dee8'; c.lineWidth = 7;
         c.beginPath(); c.arc(lx, ly, lr + 3, 0, TAU); c.stroke();
@@ -135,7 +136,7 @@
         for (var i = 0; i < nN; i++) {
           var a = -0.9 + i * 0.55 + r() * 0.3, L = R * (1.1 + r() * 0.6), ox = (r() - 0.5) * R * 0.7, oy = (r() - 0.5) * R * 0.7;
           c.save(); c.translate(x + ox, y + oy); c.rotate(a);
-          c.fillStyle = ICE; c.fillRect(-L / 2, -R * 0.035, L, R * 0.07);
+          rect(c, ICE, -L / 2, -R * 0.035, L, R * 0.07);
           c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.018); c.strokeRect(-L / 2, -R * 0.035, L, R * 0.07);
           c.restore();
         }
@@ -144,20 +145,19 @@
         c.translate(x, y); c.rotate(sh === 'capped' ? 0.18 : -0.25);
         /* the side faces */
         c.fillStyle = ICE;
-        c.beginPath();
-        c.moveTo(-cw, -chh); c.lineTo(-cw, chh); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq);
-        c.lineTo(cw, chh); c.lineTo(cw, -chh); c.closePath(); c.fill();
+        pen(c, -cw, -chh); c.lineTo(-cw, chh); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq);
+        c.lineTo(cw, chh); c.lineTo(cw, -chh); shut(c);
         c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); c.stroke();
         c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.014);
-        c.beginPath(); c.moveTo(-cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq);
+        pen(c, -cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq);
         c.moveTo(cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq); c.stroke();
         /* the top end, and its hollow */
         c.fillStyle = 'rgba(230,244,255,0.7)'; hexPath(c, 0, -chh, cw, 0, sq); c.fill();
         c.strokeStyle = EDGE; hexPath(c, 0, -chh, cw, 0, sq); c.stroke();
         if (sh === 'column') {
           c.fillStyle = 'rgba(40,60,110,0.45)'; hexPath(c, 0, -chh, cw * 0.62, 0, sq); c.fill();
-          c.strokeStyle = LINE; c.beginPath(); c.moveTo(-cw * 0.62, -chh); c.lineTo(0, -chh + R * 0.3); c.lineTo(cw * 0.62, -chh); c.stroke();
-          c.strokeStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.moveTo(-cw * 0.62, chh); c.lineTo(0, chh - R * 0.3); c.lineTo(cw * 0.62, chh); c.stroke();
+          c.strokeStyle = LINE; pen(c, -cw * 0.62, -chh); c.lineTo(0, -chh + R * 0.3); c.lineTo(cw * 0.62, -chh); c.stroke();
+          c.strokeStyle = 'rgba(255,255,255,0.35)'; pen(c, -cw * 0.62, chh); c.lineTo(0, chh - R * 0.3); c.lineTo(cw * 0.62, chh); c.stroke();
         } else {
           /* a thin flat plate on each end */
           for (var e = -1; e <= 1; e += 2) {
@@ -221,7 +221,7 @@
       c.clearRect(0, 0, W, H);
       c.save();
       c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 1, 0, TAU); c.clip();
-      c.fillStyle = found ? '#22305a' : '#d9dde6'; c.fillRect(0, 0, W, H);
+      rect(c, found ? '#22305a' : '#d9dde6', 0, 0, W, H);
       c.restore();
       if (found) this.draw(c, id, W / 2, H / 2, W * 0.4, seed);
       else {

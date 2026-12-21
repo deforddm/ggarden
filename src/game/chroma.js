@@ -49,7 +49,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pepper dish */
@@ -178,25 +178,25 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
-        c.fillStyle = '#a87c50'; c.fillRect(-20, -17, 40, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-20, -17, 40, 1.5);
+        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
+        rect(c, '#a87c50', -20, -17, 40, 4);
+        rect(c, '#c49a68', -20, -17, 40, 1.5);
         /* the glass, with a little water in the bottom */
-        c.fillStyle = 'rgba(220,238,248,0.6)'; c.fillRect(-9, -42, 16, 25);
-        c.fillStyle = 'rgba(120,180,220,0.6)'; c.fillRect(-9, -24, 16, 7);
+        rect(c, 'rgba(220,238,248,0.6)', -9, -42, 16, 25);
+        rect(c, 'rgba(120,180,220,0.6)', -9, -24, 16, 7);
         c.strokeStyle = 'rgba(90,130,160,0.9)'; c.lineWidth = 1; c.strokeRect(-9, -42, 16, 25);
         /* the pencil across the top, and the paper strip hanging from it */
-        c.fillStyle = '#f2c230'; c.fillRect(-13, -44, 24, 2.4);
-        c.fillStyle = '#fbfbf6'; c.fillRect(-3.5, -42, 6, 21);
-        c.fillStyle = 'rgba(150,180,200,0.35)'; c.fillRect(-3.5, -34, 6, 13);
+        rect(c, '#f2c230', -13, -44, 24, 2.4);
+        rect(c, '#fbfbf6', -3.5, -42, 6, 21);
+        rect(c, 'rgba(150,180,200,0.35)', -3.5, -34, 6, 13);
         var B = [['#f0c22c', -34], ['#de4a8c', -31], ['#8a3db4', -28.5], ['#3657c8', -26]];
-        for (var i = 0; i < B.length; i++) { c.fillStyle = B[i][0]; c.fillRect(-3, B[i][1], 5, 1.6); }
+        for (var i = 0; i < B.length; i++) { rect(c, B[i][0], -3, B[i][1], 5, 1.6); }
         /* two pens lying on the table */
         c.save(); c.translate(13, -18.5); c.rotate(-0.15);
-        c.fillStyle = '#2e8a3c'; c.fillRect(-6, -1.2, 12, 2.4); c.fillStyle = '#f4f4f0'; c.fillRect(-1, -1.2, 3, 2.4);
+        rect(c, '#2e8a3c', -6, -1.2, 12, 2.4); rect(c, '#f4f4f0', -1, -1.2, 3, 2.4);
         c.restore();
         c.save(); c.translate(-14, -18.5); c.rotate(0.12);
-        c.fillStyle = '#262630'; c.fillRect(-6, -1.2, 12, 2.4); c.fillStyle = '#d8d8d0'; c.fillRect(-2, -1.2, 3, 2.4);
+        rect(c, '#262630', -6, -1.2, 12, 2.4); rect(c, '#d8d8d0', -2, -1.2, 3, 2.4);
         c.restore();
       }
       this._spr = cv;
@@ -212,13 +212,13 @@
       /* the sky, a hedge far off, the grass and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       c.fillStyle = '#9ccc7a'; ell(c, 120, FLOOR + 4, 190, 50); ell(c, 500, FLOOR + 6, 200, 54); ell(c, 310, FLOOR + 8, 150, 34);
-      c.fillStyle = '#8cc46a'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
-      c.fillStyle = '#7ab45a'; c.fillRect(0, FLOOR, CW, 4);
-      c.fillStyle = '#7a5434'; c.fillRect(140, TBOT + 10, 12, FLOOR - TBOT - 4); c.fillRect(448, TBOT + 10, 12, FLOOR - TBOT - 4);
-      c.fillStyle = '#a87c50'; c.fillRect(120, TBOT, 360, 14);
-      c.fillStyle = '#c49a68'; c.fillRect(120, TBOT, 360, 4);
+      rect(c, '#8cc46a', 0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#7ab45a', 0, FLOOR, CW, 4);
+      rect(c, '#7a5434', 140, TBOT + 10, 12, FLOOR - TBOT - 4); c.fillRect(448, TBOT + 10, 12, FLOOR - TBOT - 4);
+      rect(c, '#a87c50', 120, TBOT, 360, 14);
+      rect(c, '#c49a68', 120, TBOT, 360, 4);
       /* which pen is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -231,12 +231,12 @@
       /* the pen, lying on the table, with what kind it is written on it */
       drawPen(c, R, 470, TBOT - 9);
       /* the back of the glass, and the water in it */
-      c.fillStyle = 'rgba(225,240,248,0.55)'; c.fillRect(GL, GTOP, GR - GL, TBOT - GTOP);
+      rect(c, 'rgba(225,240,248,0.55)', GL, GTOP, GR - GL, TBOT - GTOP);
       /* the paper strip: white, wet below the line the water has reached */
       var fr = fresh ? WATER : frontAt(t);
-      c.fillStyle = '#fbfbf6'; c.fillRect(SL, STOP, SR - SL, SBOT - STOP);
-      c.fillStyle = 'rgba(160,190,210,0.4)'; c.fillRect(SL, fr, SR - SL, SBOT - fr);
-      c.fillStyle = 'rgba(120,160,190,0.35)'; c.fillRect(SL, fr - 1, SR - SL, 2);
+      rect(c, '#fbfbf6', SL, STOP, SR - SL, SBOT - STOP);
+      rect(c, 'rgba(160,190,210,0.4)', SL, fr, SR - SL, SBOT - fr);
+      rect(c, 'rgba(120,160,190,0.35)', SL, fr - 1, SR - SL, 2);
       c.strokeStyle = 'rgba(150,150,140,0.7)'; c.lineWidth = 1; c.strokeRect(SL, STOP, SR - SL, SBOT - STOP);
       /* the ink */
       var cx = (SL + SR) / 2;
@@ -245,7 +245,7 @@
         var gone = Math.min(1, (DOTY - fr) / 40);
         for (i = 0; i < R.dyes.length; i++) {
           var D = R.dyes[i], y = dyeY(D[1], t);
-          c.globalAlpha = 0.18; c.fillStyle = D[0]; c.fillRect(cx - 7, y, 14, DOTY - y);
+          c.globalAlpha = 0.18; rect(c, D[0], cx - 7, y, 14, DOTY - y);
           c.globalAlpha = 0.85; ell(c, cx, y, 11, 4.2 + (DOTY - y) * 0.02);
         }
         c.globalAlpha = Math.max(0, 1 - gone); c.fillStyle = R.ink; ell(c, cx, DOTY, 7, 7);
@@ -257,12 +257,12 @@
       /* the water in front of the strip */
       var wg = c.createLinearGradient(0, WATER, 0, TBOT);
       wg.addColorStop(0, 'rgba(120,185,225,0.55)'); wg.addColorStop(1, 'rgba(80,145,200,0.7)');
-      c.fillStyle = wg; c.fillRect(GL, WATER, GR - GL, TBOT - WATER);
-      c.fillStyle = 'rgba(255,255,255,0.75)'; c.fillRect(GL, WATER - 1, GR - GL, 2);
+      rect(c, wg, GL, WATER, GR - GL, TBOT - WATER);
+      rect(c, 'rgba(255,255,255,0.75)', GL, WATER - 1, GR - GL, 2);
       /* the front of the glass, and the pencil laid across its top */
       c.strokeStyle = 'rgba(80,120,150,0.85)'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(GL, GTOP); c.lineTo(GL, TBOT); c.lineTo(GR, TBOT); c.lineTo(GR, GTOP); c.stroke();
-      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(GL + 10, GTOP + 8, 8, TBOT - GTOP - 16);
+      pen(c, GL, GTOP); c.lineTo(GL, TBOT); c.lineTo(GR, TBOT); c.lineTo(GR, GTOP); c.stroke();
+      rect(c, 'rgba(255,255,255,0.35)', GL + 10, GTOP + 8, 8, TBOT - GTOP - 16);
       drawPencil(c, 300, STOP - 4);
       /* what is on test */
       c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -279,7 +279,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(CR, {
@@ -298,22 +298,22 @@
   function drawPen(c, R, x, y) {
     c.save(); c.translate(x, y); c.rotate(-0.08);
     c.fillStyle = 'rgba(40,30,20,0.18)'; ell(c, 2, 9, 66, 4);
-    c.fillStyle = R.ink; c.fillRect(-52, -8, 84, 16);
-    c.fillStyle = '#f6f4ec'; c.fillRect(-46, -6, 70, 12);
-    c.fillStyle = R.ink; c.beginPath(); c.moveTo(32, -8); c.lineTo(48, -3); c.lineTo(48, 3); c.lineTo(32, 8); c.closePath(); c.fill();
-    c.fillStyle = R.ink; c.fillRect(-62, -9, 12, 18);
+    rect(c, R.ink, -52, -8, 84, 16);
+    rect(c, '#f6f4ec', -46, -6, 70, 12);
+    c.fillStyle = R.ink; pen(c, 32, -8); c.lineTo(48, -3); c.lineTo(48, 3); c.lineTo(32, 8); shut(c);
+    rect(c, R.ink, -62, -9, 12, 18);
     c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = '#3a3a3a'; c.fillText(R.washable ? 'WASHABLE' : 'PERMANENT', -11, 0.5);
     c.restore();
   }
   /* a yellow pencil laid across the top of the glass, holding the strip */
   function drawPencil(c, x, y) {
-    c.fillStyle = '#f2c230'; c.fillRect(x - 96, y - 4, 172, 8);
-    c.fillStyle = '#d9a820'; c.fillRect(x - 96, y + 1, 172, 3);
-    c.fillStyle = '#f2d8b0'; c.beginPath(); c.moveTo(x + 76, y - 4); c.lineTo(x + 96, y); c.lineTo(x + 76, y + 4); c.closePath(); c.fill();
-    c.fillStyle = '#3a3a3a'; c.beginPath(); c.moveTo(x + 90, y - 1.2); c.lineTo(x + 96, y); c.lineTo(x + 90, y + 1.2); c.closePath(); c.fill();
-    c.fillStyle = '#e88aa0'; c.fillRect(x - 108, y - 4, 12, 8);
-    c.fillStyle = '#b8bcc4'; c.fillRect(x - 98, y - 4, 4, 8);
+    rect(c, '#f2c230', x - 96, y - 4, 172, 8);
+    rect(c, '#d9a820', x - 96, y + 1, 172, 3);
+    c.fillStyle = '#f2d8b0'; pen(c, x + 76, y - 4); c.lineTo(x + 96, y); c.lineTo(x + 76, y + 4); shut(c);
+    c.fillStyle = '#3a3a3a'; pen(c, x + 90, y - 1.2); c.lineTo(x + 96, y); c.lineTo(x + 90, y + 1.2); shut(c);
+    rect(c, '#e88aa0', x - 108, y - 4, 12, 8);
+    rect(c, '#b8bcc4', x - 98, y - 4, 4, 8);
   }
   void CR;
 })(window.GG = window.GG || {});

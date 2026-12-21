@@ -46,7 +46,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the static balloon */
@@ -173,10 +173,10 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -44, 3, 46); c.fillRect(16, -44, 3, 46);
-        c.fillStyle = '#5e3f26'; c.fillRect(-22, 0, 9, 3); c.fillRect(13, 0, 9, 3);
-        c.fillStyle = '#a87c50'; c.fillRect(-21, -46, 42, 3);
-        c.fillStyle = '#c49a68'; c.fillRect(-21, -46, 42, 1);
+        rect(c, '#7a5434', -19, -44, 3, 46); c.fillRect(16, -44, 3, 46);
+        rect(c, '#5e3f26', -22, 0, 9, 3); c.fillRect(13, 0, 9, 3);
+        rect(c, '#a87c50', -21, -46, 42, 3);
+        rect(c, '#c49a68', -21, -46, 42, 1);
       }
       this._spr = cv;
       return cv;
@@ -191,7 +191,7 @@
       var swing = function (px, len, T, col, r) {
         var a = 0.3 * Math.cos(TAU * t / T), bx = px + Math.sin(a) * len, by = y - 45 + Math.cos(a) * len;
         c.strokeStyle = 'rgba(70,50,30,0.8)'; c.lineWidth = 0.8;
-        c.beginPath(); c.moveTo(px, y - 45); c.lineTo(bx, by); c.stroke();
+        pen(c, px, y - 45); c.lineTo(bx, by); c.stroke();
         c.fillStyle = col; ell(c, bx, by, r, r);
       };
       swing(x - 7, 14, 1.1, '#c8433a', 3);
@@ -200,8 +200,8 @@
         var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 62;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -320,14 +320,14 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall, the floor, and the frame */
-      c.fillStyle = '#eef0e6'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#eef0e6', 0, 0, CW, CH);
       c.fillStyle = 'rgba(120,130,100,0.10)';
       for (i = 0; i < 7; i++) c.fillRect(0, 22 + i * 52, CW, 2);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 352, CW, CH - 352);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 352, CW, 5);
-      c.fillStyle = '#7a5434'; c.fillRect(96, BAR - 6, 10, 352 - BAR + 6); c.fillRect(494, BAR - 6, 10, 352 - BAR + 6);
-      c.fillStyle = '#a87c50'; c.fillRect(88, BAR - 12, 424, 12);
-      c.fillStyle = '#c49a68'; c.fillRect(88, BAR - 12, 424, 3);
+      rect(c, '#a87c50', 0, 352, CW, CH - 352);
+      rect(c, '#c49a68', 0, 352, CW, 5);
+      rect(c, '#7a5434', 96, BAR - 6, 10, 352 - BAR + 6); c.fillRect(494, BAR - 6, 10, 352 - BAR + 6);
+      rect(c, '#a87c50', 88, BAR - 12, 424, 12);
+      rect(c, '#c49a68', 88, BAR - 12, 424, 3);
       /* which race is on show: the one running, else the next, else the last one run */
       var R = v.race || (v.stage === 'guess' ? this.nextRace() : null), running = v.stage === 'race' && v.race, t = 0;
       if (!R && v.last) for (i = 0; i < RACES.length; i++) if (RACES[i].id === v.last) R = RACES[i];
@@ -347,7 +347,7 @@
         var a = fresh ? P.amp : angle(P, t);
         var bx = x + Math.sin(a) * P.len, by = BAR + Math.cos(a) * P.len;
         c.strokeStyle = 'rgba(70,50,30,0.85)'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(x, BAR); c.lineTo(bx, by); c.stroke();
+        pen(c, x, BAR); c.lineTo(bx, by); c.stroke();
         c.fillStyle = '#5e3f26'; ell(c, x, BAR, 4, 4);
         drawBob(c, bx, by, P.bob);
         /* the swings so far */
@@ -366,7 +366,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
         if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     init: function () { this.bind(); }
   };

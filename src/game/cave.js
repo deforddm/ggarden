@@ -14,6 +14,8 @@
    it about three weeks of its stored food. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var W = 1560, H = 720;
   var FLOORY = H - 56;            // the rubble floor
@@ -85,20 +87,18 @@
 
       /* ---- the tube itself: floor, then the arch of the ceiling ---- */
       c.fillStyle = '#3a3632';
-      c.beginPath();
-      c.moveTo(0, H);
+      pen(c, 0, H);
       c.lineTo(0, ceilAt(0) + 40);
       for (x = 0; x <= W; x += 20) c.lineTo(x, ceilAt(x) + 40);
       c.lineTo(W, H);
-      c.closePath();
-      c.fill();
+      shut(c);
 
       /* the dark zone is most of the floor */
       for (x = 0; x < W; x += 22) {
         for (var y = ceilAt(x) + 60; y < H; y += 22) {
           var n = GG.noise2(x / 70, y / 70, 61);
-          if (n > 0.62) { c.fillStyle = '#1f1c1a'; c.fillRect(x, y, 24, 24); }
-          else if (n < 0.24) { c.fillStyle = '#443e38'; c.fillRect(x, y, 24, 24); }
+          if (n > 0.62) { rect(c, '#1f1c1a', x, y, 24, 24); }
+          else if (n < 0.24) { rect(c, '#443e38', x, y, 24, 24); }
         }
       }
       /* a drift of pale silt, and wet flowstone sheen */
@@ -109,10 +109,9 @@
 
       /* ---- the ceiling, with its baked mineral glaze ---- */
       c.fillStyle = '#2e2a27';
-      c.beginPath();
-      c.moveTo(0, 0); c.lineTo(W, 0);
+      pen(c, 0, 0); c.lineTo(W, 0);
       for (x = W; x >= 0; x -= 20) c.lineTo(x, ceilAt(x) + 40);
-      c.closePath(); c.fill();
+      shut(c);
       c.strokeStyle = 'rgba(138,79,46,0.5)'; c.lineWidth = 7;
       c.beginPath();
       for (x = 0; x <= W; x += 20) { if (x === 0) c.moveTo(x, ceilAt(x) + 42); else c.lineTo(x, ceilAt(x) + 42); }
@@ -128,11 +127,10 @@
       for (i = 0; i < 46; i++) {
         var lx = 70 + rnd() * (W - 140), ly = ceilAt(lx) + 40;
         var lh = 10 + rnd() * 20, lw = 6 + rnd() * 7;
-        c.beginPath();
-        c.moveTo(lx - lw, ly);
+        pen(c, lx - lw, ly);
         c.quadraticCurveTo(lx - lw * 0.5, ly + lh, lx, ly + lh + 3);
         c.quadraticCurveTo(lx + lw * 0.5, ly + lh, lx + lw, ly);
-        c.closePath(); c.fill();
+        shut(c);
       }
 
       /* flow ledges - the high-water mark of a river of rock */
@@ -158,30 +156,27 @@
       for (i = 0; i < 11; i++) {
         var bx = 856 + (rnd() - 0.5) * 150, by = FLOORY - 6 - rnd() * 54;
         var bw = 16 + rnd() * 22;
-        c.beginPath();
-        c.moveTo(bx - bw, by + bw * 0.5);
+        pen(c, bx - bw, by + bw * 0.5);
         c.lineTo(bx - bw * 0.6, by - bw * 0.6);
         c.lineTo(bx + bw * 0.7, by - bw * 0.4);
         c.lineTo(bx + bw, by + bw * 0.5);
-        c.closePath(); c.fill();
+        shut(c);
         c.fillStyle = 'rgba(78,72,66,0.6)';
-        c.beginPath();
-        c.moveTo(bx - bw * 0.6, by - bw * 0.6);
+        pen(c, bx - bw * 0.6, by - bw * 0.6);
         c.lineTo(bx + bw * 0.7, by - bw * 0.4);
         c.lineTo(bx + bw * 0.1, by - bw * 0.1);
-        c.closePath(); c.fill();
+        shut(c);
         c.fillStyle = '#1b1816';
       }
 
       /* ---- an ice column, where the cold air pools ---- */
       var icex = 1420;
       c.fillStyle = 'rgba(184,212,220,0.55)';
-      c.beginPath();
-      c.moveTo(icex - 26, FLOORY);
+      pen(c, icex - 26, FLOORY);
       c.quadraticCurveTo(icex - 14, FLOORY - 120, icex - 20, ceilAt(icex) + 44);
       c.lineTo(icex + 22, ceilAt(icex) + 44);
       c.quadraticCurveTo(icex + 16, FLOORY - 120, icex + 30, FLOORY);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = 'rgba(232,244,246,0.6)';
       c.fillRect(icex - 12, ceilAt(icex) + 48, 7, FLOORY - ceilAt(icex) - 50);
       c.fillStyle = 'rgba(94,136,150,0.45)';
@@ -207,25 +202,22 @@
       g.addColorStop(0.55, 'rgba(191,214,224,0.30)');
       g.addColorStop(1, 'rgba(191,214,224,0)');
       c.fillStyle = g;
-      c.beginPath();
-      c.moveTo(0, 0); c.lineTo(300, 0); c.lineTo(180, FLOORY); c.lineTo(0, FLOORY);
-      c.closePath(); c.fill();
+      pen(c, 0, 0); c.lineTo(300, 0); c.lineTo(180, FLOORY); c.lineTo(0, FLOORY);
+      shut(c);
       /* moss and ferns, stopping dead at the edge of the light */
       for (i = 0; i < 22; i++) {
         var gx = 56 + rnd() * 150, gy = FLOORY - 4 - rnd() * 60;
         c.strokeStyle = 'rgba(96,138,72,' + (0.9 - (gx - 56) / 210).toFixed(2) + ')';
         c.lineWidth = 2.4; c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(gx, gy);
+        pen(c, gx, gy);
         c.quadraticCurveTo(gx + 5, gy - 14, gx + 13, gy - 22);
         c.stroke();
       }
       /* the way out */
       c.fillStyle = 'rgba(214,232,240,0.5)';
-      c.beginPath();
-      c.moveTo(0, FLOORY); c.lineTo(0, ceilAt(0) + 50);
+      pen(c, 0, FLOORY); c.lineTo(0, ceilAt(0) + 50);
       c.quadraticCurveTo(46, ceilAt(0) + 30, 76, FLOORY);
-      c.closePath(); c.fill();
+      shut(c);
 
       c.restore();
 

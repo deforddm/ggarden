@@ -11,6 +11,8 @@
    four, two treads for a turtle, a wavy line for a snake. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
   var TAU = Math.PI * 2, D2R = Math.PI / 180;
 
   var MUD = { base: '#7a5a3d', wet: '#684b32', deep: '#3a281a', rim: '#a8875f', fleck: '#8c6c4c', sheen: 'rgba(232,224,205,0.22)' };
@@ -24,13 +26,13 @@
     var a = (deg - 90) * D2R, ca = Math.cos(a), sa = Math.sin(a);
     var x0 = ox + ca * r0, y0 = oy + sa * r0, x1 = ox + ca * r1, y1 = oy + sa * r1;
     c.lineWidth = w; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+    pen(c, x0, y0); c.lineTo(x1, y1); c.stroke();
     if (tip) ell(c, x1 + ca * tip * 0.6, y1 + sa * tip * 0.6, tip * 0.55, tip * 0.75, a + Math.PI / 2);
   }
   function claw(c, x, y, deg, len, w) {
     var a = (deg - 90) * D2R;
     c.lineWidth = w; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); c.stroke();
+    pen(c, x, y); c.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); c.stroke();
   }
 
   /* ---------- the prints, one unit long, pointing up ---------- */
@@ -55,8 +57,7 @@
       ell(c, -0.23, -0.05, 0.075, 0.1, -0.35); ell(c, 0.23, -0.05, 0.075, 0.1, 0.35);
       claw(c, -0.11, -0.38, -4, 0.07, 0.035); claw(c, 0.11, -0.38, 4, 0.07, 0.035);
       claw(c, -0.27, -0.16, -22, 0.06, 0.03); claw(c, 0.27, -0.16, 22, 0.06, 0.03);
-      c.beginPath();
-      c.moveTo(-0.14, 0.33); c.quadraticCurveTo(-0.12, 0.17, 0, 0.15); c.quadraticCurveTo(0.12, 0.17, 0.14, 0.33);
+      pen(c, -0.14, 0.33); c.quadraticCurveTo(-0.12, 0.17, 0, 0.15); c.quadraticCurveTo(0.12, 0.17, 0.14, 0.33);
       c.quadraticCurveTo(0, 0.27, -0.14, 0.33); c.fill();
     },
     /* four toes with claws, a big heel pad: one bump in front, three behind */
@@ -87,14 +88,12 @@
     black_bear: function (c, hind) {
       var toes = [[-0.34, -0.22, 0.075], [-0.18, -0.33, 0.095], [0.01, -0.37, 0.105], [0.2, -0.34, 0.11], [0.38, -0.23, 0.13]];
       if (!hind) {
-        c.beginPath();
-        c.moveTo(-0.42, 0.02); c.quadraticCurveTo(-0.4, -0.14, -0.12, -0.15); c.quadraticCurveTo(0.2, -0.17, 0.42, -0.06);
+        pen(c, -0.42, 0.02); c.quadraticCurveTo(-0.4, -0.14, -0.12, -0.15); c.quadraticCurveTo(0.2, -0.17, 0.42, -0.06);
         c.quadraticCurveTo(0.5, 0.12, 0.3, 0.2); c.quadraticCurveTo(0, 0.25, -0.3, 0.2); c.quadraticCurveTo(-0.46, 0.16, -0.42, 0.02); c.fill();
         ell(c, 0.02, 0.38, 0.07, 0.06);
       } else {
         toes = [[-0.22, -0.29, 0.045], [-0.11, -0.38, 0.055], [0.02, -0.41, 0.06], [0.14, -0.39, 0.065], [0.27, -0.31, 0.075]];
-        c.beginPath();
-        c.moveTo(-0.24, -0.2); c.quadraticCurveTo(0, -0.28, 0.27, -0.2); c.quadraticCurveTo(0.31, 0.1, 0.17, 0.4);
+        pen(c, -0.24, -0.2); c.quadraticCurveTo(0, -0.28, 0.27, -0.2); c.quadraticCurveTo(0.31, 0.1, 0.17, 0.4);
         c.quadraticCurveTo(0.02, 0.52, -0.12, 0.4); c.quadraticCurveTo(-0.27, 0.12, -0.24, -0.2); c.fill();
       }
       for (var i = 0; i < toes.length; i++) {
@@ -108,10 +107,10 @@
     /* five toes spread round a pad, with webbing between */
     river_otter: function (c) {
       c.save(); c.globalAlpha *= 0.4;
-      c.beginPath(); c.moveTo(-0.32, 0.06);
+      pen(c, -0.32, 0.06);
       c.quadraticCurveTo(-0.26, -0.18, -0.2, -0.28); c.quadraticCurveTo(-0.12, -0.24, -0.08, -0.35);
       c.quadraticCurveTo(0, -0.28, 0.08, -0.36); c.quadraticCurveTo(0.13, -0.24, 0.21, -0.28);
-      c.quadraticCurveTo(0.27, -0.16, 0.33, 0.05); c.lineTo(0, 0.12); c.closePath(); c.fill();
+      c.quadraticCurveTo(0.27, -0.16, 0.33, 0.05); c.lineTo(0, 0.12); shut(c);
       c.restore();
       ell(c, 0, 0.17, 0.25, 0.17); ell(c, -0.12, 0.3, 0.09, 0.08); ell(c, 0.12, 0.3, 0.09, 0.08);
       [-72, -36, 0, 35, 70].forEach(function (d) { toe(c, 0, 0.06, d, 0.28, 0.36, 0.11, 0.05); });
@@ -119,13 +118,12 @@
     /* three toes forward, joined by webbing */
     mallard: function (c) {
       c.save(); c.globalAlpha *= 0.55;
-      c.beginPath(); c.moveTo(0, 0.42); c.lineTo(-0.4, -0.3);
+      pen(c, 0, 0.42); c.lineTo(-0.4, -0.3);
       c.quadraticCurveTo(-0.22, -0.2, -0.05, -0.42); c.lineTo(0.05, -0.42);
-      c.quadraticCurveTo(0.22, -0.2, 0.4, -0.3); c.closePath(); c.fill();
+      c.quadraticCurveTo(0.22, -0.2, 0.4, -0.3); shut(c);
       c.restore();
       c.lineCap = 'round'; c.lineWidth = 0.075;
-      c.beginPath();
-      c.moveTo(0, 0.42); c.lineTo(-0.42, -0.33);
+      pen(c, 0, 0.42); c.lineTo(-0.42, -0.33);
       c.moveTo(0, 0.42); c.lineTo(0, -0.5);
       c.moveTo(0, 0.42); c.lineTo(0.42, -0.33); c.stroke();
       ell(c, 0, 0.4, 0.07, 0.06);
@@ -133,8 +131,7 @@
     /* three thin toes forward and one back, no webbing */
     chicken: function (c) {
       c.lineCap = 'round'; c.lineWidth = 0.07;
-      c.beginPath();
-      c.moveTo(0, 0.18); c.lineTo(-0.38, -0.36);
+      pen(c, 0, 0.18); c.lineTo(-0.38, -0.36);
       c.moveTo(0, 0.18); c.lineTo(0.02, -0.5);
       c.moveTo(0, 0.18); c.lineTo(0.37, -0.35);
       c.moveTo(0, 0.18); c.lineTo(-0.05, 0.5); c.stroke();
@@ -175,7 +172,7 @@
     horse: function (c) {
       c.save(); c.globalAlpha *= 0.55; ell(c, 0, 0, 0.43, 0.47); c.restore();
       c.save(); c.globalAlpha *= 0.35;
-      c.beginPath(); c.moveTo(0, -0.02); c.lineTo(-0.16, 0.42); c.lineTo(0.16, 0.42); c.closePath(); c.fill();
+      pen(c, 0, -0.02); c.lineTo(-0.16, 0.42); c.lineTo(0.16, 0.42); shut(c);
       c.restore();
       c.lineWidth = 0.1; c.lineCap = 'round';
       c.beginPath(); c.ellipse(0, 0, 0.43, 0.47, 0, Math.PI / 2 + 0.75, Math.PI / 2 - 0.75 + TAU); c.stroke();
@@ -187,8 +184,7 @@
     var n = narrow || 1;
     for (var k = -1; k <= 1; k += 2) {
       var q = k * n;
-      c.beginPath();
-      c.moveTo(k * 0.02, -0.5);
+      pen(c, k * 0.02, -0.5);
       c.bezierCurveTo(q * 0.19, -0.42, q * 0.32, -0.16, q * 0.31, 0.1);
       c.bezierCurveTo(q * 0.3, 0.34, q * 0.21, 0.46, q * 0.09, 0.46);
       c.quadraticCurveTo(k * 0.035, 0.45, k * 0.035, 0.3);
@@ -309,7 +305,7 @@
         for (var g = 0; g < units - 1; g++) {
           if (g % 2) continue;
           var a = at(g * 27 + 9.5, 0.5), b = at(g * 27 + 24.5, -0.3);
-          c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2 + 2, (a[1] + b[1]) / 2 - 2, b[0], b[1]); c.stroke();
+          pen(c, a[0], a[1]); c.quadraticCurveTo((a[0] + b[0]) / 2 + 2, (a[1] + b[1]) / 2 - 2, b[0], b[1]); c.stroke();
         }
         c.restore();
       }
@@ -327,14 +323,14 @@
         /* the faint groove the feet keep dragging */
         c.strokeStyle = pal.deep; c.globalAlpha = 0.28; c.lineWidth = Math.max(1, 0.7 * ppi * big);
         var a = at(0, k * W), b = at(len, k * W);
-        c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+        pen(c, a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
         for (s = 0.4; s < len; s += 1.25) {
           for (var t = 0; t < 4; t++) {
             var u0 = k * (W - 0.55 + t * 0.36), p0 = at(s + t * 0.12, u0), p1 = at(s + 0.55 + t * 0.1, u0 + k * 0.28);
             c.strokeStyle = pal.rim; c.globalAlpha = 0.7; c.lineWidth = Math.max(0.8, 0.13 * ppi * big);
-            c.beginPath(); c.moveTo(p0[0] + 0.6, p0[1] + 0.8); c.lineTo(p1[0] + 0.6, p1[1] + 0.8); c.stroke();
+            pen(c, p0[0] + 0.6, p0[1] + 0.8); c.lineTo(p1[0] + 0.6, p1[1] + 0.8); c.stroke();
             c.strokeStyle = pal.deep; c.globalAlpha = 0.85;
-            c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+            pen(c, p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
           }
         }
       }
@@ -347,7 +343,7 @@
       for (s = 0; s <= len; s += 0.5) pts.push(at(s, A * Math.sin(s / LAM * TAU)));
       c.save();
       c.lineCap = 'round'; c.lineJoin = 'round';
-      function path(dx, dy) { c.beginPath(); c.moveTo(pts[0][0] + dx, pts[0][1] + dy); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0] + dx, pts[i][1] + dy); c.stroke(); }
+      function path(dx, dy) { pen(c, pts[0][0] + dx, pts[0][1] + dy); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0] + dx, pts[i][1] + dy); c.stroke(); }
       c.strokeStyle = pal.rim; c.globalAlpha = 0.7; c.lineWidth = Math.max(1.4, 0.75 * ppi * big); path(0.8, 1);
       c.strokeStyle = pal.deep; c.globalAlpha = 0.72; path(0, 0);
       /* the little piles of pushed-back soil */
@@ -372,13 +368,12 @@
         pts.push([x + Math.cos(a) * rx * w, y + Math.sin(a) * ry * w]);
       }
       /* a smooth edge through the middles of the points */
-      c.beginPath();
-      c.moveTo((pts[13][0] + pts[0][0]) / 2, (pts[13][1] + pts[0][1]) / 2);
+      pen(c, (pts[13][0] + pts[0][0]) / 2, (pts[13][1] + pts[0][1]) / 2);
       for (i = 0; i < 14; i++) {
         var nx = pts[(i + 1) % 14];
         c.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + nx[0]) / 2, (pts[i][1] + nx[1]) / 2);
       }
-      c.closePath(); c.fill();
+      shut(c);
       if (!frame) {
         c.fillStyle = pal.wet;
         ell(c, x + rx * 0.05, y + ry * 0.04, rx * 0.8, ry * 0.72, 0.05);

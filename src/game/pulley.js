@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the gear train */
@@ -174,18 +174,18 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the two posts and the beam */
-        c.fillStyle = '#8a6440'; c.fillRect(-20, -52, 3.5, 55); c.fillRect(16.5, -52, 3.5, 55);
-        c.fillStyle = '#a87c50'; c.fillRect(-23, -55, 46, 5);
+        rect(c, '#8a6440', -20, -52, 3.5, 55); c.fillRect(16.5, -52, 3.5, 55);
+        rect(c, '#a87c50', -23, -55, 46, 5);
         /* the pulley under the beam, the rope and the crate */
-        c.fillStyle = '#6a6e74'; c.fillRect(-0.8, -50, 1.6, 4);
+        rect(c, '#6a6e74', -0.8, -50, 1.6, 4);
         c.fillStyle = '#9aa0a8'; ell(c, 0, -43, 4.2, 4.2);
         c.fillStyle = '#5a5e62'; ell(c, 0, -43, 1.3, 1.3);
         c.strokeStyle = '#c8a46a'; c.lineWidth = 1.1;
-        c.beginPath(); c.moveTo(-4.2, -43); c.lineTo(-4.2, -18); c.moveTo(4.2, -43); c.lineTo(4.2, -6); c.stroke();
-        c.fillStyle = '#d04a2a'; c.fillRect(3, -8, 2.6, 4);
-        c.fillStyle = '#b8864e'; c.fillRect(-13, -18, 18, 16);
-        c.fillStyle = '#9a6c3a'; c.fillRect(-13, -12, 18, 1.4); c.fillRect(-13, -7, 18, 1.4);
-        c.fillStyle = '#c8643a'; c.fillRect(-11, -22, 5, 4); c.fillRect(-4, -22, 5, 4);
+        pen(c, -4.2, -43); c.lineTo(-4.2, -18); c.moveTo(4.2, -43); c.lineTo(4.2, -6); c.stroke();
+        rect(c, '#d04a2a', 3, -8, 2.6, 4);
+        rect(c, '#b8864e', -13, -18, 18, 16);
+        rect(c, '#9a6c3a', -13, -12, 18, 1.4); c.fillRect(-13, -7, 18, 1.4);
+        rect(c, '#c8643a', -11, -22, 5, 4); c.fillRect(-4, -22, 5, 4);
       }
       this._spr = cv;
       return cv;
@@ -198,10 +198,10 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the sky, the hedge and the grass the frame stands on */
-      c.fillStyle = '#dcecf4'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#8fbf6a'; c.fillRect(0, 250, CW, 90);
-      c.fillStyle = '#6fa64e'; c.fillRect(0, GROUND, CW, CH - GROUND);
-      c.fillStyle = '#5e9442'; c.fillRect(0, GROUND, CW, 3);
+      rect(c, '#dcecf4', 0, 0, CW, CH);
+      rect(c, '#8fbf6a', 0, 250, CW, 90);
+      rect(c, '#6fa64e', 0, GROUND, CW, CH - GROUND);
+      rect(c, '#5e9442', 0, GROUND, CW, 3);
       /* which puzzle is on show: the one being pulled, else the next, else the last one done */
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzOf(v.last);
@@ -214,59 +214,59 @@
       } else if (v.last === P.id) t = PULL;
       var f = t < 0 ? 0 : liftAt(t), L = layout(P), n = L.n, rise = f * M, pulled = f * M * n;
       /* the frame: two posts and a beam */
-      c.fillStyle = '#8a6440'; c.fillRect(70, BEAMY - 6, 14, GROUND - BEAMY + 6); c.fillRect(374, BEAMY - 6, 14, GROUND - BEAMY + 6);
-      c.fillStyle = '#a87c50'; c.fillRect(56, BEAMY - 22, 346, 18);
-      c.fillStyle = '#946a42'; c.fillRect(56, BEAMY - 8, 346, 4);
+      rect(c, '#8a6440', 70, BEAMY - 6, 14, GROUND - BEAMY + 6); c.fillRect(374, BEAMY - 6, 14, GROUND - BEAMY + 6);
+      rect(c, '#a87c50', 56, BEAMY - 22, 346, 18);
+      rect(c, '#946a42', 56, BEAMY - 8, 346, 4);
       /* the crate and the block that goes up with it */
       var cTop = GROUND - CRATEH - rise, bY = cTop - (n === 1 ? 34 : 42);
       var crx = L.cx - CRATEW / 2;
-      c.fillStyle = '#b8864e'; c.fillRect(crx, cTop, CRATEW, CRATEH);
-      c.fillStyle = '#9a6c3a'; c.fillRect(crx, cTop + 18, CRATEW, 4); c.fillRect(crx, cTop + 38, CRATEW, 4);
+      rect(c, '#b8864e', crx, cTop, CRATEW, CRATEH);
+      rect(c, '#9a6c3a', crx, cTop + 18, CRATEW, 4); c.fillRect(crx, cTop + 38, CRATEW, 4);
       c.strokeStyle = '#7a5430'; c.lineWidth = 2; c.strokeRect(crx, cTop, CRATEW, CRATEH);
       /* flowerpots in the crate */
-      for (i = 0; i < 4; i++) { c.fillStyle = '#c8643a'; var px = crx + 8 + i * 24; c.beginPath(); c.moveTo(px, cTop - 14); c.lineTo(px + 18, cTop - 14); c.lineTo(px + 15, cTop); c.lineTo(px + 3, cTop); c.closePath(); c.fill(); c.fillStyle = '#a84e2a'; c.fillRect(px - 1, cTop - 16, 20, 3); }
+      for (i = 0; i < 4; i++) { c.fillStyle = '#c8643a'; var px = crx + 8 + i * 24; pen(c, px, cTop - 14); c.lineTo(px + 18, cTop - 14); c.lineTo(px + 15, cTop); c.lineTo(px + 3, cTop); shut(c); rect(c, '#a84e2a', px - 1, cTop - 16, 20, 3); }
       /* ropes from the crate's corners up to its hook */
       c.strokeStyle = '#8a6a40'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(crx + 6, cTop - 2); c.lineTo(L.cx, bY + (n === 1 ? 8 : 24)); c.lineTo(crx + CRATEW - 6, cTop - 2); c.stroke();
+      pen(c, crx + 6, cTop - 2); c.lineTo(L.cx, bY + (n === 1 ? 8 : 24)); c.lineTo(crx + CRATEW - 6, cTop - 2); c.stroke();
       /* the wheels: on the beam, and in the block that goes up with the crate */
       var topY = BEAMY + 8 + L.r;
       if (n > 1) {
         var bots = L.wh.filter(function (w) { return !w.top; });
         var bx0 = bots[0].x - L.r - 6, bx1 = bots[bots.length - 1].x + L.r + 6;
         c.fillStyle = '#7a7e84'; GG.roundRect(c, bx0, bY - 8, bx1 - bx0, 18, 6); c.fill();
-        c.fillStyle = '#5a5e62'; c.fillRect(L.cx - 2, bY + 8, 4, 18);
+        rect(c, '#5a5e62', L.cx - 2, bY + 8, 4, 18);
       }
       for (i = 0; i < L.wh.length; i++) {
         var w = L.wh[i], wy = w.top ? topY : bY;
-        if (w.top) { c.fillStyle = '#5a5e62'; c.fillRect(w.x - 2, BEAMY - 4, 4, topY - BEAMY + 4); }
+        if (w.top) { rect(c, '#5a5e62', w.x - 2, BEAMY - 4, 4, topY - BEAMY + 4); }
         wheel(c, w.x, wy, L.r + 2, w.top ? 0 : 1, (w.top ? 1 : -1) * pulled / L.r);
       }
       /* the rope: up and down between the wheels, over each wheel on the beam
          and under each one that goes up with the crate, then down to her hand */
       var fx = L.free, handY0 = topY + 30, handY = handY0 + pulled;
       c.strokeStyle = '#c8a46a'; c.lineWidth = 3; c.lineCap = 'round';
-      for (i = 0; i < n; i++) { c.beginPath(); c.moveTo(L.xs[i], i === 0 && L.anchor ? BEAMY - 4 : topY); c.lineTo(L.xs[i], n === 1 ? bY + 8 : bY); c.stroke(); }
+      for (i = 0; i < n; i++) { pen(c, L.xs[i], i === 0 && L.anchor ? BEAMY - 4 : topY); c.lineTo(L.xs[i], n === 1 ? bY + 8 : bY); c.stroke(); }
       for (i = 0; i < L.wh.length; i++) {
         var w2 = L.wh[i];
         c.beginPath();
         if (w2.top) c.arc(w2.x, topY, L.r, Math.PI, TAU); else c.arc(w2.x, bY, L.r, 0, Math.PI);
         c.stroke();
       }
-      c.beginPath(); c.moveTo(fx, topY); c.lineTo(fx, handY); c.stroke();
+      pen(c, fx, topY); c.lineTo(fx, handY); c.stroke();
       /* a coloured tag on the rope every metre: one more comes over the wheel for each metre she pulls */
       var TAGS = ['#d04a2a', '#e8a030', '#4a90c8', '#8a5ac0'];
       for (i = 1; i <= 4; i++) {
         var ty = topY + pulled - (i - 1) * M;
         if (ty < topY + 4) continue;
-        c.fillStyle = TAGS[i - 1]; c.fillRect(fx - 7, ty - 3, 14, 6);
+        rect(c, TAGS[i - 1], fx - 7, ty - 3, 14, 6);
       }
       /* the force meter on the end of the rope, and her hand on its ring */
       meter(c, fx, handY, t < 0 ? -1 : pullOf(P) * (f > 0.02 ? 1 : 0));
       /* the metre stick beside the crate, and how far it has gone */
       var sx = crx - 30;
-      c.fillStyle = '#f0d890'; c.fillRect(sx, GROUND - CRATEH - M - 4, 14, M + 4);
+      rect(c, '#f0d890', sx, GROUND - CRATEH - M - 4, 14, M + 4);
       c.fillStyle = '#7a6030'; for (i = 0; i <= 10; i++) c.fillRect(sx, GROUND - CRATEH - i * M / 10, i % 5 ? 5 : 9, 1.5);
-      c.fillStyle = 'rgba(208,74,42,0.9)'; c.fillRect(sx - 4, cTop - 1, 22, 3);
+      rect(c, 'rgba(208,74,42,0.9)', sx - 4, cTop - 1, 22, 3);
       c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3e4a2a'; c.font = '800 16px Nunito, sans-serif';
       c.fillText('1 m', sx - 4, GROUND - CRATEH - M);
       /* what the force meter and the rope say */
@@ -288,7 +288,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 12 : tx, 17, done ? 150 : 178);
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(PU, {
@@ -310,26 +310,26 @@
     c.fillStyle = low ? '#8a9098' : '#9aa0a8'; ell(c, x, y, r, r);
     c.strokeStyle = '#5a5e62'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.stroke();
     c.lineWidth = 1.5;
-    for (var i = 0; i < 3; i++) { var b = a + i * TAU / 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(b) * (r - 4), y + Math.sin(b) * (r - 4)); c.stroke(); }
+    for (var i = 0; i < 3; i++) { var b = a + i * TAU / 3; pen(c, x, y); c.lineTo(x + Math.cos(b) * (r - 4), y + Math.sin(b) * (r - 4)); c.stroke(); }
     c.fillStyle = '#4a4e52'; ell(c, x, y, 3, 3);
   }
   /* the force meter: a tube with a scale to 40 newtons and a pointer, its ring held in her hand */
   function meter(c, x, y, N) {
     var top = y, h = 50, w = 16;
-    c.fillStyle = '#e8eef2'; c.fillRect(x - w / 2, top, w, h);
+    rect(c, '#e8eef2', x - w / 2, top, w, h);
     c.strokeStyle = '#6a7680'; c.lineWidth = 1.5; c.strokeRect(x - w / 2, top, w, h);
     c.fillStyle = '#4a5660';
     for (var i = 0; i <= 4; i++) c.fillRect(x - w / 2, top + 5 + i * 10, i % 2 ? 4 : 7, 1.2);
-    if (N >= 0) { c.fillStyle = '#d04a2a'; c.fillRect(x - w / 2 + 1, top + 5 + (N / LOAD) * 40 - 1.5, w - 2, 3); }
+    if (N >= 0) { rect(c, '#d04a2a', x - w / 2 + 1, top + 5 + (N / LOAD) * 40 - 1.5, w - 2, 3); }
     /* the ring and the hand holding it */
     c.strokeStyle = '#6a7680'; c.lineWidth = 2.5; c.beginPath(); c.arc(x, top + h + 8, 7, 0, TAU); c.stroke();
     c.fillStyle = '#f2c8a0'; ell(c, x, top + h + 16, 11, 8);
-    c.fillStyle = '#e0b088'; c.fillRect(x - 10, top + h + 18, 20, 3);
+    rect(c, '#e0b088', x - 10, top + h + 18, 20, 3);
   }
   function arrow(c, x, y, dx, dy, col) {
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x - dx * 18, y - dy * 18); c.lineTo(x + dx * 12, y + dy * 12); c.stroke();
-    c.beginPath(); c.moveTo(x + dx * 22 , y + dy * 22); c.lineTo(x + dy * 8 + dx * 10, y + dx * 8 + dy * 10); c.lineTo(x - dy * 8 + dx * 10, y - dx * 8 + dy * 10); c.closePath(); c.fill();
+    pen(c, x - dx * 18, y - dy * 18); c.lineTo(x + dx * 12, y + dy * 12); c.stroke();
+    pen(c, x + dx * 22 , y + dy * 22); c.lineTo(x + dy * 8 + dx * 10, y + dx * 8 + dy * 10); c.lineTo(x - dy * 8 + dx * 10, y - dx * 8 + dy * 10); shut(c);
   }
   void PU;
 })(window.GG = window.GG || {});

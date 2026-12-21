@@ -46,6 +46,8 @@
    paidDay, hinted } (a new save has none until the first refill). */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, rect = GG.dr.rect;
   var COLD = 0.3;              // snow this deep, and the water freezes overnight
   var REACH = 62, HINT = 360, WATCH = 430;
   var FIRST_PAY = 4, PAY = 1, BIRD_PAY = 1;
@@ -202,7 +204,7 @@
       c.fillStyle = 'rgba(214,234,246,0.92)';
       c.beginPath(); c.ellipse(x + r * 1.15, y + r * 0.12, r * 0.46, r * 0.15, -0.12, 0, Math.PI * 2); c.fill();
       c.strokeStyle = 'rgba(150,182,206,0.9)'; c.lineWidth = 0.8;
-      c.beginPath(); c.moveTo(x + r * 0.86, y + r * 0.1); c.lineTo(x + r * 1.1, y + r * 0.16); c.lineTo(x + r * 1.3, y + r * 0.06); c.stroke();
+      pen(c, x + r * 0.86, y + r * 0.1); c.lineTo(x + r * 1.1, y + r * 0.16); c.lineTo(x + r * 1.3, y + r * 0.06); c.stroke();
       /* and the birds */
       for (var i = 0; i < this.visits.length; i++) {
         var v = this.visits[i];
@@ -215,8 +217,7 @@
       c.fillStyle = 'rgba(255,255,255,0.7)';
       c.beginPath(); c.ellipse(cx - rx * 0.3, cy - ry * 0.3, rx * 0.45, ry * 0.38, -0.1, 0, Math.PI * 2); c.fill();
       c.strokeStyle = 'rgba(140,175,200,0.85)'; c.lineWidth = 0.7;
-      c.beginPath();
-      c.moveTo(cx - rx * 0.7, cy + ry * 0.2); c.lineTo(cx - rx * 0.2, cy - ry * 0.05); c.lineTo(cx + rx * 0.25, cy + ry * 0.35);
+      pen(c, cx - rx * 0.7, cy + ry * 0.2); c.lineTo(cx - rx * 0.2, cy - ry * 0.05); c.lineTo(cx + rx * 0.25, cy + ry * 0.35);
       c.moveTo(cx - rx * 0.2, cy - ry * 0.05); c.lineTo(cx + rx * 0.1, cy - ry * 0.6);
       c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.95)';
@@ -230,7 +231,7 @@
       for (i = 0; i < S.length; i++) { c.beginPath(); c.ellipse(x + (S[i][0] - 0.04) * r, y + (S[i][1] - 0.03) * r, S[i][2] * r * 0.45, S[i][2] * r * 0.22, 0, 0, Math.PI * 2); c.fill(); }
       /* the stick, across the water */
       c.strokeStyle = '#6b4a2c'; c.lineWidth = Math.max(1.4, r * 0.07); c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x - r * 0.62, y - r * 0.99); c.lineTo(x + r * 0.58, y - r * 0.8); c.stroke();
+      pen(c, x - r * 0.62, y - r * 0.99); c.lineTo(x + r * 0.58, y - r * 0.8); c.stroke();
     },
     /* the four places a bird stands: the left and right of the rim, the
        back of the rim, and the stick */
@@ -277,13 +278,13 @@
       g.setTransform(W / CW, 0, 0, H / CH, 0, 0);
       var gr = g.createLinearGradient(0, 0, 0, CH);
       gr.addColorStop(0, '#cfe3f3'); gr.addColorStop(0.62, '#eef5fb'); gr.addColorStop(1, '#ffffff');
-      g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+      rect(g, gr, 0, 0, CW, CH);
       /* snowy shrubs at the back */
       g.fillStyle = '#7d9a7a';
       [[70, 150, 46], [150, 140, 38], [470, 146, 44], [545, 152, 40]].forEach(function (b) { g.beginPath(); g.arc(b[0], b[1], b[2], Math.PI, 0); g.fill(); });
       g.fillStyle = '#ffffff';
       [[70, 118, 34], [150, 112, 28], [470, 116, 32], [545, 124, 28]].forEach(function (b) { g.beginPath(); g.ellipse(b[0], b[1], b[2], b[2] * 0.42, 0, 0, Math.PI * 2); g.fill(); });
-      g.fillStyle = '#ffffff'; g.fillRect(0, 150, CW, CH - 150);
+      rect(g, '#ffffff', 0, 150, CW, CH - 150);
       /* the bath, big, with its stones, the old ice and two birds */
       var x = CW / 2, y = 268, r = 120, P = GG.Props;
       var paint = P && P.birdBath && (P.birdBath._plain || P.birdBath);

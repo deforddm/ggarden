@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the soak test */
@@ -179,20 +179,20 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the torch, lying on the table, pointing right */
-        c.fillStyle = '#3a6ad0'; c.fillRect(-19, -18.5, 9, 4.5);
-        c.fillStyle = '#2a4a98'; c.beginPath(); c.moveTo(-10, -18.5); c.lineTo(-7, -19.5); c.lineTo(-7, -13); c.lineTo(-10, -14); c.closePath(); c.fill();
-        c.fillStyle = '#fff2b0'; c.fillRect(-7, -19, 1.2, 5.5);
+        rect(c, '#3a6ad0', -19, -18.5, 9, 4.5);
+        c.fillStyle = '#2a4a98'; pen(c, -10, -18.5); c.lineTo(-7, -19.5); c.lineTo(-7, -13); c.lineTo(-10, -14); shut(c);
+        rect(c, '#fff2b0', -7, -19, 1.2, 5.5);
         /* the holder with a sheet of paper in it */
-        c.fillStyle = '#6e4e30'; c.fillRect(-1, -15.5, 6, 1.5);
-        c.fillStyle = '#f4f4f0'; c.fillRect(1, -25, 2.2, 10);
+        rect(c, '#6e4e30', -1, -15.5, 6, 1.5);
+        rect(c, '#f4f4f0', 1, -25, 2.2, 10);
         /* the white screen on its stand */
-        c.fillStyle = '#8a6440'; c.fillRect(14, -16, 2, 2);
-        c.fillStyle = '#e8ebf0'; c.fillRect(11, -36, 8, 21);
-        c.fillStyle = '#c8ccd4'; c.fillRect(17.5, -36, 1.5, 21);
+        rect(c, '#8a6440', 14, -16, 2, 2);
+        rect(c, '#e8ebf0', 11, -36, 8, 21);
+        rect(c, '#c8ccd4', 17.5, -36, 1.5, 21);
       }
       this._spr = cv;
       return cv;
@@ -206,10 +206,10 @@
       /* inside the little tent: dark, so the light is easy to see */
       var g = c.createLinearGradient(0, 0, 0, 330);
       g.addColorStop(0, '#1a1e30'); g.addColorStop(1, '#2c3250');
-      c.fillStyle = g; c.fillRect(0, 0, CW, 330);
+      rect(c, g, 0, 0, CW, 330);
       c.fillStyle = 'rgba(255,255,255,0.04)'; for (i = 0; i < 6; i++) c.fillRect(i * 110 + 20, 0, 3, 318);
-      c.fillStyle = '#6a5038'; c.fillRect(0, 318, CW, CH - 318);
-      c.fillStyle = '#58422e'; c.fillRect(0, 318, CW, 4);
+      rect(c, '#6a5038', 0, 318, CW, CH - 318);
+      rect(c, '#58422e', 0, 318, CW, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -228,20 +228,20 @@
       var beam = function (x0, x1, a) {
         if (x1 <= x0) return;
         c.fillStyle = 'rgba(255,240,170,' + a.toFixed(3) + ')';
-        c.beginPath(); c.moveTo(x0, BY - hw(x0)); c.lineTo(x1, BY - hw(x1)); c.lineTo(x1, BY + hw(x1)); c.lineTo(x0, BY + hw(x0)); c.closePath(); c.fill();
+        pen(c, x0, BY - hw(x0)); c.lineTo(x1, BY - hw(x1)); c.lineTo(x1, BY + hw(x1)); c.lineTo(x0, BY + hw(x0)); shut(c);
       };
       var edges = function (x0, x1, a) {
         if (x1 <= x0) return;
         c.fillStyle = 'rgba(255,240,170,' + a.toFixed(3) + ')';
-        c.beginPath(); c.moveTo(x0, BY - hw(x0)); c.lineTo(x1, BY - hw(x1)); c.lineTo(x1, BY - sh(x1)); c.lineTo(x0, BY - sh(x0)); c.closePath(); c.fill();
-        c.beginPath(); c.moveTo(x0, BY + hw(x0)); c.lineTo(x1, BY + hw(x1)); c.lineTo(x1, BY + sh(x1)); c.lineTo(x0, BY + sh(x0)); c.closePath(); c.fill();
+        pen(c, x0, BY - hw(x0)); c.lineTo(x1, BY - hw(x1)); c.lineTo(x1, BY - sh(x1)); c.lineTo(x0, BY - sh(x0)); shut(c);
+        pen(c, x0, BY + hw(x0)); c.lineTo(x1, BY + hw(x1)); c.lineTo(x1, BY + sh(x1)); c.lineTo(x0, BY + sh(x0)); shut(c);
       };
       if (on) beam(TX, Math.min(reach, SX), 0.34);
       /* the white screen behind, on its stand: grey in the dark, and lit
          where the light reaches it */
-      c.fillStyle = '#4a3a28'; c.fillRect(SCX - 4, 304, 34, 16);
+      rect(c, '#4a3a28', SCX - 4, 304, 34, 16);
       c.fillStyle = '#7a7e8c';
-      c.beginPath(); c.moveTo(SCX, BY - 122); c.lineTo(SCX + 26, BY - 112); c.lineTo(SCX + 26, BY + 122); c.lineTo(SCX, BY + 112); c.closePath(); c.fill();
+      pen(c, SCX, BY - 122); c.lineTo(SCX + 26, BY - 112); c.lineTo(SCX + 26, BY + 122); c.lineTo(SCX, BY + 112); shut(c);
       if (lit > 0) {
         var top = hw(SCX), mid = sh(SCX);
         c.fillStyle = 'rgba(255,246,208,' + (0.9 * lit).toFixed(3) + ')';
@@ -250,9 +250,9 @@
         else if (k > 0) {
           var sg = c.createLinearGradient(0, BY - mid, 0, BY + mid);
           sg.addColorStop(0, 'rgba(255,246,208,' + (0.7 * lit).toFixed(3) + ')'); sg.addColorStop(0.5, 'rgba(255,246,208,' + (0.42 * lit).toFixed(3) + ')'); sg.addColorStop(1, 'rgba(255,246,208,' + (0.7 * lit).toFixed(3) + ')');
-          c.fillStyle = sg; c.fillRect(SCX + 2, BY - mid, 22, mid * 2);
+          rect(c, sg, SCX + 2, BY - mid, 22, mid * 2);
         } else {
-          c.fillStyle = 'rgba(20,22,36,' + (0.55 * lit).toFixed(3) + ')'; c.fillRect(SCX + 2, BY - mid, 22, mid * 2);
+          rect(c, 'rgba(20,22,36,' + (0.55 * lit).toFixed(3) + ')', SCX + 2, BY - mid, 22, mid * 2);
         }
       }
       /* the light past the sheet */
@@ -269,15 +269,15 @@
         }
       }
       /* the holder and the sheet in it */
-      c.fillStyle = '#6e4e30'; c.fillRect(SX - 34, 304, 68, 16);
-      c.fillStyle = '#8a6440'; c.fillRect(SX - 3, BY + 40, 6, 304 - BY - 40);
+      rect(c, '#6e4e30', SX - 34, 304, 68, 16);
+      rect(c, '#8a6440', SX - 3, BY + 40, 6, 304 - BY - 40);
       thing(c, R, SX, BY, on && reach >= SX);
       /* the torch, on its little stand, pointing at the sheet */
-      c.fillStyle = '#4a3a28'; c.fillRect(70, BY + 17, 40, 304 - BY - 17); c.fillRect(56, 304, 68, 16);
-      c.fillStyle = '#3a6ad0'; c.fillRect(40, BY - 17, TX - 40 - 26, 34);
-      c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(42, BY - 14, TX - 44 - 26, 6);
-      c.fillStyle = '#2a4a98'; c.beginPath(); c.moveTo(TX - 26, BY - 17); c.lineTo(TX, BY - 25); c.lineTo(TX, BY + 25); c.lineTo(TX - 26, BY + 17); c.closePath(); c.fill();
-      c.fillStyle = on ? '#e0b040' : '#2a3a70'; c.fillRect(76, BY - 23, 16, 6);
+      rect(c, '#4a3a28', 70, BY + 17, 40, 304 - BY - 17); c.fillRect(56, 304, 68, 16);
+      rect(c, '#3a6ad0', 40, BY - 17, TX - 40 - 26, 34);
+      rect(c, 'rgba(255,255,255,0.22)', 42, BY - 14, TX - 44 - 26, 6);
+      c.fillStyle = '#2a4a98'; pen(c, TX - 26, BY - 17); c.lineTo(TX, BY - 25); c.lineTo(TX, BY + 25); c.lineTo(TX - 26, BY + 17); shut(c);
+      rect(c, on ? '#e0b040' : '#2a3a70', 76, BY - 23, 16, 6);
       c.fillStyle = on ? '#fff8d8' : '#b8bcc8'; ell(c, TX, BY, 4, 23);
       if (on) { var hg = c.createRadialGradient(TX, BY, 2, TX, BY, 40); hg.addColorStop(0, 'rgba(255,248,216,0.7)'); hg.addColorStop(1, 'rgba(255,248,216,0)'); c.fillStyle = hg; ell(c, TX, BY, 40, 40); }
       /* what is on test */
@@ -313,7 +313,7 @@
   /* the sheet in its holder, seen a little from the side, its middle at
      (x, y); hit: the torch's light is on it */
   function face(c, x, y) {
-    c.beginPath(); c.moveTo(x - 12, y - SH - 6); c.lineTo(x + 12, y - SH + 4); c.lineTo(x + 12, y + SH + 6); c.lineTo(x - 12, y + SH - 4); c.closePath();
+    pen(c, x - 12, y - SH - 6); c.lineTo(x + 12, y - SH + 4); c.lineTo(x + 12, y + SH + 6); c.lineTo(x - 12, y + SH - 4); c.closePath();
   }
   function thing(c, R, x, y, hit) {
     var i, k = through(R);
@@ -322,21 +322,21 @@
       case 'glass':
         c.fillStyle = 'rgba(200,230,255,0.22)'; face(c, x, y); c.fill();
         c.strokeStyle = 'rgba(220,240,255,0.85)'; c.lineWidth = 2; face(c, x, y); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 6, y - 20); c.lineTo(x + 2, y - 30); c.moveTo(x - 4, y + 4); c.lineTo(x + 6, y - 10); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2; pen(c, x - 6, y - 20); c.lineTo(x + 2, y - 30); c.moveTo(x - 4, y + 4); c.lineTo(x + 6, y - 10); c.stroke();
         break;
       case 'film':
         c.fillStyle = 'rgba(235,245,255,0.16)'; face(c, x, y); c.fill();
         c.strokeStyle = 'rgba(230,240,255,0.45)'; c.lineWidth = 1;
         c.beginPath(); for (i = 0; i < 5; i++) { c.moveTo(x - 10, y - 30 + i * 15); c.lineTo(x + 2, y - 24 + i * 15); c.lineTo(x + 10, y - 28 + i * 15); } c.stroke();
-        c.fillStyle = '#8a6440'; c.fillRect(x - 13, y - SH - 9, 26, 5); c.fillRect(x - 13, y + SH + 3, 26, 5);
+        rect(c, '#8a6440', x - 13, y - SH - 9, 26, 5); c.fillRect(x - 13, y + SH + 3, 26, 5);
         break;
       case 'tissue':
         c.fillStyle = 'rgba(250,208,222,0.9)'; face(c, x, y); c.fill();
-        c.strokeStyle = 'rgba(220,170,190,0.7)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x - 8, y - 20); c.lineTo(x + 6, y - 6); c.moveTo(x - 6, y + 14); c.lineTo(x + 8, y + 22); c.stroke();
+        c.strokeStyle = 'rgba(220,170,190,0.7)'; c.lineWidth = 1; pen(c, x - 8, y - 20); c.lineTo(x + 6, y - 6); c.moveTo(x - 6, y + 14); c.lineTo(x + 8, y + 22); c.stroke();
         break;
       case 'wax':
         c.fillStyle = 'rgba(246,236,206,0.88)'; face(c, x, y); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(x - 6, y - 26, 3, 30);
+        rect(c, 'rgba(255,255,255,0.5)', x - 6, y - 26, 3, 30);
         break;
       case 'paper':
         c.fillStyle = '#f2f2ee'; face(c, x, y); c.fill();
@@ -353,7 +353,7 @@
         break;
       case 'foil':
         c.fillStyle = '#cfd4dc'; face(c, x, y); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.75)'; for (i = 0; i < 6; i++) { c.beginPath(); c.moveTo(x - 10, y - 30 + i * 12); c.lineTo(x + 4, y - 36 + i * 12); c.lineTo(x + 10, y - 33 + i * 12); c.lineTo(x - 4, y - 27 + i * 12); c.closePath(); c.fill(); }
+        c.fillStyle = 'rgba(255,255,255,0.75)'; for (i = 0; i < 6; i++) { pen(c, x - 10, y - 30 + i * 12); c.lineTo(x + 4, y - 36 + i * 12); c.lineTo(x + 10, y - 33 + i * 12); c.lineTo(x - 4, y - 27 + i * 12); shut(c); }
         break;
     }
     /* where the light falls on it: a translucent sheet glows all through,
@@ -365,8 +365,7 @@
       else if (!k) { c.fillStyle = 'rgba(255,240,170,0.35)'; ell(c, x - 8, y, 7, SH - 4); }
       c.restore();
       if (R.id === 'foil') {
-        c.strokeStyle = 'rgba(255,248,210,0.7)'; c.lineWidth = 2; c.beginPath();
-        c.moveTo(x - 16, y - 18); c.lineTo(x - 44, y - 34); c.moveTo(x - 16, y + 6); c.lineTo(x - 48, y + 2); c.moveTo(x - 16, y + 24); c.lineTo(x - 40, y + 42); c.stroke();
+        c.strokeStyle = 'rgba(255,248,210,0.7)'; c.lineWidth = 2; pen(c, x - 16, y - 18); c.lineTo(x - 44, y - 34); c.moveTo(x - 16, y + 6); c.lineTo(x - 48, y + 2); c.moveTo(x - 16, y + 24); c.lineTo(x - 40, y + 42); c.stroke();
       }
     }
     c.restore();

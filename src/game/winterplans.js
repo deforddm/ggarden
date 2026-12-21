@@ -52,6 +52,8 @@
      { got: { id: 1 }, k: dayKey, set: [ids], i, res: { id: 0|1 }, all, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 58, HINT = 520, PAY = 1, ALL_PAY = 3, PER = 2;
   var FLORA = { flower: 1, grassTuft: 1, clover: 1 };
@@ -118,8 +120,8 @@
       c.stroke();
       /* an arrow pointing down the map, which is south */
       c.strokeStyle = '#fff'; c.fillStyle = '#fff'; c.lineWidth = Math.max(1.2, r * 0.13);
-      c.beginPath(); c.moveTo(x + r * 0.4, y - r * 0.5); c.lineTo(x + r * 0.4, y + r * 0.3); c.stroke();
-      c.beginPath(); c.moveTo(x + r * 0.16, y + r * 0.22); c.lineTo(x + r * 0.64, y + r * 0.22); c.lineTo(x + r * 0.4, y + r * 0.58); c.closePath(); c.fill();
+      pen(c, x + r * 0.4, y - r * 0.5); c.lineTo(x + r * 0.4, y + r * 0.3); c.stroke();
+      pen(c, x + r * 0.16, y + r * 0.22); c.lineTo(x + r * 0.64, y + r * 0.22); c.lineTo(x + r * 0.4, y + r * 0.58); shut(c);
       c.lineCap = 'butt';
     } else if (plan === 'sleep') {
       c.fillStyle = '#fff6c8';
@@ -327,11 +329,11 @@
       }
       /* the little roof, with snow on it */
       c.fillStyle = '#5a3a1e';
-      c.beginPath(); c.moveTo(x - 40, y - 64); c.lineTo(x, y - 78); c.lineTo(x + 40, y - 64); c.closePath(); c.fill();
+      pen(c, x - 40, y - 64); c.lineTo(x, y - 78); c.lineTo(x + 40, y - 64); shut(c);
       var snowy = GG.Snow && GG.Snow.season && GG.Snow.season();
       if (snowy) {
         c.fillStyle = '#f7fbff';
-        c.beginPath(); c.moveTo(x - 38, y - 66); c.lineTo(x, y - 79); c.lineTo(x + 38, y - 66); c.lineTo(x + 30, y - 67); c.lineTo(x, y - 76); c.lineTo(x - 30, y - 67); c.closePath(); c.fill();
+        pen(c, x - 38, y - 66); c.lineTo(x, y - 79); c.lineTo(x + 38, y - 66); c.lineTo(x + 30, y - 67); c.lineTo(x, y - 76); c.lineTo(x - 30, y - 67); shut(c);
       }
     },
 
@@ -456,13 +458,13 @@
     scene: function (c) {
       var g = c.createLinearGradient(0, 0, 0, GROUND);
       g.addColorStop(0, '#b9dcf3'); g.addColorStop(1, '#e8f4fb');
-      c.fillStyle = g; c.fillRect(0, 0, CW, GROUND);
+      rect(c, g, 0, 0, CW, GROUND);
       /* hills far off, then the snow */
       c.fillStyle = '#d6e6ef';
-      c.beginPath(); c.moveTo(0, GROUND - 30);
+      pen(c, 0, GROUND - 30);
       for (var x = 0; x <= CW; x += 20) c.lineTo(x, GROUND - 30 - Math.sin(x * 0.012) * 16 - Math.sin(x * 0.031 + 1) * 6);
-      c.lineTo(CW, GROUND); c.lineTo(0, GROUND); c.closePath(); c.fill();
-      c.fillStyle = '#f7fbff'; c.fillRect(0, GROUND, CW, CH - GROUND);
+      c.lineTo(CW, GROUND); c.lineTo(0, GROUND); shut(c);
+      rect(c, '#f7fbff', 0, GROUND, CW, CH - GROUND);
       c.fillStyle = 'rgba(150,180,210,0.25)';
       for (var k = 0; k < 9; k++) {
         c.beginPath(); c.ellipse((k * 131 + 40) % CW, GROUND + 18 + (k * 53) % 56, 46, 6, 0, 0, TAU); c.fill();

@@ -14,6 +14,8 @@
    she has is touched. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var TW = 600, TH = 380;                              // the tray canvas
@@ -435,7 +437,7 @@
       /* looking down into the pond from the platform, with the net in it */
       var g = c.createLinearGradient(0, 0, 0, TH);
       g.addColorStop(0, '#5f8f7c'); g.addColorStop(1, '#3f6d5d');
-      c.fillStyle = g; c.fillRect(0, 0, TW, TH);
+      rect(c, g, 0, 0, TW, TH);
       c.fillStyle = 'rgba(255,255,255,0.08)';
       for (var i = 0; i < 6; i++) {
         var y = 40 + i * 62 + Math.sin(t * 0.7 + i) * 6;
@@ -445,7 +447,7 @@
       [[70, 60, 34], [520, 300, 40], [540, 70, 26], [90, 320, 28]].forEach(function (l, k) {
         c.save(); c.translate(l[0], l[1]); c.rotate(k * 1.7 + Math.sin(t * 0.5 + k) * 0.03);
         c.fillStyle = '#4f8f3e';
-        c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, l[2], 0.3, TAU - 0.05); c.closePath(); c.fill();
+        pen(c, 0, 0); c.arc(0, 0, l[2], 0.3, TAU - 0.05); shut(c);
         c.fillStyle = 'rgba(255,255,255,0.12)';
         c.beginPath(); c.arc(-l[2] * 0.2, -l[2] * 0.2, l[2] * 0.5, 0, TAU); c.fill();
         c.restore();
@@ -455,7 +457,7 @@
       var n = this.net(this.tm);
       c.save();
       c.strokeStyle = '#8a6238'; c.lineWidth = 9; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(TW + 20, TH + 20); c.lineTo(n.x + 40, n.y + 24); c.stroke();
+      pen(c, TW + 20, TH + 20); c.lineTo(n.x + 40, n.y + 24); c.stroke();
       c.translate(n.x, n.y); c.rotate(n.ang);
       c.fillStyle = 'rgba(240,240,225,0.22)';
       ell(c, -8, 6, 52, 34);
@@ -463,8 +465,8 @@
       ell(c, 0, 0, 48, 30);
       c.strokeStyle = 'rgba(235,235,220,0.45)'; c.lineWidth = 1;
       for (var m = -40; m <= 40; m += 8) {
-        c.beginPath(); c.moveTo(m, -28); c.lineTo(m, 28); c.stroke();
-        c.beginPath(); c.moveTo(-46, m * 0.65); c.lineTo(46, m * 0.65); c.stroke();
+        pen(c, m, -28); c.lineTo(m, 28); c.stroke();
+        pen(c, -46, m * 0.65); c.lineTo(46, m * 0.65); c.stroke();
       }
       c.strokeStyle = '#d0d4d6'; c.lineWidth = 4;
       c.beginPath(); c.ellipse(0, 0, 48, 30, 0, 0, TAU); c.stroke();
@@ -480,7 +482,7 @@
     },
     drawTray: function (c, t) {
       /* the boards of the platform under it */
-      c.fillStyle = '#9c7647'; c.fillRect(0, 0, TW, TH);
+      rect(c, '#9c7647', 0, 0, TW, TH);
       for (var i = 0; i < 12; i++) {
         c.fillStyle = i % 3 === 0 ? '#a98150' : (i % 3 === 1 ? '#b38b5a' : '#9a7444');
         c.fillRect(i * 50 + 1, 0, 48, TH);
@@ -708,7 +710,7 @@
             /* not found yet: just its shape, in the same grey as the bug book */
             vg.save(); vg.setTransform(1, 0, 0, 1, 0, 0);
             vg.globalCompositeOperation = 'source-in';
-            vg.fillStyle = '#c3ccbb'; vg.fillRect(0, 0, vc.width, vc.height);
+            rect(vg, '#c3ccbb', 0, 0, vc.width, vc.height);
             vg.restore();
           }
         }

@@ -12,6 +12,8 @@
      { seen: { kind: n }, read: n, day, today: { patch: kind }, done: { patch: kind } } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var REACH = 30;
@@ -326,7 +328,7 @@
       var c = cv.getContext('2d'), W = cv.width, H = cv.height, T = K(k), TA = GG.TrackArt;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, W, H);
-      c.fillStyle = pal.base; c.fillRect(0, 0, W, H);
+      rect(c, pal.base, 0, 0, W, H);
       TA.ground(c, W / 2, H / 2, W * 0.47, H * 0.42, { base: pal.wet, wet: pal.wet, fleck: pal.fleck, sheen: pal.sheen }, seed);
       var units = CARD_UNITS[T.gait] || 4, len = TA.span(k, units);
       var ppi = Math.min((W - 70) / len, 46 / Math.max(T.front, T.hind));
@@ -346,7 +348,7 @@
       c.clearRect(0, 0, W, H);
       c.save();
       c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 2, 0, TAU); c.clip();
-      c.fillStyle = pal.wet; c.fillRect(0, 0, W, H);
+      rect(c, pal.wet, 0, 0, W, H);
       var hind = !!LENS_HIND[k], Lin = hind ? T.hind : T.front;
       var tall = Lin * ((k === 'mule_deer' || k === 'moose') ? 1.5 : 1.05);
       var ppi, cy = H * 0.41;
@@ -379,7 +381,7 @@
         var v = i * step, x = x0 + v * ppi, whole = Math.abs(v - Math.round(v)) < 1e-6;
         var tl = whole ? 11 : (Math.abs(v * 2 - Math.round(v * 2)) < 1e-6 ? 7 : 4);
         c.lineWidth = whole ? 1.6 : 1;
-        c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + tl); c.stroke();
+        pen(c, x, y0); c.lineTo(x, y0 + tl); c.stroke();
         if (whole && (inches <= 6 || v % 2 === 0)) c.fillText(String(Math.round(v)), x, y0 + 23);
       }
       c.font = '700 11px system-ui, sans-serif';
@@ -416,7 +418,7 @@
       if (look === 'grey') {
         c.save();
         c.globalCompositeOperation = 'source-in';
-        c.fillStyle = '#c3ccbb'; c.fillRect(0, 0, W, H);
+        rect(c, '#c3ccbb', 0, 0, W, H);
         c.restore();
       }
     },

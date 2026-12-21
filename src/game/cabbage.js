@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the blubber glove (555 garden frames) */
@@ -151,17 +151,17 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -13, 44, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14.4, 44, 2);
+        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#a87c50', -22, -13, 44, 4);
+        rect(c, '#c49a68', -22, -14.4, 44, 2);
         /* the jug */
-        c.fillStyle = 'rgba(225,238,244,0.85)'; c.fillRect(-19, -27, 8, 13);
-        c.fillStyle = 'rgb(104,66,160)'; c.fillRect(-18, -23, 6, 8.6);
+        rect(c, 'rgba(225,238,244,0.85)', -19, -27, 8, 13);
+        rect(c, 'rgb(104,66,160)', -18, -23, 6, 8.6);
         /* five little glasses */
         ['rgb(214,48,82)', 'rgb(214,48,82)', 'rgb(118,62,150)', 'rgb(42,140,140)', 'rgb(168,196,58)'].forEach(function (col, i) {
           var x = -8 + i * 5.6;
-          c.fillStyle = 'rgba(225,238,244,0.85)'; c.fillRect(x, -21, 4.2, 7);
-          c.fillStyle = col; c.fillRect(x + 0.5, -18.6, 3.2, 4.2);
+          rect(c, 'rgba(225,238,244,0.85)', x, -21, 4.2, 7);
+          rect(c, col, x + 0.5, -18.6, 3.2, 4.2);
         });
       }
       this._spr = cv;
@@ -176,8 +176,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 34;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -293,11 +293,11 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall and the table */
-      c.fillStyle = '#efe6d2'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#efe6d2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,90,0.12)';
       for (i = 0; i < 6; i++) c.fillRect(0, 26 + i * 52, CW, 2);
-      c.fillStyle = '#a87c50'; c.fillRect(0, GY + 6, CW, CH - GY - 6);
-      c.fillStyle = '#c49a68'; c.fillRect(0, GY + 6, CW, 6);
+      rect(c, '#a87c50', 0, GY + 6, CW, CH - GY - 6);
+      rect(c, '#c49a68', 0, GY + 6, CW, 6);
       var G = this.got(), B = this.nextBottle();
       c.textAlign = 'center'; c.textBaseline = 'middle';
       for (i = 0; i < BOTTLES.length; i++) {
@@ -307,12 +307,12 @@
         /* the glass */
         var gl = mix(START, colOf(b.col).rgb, k);
         c.fillStyle = 'rgba(60,40,20,0.2)'; ell(c, x + 3, GY + 6, 36, 6);
-        c.fillStyle = gl; c.beginPath(); c.moveTo(x - 30, GY - 84); c.lineTo(x + 30, GY - 84); c.lineTo(x + 26, GY + 2); c.lineTo(x - 26, GY + 2); c.closePath(); c.fill();
+        c.fillStyle = gl; pen(c, x - 30, GY - 84); c.lineTo(x + 30, GY - 84); c.lineTo(x + 26, GY + 2); c.lineTo(x - 26, GY + 2); shut(c);
         /* a swirl while the colour spreads */
         if (k > 0 && k < 1) { c.strokeStyle = 'rgba(255,255,255,' + (0.5 * (1 - k)).toFixed(2) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, GY - 40, 8 + k * 16, k * 6, k * 6 + 4); c.stroke(); }
-        c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(x - 22, GY - 80, 6, 72);
+        rect(c, 'rgba(255,255,255,0.3)', x - 22, GY - 80, 6, 72);
         c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(x - 33, GY - 100); c.lineTo(x - 27, GY + 4); c.lineTo(x + 27, GY + 4); c.lineTo(x + 33, GY - 100); c.stroke();
+        pen(c, x - 33, GY - 100); c.lineTo(x - 27, GY + 4); c.lineTo(x + 27, GY + 4); c.lineTo(x + 33, GY - 100); c.stroke();
         /* a tick or a cross for her guess, once poured */
         if (b.id in G && k >= 1) {
           var ok = G[b.id] === b.col;
@@ -328,7 +328,7 @@
       for (i = 0; i < steps.length - 1; i++) {
         var g = c.createLinearGradient(sx + i * sw / 5, 0, sx + (i + 1) * sw / 5, 0);
         g.addColorStop(0, mix(steps[i], steps[i], 0)); g.addColorStop(1, mix(steps[i + 1], steps[i + 1], 0));
-        c.fillStyle = g; c.fillRect(sx + i * sw / 5, 22, sw / 5 + 1, 18);
+        rect(c, g, sx + i * sw / 5, 22, sw / 5 + 1, 18);
       }
       c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 1.5; c.strokeRect(sx, 22, sw, 18);
       c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#4a3420';
@@ -336,7 +336,7 @@
       c.textAlign = 'center'; c.fillText('Neutral', sx + sw * 0.47, 54);
       c.textAlign = 'right'; c.fillText('Alkali', sx + sw, 54);
       c.textAlign = 'left';
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
       void now;
     },
     init: function () { this.bind(); }
@@ -347,9 +347,9 @@
   function drawBottle(c, x, y, b) {
     c.fillStyle = 'rgba(225,238,244,0.9)';
     c.fillRect(x - 14, y - 46, 28, 48); c.fillRect(x - 6, y - 60, 12, 16);
-    c.fillStyle = b.bottle; c.fillRect(x - 12, y - 30, 24, 30);
-    c.fillStyle = '#6c7a86'; c.fillRect(x - 7, y - 66, 14, 8);
-    c.fillStyle = '#fffaf0'; c.fillRect(x - 13, y - 26, 26, 14);
+    rect(c, b.bottle, x - 12, y - 30, 24, 30);
+    rect(c, '#6c7a86', x - 7, y - 66, 14, 8);
+    rect(c, '#fffaf0', x - 13, y - 26, 26, 14);
     c.fillStyle = '#4a3420'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     var w = b.name.split(' ');
     c.fillText(w[0], x, y - 19);

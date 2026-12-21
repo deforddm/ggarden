@@ -47,6 +47,8 @@
    hinted } (a new save has none until the first run). */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var MIN = 0.45;             // snow this deep and the slope is good for sledging
   var REACH = 72, HINT = 560;
   var FIRST_PAY = 5, PAY = 2;
@@ -160,8 +162,7 @@
       GG.roundRect(c, -19, -6, 42, 18, 7); c.fill();
       /* the runners */
       c.strokeStyle = '#7c2c22'; c.lineWidth = 2.2; c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(-17, -6); c.lineTo(15, -6); c.quadraticCurveTo(22, -6, 21, -12);
+      pen(c, -17, -6); c.lineTo(15, -6); c.quadraticCurveTo(22, -6, 21, -12);
       c.moveTo(-17, 8); c.lineTo(15, 8); c.quadraticCurveTo(22, 8, 21, 2);
       c.stroke();
       /* the seat */
@@ -170,19 +171,18 @@
       c.fillStyle = '#f0614f';
       GG.roundRect(c, -14, -7, 28, 5, 3); c.fill();
       c.strokeStyle = 'rgba(120,30,20,0.45)'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(-6, -8); c.lineTo(-6, 10); c.moveTo(4, -8); c.lineTo(4, 10); c.stroke();
+      pen(c, -6, -8); c.lineTo(-6, 10); c.moveTo(4, -8); c.lineTo(4, 10); c.stroke();
       /* its rope, lying in the snow */
       c.strokeStyle = '#e9d6a8'; c.lineWidth = 1.4;
-      c.beginPath(); c.moveTo(16, -4); c.quadraticCurveTo(30, 0, 24, 10); c.quadraticCurveTo(18, 18, 30, 20); c.stroke();
+      pen(c, 16, -4); c.quadraticCurveTo(30, 0, 24, 10); c.quadraticCurveTo(18, 18, 30, 20); c.stroke();
       c.restore();
       /* a twinkle, so she notices it */
       var tw = 0.5 + 0.5 * Math.sin((t || 0) * 3.1);
       c.fillStyle = 'rgba(255,255,255,' + (0.55 + 0.4 * tw).toFixed(2) + ')';
       var sx = x + 14, sy = y - 26, r = 3 + tw * 2.5;
-      c.beginPath();
-      c.moveTo(sx, sy - r * 1.8); c.lineTo(sx + r * 0.4, sy - r * 0.4); c.lineTo(sx + r * 1.8, sy); c.lineTo(sx + r * 0.4, sy + r * 0.4);
+      pen(c, sx, sy - r * 1.8); c.lineTo(sx + r * 0.4, sy - r * 0.4); c.lineTo(sx + r * 1.8, sy); c.lineTo(sx + r * 0.4, sy + r * 0.4);
       c.lineTo(sx, sy + r * 1.8); c.lineTo(sx - r * 0.4, sy + r * 0.4); c.lineTo(sx - r * 1.8, sy); c.lineTo(sx - r * 0.4, sy - r * 0.4);
-      c.closePath(); c.fill();
+      shut(c);
     },
 
     /* ---- the card ---- */
@@ -421,7 +421,7 @@
       if (flatY < CH) {
         var gr = g.createLinearGradient(0, Math.max(0, flatY - 60), 0, Math.max(1, flatY + 60));
         gr.addColorStop(0, 'rgba(255,250,240,0)'); gr.addColorStop(1, 'rgba(255,250,240,1)');
-        g.fillStyle = gr; g.fillRect(0, Math.max(0, flatY - 60), CW, CH);
+        rect(g, gr, 0, Math.max(0, flatY - 60), CW, CH);
       }
       /* streaks in the snow that rush past */
       g.strokeStyle = 'rgba(150,175,215,0.35)'; g.lineWidth = 2; g.lineCap = 'round';
@@ -490,7 +490,7 @@
           var dd = Math.floor((top + y) / 20);
           g.lineTo(x0 + side * (6 + rnd(dd, side, 8121) * 14), y);
         }
-        g.lineTo(outer, CH + 20); g.closePath(); g.fill();
+        g.lineTo(outer, CH + 20); shut(g);
         /* its blue shadow on the run side */
         g.strokeStyle = 'rgba(160,185,225,0.6)'; g.lineWidth = 4;
         g.beginPath();
@@ -515,12 +515,12 @@
     flag: function (g, x, y, col, G, t, right) {
       var faded = G.st === -1, ok = G.st === 1;
       g.strokeStyle = '#5b4632'; g.lineWidth = 3; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(x, y + 4); g.lineTo(x, y - 34); g.stroke();
+      pen(g, x, y + 4); g.lineTo(x, y - 34); g.stroke();
       var flap = Math.sin(t * 7 + x * 0.05) * 3;
       g.fillStyle = faded ? '#b9c2cf' : col;
       g.beginPath();
       var dir = right ? -1 : 1;
-      g.moveTo(x, y - 34); g.lineTo(x + dir * (22 + flap), y - 28); g.lineTo(x, y - 20); g.closePath(); g.fill();
+      g.moveTo(x, y - 34); g.lineTo(x + dir * (22 + flap), y - 28); g.lineTo(x, y - 20); shut(g);
       g.fillStyle = 'rgba(120,140,170,0.25)';
       g.beginPath(); g.ellipse(x, y + 5, 6, 2.5, 0, 0, Math.PI * 2); g.fill();
       if (ok && G.k < 1) {
@@ -557,8 +557,7 @@
       GG.roundRect(g, -20, -28, 44, 70, 12); g.fill();
       /* runners */
       g.strokeStyle = '#8a3026'; g.lineWidth = 3; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-15, -30); g.lineTo(-15, 30); g.quadraticCurveTo(-15, 40, -8, 41);
+      pen(g, -15, -30); g.lineTo(-15, 30); g.quadraticCurveTo(-15, 40, -8, 41);
       g.moveTo(15, -30); g.lineTo(15, 30); g.quadraticCurveTo(15, 40, 8, 41);
       g.stroke();
       /* the seat */
@@ -577,18 +576,18 @@
       g.fillStyle = coat;
       g.beginPath(); g.ellipse(0, -8, 15, 13, 0, 0, Math.PI * 2); g.fill();
       g.strokeStyle = coat; g.lineWidth = 6;
-      g.beginPath(); g.moveTo(-12, -6); g.lineTo(-9, 10); g.moveTo(12, -6); g.lineTo(9, 10); g.stroke();
+      pen(g, -12, -6); g.lineTo(-9, 10); g.moveTo(12, -6); g.lineTo(9, 10); g.stroke();
       g.fillStyle = skin;
       g.beginPath(); g.arc(-9, 11, 3.2, 0, Math.PI * 2); g.arc(9, 11, 3.2, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#e9d6a8'; g.lineWidth = 1.6;
-      g.beginPath(); g.moveTo(-9, 12); g.quadraticCurveTo(0, 36, 9, 12); g.stroke();
+      pen(g, -9, 12); g.quadraticCurveTo(0, 36, 9, 12); g.stroke();
       /* her helmet, from above */
       g.fillStyle = '#ff6f91';
       g.beginPath(); g.arc(0, -16, 10.5, 0, Math.PI * 2); g.fill();
       g.fillStyle = 'rgba(255,255,255,0.45)';
       g.beginPath(); g.ellipse(-3, -20, 4, 3, -0.4, 0, Math.PI * 2); g.fill();
       g.strokeStyle = 'rgba(160,40,80,0.55)'; g.lineWidth = 1.5;
-      g.beginPath(); g.moveTo(0, -26.5); g.lineTo(0, -6); g.stroke();
+      pen(g, 0, -26.5); g.lineTo(0, -6); g.stroke();
       g.restore();
     },
     hud: function (g, R) {

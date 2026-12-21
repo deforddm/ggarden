@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the force cards */
@@ -132,7 +132,7 @@
     'A generation is all of the people born and living around the same time.'
   ];
 
-  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
+  function rr(c, x, y, w, h, r) { pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
   function photoOf(id) { for (var i = 0; i < PHOTOS.length; i++) if (PHOTOS[i].id === id) return PHOTOS[i]; return null; }
   function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return WAYS[0]; }
   /* today's three: at least one of each kind */
@@ -153,8 +153,8 @@
     c.save(); c.translate(x, y); c.scale(s, s);
     /* shoulders and jumper */
     c.fillStyle = o.jumper || (o.old ? '#6a7a9a' : '#5a8ac8');
-    c.beginPath(); c.moveTo(-46, 96); c.quadraticCurveTo(-44, 52, 0, 48); c.quadraticCurveTo(44, 52, 46, 96); c.closePath(); c.fill();
-    c.fillStyle = skin; c.fillRect(-9, 30, 18, 22);
+    pen(c, -46, 96); c.quadraticCurveTo(-44, 52, 0, 48); c.quadraticCurveTo(44, 52, 46, 96); shut(c);
+    rect(c, skin, -9, 30, 18, 22);
     /* long hair falls behind the head */
     c.fillStyle = hair;
     if (o.long && !o.short) { rr(c, -32, -18, 64, 74, 22); c.fill(); }
@@ -166,16 +166,16 @@
     c.fillStyle = hair;
     if (o.old) { c.fillStyle = '#d8d8d0'; ell(c, 0, -26, 24, 9); ell(c, -24, -8, 7, 14); ell(c, 24, -8, 7, 14); }
     else if (o.short) { c.beginPath(); c.ellipse(0, -14, 30, 24, 0, Math.PI, 0); c.fill(); }
-    else if (!o.curl) { c.beginPath(); c.ellipse(0, -12, 31, 26, 0, Math.PI, 0); c.fill(); c.beginPath(); c.moveTo(-30, -12); c.quadraticCurveTo(-8, -6, 4, -30); c.lineTo(-30, -20); c.fill(); }
+    else if (!o.curl) { c.beginPath(); c.ellipse(0, -12, 31, 26, 0, Math.PI, 0); c.fill(); pen(c, -30, -12); c.quadraticCurveTo(-8, -6, 4, -30); c.lineTo(-30, -20); c.fill(); }
     /* eyes, nose and smile */
     c.fillStyle = '#ffffff'; ell(c, -11, 2, 7, 6); ell(c, 11, 2, 7, 6);
     c.fillStyle = o.eyes || '#3a2a1a'; ell(c, -11, 3, 4.2, 4.2); ell(c, 11, 3, 4.2, 4.2);
     c.fillStyle = '#111111'; ell(c, -11, 3, 1.8, 1.8); ell(c, 11, 3, 1.8, 1.8);
     c.strokeStyle = 'rgba(80,40,30,0.55)'; c.lineWidth = 2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, 6); c.lineTo(-2, 14); c.stroke();
+    pen(c, 0, 6); c.lineTo(-2, 14); c.stroke();
     c.beginPath(); c.arc(0, 15, 9, 0.35, Math.PI - 0.35); c.stroke(); c.lineCap = 'butt';
     if (o.freck) { c.fillStyle = 'rgba(150,80,40,0.7)'; for (i = 0; i < 6; i++) { ell(c, -15 + (i % 3) * 4, 12 + Math.floor(i / 3) * 4, 1.4, 1.4); ell(c, 7 + (i % 3) * 4, 12 + Math.floor(i / 3) * 4, 1.4, 1.4); } }
-    if (o.old) { c.strokeStyle = 'rgba(80,40,30,0.35)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-18, -14); c.lineTo(-6, -14); c.moveTo(6, -14); c.lineTo(18, -14); c.stroke(); }
+    if (o.old) { c.strokeStyle = 'rgba(80,40,30,0.35)'; c.lineWidth = 1.2; pen(c, -18, -14); c.lineTo(-6, -14); c.moveTo(6, -14); c.lineTo(18, -14); c.stroke(); }
     c.restore();
   }
   function tag(c, x, y, s, col) {
@@ -192,8 +192,8 @@
       /* scissors, snipping */
       var o2 = 0.25 + 0.2 * Math.sin(now / 90);
       c.translate(x, y); c.strokeStyle = '#8a8a9a'; c.lineWidth = 5; c.lineCap = 'round';
-      c.save(); c.rotate(-o2); c.beginPath(); c.moveTo(0, 0); c.lineTo(46, 0); c.stroke(); c.restore();
-      c.save(); c.rotate(o2); c.beginPath(); c.moveTo(0, 0); c.lineTo(46, 0); c.stroke(); c.restore();
+      c.save(); c.rotate(-o2); pen(c, 0, 0); c.lineTo(46, 0); c.stroke(); c.restore();
+      c.save(); c.rotate(o2); pen(c, 0, 0); c.lineTo(46, 0); c.stroke(); c.restore();
       c.strokeStyle = '#d8463a'; c.lineWidth = 4;
       c.beginPath(); c.arc(-12, -8, 8, 0, TAU); c.stroke(); c.beginPath(); c.arc(-12, 8, 8, 0, TAU); c.stroke();
       c.lineCap = 'butt';
@@ -207,16 +207,16 @@
       for (i = 0; i < 3; i++) {
         var bx = x - 60 + i * 60, by = y - 10 - (i % 2) * 22;
         c.fillStyle = '#ffffff'; rr(c, bx - 26, by - 16, 52, 30, 12); c.fill();
-        c.beginPath(); c.moveTo(bx - 6, by + 12); c.lineTo(bx + 2, by + 24); c.lineTo(bx + 8, by + 12); c.fill();
+        pen(c, bx - 6, by + 12); c.lineTo(bx + 2, by + 24); c.lineTo(bx + 8, by + 12); c.fill();
         c.fillStyle = '#7a7a8a'; for (var d = 0; d < 3; d++) ell(c, bx - 12 + d * 12, by - 1, 3.2, 3.2);
       }
     } else if (id === 'tools') {
       /* a hammer and a bird box she made */
       c.translate(x, y);
-      c.fillStyle = '#b07a4a'; c.beginPath(); c.moveTo(-40, -6); c.lineTo(-20, -26); c.lineTo(0, -6); c.closePath(); c.fill(); c.fillRect(-36, -6, 32, 34);
+      c.fillStyle = '#b07a4a'; pen(c, -40, -6); c.lineTo(-20, -26); c.lineTo(0, -6); shut(c); c.fillRect(-36, -6, 32, 34);
       c.fillStyle = '#3a2a1a'; ell(c, -20, 8, 6, 6);
       c.save(); c.translate(28, 4); c.rotate(-0.5 + 0.3 * Math.sin(now / 120));
-      c.fillStyle = '#8a5a2a'; c.fillRect(-3, -4, 6, 40); c.fillStyle = '#7a7a8a'; c.fillRect(-14, -12, 28, 12); c.restore();
+      rect(c, '#8a5a2a', -3, -4, 6, 40); rect(c, '#7a7a8a', -14, -12, 28, 12); c.restore();
     }
     c.restore();
   }
@@ -244,8 +244,8 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
         [[-14, 14, '#d8b048'], [6, 11, '#3a2a1a']].forEach(function (f) {
-          c.fillStyle = '#7a4a2a'; c.fillRect(f[0] - 1, -14 - f[1] - 1, 12, f[1] + 2);
-          c.fillStyle = '#d8eef8'; c.fillRect(f[0], -14 - f[1], 10, f[1]);
+          rect(c, '#7a4a2a', f[0] - 1, -14 - f[1] - 1, 12, f[1] + 2);
+          rect(c, '#d8eef8', f[0], -14 - f[1], 10, f[1]);
           c.fillStyle = '#f0c8a0'; ell(c, f[0] + 5, -14 - f[1] * 0.55, 2.6, 3);
           c.fillStyle = f[2]; ell(c, f[0] + 5, -14 - f[1] * 0.55 - 2.4, 2.8, 1.6);
         });
@@ -269,11 +269,11 @@
       } else if (v.last === P.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), skin = SKINS[P.skin];
       /* a wall with two framed photos: her family on the left, the girl on the right */
-      c.fillStyle = '#efe4d0'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#efe4d0', 0, 0, CW, CH);
       c.fillStyle = '#e4d6bc'; for (i = 0; i < 12; i++) c.fillRect(i * 50, 40, 2, 360);
       [[40, 'her ' + P.who], [330, 'the girl']].forEach(function (fr) {
         c.fillStyle = '#7a4a2a'; rr(c, fr[0], 54, 230, 260, 10); c.fill();
-        c.fillStyle = '#cfe6f2'; c.fillRect(fr[0] + 14, 68, 202, 232);
+        rect(c, '#cfe6f2', fr[0] + 14, 68, 202, 232);
         c.fillStyle = '#3a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(fr[1], fr[0] + 115, 334, 220);
       });
@@ -284,8 +284,8 @@
           /* a dotted line from parent to child, drawn across */
           var k = ease(f / 0.6);
           c.strokeStyle = '#3e7a2a'; c.lineWidth = 5; c.setLineDash([10, 9]);
-          c.beginPath(); c.moveTo(230, 160); c.quadraticCurveTo(300, 110 - 20 * k, 230 + 150 * k, 160); c.stroke(); c.setLineDash([]);
-          if (k > 0.95) { c.fillStyle = '#3e7a2a'; c.beginPath(); c.moveTo(384, 160); c.lineTo(366, 146); c.lineTo(364, 168); c.closePath(); c.fill(); }
+          pen(c, 230, 160); c.quadraticCurveTo(300, 110 - 20 * k, 230 + 150 * k, 160); c.stroke(); c.setLineDash([]);
+          if (k > 0.95) { c.fillStyle = '#3e7a2a'; pen(c, 384, 160); c.lineTo(366, 146); c.lineTo(364, 168); shut(c); }
           if (f > 0.4) tag(c, 300, 92, 'passed on from parent to child', '#3e7a2a');
         } else {
           cause(c, P.id, 445, P.id === 'accent' ? 276 : 250, f, now);
@@ -294,7 +294,7 @@
       }
       if (t >= RUN) {
         var ok = G[P.id] === P.way;
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(150, 358, 300, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 150, 358, 300, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(wayOf(P.way).name + (ok ? '  \u2713' : '  \u2717'), 300, 375, 290);
       }
@@ -308,7 +308,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === o2.way; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.15)'; c.fillRect(0, 0, CW, CH); }
+      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
     }
   };
   GG.pickTable(IH, {

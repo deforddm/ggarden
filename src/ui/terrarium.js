@@ -2,6 +2,8 @@
    Whatever lives in one moves about the way its species moves. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var CW = 640, CH = 420;
   var AIR = { flutter: 1, hover: 1, dart: 1, drift: 1, glow: 1 };
@@ -604,18 +606,16 @@
         wg.addColorStop(0, GG.shade(bg.sky, 0.22));
         wg.addColorStop(0.55, bg.sky);
         wg.addColorStop(1, bg.deep);
-        c.fillStyle = wg; c.fillRect(0, 0, CW, CH);
+        rect(c, wg, 0, 0, CW, CH);
         this.lightAndBubbles(c, t, 0);
         c.fillStyle = bg.ground;
-        c.beginPath();
-        c.moveTo(0, b.sand + 14);
+        pen(c, 0, b.sand + 14);
         c.quadraticCurveTo(CW / 2, b.sand - 12, CW, b.sand + 14);
-        c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+        c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
         c.fillStyle = bg.ground2;
-        c.beginPath();
-        c.moveTo(0, b.sand + 40);
+        pen(c, 0, b.sand + 40);
         c.quadraticCurveTo(CW / 2, b.sand + 18, CW, b.sand + 40);
-        c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+        c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
         return;
       }
 
@@ -623,31 +623,28 @@
         // air above
         var sg = c.createLinearGradient(0, 0, 0, b.bank);
         sg.addColorStop(0, bg.sky); sg.addColorStop(1, GG.shade(bg.sky, 0.12));
-        c.fillStyle = sg; c.fillRect(0, 0, CW, b.bank + 6);
+        rect(c, sg, 0, 0, CW, b.bank + 6);
         // grassy bank
         c.fillStyle = bg.ground;
-        c.beginPath();
-        c.moveTo(0, b.bank + 4);
+        pen(c, 0, b.bank + 4);
         c.quadraticCurveTo(CW / 2, b.bank - 14, CW, b.bank + 4);
         c.lineTo(CW, b.waterTop + 6); c.lineTo(0, b.waterTop + 6);
-        c.closePath(); c.fill();
+        shut(c);
         c.fillStyle = bg.ground2;
         c.fillRect(0, b.waterTop - 12, CW, 18);
         // water below
         var hg = c.createLinearGradient(0, b.waterTop, 0, CH);
         hg.addColorStop(0, bg.water); hg.addColorStop(1, bg.deep);
-        c.fillStyle = hg; c.fillRect(0, b.waterTop, CW, CH - b.waterTop);
+        rect(c, hg, 0, b.waterTop, CW, CH - b.waterTop);
         this.lightAndBubbles(c, t, b.waterTop);
         // sandy bottom
         c.fillStyle = '#dfd2a4';
-        c.beginPath();
-        c.moveTo(0, b.sand + 10);
+        pen(c, 0, b.sand + 10);
         c.quadraticCurveTo(CW / 2, b.sand - 8, CW, b.sand + 10);
-        c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+        c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
         // the waterline itself
         c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(0, b.waterTop + 2);
+        pen(c, 0, b.waterTop + 2);
         for (var x = 0; x <= CW; x += 16) c.lineTo(x, b.waterTop + 2 + Math.sin(x * 0.06 + t * 1.6) * 1.8);
         c.stroke();
         return;
@@ -658,7 +655,7 @@
       // plain terrarium
       var g = c.createLinearGradient(0, 0, 0, b.air[1]);
       g.addColorStop(0, bg.sky); g.addColorStop(1, GG.shade(bg.sky, 0.12));
-      c.fillStyle = g; c.fillRect(0, 0, CW, b.air[1]);
+      rect(c, g, 0, 0, CW, b.air[1]);
       if (bg.id === 'night') {
         c.fillStyle = '#fff';
         for (var s = 0; s < 26; s++) {
@@ -673,22 +670,20 @@
         c.beginPath(); c.arc(500, 210, 70, 0, Math.PI * 2); c.fill();
       }
       c.fillStyle = bg.ground;
-      c.beginPath();
-      c.moveTo(0, b.air[1] + 20);
+      pen(c, 0, b.air[1] + 20);
       c.quadraticCurveTo(CW / 2, b.air[1] - 26, CW, b.air[1] + 20);
-      c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+      c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
       c.fillStyle = bg.ground2;
-      c.beginPath();
-      c.moveTo(0, b.air[1] + 56);
+      pen(c, 0, b.air[1] + 56);
       c.quadraticCurveTo(CW / 2, b.air[1] + 22, CW, b.air[1] + 56);
-      c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+      c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
     },
 
     /* A corner of the real garden, with a sky and a fence rather than glass. */
     drawGarden: function (c, bg, b, t) {
       var g = c.createLinearGradient(0, 0, 0, b.ground[0] + 20);
       g.addColorStop(0, bg.sky); g.addColorStop(1, GG.shade(bg.sky, 0.14));
-      c.fillStyle = g; c.fillRect(0, 0, CW, b.ground[0] + 24);
+      rect(c, g, 0, 0, CW, b.ground[0] + 24);
       if (bg.id === 'dusk') {
         c.fillStyle = '#fff';
         for (var st = 0; st < 30; st++) {
@@ -718,21 +713,19 @@
         c.fill();
       }
       c.fillStyle = bg.ground;
-      c.beginPath();
-      c.moveTo(0, b.ground[0] - 6);
+      pen(c, 0, b.ground[0] - 6);
       c.quadraticCurveTo(CW / 2, b.ground[0] - 20, CW, b.ground[0] - 6);
-      c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+      c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
       c.fillStyle = bg.ground2;
-      c.beginPath();
-      c.moveTo(0, b.ground[0] + 40);
+      pen(c, 0, b.ground[0] + 40);
       c.quadraticCurveTo(CW / 2, b.ground[0] + 20, CW, b.ground[0] + 40);
-      c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+      c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
       /* a few tufts of grass so it does not look bald */
       c.strokeStyle = GG.shade(bg.ground2, -0.18); c.lineWidth = 2; c.lineCap = 'round';
       for (var q = 0; q < 26; q++) {
         var gx = (q * 137) % CW, gy = b.ground[0] + 14 + ((q * 53) % 90);
         var lean = Math.sin(t * 1.2 + q) * 3;
-        c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + lean, gy - 9); c.stroke();
+        pen(c, gx, gy); c.lineTo(gx + lean, gy - 9); c.stroke();
       }
     },
 
@@ -827,9 +820,8 @@
       c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 3;
       GG.roundRect(c, 12, 12, CW - 24, CH - 24, 14); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.10)';
-      c.beginPath();
-      c.moveTo(40, 14); c.lineTo(150, 14); c.lineTo(70, CH - 14); c.lineTo(14, CH - 14);
-      c.closePath(); c.fill();
+      pen(c, 40, 14); c.lineTo(150, 14); c.lineTo(70, CH - 14); c.lineTo(14, CH - 14);
+      shut(c);
       c.fillStyle = '#b9884f';
       GG.roundRect(c, 0, CH - 26, CW, 26, 10); c.fill();
       c.fillStyle = '#a0703c';

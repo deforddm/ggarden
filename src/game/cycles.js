@@ -38,7 +38,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the shape tray */
@@ -133,7 +133,7 @@
   }
 
   function stars(c) {
-    c.fillStyle = '#141c3a'; c.fillRect(0, 0, CW, CH);
+    rect(c, '#141c3a', 0, 0, CW, CH);
     c.fillStyle = 'rgba(255,255,255,0.55)';
     for (var i = 0; i < 46; i++) ell(c, (i * 131) % 600, 40 + (i * 71) % 350, i % 5 ? 1 : 1.6, i % 5 ? 1 : 1.6);
   }
@@ -150,7 +150,7 @@
     for (var i = 0; i < 4; i++) { var a = rot + i * 1.7; ell(c, x + Math.cos(a) * r * 0.5, y + Math.sin(a * 1.3) * r * 0.45, r * 0.32, r * 0.22, a); }
     /* the night half, away from the light */
     c.fillStyle = 'rgba(10,16,40,0.62)';
-    c.beginPath(); c.arc(x, y, r + 1, light + Math.PI / 2, light + Math.PI * 1.5); c.closePath(); c.fill();
+    c.beginPath(); c.arc(x, y, r + 1, light + Math.PI / 2, light + Math.PI * 1.5); shut(c);
     c.restore();
     if (pin) {
       /* her home: a pink dot on the edge, going round as the Earth spins */
@@ -162,13 +162,13 @@
   function moon(c, x, y, r, light) {
     c.fillStyle = '#d8d8d0'; ell(c, x, y, r, r);
     c.fillStyle = 'rgba(10,16,40,0.7)';
-    c.beginPath(); c.arc(x, y, r + 0.5, light + Math.PI / 2, light + Math.PI * 1.5); c.closePath(); c.fill();
+    c.beginPath(); c.arc(x, y, r + 0.5, light + Math.PI / 2, light + Math.PI * 1.5); shut(c);
   }
   function label(c, text, x, y, col) {
     c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     var w = c.measureText(text).width + 16;
     x = clamp(x, w / 2 + 4, CW - w / 2 - 4);
-    c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(x - w / 2, y - 13, w, 26);
+    rect(c, 'rgba(255,255,255,0.92)', x - w / 2, y - 13, w, 26);
     c.fillStyle = col || '#2a2a50'; c.fillText(text, x, y);
   }
   /* how far round, shown as a ring of 24 hours, 28 days or 12 months */
@@ -177,7 +177,7 @@
     c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 8; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
     c.strokeStyle = '#ffd860'; c.beginPath(); c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * f); c.stroke();
     c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1.5;
-    for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * TAU / n; c.beginPath(); c.moveTo(x + Math.cos(a) * (r - 6), y + Math.sin(a) * (r - 6)); c.lineTo(x + Math.cos(a) * (r + 6), y + Math.sin(a) * (r + 6)); c.stroke(); }
+    for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * TAU / n; pen(c, x + Math.cos(a) * (r - 6), y + Math.sin(a) * (r - 6)); c.lineTo(x + Math.cos(a) * (r + 6), y + Math.sin(a) * (r + 6)); c.stroke(); }
     c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff';
     c.fillText(text, x, y + r + 20);
   }
@@ -255,8 +255,8 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
         GG.dr.stand(c);
-        c.fillStyle = '#8a6440'; c.fillRect(-15, -38, 30, 24);
-        c.fillStyle = '#141c3a'; c.fillRect(-13, -36, 26, 20);
+        rect(c, '#8a6440', -15, -38, 30, 24);
+        rect(c, '#141c3a', -13, -36, 26, 20);
         c.fillStyle = '#ffd23a'; ell(c, -6, -26, 3.5, 3.5);
         c.fillStyle = '#3a7ad8'; ell(c, 5, -26, 2.5, 2.5);
         c.fillStyle = '#d8d8d0'; ell(c, 9, -31, 1.2, 1.2);
@@ -281,7 +281,7 @@
       c.save(); scene(c, T, f, t >= 0); c.restore();
       if (t >= RUN) {
         var ok = G[T.id] === T.right;
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(380, 42, 210, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(longOf(T.right).name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
       }

@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the circuit detective */
@@ -166,17 +166,17 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* a low table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -6, 3, 8); c.fillRect(16, -6, 3, 8);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -10, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -6, 44, 1.5);
+        rect(c, '#8a6440', -19, -6, 3, 8); c.fillRect(16, -6, 3, 8);
+        rect(c, '#c49a68', -22, -10, 44, 5);
+        rect(c, '#a87c50', -22, -6, 44, 1.5);
         /* the pivot block and the tipped plank */
-        c.fillStyle = '#8a5a30'; c.beginPath(); c.moveTo(-6, -10); c.lineTo(-2, -19); c.lineTo(2, -10); c.closePath(); c.fill();
+        c.fillStyle = '#8a5a30'; pen(c, -6, -10); c.lineTo(-2, -19); c.lineTo(2, -10); shut(c);
         c.save(); c.translate(-2, -20); c.rotate(0.28);
-        c.fillStyle = '#d8b27a'; c.fillRect(-20, -1.5, 40, 3);
+        rect(c, '#d8b27a', -20, -1.5, 40, 3);
         c.restore();
         /* a pumpkin on the low end */
         c.fillStyle = '#e8862a'; ell(c, -18, -15, 4.2, 3.4);
-        c.fillStyle = '#4a7a2a'; c.fillRect(-18.5, -19.5, 1.2, 2);
+        rect(c, '#4a7a2a', -18.5, -19.5, 1.2, 2);
       }
       this._spr = cv;
       return cv;
@@ -333,11 +333,11 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the sky behind, the grass and the low table */
-      c.fillStyle = '#dff0f8'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#a8d48a'; c.fillRect(0, GY + 34, CW, CH - GY - 34);
-      c.fillStyle = '#c49a68'; c.fillRect(60, GY, 480, 14);
-      c.fillStyle = '#a87c50'; c.fillRect(60, GY + 12, 480, 3);
-      c.fillStyle = '#8a6440'; c.fillRect(76, GY + 14, 10, 22); c.fillRect(514, GY + 14, 10, 22);
+      rect(c, '#dff0f8', 0, 0, CW, CH);
+      rect(c, '#a8d48a', 0, GY + 34, CW, CH - GY - 34);
+      rect(c, '#c49a68', 60, GY, 480, 14);
+      rect(c, '#a87c50', 60, GY + 12, 480, 3);
+      rect(c, '#8a6440', 76, GY + 14, 10, 22); c.fillRect(514, GY + 14, 10, 22);
       /* which load is on show: the one being pushed, else the next, else the last one done */
       var L = v.run || (v.stage === 'try' ? this.nextLoad() : null), t = -1, p = v.p;
       if (!L && v.last) L = loadOf(v.last);
@@ -354,32 +354,32 @@
       for (i = PMIN; i <= PMAX; i++) c.fillRect(pivX(i) - 1, GY + 2, 2, 8);
       /* a measuring stick on the left, with a flag at the highest she has lifted this load */
       var sx = 70, ly0 = GY - 4;
-      c.fillStyle = '#f4e8b0'; c.fillRect(sx - 8, ly0 - 160, 14, 160);
+      rect(c, '#f4e8b0', sx - 8, ly0 - 160, 14, 160);
       c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1; c.beginPath();
       for (i = 0; i <= 160; i += 10) { c.moveTo(sx - 8, ly0 - i + 0.5); c.lineTo(sx - 8 + (i % 50 === 0 ? 10 : 5), ly0 - i + 0.5); }
       c.stroke();
       if (v.high > 0 && v.stage !== 'done') {
         var fy = ly0 - v.high;
-        c.strokeStyle = '#6a5a44'; c.lineWidth = 2; c.beginPath(); c.moveTo(sx + 6, fy); c.lineTo(sx + 22, fy); c.stroke();
-        c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(sx + 22, fy); c.lineTo(sx + 36, fy - 6); c.lineTo(sx + 22, fy - 12); c.closePath(); c.fill();
+        c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, sx + 6, fy); c.lineTo(sx + 22, fy); c.stroke();
+        c.fillStyle = '#f2c230'; pen(c, sx + 22, fy); c.lineTo(sx + 36, fy - 6); c.lineTo(sx + 22, fy - 12); shut(c);
       }
       /* the pivot block */
       var px = pivX(p);
-      c.fillStyle = '#8a5a30'; c.beginPath(); c.moveTo(px - 22, GY); c.lineTo(px, PVY + 3); c.lineTo(px + 22, GY); c.closePath(); c.fill();
-      c.fillStyle = '#a8703e'; c.beginPath(); c.moveTo(px - 10, GY); c.lineTo(px, PVY + 10); c.lineTo(px + 2, GY); c.closePath(); c.fill();
+      c.fillStyle = '#8a5a30'; pen(c, px - 22, GY); c.lineTo(px, PVY + 3); c.lineTo(px + 22, GY); shut(c);
+      c.fillStyle = '#a8703e'; pen(c, px - 10, GY); c.lineTo(px, PVY + 10); c.lineTo(px + 2, GY); shut(c);
       /* the plank, turning on the pivot, with the load on its left end */
       var a = p * U, b = (LEN - p) * U;
       c.save(); c.translate(px, PVY); c.rotate(-tilt);
-      c.fillStyle = 'rgba(0,0,0,0.15)'; c.fillRect(-a, 2, a + b, 6);
-      c.fillStyle = '#d8b27a'; c.fillRect(-a, -6, a + b, 10);
-      c.fillStyle = '#b8925a'; c.fillRect(-a, 2, a + b, 2);
+      rect(c, 'rgba(0,0,0,0.15)', -a, 2, a + b, 6);
+      rect(c, '#d8b27a', -a, -6, a + b, 10);
+      rect(c, '#b8925a', -a, 2, a + b, 2);
       drawLoad(c, L.id, -a + 30, -6);
       /* her push on the right end: a hand pressing down, and an arrow */
       var pressing = t >= 0 && t < UPT;
       c.fillStyle = '#f2c8a0'; ell(c, b - 16, -16, 14, 10);
-      c.fillStyle = '#e0b088'; c.fillRect(b - 26, -26, 6, 10); c.fillRect(b - 18, -28, 6, 10); c.fillRect(b - 10, -26, 6, 10);
+      rect(c, '#e0b088', b - 26, -26, 6, 10); c.fillRect(b - 18, -28, 6, 10); c.fillRect(b - 10, -26, 6, 10);
       c.fillStyle = pressing ? '#c0392b' : 'rgba(192,57,43,0.55)';
-      c.beginPath(); c.moveTo(b - 22, -62); c.lineTo(b - 10, -62); c.lineTo(b - 10, -44); c.lineTo(b - 2, -44); c.lineTo(b - 16, -30); c.lineTo(b - 30, -44); c.lineTo(b - 22, -44); c.closePath(); c.fill();
+      pen(c, b - 22, -62); c.lineTo(b - 10, -62); c.lineTo(b - 10, -44); c.lineTo(b - 2, -44); c.lineTo(b - 16, -30); c.lineTo(b - 30, -44); c.lineTo(b - 22, -44); shut(c);
       c.restore();
       /* the words under the table */
       c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -397,7 +397,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^the /, '')), done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[o2.id] <= 2; c.fillStyle = ok ? '#4a9a3a' : '#c08a2a'; c.fillText(ok ? '\u2713' : '\u25cb', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     init: function () { this.bind(); }
   };
@@ -408,27 +408,27 @@
     c.save(); c.translate(x, y);
     if (id === 'can') {
       c.fillStyle = '#4a8ac0'; GG.roundRect(c, -16, -30, 32, 30, 5); c.fill();
-      c.strokeStyle = '#4a8ac0'; c.lineWidth = 4; c.beginPath(); c.moveTo(-6, -30); c.quadraticCurveTo(0, -46, 8, -30); c.stroke();
-      c.beginPath(); c.moveTo(14, -12); c.lineTo(32, -30); c.stroke();
-      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-12, -26, 5, 20);
+      c.strokeStyle = '#4a8ac0'; c.lineWidth = 4; pen(c, -6, -30); c.quadraticCurveTo(0, -46, 8, -30); c.stroke();
+      pen(c, 14, -12); c.lineTo(32, -30); c.stroke();
+      rect(c, 'rgba(255,255,255,0.35)', -12, -26, 5, 20);
     } else if (id === 'pumpkin') {
       c.fillStyle = '#e8862a'; ell(c, 0, -20, 26, 20);
       c.fillStyle = '#d0701a'; ell(c, -10, -20, 8, 19); ell(c, 10, -20, 8, 19);
       c.fillStyle = '#e8862a'; ell(c, 0, -20, 7, 19);
-      c.fillStyle = '#4a7a2a'; c.fillRect(-2, -46, 5, 9);
+      rect(c, '#4a7a2a', -2, -46, 5, 9);
     } else if (id === 'sack') {
-      c.fillStyle = '#7a5a3a'; c.beginPath(); c.moveTo(-24, 0); c.quadraticCurveTo(-30, -26, -16, -46); c.lineTo(16, -46); c.quadraticCurveTo(30, -26, 24, 0); c.closePath(); c.fill();
-      c.fillStyle = '#5a3e26'; c.fillRect(-16, -50, 32, 6);
+      c.fillStyle = '#7a5a3a'; pen(c, -24, 0); c.quadraticCurveTo(-30, -26, -16, -46); c.lineTo(16, -46); c.quadraticCurveTo(30, -26, 24, 0); shut(c);
+      rect(c, '#5a3e26', -16, -50, 32, 6);
       c.fillStyle = 'rgba(255,240,200,0.85)'; c.font = '800 10px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('COMPOST', 0, -20);
     } else if (id === 'stone') {
-      c.fillStyle = '#8a8a86'; c.beginPath(); c.moveTo(-30, 0); c.quadraticCurveTo(-34, -30, -10, -40); c.quadraticCurveTo(18, -46, 30, -22); c.quadraticCurveTo(36, -4, 30, 0); c.closePath(); c.fill();
+      c.fillStyle = '#8a8a86'; pen(c, -30, 0); c.quadraticCurveTo(-34, -30, -10, -40); c.quadraticCurveTo(18, -46, 30, -22); c.quadraticCurveTo(36, -4, 30, 0); shut(c);
       c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, -10, -30, 10, 5, -0.3);
-      c.fillStyle = '#6e6e6a'; c.fillRect(6, -18, 3, 3); c.fillRect(-14, -10, 3, 3);
+      rect(c, '#6e6e6a', 6, -18, 3, 3); c.fillRect(-14, -10, 3, 3);
     } else {
       c.fillStyle = '#8a5a30'; GG.roundRect(c, -40, -30, 80, 30, 14); c.fill();
       c.fillStyle = '#c89a62'; ell(c, 34, -15, 8, 14);
       c.strokeStyle = '#8a5a30'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(34, -15, 4, 8, 0, 0, TAU); c.stroke();
-      c.strokeStyle = 'rgba(60,36,16,0.5)'; c.beginPath(); c.moveTo(-30, -22); c.lineTo(20, -22); c.moveTo(-34, -10); c.lineTo(16, -10); c.stroke();
+      c.strokeStyle = 'rgba(60,36,16,0.5)'; pen(c, -30, -22); c.lineTo(20, -22); c.moveTo(-34, -10); c.lineTo(16, -10); c.stroke();
     }
     c.restore();
   }

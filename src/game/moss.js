@@ -61,7 +61,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the wind watch (225 garden frames) */
@@ -136,8 +136,7 @@
         c.fillStyle = 'rgba(196,150,96,0.9)';
         ell(c, lx + sw * side * 0.5, side * 11, 3.4, 5);
         c.strokeStyle = 'rgba(70,50,30,0.85)'; c.lineWidth = 0.9;
-        c.beginPath();
-        c.moveTo(lx - 2 + sw * side * 0.5, side * 15.5); c.lineTo(lx - 3 + sw * side * 0.5, side * 18);
+        pen(c, lx - 2 + sw * side * 0.5, side * 15.5); c.lineTo(lx - 3 + sw * side * 0.5, side * 18);
         c.moveTo(lx + sw * side * 0.5, side * 15.8); c.lineTo(lx + sw * side * 0.5, side * 18.4);
         c.moveTo(lx + 2 + sw * side * 0.5, side * 15.5); c.lineTo(lx + 3 + sw * side * 0.5, side * 18);
         c.stroke();
@@ -166,9 +165,9 @@
     var e = 0.72 + 0.28 * Math.sin(t * 1.3 + ph), L = 46 * e, W = 9 / Math.sqrt(e), i;
     /* the foot with its two little toes, at the back */
     c.strokeStyle = 'rgba(150,190,170,0.85)'; c.lineWidth = 3.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-L * 0.5, 0); c.lineTo(-L * 0.5 - 12, 0); c.stroke();
+    pen(c, -L * 0.5, 0); c.lineTo(-L * 0.5 - 12, 0); c.stroke();
     c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(-L * 0.5 - 12, 0); c.lineTo(-L * 0.5 - 17, -3); c.moveTo(-L * 0.5 - 12, 0); c.lineTo(-L * 0.5 - 17, 3); c.stroke();
+    pen(c, -L * 0.5 - 12, 0); c.lineTo(-L * 0.5 - 17, -3); c.moveTo(-L * 0.5 - 12, 0); c.lineTo(-L * 0.5 - 17, 3); c.stroke();
     /* the see-through body, and the busy jaws inside */
     c.fillStyle = 'rgba(196,228,212,0.7)'; ell(c, 0, 0, L * 0.55, W);
     c.strokeStyle = 'rgba(110,160,140,0.7)'; c.lineWidth = 1; c.beginPath(); c.ellipse(0, 0, L * 0.55, W, 0, 0, TAU); c.stroke();
@@ -203,7 +202,7 @@
         var a = pt(i), b = pt(i + 1), u = (i + 0.5) / n;
         c.lineWidth = (pass ? 3.4 : 6) * (0.35 + Math.sin(u * Math.PI) * 0.75);
         c.lineCap = 'round';
-        c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+        pen(c, a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
       }
     }
   }
@@ -390,21 +389,21 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 26, 5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-22, -22, 4, 24); c.fillRect(18, -22, 4, 24);
-        c.fillStyle = '#a87c50'; c.fillRect(-26, -27, 52, 6);
-        c.fillStyle = '#c49a68'; c.fillRect(-26, -27, 52, 2);
+        rect(c, '#8a6440', -22, -22, 4, 24); c.fillRect(18, -22, 4, 24);
+        rect(c, '#a87c50', -26, -27, 52, 6);
+        rect(c, '#c49a68', -26, -27, 52, 2);
         /* the microscope */
-        c.fillStyle = '#3a4250'; c.fillRect(2, -31, 16, 4);
-        c.fillStyle = '#4a5466'; c.fillRect(13, -52, 4, 22);
+        rect(c, '#3a4250', 2, -31, 16, 4);
+        rect(c, '#4a5466', 13, -52, 4, 22);
         c.save(); c.translate(9, -47); c.rotate(-0.35);
-        c.fillStyle = '#2e3644'; c.fillRect(-3, -12, 7, 20);
-        c.fillStyle = '#1a1e26'; c.fillRect(-2.5, -15, 6, 4);
+        rect(c, '#2e3644', -3, -12, 7, 20);
+        rect(c, '#1a1e26', -2.5, -15, 6, 4);
         c.restore();
-        c.fillStyle = '#8ab0d0'; c.fillRect(4, -36, 11, 2);
+        rect(c, '#8ab0d0', 4, -36, 11, 2);
         /* the jar of rainwater with moss in it */
-        c.fillStyle = 'rgba(180,215,235,0.75)'; c.fillRect(-21, -42, 14, 15);
+        rect(c, 'rgba(180,215,235,0.75)', -21, -42, 14, 15);
         c.fillStyle = 'rgba(90,140,60,0.9)'; ell(c, -14, -32, 5.5, 3.6);
-        c.fillStyle = '#d0c0a0'; c.fillRect(-22, -44, 16, 3);
+        rect(c, '#d0c0a0', -22, -44, 16, 3);
         /* a clump of moss on the edge of the table */
         c.fillStyle = '#4e7c34'; ell(c, -2, -28, 6, 3.6);
         c.fillStyle = '#6ea044'; ell(c, -3, -29.5, 4, 2.2);
@@ -421,8 +420,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x - 2, sy = y - 44;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -645,15 +644,15 @@
       var t = this.secs();
       if (v.stage !== 'look') {
         /* the table top, the jar and the moss */
-        c.fillStyle = '#e8dcc4'; c.fillRect(0, 0, CW, CH);
-        c.fillStyle = '#c8a878'; c.fillRect(0, 240, CW, CH - 240);
-        c.fillStyle = '#b08e60'; c.fillRect(0, 240, CW, 5);
+        rect(c, '#e8dcc4', 0, 0, CW, CH);
+        rect(c, '#c8a878', 0, 240, CW, CH - 240);
+        rect(c, '#b08e60', 0, 240, CW, 5);
         var soaking = v.stage === 'soaking' || v.stage === 'squeeze';
         /* the jar of rainwater */
-        c.fillStyle = 'rgba(170,210,235,0.55)'; c.fillRect(70, 110, 110, 140);
-        c.fillStyle = 'rgba(140,190,225,0.6)'; c.fillRect(70, 140, 110, 110);
+        rect(c, 'rgba(170,210,235,0.55)', 70, 110, 110, 140);
+        rect(c, 'rgba(140,190,225,0.6)', 70, 140, 110, 110);
         c.strokeStyle = 'rgba(90,120,140,0.6)'; c.lineWidth = 3; c.strokeRect(70, 110, 110, 140);
-        c.fillStyle = '#d0c0a0'; c.fillRect(64, 100, 122, 12);
+        rect(c, '#d0c0a0', 64, 100, 122, 12);
         if (v.stage === 'soaking') {
           c.fillStyle = '#4e7c34'; ell(c, 125, 214, 38, 18);
           c.fillStyle = '#6ea044'; ell(c, 120, 206, 26, 10);
@@ -693,12 +692,12 @@
         return;
       }
       /* through the microscope */
-      c.fillStyle = '#1e2228'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#1e2228', 0, 0, CW, CH);
       c.save();
       c.beginPath(); c.arc(VX, VY, VR, 0, TAU); c.clip();
       var g = c.createRadialGradient(VX - 30, VY - 30, 20, VX, VY, VR);
       g.addColorStop(0, '#f4f8ec'); g.addColorStop(1, '#d4e2c8');
-      c.fillStyle = g; c.fillRect(VX - VR, VY - VR, VR * 2, VR * 2);
+      rect(c, g, VX - VR, VY - VR, VR * 2, VR * 2);
       /* bits of moss leaf, grains of sand and bubbles in the water */
       for (i = 0; i < 14; i++) {
         var px = VX + (hz(C.day, i, 7531) - 0.5) * VR * 1.8, py = VY + (hz(C.day, i, 7532) - 0.5) * VR * 1.8, r = hz(C.day, i, 7533);

@@ -15,6 +15,8 @@
    first time she lifts one). */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen;
 
   var TAU = Math.PI * 2;
 
@@ -418,8 +420,7 @@
       }
       c.stroke();
       c.strokeStyle = 'rgba(150,112,72,0.8)'; c.lineWidth = 1.2;
-      c.beginPath();
-      c.moveTo(cx - rx * 0.7, cy - ry * 0.2); c.quadraticCurveTo(cx - rx * 0.3, cy + ry * 0.3, cx + rx * 0.1, cy + ry * 0.05);
+      pen(c, cx - rx * 0.7, cy - ry * 0.2); c.quadraticCurveTo(cx - rx * 0.3, cy + ry * 0.3, cx + rx * 0.1, cy + ry * 0.05);
       c.stroke();
       /* a few little pebbles */
       c.fillStyle = '#8a7a66';

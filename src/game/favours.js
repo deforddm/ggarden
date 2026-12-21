@@ -15,6 +15,8 @@
    it has already earned the first time it opens - which is the surprise. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
   var $ = GG.$;
 
   var RANKS = [
@@ -240,10 +242,9 @@
       /* ribbon tails */
       [[-1, '#e8568c'], [1, '#4f8fe8']].forEach(function (s) {
         c.fillStyle = s[1];
-        c.beginPath();
-        c.moveTo(cx + s[0] * r * 0.15, cy + r * 0.5); c.lineTo(cx + s[0] * r * 0.85, cy + r * 0.6);
+        pen(c, cx + s[0] * r * 0.15, cy + r * 0.5); c.lineTo(cx + s[0] * r * 0.85, cy + r * 0.6);
         c.lineTo(cx + s[0] * r * 0.95, cy + r * 1.75); c.lineTo(cx + s[0] * r * 0.55, cy + r * 1.45);
-        c.lineTo(cx + s[0] * r * 0.2, cy + r * 1.8); c.closePath(); c.fill();
+        c.lineTo(cx + s[0] * r * 0.2, cy + r * 1.8); shut(c);
       });
       /* scalloped edge */
       c.fillStyle = R.rim;

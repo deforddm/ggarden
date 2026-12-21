@@ -1,6 +1,8 @@
 /* Guin's Garden - main loop and glue. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
 
   var canvas, ctx, dpr = 1;
@@ -182,7 +184,7 @@
     ctx.strokeStyle = 'rgba(200,225,255,0.5)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
     for (var i = 0; i < rainDrops.length; i++) {
       var d = rainDrops[i];
-      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 3.4, d.y - 12); ctx.stroke();
+      pen(ctx, d.x, d.y); ctx.lineTo(d.x - 3.4, d.y - 12); ctx.stroke();
     }
   }
 
@@ -1342,7 +1344,7 @@
     /* sunlight from the top left, a soft shade round the edges */
     var g = c.createRadialGradient(cw * 0.25, ch * 0.1, 10, cw * 0.4, ch * 0.3, cw * 0.9);
     g.addColorStop(0, 'rgba(255,255,230,0.28)'); g.addColorStop(0.6, 'rgba(255,255,230,0)'); g.addColorStop(1, 'rgba(30,60,20,0.16)');
-    c.fillStyle = g; c.fillRect(0, 0, cw, ch);
+    rect(c, g, 0, 0, cw, ch);
   }
   /* v1.134.1: the names of the places, each nudged a little from where it
      belongs if a thing to do (or a telescope, the house, the Lava Tube or
@@ -1425,22 +1427,22 @@
     var hx = W.HOUSE.x * sx, hy = W.HOUSE.y * sy;
     c.lineJoin = 'round';
     c.fillStyle = '#fffaf0'; c.strokeStyle = '#ffffff'; c.lineWidth = 5;
-    c.beginPath(); c.moveTo(hx - 11, hy - 6); c.lineTo(hx, hy - 16); c.lineTo(hx + 11, hy - 6); c.lineTo(hx + 8, hy - 6);
+    pen(c, hx - 11, hy - 6); c.lineTo(hx, hy - 16); c.lineTo(hx + 11, hy - 6); c.lineTo(hx + 8, hy - 6);
     c.lineTo(hx + 8, hy + 5); c.lineTo(hx - 8, hy + 5); c.lineTo(hx - 8, hy - 6); c.closePath();
     c.stroke(); c.fill();
     c.fillStyle = '#e8504a';
-    c.beginPath(); c.moveTo(hx - 12, hy - 5); c.lineTo(hx, hy - 16); c.lineTo(hx + 12, hy - 5); c.closePath(); c.fill();
-    c.fillStyle = '#9a6034'; c.fillRect(hx - 2.5, hy - 2, 5, 7);
+    pen(c, hx - 12, hy - 5); c.lineTo(hx, hy - 16); c.lineTo(hx + 12, hy - 5); shut(c);
+    rect(c, '#9a6034', hx - 2.5, hy - 2, 5, 7);
     /* landmarks - the places you go INTO, or across, drawn as little
        pictures so she can find them again (v1.15) */
     var cm = W.caveMouth;
     if (cm) {
       var cx0 = cm.x * sx, cy0 = cm.y * sy + 4;
       c.fillStyle = '#8a8378';
-      c.beginPath(); c.ellipse(cx0, cy0, 19, 15, 0, Math.PI, 0); c.lineTo(cx0 + 19, cy0 + 5); c.lineTo(cx0 - 19, cy0 + 5); c.closePath(); c.fill();
+      c.beginPath(); c.ellipse(cx0, cy0, 19, 15, 0, Math.PI, 0); c.lineTo(cx0 + 19, cy0 + 5); c.lineTo(cx0 - 19, cy0 + 5); shut(c);
       c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke();
       c.fillStyle = '#1c1612';
-      c.beginPath(); c.ellipse(cx0, cy0 + 3, 10, 10, 0, Math.PI, 0); c.lineTo(cx0 + 10, cy0 + 5); c.lineTo(cx0 - 10, cy0 + 5); c.closePath(); c.fill();
+      c.beginPath(); c.ellipse(cx0, cy0 + 3, 10, 10, 0, Math.PI, 0); c.lineTo(cx0 + 10, cy0 + 5); c.lineTo(cx0 - 10, cy0 + 5); shut(c);
       c.font = FONT;
       mapLabel(c, 'Lava Tube', cx0, cy0 + 24, '#fff2a8', 'rgba(60,36,20,0.85)');
     }
@@ -1449,10 +1451,10 @@
       c.save();
       c.translate(br.x * sx, br.y * sy);
       c.rotate(Math.atan2(br.dy, br.dx));
-      c.fillStyle = '#c98a4e'; c.fillRect(-14, -6, 28, 12);
+      rect(c, '#c98a4e', -14, -6, 28, 12);
       c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.strokeRect(-14, -6, 28, 12);
       c.strokeStyle = '#8a5a2c'; c.lineWidth = 1.5;
-      for (var pl = -7; pl <= 7; pl += 7) { c.beginPath(); c.moveTo(pl, -5); c.lineTo(pl, 5); c.stroke(); }
+      for (var pl = -7; pl <= 7; pl += 7) { pen(c, pl, -5); c.lineTo(pl, 5); c.stroke(); }
       c.restore();
     }
     /* v1.21: the telescopes, each a little gold star on a dark blue dot */
@@ -1467,7 +1469,7 @@
         var sa = -Math.PI / 2 + sp * Math.PI / 5, sr = sp % 2 ? 3.2 : 7.5;
         c.lineTo(tx + Math.cos(sa) * sr, ty + Math.sin(sa) * sr);
       }
-      c.closePath(); c.fill();
+      shut(c);
     });
     /* v1.34.2: today's finds still waiting - a twinkle for each fallen
        leaf (green), interesting rock (gold) and patch of tracks (brown)
@@ -1503,7 +1505,7 @@
         var a4 = -Math.PI / 2 + sp4 * Math.PI / 4, r4 = sp4 % 2 ? 1.6 : 5.2;
         c.lineTo(q.x + Math.cos(a4) * r4, q.y + Math.sin(a4) * r4);
       }
-      c.closePath(); c.fill();
+      shut(c);
     });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;
@@ -1545,9 +1547,9 @@
     function hillY(base, amp, f, ph, x) { return base + Math.sin(x / W * Math.PI * f + ph) * amp; }
     function hill(x2, base, amp, f, ph, col) {
       x2.fillStyle = col;
-      x2.beginPath(); x2.moveTo(0, H);
+      pen(x2, 0, H);
       for (var x = 0; x <= W + 8; x += 8) x2.lineTo(x, hillY(base, amp, f, ph, x));
-      x2.lineTo(W, H); x2.closePath(); x2.fill();
+      x2.lineTo(W, H); shut(x2);
     }
     function build() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1574,14 +1576,13 @@
       hill(x2, H * 0.8, 14, 1.2, 4.1, '#5ec44b');
       var hg = x2.createLinearGradient(0, H * 0.78, 0, H);
       hg.addColorStop(0, 'rgba(255,255,255,0.18)'); hg.addColorStop(0.2, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(20,90,20,0.18)');
-      x2.fillStyle = hg; x2.fillRect(0, H * 0.76, W, H * 0.24);
+      rect(x2, hg, 0, H * 0.76, W, H * 0.24);
       /* little grass tufts, three blades each */
       x2.lineCap = 'round'; x2.lineWidth = 1.8;
       for (var k = 0; k < W * 0.09; k++) {
         var gx = rnd() * W, gy = hillY(H * 0.8, 14, 1.2, 4.1, gx) + 14 + rnd() * (H * 0.16);
         x2.strokeStyle = rnd() < 0.5 ? 'rgba(60,150,50,0.55)' : 'rgba(150,235,120,0.8)';
-        x2.beginPath();
-        x2.moveTo(gx - 3, gy - 5); x2.lineTo(gx, gy); x2.lineTo(gx, gy - 7);
+        pen(x2, gx - 3, gy - 5); x2.lineTo(gx, gy); x2.lineTo(gx, gy - 7);
         x2.moveTo(gx, gy); x2.lineTo(gx + 3, gy - 5);
         x2.stroke();
       }
@@ -2309,11 +2310,10 @@
       var t = (now - start) / 1000;
       var g = c.createLinearGradient(0, 0, 0, cv.height);
       g.addColorStop(0, '#cfeeff'); g.addColorStop(1, '#9ed98a');
-      c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height);
+      rect(c, g, 0, 0, cv.width, cv.height);
       c.fillStyle = '#8ac462';
-      c.beginPath();
-      c.moveTo(0, 132); c.quadraticCurveTo(cv.width / 2, 112, cv.width, 132);
-      c.lineTo(cv.width, cv.height); c.lineTo(0, cv.height); c.closePath(); c.fill();
+      pen(c, 0, 132); c.quadraticCurveTo(cv.width / 2, 112, cv.width, 132);
+      c.lineTo(cv.width, cv.height); c.lineTo(0, cv.height); shut(c);
       picks.forEach(function (def, i) {
         var x = 60 + i * ((cv.width - 120) / Math.max(1, picks.length - 1));
         var y = 82 + Math.sin(t * 1.6 + i * 1.1) * 22;

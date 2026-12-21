@@ -56,7 +56,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the pill bug choice box (435 garden frames) */
@@ -301,18 +301,18 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -15, 44, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -16.4, 44, 2);
+        rect(c, '#7a5434', -19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
+        rect(c, '#a87c50', -22, -15, 44, 4);
+        rect(c, '#c49a68', -22, -16.4, 44, 2);
         /* the card, white and black, with the bowl over a cap */
-        c.fillStyle = '#fbfaf6'; c.fillRect(-14, -19.5, 10, 3.4);
-        c.fillStyle = '#26252c'; c.fillRect(-4, -19.5, 10, 3.4);
+        rect(c, '#fbfaf6', -14, -19.5, 10, 3.4);
+        rect(c, '#26252c', -4, -19.5, 10, 3.4);
         c.fillStyle = '#b58c66'; ell(c, -4, -19, 5, 2.4);
         c.fillStyle = 'rgba(210,235,245,0.55)'; c.beginPath(); c.ellipse(-4, -18, 8, 8, 0, Math.PI, TAU); c.fill();
         c.fillStyle = 'rgba(255,255,255,0.7)'; ell(c, -7, -23, 1.4, 2.4, 0.5);
         /* a basket of mushrooms */
-        c.fillStyle = '#8f6a3e'; c.fillRect(9, -22, 11, 6);
-        c.fillStyle = '#c9a26a'; c.fillRect(9, -22, 11, 1.4);
+        rect(c, '#8f6a3e', 9, -22, 11, 6);
+        rect(c, '#c9a26a', 9, -22, 11, 1.4);
         c.fillStyle = '#efe7dc'; ell(c, 12, -23, 2.6, 1.8); c.fillStyle = '#b58c66'; ell(c, 16.5, -23.2, 3, 2);
       }
       this._spr = cv;
@@ -327,8 +327,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 36;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -554,15 +554,15 @@
       var S = this.waiting(), K = v.stage === 'done' && v.last ? kindOf(v.last.kind) : this.kind();
       var paper = v.stage === 'done' && v.last ? v.last.paper : v.paper, bowl = v.stage === 'done' && v.last ? v.last.bowl : v.bowl;
       /* the table */
-      c.fillStyle = '#b88a58'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#b88a58', 0, 0, CW, CH);
       c.strokeStyle = 'rgba(120,80,40,0.25)'; c.lineWidth = 2;
-      for (i = 0; i < 9; i++) { c.beginPath(); c.moveTo(0, 22 + i * 46); c.bezierCurveTo(200, 14 + i * 46, 400, 32 + i * 46, CW, 24 + i * 46); c.stroke(); }
+      for (i = 0; i < 9; i++) { pen(c, 0, 22 + i * 46); c.bezierCurveTo(200, 14 + i * 46, 400, 32 + i * 46, CW, 24 + i * 46); c.stroke(); }
       /* the card */
-      c.fillStyle = 'rgba(60,40,20,0.3)'; c.fillRect(PX + 6, PY + 8, PW, PH);
+      rect(c, 'rgba(60,40,20,0.3)', PX + 6, PY + 8, PW, PH);
       if (paper === 'half') {
-        c.fillStyle = PAPER.white; c.fillRect(PX, PY, PW / 2, PH);
-        c.fillStyle = PAPER.black; c.fillRect(PCX, PY, PW / 2, PH);
-      } else { c.fillStyle = PAPER[paper] || PAPER.white; c.fillRect(PX, PY, PW, PH); }
+        rect(c, PAPER.white, PX, PY, PW / 2, PH);
+        rect(c, PAPER.black, PCX, PY, PW / 2, PH);
+      } else { rect(c, PAPER[paper] || PAPER.white, PX, PY, PW, PH); }
       c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       var placed = v.stage === 'guess' || v.stage === 'wait' || v.stage === 'done';
       if (!placed || v.stage === 'set') {
@@ -602,7 +602,7 @@
         }
       }
       c.textAlign = 'left';
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.32)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.32)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     bind: function () {
       if (this._bound) return;
@@ -632,7 +632,7 @@
       c.fillStyle = K.top; ell(c, O.cx, O.cy, O.rx + 4, O.ry + 4);
       c.fillStyle = K.gill; ell(c, O.cx, O.cy, O.rx, O.ry);
       c.strokeStyle = shade(K.gill, -26); c.lineWidth = 1.2;
-      for (i = 0; i < 56; i++) { var e = edge(O, i * TAU / 56, 0.97); c.beginPath(); c.moveTo(O.sx, O.sy); c.lineTo(e[0], e[1]); c.stroke(); }
+      for (i = 0; i < 56; i++) { var e = edge(O, i * TAU / 56, 0.97); pen(c, O.sx, O.sy); c.lineTo(e[0], e[1]); c.stroke(); }
       c.fillStyle = '#d8cdbb'; ell(c, O.sx, O.sy, 9, 7);
       return;
     }
@@ -641,7 +641,7 @@
     c.strokeStyle = shade(K.gill, -30); c.lineWidth = 1.2;
     for (i = 0; i < n; i++) {
       var a2 = i * TAU / n, r0 = i % 2 ? r * 0.55 : r * 0.24;
-      c.beginPath(); c.moveTo(x + Math.cos(a2) * r0, y + Math.sin(a2) * r0); c.lineTo(x + Math.cos(a2) * (r - 2), y + Math.sin(a2) * (r - 2)); c.stroke();
+      pen(c, x + Math.cos(a2) * r0, y + Math.sin(a2) * r0); c.lineTo(x + Math.cos(a2) * (r - 2), y + Math.sin(a2) * (r - 2)); c.stroke();
     }
     c.fillStyle = '#e8ddd0'; ell(c, x, y, r * 0.2, r * 0.2);
     c.fillStyle = 'rgba(150,120,90,0.4)'; ell(c, x, y, r * 0.12, r * 0.12);
@@ -686,7 +686,7 @@
       for (i = 0; i < 96; i++) {
         var e = edge(O, i * TAU / 96, 1), dx = e[0] - O.sx, dy = e[1] - O.sy, L = Math.hypot(dx, dy) || 1;
         c.strokeStyle = 'rgba(' + rgb + ',' + (a * (i % 2 ? 0.75 : 1)).toFixed(3) + ')';
-        c.beginPath(); c.moveTo(O.sx + dx / L * 12, O.sy + dy / L * 12); c.lineTo(e[0], e[1]); c.stroke();
+        pen(c, O.sx + dx / L * 12, O.sy + dy / L * 12); c.lineTo(e[0], e[1]); c.stroke();
       }
       return;
     }
@@ -695,7 +695,7 @@
     for (i = 0; i < n; i++) {
       var t2 = i * TAU / n, r0 = i % 2 ? r * 0.5 : r * 0.24;
       c.strokeStyle = 'rgba(' + rgb + ',' + (a * (i % 2 ? 0.7 : 1)).toFixed(3) + ')';
-      c.beginPath(); c.moveTo(x + Math.cos(t2) * r0, y + Math.sin(t2) * r0); c.lineTo(x + Math.cos(t2) * r, y + Math.sin(t2) * r); c.stroke();
+      pen(c, x + Math.cos(t2) * r0, y + Math.sin(t2) * r0); c.lineTo(x + Math.cos(t2) * r, y + Math.sin(t2) * r); c.stroke();
     }
   }
   /* beside the print, a dab of the spores' own colour */

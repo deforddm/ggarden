@@ -11,6 +11,8 @@
    drawn, so they stop when a panel is open like everything else. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   var MAX = 44;
@@ -54,7 +56,7 @@
     gr.addColorStop(0, 'rgba(255,255,255,1)');
     gr.addColorStop(0.25, 'rgba(255,255,255,0.55)');
     gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    rect(g, gr, 0, 0, 64, 64);
     return glowCv;
   }
   /* warm lamplight, painted once */
@@ -69,7 +71,7 @@
     gr.addColorStop(0, 'rgba(255,210,120,0.9)');
     gr.addColorStop(0.35, 'rgba(255,180,90,0.38)');
     gr.addColorStop(1, 'rgba(255,160,70,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    rect(g, gr, 0, 0, 128, 128);
     return warmCv;
   }
 
@@ -193,8 +195,7 @@
             if (W.biomeAt(x, y) !== place) continue;
             var a = (ph - 0.6) / 0.4, r = 0.8 + a * 2.4, sx = x - cam.x, sy = y - cam.y;
             c.globalAlpha = 0.4 + a * 0.6;
-            c.beginPath();
-            c.moveTo(sx, sy - r); c.quadraticCurveTo(sx, sy, sx + r, sy);
+            pen(c, sx, sy - r); c.quadraticCurveTo(sx, sy, sx + r, sy);
             c.quadraticCurveTo(sx, sy, sx, sy + r); c.quadraticCurveTo(sx, sy, sx - r, sy);
             c.quadraticCurveTo(sx, sy, sx, sy - r); c.fill();
           }
@@ -214,8 +215,7 @@
         c.ellipse(px, py, 2 + u * (p.s === 2 ? 9 : 5), (2 + u * (p.s === 2 ? 9 : 5)) * 0.42, 0, 0, TAU);
         c.stroke();
         if (p.s === 1 && u < 0.5) {
-          c.beginPath();
-          c.moveTo(px - 2 - u * 6, py - 1 - u * 5); c.lineTo(px - 2.5 - u * 7, py - 2.5 - u * 6);
+          pen(c, px - 2 - u * 6, py - 1 - u * 5); c.lineTo(px - 2.5 - u * 7, py - 2.5 - u * 6);
           c.moveTo(px + 2 + u * 6, py - 1 - u * 5); c.lineTo(px + 2.5 + u * 7, py - 2.5 - u * 6);
           c.stroke();
         }
@@ -235,10 +235,9 @@
           var bx = ((b * 131 + 40) - (cam.x * 0.35) % 400 + 800) % 400 - 60;
           c.globalAlpha = 0.05 + 0.03 * Math.sin(t * 0.4 + b * 2);
           c.fillStyle = '#fff0aa';
-          c.beginPath();
-          c.moveTo(bx, -10); c.lineTo(bx + 46, -10);
+          pen(c, bx, -10); c.lineTo(bx + 46, -10);
           c.lineTo(bx + 46 + vh * 0.5, vh + 10); c.lineTo(bx + vh * 0.5 - 10, vh + 10);
-          c.closePath(); c.fill();
+          shut(c);
         }
         c.restore();
       }
@@ -264,7 +263,7 @@
           c.fillStyle = LEAF_COLS[p.col];
           var sq2 = Math.abs(Math.cos(p.a)) * 0.75 + 0.25;
           c.save(); c.translate(sx, sy); c.rotate(p.a * 0.6); c.scale(1, sq2);
-          c.beginPath(); c.moveTo(-4, 0); c.quadraticCurveTo(0, -3, 4, 0); c.quadraticCurveTo(0, 3, -4, 0); c.fill();
+          pen(c, -4, 0); c.quadraticCurveTo(0, -3, 4, 0); c.quadraticCurveTo(0, 3, -4, 0); c.fill();
           c.restore();
         } else if (k === FLUFF) {
           /* a dandelion seed: a little parachute of white threads */

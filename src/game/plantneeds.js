@@ -43,7 +43,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the fossil table */
@@ -150,15 +150,15 @@
   /* a plant in a pot at (x, y), the top of the soil, in state S */
   function drawPot(c, x, y) {
     c.fillStyle = '#c0643a';
-    c.beginPath(); c.moveTo(x - 40, y - 6); c.lineTo(x + 40, y - 6); c.lineTo(x + 30, y + 56); c.lineTo(x - 30, y + 56); c.closePath(); c.fill();
-    c.fillStyle = '#d4784a'; c.fillRect(x - 44, y - 12, 88, 14);
+    pen(c, x - 40, y - 6); c.lineTo(x + 40, y - 6); c.lineTo(x + 30, y + 56); c.lineTo(x - 30, y + 56); shut(c);
+    rect(c, '#d4784a', x - 44, y - 12, 88, 14);
     c.fillStyle = '#5a3a24'; ell(c, x, y - 6, 38, 6);
   }
   function drawPlant(c, x, y, S, pale) {
     var col = S.g >= 0.999 ? rgb(GREEN, GREEN, 0) : (pale ? rgb(YELLOW, GREEN, S.g) : rgb(DULL, GREEN, S.g));
     var tipX = x + S.dr * 70, tipY = y - S.h + S.dr * S.h * 0.55;
     c.strokeStyle = col; c.lineWidth = pale ? 4 : 6; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x, y - S.h * 0.75, tipX, tipY); c.stroke();
+    pen(c, x, y); c.quadraticCurveTo(x, y - S.h * 0.75, tipX, tipY); c.stroke();
     var n = Math.round(S.n);
     for (var i = 0; i < n; i++) {
       var t = 0.3 + 0.7 * (i + 1) / (n + 1), side = i % 2 ? 1 : -1;
@@ -173,31 +173,31 @@
   }
   function drawCactus(c, x, y) {
     c.fillStyle = '#4a8a4a';
-    c.beginPath(); c.moveTo(x - 20, y); c.lineTo(x - 20, y - 90); c.quadraticCurveTo(x, y - 112, x + 20, y - 90); c.lineTo(x + 20, y); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(x + 18, y - 40); c.lineTo(x + 40, y - 40); c.lineTo(x + 40, y - 70); c.quadraticCurveTo(x + 48, y - 80, x + 54, y - 70); c.lineTo(x + 54, y - 30); c.lineTo(x + 18, y - 26); c.fill();
+    pen(c, x - 20, y); c.lineTo(x - 20, y - 90); c.quadraticCurveTo(x, y - 112, x + 20, y - 90); c.lineTo(x + 20, y); shut(c);
+    pen(c, x + 18, y - 40); c.lineTo(x + 40, y - 40); c.lineTo(x + 40, y - 70); c.quadraticCurveTo(x + 48, y - 80, x + 54, y - 70); c.lineTo(x + 54, y - 30); c.lineTo(x + 18, y - 26); c.fill();
     c.strokeStyle = '#e8e0c0'; c.lineWidth = 1.5;
-    for (var i = 0; i < 9; i++) { var sy = y - 12 - i * 10; c.beginPath(); c.moveTo(x - 20, sy); c.lineTo(x - 28, sy - 3); c.moveTo(x + 20, sy - 5); c.lineTo(x + 28, sy - 8); c.stroke(); }
-    c.fillStyle = 'rgba(255,255,255,0.2)'; c.fillRect(x - 12, y - 88, 6, 80);
+    for (var i = 0; i < 9; i++) { var sy = y - 12 - i * 10; pen(c, x - 20, sy); c.lineTo(x - 28, sy - 3); c.moveTo(x + 20, sy - 5); c.lineTo(x + 28, sy - 8); c.stroke(); }
+    rect(c, 'rgba(255,255,255,0.2)', x - 12, y - 88, 6, 80);
   }
   /* the room with its window, sunny or not */
   function drawRoom(c, sun) {
-    c.fillStyle = '#f2e6cc'; c.fillRect(0, 0, CW, CH);
-    c.fillStyle = sun ? '#a8d8f8' : '#c0c8d0'; c.fillRect(150, 50, 300, 200);
+    rect(c, '#f2e6cc', 0, 0, CW, CH);
+    rect(c, sun ? '#a8d8f8' : '#c0c8d0', 150, 50, 300, 200);
     if (sun) { c.fillStyle = '#ffd84a'; ell(c, 400, 92, 26, 26); }
     c.strokeStyle = '#ffffff'; c.lineWidth = 10; c.strokeRect(150, 50, 300, 200);
-    c.beginPath(); c.moveTo(300, 50); c.lineTo(300, 250); c.stroke();
-    c.fillStyle = '#c8a070'; c.fillRect(120, 250, 360, 18);
-    c.fillStyle = '#e8dcc0'; c.fillRect(0, 268, CW, CH - 268);
+    pen(c, 300, 50); c.lineTo(300, 250); c.stroke();
+    rect(c, '#c8a070', 120, 250, 360, 18);
+    rect(c, '#e8dcc0', 0, 268, CW, CH - 268);
   }
   function drawLawn(c, frost) {
-    c.fillStyle = frost ? '#c8d4e0' : '#a8d8f8'; c.fillRect(0, 0, CW, 180);
-    c.fillStyle = frost ? '#9ab09a' : '#6aaa4a'; c.fillRect(0, 180, CW, CH - 180);
+    rect(c, frost ? '#c8d4e0' : '#a8d8f8', 0, 0, CW, 180);
+    rect(c, frost ? '#9ab09a' : '#6aaa4a', 0, 180, CW, CH - 180);
     var s = 5;
     for (var i = 0; i < 110; i++) {
       s = (s * 9301 + 49297) % 233280; var u = s / 233280; s = (s * 9301 + 49297) % 233280; var w = s / 233280;
       var gx = u * CW, gy = 190 + w * 200;
       c.strokeStyle = frost ? '#b4c4ae' : '#4a8a3a'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + 2, gy - 10); c.stroke();
+      pen(c, gx, gy); c.lineTo(gx + 2, gy - 10); c.stroke();
     }
   }
 
@@ -226,8 +226,8 @@
         [-12, 0, 12].forEach(function (px, i) {
           c.fillStyle = ['#4a9a3a', '#d8cc60', '#7a8a4a'][i];
           ell(c, px - 2.4, -24 - (i === 1 ? 4 : 0), 2.6, 1.4, -0.4); ell(c, px + 2.4, -22 - (i === 1 ? 4 : 0), 2.6, 1.4, 0.4);
-          c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; c.beginPath(); c.moveTo(px, -18); c.lineTo(px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0)); c.stroke();
-          c.fillStyle = '#c0643a'; c.beginPath(); c.moveTo(px - 4, -19); c.lineTo(px + 4, -19); c.lineTo(px + 3, -14); c.lineTo(px - 3, -14); c.closePath(); c.fill();
+          c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; pen(c, px, -18); c.lineTo(px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0)); c.stroke();
+          c.fillStyle = '#c0643a'; pen(c, px - 4, -19); c.lineTo(px + 4, -19); c.lineTo(px + 3, -14); c.lineTo(px - 3, -14); shut(c);
         });
       }
       this._spr = cv;
@@ -253,43 +253,43 @@
       if (T.scene === 'winter') {
         drawLawn(c, true);
         /* a ruler beside the grass: the same height all week */
-        c.fillStyle = '#f0d060'; c.fillRect(380, 200, 18, 120);
+        rect(c, '#f0d060', 380, 200, 18, 120);
         c.fillStyle = '#5a4a20'; for (i = 0; i < 12; i++) c.fillRect(380, 204 + i * 10, i % 5 ? 6 : 10, 1.5);
         c.strokeStyle = '#3e6a3a'; c.lineWidth = 3;
-        for (i = 0; i < 16; i++) { c.beginPath(); c.moveTo(220 + i * 10, 320); c.lineTo(222 + i * 10, 296); c.stroke(); }
+        for (i = 0; i < 16; i++) { pen(c, 220 + i * 10, 320); c.lineTo(222 + i * 10, 296); c.stroke(); }
         c.fillStyle = 'rgba(255,255,255,0.7)'; for (i = 0; i < 30; i++) ell(c, 30 + (i * 97) % 540, 200 + (i * 53) % 180, 2, 2);
       } else if (T.scene === 'cold') {
         drawLawn(c, true);
-        c.fillStyle = '#b8b0a8'; c.fillRect(170, 300, 260, 40);
+        rect(c, '#b8b0a8', 170, 300, 260, 40);
         drawPot(c, px, py); drawPlant(c, px, py - 6, S, false);
         c.fillStyle = 'rgba(255,255,255,0.75)'; for (i = 0; i < 24; i++) ell(c, 20 + (i * 113) % 560, 20 + (i * 71) % 200, 2.4, 2.4);
       } else {
         drawRoom(c, T.scene !== 'cupboard');
         if (T.scene === 'cupboard') {
-          c.fillStyle = '#3a2a1e'; c.fillRect(170, 90, 260, 220);
-          c.fillStyle = '#6a4a30'; c.fillRect(430, 90, 70, 220);
+          rect(c, '#3a2a1e', 170, 90, 260, 220);
+          rect(c, '#6a4a30', 430, 90, 70, 220);
         }
         if (T.scene === 'box') {
           /* the box, with its front cut away so she can see in */
-          c.fillStyle = '#c8a068'; c.fillRect(186, 40, 228, 290);
-          c.fillStyle = '#b08850'; c.fillRect(176, 30, 248, 18);
-          c.fillStyle = '#2a2018'; c.fillRect(206, 70, 188, 240);
+          rect(c, '#c8a068', 186, 40, 228, 290);
+          rect(c, '#b08850', 176, 30, 248, 18);
+          rect(c, '#2a2018', 206, 70, 188, 240);
         }
         if (T.scene === 'cactus') { drawPot(c, px, py); drawCactus(c, px, py - 6); }
         else { drawPot(c, px, py); drawPlant(c, px, py - 6, S, T.ans === 'pale'); }
-        if (T.scene === 'box') { c.fillStyle = 'rgba(20,14,10,0.22)'; c.fillRect(206, 70, 188, 240); c.fillStyle = '#c8a068'; c.fillRect(186, 310, 228, 20); }
-        if (T.scene === 'cupboard') { c.fillStyle = 'rgba(20,14,10,0.3)'; c.fillRect(170, 90, 260, 220); }
+        if (T.scene === 'box') { rect(c, 'rgba(20,14,10,0.22)', 206, 70, 188, 240); rect(c, '#c8a068', 186, 310, 228, 20); }
+        if (T.scene === 'cupboard') { rect(c, 'rgba(20,14,10,0.3)', 170, 90, 260, 220); }
       }
       /* the calendar: day 1 to the last day */
       var dayN = t < 0 ? 1 : 1 + Math.floor(k * (T.days - 1) + 0.0001);
-      c.fillStyle = '#ffffff'; c.fillRect(492, 44, 92, 72);
-      c.fillStyle = '#d04a3a'; c.fillRect(492, 44, 92, 22);
+      rect(c, '#ffffff', 492, 44, 92, 72);
+      rect(c, '#d04a3a', 492, 44, 92, 22);
       c.fillStyle = '#ffffff'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText('DAY', 538, 56, 80);
       c.fillStyle = '#3a3020'; c.font = '800 30px Nunito, sans-serif'; c.fillText(String(dayN), 538, 92, 80);
       if (t >= 0 && f >= 1) {
         var said = this.got()[T.id], ok = said === T.ans;
-        c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(160, 362, 280, 30);
+        rect(c, 'rgba(255,255,255,0.92)', 160, 362, 280, 30);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(LOOKS[T.ans] + (ok ? '  \u2713' : '  \u2717'), 300, 378, 260);
       }

@@ -42,6 +42,8 @@
    picked: [pine numbers], seen: { id: 1 }, paidDay, paid, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var MAX_HAVE = 3, SLOTS = 3, LAST = 36 * 60;   // a feeder lasts 36 game hours
   var REACH_PINE = 30, REACH_TREE = 70, PAY = 3, PAY_DAY = 2, PAY_BIRD = 2;
   var HOOKS = [[-0.66, -0.66, 15], [0.62, -0.72, 12], [0.12, -0.5, 18]];   // x, hook y (times r), string length
@@ -113,7 +115,7 @@
     }
     /* the string */
     g.strokeStyle = '#d8cdb4'; g.lineWidth = 0.6;
-    g.beginPath(); g.moveTo(x, y - 6.4); g.lineTo(x, y - 9); g.stroke();
+    pen(g, x, y - 6.4); g.lineTo(x, y - 9); g.stroke();
   }
 
   var CF = GG.ConeFeeder = {
@@ -250,21 +252,21 @@
       /* the kitchen table */
       var gr = g.createLinearGradient(0, 0, 0, H);
       gr.addColorStop(0, '#fbeedd'); gr.addColorStop(0.62, '#f3dcc0'); gr.addColorStop(0.62, '#c99a6b'); gr.addColorStop(1, '#a87a4f');
-      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      rect(g, gr, 0, 0, W, H);
       g.strokeStyle = 'rgba(90,55,25,0.25)'; g.lineWidth = 2;
-      for (var k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, H * 0.7 + k * 22); g.lineTo(W, H * 0.7 + k * 22); g.stroke(); }
+      for (var k = 0; k < 4; k++) { pen(g, 0, H * 0.7 + k * 22); g.lineTo(W, H * 0.7 + k * 22); g.stroke(); }
       /* the bowl, with lard in it (soft from step 2, seedy from step 2 on) */
       var bx = 170, by = H * 0.66;
       g.fillStyle = '#e8f0f4';
       g.beginPath(); g.ellipse(bx, by - 18, 92, 24, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#9fc3d6';
-      g.beginPath(); g.moveTo(bx - 92, by - 18); g.quadraticCurveTo(bx, by + 70, bx + 92, by - 18); g.closePath(); g.fill();
+      pen(g, bx - 92, by - 18); g.quadraticCurveTo(bx, by + 70, bx + 92, by - 18); shut(g);
       g.fillStyle = '#c9dde8';
       g.beginPath(); g.ellipse(bx, by - 18, 80, 18, 0, 0, Math.PI * 2); g.fill();
       /* the picture shows things as they are before this step's job */
       if (s < 3) {
         g.fillStyle = '#f6efe0';
-        if (s === 0) { g.fillRect(bx - 34, by - 40, 68, 30); g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(bx - 34, by - 16, 68, 6); }
+        if (s === 0) { g.fillRect(bx - 34, by - 40, 68, 30); rect(g, 'rgba(0,0,0,0.06)', bx - 34, by - 16, 68, 6); }
         else { g.beginPath(); g.ellipse(bx, by - 20, 62, 14, 0, 0, Math.PI * 2); g.fill(); }
         if (s === 2) {
           for (var i = 0; i < 70; i++) {
@@ -276,16 +278,16 @@
       }
       /* the seed jar */
       if (s <= 1) {
-        g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillRect(330, by - 92, 70, 84);
-        g.fillStyle = '#c9a25e'; g.fillRect(334, by - 60, 62, 50);
-        for (var j = 0; j < 40; j++) { g.fillStyle = j % 2 ? '#5b4630' : '#e0c27e'; g.fillRect(336 + GG.hash2(j, 1, 884) * 56, by - 58 + GG.hash2(j, 2, 885) * 46, 4, 2.4); }
-        g.fillStyle = '#b5583a'; g.fillRect(328, by - 100, 74, 12);
+        rect(g, 'rgba(255,255,255,0.7)', 330, by - 92, 70, 84);
+        rect(g, '#c9a25e', 334, by - 60, 62, 50);
+        for (var j = 0; j < 40; j++) { rect(g, j % 2 ? '#5b4630' : '#e0c27e', 336 + GG.hash2(j, 1, 884) * 56, by - 58 + GG.hash2(j, 2, 885) * 46, 4, 2.4); }
+        rect(g, '#b5583a', 328, by - 100, 74, 12);
       }
       /* the pine cone: bare, then on its string, then filled */
       var cx = 470, cyy = H * 0.5;
       if (s >= 2) {
         g.strokeStyle = '#d8cdb4'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(cx, cyy - 64); g.bezierCurveTo(cx + 10, cyy - 110, cx + 60, cyy - 120, cx + 70, cyy - 90); g.stroke();
+        pen(g, cx, cyy - 64); g.bezierCurveTo(cx + 10, cyy - 110, cx + 60, cyy - 120, cx + 70, cyy - 90); g.stroke();
       }
       g.save();
       g.translate(cx, cyy); g.scale(7.2, 7.2);
@@ -296,7 +298,7 @@
            chickadee already looking */
         g.fillStyle = '#ffffff';
         [[-56, -40], [50, -24], [-40, 50], [44, 52]].forEach(function (q) {
-          g.beginPath(); g.moveTo(cx + q[0], cyy + q[1] - 9); g.lineTo(cx + q[0] + 3, cyy + q[1]); g.lineTo(cx + q[0], cyy + q[1] + 9); g.lineTo(cx + q[0] - 3, cyy + q[1]); g.closePath(); g.fill();
+          pen(g, cx + q[0], cyy + q[1] - 9); g.lineTo(cx + q[0] + 3, cyy + q[1]); g.lineTo(cx + q[0], cyy + q[1] + 9); g.lineTo(cx + q[0] - 3, cyy + q[1]); shut(g);
         });
         var A = def('chickadee');
         if (A && GG.AnimalArt) GG.AnimalArt.draw(g, A, 560, H * 0.66, 2.2 / (A.size || 1) * 1.0, true, 0, 0, null);
@@ -408,7 +410,7 @@
         var sw = Math.sin(t * 1.3 + f.slot * 2) * 1.2;
         var hx = h.x + sway - cam.x, hy = h.y - cam.y, cx = hx + sw, cy = hy + h.len;
         c.strokeStyle = 'rgba(232,222,198,0.95)'; c.lineWidth = 0.8;
-        c.beginPath(); c.moveTo(hx, hy); c.lineTo(cx, cy - 6); c.stroke();
+        pen(c, hx, hy); c.lineTo(cx, cy - 6); c.stroke();
         var kind = food > 0.66 ? 1 : (food > 0.33 ? 0.5 : 0.15);
         c.drawImage(pic(kind), cx - 7, cy - 3, 14, 18);
         var ps = this._pos[f.slot] || (this._pos[f.slot] = { x: 0, y: 0 });

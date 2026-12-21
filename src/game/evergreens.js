@@ -30,6 +30,8 @@
      { found: { pine, spruce, fir }, all, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 52, HINT = 380, PAY = 3, ALL_PAY = 3;
   var CW = 600, CH = 380;
@@ -156,7 +158,7 @@
       if (!o) return;
       var x = o.x - cam.x, y = o.y - cam.y - 14, got = this.isFound(o.kind);
       c.strokeStyle = '#6d5a3e'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(x, y - 9); c.lineTo(x, y - 6); c.stroke();
+      pen(c, x, y - 9); c.lineTo(x, y - 6); c.stroke();
       c.fillStyle = 'rgba(30,30,20,0.25)';
       GG.roundRect(c, x - 6, y - 5, 13, 12, 2.5); c.fill();
       c.fillStyle = '#fbfaf4';
@@ -164,7 +166,7 @@
       c.strokeStyle = '#b9b29c'; c.lineWidth = 0.8; c.stroke();
       if (got) {
         c.strokeStyle = '#3f9a45'; c.lineWidth = 2; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(x - 4, y); c.lineTo(x - 1.5, y + 2.6); c.lineTo(x + 3, y - 2.6); c.stroke();
+        pen(c, x - 4, y); c.lineTo(x - 1.5, y + 2.6); c.lineTo(x + 3, y - 2.6); c.stroke();
       } else {
         c.fillStyle = '#2e6bd1'; c.font = '900 10px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText('?', x - 0.5, y + 0.5);
@@ -338,7 +340,7 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#dcebf3'); g.addColorStop(1, '#eef4e6');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       var rnd = GG.mulberry32(k === 'pine' ? 11 : (k === 'spruce' ? 23 : 37));
       /* the twig, from bottom left to the right */
       var x0 = 40, y0 = 300, x1 = 560, y1 = 170;
@@ -361,7 +363,7 @@
           for (j = 0; j < n; j++) {
             var a = base + (j - (n - 1) / 2) * 0.16, L = 95 + rnd() * 25;
             c.strokeStyle = j % 2 ? '#3f7a48' : '#4c8a52'; c.lineWidth = 3; c.lineCap = 'round';
-            c.beginPath(); c.moveTo(q[0], q[1]);
+            pen(c, q[0], q[1]);
             c.quadraticCurveTo(q[0] + Math.cos(a) * L * 0.5, q[1] + Math.sin(a) * L * 0.5 - 6, q[0] + Math.cos(a) * L, q[1] + Math.sin(a) * L);
             c.stroke();
           }
@@ -379,15 +381,15 @@
           c.save(); c.translate(q2[0], q2[1]); c.rotate(a2);
           if (k === 'spruce') {
             /* stiff, square and sharp, on a little peg */
-            c.fillStyle = '#6b5a3e'; c.fillRect(0, -2, 4, 4);
+            rect(c, '#6b5a3e', 0, -2, 4, 4);
             c.fillStyle = '#3d6b55';
-            c.beginPath(); c.moveTo(3, -2); c.lineTo(L2 - 4, -1.6); c.lineTo(L2 + 2, 0); c.lineTo(L2 - 4, 1.6); c.lineTo(3, 2); c.closePath(); c.fill();
+            pen(c, 3, -2); c.lineTo(L2 - 4, -1.6); c.lineTo(L2 + 2, 0); c.lineTo(L2 - 4, 1.6); c.lineTo(3, 2); shut(c);
             c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 0.8;
-            c.beginPath(); c.moveTo(4, 0); c.lineTo(L2 - 2, 0); c.stroke();
+            pen(c, 4, 0); c.lineTo(L2 - 2, 0); c.stroke();
           } else {
             /* soft, flat and blunt, from a round base */
             c.fillStyle = '#3e7a4c';
-            c.beginPath(); c.moveTo(4, -2.4); c.lineTo(L2 - 3, -2.4); c.arc(L2 - 3, 0, 2.4, -Math.PI / 2, Math.PI / 2); c.lineTo(4, 2.4); c.closePath(); c.fill();
+            pen(c, 4, -2.4); c.lineTo(L2 - 3, -2.4); c.arc(L2 - 3, 0, 2.4, -Math.PI / 2, Math.PI / 2); c.lineTo(4, 2.4); shut(c);
             c.fillStyle = '#5c9a63';
             c.beginPath(); c.arc(3, 0, 3, 0, TAU); c.fill();
           }
@@ -410,19 +412,19 @@
         c.fillStyle = '#5c4a6a';
         c.beginPath(); c.ellipse(0, -36, 15, 38, 0, 0, TAU); c.fill();
         c.strokeStyle = 'rgba(255,255,255,0.2)'; c.lineWidth = 1.2;
-        for (i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-12, -62 + i * 10); c.quadraticCurveTo(0, -57 + i * 10, 12, -62 + i * 10); c.stroke(); }
+        for (i = 0; i < 6; i++) { pen(c, -12, -62 + i * 10); c.quadraticCurveTo(0, -57 + i * 10, 12, -62 + i * 10); c.stroke(); }
       } else {
         /* hanging down below the twig */
         c.translate(k === 'pine' ? 330 : 360, k === 'pine' ? 228 : 222);
         c.strokeStyle = '#6b4e32'; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(0, -8); c.lineTo(0, 4); c.stroke();
+        pen(c, 0, -8); c.lineTo(0, 4); c.stroke();
         var w = k === 'pine' ? 20 : 12, h = k === 'pine' ? 44 : 52;
         c.fillStyle = k === 'pine' ? '#8a5f37' : '#9a7448';
         c.beginPath(); c.ellipse(0, 4 + h / 2, w, h / 2, 0, 0, TAU); c.fill();
         c.strokeStyle = 'rgba(60,40,20,0.45)'; c.lineWidth = 1.2;
         for (i = 0; i < 6; i++) {
           var yy = 10 + i * (h / 6.5);
-          c.beginPath(); c.moveTo(-w * 0.85, yy); c.quadraticCurveTo(0, yy + 6, w * 0.85, yy); c.stroke();
+          pen(c, -w * 0.85, yy); c.quadraticCurveTo(0, yy + 6, w * 0.85, yy); c.stroke();
         }
       }
       c.restore();
@@ -441,12 +443,12 @@
       if (k === 'spruce') {
         /* a square end, turning over and over */
         c.rotate(t * Math.PI * 3);
-        c.fillStyle = '#3d6b55'; c.fillRect(-12, -12, 24, 24);
+        rect(c, '#3d6b55', -12, -12, 24, 24);
         c.strokeStyle = '#294a3a'; c.lineWidth = 2; c.strokeRect(-12, -12, 24, 24);
       } else {
         /* a flat end, that only tips over and lies flat */
         c.rotate(Math.min(1, t * 2) * 0.12);
-        c.fillStyle = '#3e7a4c'; c.fillRect(-22, -5, 44, 10);
+        rect(c, '#3e7a4c', -22, -5, 44, 10);
         c.strokeStyle = '#2b5a37'; c.lineWidth = 2; c.strokeRect(-22, -5, 44, 10);
       }
       c.restore();

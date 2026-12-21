@@ -49,7 +49,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the bean jar (285 garden frames) */
@@ -91,8 +91,7 @@
   /* one scale: a rounded woody wedge from (bx, by) along angle a */
   function scale(c, bx, by, a, sl, sw) {
     var ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca;
-    c.beginPath();
-    c.moveTo(bx + nx * sw * 0.16, by + ny * sw * 0.16);
+    pen(c, bx + nx * sw * 0.16, by + ny * sw * 0.16);
     c.quadraticCurveTo(bx + ca * sl * 0.55 + nx * sw * 0.62, by + sa * sl * 0.55 + ny * sw * 0.62, bx + ca * sl * 0.92 + nx * sw * 0.36, by + sa * sl * 0.92 + ny * sw * 0.36);
     c.quadraticCurveTo(bx + ca * sl * 1.06, by + sa * sl * 1.06, bx + ca * sl * 0.92 - nx * sw * 0.36, by + sa * sl * 0.92 - ny * sw * 0.36);
     c.quadraticCurveTo(bx + ca * sl * 0.55 - nx * sw * 0.62, by + sa * sl * 0.55 - ny * sw * 0.62, bx - nx * sw * 0.16, by - ny * sw * 0.16);
@@ -106,7 +105,7 @@
     var b = 0.18 + open * 0.85, R = 11, i, coreW = L * 0.07;
     c.save(); c.translate(x, y); c.rotate(ang);
     c.lineJoin = 'round';
-    c.fillStyle = '#6a4424'; c.fillRect(-L * 0.06, -L * 0.022, L * 0.08, L * 0.044);
+    rect(c, '#6a4424', -L * 0.06, -L * 0.022, L * 0.08, L * 0.044);
     /* the dark middle, seen between the scales when it is open */
     c.fillStyle = '#4a2c14'; ell(c, L * 0.5, 0, L * 0.47, coreW + open * L * 0.08);
     c.lineWidth = Math.max(0.6, L * 0.008); c.strokeStyle = 'rgba(48,26,10,0.7)';
@@ -121,7 +120,7 @@
       /* the scale facing her: a diamond shield, shorter as it tips open */
       var fw = coreW * 1.5 + sl * Math.sin(b) * 0.7, fh = (L * 0.88 / R) * (1.35 - 0.75 * open), fx = px + sl * Math.cos(b) * 0.25;
       c.fillStyle = i % 2 ? '#a8723e' : '#9e6a3a';
-      c.beginPath(); c.moveTo(fx - fh * 0.55, 0); c.quadraticCurveTo(fx - fh * 0.1, -fw * 0.5, fx + fh * 0.1, -fw * 0.5); c.quadraticCurveTo(fx + fh * 0.6, -fw * 0.1, fx + fh * 0.62, 0);
+      pen(c, fx - fh * 0.55, 0); c.quadraticCurveTo(fx - fh * 0.1, -fw * 0.5, fx + fh * 0.1, -fw * 0.5); c.quadraticCurveTo(fx + fh * 0.6, -fw * 0.1, fx + fh * 0.62, 0);
       c.quadraticCurveTo(fx + fh * 0.6, fw * 0.1, fx + fh * 0.1, fw * 0.5); c.quadraticCurveTo(fx - fh * 0.1, fw * 0.5, fx - fh * 0.55, 0); c.closePath(); c.fill(); c.stroke();
       c.fillStyle = '#6a4424'; ell(c, fx + fh * 0.12, 0, Math.max(0.8, fh * 0.1), Math.max(0.8, fh * 0.1));
     }
@@ -296,18 +295,18 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 1, 3, 21, 4.5);
         /* the post with its cone */
-        c.fillStyle = '#7a5434'; c.fillRect(-21, -50, 3, 52); c.fillRect(-21, -50, 10, 2.5);
-        c.strokeStyle = '#d8c8a0'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-12.5, -48); c.lineTo(-12.5, -42); c.stroke();
+        rect(c, '#7a5434', -21, -50, 3, 52); c.fillRect(-21, -50, 10, 2.5);
+        c.strokeStyle = '#d8c8a0'; c.lineWidth = 0.8; pen(c, -12.5, -48); c.lineTo(-12.5, -42); c.stroke();
         drawCone(c, -12.5, -42, 14, 0.8, Math.PI / 2);
         /* the bench */
-        c.fillStyle = '#8a6440'; c.fillRect(-14, -16, 3, 18); c.fillRect(17, -16, 3, 18);
-        c.fillStyle = '#a87c50'; c.fillRect(-16, -19, 38, 5);
-        c.fillStyle = '#c49a68'; c.fillRect(-16, -19, 38, 1.6);
+        rect(c, '#8a6440', -14, -16, 3, 18); c.fillRect(17, -16, 3, 18);
+        rect(c, '#a87c50', -16, -19, 38, 5);
+        rect(c, '#c49a68', -16, -19, 38, 1.6);
         /* the bowl of water */
         c.fillStyle = '#e8e2d4'; c.beginPath(); c.ellipse(-4, -21, 8, 4, 0, 0, Math.PI); c.fill();
         c.fillStyle = '#9ccbe8'; ell(c, -4, -21, 7, 1.8);
         /* the bottle, with a cone in it */
-        c.fillStyle = 'rgba(190,222,240,0.75)'; c.fillRect(8, -38, 12, 19); c.fillRect(11.5, -46, 5, 9);
+        rect(c, 'rgba(190,222,240,0.75)', 8, -38, 12, 19); c.fillRect(11.5, -46, 5, 9);
         drawCone(c, 14, -20, 14, 0.9, -Math.PI / 2);
         c.strokeStyle = 'rgba(120,160,180,0.9)'; c.lineWidth = 0.8; c.strokeRect(8, -38, 12, 19); c.strokeRect(11.5, -46, 5, 8);
       }
@@ -323,7 +322,7 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x + 2, sy = y - 50;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
         c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
       }
     },
@@ -499,13 +498,13 @@
       /* the room, with a window on the weather */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#f4ecdc'); g.addColorStop(1, '#ece2cc');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       var WX = 24, WY = 22, WW = 150, WH = 110;
-      c.fillStyle = T.rain ? '#98a6b2' : (T.snow ? '#c6ced6' : '#bfe2f6'); c.fillRect(WX, WY, WW, WH);
+      rect(c, T.rain ? '#98a6b2' : (T.snow ? '#c6ced6' : '#bfe2f6'), WX, WY, WW, WH);
       c.save(); c.beginPath(); c.rect(WX, WY, WW, WH); c.clip();
       if (T.rain) {
         c.strokeStyle = 'rgba(230,240,250,0.75)'; c.lineWidth = 1.4;
-        for (i = 0; i < 26; i++) { var rx = WX + ((i * 37 + t * 40) % WW), ry = WY + ((i * 53 + t * 260) % (WH + 20)) - 10; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 10); c.stroke(); }
+        for (i = 0; i < 26; i++) { var rx = WX + ((i * 37 + t * 40) % WW), ry = WY + ((i * 53 + t * 260) % (WH + 20)) - 10; pen(c, rx, ry); c.lineTo(rx - 3, ry + 10); c.stroke(); }
       } else if (T.snow) {
         c.fillStyle = 'rgba(255,255,255,0.95)';
         for (i = 0; i < 30; i++) ell(c, WX + ((i * 41 + Math.sin(t + i) * 6) % WW), WY + ((i * 29 + t * 22) % (WH + 10)) - 5, 2.2, 2.2);
@@ -514,14 +513,14 @@
       }
       c.restore();
       c.strokeStyle = '#a07a50'; c.lineWidth = 6; c.strokeRect(WX, WY, WW, WH);
-      c.lineWidth = 3; c.beginPath(); c.moveTo(WX + WW / 2, WY); c.lineTo(WX + WW / 2, WY + WH); c.moveTo(WX, WY + WH / 2); c.lineTo(WX + WW, WY + WH / 2); c.stroke();
+      c.lineWidth = 3; pen(c, WX + WW / 2, WY); c.lineTo(WX + WW / 2, WY + WH); c.moveTo(WX, WY + WH / 2); c.lineTo(WX + WW, WY + WH / 2); c.stroke();
       /* the shelf */
-      c.fillStyle = '#b08858'; c.fillRect(0, CH - 40, CW, 40);
-      c.fillStyle = '#c49a68'; c.fillRect(0, CH - 40, CW, 4);
+      rect(c, '#b08858', 0, CH - 40, CW, 40);
+      rect(c, '#c49a68', 0, CH - 40, CW, 4);
       /* the weather cone, hanging from a hook below the window */
       var hx = WX + WW / 2, hy = WY + WH + 26, wo = this.wcOpen();
-      c.fillStyle = '#7a5434'; c.fillRect(hx - 30, hy - 6, 60, 6);
-      c.strokeStyle = '#d8c8a0'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx, hy + 22); c.stroke();
+      rect(c, '#7a5434', hx - 30, hy - 6, 60, 6);
+      c.strokeStyle = '#d8c8a0'; c.lineWidth = 1.5; pen(c, hx, hy); c.lineTo(hx, hy + 22); c.stroke();
       drawCone(c, hx, hy + 22, 120, wo, Math.PI / 2);
       c.fillStyle = '#5a4a34'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'center';
       c.fillText('weather cone', hx, CH - 50);
@@ -530,7 +529,7 @@
       var soaking = !!C && C.inDay < 0;
       if (soaking) drawCone(c, bx - 54, by - 20, 108, 1 - this.shut(C), -0.06);
       c.fillStyle = 'rgba(120,180,225,0.5)'; c.beginPath(); c.ellipse(bx, by - 8, 78, 16, 0, 0, TAU); c.fill();
-      c.fillStyle = '#e8e2d4'; c.beginPath(); c.moveTo(bx - 82, by - 8); c.quadraticCurveTo(bx - 76, by + 30, bx, by + 30); c.quadraticCurveTo(bx + 76, by + 30, bx + 82, by - 8); c.closePath(); c.fill();
+      c.fillStyle = '#e8e2d4'; pen(c, bx - 82, by - 8); c.quadraticCurveTo(bx - 76, by + 30, bx, by + 30); c.quadraticCurveTo(bx + 76, by + 30, bx + 82, by - 8); c.closePath(); c.fill();
       c.strokeStyle = 'rgba(150,140,120,0.8)'; c.lineWidth = 2; c.beginPath(); c.ellipse(bx, by - 8, 82, 18, 0, Math.PI, TAU); c.stroke();
       if (soaking && this.shut(C) < 1) {
         c.fillStyle = 'rgba(255,255,255,0.8)';
@@ -545,22 +544,21 @@
         drawCone(c, ox, NT - 112, 100, 1, Math.PI / 2);
       }
       c.fillStyle = 'rgba(200,228,242,0.35)';
-      c.beginPath();
-      c.moveTo(ox - NW / 2, NT); c.lineTo(ox - NW / 2, BT - BH); c.quadraticCurveTo(ox - BW / 2, BT - BH + 6, ox - BW / 2, BT - BH + 40);
+      pen(c, ox - NW / 2, NT); c.lineTo(ox - NW / 2, BT - BH); c.quadraticCurveTo(ox - BW / 2, BT - BH + 6, ox - BW / 2, BT - BH + 40);
       c.lineTo(ox - BW / 2, BT - 6); c.quadraticCurveTo(ox - BW / 2, BT, ox - BW / 2 + 8, BT); c.lineTo(ox + BW / 2 - 8, BT); c.quadraticCurveTo(ox + BW / 2, BT, ox + BW / 2, BT - 6);
       c.lineTo(ox + BW / 2, BT - BH + 40); c.quadraticCurveTo(ox + BW / 2, BT - BH + 6, ox + NW / 2, BT - BH); c.lineTo(ox + NW / 2, NT); c.closePath();
       c.fill();
       c.strokeStyle = 'rgba(110,150,170,0.85)'; c.lineWidth = 3; c.stroke();
-      c.fillStyle = 'rgba(150,190,210,0.95)'; c.fillRect(ox - NW / 2 - 4, NT - 6, NW + 8, 8);
-      c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 4; c.beginPath(); c.moveTo(ox - BW / 2 + 12, BT - BH + 46); c.lineTo(ox - BW / 2 + 12, BT - 30); c.stroke();
+      rect(c, 'rgba(150,190,210,0.95)', ox - NW / 2 - 4, NT - 6, NW + 8, 8);
+      c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 4; pen(c, ox - BW / 2 + 12, BT - BH + 46); c.lineTo(ox - BW / 2 + 12, BT - 30); c.stroke();
       /* the bottles she has made, on a little wall shelf */
       var n = Math.min(D.made, 6);
       if (n) {
-        c.fillStyle = '#a07a50'; c.fillRect(196, 126, 30 + n * 30, 6);
+        rect(c, '#a07a50', 196, 126, 30 + n * 30, 6);
         for (i = 0; i < n; i++) {
           var sx = 216 + i * 30, sy = 126;
           drawCone(c, sx, sy - 3, 26, 1, -Math.PI / 2);
-          c.fillStyle = 'rgba(200,228,242,0.45)'; c.fillRect(sx - 11, sy - 30, 22, 30); c.fillRect(sx - 4, sy - 40, 8, 10);
+          rect(c, 'rgba(200,228,242,0.45)', sx - 11, sy - 30, 22, 30); c.fillRect(sx - 4, sy - 40, 8, 10);
           c.strokeStyle = 'rgba(110,150,170,0.85)'; c.lineWidth = 1.2; c.strokeRect(sx - 11, sy - 30, 22, 30); c.strokeRect(sx - 4, sy - 40, 8, 10);
         }
       }

@@ -22,6 +22,8 @@
    from where she comes in. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var W = 560, H = 440;
 
@@ -420,18 +422,17 @@
         c.fillStyle = '#dfe8ff';
         for (var s = 0; s < 7; s++) c.fillRect(wx + 4 + (s * 17) % 48, wy + 4 + (s * 11) % 38, 1.5, 1.5);
       } else {
-        c.fillStyle = '#7fc46a'; c.fillRect(wx, wy + wh - 12, ww, 12);
+        rect(c, '#7fc46a', wx, wy + wh - 12, ww, 12);
         c.fillStyle = '#ffe98a';
         c.beginPath(); c.arc(wx + 42, wy + 12, 6, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#ffffff';
         c.beginPath(); c.ellipse(wx + 16, wy + 14, 9, 4, 0, 0, Math.PI * 2); c.fill();
       }
       c.strokeStyle = '#8a6a45'; c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
+      pen(c, wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
       c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2);
       c.stroke();
-      c.fillStyle = '#9a6f43'; c.fillRect(wx - 6, wy + wh + 3, ww + 12, 4);   // sill
+      rect(c, '#9a6f43', wx - 6, wy + wh + 3, ww + 12, 4);   // sill
       HA.curtain(c, st.curtain, wx, wy, ww, wh);
 
       /* ---- things hung on the wall ---- */
@@ -461,7 +462,7 @@
       c.fillStyle = '#8f8274';
       c.fillRect(fx - 4, FLOOR + 6, fw + 8, 8);                               // hearth stone
       /* a little clock and a candle on the mantel, for the sense of size */
-      c.fillStyle = '#f2e6cf'; c.fillRect(fx + 6, FLOOR - 68, 5, 8);
+      rect(c, '#f2e6cf', fx + 6, FLOOR - 68, 5, 8);
       c.fillStyle = '#ffd45c'; c.beginPath(); c.ellipse(fx + 8.5, FLOOR - 70, 1.6, 2.4, 0, 0, Math.PI * 2); c.fill();
       c.fillStyle = '#c98f56'; GG.roundRect(c, fx + fw - 18, FLOOR - 72, 12, 12, 3); c.fill();
       c.fillStyle = '#fff6e0'; c.beginPath(); c.arc(fx + fw - 12, FLOOR - 66, 4, 0, Math.PI * 2); c.fill();
@@ -483,7 +484,7 @@
           c.fillRect(bxp, sy + (16 - bh), bw, bh);
           bxp += bw + 1; k++;
         }
-        c.fillStyle = '#9a6f43'; c.fillRect(sx0 + 3, sy + 16, sw - 6, 3);
+        rect(c, '#9a6f43', sx0 + 3, sy + 16, sw - 6, 3);
       }
       /* the Collections sign across the bottom shelf */
       c.fillStyle = '#f2e6cf';
@@ -509,20 +510,20 @@
         c.save();
         GG.roundRect(c, gx, gy, gw, gh, 3); c.clip();
         if (type === 'aquarium') {
-          c.fillStyle = '#8fd3ea'; c.fillRect(gx, gy, gw, gh);
-          c.fillStyle = '#3f93b8'; c.fillRect(gx, gy + 12, gw, 8);
-          c.fillStyle = '#e3d6a8'; c.fillRect(gx + 1, gy + 16, gw - 2, 4);
+          rect(c, '#8fd3ea', gx, gy, gw, gh);
+          rect(c, '#3f93b8', gx, gy + 12, gw, 8);
+          rect(c, '#e3d6a8', gx + 1, gy + 16, gw - 2, 4);
         } else if (type === 'hybrid') {
-          c.fillStyle = '#cfeeff'; c.fillRect(gx, gy, gw, gh);
-          c.fillStyle = '#8ecf63'; c.fillRect(gx, gy + 8, gw, 4);
-          c.fillStyle = '#7fc4d2'; c.fillRect(gx, gy + 12, gw, 8);
+          rect(c, '#cfeeff', gx, gy, gw, gh);
+          rect(c, '#8ecf63', gx, gy + 8, gw, 4);
+          rect(c, '#7fc4d2', gx, gy + 12, gw, 8);
         } else if (type === 'habitat') {
-          c.fillStyle = '#cfeeff'; c.fillRect(gx, gy, gw, gh);
-          c.fillStyle = '#6fae52'; c.fillRect(gx, gy + 8, gw, 4);
-          c.fillStyle = '#8ecf63'; c.fillRect(gx, gy + 12, gw, 8);
+          rect(c, '#cfeeff', gx, gy, gw, gh);
+          rect(c, '#6fae52', gx, gy + 8, gw, 4);
+          rect(c, '#8ecf63', gx, gy + 12, gw, 8);
         } else {
-          c.fillStyle = 'rgba(180,230,255,0.55)'; c.fillRect(gx, gy, gw, gh);
-          c.fillStyle = '#7fc46a'; c.fillRect(gx, gy + 13, gw, 7);
+          rect(c, 'rgba(180,230,255,0.55)', gx, gy, gw, gh);
+          rect(c, '#7fc46a', gx, gy + 13, gw, 7);
         }
         c.restore();
         c.strokeStyle = '#cfe9f5'; c.lineWidth = 1.2;
@@ -535,7 +536,7 @@
       GG.roundRect(c, cx0, cbase - 24, cw, 24, 3); c.fill();
       c.fillStyle = '#e0a86c';
       GG.roundRect(c, cx0 - 2, cbase - 31, cw + 4, 9, 3); c.fill();
-      c.fillStyle = '#8a5f36'; c.fillRect(cx0 + cw / 2 - 3, cbase - 24, 6, 8);
+      rect(c, '#8a5f36', cx0 + cw / 2 - 3, cbase - 24, 6, 8);
       c.fillStyle = '#ffd45c';
       c.beginPath(); c.arc(cx0 + cw / 2, cbase - 16, 2.4, 0, Math.PI * 2); c.fill();
 
@@ -580,18 +581,16 @@
       var fx = 232, fw = 64;
       var fl = 0.5 + 0.5 * Math.sin(t * 9.1) * Math.sin(t * 5.3 + 1);
       c.fillStyle = 'rgba(255,150,40,0.95)';
-      c.beginPath();
-      c.moveTo(fx + 22, FLOOR - 5); c.quadraticCurveTo(fx + 26, FLOOR - 20 - fl * 5, fx + 32, FLOOR - 26 - fl * 3);
-      c.quadraticCurveTo(fx + 38, FLOOR - 18 - fl * 4, fx + 42, FLOOR - 5); c.closePath(); c.fill();
+      pen(c, fx + 22, FLOOR - 5); c.quadraticCurveTo(fx + 26, FLOOR - 20 - fl * 5, fx + 32, FLOOR - 26 - fl * 3);
+      c.quadraticCurveTo(fx + 38, FLOOR - 18 - fl * 4, fx + 42, FLOOR - 5); shut(c);
       c.fillStyle = 'rgba(255,230,120,0.95)';
-      c.beginPath();
-      c.moveTo(fx + 27, FLOOR - 5); c.quadraticCurveTo(fx + 30, FLOOR - 14 - fl * 3, fx + 32, FLOOR - 17 - fl * 2);
-      c.quadraticCurveTo(fx + 35, FLOOR - 12 - fl * 2, fx + 37, FLOOR - 5); c.closePath(); c.fill();
+      pen(c, fx + 27, FLOOR - 5); c.quadraticCurveTo(fx + 30, FLOOR - 14 - fl * 3, fx + 32, FLOOR - 17 - fl * 2);
+      c.quadraticCurveTo(fx + 35, FLOOR - 12 - fl * 2, fx + 37, FLOOR - 5); shut(c);
       /* a warm glow on the floor in front of it */
       var g = c.createRadialGradient(fx + fw / 2, FLOOR + 14, 4, fx + fw / 2, FLOOR + 14, 80);
       g.addColorStop(0, 'rgba(255,170,70,' + (0.22 + fl * 0.06).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(255,170,70,0)');
-      c.fillStyle = g; c.fillRect(fx - 60, FLOOR, fw + 120, 100);
+      rect(c, g, fx - 60, FLOOR, fw + 120, 100);
       /* the glow is under the tank table's near leg, as it always was */
       c.fillStyle = '#8a5f36';
       c.fillRect(335, FLOOR, 5, 14);

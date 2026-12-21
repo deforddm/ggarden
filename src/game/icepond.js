@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp;
+  var clamp = GG.dr.clamp, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var MIN = 0.45;        // snow this deep and the pond starts to freeze at its edges
   var MS = 8;            // the world's water cells, in pixels
@@ -286,10 +286,10 @@
           px += Math.cos(ang) * L; py += Math.sin(ang) * L;
           pts.push(px, py);
         }
-        c.beginPath(); c.moveTo(pts[0] + 0.6, pts[1] + 0.6);
+        pen(c, pts[0] + 0.6, pts[1] + 0.6);
         for (s = 2; s < pts.length; s += 2) c.lineTo(pts[s] + 0.6, pts[s + 1] + 0.6);
         c.strokeStyle = 'rgba(90,128,168,0.35)'; c.lineWidth = 0.8; c.stroke();
-        c.beginPath(); c.moveTo(pts[0], pts[1]);
+        pen(c, pts[0], pts[1]);
         for (s = 2; s < pts.length; s += 2) c.lineTo(pts[s], pts[s + 1]);
         c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 0.7; c.stroke();
       }
@@ -470,40 +470,40 @@
       /* a grey winter sky */
       var sky = g.createLinearGradient(0, 0, 0, ICE_Y0);
       sky.addColorStop(0, '#d7e1ec'); sky.addColorStop(1, '#eef2f7');
-      g.fillStyle = sky; g.fillRect(0, 0, SW, ICE_Y0);
+      rect(g, sky, 0, 0, SW, ICE_Y0);
       /* the water, colder and lighter at the top, deeper blue below */
       var wat = g.createLinearGradient(0, ICE_Y1, 0, MUD_Y);
       wat.addColorStop(0, '#8dbbd6'); wat.addColorStop(1, '#2f5d80');
-      g.fillStyle = wat; g.fillRect(0, ICE_Y1, SW, MUD_Y - ICE_Y1 + 10);
+      rect(g, wat, 0, ICE_Y1, SW, MUD_Y - ICE_Y1 + 10);
       /* a little light comes down through the ice */
       g.fillStyle = 'rgba(255,255,255,0.07)';
       for (i = 0; i < 4; i++) {
         var lx = 40 + i * 140;
-        g.beginPath(); g.moveTo(lx, ICE_Y1); g.lineTo(lx + 50, ICE_Y1); g.lineTo(lx + 110, MUD_Y); g.lineTo(lx + 30, MUD_Y); g.closePath(); g.fill();
+        pen(g, lx, ICE_Y1); g.lineTo(lx + 50, ICE_Y1); g.lineTo(lx + 110, MUD_Y); g.lineTo(lx + 30, MUD_Y); shut(g);
       }
       /* the ice, with bubbles frozen in it */
       var ice = g.createLinearGradient(0, ICE_Y0, 0, ICE_Y1);
       ice.addColorStop(0, '#e6f1f9'); ice.addColorStop(1, '#bcd8ec');
-      g.fillStyle = ice; g.fillRect(0, ICE_Y0, SW, ICE_Y1 - ICE_Y0);
+      rect(g, ice, 0, ICE_Y0, SW, ICE_Y1 - ICE_Y0);
       g.fillStyle = 'rgba(255,255,255,0.7)';
       var rnd = GG.mulberry32(4401);
       for (i = 0; i < 26; i++) { g.beginPath(); g.arc(rnd() * SW, ICE_Y0 + 8 + rnd() * (ICE_Y1 - ICE_Y0 - 12), 1 + rnd() * 1.8, 0, Math.PI * 2); g.fill(); }
       g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1;
       for (i = 0; i < 5; i++) {
         var cx = 50 + i * 120 + rnd() * 40, cy = ICE_Y0 + 10 + rnd() * 16;
-        g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + 14, cy + 8); g.lineTo(cx + 22, cy + 6); g.lineTo(cx + 34, cy + 16); g.stroke();
+        pen(g, cx, cy); g.lineTo(cx + 14, cy + 8); g.lineTo(cx + 22, cy + 6); g.lineTo(cx + 34, cy + 16); g.stroke();
       }
-      g.fillStyle = 'rgba(70,110,150,0.35)'; g.fillRect(0, ICE_Y1 - 2, SW, 2);
+      rect(g, 'rgba(70,110,150,0.35)', 0, ICE_Y1 - 2, SW, 2);
       /* snow lying on the ice */
       g.fillStyle = '#ffffff';
-      g.beginPath(); g.moveTo(0, ICE_Y0 + 2);
+      pen(g, 0, ICE_Y0 + 2);
       for (i = 0; i <= 12; i++) g.lineTo(i * 50, ICE_Y0 - 8 - Math.sin(i * 1.7) * 4 - (i % 3) * 2);
-      g.lineTo(SW, ICE_Y0 + 2); g.closePath(); g.fill();
+      g.lineTo(SW, ICE_Y0 + 2); shut(g);
       /* the mud on the bottom, with old leaves in it */
       g.fillStyle = '#5b4632';
-      g.beginPath(); g.moveTo(0, MUD_Y);
+      pen(g, 0, MUD_Y);
       for (i = 0; i <= 12; i++) g.lineTo(i * 50, MUD_Y - 4 + Math.sin(i * 2.3) * 4);
-      g.lineTo(SW, SH); g.lineTo(0, SH); g.closePath(); g.fill();
+      g.lineTo(SW, SH); g.lineTo(0, SH); shut(g);
       for (i = 0; i < 18; i++) {
         g.fillStyle = i % 2 ? 'rgba(140,96,48,0.8)' : 'rgba(96,70,40,0.9)';
         g.beginPath(); g.ellipse(rnd() * SW, MUD_Y + 10 + rnd() * 28, 6 + rnd() * 5, 2.2, rnd() * 3, 0, Math.PI * 2); g.fill();
@@ -511,7 +511,7 @@
       /* pond weed, brown and resting for the winter */
       g.strokeStyle = 'rgba(96,104,56,0.85)'; g.lineWidth = 2.4; g.lineCap = 'round';
       [70, 240, 262, 370, 500].forEach(function (x, k) {
-        g.beginPath(); g.moveTo(x, MUD_Y + 2);
+        pen(g, x, MUD_Y + 2);
         g.quadraticCurveTo(x + (k % 2 ? 12 : -10), MUD_Y - 40, x + (k % 2 ? -4 : 6), MUD_Y - 70 - k * 6); g.stroke();
       });
       /* the turtle on the bottom, half in the mud, and the bullfrog lying on it */

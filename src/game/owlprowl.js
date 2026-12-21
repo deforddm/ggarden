@@ -30,6 +30,8 @@
    Saved: Save.data.owls = { heard, day, paidDay, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var REACH = 110, HEAR = 760, STILL = 2.6, FIRST_PAY = 5, PAY = 2;
   var FACTS = [
     'Great horned owls call to each other most in autumn and winter, when they are courting. Most pairs stay together for life, and by January they are already sitting on their nest, far earlier than most other birds.',
@@ -167,7 +169,7 @@
       g.setTransform(1, 0, 0, 1, 0, 0);
       var gr = g.createLinearGradient(0, 0, 0, H);
       gr.addColorStop(0, '#0e1730'); gr.addColorStop(1, '#2a3b5c');
-      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      rect(g, gr, 0, 0, W, H);
       /* stars and a moon */
       g.fillStyle = '#ffffff';
       for (var i = 0; i < 40; i++) { var a = GG.hash2(i, 1, 7311), b = GG.hash2(i, 2, 7312); g.globalAlpha = 0.4 + GG.hash2(i, 3, 7313) * 0.6; g.fillRect(a * W, b * H * 0.7, 2, 2); }
@@ -176,9 +178,9 @@
       g.fillStyle = '#0e1730'; g.beginPath(); g.arc(W * 0.82 + 12, H * 0.22 - 6, 27, 0, Math.PI * 2); g.fill();
       /* the pine's branch */
       g.fillStyle = '#1d3a2c';
-      g.beginPath(); g.moveTo(0, H * 0.66); g.quadraticCurveTo(W * 0.5, H * 0.6, W, H * 0.7); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+      pen(g, 0, H * 0.66); g.quadraticCurveTo(W * 0.5, H * 0.6, W, H * 0.7); g.lineTo(W, H); g.lineTo(0, H); shut(g);
       g.strokeStyle = '#4a3423'; g.lineWidth = 12; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-10, H * 0.72); g.quadraticCurveTo(W * 0.45, H * 0.64, W * 0.9, H * 0.74); g.stroke();
+      pen(g, -10, H * 0.72); g.quadraticCurveTo(W * 0.45, H * 0.64, W * 0.9, H * 0.74); g.stroke();
       /* the pair: the bigger female and the smaller male */
       if (GG.AnimalArt) {
         GG.AnimalArt.draw(g, OWL, W * 0.33, H * 0.68, 2.4 / OWL.size * 1.05, false, 0, 0, null);

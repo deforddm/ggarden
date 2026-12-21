@@ -9,6 +9,8 @@
    with a little bounce and a sparkle. Nothing is saved until "Let's go!". */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = function (id) { return document.getElementById(id); };
   var L = function () { return GG.LOOKS; };
   var TURN = ['down', 'right', 'up', 'left'];
@@ -373,7 +375,7 @@
       /* a little stage: sky, a hill of grass, a few flowers */
       var g = c.createLinearGradient(0, 0, 0, h);
       g.addColorStop(0, '#bfe9ff'); g.addColorStop(0.62, '#e8f8ff'); g.addColorStop(0.63, '#9fdc78'); g.addColorStop(1, '#79c85a');
-      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      rect(c, g, 0, 0, w, h);
       c.fillStyle = 'rgba(255,255,255,0.8)';
       cloud(c, w * 0.18, h * 0.2, 16); cloud(c, w * 0.82, h * 0.14, 12);
       var feetY = h * 0.9;
@@ -426,6 +428,6 @@
       if (k === 0) c.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
       else c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
     }
-    c.closePath(); c.fill();
+    shut(c);
   }
 })(window.GG = window.GG || {});

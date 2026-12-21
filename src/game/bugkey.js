@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the plant parts game */
@@ -140,8 +140,8 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
-  function bent(c, x1, y1, x2, y2, x3, y3) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.stroke(); }
+  function line(c, x1, y1, x2, y2) { pen(c, x1, y1); c.lineTo(x2, y2); c.stroke(); }
+  function bent(c, x1, y1, x2, y2, x3, y3) { pen(c, x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.stroke(); }
   function beastOf(id) { for (var i = 0; i < BEASTS.length; i++) if (BEASTS[i].id === id) return BEASTS[i]; return null; }
   /* the path through the key for a minibeast: [[step, answer], ...] and where it ends */
   function path(B) {
@@ -199,12 +199,12 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the key on its stand: a ladybug in a ring on one side, lines of the key on the other */
-        c.fillStyle = '#6e4e30'; c.fillRect(-1, -20, 2, 7);
-        c.fillStyle = '#f6f2e4'; c.fillRect(-16, -42, 32, 23);
+        rect(c, '#6e4e30', -1, -20, 2, 7);
+        rect(c, '#f6f2e4', -16, -42, 32, 23);
         c.strokeStyle = '#7a6a50'; c.lineWidth = 1.2; c.beginPath(); c.arc(-8, -31, 6, 0, TAU); c.stroke();
         c.strokeStyle = '#2a2420'; c.lineWidth = 0.5;
         for (var i = 0; i < 3; i++) { line(c, -11, -33 + i * 2, -12.8, -34 + i * 2.6); line(c, -5, -33 + i * 2, -3.2, -34 + i * 2.6); }
@@ -379,7 +379,7 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* the board */
-      c.fillStyle = '#f6f0dc'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#f6f0dc', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.12)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
       c.strokeStyle = '#c8b48a'; c.lineWidth = 2; line(c, 318, 24, 318, CH - 24);
       /* the minibeast under the magnifying glass */
@@ -398,7 +398,7 @@
         var lab = FAMS[shown.fam] + ': ' + shown.name.replace(/^an? /, '');
         c.font = '800 16px Nunito, sans-serif';
         var w = c.measureText(lab).width + 18, gl = 0.55 + 0.35 * Math.max(0, 1 - (now - v.flash) / 1200);
-        c.fillStyle = 'rgba(255,200,40,' + gl.toFixed(2) + ')'; c.fillRect(160 - w / 2, 334, w, 24);
+        rect(c, 'rgba(255,200,40,' + gl.toFixed(2) + ')', 160 - w / 2, 334, w, 24);
         c.fillStyle = '#4a3a28'; c.fillText(lab.charAt(0).toUpperCase() + lab.slice(1), 160, 346);
       }
       /* the key, couplet by couplet: the question she is on, and the answers she gave
@@ -412,8 +412,8 @@
       LINES.forEach(function (L) {
         var St = STEPS[L[0]], on = v.stage === 'play' && v.step === L[0], took = trail[L[0] + ':' + L[1]], miss = on && v.miss[L[1]];
         if (L[0] !== lastStep && lastStep) y += 4;
-        if (on) { c.fillStyle = 'rgba(240,176,48,0.32)'; c.fillRect(324, y - 12, 272, 24); }
-        if (took) { c.fillStyle = 'rgba(110,190,90,0.38)'; c.fillRect(324, y - 12, 272, 24); }
+        if (on) { rect(c, 'rgba(240,176,48,0.32)', 324, y - 12, 272, 24); }
+        if (took) { rect(c, 'rgba(110,190,90,0.38)', 324, y - 12, 272, 24); }
         c.textAlign = 'left'; c.font = '800 16px Nunito, sans-serif';
         c.fillStyle = '#8a7050'; if (L[0] !== lastStep) c.fillText(St.n + '.', 328, y);
         c.fillStyle = miss ? '#b0503a' : '#4a3a28'; c.font = '800 16px Nunito, sans-serif';
@@ -519,7 +519,7 @@
       }
       c.lineWidth = 2; bent(c, x - 6, top + 4, x - 30, top - 10, x - 50, top - 4); bent(c, x + 6, top + 4, x + 30, top - 10, x + 50, top - 4);
       c.fillStyle = '#b85e2c'; ell(c, x, top + 10, 14, 11);
-      for (i = 0; i < n; i++) { c.fillStyle = i % 2 ? '#c4682f' : '#b45a28'; c.fillRect(x - 12, top + 16 + i * step, 24, step - 1.5); }
+      for (i = 0; i < n; i++) { rect(c, i % 2 ? '#c4682f' : '#b45a28', x - 12, top + 16 + i * step, 24, step - 1.5); }
       c.fillStyle = '#7a3d18'; ell(c, x - 6, top + 6, 2.2, 2.2); ell(c, x + 6, top + 6, 2.2, 2.2);
     },
     millipede: function (c, x, y) {
@@ -536,18 +536,18 @@
       c.lineWidth = 2.4; bent(c, x - 6, top + 8, x - 16, top - 6, x - 22, top - 12); bent(c, x + 6, top + 8, x + 16, top - 6, x + 22, top - 12);
       c.fillStyle = '#3a2c24'; ell(c, x, top + 14, 15, 11);
       for (i = 0; i < n; i++) {
-        c.fillStyle = i % 2 ? '#4a3a30' : '#3f2f28'; c.fillRect(x - 16, top + 22 + i * step, 32, step - 1.5);
+        rect(c, i % 2 ? '#4a3a30' : '#3f2f28', x - 16, top + 22 + i * step, 32, step - 1.5);
         c.fillStyle = '#e8c82c'; ell(c, x - 12, top + 30 + i * step, 2.4, 2.4); ell(c, x + 12, top + 30 + i * step, 2.4, 2.4);
       }
       c.fillStyle = '#3f2f28'; ell(c, x, top + 22 + n * step, 13, 7);
-      c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(x - 6, top + 22, 4, n * step);
+      rect(c, 'rgba(255,255,255,0.18)', x - 6, top + 22, 4, n * step);
     },
     snail: function (c, x, y) {
       /* from the side: a soft foot, tentacles with eyes, a coiled shell */
       c.fillStyle = 'rgba(200,210,220,0.5)'; ell(c, x + 4, y + 60, 104, 8);
       c.fillStyle = '#c9b48e';
-      c.beginPath(); c.moveTo(x - 100, y + 58); c.quadraticCurveTo(x - 96, y + 26, x - 70, y + 20); c.lineTo(x + 60, y + 30);
-      c.quadraticCurveTo(x + 104, y + 40, x + 110, y + 58); c.closePath(); c.fill();
+      pen(c, x - 100, y + 58); c.quadraticCurveTo(x - 96, y + 26, x - 70, y + 20); c.lineTo(x + 60, y + 30);
+      c.quadraticCurveTo(x + 104, y + 40, x + 110, y + 58); shut(c);
       c.strokeStyle = '#b09a74'; c.lineWidth = 4; c.lineCap = 'round';
       line(c, x - 82, y + 24, x - 96, y - 20); line(c, x - 70, y + 22, x - 74, y - 26);
       c.fillStyle = '#5a4a3a'; ell(c, x - 96, y - 22, 5, 5); ell(c, x - 74, y - 28, 5, 5);
@@ -560,8 +560,8 @@
       /* from the side: a long soft body, a saddle over its back, tentacles, no shell to see */
       c.fillStyle = 'rgba(200,210,220,0.5)'; ell(c, x, y + 46, 118, 8);
       c.fillStyle = '#bfb4a5';
-      c.beginPath(); c.moveTo(x - 110, y + 44); c.quadraticCurveTo(x - 108, y + 2, x - 74, y - 6);
-      c.quadraticCurveTo(x + 40, y - 30, x + 120, y + 40); c.lineTo(x + 124, y + 46); c.closePath(); c.fill();
+      pen(c, x - 110, y + 44); c.quadraticCurveTo(x - 108, y + 2, x - 74, y - 6);
+      c.quadraticCurveTo(x + 40, y - 30, x + 120, y + 40); c.lineTo(x + 124, y + 46); shut(c);
       c.fillStyle = '#a89c8a'; ell(c, x - 34, y - 4, 46, 20, -0.06);
       c.strokeStyle = '#a89c8a'; c.lineWidth = 4; c.lineCap = 'round';
       line(c, x - 96, y - 2, x - 112, y - 44); line(c, x - 82, y - 6, x - 88, y - 50);

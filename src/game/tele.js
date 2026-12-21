@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the helicopter drop */
@@ -150,11 +150,11 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 23, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-20, -26, 3, 28); c.fillRect(17, -26, 3, 28);
-        c.fillStyle = '#5e3f26'; c.fillRect(-20, -26, 3, 1.5); c.fillRect(17, -26, 3, 1.5);
+        rect(c, '#7a5434', -20, -26, 3, 28); c.fillRect(17, -26, 3, 28);
+        rect(c, '#5e3f26', -20, -26, 3, 1.5); c.fillRect(17, -26, 3, 1.5);
         /* the string, sagging a little while nobody holds it */
         c.strokeStyle = '#f4ead2'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(-13, -31); c.quadraticCurveTo(0, -24, 13, -31); c.stroke();
+        pen(c, -13, -31); c.quadraticCurveTo(0, -24, 13, -31); c.stroke();
         /* the two cups lying on their posts, open ends outwards */
         c.save(); c.translate(-13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, -1, 1.6); c.restore();
         c.save(); c.translate(13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, 1, 1.6); c.restore();
@@ -171,8 +171,8 @@
         var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 50;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
     draw: function () {
@@ -185,10 +185,10 @@
       /* the sky, a hedge far off, and the grass */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       c.fillStyle = '#9ccc7a'; ell(c, 150, FLOOR + 4, 190, 46); ell(c, 460, FLOOR + 6, 220, 52);
-      c.fillStyle = '#8cc46a'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
-      c.fillStyle = '#7ab45a'; c.fillRect(0, FLOOR, CW, 4);
+      rect(c, '#8cc46a', 0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#7ab45a', 0, FLOOR, CW, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -261,7 +261,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(rr2.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
         if (done) { var ok = G[rr2.id] === rightGuess(rr2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 30, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(TP, {
@@ -281,10 +281,10 @@
   function cupSide(c, x, y, out, lw) {
     var L = 15 * out;
     c.fillStyle = '#ffffff'; c.strokeStyle = 'rgba(120,110,90,0.8)'; c.lineWidth = lw;
-    c.beginPath(); c.moveTo(x, y - 4.5); c.lineTo(x + L, y - 8); c.lineTo(x + L, y + 8); c.lineTo(x, y + 4.5); c.closePath(); c.fill(); c.stroke();
+    pen(c, x, y - 4.5); c.lineTo(x + L, y - 8); c.lineTo(x + L, y + 8); c.lineTo(x, y + 4.5); shut(c); c.stroke();
     /* a band of colour round the cup */
     c.fillStyle = '#f08c8c';
-    c.beginPath(); c.moveTo(x + L * 0.45, y - 6.1); c.lineTo(x + L * 0.62, y - 6.7); c.lineTo(x + L * 0.62, y + 6.7); c.lineTo(x + L * 0.45, y + 6.1); c.closePath(); c.fill();
+    pen(c, x + L * 0.45, y - 6.1); c.lineTo(x + L * 0.62, y - 6.7); c.lineTo(x + L * 0.62, y + 6.7); c.lineTo(x + L * 0.45, y + 6.1); shut(c);
     /* the open end */
     c.fillStyle = '#e4ddd0'; ell(c, x + L, y, 2.6, 8);
     c.stroke();
@@ -293,15 +293,15 @@
      between a finger (on top) and a thumb (underneath) */
   function drawHand(c, x, y) {
     c.strokeStyle = 'rgba(150,100,70,0.75)'; c.lineWidth = 1.4;
-    c.fillStyle = '#e9b98f'; c.fillRect(x - 11, y - 80, 22, 30);
-    c.fillStyle = '#6a8fd0'; c.fillRect(x - 15, y - 130, 30, 56);
-    c.fillStyle = '#5a7cbc'; c.fillRect(x - 15, y - 80, 30, 6);
+    rect(c, '#e9b98f', x - 11, y - 80, 22, 30);
+    rect(c, '#6a8fd0', x - 15, y - 130, 30, 56);
+    rect(c, '#5a7cbc', x - 15, y - 80, 30, 6);
     c.fillStyle = '#e9b98f';
     c.beginPath(); c.ellipse(x, y - 40, 16, 15, 0, 0, TAU); c.fill(); c.stroke();
     /* the finger, pressing on the string from above */
-    c.beginPath(); c.moveTo(x - 9, y - 34); c.lineTo(x - 9, y - 3); c.arc(x - 4.5, y - 3, 4.5, Math.PI, 0, true); c.lineTo(x, y - 34); c.closePath(); c.fill(); c.stroke();
+    pen(c, x - 9, y - 34); c.lineTo(x - 9, y - 3); c.arc(x - 4.5, y - 3, 4.5, Math.PI, 0, true); c.lineTo(x, y - 34); shut(c); c.stroke();
     /* the thumb, curled round under it */
-    c.beginPath(); c.moveTo(x + 10, y - 32); c.quadraticCurveTo(x + 16, y - 6, x + 8, y + 9); c.quadraticCurveTo(x + 2, y + 12, x + 1, y + 5); c.quadraticCurveTo(x + 6, y - 8, x + 2, y - 30); c.closePath(); c.fill(); c.stroke();
+    pen(c, x + 10, y - 32); c.quadraticCurveTo(x + 16, y - 6, x + 8, y + 9); c.quadraticCurveTo(x + 2, y + 12, x + 1, y + 5); c.quadraticCurveTo(x + 6, y - 8, x + 2, y - 30); shut(c); c.stroke();
   }
   /* sound coming out, as three curves moving right */
   function arcs(c, x, y, f, dir) {

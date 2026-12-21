@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the bulb board */
@@ -146,15 +146,14 @@
        (the body's left) */
     /* the big blood vessels on top: the darker one brings blood back,
        and the arch, with three smaller ones off it, carries it away */
-    c.fillStyle = '#7a3a5a'; c.fillRect(-50, -98, 18, 64);
+    rect(c, '#7a3a5a', -50, -98, 18, 64);
     c.fillStyle = '#c03244';
     c.fillRect(-2, -94, 7, 22); c.fillRect(11, -98, 7, 24); c.fillRect(24, -94, 7, 22);
     c.strokeStyle = '#c03244'; c.lineWidth = 20; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-10, -40); c.lineTo(-10, -66); c.quadraticCurveTo(-8, -84, 14, -82); c.quadraticCurveTo(40, -80, 42, -56); c.stroke();
+    pen(c, -10, -40); c.lineTo(-10, -66); c.quadraticCurveTo(-8, -84, 14, -82); c.quadraticCurveTo(40, -80, 42, -56); c.stroke();
     c.lineCap = 'butt';
     c.fillStyle = '#c8384a';
-    c.beginPath();
-    c.moveTo(20, 78);
+    pen(c, 20, 78);
     c.bezierCurveTo(54, 50, 76, 10, 64, -26);
     c.bezierCurveTo(56, -52, 26, -58, 6, -50);
     c.bezierCurveTo(-20, -60, -62, -50, -66, -14);
@@ -163,14 +162,14 @@
     c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, -36, -22, 14, 22, 0.3);
     /* the groove between its two sides */
     c.strokeStyle = 'rgba(120,20,40,0.45)'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(-2, -48); c.bezierCurveTo(10, -6, 4, 34, 18, 72); c.stroke();
+    pen(c, -2, -48); c.bezierCurveTo(10, -6, 4, 34, 18, 72); c.stroke();
     c.restore();
   }
   /* the smartwatch, showing n (or dashes) */
   function drawWatch(c, x, y, n, lit) {
-    c.fillStyle = '#5a6470'; c.fillRect(x - 22, y - 92, 44, 184);
-    c.fillStyle = '#2a3038'; c.fillRect(x - 46, y - 52, 92, 104);
-    c.fillStyle = '#0e1418'; c.fillRect(x - 40, y - 46, 80, 92);
+    rect(c, '#5a6470', x - 22, y - 92, 44, 184);
+    rect(c, '#2a3038', x - 46, y - 52, 92, 104);
+    rect(c, '#0e1418', x - 40, y - 46, 80, 92);
     c.fillStyle = '#e83a4a'; ell(c, x - 22, y - 26, 6 + 2 * lit, 6 + 2 * lit);
     c.fillStyle = '#f4f4f8'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '800 34px Nunito, sans-serif'; c.fillText(n === null ? '--' : String(n), x, y + 6, 76);
@@ -179,31 +178,31 @@
   /* what they were doing, as a picture of the thing */
   function drawIcon(c, kind, x, y) {
     c.save(); c.translate(x, y);
-    c.fillStyle = '#fffaf0'; c.fillRect(-58, -58, 116, 116);
+    rect(c, '#fffaf0', -58, -58, 116, 116);
     c.strokeStyle = '#c8b898'; c.lineWidth = 3; c.strokeRect(-58, -58, 116, 116);
     if (kind === 'book') {
-      c.fillStyle = '#3a6ad0'; c.fillRect(-40, -22, 38, 50); c.fillStyle = '#d04a3a'; c.fillRect(2, -22, 38, 50);
-      c.fillStyle = '#fffaf0'; c.fillRect(-36, -18, 32, 42); c.fillRect(6, -18, 32, 42);
+      rect(c, '#3a6ad0', -40, -22, 38, 50); rect(c, '#d04a3a', 2, -22, 38, 50);
+      rect(c, '#fffaf0', -36, -18, 32, 42); c.fillRect(6, -18, 32, 42);
       c.fillStyle = '#a0a8b8'; for (var i = 0; i < 5; i++) { c.fillRect(-32, -10 + i * 7, 24, 2); c.fillRect(10, -10 + i * 7, 24, 2); }
     } else if (kind === 'shoe' || kind === 'bag') {
       if (kind === 'bag') {
-        c.fillStyle = '#e09030'; c.fillRect(-32, -26, 64, 64); c.fillStyle = '#c07020'; c.fillRect(-32, 6, 64, 8);
+        rect(c, '#e09030', -32, -26, 64, 64); rect(c, '#c07020', -32, 6, 64, 8);
         c.strokeStyle = '#a06020'; c.lineWidth = 6; c.beginPath(); c.arc(0, -26, 16, Math.PI, TAU); c.stroke();
       } else {
-        c.fillStyle = '#4a8ad0'; c.beginPath(); c.moveTo(-40, 20); c.lineTo(-40, -10); c.lineTo(-10, -12); c.lineTo(10, 6); c.lineTo(40, 10); c.lineTo(42, 22); c.lineTo(-40, 22); c.fill();
-        c.fillStyle = '#f4f4f8'; c.fillRect(-42, 20, 86, 8);
-        c.strokeStyle = '#f4f4f8'; c.lineWidth = 2; for (var j = 0; j < 3; j++) { c.beginPath(); c.moveTo(-24 + j * 8, -8); c.lineTo(-18 + j * 8, 2); c.stroke(); }
+        c.fillStyle = '#4a8ad0'; pen(c, -40, 20); c.lineTo(-40, -10); c.lineTo(-10, -12); c.lineTo(10, 6); c.lineTo(40, 10); c.lineTo(42, 22); c.lineTo(-40, 22); c.fill();
+        rect(c, '#f4f4f8', -42, 20, 86, 8);
+        c.strokeStyle = '#f4f4f8'; c.lineWidth = 2; for (var j = 0; j < 3; j++) { pen(c, -24 + j * 8, -8); c.lineTo(-18 + j * 8, 2); c.stroke(); }
       }
     } else if (kind === 'flag') {
-      c.fillStyle = '#6a7a8a'; c.fillRect(-30, -40, 5, 80);
+      rect(c, '#6a7a8a', -30, -40, 5, 80);
       c.fillStyle = '#2a2a2a'; for (var r = 0; r < 3; r++) for (var q = 0; q < 4; q++) if ((r + q) % 2 === 0) c.fillRect(-25 + q * 13, -40 + r * 12, 13, 12);
       c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; c.strokeRect(-25, -40, 52, 36);
-      c.strokeStyle = '#d04a3a'; c.lineWidth = 4; c.beginPath(); c.moveTo(-44, 34); c.lineTo(44, 34); c.stroke();
+      c.strokeStyle = '#d04a3a'; c.lineWidth = 4; pen(c, -44, 34); c.lineTo(44, 34); c.stroke();
     } else if (kind === 'pencil') {
       c.save(); c.rotate(-0.6);
-      c.fillStyle = '#f0c030'; c.fillRect(-40, -8, 64, 16); c.fillStyle = '#e8b890'; c.beginPath(); c.moveTo(24, -8); c.lineTo(40, 0); c.lineTo(24, 8); c.fill();
-      c.fillStyle = '#3a3a3a'; c.beginPath(); c.moveTo(35, -3); c.lineTo(40, 0); c.lineTo(35, 3); c.fill();
-      c.fillStyle = '#e88a9a'; c.fillRect(-48, -8, 8, 16);
+      rect(c, '#f0c030', -40, -8, 64, 16); c.fillStyle = '#e8b890'; pen(c, 24, -8); c.lineTo(40, 0); c.lineTo(24, 8); c.fill();
+      c.fillStyle = '#3a3a3a'; pen(c, 35, -3); c.lineTo(40, 0); c.lineTo(35, 3); c.fill();
+      rect(c, '#e88a9a', -48, -8, 8, 16);
       c.restore();
     } else if (kind === 'ball') {
       c.fillStyle = '#f8f8f8'; ell(c, 0, 0, 36, 36);
@@ -217,9 +216,9 @@
   /* the trace along the bottom: a spike for every beat so far */
   function drawTrace(c, t, bpm) {
     var x0 = 40, x1 = 560, y = 360, w = x1 - x0, span = 4;
-    c.fillStyle = 'rgba(14,20,24,0.9)'; c.fillRect(x0 - 10, y - 34, w + 20, 52);
+    rect(c, 'rgba(14,20,24,0.9)', x0 - 10, y - 34, w + 20, 52);
     c.strokeStyle = 'rgba(120,200,140,0.25)'; c.lineWidth = 1;
-    for (var g = 0; g <= 8; g++) { c.beginPath(); c.moveTo(x0 + g * w / 8, y - 30); c.lineTo(x0 + g * w / 8, y + 14); c.stroke(); }
+    for (var g = 0; g <= 8; g++) { pen(c, x0 + g * w / 8, y - 30); c.lineTo(x0 + g * w / 8, y + 14); c.stroke(); }
     c.strokeStyle = '#6ae08a'; c.lineWidth = 2.5; c.beginPath();
     var shown = Math.max(0, Math.min(t, span));
     for (var x = 0; x <= w; x += 2) {
@@ -254,7 +253,7 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
         c.save(); c.translate(-6, -22); c.scale(0.13, 0.13); drawHeart(c, 0, 0, 0); c.restore();
-        c.fillStyle = '#2a3038'; c.fillRect(8, -22, 10, 8); c.fillStyle = '#e83a4a'; c.fillRect(10, -20, 3, 3);
+        rect(c, '#2a3038', 8, -22, 10, 8); rect(c, '#e83a4a', 10, -20, 3, 3);
       }
       this._spr = cv;
       return cv;
@@ -273,8 +272,8 @@
         t = GG.dr.run(this, v, now, RUN, HOLD);
         if (t === null) return;
       } else if (v.last === P.id) t = RUN;
-      c.fillStyle = '#f4ece0'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#e8dcc8'; c.fillRect(0, 300, CW, 100);
+      rect(c, '#f4ece0', 0, 0, CW, CH);
+      rect(c, '#e8dcc8', 0, 300, CW, 100);
       var tb = t < 0 ? 0 : t, going = t > 0 && t < RUN, s = going ? beat(tb, P.bpm) : 0;
       drawHeart(c, 300, 176, s);
       var n = t < 0 ? null : Math.round(P.bpm * ease(t / (RUN * 0.6)));
@@ -286,7 +285,7 @@
       var G = this.got();
       if (t >= RUN) {
         var ok = G[P.id] === String(P.bpm);
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(200, 270, 200, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 200, 270, 200, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(P.bpm + ' bpm' + (ok ? '  \u2713' : '  \u2717'), 300, 287, 190);
       }
@@ -300,7 +299,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === String(o2.bpm); c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.15)'; c.fillRect(0, 0, CW, CH); }
+      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
     }
   };
   GG.pickTable(HR, {

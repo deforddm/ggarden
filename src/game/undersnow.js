@@ -40,6 +40,8 @@
    Saved: Save.data.undersnow = { peeks, done, paidDay, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var DEEP = 0.5;              // GG.Snow.level: six inches at the snow station (0.5 x 12)
   var REACH = 44, HINT = 520, HOLES = 4;
   var FIRST_PAY = 4, PAY = 1;
@@ -200,10 +202,9 @@
         var tw = 0.5 + 0.5 * Math.sin((t || 0) * 2.6 + h.i * 2);
         c.fillStyle = 'rgba(255,255,255,' + (0.45 + 0.45 * tw).toFixed(2) + ')';
         var sx = x + 9, sy = y - 8, rr = 2 + tw * 2;
-        c.beginPath();
-        c.moveTo(sx, sy - rr * 1.8); c.lineTo(sx + rr * 0.35, sy - rr * 0.35); c.lineTo(sx + rr * 1.8, sy); c.lineTo(sx + rr * 0.35, sy + rr * 0.35);
+        pen(c, sx, sy - rr * 1.8); c.lineTo(sx + rr * 0.35, sy - rr * 0.35); c.lineTo(sx + rr * 1.8, sy); c.lineTo(sx + rr * 0.35, sy + rr * 0.35);
         c.lineTo(sx, sy + rr * 1.8); c.lineTo(sx - rr * 0.35, sy + rr * 0.35); c.lineTo(sx - rr * 1.8, sy); c.lineTo(sx - rr * 0.35, sy - rr * 0.35);
-        c.closePath(); c.fill();
+        shut(c);
       }
     },
 
@@ -291,9 +292,9 @@
       /* the sky and the top of the snow */
       var sky = g.createLinearGradient(0, 0, 0, SNOW_TOP);
       sky.addColorStop(0, '#c6dcef'); sky.addColorStop(1, '#e8f1f9');
-      g.fillStyle = sky; g.fillRect(0, 0, CW, SNOW_TOP);
+      rect(g, sky, 0, 0, CW, SNOW_TOP);
       /* the snow, in its layers, one for each snowfall */
-      g.fillStyle = '#fbfdff'; g.fillRect(0, SNOW_TOP, CW, GAP_TOP - SNOW_TOP);
+      rect(g, '#fbfdff', 0, SNOW_TOP, CW, GAP_TOP - SNOW_TOP);
       g.strokeStyle = 'rgba(160,185,215,0.35)'; g.lineWidth = 2;
       for (i = 1; i <= 4; i++) {
         y = SNOW_TOP + (GAP_TOP - SNOW_TOP) * i / 5;
@@ -307,10 +308,9 @@
       var gap = g.createLinearGradient(0, GAP_TOP - 20, 0, GROUND);
       gap.addColorStop(0, 'rgba(200,215,235,1)'); gap.addColorStop(0.3, '#9fb3cc'); gap.addColorStop(1, '#7f93ad');
       g.fillStyle = gap;
-      g.beginPath();
-      g.moveTo(0, GROUND);
+      pen(g, 0, GROUND);
       for (x = 0; x <= CW; x += 12) g.lineTo(x, GAP_TOP + 8 + Math.sin(x / 33 + 1) * 5 + Math.sin(x / 11) * 2);
-      g.lineTo(CW, GROUND); g.closePath(); g.fill();
+      g.lineTo(CW, GROUND); shut(g);
       g.strokeStyle = '#8aa06a'; g.lineWidth = 2; g.lineCap = 'round';
       g.beginPath();
       for (x = 14; x < CW; x += 23) {
@@ -320,23 +320,22 @@
       g.stroke();
       /* the tunnels, along the bottom of the snow */
       g.strokeStyle = 'rgba(98,118,148,0.55)'; g.lineWidth = 22;
-      g.beginPath();
-      g.moveTo(40, GAP_TOP + 18);
+      pen(g, 40, GAP_TOP + 18);
       g.bezierCurveTo(160, GAP_TOP - 6, 240, GAP_TOP + 30, v.shaftX, GAP_TOP + 6);
       g.bezierCurveTo(400, GAP_TOP - 14, 480, GAP_TOP + 26, 570, GAP_TOP + 10);
       g.stroke();
       /* the frozen ground, with a stone or two */
-      g.fillStyle = '#6d5440'; g.fillRect(0, GROUND, CW, CH - GROUND);
+      rect(g, '#6d5440', 0, GROUND, CW, CH - GROUND);
       g.fillStyle = '#5b4535';
       for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse((i * 71 + 30) % CW, GROUND + 14 + (i % 3) * 8, 9, 5, 0, 0, Math.PI * 2); g.fill(); }
-      g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(0, GROUND, CW, 3);
+      rect(g, 'rgba(255,255,255,0.18)', 0, GROUND, CW, 3);
       /* the air shaft she looked down */
       var sx = v.shaftX;
       g.fillStyle = 'rgba(98,118,148,0.5)';
-      g.beginPath(); g.moveTo(sx - SHAFT_W / 2, SNOW_TOP); g.lineTo(sx + SHAFT_W / 2, SNOW_TOP);
+      pen(g, sx - SHAFT_W / 2, SNOW_TOP); g.lineTo(sx + SHAFT_W / 2, SNOW_TOP);
       g.quadraticCurveTo(sx + SHAFT_W / 2 + 6, (SNOW_TOP + GAP_TOP) / 2, sx + SHAFT_W / 2, GAP_TOP + 4);
       g.lineTo(sx - SHAFT_W / 2, GAP_TOP + 4); g.quadraticCurveTo(sx - SHAFT_W / 2 - 6, (SNOW_TOP + GAP_TOP) / 2, sx - SHAFT_W / 2, SNOW_TOP);
-      g.closePath(); g.fill();
+      shut(g);
       g.fillStyle = '#3a4c6c';
       g.beginPath(); g.ellipse(sx, SNOW_TOP + 1, SHAFT_W / 2 + 2, 5, 0, 0, Math.PI * 2); g.fill();
       /* two thermometers: up in the air, and down under the snow */
@@ -392,7 +391,7 @@
       g.beginPath(); g.ellipse(0, 0, 19, 11, 0, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.ellipse(14, -2, 9, 8, 0, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#6e5a48'; g.lineWidth = 2.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-18, 2); g.lineTo(-26, 5); g.stroke();
+      pen(g, -18, 2); g.lineTo(-26, 5); g.stroke();
       g.fillStyle = '#8a7360';
       g.beginPath(); g.ellipse(-2, 3, 12, 5, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#5a4838';
@@ -405,7 +404,7 @@
     mouse: function (g, x, y, flip) {
       g.save(); g.translate(x, y); if (flip) g.scale(-1, 1);
       g.strokeStyle = '#a07d5e'; g.lineWidth = 1.8; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-14, 3); g.quadraticCurveTo(-30, 10, -38, 0); g.stroke();
+      pen(g, -14, 3); g.quadraticCurveTo(-30, 10, -38, 0); g.stroke();
       g.fillStyle = '#a5815f';
       g.beginPath(); g.ellipse(0, 0, 15, 9, -0.05, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.ellipse(13, -3, 8, 6.5, 0, 0, Math.PI * 2); g.fill();
@@ -422,10 +421,10 @@
     shrew: function (g, x, y, flip) {
       g.save(); g.translate(x, y); if (flip) g.scale(-1, 1);
       g.strokeStyle = '#4a4a50'; g.lineWidth = 2; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-12, 2); g.lineTo(-24, 3); g.stroke();
+      pen(g, -12, 2); g.lineTo(-24, 3); g.stroke();
       g.fillStyle = '#4f4f57';
       g.beginPath(); g.ellipse(0, 0, 13, 7.5, 0, 0, Math.PI * 2); g.fill();
-      g.beginPath(); g.moveTo(8, -6); g.quadraticCurveTo(22, -3, 25, 1); g.quadraticCurveTo(20, 5, 8, 5); g.closePath(); g.fill();
+      pen(g, 8, -6); g.quadraticCurveTo(22, -3, 25, 1); g.quadraticCurveTo(20, 5, 8, 5); shut(g);
       g.fillStyle = '#d29a9a';
       g.beginPath(); g.arc(25, 1, 1.5, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#16161a';

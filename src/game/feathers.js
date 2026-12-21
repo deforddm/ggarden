@@ -57,6 +57,8 @@
 */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 46, HINT = 380, PAY_NEW = 3, PAY = 1, ALL_PAY = 5;
   var CW = 600, CH = 380;
@@ -229,7 +231,7 @@
       var w1 = (GG.hash2(i, 5, 6501) - 0.5) * 0.5;
       c.strokeStyle = i % 3 ? 'rgba(226,222,214,0.9)' : 'rgba(200,196,188,0.85)';
       c.lineWidth = fine ? 1.6 : 1;
-      c.beginPath(); c.moveTo(sx, sy);
+      pen(c, sx, sy);
       c.bezierCurveTo(Math.cos(a + w1) * len * 0.4, Math.sin(a + w1) * len * 0.4, Math.cos(a - w1) * len * 0.75, Math.sin(a - w1) * len * 0.75, Math.cos(a) * len, Math.sin(a) * len);
       c.stroke();
       if (fine) {
@@ -237,13 +239,13 @@
         for (var k = 1; k < 4; k++) {
           var p = k / 4, px = Math.cos(a) * len * p, py = Math.sin(a) * len * p;
           c.lineWidth = 0.8;
-          c.beginPath(); c.moveTo(px, py); c.lineTo(px + Math.cos(a + 0.9) * R * 0.08, py + Math.sin(a + 0.9) * R * 0.08);
+          pen(c, px, py); c.lineTo(px + Math.cos(a + 0.9) * R * 0.08, py + Math.sin(a + 0.9) * R * 0.08);
           c.moveTo(px, py); c.lineTo(px + Math.cos(a - 0.9) * R * 0.08, py + Math.sin(a - 0.9) * R * 0.08); c.stroke();
         }
       }
     }
     c.strokeStyle = '#e8e2d4'; c.lineWidth = fine ? 3 : 1.5;
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(R * 0.22, R * 0.22); c.stroke();
+    pen(c, 0, 0); c.lineTo(R * 0.22, R * 0.22); c.stroke();
   }
   function outline(c, S, L, side) {
     var N = 36, i, t;
@@ -257,9 +259,9 @@
     var S = shapeOf(kind), side, i, t;
     /* the vane: a flat fill first, then the barbs over it */
     c.fillStyle = colourAt(kind, S.quill + 0.08, -1, 0.5);
-    c.beginPath(); outline(c, S, L, -1); c.lineTo(L, 0); c.closePath(); c.fill();
+    c.beginPath(); outline(c, S, L, -1); c.lineTo(L, 0); shut(c);
     c.fillStyle = colourAt(kind, S.quill + 0.08, 1, 0.5);
-    c.beginPath(); outline(c, S, L, 1); c.lineTo(L, 0); c.closePath(); c.fill();
+    c.beginPath(); outline(c, S, L, 1); c.lineTo(L, 0); shut(c);
     var N = fine ? Math.max(64, Math.round(L / 2.6)) : Math.max(10, Math.round(L / 3)), slant = F.type === 'body' ? 0.1 : 0.07;
     c.lineCap = 'butt';
     for (side = -1; side <= 1; side += 2) {
@@ -269,7 +271,7 @@
         if (we <= 0.001) continue;
         c.strokeStyle = colourAt(kind, t, side, n);
         c.lineWidth = Math.max(1, (L / N) * 1.5);
-        c.beginPath(); c.moveTo(t * L, 0); c.lineTo(te * L, side * we * L); c.stroke();
+        pen(c, t * L, 0); c.lineTo(te * L, side * we * L); c.stroke();
       }
     }
     if (fine) {
@@ -281,7 +283,7 @@
           var te2 = Math.min(0.999, t + slant), we2 = widthAt(S, side, te2);
           if (we2 <= 0.001) continue;
           c.strokeStyle = i % 4 ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.13)';
-          c.beginPath(); c.moveTo(t * L, side * 1.5); c.lineTo(te2 * L, side * we2 * L * 0.98); c.stroke();
+          pen(c, t * L, side * 1.5); c.lineTo(te2 * L, side * we2 * L * 0.98); c.stroke();
         }
       }
     }
@@ -299,7 +301,7 @@
         side = i % 2 ? 1 : -1; t = 0.35 + i * 0.17;
         var w2 = widthAt(S, side, t + slant);
         if (w2 < 0.02) continue;
-        c.beginPath(); c.moveTo(t * L + 2, side * 2); c.lineTo((t + slant) * L, side * w2 * L); c.stroke();
+        pen(c, t * L + 2, side * 2); c.lineTo((t + slant) * L, side * w2 * L); c.stroke();
       }
     }
     /* fluff at the base */
@@ -311,7 +313,7 @@
       var fl = L * (F.type === 'body' ? 0.2 : 0.07) * (0.6 + GG.hash2(i, 2, 6503) * 0.5);
       c.strokeStyle = kind === 'robin_body' ? 'rgba(170,164,158,0.8)' : kind === 'magpie_tail' ? 'rgba(60,64,70,0.7)' : 'rgba(225,218,205,0.7)';
       c.lineWidth = fine ? 1.2 : 0.8;
-      c.beginPath(); c.moveTo(t * L, 0);
+      pen(c, t * L, 0);
       c.quadraticCurveTo(t * L + fl * 0.3, side * fl * 0.7, t * L + fl * 0.5 + (GG.hash2(i, 3, 6503) - 0.5) * fl * 0.6, side * fl);
       c.stroke();
     }
@@ -321,21 +323,21 @@
       for (i = 0; i < 40; i++) {
         t = 0.2 + 0.68 * i / 40;
         var wl = widthAt(S, -1, t) * L;
-        c.beginPath(); c.moveTo(t * L, -wl); c.lineTo(t * L + 5, -wl - 4); c.stroke();
+        pen(c, t * L, -wl); c.lineTo(t * L + 5, -wl - 4); c.stroke();
       }
       c.strokeStyle = 'rgba(230,214,190,0.7)';
       for (i = 0; i < 70; i++) {
         t = 0.2 + 0.75 * i / 70;
         var wt = widthAt(S, 1, t) * L;
-        c.beginPath(); c.moveTo(t * L, wt - 1); c.lineTo(t * L + 3, wt + 4 + GG.hash2(i, 9, 6504) * 3); c.stroke();
+        pen(c, t * L, wt - 1); c.lineTo(t * L + 3, wt + 4 + GG.hash2(i, 9, 6504) * 3); c.stroke();
       }
     }
     /* the shaft, and the bare quill at the base */
     c.strokeStyle = rachisOf(kind); c.lineCap = 'round';
     c.lineWidth = fine ? Math.max(2, L * 0.012) : Math.max(1, L * 0.03);
-    c.beginPath(); c.moveTo(S.quill * L * 0.5, 0); c.lineTo(L * 0.985, 0); c.stroke();
+    pen(c, S.quill * L * 0.5, 0); c.lineTo(L * 0.985, 0); c.stroke();
     c.strokeStyle = '#ece6d8'; c.lineWidth = fine ? Math.max(2.4, L * 0.016) : Math.max(1.2, L * 0.035);
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(S.quill * L, 0); c.stroke();
+    pen(c, 0, 0); c.lineTo(S.quill * L, 0); c.stroke();
   }
   GG.paintFeather = paint;
 
@@ -495,8 +497,8 @@
         var g = 0.5 + 0.5 * Math.sin((GG.Time && GG.Time.minutes || 0) * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g * 0.5).toFixed(2) + ')';
         var sx = x + 12, sy = y - 16;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -676,7 +678,7 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#8fbf62'); g.addColorStop(1, '#6ea84a');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       /* the stone foot of the bird bath, top left */
       c.fillStyle = '#c9c6bd';
       c.beginPath(); c.ellipse(36, -6, 120, 64, 0, 0, TAU); c.fill();
@@ -689,7 +691,7 @@
         var gx = GG.hash2(i, 1, 6506) * CW, gy = 20 + GG.hash2(i, 2, 6506) * (CH - 10), gl = 8 + GG.hash2(i, 3, 6506) * 14;
         c.strokeStyle = i % 3 ? 'rgba(70,120,40,0.55)' : 'rgba(150,200,100,0.55)';
         c.lineWidth = 2;
-        c.beginPath(); c.moveTo(gx, gy); c.quadraticCurveTo(gx + 2, gy - gl * 0.6, gx + (GG.hash2(i, 4, 6506) - 0.5) * 10, gy - gl); c.stroke();
+        pen(c, gx, gy); c.quadraticCurveTo(gx + 2, gy - gl * 0.6, gx + (GG.hash2(i, 4, 6506) - 0.5) * 10, gy - gl); c.stroke();
       }
       var kind = v.kind, F = FEATHERS[kind];
       c.save();
@@ -706,7 +708,7 @@
         c.save(); c.translate(5, 8); c.globalAlpha = 0.2;
         var S = shapeOf(kind);
         c.fillStyle = '#20301a';
-        c.beginPath(); outline(c, S, L, -1); c.lineTo(L, 0); outline(c, S, L, 1); c.lineTo(L, 0); c.closePath(); c.fill();
+        c.beginPath(); outline(c, S, L, -1); c.lineTo(L, 0); outline(c, S, L, 1); c.lineTo(L, 0); shut(c);
         c.restore();
         paint(c, kind, L, true);
       }

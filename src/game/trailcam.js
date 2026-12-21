@@ -51,6 +51,8 @@
      { got: { id: 1 }, k: dayKey, set: [{ id, m }], i, res: { n: 0|1 }, all, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 54, HINT = 520, PAY = 1, ALL_PAY = 3;
   var FLORA = { flower: 1, grassTuft: 1, clover: 1 };
@@ -491,9 +493,9 @@
       g.addColorStop(0, snowy ? '#e4ebef' : '#86a75a');
       g.addColorStop(1, snowy ? '#f4f8fa' : '#9bb86b');
       c.fillStyle = g;
-      c.beginPath(); c.moveTo(0, 150);
+      pen(c, 0, 150);
       for (var x = 0; x <= CW; x += 30) c.lineTo(x, 140 + Math.sin(x * 0.02 + seed) * 8);
-      c.lineTo(CW, CH); c.lineTo(0, CH); c.closePath(); c.fill();
+      c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
       /* a fallen log */
       c.fillStyle = '#6a4b2e';
       GG.roundRect(c, 40, 262, 190, 30, 14); c.fill();
@@ -540,20 +542,20 @@
         /* infrared: no colour, bright in the middle where the light falls,
            dark round the edges, and a little grain */
         c.globalCompositeOperation = 'saturation';
-        c.fillStyle = '#808080'; c.fillRect(0, 0, CW, CH);
+        rect(c, '#808080', 0, 0, CW, CH);
         c.globalCompositeOperation = 'source-over';
         var gr = c.createRadialGradient(CW / 2, CH * 0.62, 40, CW / 2, CH * 0.62, CW * 0.62);
         gr.addColorStop(0, 'rgba(255,255,255,0.12)');
         gr.addColorStop(0.55, 'rgba(0,0,0,0.25)');
         gr.addColorStop(1, 'rgba(0,0,0,0.8)');
-        c.fillStyle = gr; c.fillRect(0, 0, CW, CH);
+        rect(c, gr, 0, 0, CW, CH);
         c.fillStyle = 'rgba(255,255,255,0.18)';
         for (var k = 0; k < 220; k++) c.fillRect(h(seed, k, 7461) * CW, h(seed, k, 7462) * CH, 1.4, 1.4);
       } else if (Math.abs(p.m - Y.rise) < 50 || Math.abs(p.m - Y.set) < 50) {
-        c.fillStyle = 'rgba(60,70,110,0.28)'; c.fillRect(0, 0, CW, CH);   // dim, just after dawn or before dusk
+        rect(c, 'rgba(60,70,110,0.28)', 0, 0, CW, CH);   // dim, just after dawn or before dusk
       }
       /* the stamp along the bottom */
-      c.fillStyle = 'rgba(0,0,0,0.78)'; c.fillRect(0, CH - BAR, CW, BAR);
+      rect(c, 'rgba(0,0,0,0.78)', 0, CH - BAR, CW, BAR);
       c.fillStyle = '#fff'; c.font = '800 14px ui-monospace, Menlo, Consolas, monospace'; c.textBaseline = 'middle';
       var dt = D.y ? D.y[2] + ' ' + MON[D.y[1] - 1] + ' ' + D.y[0] : '';
       c.textAlign = 'left'; c.fillText('TRAIL CAM 1', 12, CH - BAR / 2);

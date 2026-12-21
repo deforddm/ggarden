@@ -69,6 +69,8 @@
    offered, and their pages say why. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   var TARGET = 5;              // how many animals are about at once
   var NUDGE = 0.55;            // how much the ring slips back per second of moving
@@ -1687,12 +1689,10 @@
 
       /* reins, from her hands forward to the horse's head */
       c.strokeStyle = 'rgba(60,44,30,0.85)'; c.lineWidth = 1.4; c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(px - 5, py - 12);
+      pen(c, px - 5, py - 12);
       c.quadraticCurveTo(px + dir * 13, py - 8, px + dir * 22, py - 13 + this._lift() * 0.5);
       c.stroke();
-      c.beginPath();
-      c.moveTo(px + 5, py - 12);
+      pen(c, px + 5, py - 12);
       c.quadraticCurveTo(px + dir * 15, py - 6, px + dir * 22, py - 11 + this._lift() * 0.5);
       c.stroke();
 
@@ -1704,7 +1704,7 @@
       c.fillStyle = 'rgba(255,255,255,0.22)';
       c.beginPath(); c.ellipse(hx - dir * 2.6, hy - 4.4, 4.2, 2.2, 0, 0, Math.PI * 2); c.fill();
       c.strokeStyle = 'rgba(40,48,66,0.9)'; c.lineWidth = 1.1;
-      c.beginPath(); c.moveTo(hx - 8, hy + 1); c.lineTo(hx - 3, hy + 7);
+      pen(c, hx - 8, hy + 1); c.lineTo(hx - 3, hy + 7);
       c.lineTo(hx + 3, hy + 7); c.lineTo(hx + 8, hy + 1); c.stroke();
       void def;
     },
@@ -1763,11 +1763,10 @@
     },
 
     heart: function (c, x, y, s) {
-      c.beginPath();
-      c.moveTo(x, y + s * 0.9);
+      pen(c, x, y + s * 0.9);
       c.bezierCurveTo(x - s * 1.5, y - s * 0.3, x - s * 0.55, y - s * 1.3, x, y - s * 0.4);
       c.bezierCurveTo(x + s * 0.55, y - s * 1.3, x + s * 1.5, y - s * 0.3, x, y + s * 0.9);
-      c.closePath(); c.fill();
+      shut(c);
     }
   };
 

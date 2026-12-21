@@ -38,7 +38,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the cone in a bottle (315 garden frames) */
@@ -329,18 +329,18 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 21, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-17, -18, 3, 20); c.fillRect(14, -18, 3, 20);
-        c.fillStyle = '#a87c50'; c.fillRect(-20, -22, 40, 5);
-        c.fillStyle = '#c49a68'; c.fillRect(-20, -22, 40, 1.6);
+        rect(c, '#8a6440', -17, -18, 3, 20); c.fillRect(14, -18, 3, 20);
+        rect(c, '#a87c50', -20, -22, 40, 5);
+        rect(c, '#c49a68', -20, -22, 40, 1.6);
         /* the prism on its little stand */
-        c.fillStyle = '#7a5434'; c.fillRect(-11, -26, 2, 4); c.fillRect(-5, -26, 2, 4);
-        c.fillStyle = 'rgba(200,232,248,0.85)'; c.beginPath(); c.moveTo(-7, -40); c.lineTo(-14, -26); c.lineTo(0, -26); c.closePath(); c.fill();
+        rect(c, '#7a5434', -11, -26, 2, 4); c.fillRect(-5, -26, 2, 4);
+        c.fillStyle = 'rgba(200,232,248,0.85)'; pen(c, -7, -40); c.lineTo(-14, -26); c.lineTo(0, -26); shut(c);
         c.strokeStyle = 'rgba(120,170,200,0.95)'; c.lineWidth = 0.9; c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-8, -36); c.lineTo(-12, -28); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 0.8; pen(c, -8, -36); c.lineTo(-12, -28); c.stroke();
         /* the card on its easel, with a little rainbow on it */
-        c.strokeStyle = '#7a5434'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(8, -22); c.lineTo(11, -50); c.lineTo(16, -22); c.stroke();
-        c.fillStyle = '#fbfaf4'; c.fillRect(5, -48, 13, 18);
-        for (i = 0; i < COLS.length; i++) { c.fillStyle = COLS[i]; c.fillRect(7, -45 + i * 1.6, 9, 1.7); }
+        c.strokeStyle = '#7a5434'; c.lineWidth = 1.4; pen(c, 8, -22); c.lineTo(11, -50); c.lineTo(16, -22); c.stroke();
+        rect(c, '#fbfaf4', 5, -48, 13, 18);
+        for (i = 0; i < COLS.length; i++) { rect(c, COLS[i], 7, -45 + i * 1.6, 9, 1.7); }
       }
       this._spr = cv;
       return cv;
@@ -354,8 +354,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x - 7, sy = y - 46;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -503,7 +503,7 @@
       if (sun) { g.addColorStop(0, '#bfe4f8'); g.addColorStop(1, '#eef6ea'); }
       else if (T.rain || T.snow) { g.addColorStop(0, '#a8b4c0'); g.addColorStop(1, '#d8dcdc'); }
       else { g.addColorStop(0, '#2a3458'); g.addColorStop(1, '#4a5470'); }
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       if (sun) {
         /* a low sun, at the far end of the beam */
         var sx = BX - 16, sy = BY - 16 * BDY / BDX;
@@ -511,7 +511,7 @@
         c.fillStyle = '#ffe070'; ell(c, sx, sy, 30, 30);
       } else if (T.rain) {
         c.strokeStyle = 'rgba(240,245,250,0.7)'; c.lineWidth = 1.4;
-        for (i = 0; i < 40; i++) { var rx = (i * 61 + t * 50) % CW, ry = (i * 47 + t * 300) % (CH - 40); c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 10); c.stroke(); }
+        for (i = 0; i < 40; i++) { var rx = (i * 61 + t * 50) % CW, ry = (i * 47 + t * 300) % (CH - 40); pen(c, rx, ry); c.lineTo(rx - 3, ry + 10); c.stroke(); }
       } else if (T.snow) {
         c.fillStyle = 'rgba(255,255,255,0.95)';
         for (i = 0; i < 46; i++) ell(c, (i * 67 + Math.sin(t + i) * 8) % CW, (i * 37 + t * 26) % (CH - 40), 2.4, 2.4);
@@ -521,30 +521,30 @@
         c.fillStyle = '#f4f0d8'; ell(c, 420, 52, 18, 18);
       }
       /* the table */
-      c.fillStyle = '#a87c50'; c.fillRect(0, CH - 40, CW, 40);
-      c.fillStyle = '#c49a68'; c.fillRect(0, CH - 40, CW, 4);
+      rect(c, '#a87c50', 0, CH - 40, CW, 40);
+      rect(c, '#c49a68', 0, CH - 40, CW, 4);
       var th = v.th * Math.PI / 180, V = verts(th), R = sun ? rays(th) : null, ok = sun && caught(th);
       /* the card on its easel */
       c.strokeStyle = '#7a5434'; c.lineWidth = 5;
-      c.beginPath(); c.moveTo(KX + 6, CH - 40); c.lineTo(KX + 22, KY0 - 14); c.lineTo(KX + 40, CH - 40); c.stroke();
-      c.fillStyle = sun ? '#fbfaf4' : T.rain || T.snow ? '#e4e4de' : '#9ea4b8'; c.fillRect(KX, KY0, 44, KY1 - KY0);
+      pen(c, KX + 6, CH - 40); c.lineTo(KX + 22, KY0 - 14); c.lineTo(KX + 40, CH - 40); c.stroke();
+      rect(c, sun ? '#fbfaf4' : T.rain || T.snow ? '#e4e4de' : '#9ea4b8', KX, KY0, 44, KY1 - KY0);
       c.strokeStyle = 'rgba(120,110,90,0.6)'; c.lineWidth = 1.5; c.strokeRect(KX, KY0, 44, KY1 - KY0);
       /* the stand: a little wooden table, and a post up to the pin the prism turns on */
-      c.fillStyle = '#7a5434'; c.fillRect(PCX - 22, CH - 40 - 16, 6, 16); c.fillRect(PCX + 16, CH - 40 - 16, 6, 16); c.fillRect(PCX - 26, CH - 58, 52, 5);
-      c.fillStyle = '#6a4a2c'; c.fillRect(PCX - 3, PCY, 6, CH - 58 - PCY);
+      rect(c, '#7a5434', PCX - 22, CH - 40 - 16, 6, 16); c.fillRect(PCX + 16, CH - 40 - 16, 6, 16); c.fillRect(PCX - 26, CH - 58, 52, 5);
+      rect(c, '#6a4a2c', PCX - 3, PCY, 6, CH - 58 - PCY);
       c.fillStyle = '#b89a5a'; ell(c, PCX, PCY, 5, 5);
       if (sun) {
         /* the white beam of sunshine, up to the glass */
         var p0 = R[0].pts[0], p1 = R[0].pts[1];
         c.strokeStyle = 'rgba(255,252,220,0.75)'; c.lineWidth = 9; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+        pen(c, p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
         c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 3; c.stroke();
         /* the colours inside the glass, and spreading out after it */
         c.lineCap = 'butt';
         for (i = 0; i < R.length; i++) {
           var P = R[i].pts;
           c.strokeStyle = COLS[i]; c.globalAlpha = 0.7; c.lineWidth = 1.6;
-          c.beginPath(); c.moveTo(P[1][0], P[1][1]);
+          pen(c, P[1][0], P[1][1]);
           for (var k = 2; k < P.length; k++) c.lineTo(P[k][0], P[k][1]);
           c.stroke();
         }
@@ -565,7 +565,7 @@
         for (i = 0; i < nE; i++) {
           var a = ends[i], b = ends[i + 1];
           c.fillStyle = COLS[i];
-          c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[2], a[3]); c.lineTo(b[2], b[3]); c.lineTo(b[0], b[1]); c.closePath(); c.fill();
+          pen(c, a[0], a[1]); c.lineTo(a[2], a[3]); c.lineTo(b[2], b[3]); c.lineTo(b[0], b[1]); shut(c);
           /* the colours lying along the table where they land */
           if (Math.abs(a[3] - TOP) < 0.5 && Math.abs(b[3] - TOP) < 0.5) c.fillRect(Math.min(a[2], b[2]), TOP, Math.abs(b[2] - a[2]) + 0.6, 4);
         }
@@ -575,7 +575,7 @@
           var ys = R.map(function (r) { return onCard(r); });
           for (i = 0; i < ys.length; i++) {
             var y0 = i ? (ys[i - 1] + ys[i]) / 2 : ys[0] - (ys[1] - ys[0]) / 2, y1 = i < ys.length - 1 ? (ys[i] + ys[i + 1]) / 2 : ys[i] + (ys[i] - ys[i - 1]) / 2;
-            c.fillStyle = COLS[i]; c.fillRect(KX + 1, Math.min(y0, y1), 42, Math.abs(y1 - y0) + 0.6);
+            rect(c, COLS[i], KX + 1, Math.min(y0, y1), 42, Math.abs(y1 - y0) + 0.6);
           }
           var tw = 0.5 + 0.5 * Math.sin(t * 4);
           c.fillStyle = 'rgba(255,255,255,' + (0.5 + 0.5 * tw).toFixed(2) + ')';
@@ -584,12 +584,12 @@
       }
       /* the glass prism */
       c.fillStyle = 'rgba(205,232,248,0.55)';
-      c.beginPath(); c.moveTo(V[0][0], V[0][1]); c.lineTo(V[1][0], V[1][1]); c.lineTo(V[2][0], V[2][1]); c.closePath(); c.fill();
+      pen(c, V[0][0], V[0][1]); c.lineTo(V[1][0], V[1][1]); c.lineTo(V[2][0], V[2][1]); shut(c);
       c.strokeStyle = 'rgba(110,160,190,0.95)'; c.lineWidth = 2.5; c.lineJoin = 'round'; c.stroke();
       /* a shine on the glass, just inside one face */
       var gx = (PCX - (V[0][0] + V[1][0]) / 2) * 0.16, gy = (PCY - (V[0][1] + V[1][1]) / 2) * 0.16;
       c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1.5; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(V[0][0] + (V[1][0] - V[0][0]) * 0.25 + gx, V[0][1] + (V[1][1] - V[0][1]) * 0.25 + gy); c.lineTo(V[0][0] + (V[1][0] - V[0][0]) * 0.5 + gx, V[0][1] + (V[1][1] - V[0][1]) * 0.5 + gy); c.stroke();
+      pen(c, V[0][0] + (V[1][0] - V[0][0]) * 0.25 + gx, V[0][1] + (V[1][1] - V[0][1]) * 0.25 + gy); c.lineTo(V[0][0] + (V[1][0] - V[0][0]) * 0.5 + gx, V[0][1] + (V[1][1] - V[0][1]) * 0.5 + gy); c.stroke();
       c.lineCap = 'butt';
     },
     bind: function () {

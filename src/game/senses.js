@@ -57,6 +57,8 @@
    'smell' or 'touch'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, dot = GG.dr.dot;
 
   var TAU = Math.PI * 2;
@@ -138,8 +140,8 @@
     'Many male moths have feathery antennae that catch a female\u2019s scent on the air. They have been known to find one five miles (about 8 kilometres) away.'
   ];
 
-  function poly(c, P) { c.beginPath(); c.moveTo(P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); c.closePath(); c.fill(); }
-  function line(c, x0, y0, x1, y1) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
+  function line(c, x0, y0, x1, y1) { pen(c, x0, y0); c.lineTo(x1, y1); c.stroke(); }
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
   function senseOf(id) { for (var i = 0; i < SENSES.length; i++) if (SENSES[i].id === id) return SENSES[i]; return SENSES[0]; }
@@ -155,8 +157,8 @@
   }
 
   /* ---------- the pieces ---------- */
-  function sky(c, top, bot) { var g = c.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(0, 0, CW, CH); }
-  function ground(c, y, col) { c.fillStyle = col || '#7ab84a'; c.fillRect(0, y, CW, CH - y); }
+  function sky(c, top, bot) { var g = c.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, top); g.addColorStop(1, bot); rect(c, g, 0, 0, CW, CH); }
+  function ground(c, y, col) { rect(c, col || '#7ab84a', 0, y, CW, CH - y); }
   function stars(c, n) { c.fillStyle = 'rgba(255,255,230,0.8)'; c.beginPath(); for (var i = 0; i < n; i++) dot(c, hz(i, 1) * CW, hz(i, 2) * 220, 1.2, 1.2); c.fill(); }
   /* arcs spreading out from a point, as sound; dir is the way they travel */
   function waves(c, x, y, dir, t, col, n, spread) {
@@ -191,34 +193,34 @@
   function label(c, text, x, y) {
     c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     var w = c.measureText(text).width + 16;
-    c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(x - w / 2, y - 13, w, 26);
+    rect(c, 'rgba(255,255,255,0.94)', x - w / 2, y - 13, w, 26);
     c.fillStyle = '#3a3a28'; c.fillText(text, x, y);
   }
   /* the four sense cards */
   function eye(c, x, y, s, look) {
     c.fillStyle = '#ffffff'; c.strokeStyle = '#4a4a5a'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(x - 40 * s, y); c.quadraticCurveTo(x, y - 30 * s, x + 40 * s, y); c.quadraticCurveTo(x, y + 30 * s, x - 40 * s, y); c.closePath(); c.fill(); c.stroke();
+    pen(c, x - 40 * s, y); c.quadraticCurveTo(x, y - 30 * s, x + 40 * s, y); c.quadraticCurveTo(x, y + 30 * s, x - 40 * s, y); shut(c); c.stroke();
     c.fillStyle = '#4a8ac8'; ell(c, x + (look || 0) * 6 * s, y, 13 * s, 13 * s);
     c.fillStyle = '#1a1a2a'; ell(c, x + (look || 0) * 6 * s, y, 6 * s, 6 * s);
     c.fillStyle = '#ffffff'; ell(c, x + (look || 0) * 6 * s - 4 * s, y - 4 * s, 2.5 * s, 2.5 * s);
   }
   function ear(c, x, y, s) {
     c.fillStyle = '#f0c8a8'; c.strokeStyle = '#a87858'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(x - 6 * s, y + 34 * s); c.bezierCurveTo(x - 30 * s, y + 20 * s, x - 34 * s, y - 40 * s, x, y - 40 * s);
+    pen(c, x - 6 * s, y + 34 * s); c.bezierCurveTo(x - 30 * s, y + 20 * s, x - 34 * s, y - 40 * s, x, y - 40 * s);
     c.bezierCurveTo(x + 30 * s, y - 40 * s, x + 26 * s, y - 6 * s, x + 10 * s, y + 8 * s); c.bezierCurveTo(x + 2 * s, y + 18 * s, x + 6 * s, y + 34 * s, x - 6 * s, y + 34 * s); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(x - 4 * s, y + 10 * s); c.bezierCurveTo(x - 16 * s, y - 6 * s, x - 10 * s, y - 26 * s, x + 4 * s, y - 24 * s); c.bezierCurveTo(x + 14 * s, y - 22 * s, x + 12 * s, y - 8 * s, x + 4 * s, y - 4 * s); c.stroke();
+    pen(c, x - 4 * s, y + 10 * s); c.bezierCurveTo(x - 16 * s, y - 6 * s, x - 10 * s, y - 26 * s, x + 4 * s, y - 24 * s); c.bezierCurveTo(x + 14 * s, y - 22 * s, x + 12 * s, y - 8 * s, x + 4 * s, y - 4 * s); c.stroke();
   }
   function nose(c, x, y, s) {
     c.fillStyle = '#f0c8a8'; c.strokeStyle = '#a87858'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(x, y - 40 * s); c.quadraticCurveTo(x + 6 * s, y, x + 22 * s, y + 18 * s); c.quadraticCurveTo(x + 14 * s, y + 28 * s, x - 4 * s, y + 24 * s); c.lineTo(x - 10 * s, y + 24 * s); c.lineTo(x - 10 * s, y - 40 * s); c.closePath(); c.fill(); c.stroke();
+    pen(c, x, y - 40 * s); c.quadraticCurveTo(x + 6 * s, y, x + 22 * s, y + 18 * s); c.quadraticCurveTo(x + 14 * s, y + 28 * s, x - 4 * s, y + 24 * s); c.lineTo(x - 10 * s, y + 24 * s); c.lineTo(x - 10 * s, y - 40 * s); shut(c); c.stroke();
     c.fillStyle = '#a87858'; ell(c, x + 6 * s, y + 20 * s, 5 * s, 3 * s);
   }
   function hand(c, x, y, s) {
     c.fillStyle = '#f0c8a8'; c.strokeStyle = '#a87858'; c.lineWidth = 2.5;
-    c.beginPath(); c.moveTo(x - 22 * s, y + 40 * s); c.lineTo(x - 24 * s, y); c.lineTo(x + 22 * s, y); c.lineTo(x + 20 * s, y + 40 * s); c.closePath(); c.fill(); c.stroke();
+    pen(c, x - 22 * s, y + 40 * s); c.lineTo(x - 24 * s, y); c.lineTo(x + 22 * s, y); c.lineTo(x + 20 * s, y + 40 * s); shut(c); c.stroke();
     var F = [[-18, -30, 7], [-6, -40, 7], [6, -40, 7], [18, -32, 7]];
     for (var i = 0; i < F.length; i++) { c.beginPath(); c.rect(x + (F[i][0] - F[i][2] / 2) * s, y + F[i][1] * s, F[i][2] * s, -F[i][1] * s + 4 * s); c.fill(); c.stroke(); }
-    c.beginPath(); c.moveTo(x + 22 * s, y + 16 * s); c.lineTo(x + 38 * s, y - 2 * s); c.lineTo(x + 32 * s, y - 8 * s); c.lineTo(x + 20 * s, y + 4 * s); c.fill(); c.stroke();
+    pen(c, x + 22 * s, y + 16 * s); c.lineTo(x + 38 * s, y - 2 * s); c.lineTo(x + 32 * s, y - 8 * s); c.lineTo(x + 20 * s, y + 4 * s); c.fill(); c.stroke();
   }
 
   /* draws a card's scene */
@@ -234,7 +236,7 @@
       c.strokeStyle = '#4a8a2a'; c.lineWidth = 8; line(c, fx, fy + 24, fx + 10, 400);
       bug(c, 'honeybee', 330 + Math.sin(t * 1.5) * 16, 110 + Math.cos(t * 1.2) * 10, 7, Math.PI * 0.85, t);
     } else if (C.id === 'dragonfly') {
-      sky(c, '#8ecae8', '#dcefe6'); c.fillStyle = '#6aa0b8'; c.fillRect(0, 300, CW, 100);
+      sky(c, '#8ecae8', '#dcefe6'); rect(c, '#6aa0b8', 0, 300, CW, 100);
       c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2; for (i = 0; i < 4; i++) line(c, 40 + i * 110, 330 + i * 12, 100 + i * 110, 330 + i * 12);
       c.strokeStyle = 'rgba(250,220,80,0.7)'; c.lineWidth = 3; c.setLineDash([8, 8]);
       for (i = 0; i < 8; i++) { a = i * TAU / 8 + t * 0.3; line(c, 210 + Math.cos(a) * 60, 180 + Math.sin(a) * 60, 210 + Math.cos(a) * 150, 180 + Math.sin(a) * 120); }
@@ -266,19 +268,19 @@
       animal(c, 'little_brown_bat', bx, by + 30, 200, false, t);
     } else if (C.id === 'owl') {
       sky(c, '#1a2040', '#3a4060'); stars(c, 24); ground(c, 330, '#2a3a2a');
-      c.fillStyle = '#4a3a2a'; c.fillRect(60, 250, 260, 14);
+      rect(c, '#4a3a2a', 60, 250, 260, 14);
       /* a barn owl: buff back, white heart-shaped face */
       var ox = 190, oy = 180;
       c.fillStyle = '#d8b07a'; ell(c, ox, oy + 30, 46, 62);
       c.fillStyle = '#f4ece0'; ell(c, ox, oy + 44, 32, 44);
-      c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(ox, oy - 8); c.bezierCurveTo(ox - 52, oy - 52, ox - 58, oy + 26, ox, oy + 34); c.bezierCurveTo(ox + 58, oy + 26, ox + 52, oy - 52, ox, oy - 8); c.fill();
+      c.fillStyle = '#ffffff'; pen(c, ox, oy - 8); c.bezierCurveTo(ox - 52, oy - 52, ox - 58, oy + 26, ox, oy + 34); c.bezierCurveTo(ox + 58, oy + 26, ox + 52, oy - 52, ox, oy - 8); c.fill();
       c.strokeStyle = '#c89a5a'; c.lineWidth = 3; c.stroke();
       c.fillStyle = '#2a1a10'; ell(c, ox - 16, oy + 4, 7, 8); ell(c, ox + 16, oy + 4, 7, 8);
       c.fillStyle = '#e8c8a0'; poly(c, [ox - 4, oy + 12, ox + 4, oy + 12, ox, oy + 24]);
       waves(c, ox - 46, oy - 6, Math.PI, -t, 'rgba(255,230,150,0.9)', 3, 0.5);
       waves(c, ox + 46, oy + 10, 0, -t, 'rgba(255,230,150,0.9)', 3, 0.5);
     } else if (C.id === 'fennec') {
-      sky(c, '#f4c890', '#fbe8cc'); c.fillStyle = '#e8c88a'; c.beginPath(); c.moveTo(0, 300); c.quadraticCurveTo(200, 250, 420, 300); c.lineTo(600, 290); c.lineTo(600, 400); c.lineTo(0, 400); c.closePath(); c.fill();
+      sky(c, '#f4c890', '#fbe8cc'); c.fillStyle = '#e8c88a'; pen(c, 0, 300); c.quadraticCurveTo(200, 250, 420, 300); c.lineTo(600, 290); c.lineTo(600, 400); c.lineTo(0, 400); shut(c);
       var fxx = 200, fyy = 220;
       c.fillStyle = '#e8c08a'; ell(c, fxx + 30, fyy + 50, 60, 30); ell(c, fxx + 90, fyy + 44, 36, 12, -0.3);
       c.fillStyle = '#f2d4a4'; ell(c, fxx - 20, fyy + 10, 34, 28);
@@ -313,8 +315,8 @@
       c.fillStyle = 'rgba(190,110,190,0.8)'; for (i = 0; i < 4; i++) { var sf = (t * 0.6 + i / 4) % 1; ell(c, dx - 60 - (1 - sf) * 40, dy + 10 + Math.sin(sf * 6 + i) * 4, 2.5, 2.5); }
     } else if (C.id === 'whiskers') {
       sky(c, '#1c2038', '#2c3050');
-      c.fillStyle = '#4a4458'; c.fillRect(250, 120, 120, 280); c.fillRect(0, 140, 170, 260);
-      c.fillStyle = '#3a3448'; c.fillRect(170, 330, 80, 70);
+      rect(c, '#4a4458', 250, 120, 120, 280); c.fillRect(0, 140, 170, 260);
+      rect(c, '#3a3448', 170, 330, 80, 70);
       /* a cat's head peeping into the gap, whiskers out */
       var cx = 150 + Math.sin(t * 0.8) * 8, cy = 250;
       c.fillStyle = '#7a7a86'; ell(c, cx, cy, 44, 38); poly(c, [cx - 40, cy - 16, cx - 34, cy - 60, cx - 10, cy - 34]); poly(c, [cx + 40, cy - 16, cx + 34, cy - 60, cx + 10, cy - 34]);
@@ -335,7 +337,7 @@
       c.fillStyle = 'rgba(250,200,60,0.9)'; ell(c, wx + Math.cos(TAU / 6) * 150, wy + Math.sin(TAU / 6) * 132 + shake, 6, 6);
       bug(c, 'garden_spider', wx, wy, 4, -Math.PI / 2, t);
     } else if (C.id === 'mole') {
-      c.fillStyle = '#6a4a30'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#6a4a30', 0, 0, CW, CH);
       c.fillStyle = '#4a3220'; ell(c, 220, 220, 230, 70);
       c.fillStyle = '#8a6a48'; for (i = 0; i < 20; i++) ell(c, hz(i, 1) * 600, hz(i, 2) * 400, 6, 4, hz(i, 3));
       /* the mole: dark velvet body, broad digging paws, and the pink star */
@@ -354,7 +356,7 @@
   function effect(c, C, f, t) {
     var k = ease(f / 0.4), e = ease((f - 0.2) / 0.6), cx = 505, p = C.s;
     c.save(); c.globalAlpha = k;
-    c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(420, 82, 170, 252);
+    rect(c, 'rgba(255,255,255,0.92)', 420, 82, 170, 252);
     c.restore();
     if (k <= 0) return;
     c.save(); c.globalAlpha = k;
@@ -389,10 +391,10 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6a44'; c.fillRect(-20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
-        c.fillStyle = '#b08a5a'; c.fillRect(-23, -13, 46, 4); c.fillStyle = '#9a7648'; c.fillRect(-23, -9.5, 46, 1.2);
+        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
+        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
         var cols = ['#d8e8f8', '#f8e0d0', '#f0dcf0', '#f8f0c8'];
-        for (var i = 0; i < 4; i++) { c.fillStyle = cols[i]; c.fillRect(-21 + i * 10.6, -24, 9, 11); c.strokeStyle = '#8a7a6a'; c.lineWidth = 0.5; c.strokeRect(-21 + i * 10.6, -24, 9, 11); }
+        for (var i = 0; i < 4; i++) { rect(c, cols[i], -21 + i * 10.6, -24, 9, 11); c.strokeStyle = '#8a7a6a'; c.lineWidth = 0.5; c.strokeRect(-21 + i * 10.6, -24, 9, 11); }
         c.save(); c.translate(-16.5, -18.5); eye(c, 0, 0, 0.09, 0); c.restore();
         c.save(); c.translate(-5.4, -18.5); ear(c, 0, 0, 0.11); c.restore();
         c.save(); c.translate(5, -18.5); nose(c, 0, 0, 0.11); c.restore();
@@ -422,7 +424,7 @@
       c.restore();
       if (t >= RUN) {
         var ok = G[C.id] === C.s;
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(380, 42, 210, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(senseOf(C.s).name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
       }

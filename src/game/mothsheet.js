@@ -15,6 +15,8 @@
    touched. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
 
@@ -288,22 +290,20 @@
     cloth: function (c, x, y, t, fill, edge) {
       var sw = Math.sin(t * 0.9) * 1.1, top = y - 55, bot = y - 5;
       c.fillStyle = fill;
-      c.beginPath();
-      c.moveTo(x - 29, top);
+      pen(c, x - 29, top);
       c.quadraticCurveTo(x, top + 2.2, x + 29, top);
       c.lineTo(x + 29 + sw * 0.6, bot);
       c.quadraticCurveTo(x + sw, bot + 1.6, x - 29 + sw * 0.6, bot);
-      c.closePath(); c.fill();
+      shut(c);
       /* the bottom of the sheet lies out flat on the grass */
-      c.beginPath();
-      c.moveTo(x - 29 + sw * 0.6, bot);
+      pen(c, x - 29 + sw * 0.6, bot);
       c.lineTo(x + 29 + sw * 0.6, bot);
       c.lineTo(x + 33, y + 7);
       c.lineTo(x - 33, y + 7);
-      c.closePath(); c.fill();
+      shut(c);
       if (edge) {
         c.strokeStyle = edge; c.lineWidth = 0.7;
-        c.beginPath(); c.moveTo(x - 29 + sw * 0.6, bot); c.lineTo(x + 29 + sw * 0.6, bot); c.stroke();
+        pen(c, x - 29 + sw * 0.6, bot); c.lineTo(x + 29 + sw * 0.6, bot); c.stroke();
       }
     },
 
@@ -323,14 +323,14 @@
       ell(c, x - 32, y - 60.5, 2, 1.2); ell(c, x + 32, y - 60.5, 2, 1.2);
       /* the cord */
       c.strokeStyle = '#d8c9a6'; c.lineWidth = 0.8;
-      c.beginPath(); c.moveTo(x - 32, y - 56); c.quadraticCurveTo(x, y - 53, x + 32, y - 56); c.stroke();
+      pen(c, x - 32, y - 56); c.quadraticCurveTo(x, y - 53, x + 32, y - 56); c.stroke();
       /* the sheet, white, with a few soft folds */
       this.cloth(c, x, y, t, lit ? '#fffdf2' : '#f1eee4', 'rgba(150,140,120,0.35)');
       c.strokeStyle = 'rgba(150,140,120,0.22)'; c.lineWidth = 1;
       for (var k = -2; k <= 2; k++) {
         if (k === 0) continue;
         var fx = x + k * 10.5;
-        c.beginPath(); c.moveTo(fx, y - 53); c.quadraticCurveTo(fx + 1.2, y - 30, fx + Math.sin(t * 0.9) * 0.6, y - 6); c.stroke();
+        pen(c, fx, y - 53); c.quadraticCurveTo(fx + 1.2, y - 30, fx + Math.sin(t * 0.9) * 0.6, y - 6); c.stroke();
       }
       /* pegs on the cord */
       c.fillStyle = '#c9a26a';
@@ -338,14 +338,14 @@
       /* the hook, and the lantern hanging from it */
       var lx = x + L[0], ly = y + L[1];
       c.strokeStyle = '#3d3a36'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(x - 32, y - 50); c.lineTo(lx - 1, y - 50); c.quadraticCurveTo(lx, y - 50, lx, y - 47); c.stroke();
-      c.beginPath(); c.moveTo(lx, y - 47); c.lineTo(lx, ly - 6); c.stroke();
+      pen(c, x - 32, y - 50); c.lineTo(lx - 1, y - 50); c.quadraticCurveTo(lx, y - 50, lx, y - 47); c.stroke();
+      pen(c, lx, y - 47); c.lineTo(lx, ly - 6); c.stroke();
       c.fillStyle = '#3d3a36';
-      c.beginPath(); c.moveTo(lx - 3.4, ly - 5); c.lineTo(lx + 3.4, ly - 5); c.lineTo(lx + 2.2, ly - 7.2); c.lineTo(lx - 2.2, ly - 7.2); c.closePath(); c.fill();
+      pen(c, lx - 3.4, ly - 5); c.lineTo(lx + 3.4, ly - 5); c.lineTo(lx + 2.2, ly - 7.2); c.lineTo(lx - 2.2, ly - 7.2); shut(c);
       c.fillStyle = lit ? '#fff4c2' : '#8b97a0';
       GG.roundRect(c, lx - 3, ly - 5, 6, 8.5, 1.4); c.fill();
       if (lit) { c.fillStyle = '#ffd25e'; ell(c, lx, ly - 0.6, 1.5, 2.4); }
-      else { c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(lx - 2, ly - 4, 1, 6); }
+      else { rect(c, 'rgba(255,255,255,0.35)', lx - 2, ly - 4, 1, 6); }
       c.fillStyle = '#3d3a36';
       c.fillRect(lx - 3.6, ly + 3.2, 7.2, 1.6);
       c.fillRect(lx - 0.4, ly - 5, 0.8, 8.5);

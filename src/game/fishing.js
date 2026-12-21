@@ -26,6 +26,8 @@
    cell. The animation is two or three frames on purpose. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   var TARGET_FISH = 12;
   /* v1.36.1: the body shadow, rgba(12,44,62,0.44), with its tint laid over
@@ -473,8 +475,7 @@
           for (var lg = 0; lg < 4; lg++) {
             var la = 0.5 + lg * 0.42, kick = Math.sin(s.t * 9 + lg * 1.6) * 0.18;
             for (var sd = -1; sd <= 1; sd += 2) {
-              c.beginPath();
-              c.moveTo(Math.cos(la) * r0 * 0.7 * -1 + r0 * 0.3, sd * r0 * 0.7);
+              pen(c, Math.cos(la) * r0 * 0.7 * -1 + r0 * 0.3, sd * r0 * 0.7);
               c.lineTo(-Math.cos(la + kick) * r0 * 1.5 + r0 * 0.5, sd * (r0 * 1.55 + Math.sin(la) * r0 * 0.2));
               c.stroke();
             }
@@ -487,7 +488,7 @@
             c.beginPath(); c.ellipse(r0 * 0.4, 0, r0 * 0.5, r0 * 0.26, 0, 0, Math.PI * 2); c.fill();
             c.restore();
           }
-          if (F.cray) { c.beginPath(); c.moveTo(-r0 * 1.4, 0); c.lineTo(-r0 * 2.2, -r0 * 0.6); c.lineTo(-r0 * 2.2, r0 * 0.6); c.closePath(); c.fill(); }
+          if (F.cray) { pen(c, -r0 * 1.4, 0); c.lineTo(-r0 * 2.2, -r0 * 0.6); c.lineTo(-r0 * 2.2, r0 * 0.6); shut(c); }
           c.restore();
           continue;
         }
@@ -505,8 +506,7 @@
           pw[k] = Math.max(0.12, Math.min(1.15, prof)) * len * F.deep * (1 + cst * 0.3);
         }
         function outline(ox, oy) {
-          c.beginPath();
-          c.moveTo(px[0] + ox + pw[0] * 0.6, py[0] + oy);
+          pen(c, px[0] + ox + pw[0] * 0.6, py[0] + oy);
           for (k = 0; k <= N; k++) c.lineTo(px[k] + ox, py[k] + oy - pw[k]);
           /* the tail */
           var tx = px[N] + ox, ty = py[N] + oy, slope = (py[N] - py[N - 1]) / (px[N] - px[N - 1] || -1);
@@ -558,8 +558,7 @@
         }
         /* light along its back */
         c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = Math.max(1, len * F.deep * 0.3); c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(px[1], py[1]);
+        pen(c, px[1], py[1]);
         for (k = 2; k <= N - 2; k++) c.lineTo(px[k], py[k]);
         c.stroke();
         c.restore();
@@ -604,8 +603,7 @@
       // line from the rod tip
       var rod = this.rodTip(player, cam);
       c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1;
-      c.beginPath();
-      c.moveTo(rod.x, rod.y);
+      pen(c, rod.x, rod.y);
       c.quadraticCurveTo((rod.x + bx) / 2, (rod.y + by) / 2 + 6, bx, by + dip);
       c.stroke();
 
@@ -638,7 +636,7 @@
       var hx = sx + Math.cos(a) * 5, hy = sy - 13;
       var tx = sx + Math.cos(a) * 20, ty = sy - 20 + Math.sin(a) * 8;
       c.strokeStyle = '#b8875a'; c.lineWidth = 2.4; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(hx - Math.cos(a) * 7, hy + 4); c.lineTo(tx, ty); c.stroke();
+      pen(c, hx - Math.cos(a) * 7, hy + 4); c.lineTo(tx, ty); c.stroke();
       c.fillStyle = '#6b5540';
       c.beginPath(); c.arc(hx, hy + 2, 2.2, 0, Math.PI * 2); c.fill();
     }

@@ -52,7 +52,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pulley lift */
@@ -152,12 +152,12 @@
         GG.dr.stand(c);
         /* a saucer with an ice cube, a glass of water, a jar with a nail */
         c.fillStyle = '#e8eef4'; ell(c, -13, -15, 7, 2);
-        c.fillStyle = '#bfe4f4'; c.fillRect(-16, -21, 6, 6);
-        c.fillStyle = 'rgba(255,255,255,0.7)'; c.fillRect(-15, -20, 2, 2);
-        c.fillStyle = 'rgba(200,230,250,0.75)'; c.fillRect(-3, -26, 7, 12);
-        c.fillStyle = 'rgba(90,150,210,0.55)'; c.fillRect(-3, -21, 7, 7);
-        c.fillStyle = 'rgba(220,230,220,0.7)'; c.fillRect(9, -24, 8, 10);
-        c.fillStyle = '#a0522d'; c.fillRect(12.3, -23, 1.6, 8);
+        rect(c, '#bfe4f4', -16, -21, 6, 6);
+        rect(c, 'rgba(255,255,255,0.7)', -15, -20, 2, 2);
+        rect(c, 'rgba(200,230,250,0.75)', -3, -26, 7, 12);
+        rect(c, 'rgba(90,150,210,0.55)', -3, -21, 7, 7);
+        rect(c, 'rgba(220,230,220,0.7)', 9, -24, 8, 10);
+        rect(c, '#a0522d', 12.3, -23, 1.6, 8);
       }
       this._spr = cv;
       return cv;
@@ -170,10 +170,10 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall and the table top */
-      c.fillStyle = '#f0ebe0'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#f0ebe0', 0, 0, CW, CH);
       c.fillStyle = 'rgba(150,120,80,0.08)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 252, CW, CH - 252);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 252, CW, 4);
+      rect(c, '#c49a68', 0, 252, CW, CH - 252);
+      rect(c, '#a87c50', 0, 252, CW, 4);
       /* which change is on show: the one being changed back, else the next, else the last one done */
       var C = v.run || (v.stage === 'guess' ? this.nextChange() : null), t = -1;
       if (!C && v.last) C = chOf(v.last);
@@ -202,8 +202,8 @@
           c.fillStyle = '#b0583a'; c.fillText('It cannot change back: a new material was made.', 300, 290);
           c.strokeStyle = '#c0392b'; c.lineWidth = 6; c.lineCap = 'round';
           var k = Math.min(1, (b - 0.3) / 0.4);
-          c.beginPath(); c.moveTo(286, 156); c.lineTo(286 + 28 * k, 156 + 28 * k); c.stroke();
-          if (k >= 1) { c.beginPath(); c.moveTo(314, 156); c.lineTo(286, 184); c.stroke(); }
+          pen(c, 286, 156); c.lineTo(286 + 28 * k, 156 + 28 * k); c.stroke();
+          if (k >= 1) { pen(c, 314, 156); c.lineTo(286, 184); c.stroke(); }
         }
       } else {
         c.font = '800 21px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
@@ -219,7 +219,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17);
         if (done) { var ok = G[o2.id] === (o2.rev ? 'yes' : 'no'); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 56, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(CN, {
@@ -244,22 +244,22 @@
   }
   function arrowR(c, x0, y, x1, col) {
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x0, y); c.lineTo(x1 - 10, y); c.stroke();
-    c.beginPath(); c.moveTo(x1, y); c.lineTo(x1 - 12, y - 8); c.lineTo(x1 - 12, y + 8); c.closePath(); c.fill();
+    pen(c, x0, y); c.lineTo(x1 - 10, y); c.stroke();
+    pen(c, x1, y); c.lineTo(x1 - 12, y - 8); c.lineTo(x1 - 12, y + 8); shut(c);
   }
   function arrowL(c, x0, y, x1, col, f) {
     var xe = x0 + (x1 - x0) * clamp(f * 1.4, 0, 1);
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x0, y); c.lineTo(xe + 10, y); c.stroke();
-    c.beginPath(); c.moveTo(xe, y); c.lineTo(xe + 12, y - 8); c.lineTo(xe + 12, y + 8); c.closePath(); c.fill();
+    pen(c, x0, y); c.lineTo(xe + 10, y); c.stroke();
+    pen(c, xe, y); c.lineTo(xe + 12, y - 8); c.lineTo(xe + 12, y + 8); shut(c);
   }
   /* a saucer, a glass, a pan, a dish or a jar, standing at (x, y) */
   function saucer(c, x, y) { c.fillStyle = '#e8eef4'; ell(c, x, y, 58, 12); c.fillStyle = '#d4dce4'; ell(c, x, y - 2, 44, 7); }
   function glass(c, x, y, h, water, tint) {
-    c.fillStyle = tint || 'rgba(90,150,210,0.5)'; c.fillRect(x - 30, y - water, 60, water);
+    rect(c, tint || 'rgba(90,150,210,0.5)', x - 30, y - water, 60, water);
     c.strokeStyle = 'rgba(120,150,180,0.9)'; c.lineWidth = 2.5;
-    c.beginPath(); c.moveTo(x - 32, y - h); c.lineTo(x - 30, y); c.lineTo(x + 30, y); c.lineTo(x + 32, y - h); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - 24, y - h + 8, 5, h - 16);
+    pen(c, x - 32, y - h); c.lineTo(x - 30, y); c.lineTo(x + 30, y); c.lineTo(x + 32, y - h); c.stroke();
+    rect(c, 'rgba(255,255,255,0.35)', x - 24, y - h + 8, 5, h - 16);
   }
   function grains(c, x, y, w, h, col, seed, n) {
     c.fillStyle = col;
@@ -272,27 +272,27 @@
       saucer(c, x, y);
       if (s > 0) { c.fillStyle = 'rgba(110,170,220,0.55)'; ell(c, x, y - 3, 40 * s, 7 * s); }
       var e = 46 * (1 - s);
-      if (e > 2) { c.fillStyle = '#c4e6f6'; c.fillRect(x - e / 2, y - 4 - e, e, e); c.fillStyle = 'rgba(255,255,255,0.7)'; c.fillRect(x - e / 2 + 5, y - e, e * 0.2, e * 0.2); c.strokeStyle = '#8ec4e0'; c.lineWidth = 1.5; c.strokeRect(x - e / 2, y - 4 - e, e, e); }
+      if (e > 2) { rect(c, '#c4e6f6', x - e / 2, y - 4 - e, e, e); rect(c, 'rgba(255,255,255,0.7)', x - e / 2 + 5, y - e, e * 0.2, e * 0.2); c.strokeStyle = '#8ec4e0'; c.lineWidth = 1.5; c.strokeRect(x - e / 2, y - 4 - e, e, e); }
     } else if (id === 'salt' || id === 'sand') {
       var sand = id === 'sand';
       glass(c, x + 30, y, 110, 80, sand && s > 0 ? 'rgba(170,140,90,0.6)' : null);
       if (sand && s > 0) grains(c, x + 30, y - 2, 56, 70, '#b89660', 3, 90);
       if (s === 0) {
         /* a spoonful of salt, or a little pile of sand, beside the glass */
-        if (sand) { c.fillStyle = '#d8b878'; c.beginPath(); c.moveTo(x - 80, y); c.quadraticCurveTo(x - 55, y - 44, x - 30, y); c.closePath(); c.fill(); grains(c, x - 55, y - 2, 40, 26, '#b89660', 5, 50); }
-        else { c.fillStyle = '#9aa0a8'; c.fillRect(x - 84, y - 30, 40, 5); ell(c, x - 44, y - 28, 18, 9); c.fillStyle = '#ffffff'; ell(c, x - 44, y - 32, 14, 7); grains(c, x - 44, y - 30, 22, 8, '#e4e8ec', 9, 30); }
+        if (sand) { c.fillStyle = '#d8b878'; pen(c, x - 80, y); c.quadraticCurveTo(x - 55, y - 44, x - 30, y); shut(c); grains(c, x - 55, y - 2, 40, 26, '#b89660', 5, 50); }
+        else { rect(c, '#9aa0a8', x - 84, y - 30, 40, 5); ell(c, x - 44, y - 28, 18, 9); c.fillStyle = '#ffffff'; ell(c, x - 44, y - 32, 14, 7); grains(c, x - 44, y - 30, 22, 8, '#e4e8ec', 9, 30); }
       } else if (!sand) {
         c.fillStyle = '#4a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('salty water', x + 30, y - 122);
       }
     } else if (id === 'steam') {
       /* a little camping stove under a pan */
-      c.fillStyle = '#5a5e62'; c.fillRect(x - 40, y - 16, 80, 16);
+      rect(c, '#5a5e62', x - 40, y - 16, 80, 16);
       c.fillStyle = '#e8743a'; if (s > 0) { ell(c, x - 12, y - 18, 6, 4); ell(c, x + 12, y - 18, 6, 4); }
-      c.fillStyle = '#8a9098'; c.fillRect(x - 50, y - 62, 100, 42); c.fillRect(x + 50, y - 58, 34, 6);
-      c.fillStyle = 'rgba(90,150,210,0.7)'; c.fillRect(x - 46, y - 56 + 18 * s, 92, 32 - 18 * s);
+      rect(c, '#8a9098', x - 50, y - 62, 100, 42); c.fillRect(x + 50, y - 58, 34, 6);
+      rect(c, 'rgba(90,150,210,0.7)', x - 46, y - 56 + 18 * s, 92, 32 - 18 * s);
       if (s > 0) {
         c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4; c.lineCap = 'round';
-        for (i = 0; i < 3; i++) { var sx = x - 26 + i * 26; c.beginPath(); c.moveTo(sx, y - 70); c.bezierCurveTo(sx - 12, y - 90, sx + 12, y - 104, sx, y - 126); c.stroke(); }
+        for (i = 0; i < 3; i++) { var sx = x - 26 + i * 26; pen(c, sx, y - 70); c.bezierCurveTo(sx - 12, y - 90, sx + 12, y - 104, sx, y - 126); c.stroke(); }
       }
     } else if (id === 'paper') {
       c.fillStyle = '#8a9098'; ell(c, x, y - 4, 60, 12); c.fillStyle = '#a8aeb4'; ell(c, x, y - 7, 50, 8);
@@ -305,13 +305,13 @@
         label(c, 'ash and smoke', x, y + 22);
       }
     } else if (id === 'nail') {
-      c.fillStyle = 'rgba(220,232,224,0.55)'; c.fillRect(x - 32, y - 120, 64, 120);
+      rect(c, 'rgba(220,232,224,0.55)', x - 32, y - 120, 64, 120);
       c.strokeStyle = 'rgba(140,160,150,0.9)'; c.lineWidth = 2.5; c.strokeRect(x - 32, y - 120, 64, 120);
-      c.fillStyle = 'rgba(90,150,210,0.25)'; c.fillRect(x - 30, y - 18, 60, 16);
+      rect(c, 'rgba(90,150,210,0.25)', x - 30, y - 18, 60, 16);
       c.save(); c.translate(x, y - 60); c.rotate(0.25);
-      c.fillStyle = s ? '#8a4a24' : '#b8c0c8'; c.fillRect(-3, -44, 6, 82); c.fillRect(-10, -48, 20, 6);
+      rect(c, s ? '#8a4a24' : '#b8c0c8', -3, -44, 6, 82); c.fillRect(-10, -48, 20, 6);
       if (s) { c.fillStyle = '#b0602c'; for (i = 0; i < 9; i++) ell(c, (i % 2 ? 2 : -2), -36 + i * 9, 4, 3); }
-      else { c.fillStyle = 'rgba(255,255,255,0.7)'; c.fillRect(-2, -40, 1.5, 70); }
+      else { rect(c, 'rgba(255,255,255,0.7)', -2, -40, 1.5, 70); }
       c.restore();
       if (s) label(c, 'rust', x, y + 22);
     } else if (id === 'fizz') {
@@ -322,7 +322,7 @@
         label(c, 'carbon dioxide bubbles', x, y + 22);
       } else {
         /* a pot of bicarbonate of soda beside the vinegar */
-        c.fillStyle = '#e8e4dc'; c.fillRect(x - 86, y - 40, 44, 40); c.fillStyle = '#4a90c8'; c.fillRect(x - 86, y - 30, 44, 14);
+        rect(c, '#e8e4dc', x - 86, y - 40, 44, 40); rect(c, '#4a90c8', x - 86, y - 30, 44, 14);
         c.fillStyle = '#ffffff'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('BICARB', x - 64, y - 23);
         label(c, 'vinegar', x + 30, y + 22);
       }
@@ -347,16 +347,16 @@
       /* a sieve over a bowl: the sand stays, the water runs through */
       c.fillStyle = '#e8eef4'; ell(c, x, y - 8, 64, 14); c.fillStyle = 'rgba(90,150,210,0.6)'; ell(c, x, y - 10, 50 * r, 8 * r);
       c.strokeStyle = '#7a7e84'; c.lineWidth = 2; c.beginPath(); c.arc(x, y - 92, 52, 0.1, Math.PI - 0.1); c.stroke();
-      c.beginPath(); c.moveTo(x + 52, y - 92); c.lineTo(x + 92, y - 100); c.stroke();
+      pen(c, x + 52, y - 92); c.lineTo(x + 92, y - 100); c.stroke();
       c.strokeStyle = 'rgba(122,126,132,0.5)'; c.lineWidth = 1;
-      for (i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(x + i * 11, y - 92); c.lineTo(x + i * 9, y - 46); c.stroke(); }
+      for (i = -4; i <= 4; i++) { pen(c, x + i * 11, y - 92); c.lineTo(x + i * 9, y - 46); c.stroke(); }
       c.fillStyle = '#d8b878'; ell(c, x, y - 52 - 6 * r, 30 * (0.4 + 0.6 * r), 8 * (0.4 + 0.6 * r));
       if (r < 1) { c.fillStyle = 'rgba(90,150,210,0.6)'; for (i = 0; i < 4; i++) ell(c, x - 12 + i * 8, y - 38 + ((r * 4 + i * 0.3) % 1) * 24, 2.5, 3.5); }
       label(c, r >= 1 ? 'sand and water apart' : 'sieving', x, y + 22);
     } else if (id === 'steam') {
       /* the vapour meets a cold lid and drops of water form on it */
       pic(c, 'steam', x, y, 1, 0);
-      c.fillStyle = '#b8c4cc'; c.fillRect(x - 60, y - 120, 120, 10); c.fillRect(x - 8, y - 128, 16, 8);
+      rect(c, '#b8c4cc', x - 60, y - 120, 120, 10); c.fillRect(x - 8, y - 128, 16, 8);
       c.fillStyle = 'rgba(90,150,210,0.85)';
       for (i = 0; i < Math.round(9 * r); i++) ell(c, x - 48 + i * 12, y - 106 + (i % 2) * 4, 3.5, 4.5);
       label(c, r >= 1 ? 'drops of water again' : 'condensing', x, y + 22);

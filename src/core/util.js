@@ -642,7 +642,14 @@
       if (el >= run) T.tell();
       if (el >= run + hold) { T.finished(); if (v.stage === 'guess') { T.draw(); return null; } }
       return Math.min(el, run);
-    }
+    },
+    /* v1.156.1: three little steps that come up thousands of times in the
+       pictures, written once: start a new shape at a point; close a shape and
+       fill it; fill a rectangle in a colour (the colour stays set after, as
+       before) */
+    pen: function (c, x, y) { c.beginPath(); c.moveTo(x, y); },
+    shut: function (c) { c.closePath(); c.fill(); },
+    rect: function (c, f, x, y, w, h) { c.fillStyle = f; c.fillRect(x, y, w, h); }
   };
   GG.tableBase = function (T, o) {
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;

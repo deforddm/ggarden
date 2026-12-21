@@ -4,6 +4,8 @@
    named shows the contents page, a shelf of the four. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, rect = GG.dr.rect;
   var $ = GG.$;
 
   /* v1.19: the biggest bugs (an atlas moth, a rhinoceros beetle) used to
@@ -556,7 +558,7 @@
         sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over';
         sg.clearRect(0, 0, W, H);
         D.drawFit(sg, k, W / 2, y, H * 0.62, t);
-        sg.globalCompositeOperation = 'source-in'; sg.fillStyle = '#284646'; sg.fillRect(0, 0, W, H);
+        sg.globalCompositeOperation = 'source-in'; rect(sg, '#284646', 0, 0, W, H);
         c.globalAlpha = 0.16; c.drawImage(sh, 7, 11); c.globalAlpha = 1;
         D.drawFit(c, k, W / 2, y, H * 0.62, t);
         self._raf = requestAnimationFrame(frame);
@@ -1146,8 +1148,7 @@
         if (def.lookOnly) {
           c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1;
           for (var w = 0; w < 6; w++) {
-            c.beginPath();
-            c.moveTo(0, w * 52 - 10);
+            pen(c, 0, w * 52 - 10);
             c.quadraticCurveTo(cv.width / 2, w * 38 + Math.sin(t + w) * 7, cv.width, w * 56);
             c.stroke();
           }

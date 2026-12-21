@@ -39,6 +39,8 @@
 */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 50, HINT = 380, FREEZE = 360, KEEP = 3, FIRST_PAY = 2, PAY = 1, SLOTS_N = 6;
   var CW = 600, CH = 380;
@@ -86,21 +88,21 @@
         var pts = [[0, -20], [5, -9], [13, -13], [11, -3], [20, -2], [12, 5], [14, 12], [4, 9], [0, 14], [-4, 9], [-14, 12], [-12, 5], [-20, -2], [-11, -3], [-13, -13], [-5, -9]];
         c.moveTo(pts[0][0], pts[0][1]);
         for (i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
-        c.closePath(); c.fill();
+        shut(c);
         c.strokeStyle = '#8e2a18'; c.lineWidth = 1.2;
-        c.beginPath(); c.moveTo(0, 20); c.lineTo(0, -16); c.moveTo(0, 2); c.lineTo(-15, -3); c.moveTo(0, 2); c.lineTo(15, -3); c.stroke();
+        pen(c, 0, 20); c.lineTo(0, -16); c.moveTo(0, 2); c.lineTo(-15, -3); c.moveTo(0, 2); c.lineTo(15, -3); c.stroke();
         break;
       case 'birch':
         c.fillStyle = '#e8b83a';
-        c.beginPath(); c.moveTo(0, -17); c.quadraticCurveTo(13, -6, 0, 14); c.quadraticCurveTo(-13, -6, 0, -17); c.fill();
+        pen(c, 0, -17); c.quadraticCurveTo(13, -6, 0, 14); c.quadraticCurveTo(-13, -6, 0, -17); c.fill();
         c.strokeStyle = '#a07a1c'; c.lineWidth = 1.1;
-        c.beginPath(); c.moveTo(0, 19); c.lineTo(0, -14);
+        pen(c, 0, 19); c.lineTo(0, -14);
         for (i = 0; i < 4; i++) { var y = -10 + i * 6; c.moveTo(0, y + 3); c.lineTo(-6, y); c.moveTo(0, y + 3); c.lineTo(6, y); }
         c.stroke();
         break;
       case 'pine':
         c.strokeStyle = '#6a4a2a'; c.lineWidth = 1.6;
-        c.beginPath(); c.moveTo(0, 18); c.lineTo(0, -18); c.stroke();
+        pen(c, 0, 18); c.lineTo(0, -18); c.stroke();
         c.strokeStyle = '#2f6e3e'; c.lineWidth = 1.3;
         c.beginPath();
         for (i = 0; i < 9; i++) {
@@ -116,14 +118,14 @@
         c.strokeStyle = '#4e3218'; c.lineWidth = 1;
         for (i = 0; i < 6; i++) {
           var cy = -12 + i * 5;
-          c.beginPath(); c.moveTo(-8 + Math.abs(cy) * 0.12, cy); c.quadraticCurveTo(0, cy + 4, 8 - Math.abs(cy) * 0.12, cy); c.stroke();
+          pen(c, -8 + Math.abs(cy) * 0.12, cy); c.quadraticCurveTo(0, cy + 4, 8 - Math.abs(cy) * 0.12, cy); c.stroke();
         }
         c.fillStyle = 'rgba(255,230,190,0.25)';
         c.beginPath(); c.ellipse(-3, -4, 3, 8, 0, 0, TAU); c.fill();
         break;
       case 'hips':
         c.strokeStyle = '#5a4a2a'; c.lineWidth = 1.2;
-        c.beginPath(); c.moveTo(0, -16); c.lineTo(-7, -2); c.moveTo(0, -16); c.lineTo(6, 0); c.moveTo(0, -16); c.lineTo(0, 6); c.stroke();
+        pen(c, 0, -16); c.lineTo(-7, -2); c.moveTo(0, -16); c.lineTo(6, 0); c.moveTo(0, -16); c.lineTo(0, 6); c.stroke();
         [[-7, 1], [6, 3], [0, 10]].forEach(function (b) {
           c.fillStyle = '#c2281e';
           c.beginPath(); c.ellipse(b[0], b[1], 5, 6.5, 0, 0, TAU); c.fill();
@@ -145,7 +147,7 @@
         break;
       case 'fern':
         c.strokeStyle = '#3f7a2c'; c.lineWidth = 1.4;
-        c.beginPath(); c.moveTo(0, 19); c.quadraticCurveTo(2, 0, -2, -19); c.stroke();
+        pen(c, 0, 19); c.quadraticCurveTo(2, 0, -2, -19); c.stroke();
         c.fillStyle = '#4f9a38';
         for (i = 0; i < 8; i++) {
           var fy = 14 - i * 4.4, fl = 9 - i * 0.9;
@@ -155,7 +157,7 @@
         break;
       default:
         c.strokeStyle = '#6b4a30'; c.lineWidth = 2.2;
-        c.beginPath(); c.moveTo(-2, 19); c.lineTo(1, 2); c.lineTo(-1, -18); c.moveTo(1, 2); c.lineTo(10, -8); c.moveTo(-1, -6); c.lineTo(-9, -13); c.stroke();
+        pen(c, -2, 19); c.lineTo(1, 2); c.lineTo(-1, -18); c.moveTo(1, 2); c.lineTo(10, -8); c.moveTo(-1, -6); c.lineTo(-9, -13); c.stroke();
         c.fillStyle = '#8a5a3a';
         [[-1, -19], [10, -9], [-9, -14], [1, 4]].forEach(function (b) { c.beginPath(); c.ellipse(b[0], b[1], 1.8, 2.8, 0, 0, TAU); c.fill(); });
     }
@@ -177,15 +179,15 @@
   function drawIce(c, items, seed, R, frost) {
     /* the string loop */
     c.strokeStyle = '#d8c8a8'; c.lineWidth = Math.max(1, R * 0.035);
-    c.beginPath(); c.moveTo(-R * 0.18, -R * 0.78); c.bezierCurveTo(-R * 0.25, -R * 1.45, R * 0.25, -R * 1.45, R * 0.18, -R * 0.78); c.stroke();
+    pen(c, -R * 0.18, -R * 0.78); c.bezierCurveTo(-R * 0.25, -R * 1.45, R * 0.25, -R * 1.45, R * 0.18, -R * 0.78); c.stroke();
     c.save();
     c.beginPath(); c.arc(0, 0, R, 0, TAU); c.clip();
-    c.fillStyle = 'rgba(214,234,244,0.55)'; c.fillRect(-R, -R, R * 2, R * 2);
+    rect(c, 'rgba(214,234,244,0.55)', -R, -R, R * 2, R * 2);
     layout(c, items, seed, R);
     /* the ice over the bits: milky in the middle, clear at the rim */
     var g = c.createRadialGradient(-R * 0.25, -R * 0.3, R * 0.1, 0, 0, R);
     g.addColorStop(0, 'rgba(255,255,255,0.32)'); g.addColorStop(0.7, 'rgba(225,240,250,' + (0.2 + frost * 0.2).toFixed(2) + ')'); g.addColorStop(1, 'rgba(190,220,240,0.45)');
-    c.fillStyle = g; c.fillRect(-R, -R, R * 2, R * 2);
+    rect(c, g, -R, -R, R * 2, R * 2);
     /* little bubbles and a crack or two */
     c.fillStyle = 'rgba(255,255,255,0.6)';
     for (var i = 0; i < 14; i++) {
@@ -193,7 +195,7 @@
       c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d, Math.max(0.6, R * 0.018 * (0.5 + GG.hash2(seed, i, 7104))), 0, TAU); c.fill();
     }
     c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = Math.max(0.6, R * 0.012);
-    c.beginPath(); c.moveTo(R * 0.3, -R * 0.9); c.lineTo(R * 0.12, -R * 0.4); c.lineTo(R * 0.24, -R * 0.1); c.stroke();
+    pen(c, R * 0.3, -R * 0.9); c.lineTo(R * 0.12, -R * 0.4); c.lineTo(R * 0.24, -R * 0.1); c.stroke();
     c.restore();
     /* the shine on the rim */
     c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = Math.max(1, R * 0.05);
@@ -366,14 +368,14 @@
       c.fillRect(x - 37, y - 68, 5, 68); c.fillRect(x + 32, y - 68, 5, 68);
       c.fillStyle = '#9c7450';
       c.fillRect(x - 41, y - 70, 82, 5);
-      c.fillStyle = 'rgba(255,240,210,0.3)'; c.fillRect(x - 41, y - 70, 82, 1.5);
+      rect(c, 'rgba(255,240,210,0.3)', x - 41, y - 70, 82, 1.5);
       /* the hung pieces, swinging a little */
       var H = D && D.hung || [], t = (GG.Time && GG.Time.minutes || 0);
       for (i = 0; i < H.length && i < KEEP; i++) {
         /* each one a disc of radius 8 on its loop of string, from a picture 4x as big */
         var hx = x - 20 + i * 20, sw = Math.sin(t * 0.6 + i * 1.7) * 1.5, sp = this.sprite(H[i]), dy = y - 50;
         c.strokeStyle = '#d8c8a8'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(hx, y - 65); c.lineTo(hx + sw, dy - 11.4); c.stroke();
+        pen(c, hx, y - 65); c.lineTo(hx + sw, dy - 11.4); c.stroke();
         c.drawImage(sp, hx + sw - sp.width / 8, dy - 14.8, sp.width / 4, sp.height / 4);
       }
       /* the table */
@@ -381,7 +383,7 @@
       c.fillRect(x - 21, y - 18, 3, 18); c.fillRect(x + 18, y - 18, 3, 18);
       c.fillStyle = '#a57b52';
       c.fillRect(x - 25, y - 23, 50, 6);
-      c.fillStyle = 'rgba(255,240,210,0.3)'; c.fillRect(x - 25, y - 23, 50, 1.5);
+      rect(c, 'rgba(255,240,210,0.3)', x - 25, y - 23, 50, 1.5);
       /* the tin on it */
       c.fillStyle = '#9aa2a8';
       c.beginPath(); c.ellipse(x, y - 25, 13, 4.5, 0, 0, TAU); c.fill();
@@ -399,8 +401,8 @@
         var g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x + 18, sy = y - 36;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -573,37 +575,37 @@
       /* a frosty morning */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe3f2'); g.addColorStop(0.55, '#e8f1f6'); g.addColorStop(0.56, '#c6d4b4'); g.addColorStop(1, '#aebf98');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       c.fillStyle = 'rgba(255,255,255,0.55)';
       for (i = 0; i < 60; i++) c.fillRect(GG.hash2(i, 1, 7106) * CW, CH * 0.56 + GG.hash2(i, 2, 7106) * CH * 0.44, 2, 1);
       if (v.stage === 'hung') {
         /* the frame, close up */
-        c.fillStyle = '#8a6440'; c.fillRect(70, 40, 16, 340); c.fillRect(514, 40, 16, 340);
-        c.fillStyle = '#9c7450'; c.fillRect(56, 34, 488, 18);
+        rect(c, '#8a6440', 70, 40, 16, 340); c.fillRect(514, 40, 16, 340);
+        rect(c, '#9c7450', 56, 34, 488, 18);
         var H = D.hung || [];
         for (i = 0; i < H.length; i++) {
           var hx = 160 + i * 140;
           c.strokeStyle = '#d8c8a8'; c.lineWidth = 2.5;
-          c.beginPath(); c.moveTo(hx, 50); c.lineTo(hx, 92); c.stroke();
+          pen(c, hx, 50); c.lineTo(hx, 92); c.stroke();
           c.save(); c.translate(hx, 172); drawIce(c, H[i].items, H[i].seed, 58, 0.4); c.restore();
         }
         return;
       }
       /* looking down on the frosty table top, and the tin on it */
-      c.fillStyle = '#a07650'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#a07650', 0, 0, CW, CH);
       for (i = 0; i < 6; i++) {
         var py = i * 64;
-        c.fillStyle = i % 2 ? 'rgba(255,235,205,0.06)' : 'rgba(60,35,15,0.05)'; c.fillRect(0, py, CW, 64);
-        c.fillStyle = 'rgba(60,35,15,0.35)'; c.fillRect(0, py + 62, CW, 2);
+        rect(c, i % 2 ? 'rgba(255,235,205,0.06)' : 'rgba(60,35,15,0.05)', 0, py, CW, 64);
+        rect(c, 'rgba(60,35,15,0.35)', 0, py + 62, CW, 2);
       }
       c.strokeStyle = 'rgba(70,40,20,0.14)'; c.lineWidth = 1.2;
       for (i = 0; i < 26; i++) {
         var gx = GG.hash2(i, 3, 7106) * CW, gy = GG.hash2(i, 4, 7106) * CH, gl = 40 + GG.hash2(i, 5, 7106) * 90;
-        c.beginPath(); c.moveTo(gx, gy); c.quadraticCurveTo(gx + gl / 2, gy + 3, gx + gl, gy); c.stroke();
+        pen(c, gx, gy); c.quadraticCurveTo(gx + gl / 2, gy + 3, gx + gl, gy); c.stroke();
       }
       var fr = c.createRadialGradient(CW / 2, CH / 2, CH * 0.35, CW / 2, CH / 2, CW * 0.62);
       fr.addColorStop(0, 'rgba(235,245,255,0)'); fr.addColorStop(1, 'rgba(235,245,255,0.55)');
-      c.fillStyle = fr; c.fillRect(0, 0, CW, CH);
+      rect(c, fr, 0, 0, CW, CH);
       c.fillStyle = 'rgba(255,255,255,0.7)';
       for (i = 0; i < 90; i++) c.fillRect(GG.hash2(i, 6, 7106) * CW, GG.hash2(i, 7, 7106) * CH, 1.5, 1.5);
       var M = D.mould, items = v.stage === 'make' ? v.items : (M ? M.items : []), seed = v.stage === 'make' ? v.seed : (M ? M.seed : 1);
@@ -620,22 +622,22 @@
         c.save(); c.translate(cx, cy);
         if (v.stage === 'make' || v.stage === 'freezing') {
           c.save(); c.beginPath(); c.arc(0, 0, R, 0, TAU); c.clip();
-          c.fillStyle = 'rgba(150,190,215,0.85)'; c.fillRect(-R, -R, R * 2, R * 2);
+          rect(c, 'rgba(150,190,215,0.85)', -R, -R, R * 2, R * 2);
           layout(c, items, seed, R);
           /* the water over them, or ice creeping in from the edge */
           var f = v.stage === 'freezing' ? Math.min(1, 1 - this.left() / FREEZE) : 0;
-          c.fillStyle = 'rgba(170,205,228,0.35)'; c.fillRect(-R, -R, R * 2, R * 2);
+          rect(c, 'rgba(170,205,228,0.35)', -R, -R, R * 2, R * 2);
           if (f > 0) {
             var gf = c.createRadialGradient(0, 0, R * (1 - f) * 0.9, 0, 0, R);
             gf.addColorStop(0, 'rgba(240,248,255,0)'); gf.addColorStop(1, 'rgba(240,248,255,0.8)');
-            c.fillStyle = gf; c.fillRect(-R, -R, R * 2, R * 2);
+            rect(c, gf, -R, -R, R * 2, R * 2);
           }
           c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 2;
           c.beginPath(); c.arc(-R * 0.2, -R * 0.25, R * 0.5, Math.PI * 1.1, Math.PI * 1.4); c.stroke();
           c.restore();
           /* the string, its ends in the water */
           c.strokeStyle = '#d8c8a8'; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(-R * 0.18, -R * 0.78); c.bezierCurveTo(-R * 0.3, -R * 1.5, R * 0.3, -R * 1.5, R * 0.18, -R * 0.78); c.stroke();
+          pen(c, -R * 0.18, -R * 0.78); c.bezierCurveTo(-R * 0.3, -R * 1.5, R * 0.3, -R * 1.5, R * 0.18, -R * 0.78); c.stroke();
         } else drawIce(c, items, seed, R, 0.6);
         c.restore();
       }

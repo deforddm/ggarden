@@ -1,6 +1,8 @@
 /* Guin herself, and her bug net. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   var Player = GG.Player = {
     x: 4720, y: 2580, vx: 0, vy: 0,
@@ -131,12 +133,11 @@
 
       // dress
       c.fillStyle = '#57b8d8';
-      c.beginPath();
-      c.moveTo(-6.4, -7); c.lineTo(-9, -8.5);
+      pen(c, -6.4, -7); c.lineTo(-9, -8.5);
       c.quadraticCurveTo(0, -10.5, 9, -8.5);
       c.lineTo(6.4, -7);
       c.quadraticCurveTo(0, -5.4, -6.4, -7);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = '#6ccbea';
       GG.roundRect(c, -6, -19, 12, 12, 3.5); c.fill();
       c.fillStyle = '#ffffff';
@@ -146,8 +147,8 @@
       c.strokeStyle = '#f3cfae'; c.lineWidth = 3.1; c.lineCap = 'round';
       var armSwing = Math.sin(this.walk * 2) * (this.speed > 20 ? 2.4 : 0);
       if (d !== 'up') {
-        c.beginPath(); c.moveTo(-5.4, -16.5); c.lineTo(-8.2, -10 + armSwing); c.stroke();
-        c.beginPath(); c.moveTo(5.4, -16.5); c.lineTo(8.2, -10 - armSwing); c.stroke();
+        pen(c, -5.4, -16.5); c.lineTo(-8.2, -10 + armSwing); c.stroke();
+        pen(c, 5.4, -16.5); c.lineTo(8.2, -10 - armSwing); c.stroke();
       }
 
       // head
@@ -163,8 +164,7 @@
         c.beginPath(); c.ellipse(-0.6, -30.4, 7.4, 4.4, 0, 0, Math.PI * 2); c.fill();
         c.strokeStyle = 'rgba(0,0,0,0.22)'; c.lineWidth = 0.9; c.lineCap = 'round';
         for (var hs = -1; hs <= 1; hs++) {
-          c.beginPath();
-          c.moveTo(hs * 3.4, -33.4);
+          pen(c, hs * 3.4, -33.4);
           c.quadraticCurveTo(hs * 5.2, -28, hs * 4.6, -20.6);
           c.stroke();
         }
@@ -225,7 +225,7 @@
           var px = x + Math.cos(ang) * r, py = y + Math.sin(ang) * r;
           if (k === 0) c.moveTo(px, py); else c.lineTo(px, py);
         }
-        c.closePath(); c.fill();
+        shut(c);
       }
     },
 
@@ -238,7 +238,7 @@
       var hx = sx + Math.cos(a) * reach, hy = sy + Math.sin(a) * reach * 0.85 - 6;
 
       c.strokeStyle = '#c8a878'; c.lineWidth = 2.6; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(handX, handY); c.lineTo(hx, hy); c.stroke();
+      pen(c, handX, handY); c.lineTo(hx, hy); c.stroke();
 
       var r = 10.5;
       c.save();

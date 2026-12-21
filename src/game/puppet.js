@@ -37,7 +37,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the planet line-up */
@@ -168,11 +168,11 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = '#5a6a7a'; c.fillRect(-20, -20, 7, 5); c.fillStyle = '#ffe9a0'; c.fillRect(-13.5, -20, 1.5, 5);
-        c.fillStyle = 'rgba(255,240,180,0.35)'; c.beginPath(); c.moveTo(-12, -19); c.lineTo(12, -34); c.lineTo(12, -15); c.closePath(); c.fill();
-        c.fillStyle = '#6a5030'; c.fillRect(-1.5, -22, 0.8, 8);
+        rect(c, '#5a6a7a', -20, -20, 7, 5); rect(c, '#ffe9a0', -13.5, -20, 1.5, 5);
+        c.fillStyle = 'rgba(255,240,180,0.35)'; pen(c, -12, -19); c.lineTo(12, -34); c.lineTo(12, -15); shut(c);
+        rect(c, '#6a5030', -1.5, -22, 0.8, 8);
         c.fillStyle = '#b8874e'; ell(c, -1, -25, 3, 3.6); ell(c, -0.4, -30, 0.8, 2.6);
-        c.fillStyle = '#f4efe2'; c.fillRect(12, -38, 8, 24);
+        rect(c, '#f4efe2', 12, -38, 8, 24);
         c.strokeStyle = '#a88a5a'; c.lineWidth = 0.6; c.strokeRect(12, -38, 8, 24);
         c.fillStyle = 'rgba(40,40,50,0.6)'; ell(c, 16, -27, 2.6, 4.4);
       }
@@ -191,8 +191,8 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* a dim room, so the torchlight shows */
-      c.fillStyle = '#3a3448'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#4a4058'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#3a3448', 0, 0, CW, CH);
+      rect(c, '#4a4058', 0, FLOOR, CW, CH - FLOOR);
       /* which try is on show: the one running, else the next, else the last one done */
       var T = v.run || (v.stage === 'guess' ? this.nextTry() : null), t = -1;
       if (!T && v.last) T = tryOf(v.last);
@@ -203,9 +203,9 @@
       } else if (v.last === T.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, P = this.pose(T, f), k = scaleAt(P.tx, P.px), k0 = scaleAt(T.t0, T.p0);
       /* the rail on the table */
-      c.fillStyle = '#7a6040'; c.fillRect(30, FLOOR - 6, 420, 6);
+      rect(c, '#7a6040', 30, FLOOR - 6, 420, 6);
       /* the screen, lit where the torch beam lands */
-      c.fillStyle = '#e8e4da'; c.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
+      rect(c, '#e8e4da', SX0, SY0, SX1 - SX0, SY1 - SY0);
       var beam = clamp((SX0 - P.tx) * 0.36, 104, 150);
       c.save(); c.beginPath(); c.rect(SX0, SY0, SX1 - SX0, SY1 - SY0); c.clip();
       c.fillStyle = 'rgba(255,244,190,0.9)'; ell(c, (SX0 + SX1) / 2, TY, (SX1 - SX0) * 0.62, beam);
@@ -219,21 +219,21 @@
       c.restore();
       c.restore();
       c.strokeStyle = '#a89a80'; c.lineWidth = 3; c.strokeRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
-      c.fillStyle = '#7a6040'; c.fillRect(SX0 + 10, SY1, 6, FLOOR - SY1); c.fillRect(SX1 - 16, SY1, 6, FLOOR - SY1);
+      rect(c, '#7a6040', SX0 + 10, SY1, 6, FLOOR - SY1); c.fillRect(SX1 - 16, SY1, 6, FLOOR - SY1);
       /* the beam, a pale cone from the torch to the screen */
       c.save(); c.beginPath(); c.rect(0, 0, CW, FLOOR - 6); c.clip();
       c.fillStyle = 'rgba(255,244,190,0.13)';
-      c.beginPath(); c.moveTo(P.tx + 22, TY - 6); c.lineTo(SX0, TY - beam); c.lineTo(SX0, TY + beam); c.lineTo(P.tx + 22, TY + 6); c.closePath(); c.fill();
+      pen(c, P.tx + 22, TY - 6); c.lineTo(SX0, TY - beam); c.lineTo(SX0, TY + beam); c.lineTo(P.tx + 22, TY + 6); shut(c);
       c.restore();
       /* the torch on its stand */
-      c.fillStyle = '#5a5a68'; c.fillRect(P.tx - 4, TY + 8, 8, FLOOR - TY - 14);
+      rect(c, '#5a5a68', P.tx - 4, TY + 8, 8, FLOOR - TY - 14);
       c.fillStyle = '#6a7a8a'; GG.roundRect(c, P.tx - 26, TY - 9, 42, 18, 5); c.fill();
-      c.fillStyle = '#8a9aaa'; c.fillRect(P.tx + 14, TY - 12, 8, 24);
-      c.fillStyle = '#fff2b0'; c.fillRect(P.tx + 21, TY - 10, 3, 20);
-      c.fillStyle = '#3a3a48'; c.fillRect(P.tx - 24, FLOOR - 8, 40, 8);
+      rect(c, '#8a9aaa', P.tx + 14, TY - 12, 8, 24);
+      rect(c, '#fff2b0', P.tx + 21, TY - 10, 3, 20);
+      rect(c, '#3a3a48', P.tx - 24, FLOOR - 8, 40, 8);
       /* the puppet on its stick */
-      c.fillStyle = '#6a5030'; c.fillRect(P.px - 1.5, TY + 26, 3, FLOOR - TY - 32);
-      c.fillStyle = '#3a3a48'; c.fillRect(P.px - 14, FLOOR - 8, 28, 8);
+      rect(c, '#6a5030', P.px - 1.5, TY + 26, 3, FLOOR - TY - 32);
+      rect(c, '#3a3a48', P.px - 14, FLOOR - 8, 28, 8);
       drawHare(c, P.px, TY, P.sx, P.paper > 0.5);
       if (P.paper > 0 && P.paper < 1) { c.globalAlpha = 1 - Math.abs(P.paper - 0.5) * 2; c.fillStyle = 'rgba(255,255,255,0.6)'; ell(c, P.px, TY, 26, 40); c.globalAlpha = 1; }
       /* what is what, on the floor */

@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.156.0';
+  GG.VERSION = '1.156.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.156.1', title: 'A smaller game, part thirteen',
+      lines: [
+        'The copy of the game that comes as one single file is smaller again, by about 80 KB, so there is lots of room for more new things to do.',
+        'The pictures start a shape, close a shape and fill a box thousands of times. Each of those little steps is now written once and shared. Every picture looks exactly the same as before.'
+      ]
+    },
     {
       v: '1.156.0', title: 'A river\u2019s journey',
       lines: [

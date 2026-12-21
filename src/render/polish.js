@@ -11,6 +11,8 @@
    a few dozen small shapes a frame at the very most. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var puffs = [], rings = [], sparks = [], trail = [];
   var blob = null, vig = null, vigKey = '', vigCut = null;
@@ -21,7 +23,7 @@
     blob = document.createElement('canvas'); blob.width = blob.height = 128;
     var g = blob.getContext('2d'), gr = g.createRadialGradient(64, 64, 8, 64, 64, 64);
     gr.addColorStop(0, 'rgba(18,36,60,1)'); gr.addColorStop(0.55, 'rgba(18,36,60,0.6)'); gr.addColorStop(1, 'rgba(18,36,60,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    rect(g, gr, 0, 0, 128, 128);
     return blob;
   }
 
@@ -154,15 +156,14 @@
           if (k <= 0) continue;
           c.strokeStyle = 'rgba(255,255,255,' + (0.5 * k).toFixed(3) + ')';
           c.lineWidth = 2 + 7 * k;
-          c.beginPath(); c.moveTo(a.x - cam.x, a.y - cam.y); c.lineTo(b.x - cam.x, b.y - cam.y); c.stroke();
+          pen(c, a.x - cam.x, a.y - cam.y); c.lineTo(b.x - cam.x, b.y - cam.y); c.stroke();
         }
       }
       for (i = 0; i < sparks.length; i++) {
         var s = sparks[i], q = s.age / s.life, r = s.r * (1 - q * 0.5), x = s.x - cam.x, y = s.y - cam.y;
         c.globalAlpha = 1 - q;
         c.fillStyle = s.col;
-        c.beginPath();
-        c.moveTo(x, y - r * 2); c.quadraticCurveTo(x, y, x + r * 2, y); c.quadraticCurveTo(x, y, x, y + r * 2);
+        pen(c, x, y - r * 2); c.quadraticCurveTo(x, y, x + r * 2, y); c.quadraticCurveTo(x, y, x, y + r * 2);
         c.quadraticCurveTo(x, y, x - r * 2, y); c.quadraticCurveTo(x, y, x, y - r * 2); c.fill();
       }
       c.globalAlpha = 1;
@@ -205,7 +206,7 @@
         vig = document.createElement('canvas'); vig.width = 160; vig.height = 160;
         var g = vig.getContext('2d'), gr = g.createRadialGradient(80, 76, 52, 80, 80, 116);
         gr.addColorStop(0, 'rgba(10,24,30,0)'); gr.addColorStop(1, 'rgba(10,24,30,0.34)');
-        g.fillStyle = gr; g.fillRect(0, 0, 160, 160);
+        rect(g, gr, 0, 0, 160, 160);
         vigCut = this.cutVignette(c, vw, vh);
       }
       if (!vigCut) { c.drawImage(vig, 0, 0, vw, vh); return; }

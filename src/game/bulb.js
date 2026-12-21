@@ -50,7 +50,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the ramp race */
@@ -175,26 +175,26 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the battery */
-        c.fillStyle = '#2f2f36'; c.fillRect(-18, -20, 13, 6);
-        c.fillStyle = '#d0883a'; c.fillRect(-9, -20, 4, 6);
-        c.fillStyle = '#c8ccd2'; c.fillRect(-5, -18.5, 1.5, 3);
+        rect(c, '#2f2f36', -18, -20, 13, 6);
+        rect(c, '#d0883a', -9, -20, 4, 6);
+        rect(c, '#c8ccd2', -5, -18.5, 1.5, 3);
         /* the bulb in its holder */
-        c.fillStyle = '#5a5a62'; c.fillRect(1, -19, 6, 5);
-        c.fillStyle = '#c8ccd2'; c.fillRect(2, -22, 4, 3);
+        rect(c, '#5a5a62', 1, -19, 6, 5);
+        rect(c, '#c8ccd2', 2, -22, 4, 3);
         c.fillStyle = 'rgba(255,244,190,0.95)'; ell(c, 4, -26, 4, 4.5);
         c.strokeStyle = 'rgba(120,110,80,0.6)'; c.lineWidth = 0.5; c.beginPath(); c.ellipse(4, -26, 4, 4.5, 0, 0, TAU); c.stroke();
         /* the wires, and the two clips with a gap between them */
         c.strokeStyle = '#d8402e'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(-4, -17); c.quadraticCurveTo(-1, -23, 1, -17); c.stroke();
-        c.beginPath(); c.moveTo(7, -17); c.quadraticCurveTo(10, -19, 11, -16); c.stroke();
+        pen(c, -4, -17); c.quadraticCurveTo(-1, -23, 1, -17); c.stroke();
+        pen(c, 7, -17); c.quadraticCurveTo(10, -19, 11, -16); c.stroke();
         c.strokeStyle = '#2a2a2a';
-        c.beginPath(); c.moveTo(-18, -17); c.quadraticCurveTo(-21, -15, -14, -15); c.lineTo(17, -15); c.stroke();
-        c.fillStyle = '#d8402e'; c.fillRect(10, -16.5, 3, 2);
-        c.fillStyle = '#2a2a2a'; c.fillRect(16, -16.5, 3, 2);
+        pen(c, -18, -17); c.quadraticCurveTo(-21, -15, -14, -15); c.lineTo(17, -15); c.stroke();
+        rect(c, '#d8402e', 10, -16.5, 3, 2);
+        rect(c, '#2a2a2a', 16, -16.5, 3, 2);
       }
       this._spr = cv;
       return cv;
@@ -209,15 +209,15 @@
       /* the garden behind, and the table top seen from a little above */
       var g = c.createLinearGradient(0, 0, 0, 210);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#e6f2e2');
-      c.fillStyle = g; c.fillRect(0, 0, CW, 210);
+      rect(c, g, 0, 0, CW, 210);
       c.fillStyle = '#9ccc7a'; ell(c, 110, 214, 180, 40); ell(c, 500, 216, 190, 44);
-      c.fillStyle = '#d2a873'; c.fillRect(0, 206, CW, 176);
+      rect(c, '#d2a873', 0, 206, CW, 176);
       c.strokeStyle = 'rgba(150,104,60,0.25)'; c.lineWidth = 2;
       c.beginPath();
       for (i = 0; i < 6; i++) { var gy = 228 + i * 26; c.moveTo(0, gy); c.bezierCurveTo(150, gy - 6, 420, gy + 7, CW, gy - 2); }
       c.stroke();
-      c.fillStyle = '#a87c50'; c.fillRect(0, 382, CW, 18);
-      c.fillStyle = '#8a6440'; c.fillRect(0, 380, CW, 3);
+      rect(c, '#a87c50', 0, 382, CW, 18);
+      rect(c, '#8a6440', 0, 380, CW, 3);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -236,20 +236,20 @@
       wire(c, P, 10, P.length - 1, '#d8402e');
       /* the battery, lying on the table */
       c.fillStyle = 'rgba(80,50,20,0.18)'; ell(c, 146, 284, 82, 8);
-      c.fillStyle = '#2f2f36'; c.fillRect(66, 245, 112, 34);
-      c.fillStyle = '#d0883a'; c.fillRect(178, 245, 36, 34);
-      c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(66, 249, 148, 6);
-      c.fillStyle = '#c8ccd2'; c.fillRect(214, 255, 8, 14);
-      c.fillStyle = '#9aa0a8'; c.fillRect(62, 247, 4, 30);
+      rect(c, '#2f2f36', 66, 245, 112, 34);
+      rect(c, '#d0883a', 178, 245, 36, 34);
+      rect(c, 'rgba(255,255,255,0.18)', 66, 249, 148, 6);
+      rect(c, '#c8ccd2', 214, 255, 8, 14);
+      rect(c, '#9aa0a8', 62, 247, 4, 30);
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '900 20px Nunito, sans-serif';
       c.fillStyle = '#fff'; c.fillText('\u2212', 84, 263);
       c.fillStyle = '#5a3410'; c.fillText('+', 196, 263);
       /* the bulb holder, and the bulb */
       c.fillStyle = 'rgba(80,50,20,0.18)'; ell(c, BX, 202, 34, 6);
-      c.fillStyle = '#4a4a52'; c.fillRect(BX - 26, 180, 52, 20);
+      rect(c, '#4a4a52', BX - 26, 180, 52, 20);
       c.fillStyle = '#c8ccd2'; ell(c, BX - 20, 190, 4, 4); ell(c, BX + 20, 190, 4, 4);
-      c.fillStyle = '#b8bcc4'; c.fillRect(BX - 10, 156, 20, 25);
+      rect(c, '#b8bcc4', BX - 10, 156, 20, 25);
       c.strokeStyle = '#8a8e96'; c.lineWidth = 1.5;
       c.beginPath(); for (i = 0; i < 4; i++) { c.moveTo(BX - 10, 160 + i * 6); c.lineTo(BX + 10, 163 + i * 6); } c.stroke();
       if (lit > 0) {
@@ -267,7 +267,7 @@
       c.strokeStyle = 'rgba(120,130,140,0.7)'; c.lineWidth = 1.5;
       c.beginPath(); c.ellipse(BX, BY, 30, 32, 0, 0, TAU); c.stroke();
       c.strokeStyle = lit > 0 ? '#ffb020' : '#8a8478'; c.lineWidth = lit > 0 ? 2.5 : 1.5;
-      c.beginPath(); c.moveTo(BX - 8, 156); c.lineTo(BX - 8, BY + 4); c.lineTo(BX - 5, BY - 4); c.lineTo(BX - 2, BY + 4); c.lineTo(BX + 2, BY - 4); c.lineTo(BX + 5, BY + 4); c.lineTo(BX + 8, BY - 4); c.lineTo(BX + 8, 156); c.stroke();
+      pen(c, BX - 8, 156); c.lineTo(BX - 8, BY + 4); c.lineTo(BX - 5, BY - 4); c.lineTo(BX - 2, BY + 4); c.lineTo(BX + 2, BY - 4); c.lineTo(BX + 5, BY + 4); c.lineTo(BX + 8, BY - 4); c.lineTo(BX + 8, 156); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.55)'; ell(c, BX - 11, BY - 12, 5, 9, -0.4);
       /* the thing on test, and the two clips */
       drawThing(c, R, GAPX, GAPY);
@@ -293,7 +293,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(BT, {
@@ -319,9 +319,9 @@
   }
   function wire(c, P, a, b, col) {
     c.strokeStyle = 'rgba(60,40,20,0.25)'; c.lineWidth = 7;
-    c.beginPath(); c.moveTo(P[a][0], P[a][1] + 2); for (var i = a + 1; i <= b; i++) c.lineTo(P[i][0], P[i][1] + 2); c.stroke();
+    pen(c, P[a][0], P[a][1] + 2); for (var i = a + 1; i <= b; i++) c.lineTo(P[i][0], P[i][1] + 2); c.stroke();
     c.strokeStyle = col; c.lineWidth = 5;
-    c.beginPath(); c.moveTo(P[a][0], P[a][1]); for (i = a + 1; i <= b; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
+    pen(c, P[a][0], P[a][1]); for (i = a + 1; i <= b; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
   }
   function loopLen(P) { var L = 0; for (var i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; }
   function along(P, s) {
@@ -337,10 +337,10 @@
     c.save(); c.translate(x, y); c.scale(dir, 1);
     c.fillStyle = 'rgba(60,40,20,0.22)'; ell(c, 14, 9, 16, 4);
     c.fillStyle = '#b8bcc4';
-    c.beginPath(); c.moveTo(0, -3); c.lineTo(10, -8); c.lineTo(10, -1); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(0, 3); c.lineTo(10, 8); c.lineTo(10, 1); c.closePath(); c.fill();
-    c.fillStyle = col; c.fillRect(10, -8, 16, 16);
-    c.fillStyle = 'rgba(255,255,255,0.2)'; c.fillRect(10, -7, 16, 4);
+    pen(c, 0, -3); c.lineTo(10, -8); c.lineTo(10, -1); c.closePath(); c.fill();
+    pen(c, 0, 3); c.lineTo(10, 8); c.lineTo(10, 1); c.closePath(); c.fill();
+    rect(c, col, 10, -8, 16, 16);
+    rect(c, 'rgba(255,255,255,0.2)', 10, -7, 16, 4);
     c.restore();
   }
   /* each thing to test, lying across the gap with its middle at (x, y) */
@@ -353,10 +353,10 @@
         c.fillStyle = '#c8ccd2'; c.fillRect(-R.half + 30, -3, R.half * 2 - 30, 6);
         ell(c, -R.half + 16, 0, 17, 11);
         c.fillStyle = '#e8ecf0'; ell(c, -R.half + 14, -2, 10, 5);
-        c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillRect(-R.half + 34, -2, R.half * 2 - 40, 1.5);
+        rect(c, 'rgba(255,255,255,0.6)', -R.half + 34, -2, R.half * 2 - 40, 1.5);
         break;
       case 'foil':
-        c.fillStyle = '#d8dce2'; c.beginPath(); c.moveTo(-R.half, -8);
+        c.fillStyle = '#d8dce2'; pen(c, -R.half, -8);
         for (i = 0; i <= 10; i++) c.lineTo(-R.half + i * R.half / 5, -8 + (i % 2 ? 2 : -1));
         for (i = 10; i >= 0; i--) c.lineTo(-R.half + i * R.half / 5, 8 + (i % 2 ? -1 : 2));
         c.closePath(); c.fill();
@@ -364,8 +364,7 @@
         c.fillStyle = 'rgba(120,128,140,0.35)'; for (i = 0; i < 5; i++) c.fillRect(-R.half + 14 + i * 20, -1 - (i % 2) * 4, 8, 1.5);
         break;
       case 'clip':
-        c.strokeStyle = '#a8aeb8'; c.lineWidth = 2.5; c.beginPath();
-        c.moveTo(-R.half + 12, 7); c.lineTo(R.half - 6, 7); c.arc(R.half - 6, 0, 7, Math.PI / 2, -Math.PI / 2, true);
+        c.strokeStyle = '#a8aeb8'; c.lineWidth = 2.5; pen(c, -R.half + 12, 7); c.lineTo(R.half - 6, 7); c.arc(R.half - 6, 0, 7, Math.PI / 2, -Math.PI / 2, true);
         c.lineTo(-R.half + 6, -7); c.arc(-R.half + 6, -1, 6, -Math.PI / 2, Math.PI / 2, true);
         c.lineTo(R.half - 14, 5); c.arc(R.half - 14, 0, 5, Math.PI / 2, -Math.PI / 2, true); c.lineTo(-R.half + 16, -5);
         c.stroke();
@@ -376,9 +375,8 @@
         c.strokeStyle = 'rgba(140,100,30,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(-2, -2, R.half - 8, R.half * 0.9 - 8, 0, 0, TAU); c.stroke();
         break;
       case 'stick':
-        c.fillStyle = '#e8cfa0'; c.beginPath();
-        c.moveTo(-R.half + 6, -7); c.lineTo(R.half - 6, -7); c.arc(R.half - 6, 0, 7, -Math.PI / 2, Math.PI / 2); c.lineTo(-R.half + 6, 7); c.arc(-R.half + 6, 0, 7, Math.PI / 2, -Math.PI / 2); c.fill();
-        c.strokeStyle = 'rgba(170,130,80,0.45)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-R.half + 10, -2); c.lineTo(R.half - 12, -3); c.moveTo(-R.half + 16, 3); c.lineTo(R.half - 20, 2); c.stroke();
+        c.fillStyle = '#e8cfa0'; pen(c, -R.half + 6, -7); c.lineTo(R.half - 6, -7); c.arc(R.half - 6, 0, 7, -Math.PI / 2, Math.PI / 2); c.lineTo(-R.half + 6, 7); c.arc(-R.half + 6, 0, 7, Math.PI / 2, -Math.PI / 2); c.fill();
+        c.strokeStyle = 'rgba(170,130,80,0.45)'; c.lineWidth = 1; pen(c, -R.half + 10, -2); c.lineTo(R.half - 12, -3); c.moveTo(-R.half + 16, 3); c.lineTo(R.half - 20, 2); c.stroke();
         break;
       case 'ruler':
         c.fillStyle = 'rgba(120,190,230,0.85)'; c.fillRect(-R.half, -10, R.half * 2, 20);
@@ -392,7 +390,7 @@
         break;
       case 'marble':
         c.fillStyle = 'rgba(150,210,230,0.85)'; ell(c, 0, 0, R.half, R.half);
-        c.strokeStyle = 'rgba(40,120,180,0.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-R.half * 0.6, R.half * 0.3); c.bezierCurveTo(-4, -10, 4, 10, R.half * 0.6, -R.half * 0.3); c.stroke();
+        c.strokeStyle = 'rgba(40,120,180,0.9)'; c.lineWidth = 3; pen(c, -R.half * 0.6, R.half * 0.3); c.bezierCurveTo(-4, -10, 4, 10, R.half * 0.6, -R.half * 0.3); c.stroke();
         c.fillStyle = 'rgba(255,255,255,0.75)'; ell(c, -6, -7, 5, 3, -0.6);
         break;
     }

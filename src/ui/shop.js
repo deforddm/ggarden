@@ -1,6 +1,8 @@
 /* The Decoration Box - spend sparkles on things for the terrariums. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
 
   var Shop = GG.Shop = {
@@ -80,18 +82,18 @@
         if (bg.kind === 'water') {
           var wg = c.createLinearGradient(0, 0, 0, 56);
           wg.addColorStop(0, bg.sky); wg.addColorStop(1, bg.deep);
-          c.fillStyle = wg; c.fillRect(0, 0, 88, 56);
+          rect(c, wg, 0, 0, 88, 56);
           c.fillStyle = bg.ground;
-          c.beginPath(); c.moveTo(0, 47); c.quadraticCurveTo(44, 41, 88, 47);
-          c.lineTo(88, 56); c.lineTo(0, 56); c.closePath(); c.fill();
+          pen(c, 0, 47); c.quadraticCurveTo(44, 41, 88, 47);
+          c.lineTo(88, 56); c.lineTo(0, 56); shut(c);
         } else if (bg.kind === 'hybrid') {
-          c.fillStyle = bg.sky; c.fillRect(0, 0, 88, 30);
-          c.fillStyle = bg.ground; c.fillRect(0, 26, 88, 10);
+          rect(c, bg.sky, 0, 0, 88, 30);
+          rect(c, bg.ground, 0, 26, 88, 10);
           var hg = c.createLinearGradient(0, 34, 0, 56);
           hg.addColorStop(0, bg.water); hg.addColorStop(1, bg.deep);
-          c.fillStyle = hg; c.fillRect(0, 34, 88, 22);
+          rect(c, hg, 0, 34, 88, 22);
         } else {
-          c.fillStyle = bg.sky; c.fillRect(0, 0, 88, 56);
+          rect(c, bg.sky, 0, 0, 88, 56);
           if (bg.kind === 'habitat') {
             c.fillStyle = GG.shade(bg.ground, -0.22);
             for (var hh = 0; hh < 6; hh++) {
@@ -99,11 +101,11 @@
             }
           }
           c.fillStyle = bg.ground;
-          c.beginPath(); c.moveTo(0, 40); c.quadraticCurveTo(44, 30, 88, 40);
-          c.lineTo(88, 56); c.lineTo(0, 56); c.closePath(); c.fill();
+          pen(c, 0, 40); c.quadraticCurveTo(44, 30, 88, 40);
+          c.lineTo(88, 56); c.lineTo(0, 56); shut(c);
           c.fillStyle = bg.ground2;
-          c.beginPath(); c.moveTo(0, 49); c.quadraticCurveTo(44, 43, 88, 49);
-          c.lineTo(88, 56); c.lineTo(0, 56); c.closePath(); c.fill();
+          pen(c, 0, 49); c.quadraticCurveTo(44, 43, 88, 49);
+          c.lineTo(88, 56); c.lineTo(0, 56); shut(c);
         }
         el.appendChild(cv);
         el.appendChild(GG.el('div', 'nm', bg.name));

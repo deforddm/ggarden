@@ -11,6 +11,8 @@
    scale 1, centred on (0,0) with the feet at about y = +14. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   function ell(c, x, y, rx, ry, rot) {
     c.beginPath();
@@ -19,11 +21,11 @@
   }
   function line(c, x1, y1, x2, y2, w, col) {
     c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
   }
   function curve(c, x1, y1, cx, cy, x2, y2, w, col) {
     c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
+    pen(c, x1, y1); c.quadraticCurveTo(cx, cy, x2, y2); c.stroke();
   }
   function eye(c, x, y, r, col, shine) {
     c.fillStyle = col || '#2a2320';
@@ -39,14 +41,13 @@
     var nx = -sa, ny = ca;
     var tx = x + ca * len, ty = y + sa * len;
     c.fillStyle = col;
-    c.beginPath();
-    c.moveTo(x + nx * w0, y + ny * w0);
+    pen(c, x + nx * w0, y + ny * w0);
     c.quadraticCurveTo(x + ca * len * 0.55 + nx * w0 * 0.9,
       y + sa * len * 0.55 + ny * w0 * 0.9, tx + nx * w1, ty + ny * w1);
     c.lineTo(tx - nx * w1, ty - ny * w1);
     c.quadraticCurveTo(x + ca * len * 0.55 - nx * w0 * 0.9,
       y + sa * len * 0.55 - ny * w0 * 0.9, x - nx * w0, y - ny * w0);
-    c.closePath(); c.fill();
+    shut(c);
   }
 
   var S = {};
@@ -70,11 +71,10 @@
 
     /* tail */
     c.fillStyle = a.accent;
-    c.beginPath();
-    c.moveTo(-6, -1);
+    pen(c, -6, -1);
     c.lineTo(-17, -4 + Math.sin(t * 3) * 0.8);
     c.lineTo(-16, 2);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* body */
     c.fillStyle = a.body;
@@ -87,11 +87,10 @@
     ell(c, 6, -4.6, 4.4, 4.2);
     /* the bright throat patch */
     c.fillStyle = a.throat;
-    c.beginPath();
-    c.moveTo(3.4, -2.2);
+    pen(c, 3.4, -2.2);
     c.quadraticCurveTo(8.4, -1.4, 8.2, -4.6);
     c.quadraticCurveTo(5.6, -5.6, 3.4, -2.2);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = 'rgba(255,255,255,0.25)';
     ell(c, 5.4, -3.6, 1.6, 0.9, -0.3);
 
@@ -102,8 +101,8 @@
 
     /* the tiny feet it can barely stand on */
     c.strokeStyle = a.accent; c.lineWidth = 0.9;
-    c.beginPath(); c.moveTo(-1, 4.6); c.lineTo(-1.6, 7); c.stroke();
-    c.beginPath(); c.moveTo(1.6, 4.4); c.lineTo(1.4, 6.8); c.stroke();
+    pen(c, -1, 4.6); c.lineTo(-1.6, 7); c.stroke();
+    pen(c, 1.6, 4.4); c.lineTo(1.4, 6.8); c.stroke();
     c.restore();
   };
 
@@ -116,18 +115,17 @@
     c.fillStyle = a.body;
     ell(c, -6.4, 8.8, 5.2, 3, -0.1);
     c.strokeStyle = GG.shade(a.body, -0.25); c.lineWidth = 1.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-9, 10.4); c.lineTo(-14.4, 11.6); c.stroke();
-    c.beginPath(); c.moveTo(-14.4, 11.6); c.lineTo(-17.4, 10.2); c.stroke();
+    pen(c, -9, 10.4); c.lineTo(-14.4, 11.6); c.stroke();
+    pen(c, -14.4, 11.6); c.lineTo(-17.4, 10.2); c.stroke();
 
     /* the wide sitting body */
     c.fillStyle = a.body;
-    c.beginPath();
-    c.moveTo(-12, 8);
+    pen(c, -12, 8);
     c.quadraticCurveTo(-13.4, -2 - breathe, -3, -5 - breathe);
     c.quadraticCurveTo(9, -7 - breathe, 13.4, 1);
     c.quadraticCurveTo(15, 8, 8, 10.4);
     c.quadraticCurveTo(-2, 12, -12, 8);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* the pale throat and belly */
     c.fillStyle = a.belly;
@@ -141,27 +139,26 @@
       c.globalAlpha = 1;
     } else if (a.pattern === 'stripe') {
       c.fillStyle = a.accent; c.globalAlpha = 0.75;
-      c.beginPath();
-      c.moveTo(11.4, -1.4); c.quadraticCurveTo(2, -1, -9, 2.4);
+      pen(c, 11.4, -1.4); c.quadraticCurveTo(2, -1, -9, 2.4);
       c.lineTo(-9, 4.6); c.quadraticCurveTo(2, 1.4, 11.6, 1);
-      c.closePath(); c.fill();
+      shut(c);
       c.globalAlpha = 1;
     } else if (a.pattern === 'cross') {
       c.strokeStyle = a.accent; c.lineWidth = 1.6; c.globalAlpha = 0.8;
-      c.beginPath(); c.moveTo(-7, -2.4); c.lineTo(3.4, 6); c.stroke();
-      c.beginPath(); c.moveTo(2.6, -3); c.lineTo(-6.4, 5.6); c.stroke();
+      pen(c, -7, -2.4); c.lineTo(3.4, 6); c.stroke();
+      pen(c, 2.6, -3); c.lineTo(-6.4, 5.6); c.stroke();
       c.globalAlpha = 1;
     }
 
     /* front legs propping it up */
     c.strokeStyle = GG.shade(a.body, -0.2); c.lineWidth = 2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(8.4, 6); c.quadraticCurveTo(11.4, 9.4, 10.4, 12); c.stroke();
-    c.beginPath(); c.moveTo(3, 7.4); c.quadraticCurveTo(5.4, 10.4, 4.4, 12.4); c.stroke();
+    pen(c, 8.4, 6); c.quadraticCurveTo(11.4, 9.4, 10.4, 12); c.stroke();
+    pen(c, 3, 7.4); c.quadraticCurveTo(5.4, 10.4, 4.4, 12.4); c.stroke();
     /* toes */
     c.lineWidth = 1;
     [10.4, 4.4].forEach(function (fx) {
       for (var k = -1; k <= 1; k++) {
-        c.beginPath(); c.moveTo(fx, 12.2); c.lineTo(fx + k * 2.4 + 1, 13.6); c.stroke();
+        pen(c, fx, 12.2); c.lineTo(fx + k * 2.4 + 1, 13.6); c.stroke();
       }
     });
     if (a.pads) {
@@ -197,20 +194,18 @@
       c.rotate(s * 0.1 - lift * 0.22);
       c.fillStyle = a.wing;
       c.globalAlpha = 0.94;
-      c.beginPath();
-      c.moveTo(0, -1);
+      pen(c, 0, -1);
       c.quadraticCurveTo(s * 9, -8 - lift * 4, s * 19, -5 - lift * 5);
       c.quadraticCurveTo(s * 16, 1 - lift * 2, s * 17, 4 - lift * 3);
       c.quadraticCurveTo(s * 12, 1.5 - lift, s * 11, 6 - lift * 2);
       c.quadraticCurveTo(s * 8, 2.5, s * 6, 6.5 - lift);
       c.quadraticCurveTo(s * 4, 3, 0, 4);
-      c.closePath(); c.fill();
+      shut(c);
       c.globalAlpha = 1;
       /* the finger bones */
       c.strokeStyle = GG.shade(a.wing, 0.2); c.lineWidth = 0.9;
       [[19, -5], [12, 1.5], [8, 2.5]].forEach(function (p, i) {
-        c.beginPath();
-        c.moveTo(0, 0);
+        pen(c, 0, 0);
         c.quadraticCurveTo(s * p[0] * 0.55, -3 - lift * 2 + i, s * p[0], p[1] - lift * (4 - i));
         c.stroke();
       });
@@ -230,11 +225,11 @@
 
     /* head and big listening ears */
     c.fillStyle = a.ear;
-    c.beginPath(); c.moveTo(-3.4, -5.4); c.lineTo(-5.4, -12.4); c.lineTo(-0.4, -7.6); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(3.4, -5.4); c.lineTo(5.4, -12.4); c.lineTo(0.4, -7.6); c.closePath(); c.fill();
+    pen(c, -3.4, -5.4); c.lineTo(-5.4, -12.4); c.lineTo(-0.4, -7.6); shut(c);
+    pen(c, 3.4, -5.4); c.lineTo(5.4, -12.4); c.lineTo(0.4, -7.6); shut(c);
     c.fillStyle = GG.shade(a.ear, -0.2);
-    c.beginPath(); c.moveTo(-3, -6); c.lineTo(-4.4, -10.6); c.lineTo(-1.4, -7.4); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(3, -6); c.lineTo(4.4, -10.6); c.lineTo(1.4, -7.4); c.closePath(); c.fill();
+    pen(c, -3, -6); c.lineTo(-4.4, -10.6); c.lineTo(-1.4, -7.4); shut(c);
+    pen(c, 3, -6); c.lineTo(4.4, -10.6); c.lineTo(1.4, -7.4); shut(c);
 
     c.fillStyle = GG.shade(a.body, 0.16);
     ell(c, 0, -4.4, 4.4, 4);
@@ -249,8 +244,8 @@
 
     /* feet, for hanging up by */
     c.strokeStyle = a.accent; c.lineWidth = 1.1;
-    c.beginPath(); c.moveTo(-1.8, 8.6); c.lineTo(-2.8, 11.4); c.stroke();
-    c.beginPath(); c.moveTo(1.8, 8.6); c.lineTo(2.8, 11.4); c.stroke();
+    pen(c, -1.8, 8.6); c.lineTo(-2.8, 11.4); c.stroke();
+    pen(c, 1.8, 8.6); c.lineTo(2.8, 11.4); c.stroke();
   };
 
   /* ---------------- dog ---------------- */
@@ -404,14 +399,12 @@
       c.translate(-11, bodyY - 5);
       c.rotate(-0.2 + wag * 0.5);
       c.strokeStyle = a.body; c.lineWidth = 4 * (a.fluffy ? 1.2 : 1); c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(0, 0);
+      pen(c, 0, 0);
       c.bezierCurveTo(-7, -3, -8, -12, -1, -12.6);
       c.stroke();
       c.strokeStyle = (a.patch === 'ruff') ? a.accent : GG.shade(a.body, 0.18);
       c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(-4.4, -12.2); c.quadraticCurveTo(-2.4, -13.4, -1, -12.6); c.stroke();
+      pen(c, -4.4, -12.2); c.quadraticCurveTo(-2.4, -13.4, -1, -12.6); c.stroke();
     } else if (a.bob) {
       /* an Aussie's bobbed tail: just a wiggling tuft */
       c.translate(-11.4 + rx, bodyY - 4.4);
@@ -426,7 +419,7 @@
       if (fcol) {
         /* a Golden's plume, hanging off the back of the tail */
         c.fillStyle = fcol;
-        c.beginPath(); c.moveTo(0.4, 0.6);
+        pen(c, 0.4, 0.6);
         for (i = 1; i <= 6; i++) {
           var s1 = i / 6, u1 = 1 - s1;
           var qx = 2 * u1 * s1 * -4 + s1 * s1 * -3, qy = 2 * u1 * s1 * -4 + s1 * s1 * -9;
@@ -437,13 +430,13 @@
         }
         c.lineTo(-3.4, -10.4);
         c.quadraticCurveTo(-4, -4, 0, 0);
-        c.closePath(); c.fill();
+        shut(c);
       }
       c.strokeStyle = a.body; c.lineWidth = 3.4; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-4, -4, -3, -9); c.stroke();
+      pen(c, 0, 0); c.quadraticCurveTo(-4, -4, -3, -9); c.stroke();
       c.strokeStyle = (a.patch === 'ruff') ? a.accent : GG.shade(a.body, 0.18);
       c.lineWidth = (a.patch === 'ruff') ? 3 : 1.6;
-      c.beginPath(); c.moveTo(-2.7, -6.6); c.quadraticCurveTo(-3.4, -8, -3, -9); c.stroke();
+      pen(c, -2.7, -6.6); c.quadraticCurveTo(-3.4, -8, -3, -9); c.stroke();
       if (a.spots) {
         c.fillStyle = a.spots;
         ell(c, -1.9, -2.6, 1, 1); ell(c, -3.2, -6.4, 0.9, 0.9);
@@ -464,19 +457,17 @@
         var x0 = L[0], x1 = L[1], y0 = bodyY + 1, y1 = 13.4 + bounce;
         if (fcol) {
           c.fillStyle = dark ? GG.shade(fcol, -0.1) : fcol;
-          c.beginPath();
-          c.moveTo(x0 - 1.2, y0 + (y1 - y0) * 0.1);
+          pen(c, x0 - 1.2, y0 + (y1 - y0) * 0.1);
           c.lineTo(x0 - 1.4 + (x1 - x0) * 0.25 - 2.6, y0 + (y1 - y0) * 0.42);
           c.lineTo(x0 - 1.2 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.38);
           c.lineTo(x0 - 1.4 + (x1 - x0) * 0.5 - 2.2, y0 + (y1 - y0) * 0.66);
           c.lineTo(x0 - 1.1 + (x1 - x0) * 0.55, y0 + (y1 - y0) * 0.6);
-          c.closePath(); c.fill();
+          shut(c);
         }
         if (a.points) {
           c.strokeStyle = dark ? GG.shade(a.points, -0.12) : a.points;
           c.lineWidth = dark ? 3.6 : 3.4;
-          c.beginPath();
-          c.moveTo(x0 + (x1 - x0) * 0.5, y0 + (y1 - y0) * 0.5); c.lineTo(x1, y1); c.stroke();
+          pen(c, x0 + (x1 - x0) * 0.5, y0 + (y1 - y0) * 0.5); c.lineTo(x1, y1); c.stroke();
         }
         if (a.spots) {
           c.fillStyle = a.spots;
@@ -489,12 +480,12 @@
 
     /* back legs then front legs, swinging as she trots */
     c.strokeStyle = GG.shade(a.body, -0.12); c.lineWidth = 3.6; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-8 + rx, bodyY + 1); c.lineTo(-8.4 + rx + stepB, 13.4 + bounce); c.stroke();
-    c.beginPath(); c.moveTo(7.4 + fx, bodyY + 1); c.lineTo(7.8 + fx + stepA, 13.4 + bounce); c.stroke();
+    pen(c, -8 + rx, bodyY + 1); c.lineTo(-8.4 + rx + stepB, 13.4 + bounce); c.stroke();
+    pen(c, 7.4 + fx, bodyY + 1); c.lineTo(7.8 + fx + stepA, 13.4 + bounce); c.stroke();
     if (legExtras) legExtras([[-8 + rx, -8.4 + rx + stepB], [7.4 + fx, 7.8 + fx + stepA]], true);
     c.strokeStyle = a.body; c.lineWidth = 3.4;
-    c.beginPath(); c.moveTo(-5.4 + rx, bodyY + 1); c.lineTo(-5.8 + rx + stepA, 13.4 + bounce); c.stroke();
-    c.beginPath(); c.moveTo(10 + fx, bodyY + 1); c.lineTo(10.4 + fx + stepB, 13.4 + bounce); c.stroke();
+    pen(c, -5.4 + rx, bodyY + 1); c.lineTo(-5.8 + rx + stepA, 13.4 + bounce); c.stroke();
+    pen(c, 10 + fx, bodyY + 1); c.lineTo(10.4 + fx + stepB, 13.4 + bounce); c.stroke();
     if (legExtras) legExtras([[-5.4 + rx, -5.8 + rx + stepA], [10 + fx, 10.4 + fx + stepB]], false);
     /* paws */
     c.fillStyle = GG.shade(a.body, 0.2);
@@ -514,8 +505,7 @@
     if (fcol) {
       /* the feathering that hangs from a Golden's chest and belly */
       c.fillStyle = fcol;
-      c.beginPath();
-      c.moveTo(bL + bW - 2, bT + bH - 5);
+      pen(c, bL + bW - 2, bT + bH - 5);
       c.lineTo(bL + bW - 0.6, bT + bH + 2.2);
       c.lineTo(bL + bW - 2.6, bT + bH + 0.6);
       c.lineTo(bL + bW - 3.6, bT + bH + 3);
@@ -526,7 +516,7 @@
       c.lineTo(-4, bT + bH);
       c.lineTo(-6, bT + bH + 1.4);
       c.lineTo(-8, bT + bH - 1);
-      c.closePath(); c.fill();
+      shut(c);
     }
     /* body */
     c.fillStyle = a.body;
@@ -573,20 +563,18 @@
       c.fillStyle = a.accent;
       if (a.patch === 'ruff') {
         /* a collie: a white ruff round the shoulders and a white belly */
-        c.beginPath();
-        c.moveTo(4.4 + fx, bodyY - 7.5);
+        pen(c, 4.4 + fx, bodyY - 7.5);
         c.quadraticCurveTo(9 + fx, bodyY - 1, 5.4 + fx, bodyY + 5.5);
         c.lineTo(13 + fx, bodyY + 5.5); c.lineTo(13 + fx, bodyY - 7.5);
-        c.closePath(); c.fill();
+        shut(c);
         ell(c, -2, bodyY + 4.4, 8, 2.4);
       } else {
         /* a beagle: a dark saddle right over the back */
-        c.beginPath();
-        c.moveTo(-13 + rx, bodyY + 1.4);
+        pen(c, -13 + rx, bodyY + 1.4);
         c.quadraticCurveTo(-6, bodyY + 0.4, 1, bodyY + 1.6);
         c.quadraticCurveTo(4.6, bodyY + 2, 5.6, bodyY - 1.4);
         c.lineTo(5.6, bodyY - 8); c.lineTo(-13 + rx, bodyY - 8);
-        c.closePath(); c.fill();
+        shut(c);
       }
       c.restore();
     }
@@ -631,31 +619,26 @@
     if (fcol && a.ears !== 'up') {
       /* a Golden's feathered ear: a wavy fringe peeping out below it */
       c.fillStyle = fcol;
-      c.beginPath();
-      c.moveTo(10.8, bodyY - 8.4);
+      pen(c, 10.8, bodyY - 8.4);
       c.quadraticCurveTo(6.6, bodyY - 4.6, 8.4, bodyY + 1);
       c.lineTo(9.6, bodyY + 0.2); c.lineTo(10.4, bodyY + 1.8);
       c.lineTo(11.6, bodyY + 0.4); c.lineTo(12.8, bodyY + 1.4);
       c.quadraticCurveTo(14.4, bodyY - 3, 13.8, bodyY - 8);
-      c.closePath(); c.fill();
+      shut(c);
     }
     /* ears: floppy on a beagle, upright on a corgi */
     c.fillStyle = a.ear;
     if (a.ears === 'up') {
       /* a husky's ears: tall triangles, pale inside */
-      c.beginPath();
-      c.moveTo(11.2, bodyY - 9.6); c.lineTo(10.6, bodyY - 19.4); c.lineTo(15.6, bodyY - 11.2);
-      c.closePath(); c.fill();
-      c.beginPath();
-      c.moveTo(16.4, bodyY - 10.4); c.lineTo(18.4, bodyY - 18.6); c.lineTo(19.6, bodyY - 9.8);
-      c.closePath(); c.fill();
+      pen(c, 11.2, bodyY - 9.6); c.lineTo(10.6, bodyY - 19.4); c.lineTo(15.6, bodyY - 11.2);
+      shut(c);
+      pen(c, 16.4, bodyY - 10.4); c.lineTo(18.4, bodyY - 18.6); c.lineTo(19.6, bodyY - 9.8);
+      shut(c);
       c.fillStyle = GG.shade(a.muzzle, -0.12);
-      c.beginPath();
-      c.moveTo(11.8, bodyY - 10.6); c.lineTo(11.4, bodyY - 17.4); c.lineTo(14.6, bodyY - 11.6);
-      c.closePath(); c.fill();
-      c.beginPath();
-      c.moveTo(16.8, bodyY - 11); c.lineTo(18.2, bodyY - 16.8); c.lineTo(18.8, bodyY - 10.4);
-      c.closePath(); c.fill();
+      pen(c, 11.8, bodyY - 10.6); c.lineTo(11.4, bodyY - 17.4); c.lineTo(14.6, bodyY - 11.6);
+      shut(c);
+      pen(c, 16.8, bodyY - 11); c.lineTo(18.2, bodyY - 16.8); c.lineTo(18.8, bodyY - 10.4);
+      shut(c);
     } else if (a.curly) {
       /* a Poodle's ear is a long hanging bunch of curls */
       pom(c, a.ear, 10.8, bodyY - 6.2, 3.2);
@@ -663,27 +646,23 @@
       pom(c, a.ear, 10.8, bodyY + 0.6, 3);
     } else if (a.long) {
       /* a Dachshund's ear: long, soft and swinging */
-      c.beginPath();
-      c.moveTo(11.2, bodyY - 9.8);
+      pen(c, 11.2, bodyY - 9.8);
       c.quadraticCurveTo(6.6, bodyY - 6.4, 8.4, bodyY + 0.6);
       c.quadraticCurveTo(10.4, bodyY + 2.6, 12.6, bodyY + 0.4);
       c.quadraticCurveTo(14.4, bodyY - 4, 14, bodyY - 8.6);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = 'rgba(255,255,255,0.12)';
       ell(c, 10.4, bodyY - 5.4, 1, 2.6, 0.2);
     } else if (build === 'short') {
-      c.beginPath();
-      c.moveTo(11.4, bodyY - 10); c.lineTo(10.4, bodyY - 17.4); c.lineTo(15.4, bodyY - 11.4);
-      c.closePath(); c.fill();
-      c.beginPath();
-      c.moveTo(17, bodyY - 10.4); c.lineTo(18.4, bodyY - 17); c.lineTo(19.4, bodyY - 10);
-      c.closePath(); c.fill();
+      pen(c, 11.4, bodyY - 10); c.lineTo(10.4, bodyY - 17.4); c.lineTo(15.4, bodyY - 11.4);
+      shut(c);
+      pen(c, 17, bodyY - 10.4); c.lineTo(18.4, bodyY - 17); c.lineTo(19.4, bodyY - 10);
+      shut(c);
     } else {
-      c.beginPath();
-      c.moveTo(11.4, bodyY - 9.6);
+      pen(c, 11.4, bodyY - 9.6);
       c.quadraticCurveTo(7.4, bodyY - 6, 9.4, bodyY - 0.4);
       c.quadraticCurveTo(13.4, bodyY - 2.4, 13.8, bodyY - 8);
-      c.closePath(); c.fill();
+      shut(c);
       if (a.spots) {
         c.save(); c.clip();
         c.fillStyle = a.spots;
@@ -723,11 +702,10 @@
       c.ellipse(14.4, bodyY - 6.4, 6.4, 5.8, 0, 0, Math.PI * 2);
       c.clip();
       c.fillStyle = a.accent;
-      c.beginPath();
-      c.moveTo(9, bodyY - 4);
+      pen(c, 9, bodyY - 4);
       c.quadraticCurveTo(15, bodyY - 7.4, 21.4, bodyY - 5.4);
       c.lineTo(21.4, bodyY + 1); c.lineTo(9, bodyY + 1);
-      c.closePath(); c.fill();
+      shut(c);
       /* the blaze up the forehead */
       GG.roundRect(c, 15.4, bodyY - 13.4, 2.6, 9, 1.3); c.fill();
       c.restore();
@@ -761,14 +739,12 @@
     ell(c, 22.4 + (a.long ? 1.6 : 0), bodyY - 5.4, 1.7, 1.4);
     /* the happy open mouth, with the tongue hanging out of it */
     c.fillStyle = '#e88a94';
-    c.beginPath();
-    c.moveTo(19.6, bodyY - 3.4);
+    pen(c, 19.6, bodyY - 3.4);
     c.quadraticCurveTo(21.6, bodyY - 2.4 + pant, 20.4, bodyY - 0.4 + pant);
     c.quadraticCurveTo(18.6, bodyY + 0.2 + pant, 18.4, bodyY - 2 + pant * 0.6);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = GG.shade('#e88a94', -0.22); c.lineWidth = 0.5;
-    c.beginPath();
-    c.moveTo(19.6, bodyY - 3); c.lineTo(19.4, bodyY - 0.6 + pant); c.stroke();
+    pen(c, 19.6, bodyY - 3); c.lineTo(19.4, bodyY - 0.6 + pant); c.stroke();
     c.strokeStyle = GG.shade(a.nose, 0.2); c.lineWidth = 0.9;
     curve(c, 22 + (a.long ? 1.4 : 0), bodyY - 3.8, 20.4, bodyY - 2.4, 17.6, bodyY - 3, 0.9, GG.shade(a.nose, 0.2));
     eye(c, 16.4, bodyY - 7.6, 1.5, '#2f241c', true);
@@ -806,15 +782,15 @@
       ell(c, 4.4, -8.4, 6.4, 5.6);
       /* ears */
       c.fillStyle = a.body;
-      c.beginPath(); c.moveTo(-0.6, -11.4); c.lineTo(-1.4, -18); c.lineTo(4, -12.6); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(7.4, -12.4); c.lineTo(10.4, -17.6); c.lineTo(10.4, -11); c.closePath(); c.fill();
+      pen(c, -0.6, -11.4); c.lineTo(-1.4, -18); c.lineTo(4, -12.6); shut(c);
+      pen(c, 7.4, -12.4); c.lineTo(10.4, -17.6); c.lineTo(10.4, -11); shut(c);
       c.fillStyle = a.pattern === 'point' ? a.accent : GG.shade(a.body, -0.15);
-      c.beginPath(); c.moveTo(0.2, -12); c.lineTo(-0.4, -16.4); c.lineTo(3.4, -12.8); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(7.8, -12.6); c.lineTo(9.8, -16.2); c.lineTo(9.8, -11.6); c.closePath(); c.fill();
+      pen(c, 0.2, -12); c.lineTo(-0.4, -16.4); c.lineTo(3.4, -12.8); shut(c);
+      pen(c, 7.8, -12.6); c.lineTo(9.8, -16.2); c.lineTo(9.8, -11.6); shut(c);
       if (a.fluffy) {
         c.strokeStyle = GG.shade(a.body, 0.25); c.lineWidth = 0.8;
-        c.beginPath(); c.moveTo(0.4, -15); c.lineTo(-1.4, -19.4); c.stroke();
-        c.beginPath(); c.moveTo(9.4, -15); c.lineTo(11, -19); c.stroke();
+        pen(c, 0.4, -15); c.lineTo(-1.4, -19.4); c.stroke();
+        pen(c, 9.4, -15); c.lineTo(11, -19); c.stroke();
       }
 
       /* the pale face of a colourpoint, or the tabby M */
@@ -823,9 +799,9 @@
         ell(c, 6.4, -7.4, 4.4, 3.8);
       } else if (a.pattern === 'tabby') {
         c.strokeStyle = a.accent; c.lineWidth = 1; c.globalAlpha = 0.8;
-        c.beginPath(); c.moveTo(1.4, -12.6); c.lineTo(2.6, -10.6); c.stroke();
-        c.beginPath(); c.moveTo(4, -13); c.lineTo(4.2, -10.8); c.stroke();
-        c.beginPath(); c.moveTo(6.6, -12.6); c.lineTo(5.8, -10.6); c.stroke();
+        pen(c, 1.4, -12.6); c.lineTo(2.6, -10.6); c.stroke();
+        pen(c, 4, -13); c.lineTo(4.2, -10.8); c.stroke();
+        pen(c, 6.6, -12.6); c.lineTo(5.8, -10.6); c.stroke();
         c.globalAlpha = 1;
       } else if (a.pattern === 'calico') {
         c.fillStyle = a.accent;
@@ -842,15 +818,14 @@
       ell(c, 3, -9.4, 0.6, 1.5);
       ell(c, 8, -9.2, 0.6, 1.5);
       c.fillStyle = a.nose;
-      c.beginPath();
-      c.moveTo(4.6, -6.4); c.lineTo(6.6, -6.4); c.lineTo(5.6, -5); c.closePath(); c.fill();
+      pen(c, 4.6, -6.4); c.lineTo(6.6, -6.4); c.lineTo(5.6, -5); shut(c);
       curve(c, 5.6, -5, 4.4, -3.6, 3.2, -4.4, 0.7, GG.shade(a.accent, -0.1));
       curve(c, 5.6, -5, 6.8, -3.6, 8, -4.4, 0.7, GG.shade(a.accent, -0.1));
       /* whiskers */
       c.strokeStyle = 'rgba(255,255,255,0.72)'; c.lineWidth = 0.6;
       for (var w = -1; w <= 1; w++) {
-        c.beginPath(); c.moveTo(7.4, -6 + w * 1.2); c.lineTo(15.4, -8 + w * 2.4); c.stroke();
-        c.beginPath(); c.moveTo(3.4, -6 + w * 1.2); c.lineTo(-3.4, -8.4 + w * 2.4); c.stroke();
+        pen(c, 7.4, -6 + w * 1.2); c.lineTo(15.4, -8 + w * 2.4); c.stroke();
+        pen(c, 3.4, -6 + w * 1.2); c.lineTo(-3.4, -8.4 + w * 2.4); c.stroke();
       }
     c.restore();
   }
@@ -858,14 +833,12 @@
   function catTailSit(c, a, swish, fluff) {
     c.strokeStyle = a.body;
     c.lineWidth = 3.4 * fluff; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(-10, 4);
+    pen(c, -10, 4);
     c.quadraticCurveTo(-17 - swish, 1, -15 + swish * 2, -7 + swish);
     c.stroke();
     if (a.pattern === 'point') {
       c.strokeStyle = a.accent; c.lineWidth = 3.2 * fluff;
-      c.beginPath();
-      c.moveTo(-15.4 + swish * 1.4, -3 + swish * 0.6);
+      pen(c, -15.4 + swish * 1.4, -3 + swish * 0.6);
       c.quadraticCurveTo(-16.4 + swish * 2, -5.4, -15 + swish * 2, -7 + swish);
       c.stroke();
     }
@@ -875,14 +848,12 @@
   function catTailWalk(c, a, swish, fluff, bodyY) {
     c.strokeStyle = a.body;
     c.lineWidth = 3.2 * fluff; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(-9, bodyY + 1);
+    pen(c, -9, bodyY + 1);
     c.quadraticCurveTo(-14 - swish, bodyY - 4, -12 + swish * 1.6, bodyY - 13 + swish);
     c.stroke();
     if (a.pattern === 'point') {
       c.strokeStyle = a.accent; c.lineWidth = 3 * fluff;
-      c.beginPath();
-      c.moveTo(-12.6 + swish, bodyY - 9);
+      pen(c, -12.6 + swish, bodyY - 9);
       c.quadraticCurveTo(-13.4 + swish * 1.6, bodyY - 11.4, -12 + swish * 1.6, bodyY - 13 + swish);
       c.stroke();
     }
@@ -903,11 +874,11 @@
 
       /* far legs, then near legs, so she reads as solid */
       c.strokeStyle = GG.shade(a.body, -0.14); c.lineWidth = 2.8; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(-6, bodyY + 2); c.lineTo(-6.4 + step2, 13.4); c.stroke();
-      c.beginPath(); c.moveTo(6.4, bodyY + 2); c.lineTo(6.8 + step, 13.4); c.stroke();
+      pen(c, -6, bodyY + 2); c.lineTo(-6.4 + step2, 13.4); c.stroke();
+      pen(c, 6.4, bodyY + 2); c.lineTo(6.8 + step, 13.4); c.stroke();
       c.strokeStyle = a.body; c.lineWidth = 2.8;
-      c.beginPath(); c.moveTo(-3.6, bodyY + 2); c.lineTo(-4 + step, 13.4); c.stroke();
-      c.beginPath(); c.moveTo(8.6, bodyY + 2); c.lineTo(9 + step2, 13.4); c.stroke();
+      pen(c, -3.6, bodyY + 2); c.lineTo(-4 + step, 13.4); c.stroke();
+      pen(c, 8.6, bodyY + 2); c.lineTo(9 + step2, 13.4); c.stroke();
       c.fillStyle = GG.shade(a.body, 0.22);
       [[-6.4 + step2], [-4 + step], [6.8 + step], [9 + step2]].forEach(function (q) {
         ell(c, q[0], 13.6, 1.9, 1.2);
@@ -915,19 +886,17 @@
 
       /* the long low body */
       c.fillStyle = a.body;
-      c.beginPath();
-      c.moveTo(-9.4, bodyY + 2);
+      pen(c, -9.4, bodyY + 2);
       c.quadraticCurveTo(-11.4 * fluff, bodyY - 4.4, -5, bodyY - 5.4);
       c.quadraticCurveTo(3, bodyY - 7.4, 9.6, bodyY - 4.4);
       c.quadraticCurveTo(12, bodyY + 0.4, 9, bodyY + 3);
       c.quadraticCurveTo(0, bodyY + 4.6, -9.4, bodyY + 2);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = a.belly;
       ell(c, 2.4, bodyY + 2.6, 6.4, 1.9, 0);
 
       c.save();
-      c.beginPath();
-      c.moveTo(-9.4, bodyY + 2);
+      pen(c, -9.4, bodyY + 2);
       c.quadraticCurveTo(-11.4 * fluff, bodyY - 4.4, -5, bodyY - 5.4);
       c.quadraticCurveTo(3, bodyY - 7.4, 9.6, bodyY - 4.4);
       c.quadraticCurveTo(12, bodyY + 0.4, 9, bodyY + 3);
@@ -936,8 +905,7 @@
       if (a.pattern === 'tabby') {
         c.strokeStyle = a.accent; c.lineWidth = 1.5; c.globalAlpha = 0.75;
         for (var i = -2; i <= 3; i++) {
-          c.beginPath();
-          c.moveTo(-8 + i * 3.6, bodyY - 6);
+          pen(c, -8 + i * 3.6, bodyY - 6);
           c.quadraticCurveTo(-6.4 + i * 3.6, bodyY - 2, -8.4 + i * 3.6, bodyY + 3);
           c.stroke();
         }
@@ -970,20 +938,18 @@
 
     /* the sitting body */
     c.fillStyle = a.body;
-    c.beginPath();
-    c.moveTo(-9.4, 11.4);
+    pen(c, -9.4, 11.4);
     c.quadraticCurveTo(-11.4 * fluff, 0, -4, -4.4);
     c.quadraticCurveTo(6, -7.4, 9.4, 0);
     c.quadraticCurveTo(11.4, 7.4, 9, 11.6);
     c.quadraticCurveTo(0, 13.4, -9.4, 11.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = a.belly;
     ell(c, 3.4, 8.4, 6, 3.6, -0.1);
 
     /* markings */
     c.save();
-    c.beginPath();
-    c.moveTo(-9.4, 11.4);
+    pen(c, -9.4, 11.4);
     c.quadraticCurveTo(-11.4 * fluff, 0, -4, -4.4);
     c.quadraticCurveTo(6, -7.4, 9.4, 0);
     c.quadraticCurveTo(11.4, 7.4, 9, 11.6);
@@ -992,8 +958,7 @@
     if (a.pattern === 'tabby') {
       c.strokeStyle = a.accent; c.lineWidth = 1.6; c.globalAlpha = 0.75;
       for (var k = -2; k <= 3; k++) {
-        c.beginPath();
-        c.moveTo(-9 + k * 3.6, -4);
+        pen(c, -9 + k * 3.6, -4);
         c.quadraticCurveTo(-7 + k * 3.6, 2, -9.4 + k * 3.6, 9);
         c.stroke();
       }
@@ -1049,26 +1014,23 @@
 
     /* body */
     c.fillStyle = a.body;
-    c.beginPath();
-    c.moveTo(-6, 4);
+    pen(c, -6, 4);
     c.quadraticCurveTo(-8, -6, 0, -9.4);
     c.quadraticCurveTo(9, -11, 10, -2);
     c.quadraticCurveTo(10.4, 6, 3, 9.4);
     c.quadraticCurveTo(-3, 10.4, -6, 4);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* the folded wing */
     c.fillStyle = a.wing;
-    c.beginPath();
-    c.moveTo(-4, -2);
+    pen(c, -4, -2);
     c.quadraticCurveTo(3, -6, 7.4, -1);
     c.quadraticCurveTo(4, 5.4, -3.4, 4.4);
-    c.closePath(); c.fill();
+    shut(c);
     if (a.bars) {
       c.strokeStyle = a.accent; c.lineWidth = 0.8; c.globalAlpha = 0.8;
       for (var i = 0; i < 5; i++) {
-        c.beginPath();
-        c.moveTo(-3.4 + i * 2.2, -3.4 + i * 0.5);
+        pen(c, -3.4 + i * 2.2, -3.4 + i * 0.5);
         c.lineTo(-1.4 + i * 2.2, 3.4);
         c.stroke();
       }
@@ -1077,22 +1039,19 @@
     if (a.wingTip) {
       /* the blue flight feathers folded along the bottom of the wing */
       c.save();
-      c.beginPath();
-      c.moveTo(-4, -2);
+      pen(c, -4, -2);
       c.quadraticCurveTo(3, -6, 7.4, -1);
       c.quadraticCurveTo(4, 5.4, -3.4, 4.4);
       c.closePath(); c.clip();
       c.fillStyle = a.wingTip;
-      c.beginPath();
-      c.moveTo(-6, 1.6);
+      pen(c, -6, 1.6);
       c.quadraticCurveTo(1, 0.4, 8, 1.4);
       c.lineTo(8, 7); c.lineTo(-6, 7);
-      c.closePath(); c.fill();
+      shut(c);
       c.restore();
       c.strokeStyle = GG.shade(a.wingTip, -0.18); c.lineWidth = 0.6;
       for (var w = 0; w < 3; w++) {
-        c.beginPath();
-        c.moveTo(-3 + w * 3.2, 2.6); c.lineTo(-4 + w * 3.2, 4.6); c.stroke();
+        pen(c, -3 + w * 3.2, 2.6); c.lineTo(-4 + w * 3.2, 4.6); c.stroke();
       }
     }
     c.fillStyle = GG.shade(a.wing, -0.12);
@@ -1108,8 +1067,7 @@
     if (a.crest) {
       c.strokeStyle = a.face; c.lineWidth = 1.6; c.lineCap = 'round';
       for (var k = -1; k <= 1; k++) {
-        c.beginPath();
-        c.moveTo(7.4 + k * 1.2, -13.4 + bob);
+        pen(c, 7.4 + k * 1.2, -13.4 + bob);
         c.quadraticCurveTo(8 + k * 2, -19 * crestUp + bob, 11 + k * 2.4, -22 * crestUp + bob);
         c.stroke();
       }
@@ -1119,17 +1077,15 @@
       ell(c, 9.4, -8.4 + bob, 1.9, 1.7);
     }
     c.fillStyle = a.beak;
-    c.beginPath();
-    c.moveTo(12, -11.4 + bob);
+    pen(c, 12, -11.4 + bob);
     c.quadraticCurveTo(17.4, -10.4 + bob, 15.4, -5.4 + bob);
     c.quadraticCurveTo(13, -6.4 + bob, 12, -8 + bob);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = GG.shade(a.beak, -0.25);
-    c.beginPath();
-    c.moveTo(12.4, -8.2 + bob);
+    pen(c, 12.4, -8.2 + bob);
     c.quadraticCurveTo(14.6, -7.4 + bob, 15.2, -5.8 + bob);
     c.quadraticCurveTo(13.4, -6 + bob, 12.4, -7 + bob);
-    c.closePath(); c.fill();
+    shut(c);
 
     eye(c, 10.4, -11.4 + bob, 1.5, '#22201c', true);
     /* the pale ring round a parrot's eye */
@@ -1140,12 +1096,12 @@
     var fa = Math.sin(t * 7.4) * 2.2 * hop;
     var fb = Math.sin(t * 7.4 + Math.PI) * 2.2 * hop;
     c.strokeStyle = GG.shade(a.beak, -0.2); c.lineWidth = 1.5; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(1.4, 8.4); c.lineTo(1 + fa, 12.4); c.stroke();
-    c.beginPath(); c.moveTo(5.4, 8); c.lineTo(5.4 + fb, 12.4); c.stroke();
+    pen(c, 1.4, 8.4); c.lineTo(1 + fa, 12.4); c.stroke();
+    pen(c, 5.4, 8); c.lineTo(5.4 + fb, 12.4); c.stroke();
     c.lineWidth = 1;
     [1 + fa, 5.4 + fb].forEach(function (fx) {
-      c.beginPath(); c.moveTo(fx, 12.4); c.lineTo(fx - 2.4, 13.6); c.stroke();
-      c.beginPath(); c.moveTo(fx, 12.4); c.lineTo(fx + 2.4, 13.6); c.stroke();
+      pen(c, fx, 12.4); c.lineTo(fx - 2.4, 13.6); c.stroke();
+      pen(c, fx, 12.4); c.lineTo(fx + 2.4, 13.6); c.stroke();
     });
   };
 
@@ -1186,8 +1142,7 @@
      lie along the same line and merge into a single shape. */
   function limb(c, x0, y0, x1, y1, bend, w, col) {
     c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(x0, y0);
+    pen(c, x0, y0);
     c.quadraticCurveTo((x0 + x1) / 2 + (bend || 0), (y0 + y1) / 2, x1, y1);
     c.stroke();
   }
@@ -1253,8 +1208,7 @@
     for (var k = 0; k < count; k++) {
       var i = Math.round((from + (1 - from) * (k + 0.5) / count) * (pts.length - 1));
       var p = pts[i], e = p.w + 1.6;
-      c.beginPath();
-      c.moveTo(p.x - p.nx * e, p.y - p.ny * e);
+      pen(c, p.x - p.nx * e, p.y - p.ny * e);
       c.lineTo(p.x + p.nx * e, p.y + p.ny * e);
       c.stroke();
     }
@@ -1279,18 +1233,16 @@
   /* An upright ear: a rounded triangle from (x,y) leaning by `lean`. */
   function earUp(c, x, y, len, wid, lean, outer, inner) {
     c.fillStyle = outer;
-    c.beginPath();
-    c.moveTo(x - wid, y);
+    pen(c, x - wid, y);
     c.quadraticCurveTo(x - wid * 0.7 + lean * 0.5, y - len, x + lean, y - len);
     c.quadraticCurveTo(x + wid * 0.7 + lean * 0.5, y - len * 0.6, x + wid, y);
-    c.closePath(); c.fill();
+    shut(c);
     if (inner) {
       c.fillStyle = inner;
-      c.beginPath();
-      c.moveTo(x - wid * 0.5, y - 0.4);
+      pen(c, x - wid * 0.5, y - 0.4);
       c.quadraticCurveTo(x - wid * 0.3 + lean * 0.5, y - len * 0.78, x + lean * 0.8, y - len * 0.8);
       c.quadraticCurveTo(x + wid * 0.4 + lean * 0.5, y - len * 0.5, x + wid * 0.5, y - 0.4);
-      c.closePath(); c.fill();
+      shut(c);
     }
   }
 
@@ -1310,11 +1262,10 @@
     c.rotate(-rise);
     /* the beam out of the skull */
     c.strokeStyle = col; c.lineWidth = wid * 0.32; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(len * 0.26, -wid * 0.2); c.stroke();
+    pen(c, 0, 0); c.lineTo(len * 0.26, -wid * 0.2); c.stroke();
     /* the palm: bulging along the outer edge, hollow along the inner one */
     function palm(cc) {
-      cc.beginPath();
-      cc.moveTo(len * 0.16, -wid * 0.12);
+      pen(cc, len * 0.16, -wid * 0.12);
       cc.quadraticCurveTo(len * 0.52, -wid * 0.92, len * 0.9, -wid * 0.5);
       cc.quadraticCurveTo(len * 1.14, -wid * 0.02, len * 0.84, wid * 0.52);
       cc.quadraticCurveTo(len * 0.5, wid * 0.12, len * 0.14, wid * 0.34);
@@ -1342,16 +1293,14 @@
       var ox = q[0] - mx, oy = q[1] - my;
       var m = Math.sqrt(ox * ox + oy * oy) || 1;
       var L = wid * (0.3 - Math.abs(i - 2) * 0.03);
-      c.beginPath();
-      c.moveTo(q[0] - ox / m * wid * 0.08, q[1] - oy / m * wid * 0.08);
+      pen(c, q[0] - ox / m * wid * 0.08, q[1] - oy / m * wid * 0.08);
       c.lineTo(q[0] + ox / m * L, q[1] + oy / m * L);
       c.stroke();
     });
     /* a hint of the hollow, so the palm reads as a plate and not a blob */
     c.strokeStyle = GG.shade(col, -0.14); c.lineWidth = 0.6;
     c.globalAlpha = 0.5;
-    c.beginPath();
-    c.moveTo(len * 0.26, wid * 0.14);
+    pen(c, len * 0.26, wid * 0.14);
     c.quadraticCurveTo(len * 0.56, -wid * 0.02, len * 0.82, wid * 0.08);
     c.stroke();
     c.globalAlpha = 1;
@@ -1392,13 +1341,12 @@
 
     /* the loaf: heavy haunch behind, shoulders low in front */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-12.4, 6);
+    pen(c, -12.4, 6);
     c.quadraticCurveTo(-13.6, -4.4, -4, -5.6);
     c.quadraticCurveTo(6, -6.6, 11, -1.6);
     c.quadraticCurveTo(13.4, 4, 8, 9.4);
     c.quadraticCurveTo(-2, 12.4, -12.4, 6);
-    c.closePath(); c.fill();
+    shut(c);
     /* the grizzled flank */
     c.fillStyle = p.body2;
     ell(c, -4.4, 1.4, 7.4, 5.4, -0.12);
@@ -1432,7 +1380,7 @@
     ell(c, 17.6, -1.6, 1, 0.8);
     c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 0.5;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(17, -1.2); c.lineTo(24, -3.4 + w * 2.4); c.stroke();
+      pen(c, 17, -1.2); c.lineTo(24, -3.4 + w * 2.4); c.stroke();
     }
     c.restore();
   };
@@ -1470,13 +1418,12 @@
 
     /* the sitting S of the body */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-6.4, 12);
+    pen(c, -6.4, 12);
     c.quadraticCurveTo(-9.4, 3.4, -3.4, -1.4);
     c.quadraticCurveTo(1.4, -6.4, 6.4, -3.4);
     c.quadraticCurveTo(10.4, 0.4, 7.4, 7);
     c.quadraticCurveTo(4.4, 12.6, -6.4, 12);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2;
     ell(c, -1.4, 4.4, 5.4, 6, -0.12);
     c.fillStyle = p.belly;
@@ -1501,7 +1448,7 @@
     c.fillStyle = p.nose; ell(c, 12.4, -4.6, 0.9, 0.7);
     c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 0.5;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(12, -4.4); c.lineTo(18.4, -6.4 + w * 2.2); c.stroke();
+      pen(c, 12, -4.4); c.lineTo(18.4, -6.4 + w * 2.2); c.stroke();
     }
   };
 
@@ -1524,13 +1471,12 @@
 
     /* the upright body: a short pear, wide at the bottom */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-4.6, 12);
+    pen(c, -4.6, 12);
     c.quadraticCurveTo(-7, 4.4, -3.4, -2.4);
     c.quadraticCurveTo(0.4, -7, 4.4, -3);
     c.quadraticCurveTo(7.6, 2.4, 5.4, 8.4);
     c.quadraticCurveTo(3.4, 12.6, -4.6, 12);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2;
     ell(c, -1.4, 4.4, 3.4, 6.4, -0.08);
     c.fillStyle = p.belly;
@@ -1559,7 +1505,7 @@
     c.fillStyle = p.nose; ell(c, 8.4, -5.6, 0.85, 0.7);
     c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 0.5;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(8, -5.4); c.lineTo(14, -7.4 + w * 2); c.stroke();
+      pen(c, 8, -5.4); c.lineTo(14, -7.4 + w * 2); c.stroke();
     }
   };
 
@@ -1586,8 +1532,7 @@
 
     /* neck and head, out and angled up */
     function neckHead(cc) {
-      cc.beginPath();
-      cc.moveTo(9.4, 2);
+      pen(cc, 9.4, 2);
       cc.quadraticCurveTo(15.4, 1.4, 17, -2.8 + reach);
       cc.lineTo(20.4, -0.8 + reach);
       cc.quadraticCurveTo(16.4, 5.4, 9.4, 6.6);
@@ -1599,15 +1544,14 @@
     /* the yellow head and neck stripes, kept on the skin */
     c.save(); neckHead(c); c.clip();
     c.strokeStyle = stripe; c.lineWidth = 0.9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(10, 1.4); c.quadraticCurveTo(16, -0.6, 22.4, -3.6 + reach); c.stroke();
-    c.beginPath(); c.moveTo(10.4, 4); c.quadraticCurveTo(16.4, 3, 21.4, 0.4 + reach); c.stroke();
-    c.beginPath(); c.moveTo(10.4, 6); c.quadraticCurveTo(15.4, 5.6, 18.4, 2.6 + reach); c.stroke();
+    pen(c, 10, 1.4); c.quadraticCurveTo(16, -0.6, 22.4, -3.6 + reach); c.stroke();
+    pen(c, 10.4, 4); c.quadraticCurveTo(16.4, 3, 21.4, 0.4 + reach); c.stroke();
+    pen(c, 10.4, 6); c.quadraticCurveTo(15.4, 5.6, 18.4, 2.6 + reach); c.stroke();
     c.restore();
 
     /* the low dome of the carapace - flatter than a cartoon turtle */
     function carapace(cc) {
-      cc.beginPath();
-      cc.moveTo(-14.4, 7.4);
+      pen(cc, -14.4, 7.4);
       cc.quadraticCurveTo(-13.4, -3.4, -1, -5.6);
       cc.quadraticCurveTo(11, -5.4, 13.4, 3.4);
       cc.quadraticCurveTo(13.8, 7.2, 12.4, 8.6);
@@ -1623,18 +1567,15 @@
     /* the scute seams */
     c.strokeStyle = shell2; c.lineWidth = 1;
     for (var k = -3; k <= 3; k++) {
-      c.beginPath();
-      c.moveTo(k * 4.2 - 1, -7); c.quadraticCurveTo(k * 4.2 + 0.6, 1, k * 4.2 - 0.4, 9.4);
+      pen(c, k * 4.2 - 1, -7); c.quadraticCurveTo(k * 4.2 + 0.6, 1, k * 4.2 - 0.4, 9.4);
       c.stroke();
     }
-    c.beginPath();
-    c.moveTo(-15, 4.2); c.quadraticCurveTo(0, 2.4, 14, 4.6); c.stroke();
+    pen(c, -15, 4.2); c.quadraticCurveTo(0, 2.4, 14, 4.6); c.stroke();
     /* THE red marginal bar along the lower rim - the whole identity */
     c.fillStyle = marg;
-    c.beginPath();
-    c.moveTo(-15, 5.6); c.quadraticCurveTo(0, 3.8, 14.4, 6);
+    pen(c, -15, 5.6); c.quadraticCurveTo(0, 3.8, 14.4, 6);
     c.lineTo(14.4, 9.4); c.lineTo(-15, 9.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
 
     /* the plastron edge showing under the rim */
@@ -1648,13 +1589,12 @@
     ell(c, -6.4, 11.4 + plod * 0.2, 3.6, 2.8, 0.25);
     ell(c, 10.4, 11.4 - plod * 0.2, 3.6, 2.8, -0.25);
     c.strokeStyle = stripe; c.lineWidth = 0.8;
-    c.beginPath(); c.moveTo(12.4, 12.6); c.lineTo(14.4, 13.6); c.stroke();
-    c.beginPath(); c.moveTo(12, 13.4); c.lineTo(13.8, 14.2); c.stroke();
-    c.beginPath(); c.moveTo(-8.4, 12.8); c.lineTo(-10.4, 13.8); c.stroke();
+    pen(c, 12.4, 12.6); c.lineTo(14.4, 13.6); c.stroke();
+    pen(c, 12, 13.4); c.lineTo(13.8, 14.2); c.stroke();
+    pen(c, -8.4, 12.8); c.lineTo(-10.4, 13.8); c.stroke();
     /* a short pointed tail */
     c.fillStyle = GG.shade(p.tail, -0.14);
-    c.beginPath();
-    c.moveTo(-13.4, 7.4); c.lineTo(-18.4, 9.4); c.lineTo(-13.4, 10); c.closePath(); c.fill();
+    pen(c, -13.4, 7.4); c.lineTo(-18.4, 9.4); c.lineTo(-13.4, 10); shut(c);
 
     eye(c, 21, -3.2 + reach, 1.3, p.eye);
     c.fillStyle = p.nose;
@@ -1681,13 +1621,12 @@
 
     /* the body: back line rising towards the rump */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-14.4, 4.4);
+    pen(c, -14.4, 4.4);
     c.quadraticCurveTo(-15.4, -7.4, -8, -8.6);      // the high rump
     c.quadraticCurveTo(2, -10, 11.4, -6.4);         // sloping down to the shoulder
     c.quadraticCurveTo(15.4, -3.4, 14, 3.4);
     c.quadraticCurveTo(0, 8.6, -14.4, 4.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, -1, 5.4, 10.4, 2.6);
     /* a stub of a tail on the high rump */
@@ -1703,15 +1642,14 @@
     ell(c, 17.4, -6.4, 6.4, 5.4);
     /* the straight face and long light muzzle */
     c.fillStyle = p.face;
-    c.beginPath();
-    c.moveTo(19, -8.4);
+    pen(c, 19, -8.4);
     c.quadraticCurveTo(26.4, -8, 26.8, -4.6);
     c.quadraticCurveTo(25.4, -1.4, 19.4, -2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.nose;
     ell(c, 26.2, -6, 1.9, 1.5);
     c.strokeStyle = GG.shade(p.face, -0.3); c.lineWidth = 0.8;
-    c.beginPath(); c.moveTo(26, -4.4); c.quadraticCurveTo(23.4, -2.6, 21, -3.6); c.stroke();
+    pen(c, 26, -4.4); c.quadraticCurveTo(23.4, -2.6, 21, -3.6); c.stroke();
     eye(c, 20.4, -8.4, 1.3, p.eye, true);
     c.restore();
 
@@ -1719,8 +1657,7 @@
     c.strokeStyle = p.accent; c.lineWidth = 0.9; c.lineCap = 'round';
     [-11.4, 10.4].forEach(function (fx) {
       for (var k = 0; k < 3; k++) {
-        c.beginPath();
-        c.moveTo(fx + k * 1.4, 12.8); c.lineTo(fx + k * 1.4 - 1, 14.2); c.stroke();
+        pen(c, fx + k * 1.4, 12.8); c.lineTo(fx + k * 1.4 - 1, 14.2); c.stroke();
       }
     });
   };
@@ -1752,19 +1689,18 @@
     c.strokeStyle = p.leg; c.lineWidth = 1; c.lineCap = 'round';
     [9.4, -6.4].forEach(function (fx) {
       for (var k = -1; k <= 1; k++) {
-        c.beginPath(); c.moveTo(fx, 13); c.lineTo(fx + 1.4 + k * 1.3, 14.4); c.stroke();
+        pen(c, fx, 13); c.lineTo(fx + 1.4 + k * 1.3, 14.4); c.stroke();
       }
     });
 
     /* the hunched body: rump high, shoulders low, head lower still */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-11.4, 5.4);
+    pen(c, -11.4, 5.4);
     c.quadraticCurveTo(-13.4, -6.4, -5, -8.4);
     c.quadraticCurveTo(4, -9.4, 11.4, -4.4);
     c.quadraticCurveTo(14.4, -1, 12, 4.4);
     c.quadraticCurveTo(0, 8.6, -11.4, 5.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2;
     ell(c, -3.4, -3.4, 8, 4, -0.1);
     c.fillStyle = p.belly;
@@ -1773,11 +1709,10 @@
     /* head, low and forward, with a pointed muzzle */
     c.fillStyle = p.head === p.body ? p.body : p.head;
     ell(c, 15.4, -1.4, 5.6, 4.8, 0.12);
-    c.beginPath();
-    c.moveTo(17, -3.4);
+    pen(c, 17, -3.4);
     c.quadraticCurveTo(23.4, -2.4, 22.4, 1.4);
     c.quadraticCurveTo(19.4, 2.6, 16.4, 1.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* small rounded ears with pale rims */
     earRound(c, 12.4, -6.4, 2.4, p.ear, p.face);
     earRound(c, 17.4, -6.6, 2.2, p.ear, p.face);
@@ -1788,18 +1723,16 @@
     c.ellipse(15.4, -1.4, 5.6, 4.8, 0.12, 0, Math.PI * 2);
     c.clip();
     c.fillStyle = p.face;
-    c.beginPath();
-    c.moveTo(10, -6.4);
+    pen(c, 10, -6.4);
     c.quadraticCurveTo(16.4, -8, 22, -4.4);
     c.lineTo(22, 3.4); c.lineTo(10, 3.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(10.4, -4.4);
+    pen(c, 10.4, -4.4);
     c.quadraticCurveTo(15.4, -5.4, 20.4, -2.6);
     c.quadraticCurveTo(19.4, 1, 15.4, 0.8);
     c.quadraticCurveTo(11.4, 0.4, 10.4, -4.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
     c.fillStyle = p.nose;
     ell(c, 22.4, -0.6, 1.5, 1.2);
@@ -1845,13 +1778,12 @@
 
     /* the long low body */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-11.4, 2.4);
+    pen(c, -11.4, 2.4);
     c.quadraticCurveTo(-12.4, -5.4, -4, -6.4);
     c.quadraticCurveTo(6, -7.4, 12.4, -5.4);
     c.quadraticCurveTo(15.4, -2.4, 13, 3);
     c.quadraticCurveTo(0, 6.6, -11.4, 2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, 1.4, 3.6, 9.4, 2, -0.02);
     c.fillStyle = p.body2;
@@ -1864,17 +1796,15 @@
     /* head and the sharp muzzle */
     c.fillStyle = p.head === p.body ? p.body : p.head;
     ell(c, 16.4, -6, 5.4, 4.6);
-    c.beginPath();
-    c.moveTo(18, -7.4);
+    pen(c, 18, -7.4);
     c.quadraticCurveTo(25.4, -6.4, 25.4, -3.4);
     c.quadraticCurveTo(21.4, -1.6, 17.4, -2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.face;
-    c.beginPath();
-    c.moveTo(18.4, -4.4);
+    pen(c, 18.4, -4.4);
     c.quadraticCurveTo(23.4, -4, 25.2, -3.2);
     c.quadraticCurveTo(21.4, -1.6, 17.6, -2.6);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.face;
     ell(c, 14.4, -2.4, 3.4, 2, -0.2);
     c.fillStyle = p.nose;
@@ -1885,7 +1815,7 @@
     ell(c, 18.4, -7.2, 0.55, 1.3);
     c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 0.5;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(24.4, -3); c.lineTo(31, -5 + w * 2.2); c.stroke();
+      pen(c, 24.4, -3); c.lineTo(31, -5 + w * 2.2); c.stroke();
     }
   };
 
@@ -1913,8 +1843,7 @@
 
     /* the barrel */
     function barrel(cc) {
-      cc.beginPath();
-      cc.moveTo(-12.4, 4.4);
+      pen(cc, -12.4, 4.4);
       cc.quadraticCurveTo(-14, -6.4, -6, -8);
       cc.quadraticCurveTo(3, -9.4, 10.4, -6);
       cc.quadraticCurveTo(14, -2.4, 12, 4.4);
@@ -1925,12 +1854,11 @@
     c.save(); barrel(c); c.clip();
     /* THE saddle-and-sleeves: one continuous band into the front legs */
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(2.4, -10.4);
+    pen(c, 2.4, -10.4);
     c.quadraticCurveTo(9.4, -9.4, 14.4, -5.4);
     c.lineTo(15.4, 10); c.lineTo(1.4, 10);
     c.quadraticCurveTo(0.4, -1.4, 2.4, -10.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
     c.fillStyle = p.belly;
     ell(c, -5.4, 5, 6.4, 2.2);
@@ -1945,12 +1873,11 @@
     c.save();
     c.beginPath(); c.ellipse(14.4, -7.4, 7, 6.4, 0, 0, Math.PI * 2); c.clip();
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(12.4, -12);
+    pen(c, 12.4, -12);
     c.quadraticCurveTo(17.8, -11.4, 18.2, -8);
     c.quadraticCurveTo(15.4, -4.6, 12.6, -6);
     c.quadraticCurveTo(11.2, -9, 12.4, -12);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
     /* the pale muzzle and the black nose */
     c.fillStyle = p.face;
@@ -1958,7 +1885,7 @@
     c.fillStyle = p.nose;
     ell(c, 21, -6, 1.7, 1.3);
     c.strokeStyle = GG.shade(p.nose, 0.3); c.lineWidth = 0.8;
-    c.beginPath(); c.moveTo(20.8, -4.8); c.quadraticCurveTo(18.8, -2.8 + chew, 17, -3.8); c.stroke();
+    pen(c, 20.8, -4.8); c.quadraticCurveTo(18.8, -2.8 + chew, 17, -3.8); c.stroke();
     eye(c, 15.6, -8.6, 1.2, '#f0ece2');
     c.fillStyle = p.eye; ell(c, 15.6, -8.6, 0.7, 0.7);
     c.restore();
@@ -1989,19 +1916,18 @@
 
     /* the thin white tail with the black tip */
     c.strokeStyle = p.tail; c.lineWidth = 2.4; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-10.4, -6.4); c.quadraticCurveTo(-13.4, -4.4, -12.8, -0.4); c.stroke();
+    pen(c, -10.4, -6.4); c.quadraticCurveTo(-13.4, -4.4, -12.8, -0.4); c.stroke();
     c.strokeStyle = a.nose || '#1e1a16'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(-12.9, -1.6); c.lineTo(-12.8, -0.2); c.stroke();
+    pen(c, -12.9, -1.6); c.lineTo(-12.8, -0.2); c.stroke();
 
     /* a deep narrow chest and a light frame */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-11, -3.4);
+    pen(c, -11, -3.4);
     c.quadraticCurveTo(-12.4, -10.4, -4, -11.4);
     c.quadraticCurveTo(5, -12.4, 10, -9.4);
     c.quadraticCurveTo(12.4, -6.4, 9.4, -1.4);
     c.quadraticCurveTo(0, 1.4, -11, -3.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, -1.4, -1.6, 8.4, 1.8);
     /* the pale rump patch */
@@ -2015,33 +1941,32 @@
 
     /* neck at about forty-five degrees */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(6, -10.4);
+    pen(c, 6, -10.4);
     c.quadraticCurveTo(12.4, -13.4, 15.4, -19.4 + graze);
     c.lineTo(19.4, -17.4 + graze);
     c.quadraticCurveTo(15.4, -11.4, 10.4, -6.4);
-    c.closePath(); c.fill();
+    shut(c);
 
     c.save(); c.translate(0, graze);
     /* the ears: they should look too big */
     earUp(c, 15.4, -21.4, 9.4, 3.6, -3.4, p.ear, GG.shade(p.belly, -0.08));
     earUp(c, 21.4, -21.6, 9, 3.4, 3.4, p.ear, GG.shade(p.belly, -0.08));
     c.strokeStyle = a.nose || '#3a322a'; c.lineWidth = 0.9;
-    c.beginPath(); c.moveTo(13.4, -21.4); c.quadraticCurveTo(11.4, -27.4, 14.4, -30.4); c.stroke();
-    c.beginPath(); c.moveTo(23.4, -21.6); c.quadraticCurveTo(25.4, -27.4, 22.4, -30.4); c.stroke();
+    pen(c, 13.4, -21.4); c.quadraticCurveTo(11.4, -27.4, 14.4, -30.4); c.stroke();
+    pen(c, 23.4, -21.6); c.quadraticCurveTo(25.4, -27.4, 22.4, -30.4); c.stroke();
 
     if (a.antler && !calf) {
       /* forked, and forked again - equal Ys, not one beam with tines */
       c.strokeStyle = antler; c.lineWidth = 1.8; c.lineCap = 'round';
       [[-1, 16.4], [1, 20.4]].forEach(function (q) {
         var s = q[0], bx = q[1];
-        c.beginPath(); c.moveTo(bx, -23.4);
+        pen(c, bx, -23.4);
         c.quadraticCurveTo(bx + s * 3.4, -28.4, bx + s * 4.4, -31.4); c.stroke();
         c.lineWidth = 1.5;
-        c.beginPath(); c.moveTo(bx + s * 3.6, -29); c.lineTo(bx + s * 1.4, -34.4); c.stroke();
-        c.beginPath(); c.moveTo(bx + s * 4.4, -31.4); c.lineTo(bx + s * 8, -34.4); c.stroke();
-        c.beginPath(); c.moveTo(bx + s * 2.4, -32.4); c.lineTo(bx + s * 0.4, -36); c.stroke();
-        c.beginPath(); c.moveTo(bx + s * 6.4, -33.2); c.lineTo(bx + s * 7.4, -37); c.stroke();
+        pen(c, bx + s * 3.6, -29); c.lineTo(bx + s * 1.4, -34.4); c.stroke();
+        pen(c, bx + s * 4.4, -31.4); c.lineTo(bx + s * 8, -34.4); c.stroke();
+        pen(c, bx + s * 2.4, -32.4); c.lineTo(bx + s * 0.4, -36); c.stroke();
+        pen(c, bx + s * 6.4, -33.2); c.lineTo(bx + s * 7.4, -37); c.stroke();
         c.lineWidth = 1.8;
       });
     }
@@ -2049,11 +1974,10 @@
     /* head, with a long straight face */
     c.fillStyle = p.head === p.body ? p.body : p.head;
     ell(c, 18.4, -19.4, 5, 3.6, 0.22);
-    c.beginPath();
-    c.moveTo(20.4, -21.4);
+    pen(c, 20.4, -21.4);
     c.quadraticCurveTo(26.4, -19.4, 25.4, -15.4);
     c.quadraticCurveTo(21.4, -14.4, 18.4, -16.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.face;
     ell(c, 23.4, -16.4, 2.8, 2, 0.2);
     c.fillStyle = p.nose;
@@ -2089,14 +2013,13 @@
 
     /* short deep body, hump at the shoulder */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-10.4, -5.4);
+    pen(c, -10.4, -5.4);
     c.quadraticCurveTo(-11.4, -11.4, -6, -12.4);     // rump, lower
     c.quadraticCurveTo(1.4, -14.4, 5.4, -17.4);      // up to the hump
     c.quadraticCurveTo(9.4, -16.4, 10, -10.4);
     c.quadraticCurveTo(10.4, -5.4, 7, -3.4);
     c.quadraticCurveTo(-2, -1.4, -10.4, -5.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2;
     ell(c, 2.4, -14.4, 5.4, 2.6, -0.28);
     c.fillStyle = p.belly;
@@ -2108,19 +2031,17 @@
     c.save(); c.translate(0, sway * 0.3);
     /* short thick neck */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(6.4, -16.4);
+    pen(c, 6.4, -16.4);
     c.quadraticCurveTo(11.4, -19.4, 13.4, -21.4);
     c.lineTo(17.4, -17.4);
     c.quadraticCurveTo(13.4, -13.4, 9.4, -10.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* THE bell, hanging from the throat */
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(12.4, -13.4);
+    pen(c, 12.4, -13.4);
     c.quadraticCurveTo(17.4, -11.4, 15.8, -4.4);
     c.quadraticCurveTo(11.6, -5, 11, -11.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = GG.shade(p.accent, -0.2);
     ell(c, 13.6, -6.4, 2.2, 1.6, -0.1);
 
@@ -2143,18 +2064,16 @@
 
     /* the long head with the heavy drooping muzzle */
     c.fillStyle = p.head === p.body ? p.body : p.head;
-    c.beginPath();
-    c.moveTo(12.4, -21.4);
+    pen(c, 12.4, -21.4);
     c.quadraticCurveTo(20.4, -21.4, 22.4, -16.4);
     c.quadraticCurveTo(23.4, -11.4, 19.4, -10.4);
     c.quadraticCurveTo(15.4, -11.4, 14, -15.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.face;
-    c.beginPath();
-    c.moveTo(19.4, -15.4);
+    pen(c, 19.4, -15.4);
     c.quadraticCurveTo(23.8, -15, 23.4, -11.4);
     c.quadraticCurveTo(20.4, -9.4, 17.4, -11.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.nose;
     ell(c, 22, -13.4, 1.3, 1);
     eye(c, 16.4, -19, 1.4, p.eye, true);
@@ -2184,8 +2103,7 @@
 
     /* the long tail with the tuft */
     c.strokeStyle = p.tail; c.lineWidth = 1.8; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(-13.4, -7.4);
+    pen(c, -13.4, -7.4);
     c.quadraticCurveTo(-16.4 + swish, -2.4, -15.4 + swish, 5.4);
     c.stroke();
     c.fillStyle = GG.shade(p.tail, -0.4);
@@ -2193,8 +2111,7 @@
 
     /* the body: a straight flat back */
     function slab(cc) {
-      cc.beginPath();
-      cc.moveTo(-13.4, 1.4);
+      pen(cc, -13.4, 1.4);
       cc.lineTo(-13, -8.6);
       cc.quadraticCurveTo(-11.4, -10.4, -8.4, -9.4);   // the angular hip
       cc.lineTo(7.4, -9.4);
@@ -2229,18 +2146,16 @@
     c.save(); c.translate(0, chew * 0.3);
     /* neck and the dewlap hanging below the chin */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(8.4, -9.4);
+    pen(c, 8.4, -9.4);
     c.quadraticCurveTo(13.4, -10.4, 15.4, -12.4);
     c.lineTo(18.4, -8.4);
     c.quadraticCurveTo(14.4, -5.4, 10.4, -3.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2;
-    c.beginPath();
-    c.moveTo(13.4, -6.4);
+    pen(c, 13.4, -6.4);
     c.quadraticCurveTo(17.4, -4.4, 16, -0.4);
     c.quadraticCurveTo(12.4, -1.4, 12, -5.4);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* ears out sideways */
     c.fillStyle = p.ear;
@@ -2249,8 +2164,7 @@
 
     /* the long square head */
     function cowHead(cc) {
-      cc.beginPath();
-      cc.moveTo(12.4, -14.4);
+      pen(cc, 12.4, -14.4);
       cc.quadraticCurveTo(19.4, -15.4, 22.4, -12.4);
       cc.quadraticCurveTo(24.4, -9.4, 21.4, -7.4);
       cc.quadraticCurveTo(15.4, -6.4, 13, -9.4);
@@ -2267,15 +2181,14 @@
     }
     /* the muzzle pad, square across the whole front of the face */
     c.fillStyle = muzzle;
-    c.beginPath();
-    c.moveTo(20.4, -13.4);
+    pen(c, 20.4, -13.4);
     c.quadraticCurveTo(25.4, -11.4, 25.4, -8.4);
     c.quadraticCurveTo(24.4, -6.4, 20.4, -6.8);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = GG.shade(muzzle, -0.42);
     ell(c, 22.8, -11.4, 0.75, 0.6); ell(c, 22.8, -8.6, 0.75, 0.6);
     c.strokeStyle = GG.shade(muzzle, -0.3); c.lineWidth = 0.8;
-    c.beginPath(); c.moveTo(24, -10); c.quadraticCurveTo(22, -8.6 + chew, 20.4, -9); c.stroke();
+    pen(c, 24, -10); c.quadraticCurveTo(22, -8.6 + chew, 20.4, -9); c.stroke();
     c.restore();
     eye(c, 15.4, -12.4, 1.5, p.eye, true);
     c.restore();
@@ -2304,21 +2217,20 @@
     /* dark stockings and hooves */
     c.strokeStyle = p.leg; c.lineWidth = 2.6; c.lineCap = 'round';
     [[-8.4, 1], [7.4, 1], [-11.2, 0.86], [4.6, 0.86]].forEach(function (q) {
-      c.beginPath(); c.moveTo(q[0], 9.4); c.lineTo(q[0] + 0.3, 12.8); c.stroke();
+      pen(c, q[0], 9.4); c.lineTo(q[0] + 0.3, 12.8); c.stroke();
     });
     c.fillStyle = a.accent || '#3e382f';
     [-8.4, 7.4, -11.2, 4.6].forEach(function (fx) { ell(c, fx, 13.6, 1.8, 1.2); });
 
     /* body: round quarters, level back, a ridge of withers at the front */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-12.4, -2.4);
+    pen(c, -12.4, -2.4);
     c.quadraticCurveTo(-13.4, -9.4, -7.4, -10.4);
     c.lineTo(3.4, -10.6);
     c.quadraticCurveTo(7.4, -12, 8.4, -10);        // the withers
     c.quadraticCurveTo(12.4, -7.4, 10.4, -1.4);
     c.quadraticCurveTo(0, 2.6, -12.4, -2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, -2.4, -0.8, 8.4, 1.8);
     c.fillStyle = p.body2;
@@ -2329,40 +2241,36 @@
       c.fillStyle = a.accent || '#8a5a2a';
       GG.roundRect(c, -4.4, -12.4, 11.4, 4.4, 1.6); c.fill();
       c.fillStyle = GG.shade(a.accent || '#8a5a2a', -0.35);
-      c.beginPath();
-      c.moveTo(-2.4, -12);
+      pen(c, -2.4, -12);
       c.quadraticCurveTo(1.4, -15.4, 4.4, -12);
       c.quadraticCurveTo(1.4, -10.4, -2.4, -12);
-      c.closePath(); c.fill();
+      shut(c);
       c.strokeStyle = GG.shade(a.accent || '#8a5a2a', -0.45); c.lineWidth = 1.1;
-      c.beginPath(); c.moveTo(1.4, -10.4); c.lineTo(1.4, -3.4); c.stroke();
+      pen(c, 1.4, -10.4); c.lineTo(1.4, -3.4); c.stroke();
     }
 
     /* the sloping neck */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(6.4, -11.4);
+    pen(c, 6.4, -11.4);
     c.quadraticCurveTo(12.4, -14.4, 15.4, -20.4);
     c.lineTo(19.4, -18.4);
     c.quadraticCurveTo(16.4, -12.4, 11.4, -7.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* the mane along the back of the neck */
     c.fillStyle = mane;
-    c.beginPath();
-    c.moveTo(5.4, -11.4);
+    pen(c, 5.4, -11.4);
     c.quadraticCurveTo(11.4, -15.4, 15, -21.6);
     c.lineTo(17.8, -20.2);
     c.quadraticCurveTo(13.4, -14.4, 8.4, -9.8);
-    c.closePath(); c.fill();
+    shut(c);
     /* a few soft locks falling off the crest, rather than a row of teeth */
     c.fillStyle = mane;
     for (var m = 0; m < 4; m++) {
       var mx = 8.4 + m * 2.1, my = -12.8 - m * 2.1;
-      c.beginPath();
-      c.moveTo(mx, my);
+      pen(c, mx, my);
       c.quadraticCurveTo(mx - 3.4, my - 0.8, mx - 4, my + 1.8);
       c.quadraticCurveTo(mx - 2, my + 0.8, mx, my + 1.6);
-      c.closePath(); c.fill();
+      shut(c);
     }
 
     /* small mobile ears */
@@ -2371,17 +2279,15 @@
 
     /* the long straight head */
     c.fillStyle = p.head === p.body ? p.body : p.head;
-    c.beginPath();
-    c.moveTo(15.4, -21.4);
+    pen(c, 15.4, -21.4);
     c.quadraticCurveTo(21.4, -21, 23.4, -16.4);
     c.quadraticCurveTo(24.4, -12.4, 21.4, -11.4);
     c.quadraticCurveTo(17.4, -13.4, 16, -17.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* the forelock between the ears */
     c.fillStyle = mane;
-    c.beginPath();
-    c.moveTo(16.4, -21.4); c.quadraticCurveTo(19.4, -23.4, 20.4, -19.4);
-    c.quadraticCurveTo(18.4, -19, 16.4, -20.4); c.closePath(); c.fill();
+    pen(c, 16.4, -21.4); c.quadraticCurveTo(19.4, -23.4, 20.4, -19.4);
+    c.quadraticCurveTo(18.4, -19, 16.4, -20.4); shut(c);
     c.fillStyle = p.face;
     ell(c, 22.4, -13, 2.2, 1.9, 0.2);
     c.fillStyle = a.nose || '#171310';
@@ -2409,38 +2315,34 @@
     /* legs, set well back */
     c.strokeStyle = GG.shade(p.leg, -0.2); c.lineWidth = 1.8; c.lineCap = 'round';
     var fa = Math.sin(t * 6) * 2 * waddle, fb = -fa;
-    c.beginPath(); c.moveTo(-2.4, 8.4); c.lineTo(-3 + fb, 12.8); c.stroke();
+    pen(c, -2.4, 8.4); c.lineTo(-3 + fb, 12.8); c.stroke();
     c.fillStyle = GG.shade(p.leg, -0.2);
-    c.beginPath();
-    c.moveTo(-3 + fb, 12.6); c.lineTo(-6.4 + fb, 14); c.lineTo(1 + fb, 14);
-    c.closePath(); c.fill();
+    pen(c, -3 + fb, 12.6); c.lineTo(-6.4 + fb, 14); c.lineTo(1 + fb, 14);
+    shut(c);
     c.strokeStyle = p.leg; c.lineWidth = 1.8;
-    c.beginPath(); c.moveTo(1.4, 8.4); c.lineTo(1 + fa, 12.8); c.stroke();
+    pen(c, 1.4, 8.4); c.lineTo(1 + fa, 12.8); c.stroke();
     c.fillStyle = p.leg;
-    c.beginPath();
-    c.moveTo(1 + fa, 12.6); c.lineTo(-2.4 + fa, 14); c.lineTo(5 + fa, 14);
-    c.closePath(); c.fill();
+    pen(c, 1 + fa, 12.6); c.lineTo(-2.4 + fa, 14); c.lineTo(5 + fa, 14);
+    shut(c);
 
     c.save(); c.rotate(rock * 0.012);
 
     /* the black rear, tail lifted */
     c.fillStyle = p.tail;
-    c.beginPath();
-    c.moveTo(-7.4, -1.4);
+    pen(c, -7.4, -1.4);
     c.quadraticCurveTo(-14.4, -3.4, -18.4, -5.4);
     c.quadraticCurveTo(-13.4, -0.4, -12.4, 4.4);
     c.quadraticCurveTo(-10.4, 5.6, -7.4, 5.4);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* the low horizontal body */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-11.4, 2.4);
+    pen(c, -11.4, 2.4);
     c.quadraticCurveTo(-11, -4.4, -2, -5.6);
     c.quadraticCurveTo(8, -6.4, 10.4, -0.4);
     c.quadraticCurveTo(11.4, 6.4, 2.4, 8.4);
     c.quadraticCurveTo(-8, 8.4, -11.4, 2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, -0.4, 6, 8.4, 2.4);
     /* the brown breast */
@@ -2449,43 +2351,37 @@
 
     /* the folded wing, with THE speculum along its lower edge */
     c.fillStyle = wingc;
-    c.beginPath();
-    c.moveTo(-9.4, -1.4);
+    pen(c, -9.4, -1.4);
     c.quadraticCurveTo(-1.4, -5.4, 6.4, -2.4);
     c.quadraticCurveTo(-0.4, 3.4, -9, 2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(-8.4, 0); c.quadraticCurveTo(-2.4, -0.6, 3.4, -0.4);
-    c.lineTo(3.4, 0.7); c.lineTo(-8.4, 1.1); c.closePath(); c.fill();
+    pen(c, -8.4, 0); c.quadraticCurveTo(-2.4, -0.6, 3.4, -0.4);
+    c.lineTo(3.4, 0.7); c.lineTo(-8.4, 1.1); shut(c);
     c.fillStyle = spec;
-    c.beginPath();
-    c.moveTo(-8.4, 1); c.quadraticCurveTo(-2.4, 0.5, 3.4, 0.6);
-    c.lineTo(3.4, 2.3); c.lineTo(-8.2, 2.7); c.closePath(); c.fill();
+    pen(c, -8.4, 1); c.quadraticCurveTo(-2.4, 0.5, 3.4, 0.6);
+    c.lineTo(3.4, 2.3); c.lineTo(-8.2, 2.7); shut(c);
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(-8.2, 2.6); c.quadraticCurveTo(-2.4, 2.2, 3.4, 2.2);
-    c.lineTo(3.2, 3.1); c.lineTo(-8.2, 3.5); c.closePath(); c.fill();
+    pen(c, -8.2, 2.6); c.quadraticCurveTo(-2.4, 2.2, 3.4, 2.2);
+    c.lineTo(3.2, 3.1); c.lineTo(-8.2, 3.5); shut(c);
 
     /* THE curl on the rump */
     c.strokeStyle = p.tail; c.lineWidth = 1.6; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(-9.4, -2.6);
+    pen(c, -9.4, -2.6);
     c.bezierCurveTo(-13.4, -6.4, -10.4, -9.4, -7.4, -7);
     c.stroke();
 
     c.save(); c.translate(0, look * 0.4);
     /* the short S of a neck */
     c.fillStyle = p.head;
-    c.beginPath();
-    c.moveTo(8.4, -2.4);
+    pen(c, 8.4, -2.4);
     c.quadraticCurveTo(11.4, -5.4, 11.4, -9.4);
     c.lineTo(15.4, -9.4);
     c.quadraticCurveTo(15.4, -3.4, 12.4, -0.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* the thin white collar */
     c.strokeStyle = p.accent; c.lineWidth = 1.4;
-    c.beginPath(); c.moveTo(8.8, -3.4); c.quadraticCurveTo(12.4, -4.8, 15.2, -3.4); c.stroke();
+    pen(c, 8.8, -3.4); c.quadraticCurveTo(12.4, -4.8, 15.2, -3.4); c.stroke();
     /* the head */
     c.fillStyle = p.head;
     ell(c, 14, -8.4, 4.8, 4.4);
@@ -2493,15 +2389,14 @@
     ell(c, 13.4, -10.4, 2.8, 1.4, -0.2);
     /* the broad flat bill, as long as the head */
     c.fillStyle = bill;
-    c.beginPath();
-    c.moveTo(17, -9.8);
+    pen(c, 17, -9.8);
     c.quadraticCurveTo(24.4, -9.4, 24.4, -7.4);
     c.quadraticCurveTo(23.4, -6, 17.4, -6.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = a.nose && a.nose !== bill ? a.nose : GG.shade(bill, -0.3);
     ell(c, 23.4, -7.6, 1.1, 0.9);
     c.strokeStyle = GG.shade(bill, -0.25); c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(17.4, -7.6); c.quadraticCurveTo(21.4, -7.2, 24.2, -7.4); c.stroke();
+    pen(c, 17.4, -7.6); c.quadraticCurveTo(21.4, -7.2, 24.2, -7.4); c.stroke();
     eye(c, 15.8, -9.6, 1.3, p.eye);
     c.restore();
     c.restore();
@@ -2525,11 +2420,11 @@
 
     /* the very short legs */
     c.strokeStyle = GG.shade(p.leg, -0.16); c.lineWidth = 3.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-3.4, 7.4); c.lineTo(-4.8, 12.2); c.stroke();
-    c.beginPath(); c.moveTo(9.4, 7); c.lineTo(10.8, 12.2); c.stroke();
+    pen(c, -3.4, 7.4); c.lineTo(-4.8, 12.2); c.stroke();
+    pen(c, 9.4, 7); c.lineTo(10.8, 12.2); c.stroke();
     c.strokeStyle = GG.shade(p.leg, 0.14); c.lineWidth = 3.4;
-    c.beginPath(); c.moveTo(-0.4, 7.4); c.lineTo(-1.8, 12.4); c.stroke();
-    c.beginPath(); c.moveTo(12.4, 7); c.lineTo(13.8, 12.4); c.stroke();
+    pen(c, -0.4, 7.4); c.lineTo(-1.8, 12.4); c.stroke();
+    pen(c, 12.4, 7); c.lineTo(13.8, 12.4); c.stroke();
     /* webbed feet */
     c.fillStyle = GG.shade(p.leg, 0.24);
     [[-4.8, 12.2], [-1.8, 12.4], [10.8, 12.2], [13.8, 12.4]].forEach(function (q) {
@@ -2538,13 +2433,12 @@
 
     /* the cylinder, arched a little as it lopes */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-6.4, 6.4);
+    pen(c, -6.4, 6.4);
     c.quadraticCurveTo(-8, -0.6 - hump, 0, -1.6 - hump);
     c.quadraticCurveTo(8, -2.4 - hump, 13.4, 0.4);
     c.quadraticCurveTo(16.4, 4.4, 12.4, 7.6);
     c.quadraticCurveTo(2, 9.6, -6.4, 6.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2;
     ell(c, 2.4, 0.4 - hump * 0.7, 8.4, 2.4, -0.05);
     /* the silvery throat and chest */
@@ -2554,11 +2448,10 @@
     /* the broad flat head, no neck */
     c.fillStyle = p.head === p.body ? p.body : p.head;
     ell(c, 16.4, 1.4, 5.8, 4.6, -0.12);
-    c.beginPath();
-    c.moveTo(18, -0.6);
+    pen(c, 18, -0.6);
     c.quadraticCurveTo(23.8, -0.6, 23.8, 2.6);
     c.quadraticCurveTo(21.4, 4.8, 17.4, 4.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* the wide pale muzzle */
     c.fillStyle = p.face;
     ell(c, 21.4, 3, 3.2, 2.4, -0.05);
@@ -2570,8 +2463,8 @@
     /* the thick whiskers */
     c.strokeStyle = p.accent; c.lineWidth = 0.6;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(22.4, 2.4); c.lineTo(29.4, 0.4 + w * 2.6); c.stroke();
-      c.beginPath(); c.moveTo(21.4, 3.6); c.lineTo(27.4, 5.6 + w * 1.4); c.stroke();
+      pen(c, 22.4, 2.4); c.lineTo(29.4, 0.4 + w * 2.6); c.stroke();
+      pen(c, 21.4, 3.6); c.lineTo(27.4, 5.6 + w * 1.4); c.stroke();
     }
   };
 
@@ -2624,13 +2517,12 @@
     ell(c, 15.4, -7, 3.2, 1.5, -0.35);
     /* the smooth face on a slim neck */
     c.fillStyle = a.head && a.head !== a.body ? p.head : p.face;
-    c.beginPath();
-    c.moveTo(8.4, -2.4);
+    pen(c, 8.4, -2.4);
     c.quadraticCurveTo(11.4, -6.4, 14.4, -7.4);
     c.quadraticCurveTo(19.4, -7.4, 19.4, -3.4);
     c.quadraticCurveTo(17.4, 0.4, 13.4, 0.4);
     c.quadraticCurveTo(9.4, 0.4, 8.4, -2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.nose;
     ell(c, 19, -4.4, 1.2, 1);
     /* the wide horizontal bar of a pupil */
@@ -2641,7 +2533,7 @@
     c.fillStyle = 'rgba(255,255,255,0.75)';
     ell(c, 15.9, -5.8, 0.5, 0.4);
     c.strokeStyle = GG.shade(p.face, 0.35); c.lineWidth = 0.7;
-    c.beginPath(); c.moveTo(18.8, -3.4); c.quadraticCurveTo(16.4, -1.8, 14, -2.6); c.stroke();
+    pen(c, 18.8, -3.4); c.quadraticCurveTo(16.4, -1.8, 14, -2.6); c.stroke();
     c.restore();
   };
 
@@ -2662,15 +2554,13 @@
     var fa = Math.sin(t * 6.4) * 2.2 * step, fb = -fa;
     [[-1.4, fb, GG.shade(p.leg, -0.2)], [2.4, fa, p.leg]].forEach(function (q) {
       c.strokeStyle = q[2]; c.lineWidth = 1.6; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(q[0], 8.4); c.lineTo(q[0] + q[1], 12.6); c.stroke();
+      pen(c, q[0], 8.4); c.lineTo(q[0] + q[1], 12.6); c.stroke();
       c.lineWidth = 1.1;
       for (var k = -1; k <= 1; k++) {
-        c.beginPath();
-        c.moveTo(q[0] + q[1], 12.6);
+        pen(c, q[0] + q[1], 12.6);
         c.lineTo(q[0] + q[1] + 1.4 + k * 1.6, 14); c.stroke();
       }
-      c.beginPath();
-      c.moveTo(q[0] + q[1], 12.6); c.lineTo(q[0] + q[1] - 2, 13.6); c.stroke();
+      pen(c, q[0] + q[1], 12.6); c.lineTo(q[0] + q[1] - 2, 13.6); c.stroke();
     });
 
     /* the tail, a short fan carried up and back */
@@ -2683,49 +2573,44 @@
 
     /* the teardrop body */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-7.4, 1.4);
+    pen(c, -7.4, 1.4);
     c.quadraticCurveTo(-6.4, -6.4, 2, -7.4);
     c.quadraticCurveTo(9.4, -6.4, 9.4, 0.4);
     c.quadraticCurveTo(8.4, 7.4, 1.4, 8.4);
     c.quadraticCurveTo(-5.4, 8, -7.4, 1.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, 3.4, 5.4, 5.4, 2.8, -0.08);
     /* the folded wing */
     c.fillStyle = p.body2;
-    c.beginPath();
-    c.moveTo(-5.4, -1.4);
+    pen(c, -5.4, -1.4);
     c.quadraticCurveTo(1.4, -4.4, 6.4, -0.4);
     c.quadraticCurveTo(1.4, 4.4, -4.4, 2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = p.accent; c.lineWidth = 0.7;
     for (var i = 0; i < 3; i++) {
-      c.beginPath();
-      c.moveTo(-3.4 + i * 2.6, 1.4); c.lineTo(-4.4 + i * 2.6, 3.4); c.stroke();
+      pen(c, -3.4 + i * 2.6, 1.4); c.lineTo(-4.4 + i * 2.6, 3.4); c.stroke();
     }
 
     c.save(); c.translate(0, -bob * 0.25);
     /* the upright curve of the neck */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(4.4, -5.4);
+    pen(c, 4.4, -5.4);
     c.quadraticCurveTo(7.4, -9.4, 8.4, -12.4);
     c.lineTo(12.4, -11.4);
     c.quadraticCurveTo(11.4, -7.4, 9.4, -3.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* head */
     c.fillStyle = p.head === p.body ? p.body : p.head;
     ell(c, 11.4, -13, 3.6, 3.2);
     /* the comb */
     c.fillStyle = comb;
-    c.beginPath();
-    c.moveTo(8.4, -15);
+    pen(c, 8.4, -15);
     c.quadraticCurveTo(9.4, -18.4, 10.6, -15.8);
     c.quadraticCurveTo(11.8, -18.8, 12.8, -15.8);
     c.quadraticCurveTo(13.8, -18.2, 14.4, -15.2);
     c.quadraticCurveTo(11.4, -13.6, 8.4, -15);
-    c.closePath(); c.fill();
+    shut(c);
     /* the wattles */
     c.fillStyle = comb;
     ell(c, 13.4, -9.6, 1.3, 2.1);
@@ -2735,11 +2620,10 @@
     ell(c, 10.4, -11.4, 1.1, 1.5);
     /* the short triangular beak */
     c.fillStyle = p.nose;
-    c.beginPath();
-    c.moveTo(14.4, -13.8); c.lineTo(18.4, -12.4); c.lineTo(14.4, -11.2);
-    c.closePath(); c.fill();
+    pen(c, 14.4, -13.8); c.lineTo(18.4, -12.4); c.lineTo(14.4, -11.2);
+    shut(c);
     c.strokeStyle = GG.shade(p.nose, -0.35); c.lineWidth = 0.5;
-    c.beginPath(); c.moveTo(14.4, -12.4); c.lineTo(18.2, -12.4); c.stroke();
+    pen(c, 14.4, -12.4); c.lineTo(18.2, -12.4); c.stroke();
     eye(c, 12.8, -13.8, 1.2, p.eye);
     c.fillStyle = '#1a1510'; ell(c, 12.8, -13.8, 0.6, 0.6);
     c.restore();
@@ -2765,13 +2649,13 @@
     /* THE long legs */
     if (!a.perched) {
     c.strokeStyle = GG.shade(p.leg, -0.2); c.lineWidth = 1.9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-1.4, 4.4 - bob); c.lineTo(-2 + fb, 12.6); c.stroke();
+    pen(c, -1.4, 4.4 - bob); c.lineTo(-2 + fb, 12.6); c.stroke();
     c.strokeStyle = p.leg; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(2, 4.4 - bob); c.lineTo(2.4 + fa, 12.6); c.stroke();
+    pen(c, 2, 4.4 - bob); c.lineTo(2.4 + fa, 12.6); c.stroke();
     c.strokeStyle = GG.shade(p.leg, -0.25); c.lineWidth = 1.1;
     [[-2 + fb], [2.4 + fa]].forEach(function (q) {
       for (var k = -1; k <= 1; k++) {
-        c.beginPath(); c.moveTo(q[0], 12.6); c.lineTo(q[0] + 1.4 + k * 1.5, 14); c.stroke();
+        pen(c, q[0], 12.6); c.lineTo(q[0] + 1.4 + k * 1.5, 14); c.stroke();
       }
     });
     }
@@ -2780,18 +2664,16 @@
 
     /* the short tail sticking out behind */
     c.fillStyle = p.tail;
-    c.beginPath();
-    c.moveTo(-4.4, -1); c.lineTo(-10.4, 3.4); c.lineTo(-9.4, 6.2); c.lineTo(-3.4, 4.4);
-    c.closePath(); c.fill();
+    pen(c, -4.4, -1); c.lineTo(-10.4, 3.4); c.lineTo(-9.4, 6.2); c.lineTo(-3.4, 4.4);
+    shut(c);
     c.strokeStyle = GG.shade(p.tail, -0.25); c.lineWidth = 0.6;
     for (var b = 0; b < 3; b++) {
-      c.beginPath(); c.moveTo(-5.2 - b * 1.7, 0.6 + b * 1.2); c.lineTo(-4.6 - b * 1.7, 4.4); c.stroke();
+      pen(c, -5.2 - b * 1.7, 0.6 + b * 1.2); c.lineTo(-4.6 - b * 1.7, 4.4); c.stroke();
     }
 
     /* the small upright body */
     function bod(cc) {
-      cc.beginPath();
-      cc.moveTo(-5.4, 0.4);
+      pen(cc, -5.4, 0.4);
       cc.quadraticCurveTo(-6.4, -7.4, 0, -9.4);
       cc.quadraticCurveTo(6.4, -8.4, 6.4, -1.4);
       cc.quadraticCurveTo(6, 4.4, 0.4, 5.4);
@@ -2805,8 +2687,7 @@
     ell(c, 3.4, -1.4, 4.4, 6.4);
     c.strokeStyle = p.body2; c.lineWidth = 1;
     for (var i = 0; i < 5; i++) {
-      c.beginPath();
-      c.moveTo(0.4, -6.4 + i * 2.6);
+      pen(c, 0.4, -6.4 + i * 2.6);
       c.quadraticCurveTo(4.4, -5.4 + i * 2.6, 7.4, -6.8 + i * 2.6);
       c.stroke();
     }
@@ -2818,11 +2699,10 @@
 
     /* the folded wing */
     c.fillStyle = p.body2;
-    c.beginPath();
-    c.moveTo(-4.4, -5.4);
+    pen(c, -4.4, -5.4);
     c.quadraticCurveTo(1.4, -7.4, 2.4, -1.4);
     c.quadraticCurveTo(0.4, 3.4, -4, 2.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.accent;
     for (var s2 = 0; s2 < 5; s2++) ell(c, -3.4 + (s2 % 2) * 2.4, -4.4 + s2 * 1.5, 0.75, 0.6);
 
@@ -2830,8 +2710,7 @@
        great horned owl's long ear-like tufts of feathers) */
     c.fillStyle = p.head === p.body ? p.body : p.head;
     if (a.tufts) {
-      c.beginPath();
-      c.moveTo(-3.2, -17.4); c.lineTo(-4.6, -24.2); c.lineTo(0.2, -19.4);
+      pen(c, -3.2, -17.4); c.lineTo(-4.6, -24.2); c.lineTo(0.2, -19.4);
       c.moveTo(3.4, -19.6); c.lineTo(5.6, -25.4); c.lineTo(7.2, -17.8);
       c.fill();
     }
@@ -2841,11 +2720,10 @@
     ell(c, 3.4, -13.8, 4.4, 4.4);
     /* THE broad buffy-white eyebrow */
     c.fillStyle = brow;
-    c.beginPath();
-    c.moveTo(0.4, -17.4);
+    pen(c, 0.4, -17.4);
     c.quadraticCurveTo(5.4, -19.4, 7.4, -16.4);
     c.quadraticCurveTo(4.4, -15.6, 0.6, -16.2);
-    c.closePath(); c.fill();
+    shut(c);
     /* the white throat */
     c.fillStyle = brow;
     ell(c, 4.4, -10.4, 2.8, 1.4, -0.15);
@@ -2855,9 +2733,8 @@
     c.fillStyle = 'rgba(255,255,255,0.85)'; ell(c, 5.2, -15.5, 0.5, 0.5);
     /* the small pale bill */
     c.fillStyle = p.nose;
-    c.beginPath();
-    c.moveTo(6.4, -13.4); c.quadraticCurveTo(9.4, -12.6, 6.8, -11.2);
-    c.closePath(); c.fill();
+    pen(c, 6.4, -13.4); c.quadraticCurveTo(9.4, -12.6, 6.8, -11.2);
+    shut(c);
     c.restore();
   };
 
@@ -2877,37 +2754,35 @@
 
     /* the far arm and leg, reaching round something */
     c.strokeStyle = p.leg; c.lineWidth = 4.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-1.4, 0.4); c.quadraticCurveTo(5.4, -0.6, 8.4, 2.4); c.stroke();
-    c.beginPath(); c.moveTo(-2.4, 8.4); c.quadraticCurveTo(3.4, 9.4, 5.4, 12.6); c.stroke();
+    pen(c, -1.4, 0.4); c.quadraticCurveTo(5.4, -0.6, 8.4, 2.4); c.stroke();
+    pen(c, -2.4, 8.4); c.quadraticCurveTo(3.4, 9.4, 5.4, 12.6); c.stroke();
 
     /* the round upright body */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-8.4, 6.4);
+    pen(c, -8.4, 6.4);
     c.quadraticCurveTo(-10.4, -3.4, -3.4, -6.4);
     c.quadraticCurveTo(4.4, -8.4, 7.4, -1.4);
     c.quadraticCurveTo(9.4, 7.4, 3.4, 12.6);
     c.quadraticCurveTo(-5.4, 13.6, -8.4, 6.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.belly;
     ell(c, 2.4, 3.4, 4.4, 5.4, -0.12);
     /* the shaggy edge down the back */
     c.strokeStyle = p.body2; c.lineWidth = 1.4; c.lineCap = 'round';
     for (var sh = 0; sh < 7; sh++) {
       var sy = -4.4 + sh * 2.3;
-      c.beginPath();
-      c.moveTo(-7.6 + Math.sin(sh) * 0.4, sy);
+      pen(c, -7.6 + Math.sin(sh) * 0.4, sy);
       c.lineTo(-9.8 + Math.sin(sh) * 0.5, sy + 1.1); c.stroke();
     }
 
     /* the near arm and leg, gripping in front */
     c.strokeStyle = p.body2; c.lineWidth = 4.6;
-    c.beginPath(); c.moveTo(2.4, 1.4); c.quadraticCurveTo(9.4, 0.4, 12, 4.4); c.stroke();
-    c.beginPath(); c.moveTo(0.4, 9.4); c.quadraticCurveTo(6.4, 10.4, 8.4, 13.4); c.stroke();
+    pen(c, 2.4, 1.4); c.quadraticCurveTo(9.4, 0.4, 12, 4.4); c.stroke();
+    pen(c, 0.4, 9.4); c.quadraticCurveTo(6.4, 10.4, 8.4, 13.4); c.stroke();
     c.strokeStyle = GG.shade(p.nose, 0.35); c.lineWidth = 1;
     [[12.4, 4.6], [8.8, 13.4]].forEach(function (q) {
       for (var k = -1; k <= 1; k++) {
-        c.beginPath(); c.moveTo(q[0] - 0.6, q[1]);
+        pen(c, q[0] - 0.6, q[1]);
         c.lineTo(q[0] + 2.2, q[1] + k * 1.7 - 0.2); c.stroke();
       }
     });
@@ -2918,8 +2793,7 @@
       c.strokeStyle = p.accent; c.lineWidth = 1.7; c.lineCap = 'round';
       for (var i = 0; i < 11; i++) {
         var ang = Math.PI * (0.52 + i / 10 * 1.06);
-        c.beginPath();
-        c.moveTo(q[0] + Math.cos(ang) * q[2] * 0.82, q[1] + Math.sin(ang) * q[2] * 0.82);
+        pen(c, q[0] + Math.cos(ang) * q[2] * 0.82, q[1] + Math.sin(ang) * q[2] * 0.82);
         c.lineTo(q[0] + Math.cos(ang) * (q[2] + 2.2), q[1] + Math.sin(ang) * (q[2] + 2.2));
         c.stroke();
       }
@@ -2935,12 +2809,11 @@
     ell(c, 5.4, -8.4, 4.4, 3.4);
     /* THE nose: huge, flat and spoon-shaped, a third of the face */
     c.fillStyle = p.nose;
-    c.beginPath();
-    c.moveTo(7.4, -14);
+    pen(c, 7.4, -14);
     c.quadraticCurveTo(13, -13.2, 12.8, -9.4);
     c.quadraticCurveTo(12, -5.4, 8.4, -6.2);
     c.quadraticCurveTo(6, -9.4, 6.9, -12.6);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = 'rgba(255,255,255,0.18)';
     ell(c, 9.8, -12.2, 1.7, 1, -0.3);
     c.fillStyle = GG.shade(p.nose, 0.35);
@@ -2948,7 +2821,7 @@
 
     if (blink) {
       c.strokeStyle = '#241f1d'; c.lineWidth = 1.2; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(1.4, -12.6); c.lineTo(4.4, -12.6); c.stroke();
+      pen(c, 1.4, -12.6); c.lineTo(4.4, -12.6); c.stroke();
     } else {
       eye(c, 2.8, -12.8, 1.5, p.eye);
     }
@@ -2984,8 +2857,7 @@
 
     /* the low muscular body */
     function cat(cc) {
-      cc.beginPath();
-      cc.moveTo(-11, 1.4);
+      pen(cc, -11, 1.4);
       cc.quadraticCurveTo(-12.4, -5.4, -4.4, -6.4);
       cc.quadraticCurveTo(4.4, -7.6, 11.4, -4.4);
       cc.quadraticCurveTo(14.4, -1.4, 12, 3.4);
@@ -3002,8 +2874,7 @@
     c.fillStyle = p.face;
     ell(c, 18, -3.4, 3, 2.4);
     c.fillStyle = p.nose;
-    c.beginPath();
-    c.moveTo(19, -5.2); c.lineTo(21, -5.2); c.lineTo(20, -3.8); c.closePath(); c.fill();
+    pen(c, 19, -5.2); c.lineTo(21, -5.2); c.lineTo(20, -3.8); shut(c);
     /* the ears: black backs with the bright central spot */
     [[12.4, -8.4, -1.6], [17.8, -8.8, 1.4]].forEach(function (q) {
       earUp(c, q[0], q[1], 5.4, 2.6, q[2], p.ear, null);
@@ -3016,7 +2887,7 @@
     c.fillStyle = '#1e1a16'; ell(c, 17.4, -6.8, 0.6, 1.4);
     c.strokeStyle = 'rgba(255,255,255,0.65)'; c.lineWidth = 0.55;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(19.4, -3.4); c.lineTo(26.4, -5.4 + w * 2.4); c.stroke();
+      pen(c, 19.4, -3.4); c.lineTo(26.4, -5.4 + w * 2.4); c.stroke();
     }
 
     /* THE chain markings, drawn last, over everything */
@@ -3032,8 +2903,7 @@
         c.ellipse(cx, ry, 3, 1.5, -0.1, 0, Math.PI * 2);
         c.stroke();
         /* the link between one rosette and the next */
-        c.beginPath();
-        c.moveTo(cx + 3, ry + 0.2); c.lineTo(cx + 3.4, ry + 0.2); c.stroke();
+        pen(c, cx + 3, ry + 0.2); c.lineTo(cx + 3.4, ry + 0.2); c.stroke();
       }
     }
     /* a row of small solid spots low on the flank */
@@ -3042,9 +2912,9 @@
     c.restore();
     /* and the two cheek stripes */
     c.strokeStyle = p.accent; c.lineWidth = 0.9; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(14.4, -4.4); c.quadraticCurveTo(16.4, -2.4, 17.4, -1.4); c.stroke();
-    c.beginPath(); c.moveTo(12.6, -3.4); c.quadraticCurveTo(14.4, -1.4, 15.4, -0.4); c.stroke();
-    c.beginPath(); c.moveTo(12.4, -9.4); c.quadraticCurveTo(14, -7.4, 14.4, -5.4); c.stroke();
+    pen(c, 14.4, -4.4); c.quadraticCurveTo(16.4, -2.4, 17.4, -1.4); c.stroke();
+    pen(c, 12.6, -3.4); c.quadraticCurveTo(14.4, -1.4, 15.4, -0.4); c.stroke();
+    pen(c, 12.4, -9.4); c.quadraticCurveTo(14, -7.4, 14.4, -5.4); c.stroke();
   };
 
   /* ---------------- redpanda ----------------
@@ -3078,28 +2948,25 @@
 
     /* the long low body */
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-9.4, 3.4);
+    pen(c, -9.4, 3.4);
     c.quadraticCurveTo(-11, -3.4, -3.4, -4.6);
     c.quadraticCurveTo(5.4, -5.6, 11.4, -2.4);
     c.quadraticCurveTo(14.4, 1.4, 11.4, 5.4);
     c.quadraticCurveTo(0, 8.4, -9.4, 3.4);
-    c.closePath(); c.fill();
+    shut(c);
     /* the near-black underside, a band along the bottom only */
     c.save();
-    c.beginPath();
-    c.moveTo(-9.4, 3.4);
+    pen(c, -9.4, 3.4);
     c.quadraticCurveTo(-11, -3.4, -3.4, -4.6);
     c.quadraticCurveTo(5.4, -5.6, 11.4, -2.4);
     c.quadraticCurveTo(14.4, 1.4, 11.4, 5.4);
     c.quadraticCurveTo(0, 8.4, -9.4, 3.4);
     c.closePath(); c.clip();
     c.fillStyle = p.belly;
-    c.beginPath();
-    c.moveTo(-11, 4.4);
+    pen(c, -11, 4.4);
     c.quadraticCurveTo(1.4, 6.4, 14, 3.4);
     c.lineTo(14, 10); c.lineTo(-11, 10);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
 
     /* blunt ears, white-rimmed, sitting clear on top of the head */
@@ -3126,21 +2993,20 @@
     ell(c, 19.8, -5.4, 1.9, 1.2, 0.2);
     /* THE rust tear mark, straight down from the eye to the jaw */
     c.fillStyle = p.accent;
-    c.beginPath();
-    c.moveTo(14.6, -3.4);
+    pen(c, 14.6, -3.4);
     c.quadraticCurveTo(13.6, -1, 14.2, 1.4);
     c.lineTo(16, 1.2);
     c.quadraticCurveTo(15.6, -1.2, 16.2, -3.2);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
     c.fillStyle = p.nose;
     ell(c, 20.8, -0.6, 1.4, 1.1);
     c.strokeStyle = GG.shade(p.nose, 0.45); c.lineWidth = 0.7;
-    c.beginPath(); c.moveTo(20.6, 0.4); c.quadraticCurveTo(19, 2.2, 17.2, 1.6); c.stroke();
+    pen(c, 20.6, 0.4); c.quadraticCurveTo(19, 2.2, 17.2, 1.6); c.stroke();
     eye(c, 15.4, -3.8, 1.5, p.eye, true);
     c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 0.5;
     for (var w = -1; w <= 1; w++) {
-      c.beginPath(); c.moveTo(20.8, 0); c.lineTo(26.8, -1.6 + w * 2.2); c.stroke();
+      pen(c, 20.8, 0); c.lineTo(26.8, -1.6 + w * 2.2); c.stroke();
     }
   };
 
@@ -3166,28 +3032,25 @@
 
     /* the fin, above and below, running from mid-back down the tail */
     c.fillStyle = fin;
-    c.beginPath();
-    c.moveTo(1.4, 6);
+    pen(c, 1.4, 6);
     c.quadraticCurveTo(-5.4, 3.8, -12.4, 5.6 + scull);
     c.quadraticCurveTo(-15.4, 9.2 + scull, -12.4, 12.6 + scull);
     c.quadraticCurveTo(-5.4, 13.4, 1.4, 12);
-    c.closePath(); c.fill();
+    shut(c);
 
     /* the short tail paddle and the short tube of a body */
     c.fillStyle = p.tail;
-    c.beginPath();
-    c.moveTo(-13.4, 7 + scull);
+    pen(c, -13.4, 7 + scull);
     c.quadraticCurveTo(-6.4, 5.4, -1.4, 6);
     c.quadraticCurveTo(-6.4, 12, -13.4, 11.4 + scull);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body;
-    c.beginPath();
-    c.moveTo(-8.4, 6.4 + scull * 0.5);
+    pen(c, -8.4, 6.4 + scull * 0.5);
     c.quadraticCurveTo(-2.4, 5, 4.4, 5.4);
     c.quadraticCurveTo(9.4, 6, 9.4, 8.6);
     c.quadraticCurveTo(9.4, 11.4, 4.4, 11.8);
     c.quadraticCurveTo(-2.4, 12.4, -8.4, 11 + scull * 0.5);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.body2 === p.body ? GG.shade(p.body, -0.12) : p.body2;
     c.globalAlpha = 0.45;
     ell(c, -1.4, 6.6, 7.4, 1.2);
@@ -3197,15 +3060,15 @@
 
     /* the four small delicate limbs */
     c.strokeStyle = GG.shade(p.leg, -0.14); c.lineWidth = 1.5; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(-5.4, 11.4); c.lineTo(-8, 13.6); c.stroke();
-    c.beginPath(); c.moveTo(6.4, 11.4); c.lineTo(8.4, 13.6); c.stroke();
+    pen(c, -5.4, 11.4); c.lineTo(-8, 13.6); c.stroke();
+    pen(c, 6.4, 11.4); c.lineTo(8.4, 13.6); c.stroke();
     c.strokeStyle = p.leg; c.lineWidth = 1.7;
-    c.beginPath(); c.moveTo(-3.4, 11.6); c.lineTo(-5.4, 14); c.stroke();
-    c.beginPath(); c.moveTo(8.4, 11.6); c.lineTo(10.8, 14); c.stroke();
+    pen(c, -3.4, 11.6); c.lineTo(-5.4, 14); c.stroke();
+    pen(c, 8.4, 11.6); c.lineTo(10.8, 14); c.stroke();
     c.strokeStyle = GG.shade(p.leg, -0.16); c.lineWidth = 0.7;
     [[-5.4, 14], [10.8, 14]].forEach(function (q) {
       for (var k = -1; k <= 1; k++) {
-        c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(q[0] + k * 1.5, q[1] + 1.5); c.stroke();
+        pen(c, q[0], q[1]); c.lineTo(q[0] + k * 1.5, q[1] + 1.5); c.stroke();
       }
     });
 
@@ -3218,8 +3081,7 @@
         var ex = bx + tips[g][0], ey = by + tips[g][1] + fan * 0.5;
         c.strokeStyle = dim ? GG.shade(gill, -0.34) : GG.shade(gill, -0.16);
         c.lineWidth = 2; c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(bx, by);
+        pen(c, bx, by);
         c.quadraticCurveTo((bx + ex) / 2 + 1.4, (by + ey) / 2 + 1.4, ex, ey);
         c.stroke();
         c.fillStyle = dim ? GG.shade(gill, -0.26) : gill;
@@ -3240,20 +3102,18 @@
     /* the broad flat head, wider than the body and a big share of the
        whole animal */
     c.fillStyle = p.head === p.body ? p.body : p.head;
-    c.beginPath();
-    c.moveTo(5.4, 2.6);
+    pen(c, 5.4, 2.6);
     c.quadraticCurveTo(16.4, 1.6, 20.4, 7);
     c.quadraticCurveTo(16.4, 13.4, 5.4, 12.4);
     c.quadraticCurveTo(2.4, 7.6, 5.4, 2.6);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = p.face;
     ell(c, 14, 10.8, 5.4, 1.9, -0.06);
 
     /* the mouth: a straight line that turns up at the corners because of
        the shape of the jaw. It is not a smile; it has no expression. */
     c.strokeStyle = p.nose; c.lineWidth = 1; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(19.8, 8);
+    pen(c, 19.8, 8);
     c.quadraticCurveTo(14, 10.8, 7.4, 9);
     c.stroke();
     c.fillStyle = p.nose;
@@ -3287,21 +3147,18 @@
 
     /* the long slim tail */
     c.fillStyle = p.tail;
-    c.beginPath();
-    c.moveTo(-4.4, 1.4);
+    pen(c, -4.4, 1.4);
     c.quadraticCurveTo(-12.4, 2.4 + flick * 0.4, -17.4, 5.4 + flick);
     c.lineTo(-16.4, 8 + flick);
     c.quadraticCurveTo(-10.4, 6.4 + flick * 0.4, -4, 5.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = p.accent; c.lineWidth = 0.6;
-    c.beginPath();
-    c.moveTo(-16.8, 6 + flick); c.quadraticCurveTo(-11.4, 4.4 + flick * 0.4, -5.4, 3.4);
+    pen(c, -16.8, 6 + flick); c.quadraticCurveTo(-11.4, 4.4 + flick * 0.4, -5.4, 3.4);
     c.stroke();
 
     /* the round ball of a body */
     function ballPath(cc) {
-      cc.beginPath();
-      cc.moveTo(-6.4, 2.4);
+      pen(cc, -6.4, 2.4);
       cc.quadraticCurveTo(-7.4, -4.4, 0, -6.4);
       cc.quadraticCurveTo(7.4, -6.4, 8, -0.4);
       cc.quadraticCurveTo(8.4, 5.4, 1.4, 7.4);
@@ -3319,41 +3176,37 @@
     if (bib) {
       c.save(); ballPath(c); c.clip();
       c.fillStyle = bib;
-      c.beginPath();
-      c.moveTo(3.4, -8.4);
+      pen(c, 3.4, -8.4);
       c.quadraticCurveTo(9.4, -6.4, 9.4, -0.4);
       c.quadraticCurveTo(5.4, 2.4, 2.4, 0.4);
       c.quadraticCurveTo(1.4, -4.4, 3.4, -8.4);
-      c.closePath(); c.fill();
+      shut(c);
       c.restore();
     }
 
     /* the folded wing, long and pointed, with a bar in `accent` */
     c.fillStyle = wing;
-    c.beginPath();
-    c.moveTo(-5.4, -3.4);
+    pen(c, -5.4, -3.4);
     c.quadraticCurveTo(2.4, -6, 5.4, -1.4);
     c.quadraticCurveTo(0.4, 4.4, -9.4, 4.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = GG.shade(wing, -0.2);
-    c.beginPath();
-    c.moveTo(-4.4, 1.4);
+    pen(c, -4.4, 1.4);
     c.quadraticCurveTo(-0.4, 1.4, 3.4, 0.4);
     c.quadraticCurveTo(-1.4, 4.4, -9.4, 4.4);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = p.accent; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(-4.4, -1.4); c.quadraticCurveTo(0.4, -2.4, 4.6, -1.8); c.stroke();
-    c.beginPath(); c.moveTo(-5.4, 1.2); c.quadraticCurveTo(-1.4, 0.4, 2.4, 0.4); c.stroke();
+    pen(c, -4.4, -1.4); c.quadraticCurveTo(0.4, -2.4, 4.6, -1.8); c.stroke();
+    pen(c, -5.4, 1.2); c.quadraticCurveTo(-1.4, 0.4, 2.4, 0.4); c.stroke();
 
     /* the legs */
     c.strokeStyle = p.leg; c.lineWidth = 1.2; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0.4, 6.4); c.lineTo(-0.4, 12.4 + bob); c.stroke();
-    c.beginPath(); c.moveTo(3.4, 6.4); c.lineTo(3.4, 12.4 + bob); c.stroke();
+    pen(c, 0.4, 6.4); c.lineTo(-0.4, 12.4 + bob); c.stroke();
+    pen(c, 3.4, 6.4); c.lineTo(3.4, 12.4 + bob); c.stroke();
     c.lineWidth = 0.9;
     [-0.4, 3.4].forEach(function (fx) {
       for (var k = -1; k <= 1; k++) {
-        c.beginPath();
-        c.moveTo(fx, 12.4 + bob); c.lineTo(fx + 1.2 + k * 1.3, 13.8 + bob); c.stroke();
+        pen(c, fx, 12.4 + bob); c.lineTo(fx + 1.2 + k * 1.3, 13.8 + bob); c.stroke();
       }
     });
 
@@ -3369,24 +3222,22 @@
       c.save();
       c.beginPath(); c.ellipse(7.4, -5.4, 4.8, 4.4, 0, 0, Math.PI * 2); c.clip();
       c.fillStyle = cap;
-      c.beginPath();
-      c.moveTo(1.4, -10.4);
+      pen(c, 1.4, -10.4);
       c.quadraticCurveTo(8.4, -12, 13.4, -7.4);
       c.quadraticCurveTo(12.4, -4.4, 9.4, -4.8);
       c.quadraticCurveTo(4.4, -5.4, 1.4, -10.4);
-      c.closePath(); c.fill();
+      shut(c);
       c.restore();
     }
 
     /* the short bill */
     c.fillStyle = p.nose;
-    c.beginPath();
-    c.moveTo(11.4, -6.4);
+    pen(c, 11.4, -6.4);
     c.lineTo(16.4, -4.9);
     c.lineTo(11.4, -3.6);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = GG.shade(p.nose, -0.3); c.lineWidth = 0.5;
-    c.beginPath(); c.moveTo(11.4, -4.9); c.lineTo(16.2, -4.9); c.stroke();
+    pen(c, 11.4, -4.9); c.lineTo(16.2, -4.9); c.stroke();
 
     /* the eye, always findable even inside a dark cap */
     eye(c, 9.4, -6.4, 1.15, cap ? '#0f0d0b' : p.eye);
@@ -3452,8 +3303,8 @@
       }
       c.globalAlpha = 0.35;
       c.strokeStyle = a.accent || '#cfc4a4'; c.lineWidth = 0.8;
-      c.beginPath(); c.moveTo(pts[0].x - 9, pts[0].y - 12); c.lineTo(pts[0].x - 6, pts[0].y - 8.4); c.stroke();
-      c.beginPath(); c.moveTo(pts[0].x - 12, pts[0].y - 9.4); c.lineTo(pts[0].x - 8.4, pts[0].y - 7.4); c.stroke();
+      pen(c, pts[0].x - 9, pts[0].y - 12); c.lineTo(pts[0].x - 6, pts[0].y - 8.4); c.stroke();
+      pen(c, pts[0].x - 12, pts[0].y - 9.4); c.lineTo(pts[0].x - 8.4, pts[0].y - 7.4); c.stroke();
       c.globalAlpha = 1;
     }
 
@@ -3512,21 +3363,18 @@
         c.translate(q6.x + q6.nx * q6.w * -0.25, q6.y + q6.ny * q6.w * -0.25);
         c.rotate(q6.ang);
         c.fillStyle = GG.shade(p.body, 0.42);
-        c.beginPath();
-        c.moveTo(-3.4, 0); c.lineTo(0, -q6.w * 1.05); c.lineTo(3.4, 0); c.lineTo(0, q6.w * 1.05);
-        c.closePath(); c.fill();
+        pen(c, -3.4, 0); c.lineTo(0, -q6.w * 1.05); c.lineTo(3.4, 0); c.lineTo(0, q6.w * 1.05);
+        shut(c);
         c.fillStyle = stripe;
-        c.beginPath();
-        c.moveTo(-2.4, 0); c.lineTo(0, -q6.w * 0.78); c.lineTo(2.4, 0); c.lineTo(0, q6.w * 0.78);
-        c.closePath(); c.fill();
+        pen(c, -2.4, 0); c.lineTo(0, -q6.w * 0.78); c.lineTo(2.4, 0); c.lineTo(0, q6.w * 0.78);
+        shut(c);
         c.restore();
       }
       /* the dark bands just before the rattle */
       c.strokeStyle = stripe; c.lineWidth = 2.4;
       for (i = 1; i < 4; i++) {
         var q7 = pts[i], e = q7.w + 1;
-        c.beginPath();
-        c.moveTo(q7.x - q7.nx * e, q7.y - q7.ny * e);
+        pen(c, q7.x - q7.nx * e, q7.y - q7.ny * e);
         c.lineTo(q7.x + q7.nx * e, q7.y + q7.ny * e);
         c.stroke();
       }
@@ -3543,8 +3391,7 @@
       c.strokeStyle = GG.shade(p.body, -0.08); c.lineWidth = 0.6;
       for (i = 5; i < N - 3; i += 7) {
         var q9 = pts[i], e2 = q9.w * 0.9;
-        c.beginPath();
-        c.moveTo(q9.x - q9.nx * e2, q9.y - q9.ny * e2);
+        pen(c, q9.x - q9.nx * e2, q9.y - q9.ny * e2);
         c.lineTo(q9.x + q9.nx * e2, q9.y + q9.ny * e2);
         c.stroke();
       }
@@ -3564,20 +3411,18 @@
     if (pat === 'diamond') {
       /* broad and distinctly triangular, much wider than the neck */
       c.fillStyle = p.head;
-      c.beginPath();
-      c.moveTo(-3.4, -5.4);
+      pen(c, -3.4, -5.4);
       c.quadraticCurveTo(4.4, -3.4, 5.4, -1);
       c.quadraticCurveTo(5.6, 1, 4.4, 2.6);
       c.quadraticCurveTo(0.4, 4.4, -3.4, 4.6);
       c.quadraticCurveTo(-5.4, -0.4, -3.4, -5.4);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = p.body2;
-      c.beginPath();
-      c.moveTo(-3.4, -4.4); c.quadraticCurveTo(2.4, -2.4, 4.4, -0.4);
-      c.quadraticCurveTo(-0.4, -1.4, -3.4, -1.4); c.closePath(); c.fill();
+      pen(c, -3.4, -4.4); c.quadraticCurveTo(2.4, -2.4, 4.4, -0.4);
+      c.quadraticCurveTo(-0.4, -1.4, -3.4, -1.4); shut(c);
       /* the dark stripe from the eye back to the jaw */
       c.strokeStyle = p.body2; c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(1.4, -1.4); c.quadraticCurveTo(-1.4, 1.4, -3.4, 2.4); c.stroke();
+      pen(c, 1.4, -1.4); c.quadraticCurveTo(-1.4, 1.4, -3.4, 2.4); c.stroke();
       /* THE heat pit, between the eye and the nostril */
       c.fillStyle = '#17130f';
       ell(c, 3.4, 0.6, 0.85, 0.7);
@@ -3595,7 +3440,7 @@
       if (pat === 'blotches') {
         /* the dark stripe through the eye and across the snout */
         c.strokeStyle = p.body2; c.lineWidth = 1.2;
-        c.beginPath(); c.moveTo(3.4, -0.4); c.quadraticCurveTo(0.4, 1, -2.4, 2); c.stroke();
+        pen(c, 3.4, -0.4); c.quadraticCurveTo(0.4, 1, -2.4, 2); c.stroke();
       }
       c.fillStyle = p.eye;
       ell(c, 1.9, -1.2, pat === 'plain' ? 0.7 : 1.15, pat === 'plain' ? 0.6 : 1.05);
@@ -3609,8 +3454,7 @@
     /* the mouth line */
     c.strokeStyle = p.face === p.body ? GG.shade(p.body, -0.35) : p.face;
     c.lineWidth = 0.6;
-    c.beginPath();
-    c.moveTo(pat === 'diamond' ? 5 : 4.2, 1.2);
+    pen(c, pat === 'diamond' ? 5 : 4.2, 1.2);
     c.quadraticCurveTo(1.4, 2.6, -2.4, 2.6);
     c.stroke();
     /* the forked tongue, out every so often */
@@ -3619,10 +3463,10 @@
       c.lineWidth = 0.8; c.lineCap = 'round';
       var tw = Math.sin(t * 17) * 0.5;
       var tx = pat === 'diamond' ? 5.4 : 4.4;
-      c.beginPath(); c.moveTo(tx, 0.9); c.lineTo(tx + 3.4, 1.2 + tw); c.stroke();
+      pen(c, tx, 0.9); c.lineTo(tx + 3.4, 1.2 + tw); c.stroke();
       c.strokeStyle = '#2a2018';
-      c.beginPath(); c.moveTo(tx + 3.2, 1.15 + tw); c.lineTo(tx + 5.4, 0.2 + tw); c.stroke();
-      c.beginPath(); c.moveTo(tx + 3.2, 1.15 + tw); c.lineTo(tx + 5.4, 2.4 + tw); c.stroke();
+      pen(c, tx + 3.2, 1.15 + tw); c.lineTo(tx + 5.4, 0.2 + tw); c.stroke();
+      pen(c, tx + 3.2, 1.15 + tw); c.lineTo(tx + 5.4, 2.4 + tw); c.stroke();
     }
     c.restore();
   };
@@ -3749,9 +3593,8 @@
   var HAT_ART = {
     party: function (c, t) {
       c.fillStyle = '#ef6fa0';
-      c.beginPath();
-      c.moveTo(-0.8, 0.1); c.lineTo(0, -2.3); c.lineTo(0.8, 0.1);
-      c.closePath(); c.fill();
+      pen(c, -0.8, 0.1); c.lineTo(0, -2.3); c.lineTo(0.8, 0.1);
+      shut(c);
       c.fillStyle = '#ffd85c';
       for (var i = 0; i < 3; i++) {
         ell(c, -0.36 + i * 0.34, -0.45 - i * 0.55, 0.16, 0.16);
@@ -3772,23 +3615,20 @@
     },
     bow: function (c) {
       c.fillStyle = '#ff7fb0';
-      c.beginPath();
-      c.moveTo(0, -0.55);
+      pen(c, 0, -0.55);
       c.quadraticCurveTo(-1.5, -1.5, -1.35, -0.2);
       c.quadraticCurveTo(-1.2, 0.4, 0, -0.2);
-      c.closePath(); c.fill();
-      c.beginPath();
-      c.moveTo(0, -0.55);
+      shut(c);
+      pen(c, 0, -0.55);
       c.quadraticCurveTo(1.5, -1.5, 1.35, -0.2);
       c.quadraticCurveTo(1.2, 0.4, 0, -0.2);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = '#e05a92';
       ell(c, 0, -0.4, 0.28, 0.34);
     },
     flower: function (c, t) {
       c.strokeStyle = '#5fb04f'; c.lineWidth = 0.2;
-      c.beginPath();
-      c.moveTo(-1, 0.05); c.quadraticCurveTo(0, -0.7, 1, 0.05); c.stroke();
+      pen(c, -1, 0.05); c.quadraticCurveTo(0, -0.7, 1, 0.05); c.stroke();
       var cols = ['#ff8fb0', '#ffd45c', '#c39bff', '#fff0a8', '#8fd0ff'];
       for (var i = 0; i < 5; i++) {
         var x = -0.92 + i * 0.46;
@@ -3804,11 +3644,10 @@
     },
     crown: function (c, t) {
       c.fillStyle = '#f2c53c';
-      c.beginPath();
-      c.moveTo(-0.95, 0.1);
+      pen(c, -0.95, 0.1);
       c.lineTo(-0.95, -0.85); c.lineTo(-0.5, -0.35); c.lineTo(0, -1.15);
       c.lineTo(0.5, -0.35); c.lineTo(0.95, -0.85); c.lineTo(0.95, 0.1);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = '#d8a521';
       c.fillRect(-0.95, -0.1, 1.9, 0.22);
       c.fillStyle = '#ff6f9a'; ell(c, 0, -0.42, 0.16, 0.16);
@@ -3817,11 +3656,10 @@
     },
     wizard: function (c, t) {
       c.fillStyle = '#4a4090';
-      c.beginPath();
-      c.moveTo(-0.85, 0.08);
+      pen(c, -0.85, 0.08);
       c.quadraticCurveTo(-0.5, -1.6, 0.55, -2.7);
       c.quadraticCurveTo(0.5, -1.3, 0.85, 0.08);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = '#5f55b0';
       ell(c, 0, 0.1, 1.15, 0.26);
       c.fillStyle = '#ffd85c';
@@ -3862,12 +3700,11 @@
     },
     pirate: function (c) {
       c.fillStyle = '#2b2b33';
-      c.beginPath();
-      c.moveTo(-1.25, 0.05);
+      pen(c, -1.25, 0.05);
       c.quadraticCurveTo(-0.9, -1.1, 0, -1.05);
       c.quadraticCurveTo(0.9, -1.1, 1.25, 0.05);
       c.quadraticCurveTo(0, 0.5, -1.25, 0.05);
-      c.closePath(); c.fill();
+      shut(c);
       c.fillStyle = '#f4f2ea';
       ell(c, 0, -0.52, 0.2, 0.24);
       ell(c, -0.13, -0.26, 0.07, 0.07);
@@ -3876,14 +3713,11 @@
     antlers: function (c) {
       c.strokeStyle = '#a5763f'; c.lineWidth = 0.17; c.lineCap = 'round';
       [-1, 1].forEach(function (sgn) {
-        c.beginPath();
-        c.moveTo(sgn * 0.3, 0.1);
+        pen(c, sgn * 0.3, 0.1);
         c.quadraticCurveTo(sgn * 0.75, -0.8, sgn * 0.55, -1.5);
         c.stroke();
-        c.beginPath();
-        c.moveTo(sgn * 0.66, -0.72); c.lineTo(sgn * 1.15, -1.05); c.stroke();
-        c.beginPath();
-        c.moveTo(sgn * 0.62, -1.15); c.lineTo(sgn * 1.02, -1.5); c.stroke();
+        pen(c, sgn * 0.66, -0.72); c.lineTo(sgn * 1.15, -1.05); c.stroke();
+        pen(c, sgn * 0.62, -1.15); c.lineTo(sgn * 1.02, -1.5); c.stroke();
       });
       c.fillStyle = '#ff6f6f';
       ell(c, 0, -0.1, 0.15, 0.15);
@@ -3915,7 +3749,7 @@
       var px = x + Math.cos(ang) * rad, py = y + Math.sin(ang) * rad;
       if (i) c.lineTo(px, py); else c.moveTo(px, py);
     }
-    c.closePath(); c.fill();
+    shut(c);
   }
 
   /* Put `hatId` on the animal whose shape has just been drawn. */

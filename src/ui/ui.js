@@ -1,6 +1,8 @@
 /* Panels, prompts, toasts and the catch popup. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
 
   /* v1.84.1: the cards whose drawings are let go when they close (each one
@@ -227,8 +229,7 @@
         /* a few faint web strands across the dark, for atmosphere */
         c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1;
         for (var i = 0; i < 7; i++) {
-          c.beginPath();
-          c.moveTo(0, i * 44 - 20);
+          pen(c, 0, i * 44 - 20);
           c.quadraticCurveTo(cv.width / 2, i * 30 + Math.sin(t + i) * 8, cv.width, i * 48);
           c.stroke();
         }
@@ -294,12 +295,12 @@
       b.fillStyle = g; GG.roundRect(b, 0, 0, W, H, 26); b.fill();
       var glow = b.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 170);
       glow.addColorStop(0, 'rgba(255,255,255,0.75)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
-      b.fillStyle = glow; b.fillRect(0, 0, W, H);
+      rect(b, glow, 0, 0, W, H);
       if (kind === 'bug') {
         /* a strip of grass and a few flowers along the bottom */
         b.fillStyle = '#8ddc6a';
-        b.beginPath(); b.moveTo(0, H - 34); b.quadraticCurveTo(W / 2, H - 58, W, H - 34);
-        b.lineTo(W, H); b.lineTo(0, H); b.closePath(); b.fill();
+        pen(b, 0, H - 34); b.quadraticCurveTo(W / 2, H - 58, W, H - 34);
+        b.lineTo(W, H); b.lineTo(0, H); shut(b);
         var fc = ['#ff8fb8', '#ffd84a', '#c3a8ff', '#ffffff'];
         for (var f = 0; f < 9; f++) {
           var fx = 30 + f * 72, fy = H - 20 - (f % 2) * 8;
@@ -315,11 +316,11 @@
         for (var wv = 0; wv < 3; wv++) {
           b.beginPath();
           for (var x = 0; x <= W; x += 20) b.lineTo(x, 30 + wv * 16 + Math.sin(x / 40 + wv) * 5);
-          b.lineTo(W, 0); b.lineTo(0, 0); b.closePath(); b.fill();
+          b.lineTo(W, 0); b.lineTo(0, 0); shut(b);
         }
         b.fillStyle = '#f4dca0';
-        b.beginPath(); b.moveTo(0, H - 22); b.quadraticCurveTo(W / 2, H - 38, W, H - 22);
-        b.lineTo(W, H); b.lineTo(0, H); b.closePath(); b.fill();
+        pen(b, 0, H - 22); b.quadraticCurveTo(W / 2, H - 38, W, H - 22);
+        b.lineTo(W, H); b.lineTo(0, H); shut(b);
       } else {
         b.fillStyle = 'rgba(255,255,255,0.4)';
         for (var dx = 0; dx < W; dx += 40) for (var dy = 12; dy < H; dy += 40) {
@@ -356,8 +357,7 @@
           var sx = W / 2 + Math.cos(a) * (130 + i * 10), sy = H / 2 + Math.sin(a * 1.3) * 78;
           var sr = (5 + (i % 3) * 2) * (0.6 + 0.4 * Math.sin(t * 5 + i * 1.7));
           c.fillStyle = i % 2 ? '#fffbe0' : '#ffe45c';
-          c.beginPath();
-          c.moveTo(sx, sy - sr); c.quadraticCurveTo(sx, sy, sx + sr, sy);
+          pen(c, sx, sy - sr); c.quadraticCurveTo(sx, sy, sx + sr, sy);
           c.quadraticCurveTo(sx, sy, sx, sy + sr); c.quadraticCurveTo(sx, sy, sx - sr, sy);
           c.quadraticCurveTo(sx, sy, sx, sy - sr); c.fill();
         }

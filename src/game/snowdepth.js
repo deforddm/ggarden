@@ -43,6 +43,8 @@
    paidDay, neatDay, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var MIN = 0.1;               // snow at least this deep (GG.Snow.level) can be measured
   var REACH = 60, HINT = 560;
   var FIRST_PAY = 4, PAY = 1, NEAT_PAY = 1;
@@ -218,9 +220,9 @@
       /* the board: a square of white plywood, seen from above and in front */
       var bx = x - 10, by = y;
       c.fillStyle = '#a7b1ba';
-      c.beginPath(); c.moveTo(bx - 20, by); c.lineTo(bx + 14, by); c.lineTo(bx + 14, by + 3); c.lineTo(bx - 20, by + 3); c.closePath(); c.fill();
+      pen(c, bx - 20, by); c.lineTo(bx + 14, by); c.lineTo(bx + 14, by + 3); c.lineTo(bx - 20, by + 3); shut(c);
       c.fillStyle = '#fbfcfd';
-      c.beginPath(); c.moveTo(bx - 20, by); c.lineTo(bx + 14, by); c.lineTo(bx + 19, by - 13); c.lineTo(bx - 15, by - 13); c.closePath(); c.fill();
+      pen(c, bx - 20, by); c.lineTo(bx + 14, by); c.lineTo(bx + 19, by - 13); c.lineTo(bx - 15, by - 13); shut(c);
       c.strokeStyle = '#b8c3cd'; c.lineWidth = 1; c.stroke();
       if (deep && !swept) {
         /* new snow on the board, not measured yet */
@@ -235,9 +237,9 @@
       }
       /* the little red flag that marks where it is */
       c.strokeStyle = '#5d6670'; c.lineWidth = 1.2; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(bx - 17, by - 6); c.lineTo(bx - 17, by - 38); c.stroke();
+      pen(c, bx - 17, by - 6); c.lineTo(bx - 17, by - 38); c.stroke();
       c.fillStyle = '#e8483f';
-      c.beginPath(); c.moveTo(bx - 17, by - 38); c.lineTo(bx - 4, by - 34.5); c.lineTo(bx - 17, by - 31); c.closePath(); c.fill();
+      pen(c, bx - 17, by - 38); c.lineTo(bx - 4, by - 34.5); c.lineTo(bx - 17, by - 31); shut(c);
       /* the measuring stick, pushed down into the ground */
       var sx = x + 18, top = y - 52;
       c.fillStyle = '#e6c56c';
@@ -255,7 +257,7 @@
       if (deep) {
         var h = 2 + deep * 7;
         c.fillStyle = '#ffffff';
-        c.beginPath(); c.ellipse(sx, y - h * 0.4, 13, h * 0.5 + 1.5, 0, Math.PI, 0); c.lineTo(sx + 13, y + 1); c.lineTo(sx - 13, y + 1); c.closePath(); c.fill();
+        c.beginPath(); c.ellipse(sx, y - h * 0.4, 13, h * 0.5 + 1.5, 0, Math.PI, 0); c.lineTo(sx + 13, y + 1); c.lineTo(sx - 13, y + 1); shut(c);
         c.strokeStyle = 'rgba(150,175,200,0.6)'; c.lineWidth = 0.8;
         c.beginPath(); c.ellipse(sx, y - h * 0.4, 13, h * 0.5 + 1.5, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
       }
@@ -425,15 +427,15 @@
       var m = this.m, i = m.cur, lo = m.lo[i], d = m.d[i];
       var sky = g.createLinearGradient(0, 0, 0, CH);
       sky.addColorStop(0, '#d5e6f4'); sky.addColorStop(1, '#f2f7fb');
-      g.fillStyle = sky; g.fillRect(0, 0, CW, CH);
+      rect(g, sky, 0, 0, CW, CH);
       /* far snowy bushes */
       g.fillStyle = 'rgba(120,150,130,0.35)';
       for (var b = 0; b < 6; b++) { g.beginPath(); g.arc(40 + b * 110, 70 + (b % 2) * 10, 40, Math.PI, 0); g.fill(); }
       /* the stick, four inches of it */
       var x0 = STICK_X, x1 = STICK_X + STICK_W;
-      g.fillStyle = '#ecd085'; g.fillRect(x0, 0, STICK_W, CH);
-      g.fillStyle = '#d9b75f'; g.fillRect(x1 - 10, 0, 10, CH);
-      g.fillStyle = '#f6e3a6'; g.fillRect(x0, 0, 6, CH);
+      rect(g, '#ecd085', x0, 0, STICK_W, CH);
+      rect(g, '#d9b75f', x1 - 10, 0, 10, CH);
+      rect(g, '#f6e3a6', x0, 0, 6, CH);
       g.fillStyle = '#2f281d';
       g.textAlign = 'left'; g.textBaseline = 'middle';
       g.font = '700 30px Fredoka, Nunito, sans-serif';
@@ -449,8 +451,7 @@
       g.fillText('inches', x1 + 12, 22);
       /* the snow, in front of the stick: its top meets the stick exactly at d */
       var ys = yOf(d, lo), cx = x0 + STICK_W / 2;
-      g.beginPath();
-      g.moveTo(0, CH);
+      pen(g, 0, CH);
       for (var px = 0; px <= CW; px += 10) {
         var far = Math.min(1, Math.max(0, (Math.abs(px - cx) - STICK_W * 0.55) / 90));
         var wob = Math.sin(px / 63 + d * 3.1 + i) * 14 + Math.sin(px / 23 + i * 2) * 4;
@@ -463,7 +464,7 @@
       /* a soft blue shadow just under the top, and a few glints */
       var sh = g.createLinearGradient(0, ys, 0, ys + 60);
       sh.addColorStop(0, 'rgba(170,195,225,0.35)'); sh.addColorStop(1, 'rgba(170,195,225,0)');
-      g.fillStyle = sh; g.fillRect(0, ys, CW, 60);
+      rect(g, sh, 0, ys, CW, 60);
       g.fillStyle = 'rgba(180,205,235,0.9)';
       for (var k = 0; k < 14; k++) {
         var gx = (k * 97 + i * 41) % CW, gy = ys + 30 + (k * 53) % Math.max(20, CH - ys - 30);
@@ -474,7 +475,7 @@
         var my = yOf(m.mark, lo);
         g.fillStyle = '#e8483f';
         g.fillRect(x0 - 40, my - 2, STICK_W + 80, 4);
-        g.beginPath(); g.moveTo(x1 + 40, my); g.lineTo(x1 + 62, my - 14); g.lineTo(x1 + 62, my + 14); g.closePath(); g.fill();
+        pen(g, x1 + 40, my); g.lineTo(x1 + 62, my - 14); g.lineTo(x1 + 62, my + 14); shut(g);
         g.font = '800 26px Fredoka, Nunito, sans-serif';
         g.textAlign = 'left';
         g.fillStyle = '#ffffff';
@@ -493,13 +494,13 @@
     /* her notebook: a lined page with a bar for each day */
     drawBook: function (g) {
       var D = this.data(), L = D.log.slice(-7);
-      g.fillStyle = '#d5e6f4'; g.fillRect(0, 0, CW, CH);
+      rect(g, '#d5e6f4', 0, 0, CW, CH);
       g.fillStyle = '#fffdf6';
       GG.roundRect(g, 30, 18, CW - 60, CH - 36, 16); g.fill();
       g.strokeStyle = 'rgba(120,160,210,0.35)'; g.lineWidth = 1.5;
-      for (var y = 96; y < CH - 30; y += 42) { g.beginPath(); g.moveTo(50, y); g.lineTo(CW - 50, y); g.stroke(); }
+      for (var y = 96; y < CH - 30; y += 42) { pen(g, 50, y); g.lineTo(CW - 50, y); g.stroke(); }
       g.strokeStyle = 'rgba(232,72,63,0.45)';
-      g.beginPath(); g.moveTo(96, 24); g.lineTo(96, CH - 24); g.stroke();
+      pen(g, 96, 24); g.lineTo(96, CH - 24); g.stroke();
       g.fillStyle = '#3a4a6b';
       g.textAlign = 'left'; g.textBaseline = 'middle';
       g.font = '800 26px Fredoka, Nunito, sans-serif';

@@ -13,6 +13,8 @@
    picket becomes a paddock rail. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var STYLE = {
     backyard: { fence: 'picket', ground: 'grass', wood: '#f6f2e8', dark: '#cfc6b2' },
@@ -134,8 +136,7 @@
       if (id === 'feeder') {
         /* a shepherd's hook */
         c.strokeStyle = '#5d6166'; c.lineWidth = 2.2 * s; c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(x + 14 * s, y + 2 * s);
+        pen(c, x + 14 * s, y + 2 * s);
         c.lineTo(x + 14 * s, y - 62 * s);
         c.quadraticCurveTo(x + 14 * s, y - 72 * s, x + 6 * s, y - 70 * s);
         c.quadraticCurveTo(x, y - 68 * s, x, y - 60 * s);
@@ -145,7 +146,7 @@
         /* a forked post to hold it up */
         c.fillStyle = 'rgba(30,50,25,0.16)'; ell(c, x - 8 * s, y + 1, 7 * s, 2.4 * s);
         c.strokeStyle = '#7a5a3a'; c.lineWidth = 4 * s; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(x - 8 * s, y); c.lineTo(x - 9 * s, y - 34 * s); c.stroke();
+        pen(c, x - 8 * s, y); c.lineTo(x - 9 * s, y - 34 * s); c.stroke();
       }
       var fn = GG.DecorArt[id];
       if (fn) fn(c, x, y, s, t);
@@ -162,20 +163,20 @@
       GG.roundRect(c, x0, y0, w, h, 6); c.clip();
       var base = bg.ground, alt = bg.ground2;
       if (st.ground === 'deck') {
-        c.fillStyle = base; c.fillRect(x0, y0, w, h);
+        rect(c, base, x0, y0, w, h);
         c.strokeStyle = GG.shade(base, -0.18); c.lineWidth = 1;
         for (var py = y0 + 6; py < y0 + h; py += 7) {
-          c.beginPath(); c.moveTo(x0, py); c.lineTo(x0 + w, py); c.stroke();
+          pen(c, x0, py); c.lineTo(x0 + w, py); c.stroke();
           /* the plank ends, staggered */
           var off = ((py - y0) / 7 % 2) ? 0 : 23;
           for (var px = x0 + off + 10; px < x0 + w; px += 46) {
-            c.beginPath(); c.moveTo(px, py - 7); c.lineTo(px, py); c.stroke();
+            pen(c, px, py - 7); c.lineTo(px, py); c.stroke();
           }
         }
         c.fillStyle = 'rgba(255,255,255,0.10)';
         for (var q = 0; q < 6; q++) c.fillRect(x0 + R() * w, y0 + R() * h, 14 + R() * 20, 1.4);
       } else {
-        c.fillStyle = base; c.fillRect(x0, y0, w, h);
+        rect(c, base, x0, y0, w, h);
         /* soft patches of the second colour */
         c.fillStyle = alt;
         var n = Math.round(w * h / 1400);
@@ -199,7 +200,7 @@
             c.fillStyle = R() < 0.5 ? '#2f6f38' : '#4f9a4a';
             ell(c, lx, ly, 7 + R() * 5, 3 + R() * 2, ang);
             c.strokeStyle = 'rgba(20,60,20,0.5)'; c.lineWidth = 0.6;
-            c.beginPath(); c.moveTo(lx - Math.cos(ang) * 7, ly - Math.sin(ang) * 7);
+            pen(c, lx - Math.cos(ang) * 7, ly - Math.sin(ang) * 7);
             c.lineTo(lx + Math.cos(ang) * 7, ly + Math.sin(ang) * 7); c.stroke();
           }
         } else if (st.ground === 'pond') {
@@ -214,7 +215,7 @@
           c.strokeStyle = '#6f8a3a'; c.lineWidth = 1.2; c.lineCap = 'round';
           for (var r2 = 0; r2 < 4; r2++) {
             var rx = pcx - pw - 2 + r2 * 3;
-            c.beginPath(); c.moveTo(rx, pcy + 2); c.lineTo(rx - 1 + r2, pcy - 12 - r2 * 2); c.stroke();
+            pen(c, rx, pcy + 2); c.lineTo(rx - 1 + r2, pcy - 12 - r2 * 2); c.stroke();
           }
         }
         /* tufts, and a few clover flowers on the grassy ones */
@@ -222,8 +223,7 @@
         var tufts = Math.round(w * h / 500);
         for (var tt = 0; tt < tufts; tt++) {
           var tx = x0 + R() * w, ty = y0 + 6 + R() * (h - 6);
-          c.beginPath();
-          c.moveTo(tx - 2, ty); c.lineTo(tx - 3, ty - 4);
+          pen(c, tx - 2, ty); c.lineTo(tx - 3, ty - 4);
           c.moveTo(tx, ty); c.lineTo(tx, ty - 5);
           c.moveTo(tx + 2, ty); c.lineTo(tx + 3, ty - 4);
           c.stroke();
@@ -238,7 +238,7 @@
       /* the fence throws a little shade on the ground inside */
       var g = c.createLinearGradient(0, y0, 0, y0 + 14);
       g.addColorStop(0, 'rgba(20,40,20,0.22)'); g.addColorStop(1, 'rgba(20,40,20,0)');
-      c.fillStyle = g; c.fillRect(x0, y0, w, 14);
+      rect(c, g, x0, y0, w, 14);
       /* a worn path from the gate in */
       c.fillStyle = 'rgba(120,90,50,0.13)';
       ell(c, e.cx, e.y1 - 5, 12, 6);
@@ -310,10 +310,10 @@
         c.fillRect(x - 1.1, ya - 6, 2.2, yb - ya);
         for (y = ya; y <= yb + 0.1; y += 5) this.picket(c, x, y, wood, dark, true);
       } else if (f === 'rail') {
-        c.fillStyle = dark; c.fillRect(x - 1.7, ya - 16, 3.4, yb - ya);
-        c.fillStyle = wood; c.fillRect(x - 1.3, ya - 16, 2.6, yb - ya);
-        c.fillStyle = dark; c.fillRect(x - 1.7, ya - 9, 3.4, yb - ya);
-        c.fillStyle = wood; c.fillRect(x - 1.3, ya - 9, 2.6, yb - ya);
+        rect(c, dark, x - 1.7, ya - 16, 3.4, yb - ya);
+        rect(c, wood, x - 1.3, ya - 16, 2.6, yb - ya);
+        rect(c, dark, x - 1.7, ya - 9, 3.4, yb - ya);
+        rect(c, wood, x - 1.3, ya - 9, 2.6, yb - ya);
         var n = Math.max(1, Math.round((yb - ya) / 22));
         for (var i = 0; i <= n; i++) this.post(c, x, ya + (yb - ya) * i / n, 20, wood, dark);
         if (st.lights) this.lightsV(c, x, ya, yb);
@@ -327,18 +327,16 @@
     picket: function (c, x, y, wood, dark, side) {
       var w = side ? 3.2 : 4.2, h = 16;
       c.fillStyle = dark;
-      c.beginPath();
-      c.moveTo(x - w / 2, y); c.lineTo(x - w / 2, y - h); c.lineTo(x, y - h - 3);
-      c.lineTo(x + w / 2, y - h); c.lineTo(x + w / 2, y); c.closePath(); c.fill();
+      pen(c, x - w / 2, y); c.lineTo(x - w / 2, y - h); c.lineTo(x, y - h - 3);
+      c.lineTo(x + w / 2, y - h); c.lineTo(x + w / 2, y); shut(c);
       c.fillStyle = wood;
-      c.beginPath();
-      c.moveTo(x - w / 2, y - 0.6); c.lineTo(x - w / 2, y - h); c.lineTo(x, y - h - 3);
-      c.lineTo(x + w / 2 - 0.9, y - h + 0.4); c.lineTo(x + w / 2 - 0.9, y - 0.6); c.closePath(); c.fill();
+      pen(c, x - w / 2, y - 0.6); c.lineTo(x - w / 2, y - h); c.lineTo(x, y - h - 3);
+      c.lineTo(x + w / 2 - 0.9, y - h + 0.4); c.lineTo(x + w / 2 - 0.9, y - 0.6); shut(c);
     },
     post: function (c, x, y, h, wood, dark) {
-      c.fillStyle = dark; c.fillRect(x - 2.4, y - h, 4.8, h);
-      c.fillStyle = wood; c.fillRect(x - 2.4, y - h, 3.6, h - 0.5);
-      c.fillStyle = GG.shade(wood, 0.12); c.fillRect(x - 2.6, y - h - 1.2, 5.2, 1.8);
+      rect(c, dark, x - 2.4, y - h, 4.8, h);
+      rect(c, wood, x - 2.4, y - h, 3.6, h - 0.5);
+      rect(c, GG.shade(wood, 0.12), x - 2.6, y - h - 1.2, 5.2, 1.8);
     },
     /* A clipped hedge: a dark body, a bumpy lighter top, a few bright
        leaves and the odd white flower. */
@@ -375,8 +373,8 @@
       for (y = ya - H + 4; y <= yb - H; y += 9) ell(c, x + Math.sin(y) * 2, y, 1.8, 1.4);
     },
     cane: function (c, x, y, h, wood, dark) {
-      c.fillStyle = dark; c.fillRect(x - 1.6, y - h, 3.2, h);
-      c.fillStyle = wood; c.fillRect(x - 1.6, y - h, 2.3, h);
+      rect(c, dark, x - 1.6, y - h, 3.2, h);
+      rect(c, wood, x - 1.6, y - h, 2.3, h);
       c.fillStyle = dark;
       for (var k = 5; k < h; k += 6) c.fillRect(x - 1.7, y - k, 3.4, 0.9);
       c.fillStyle = GG.shade(wood, 0.2); ell(c, x, y - h, 1.6, 0.8);
@@ -390,7 +388,7 @@
       for (var x = xa; x < xb; x += 24) {
         var x2 = Math.min(xb, x + 24);
         if (gap && x2 > gap[0] && x < gap[1]) continue;
-        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + x2) / 2, y + 6, x2, y); c.stroke();
+        pen(c, x, y); c.quadraticCurveTo((x + x2) / 2, y + 6, x2, y); c.stroke();
         for (var b = 1; b < 4; b++) {
           var bx = x + (x2 - x) * b / 4, by = y + Math.sin(b / 4 * Math.PI) * 4.4;
           c.fillStyle = COL[i++ % COL.length]; ell(c, bx, by + 1.2, 1.4, 1.8);
@@ -420,11 +418,11 @@
       c.fillRect(gx0 + 2.4, y - 16, gx1 - gx0 - 4.8, 2.2);
       c.fillRect(gx0 + 2.4, y - 7, gx1 - gx0 - 4.8, 2.2);
       for (var x = gx0 + 5.5; x < gx1 - 3; x += 4.2) {
-        c.fillStyle = dark; c.fillRect(x - 1.2, y - 17, 2.4, 13);
-        c.fillStyle = wood; c.fillRect(x - 1.2, y - 17, 1.7, 12.6);
+        rect(c, dark, x - 1.2, y - 17, 2.4, 13);
+        rect(c, wood, x - 1.2, y - 17, 1.7, 12.6);
       }
       c.strokeStyle = dark; c.lineWidth = 1.6;
-      c.beginPath(); c.moveTo(gx0 + 3, y - 5); c.lineTo(gx1 - 3, y - 15); c.stroke();
+      pen(c, gx0 + 3, y - 5); c.lineTo(gx1 - 3, y - 15); c.stroke();
       /* the latch */
       c.fillStyle = '#5d6166'; ell(c, gx1 - 4.5, y - 11, 1.3, 1.3);
     },
@@ -448,20 +446,19 @@
       var py = e.y1 + 7;
       var top = py - 30;
       c.fillStyle = 'rgba(30,50,25,0.2)'; ell(c, px, py, 4, 1.6);
-      c.fillStyle = '#7a5a3a'; c.fillRect(px - 1.4, top + bh - 1, 2.8, py - top - bh + 1);
-      c.fillStyle = '#9a7247'; c.fillRect(px - 1.4, top + bh - 1, 1.8, py - top - bh + 1);
+      rect(c, '#7a5a3a', px - 1.4, top + bh - 1, 2.8, py - top - bh + 1);
+      rect(c, '#9a7247', px - 1.4, top + bh - 1, 1.8, py - top - bh + 1);
       c.fillStyle = '#e8cf9c';
       GG.roundRect(c, bx, top, bw, bh, 2.5); c.fill();
       c.strokeStyle = '#9a7247'; c.lineWidth = 1.2; c.stroke();
-      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(bx + 2, top + 1.6, bw - 4, 1);
+      rect(c, 'rgba(255,255,255,0.35)', bx + 2, top + 1.6, bw - 4, 1);
       c.fillStyle = '#5b432a';
       c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(name, bx + bw / 2, top + bh / 2 + 0.5);
       /* a heart on the gate post, because they live here */
       c.fillStyle = '#ff7fa6';
       var hx = e.cx + 13, hy = e.y1 - 25.5;
-      c.beginPath();
-      c.moveTo(hx, hy + 2.2);
+      pen(c, hx, hy + 2.2);
       c.bezierCurveTo(hx - 3.2, hy - 0.6, hx - 1.8, hy - 3.2, hx, hy - 1.4);
       c.bezierCurveTo(hx + 1.8, hy - 3.2, hx + 3.2, hy - 0.6, hx, hy + 2.2);
       c.fill();
@@ -552,7 +549,7 @@
       g.addColorStop(0, 'rgba(255,236,170,1)');
       g.addColorStop(0.35, 'rgba(255,210,120,0.45)');
       g.addColorStop(1, 'rgba(255,190,90,0)');
-      c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+      rect(c, g, 0, 0, 64, 64);
       this._glow = cv;
       return cv;
     },

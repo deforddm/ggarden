@@ -36,7 +36,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the material workbench */
@@ -148,8 +148,8 @@
     var w = volts > 2 ? 92 : big ? 96 : 62, h = big ? 50 : 32;
     c.fillStyle = volts > 2 ? '#3a6ad0' : big ? '#d08a2a' : '#4aa04a';
     c.fillRect(x - w / 2, y - h / 2, w, h);
-    c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(x - w / 2, y - h / 2 + 3, w, 5);
-    c.fillStyle = '#b8b8b8'; c.fillRect(x + w / 2, y - 6, 7, 12);
+    rect(c, 'rgba(255,255,255,0.3)', x - w / 2, y - h / 2 + 3, w, 5);
+    rect(c, '#b8b8b8', x + w / 2, y - 6, 7, 12);
     c.fillStyle = '#ffffff'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText((volts > 2 ? '3' : '1.5') + ' V', x - 2, y + 1);
   }
@@ -158,12 +158,12 @@
     if (g > 0.02) {
       var gr = c.createRadialGradient(x, y - 22, 4, x, y - 22, r);
       gr.addColorStop(0, 'rgba(255,240,150,' + (0.85 * a).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,240,150,0)');
-      c.fillStyle = gr; c.fillRect(x - r, y - 22 - r, r * 2, r * 2);
+      rect(c, gr, x - r, y - 22 - r, r * 2, r * 2);
     }
-    c.fillStyle = '#8a8a90'; c.fillRect(x - 20, y - 2, 40, 14);
+    rect(c, '#8a8a90', x - 20, y - 2, 40, 14);
     c.fillStyle = g > 0.02 ? 'rgba(255,' + Math.round(220 + 30 * clamp(g, 0, 1)) + ',' + Math.round(120 + 80 * clamp(g, 0, 1)) + ',0.95)' : 'rgba(230,236,240,0.9)';
     ell(c, x, y - 22, 17, 20);
-    c.strokeStyle = '#7a6a40'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 5, y - 4); c.lineTo(x - 3, y - 26); c.lineTo(x + 3, y - 26); c.lineTo(x + 5, y - 4); c.stroke();
+    c.strokeStyle = '#7a6a40'; c.lineWidth = 1.5; pen(c, x - 5, y - 4); c.lineTo(x - 3, y - 26); c.lineTo(x + 3, y - 26); c.lineTo(x + 5, y - 4); c.stroke();
   }
   /* the circuit S, its bulbs glowing g */
   function drawCircuit(c, S, g, a) {
@@ -183,12 +183,12 @@
   /* the light sensor's screen: a bar before and a bar after */
   function drawSensor(c, gA, gB, k) {
     var x = 450, y = 92, w = 130, h = 196;
-    c.fillStyle = '#2a3038'; c.fillRect(x, y, w, h);
-    c.fillStyle = '#c8e8c8'; c.fillRect(x + 8, y + 26, w - 16, h - 34);
+    rect(c, '#2a3038', x, y, w, h);
+    rect(c, '#c8e8c8', x + 8, y + 26, w - 16, h - 34);
     c.fillStyle = '#e8eef4'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText('light sensor', x + w / 2, y + 13, w - 10);
     var base = y + h - 30, full = h - 72;
-    c.fillStyle = '#4a6a4a'; c.fillRect(x + 22, base - full * clamp(gA, 0, 1.3) / 1.3, 36, full * clamp(gA, 0, 1.3) / 1.3);
+    rect(c, '#4a6a4a', x + 22, base - full * clamp(gA, 0, 1.3) / 1.3, 36, full * clamp(gA, 0, 1.3) / 1.3);
     if (k > 0) { c.fillStyle = '#e0a020'; var hb = full * clamp(gB, 0, 1.3) / 1.3 * k; c.fillRect(x + 72, base - hb, 36, hb); }
     c.fillStyle = '#2a3a2a'; c.font = '800 15px Nunito, sans-serif';
     c.fillText('before', x + 40, base + 15, 60); c.fillText('after', x + 90, base + 15, 46);
@@ -216,11 +216,11 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = '#e8dcc0'; c.fillRect(-18, -19, 26, 5);
-        c.fillStyle = '#4aa04a'; c.fillRect(-15, -19, 8, 3);
+        rect(c, '#e8dcc0', -18, -19, 26, 5);
+        rect(c, '#4aa04a', -15, -19, 8, 3);
         c.fillStyle = 'rgba(255,240,150,0.6)'; ell(c, 3, -24, 6, 6);
         c.fillStyle = '#ffe680'; ell(c, 3, -23, 3, 3.5);
-        c.fillStyle = '#2a3038'; c.fillRect(11, -24, 8, 10); c.fillStyle = '#c8e8c8'; c.fillRect(12, -22, 6, 6);
+        rect(c, '#2a3038', 11, -24, 8, 10); rect(c, '#c8e8c8', 12, -22, 6, 6);
       }
       this._spr = cv;
       return cv;
@@ -240,9 +240,9 @@
         if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       /* a dim room, so the glow shows */
-      c.fillStyle = '#3a3448'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#e8dcc0'; c.fillRect(56, 60, 380, 270);
-      c.fillStyle = '#d0c4a8'; c.fillRect(56, 322, 380, 8);
+      rect(c, '#3a3448', 0, 0, CW, CH);
+      rect(c, '#e8dcc0', 56, 60, 380, 270);
+      rect(c, '#d0c4a8', 56, 322, 380, 8);
       var gA = glow(P.a), gB = glow(P.b), sw = t < 0 ? 0 : ease(t / (RUN * 0.3)), k = t < 0 ? 0 : ease((t - RUN * 0.35) / (RUN * 0.4));
       /* before, then the change: the new circuit fades in, already glowing
          as it will (the bulbs change at once), and then the sensor reads it */
@@ -252,7 +252,7 @@
       var G = this.got();
       if (t >= RUN) {
         var ok = G[P.id] === P.ans;
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(156, 344, 200, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 156, 344, 200, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(answerOf(P.ans).name + (ok ? '  \u2713' : '  \u2717'), 256, 361, 190);
       }
@@ -266,7 +266,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.15)'; c.fillRect(0, 0, CW, CH); }
+      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
     }
   };
   GG.pickTable(BD, {

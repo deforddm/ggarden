@@ -27,6 +27,8 @@
      { days, log: [{ k, e, n }], lastKey, paidKey } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var FIRST_PAY = 3, PAY = 1;
@@ -193,7 +195,7 @@
         c.setTransform(1, 0, 0, 1, 0, 0);
         var g = c.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * 0.7);
         g.addColorStop(0, '#1d2a66'); g.addColorStop(1, '#070b24');
-        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        rect(c, g, 0, 0, W, H);
         c.fillStyle = 'rgba(255,255,255,0.7)';
         for (var s = 0; s < 26; s++) { var sx = GG.hash2(s, 1, 6101) * W, sy = GG.hash2(s, 2, 6101) * H; c.fillRect(sx, sy, 1.6, 1.6); }
         drawMoon(c, W / 2, H / 2, W * 0.34, v.T.e, false);
@@ -247,7 +249,7 @@
     drawLog: function (c, W, H) {
       var D = this.peek() || this.data(), L = D.log.slice(-10);
       c.setTransform(1, 0, 0, 1, 0, 0);
-      c.fillStyle = '#0d1440'; c.fillRect(0, 0, W, H);
+      rect(c, '#0d1440', 0, 0, W, H);
       c.fillStyle = '#fff6cf'; c.font = '800 14px system-ui, sans-serif'; c.textAlign = 'left';
       c.fillText('My Moon diary', 12, 20);
       var step = (W - 20) / 10;

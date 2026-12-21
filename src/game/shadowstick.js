@@ -32,6 +32,8 @@
      { days, log: [{ k, L, cm, alt }], lastKey, paidKey, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2, D2R = Math.PI / 180;
   var REACH = 58, HINT = 520;
   var FLORA = { flower: 1, grassTuft: 1, clover: 1 };
@@ -362,15 +364,15 @@
       /* sky and ground */
       var g = c.createLinearGradient(0, 0, 0, GY);
       g.addColorStop(0, '#8fc8f0'); g.addColorStop(1, '#dff0fb');
-      c.fillStyle = g; c.fillRect(0, 0, CW, GY);
-      c.fillStyle = '#9ccf6e'; c.fillRect(0, GY, CW, CH - GY);
-      c.fillStyle = '#86bd5a'; c.fillRect(0, GY, CW, 4);
+      rect(c, g, 0, 0, CW, GY);
+      rect(c, '#9ccf6e', 0, GY, CW, CH - GY);
+      rect(c, '#86bd5a', 0, GY, CW, 4);
       /* the Sun, along the line from the shadow's tip past the top of the stick */
       var dx = -Math.cos(alt), dy = -Math.sin(alt);
       var reach = Math.min((SX - 36) / Math.cos(alt), (top - 30) / Math.max(0.01, Math.sin(alt)));
       var sx = SX + dx * reach, sy = top + dy * reach;
       c.strokeStyle = 'rgba(255,200,60,0.55)'; c.lineWidth = 2; c.setLineDash([6, 6]);
-      c.beginPath(); c.moveTo(sx, sy); c.lineTo(tipX, GY); c.stroke();
+      pen(c, sx, sy); c.lineTo(tipX, GY); c.stroke();
       c.setLineDash([]);
       c.fillStyle = 'rgba(255,214,80,0.35)';
       c.beginPath(); c.arc(sx, sy, 30, 0, TAU); c.fill();
@@ -378,10 +380,10 @@
       c.beginPath(); c.arc(sx, sy, 20, 0, TAU); c.fill();
       /* the shadow on the ground */
       c.fillStyle = 'rgba(40,52,60,0.55)';
-      c.beginPath(); c.moveTo(SX, GY - 1); c.lineTo(tipX, GY + 1); c.lineTo(tipX, GY + 5); c.lineTo(SX, GY + 8); c.closePath(); c.fill();
+      pen(c, SX, GY - 1); c.lineTo(tipX, GY + 1); c.lineTo(tipX, GY + 5); c.lineTo(SX, GY + 8); shut(c);
       /* the tape: every 10 cm, bigger every 50 cm, numbered every metre */
       var tY = GY + 14;
-      c.fillStyle = '#f4d64a'; c.fillRect(SX - 6, tY, TAPE * PXM + 12, 26);
+      rect(c, '#f4d64a', SX - 6, tY, TAPE * PXM + 12, 26);
       c.strokeStyle = '#c9a830'; c.lineWidth = 1; c.strokeRect(SX - 6, tY, TAPE * PXM + 12, 26);
       c.fillStyle = '#3a2e14'; c.font = '800 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       for (var i = 0; i <= TAPE * 10; i++) {
@@ -391,8 +393,8 @@
         else if (i % 5 === 0) c.fillText((i / 10).toFixed(1), x, tY + 25);
       }
       /* the stick, 1 metre tall */
-      c.fillStyle = '#8a5a32'; c.fillRect(SX - 4, top, 8, PXM);
-      c.fillStyle = '#b07a46'; c.fillRect(SX - 4, top, 3, PXM);
+      rect(c, '#8a5a32', SX - 4, top, 8, PXM);
+      rect(c, '#b07a46', SX - 4, top, 3, PXM);
       c.fillStyle = '#d23a32'; c.beginPath(); c.arc(SX, top, 6, 0, TAU); c.fill();
       c.fillStyle = '#3a2e14'; c.textAlign = 'left'; c.font = '800 13px system-ui, sans-serif';
       c.fillText('1 m', SX + 10, top + PXM / 2);
@@ -403,9 +405,9 @@
       /* her pin */
       var px = this.xOf(v.stage === 'mark' ? v.pin : T.L);
       c.strokeStyle = '#7a1a14'; c.lineWidth = 2.5;
-      c.beginPath(); c.moveTo(px, tY + 6); c.lineTo(px, GY - 34); c.stroke();
+      pen(c, px, tY + 6); c.lineTo(px, GY - 34); c.stroke();
       c.fillStyle = '#e8483f';
-      c.beginPath(); c.moveTo(px, GY - 34); c.lineTo(px + 22, GY - 28); c.lineTo(px, GY - 22); c.closePath(); c.fill();
+      pen(c, px, GY - 34); c.lineTo(px + 22, GY - 28); c.lineTo(px, GY - 22); shut(c);
       if (v.stage !== 'mark') {
         c.fillStyle = '#1f6b45'; c.font = '900 16px system-ui, sans-serif'; c.textAlign = 'center';
         c.fillText(metres(T.L), px, GY - 42);
@@ -421,20 +423,20 @@
     drawBook: function (c) {
       var D = this.peek() || this.data(), L = D.log.slice(-12), W = 600, H = 200;
       c.setTransform(1, 0, 0, 1, 0, 0);
-      c.fillStyle = '#fffaf0'; c.fillRect(0, 0, W, H);
+      rect(c, '#fffaf0', 0, 0, W, H);
       c.fillStyle = '#3a2e14'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'left';
       c.fillText('My noon shadows', 14, 22);
       var base = H - 30, top = 40, mx = 3, bw = Math.min(40, (W - 60) / Math.max(1, L.length) - 8);
       c.strokeStyle = 'rgba(60,50,30,0.25)'; c.lineWidth = 1;
       for (var m = 0; m <= mx; m++) {
         var gy = base - (base - top) * m / mx;
-        c.beginPath(); c.moveTo(40, gy); c.lineTo(W - 10, gy); c.stroke();
+        pen(c, 40, gy); c.lineTo(W - 10, gy); c.stroke();
         c.fillStyle = 'rgba(60,50,30,0.7)'; c.font = '700 12px system-ui, sans-serif'; c.textAlign = 'right';
         c.fillText(m + ' m', 34, gy + 4);
       }
       L.forEach(function (r, i) {
         var x = 52 + i * (bw + 8), h = (base - top) * Math.min(mx, r.cm / 100) / mx;
-        c.fillStyle = '#6b7d8c'; c.fillRect(x, base - h, bw, h);
+        rect(c, '#6b7d8c', x, base - h, bw, h);
         c.fillStyle = '#3a2e14'; c.font = '700 11px system-ui, sans-serif'; c.textAlign = 'center';
         var p = String(r.k).split('-');
         c.fillText((+p[2]) + '/' + (+p[1]), x + bw / 2, base + 14);

@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the heart rate watch */
@@ -137,13 +137,13 @@
 
   /* ---------- the pictures of each stage, about 70 px across ---------- */
   function leaf(c) {
-    c.fillStyle = '#6ab04a'; c.beginPath(); c.moveTo(-30, 14); c.quadraticCurveTo(-6, -30, 30, -14); c.quadraticCurveTo(6, 30, -30, 14); c.fill();
-    c.strokeStyle = '#4a8a34'; c.lineWidth = 2; c.beginPath(); c.moveTo(-28, 13); c.lineTo(28, -13); c.stroke();
+    c.fillStyle = '#6ab04a'; pen(c, -30, 14); c.quadraticCurveTo(-6, -30, 30, -14); c.quadraticCurveTo(6, 30, -30, 14); c.fill();
+    c.strokeStyle = '#4a8a34'; c.lineWidth = 2; pen(c, -28, 13); c.lineTo(28, -13); c.stroke();
   }
   function frog(c, s, tail, legs) {
     c.save(); c.scale(s, s);
     c.fillStyle = '#5aa03c';
-    if (tail) { c.beginPath(); c.moveTo(-14, 4); c.quadraticCurveTo(-34, 0, -40, 10); c.quadraticCurveTo(-30, 10, -14, 12); c.fill(); }
+    if (tail) { pen(c, -14, 4); c.quadraticCurveTo(-34, 0, -40, 10); c.quadraticCurveTo(-30, 10, -14, 12); c.fill(); }
     ell(c, 0, 6, 20, 14);
     ell(c, 10, -6, 12, 10);
     if (legs) { c.fillStyle = '#4a8a30'; ell(c, -10, 18, 12, 5, 0.3); ell(c, 12, 18, 10, 4, -0.2); }
@@ -156,18 +156,18 @@
     if (kind === 'hatch') {
       c.fillStyle = '#a07040'; ell(c, 0, 16, 30, 10);
       c.fillStyle = '#f2b8a8'; ell(c, 0, 2, 14, 13);
-      c.fillStyle = '#f0c020'; c.beginPath(); c.moveTo(4, -10); c.lineTo(18, -6); c.lineTo(4, -2); c.fill();
+      c.fillStyle = '#f0c020'; pen(c, 4, -10); c.lineTo(18, -6); c.lineTo(4, -2); c.fill();
       c.fillStyle = '#1a1a1a'; ell(c, -2, -6, 2, 2);
     } else {
       c.fillStyle = kind === 'young' ? '#9a8064' : '#8a6a4a'; ell(c, -2, 4, 22, 16);
       c.fillStyle = kind === 'young' ? '#b8a080' : '#e0703a'; ell(c, 8, 4, 12, 11);
       c.fillStyle = kind === 'young' ? '#9a8064' : '#8a6a4a'; ell(c, 12, -10, 11, 10);
       if (kind !== 'young') { c.fillStyle = '#e0703a'; ell(c, 15, -6, 7, 6); }
-      c.fillStyle = '#3a3a2a'; c.beginPath(); c.moveTo(21, -12); c.lineTo(30, -10); c.lineTo(21, -8); c.fill();
+      c.fillStyle = '#3a3a2a'; pen(c, 21, -12); c.lineTo(30, -10); c.lineTo(21, -8); c.fill();
       c.fillStyle = '#1a1a1a'; ell(c, 15, -13, 2, 2);
-      c.fillStyle = '#6a5038'; c.beginPath(); c.moveTo(-20, 0); c.lineTo(-36, -4); c.lineTo(-30, 8); c.fill();
-      c.strokeStyle = '#6a5038'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 18); c.lineTo(-2, 28); c.moveTo(6, 18); c.lineTo(6, 28); c.stroke();
-      if (kind === 'young') { c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1.5; for (var f = -2; f <= 2; f++) { c.beginPath(); c.moveTo(-6 + f * 5, -4); c.lineTo(-4 + f * 5, 2); c.stroke(); } }
+      c.fillStyle = '#6a5038'; pen(c, -20, 0); c.lineTo(-36, -4); c.lineTo(-30, 8); c.fill();
+      c.strokeStyle = '#6a5038'; c.lineWidth = 2; pen(c, 0, 18); c.lineTo(-2, 28); c.moveTo(6, 18); c.lineTo(6, 28); c.stroke();
+      if (kind === 'young') { c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1.5; for (var f = -2; f <= 2; f++) { pen(c, -6 + f * 5, -4); c.lineTo(-4 + f * 5, 2); c.stroke(); } }
     }
     c.restore();
   }
@@ -177,7 +177,7 @@
     ell(c, 10, -20, 4, 13, -0.2); ell(c, 18, -20, 4, 13, 0.2);
     c.fillStyle = '#f0d8d0'; ell(c, 10, -20, 1.8, 9, -0.2); ell(c, 18, -20, 1.8, 9, 0.2);
     c.fillStyle = '#f8f0e8'; ell(c, -24, 6, 6, 6);
-    if (eyesShut) { c.strokeStyle = '#2a2a2a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(16, -6); c.lineTo(21, -5); c.stroke(); }
+    if (eyesShut) { c.strokeStyle = '#2a2a2a'; c.lineWidth = 1.5; pen(c, 16, -6); c.lineTo(21, -5); c.stroke(); }
     else { c.fillStyle = '#1a1a1a'; ell(c, 18, -6, 2.2, 2.2); }
     c.fillStyle = '#d08a8a'; ell(c, 25, -2, 1.8, 1.5);
     c.restore();
@@ -186,10 +186,10 @@
     c.save(); c.scale(s, s);
     c.fillStyle = '#1a1a1a'; ell(c, 16, 0, 8, 8);
     c.fillStyle = '#d8281e'; ell(c, -2, 0, 18, 15);
-    c.strokeStyle = '#1a1a1a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-2, -15); c.lineTo(-2, 15); c.stroke();
+    c.strokeStyle = '#1a1a1a'; c.lineWidth = 1.5; pen(c, -2, -15); c.lineTo(-2, 15); c.stroke();
     c.fillStyle = '#1a1a1a'; ell(c, -8, -6, 3.2, 3.2); ell(c, 4, -6, 3.2, 3.2); ell(c, -10, 6, 3.2, 3.2); ell(c, 6, 6, 3.2, 3.2);
     c.strokeStyle = '#1a1a1a'; c.lineWidth = 1.5;
-    for (var k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(-2 + k * 8, 14); c.lineTo(-4 + k * 10, 20); c.stroke(); }
+    for (var k = -1; k <= 1; k++) { pen(c, -2 + k * 8, 14); c.lineTo(-4 + k * 10, 20); c.stroke(); }
     c.restore();
   }
   /* stage n of animal a, at its circle's centre */
@@ -203,7 +203,7 @@
         for (e = 0; e < 9; e++) { var fx = -18 + (e % 3) * 16 + (e > 2 && e < 6 ? 6 : 0), fy = -14 + Math.floor(e / 3) * 14; ell(c, fx, fy, 3, 3); }
       } else if (n === 1) {
         c.fillStyle = '#2a2a24'; ell(c, 6, 0, 13, 10);
-        c.beginPath(); c.moveTo(-6, -2); c.quadraticCurveTo(-24, -10, -32, 2); c.quadraticCurveTo(-22, 4, -6, 4); c.fill();
+        pen(c, -6, -2); c.quadraticCurveTo(-24, -10, -32, 2); c.quadraticCurveTo(-22, 4, -6, 4); c.fill();
         c.fillStyle = '#ffffff'; ell(c, 12, -3, 2.4, 2.4);
       } else frog(c, n === 2 ? 0.75 : 1, n === 2, n === 3);
     } else if (a === 'ladybird') {
@@ -211,7 +211,7 @@
       else if (n === 1) {
         c.fillStyle = '#2a2a34'; for (var sgm = 0; sgm < 6; sgm++) ell(c, -20 + sgm * 8, 0, 6, 6 - Math.abs(sgm - 2) * 0.6);
         c.fillStyle = '#e88a2a'; ell(c, -4, -3, 2.4, 2.4); ell(c, 4, -3, 2.4, 2.4);
-        c.strokeStyle = '#2a2a34'; c.lineWidth = 1.5; for (var lg = 0; lg < 3; lg++) { c.beginPath(); c.moveTo(14 - lg * 6, 5); c.lineTo(12 - lg * 6, 11); c.stroke(); }
+        c.strokeStyle = '#2a2a34'; c.lineWidth = 1.5; for (var lg = 0; lg < 3; lg++) { pen(c, 14 - lg * 6, 5); c.lineTo(12 - lg * 6, 11); c.stroke(); }
       } else if (n === 2) { leaf(c); c.fillStyle = '#e08a2a'; ell(c, 2, -6, 12, 9); c.fillStyle = '#2a2a2a'; ell(c, -2, -8, 2.2, 2.2); ell(c, 6, -4, 2.2, 2.2); }
       else ladybird(c, 1);
     } else if (a === 'robin') {
@@ -243,7 +243,7 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 18, 4);
-        c.fillStyle = '#8a6440'; c.fillRect(-2, -18, 4, 20); c.fillRect(-12, 0, 24, 3);
+        rect(c, '#8a6440', -2, -18, 4, 20); c.fillRect(-12, 0, 24, 3);
         c.fillStyle = '#f4ead8'; ell(c, 0, -28, 15, 15);
         c.strokeStyle = '#a07a50'; c.lineWidth = 2; c.beginPath(); c.arc(0, -28, 15, 0, TAU); c.stroke();
         var cols = ['#5aa03c', '#d8281e', '#e0703a', '#b89a80'];
@@ -267,7 +267,7 @@
         if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       var A = ANIMALS[P.a], n = A.stages.length, cx = 300, cy = 200, R = n === 3 ? 104 : 112, G = this.got();
-      c.fillStyle = '#e8f0e0'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#e8f0e0', 0, 0, CW, CH);
       /* the board */
       c.fillStyle = '#f8f2e4'; ell(c, cx, cy, 176, 170);
       c.strokeStyle = '#c8a878'; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, 176, 0, TAU); c.stroke();
@@ -282,7 +282,7 @@
         c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke();
         var hx = cx + Math.cos(a1) * R, hy = cy + Math.sin(a1) * R, ta = a1 + Math.PI / 2;
         c.fillStyle = on ? '#e0a020' : '#c8bca0';
-        c.beginPath(); c.moveTo(hx + Math.cos(ta) * 10, hy + Math.sin(ta) * 10); c.lineTo(hx + Math.cos(ta + 2.5) * 9, hy + Math.sin(ta + 2.5) * 9); c.lineTo(hx + Math.cos(ta - 2.5) * 9, hy + Math.sin(ta - 2.5) * 9); c.fill();
+        pen(c, hx + Math.cos(ta) * 10, hy + Math.sin(ta) * 10); c.lineTo(hx + Math.cos(ta + 2.5) * 9, hy + Math.sin(ta + 2.5) * 9); c.lineTo(hx + Math.cos(ta - 2.5) * 9, hy + Math.sin(ta - 2.5) * 9); c.fill();
       }
       /* each stage in its circle; the missing one is a question mark until it is answered */
       for (i = 0; i < n; i++) {
@@ -299,7 +299,7 @@
       }
       if (t >= RUN) {
         var ok = G[P.id] === P.opts[0];
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(420, 340, 170, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 420, 340, 170, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(label(P.opts[0]) + (ok ? '  \u2713' : '  \u2717'), 505, 357, 160);
       }
@@ -313,7 +313,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(ANIMALS[o2.a].name, dn ? 50 : 60, oy, 84);
         if (dn) { var ok2 = G[o2.id] === o2.opts[0]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', 98, oy); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.15)'; c.fillRect(0, 0, CW, CH); }
+      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
     }
   };
   GG.pickTable(LW, {

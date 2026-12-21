@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the change-back table */
@@ -162,10 +162,10 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = '#f4efe2'; c.fillRect(-16, -42, 32, 28);
+        rect(c, '#f4efe2', -16, -42, 32, 28);
         c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-16, -42, 32, 28);
         var RC = ['#4a90c8', '#6aa84f', '#c8a040', '#e07a40', '#a8643a'];
-        for (var i = 0; i < 5; i++) { c.fillStyle = RC[i]; c.fillRect(-13, -39 + i * 5, 6, 3); c.fillStyle = '#9a8a70'; c.fillRect(-5, -38.5 + i * 5, 17, 1.6); }
+        for (var i = 0; i < 5; i++) { rect(c, RC[i], -13, -39 + i * 5, 6, 3); rect(c, '#9a8a70', -5, -38.5 + i * 5, 17, 1.6); }
       }
       this._spr = cv;
       return cv;
@@ -178,7 +178,7 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
-      c.fillStyle = '#eef0e4'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#eef0e4', 0, 0, CW, CH);
       c.fillStyle = 'rgba(120,140,100,0.08)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
       /* which animal is on show: the one just answered, else the next, else the last one done */
       var A = v.run || (v.stage === 'guess' ? this.nextAnimal() : null), t = -1;
@@ -192,10 +192,10 @@
       /* the animal on its picture stand */
       c.fillStyle = 'rgba(255,255,255,0.75)'; GG.roundRect(c, 20, 40, 260, 300, 16); c.fill();
       c.strokeStyle = 'rgba(140,150,110,0.5)'; c.lineWidth = 2; GG.roundRect(c, 20, 40, 260, 300, 16); c.stroke();
-      c.fillStyle = '#d4e6c0'; c.fillRect(32, 214, 236, 70);
+      rect(c, '#d4e6c0', 32, 214, 236, 70);
       var def = defOf(A);
       if (def) {
-        if (A.fish) { c.fillStyle = 'rgba(110,170,220,0.35)'; c.fillRect(32, 120, 236, 164); if (GG.drawAny) GG.drawAny(c, def, 150, 200, 4.2, 0, 1.1); }
+        if (A.fish) { rect(c, 'rgba(110,170,220,0.35)', 32, 120, 236, 164); if (GG.drawAny) GG.drawAny(c, def, 150, 200, 4.2, 0, 1.1); }
         else if (GG.AnimalArt) GG.AnimalArt.draw(c, def, 150, 250, GG.animalFit ? GG.animalFit(def, 150) : 2, false, 1.2);
       }
       c.fillStyle = '#3a4a2a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 22px Nunito, sans-serif';
@@ -234,7 +234,7 @@
         var line = (G1.id === 'fish' ? 'Fish' : G1.name + 's') + ': ' + G1.more.charAt(0).toLowerCase() + G1.more.slice(1), cut = line.indexOf('. ');
         if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 360, 548); c.fillText(line.slice(cut + 2), 300, 381, 548); } else c.fillText(line, 300, 371, 548);
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(AG, {

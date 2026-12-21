@@ -29,7 +29,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp;
+  var clamp = GG.dr.clamp, pen = GG.dr.pen;
   var TAU = Math.PI * 2;
   var CELL = 4;              // ground cells of the snow picture, in world px
   var CAP = 48;              // chunk pictures kept at once
@@ -651,8 +651,7 @@
         if (ph > 0.3) {
           var r = 1 + (ph - 0.3) * 3.2, tx = sx + 6, ty = sy - 9;
           c.globalAlpha = a * (0.5 + ph * 0.5);
-          c.beginPath();
-          c.moveTo(tx, ty - r); c.quadraticCurveTo(tx, ty, tx + r, ty); c.quadraticCurveTo(tx, ty, tx, ty + r);
+          pen(c, tx, ty - r); c.quadraticCurveTo(tx, ty, tx + r, ty); c.quadraticCurveTo(tx, ty, tx, ty + r);
           c.quadraticCurveTo(tx, ty, tx - r, ty); c.quadraticCurveTo(tx, ty, tx, ty - r); c.fill();
         }
       }
@@ -693,8 +692,7 @@
         if (s === 1 && m.stage >= 2) {
           /* twig arms */
           c.strokeStyle = '#6b4a2b'; c.lineWidth = 1.4; c.lineCap = 'round';
-          c.beginPath();
-          c.moveTo(bx - r * 0.8, by - 1); c.lineTo(bx - r * 1.9, by - r * 0.9); c.moveTo(bx - r * 1.55, by - r * 0.62); c.lineTo(bx - r * 1.75, by - r * 1.2);
+          pen(c, bx - r * 0.8, by - 1); c.lineTo(bx - r * 1.9, by - r * 0.9); c.moveTo(bx - r * 1.55, by - r * 0.62); c.lineTo(bx - r * 1.75, by - r * 1.2);
           c.moveTo(bx + r * 0.8, by - 1); c.lineTo(bx + r * 1.9, by - r * 0.7); c.moveTo(bx + r * 1.6, by - r * 0.55); c.lineTo(bx + r * 2.0, by - r * 0.95);
           c.stroke();
         }

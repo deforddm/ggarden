@@ -8,6 +8,8 @@
    The last three lie FLAT on the grass. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   function ell(c, x, y, rx, ry, rot) {
     c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI * 2); c.fill();
@@ -17,8 +19,8 @@
     ell(c, x, y, rx, rx * 0.38);
   }
   function quad(c, a, b, d, e) {
-    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]);
-    c.closePath(); c.fill();
+    pen(c, a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]);
+    shut(c);
   }
 
   var P = GG.Props = GG.Props || {};
@@ -146,7 +148,7 @@
     c.strokeStyle = 'rgba(40,30,30,0.28)'; c.lineWidth = Math.max(0.8, r * 0.04); c.lineCap = 'round';
     for (i = 1; i < N; i += 2) {
       var a = edge(i / N, 1), b = edge(i / N, -0.95);
-      c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+      pen(c, a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
     }
     /* the open end, nearest to you */
     var e1 = C(1), n1 = N_(1), ang = Math.atan2(n1[1], n1[0]) + Math.PI / 2;
@@ -174,14 +176,13 @@
     quad(c, [fx + w, y], [fx + w + dx, y - dy], [fx + w + dx, y - dy - h], [fx + w, y - h]);
     /* the front wall, with its planks */
     c.fillStyle = wood;
-    c.beginPath();
-    c.moveTo(fx, y); c.lineTo(fx + w, y); c.lineTo(fx + w, y - h);
+    pen(c, fx, y); c.lineTo(fx + w, y); c.lineTo(fx + w, y - h);
     c.lineTo(fx + w / 2, y - h - roofH); c.lineTo(fx, y - h);
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = GG.shade(wood, -0.18); c.lineWidth = Math.max(0.7, r * 0.03);
     for (i = 1; i < 5; i++) {
       var ly = y - (h + roofH * 0.6) * i / 5;
-      c.beginPath(); c.moveTo(fx, ly); c.lineTo(fx + w, ly); c.stroke();
+      pen(c, fx, ly); c.lineTo(fx + w, ly); c.stroke();
     }
     /* the roof: red boards, the near slope in front and the far slope
        showing on top */
@@ -193,34 +194,30 @@
     c.strokeStyle = 'rgba(80,20,20,0.35)'; c.lineWidth = Math.max(0.6, r * 0.025);
     for (i = 1; i < 4; i++) {
       var k = i / 4;
-      c.beginPath();
-      c.moveTo(ridgeF[0] + (eaveR[0] - ridgeF[0]) * k, ridgeF[1] + (eaveR[1] - ridgeF[1]) * k);
+      pen(c, ridgeF[0] + (eaveR[0] - ridgeF[0]) * k, ridgeF[1] + (eaveR[1] - ridgeF[1]) * k);
       c.lineTo(ridgeF[0] + (eaveR[0] - ridgeF[0]) * k + dx, ridgeF[1] + (eaveR[1] - ridgeF[1]) * k - dy);
       c.stroke();
     }
     /* the front edge boards of the roof */
     c.strokeStyle = '#d8554a'; c.lineWidth = Math.max(1.6, r * 0.1); c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(fx - ov, y - h + ov * 0.7); c.lineTo(ridgeF[0], ridgeF[1]); c.lineTo(eaveR[0], eaveR[1]);
+    pen(c, fx - ov, y - h + ov * 0.7); c.lineTo(ridgeF[0], ridgeF[1]); c.lineTo(eaveR[0], eaveR[1]);
     c.stroke();
     c.strokeStyle = '#9a302c'; c.lineWidth = Math.max(0.8, r * 0.04);
-    c.beginPath(); c.moveTo(ridgeF[0], ridgeF[1]); c.lineTo(ridgeB[0], ridgeB[1]); c.stroke();
+    pen(c, ridgeF[0], ridgeF[1]); c.lineTo(ridgeB[0], ridgeB[1]); c.stroke();
     /* the arched door */
     var dw = w * 0.46, dh = h * 0.8, dcx = fx + w / 2;
     c.fillStyle = GG.shade(wood, -0.3);
-    c.beginPath();
-    c.moveTo(dcx - dw / 2 - r * 0.05, y);
+    pen(c, dcx - dw / 2 - r * 0.05, y);
     c.lineTo(dcx - dw / 2 - r * 0.05, y - dh + dw / 2);
     c.arc(dcx, y - dh + dw / 2, dw / 2 + r * 0.05, Math.PI, 0);
     c.lineTo(dcx + dw / 2 + r * 0.05, y);
-    c.closePath(); c.fill();
+    shut(c);
     c.fillStyle = '#2a1e18';
-    c.beginPath();
-    c.moveTo(dcx - dw / 2, y);
+    pen(c, dcx - dw / 2, y);
     c.lineTo(dcx - dw / 2, y - dh + dw / 2);
     c.arc(dcx, y - dh + dw / 2, dw / 2, Math.PI, 0);
     c.lineTo(dcx + dw / 2, y);
-    c.closePath(); c.fill();
+    shut(c);
     /* a cosy blanket peeping out of the doorway */
     c.fillStyle = '#6a9ad0';
     ell(c, dcx, y - r * 0.02, dw * 0.42, r * 0.07);
@@ -303,7 +300,7 @@
     /* back legs and the backrest frame */
     [-1, 1].forEach(function (s) {
       var lx = x + s * (hw - r * 0.12);
-      c.beginPath(); c.moveTo(lx, y - back * 0.9); c.lineTo(lx, seatY - back - r * 0.62); c.stroke();
+      pen(c, lx, y - back * 0.9); c.lineTo(lx, seatY - back - r * 0.62); c.stroke();
     });
     /* the backrest boards */
     for (i = 0; i < 2; i++) {
@@ -325,9 +322,8 @@
     c.strokeStyle = iron; c.lineWidth = Math.max(1.4, r * 0.09);
     [-1, 1].forEach(function (s) {
       var lx = x + s * (hw - r * 0.12);
-      c.beginPath(); c.moveTo(lx, y); c.lineTo(lx, seatY); c.stroke();
-      c.beginPath();
-      c.moveTo(lx, seatY);
+      pen(c, lx, y); c.lineTo(lx, seatY); c.stroke();
+      pen(c, lx, seatY);
       c.quadraticCurveTo(lx + s * r * 0.1, seatY - r * 0.42, lx, seatY - back - r * 0.3);
       c.stroke();
       c.lineWidth = Math.max(1, r * 0.06);
@@ -385,12 +381,10 @@
     ell(c, -s * 0.35, -s * 0.4, s * 0.3, s * 0.22, -0.5);
     /* the curving seam, like a sideways S */
     c.strokeStyle = '#f8f8ee'; c.lineWidth = Math.max(0.6, s * 0.16); c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(-s * 0.72, -s * 0.66);
+    pen(c, -s * 0.72, -s * 0.66);
     c.bezierCurveTo(-s * 0.1, -s * 0.2, -s * 0.2, s * 0.35, -s * 0.5, s * 0.84);
     c.stroke();
-    c.beginPath();
-    c.moveTo(s * 0.62, -s * 0.8);
+    pen(c, s * 0.62, -s * 0.8);
     c.bezierCurveTo(s * 0.25, -s * 0.3, s * 0.2, s * 0.25, s * 0.78, s * 0.62);
     c.stroke();
     /* a fuzzy rim */
@@ -456,7 +450,7 @@
         /* the frayed tassel */
         c.strokeStyle = cB; c.lineWidth = Math.max(0.5, r * 0.07); c.lineCap = 'round';
         for (var j = -2; j <= 2; j++) {
-          c.beginPath(); c.moveTo(kx, 0);
+          pen(c, kx, 0);
           c.lineTo(kx + k * r * (0.5 + (j % 2 ? 0.08 : 0)), j * r * 0.12);
           c.stroke();
         }

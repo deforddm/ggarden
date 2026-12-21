@@ -50,7 +50,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the ice race (525 garden frames) */
@@ -272,19 +272,19 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -13, 44, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14.4, 44, 2);
+        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#a87c50', -22, -13, 44, 4);
+        rect(c, '#c49a68', -22, -14.4, 44, 2);
         /* the bucket, with ice in it */
         c.fillStyle = '#8a9aa6';
-        c.beginPath(); c.moveTo(-16, -27); c.lineTo(2, -27); c.lineTo(0, -14); c.lineTo(-14, -14); c.closePath(); c.fill();
+        pen(c, -16, -27); c.lineTo(2, -27); c.lineTo(0, -14); c.lineTo(-14, -14); shut(c);
         c.fillStyle = '#6fb0d8'; ell(c, -7, -27, 9, 2.2);
-        c.fillStyle = 'rgba(235,248,255,0.95)'; c.fillRect(-11, -28.4, 3, 2.4); c.fillRect(-5, -28, 3, 2.2);
+        rect(c, 'rgba(235,248,255,0.95)', -11, -28.4, 3, 2.4); c.fillRect(-5, -28, 3, 2.2);
         c.strokeStyle = '#6b7882'; c.lineWidth = 0.8; c.beginPath(); c.arc(-7, -27, 9, Math.PI, TAU); c.stroke();
         /* the glove: a bag with a thick layer of fat */
-        c.fillStyle = 'rgba(230,238,244,0.9)'; c.fillRect(6, -24, 12, 10);
-        c.fillStyle = '#f3e6b6'; c.fillRect(7, -23, 10, 8);
-        c.fillStyle = 'rgba(230,238,244,0.95)'; c.fillRect(9.5, -21, 5, 4);
+        rect(c, 'rgba(230,238,244,0.9)', 6, -24, 12, 10);
+        rect(c, '#f3e6b6', 7, -23, 10, 8);
+        rect(c, 'rgba(230,238,244,0.95)', 9.5, -21, 5, 4);
       }
       this._spr = cv;
       return cv;
@@ -298,8 +298,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 34;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -493,9 +493,9 @@
         return;
       }
       /* the bench and the wall behind */
-      c.fillStyle = '#dfe9ee'; c.fillRect(0, 0, CW, CH);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 330, CW, CH - 330);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 330, CW, 6);
+      rect(c, '#dfe9ee', 0, 0, CW, CH);
+      rect(c, '#a87c50', 0, 330, CW, CH - 330);
+      rect(c, '#c49a68', 0, 330, CW, 6);
       /* the bucket of icy water: the water first, then the hands going
          into it, then the front of the bucket over the part under water */
       c.fillStyle = 'rgba(40,50,60,0.18)'; ell(c, 303, 336, 190, 14);
@@ -507,9 +507,9 @@
       drawArm(c, 190, inW ? 150 : 40, true, 0);
       drawArm(c, 410, inW && !bareOut ? 150 : 40, false, inW && e >= BARE * 0.6 && e < BARE ? Math.sin(now / 30) * 3 : 0);
       c.fillStyle = '#8f9ea9';
-      c.beginPath(); c.moveTo(110, 206); c.lineTo(490, 206); c.lineTo(462, 334); c.lineTo(138, 334); c.closePath(); c.fill();
-      c.fillStyle = 'rgba(94,166,208,0.35)'; c.fillRect(116, 206, 368, 8);
-      c.fillStyle = '#a9b7c1'; c.fillRect(104, 200, 392, 9);
+      pen(c, 110, 206); c.lineTo(490, 206); c.lineTo(462, 334); c.lineTo(138, 334); shut(c);
+      rect(c, 'rgba(94,166,208,0.35)', 116, 206, 368, 8);
+      rect(c, '#a9b7c1', 104, 200, 392, 9);
       /* labels and how warm each hand feels */
       c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#2f3a44';
       c.fillText('Blubber glove', 190, 362); c.fillText('Empty bag', 410, 362);
@@ -537,7 +537,7 @@
   var FAR = 0.5;
 
   function roundRect(c, x, y, w, h, r) {
-    c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
     c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
     c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
   }
@@ -545,8 +545,8 @@
   function drawArm(c, x, top, glove, shake) {
     x += shake;
     var bot = top + 150;
-    c.fillStyle = '#f2c9a5'; c.fillRect(x - 20, 0, 40, top + 30);
-    c.fillStyle = '#7fb0d8'; c.fillRect(x - 24, 0, 48, Math.max(0, top - 30));
+    rect(c, '#f2c9a5', x - 20, 0, 40, top + 30);
+    rect(c, '#7fb0d8', x - 24, 0, 48, Math.max(0, top - 30));
     /* the bag */
     c.fillStyle = 'rgba(235,242,248,0.85)'; roundRect(c, x - 50, top + 10, 100, bot - top, 14); c.fill();
     if (glove) { c.fillStyle = '#f3e6b6'; roundRect(c, x - 44, top + 16, 88, bot - top - 12, 12); c.fill(); c.fillStyle = 'rgba(255,255,255,0.35)'; for (var i = 0; i < 9; i++) ell(c, x - 34 + (i % 3) * 34, top + 40 + Math.floor(i / 3) * 34, 6, 3); }
@@ -567,7 +567,7 @@
   function drawSea(c, id, now) {
     var g = c.createLinearGradient(0, 0, 0, CH);
     g.addColorStop(0, '#cfe6f5'); g.addColorStop(0.45, '#e9f4fb'); g.addColorStop(0.46, '#3c79a6'); g.addColorStop(1, '#1d4a70');
-    c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+    rect(c, g, 0, 0, CW, CH);
     /* floes */
     c.fillStyle = '#f4fbff';
     [[90, 230, 70, 14], [480, 250, 90, 16], [300, 330, 150, 24]].forEach(function (f) { ell(c, f[0], f[1], f[2], f[3]); });
@@ -586,7 +586,7 @@
       c.fillStyle = '#6b4a32'; ell(c, 270, y - 18, 10, 7); ell(c, 330, y - 18, 10, 7); ell(c, 392, y - 4, 16, 8);
       c.fillStyle = '#1e1a16'; ell(c, 205, y - 20, 3.5, 3.5); ell(c, 224, y - 20, 3.5, 3.5); ell(c, 214, y - 8, 5, 3.5);
       c.strokeStyle = 'rgba(60,40,30,0.8)'; c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(196, y - 6); c.lineTo(178, y - 10); c.moveTo(196, y - 3); c.lineTo(178, y - 1); c.moveTo(232, y - 6); c.lineTo(250, y - 10); c.moveTo(232, y - 3); c.lineTo(250, y - 1); c.stroke();
+      pen(c, 196, y - 6); c.lineTo(178, y - 10); c.moveTo(196, y - 3); c.lineTo(178, y - 1); c.moveTo(232, y - 6); c.lineTo(250, y - 10); c.moveTo(232, y - 3); c.lineTo(250, y - 1); c.stroke();
     } else if (id === 'whale') {
       c.fillStyle = '#22262e'; c.beginPath(); c.ellipse(300, 250 + bob, 190, 56, 0, Math.PI, TAU); c.fill();
       c.fillStyle = '#e8ecef'; c.beginPath(); c.ellipse(160, 250 + bob, 46, 22, 0, Math.PI * 0.95, TAU * 0.99); c.fill();
@@ -599,7 +599,7 @@
       c.fillStyle = '#8b6a4a'; ell(c, 300, dy, 70, 26);
       c.fillStyle = '#6d5238'; ell(c, 312, dy - 4, 44, 14, -0.1);
       c.fillStyle = '#2f6b3c'; ell(c, 238, dy - 34, 22, 20);
-      c.fillStyle = '#f0f0e8'; c.fillRect(226, dy - 16, 26, 4);
+      rect(c, '#f0f0e8', 226, dy - 16, 26, 4);
       c.fillStyle = '#e0a020'; ell(c, 212, dy - 30, 14, 6);
       c.fillStyle = '#16181a'; ell(c, 236, dy - 38, 3, 3);
       c.fillStyle = 'rgba(255,255,255,0.5)'; ell(c, 300, dy + 22, 90, 5);

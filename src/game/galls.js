@@ -44,6 +44,8 @@
      { k, n, fates: { fly, woodpecker, chickadee, wasp, beetle }, hinted } */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
   var REACH = 54, HINT = 380, FIRST_PAY = 2, PAY = 1, COUNT = 5;
   var CW = 600, CH = 380;
@@ -220,15 +222,15 @@
       for (i = 0; i < S.length; i++) {
         var st = S[i], tx = x + st[0] + st[2], ty = y - st[1];
         c.strokeStyle = st[4] ? '#a88a5c' : '#8f744b'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(x + st[0], y); c.quadraticCurveTo(x + st[0] + st[2] * 0.3, y - st[1] * 0.5, tx, ty); c.stroke();
+        pen(c, x + st[0], y); c.quadraticCurveTo(x + st[0] + st[2] * 0.3, y - st[1] * 0.5, tx, ty); c.stroke();
         /* a dry, arching seed head */
         c.strokeStyle = '#c9b48a'; c.lineWidth = 1.4;
-        c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo(tx + st[3] * 6, ty - 6, tx + st[3] * 11, ty - 1); c.stroke();
+        pen(c, tx, ty); c.quadraticCurveTo(tx + st[3] * 6, ty - 6, tx + st[3] * 11, ty - 1); c.stroke();
         c.fillStyle = 'rgba(232,222,196,0.85)';
         c.beginPath(); c.arc(tx + st[3] * 11, ty - 1, 1.8, 0, TAU); c.arc(tx + st[3] * 7, ty - 4.5, 1.6, 0, TAU); c.fill();
         /* a withered leaf */
         c.strokeStyle = '#7d6a48'; c.lineWidth = 1.2;
-        c.beginPath(); c.moveTo(x + st[0] + st[2] * 0.15, y - st[1] * 0.3); c.lineTo(x + st[0] + st[2] * 0.15 - st[3] * 7, y - st[1] * 0.3 + 4); c.stroke();
+        pen(c, x + st[0] + st[2] * 0.15, y - st[1] * 0.3); c.lineTo(x + st[0] + st[2] * 0.15 - st[3] * 7, y - st[1] * 0.3 + 4); c.stroke();
         if (st[5]) {
           /* the gall, part way up the stem */
           var gx = x + st[0] + st[2] * 0.38, gy = y - st[1] * 0.55;
@@ -242,8 +244,8 @@
         var g = 0.5 + 0.5 * Math.sin((GG.Time && GG.Time.minutes || 0) * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g * 0.5).toFixed(2) + ')';
         var sx = x + 14, sy = y - 58;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -414,13 +416,12 @@
       var fate = g.fate, hole = fate === 'woodpecker' || fate === 'chickadee';
       /* the stem through it */
       c.strokeStyle = '#9a7c50'; c.lineWidth = R * 0.16; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(cx - R * 0.08, CH + 10); c.lineTo(cx + R * 0.06, -10); c.stroke();
+      pen(c, cx - R * 0.08, CH + 10); c.lineTo(cx + R * 0.06, -10); c.stroke();
       c.strokeStyle = 'rgba(70,52,30,0.35)'; c.lineWidth = R * 0.04;
-      c.beginPath(); c.moveTo(cx - R * 0.04, CH + 10); c.lineTo(cx + R * 0.1, -10); c.stroke();
+      pen(c, cx - R * 0.04, CH + 10); c.lineTo(cx + R * 0.1, -10); c.stroke();
       /* withered leaves above and below */
       c.strokeStyle = '#7d6a48'; c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(cx + R * 0.03, cy - R * 1.25); c.quadraticCurveTo(cx + R * 0.5, cy - R * 1.5, cx + R * 0.75, cy - R * 1.25);
+      pen(c, cx + R * 0.03, cy - R * 1.25); c.quadraticCurveTo(cx + R * 0.5, cy - R * 1.5, cx + R * 0.75, cy - R * 1.25);
       c.moveTo(cx - R * 0.05, cy + R * 1.3); c.quadraticCurveTo(cx - R * 0.5, cy + R * 1.45, cx - R * 0.8, cy + R * 1.65);
       c.stroke();
       c.save();
@@ -458,11 +459,11 @@
           c.fillStyle = '#d7bf95';
           c.beginPath();
           for (i = 0; i < n; i++) { var ta = i / n * TAU, tr = R * (0.36 + rnd() * 0.22); var px = tx + Math.cos(ta) * tr, py = ty + Math.sin(ta) * tr * 0.85; if (i) c.lineTo(px, py); else c.moveTo(px, py); }
-          c.closePath(); c.fill();
+          shut(c);
           c.fillStyle = '#3a2716';
           c.beginPath();
           for (i = 0; i < n; i++) { var ta2 = i / n * TAU, tr2 = R * (0.18 + rnd() * 0.12); var px2 = tx + Math.cos(ta2) * tr2, py2 = ty + Math.sin(ta2) * tr2 * 0.85; if (i) c.lineTo(px2, py2); else c.moveTo(px2, py2); }
-          c.closePath(); c.fill();
+          shut(c);
           c.strokeStyle = '#e4d1aa'; c.lineWidth = 2.4;
           c.beginPath();
           for (i = 0; i < 9; i++) { var fa = rnd() * TAU, fr = R * 0.45; c.moveTo(tx + Math.cos(fa) * fr * 0.8, ty + Math.sin(fa) * fr * 0.7); c.lineTo(tx + Math.cos(fa) * fr * 1.35, ty + Math.sin(fa) * fr * 1.15 + (rnd() - 0.5) * 8); }
@@ -487,7 +488,7 @@
           /* the way the bird came in, and an empty room */
           c.fillStyle = '#4a321c';
           var hx2 = fate === 'woodpecker' ? R * 0.18 : -R * 0.05;
-          c.beginPath(); c.moveTo(-ch * 0.5, -ch * 0.2); c.lineTo(hx2 + R * 0.9, -R * 0.25); c.lineTo(hx2 + R * 0.9, R * 0.25); c.lineTo(-ch * 0.5, ch * 0.3); c.closePath(); c.fill();
+          pen(c, -ch * 0.5, -ch * 0.2); c.lineTo(hx2 + R * 0.9, -R * 0.25); c.lineTo(hx2 + R * 0.9, R * 0.25); c.lineTo(-ch * 0.5, ch * 0.3); shut(c);
           c.beginPath(); c.ellipse(0, 0, ch, ch * 0.85, 0, 0, TAU); c.fill();
           c.fillStyle = 'rgba(255,240,210,0.25)';
           c.beginPath(); c.ellipse(-ch * 0.3, -ch * 0.3, ch * 0.35, ch * 0.2, 0, 0, TAU); c.fill();
@@ -497,7 +498,7 @@
           if (fate === 'fly') {
             /* the tunnel it chewed, almost to the outside */
             c.strokeStyle = '#7b5a36'; c.lineWidth = R * 0.09;
-            c.beginPath(); c.moveTo(ch * 0.6, 0); c.lineTo(R * 0.88, R * 0.02); c.stroke();
+            pen(c, ch * 0.6, 0); c.lineTo(R * 0.88, R * 0.02); c.stroke();
           }
           this.larva(c, fate, ch);
         }
@@ -549,7 +550,7 @@
       /* a pale winter meadow behind */
       var bg = c.createLinearGradient(0, 0, 0, CH);
       bg.addColorStop(0, '#dde6ea'); bg.addColorStop(1, '#c9c3a8');
-      c.fillStyle = bg; c.fillRect(0, 0, CW, CH);
+      rect(c, bg, 0, 0, CW, CH);
       c.strokeStyle = 'rgba(150,130,90,0.35)'; c.lineWidth = 2; c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < 26; i++) { var bx = 12 + i * 23, bh = 60 + (i * 37 % 50); c.moveTo(bx, CH); c.lineTo(bx + 6, CH - bh); }

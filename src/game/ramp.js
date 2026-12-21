@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the colour detective */
@@ -151,20 +151,20 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the board along the grass */
-        c.fillStyle = '#c49a68'; c.fillRect(-6, -2, 30, 3);
+        rect(c, '#c49a68', -6, -2, 30, 3);
         /* the books */
         var B = ['#c0504a', '#4a7ac0', '#e0b040'];
-        for (var i = 0; i < B.length; i++) { c.fillStyle = B[i]; c.fillRect(-23, -6 - i * 5, 14, 5); c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillRect(-22, -5 - i * 5, 12, 1); }
+        for (var i = 0; i < B.length; i++) { rect(c, B[i], -23, -6 - i * 5, 14, 5); rect(c, 'rgba(255,255,255,0.6)', -22, -5 - i * 5, 12, 1); }
         /* the ramp */
         c.strokeStyle = '#a87c50'; c.lineWidth = 3; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(-14, -20); c.lineTo(-2, -1); c.stroke();
+        pen(c, -14, -20); c.lineTo(-2, -1); c.stroke();
         /* the car, part way along the board */
-        c.fillStyle = '#d83a3a'; c.fillRect(6, -8, 11, 5); c.fillRect(8, -11, 6, 3);
-        c.fillStyle = '#bfe0f0'; c.fillRect(9, -10.5, 4, 2);
+        rect(c, '#d83a3a', 6, -8, 11, 5); c.fillRect(8, -11, 6, 3);
+        rect(c, '#bfe0f0', 9, -10.5, 4, 2);
         c.fillStyle = '#2a2a2a'; ell(c, 8.5, -2.5, 1.8, 1.8); ell(c, 14.5, -2.5, 1.8, 1.8);
         /* the yellow flag */
-        c.strokeStyle = '#6a5a44'; c.lineWidth = 0.8; c.beginPath(); c.moveTo(21, -2); c.lineTo(21, -13); c.stroke();
-        c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(21, -13); c.lineTo(26, -11); c.lineTo(21, -9); c.closePath(); c.fill();
+        c.strokeStyle = '#6a5a44'; c.lineWidth = 0.8; pen(c, 21, -2); c.lineTo(21, -13); c.stroke();
+        c.fillStyle = '#f2c230'; pen(c, 21, -13); c.lineTo(26, -11); c.lineTo(21, -9); shut(c);
       }
       this._spr = cv;
       return cv;
@@ -179,10 +179,10 @@
       /* the sky, a hedge far off and the grass */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       c.fillStyle = '#9ccc7a'; ell(c, 120, TOPT + 4, 190, 50); ell(c, 500, TOPT + 6, 200, 54);
-      c.fillStyle = '#8cc46a'; c.fillRect(0, TOPT, CW, CH - TOPT);
-      c.fillStyle = '#7ab45a'; c.fillRect(0, TOPT, CW, 4);
+      rect(c, '#8cc46a', 0, TOPT, CW, CH - TOPT);
+      rect(c, '#7ab45a', 0, TOPT, CW, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -193,14 +193,14 @@
       } else if (v.last === R.id && v.runT0) t = RUN;
       var fresh = t < 0;
       /* the board along the grass, with the carpet over it when there is carpet, and a ruler */
-      c.fillStyle = '#c49a68'; c.fillRect(FOOT - 10, TOPT - 2, CW - FOOT + 10, 10);
-      c.fillStyle = '#a87c50'; c.fillRect(FOOT - 10, TOPT + 6, CW - FOOT + 10, 3);
+      rect(c, '#c49a68', FOOT - 10, TOPT - 2, CW - FOOT + 10, 10);
+      rect(c, '#a87c50', FOOT - 10, TOPT + 6, CW - FOOT + 10, 3);
       if (R.carpet) {
-        c.fillStyle = '#7d5aa8'; c.fillRect(FOOT, TOPT - 4, CW - FOOT, 9);
+        rect(c, '#7d5aa8', FOOT, TOPT - 4, CW - FOOT, 9);
         c.fillStyle = 'rgba(255,255,255,0.18)';
         for (i = FOOT + 2; i < CW; i += 5) c.fillRect(i, TOPT - 4, 2, 9);
       }
-      c.fillStyle = '#f4e8b0'; c.fillRect(FOOT, TOPT + 14, CW - FOOT, 12);
+      rect(c, '#f4e8b0', FOOT, TOPT + 14, CW - FOOT, 12);
       c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1;
       c.beginPath();
       for (i = 0; FOOT + i <= CW; i += 10) { var hi = i % 50 === 0 ? 8 : 4; c.moveTo(FOOT + i + 0.5, TOPT + 14); c.lineTo(FOOT + i + 0.5, TOPT + 14 + hi); }
@@ -208,18 +208,18 @@
       /* the pile of books and the ramp from its top down to the board */
       var y0 = rampTop(R.books), BC = ['#c0504a', '#4a7ac0', '#e0b040', '#5aa060', '#a060b0'];
       for (i = 0; i < R.books; i++) {
-        c.fillStyle = BC[i % BC.length]; c.fillRect(16 - (i % 2) * 3, TOPT - (i + 1) * BOOK, 52, BOOK - 1);
-        c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(20 - (i % 2) * 3, TOPT - (i + 1) * BOOK + 3, 44, 2);
+        rect(c, BC[i % BC.length], 16 - (i % 2) * 3, TOPT - (i + 1) * BOOK, 52, BOOK - 1);
+        rect(c, 'rgba(255,255,255,0.55)', 20 - (i % 2) * 3, TOPT - (i + 1) * BOOK + 3, 44, 2);
       }
       c.strokeStyle = '#8a6440'; c.lineWidth = 9; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(RX0, y0); c.lineTo(FOOT, TOPT - 1); c.stroke();
+      pen(c, RX0, y0); c.lineTo(FOOT, TOPT - 1); c.stroke();
       c.strokeStyle = '#c49a68'; c.lineWidth = 5;
-      c.beginPath(); c.moveTo(RX0, y0 - 1); c.lineTo(FOOT, TOPT - 2); c.stroke();
+      pen(c, RX0, y0 - 1); c.lineTo(FOOT, TOPT - 2); c.stroke();
       c.lineCap = 'butt';
       /* the yellow flag where the first run stopped */
       var fx = FOOT + FLAG;
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; c.beginPath(); c.moveTo(fx, TOPT); c.lineTo(fx, TOPT - 44); c.stroke();
-      c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(fx, TOPT - 44); c.lineTo(fx + 22, TOPT - 37); c.lineTo(fx, TOPT - 30); c.closePath(); c.fill();
+      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, fx, TOPT); c.lineTo(fx, TOPT - 44); c.stroke();
+      c.fillStyle = '#f2c230'; pen(c, fx, TOPT - 44); c.lineTo(fx + 22, TOPT - 37); c.lineTo(fx, TOPT - 30); shut(c);
       /* the car */
       var P = carAt(R, fresh ? 0 : t);
       drawCar(c, P[0], P[1], P[2], !fresh && t > 0 && t < RUN ? t : 0);
@@ -238,7 +238,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(RP, {
@@ -257,17 +257,17 @@
   function drawCar(c, x, y, a, t) {
     c.save(); c.translate(x, y); c.rotate(a);
     c.fillStyle = 'rgba(30,30,20,0.18)'; ell(c, 0, 1, 18, 3);
-    c.fillStyle = '#d83a3a'; c.fillRect(-17, -15, 34, 10);
-    c.beginPath(); c.moveTo(-9, -15); c.lineTo(-5, -24); c.lineTo(7, -24); c.lineTo(11, -15); c.closePath(); c.fill();
-    c.fillStyle = '#bfe0f0'; c.beginPath(); c.moveTo(-6, -16); c.lineTo(-3.5, -22); c.lineTo(1, -22); c.lineTo(1, -16); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(3, -16); c.lineTo(3, -22); c.lineTo(6, -22); c.lineTo(8.5, -16); c.closePath(); c.fill();
-    c.fillStyle = '#ffe080'; c.fillRect(14, -13, 3, 3);
+    rect(c, '#d83a3a', -17, -15, 34, 10);
+    pen(c, -9, -15); c.lineTo(-5, -24); c.lineTo(7, -24); c.lineTo(11, -15); shut(c);
+    c.fillStyle = '#bfe0f0'; pen(c, -6, -16); c.lineTo(-3.5, -22); c.lineTo(1, -22); c.lineTo(1, -16); shut(c);
+    pen(c, 3, -16); c.lineTo(3, -22); c.lineTo(6, -22); c.lineTo(8.5, -16); shut(c);
+    rect(c, '#ffe080', 14, -13, 3, 3);
     for (var k = -1; k <= 1; k += 2) {
       var wx = k * 10;
       c.fillStyle = '#2a2a2a'; ell(c, wx, -4, 5, 5);
       c.fillStyle = '#c8ccd2'; ell(c, wx, -4, 2, 2);
       c.strokeStyle = 'rgba(200,204,210,0.9)'; c.lineWidth = 1;
-      var r = t * 24; c.beginPath(); c.moveTo(wx + Math.cos(r) * 4, -4 + Math.sin(r) * 4); c.lineTo(wx - Math.cos(r) * 4, -4 - Math.sin(r) * 4); c.stroke();
+      var r = t * 24; pen(c, wx + Math.cos(r) * 4, -4 + Math.sin(r) * 4); c.lineTo(wx - Math.cos(r) * 4, -4 - Math.sin(r) * 4); c.stroke();
     }
     c.restore();
   }

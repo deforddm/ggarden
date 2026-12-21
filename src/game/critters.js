@@ -1,6 +1,8 @@
 /* Bugs living in the world: where they appear, how they move, how they get away. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen;
 
   var TARGET = 16;
 
@@ -45,8 +47,7 @@
     c.lineCap = 'round';
     for (var i = 0; i < 2; i++) {
       var a = i * Math.PI / 2 - 0.4;
-      c.beginPath();
-      c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      pen(c, x + Math.cos(a) * r, y + Math.sin(a) * r);
       c.lineTo(x, y);
       c.lineTo(x + Math.cos(a + Math.PI / 2) * r, y + Math.sin(a + Math.PI / 2) * r);
       c.stroke();

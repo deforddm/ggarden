@@ -51,7 +51,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* worked out after the spore print table (465 garden frames) */
@@ -284,18 +284,18 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -15, 44, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -16.4, 44, 2);
+        rect(c, '#7a5434', -19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
+        rect(c, '#a87c50', -22, -15, 44, 4);
+        rect(c, '#c49a68', -22, -16.4, 44, 2);
         /* the jar, with its three layers and water above */
-        c.fillStyle = 'rgba(200,225,235,0.7)'; c.fillRect(-15, -31, 9, 15);
-        c.fillStyle = '#d6bb84'; c.fillRect(-14.5, -20, 8, 3.6);
-        c.fillStyle = '#9d8668'; c.fillRect(-14.5, -22.4, 8, 2.4);
-        c.fillStyle = '#86604c'; c.fillRect(-14.5, -24, 8, 1.6);
-        c.fillStyle = '#6c7a86'; c.fillRect(-15.5, -32.5, 10, 2);
+        rect(c, 'rgba(200,225,235,0.7)', -15, -31, 9, 15);
+        rect(c, '#d6bb84', -14.5, -20, 8, 3.6);
+        rect(c, '#9d8668', -14.5, -22.4, 8, 2.4);
+        rect(c, '#86604c', -14.5, -24, 8, 1.6);
+        rect(c, '#6c7a86', -15.5, -32.5, 10, 2);
         /* three buckets */
         [['#5e4330', -1], ['#d8bf8c', 7], ['#7c5d4b', 15]].forEach(function (b) {
-          c.fillStyle = '#8a9aa6'; c.fillRect(b[1] - 3, -21, 6, 5);
+          rect(c, '#8a9aa6', b[1] - 3, -21, 6, 5);
           c.fillStyle = b[0]; ell(c, b[1], -21, 3, 1.2);
         });
       }
@@ -311,8 +311,8 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 38;
-        c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
       }
     },
 
@@ -524,11 +524,11 @@
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var D = this.data(), J = this.jar(), P = v.place;
       /* the potting table and the wall behind */
-      c.fillStyle = '#c9b48e'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#c9b48e', 0, 0, CW, CH);
       c.strokeStyle = 'rgba(110,80,50,0.22)'; c.lineWidth = 2;
-      for (i = 0; i < 8; i++) { c.beginPath(); c.moveTo(0, 30 + i * 46); c.lineTo(CW, 30 + i * 46); c.stroke(); }
-      c.fillStyle = '#a87c50'; c.fillRect(0, JBOT + 2, CW, CH - JBOT - 2);
-      c.fillStyle = '#c49a68'; c.fillRect(0, JBOT + 2, CW, 5);
+      for (i = 0; i < 8; i++) { pen(c, 0, 30 + i * 46); c.lineTo(CW, 30 + i * 46); c.stroke(); }
+      rect(c, '#a87c50', 0, JBOT + 2, CW, CH - JBOT - 2);
+      rect(c, '#c49a68', 0, JBOT + 2, CW, 5);
       /* the three buckets on the bench, the one in use lifted */
       for (i = 0; i < PLACES.length; i++) drawBucket(c, BX0 + i * 70, JBOT, PLACES[i], PLACES[i] === P && (v.stage === 'fill'));
       c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(60,35,15,0.85)';
@@ -543,7 +543,7 @@
       c.save(); c.translate(JX + JW / 2, JBOT); c.rotate(wob * 0.01); c.translate(-(JX + JW / 2), -JBOT);
       var top = JTOP + 26, inner = JX + 8, iw = JW - 16;
       if (v.stage === 'fill') {
-        if (v.soil) { c.fillStyle = P.soil; c.fillRect(inner, JBOT - SOILH - 4, iw, SOILH); dots(c, inner, JBOT - SOILH - 4, iw, SOILH, 'rgba(255,240,210,0.25)', 50); }
+        if (v.soil) { rect(c, P.soil, inner, JBOT - SOILH - 4, iw, SOILH); dots(c, inner, JBOT - SOILH - 4, iw, SOILH, 'rgba(255,240,210,0.25)', 50); }
       } else if (v.stage === 'shake' || v.stage === 'guess') {
         /* all one mud; lumpy until it is shaken enough */
         c.fillStyle = P.soil; c.globalAlpha = 0.9; c.fillRect(inner, top, iw, JBOT - 4 - top); c.globalAlpha = 1;
@@ -558,7 +558,7 @@
         for (i = 0; i < 3; i++) {
           var h = Pl.mix[i] / 100 * SOILH * f[i];
           hs.push(h);
-          if (h > 0.2) { c.fillStyle = LAYERS[i][2]; c.fillRect(inner, y - h, iw, h); if (i === 0) dots(c, inner, y - h, iw, h, 'rgba(120,95,60,0.45)', Math.round(h * 1.5)); }
+          if (h > 0.2) { rect(c, LAYERS[i][2], inner, y - h, iw, h); if (i === 0) dots(c, inner, y - h, iw, h, 'rgba(120,95,60,0.45)', Math.round(h * 1.5)); }
           y -= h;
         }
         /* what is still in the water makes it cloudy */
@@ -577,7 +577,7 @@
             /* each name beside its layer, but never on top of the one below */
             ly = Math.min(yy - hh / 2, ly - 20);
             c.strokeStyle = 'rgba(60,35,15,0.7)'; c.lineWidth = 1.5;
-            c.beginPath(); c.moveTo(RX + 30, yy); c.lineTo(RX + 44, yy); c.stroke();
+            pen(c, RX + 30, yy); c.lineTo(RX + 44, yy); c.stroke();
             c.fillStyle = 'rgba(60,35,15,0.9)';
             c.fillText(LAYERS[i][1] + (v.stage === 'done' ? ': ' + M[i] + (M[i] === 1 ? ' mark' : ' marks') : ''), RX + 48, ly);
             yy -= hh;
@@ -599,7 +599,7 @@
         if (e2 < CLAY) c.fillText(clock((J.min | 0) + CLAY), 470, 132);
       }
       c.textAlign = 'left';
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.32)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.32)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
     bind: function () {
       if (this._bound) return;
@@ -627,19 +627,19 @@
   }
   function drawJar(c, x, y, w, bot, lid) {
     c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 4;
-    c.beginPath(); c.moveTo(x + 4, y + 22); c.lineTo(x + 4, bot - 8); c.quadraticCurveTo(x + 4, bot, x + 12, bot); c.lineTo(x + w - 12, bot);
+    pen(c, x + 4, y + 22); c.lineTo(x + 4, bot - 8); c.quadraticCurveTo(x + 4, bot, x + 12, bot); c.lineTo(x + w - 12, bot);
     c.quadraticCurveTo(x + w - 4, bot, x + w - 4, bot - 8); c.lineTo(x + w - 4, y + 22); c.stroke();
-    c.fillStyle = 'rgba(210,235,245,0.18)'; c.fillRect(x + 6, y + 22, w - 12, bot - y - 24);
-    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x + 16, y + 34, 8, bot - y - 60);
-    if (lid) { c.fillStyle = '#6c7a86'; c.fillRect(x - 2, y + 4, w + 4, 18); c.fillStyle = '#8a98a4'; c.fillRect(x - 2, y + 4, w + 4, 5); }
+    rect(c, 'rgba(210,235,245,0.18)', x + 6, y + 22, w - 12, bot - y - 24);
+    rect(c, 'rgba(255,255,255,0.35)', x + 16, y + 34, 8, bot - y - 60);
+    if (lid) { rect(c, '#6c7a86', x - 2, y + 4, w + 4, 18); rect(c, '#8a98a4', x - 2, y + 4, w + 4, 5); }
   }
   /* the ruler: one mark for every 5 in a hundred of the settled soil */
   function drawRuler(c, x, bot) {
-    c.fillStyle = '#f2e6b8'; c.fillRect(x, bot - SOILH - 10, 26, SOILH + 14);
+    rect(c, '#f2e6b8', x, bot - SOILH - 10, 26, SOILH + 14);
     c.strokeStyle = 'rgba(90,60,30,0.75)'; c.lineWidth = 1;
     for (var i = 0; i <= MARKS; i++) {
       var y = bot - i * MARK + 0.5, L = i % 5 === 0 ? 14 : 7;
-      c.beginPath(); c.moveTo(x, y); c.lineTo(x + L, y); c.stroke();
+      pen(c, x, y); c.lineTo(x + L, y); c.stroke();
     }
     c.font = '700 15px Nunito, sans-serif'; c.fillStyle = 'rgba(90,60,30,0.9)'; c.textAlign = 'left'; c.textBaseline = 'middle';
     for (i = 5; i <= MARKS; i += 5) c.fillText(String(i), x + 15, bot - i * MARK);
@@ -648,8 +648,8 @@
     var y = bot - (up ? 18 : 0);
     c.fillStyle = 'rgba(60,40,20,0.25)'; ell(c, x + 3, bot + 2, 30, 6);
     c.fillStyle = '#8f9ea9';
-    c.beginPath(); c.moveTo(x - 28, y - 50); c.lineTo(x + 28, y - 50); c.lineTo(x + 22, y); c.lineTo(x - 22, y); c.closePath(); c.fill();
-    c.fillStyle = '#a9b7c1'; c.fillRect(x - 28, y - 52, 56, 5);
+    pen(c, x - 28, y - 50); c.lineTo(x + 28, y - 50); c.lineTo(x + 22, y); c.lineTo(x - 22, y); shut(c);
+    rect(c, '#a9b7c1', x - 28, y - 52, 56, 5);
     c.fillStyle = Pl.soil; ell(c, x, y - 50, 26, 6);
     c.strokeStyle = '#6b7882'; c.lineWidth = 2; c.beginPath(); c.arc(x, y - 52, 26, Math.PI, TAU); c.stroke();
   }

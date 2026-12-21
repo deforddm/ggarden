@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the mirror puzzle */
@@ -183,15 +183,15 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the picture on its stand: a plant with roots, and a big flower */
-        c.fillStyle = '#6e4e30'; c.fillRect(-1, -20, 2, 7);
-        c.fillStyle = '#f6f2e4'; c.fillRect(-16, -42, 32, 23);
-        c.fillStyle = '#8a6a48'; c.fillRect(-15, -27, 14, 7);
-        c.strokeStyle = '#4a7a2a'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-8, -27); c.lineTo(-8, -37); c.stroke();
-        c.strokeStyle = '#e8d8b0'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(-8, -27); c.lineTo(-11, -22); c.moveTo(-8, -27); c.lineTo(-5, -22); c.stroke();
+        rect(c, '#6e4e30', -1, -20, 2, 7);
+        rect(c, '#f6f2e4', -16, -42, 32, 23);
+        rect(c, '#8a6a48', -15, -27, 14, 7);
+        c.strokeStyle = '#4a7a2a'; c.lineWidth = 0.9; pen(c, -8, -27); c.lineTo(-8, -37); c.stroke();
+        c.strokeStyle = '#e8d8b0'; c.lineWidth = 0.6; pen(c, -8, -27); c.lineTo(-11, -22); c.moveTo(-8, -27); c.lineTo(-5, -22); c.stroke();
         c.fillStyle = '#5aa04a'; ell(c, -10.5, -31, 2.6, 1, -0.5); ell(c, -5.5, -33, 2.6, 1, 0.5);
         c.fillStyle = '#e8608a'; ell(c, -8, -38, 2.6, 2.4);
         c.fillStyle = '#e8608a'; ell(c, 4, -33, 6, 3, -0.5); ell(c, 12, -33, 6, 3, 0.5);
@@ -344,9 +344,9 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* the board the picture is on */
-      c.fillStyle = '#f6f0dc'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#f6f0dc', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.12)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
-      c.strokeStyle = '#c8b48a'; c.lineWidth = 2; c.beginPath(); c.moveTo(300, 24); c.lineTo(300, CH - 24); c.stroke();
+      c.strokeStyle = '#c8b48a'; c.lineWidth = 2; pen(c, 300, 24); c.lineTo(300, CH - 24); c.stroke();
       plant(c);
       closeUp(c);
       c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -391,20 +391,20 @@
   function plant(c) {
     var i;
     /* the soil, cut away to show the roots */
-    c.fillStyle = '#9a7048'; c.fillRect(64, 292, 184, 92);
+    rect(c, '#9a7048', 64, 292, 184, 92);
     c.fillStyle = '#86603c'; for (i = 0; i < 18; i++) ell(c, 72 + (i * 37) % 170, 300 + (i * 23) % 78, 3, 2);
-    c.fillStyle = '#6a9a3a'; c.fillRect(60, 286, 192, 8);
+    rect(c, '#6a9a3a', 60, 286, 192, 8);
     c.strokeStyle = '#efe0bc'; c.lineCap = 'round';
     [[0, 0, -40, 40, -70, 70], [0, 0, 30, 46, 60, 72], [0, 0, -6, 50, -10, 86], [-20, 22, -46, 30, -60, 44], [16, 26, 40, 30, 70, 40], [-6, 44, -22, 60, -30, 78], [6, 40, 20, 60, 26, 80]].forEach(function (r, k) {
       c.lineWidth = k < 3 ? 4 : 2.2;
-      c.beginPath(); c.moveTo(156 + r[0], 294 + r[1]); c.quadraticCurveTo(156 + r[2], 294 + r[3], 156 + r[4], 294 + r[5]); c.stroke();
+      pen(c, 156 + r[0], 294 + r[1]); c.quadraticCurveTo(156 + r[2], 294 + r[3], 156 + r[4], 294 + r[5]); c.stroke();
     });
     /* the stem */
-    c.strokeStyle = '#4a8a2a'; c.lineWidth = 8; c.beginPath(); c.moveTo(156, 292); c.quadraticCurveTo(150, 200, 156, 120); c.stroke();
+    c.strokeStyle = '#4a8a2a'; c.lineWidth = 8; pen(c, 156, 292); c.quadraticCurveTo(150, 200, 156, 120); c.stroke();
     /* the leaves */
     [[108, 226, -0.45, 42, 15], [204, 196, 0.45, 42, 15], [116, 168, -0.5, 30, 11]].forEach(function (L) {
       c.fillStyle = '#5aa04a'; ell(c, L[0], L[1], L[3], L[4], L[2]);
-      c.strokeStyle = '#3a7a2a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(L[0] - Math.cos(L[2]) * L[3] * 0.9, L[1] - Math.sin(L[2]) * L[3] * 0.9); c.lineTo(L[0] + Math.cos(L[2]) * L[3] * 0.9, L[1] + Math.sin(L[2]) * L[3] * 0.9); c.stroke();
+      c.strokeStyle = '#3a7a2a'; c.lineWidth = 1.5; pen(c, L[0] - Math.cos(L[2]) * L[3] * 0.9, L[1] - Math.sin(L[2]) * L[3] * 0.9); c.lineTo(L[0] + Math.cos(L[2]) * L[3] * 0.9, L[1] + Math.sin(L[2]) * L[3] * 0.9); c.stroke();
     });
     /* the flower */
     for (i = 0; i < 6; i++) { var a = i * TAU / 6; c.fillStyle = '#e8608a'; ell(c, 156 + Math.cos(a) * 20, 92 + Math.sin(a) * 18, 16, 10, a); }
@@ -418,17 +418,17 @@
     c.fillStyle = '#e8608a'; ell(c, 362, 196, 56, 26, -0.55); ell(c, 518, 196, 56, 26, 0.55);
     c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, 352, 192, 30, 8, -0.55); ell(c, 528, 192, 30, 8, 0.55);
     /* the stalk below and the green cup that holds it all */
-    c.fillStyle = '#4a8a2a'; c.fillRect(434, 270, 12, 100);
+    rect(c, '#4a8a2a', 434, 270, 12, 100);
     c.fillStyle = '#6aaa3a'; ell(c, 440, 272, 40, 14);
     /* the anthers, on their thin stalks */
     c.strokeStyle = '#d8c070'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(428, 262); c.quadraticCurveTo(404, 200, 392, 146); c.moveTo(452, 262); c.quadraticCurveTo(476, 200, 488, 146); c.stroke();
+    pen(c, 428, 262); c.quadraticCurveTo(404, 200, 392, 146); c.moveTo(452, 262); c.quadraticCurveTo(476, 200, 488, 146); c.stroke();
     c.fillStyle = '#e8a020'; ell(c, 392, 138, 12, 8); ell(c, 488, 138, 12, 8);
     c.fillStyle = '#f8d040'; for (var i = 0; i < 6; i++) { ell(c, 386 + (i % 3) * 5, 134 + (i > 2 ? 6 : 0), 1.6, 1.6); ell(c, 482 + (i % 3) * 5, 134 + (i > 2 ? 6 : 0), 1.6, 1.6); }
     /* the female part: the ovary, the thin style and the sticky stigma */
     c.fillStyle = '#9acb5a'; ell(c, 440, 252, 28, 24);
     c.fillStyle = '#f4f0dc'; ell(c, 432, 250, 5, 6); ell(c, 446, 254, 5, 6); ell(c, 440, 242, 4, 5);
-    c.fillStyle = '#8abb4a'; c.fillRect(437, 136, 6, 96);
+    rect(c, '#8abb4a', 437, 136, 6, 96);
     c.fillStyle = '#c8d850'; ell(c, 440, 128, 16, 9);
     c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, 436, 125, 6, 2.5);
   }
@@ -445,7 +445,7 @@
     else if (p === 'anther') { tx = e[0] - 62; ty = e[1]; }
     c.font = '800 16px Nunito, sans-serif';
     var w = c.measureText(name).width + 12;
-    c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillRect(tx - w / 2, ty - 9, w, 18);
+    rect(c, 'rgba(255,255,255,0.9)', tx - w / 2, ty - 9, w, 18);
     c.fillStyle = '#4a3a28'; c.fillText(name, tx, ty);
   }
   void PT;

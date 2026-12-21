@@ -2912,6 +2912,15 @@ checks something happens.
   space. Facts from Oak National Academy (KS2 geography, The river's
   journey) and the Royal Geographical Society's KS2 Journey of a river
   factsheet. Test: `tests19980/river.js` (outside the repo).
+* **A smaller game, part thirteen (v1.156.1)** - `src/core/util.js`
+  (`GG.dr.pen`, start a new path at a point; `GG.dr.shut`, close the path
+  and fill it; `GG.dr.rect`, set the fill colour and fill a rectangle, the
+  colour staying set as before). They take the place of 2750
+  `beginPath(); moveTo(` pairs, 896 `closePath(); fill();` pairs and 1769
+  `fillStyle = ...; fillRect(` pairs in 153 scripts (only where the line
+  before had ended, and nothing in the arguments touches the canvas).
+  About 80 KB off the single file. Test: `tests19990/smaller13.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -16,6 +16,8 @@
    is touched. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var TAU = Math.PI * 2;
 
@@ -451,7 +453,7 @@
         c.fillStyle = '#4f7f2a'; ell(c, mx, my, w, w * 0.92);
         c.fillStyle = '#76ad45'; ell(c, mx, my - w * 0.08, w * 0.8, w * 0.72);
         c.strokeStyle = 'rgba(60,100,30,0.75)'; c.lineWidth = Math.max(0.3, w * 0.16);
-        c.beginPath(); c.moveTo(mx - w * 0.55, my - w * 0.1); c.quadraticCurveTo(mx, my + w * 0.25, mx + w * 0.55, my - w * 0.1); c.stroke();
+        pen(c, mx - w * 0.55, my - w * 0.1); c.quadraticCurveTo(mx, my + w * 0.25, mx + w * 0.55, my - w * 0.1); c.stroke();
       } else {
         /* a tuft of grass, stuffed in and sticking out */
         if (part !== 'tuft') { c.fillStyle = '#9aa75a'; ell(c, mx, my, w, w * 0.92); }
@@ -477,32 +479,29 @@
       c.fillStyle = 'rgba(30,50,20,0.2)';
       ell(c, x + 1, y + 2, 9, 3);
       /* the post */
-      c.fillStyle = '#7a5530'; c.fillRect(x - 2, y - 31, 4, 32);
-      c.fillStyle = '#9a7040'; c.fillRect(x - 2, y - 31, 1.4, 32);
-      c.fillStyle = '#5e3f22'; c.fillRect(x - 2, y - 31, 4, 1.2);
+      rect(c, '#7a5530', x - 2, y - 31, 4, 32);
+      rect(c, '#9a7040', x - 2, y - 31, 1.4, 32);
+      rect(c, '#5e3f22', x - 2, y - 31, 4, 1.2);
       /* the box: a back, two sides and the face */
       c.fillStyle = '#9b6a3a';
       GG.roundRect(c, x - 15.5, y - 56, 31, 25, 1.6); c.fill();
       c.fillStyle = '#c89559';
       GG.roundRect(c, x - 14, y - 55, 28, 23, 1.2); c.fill();
       /* the drilled block and the stems below it */
-      c.fillStyle = '#d9ab6d'; c.fillRect(x - 13, y - 54, 26, 14.5);
+      rect(c, '#d9ab6d', x - 13, y - 54, 26, 14.5);
       c.fillStyle = 'rgba(150,100,50,0.25)';
       c.fillRect(x - 13, y - 47.2, 26, 0.6);
-      c.fillStyle = '#b98a4f'; c.fillRect(x - 13, y - 39.6, 26, 1);
-      c.fillStyle = '#a77a46'; c.fillRect(x - 13, y - 38.6, 26, 5.2);
+      rect(c, '#b98a4f', x - 13, y - 39.6, 26, 1);
+      rect(c, '#a77a46', x - 13, y - 38.6, 26, 5.2);
       this.drawFace(c, x, y, H, t, false, still);
       /* the roof */
       c.fillStyle = '#c9553e';
-      c.beginPath();
-      c.moveTo(x - 19, y - 54); c.lineTo(x, y - 64.5); c.lineTo(x + 19, y - 54);
-      c.lineTo(x + 19, y - 52.4); c.lineTo(x, y - 62.4); c.lineTo(x - 19, y - 52.4); c.closePath(); c.fill();
+      pen(c, x - 19, y - 54); c.lineTo(x, y - 64.5); c.lineTo(x + 19, y - 54);
+      c.lineTo(x + 19, y - 52.4); c.lineTo(x, y - 62.4); c.lineTo(x - 19, y - 52.4); shut(c);
       c.fillStyle = '#e0705a';
-      c.beginPath();
-      c.moveTo(x - 19, y - 54); c.lineTo(x, y - 64.5); c.lineTo(x, y - 63.2); c.lineTo(x - 17.6, y - 53.6); c.closePath(); c.fill();
+      pen(c, x - 19, y - 54); c.lineTo(x, y - 64.5); c.lineTo(x, y - 63.2); c.lineTo(x - 17.6, y - 53.6); shut(c);
       c.fillStyle = '#a8432f';
-      c.beginPath();
-      c.moveTo(x - 14, y - 55.2); c.lineTo(x, y - 62.4); c.lineTo(x + 14, y - 55.2); c.closePath(); c.fill();
+      pen(c, x - 14, y - 55.2); c.lineTo(x, y - 62.4); c.lineTo(x + 14, y - 55.2); shut(c);
     },
 
     /* ---------- the card ---------- */
@@ -629,7 +628,7 @@
       var x0 = 14, x1 = 262, cy = h / 2, r = 13;
       /* the tunnel */
       c.fillStyle = '#5a412a'; GG.roundRect(c, x0, cy - r, x1 - x0 + 30, r * 2, 4); c.fill();
-      c.fillStyle = '#6e5236'; c.fillRect(x0 + 2, cy - r + 2, x1 - x0 + 26, 4);
+      rect(c, '#6e5236', x0 + 2, cy - r + 2, x1 - x0 + 26, 4);
       var K = kindOf(q.k), n = q.n, done = st === 'build' ? Math.floor(q.c) : n;
       var part = st === 'build' ? q.c - Math.floor(q.c) : 0;
       var len = (x1 - x0) * (st === 'build' ? 1 : 1), cw = len / (n + 0.6);
@@ -666,13 +665,13 @@
             c.fillStyle = '#5c8f34'; GG.roundRect(c, x + 1, cy - r + 1.5, w2, r * 2 - 3, 9); c.fill();
             c.fillStyle = '#7cb049'; GG.roundRect(c, x + 3, cy - r + 3.5, w2 - 4, r * 2 - 7, 7); c.fill();
             c.strokeStyle = 'rgba(60,100,30,0.6)'; c.lineWidth = 1;
-            c.beginPath(); c.moveTo(x + 4, cy - 4); c.quadraticCurveTo(x + w2 * 0.5, cy - 9, x + w2 - 3, cy - 3); c.stroke();
+            pen(c, x + 4, cy - 4); c.quadraticCurveTo(x + w2 * 0.5, cy - 9, x + w2 - 3, cy - 3); c.stroke();
           }
           var filling = st === 'build' && i === done;
           if (K.plug !== 'leaf' && !filling) {
             /* a mud wall at the end of the room, once the room is done */
-            c.fillStyle = '#8b7458'; c.fillRect(x + cw - 3, cy - r, 3.4, r * 2);
-            c.fillStyle = '#a08a6a'; c.fillRect(x + cw - 3, cy - r, 1.2, r * 2);
+            rect(c, '#8b7458', x + cw - 3, cy - r, 3.4, r * 2);
+            rect(c, '#a08a6a', x + cw - 3, cy - r, 1.2, r * 2);
           }
           var pol = filling ? Math.min(1, part * 1.4) : 1;
           if (st === 'used') continue;
@@ -689,10 +688,10 @@
           /* the plug at the door */
           var px = x0 + n * cw;
           if (K.plug === 'leaf') {
-            for (i = 0; i < 4; i++) { c.fillStyle = i % 2 ? '#5c8f34' : '#76ad45'; c.fillRect(px + i * 3.4, cy - r, 3.4, r * 2); }
+            for (i = 0; i < 4; i++) { rect(c, i % 2 ? '#5c8f34' : '#76ad45', px + i * 3.4, cy - r, 3.4, r * 2); }
           } else {
-            c.fillStyle = '#8b7458'; c.fillRect(px, cy - r, 12, r * 2);
-            c.fillStyle = '#a08a6a'; c.fillRect(px, cy - r, 4, r * 2);
+            rect(c, '#8b7458', px, cy - r, 12, r * 2);
+            rect(c, '#a08a6a', px, cy - r, 4, r * 2);
           }
           if (st === 'ready') { c.fillStyle = '#2d1f14'; ell(c, px + 6, cy - 2, 3.6, 4); }
         }
@@ -711,7 +710,7 @@
       c.fillStyle = '#a6cf7a'; ell(c, 0, 0, 7, 2.4);
       c.fillStyle = '#c7e39c'; ell(c, -1, -0.8, 4.5, 1.1);
       c.strokeStyle = '#7fa957'; c.lineWidth = 0.7;
-      c.beginPath(); c.moveTo(-6.5, -0.5); c.lineTo(-11, -3.5); c.moveTo(2, 1.5); c.lineTo(6, 4.2); c.moveTo(-1, 1.6); c.lineTo(-3, 4.4); c.stroke();
+      pen(c, -6.5, -0.5); c.lineTo(-11, -3.5); c.moveTo(2, 1.5); c.lineTo(6, 4.2); c.moveTo(-1, 1.6); c.lineTo(-3, 4.4); c.stroke();
       c.restore();
     },
     /* an egg, a grub, a cocoon or a nearly grown bee */

@@ -5,6 +5,8 @@
    at (x, y), growing upward, r is the size. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut;
 
   var TAU = Math.PI * 2;
   var P = GG.Props = GG.Props || {};
@@ -28,17 +30,16 @@
     return (p && p.ripe != null) ? Math.max(0, Math.min(1, p.ripe)) : 1;
   }
   function line(c, x1, y1, x2, y2) {
-    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
   }
   /* a simple pointed leaf from (x, y) along angle rot, `len` long */
   function leaf(c, x, y, len, w, col, rot) {
     c.save(); c.translate(x, y); c.rotate(rot || 0);
     c.fillStyle = col;
-    c.beginPath();
-    c.moveTo(0, 0);
+    pen(c, 0, 0);
     c.quadraticCurveTo(len * 0.45, -w, len, 0);
     c.quadraticCurveTo(len * 0.45, w, 0, 0);
-    c.closePath(); c.fill();
+    shut(c);
     c.restore();
   }
   /* a round leaf with `lobes` points (pumpkin, thimbleberry, melon) */
@@ -52,7 +53,7 @@
       var px = Math.cos(a) * rr, py = Math.sin(a) * rr;
       if (k === 0) c.moveTo(px, py); else c.lineTo(px, py);
     }
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = sh(col, -0.2); c.lineWidth = Math.max(0.4, R * 0.06);
     for (k = 0; k < lobes; k++) {
       var b = k / lobes * TAU;
@@ -96,8 +97,7 @@
     ell(c, x, y - r * 0.15, r * 0.92, r * 0.23);
     c.strokeStyle = '#4c3223'; c.lineWidth = Math.max(0.8, r * 0.045); c.lineCap = 'round';
     for (var k = -1; k <= 1; k += 2) {
-      c.beginPath();
-      c.moveTo(x - r * 0.78, y - r * 0.15 + k * r * 0.07);
+      pen(c, x - r * 0.78, y - r * 0.15 + k * r * 0.07);
       c.quadraticCurveTo(x, y - r * 0.12 + k * r * 0.1, x + r * 0.78, y - r * 0.15 + k * r * 0.07);
       c.stroke();
     }
@@ -170,8 +170,7 @@
         c.strokeStyle = leafC; c.lineWidth = Math.max(0.8, r * 0.05); c.lineCap = 'round';
         for (k = -2; k <= 2; k++) {
           var H = r * (0.7 - Math.abs(k) * 0.1) * g;
-          c.beginPath();
-          c.moveTo(px + k * r * 0.02, py);
+          pen(c, px + k * r * 0.02, py);
           c.quadraticCurveTo(px + k * r * 0.06, py - H * 0.7, px + k * r * 0.12 + sw * (k || 1) * 0.6, py - H);
           c.stroke();
         }
@@ -215,17 +214,16 @@
       var bx = x + q[0] * r, by = y - r * 0.15, H = r * q[1] * g;
       var tx = bx + sway * (i === 2 ? 1 : 0.7), ty = by - H;
       c.strokeStyle = sh(leafC, -0.08); c.lineWidth = Math.max(1.2, r * 0.07); c.lineCap = 'round';
-      c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx, by - H * 0.5, tx, ty); c.stroke();
+      pen(c, bx, by); c.quadraticCurveTo(bx, by - H * 0.5, tx, ty); c.stroke();
       /* long arching blades, alternating up the stalk */
       for (var k = 0; k < 4; k++) {
         var f = 0.22 + k * 0.2, ly = by - H * f, lx = bx + (tx - bx) * f;
         var s = (k + i) % 2 ? 1 : -1;
         c.fillStyle = k % 2 ? leafC : sh(leafC, -0.12);
-        c.beginPath();
-        c.moveTo(lx, ly);
+        pen(c, lx, ly);
         c.quadraticCurveTo(lx + s * r * 0.36, ly - r * 0.36, lx + s * r * 0.58, ly - r * 0.08 + sway * 0.3);
         c.quadraticCurveTo(lx + s * r * 0.34, ly - r * 0.22, lx, ly + r * 0.08);
-        c.closePath(); c.fill();
+        shut(c);
       }
       /* the tassel on top */
       if (ripe > 0.6) {
@@ -241,16 +239,14 @@
         c.fillStyle = sh(def.skin2, -0.15);
         for (var n = 0; n < 4; n++) ell(c, r * 0.02, -r * 0.16 + n * r * 0.07, r * 0.012, r * 0.012);
         c.fillStyle = sh(leafC, 0.1);
-        c.beginPath();
-        c.moveTo(-r * 0.09, r * 0.2);
+        pen(c, -r * 0.09, r * 0.2);
         c.quadraticCurveTo(-r * 0.12, -r * 0.05, -r * 0.03, -r * 0.14);
         c.quadraticCurveTo(-r * 0.02, r * 0.05, r * 0.02, r * 0.2);
-        c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(r * 0.09, r * 0.2);
+        shut(c);
+        pen(c, r * 0.09, r * 0.2);
         c.quadraticCurveTo(r * 0.12, -r * 0.02, r * 0.05, -r * 0.1);
         c.quadraticCurveTo(r * 0.03, r * 0.08, -r * 0.02, r * 0.2);
-        c.closePath(); c.fill();
+        shut(c);
         c.strokeStyle = '#a8703a'; c.lineWidth = Math.max(0.5, r * 0.025);
         line(c, 0, -r * 0.2, -r * 0.04, -r * 0.3);
         line(c, 0, -r * 0.2, r * 0.03, -r * 0.31);
@@ -277,8 +273,7 @@
     var vt = by - (by - top) * g * 0.95;
     c.strokeStyle = leafC; c.lineWidth = Math.max(0.8, r * 0.045);
     for (var v = -1; v <= 1; v += 2) {
-      c.beginPath();
-      c.moveTo(x + v * r * 0.12, by);
+      pen(c, x + v * r * 0.12, by);
       c.bezierCurveTo(x + v * r * 0.4, by - (by - vt) * 0.3, x - v * r * 0.1, by - (by - vt) * 0.65,
                       x + v * r * 0.22 + sway, vt);
       c.stroke();
@@ -377,8 +372,8 @@
     var by = y - r * 0.14;
     /* the vines creeping out over the dirt */
     c.strokeStyle = sh(leafC, 0.08); c.lineWidth = Math.max(0.7, r * 0.04); c.lineCap = 'round';
-    c.beginPath(); c.moveTo(x, by); c.quadraticCurveTo(x - r * 0.5, by + r * 0.12, x - r * 0.95, by + r * 0.02); c.stroke();
-    c.beginPath(); c.moveTo(x, by); c.quadraticCurveTo(x + r * 0.5, by + r * 0.14, x + r * 0.92, by - r * 0.02); c.stroke();
+    pen(c, x, by); c.quadraticCurveTo(x - r * 0.5, by + r * 0.12, x - r * 0.95, by + r * 0.02); c.stroke();
+    pen(c, x, by); c.quadraticCurveTo(x + r * 0.5, by + r * 0.14, x + r * 0.92, by - r * 0.02); c.stroke();
     c.beginPath(); c.arc(x + r * 0.95, by - r * 0.08, r * 0.06, 0.5, 5); c.stroke();
     /* big leaves held up on their stalks */
     var leaves = melon
@@ -434,8 +429,7 @@
       c.save(); c.beginPath(); c.ellipse(mx, my, mw, mh, 0, 0, TAU); c.clip();
       c.strokeStyle = def.skin2; c.lineWidth = Math.max(1, r * 0.05);
       for (var sI = -2; sI <= 2; sI++) {
-        c.beginPath();
-        c.moveTo(mx - mw, my + sI * mh * 0.2);
+        pen(c, mx - mw, my + sI * mh * 0.2);
         for (var sx = -1; sx <= 1.001; sx += 0.1) {
           c.lineTo(mx + sx * mw, my + sI * mh * 0.34 * Math.sqrt(1 - sx * sx) + Math.sin(sx * 14 + sI) * r * 0.015);
         }
@@ -461,13 +455,13 @@
     ell(c, px, py, pr * 0.46, pr * 0.88);
     c.strokeStyle = def.skin2; c.lineWidth = Math.max(0.5, r * 0.025);
     [-0.55, -0.2, 0.2, 0.55].forEach(function (f) {
-      c.beginPath(); c.moveTo(px + f * pr * 0.5, py - pr * 0.78);
+      pen(c, px + f * pr * 0.5, py - pr * 0.78);
       c.quadraticCurveTo(px + f * pr * 1.25, py, px + f * pr * 0.5, py + pr * 0.8); c.stroke();
     });
     c.fillStyle = 'rgba(255,255,255,0.28)';
     ell(c, px - pr * 0.55, py - pr * 0.35, pr * 0.14, pr * 0.3, 0.3);
     c.strokeStyle = '#6a7a3a'; c.lineWidth = Math.max(1, r * 0.06); c.lineCap = 'round';
-    c.beginPath(); c.moveTo(px, py - pr * 0.8); c.quadraticCurveTo(px + pr * 0.05, py - pr * 1.1, px + pr * 0.25, py - pr * 1.2); c.stroke();
+    pen(c, px, py - pr * 0.8); c.quadraticCurveTo(px + pr * 0.05, py - pr * 1.1, px + pr * 0.25, py - pr * 1.2); c.stroke();
   }
 
   function spearPatch(c, def, x, y, r, t, seed, ripe) {
@@ -499,11 +493,10 @@
       line(c, sx - w * 0.2, by, tx - w * 0.2, by - H + w * 0.6);
       /* the purple-tipped scales, tight at the top */
       c.fillStyle = def.skin2;
-      c.beginPath();
-      c.moveTo(tx - w * 0.62, by - H + w * 0.8);
+      pen(c, tx - w * 0.62, by - H + w * 0.8);
       c.quadraticCurveTo(tx - w * 0.5, by - H - w * 0.9, tx, by - H - w * 1.2);
       c.quadraticCurveTo(tx + w * 0.5, by - H - w * 0.9, tx + w * 0.62, by - H + w * 0.8);
-      c.closePath(); c.fill();
+      shut(c);
       for (var k = 1; k <= 2; k++) {
         var f = 0.25 + k * 0.22, px = sx + (tx - sx) * (1 - f), py = by - H * (1 - f);
         ell(c, px + (k % 2 ? w * 0.4 : -w * 0.4), py, w * 0.3, w * 0.45, k % 2 ? 0.5 : -0.5);
@@ -561,8 +554,7 @@
   function hollyLeaf(c, x, y, L, W, col, rot) {
     c.save(); c.translate(x, y); c.rotate(rot);
     c.fillStyle = col;
-    c.beginPath();
-    c.moveTo(0, 0);
+    pen(c, 0, 0);
     var n = 3;
     for (var k = 1; k <= n; k++) {
       var f = k / (n + 1);
@@ -575,7 +567,7 @@
       c.lineTo(L * f2, W * 1.05);
       c.lineTo(L * (f2 - 0.08), W * 0.6);
     }
-    c.closePath(); c.fill();
+    shut(c);
     c.strokeStyle = sh(col, 0.2); c.lineWidth = Math.max(0.3, W * 0.15);
     line(c, 0, 0, L * 0.9, 0);
     c.restore();
@@ -598,8 +590,7 @@
     c.strokeStyle = col; c.lineWidth = Math.max(1, r * 0.06); c.lineCap = 'round';
     for (var i = 0; i < n; i++) {
       var f = n === 1 ? 0 : (i / (n - 1) - 0.5) * 2;
-      c.beginPath();
-      c.moveTo(x + f * r * 0.1, y);
+      pen(c, x + f * r * 0.1, y);
       c.quadraticCurveTo(x + f * r * spread * 0.5, y - r * height * 0.55,
                          x + f * r * spread + sway * (1 + Math.abs(f)), y - r * height * (1 - Math.abs(f) * 0.25));
       c.stroke();
@@ -675,7 +666,7 @@
       runners.forEach(function (q, j) {
         var ex = x + q[0] * r, ey = y + q[1] * r + (j % 2 ? sway * 0.2 : 0);
         c.strokeStyle = stemCol; c.lineWidth = Math.max(0.6, r * 0.035); c.lineCap = 'round';
-        c.beginPath(); c.moveTo(x, y - r * 0.05);
+        pen(c, x, y - r * 0.05);
         c.quadraticCurveTo((x + ex) / 2, ey - r * 0.12, ex, ey); c.stroke();
         for (k = 1; k <= 5; k++) {
           var f = k / 5.5;
@@ -717,8 +708,7 @@
       for (i = -2; i <= 2; i++) {
         var tx = x + i * r * 0.42 + sway * (1 + Math.abs(i) * 0.3);
         var ty = y - r * (1.2 - Math.abs(i) * 0.18);
-        c.beginPath();
-        c.moveTo(x + i * r * 0.08, y);
+        pen(c, x + i * r * 0.08, y);
         c.quadraticCurveTo(x + i * r * 0.2, y - r * 1.35, tx, ty);
         c.stroke();
         tips.push([tx, ty, i]);
@@ -885,7 +875,7 @@
         [[-0.3, -0.7], [0.34, -0.62]].forEach(function (q) {
           var sx2 = x + q[0] * r + sway * 0.5, sy2 = y + q[1] * r;
           c.strokeStyle = '#b05a4a'; c.lineWidth = Math.max(0.5, r * 0.025);
-          c.beginPath(); c.moveTo(sx2, sy2); c.quadraticCurveTo(sx2 + r * 0.1, sy2 + r * 0.05, sx2 + r * 0.14, sy2 + r * 0.3); c.stroke();
+          pen(c, sx2, sy2); c.quadraticCurveTo(sx2 + r * 0.1, sy2 + r * 0.05, sx2 + r * 0.14, sy2 + r * 0.3); c.stroke();
           for (var n = 0; n < 4; n++) berry(c, def, sx2 + r * (0.04 + n * 0.035) + (n % 2 ? r * 0.05 : -r * 0.03), sy2 + r * (0.06 + n * 0.08), r * 0.06 * g);
         });
         return;

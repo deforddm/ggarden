@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the dissolving glass */
@@ -173,17 +173,17 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the tray */
-        c.fillStyle = '#e8eef2'; c.fillRect(-16, -17, 24, 3);
-        c.fillStyle = '#9aa0a8'; c.fillRect(-6, -18, 8, 1.5);
+        rect(c, '#e8eef2', -16, -17, 24, 3);
+        rect(c, '#9aa0a8', -6, -18, 8, 1.5);
         /* the stand and the magnet on its string */
-        c.fillStyle = '#8a6440'; c.fillRect(13, -40, 2.5, 26); c.fillRect(-4, -40, 19, 2.5);
-        c.strokeStyle = '#6a5a44'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(-2, -38); c.lineTo(-2, -31); c.stroke();
-        c.fillStyle = '#d8402e'; c.fillRect(-8, -31, 6, 5);
-        c.fillStyle = '#3a6ad0'; c.fillRect(-2, -31, 6, 5);
+        rect(c, '#8a6440', 13, -40, 2.5, 26); c.fillRect(-4, -40, 19, 2.5);
+        c.strokeStyle = '#6a5a44'; c.lineWidth = 0.6; pen(c, -2, -38); c.lineTo(-2, -31); c.stroke();
+        rect(c, '#d8402e', -8, -31, 6, 5);
+        rect(c, '#3a6ad0', -2, -31, 6, 5);
       }
       this._spr = cv;
       return cv;
@@ -198,10 +198,10 @@
       /* the garden behind, and the table */
       var g = c.createLinearGradient(0, 0, 0, 330);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#e6f2e2');
-      c.fillStyle = g; c.fillRect(0, 0, CW, 330);
+      rect(c, g, 0, 0, CW, 330);
       c.fillStyle = '#9ccc7a'; ell(c, 110, 290, 190, 60); ell(c, 500, 294, 200, 64);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 318, CW, CH - 318);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 318, CW, 4);
+      rect(c, '#c49a68', 0, 318, CW, CH - 318);
+      rect(c, '#a87c50', 0, 318, CW, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -212,20 +212,20 @@
       } else if (v.last === R.id && v.runT0) t = RUN;
       var tt = t < 0 ? 0 : t, mb = magnetAt(R, tt), up = liftAt(R, tt);
       /* the stand */
-      c.fillStyle = '#8a6440'; c.fillRect(500, 40, 14, 280); c.fillRect(MX - 10, 34, 524 - MX, 12);
-      c.fillStyle = '#6e4e30'; c.fillRect(480, 306, 54, 14);
+      rect(c, '#8a6440', 500, 40, 14, 280); c.fillRect(MX - 10, 34, 524 - MX, 12);
+      rect(c, '#6e4e30', 480, 306, 54, 14);
       /* the tray */
       c.fillStyle = 'rgba(80,50,20,0.18)'; ell(c, MX, 318, 170, 8);
-      c.fillStyle = '#dfe6ea'; c.fillRect(MX - 160, TRAY, 320, 16);
-      c.fillStyle = '#b8c2c8'; c.fillRect(MX - 166, TRAY - 4, 332, 6);
+      rect(c, '#dfe6ea', MX - 160, TRAY, 320, 16);
+      rect(c, '#b8c2c8', MX - 166, TRAY - 4, 332, 6);
       /* the thing on test, lifted when the magnet has it */
       thing(c, R, MX, TRAY - up);
       /* the string and the bar magnet: red north, blue south */
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; c.beginPath(); c.moveTo(MX, 46); c.lineTo(MX, mb - 34); c.stroke();
-      c.fillStyle = 'rgba(40,30,20,0.18)'; c.fillRect(MX - 66, mb - 30, 136, 34);
-      c.fillStyle = '#d8402e'; c.fillRect(MX - 70, mb - 34, 70, 34);
-      c.fillStyle = '#3a6ad0'; c.fillRect(MX, mb - 34, 70, 34);
-      c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(MX - 70, mb - 32, 140, 7);
+      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, MX, 46); c.lineTo(MX, mb - 34); c.stroke();
+      rect(c, 'rgba(40,30,20,0.18)', MX - 66, mb - 30, 136, 34);
+      rect(c, '#d8402e', MX - 70, mb - 34, 70, 34);
+      rect(c, '#3a6ad0', MX, mb - 34, 70, 34);
+      rect(c, 'rgba(255,255,255,0.25)', MX - 70, mb - 32, 140, 7);
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '900 18px Nunito, sans-serif'; c.fillStyle = '#fff';
       c.fillText('N', MX - 35, mb - 16); c.fillText('S', MX + 35, mb - 16);
@@ -249,7 +249,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(MG, {
@@ -273,37 +273,36 @@
     switch (R.id) {
       case 'nail':
         c.fillStyle = '#8a8e96'; c.fillRect(-44, -8, 80, 5); c.fillRect(-48, -10, 6, 9);
-        c.beginPath(); c.moveTo(36, -8); c.lineTo(46, -5.5); c.lineTo(36, -3); c.closePath(); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(-40, -8, 70, 1.5);
+        pen(c, 36, -8); c.lineTo(46, -5.5); c.lineTo(36, -3); shut(c);
+        rect(c, 'rgba(255,255,255,0.4)', -40, -8, 70, 1.5);
         break;
       case 'clip':
-        c.strokeStyle = '#a8aeb8'; c.lineWidth = 2.5; c.beginPath();
-        c.moveTo(-22, -1.5); c.lineTo(26, -1.5); c.arc(26, -4.5, 3, Math.PI / 2, -Math.PI / 2, true);
+        c.strokeStyle = '#a8aeb8'; c.lineWidth = 2.5; pen(c, -22, -1.5); c.lineTo(26, -1.5); c.arc(26, -4.5, 3, Math.PI / 2, -Math.PI / 2, true);
         c.lineTo(-26, -7.5); c.arc(-26, -4.5, 3, -Math.PI / 2, Math.PI / 2, true); c.lineTo(20, -1.5);
         c.stroke();
         break;
       case 'tin':
         c.fillStyle = '#b8bcc4'; c.fillRect(-26, -h, 52, h);
-        c.fillStyle = '#e07a3a'; c.fillRect(-26, -h + 12, 52, h - 24);
-        c.fillStyle = '#fff4dc'; c.fillRect(-14, -h + 24, 28, 14);
+        rect(c, '#e07a3a', -26, -h + 12, 52, h - 24);
+        rect(c, '#fff4dc', -14, -h + 24, 28, 14);
         c.fillStyle = '#9aa0a8'; for (i = 0; i < 3; i++) c.fillRect(-26, -h + 3 + i * 3, 52, 1); for (i = 0; i < 3; i++) c.fillRect(-26, -8 + i * 3, 52, 1);
-        c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(-20, -h, 6, h);
+        rect(c, 'rgba(255,255,255,0.3)', -20, -h, 6, h);
         break;
       case 'screw':
         c.fillStyle = '#9aa0a8'; c.fillRect(-26, -10, 46, 8); c.fillRect(-32, -13, 8, 14);
         c.strokeStyle = '#6a7078'; c.lineWidth = 1.2; c.beginPath(); for (i = 0; i < 8; i++) { c.moveTo(-22 + i * 5.5, -10); c.lineTo(-19 + i * 5.5, -2); } c.stroke();
-        c.fillStyle = '#9aa0a8'; c.beginPath(); c.moveTo(20, -10); c.lineTo(28, -6); c.lineTo(20, -2); c.closePath(); c.fill();
+        c.fillStyle = '#9aa0a8'; pen(c, 20, -10); c.lineTo(28, -6); c.lineTo(20, -2); shut(c);
         break;
       case 'can':
         c.fillStyle = '#3a8ad0'; c.fillRect(-22, -h + 6, 44, h - 10);
-        c.fillStyle = '#d0d4da'; c.fillRect(-20, -h, 40, 7); c.fillRect(-20, -5, 40, 5);
-        c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(-22, -h * 0.55); c.bezierCurveTo(-6, -h * 0.75, 6, -h * 0.35, 22, -h * 0.55); c.lineTo(22, -h * 0.45); c.bezierCurveTo(6, -h * 0.25, -6, -h * 0.65, -22, -h * 0.45); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(-16, -h + 6, 6, h - 10);
+        rect(c, '#d0d4da', -20, -h, 40, 7); c.fillRect(-20, -5, 40, 5);
+        c.fillStyle = '#ffffff'; pen(c, -22, -h * 0.55); c.bezierCurveTo(-6, -h * 0.75, 6, -h * 0.35, 22, -h * 0.55); c.lineTo(22, -h * 0.45); c.bezierCurveTo(6, -h * 0.25, -6, -h * 0.65, -22, -h * 0.45); c.fill();
+        rect(c, 'rgba(255,255,255,0.3)', -16, -h + 6, 6, h - 10);
         break;
       case 'foil':
-        c.fillStyle = '#d8dce2'; c.beginPath(); c.moveTo(-50, -2);
+        c.fillStyle = '#d8dce2'; pen(c, -50, -2);
         for (i = 0; i <= 10; i++) c.lineTo(-50 + i * 10, -8 + (i % 2 ? 2 : -1));
-        c.lineTo(50, 0); c.lineTo(-50, 0); c.closePath(); c.fill();
+        c.lineTo(50, 0); c.lineTo(-50, 0); shut(c);
         c.fillStyle = 'rgba(255,255,255,0.7)'; for (i = 0; i < 5; i++) c.fillRect(-44 + i * 20, -6, 10, 1.5);
         break;
       case 'ring':

@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the torch test */
@@ -187,17 +187,17 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table, with the board on top */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
-        c.fillStyle = '#34405a'; c.fillRect(-20, -17, 40, 3.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        rect(c, '#34405a', -20, -17, 40, 3.5);
         /* the torch at one end, and its beam bouncing off two mirrors */
-        c.fillStyle = '#3a6ad0'; c.fillRect(-20, -21, 6, 3.5);
-        c.strokeStyle = 'rgba(255,236,150,0.95)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-14, -19.3); c.lineTo(-5, -19.3); c.lineTo(-5, -27); c.lineTo(8, -27); c.stroke();
+        rect(c, '#3a6ad0', -20, -21, 6, 3.5);
+        c.strokeStyle = 'rgba(255,236,150,0.95)'; c.lineWidth = 1; pen(c, -14, -19.3); c.lineTo(-5, -19.3); c.lineTo(-5, -27); c.lineTo(8, -27); c.stroke();
         c.fillStyle = '#dfe6ee'; c.save(); c.translate(-5, -20); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
         c.save(); c.translate(-5, -27); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
         /* the gold star card */
-        c.fillStyle = '#f4f0e0'; c.fillRect(8, -31, 9, 9);
+        rect(c, '#f4f0e0', 8, -31, 9, 9);
         c.fillStyle = '#e8b020'; star(c, 12.5, -26.5, 3.4, 1.5);
       }
       this._spr = cv;
@@ -336,14 +336,14 @@
       /* a dim room, so the beam shows, and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#1a1e30'); g.addColorStop(1, '#2a2f48');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       /* the puzzle on show: the one being played, else the last one solved */
       var L = v.L, st = v.st;
       if (!L) { var G = this.got(), O = order(); for (i = O.length - 1; i >= 0 && !L; i--) if (O[i].id in G) L = O[i]; if (!L) L = O[0]; st = null; }
       if (!st) st = v.stage === 'done' || (L.id in this.got()) ? solvedSlants(L) : startOf(L);
       /* the board, in squares */
-      c.fillStyle = '#34405a'; c.fillRect(BX - 8, BY - 8, COLS * SQ + 16, ROWS * SQ + 16);
-      c.fillStyle = '#3c4a66'; c.fillRect(BX, BY, COLS * SQ, ROWS * SQ);
+      rect(c, '#34405a', BX - 8, BY - 8, COLS * SQ + 16, ROWS * SQ + 16);
+      rect(c, '#3c4a66', BX, BY, COLS * SQ, ROWS * SQ);
       c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 1; c.beginPath();
       for (i = 1; i < COLS; i++) { c.moveTo(BX + i * SQ, BY); c.lineTo(BX + i * SQ, BY + ROWS * SQ); }
       for (i = 1; i < ROWS; i++) { c.moveTo(BX, BY + i * SQ); c.lineTo(BX + COLS * SQ, BY + i * SQ); }
@@ -367,16 +367,16 @@
         hg.addColorStop(0, 'rgba(255,230,120,0.75)'); hg.addColorStop(1, 'rgba(255,230,120,0)');
         c.fillStyle = hg; ell(c, sx, sy, 46 + pulse * 20, 46 + pulse * 20);
       }
-      c.fillStyle = '#f4f0e0'; c.fillRect(sx - 22, sy - 22, 44, 44);
+      rect(c, '#f4f0e0', sx - 22, sy - 22, 44, 44);
       c.fillStyle = lit ? '#ffc820' : '#c89a20'; star(c, sx, sy, 16, 7);
       /* the mirrors, each with its letter */
       c.textAlign = 'center'; c.textBaseline = 'middle';
       L.m.forEach(function (m, k) { mirror(c, cx(m[0]), cy(m[1]), st[k], NAMES[k], v.stage === 'play'); });
       /* the torch, at the left end of its row */
       var ty = cy(L.row);
-      c.fillStyle = '#3a6ad0'; c.fillRect(8, ty - 11, 42, 22);
-      c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(10, ty - 9, 38, 5);
-      c.fillStyle = '#2a4a98'; c.beginPath(); c.moveTo(50, ty - 11); c.lineTo(BX - 8, ty - 16); c.lineTo(BX - 8, ty + 16); c.lineTo(50, ty + 11); c.closePath(); c.fill();
+      rect(c, '#3a6ad0', 8, ty - 11, 42, 22);
+      rect(c, 'rgba(255,255,255,0.22)', 10, ty - 9, 38, 5);
+      c.fillStyle = '#2a4a98'; pen(c, 50, ty - 11); c.lineTo(BX - 8, ty - 16); c.lineTo(BX - 8, ty + 16); c.lineTo(50, ty + 11); shut(c);
       c.fillStyle = '#fff8d8'; ell(c, BX - 8, ty, 3, 14);
       /* the three puzzles along the top, with a tick once done */
       var G2 = this.got(), O2 = order();
@@ -421,22 +421,22 @@
   function star(c, x, y, r, r2) {
     c.beginPath();
     for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r2 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
-    c.closePath(); c.fill();
+    shut(c);
   }
   /* a cardboard box, seen from above */
   function box(c, x, y) {
-    c.fillStyle = '#9c7444'; c.fillRect(x - 27, y - 27, 54, 54);
-    c.fillStyle = '#b88a56'; c.fillRect(x - 24, y - 24, 48, 48);
-    c.fillStyle = 'rgba(80,50,20,0.35)'; c.fillRect(x - 24, y - 2, 48, 4);
+    rect(c, '#9c7444', x - 27, y - 27, 54, 54);
+    rect(c, '#b88a56', x - 24, y - 24, 48, 48);
+    rect(c, 'rgba(80,50,20,0.35)', x - 24, y - 2, 48, 4);
   }
   /* a mirror on its stand, slanted / (s 1) or \ (s -1), with its letter */
   function mirror(c, x, y, s, name, live) {
     c.fillStyle = 'rgba(0,0,0,0.25)'; ell(c, x + 3, y + 4, 24, 9);
     c.fillStyle = '#6a5038'; ell(c, x, y, 12, 12);
     c.save(); c.translate(x, y); c.rotate(s > 0 ? -Math.PI / 4 : Math.PI / 4);
-    c.fillStyle = '#8a96a8'; c.fillRect(-27, -5, 54, 10);
-    c.fillStyle = '#e4ecf4'; c.fillRect(-25, -3, 50, 6);
-    c.fillStyle = 'rgba(255,255,255,0.85)'; c.fillRect(-20, -2.5, 14, 2);
+    rect(c, '#8a96a8', -27, -5, 54, 10);
+    rect(c, '#e4ecf4', -25, -3, 50, 6);
+    rect(c, 'rgba(255,255,255,0.85)', -20, -2.5, 14, 2);
     c.restore();
     c.font = '900 15px Nunito, sans-serif';
     c.fillStyle = live ? '#ffe9a0' : 'rgba(255,233,160,0.6)'; c.fillText(name, x + 22, y - 22);

@@ -6,6 +6,8 @@
    no network) the game underneath carries on exactly as before. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen;
   var $ = GG.$ || function (id) { return document.getElementById(id); };
 
   var reduced = false;
@@ -104,8 +106,7 @@
   var KIND_CONF = 0, KIND_STAR = 1, KIND_DOT = 2, KIND_HEART = 3, KIND_FLY = 4;
 
   function star(c, r) {
-    c.beginPath();
-    c.moveTo(0, -r);
+    pen(c, 0, -r);
     c.quadraticCurveTo(r * 0.18, -r * 0.18, r, 0);
     c.quadraticCurveTo(r * 0.18, r * 0.18, 0, r);
     c.quadraticCurveTo(-r * 0.18, r * 0.18, -r, 0);
@@ -113,8 +114,7 @@
     c.fill();
   }
   function heart(c, r) {
-    c.beginPath();
-    c.moveTo(0, r * 0.9);
+    pen(c, 0, r * 0.9);
     c.bezierCurveTo(-r * 1.3, -r * 0.1, -r * 0.6, -r * 1.1, 0, -r * 0.35);
     c.bezierCurveTo(r * 0.6, -r * 1.1, r * 1.3, -r * 0.1, 0, r * 0.9);
     c.fill();

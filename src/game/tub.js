@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the cup telephone */
@@ -179,14 +179,14 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        c.fillStyle = '#7a5434'; c.fillRect(-17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
-        c.fillStyle = '#a87c50'; c.fillRect(-20, -17, 40, 4);
-        c.fillStyle = '#c49a68'; c.fillRect(-20, -17, 40, 1.5);
+        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
+        rect(c, '#a87c50', -20, -17, 40, 4);
+        rect(c, '#c49a68', -20, -17, 40, 1.5);
         /* the tub: clear plastic, two thirds full of water */
-        c.fillStyle = 'rgba(120,180,220,0.55)'; c.fillRect(-14, -36, 28, 19);
-        c.fillStyle = 'rgba(200,230,245,0.5)'; c.fillRect(-14, -44, 28, 8);
+        rect(c, 'rgba(120,180,220,0.55)', -14, -36, 28, 19);
+        rect(c, 'rgba(200,230,245,0.5)', -14, -44, 28, 8);
         c.strokeStyle = 'rgba(90,130,160,0.9)'; c.lineWidth = 1; c.strokeRect(-14, -44, 28, 27);
-        c.fillStyle = 'rgba(255,255,255,0.7)'; c.fillRect(-14, -36.5, 28, 1);
+        rect(c, 'rgba(255,255,255,0.7)', -14, -36.5, 28, 1);
         /* an orange floating, and an egg on the bottom */
         c.fillStyle = '#f39a2a'; ell(c, -4, -37, 4.2, 4.2);
         c.fillStyle = '#5c9a3a'; ell(c, -3, -41.3, 1.4, 0.8);
@@ -205,13 +205,13 @@
       /* the sky, a hedge far off, the grass and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
-      c.fillStyle = g; c.fillRect(0, 0, CW, CH);
+      rect(c, g, 0, 0, CW, CH);
       c.fillStyle = '#9ccc7a'; ell(c, 120, FLOOR + 4, 190, 50); ell(c, 500, FLOOR + 6, 200, 54); ell(c, 310, FLOOR + 8, 150, 34);
-      c.fillStyle = '#8cc46a'; c.fillRect(0, FLOOR, CW, CH - FLOOR);
-      c.fillStyle = '#7ab45a'; c.fillRect(0, FLOOR, CW, 4);
-      c.fillStyle = '#7a5434'; c.fillRect(140, TBOT + 10, 12, FLOOR - TBOT - 4); c.fillRect(448, TBOT + 10, 12, FLOOR - TBOT - 4);
-      c.fillStyle = '#a87c50'; c.fillRect(120, TBOT, 360, 14);
-      c.fillStyle = '#c49a68'; c.fillRect(120, TBOT, 360, 4);
+      rect(c, '#8cc46a', 0, FLOOR, CW, CH - FLOOR);
+      rect(c, '#7ab45a', 0, FLOOR, CW, 4);
+      rect(c, '#7a5434', 140, TBOT + 10, 12, FLOOR - TBOT - 4); c.fillRect(448, TBOT + 10, 12, FLOOR - TBOT - 4);
+      rect(c, '#a87c50', 120, TBOT, 360, 14);
+      rect(c, '#c49a68', 120, TBOT, 360, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -224,13 +224,13 @@
       /* a salt shaker by the tub when the water is salty */
       if (R.salty) drawShaker(c, 456, TBOT);
       /* the back of the tub, and the water in it */
-      c.fillStyle = 'rgba(225,240,248,0.55)'; c.fillRect(TL, TTOP, TR - TL, TBOT - TTOP);
+      rect(c, 'rgba(225,240,248,0.55)', TL, TTOP, TR - TL, TBOT - TTOP);
       var wg = c.createLinearGradient(0, WATER, 0, TBOT);
       wg.addColorStop(0, R.salty ? 'rgba(150,200,225,0.75)' : 'rgba(120,185,225,0.7)'); wg.addColorStop(1, R.salty ? 'rgba(110,165,200,0.85)' : 'rgba(80,145,200,0.8)');
       var y = fresh ? HOLDY : yAt(R, t);
       /* the thing, then the water drawn over the part of it that is under */
       drawThing(c, R, 300, y, fresh ? 0 : t);
-      c.fillStyle = wg; c.fillRect(TL, WATER, TR - TL, TBOT - WATER);
+      rect(c, wg, TL, WATER, TR - TL, TBOT - WATER);
       /* ripples on the top when it has just gone in */
       var wt = t - T_DROP;
       if (!fresh && wt > 0 && wt < 1.6) {
@@ -241,11 +241,11 @@
           c.beginPath(); c.ellipse(300, WATER, rr, rr * 0.12, 0, 0, TAU); c.stroke();
         }
       }
-      c.fillStyle = 'rgba(255,255,255,0.75)'; c.fillRect(TL, WATER - 1, TR - TL, 2);
+      rect(c, 'rgba(255,255,255,0.75)', TL, WATER - 1, TR - TL, 2);
       /* the front of the tub */
       c.strokeStyle = 'rgba(80,120,150,0.85)'; c.lineWidth = 3;
       c.strokeRect(TL, TTOP, TR - TL, TBOT - TTOP);
-      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(TL + 10, TTOP + 8, 8, TBOT - TTOP - 16);
+      rect(c, 'rgba(255,255,255,0.35)', TL + 10, TTOP + 8, 8, TBOT - TTOP - 16);
       /* what she is about to drop, held over the tub */
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
@@ -261,7 +261,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(TB, {
@@ -287,15 +287,15 @@
       for (var k = 0; k < 14; k++) { var a = k * 2.4, d = (k % 4 + 1) * r * 0.2; ell(c, Math.cos(a) * d, Math.sin(a) * d, 1.4, 1.4); }
       c.fillStyle = 'rgba(255,255,255,0.35)'; ell(c, -r * 0.35, -r * 0.4, r * 0.3, r * 0.18, -0.5);
       c.fillStyle = '#5c9a3a'; ell(c, 5, -r - 3, 7, 3.5, -0.3);
-      c.fillStyle = '#6a4a2a'; c.fillRect(-1.5, -r - 3, 3, 5);
+      rect(c, '#6a4a2a', -1.5, -r - 3, 3, 5);
     } else if (R.id === 'peeled') {
       c.fillStyle = '#f7b955'; ell(c, 0, 0, r, r * 0.94); c.beginPath(); c.ellipse(0, 0, r, r * 0.94, 0, 0, TAU); c.stroke();
       c.strokeStyle = 'rgba(255,240,210,0.9)'; c.lineWidth = 1.6;
-      for (var s = -2; s <= 2; s++) { c.beginPath(); c.moveTo(0, -r * 0.94); c.quadraticCurveTo(s * r * 0.42, 0, 0, r * 0.94); c.stroke(); }
+      for (var s = -2; s <= 2; s++) { pen(c, 0, -r * 0.94); c.quadraticCurveTo(s * r * 0.42, 0, 0, r * 0.94); c.stroke(); }
     } else if (R.id === 'peel') {
       c.fillStyle = '#f39a2a'; c.strokeStyle = 'rgba(160,80,10,0.7)';
-      c.beginPath(); c.moveTo(-34, -2); c.quadraticCurveTo(0, -14, 34, -2); c.lineTo(32, 6); c.quadraticCurveTo(0, -4, -32, 6); c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = '#fbe3b0'; c.beginPath(); c.moveTo(-31, 5); c.quadraticCurveTo(0, -5, 31, 5); c.lineTo(32, 6); c.quadraticCurveTo(0, -4, -32, 6); c.closePath(); c.fill();
+      pen(c, -34, -2); c.quadraticCurveTo(0, -14, 34, -2); c.lineTo(32, 6); c.quadraticCurveTo(0, -4, -32, 6); shut(c); c.stroke();
+      c.fillStyle = '#fbe3b0'; pen(c, -31, 5); c.quadraticCurveTo(0, -5, 31, 5); c.lineTo(32, 6); c.quadraticCurveTo(0, -4, -32, 6); shut(c);
     } else if (R.fam === 'egg') {
       c.fillStyle = '#f2e2c4'; ell(c, 0, 0, r * 0.78, r); c.beginPath(); c.ellipse(0, 0, r * 0.78, r, 0, 0, TAU); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.5)'; ell(c, -r * 0.28, -r * 0.45, r * 0.2, r * 0.3, -0.3);
@@ -317,8 +317,8 @@
   /* a salt shaker standing on the table */
   function drawShaker(c, x, y) {
     c.fillStyle = '#ffffff'; c.strokeStyle = 'rgba(110,110,120,0.8)'; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(x - 11, y); c.lineTo(x - 9, y - 34); c.lineTo(x + 9, y - 34); c.lineTo(x + 11, y); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#aab2bc'; c.fillRect(x - 10, y - 42, 20, 9); c.strokeRect(x - 10, y - 42, 20, 9);
+    pen(c, x - 11, y); c.lineTo(x - 9, y - 34); c.lineTo(x + 9, y - 34); c.lineTo(x + 11, y); shut(c); c.stroke();
+    rect(c, '#aab2bc', x - 10, y - 42, 20, 9); c.strokeRect(x - 10, y - 42, 20, 9);
     c.fillStyle = '#5a6068'; ell(c, x - 4, y - 38, 1.2, 1.2); ell(c, x + 4, y - 38, 1.2, 1.2); ell(c, x, y - 36, 1.2, 1.2);
     c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#6a7078'; c.fillText('SALT', x, y - 16);
   }

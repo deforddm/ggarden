@@ -2,6 +2,8 @@
    a stream that becomes a river, an estuary, a beach and the sea. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, rect = GG.dr.rect;
   /* v1.83.1: prop types whose drawing keeps a picture of its own, warmed on the title */
   var OWN_PICS = { rockSpot: 1, leafSpot: 1, trackMud: 1 };
 
@@ -2215,14 +2217,14 @@
       ellipsePath(1); c.clip();
       var g = c.createLinearGradient(0, M.cy - M.ry, 0, M.cy + M.ry);
       g.addColorStop(0, 'rgba(214,206,140,0.55)'); g.addColorStop(1, 'rgba(186,176,104,0.35)');
-      c.fillStyle = g; c.fillRect(M.cx - M.rx, M.cy - M.ry, M.rx * 2, M.ry * 2);
+      rect(c, g, M.cx - M.rx, M.cy - M.ry, M.rx * 2, M.ry * 2);
       /* tufts of grass and a few sage-grey shrubs painted into the top */
       for (i = 0; i < 260; i++) {
         var a = R() * Math.PI * 2, rr = Math.sqrt(R());
         var px = M.cx + Math.cos(a) * M.rx * rr, py = M.cy + Math.sin(a) * M.ry * rr;
         c.strokeStyle = R() < 0.5 ? 'rgba(150,140,76,0.55)' : 'rgba(206,196,120,0.7)';
         c.lineWidth = 1.1;
-        c.beginPath(); c.moveTo(px, py); c.lineTo(px - 2 + R() * 4, py - 4 - R() * 4); c.stroke();
+        pen(c, px, py); c.lineTo(px - 2 + R() * 4, py - 4 - R() * 4); c.stroke();
       }
       c.restore();
       /* the caprock rim all the way round */
@@ -2232,8 +2234,7 @@
       ellipsePath(0.975); c.stroke();
       /* the south face: the part you see from down on the flat */
       var x0 = M.cx - M.rx + 1, x1 = M.cx + M.rx - 1, step = 4;
-      c.beginPath();
-      c.moveTo(x0, mesaEdge(x0));
+      pen(c, x0, mesaEdge(x0));
       for (x = x0; x <= x1; x += step) c.lineTo(x, mesaEdge(x));
       for (x = x1; x >= x0; x -= step) c.lineTo(x, mesaEdge(x) + mesaFaceH(x));
       c.closePath();
@@ -2244,33 +2245,33 @@
       for (x = x0; x <= x1; x += 3) {
         var e = mesaEdge(x), h = mesaFaceH(x);
         /* caprock band */
-        c.fillStyle = '#3b3a3d'; c.fillRect(x, e, 3.2, h * 0.16);
+        rect(c, '#3b3a3d', x, e, 3.2, h * 0.16);
         /* the colonnade: tall six-sided columns, catching the sun on one side */
         c.fillStyle = (Math.floor(x / 7) % 2) ? '#57504a' : '#4a4440';
         c.fillRect(x, e + h * 0.16, 3.2, h * 0.42);
         /* a rusty weathered stripe and a yellow-brown one */
-        c.fillStyle = '#8a5a3c'; c.fillRect(x, e + h * 0.58, 3.2, h * 0.07);
-        c.fillStyle = '#5e5550'; c.fillRect(x, e + h * 0.65, 3.2, h * 0.2);
-        c.fillStyle = '#a07a4a'; c.fillRect(x, e + h * 0.85, 3.2, h * 0.05);
-        c.fillStyle = '#4f4843'; c.fillRect(x, e + h * 0.9, 3.2, h * 0.1 + 1);
+        rect(c, '#8a5a3c', x, e + h * 0.58, 3.2, h * 0.07);
+        rect(c, '#5e5550', x, e + h * 0.65, 3.2, h * 0.2);
+        rect(c, '#a07a4a', x, e + h * 0.85, 3.2, h * 0.05);
+        rect(c, '#4f4843', x, e + h * 0.9, 3.2, h * 0.1 + 1);
       }
       /* column joints */
       c.strokeStyle = 'rgba(30,26,24,0.55)'; c.lineWidth = 1;
       for (x = x0 + 3; x <= x1; x += 7) {
         var e2 = mesaEdge(x), h2 = mesaFaceH(x);
-        c.beginPath(); c.moveTo(x, e2 + h2 * 0.17); c.lineTo(x + (R() - 0.5), e2 + h2 * 0.57); c.stroke();
+        pen(c, x, e2 + h2 * 0.17); c.lineTo(x + (R() - 0.5), e2 + h2 * 0.57); c.stroke();
       }
       /* the jumbled entablature: short broken joints every which way */
       c.strokeStyle = 'rgba(34,30,27,0.5)';
       for (i = 0; i < 180; i++) {
         var jx = x0 + R() * (x1 - x0), je = mesaEdge(jx), jh = mesaFaceH(jx);
         var jy = je + jh * (0.66 + R() * 0.18), ja = R() * Math.PI, jl = 2 + R() * 4;
-        c.beginPath(); c.moveTo(jx, jy); c.lineTo(jx + Math.cos(ja) * jl, jy + Math.sin(ja) * jl); c.stroke();
+        pen(c, jx, jy); c.lineTo(jx + Math.cos(ja) * jl, jy + Math.sin(ja) * jl); c.stroke();
       }
       /* sunlight across the top of the face, shade at its foot */
       var fg = c.createLinearGradient(0, M.cy + M.ry * 0.3, 0, M.cy + M.ry + M.face);
       fg.addColorStop(0, 'rgba(255,236,190,0.16)'); fg.addColorStop(1, 'rgba(20,14,10,0.18)');
-      c.fillStyle = fg; c.fillRect(x0, M.cy, x1 - x0, M.ry + M.face + 10);
+      rect(c, fg, x0, M.cy, x1 - x0, M.ry + M.face + 10);
       c.restore();
       /* the talus apron along the foot */
       for (i = 0; i < 420; i++) {
@@ -2283,16 +2284,16 @@
       var T = MESA_TRAIL;
       c.lineCap = 'round'; c.lineJoin = 'round';
       c.strokeStyle = '#8f7a58'; c.lineWidth = 30;
-      c.beginPath(); c.moveTo(T[0].x, T[0].y); c.lineTo(T[1].x, T[1].y); c.lineTo(T[2].x, T[2].y); c.stroke();
+      pen(c, T[0].x, T[0].y); c.lineTo(T[1].x, T[1].y); c.lineTo(T[2].x, T[2].y); c.stroke();
       c.strokeStyle = '#cdb88c'; c.lineWidth = 24;
-      c.beginPath(); c.moveTo(T[0].x, T[0].y); c.lineTo(T[1].x, T[1].y); c.lineTo(T[2].x, T[2].y); c.stroke();
+      pen(c, T[0].x, T[0].y); c.lineTo(T[1].x, T[1].y); c.lineTo(T[2].x, T[2].y); c.stroke();
       c.strokeStyle = 'rgba(120,98,66,0.55)'; c.lineWidth = 1.6;
       for (var sgi = 0; sgi < 2; sgi++) {
         var A = T[sgi], B = T[sgi + 1], L = Math.hypot(B.x - A.x, B.y - A.y);
         var ux = (B.x - A.x) / L, uy = (B.y - A.y) / L;
         for (var d = 9; d < L - 4; d += 9) {
           var mx = A.x + ux * d, my = A.y + uy * d;
-          c.beginPath(); c.moveTo(mx - uy * 10, my + ux * 10); c.lineTo(mx + uy * 10, my - ux * 10); c.stroke();
+          pen(c, mx - uy * 10, my + ux * 10); c.lineTo(mx + uy * 10, my - ux * 10); c.stroke();
         }
         for (d = 5; d < L; d += 11) {
           c.fillStyle = '#7d7266';
@@ -2580,7 +2581,7 @@
       var bx = W / 2, by = H - 1.5, i, n, a;
       function blade(x0, lean, h, w, col) {
         g.strokeStyle = col; g.lineWidth = w;
-        g.beginPath(); g.moveTo(x0, by);
+        pen(g, x0, by);
         g.quadraticCurveTo(x0 + lean * 0.3, by - h * 0.6, x0 + lean, by - h); g.stroke();
       }
       function dot(x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
@@ -2615,7 +2616,7 @@
         for (i = 0; i < 3; i++) {
           g.strokeStyle = i ? '#e8cf86' : '#b6964e'; g.lineWidth = 0.9;
           var sx = bx + (rnd() - 0.5) * 8, sy = by - 2 - rnd() * 6, an = rnd() * 3;
-          g.beginPath(); g.moveTo(sx - Math.cos(an) * 3, sy - Math.sin(an) * 3); g.lineTo(sx + Math.cos(an) * 3, sy + Math.sin(an) * 3); g.stroke();
+          pen(g, sx - Math.cos(an) * 3, sy - Math.sin(an) * 3); g.lineTo(sx + Math.cos(an) * 3, sy + Math.sin(an) * 3); g.stroke();
         }
         if (v > 3) blade(bx, 1, 5, 1.1, '#7fa24c');
       } else if (style === 'sand') {
@@ -2623,8 +2624,8 @@
         if (v === 4) {
           /* a little wind ripple */
           g.strokeStyle = GG.shade(pal[1], -0.1); g.lineWidth = 0.9;
-          g.beginPath(); g.moveTo(2, by - 3); g.quadraticCurveTo(bx, by - 6, W - 2, by - 3); g.stroke();
-          g.strokeStyle = lite; g.beginPath(); g.moveTo(3, by - 4.2); g.quadraticCurveTo(bx, by - 7.2, W - 3, by - 4.2); g.stroke();
+          pen(g, 2, by - 3); g.quadraticCurveTo(bx, by - 6, W - 2, by - 3); g.stroke();
+          g.strokeStyle = lite; pen(g, 3, by - 4.2); g.quadraticCurveTo(bx, by - 7.2, W - 3, by - 4.2); g.stroke();
         }
       } else if (style === 'stone') {
         n = v < 3 ? 1 : 2;
@@ -2665,7 +2666,7 @@
       gr.addColorStop(0, 'rgba(255,248,190,0.62)');
       gr.addColorStop(0.55, 'rgba(255,244,170,0.34)');
       gr.addColorStop(1, 'rgba(255,240,160,0)');
-      g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
+      rect(g, gr, 0, 0, cv.width, cv.height);
       this._dapple = cv; this._dappleS = S;
       return cv;
     },
@@ -3276,8 +3277,7 @@
         for (var g = 0; g < ng; g += 3) {
           var gxs = glint[g], gys = glint[g + 1], a = glint[g + 2], r = 1.2 + a * 3.2;
           c.globalAlpha = 0.35 + a * 0.6;
-          c.beginPath();
-          c.moveTo(gxs, gys - r); c.quadraticCurveTo(gxs, gys, gxs + r, gys);
+          pen(c, gxs, gys - r); c.quadraticCurveTo(gxs, gys, gxs + r, gys);
           c.quadraticCurveTo(gxs, gys, gxs, gys + r); c.quadraticCurveTo(gxs, gys, gxs - r, gys);
           c.quadraticCurveTo(gxs, gys, gxs, gys - r);
           c.fill();
@@ -3334,8 +3334,8 @@
 
       /* a plank or two missing a nail, for character */
       c.strokeStyle = 'rgba(70,45,25,0.5)'; c.lineWidth = 0.8;
-      c.beginPath(); c.moveTo(-L * 0.18, -W / 2 + 2); c.lineTo(-L * 0.18, W / 2 - 2); c.stroke();
-      c.beginPath(); c.moveTo(L * 0.27, -W / 2 + 2); c.lineTo(L * 0.27, W / 2 - 2); c.stroke();
+      pen(c, -L * 0.18, -W / 2 + 2); c.lineTo(-L * 0.18, W / 2 - 2); c.stroke();
+      pen(c, L * 0.27, -W / 2 + 2); c.lineTo(L * 0.27, W / 2 - 2); c.stroke();
       c.restore();
     },
 

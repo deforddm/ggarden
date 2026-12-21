@@ -43,7 +43,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the magnet test */
@@ -186,21 +186,21 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* the saucer, with a square of felt on it and a wet blue patch */
         c.fillStyle = '#f4f2ec'; ell(c, -6, -15, 12, 3);
-        c.fillStyle = '#5aa05a'; c.fillRect(-13, -17.5, 14, 3);
+        rect(c, '#5aa05a', -13, -17.5, 14, 3);
         c.fillStyle = 'rgba(40,90,190,0.45)'; ell(c, -7, -16.5, 4, 1.2);
         /* the little bottle of blue water and its dropper */
-        c.fillStyle = 'rgba(120,170,235,0.85)'; c.fillRect(9, -24, 8, 10);
-        c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(10, -23, 2, 8);
-        c.fillStyle = '#d8402e'; c.fillRect(10.5, -30, 5, 6);
-        c.fillStyle = '#e8eef2'; c.fillRect(12, -36, 2, 6);
+        rect(c, 'rgba(120,170,235,0.85)', 9, -24, 8, 10);
+        rect(c, 'rgba(255,255,255,0.45)', 10, -23, 2, 8);
+        rect(c, '#d8402e', 10.5, -30, 5, 6);
+        rect(c, '#e8eef2', 12, -36, 2, 6);
         /* a few squares waiting their turn: foil, kitchen roll */
-        c.fillStyle = '#d8dce2'; c.fillRect(-19, -16, 5, 2);
-        c.fillStyle = '#fbfbf6'; c.fillRect(2, -16, 5, 2);
+        rect(c, '#d8dce2', -19, -16, 5, 2);
+        rect(c, '#fbfbf6', 2, -16, 5, 2);
       }
       this._spr = cv;
       return cv;
@@ -215,10 +215,10 @@
       /* the garden behind, and the table */
       var g = c.createLinearGradient(0, 0, 0, 330);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#e6f2e2');
-      c.fillStyle = g; c.fillRect(0, 0, CW, 330);
+      rect(c, g, 0, 0, CW, 330);
       c.fillStyle = '#9ccc7a'; ell(c, 110, 290, 190, 60); ell(c, 500, 294, 200, 64);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 318, CW, CH - 318);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 318, CW, 4);
+      rect(c, '#c49a68', 0, 318, CW, CH - 318);
+      rect(c, '#a87c50', 0, 318, CW, 4);
       /* which try is on show: the one running, else the next, else the last one done */
       var R = v.run || (v.stage === 'guess' ? this.nextTry() : null), running = v.stage === 'run' && v.run, t = -1;
       if (!R && v.last) R = tryOf(v.last);
@@ -229,8 +229,8 @@
       } else if (v.last === R.id && v.runT0) t = RUN;
       var tt = t < 0 ? 0 : t, top = topOf(R);
       /* the stand that holds the dropper */
-      c.fillStyle = '#8a6440'; c.fillRect(500, 40, 14, 280); c.fillRect(MX - 10, 34, 524 - MX, 12);
-      c.fillStyle = '#6e4e30'; c.fillRect(480, 306, 54, 14);
+      rect(c, '#8a6440', 500, 40, 14, 280); c.fillRect(MX - 10, 34, 524 - MX, 12);
+      rect(c, '#6e4e30', 480, 306, 54, 14);
       /* the saucer */
       c.fillStyle = 'rgba(80,50,20,0.18)'; ell(c, MX, 318, 170, 9);
       c.fillStyle = '#e6e2d8'; ell(c, MX, PLATE + 6, 150, 13);
@@ -247,13 +247,13 @@
           var bw = R.absorbent ? 9 : 10;
           c.fillStyle = 'rgba(20,40,90,0.18)'; ell(c, bx + 2, top + 1, bw + 1, 3);
           c.fillStyle = 'rgba(70,130,225,0.82)';
-          c.beginPath(); c.ellipse(bx, top, bw, bh, 0, Math.PI, TAU); c.closePath(); c.fill();
+          c.beginPath(); c.ellipse(bx, top, bw, bh, 0, Math.PI, TAU); shut(c);
           c.fillStyle = 'rgba(255,255,255,0.75)'; ell(c, bx - bw * 0.35, top - bh * 0.6, 2.4, Math.max(0.6, bh * 0.22));
         }
         var dy = dropAt(R, i, tt);
         if (dy !== null && dy >= 0) {
           c.fillStyle = 'rgba(70,130,225,0.9)';
-          c.beginPath(); c.moveTo(bx, dy - 12); c.quadraticCurveTo(bx + 6, dy - 3, bx, dy); c.quadraticCurveTo(bx - 6, dy - 3, bx, dy - 12); c.fill();
+          pen(c, bx, dy - 12); c.quadraticCurveTo(bx + 6, dy - 3, bx, dy); c.quadraticCurveTo(bx - 6, dy - 3, bx, dy - 12); c.fill();
           c.fillStyle = 'rgba(255,255,255,0.7)'; ell(c, bx - 1.5, dy - 5, 1.2, 2);
         }
       }
@@ -267,14 +267,14 @@
       var dx = px + (nx - px) * mv * mv * (3 - 2 * mv);
       var sq = 0;
       for (i = 0; i < 3; i++) { var s2 = tt - DROPT[i]; if (s2 > -0.15 && s2 < 0.15) sq = Math.max(sq, 1 - Math.abs(s2) / 0.15); }
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; c.beginPath(); c.moveTo(dx, 46); c.lineTo(dx, 54); c.stroke();
+      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, dx, 46); c.lineTo(dx, 54); c.stroke();
       c.fillStyle = '#d8402e'; c.beginPath(); c.ellipse(dx, 66, 11 - sq * 3, 13, 0, 0, TAU); c.fill();
       c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, dx - 4, 61, 3, 5);
-      c.fillStyle = 'rgba(235,245,250,0.85)'; c.fillRect(dx - 5, 78, 10, TIP - 80);
+      rect(c, 'rgba(235,245,250,0.85)', dx - 5, 78, 10, TIP - 80);
       var gone = 0; for (i = 0; i < 3; i++) if (tt >= DROPT[i]) gone++;
-      c.fillStyle = 'rgba(70,130,225,0.75)'; c.fillRect(dx - 3.5, 86 + gone * 9, 7, TIP - 88 - gone * 9);
-      c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(dx - 4, 80, 2, TIP - 84);
-      c.fillStyle = 'rgba(235,245,250,0.85)'; c.beginPath(); c.moveTo(dx - 5, TIP - 2); c.lineTo(dx, TIP + 3); c.lineTo(dx + 5, TIP - 2); c.closePath(); c.fill();
+      rect(c, 'rgba(70,130,225,0.75)', dx - 3.5, 86 + gone * 9, 7, TIP - 88 - gone * 9);
+      rect(c, 'rgba(255,255,255,0.5)', dx - 4, 80, 2, TIP - 84);
+      c.fillStyle = 'rgba(235,245,250,0.85)'; pen(c, dx - 5, TIP - 2); c.lineTo(dx, TIP + 3); c.lineTo(dx + 5, TIP - 2); shut(c);
       /* what is on test */
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#5a3c20';
@@ -289,7 +289,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(SK, {
@@ -308,7 +308,7 @@
 
   /* the top face of a flat square lying with its bottom at y, top at t */
   function face(c, x, t) {
-    c.beginPath(); c.moveTo(x - 96, t + 6); c.lineTo(x + 104, t + 6); c.lineTo(x + 92, t - 12); c.lineTo(x - 84, t - 12); c.closePath();
+    pen(c, x - 96, t + 6); c.lineTo(x + 104, t + 6); c.lineTo(x + 92, t - 12); c.lineTo(x - 84, t - 12); c.closePath();
   }
   /* each thing to test, lying on the saucer whose top is at y, with the
      wet patches the drops have made (P: their sizes, 0 for none yet) */
@@ -335,7 +335,7 @@
         c.fillStyle = '#ead0d8'; c.fillRect(x - 96, t + 6, 200, h);
         c.fillStyle = '#f7e6ec'; face(c, x, t); c.fill();
         c.strokeStyle = 'rgba(210,170,185,0.6)'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(x - 60, t + 5); c.lineTo(x - 40, t - 10); c.moveTo(x + 20, t + 5); c.lineTo(x + 46, t - 11); c.moveTo(x - 10, t - 6); c.lineTo(x + 60, t - 2); c.stroke();
+        pen(c, x - 60, t + 5); c.lineTo(x - 40, t - 10); c.moveTo(x + 20, t + 5); c.lineTo(x + 46, t - 11); c.moveTo(x - 10, t - 6); c.lineTo(x + 60, t - 2); c.stroke();
         break;
       case 'felt':
         c.fillStyle = '#3f8044'; c.fillRect(x - 96, t + 6, 200, h);
@@ -353,19 +353,19 @@
       case 'bag':
         c.fillStyle = 'rgba(200,220,240,0.6)'; c.fillRect(x - 96, t + 6, 200, h);
         c.fillStyle = 'rgba(232,242,252,0.72)'; face(c, x, t); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.8)'; c.fillRect(x - 60, t - 6, 50, 2); c.fillRect(x + 20, t - 1, 60, 1.5);
+        rect(c, 'rgba(255,255,255,0.8)', x - 60, t - 6, 50, 2); c.fillRect(x + 20, t - 1, 60, 1.5);
         c.strokeStyle = 'rgba(150,180,210,0.6)'; c.lineWidth = 1; face(c, x, t); c.stroke();
         break;
       case 'foil':
         c.fillStyle = '#aab0b8'; c.fillRect(x - 96, t + 6, 200, h);
         c.fillStyle = '#d8dce2'; face(c, x, t); c.fill();
         c.fillStyle = 'rgba(255,255,255,0.7)';
-        for (i = 0; i < 9; i++) { c.beginPath(); c.moveTo(x - 80 + i * 20, t + 4); c.lineTo(x - 70 + i * 20, t - 9); c.lineTo(x - 66 + i * 20, t - 8); c.lineTo(x - 76 + i * 20, t + 4); c.closePath(); c.fill(); }
+        for (i = 0; i < 9; i++) { pen(c, x - 80 + i * 20, t + 4); c.lineTo(x - 70 + i * 20, t - 9); c.lineTo(x - 66 + i * 20, t - 8); c.lineTo(x - 76 + i * 20, t + 4); shut(c); }
         break;
       case 'wax':
         c.fillStyle = '#ddd0b0'; c.fillRect(x - 96, t + 6, 200, h);
         c.fillStyle = 'rgba(246,238,214,0.92)'; face(c, x, t); c.fill();
-        c.fillStyle = 'rgba(255,255,255,0.65)'; c.fillRect(x - 50, t - 5, 70, 2); c.fillRect(x + 30, t - 9, 40, 1.5);
+        rect(c, 'rgba(255,255,255,0.65)', x - 50, t - 5, 70, 2); c.fillRect(x + 30, t - 9, 40, 1.5);
         break;
     }
     /* the wet patches, darker where the water has soaked in; on a thick

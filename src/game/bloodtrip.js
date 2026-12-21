@@ -41,7 +41,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the rock shelf */
@@ -164,31 +164,31 @@
   var RICH = '#e8283a', POOR = '#8a1830';
   function tube(c, P, w, col) {
     c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (var i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
+    pen(c, P[0][0], P[0][1]); for (var i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
     c.lineCap = 'butt'; c.lineJoin = 'miter';
   }
   function label(c, s, x, y, col, size) {
     c.font = '800 ' + (size || 14) + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     var w = c.measureText(s).width + 12;
-    c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillRect(x - w / 2, y - 10, w, 20);
+    rect(c, 'rgba(255,255,255,0.9)', x - w / 2, y - 10, w, 20);
     c.fillStyle = col || '#3a3a28'; c.fillText(s, x, y);
   }
   function drop(c, x, y, rich, r) {
     r = r || 9;
     c.fillStyle = rich ? RICH : POOR;
-    c.beginPath(); c.moveTo(x, y - r * 1.6); c.quadraticCurveTo(x + r * 1.1, y - r * 0.2, x, y + r); c.quadraticCurveTo(x - r * 1.1, y - r * 0.2, x, y - r * 1.6); c.fill();
+    pen(c, x, y - r * 1.6); c.quadraticCurveTo(x + r * 1.1, y - r * 0.2, x, y + r); c.quadraticCurveTo(x - r * 1.1, y - r * 0.2, x, y - r * 1.6); c.fill();
     c.fillStyle = 'rgba(255,255,255,0.6)'; ell(c, x - r * 0.3, y - r * 0.3, r * 0.22, r * 0.35, -0.4);
   }
   function arrowHead(c, P, f, col) {
     var a = at(P, f), b = at(P, Math.min(1, f + 0.04)), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    c.fillStyle = col; c.beginPath(); c.moveTo(a[0] + Math.cos(ang) * 8, a[1] + Math.sin(ang) * 8);
-    c.lineTo(a[0] + Math.cos(ang + 2.5) * 7, a[1] + Math.sin(ang + 2.5) * 7); c.lineTo(a[0] + Math.cos(ang - 2.5) * 7, a[1] + Math.sin(ang - 2.5) * 7); c.closePath(); c.fill();
+    c.fillStyle = col; pen(c, a[0] + Math.cos(ang) * 8, a[1] + Math.sin(ang) * 8);
+    c.lineTo(a[0] + Math.cos(ang + 2.5) * 7, a[1] + Math.sin(ang + 2.5) * 7); c.lineTo(a[0] + Math.cos(ang - 2.5) * 7, a[1] + Math.sin(ang - 2.5) * 7); shut(c);
   }
 
   /* the girl's outline, her lungs, heart and the main blood vessels */
   function chart(c, hi) {
     var i;
-    c.fillStyle = '#f6efe4'; c.fillRect(0, 0, CW, CH);
+    rect(c, '#f6efe4', 0, 0, CW, CH);
     c.fillStyle = '#efe4d2'; for (i = 0; i < 9; i++) c.fillRect(0, 44 + i * 40, CW, 1.5);
     /* her arms, then her outline over the tops of them */
     var ARM = [[344, 108], [362, 160], [372, 200], [398, 228], [420, 264]];
@@ -198,13 +198,13 @@
     });
     c.fillStyle = '#f2d2b8'; c.strokeStyle = '#c8a088'; c.lineWidth = 3;
     c.beginPath(); c.arc(300, 64, 26, 0, TAU); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(254, 96); c.quadraticCurveTo(300, 86, 346, 96); c.lineTo(360, 230); c.quadraticCurveTo(352, 262, 346, 280);
+    pen(c, 254, 96); c.quadraticCurveTo(300, 86, 346, 96); c.lineTo(360, 230); c.quadraticCurveTo(352, 262, 346, 280);
     c.lineTo(352, 380); c.lineTo(320, 380); c.lineTo(304, 290); c.lineTo(296, 290); c.lineTo(280, 380); c.lineTo(248, 380); c.lineTo(254, 280);
-    c.quadraticCurveTo(248, 262, 240, 230); c.closePath(); c.fill(); c.stroke();
+    c.quadraticCurveTo(248, 262, 240, 230); shut(c); c.stroke();
     /* lungs */
     c.fillStyle = '#f4a8b0'; ell(c, LUNG_L[0], LUNG_L[1], 32, 46, 0.12); ell(c, LUNG_R[0], LUNG_R[1], 32, 46, -0.12);
     c.strokeStyle = 'rgba(180,80,96,0.5)'; c.lineWidth = 1.5;
-    [LUNG_L, LUNG_R].forEach(function (L, k) { for (i = 0; i < 4; i++) { c.beginPath(); c.moveTo(L[0], L[1] - 30); c.lineTo(L[0] + (k ? 1 : -1) * (i - 1.5) * 10, L[1] + 20 + i * 4); c.stroke(); } });
+    [LUNG_L, LUNG_R].forEach(function (L, k) { for (i = 0; i < 4; i++) { pen(c, L[0], L[1] - 30); c.lineTo(L[0] + (k ? 1 : -1) * (i - 1.5) * 10, L[1] + 20 + i * 4); c.stroke(); } });
     /* the vessels: all red, the ones from the heart a little brighter */
     tube(c, [[290, 186], [262, 146], [256, 120]], 7, '#b03040');
     tube(c, [[256, 130], [300, 112], [344, 130], [310, 186]], 7, '#d84050');
@@ -214,8 +214,8 @@
     tube(c, [[300, 342], [338, 334]], 5, '#c03848'); tube(c, [[300, 342], [262, 334]], 5, '#c03848');
     /* the heart, her right side on your left */
     c.fillStyle = '#c8283a'; ell(c, HX - 12, HY, 18, 23, 0.25); ell(c, HX + 12, HY, 18, 23, -0.25);
-    c.beginPath(); c.moveTo(HX - 27, HY + 8); c.quadraticCurveTo(HX, HY + 48, HX + 27, HY + 8); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(HX, HY - 18); c.lineTo(HX, HY + 28); c.stroke();
+    pen(c, HX - 27, HY + 8); c.quadraticCurveTo(HX, HY + 48, HX + 27, HY + 8); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2; pen(c, HX, HY - 18); c.lineTo(HX, HY + 28); c.stroke();
     /* the muscle */
     c.fillStyle = 'rgba(200,90,90,0.35)'; ell(c, 300, 340, 56, 16);
     /* names */
@@ -223,10 +223,10 @@
     c.fillStyle = '#6a3a3a';
     c.fillText('lungs', 84, 120); c.fillText('heart', 84, 200); c.fillText('leg muscle', 84, 340);
     c.strokeStyle = 'rgba(106,58,58,0.6)'; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(112, 120); c.lineTo(228, 132); c.moveTo(112, 200); c.lineTo(276, 198); c.moveTo(132, 340); c.lineTo(244, 340); c.stroke();
+    pen(c, 112, 120); c.lineTo(228, 132); c.moveTo(112, 200); c.lineTo(276, 198); c.moveTo(132, 340); c.lineTo(244, 340); c.stroke();
     /* her right side is on your left, as she faces you */
     c.fillText('her right side', 76, 236); c.fillText('her left side', 524, 176);
-    c.beginPath(); c.moveTo(134, 236); c.lineTo(HX - 14, HY + 6); c.moveTo(468, 176); c.lineTo(HX + 14, HY - 4); c.stroke();
+    pen(c, 134, 236); c.lineTo(HX - 14, HY + 6); c.moveTo(468, 176); c.lineTo(HX + 14, HY - 4); c.stroke();
   }
 
   /* one puzzle at time f: before (play false) the drop waits at the start */
@@ -236,9 +236,9 @@
     if (S.path === 'tiny') {
       /* a round lens on the muscle, with the tiny vessels in it */
       var lx = 480, ly = 300, lr = 72;
-      c.strokeStyle = 'rgba(80,60,60,0.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(338, 330); c.lineTo(lx - lr * 0.7, ly + lr * 0.3); c.stroke();
+      c.strokeStyle = 'rgba(80,60,60,0.6)'; c.lineWidth = 2; pen(c, 338, 330); c.lineTo(lx - lr * 0.7, ly + lr * 0.3); c.stroke();
       c.save(); c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
-      c.fillStyle = '#f2c8c0'; c.fillRect(lx - lr, ly - lr, lr * 2, lr * 2);
+      rect(c, '#f2c8c0', lx - lr, ly - lr, lr * 2, lr * 2);
       c.fillStyle = 'rgba(210,120,120,0.5)'; for (var j = 0; j < 14; j++) ell(c, lx - lr + (j * 37) % (lr * 2), ly - lr + (j * 53) % (lr * 2), 10, 7);
       tube(c, [[lx - lr, ly - 30], [lx - 20, ly - 26]], 10, RICH);
       tube(c, [[lx + 20, ly + 26], [lx + lr, ly + 30]], 10, POOR);
@@ -284,12 +284,12 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = '#6a4a30'; c.fillRect(-1, -40, 2, 27);
-        c.fillStyle = '#f6efe4'; c.fillRect(-14, -44, 28, 24);
+        rect(c, '#6a4a30', -1, -40, 2, 27);
+        rect(c, '#f6efe4', -14, -44, 28, 24);
         c.strokeStyle = '#a07a50'; c.lineWidth = 1; c.strokeRect(-14, -44, 28, 24);
         c.fillStyle = '#f4a8b0'; ell(c, -5, -35, 4, 6); ell(c, 5, -35, 4, 6);
         c.fillStyle = '#c8283a'; ell(c, -1.5, -27, 2.6, 3.2, 0.3); ell(c, 1.5, -27, 2.6, 3.2, -0.3);
-        c.strokeStyle = '#d84050'; c.lineWidth = 1; c.beginPath(); c.moveTo(1, -25); c.lineTo(3, -22); c.moveTo(-1, -25); c.lineTo(-3, -22); c.stroke();
+        c.strokeStyle = '#d84050'; c.lineWidth = 1; pen(c, 1, -25); c.lineTo(3, -22); c.moveTo(-1, -25); c.lineTo(-3, -22); c.stroke();
       }
       this._spr = cv;
       return cv;
@@ -312,7 +312,7 @@
       c.save(); scene(c, S, f, t >= 0); c.restore();
       if (t >= RUN) {
         var ok = G[S.id] === S.right;
-        c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(400, 44, 190, 34);
+        rect(c, 'rgba(255,255,255,0.94)', 400, 44, 190, 34);
         c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(nameOf(S, S.right) + (ok ? '  \u2713' : '  \u2717'), 495, 61, 180);
       }
@@ -326,7 +326,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === o2.right; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.12)'; c.fillRect(0, 0, CW, CH); }
+      if (night) { rect(c, 'rgba(20,24,60,0.12)', 0, 0, CW, CH); }
     }
   };
   GG.pickTable(BT, {

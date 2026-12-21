@@ -35,7 +35,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the lever lift */
@@ -169,7 +169,7 @@
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
-        c.fillStyle = '#e8dcc0'; c.fillRect(-18, -40, 36, 26);
+        rect(c, '#e8dcc0', -18, -40, 36, 26);
         c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-18, -40, 36, 26);
         var G3 = [[-9, -27, 6, 10, COLS[0]], [2, -27, 5, 8, COLS[1]], [11.5, -27, 4.5, 8, COLS[2]]];
         G3.forEach(function (g) { gearShape(c, g[0], g[1], g[2], 1.4, g[3], 0, g[4]); });
@@ -185,10 +185,10 @@
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall, the table and the board the gears are fixed to */
-      c.fillStyle = '#eceaf4'; c.fillRect(0, 0, CW, CH);
+      rect(c, '#eceaf4', 0, 0, CW, CH);
       c.fillStyle = 'rgba(110,100,150,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
-      c.fillStyle = '#c49a68'; c.fillRect(0, 336, CW, CH - 336);
-      c.fillStyle = '#a87c50'; c.fillRect(0, 336, CW, 4);
+      rect(c, '#c49a68', 0, 336, CW, CH - 336);
+      rect(c, '#a87c50', 0, 336, CW, 4);
       c.fillStyle = '#efe3c6'; GG.roundRect(c, 40, 40, 520, 296, 14); c.fill();
       c.strokeStyle = '#b8996a'; c.lineWidth = 3; GG.roundRect(c, 40, 40, 520, 296, 14); c.stroke();
       /* which puzzle is on show: the one turning, else the next, else the last one done */
@@ -221,7 +221,7 @@
       /* the handle on the first gear */
       var h = Ls[0], ha = A[0];
       c.strokeStyle = '#6a5a44'; c.lineWidth = 6; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(h.x, h.y); c.lineTo(h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8); c.stroke();
+      pen(c, h.x, h.y); c.lineTo(h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8); c.stroke();
       c.fillStyle = '#d04a2a'; ell(c, h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8, 8, 8);
       /* the three puzzles along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
@@ -233,7 +233,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17);
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
     },
   };
   GG.pickTable(GR, {
@@ -275,11 +275,10 @@
     c.beginPath(); c.arc(x, y, R, a0, a1); c.stroke();
     var e = cw ? a1 : a0, dir = cw ? 1 : -1, ex = x + Math.cos(e) * R, ey = y + Math.sin(e) * R;
     var tx = -Math.sin(e) * dir, ty = Math.cos(e) * dir;
-    c.fillStyle = col; c.beginPath();
-    c.moveTo(ex + tx * 10, ey + ty * 10);
+    c.fillStyle = col; pen(c, ex + tx * 10, ey + ty * 10);
     c.lineTo(ex - tx * 2 + Math.cos(e) * 7, ey - ty * 2 + Math.sin(e) * 7);
     c.lineTo(ex - tx * 2 - Math.cos(e) * 7, ey - ty * 2 - Math.sin(e) * 7);
-    c.closePath(); c.fill();
+    shut(c);
   }
   void GR;
 })(window.GG = window.GG || {});

@@ -47,6 +47,8 @@
    Saved: Save.data.cbc = { day, poles, tally, today, done, said }. */
 (function (GG) {
   'use strict';
+  /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
   var REACH = 40, LEN = 30, FLY = 0.7;
   var W = 600, H = 320, GROUND = 284, TRAY = 146;
@@ -363,27 +365,27 @@
       var i;
       var sky = g.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, snow ? '#dfe9f5' : '#cfe9fb'); sky.addColorStop(1, snow ? '#f4f7fb' : '#eef8e4');
-      g.fillStyle = sky; g.fillRect(0, 0, W, H);
+      rect(g, sky, 0, 0, W, H);
       /* a hedge at the back */
       g.fillStyle = snow ? '#9db3a2' : '#7fb070';
       for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 228, 60, 38, 0, 0, Math.PI * 2); g.fill(); }
       if (snow) { g.fillStyle = '#f7faff'; for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(i * 75 + 10, 198, 44, 12, 0, 0, Math.PI * 2); g.fill(); } }
-      g.fillStyle = snow ? '#f5f8fd' : '#9fd07c'; g.fillRect(0, 250, W, H - 250);
+      rect(g, snow ? '#f5f8fd' : '#9fd07c', 0, 250, W, H - 250);
       g.fillStyle = snow ? 'rgba(160,178,210,0.35)' : 'rgba(80,130,60,0.25)';
       g.beginPath(); g.ellipse(300, 290, 170, 18, 0, 0, Math.PI * 2); g.fill();
       /* spilled seed under the feeder */
       g.fillStyle = '#5a4630';
       for (i = 0; i < 40; i++) { var sx = 300 + Math.sin(i * 12.9898) * 150, sy = 284 + Math.sin(i * 78.233) * 12; g.fillRect(sx, sy, 2.2, 1.4); }
       /* the pole and the tray feeder with its roof */
-      g.fillStyle = '#6b4a2c'; g.fillRect(295, 150, 10, 140);
-      g.fillStyle = '#8a5f36'; g.fillRect(232, 146, 136, 10);
-      g.fillStyle = '#a5763f'; g.fillRect(236, 140, 128, 6);
+      rect(g, '#6b4a2c', 295, 150, 10, 140);
+      rect(g, '#8a5f36', 232, 146, 136, 10);
+      rect(g, '#a5763f', 236, 140, 128, 6);
       g.fillStyle = '#c9a25c';
       for (i = 0; i < 14; i++) g.fillRect(244 + i * 8.5, 141, 3, 2);
-      g.fillStyle = '#6b4a2c'; g.fillRect(240, 96, 4, 46); g.fillRect(356, 96, 4, 46);
+      rect(g, '#6b4a2c', 240, 96, 4, 46); g.fillRect(356, 96, 4, 46);
       g.fillStyle = '#c45a3e';
-      g.beginPath(); g.moveTo(222, 100); g.lineTo(300, 66); g.lineTo(378, 100); g.closePath(); g.fill();
-      if (snow) { g.fillStyle = '#f7faff'; g.beginPath(); g.moveTo(226, 96); g.lineTo(300, 62); g.lineTo(374, 96); g.lineTo(300, 74); g.closePath(); g.fill(); }
+      pen(g, 222, 100); g.lineTo(300, 66); g.lineTo(378, 100); shut(g);
+      if (snow) { g.fillStyle = '#f7faff'; pen(g, 226, 96); g.lineTo(300, 62); g.lineTo(374, 96); g.lineTo(300, 74); shut(g); }
     },
     drawBirds: function (g, c, t, now) {
       var i, V = c.V;
