@@ -2426,6 +2426,15 @@ checks something happens.
   when all three were right, +1 for one question a day (eight). Card ids
   `hr-`, in the notebook's animals topic. Sources in the file.
   `tests19540/heartrate.js` (outside the repo).
+* **A clearer map (v1.134.1)** - `GG.mapLabelLayout(c, sx, sy)` (main.js)
+  places the 27 place names (`MAP_NAMES`): each tries offsets up to 64 map
+  px across and 42 down (`MAP_NUDGE`, nearest first) for a spot clear of
+  every ready table's dot, the telescopes, the house, the Lava Tube and the
+  footbridge and of the names before it, keeping the clearest. Worked out
+  again only when a table moves or the letters' widths change. The names
+  are now drawn after the dots and twinkles (before Guin's dot), so none is
+  hidden. On the seed-7 map 13 names had dots on them and now 6 touch one,
+  all drawn on top. `tests19550/maplabels.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -1344,6 +1344,61 @@
     g.addColorStop(0, 'rgba(255,255,230,0.28)'); g.addColorStop(0.6, 'rgba(255,255,230,0)'); g.addColorStop(1, 'rgba(30,60,20,0.16)');
     c.fillStyle = g; c.fillRect(0, 0, cw, ch);
   }
+  /* v1.134.1: the names of the places, each nudged a little from where it
+     belongs if a thing to do (or a telescope, the house, the Lava Tube or
+     the footbridge) sits under it, so the teal dots no longer hide the
+     names. Worked out from where every thing to do stands, waiting or not,
+     so a name stays put all day; worked out again only if one of them
+     moves, or the letters' widths change (when the map's font arrives). */
+  var MAP_NAMES = [['Hills', 3500, 1330], ['Meadow', 6250, 3170], ['Woods', 6500, 1250], ['Orchard', 5560, 2380],
+    ['Pond', 3820, 2980], ['Garden', 4720, 2790], ['Stream', 4200, 2290],
+    ['River', 5350, 2980], ['Inlet', 6380, 3520], ['Beach', 5700, 3780],
+    ['Tidepools', 7320, 3090], ['The Sea', 7100, 4020],
+    ['Desert', 1900, 2780], ['Ridge', 2760, 2980], ['Taiga', 4000, 740],
+    ['Tundra', 4000, 260], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
+    ['Scablands', 700, 1700], ['Savanna', 620, 3900], ['Marsh', 3500, 3560],
+    ['Bamboo', 4450, 1800], ['Cherry', 6300, 2800], ['Bird Town', 4380, 1380],
+    ['Farmyard', 4420, 3200], ['Dog\u2019s Paradise', 3700, 2100], ['Mesa', 880, 2330]];
+  var MAP_NUDGE = (function () {
+    var o = [], dx, dy;
+    for (dy = -42; dy <= 42; dy += 6) for (dx = -64; dx <= 64; dx += 8) o.push([dx, dy]);
+    o.sort(function (a, b) { return (a[0] * a[0] + a[1] * a[1] * 2) - (b[0] * b[0] + b[1] * b[1] * 2); });
+    return o;
+  })();
+  var _mapLay = null;
+  GG.mapLabelLayout = function (c, sx, sy) {
+    var W = GG.World, L = GG.STATIONS, marks = [], i, j;
+    for (i = 0; i < L.length; i++) { var T = GG[L[i]], p = T && T.spotReady && T.spotReady() && T.spot ? T.spot() : null; if (p) marks.push([p.x * sx, p.y * sy, 12]); }
+    (W.telescopes || []).forEach(function (t) { marks.push([t.x * sx, t.y * sy, 14]); });
+    if (W.HOUSE) marks.push([W.HOUSE.x * sx, W.HOUSE.y * sy - 4, 16]);
+    if (W.caveMouth) marks.push([W.caveMouth.x * sx, W.caveMouth.y * sy + 4, 21]);
+    if (W.bridge) marks.push([W.bridge.x * sx, W.bridge.y * sy, 16]);
+    var widths = MAP_NAMES.map(function (n) { return Math.round(c.measureText(n[0]).width); });
+    var key = marks.map(function (m) { return Math.round(m[0]) + ',' + Math.round(m[1]); }).join(';') + '|' + widths.join(',') + '|' + c.canvas.width;
+    if (_mapLay && _mapLay.key === key) return _mapLay.out;
+    var cw = c.canvas.width, ch = c.canvas.height, boxes = [], out = [];
+    function covers(x, y, w) {
+      var n = 0, x0 = x - w / 2 - 3, x1 = x + w / 2 + 3, y0 = y - 18, y1 = y + 6;
+      for (var k = 0; k < marks.length; k++) {
+        var m = marks[k], bx = Math.max(x0, Math.min(m[0], x1)), by = Math.max(y0, Math.min(m[1], y1));
+        if ((m[0] - bx) * (m[0] - bx) + (m[1] - by) * (m[1] - by) < m[2] * m[2]) n++;
+      }
+      for (k = 0; k < boxes.length; k++) { var b = boxes[k]; if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) n += 2; }
+      return n;
+    }
+    for (i = 0; i < MAP_NAMES.length; i++) {
+      var w = widths[i], hx = MAP_NAMES[i][1] * sx, hy = MAP_NAMES[i][2] * sy, best = null, bn = 1e9;
+      for (j = 0; j < MAP_NUDGE.length; j++) {
+        var x = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, hx + MAP_NUDGE[j][0])), y = Math.max(20, Math.min(ch - 8, hy + MAP_NUDGE[j][1]));
+        var n = covers(x, y, w);
+        if (n < bn) { bn = n; best = [x, y]; if (!n) break; }
+      }
+      out.push([MAP_NAMES[i][0], best[0], best[1]]);
+      boxes.push([best[0] - w / 2 - 3, best[1] - 18, best[0] + w / 2 + 3, best[1] + 6]);
+    }
+    _mapLay = { key: key, out: out };
+    return out;
+  };
   function drawMapMarks(c, sx, sy) {
     var W = GG.World;
     function mapLabel(c, text, x, y, fill, edge) {
@@ -1356,17 +1411,6 @@
     var FONT = '600 20px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
     c.font = FONT;
     c.textAlign = 'center';
-    [['Hills', 3500, 1330], ['Meadow', 6250, 3170], ['Woods', 6500, 1250], ['Orchard', 5560, 2380],
-     ['Pond', 3820, 2980], ['Garden', 4720, 2790], ['Stream', 4200, 2290],
-     ['River', 5350, 2980], ['Inlet', 6380, 3520], ['Beach', 5700, 3780],
-     ['Tidepools', 7320, 3090], ['The Sea', 7100, 4020],
-     ['Desert', 1900, 2780], ['Ridge', 2760, 2980], ['Taiga', 4000, 740],
-     ['Tundra', 4000, 260], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
-     ['Scablands', 700, 1700], ['Savanna', 620, 3900], ['Marsh', 3500, 3560],
-     ['Bamboo', 4450, 1800], ['Cherry', 6300, 2800], ['Bird Town', 4380, 1380],
-     ['Farmyard', 4420, 3200], ['Dog’s Paradise', 3700, 2100], ['Mesa', 880, 2330]].forEach(function (p) {
-      mapLabel(c, p[0], p[1] * sx, p[2] * sy, '#ffffff', 'rgba(38,78,34,0.78)');
-    });
     /* home: a little cottage with a red roof */
     var hx = W.HOUSE.x * sx, hy = W.HOUSE.y * sy;
     c.lineJoin = 'round';
@@ -1448,6 +1492,13 @@
         c.lineTo(q.x + Math.cos(a4) * r4, q.y + Math.sin(a4) * r4);
       }
       c.closePath(); c.fill();
+    });
+    /* v1.134.1: the names of the places last of all (but for Guin), so
+       a dot or a twinkle never hides one */
+    c.font = FONT;
+    c.textAlign = 'center';
+    GG.mapLabelLayout(c, sx, sy).forEach(function (p) {
+      mapLabel(c, p[0], p[1], p[2], '#ffffff', 'rgba(38,78,34,0.78)');
     });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;

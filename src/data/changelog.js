@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.134.0';
+  GG.VERSION = '1.134.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.134.1', title: 'A clearer map',
+      lines: [
+        'With more than sixty things to do, the teal dots on the map had started to sit on top of the names of the places, so Orchard, Cherry, Bird Town, Bamboo and others were hard to read.',
+        'Now each name moves a little out of the way of the dots where there is room, and the names are drawn on top, so every one can be read. A name stays in the same place all day.'
+      ]
+    },
     {
       v: '1.134.0', title: 'The heart rate watch',
       lines: [
