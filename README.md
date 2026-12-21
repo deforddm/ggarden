@@ -3287,6 +3287,19 @@ checks something happens.
   under Materials. Facts from NOAA's JetStream, "The Transfer of Heat
   Energy", and the UCAR Center for Science Education's "Conduction". Test:
   `tests20300/heatmove.js` (outside the repo).
+* **A clearer map, part two (v1.172.1)** - `src/ui/today.js`:
+  `GG.Today.mapDots()` now puts things to do within 30 of each other on the
+  640 by 480 map into one group (each into the first group close enough,
+  in `GG.STATIONS` order; the group's middle is the mean of its places),
+  and moves the groups apart as it used to move single dots;
+  `GG.Today.mapGroups()` gives the groups ({x, y, ks}). `drawMapMarks` in
+  `main.js` draws one teal dot per group with any waiting, 11 across with
+  the number waiting when that is more than one; `atMap` sends her to the
+  waiting one of the tapped group nearest her. About 49 dots for 100
+  things to do; place names with a dot on them 8 to 2. The map's note says
+  what the numbers mean. Test: `tests20310/mapgroups.js` (outside the
+  repo); `tests19760/mapdots.js` and `tests19410/mapgo.js` updated for
+  shared dots.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

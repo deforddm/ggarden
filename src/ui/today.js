@@ -382,9 +382,24 @@
        map's own 640 by 480), if the tap is within 26 of its dot
        (v1.145.1: of where its dot is drawn, see mapDots) */
     atMap: function (mx, my) {
-      var W = GG.World, best = null, bd = 26, at = this.mapDots();
+      var W = GG.World, best = null, bd = 26, at = this.mapDots(), P = GG.Player;
       if (!W) return null;
-      this.waiting().forEach(function (w) {
+      /* v1.172.1: a dot can stand for a few things to do close together;
+         a tap on it goes to whichever of them still waiting is nearest her */
+      var gs = (_dots && _dots.groups) || [], wt = this.waiting(), by = {}, own = {};
+      wt.forEach(function (w) { by[w.k] = w; });
+      gs.forEach(function (g) {
+        var d = Math.hypot(g.x - mx, g.y - my), m = null, md = Infinity;
+        g.ks.forEach(function (k) {
+          own[k] = 1;
+          var w = by[k]; if (!w) return;
+          var e = P ? Math.hypot(w.x - P.x, w.y - P.y) : 0;
+          if (e < md) { md = e; m = w; }
+        });
+        if (m && d < bd) { bd = d; best = m; }
+      });
+      wt.forEach(function (w) {
+        if (own[w.k]) return;
         var q = at[w.k] || [w.x / W.W * 640, w.y / W.H * 480], d = Math.hypot(q[0] - mx, q[1] - my);
         if (d < bd) { bd = d; best = w; }
       });
@@ -393,9 +408,12 @@
     /* v1.145.1: where each thing to do's teal dot goes on the map (in its
        640 by 480): at its own place, but where two dots would overlap,
        each is moved a little apart (never more than 16), so every dot
-       can be seen and tapped. Worked out from every thing to do with a
+       can be seen and tapped (v1.172.1: a few close together share one). Worked out from every thing to do with a
        place, waiting or not, so a dot stays put all day, and worked out
        again only if one of them moves. Keyed by the thing to do. */
+    /* v1.172.1: the dots themselves: where each is drawn (in the map's 640
+       by 480) and which things to do it stands for */
+    mapGroups: function () { this.mapDots(); return (_dots && _dots.groups) || []; },
     mapDots: function () {
       var W = GG.World, L = GG.STATIONS || [], ks = [], ax = [], ay = [], i, j, it, T, p;
       if (!W || !W.W) return {};
@@ -405,7 +423,19 @@
       }
       var key = ks.map(function (k, n) { return k + Math.round(ax[n] * 10) + ',' + Math.round(ay[n] * 10); }).join(';');
       if (_dots && _dots.key === key) return _dots.at;
-      var x = ax.slice(), y = ay.slice(), n = ks.length, D = 20, MOST = 16;
+      /* v1.172.1: with a hundred things to do, the dots crowded the map and
+         hid its names. Things to do that stand close together (within 30 on the map)
+         now share one dot, in the middle of them, which shows how many of
+         them are waiting; each thing to do is in the first group close
+         enough to it, in the order they came */
+      var R = 30, gs = [], g;
+      for (i = 0; i < ks.length; i++) {
+        g = null;
+        for (j = 0; j < gs.length; j++) if (Math.hypot(gs[j].bx - ax[i], gs[j].by - ay[i]) < R) { g = gs[j]; break; }
+        if (!g) gs.push(g = { bx: ax[i], by: ay[i], sx: 0, sy: 0, ks: [] });
+        g.ks.push(ks[i]); g.sx += ax[i]; g.sy += ay[i]; g.bx = g.sx / g.ks.length; g.by = g.sy / g.ks.length;
+      }
+      var n = gs.length, x = gs.map(function (q) { return q.bx; }), y = gs.map(function (q) { return q.by; }), D = 22, MOST = 16;
       for (it = 0; it < 80; it++) {
         var moved = false;
         for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
@@ -416,15 +446,18 @@
           x[i] -= ux * push; y[i] -= uy * push; x[j] += ux * push; y[j] += uy * push; moved = true;
         }
         for (i = 0; i < n; i++) {
-          var mx = x[i] - ax[i], my = y[i] - ay[i], m = Math.sqrt(mx * mx + my * my);
-          if (m > MOST) { x[i] = ax[i] + mx / m * MOST; y[i] = ay[i] + my / m * MOST; }
-          x[i] = Math.max(10, Math.min(630, x[i])); y[i] = Math.max(10, Math.min(470, y[i]));
+          var mx = x[i] - gs[i].bx, my = y[i] - gs[i].by, m = Math.sqrt(mx * mx + my * my);
+          if (m > MOST) { x[i] = gs[i].bx + mx / m * MOST; y[i] = gs[i].by + my / m * MOST; }
+          x[i] = Math.max(12, Math.min(628, x[i])); y[i] = Math.max(12, Math.min(468, y[i]));
         }
         if (!moved) break;
       }
-      var at = {};
-      for (i = 0; i < n; i++) at[ks[i]] = [x[i], y[i]];
-      _dots = { key: key, at: at };
+      var at = {}, groups = [];
+      for (i = 0; i < n; i++) {
+        groups.push({ x: x[i], y: y[i], ks: gs[i].ks });
+        for (j = 0; j < gs[i].ks.length; j++) at[gs[i].ks[j]] = [x[i], y[i]];
+      }
+      _dots = { key: key, at: at, groups: groups };
       return at;
     },
     init: function () {

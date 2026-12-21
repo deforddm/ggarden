@@ -1497,21 +1497,36 @@
     /* v1.90: the things to do near the house still waiting today (the same
        ones Things to do today lists first), each a teal dot with a little
        white sparkle, so she can see where to go next */
-    var dotAt2 = GG.Today && GG.Today.mapDots ? GG.Today.mapDots() : {};
-    (GG.Today && GG.Today.waiting ? GG.Today.waiting() : []).forEach(function (w) {
-      /* (v1.145.1) where its dot goes, a little apart from its neighbours */
-      var q0 = dotAt2[w.k], q = q0 ? { x: q0[0] * c.canvas.width / 640, y: q0[1] * c.canvas.height / 480 } : { x: w.x * sx, y: w.y * sy };
-      c.beginPath(); c.arc(q.x, q.y, 9, 0, Math.PI * 2);
+    /* (v1.145.1) where each dot goes, a little apart from its neighbours;
+       (v1.172.1) things to do close together share one dot, which shows how
+       many of them are waiting when it is more than one */
+    function tealDot(x, y, n) {
+      c.beginPath(); c.arc(x, y, n > 1 ? 11 : 9, 0, Math.PI * 2);
       c.fillStyle = '#22a890'; c.fill();
       c.lineWidth = 2.5; c.strokeStyle = '#ffffff'; c.stroke();
       c.fillStyle = '#ffffff';
+      if (n > 1) {
+        c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.font = '700 14px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
+        c.fillText(String(n), x, y + 1);
+        c.restore();
+        return;
+      }
       c.beginPath();
       for (var sp4 = 0; sp4 < 8; sp4++) {
         var a4 = -Math.PI / 2 + sp4 * Math.PI / 4, r4 = sp4 % 2 ? 1.6 : 5.2;
-        c.lineTo(q.x + Math.cos(a4) * r4, q.y + Math.sin(a4) * r4);
+        c.lineTo(x + Math.cos(a4) * r4, y + Math.sin(a4) * r4);
       }
       shut(c);
+    }
+    var wt2 = GG.Today && GG.Today.waiting ? GG.Today.waiting() : [], wk2 = {}, inGroup = {};
+    wt2.forEach(function (w) { wk2[w.k] = 1; });
+    (GG.Today && GG.Today.mapGroups ? GG.Today.mapGroups() : []).forEach(function (g) {
+      var n = 0;
+      g.ks.forEach(function (k) { inGroup[k] = 1; if (wk2[k]) n++; });
+      if (n) tealDot(g.x * c.canvas.width / 640, g.y * c.canvas.height / 480, n);
     });
+    wt2.forEach(function (w) { if (!inGroup[w.k]) tealDot(w.x * sx, w.y * sy, 1); });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;
     c.fillStyle = 'rgba(255,95,146,0.28)';

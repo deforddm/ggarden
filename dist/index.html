@@ -1735,7 +1735,7 @@ garden is cleared out, ready for the next friend.</p>
 <div class="grow"><b id="menu-progress">0 of 31 bugs found</b><div class="note" id="menu-place"></div></div>
 </div>
 <canvas id="minimap" width="640" height="480"></canvas>
-<div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>. <b style="color:#1d8f7a">Teal dots</b> are things to do near your house that are waiting for you today: tap one to walk there.</div>
+<div class="note" style="text-align:center;margin:2px 0 10px"><span id="map-me">Guin</span> is the pink dot. Home is the little house, the lava tube is the dark arch, and the footbridge is the little plank. Twinkles are today's finds: <b style="color:#3f9a3a">fallen leaves</b>, <b style="color:#c48a00">rocks</b> and <b style="color:#8a5a2c">tracks</b>. <b style="color:#1d8f7a">Teal dots</b> are things to do near your house that are waiting for you today: tap one to walk there. A number on a dot means that many are close together.</div>
 <button class="btn grow" id="menu-favours" style="width:100%;margin-bottom:8px">Favour Board</button>
 <button class="btn grow" id="menu-today" style="width:100%;margin-bottom:8px">Things to do today</button>
 <button class="btn grow" id="menu-notebook" style="width:100%;margin-bottom:8px">My science notebook</button>
@@ -6695,8 +6695,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.172.0';
+GG.VERSION='1.172.1';
 GG.CHANGELOG=[
+{
+v:'1.172.1',title:'A clearer map, part two',
+lines:[
+'With a hundred things to do, the map had a hundred teal dots on it, and they hid the names of the places. Now things to do close together share one dot, with a number on it to say how many are waiting there. Tap it and you go to the nearest one.'
+]
+},
 {
 v:'1.172.0',title:'How does heat travel?',
 lines:[
@@ -97563,14 +97569,28 @@ out.push(pts[far]);ax0=pts[far].x;ay0=pts[far].y;at=far+1;
 return out;
 },
 atMap:function(mx,my){
-var W=GG.World,best=null,bd=26,at=this.mapDots();
+var W=GG.World,best=null,bd=26,at=this.mapDots(),P=GG.Player;
 if(!W)return null;
-this.waiting().forEach(function(w){
+var gs=(_dots&&_dots.groups)||[],wt=this.waiting(),by={},own={};
+wt.forEach(function(w){by[w.k]=w;});
+gs.forEach(function(g){
+var d=Math.hypot(g.x-mx,g.y-my),m=null,md=Infinity;
+g.ks.forEach(function(k){
+own[k]=1;
+var w=by[k];if(!w)return;
+var e=P?Math.hypot(w.x-P.x,w.y-P.y):0;
+if(e<md){md=e;m=w;}
+});
+if(m&&d<bd){bd=d;best=m;}
+});
+wt.forEach(function(w){
+if(own[w.k])return;
 var q=at[w.k]||[w.x/W.W*640,w.y/W.H*480],d=Math.hypot(q[0]-mx,q[1]-my);
 if(d<bd){bd=d;best=w;}
 });
 return best;
 },
+mapGroups:function(){this.mapDots();return(_dots&&_dots.groups)||[];},
 mapDots:function(){
 var W=GG.World,L=GG.STATIONS||[],ks=[],ax=[],ay=[],i,j,it,T,p;
 if(!W||!W.W)return{};
@@ -97580,7 +97600,14 @@ if(p){ks.push(L[i]);ax.push(p.x/W.W*640);ay.push(p.y/W.H*480);}
 }
 var key=ks.map(function(k,n){return k+Math.round(ax[n]*10)+','+Math.round(ay[n]*10);}).join(';');
 if(_dots&&_dots.key===key)return _dots.at;
-var x=ax.slice(),y=ay.slice(),n=ks.length,D=20,MOST=16;
+var R=30,gs=[],g;
+for(i=0;i<ks.length;i++){
+g=null;
+for(j=0;j<gs.length;j++)if(Math.hypot(gs[j].bx-ax[i],gs[j].by-ay[i])<R){g=gs[j];break;}
+if(!g)gs.push(g={bx:ax[i],by:ay[i],sx:0,sy:0,ks:[]});
+g.ks.push(ks[i]);g.sx+=ax[i];g.sy+=ay[i];g.bx=g.sx/g.ks.length;g.by=g.sy/g.ks.length;
+}
+var n=gs.length,x=gs.map(function(q){return q.bx;}),y=gs.map(function(q){return q.by;}),D=22,MOST=16;
 for(it=0;it<80;it++){
 var moved=false;
 for(i=0;i<n;i++)for(j=i+1;j<n;j++){
@@ -97591,15 +97618,18 @@ var push=(D-d)/2+0.01,ux=dx/d,uy=dy/d;
 x[i]-=ux*push;y[i]-=uy*push;x[j]+=ux*push;y[j]+=uy*push;moved=true;
 }
 for(i=0;i<n;i++){
-var mx=x[i]-ax[i],my=y[i]-ay[i],m=Math.sqrt(mx*mx+my*my);
-if(m>MOST){x[i]=ax[i]+mx/m*MOST;y[i]=ay[i]+my/m*MOST;}
-x[i]=Math.max(10,Math.min(630,x[i]));y[i]=Math.max(10,Math.min(470,y[i]));
+var mx=x[i]-gs[i].bx,my=y[i]-gs[i].by,m=Math.sqrt(mx*mx+my*my);
+if(m>MOST){x[i]=gs[i].bx+mx/m*MOST;y[i]=gs[i].by+my/m*MOST;}
+x[i]=Math.max(12,Math.min(628,x[i]));y[i]=Math.max(12,Math.min(468,y[i]));
 }
 if(!moved)break;
 }
-var at={};
-for(i=0;i<n;i++)at[ks[i]]=[x[i],y[i]];
-_dots={key:key,at:at};
+var at={},groups=[];
+for(i=0;i<n;i++){
+groups.push({x:x[i],y:y[i],ks:gs[i].ks});
+for(j=0;j<gs[i].ks.length;j++)at[gs[i].ks[j]]=[x[i],y[i]];
+}
+_dots={key:key,at:at,groups:groups};
 return at;
 },
 init:function(){
@@ -99614,20 +99644,33 @@ var M=k[0];
 if(!M||!M.list||!M.doneToday||!M[k[2]])return;
 M.list().forEach(function(p){if(M[k[2]](p)&&!M.doneToday(p))twinkle(p.x*sx,p.y*sy,k[1]);});
 });
-var dotAt2=GG.Today&&GG.Today.mapDots?GG.Today.mapDots():{};
-(GG.Today&&GG.Today.waiting?GG.Today.waiting():[]).forEach(function(w){
-var q0=dotAt2[w.k],q=q0?{x:q0[0]*c.canvas.width/640,y:q0[1]*c.canvas.height/480}:{x:w.x*sx,y:w.y*sy};
-c.beginPath();c.arc(q.x,q.y,9,0,Math.PI*2);
+function tealDot(x,y,n){
+c.beginPath();c.arc(x,y,n>1?11:9,0,Math.PI*2);
 c.fillStyle='#22a890';c.fill();
 c.lineWidth=2.5;c.strokeStyle='#ffffff';c.stroke();
 c.fillStyle='#ffffff';
+if(n>1){
+c.save();c.textAlign='center';c.textBaseline='middle';
+c.font='700 14px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
+c.fillText(String(n),x,y+1);
+c.restore();
+return;
+}
 c.beginPath();
 for(var sp4=0;sp4<8;sp4++){
 var a4=-Math.PI/2+sp4*Math.PI/4,r4=sp4%2?1.6:5.2;
-c.lineTo(q.x+Math.cos(a4)*r4,q.y+Math.sin(a4)*r4);
+c.lineTo(x+Math.cos(a4)*r4,y+Math.sin(a4)*r4);
 }
 shut(c);
+}
+var wt2=GG.Today&&GG.Today.waiting?GG.Today.waiting():[],wk2={},inGroup={};
+wt2.forEach(function(w){wk2[w.k]=1;});
+(GG.Today&&GG.Today.mapGroups?GG.Today.mapGroups():[]).forEach(function(g){
+var n=0;
+g.ks.forEach(function(k){inGroup[k]=1;if(wk2[k])n++;});
+if(n)tealDot(g.x*c.canvas.width/640,g.y*c.canvas.height/480,n);
 });
+wt2.forEach(function(w){if(!inGroup[w.k])tealDot(w.x*sx,w.y*sy,1);});
 var gx=GG.Player.x*sx,gy=GG.Player.y*sy;
 c.fillStyle='rgba(255,95,146,0.28)';
 c.beginPath();c.arc(gx,gy,15,0,Math.PI*2);c.fill();

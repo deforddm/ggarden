@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.172.0';
+  GG.VERSION = '1.172.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.172.1', title: 'A clearer map, part two',
+      lines: [
+        'With a hundred things to do, the map had a hundred teal dots on it, and they hid the names of the places. Now things to do close together share one dot, with a number on it to say how many are waiting there. Tap it and you go to the nearest one.'
+      ]
+    },
     {
       v: '1.172.0', title: 'How does heat travel?',
       lines: [
