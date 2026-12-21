@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.147.1';
+  GG.VERSION = '1.148.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.148.0', title: 'Which season is it?',
+      lines: [
+        'A new table in the garden: the season window, a round window beside a wheel of the four seasons. Each day three signs show in the window, one at a time: frogspawn, blossom, a queen bumblebee waking up, bright flowers, the longest day, the hottest days, leaves turning, ripe conkers, swallows leaving, a bare tree, frost and ice, or the shortest day.',
+        'Say which season each belongs to, then watch the pointer turn to it while petals, sunshine, falling leaves or snowflakes drift across the window.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the seasons. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.147.1', title: 'Bigger words, part six',
       lines: [

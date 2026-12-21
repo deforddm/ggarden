@@ -2797,3 +2797,19 @@ ul.tips li{margin-bottom:3px}
 #ap-note{margin:0 2px 8px}
 #ap-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #ap-facts li{margin-bottom:4px}
+#ss-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f4ead4;-webkit-user-select:none;user-select:none}
+#ss-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ss-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ss-guess .btn{flex:1 1 30%}
+#ss-guess .btn.wide{flex:1 1 100%}
+#ss-guess .btn.half{flex:1 1 40%}
+#ss-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#ss-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ss-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#ss-pick .btn{flex:1 1 100%}
+#ss-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#ss-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ss-acts .btn{flex:1 1 0}
+#ss-note{margin:0 2px 8px}
+#ss-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#ss-facts li{margin-bottom:4px}

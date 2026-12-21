@@ -2698,6 +2698,22 @@ checks something happens.
   only small text left is jar labels, symbols and the life-cycle strip,
   which is shown at its own size. Test: `tests19800/bigwords.js` (outside
   the repo).
+* **Which season is it? (v1.148.0)** - `src/game/seasonsigns.js`
+  (`GG.SeasonSigns`, on `GG.pickTable`, save key and card `seasonsigns`):
+  a table with a season window, in the garden's 75th table slot. Twelve
+  signs, three for each season (spring: frogspawn, blossom, a queen
+  bumblebee; summer: bright flowers, the longest day, the hottest days;
+  autumn: leaves turning, conkers, swallows leaving; winter: a bare tree,
+  frost, the shortest day); each day three, never all one season. The
+  window shows the sign; a wheel of the seasons with their UK months turns
+  its pointer to the answer while that season's petals, sunshine, leaves
+  or snow drift past. Eight questions, one a day, and seven facts in the
+  notebook under Weather and ice. Facts from Oak National Academy (Signs
+  of spring, summer, autumn and winter), the Woodland Trust (First signs
+  of spring; When are conkers ready), Forestry England (Signs of spring;
+  Autumn wildlife), NASA (June and December solstices) and NASA Space
+  Place (What causes the seasons?). Test: `tests19810/seasonsigns.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

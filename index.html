@@ -1581,6 +1581,23 @@
       <footer><button class="btn primary grow" data-close="screen-appliances">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.148: which season is it (src/game/seasonsigns.js fills it) -->
+  <div class="panel hidden" id="screen-seasonsigns">
+    <div class="sheet">
+      <header><h2>Which season is it?</h2><button class="x" data-close="screen-seasonsigns">&times;</button></header>
+      <div class="body">
+        <canvas id="ss-stage" width="600" height="400"></canvas>
+        <div id="ss-say"></div>
+        <div id="ss-guess" class="hidden"></div>
+        <div id="ss-pick" class="hidden"></div>
+        <div id="ss-acts"></div>
+        <div class="note" id="ss-note"></div>
+        <div class="favhead">Season window</div>
+        <ul id="ss-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-seasonsigns">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2668,6 +2685,7 @@
   <script src="src/game/shapechange.js"></script>
   <script src="src/game/cycles.js"></script>
   <script src="src/game/appliances.js"></script>
+  <script src="src/game/seasonsigns.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
