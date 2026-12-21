@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.140.1';
+  GG.VERSION = '1.141.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.141.0', title: 'The blood\u2019s round trip',
+      lines: [
+        'A new table in the garden: the heart chart, a big picture of her heart, lungs and blood vessels. Each day there are three puzzles about a drop of blood on its trip round the body.',
+        'Say where the drop goes next, to the lungs, back to the heart or out to the body, or which blood vessel carries it: an artery, a vein or a capillary. Then watch it go, picking up oxygen in the lungs and passing it on in a muscle.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the heart and blood. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.140.1', title: 'A smoother title, part five',
       lines: [

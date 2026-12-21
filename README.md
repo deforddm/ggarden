@@ -2552,6 +2552,20 @@ checks something happens.
   a 38 ms moment of the title in the harness; now no table takes more than
   about 11 ms, and every spot is the same (`tests19670/warmfar.js`, outside
   the repo).
+* **The blood's round trip (v1.141.0)** - `src/game/bloodtrip.js`
+  (`GG.BloodTrip`, on `GG.pickTable`, save key and card `bloodtrip`): eight
+  puzzles (`STOPS`): four ask where a drop of blood goes next (`GOES`: to
+  the lungs, back to the heart, out to the body) and four which blood
+  vessel carries it (`TUBES`: artery, vein, capillary). Three a day, both
+  kinds and three different answers. The chart shows the girl's lungs,
+  heart (her right side on the left), vessels (all red: blood is always
+  red) and a leg muscle; once answered the drop runs along its way,
+  turning from low to rich in oxygen in the lungs and back in the muscle,
+  with a lens on the capillaries. +1 a day's three, +1 when all three were
+  right, +1 for one question a day (eight). Card ids `hc-`, in the
+  notebook's animals topic. Sources in the file (Oak National Academy KS2
+  Function of blood vessels; KidsHealth; NLM Circulation Station).
+  `tests19680/bloodtrip.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

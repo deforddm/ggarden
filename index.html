@@ -1462,6 +1462,23 @@
       <footer><button class="btn primary grow" data-close="screen-rocktypes">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.141: the blood's round trip (src/game/bloodtrip.js fills it) -->
+  <div class="panel hidden" id="screen-bloodtrip">
+    <div class="sheet">
+      <header><h2>The blood’s round trip</h2><button class="x" data-close="screen-bloodtrip">&times;</button></header>
+      <div class="body">
+        <canvas id="hc-stage" width="600" height="400"></canvas>
+        <div id="hc-say"></div>
+        <div id="hc-guess" class="hidden"></div>
+        <div id="hc-pick" class="hidden"></div>
+        <div id="hc-acts"></div>
+        <div class="note" id="hc-note"></div>
+        <div class="favhead">Heart chart</div>
+        <ul id="hc-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bloodtrip">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2542,6 +2559,7 @@
   <script src="src/game/inherit.js"></script>
   <script src="src/game/newplants.js"></script>
   <script src="src/game/rocktypes.js"></script>
+  <script src="src/game/bloodtrip.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
