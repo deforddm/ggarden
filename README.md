@@ -3480,6 +3480,15 @@ checks something happens.
   and space. Facts from the Soil Science Society of America's Soils 4
   Teachers ("Soil Horizons") and the USDA NRCS booklet "From the Surface
   Down". Test: `tests20460/soillayers.js` (outside the repo).
+* **A smaller game, part twenty-two (v1.180.1)** - `tests/build.js`:
+  `bare()` now runs a line on into the next when it ends with `;`, `{`,
+  `,`, `(`, `[` or `:`, or with `}` just before a line that starts with
+  `}`, `)`, `]`, `,` or `;` (never where the browser would add a missing
+  semicolon), and drops the `0` of a number like `0.5` (not after `?`).
+  The one-file pages go from about 98,000 lines to 9,000 and 4.48 MB to
+  4.37 MB. `src/game/deserts.js`: the coast card's Tropic label is 16 px.
+  Test: `tests20470/joined.js` (outside the repo) parses every script
+  squeezed the old way and the new way and finds the same tree in all 213.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

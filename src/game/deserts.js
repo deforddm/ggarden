@@ -229,7 +229,7 @@
         c.fillStyle = SAND2; for (i = 0; i < 8; i++) circ(c, 260 + (i * 47) % 130, 70 + (i * 61) % 240, 6);
         for (i = 0; i < 4; i++) { u = ((play ? t * 0.35 : 0) + i / 4) % 1; y = 320 - u * 270; x = 160 + Math.sin(y * 0.02) * 10; arrow(c, x, y + 30, x, y, 'rgba(140,220,255,0.95)', 5); }
         nib(c, 'rgba(255,255,255,0.5)', 1.5); c.setLineDash([6, 6]); sline(c, 10, 140, 410, 140); c.setLineDash([]);
-        c.fillStyle = 'rgba(255,255,255,0.85)'; cfont(c, '700 14px Nunito, sans-serif'); c.fillText('Tropic', 60, 132);
+        c.fillStyle = 'rgba(255,255,255,0.85)'; cfont(c, '700 16px Nunito, sans-serif'); c.fillText('Tropic', 60, 132);
         if (play) { c.fillStyle = 'rgba(220,245,255,' + e.toFixed(3) + ')'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText('cold current', 90, 240); c.fillStyle = 'rgba(90,60,20,' + e.toFixed(3) + ')'; c.fillText('west coast', 300, 318); }
         break;
       case 'fog':

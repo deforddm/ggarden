@@ -28,6 +28,11 @@ const CACHE_NAME = 'guins-garden-v' + VERSION;
    start and end of lines, never anything inside a string or a regular
    expression, and keeps every line break where code was, so the code is
    exactly the same. If it cannot read a file it leaves that file as it is. */
+/* v1.180.1: and most line breaks too: a line that ends with ; { , ( [ or :
+   (or } just before a line that starts with } ) ] , or ;) runs on into the
+   next one, which is never where the browser adds a missing semicolon, and a
+   0 before a decimal point goes (0.5 is .5). The browser builds exactly the
+   same program from it (tests20470/joined.js compares every script's tree). */
 /* v1.129.1: and the spaces inside a line too, except where they are
    needed: between two words (var x, return a, in, typeof), between two
    pluses, two minuses or two slashes (a + +b, a - -b), and between a
@@ -72,6 +77,7 @@ function bare(src) {
         line += src.slice(i, j); i = j; continue;
       }
     }
+    if (c === '0' && d === '.' && /[0-9]/.test(src[i + 2] || '') && !/[\w$.?\\\u0080-\uffff]/.test(line.charAt(line.length - 1))) { i++; continue; }
     if (c === ' ' || c === '\t') {
       j = i; while (j < n && (src[j] === ' ' || src[j] === '\t')) j++;
       if (keep(line.charAt(line.length - 1), src[j], src[j + 1])) line += ' ';
@@ -80,7 +86,12 @@ function bare(src) {
     line += c; i++;
   }
   nl();
-  return out.join('\n') + '\n';
+  var r = out[0] || '';
+  for (var k = 1; k < out.length; k++) {
+    var e = r.charAt(r.length - 1), f = out[k].charAt(0);
+    r += (/[;{,(\[:]/.test(e) || (e === '}' && /[})\],;]/.test(f)) ? '' : '\n') + out[k];
+  }
+  return r + '\n';
 }
 function bareOr(s, name) {
   try { return bare(s); } catch (e) { console.warn('kept ' + name + ' as it is: ' + e.message); return s; }

@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.180.0';
+  GG.VERSION = '1.180.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.180.1', title: 'A smaller game, part twenty-two',
+      lines: [
+        'The one-file copy of the game had grown past 4.4 MB with all the new tables. Now most of its lines run on into the next one, and numbers like 0.5 are written .5, so it is about 110 KB smaller (4.48 MB to 4.37 MB). The computer reads exactly the same game from it.',
+        'The word Tropic on the desert table\u2019s coast card is a little bigger, like the other words on the cards.'
+      ]
+    },
     {
       v: '1.180.0', title: 'Which layer of soil?',
       lines: [
