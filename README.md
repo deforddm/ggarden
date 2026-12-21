@@ -2985,6 +2985,18 @@ checks something happens.
   National Academy (KS2 science: everyday examples of changing state,
   everyday examples of evaporation and condensation, changing state from
   liquid to gas). Test: `tests20040/statechange.js` (outside the repo).
+* **Ready sooner, part four (v1.159.1)** - `src/core/util.js`
+  (`GG.warmSpots`): each spot's kind of ground is looked at first, and a
+  spot on ground the list does not allow is ruled out at once (as a
+  table's own look rules it out, before the props), counting as a fifth
+  of a whole answer towards a moment's share, as does an answer copied
+  from the farther ring for farW5a. A moment's share of the further spots
+  is 800 whole answers or 4000 quick looks, no more work than the busiest
+  moment did before, and the clock is checked by share used. Every
+  answer in every list the same; 97 moments to answer them all instead
+  of 144; after 3 s on the title every table is ready 131 frames into the
+  garden instead of 156 (0.5 s: 184 instead of 232). Test:
+  `tests20050/quicklook.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -412,11 +412,25 @@
      They are quicker to answer, so three times as many a moment. ms: stop
      for this moment once that long has gone (the answers do not depend on
      how many are done each moment) */
+  /* v1.159.1: most of these spots are on ground no table stands on (from
+     the plant-parts table on, three in every four of the farther ones), and
+     the kind of ground is the first thing worth asking: it takes about a
+     fifth of the time a whole answer takes. So each spot's ground is looked
+     at first, a spot on the wrong ground is ruled out straight away (just
+     as a table's own look rules it out, before the props), and such a look
+     counts as a fifth of an answer towards this moment's share, as does
+     an answer copied from the farther ring (farW5a). A moment's share of
+     the further spots is now 800 whole answers or 4000 quick looks, no
+     more work than the busiest moment did before. A moment still stops
+     once its time is up, now checked by the share used, so a run of quick
+     looks checks the clock as often as a run of whole answers. Every answer
+     is the very one it was. */
   GG.warmSpots = function (W, n, ms) {
     var H = W && W.HOUSE;
     if (!H || !W.props) return false;
-    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0, quick = 0;
+    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0, quick = 0, tn = 0, bv;
     var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
+    var gbv = function () { return bv; };
     while (st.job < WARM_JOBS.length) {
       var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
       var five = kind === 'farW5a', far = five || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
@@ -425,10 +439,10 @@
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
       var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : far ? GG.fartherRing() : GG.farRing();
-      var okb = five ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined;
+      var okb = five ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
       if (!hadRing) { st.ring = st.job; return true; }
       if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, okb); return true; }
-      var lo = 0, hi = R.n;
+      var lo = 0, hi = R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;
       if (kind === 'ringW') { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
       if (st.i < lo) st.i = lo;
       var RB = kind === 'ringW' ? GG.ringBioKnown(W) : null;
@@ -436,29 +450,35 @@
         var k = st.i;
         if (L[k] !== undefined) continue;
         if (RB && RB[k] !== undefined && !TB_OKB[RB[k]]) continue;
-        if (done >= (far ? n * 3 : n) || (now && (done & (five ? 7 : 31)) === (five ? 7 : 31) && now() - t0 > ms)) return true;
-        var x, y, bm;
-        if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; bm = ringBm(W, k); }
-        else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; bm = placeBm(W, x, y); }
+        /* the share used: five for a whole answer, one for a quick look */
+        var w = done * 5 + quick;
+        if (w >= cap) return true;
+        if (now && w >= tn) { tn = w + (five ? 40 : 160); if (w && now() - t0 > ms) return true; }
+        var x, y;
+        if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; }
+        else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; }
         /* (v1.146.1) a spot past the edge of the world is ruled out in no
            time, so it does not count towards this moment's share */
         if (far && (x < edge || y < edge || x > W.W - edge || y > W.H - edge)) { L[k] = null; continue; }
-        if (five) {
-          /* a look at the ground counts as half an answer towards this moment's share */
-          quick++;
-          if (done + (quick >> 1) >= n * 3 || (now && (quick & 63) === 63 && now() - t0 > ms)) return true;
-          var s4 = sameAs4(W, KN, k, x, y); if (s4 !== undefined) { L[k] = s4; continue; }
+        bv = undefined;
+        if (five && A2) {
+          /* (as sameAs4) the farther ring's answer, where only the kinds of
+             ground differ: a place there is a place here, and a spot ruled
+             out there on ground allowed there is ruled out here too */
+          var v = A2[k];
+          if (v) { L[k] = v; quick++; continue; }
+          if (v === null) { bv = W.biomeAt(x, y); if (TB_OKB4[bv]) { L[k] = null; quick++; continue; } }
         }
+        if (bv === undefined) bv = kind === 'ringW' ? GG.ringBiome(W, k) : W.biomeAt(x, y);
+        if (!OKB[bv]) { L[k] = null; quick++; continue; }
         done++;
         if (!still) still = kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, okb) : GG.spotStillFn(W, true);
-        L[k] = still(x, y, bm);
+        L[k] = still(x, y, gbv);
       }
       st.job++; st.i = -1;
     }
     return false;
   };
-  function ringBm(W, k) { return function () { return GG.ringBiome(W, k); }; }
-  function placeBm(W, x, y) { return function () { return W.biomeAt(x, y); }; }
   /* v1.124.2: the first table of things to do she is standing at, if any */
   GG.tableNear = function (P) {
     var L = GG.STATIONS;

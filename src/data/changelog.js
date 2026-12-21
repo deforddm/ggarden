@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.159.0';
+  GG.VERSION = '1.159.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.159.1', title: 'Ready sooner, part four',
+      lines: [
+        'If you press Play straight away, the tables in the garden now all find their places sooner. The game looks at the kind of ground at each spot first, and most spots far from the house are on ground no table stands on, so it rules those out quickly and moves on. Every table stands just where it did.'
+      ]
+    },
     {
       v: '1.159.0', title: 'Which change of state?',
       lines: [

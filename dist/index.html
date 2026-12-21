@@ -4303,18 +4303,19 @@ return TB_OKB4[W.biomeAt(x,y)]?null:undefined;
 GG.warmSpots=function(W,n,ms){
 var H=W&&W.HOUSE;
 if(!H||!W.props)return false;
-var KN=GG.spotSharedLists(W),st=KN._warm||(KN._warm={job:0,i:-1}),done=0,quick=0;
+var KN=GG.spotSharedLists(W),st=KN._warm||(KN._warm={job:0,i:-1}),done=0,quick=0,tn=0,bv;
 var now=ms&&typeof performance!=='undefined'&&performance.now?function(){return performance.now();}:null,t0=now?now():0;
+var gbv=function(){return bv;};
 while(st.job<WARM_JOBS.length){
 var kind=WARM_JOBS[st.job],L=KN[kind]||(KN[kind]=[]),still=null;
 var five=kind==='farW5a',far=five||kind==='farW2'||kind==='farW2b'||kind==='farW3'||kind==='farW4',edge=kind==='farW2'?120:240;
 if(st.ready!==st.job&&done>0)return true;
 var hadRing=st.ring===st.job;
 var R=kind==='ringW'?GG.houseRing():kind==='outerW'?GG.outerRing():kind==='farW'?GG.farRing():kind==='farW3'?GG.farthestRing():kind==='farW4'?GG.edgeRing():far?GG.fartherRing():GG.farRing();
-var okb=five?TB_OKB5:far&&kind!=='farW2'?TB_OKB4:undefined;
+var okb=five?TB_OKB5:far&&kind!=='farW2'?TB_OKB4:undefined,OKB=okb||TB_OKB;
 if(!hadRing){st.ring=st.job;return true;}
 if(st.ready!==st.job){st.ready=st.job;GG.spotStillFn(W,kind==='farW2'||far?2:true,okb);return true;}
-var lo=0,hi=R.n;
+var lo=0,hi=R.n,cap=far?n*10:n*5,A2=five?KN.farW2b:null;
 if(kind==='ringW'){var sp=GG.ringSpan(R,360,1100);lo=sp[0];hi=sp[1];}
 if(st.i<lo)st.i=lo;
 var RB=kind==='ringW'?GG.ringBioKnown(W):null;
@@ -4322,26 +4323,29 @@ for(;st.i<hi;st.i++){
 var k=st.i;
 if(L[k]!==undefined)continue;
 if(RB&&RB[k]!==undefined&&!TB_OKB[RB[k]])continue;
-if(done>=(far?n*3:n)||(now&&(done&(five?7:31))===(five?7:31)&&now()-t0>ms))return true;
-var x,y,bm;
-if(kind==='ringW'){x=H.x+R[k][1];y=H.y+R[k][2];bm=ringBm(W,k);}
-else{x=H.x+R.dx[k];y=H.y+R.dy[k];bm=placeBm(W,x,y);}
+var w=done*5+quick;
+if(w>=cap)return true;
+if(now&&w>=tn){tn=w+(five?40:160);if(w&&now()-t0>ms)return true;}
+var x,y;
+if(kind==='ringW'){x=H.x+R[k][1];y=H.y+R[k][2];}
+else{x=H.x+R.dx[k];y=H.y+R.dy[k];}
 if(far&&(x<edge||y<edge||x>W.W-edge||y>W.H-edge)){L[k]=null;continue;}
-if(five){
-quick++;
-if(done+(quick>>1)>=n*3||(now&&(quick&63)===63&&now()-t0>ms))return true;
-var s4=sameAs4(W,KN,k,x,y);if(s4!==undefined){L[k]=s4;continue;}
+bv=undefined;
+if(five&&A2){
+var v=A2[k];
+if(v){L[k]=v;quick++;continue;}
+if(v===null){bv=W.biomeAt(x,y);if(TB_OKB4[bv]){L[k]=null;quick++;continue;}}
 }
+if(bv===undefined)bv=kind==='ringW'?GG.ringBiome(W,k):W.biomeAt(x,y);
+if(!OKB[bv]){L[k]=null;quick++;continue;}
 done++;
 if(!still)still=kind==='farW2'?GG.spotStillFn(W,2):far?GG.spotStillFn(W,2,okb):GG.spotStillFn(W,true);
-L[k]=still(x,y,bm);
+L[k]=still(x,y,gbv);
 }
 st.job++;st.i=-1;
 }
 return false;
 };
-function ringBm(W,k){return function(){return GG.ringBiome(W,k);};}
-function placeBm(W,x,y){return function(){return W.biomeAt(x,y);};}
 GG.tableNear=function(P){
 var L=GG.STATIONS;
 for(var i=0;i<L.length;i++){var T=GG[L[i]];if(T&&T.near&&T.near(P))return T;}
@@ -6290,8 +6294,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.159.0';
+GG.VERSION='1.159.1';
 GG.CHANGELOG=[
+{
+v:'1.159.1',title:'Ready sooner, part four',
+lines:[
+'If you press Play straight away, the tables in the garden now all find their places sooner. The game looks at the kind of ground at each spot first, and most spots far from the house are on ground no table stands on, so it rules those out quickly and moves on. Every table stands just where it did.'
+]
+},
 {
 v:'1.159.0',title:'Which change of state?',
 lines:[
