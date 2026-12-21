@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.159.1';
+  GG.VERSION = '1.160.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.160.0', title: 'Renewable or not?',
+      lines: [
+        'A new table in the garden: an energy sources table.',
+        'Each day three cards come up: solar panels, a wind turbine, a dam, hot springs, a log pile, coal, an oil pump, a gas pipeline, a nuclear power station and a petrol pump. Say whether each is renewable or non-renewable, then watch a gauge show how much is left.'
+      ]
+    },
     {
       v: '1.159.1', title: 'Ready sooner, part four',
       lines: [

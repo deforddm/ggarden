@@ -2997,6 +2997,19 @@ checks something happens.
   of 144; after 3 s on the title every table is ready 131 frames into the
   garden instead of 156 (0.5 s: 184 instead of 232). Test:
   `tests20050/quicklook.js` (outside the repo).
+* **Renewable or not? (v1.160.0)** - `src/game/renew.js` (`GG.Renew`,
+  on `GG.pickTable`, save key and card `renew`): an energy sources table,
+  in the garden's 87th table slot. Ten cards, five renewable (solar
+  panels, wind turbine, dam, hot springs, log pile) and five non-renewable
+  (coal, oil pump, gas pipeline, nuclear power station, petrol pump);
+  each day three, never all one answer. Each scene shows the source at
+  work, and a gauge at the side shows how much is left: topped up again
+  for a renewable source, running down for the others. Eight questions,
+  one a day, and ten facts in the notebook under Electricity. Facts from
+  the U.S. Energy Information Administration's Energy Kids pages (energy
+  sources, nonrenewable sources, geothermal, hydropower, wind, biomass,
+  coal, oil, natural gas, uranium) and its Energy Explained page on solar.
+  Test: `tests20060/renew.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

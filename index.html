@@ -1785,6 +1785,23 @@
       <footer><button class="btn primary grow" data-close="screen-statechange">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.160: renewable or not? (src/game/renew.js fills it) -->
+  <div class="panel hidden" id="screen-renew">
+    <div class="sheet">
+      <header><h2>Renewable or not?</h2><button class="x" data-close="screen-renew">&times;</button></header>
+      <div class="body">
+        <canvas id="rn-stage" width="600" height="400"></canvas>
+        <div id="rn-say"></div>
+        <div id="rn-guess" class="hidden"></div>
+        <div id="rn-pick" class="hidden"></div>
+        <div id="rn-acts"></div>
+        <div class="note" id="rn-note"></div>
+        <div class="favhead">Energy sources</div>
+        <ul id="rn-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-renew">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2884,6 +2901,7 @@
   <script src="src/game/machines.js"></script>
   <script src="src/game/awake.js"></script>
   <script src="src/game/statechange.js"></script>
+  <script src="src/game/renew.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
