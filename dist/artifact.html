@@ -5247,7 +5247,7 @@ GG.readyPrefound=function(){
 var L=GG.STATIONS,n=0;
 for(var i=0;i<L.length;i++){
 var T=GG[L[i]];
-if(!T||!T._prefound)break;
+if(!T||!(T._prefound||(T.spotReady&&T.spotReady())))break;
 if(T.spotReady&&!T.spotReady()){T._ticks=1e9;n++;}
 }
 if(n&&GG.stampFresh)GG.stampFresh();
@@ -7201,8 +7201,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.139.0';
+GG.VERSION='1.139.1';
 GG.CHANGELOG=[
+{
+v:'1.139.1',title:'Ready sooner',
+lines:[
+'Going straight into the garden from the title, without waiting there, the things to do still had to come ready one at a time, each on its own turn. With so many now, the last of them took more than half a minute to show on the map and the list.',
+'Now, if she goes in early, the game works out where the rest stand while she plays, a little on each quiet moment. All of them are ready within about five seconds, each in exactly the same place as before.'
+]
+},
 {
 v:'1.139.0',title:'New plants from old',
 lines:[
@@ -92691,6 +92698,7 @@ function(W){return!!(GG.warmSpots&&GG.warmSpots(W,400));},
 function(){return!!(GG.prefindStations&&GG.prefindStations());}
 ];
 var _workAvg=8;
+var _findT=0;
 function loop(now){
 requestAnimationFrame(loop);
 var _gap=now-lastTime;
@@ -92736,6 +92744,11 @@ if(!paused&&scene==='world'&&GG.World.prewarm&&dt<0.034&&_spare){
 var pdx=lastCamX===null?0:cam.x-lastCamX,pdy=lastCamY===null?0:cam.y-lastCamY;
 lastCamX=cam.x;lastCamY=cam.y;
 GG.World.prewarm(cam,GG.view.w,GG.view.h,pdx,pdy);
+}
+if(!paused&&scene==='world'&&_spare&&GG.prefindStations&&(GG._prefound|0)<GG.STATIONS.length&&++_findT>=4){
+_findT=0;
+GG.prefindStations();
+if(GG.readyPrefound)GG.readyPrefound();
 }
 setText($('chip-time'),(GG.view.cssW<400?'':'Day '+GG.Time.day+' · ')+GG.Time.label()+
 (GG.Time.rain?' ☔':(GG.Time.snow?' ❄':'')));

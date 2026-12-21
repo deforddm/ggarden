@@ -319,7 +319,8 @@
     var L = GG.STATIONS, n = 0;
     for (var i = 0; i < L.length; i++) {
       var T = GG[L[i]];
-      if (!T || !T._prefound) break;
+      /* (v1.139.1) one already ready by its own turn counts as found too */
+      if (!T || !(T._prefound || (T.spotReady && T.spotReady()))) break;
       if (T.spotReady && !T.spotReady()) { T._ticks = 1e9; n++; }
     }
     if (n && GG.stampFresh) GG.stampFresh();

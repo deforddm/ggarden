@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.139.0';
+  GG.VERSION = '1.139.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.139.1', title: 'Ready sooner',
+      lines: [
+        'Going straight into the garden from the title, without waiting there, the things to do still had to come ready one at a time, each on its own turn. With so many now, the last of them took more than half a minute to show on the map and the list.',
+        'Now, if she goes in early, the game works out where the rest stand while she plays, a little on each quiet moment. All of them are ready within about five seconds, each in exactly the same place as before.'
+      ]
+    },
     {
       v: '1.139.0', title: 'New plants from old',
       lines: [

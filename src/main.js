@@ -1796,6 +1796,7 @@
 
   /* ---------- loop ---------- */
   var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
+  var _findT = 0;   // v1.139.1: frames since the last place worked out in the garden
   function loop(now) {
     requestAnimationFrame(loop);
     /* v1.93.1: a screen that refreshes 120 times a second (or more) asks
@@ -1871,6 +1872,18 @@
       var pdx = lastCamX === null ? 0 : cam.x - lastCamX, pdy = lastCamY === null ? 0 : cam.y - lastCamY;
       lastCamX = cam.x; lastCamY = cam.y;
       GG.World.prewarm(cam, GG.view.w, GG.view.h, pdx, pdy);
+    }
+    /* v1.139.1: if she went into the garden before the title had worked
+       out where every thing to do stands (GG.prefindStations), the rest
+       are worked out here, one every few frames and only on a frame with
+       time to spare, in the same order and from the same things, so each
+       stands exactly where it would have. Each is ready as soon as it is
+       found, instead of waiting its own turn (up to half a minute or more
+       for the newest, now that there are so many). */
+    if (!paused && scene === 'world' && _spare && GG.prefindStations && (GG._prefound | 0) < GG.STATIONS.length && ++_findT >= 4) {
+      _findT = 0;
+      GG.prefindStations();
+      if (GG.readyPrefound) GG.readyPrefound();
     }
 
     setText($('chip-time'), (GG.view.cssW < 400 ? '' : 'Day ' + GG.Time.day + ' · ') + GG.Time.label() +

@@ -2520,6 +2520,14 @@ checks something happens.
   file (Oak National Academy KS2 Asexual reproduction in plants; Plants from
   cuttings; RHS growing guides). `tests19640/newplants.js` (outside the
   repo).
+* **Ready sooner (v1.139.1)** - if she presses Play before the title has
+  worked out every thing to do's place (`GG.prefindStations`, v1.79.1),
+  the main loop goes on with it in the garden: one table every four frames,
+  only on a frame with time to spare (`_spare`), then `GG.readyPrefound`,
+  which now also counts a table already ready by its own turn as found. The
+  same order and the same rules, so every spot is the same; from a 0.5 s
+  look at the title all 67 are ready in 268 frames instead of 2025.
+  `tests19650/readygarden.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
