@@ -15,9 +15,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.178.0';
+  GG.VERSION = '1.178.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.178.1', title: 'Names that never sit on each other',
+      lines: [
+        'On the map, the names Orchard and Cherry had ended up on top of each other, so you could not read either one. Now a name moves out of the way of another name before it moves out of the way of a dot, and any name still sitting on another one looks again for a clear spot once all the others are in place. No two names on the map overlap now.'
+      ]
+    },
     {
       v: '1.178.0', title: 'Which kind of desert?',
       lines: [

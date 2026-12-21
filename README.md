@@ -3433,6 +3433,15 @@ checks something happens.
   under Earth and space. Facts from the US Geological Survey's "Deserts:
   Geology and Resources" (its page on the types of deserts). Test:
   `tests20420/deserts.js` (outside the repo).
+* **Names that never sit on each other (v1.178.1)** - `GG.mapLabelLayout`
+  in `src/main.js`: another name's box counts 50 against a spot (it was 2),
+  so a name gives way to a name before a dot; and after the first pass, up
+  to three rounds where each name that still touches something looks again
+  with every other name in place (`place`, `put`, `covers(x, y, w,
+  skip)`). Orchard and Cherry had overlapped since 1.172.1 grouped the teal
+  dots. Tests: `tests19550/maplabels.js` passes again, and
+  `tests20430/maplabels2.js` counts names under the teal dots as they are
+  drawn now (3) and checks no two names overlap (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

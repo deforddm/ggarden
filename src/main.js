@@ -1375,7 +1375,9 @@
   var _mapLay = null;
   GG.mapLabelLayout = function (c, sx, sy) {
     var W = GG.World, L = GG.STATIONS, marks = [], i, j;
-    /* (v1.145.1) each teal dot where it is drawn, moved off its neighbours (today.js, mapDots) */
+    /* (v1.145.1) each teal dot where it is drawn (today.js, mapDots); since
+       v1.172.1 things to do close together share one, so a shared dot is
+       counted once for each of them, and a crowded one is kept clearer */
     var dotAt = GG.Today && GG.Today.mapDots ? GG.Today.mapDots() : {}, ds = c.canvas.width / 640;
     for (i = 0; i < L.length; i++) { var T = GG[L[i]], p = T && T.spotReady && T.spotReady() && T.spot ? T.spot() : null; if (p) { var q0 = dotAt[L[i]]; marks.push(q0 ? [q0[0] * ds, q0[1] * c.canvas.height / 480, 12] : [p.x * sx, p.y * sy, 12]); } }
     (W.telescopes || []).forEach(function (t) { marks.push([t.x * sx, t.y * sy, 14]); });
@@ -1386,24 +1388,42 @@
     var key = marks.map(function (m) { return Math.round(m[0]) + ',' + Math.round(m[1]); }).join(';') + '|' + widths.join(',') + '|' + c.canvas.width;
     if (_mapLay && _mapLay.key === key) return _mapLay.out;
     var cw = c.canvas.width, ch = c.canvas.height, boxes = [], out = [];
-    function covers(x, y, w) {
+    function covers(x, y, w, skip) {
       var n = 0, x0 = x - w / 2 - 3, x1 = x + w / 2 + 3, y0 = y - 18, y1 = y + 6;
       for (var k = 0; k < marks.length; k++) {
         var m = marks[k], bx = Math.max(x0, Math.min(m[0], x1)), by = Math.max(y0, Math.min(m[1], y1));
         if ((m[0] - bx) * (m[0] - bx) + (m[1] - by) * (m[1] - by) < m[2] * m[2]) n++;
       }
-      for (k = 0; k < boxes.length; k++) { var b = boxes[k]; if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) n += 2; }
+      /* (v1.178.1) another name in the way counts far more than a dot */
+      for (k = 0; k < boxes.length; k++) { var b = boxes[k]; if (k !== skip && b && x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) n += 50; }
       return n;
     }
-    for (i = 0; i < MAP_NAMES.length; i++) {
+    function place(i, skip) {
       var w = widths[i], hx = MAP_NAMES[i][1] * sx, hy = MAP_NAMES[i][2] * sy, best = null, bn = 1e9;
       for (j = 0; j < MAP_NUDGE.length; j++) {
         var x = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, hx + MAP_NUDGE[j][0])), y = Math.max(20, Math.min(ch - 8, hy + MAP_NUDGE[j][1]));
-        var n = covers(x, y, w);
+        var n = covers(x, y, w, skip);
         if (n < bn) { bn = n; best = [x, y]; if (!n) break; }
       }
-      out.push([MAP_NAMES[i][0], best[0], best[1]]);
-      boxes.push([best[0] - w / 2 - 3, best[1] - 18, best[0] + w / 2 + 3, best[1] + 6]);
+      return [best, bn];
+    }
+    function put(i, at) {
+      var w = widths[i];
+      out[i] = [MAP_NAMES[i][0], at[0], at[1]];
+      boxes[i] = [at[0] - w / 2 - 3, at[1] - 18, at[0] + w / 2 + 3, at[1] + 6];
+    }
+    for (i = 0; i < MAP_NAMES.length; i++) put(i, place(i, -1)[0]);
+    /* (v1.178.1) where a name still had to sit on another, each name in
+       turn looks again with all the others in place, a few times over */
+    for (var round = 0; round < 3; round++) {
+      var moved = 0;
+      for (i = 0; i < MAP_NAMES.length; i++) {
+        var now = covers(out[i][1], out[i][2], widths[i], i);
+        if (!now) continue;
+        var pl = place(i, i);
+        if (pl[1] < now) { put(i, pl[0]); moved++; }
+      }
+      if (!moved) break;
     }
     _mapLay = { key: key, out: out };
     return out;
