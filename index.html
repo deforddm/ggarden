@@ -1445,6 +1445,23 @@
       <footer><button class="btn primary grow" data-close="screen-newplants">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.140: three kinds of rock (src/game/rocktypes.js fills it) -->
+  <div class="panel hidden" id="screen-rocktypes">
+    <div class="sheet">
+      <header><h2>Three kinds of rock</h2><button class="x" data-close="screen-rocktypes">&times;</button></header>
+      <div class="body">
+        <canvas id="rt-stage" width="600" height="400"></canvas>
+        <div id="rt-say"></div>
+        <div id="rt-guess" class="hidden"></div>
+        <div id="rt-pick" class="hidden"></div>
+        <div id="rt-acts"></div>
+        <div class="note" id="rt-note"></div>
+        <div class="favhead">Rock shelf</div>
+        <ul id="rt-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-rocktypes">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2524,6 +2541,7 @@
   <script src="src/game/pushpull.js"></script>
   <script src="src/game/inherit.js"></script>
   <script src="src/game/newplants.js"></script>
+  <script src="src/game/rocktypes.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

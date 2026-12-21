@@ -2528,6 +2528,20 @@ checks something happens.
   same order and the same rules, so every spot is the same; from a 0.5 s
   look at the title all 67 are ready in 268 frames instead of 2025.
   `tests19650/readygarden.js` (outside the repo).
+* **Three kinds of rock (v1.140.0)** - `src/game/rocktypes.js`
+  (`GG.RockTypes`, on `GG.pickTable`, save key and card `rocktypes`): ten
+  rocks (`ROCKS`: granite, basalt, obsidian and pumice igneous; sandstone,
+  limestone and chalk sedimentary; marble, slate and gneiss metamorphic)
+  and three answers (`KINDS`). Three a day, one of each kind. Once answered
+  the left of the card shows how it was made (magma cooling underground,
+  lava cooling on a volcano, sediment settling in water and pressed, or the
+  older rock squeezed and heated into the new one). +1 a day's three, +1
+  when all three were right, +1 for one question a day (eight). Card ids
+  `rt-`, in the notebook's Earth and space topic. Sources in the file (Oak
+  National Academy KS2 How can we identify different types of rock?; BGS
+  Rocks and minerals; Wellcome Explorify; RGS A guide to rock types;
+  geology.com chalk and gneiss). `tests19660/rocktypes.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

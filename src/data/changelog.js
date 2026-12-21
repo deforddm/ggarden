@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.139.1';
+  GG.VERSION = '1.140.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.140.0', title: 'Three kinds of rock',
+      lines: [
+        'A new table in the garden: the rock shelf. Each day three rocks come down from it, one at a time: granite, basalt, obsidian, pumice, sandstone, limestone, chalk, marble, slate or gneiss.',
+        'Look at each rock and say what kind it is: igneous, sedimentary or metamorphic. Then watch how it was made, from lava or magma cooling, from layers pressed together, or from an older rock changed by heat and pressure.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about rocks. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.139.1', title: 'Ready sooner',
       lines: [
