@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.158.1';
+  GG.VERSION = '1.159.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.159.0', title: 'Which change of state?',
+      lines: [
+        'A new table in the garden: a chart of solids, liquids and gases.',
+        'Each day three cards come up: a candle, a snowman in the sun, a pond freezing over, wet washing on a line, a steamy mirror, and more. Say whether it is melting, freezing, evaporating or condensing, then watch the change happen and its arrow light up on the chart.'
+      ]
+    },
     {
       v: '1.158.1', title: 'A smoother title, part seven',
       lines: [

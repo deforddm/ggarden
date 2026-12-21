@@ -2972,6 +2972,19 @@ checks something happens.
   in the box in front of the spot, instead of before it. The same answer
   for every spot; on the title about 120 thousand of these tests instead
   of 1.07 million. Test: `tests20030/smoother7.js` (outside the repo).
+* **Which change of state? (v1.159.0)** - `src/game/statechange.js`
+  (`GG.StateChange`, on `GG.pickTable`, save key and card `statechange`):
+  a chart of solid, liquid and gas, in the garden's 86th table slot.
+  Twelve cards, three for each change (melting: candle, snowman, dripping
+  icicles; freezing: lava to rock, pond, growing icicles; evaporating:
+  washing line, puddle, sinking pond; condensing: steamy mirror, bathroom
+  wall, glasses); each day three, never all one answer. Each scene shows
+  the change happening, and the chart at the side lights up its arrow.
+  Eight questions, one a day (one on where a dried-up puddle's water has
+  gone), and eight facts in the notebook under Materials. Facts from Oak
+  National Academy (KS2 science: everyday examples of changing state,
+  everyday examples of evaporation and condensation, changing state from
+  liquid to gas). Test: `tests20040/statechange.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
