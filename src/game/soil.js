@@ -570,7 +570,7 @@
         /* labels and, once measured, the marks */
         if (v.stage === 'done' || (J && e >= CLAY)) {
           var M = this.marks(Pl), yy = JBOT - 4, ly = 1e9;
-          c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'left';
+          c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'left';
           for (i = 0; i < 3; i++) {
             var hh = hs[i];
             /* each name beside its layer, but never on top of the one below */
@@ -593,7 +593,7 @@
         c.fillStyle = 'rgba(255,252,240,0.92)'; ell(c, 470, 120, 56, 56);
         c.strokeStyle = 'rgba(120,90,60,0.3)'; c.lineWidth = 10; c.beginPath(); c.arc(470, 120, 42, 0, TAU); c.stroke();
         c.strokeStyle = '#7aa95a'; c.beginPath(); c.arc(470, 120, 42, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0.02, k)); c.stroke();
-        c.fillStyle = '#4a3018'; c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center';
+        c.fillStyle = '#4a3018'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center';
         c.fillText(e2 >= CLAY ? 'Clear!' : 'Clear at', 470, 112);
         if (e2 < CLAY) c.fillText(clock((J.min | 0) + CLAY), 470, 132);
       }

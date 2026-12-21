@@ -346,7 +346,7 @@
       });
       /* which landed first and which second */
       order.sort(function (a, b) { return a[0] - b[0]; });
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
       order.forEach(function (o, k) { c.fillText(order.length === 2 && Math.abs(order[0][0] - order[1][0]) < 0.05 ? 'Landed together' : (k ? 'Landed second' : 'Landed first'), o[1], FLOOR + 30); });
       /* the three drops along the top, with a tick or a cross once done */
       var G = this.got();

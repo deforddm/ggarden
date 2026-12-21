@@ -142,7 +142,7 @@
     c.restore();
     c.strokeStyle = '#1e4a7a'; c.lineWidth = 3; c.beginPath(); c.arc(GX, GY, GR, 0, TAU); c.stroke();
     c.fillStyle = '#2a2a2a'; ell(c, GX, GY, 4, 4);
-    c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillRect(GX - 42, GY + 8, 84, 20);
     c.fillStyle = '#2a3a5a'; c.fillText('North Pole', GX, GY + 18);
     /* which way it spins: anticlockwise */

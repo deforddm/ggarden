@@ -281,12 +281,12 @@
       if (t >= 0 && P.ask === 'dir') { arrow(c, fx + 26, handY - 30, 0, 1, '#d04a2a'); arrow(c, L.cx + 30, cTop - 40, 0, -1, '#4a90c8'); }
       /* the three puzzles along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center';
+      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center';
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.45)' : 'rgba(255,255,255,0.8)';
         c.fillRect(tx - 92, 6, 184, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17, done ? 160 : 178);
+        c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 12 : tx, 17, done ? 150 : 178);
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

@@ -861,7 +861,7 @@
         c.font = '15px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
         c.fillText(fid === 'cone' ? 'Better than any tool in the jar!' : 'A beak that works like ' + BIRDS[v.bird].like, PANEL.x + PANEL.w / 2, PANEL.y + PANEL.h - 20, PANEL.w - 12);
       } else {
-        c.fillStyle = '#4a4a44'; c.textAlign = 'left'; c.font = 'bold 14px Nunito, sans-serif';
+        c.fillStyle = '#4a4a44'; c.textAlign = 'left'; c.font = 'bold 16px Nunito, sans-serif';
         c.fillText('What each tool got', PANEL.x + 14, PANEL.y + 24);
         for (i = 0; i < TOOLS.length; i++) {
           var T = TOOLS[i], ry = PANEL.y + 48 + i * 46, n = v.tried[T.id];
@@ -874,7 +874,7 @@
             c.fillStyle = f.best === T.id ? '#5aa84a' : '#e0a040';
             c.fillRect(PANEL.x + 46, ry + 15, top ? Math.max(3, 150 * n / top) : 3, 12);
           }
-          c.fillStyle = '#4a4a44'; c.font = 'bold 14px Nunito, sans-serif'; c.textAlign = 'right';
+          c.fillStyle = '#4a4a44'; c.font = 'bold 16px Nunito, sans-serif'; c.textAlign = 'right';
           c.fillText(n == null ? '?' : String(n), PANEL.x + PANEL.w - 14, ry + 26);
           c.textAlign = 'left';
         }

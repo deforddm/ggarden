@@ -252,7 +252,7 @@
       c.beginPath(); c.moveTo(x, RY); c.lineTo(x, RY + (cm ? 26 : half ? 18 : 11)); c.stroke();
       if (cm) c.fillText(String(i / 10), x, RY + 44);
     }
-    c.font = '800 14px Nunito, sans-serif'; c.fillText('cm', x1 - 22, RY + 60);
+    c.font = '800 16px Nunito, sans-serif'; c.fillText('cm', x1 - 22, RY + 60);
     /* the thing, with dotted lines down from each end */
     var a = rx(P, P.from), b = rx(P, P.to), ty = drawRulerThing(c, P.thing, a, b, P.mm ? RY - 12 : 212);
     c.save(); c.setLineDash([4, 4]); c.strokeStyle = 'rgba(90,60,30,0.7)'; c.lineWidth = 1.6;

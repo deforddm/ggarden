@@ -408,7 +408,7 @@
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
       c.fillText(cap(T.name), HOMEX, BOT + 30);
-      if (T.kind === 'gas' && !fresh) { c.font = '700 14px Nunito, sans-serif'; c.fillStyle = '#6a4a70'; c.fillText('Coloured so you can see it', MID, BOT + 30); }
+      if (T.kind === 'gas' && !fresh) { c.font = '700 16px Nunito, sans-serif'; c.fillStyle = '#6a4a70'; c.fillText('Coloured so you can see it', MID, BOT + 30); }
       if (v.stage !== 'run' && v.stage !== 'test' && v.stage !== 'sort' && v.last === T.id) {
         var said = this.got()[T.id];
         if (said) { c.font = '800 15px Nunito, sans-serif'; c.fillStyle = said === T.state ? '#3e6a2a' : '#8a4a2a'; c.fillText('It is ' + stateName(T.state), MID, BOT + 54); }

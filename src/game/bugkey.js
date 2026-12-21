@@ -396,7 +396,7 @@
       c.textAlign = 'center'; c.textBaseline = 'middle';
       if (shown && v.stage !== 'play') {
         var lab = FAMS[shown.fam] + ': ' + shown.name.replace(/^an? /, '');
-        c.font = '800 14px Nunito, sans-serif';
+        c.font = '800 16px Nunito, sans-serif';
         var w = c.measureText(lab).width + 18, gl = 0.55 + 0.35 * Math.max(0, 1 - (now - v.flash) / 1200);
         c.fillStyle = 'rgba(255,200,40,' + gl.toFixed(2) + ')'; c.fillRect(160 - w / 2, 334, w, 24);
         c.fillStyle = '#4a3a28'; c.fillText(lab.charAt(0).toUpperCase() + lab.slice(1), 160, 346);
@@ -414,9 +414,9 @@
         if (L[0] !== lastStep && lastStep) y += 4;
         if (on) { c.fillStyle = 'rgba(240,176,48,0.32)'; c.fillRect(324, y - 12, 272, 24); }
         if (took) { c.fillStyle = 'rgba(110,190,90,0.38)'; c.fillRect(324, y - 12, 272, 24); }
-        c.textAlign = 'left'; c.font = '800 14px Nunito, sans-serif';
+        c.textAlign = 'left'; c.font = '800 16px Nunito, sans-serif';
         c.fillStyle = '#8a7050'; if (L[0] !== lastStep) c.fillText(St.n + '.', 328, y);
-        c.fillStyle = miss ? '#b0503a' : '#4a3a28'; c.font = '800 14px Nunito, sans-serif';
+        c.fillStyle = miss ? '#b0503a' : '#4a3a28'; c.font = '800 16px Nunito, sans-serif';
         c.fillText(L[2], 346, y);
         c.textAlign = 'right'; c.fillStyle = L[3].charAt(0) === '\u2192' ? '#8a7050' : '#2a5a8a';
         c.fillText(L[3], 592, y);
@@ -425,12 +425,12 @@
       });
       /* the three minibeasts along the bottom, with a tick once keyed out */
       var G2 = this.got(), O2 = order();
-      c.textAlign = 'center'; c.font = '800 14px Nunito, sans-serif';
+      c.textAlign = 'center'; c.font = '800 15px Nunito, sans-serif';
       for (i = 0; i < O2.length; i++) {
         var B2 = O2[i], tx = 52 + i * 108, done = B2.id in G2;
         c.fillStyle = B2 === B && v.stage === 'play' ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';
         c.fillRect(tx - 48, 376, 96, 20);
-        c.fillStyle = '#4a3a28'; c.fillText('Minibeast ' + (i + 1), done ? tx - 7 : tx, 386, done ? 70 : 88);
+        c.fillStyle = '#4a3a28'; c.fillText('Minibeast ' + (i + 1), done ? tx - 8 : tx, 386, done ? 76 : 90);
         if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 38, 386); }
       }
     },

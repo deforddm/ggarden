@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.148.0';
+  GG.VERSION = '1.148.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.148.1', title: 'Bigger words, part seven',
+      lines: [
+        'Twenty of the older things to do still had quite small words in their pictures, like the answers along the top, the names in the minibeast key, the planets\u2019 places, the pulley\u2019s pull and the labels under the jars. On a phone they were hard to read.',
+        'They are all bigger now, and the few that would not fit had their boxes made wider or their ticks moved over, so nothing is squashed or covered.'
+      ]
+    },
     {
       v: '1.148.0', title: 'Which season is it?',
       lines: [

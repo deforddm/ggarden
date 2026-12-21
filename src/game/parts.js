@@ -443,7 +443,7 @@
     else if (p === 'ovary') { tx = e[0] + 66; ty = e[1] + 16; }
     else if (p === 'stigma') ty = e[1] - 24;
     else if (p === 'anther') { tx = e[0] - 62; ty = e[1]; }
-    c.font = '800 14px Nunito, sans-serif';
+    c.font = '800 16px Nunito, sans-serif';
     var w = c.measureText(name).width + 12;
     c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillRect(tx - w / 2, ty - 9, w, 18);
     c.fillStyle = '#4a3a28'; c.fillText(name, tx, ty);

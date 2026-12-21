@@ -227,7 +227,7 @@
       else this.drawPin(c, R, t, act);
       /* what happened, under the dish */
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
       var ended = !fresh && t >= RUN;
       var said = R.fam === 'pepper' ? (R.right === 'move' ? 'The pepper darted away' : 'The pepper stayed put') : (R.right === 'float' ? 'The pin floats' : 'The pin sank');
       c.fillText(ended ? said : (R.fam === 'pepper' ? 'Pepper on water' : 'A fresh dish of water'), DX, FLOOR + 28);

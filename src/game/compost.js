@@ -708,7 +708,7 @@
       c.fillText(tot > 0 ? this.temp(D) + '\u00b0C' : '\u2014', tx, ty - 10);
       /* the mix: browns against greens, with the good band */
       var mx = 430, my = 70, mw = 140, mh = 22, r = D.g > 0 ? D.b / D.g : (D.b > 0 ? 9 : 0);
-      c.font = 'bold 14px Nunito, sans-serif'; c.fillStyle = '#4a4a44'; c.textAlign = 'left';
+      c.font = 'bold 16px Nunito, sans-serif'; c.fillStyle = '#4a4a44'; c.textAlign = 'left';
       c.fillText('Brown : green', mx, my - 8);
       c.fillStyle = '#e8e2d2'; c.fillRect(mx, my, mw, mh);
       var pos = function (q) { return mx + Math.min(1, q / 5) * mw; };
@@ -717,7 +717,7 @@
       c.font = '15px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
       c.fillText('too green', mx, my + mh + 18); c.textAlign = 'right'; c.fillText('too brown', mx + mw, my + mh + 18);
       /* damp and air */
-      c.textAlign = 'left'; c.font = 'bold 14px Nunito, sans-serif';
+      c.textAlign = 'left'; c.font = 'bold 16px Nunito, sans-serif';
       c.fillStyle = this.damp(D) ? '#2a7aa8' : '#a87a3a'; c.fillText(this.damp(D) ? '\u25cf Damp' : '\u25cb Dry', mx, my + 74);
       c.fillStyle = this.airy(D) ? '#3a8a3a' : '#8a8a82'; c.fillText(this.airy(D) ? '\u25cf Turned' : '\u25cb Needs turning', mx, my + 98);
       c.fillStyle = '#4a4a44'; c.fillText('Rotted: ' + Math.round((this.ready(D) ? 1 : D.done) * 100) + '%', mx, my + 122);

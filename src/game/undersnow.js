@@ -377,7 +377,7 @@
       g.fillStyle = '#e8483f';
       g.fillRect(x - 3, y + h - 8 - (h - 16) * k, 6, (h - 16) * k + 4);
       g.beginPath(); g.arc(x, y + h - 6, 7, 0, Math.PI * 2); g.fill();
-      g.font = '800 14px Nunito, sans-serif';
+      g.font = '800 16px Nunito, sans-serif';
       g.fillStyle = under ? '#2f4566' : '#3a4a6b';
       g.textAlign = 'left'; g.textBaseline = 'middle';
       g.fillStyle = 'rgba(255,255,255,0.85)';

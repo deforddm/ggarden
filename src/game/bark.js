@@ -702,7 +702,7 @@
         c.fillStyle = 'rgba(0,0,0,0.1)'; c.fillRect(sx + 16, PY + 66, sw - 32, 14);
         var sh = Math.min(1, this.share());
         c.fillStyle = sh >= ENOUGH ? '#5aa84a' : v.col; c.fillRect(sx + 16, PY + 66, (sw - 32) * sh, 14);
-        c.fillStyle = '#4a4a44'; c.font = 'bold 14px Nunito, sans-serif';
+        c.fillStyle = '#4a4a44'; c.font = 'bold 16px Nunito, sans-serif';
         c.fillText(Math.round(sh * 100) + '%', mid, PY + 100);
         /* the crayon */
         c.save(); c.translate(mid, PY + 150); c.rotate(-0.6);

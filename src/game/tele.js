@@ -247,7 +247,7 @@
       c.textAlign = 'center'; c.textBaseline = 'middle';
       if (!fresh) bubble(c, 150, CY - 92, R.word, '#ffffff', '#4a3a28');
       if (!fresh && t >= RUN) bubble(c, 450, CY - 92, R.heard ? R.word : '\u2026?', R.heard ? '#fff6d0' : '#eef0f2', R.heard ? '#4a3a28' : '#8a8f96');
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
       c.fillText('You', 90, FLOOR + 30);
       c.fillText(!fresh && t >= RUN ? (R.heard ? 'Your friend heard you' : 'Your friend heard nothing') : 'Your friend', 500, FLOOR + 30);
       if (R.string === 'sag') c.fillText('The string sags', MID, FLOOR + 30);

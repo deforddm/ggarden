@@ -254,7 +254,7 @@
         var sxp = stripX(Q3);
         c.fillStyle = known ? Q3.col : 'rgba(255,255,255,0.35)'; ell(c, sxp, 306, known ? 4 : 2.5, known ? 4 : 2.5);
       }
-      c.textAlign = 'center'; c.fillStyle = 'rgba(230,232,250,0.9)'; c.font = '700 14px Nunito, sans-serif';
+      c.textAlign = 'center'; c.fillStyle = 'rgba(230,232,250,0.9)'; c.font = '700 16px Nunito, sans-serif';
       c.fillText('rocky four', 60, 326);
       c.fillText('Jupiter', stripX(PLANETS[4]), 326); c.fillText('Saturn', stripX(PLANETS[5]), 326);
       c.fillText('Uranus', stripX(PLANETS[6]), 326); c.fillText('Neptune', stripX(PLANETS[7]) - 8, 326);

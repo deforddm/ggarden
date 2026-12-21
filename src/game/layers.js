@@ -370,7 +370,7 @@
         c.fillRect(x0 + 4, ly[0] + LH - hh, JW - 8, hh);
         c.globalAlpha = 1;
         if (k >= 1) {
-          c.font = '800 14px Nunito, sans-serif';
+          c.font = '800 16px Nunito, sans-serif';
           c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,0.75)';
           c.strokeText(ly[1].name, JX, ly[0] + LH / 2, JW - 14);
           c.fillStyle = '#3a2a18'; c.fillText(ly[1].name, JX, ly[0] + LH / 2, JW - 14);
@@ -395,7 +395,7 @@
           if (ok) { c.moveTo(tx - 5, ty); c.lineTo(tx - 1, ty + 5); c.lineTo(tx + 6, ty - 6); }
           else { c.moveTo(tx - 4, ty - 4); c.lineTo(tx + 4, ty + 4); c.moveTo(tx + 4, ty - 4); c.lineTo(tx - 4, ty + 4); }
           c.stroke();
-          c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#4a3420';
+          c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#4a3420';
           c.fillText(['1st', '2nd', '3rd', '4th'][i], tx, ty - 20);
         }
       }
@@ -416,7 +416,7 @@
         c.globalAlpha = 1;
         if (v.stage === 'order' && at >= 0) {
           c.fillStyle = '#f0b030'; ell(c, bx, 150, 13, 13);
-          c.fillStyle = '#fff'; c.font = '800 14px Nunito, sans-serif'; c.fillText(String(at + 1), bx, 151);
+          c.fillStyle = '#fff'; c.font = '800 16px Nunito, sans-serif'; c.fillText(String(at + 1), bx, 151);
         }
       }
       if (v.stage === 'order') {

@@ -385,7 +385,7 @@
       c.restore();
       /* the words under the table */
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#3e5a2a';
       c.fillText('Load: ' + L.name.replace(/^the /, ''), 170, GY + 58);
       c.fillText('Pivot', px, GY + 26);
       c.fillText('Your push', 470, GY + 58);

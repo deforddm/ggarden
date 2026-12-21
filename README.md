@@ -2714,6 +2714,17 @@ checks something happens.
   Autumn wildlife), NASA (June and December solstices) and NASA Space
   Place (What causes the seasons?). Test: `tests19810/seasonsigns.js`
   (outside the repo).
+* **Bigger words, part seven (v1.148.1)** - every 14 px canvas font on the
+  card pictures raised to 16 px in `balloon`, `band`, `bark`, `beaks`,
+  `bugkey`, `compost`, `daynight`, `heli`, `layers`, `lever`, `parts`,
+  `pepper`, `planets`, `pulley`, `scales`, `shaperace`, `soil`, `spores`,
+  `states` and `tele` (`src/game/*.js`); the answer tabs that would have
+  been squashed are 15 px instead (balloon's tabs 56 wide, 58 apart; the
+  pulley's, the shape race's and the minibeast key's names kept clear of
+  their ticks). Each card's own test still passes, and no canvas text
+  runs off its card or onto other text (`/tmp/clipsweep.js`,
+  `/tmp/overlapsweep.js`). Test: `tests19820/bigwords7.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

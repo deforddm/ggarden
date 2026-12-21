@@ -556,7 +556,7 @@
       drawJug(c, 563, SHELF);
       for (i = 0; i < N; i++) drawBottle(c, BXS[i], lv[i], i === v.sel && !done, now - v.ring[i], COLS[this.noteOf(lv[i], mode)], mode, now - v.pour[i], v.pourDir[i]);
       /* how she plays them today */
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = 'rgba(70,45,20,0.75)'; c.textBaseline = 'middle';
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = 'rgba(70,45,20,0.75)'; c.textBaseline = 'middle';
       c.fillText(mode === 'tap' ? 'Tap with the spoon' : 'Blow across the top', 22, 174);
       if (mode === 'tap') drawSpoon(c, 18, 214); else drawBreath(c, 18, 200, now / 1000);
       if (night) { c.fillStyle = 'rgba(20,24,60,0.32)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, 280, 300, 140); }

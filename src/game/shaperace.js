@@ -340,17 +340,17 @@
       c.stroke();
       /* what is in each jar, under it */
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = '800 14px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
+      c.font = '800 16px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
       c.fillText(cap(SHAPES[R.L].name), JL, BOT + 36); c.fillText(cap(SHAPES[R.R].name), JR, BOT + 36);
       if (ended) { c.fillStyle = '#3e5a2a'; c.fillText(cap(SHAPES[winner(R) === 'L' ? R.L : R.R].name) + ' got there first', CW / 2, BOT + 60); }
       /* the three races along the top, with a tick or a cross once done */
       var G = this.got(), O = order();
-      c.font = '800 16px Nunito, sans-serif';
+      c.font = '800 15px Nunito, sans-serif';
       for (i = 0; i < O.length; i++) {
         var r2 = O[i], tx = 104 + i * 196, has = r2.id in G, done = has && !(running && r2 === v.run);
         c.fillStyle = r2 === R ? 'rgba(240,176,48,0.35)' : 'rgba(255,255,255,0.75)';
         c.fillRect(tx - 92, 6, 184, 22);
-        c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
+        c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 12 : tx, 17, done ? 150 : 174);
         if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) { c.fillStyle = 'rgba(20,24,60,0.3)'; c.fillRect(0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }

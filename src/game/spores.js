@@ -700,7 +700,7 @@
   /* beside the print, a dab of the spores' own colour */
   function drawSwatch(c, x, y, K) {
     c.fillStyle = 'rgba(255,252,240,0.9)'; ell(c, x, y, 70, 54);
-    c.fillStyle = '#4a3018'; c.font = '800 14px Nunito, sans-serif';
+    c.fillStyle = '#4a3018'; c.font = '800 16px Nunito, sans-serif';
     c.fillText('Spore colour', x, y - 28);
     c.fillStyle = '#9a9a9a'; ell(c, x, y + 8, 26, 18);
     c.fillStyle = 'rgb(' + K.rgb + ')'; ell(c, x, y + 8, 24, 16);
