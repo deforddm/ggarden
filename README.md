@@ -3147,6 +3147,16 @@ checks something happens.
   and space. Facts from National Geographic Education, "Continent". Uses
   `GG.dr.cardAt`, `GG.dr.cardLabel`, `GG.dr.resultBar` and
   `GG.dr.topCards`. Test: `tests20180/continents.js` (outside the repo).
+* **Less to do each frame, part two (v1.166.1)** - `src/core/util.js`
+  `GG.collectTables(list, cam)`, called from `drawWorld` in place of the
+  loop over every table's `collect`. It keeps each table's spot (looked at
+  again when `GG.stationStamp` or the props change, or every 30 calls) and
+  asks only the tables within 160 px of the screen (200 below; every
+  table's own test is at most 70 px to the side, 20 above, 100 below), and
+  every table with no spot yet, as before. Test: `tests20190/fewerasks.js`
+  (outside the repo; two worlds from a fresh start, 2,400 frames each with
+  jumps from table to table: the same tables drawn in the same order every
+  frame and the same pictures; gathering about 11 us, was 30 to 120 us).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

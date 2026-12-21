@@ -851,7 +851,7 @@
     if (GG.Clouds) GG.Clouds.collect(drawables, cam);             // v1.63: the picnic blanket
     if (GG.Galls) GG.Galls.collect(drawables, cam);               // v1.64: the goldenrod galls
     if (GG.Feathers) GG.Feathers.collect(drawables, cam);         // v1.65: the feather in Bird Town
-    for (var stc = 0; stc < GG.STATIONS.length; stc++) { var stC = GG[GG.STATIONS[stc]]; if (stC) stC.collect(drawables, cam); }   // v1.114.1: the things to do near the house
+    GG.collectTables(drawables, cam);   // v1.114.1: the things to do near the house (v1.166.1: only the ones near the screen)
     drawables.sort(byY);
     var seen = false, hidden = false, ply = P.y - GG.Friends.rideLift();
     for (var j = 0; j < drawables.length; j++) {

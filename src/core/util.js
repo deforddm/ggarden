@@ -1131,6 +1131,34 @@
     return GG.spotRuns * STAMP_IDS + stampPre[n];
   };
   GG.stampFresh = function () { stampF = -1; };
+  /* v1.166.1: the things to do near the house, gathered for drawing. Every
+     table's collect asks for its spot and then gives up at once when that is
+     out of sight (at most 70 px to the side, 20 above or 100 below the
+     screen), and with ninety-odd tables, asking them all every frame was a
+     good part of a frame's own work. Where each table stands is kept here,
+     looked at again whenever any table becomes ready or stops being, the
+     props change, or half a second has gone by, and only the tables within
+     160 px of the screen (200 below) are asked. The ones with no spot yet
+     are still asked each frame, just as before. */
+  var CT = { props: null, stamp: -1, n: -1, t: 0, xs: [], ys: [] };
+  GG.collectTables = function (list, cam) {
+    var L = GG.STATIONS, n = L.length, W = GG.World, i, T, s, x;
+    var st = GG.stationStamp(n), pr = W && W.props;
+    if (CT.props !== pr || CT.stamp !== st || CT.n !== n || --CT.t < 0) {
+      CT.props = pr; CT.stamp = st; CT.n = n; CT.t = 30;
+      for (i = 0; i < n; i++) {
+        T = GG[L[i]]; s = T && T.spot ? T.spot() : null;
+        CT.xs[i] = s ? s.x : NaN; CT.ys[i] = s ? s.y : NaN;
+      }
+    }
+    var x0 = cam.x - 160, x1 = cam.x + GG.view.w + 160, y0 = cam.y - 160, y1 = cam.y + GG.view.h + 200;
+    for (i = 0; i < n; i++) {
+      x = CT.xs[i];
+      if (x === x && (x < x0 || x > x1 || CT.ys[i] < y0 || CT.ys[i] > y1)) continue;
+      T = GG[L[i]];
+      if (T) T.collect(list, cam);
+    }
+  };
   /* v1.96.1: the answers about each spot round the house that do not
      depend on the other things to do (the house, the yard, the props there,
      water, the ground), shared by the tables that all ask the very same

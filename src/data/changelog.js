@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.166.0';
+  GG.VERSION = '1.166.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.166.1', title: 'Less to do each frame, part two',
+      lines: [
+        'With ninety-four things to do around the garden, the game used to ask every one of them, many times a second, whether it was on the screen. Now it remembers where they all are and only asks the ones near the screen, which is a few times less work. Everything looks and works just as it did.'
+      ]
+    },
     {
       v: '1.166.0', title: 'Which continent?',
       lines: [
