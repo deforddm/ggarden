@@ -10,9 +10,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.128.1';
+  GG.VERSION = '1.129.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.129.0', title: 'Reading the scales',
+      lines: [
+        'Far to the north-east of your house, up in the Spruce Taiga, there is a measuring table with a ruler, a thermometer and a force meter on it.',
+        'Every day there are three things to read, one on each: something lying along the ruler (sometimes not starting at 0, sometimes so small it is measured in millimetres), a thermometer somewhere in the garden, and a force meter with something hanging from it.',
+        'Work out what each small mark is worth, pick the reading, and then the marks are counted out in steps so you can see how it works.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about measuring, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.128.1', title: 'Finding the way, part two',
       lines: [

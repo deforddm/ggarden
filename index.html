@@ -1258,6 +1258,23 @@
       <footer><button class="btn primary grow" data-close="screen-livingthings">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.129: reading the scales (src/game/scales.js fills it) -->
+  <div class="panel hidden" id="screen-scales">
+    <div class="sheet">
+      <header><h2>Reading the Scales</h2><button class="x" data-close="screen-scales">&times;</button></header>
+      <div class="body">
+        <canvas id="rs-stage" width="600" height="400"></canvas>
+        <div id="rs-say"></div>
+        <div id="rs-guess" class="hidden"></div>
+        <div id="rs-pick" class="hidden"></div>
+        <div id="rs-acts"></div>
+        <div class="note" id="rs-note"></div>
+        <div class="favhead">Measuring</div>
+        <ul id="rs-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-scales">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2326,6 +2343,7 @@
   <script src="src/game/plantneeds.js"></script>
   <script src="src/game/wherelive.js"></script>
   <script src="src/game/living.js"></script>
+  <script src="src/game/scales.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

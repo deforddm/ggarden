@@ -2293,6 +2293,19 @@ checks something happens.
   30 ms. `tests19370/gosweep.js` with `SX`/`SY` (a start in a rock moves to
   the nearest open spot), from the house, the tundra, the desert and the
   beach (outside the repo).
+* **Reading the scales (v1.129.0)** - `src/game/scales.js` (`GG.Scales`, on
+  `GG.pickTable`, save key and card `scales`): fifteen readings, five on a
+  ruler (two not starting at 0, one on a snapped ruler, two in
+  millimetres), five on a thermometer (marks worth 1, 2 or 5 degrees, one
+  below zero) and five on a force meter (marks worth 1, 2 or 5 newtons,
+  with a close-up of the pointer). Three a day, one on each; the buttons
+  come in each reading's own order (`answerOrder('scales-opt-' + id)`),
+  and once chosen the marks are counted out in steps from the nearest
+  number (`steps`). Seed-7 world 920,-1800, in the Spruce Taiga, worked
+  out at 1725 garden frames. +1 a day's three, +1 when all three were
+  right, +1 for one question a day (nine). Card ids `rs-`, in the
+  notebook's forces and magnets topic. Sources in the file (Oak National
+  Academy). `tests19440/scales.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

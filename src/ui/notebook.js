@@ -17,7 +17,7 @@
     Band: 'BAND_FACTS', Choice: 'PILLBOX_FACTS', Spores: 'SPORE_FACTS', Soil: 'SOIL_FACTS',
     Melt: 'MELT_FACTS', Blubber: 'BLUBBER_FACTS', Cabbage: 'CABBAGE_FACTS', Layers: 'LAYERS_FACTS',
     Balloon: 'BALLOON_FACTS', Pendulum: 'PENDULUM_FACTS', Heli: 'HELI_FACTS', Tele: 'TELE_FACTS',
-    Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS', Loudness: 'LOUD_FACTS', Separate: 'SEPARATE_FACTS', WaterCycle: 'WATER_FACTS', Skeleton: 'SKELETON_FACTS', Fossil: 'FOSSIL_FACTS', PlantNeeds: 'PLANTNEEDS_FACTS', WhereLive: 'WHERELIVE_FACTS', Living: 'LIVING_FACTS'
+    Tub: 'TUB_FACTS', Pepper: 'PEPPER_FACTS', Chroma: 'CHROMA_FACTS', Ramp: 'RAMP_FACTS', Bulb: 'BULB_FACTS', Dissolve: 'DISSOLVE_FACTS', Magnet: 'MAGNET_FACTS', Soak: 'SOAK_FACTS', Torch: 'TORCH_FACTS', Mirror: 'MIRROR_FACTS', Parts: 'PARTS_FACTS', BugKey: 'BUGKEY_FACTS', ShapeRace: 'SHAPE_FACTS', States: 'STATE_FACTS', Circuits: 'CIRCUIT_FACTS', Lever: 'LEVER_FACTS', Gears: 'GEAR_FACTS', Pulley: 'PULLEY_FACTS', Changes: 'CHANGE_FACTS', AnimalGroups: 'GROUP_FACTS', Planets: 'PLANET_FACTS', Puppet: 'PUPPET_FACTS', Washing: 'WASHING_FACTS', Symbols: 'SYMBOL_FACTS', Loudness: 'LOUD_FACTS', Separate: 'SEPARATE_FACTS', WaterCycle: 'WATER_FACTS', Skeleton: 'SKELETON_FACTS', Fossil: 'FOSSIL_FACTS', PlantNeeds: 'PLANTNEEDS_FACTS', WhereLive: 'WHERELIVE_FACTS', Living: 'LIVING_FACTS', Scales: 'SCALES_FACTS'
   };
   /* v1.112.1: the pages grouped by topic, in this order, each topic's pages
      in the order they came to the garden. Anything not listed here goes in
@@ -27,7 +27,7 @@
     ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey', 'AnimalGroups', 'Skeleton', 'WhereLive', 'Living']],
     ['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing', 'Separate']],
     ['Weather and ice', ['IceArt', 'Wind', 'Melt', 'WaterCycle']],
-    ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley']],
+    ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley', 'Scales']],
     ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet', 'Loudness']],
     ['Electricity', ['Balloon', 'Bulb', 'Circuits', 'Symbols']],
     ['Earth and space', ['Planets', 'Fossil']]
