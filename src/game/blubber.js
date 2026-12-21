@@ -49,6 +49,8 @@
    (the day's animal and her first answer), q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the ice race (525 garden frames) */
@@ -119,7 +121,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return null; }
   function animalOf(id) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i].id === id) return ANIMALS[i]; return null; }

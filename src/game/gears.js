@@ -34,6 +34,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the lever lift */
@@ -104,9 +106,6 @@
   ];
 
   var COLS = ['#e8a030', '#4a90c8', '#6aa84f', '#c0504d'];
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function puzOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
   /* today's three: in the day's own order, never all three about the same thing */
   function order() {
@@ -154,7 +153,6 @@
     PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, TURN: TURN, HOLD: HOLD,
     order: order, answerOf: answerOf, angles: angles, layout: layout, turnAt: turnAt,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 40, 300, 1180, 3, true, 2); },
     labelOf: function () { return ['TURN', 'gear train']; },
     promptOf: function () {

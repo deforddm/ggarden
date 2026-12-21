@@ -41,6 +41,8 @@
    answered), lv (the bottles' water today), lvDay, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the leaf compass (375 garden frames) */
@@ -95,7 +97,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 
   /* on the card: the tune card at the top, the bottles on a shelf below */
   var BXS = [120, 215, 310, 405, 500], SHELF = 372, BH = 150, BW = 64;

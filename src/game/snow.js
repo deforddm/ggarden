@@ -28,6 +28,8 @@
      News Explores, "Explainer: The making of a snowflake" */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var clamp = GG.dr.clamp;
   var TAU = Math.PI * 2;
   var CELL = 4;              // ground cells of the snow picture, in world px
   var CAP = 48;              // chunk pictures kept at once
@@ -63,7 +65,6 @@
   var ANGEL_T = 1.8;   // seconds she lies in the snow making an angel   // how many prints are kept, hers and her friend's
   var STAND = { sign: 1, house: 1, telescope: 1, noticeboard: 1, fence: 1, leafSpot: 1, rockSpot: 1, trackMud: 1, logPile: 1, dipRail: 1, mushroom: 1 };
 
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   /* how deep the snow lies at a spot, for a given level (0..1) */
   function field(x, y) {
     return GG.noise2(x / 90, y / 90, 401) * 0.65 + GG.noise2(x / 23, y / 23, 402) * 0.35;

@@ -41,6 +41,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pendulum race */
@@ -107,7 +109,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function guessOf(id) { for (var i = 0; i < GUESS.length; i++) if (GUESS[i].id === id) return GUESS[i]; return null; }
   /* on the card: where the pegs hold them, and the floor */
   var BAR = 58, TOPY = 84, FLOOR = 346, LX = 200, RX = 400, HOLD = 2.2, TAUF = 0.3, K = 1.7;
@@ -144,7 +145,6 @@
     nextDrop: function () { var G = this.got(); for (var i = 0; i < DROPS.length; i++) if (!(DROPS[i].id in G)) return DROPS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < DROPS.length; i++) if (G[DROPS[i].id] === rightGuess(DROPS[i])) n++; return n; },
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 22, 300, 1180, false, false); },
     at: function (x, y) {
       var s = this.spot();

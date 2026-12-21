@@ -36,6 +36,8 @@
    'same'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the planet line-up */
@@ -111,8 +113,6 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   /* a cut-out turned edge-on still shows a sliver */
   function edge(x) { return x < 0 ? Math.min(x, -0.06) : Math.max(x, 0.06); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
@@ -152,7 +152,6 @@
     TRIES: TRIES, GUESSES: GUESSES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, scaleAt: scaleAt, WX: WX,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 45, -1180, 300, 3, true, 2); },
     labelOf: function () { return ['TRY', 'shadow puppet']; },
     promptOf: function () {

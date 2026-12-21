@@ -33,6 +33,8 @@
    or 'never'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the habitat table */
@@ -117,9 +119,6 @@
     'When scientists group things, they put similar things together.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function thingOf(id) { for (var i = 0; i < THINGS.length; i++) if (THINGS[i].id === id) return THINGS[i]; return null; }
   function boxOf(id) { for (var i = 0; i < BOXES.length; i++) if (BOXES[i].id === id) return BOXES[i]; return BOXES[0]; }
   /* today's three, in the day's own order: one for each box */
@@ -220,7 +219,6 @@
     THINGS: THINGS, BOXES: BOXES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 55, -300, -1180, 4, true, 2); },
     labelOf: function () { return ['ALIVE?', 'living things table']; },
     promptOf: function () {

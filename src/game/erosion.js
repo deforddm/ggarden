@@ -64,6 +64,8 @@
    'wind' or 'ice'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the animal album */
@@ -142,10 +144,7 @@
     'About 15,000 to 18,000 years ago, an ice dam in northern Idaho held back Glacial Lake Missoula. It burst again and again, and dozens of floods raced across Washington, carving the Channeled Scablands.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
   function poly(c, P) { c.beginPath(); c.moveTo(P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); c.closePath(); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
   function agentOf(id) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i]; return AGENTS[0]; }
@@ -341,7 +340,6 @@
     CARDS: CARDS, AGENTS: AGENTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, scene: scene,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 78, -300, -1180, 4, true, 2); },
     labelOf: function () { return ['SHAPED', 'postcard rack']; },
     promptOf: function () {

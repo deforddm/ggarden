@@ -46,6 +46,8 @@
 */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   var REACH = 50, HINT = 380, CW = 600, CH = 340, WAIT = 105;
@@ -92,7 +94,6 @@
   function day() { return GG.Time ? GG.Time.day : 0; }
 
   /* ---------- the pictures of the things ---------- */
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function drawItem(c, k) {
     var i;
     c.lineCap = 'round'; c.lineJoin = 'round';

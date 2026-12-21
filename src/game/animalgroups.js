@@ -46,6 +46,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the change-back table */
@@ -123,8 +125,6 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function anOf(id) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i].id === id) return ANIMALS[i]; return null; }
   function grOf(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
   function defOf(A) { return A.fish ? (GG.FISH_BY_ID || {})[A.id] : (GG.ANIMAL_BY_ID || {})[A.id]; }
@@ -146,7 +146,6 @@
     GROUPS: GROUPS, ANIMALS: ANIMALS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, defOf: defOf,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 43, -300, -1180, 3, true, 2); },
     labelOf: function () { return ['SORT', 'animal groups']; },
     promptOf: function () {

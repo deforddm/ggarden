@@ -37,6 +37,8 @@
    ways she has named), hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the rainbow maker (345 garden frames) */
@@ -70,7 +72,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   /* the way from (x0, y0) to (x1, y1) in the garden, as degrees clockwise from north (north is up) */
   function bearing(x0, y0, x1, y1) { var b = Math.atan2(x1 - x0, -(y1 - y0)) * 180 / Math.PI; return (b + 360) % 360; }
   function wayOf(b) { return Math.round(b / 45) % 8; }

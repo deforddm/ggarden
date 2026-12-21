@@ -2846,6 +2846,15 @@ checks something happens.
   oak; larch; Norway spruce), Forestry England (Six surprising facts about
   conifers) and the University of Minnesota (Introduction to grasses).
   Test: `tests19920/plantgroups.js` (outside the repo).
+* **A smaller game, part eleven (v1.153.1)** - `src/core/util.js`
+  (`GG.dr`): the four little drawing helpers that most scripts had a copy
+  of (`ell` as it was, `ell0` that never lets a radius reach 0, `clamp`,
+  `ease`) are shared; each script takes them in one line after
+  `'use strict'` (so they are there before any of its own code runs).
+  `GG.tableBase` gives each table its `spotReady` (`_ticks >= o.wait`),
+  so the 63 tables that had the same line leave it out. What's new words
+  for 1.130 to 1.139 moved to `HISTORY.md` (titles stay). Test:
+  `tests19930/smaller11.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

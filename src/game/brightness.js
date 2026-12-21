@@ -35,6 +35,8 @@
    'dimmer' or 'same'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the material workbench */
@@ -123,9 +125,6 @@
     'Brightness can be measured with a light sensor and a data logger, in lux.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function changeOf(id) { for (var i = 0; i < CHANGES.length; i++) if (CHANGES[i].id === id) return CHANGES[i]; return null; }
   function answerOf(id) { for (var i = 0; i < ANSWERS.length; i++) if (ANSWERS[i].id === id) return ANSWERS[i]; return ANSWERS[0]; }
   /* how bright a bulb is, for the picture only: the push shared between the bulbs */
@@ -201,7 +200,6 @@
     CHANGES: CHANGES, ANSWERS: ANSWERS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, glow: glow,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 60, -300, -1180, 4, true, 2); },
     labelOf: function () { return ['GLOW', 'bulb board']; },
     promptOf: function () {

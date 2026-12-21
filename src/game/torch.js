@@ -44,6 +44,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the soak test */
@@ -120,7 +122,6 @@
     'Try it with a grown-up: in a room that is as dark as possible, shine a torch at a window, a sheet of paper and a book. Which let the light through?'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three, in a new order every day, never all of the same kind */
   function order() {
@@ -161,7 +162,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, ON: ON, TX: TX, SX: SX, SCX: SCX,
     rightGuess: rightGuess, order: order, through: through, reachAt: reachAt, glowAt: glowAt,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 32, 300, 1180, true, true, true); },
     labelOf: function () { return ['TRY', 'torch test']; },
     promptOf: function () {

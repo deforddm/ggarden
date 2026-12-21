@@ -38,6 +38,8 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the cabbage colour test (585 garden frames) */
@@ -110,7 +112,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function liq(id) { for (var i = 0; i < LIQS.length; i++) if (LIQS[i].id === id) return LIQS[i]; return null; }
   function stopOf(id) { for (var i = 0; i < STOPS.length; i++) if (STOPS[i].id === id) return STOPS[i]; return null; }
@@ -145,7 +146,6 @@
     /* how many of her four were in the right place */
     score: function (pick) { var n = 0; for (var i = 0; i < pick.length; i++) if (liq(pick[i]).rank === i) n++; return n; },
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 19, 1180, -300, false, false); },
     at: function (x, y) {
       var s = this.spot();

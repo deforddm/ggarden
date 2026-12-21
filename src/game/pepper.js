@@ -41,6 +41,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the sink or float tub */
@@ -108,7 +110,6 @@
     'Try it with a grown-up: sprinkle ground pepper on a plate of water, then touch the middle with a toothpick dipped in washing-up liquid. Keep the pepper away from your eyes, and wash your hands afterwards.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   function optsOf(R) { return SAYS[R.fam]; }
   /* today's four: the soap and one of oil or milk, in either order, then the pin, then the pin with soap */
@@ -139,7 +140,6 @@
     TRIES: TRIES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, optsOf: optsOf,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 25, -1180, 300, false, false); },
     at: function (x, y) {
       var s = this.spot();

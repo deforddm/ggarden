@@ -39,6 +39,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the helicopter drop */
@@ -100,7 +102,6 @@
     'Try it with a grown-up: make a small hole in the bottom of two paper cups, push the ends of a long string through, and tape each end inside its cup. Pull the string tight, then one of you talks into a cup while the other holds the other cup over their ear. Then try it with the string sagging.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's order of the three tries */
   function order() { var o = GG.answerOrder ? GG.answerOrder('tele-order', TRIES.length) : [0, 1, 2]; return o.map(function (k) { return TRIES[k]; }); }
@@ -129,7 +130,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 23, -300, 1180, false, false); },
     at: function (x, y) {
       var s = this.spot();

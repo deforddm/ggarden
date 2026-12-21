@@ -67,6 +67,8 @@
    Saved: Save.data.beaks = { got: { bird: 1 }, rounds, day, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the compost heap (105 garden frames), so the two
@@ -217,7 +219,6 @@
 
   function hz(i, j, s) { return GG.hash2(i, j, s); }
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function shuffle(a, seed, salt) {
     for (var q = a.length - 1; q > 0; q--) { var z = Math.floor(hz(q, salt, seed) * (q + 1)), t = a[q]; a[q] = a[z]; a[z] = t; }
     return a;

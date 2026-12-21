@@ -67,6 +67,8 @@
    'body' or 'trace'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the skeleton table */
@@ -159,9 +161,6 @@
     'A palaeontologist is a scientist who studies fossils. Mary Anning was one of the greatest fossil hunters ever.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
   function choicesOf(P) {
     if (P.kind === 'how') return KINDS.map(function (k) { return { id: k.id, label: k.name, cls: 'half' }; });
@@ -417,7 +416,6 @@
     PUZZLES: PUZZLES, LIVING: LIVING, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 52, 1180, 300, 4, true, 2); },
     labelOf: function () { return ['DIG', 'fossil table']; },
     promptOf: function () {

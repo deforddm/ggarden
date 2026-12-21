@@ -37,6 +37,8 @@
    or 'same'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the shadow puppet */
@@ -106,8 +108,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function raceOf(id) { for (var i = 0; i < RACES.length; i++) if (RACES[i].id === id) return RACES[i]; return null; }
   /* which side today's a goes on: the same all day, shuffled from day to day */
   function aLeft(R) { return GG.answerOrder ? GG.answerOrder('washing-side-' + R.id, 2)[0] === 0 : true; }
@@ -190,7 +190,6 @@
     RACES: RACES, GUESS: GUESS, QS: QS, PER_DAY: PER_DAY, DRY: DRY,
     order: order, rightGuess: rightGuess, aLeft: aLeft, runTime: runTime, wet: wet, sides: sides,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 46, 1180, 300, 3, true, 2); },
     labelOf: function () { return ['DRY', 'washing line']; },
     promptOf: function () {

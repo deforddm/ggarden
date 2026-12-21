@@ -46,6 +46,8 @@
    'evaporate' or 'magnet'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the sound meter */
@@ -128,8 +130,6 @@
   ];
 
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   /* f's place between a and b, 0 to 1 */
   function span(f, a, b) { return ease((f - a) / (b - a)); }
   /* a steady number from 0 to 1 for the i-th grain, so the picture is the same every frame */
@@ -362,7 +362,6 @@
     MIXES: MIXES, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 49, -1180, -300, 3, true, 2); },
     labelOf: function () { return ['SORT', 'separating table']; },
     promptOf: function () {

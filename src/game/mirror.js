@@ -39,6 +39,8 @@
    (that day's puzzles: turns used), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the torch test */
@@ -101,7 +103,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function levelOf(id) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i]; return null; }
   /* today's three: one of each kind, easiest first */
   function order() {
@@ -169,7 +170,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextLevel: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 33, -300, -1180, true, true, true); },
     labelOf: function () { return ['TRY', 'mirror puzzle']; },
     promptOf: function () {

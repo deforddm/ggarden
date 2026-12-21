@@ -46,6 +46,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the density tower (615 garden frames) */
@@ -108,7 +110,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function doesOf(id) { for (var i = 0; i < DOES.length; i++) if (DOES[i].id === id) return DOES[i]; return null; }
   function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
@@ -136,7 +137,6 @@
     nextThing: function () { var G = this.got(); for (var i = 0; i < THINGS.length; i++) if (!(THINGS[i].id in G)) return THINGS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < THINGS.length; i++) if (G[THINGS[i].id] === THINGS[i].does) n++; return n; },
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 20, -1180, 300, false, false); },
     at: function (x, y) {
       var s = this.spot();

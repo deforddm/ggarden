@@ -41,6 +41,8 @@
    is the right one), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the living things table */
@@ -158,8 +160,6 @@
     'Intervals are the spaces between the numbers on a scale. Count in steps to work out what each mark is worth.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
   function numText(v) { return v < 0 ? '\u2212' + (-v) : String(v); }
   /* today's three, in the day's own order: one on each */
@@ -466,7 +466,6 @@
     PUZZLES: PUZZLES, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf, steps: steps,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 56, -1180, -300, 4, true, 2); },
     labelOf: function () { return ['READ', 'measuring table']; },
     promptOf: function () {

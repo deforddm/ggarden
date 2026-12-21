@@ -7,13 +7,21 @@
    v1.127.1: for the versions before 1.100, only the version and its title
    are kept here, so the What's new card can still list them; what each one
    said is in HISTORY.md, beside the README, and no longer in the game.
-   v1.150.1: the same for the versions before 1.130. */
+   v1.150.1: the same for the versions before 1.130.
+   v1.153.1: and for the versions before 1.140. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.153.0';
+  GG.VERSION = '1.153.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.153.1', title: 'A smaller game, part eleven',
+      lines: [
+        'The copy of the game that comes as one single file is a little smaller again, so there is room for more new things to do.',
+        'Most of the things to do each had their own copy of the same few drawing tools. Now they all share one. The game itself is exactly the same.'
+      ]
+    },
     {
       v: '1.153.0', title: 'Which plant group?',
       lines: [
@@ -217,154 +225,83 @@
     },
     {
       v: '1.139.1', title: 'Ready sooner',
-      lines: [
-        'Going straight into the garden from the title, without waiting there, the things to do still had to come ready one at a time, each on its own turn. With so many now, the last of them took more than half a minute to show on the map and the list.',
-        'Now, if she goes in early, the game works out where the rest stand while she plays, a little on each quiet moment. All of them are ready within about five seconds, each in exactly the same place as before.'
-      ]
+      lines: []
     },
     {
       v: '1.139.0', title: 'New plants from old',
-      lines: [
-        'A new table in the garden: the growing box, a long box of soil with a glass side so you can see under the ground. Each day three new plants come up: a sunflower, a broad bean, a strawberry, a spider plant, a daffodil, garlic or a potato.',
-        'Say how each new plant started: from a seed, a runner, a bulb or a tuber. Then watch it grow, above the ground and below it.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about new plants. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.138.1', title: 'Grey squirrels and square metres',
-      lines: [
-        'A careful read of every sentence in the game for American spellings found five, now spelt the British way: grey squirrels (twice), a square metre at the pond, and towards (twice).',
-        'A new check reads every sentence in the game for spellings like these, so more do not creep in.'
-      ]
+      lines: []
     },
     {
       v: '1.138.0', title: 'Passed on or picked up?',
-      lines: [
-        'A new table in the garden: the family photos. Each photo shows a girl and someone in her family who are alike in one way: the same brown eyes, curly hair, freckles or red hair, or the same short haircut, yellow jumper, accent or skill with tools.',
-        'Say whether it was inherited, passed on from parent to child, or is environmental, learned or picked up during a lifetime. Then the photos show which.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about inheritance. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.137.1', title: 'Teal dots on top',
-      lines: [
-        'Since 1.134.1 the names on the map were drawn last, over everything else. Where a name still touched a teal dot, in the busiest corners of the garden, the name covered part of the dot, and a thing still to do today could be hard to see.',
-        'Now the names are drawn first again, under the dots, the twinkles and the house. They still move aside from the dots where they can, so only a few names in busy corners touch one.'
-      ]
+      lines: []
     },
     {
       v: '1.137.0', title: 'Push or pull?',
-      lines: [
-        'A new table in the garden: the force cards. Each day three cards come up, one at a time: a doorbell, a kick, a sledge on a rope, a zip, a catch, a magnet and a paperclip, a falling apple, or magnets that push each other away.',
-        'Say what kind of force each one is: a push or a pull, and whether the things are touching or not. Then watch the card play it, with an arrow showing which way the force goes.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about forces. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.136.1', title: 'A quicker start',
-      lines: [
-        'Before you press Play, the game works out where every table in the garden stands. Part of that is making long lists of spots round the house, nearest first, and the biggest list held the title still for a moment.',
-        'The biggest of those lists are now made about five times faster, with exactly the same spots in exactly the same order, so every table stands just where it did.'
-      ]
+      lines: []
     },
     {
       v: '1.136.0', title: 'The seed tray',
-      lines: [
-        'A new table in the garden: a tray of seeds. Each day three seeds come up, one at a time: a dandelion, a sycamore, a coconut, a burdock burr, cleavers, geum, Himalayan balsam or a squirting cucumber.',
-        'Say how each one travels away from its parent plant: on the wind, on water, on an animal, or by its pod bursting open. Then watch it go, blown away, floating off, caught on a passing dog or flying out of its pod.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about seeds. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.135.1', title: 'Snowmen out of the way',
-      lines: [
-        'When the snow is deep, a few of the snowdrifts for building snowmen lie right beside a table of things to do, such as the blubber glove and the heart rate watch. A snowman built there stood in front of the table and hid it.',
-        'Now you cannot start a snowman on a drift that close to a table. There are still more than a hundred drifts all over the garden for snowmen.'
-      ]
+      lines: []
     },
     {
       v: '1.135.0', title: 'The life cycle wheel',
-      lines: [
-        'There is a new table in the Spruce Taiga: a life cycle wheel, a round board that shows how an animal changes as it grows, with arrows going round from the youngest stage to the adult.',
-        'Every day three animals come up, each from a different group: a frog, a ladybird, a robin or a rabbit. One stage is missing. Pick the right one, from a tadpole, a pupa, a fledgling, a baby and more, and watch the wheel turn.',
-        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about life cycles, worth a sparkle too.'
-      ]
+      lines: []
     },
     {
       v: '1.134.1', title: 'A clearer map',
-      lines: [
-        'With more than sixty things to do, the teal dots on the map had started to sit on top of the names of the places, so Orchard, Cherry, Bird Town, Bamboo and others were hard to read.',
-        'Now each name moves a little out of the way of the dots where there is room, and the names are drawn on top, so every one can be read. A name stays in the same place all day.'
-      ]
+      lines: []
     },
     {
       v: '1.134.0', title: 'The heart rate watch',
-      lines: [
-        'In the Spruce Taiga there is a new table with a model heart and a smartwatch that measures heart rate: how many times a heart beats each minute.',
-        'Every day there are three readings to work out: someone wore the watch while resting, walking and doing something fast, such as reading a book, walking to school or playing football. Pick the heart rate the watch showed, then watch the heart beat at that speed.',
-        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about hearts, worth a sparkle too.'
-      ]
+      lines: []
     },
     {
       v: '1.133.1', title: 'Fairer questions',
-      lines: [
-        'In the questions after each table, the right answer was very often the longest one: in 200 of the 340 questions, when you would expect about a third. A clever guesser could pick the longest answer and be right most of the time without knowing.',
-        'Now 76 of the wrong answers are longer, so in 124 of the 340 the right answer is the longest, close to what chance would give. Every question, right answer and explanation is just as it was.'
-      ]
+      lines: []
     },
     {
       v: '1.133.0', title: 'Brighter or dimmer?',
-      lines: [
-        'Far to the north-east of your house, in the Spruce Taiga, near the spinning globe, there is a bulb board: cells, bulbs and wires on a table, with a light sensor beside them.',
-        'Every day there are three changes to try: another cell, one cell fewer, a second bulb, one bulb fewer, the bulb moved, a higher or a lower voltage, or a bigger cell. Before each one, say whether the bulb will be brighter, dimmer or just the same, then watch the change being made and the light sensor showing before and after.',
-        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about circuits, worth a sparkle too.'
-      ]
+      lines: []
     },
     {
       v: '1.132.1', title: 'Finding places faster',
-      lines: [
-        'Before each table of things to do appears, the game works out where it stands, keeping clear of all the tables before it. With sixty tables, each one was looking again through thousands of spots that the tables before it had already found were taken.',
-        'Now each table starts where the one before it stopped, so the newest find their places in a few thousandths of a second instead of up to a fortieth of a second, and the title spends a little over half as long working out places. Every table stands exactly where it did.',
-        'Each table also keeps a number that says which of the tables before it are ready, so it knows when to look again. With more than fifty tables that number got too big to be kept exactly, so a change to one of the first tables could have been missed by the newest. It is now kept a different way that stays exact however many tables there are.'
-      ]
+      lines: []
     },
     {
       v: '1.132.0', title: 'The right material',
-      lines: [
-        'Far to the north-west of your house, in the Spruce Taiga, near the living things table, there is a workbench with a box of materials.',
-        'Every day there are three jobs: a window, a warm hat, oven gloves, the inside of an electric wire, the case of a plug, a cool box, a chair or a dress. Pick the most suitable material for each, and watch it being made from what you chose, even if it is a glass dress!',
-        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about materials, worth a sparkle too.'
-      ]
+      lines: []
     },
     {
       v: '1.131.1', title: 'Ready when you are',
-      lines: [
-        'When you went into the garden, the things to do appeared one after another over the first half a minute, so the newest tables were missing from the map and the list of things to do for a while.',
-        'The game already works out where each one stands while the title is showing. Now everything it has worked out is there the moment you go in, in exactly the same places. If you tap Play very quickly, the rest still appear one by one, as before.'
-      ]
+      lines: []
     },
     {
       v: '1.131.0', title: 'Day and night',
-      lines: [
-        'Far to the north-east of your house, in the Spruce Taiga, past the nature noticeboard, there is a table with a lamp for the Sun and a globe for the Earth, seen from above the North Pole.',
-        'Every day a little flag is stuck in the globe in three places, one after another. Is it night, morning, midday or evening where the flag is? Then the globe spins once right round, as the Earth does every 24 hours, and a little window shows the sky from the flag.',
-        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about day and night, worth a sparkle too.'
-      ]
+      lines: []
     },
     {
       v: '1.130.1', title: 'Finding the way, part three',
-      lines: [
-        'When you tap Go, the game works out a way round everything in the garden. For the longest walks that could take long enough to notice.',
-        'Now it checks the long straight bits faster, and it remembers which ground is open, so the next Go is quicker still, until something new is put out in the garden. The way it finds is just the same, and it is about four times quicker.'
-      ]
+      lines: []
     },
     {
       v: '1.130.0', title: 'Helping or harming?',
-      lines: [
-        'Far to the north-east of your house, in the Spruce Taiga, just past the measuring table, there is a noticeboard with two trays under it: helps nature and harms nature.',
-        'Every day three cards come up, one at a time: things people do, like planting trees, putting up a bat box, digging a pond or picking up rubbish, and things like cutting down a forest, smoke from a car or a chimney, or a bag used once and thrown away. Which tray does each one go in?',
-        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about looking after nature, worth a sparkle too.'
-      ]
+      lines: []
     },
     {
       v: '1.129.1', title: 'A smaller game, part nine',

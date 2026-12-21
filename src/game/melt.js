@@ -52,6 +52,8 @@
    end), raceDay, last, day, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the soil jar (495 garden frames) */
@@ -117,7 +119,6 @@
   function day() { return GG.Time ? GG.Time.day : 0; }
   /* no sunshine on the windowsill at night */
   function night() { var m = GG.Time ? GG.Time.minutes : 600; return m < 7 * 60 || m >= 19 * 60; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function spotOf(id) { for (var i = 0; i < SPOTS.length; i++) if (SPOTS[i].id === id) return SPOTS[i]; return null; }
   function cubeOf(id) { for (var i = 0; i < CUBES.length; i++) if (CUBES[i].id === id) return CUBES[i]; return null; }

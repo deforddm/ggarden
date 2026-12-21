@@ -48,6 +48,8 @@
    went in the bottle) }, log: [[day, 'damp' | 'dry']], hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the bean jar (285 garden frames) */
@@ -76,7 +78,6 @@
   function day() { return GG.Time ? GG.Time.day : 0; }
   function now() { return GG.Time ? GG.Time.day * 1440 + GG.Time.minutes : 0; }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 
   /* ------------------------------------------------------------------
      a pine cone: its axis from the stalk (x, y) along angle ang for L,

@@ -39,6 +39,8 @@
    best, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the blubber glove (555 garden frames) */
@@ -105,7 +107,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function colOf(id) { for (var i = 0; i < COLS.length; i++) if (COLS[i].id === id) return COLS[i]; return null; }
   function mix(a, b, k) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')'; }
@@ -134,7 +135,6 @@
     nextBottle: function () { var G = this.got(); for (var i = 0; i < BOTTLES.length; i++) if (!(BOTTLES[i].id in G)) return BOTTLES[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < BOTTLES.length; i++) if (G[BOTTLES[i].id] === BOTTLES[i].col) n++; return n; },
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 18, 920, -620, false, false); },
     labelOf: function () { return ['COLOURS', 'cabbage test']; },
     promptOf: function () {

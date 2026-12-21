@@ -39,6 +39,8 @@
    right, tests (the questions done), hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the bottle band (405 garden frames) */
@@ -77,7 +79,6 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 
   /* ---------- the model ---------- */
   /* how much a pill bug wants to move on: low where it is damp, lower

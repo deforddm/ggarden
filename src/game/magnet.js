@@ -44,6 +44,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the dissolving glass */
@@ -118,7 +120,6 @@
     'Try it with a grown-up: go round the kitchen with a fridge magnet. Which metal things does it stick to, and which does it not?'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three, in a new order every day, with at least one that is
      magnetic and one that is not */
@@ -155,7 +156,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, DOWN: DOWN, WAITB: WAITB, MTOP: MTOP,
     rightGuess: rightGuess, order: order, magnetAt: magnetAt, liftAt: liftAt, lowOf: lowOf,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 30, 1180, -300, true, false); },
     labelOf: function () { return ['TRY', 'magnet test']; },
     promptOf: function () {

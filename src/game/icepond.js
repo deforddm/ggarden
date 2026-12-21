@@ -43,6 +43,8 @@
    until the first peek). */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var clamp = GG.dr.clamp;
   var $ = GG.$;
   var MIN = 0.45;        // snow this deep and the pond starts to freeze at its edges
   var MS = 8;            // the world's water cells, in pixels
@@ -75,7 +77,6 @@
 
   function fishDef(id) { var L = GG.FISH || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
   function animal(id) { return GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[id] : null; }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   var IP = GG.IcePond = {
     w: 0,              // how far the ice reaches out from the bank, in water cells (0: no ice)

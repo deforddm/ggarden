@@ -49,6 +49,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the ramp race */
@@ -123,7 +125,6 @@
     'Only use a battery for testing things like this, with a grown-up. Electricity from the sockets on the wall is very dangerous.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three, in a new order every day, with at least one that
      conducts and one that does not */
@@ -157,7 +158,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, CLOSE: CLOSE,
     rightGuess: rightGuess, order: order, clipAt: clipAt, glow: glow,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 28, 1180, -300, true, false); },
     labelOf: function () { return ['TEST', 'bulb tester']; },
     promptOf: function () {

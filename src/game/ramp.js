@@ -44,6 +44,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the colour detective */
@@ -105,7 +107,6 @@
     'Try it with a grown-up: make a ramp from a piece of cardboard and a pile of books, and roll a toy car down it. Mark how far it goes, then lay a towel at the bottom of the ramp and try again.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three, in a new order every day */
   function order() {
@@ -133,7 +134,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, FLAG: FLAG, FOOT: FOOT,
     rightGuess: rightGuess, order: order, carAt: carAt,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 27, 1180, -300, true, false); },
     labelOf: function () { return ['RACE', 'ramp race']; },
     promptOf: function () {

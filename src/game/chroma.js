@@ -48,6 +48,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pepper dish */
@@ -125,7 +127,6 @@
     'Try it with a grown-up: draw a thick dot of washable felt-tip pen near the bottom of a strip cut from a white coffee filter. Dip the end below the dot into a little water, and watch which colours appear.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three: one pen of each colour, at least one washable and one
      permanent, in a new order every day */
@@ -161,7 +162,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, frontAt: frontAt, dyeY: dyeY, DOTY: DOTY,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 26, 1180, -300, false, false); },
     labelOf: function () { return ['TEST', 'colour detective']; },
     promptOf: function () {

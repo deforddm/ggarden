@@ -37,6 +37,8 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the flower vase */
@@ -137,9 +139,6 @@
     'The shape of some materials, like rock, cannot be changed by squashing, bending, twisting or stretching.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
   function answersOf(P) { return P.kind === 'how' ? HOW : LETGO; }
   function nameOf(P, id) { var A = answersOf(P); for (var i = 0; i < A.length; i++) if (A[i].id === id) return A[i].name; return ''; }
@@ -309,7 +308,6 @@
     PUZZLES: PUZZLES, HOW: HOW, LETGO: LETGO, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 72, -300, -1180, 4, true, 2); },
     labelOf: function () { return ['SQUASH', 'shape tray']; },
     promptOf: function () {

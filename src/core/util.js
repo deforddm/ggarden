@@ -612,9 +612,20 @@
      keeps any it has of its own. o: key (its save), pre (its card's ids),
      hint, wait (garden frames before it works out where it stands), qs
      (its questions) and cw, ch (its card's picture size) */
+  /* v1.153.1: the little drawing helpers that most of the scripts had a
+     copy of each. ell0 never lets a radius drop to 0 or below; ell draws
+     what it is given (a negative radius is an error, as it was). */
+  GG.dr = {
+    ell: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); c.fill(); },
+    ell0: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, Math.PI * 2); c.fill(); },
+    clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    ease: function (f) { f = GG.dr.clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+  };
   GG.tableBase = function (T, o) {
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
     var def = {
+      /* v1.153.1: ready to work out its place once it has waited its frames */
+      spotReady: function () { return this._ticks >= o.wait; },
       peek: function () { var s = GG.Save.data[o.key]; return s && typeof s === 'object' ? s : null; },
       doneToday: function () { var D = this.peek(); return !!(D && D.day === (GG.Time ? GG.Time.day : 0)); },
       canStart: function () { return !this.doneToday(); },

@@ -4339,9 +4339,16 @@ Tb._fallback=!found;
 Tb._under=under&&under.length?new Set(under):null;
 return Tb._spot;
 };
+GG.dr={
+ell:function(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,Math.PI*2);c.fill();},
+ell0:function(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,Math.PI*2);c.fill();},
+clamp:function(v,a,b){return v<a?a:v>b?b:v;},
+ease:function(f){f=GG.dr.clamp(f,0,1);return f*f*(3-2*f);}
+};
 GG.tableBase=function(T,o){
 var REACH=50,HINT=380,PAY_Q=1,SCREEN='screen-'+o.key;
 var def={
+spotReady:function(){return this._ticks>=o.wait;},
 peek:function(){var s=GG.Save.data[o.key];return s&&typeof s==='object'?s:null;},
 doneToday:function(){var D=this.peek();return!!(D&&D.day===(GG.Time?GG.Time.day:0));},
 canStart:function(){return!this.doneToday();},
@@ -6122,8 +6129,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.153.0';
+GG.VERSION='1.153.1';
 GG.CHANGELOG=[
+{
+v:'1.153.1',title:'A smaller game, part eleven',
+lines:[
+'The copy of the game that comes as one single file is a little smaller again, so there is room for more new things to do.',
+'Most of the things to do each had their own copy of the same few drawing tools. Now they all share one. The game itself is exactly the same.'
+]
+},
 {
 v:'1.153.0',title:'Which plant group?',
 lines:[
@@ -6327,154 +6341,83 @@ lines:[
 },
 {
 v:'1.139.1',title:'Ready sooner',
-lines:[
-'Going straight into the garden from the title, without waiting there, the things to do still had to come ready one at a time, each on its own turn. With so many now, the last of them took more than half a minute to show on the map and the list.',
-'Now, if she goes in early, the game works out where the rest stand while she plays, a little on each quiet moment. All of them are ready within about five seconds, each in exactly the same place as before.'
-]
+lines:[]
 },
 {
 v:'1.139.0',title:'New plants from old',
-lines:[
-'A new table in the garden: the growing box, a long box of soil with a glass side so you can see under the ground. Each day three new plants come up: a sunflower, a broad bean, a strawberry, a spider plant, a daffodil, garlic or a potato.',
-'Say how each new plant started: from a seed, a runner, a bulb or a tuber. Then watch it grow, above the ground and below it.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about new plants. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.138.1',title:'Grey squirrels and square metres',
-lines:[
-'A careful read of every sentence in the game for American spellings found five, now spelt the British way: grey squirrels (twice), a square metre at the pond, and towards (twice).',
-'A new check reads every sentence in the game for spellings like these, so more do not creep in.'
-]
+lines:[]
 },
 {
 v:'1.138.0',title:'Passed on or picked up?',
-lines:[
-'A new table in the garden: the family photos. Each photo shows a girl and someone in her family who are alike in one way: the same brown eyes, curly hair, freckles or red hair, or the same short haircut, yellow jumper, accent or skill with tools.',
-'Say whether it was inherited, passed on from parent to child, or is environmental, learned or picked up during a lifetime. Then the photos show which.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about inheritance. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.137.1',title:'Teal dots on top',
-lines:[
-'Since 1.134.1 the names on the map were drawn last, over everything else. Where a name still touched a teal dot, in the busiest corners of the garden, the name covered part of the dot, and a thing still to do today could be hard to see.',
-'Now the names are drawn first again, under the dots, the twinkles and the house. They still move aside from the dots where they can, so only a few names in busy corners touch one.'
-]
+lines:[]
 },
 {
 v:'1.137.0',title:'Push or pull?',
-lines:[
-'A new table in the garden: the force cards. Each day three cards come up, one at a time: a doorbell, a kick, a sledge on a rope, a zip, a catch, a magnet and a paperclip, a falling apple, or magnets that push each other away.',
-'Say what kind of force each one is: a push or a pull, and whether the things are touching or not. Then watch the card play it, with an arrow showing which way the force goes.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about forces. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.136.1',title:'A quicker start',
-lines:[
-'Before you press Play, the game works out where every table in the garden stands. Part of that is making long lists of spots round the house, nearest first, and the biggest list held the title still for a moment.',
-'The biggest of those lists are now made about five times faster, with exactly the same spots in exactly the same order, so every table stands just where it did.'
-]
+lines:[]
 },
 {
 v:'1.136.0',title:'The seed tray',
-lines:[
-'A new table in the garden: a tray of seeds. Each day three seeds come up, one at a time: a dandelion, a sycamore, a coconut, a burdock burr, cleavers, geum, Himalayan balsam or a squirting cucumber.',
-'Say how each one travels away from its parent plant: on the wind, on water, on an animal, or by its pod bursting open. Then watch it go, blown away, floating off, caught on a passing dog or flying out of its pod.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about seeds. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.135.1',title:'Snowmen out of the way',
-lines:[
-'When the snow is deep, a few of the snowdrifts for building snowmen lie right beside a table of things to do, such as the blubber glove and the heart rate watch. A snowman built there stood in front of the table and hid it.',
-'Now you cannot start a snowman on a drift that close to a table. There are still more than a hundred drifts all over the garden for snowmen.'
-]
+lines:[]
 },
 {
 v:'1.135.0',title:'The life cycle wheel',
-lines:[
-'There is a new table in the Spruce Taiga: a life cycle wheel, a round board that shows how an animal changes as it grows, with arrows going round from the youngest stage to the adult.',
-'Every day three animals come up, each from a different group: a frog, a ladybird, a robin or a rabbit. One stage is missing. Pick the right one, from a tadpole, a pupa, a fledgling, a baby and more, and watch the wheel turn.',
-'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about life cycles, worth a sparkle too.'
-]
+lines:[]
 },
 {
 v:'1.134.1',title:'A clearer map',
-lines:[
-'With more than sixty things to do, the teal dots on the map had started to sit on top of the names of the places, so Orchard, Cherry, Bird Town, Bamboo and others were hard to read.',
-'Now each name moves a little out of the way of the dots where there is room, and the names are drawn on top, so every one can be read. A name stays in the same place all day.'
-]
+lines:[]
 },
 {
 v:'1.134.0',title:'The heart rate watch',
-lines:[
-'In the Spruce Taiga there is a new table with a model heart and a smartwatch that measures heart rate: how many times a heart beats each minute.',
-'Every day there are three readings to work out: someone wore the watch while resting, walking and doing something fast, such as reading a book, walking to school or playing football. Pick the heart rate the watch showed, then watch the heart beat at that speed.',
-'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about hearts, worth a sparkle too.'
-]
+lines:[]
 },
 {
 v:'1.133.1',title:'Fairer questions',
-lines:[
-'In the questions after each table, the right answer was very often the longest one: in 200 of the 340 questions, when you would expect about a third. A clever guesser could pick the longest answer and be right most of the time without knowing.',
-'Now 76 of the wrong answers are longer, so in 124 of the 340 the right answer is the longest, close to what chance would give. Every question, right answer and explanation is just as it was.'
-]
+lines:[]
 },
 {
 v:'1.133.0',title:'Brighter or dimmer?',
-lines:[
-'Far to the north-east of your house, in the Spruce Taiga, near the spinning globe, there is a bulb board: cells, bulbs and wires on a table, with a light sensor beside them.',
-'Every day there are three changes to try: another cell, one cell fewer, a second bulb, one bulb fewer, the bulb moved, a higher or a lower voltage, or a bigger cell. Before each one, say whether the bulb will be brighter, dimmer or just the same, then watch the change being made and the light sensor showing before and after.',
-'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about circuits, worth a sparkle too.'
-]
+lines:[]
 },
 {
 v:'1.132.1',title:'Finding places faster',
-lines:[
-'Before each table of things to do appears, the game works out where it stands, keeping clear of all the tables before it. With sixty tables, each one was looking again through thousands of spots that the tables before it had already found were taken.',
-'Now each table starts where the one before it stopped, so the newest find their places in a few thousandths of a second instead of up to a fortieth of a second, and the title spends a little over half as long working out places. Every table stands exactly where it did.',
-'Each table also keeps a number that says which of the tables before it are ready, so it knows when to look again. With more than fifty tables that number got too big to be kept exactly, so a change to one of the first tables could have been missed by the newest. It is now kept a different way that stays exact however many tables there are.'
-]
+lines:[]
 },
 {
 v:'1.132.0',title:'The right material',
-lines:[
-'Far to the north-west of your house, in the Spruce Taiga, near the living things table, there is a workbench with a box of materials.',
-'Every day there are three jobs: a window, a warm hat, oven gloves, the inside of an electric wire, the case of a plug, a cool box, a chair or a dress. Pick the most suitable material for each, and watch it being made from what you chose, even if it is a glass dress!',
-'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about materials, worth a sparkle too.'
-]
+lines:[]
 },
 {
 v:'1.131.1',title:'Ready when you are',
-lines:[
-'When you went into the garden, the things to do appeared one after another over the first half a minute, so the newest tables were missing from the map and the list of things to do for a while.',
-'The game already works out where each one stands while the title is showing. Now everything it has worked out is there the moment you go in, in exactly the same places. If you tap Play very quickly, the rest still appear one by one, as before.'
-]
+lines:[]
 },
 {
 v:'1.131.0',title:'Day and night',
-lines:[
-'Far to the north-east of your house, in the Spruce Taiga, past the nature noticeboard, there is a table with a lamp for the Sun and a globe for the Earth, seen from above the North Pole.',
-'Every day a little flag is stuck in the globe in three places, one after another. Is it night, morning, midday or evening where the flag is? Then the globe spins once right round, as the Earth does every 24 hours, and a little window shows the sky from the flag.',
-'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about day and night, worth a sparkle too.'
-]
+lines:[]
 },
 {
 v:'1.130.1',title:'Finding the way, part three',
-lines:[
-'When you tap Go, the game works out a way round everything in the garden. For the longest walks that could take long enough to notice.',
-'Now it checks the long straight bits faster, and it remembers which ground is open, so the next Go is quicker still, until something new is put out in the garden. The way it finds is just the same, and it is about four times quicker.'
-]
+lines:[]
 },
 {
 v:'1.130.0',title:'Helping or harming?',
-lines:[
-'Far to the north-east of your house, in the Spruce Taiga, just past the measuring table, there is a noticeboard with two trays under it: helps nature and harms nature.',
-'Every day three cards come up, one at a time: things people do, like planting trees, putting up a bat box, digging a pond or picking up rubbish, and things like cutting down a forest, smoke from a car or a chimney, or a bag used once and thrown away. Which tray does each one go in?',
-'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about looking after nature, worth a sparkle too.'
-]
+lines:[]
 },
 {
 v:'1.129.1',title:'A smaller game, part nine',
@@ -49273,6 +49216,7 @@ e.addEventListener('click',function(){self.close();});
 /* ==== src/game/icepond.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp;
 var $=GG.$;
 var MIN=0.45;
 var MS=8;
@@ -49302,7 +49246,6 @@ frog:[[452,300,46]]
 var FISH_ON=[{id:'bluegill',x:170,y:200,s:0.95},{id:'perch',x:318,y:236,s:0.95,left:true},{id:'pumpkinseed',x:440,y:186,s:0.9}];
 function fishDef(id){var L=GG.FISH||[];for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null;}
 function animal(id){return GG.ANIMAL_BY_ID?GG.ANIMAL_BY_ID[id]:null;}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
 var IP=GG.IcePond={
 w:0,
 cv:null,
@@ -59674,6 +59617,7 @@ init:function(){this.bind();}
 /* ==== src/game/compost.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var REACH=50,HINT=380,CW=600,CH=340,WAIT=105;
 var CADDY=6,NEED=10,HOT_AT=0.6,AIR=720,DAMP=1440,WARM_T=180,DAY=1440;
@@ -59713,7 +59657,6 @@ GG.COMPOST_FACTS=[
 ];
 function nowMin(){var T=GG.Time;return T?T.day*1440+T.minutes:0;}
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function drawItem(c,k){
 var i;
 c.lineCap='round';c.lineJoin='round';
@@ -60314,6 +60257,7 @@ init:function(){this.bind();}
 /* ==== src/game/beaks.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=135;
 var REACH=50,HINT=380,CW=600,CH=340,ANIM=1.3;
@@ -60455,7 +60399,6 @@ GG.BEAK_FOODS=FOODS;
 GG.BEAK_BIRDS=BIRDS;
 function hz(i,j,s){return GG.hash2(i,j,s);}
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function shuffle(a,seed,salt){
 for(var q=a.length-1;q>0;q--){var z=Math.floor(hz(q,salt,seed)*(q+1)),t=a[q];a[q]=a[z];a[z]=t;}
 return a;
@@ -61106,6 +61049,7 @@ init:function(){this.bind();}
 /* ==== src/game/bark.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=165;
 var REACH=50,HINT=380,CW=600,CH=360,ENOUGH=0.6,BRUSH=17;
@@ -61160,7 +61104,6 @@ GG.BARK_TREES=TREES;
 GG.BARK_IDS=IDS;
 function hz(i,j,s){return GG.hash2(i,j,s);}
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function shuffle(a,seed,salt){
 for(var q=a.length-1;q>0;q--){var z=Math.floor(hz(q,salt,seed)*(q+1)),t=a[q];a[q]=a[z];a[z]=t;}
 return a;
@@ -61769,6 +61712,7 @@ init:function(){this.bind();}
 /* ==== src/game/socks.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=195;
 var REACH=50,HINT=380,CW=600,CH=340;
@@ -61809,7 +61753,6 @@ GG.SOCK_SEEDS=SEEDS;
 GG.SOCK_IDS=IDS;
 function hz(i,j,s){return GG.hash2(i,j,s);}
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function shuffle(a,seed,salt){
 for(var q=a.length-1;q>0;q--){var z=Math.floor(hz(q,salt,seed)*(q+1)),t=a[q];a[q]=a[z];a[z]=t;}
 return a;
@@ -62397,6 +62340,7 @@ init:function(){this.bind();}
 /* ==== src/game/wind.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=225;
 var REACH=50,HINT=380,CW=600,CH=340,BLOCK=120;
@@ -62424,7 +62368,6 @@ GG.WIND_FORCES=FORCES;
 function hz(i,j,s){return GG.hash2(i,j,s);}
 function day(){return GG.Time?GG.Time.day:0;}
 function block(){return Math.floor(((GG.Time&&GG.Time.minutes)||0)/BLOCK);}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function drawScene(c,f,t,dark){
 var i,w=f/7;
 var sway=function(amp,speed,ph){return Math.sin(t*speed+(ph||0))*amp;};
@@ -62825,6 +62768,7 @@ init:function(){this.bind();}
 /* ==== src/game/moss.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=255;
 var REACH=50,HINT=380,CW=600,CH=340;
@@ -62860,7 +62804,6 @@ GG.MOSS_KINDS=KINDS;
 function hz(i,j,s){return GG.hash2(i,j,s);}
 function day(){return GG.Time?GG.Time.day:0;}
 function nowMin(){return GG.Time?GG.Time.day*1440+GG.Time.minutes:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function sampleFor(dd){
 var odds={bear:0.55,rotifer:0.85,worm:0.8,mite:0.4},list=[],i,k;
 for(i=0;i<ORDER.length;i++){
@@ -63469,6 +63412,7 @@ init:function(){this.bind();}
 /* ==== src/game/bean.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=285;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -63498,7 +63442,6 @@ GG.BEAN_FACTS=[
 GG.BEAN_STAGES=STAGES;
 function hz(i,j,s){return GG.hash2(i,j,s);}
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function drawBeanSeed(c,x,y,k,wrinkly){
 c.save();c.translate(x,y);c.scale(k,k);
 c.fillStyle='#e8c8a8';
@@ -64043,6 +63986,7 @@ init:function(){this.bind();}
 /* ==== src/game/bottle.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=315;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -64065,7 +64009,6 @@ GG.BOTTLE_FACTS=[
 function day(){return GG.Time?GG.Time.day:0;}
 function now(){return GG.Time?GG.Time.day*1440+GG.Time.minutes:0;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function coneWidth(L,open){
 var b=0.18+open*0.85,sl=L*0.26,sw=sl*(0.55-0.2*open);
 return 2*(L*0.035+sl*Math.sin(b)+sw*0.62*Math.cos(b));
@@ -64527,6 +64470,7 @@ void BT;
 /* ==== src/game/prism.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=345;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -64561,7 +64505,6 @@ GG.PRISM_FACTS=[
 GG.PRISM_QS=QS;
 function day(){return GG.Time?GG.Time.day:0;}
 function hzDay(){return GG.hash2(day(),7,7781);}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 var BX=0,BY=212,BDX=0.976,BDY=0.2195;
 var PCX=286,PCY=276,PR=62;
 var KX=528,KY0=70,KY1=300;
@@ -65040,6 +64983,7 @@ void PR_;
 /* ==== src/game/compass.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=375;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -65064,7 +65008,6 @@ GG.COMPASS_FACTS=[
 'Between north, east, south and west are four more ways: north-east, south-east, south-west and north-west. North-east is halfway between north and east.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function bearing(x0,y0,x1,y1){var b=Math.atan2(x1-x0,-(y1-y0))*180/Math.PI;return(b+360)%360;}
 function wayOf(b){return Math.round(b/45)%8;}
 var BX=300,BY=200,BR=118;
@@ -65490,6 +65433,7 @@ void CP;
 /* ==== src/game/band.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=405;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -65535,7 +65479,6 @@ GG.BAND_FACTS=[
 'Each of Franklin\u2019s bowls was painted a different colour for its note, as the notes are here. Mozart and Beethoven both wrote music for the armonica.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 var BXS=[120,215,310,405,500],SHELF=372,BH=150,BW=64;
 function ry(n){return 140-n*15.5;}
 var BD=GG.Band={
@@ -66056,6 +65999,7 @@ void BD;
 /* ==== src/game/choice.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=435;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -66086,7 +66030,6 @@ GG.PILLBOX_FACTS=[
 'Scientists who do this test with a choice box use ten or twenty animals, and put them back where they found them afterwards.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function unease(wet,dark){return wet?(dark?0.02:0.025):(dark?0.25:1);}
 function Sim(seed,setL,setR){
 this.rnd=GG.mulberry32(seed>>>0);
@@ -66525,6 +66468,7 @@ void PB;
 /* ==== src/game/spores.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=465;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -66581,7 +66525,6 @@ GG.SPORE_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function mins(){return GG.Time?Math.floor(GG.Time.minutes):0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clock(m){
 m=((m%1440)+1440)%1440;
 var h=Math.floor(m/60),mm=m%60,hh=h%12||12;
@@ -67131,6 +67074,7 @@ void SP;
 /* ==== src/game/soil.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=495;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -67183,7 +67127,6 @@ GG.SOIL_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function mins(){return GG.Time?Math.floor(GG.Time.minutes):0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function clock(m){
 m=((m%1440)+1440)%1440;
@@ -67684,6 +67627,7 @@ void SJ;
 /* ==== src/game/melt.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=525;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -67738,7 +67682,6 @@ GG.MELT_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function night(){var m=GG.Time?GG.Time.minutes:600;return m<7*60||m>=19*60;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function spotOf(id){for(var i=0;i<SPOTS.length;i++)if(SPOTS[i].id===id)return SPOTS[i];return null;}
 function cubeOf(id){for(var i=0;i<CUBES.length;i++)if(CUBES[i].id===id)return CUBES[i];return null;}
@@ -68225,6 +68168,7 @@ void MR;
 /* ==== src/game/blubber.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=555;
 var REACH=50,HINT=380,CW=600,CH=400;
@@ -68286,7 +68230,6 @@ GG.BLUBBER_FACTS=[
 'Make a blubber glove at home, with a grown-up: spread vegetable shortening about 2.5 centimetres thick in two zip bags, tape them together into a mitten, and dip it into a bowl of iced water beside an empty bag, one hand in each.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return null;}
 function animalOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
@@ -68745,6 +68688,7 @@ void BG;
 /* ==== src/game/cabbage.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=585;
 var CW=600,CH=400;
@@ -68803,7 +68747,6 @@ GG.CABBAGE_FACTS=[
 'Wear goggles, and let a grown-up handle the boiling water and any cleaning products.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function colOf(id){for(var i=0;i<COLS.length;i++)if(COLS[i].id===id)return COLS[i];return null;}
 function mix(a,b,k){return'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')';}
@@ -68825,7 +68768,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextBottle:function(){var G=this.got();for(var i=0;i<BOTTLES.length;i++)if(!(BOTTLES[i].id in G))return BOTTLES[i];return null;},
 score:function(G){var n=0;for(var i=0;i<BOTTLES.length;i++)if(G[BOTTLES[i].id]===BOTTLES[i].col)n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,18,920,-620,false,false);},
 labelOf:function(){return['COLOURS','cabbage test'];},
 promptOf:function(){
@@ -69031,6 +68973,7 @@ void CB;
 /* ==== src/game/layers.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=615;
 var CW=600,CH=400;
@@ -69095,7 +69038,6 @@ GG.LAYERS_FACTS=[
 'Make your own with a grown-up: use a tall clear glass and pour each liquid slowly into the middle, honey first, then washing-up liquid, then water with a drop of food colouring, then vegetable oil. Do it where spills do not matter, and do not drink it.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function liq(id){for(var i=0;i<LIQS.length;i++)if(LIQS[i].id===id)return LIQS[i];return null;}
 function stopOf(id){for(var i=0;i<STOPS.length;i++)if(STOPS[i].id===id)return STOPS[i];return null;}
@@ -69123,7 +69065,6 @@ doneToday:function(){var D=this.peek();return!!(D&&D.day===day()&&Array.isArray(
 dgot:function(){var D=this.data();return D.dDay===day()&&D.dgot?D.dgot:{};},
 nextObj:function(){var G=this.dgot();for(var i=0;i<OBJS.length;i++)if(!(OBJS[i].id in G))return OBJS[i];return null;},
 score:function(pick){var n=0;for(var i=0;i<pick.length;i++)if(liq(pick[i]).rank===i)n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,19,1180,-300,false,false);},
 at:function(x,y){
 var s=this.spot();
@@ -69412,6 +69353,7 @@ void LY;
 /* ==== src/game/balloon.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=645;
 var CW=600,CH=400;
@@ -69466,7 +69408,6 @@ GG.BALLOON_FACTS=[
 'Try it with a balloon, a woolly jumper and some scraps of paper. Which things does the charged balloon pull, and which does it push away?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function doesOf(id){for(var i=0;i<DOES.length;i++)if(DOES[i].id===id)return DOES[i];return null;}
 function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
@@ -69488,7 +69429,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextThing:function(){var G=this.got();for(var i=0;i<THINGS.length;i++)if(!(THINGS[i].id in G))return THINGS[i];return null;},
 score:function(G){var n=0;for(var i=0;i<THINGS.length;i++)if(G[THINGS[i].id]===THINGS[i].does)n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,20,-1180,300,false,false);},
 at:function(x,y){
 var s=this.spot();
@@ -69769,6 +69709,7 @@ void BL;
 /* ==== src/game/pendulum.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=675;
 var CW=600,CH=400;
@@ -69826,7 +69767,6 @@ GG.PENDULUM_FACTS=[
 'Try it: tie a small weight to a piece of string, count its swings for 15 seconds, then try again with the string half as long.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function clamp01(v){return v<0?0:(v>1?1:v);}
 function guessOf(id){for(var i=0;i<GUESS.length;i++)if(GUESS[i].id===id)return GUESS[i];return null;}
 function period(P){return T60*Math.sqrt(P.len/60)*(1+P.amp*P.amp/16);}
@@ -69853,7 +69793,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextRace:function(){var G=this.got();for(var i=0;i<RACES.length;i++)if(!(RACES[i].id in G))return RACES[i];return null;},
 score:function(G){var n=0;for(var i=0;i<RACES.length;i++)if(G[RACES[i].id]===rightGuess(RACES[i]))n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,21,1180,-300,false,false);},
 at:function(x,y){
 var s=this.spot();
@@ -70075,6 +70014,7 @@ void PD;
 /* ==== src/game/heli.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=705;
 var CW=600,CH=400;
@@ -70130,7 +70070,6 @@ GG.HELI_FACTS=[
 'Try it: cut and fold a strip of paper into a helicopter with two blades, put a paper clip on the bottom, and drop it from somewhere high. Then try longer or shorter blades.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function guessOf(id){for(var i=0;i<GUESS.length;i++)if(GUESS[i].id===id)return GUESS[i];return null;}
 var BAR=58,TOPY=84,FLOOR=346,LX=200,RX=400,HOLD=2.2,TAUF=0.3,K=1.7;
 function fallen(P,t){return P.v*Math.max(0,t-TAUF*(1-Math.exp(-t/TAUF)));}
@@ -70160,7 +70099,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextDrop:function(){var G=this.got();for(var i=0;i<DROPS.length;i++)if(!(DROPS[i].id in G))return DROPS[i];return null;},
 score:function(G){var n=0;for(var i=0;i<DROPS.length;i++)if(G[DROPS[i].id]===rightGuess(DROPS[i]))n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,22,300,1180,false,false);},
 at:function(x,y){
 var s=this.spot();
@@ -70391,6 +70329,7 @@ void HD;
 /* ==== src/game/tele.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=735;
 var CW=600,CH=400;
@@ -70443,7 +70382,6 @@ GG.TELE_FACTS=[
 'Sound cannot travel through the vacuum of space, because there is almost nothing there for it to travel through.',
 'Try it with a grown-up: make a small hole in the bottom of two paper cups, push the ends of a long string through, and tape each end inside its cup. Pull the string tight, then one of you talks into a cup while the other holds the other cup over their ear. Then try it with the string sagging.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){var o=GG.answerOrder?GG.answerOrder('tele-order',TRIES.length):[0,1,2];return o.map(function(k){return TRIES[k];});}
 function rightGuess(R){return R.heard?'hear':'not';}
@@ -70463,7 +70401,6 @@ var TP=GG.Tele={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,tele:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,
 rightGuess:rightGuess,order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,23,-300,1180,false,false);},
 at:function(x,y){
 var s=this.spot();
@@ -70636,6 +70573,7 @@ void TP;
 /* ==== src/game/tub.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=765;
 var CW=600,CH=400;
@@ -70701,7 +70639,6 @@ GG.TUB_FACTS=[
 'The ability to float in water or another liquid is called buoyancy.',
 'Try it: fill a bowl with water and put in an orange. Does it float? Then take off all the peel and try again. Try a piece of the peel on its own too.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var picks=FAMS.map(function(f){
@@ -70730,7 +70667,6 @@ var TB=GG.Tub={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,tub:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,
 rightGuess:rightGuess,order:order,yAt:yAt,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,24,1180,-300,false,false);},
 labelOf:function(){return['DROP','sink or float tub'];},
 promptOf:function(){
@@ -70880,6 +70816,7 @@ void TB;
 /* ==== src/game/pepper.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=795;
 var CW=600,CH=400;
@@ -70938,7 +70875,6 @@ GG.PEPPER_FACTS=[
 'Small insects with long legs, like pond skaters (also called water striders), can walk about on top of water.',
 'Try it with a grown-up: sprinkle ground pepper on a plate of water, then touch the middle with a toothpick dipped in washing-up liquid. Keep the pepper away from your eyes, and wash your hands afterwards.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function optsOf(R){return SAYS[R.fam];}
 function order(){
@@ -70962,7 +70898,6 @@ var PP=GG.Pepper={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,pepper:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,SAYS:SAYS,QS:QS,RUN:RUN,HOLD:HOLD,
 rightGuess:rightGuess,order:order,optsOf:optsOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,25,-1180,300,false,false);},
 at:function(x,y){
 var s=this.spot();
@@ -71126,6 +71061,7 @@ void PP;
 /* ==== src/game/chroma.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=825;
 var CW=600,CH=400;
@@ -71191,7 +71127,6 @@ GG.CHROMA_FACTS=[
 'Police use chromatography to help solve crimes, and art experts use it to find out which paints were used in old pictures.',
 'Try it with a grown-up: draw a thick dot of washable felt-tip pen near the bottom of a strip cut from a white coffee filter. Dip the end below the dot into a little water, and watch which colours appear.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var picks=FAMS.map(function(f){
@@ -71217,7 +71152,6 @@ var CR=GG.Chroma={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,chroma:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,
 rightGuess:rightGuess,order:order,frontAt:frontAt,dyeY:dyeY,DOTY:DOTY,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,26,1180,-300,false,false);},
 labelOf:function(){return['TEST','colour detective'];},
 promptOf:function(){
@@ -71359,6 +71293,7 @@ void CR;
 /* ==== src/game/ramp.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=855;
 var CW=600,CH=400;
@@ -71410,7 +71345,6 @@ GG.RAMP_FACTS=[
 'Friction is not only a nuisance: the friction between a car\u2019s tyres and the road is what lets the car move.',
 'Try it with a grown-up: make a ramp from a piece of cardboard and a pile of books, and roll a toy car down it. Mark how far it goes, then lay a towel at the bottom of the ramp and try again.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('ramp-order',3):[0,1,2];
@@ -71431,7 +71365,6 @@ var RP=GG.Ramp={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,ramp:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,FLAG:FLAG,FOOT:FOOT,
 rightGuess:rightGuess,order:order,carAt:carAt,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,27,1180,-300,true,false);},
 labelOf:function(){return['RACE','ramp race'];},
 promptOf:function(){
@@ -71559,6 +71492,7 @@ void RP;
 /* ==== src/game/bulb.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=885;
 var CW=600,CH=400;
@@ -71625,7 +71559,6 @@ GG.BULB_FACTS=[
 'Pencil lead is really graphite. It conducts electricity, but much less well than metals such as copper.',
 'Only use a battery for testing things like this, with a grown-up. Electricity from the sockets on the wall is very dangerous.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('bulb-order',TRIES.length):[0,1,4,2,3,5,6,7];
@@ -71649,7 +71582,6 @@ var BT=GG.Bulb={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,bulb:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,CLOSE:CLOSE,
 rightGuess:rightGuess,order:order,clipAt:clipAt,glow:glow,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,28,1180,-300,true,false);},
 labelOf:function(){return['TEST','bulb tester'];},
 promptOf:function(){
@@ -71874,6 +71806,7 @@ void BT;
 /* ==== src/game/dissolve.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=915;
 var CW=600,CH=400;
@@ -71934,7 +71867,6 @@ GG.DISSOLVE_FACTS=[
 'Pour salty, sandy water through a coffee filter, and the dissolved salt goes through while the sand is caught. When the water evaporates, the salt is left behind.',
 'Try it with a grown-up: stir a teaspoon of sugar into one glass of warm water and a teaspoon of sand into another. Which one can you still see?'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('dissolve-order',TRIES.length):[0,3,1,4,2,5];
@@ -71958,7 +71890,6 @@ var DV=GG.Dissolve={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,dissolve:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,POUR:POUR,STIR:STIR,
 rightGuess:rightGuess,order:order,left:left,settle:settle,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,29,1180,-300,true,false);},
 labelOf:function(){return['MIX','dissolving glass'];},
 promptOf:function(){
@@ -72113,6 +72044,7 @@ void DV;
 /* ==== src/game/magnet.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=945;
 var CW=600,CH=400;
@@ -72179,7 +72111,6 @@ GG.MAGNET_FACTS=[
 'Magnetic forces work through other materials, like paper, as long as the magnet is close enough.',
 'Try it with a grown-up: go round the kitchen with a fridge magnet. Which metal things does it stick to, and which does it not?'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('magnet-order',TRIES.length):[0,4,1,5,2,6,3,7];
@@ -72205,7 +72136,6 @@ var MG=GG.Magnet={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,magnet:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,DOWN:DOWN,WAITB:WAITB,MTOP:MTOP,
 rightGuess:rightGuess,order:order,magnetAt:magnetAt,liftAt:liftAt,lowOf:lowOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,30,1180,-300,true,false);},
 labelOf:function(){return['TRY','magnet test'];},
 promptOf:function(){
@@ -72356,6 +72286,7 @@ void MG;
 /* ==== src/game/soak.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=975;
 var CW=600,CH=400;
@@ -72422,7 +72353,6 @@ GG.SOAK_FACTS=[
 'To make the test fair, use the same size piece of each material, with the same amount of water, at the same time.',
 'Try it with a grown-up: drip water onto kitchen roll, a sponge and a piece of plastic bag. Which soak it up, and which leave the drops on top?'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('soak-order',TRIES.length):[0,5,1,6,2,7,3,4];
@@ -72459,7 +72389,6 @@ var SK=GG.Soak={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,soak:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,DROPT:DROPT,FALL:FALL,LAND:LAND,
 rightGuess:rightGuess,order:order,dropAt:dropAt,patchAt:patchAt,beadAt:beadAt,topOf:topOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,31,-1180,300,true,false,true);},
 labelOf:function(){return['TRY','soak test'];},
 promptOf:function(){
@@ -72657,6 +72586,7 @@ void SK;
 /* ==== src/game/torch.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=1005;
 var CW=600,CH=400;
@@ -72724,7 +72654,6 @@ GG.TORCH_FACTS=[
 'Kitchen foil is opaque, and it is shiny because it reflects light.',
 'Try it with a grown-up: in a room that is as dark as possible, shine a torch at a window, a sheet of paper and a book. Which let the light through?'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('torch-order',TRIES.length):[0,2,5,1,3,6,4,7];
@@ -72754,7 +72683,6 @@ var LT=GG.Torch={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,torch:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESS:GUESS,QS:QS,RUN:RUN,HOLD:HOLD,ON:ON,TX:TX,SX:SX,SCX:SCX,
 rightGuess:rightGuess,order:order,through:through,reachAt:reachAt,glowAt:glowAt,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,32,300,1180,true,true,true);},
 labelOf:function(){return['TRY','torch test'];},
 promptOf:function(){
@@ -72944,6 +72872,7 @@ void LT;
 /* ==== src/game/mirror.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=1035;
 var CW=600,CH=400;
@@ -72995,7 +72924,6 @@ GG.MIRROR_FACTS=[
 'Try it with a grown-up: in a dim room, shine a torch at a mirror and tilt the mirror a little. Where does the spot of light go?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function levelOf(id){for(var i=0;i<LEVELS.length;i++)if(LEVELS[i].id===id)return LEVELS[i];return null;}
 function order(){
 var out=[];
@@ -73054,7 +72982,6 @@ return s;
 },
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextLevel:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,33,-300,-1180,true,true,true);},
 labelOf:function(){return['TRY','mirror puzzle'];},
 promptOf:function(){
@@ -73303,6 +73230,7 @@ void RF;
 /* ==== src/game/parts.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=1065;
 var CW=600,CH=400;
@@ -73362,7 +73290,6 @@ GG.PARTS_FACTS=[
 'Try it with a grown-up: look closely at a flower with a magnifying glass. Can you find its petals, and the anthers with their pollen?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function jobOf(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===id)return JOBS[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('parts-order',JOBS.length):[0,4,2,6,1,5,3,7];
@@ -73408,7 +73335,6 @@ return s;
 },
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextJob:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,34,300,1180,2,true,true);},
 labelOf:function(){return['TRY','plant parts'];},
 promptOf:function(){
@@ -73669,6 +73595,7 @@ void PT;
 /* ==== src/game/bugkey.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=1095;
 var CW=600,CH=400;
@@ -73746,7 +73673,6 @@ GG.BUGKEY_FACTS=[
 'Try it with a grown-up: look closely at minibeasts in the garden with a magnifying glass and count their legs. Look, then leave them where they live.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function line(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
 function bent(c,x1,y1,x2,y2,x3,y3){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineTo(x3,y3);c.stroke();}
 function beastOf(id){for(var i=0;i<BEASTS.length;i++)if(BEASTS[i].id===id)return BEASTS[i];return null;}
@@ -73785,7 +73711,6 @@ return s;
 },
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextBeast:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,35,-300,1180,2,true,true);},
 labelOf:function(){return['TRY','minibeast key'];},
 promptOf:function(){
@@ -74169,6 +74094,7 @@ MK.DRAW=DRAW;
 /* ==== src/game/shaperace.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell;
 var TAU=Math.PI*2;
 var WAIT=1125;
 var CW=600,CH=400;
@@ -74222,7 +74148,6 @@ GG.SHAPE_FACTS=[
 'Try it with a grown-up: make two lumps of modelling clay the same size, roll one into a ball and squash the other flat, and drop them together into two tall jars of water. Which reaches the bottom first?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function raceOf(id){for(var i=0;i<RACES.length;i++)if(RACES[i].id===id)return RACES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('shaperace-order',RACES.length):[0,1,2,3];
@@ -74261,7 +74186,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextRace:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
 score:function(G){var n=0,O=order();for(var i=0;i<O.length;i++)if(G[O[i].id]===winner(O[i]))n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,36,300,-1180,2,true,true);},
 labelOf:function(){return['RACE','shape race'];},
 promptOf:function(){
@@ -74469,6 +74393,7 @@ void SR;
 /* ==== src/game/states.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1155;
 var CW=600,CH=400;
@@ -74549,10 +74474,7 @@ GG.STATE_FACTS=[
 'Try it with a grown-up: pour a little water, then a little sand, onto two plates. Which one spreads out flat, and which one piles up in a heap?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
 function stateName(s){for(var i=0;i<STATES.length;i++)if(STATES[i][0]===s)return'a '+s;return'';}
 function order(){
@@ -74608,7 +74530,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextThing:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
 score:function(G){var n=0,O=order();for(var i=0;i<O.length;i++)if(G[O[i].id]===O[i].state)n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,37,-1180,-300,2,true,true);},
 labelOf:function(){return['SORT','solid, liquid or gas table'];},
 promptOf:function(){
@@ -74963,6 +74884,7 @@ void SG;
 /* ==== src/game/circuits.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1185;
 var CW=600,CH=400;
@@ -75027,9 +74949,6 @@ GG.CIRCUIT_FACTS=[
 'Batteries are safe to play with, but the electricity from sockets in the wall is very dangerous. Keep your hands dry around anything electrical, and do not use electrical things in the bathroom.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function faultOf(id){for(var i=0;i<FAULTS.length;i++)if(FAULTS[i].id===id)return FAULTS[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('circuits-order',FAULTS.length):[0,1,2,3,4,5,6];
@@ -75065,7 +74984,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextFault:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
 score:function(G){var n=0,O=order();for(var i=0;i<O.length;i++)if(G[O[i].id]===true)n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,38,1180,-300,3,true,2);},
 labelOf:function(){return['FIX','circuit detective'];},
 promptOf:function(){
@@ -75356,6 +75274,7 @@ void CD;
 /* ==== src/game/lever.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1215;
 var CW=600,CH=400;
@@ -75403,9 +75322,6 @@ GG.LEVER_FACTS=[
 'Try it with a grown-up: lay a ruler across a pencil and put a small box on one end. Press down on the other end, then move the pencil nearer the box and press again. Which is easier?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function loadOf(id){for(var i=0;i<LOADS.length;i++)if(LOADS[i].id===id)return LOADS[i];return null;}
 function order(){
@@ -75442,7 +75358,6 @@ return s;
 got:function(){var D=this.data();return D.gotDay===day()&&D.got?D.got:{};},
 nextLoad:function(){var G=this.got(),O=order();for(var i=0;i<O.length;i++)if(!(O[i].id in G))return O[i];return null;},
 score:function(G){var n=0,O=order();for(var i=0;i<O.length;i++)if(G[O[i].id]<=2)n++;return n;},
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,39,-1180,300,3,true,2);},
 labelOf:function(){return['LIFT','lever lift'];},
 promptOf:function(){
@@ -75707,6 +75622,7 @@ void LV;
 /* ==== src/game/gears.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1245;
 var CW=600,CH=400;
@@ -75768,9 +75684,6 @@ GG.GEAR_FACTS=[
 'Gears are not only in bicycles and cars: lots of machines use them to turn things.'
 ];
 var COLS=['#e8a030','#4a90c8','#6aa84f','#c0504d'];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,rx,ry,a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function puzOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('gears-order',PUZZLES.length):[0,1,2,3,4,5,6],out=[];
@@ -75806,7 +75719,6 @@ var GR=GG.Gears={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,gears:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,SAYS:SAYS,QS:QS,TURN:TURN,HOLD:HOLD,
 order:order,answerOf:answerOf,angles:angles,layout:layout,turnAt:turnAt,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,40,300,1180,3,true,2);},
 labelOf:function(){return['TURN','gear train'];},
 promptOf:function(){
@@ -75931,6 +75843,7 @@ void GR;
 /* ==== src/game/pulley.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1275;
 var CW=600,CH=400;
@@ -75992,8 +75905,6 @@ GG.PULLEY_FACTS=[
 'Pulleys are not always hung from a ceiling. Lifts in tall buildings and garage doors often use them.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function puzOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('pulley-order',PUZZLES.length):[0,1,2,3,4,5],out=[];
@@ -76024,7 +75935,6 @@ var PU=GG.Pulley={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,pulley:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,SAYS:SAYS,QS:QS,PULL:PULL,HOLD:HOLD,LOAD:LOAD,
 order:order,answerOf:answerOf,pullOf:pullOf,layout:layout,liftAt:liftAt,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,41,-300,1180,3,true,2);},
 labelOf:function(){return['PULL','pulley lift'];},
 promptOf:function(){
@@ -76180,6 +76090,7 @@ void PU;
 /* ==== src/game/changes.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1305;
 var CW=600,CH=400;
@@ -76236,8 +76147,6 @@ GG.CHANGE_FACTS=[
 'Only try burning or heating things with a grown-up.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function chOf(id){for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].id===id)return CHANGES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('changes-order',CHANGES.length):CHANGES.map(function(x,i){return i;}),out=[],r=0,n=0;
@@ -76251,7 +76160,6 @@ var CN=GG.Changes={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,changes:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CHANGES:CHANGES,SAYS:SAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,42,300,-1180,3,true,2);},
 labelOf:function(){return['TRY','change-back table'];},
 promptOf:function(){
@@ -76470,6 +76378,7 @@ void CN;
 /* ==== src/game/animalgroups.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1335;
 var CW=600,CH=400;
@@ -76538,8 +76447,6 @@ GG.GROUP_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function anOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
 function grOf(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return null;}
 function defOf(A){return A.fish?(GG.FISH_BY_ID||{})[A.id]:(GG.ANIMAL_BY_ID||{})[A.id];}
@@ -76557,7 +76464,6 @@ var AG=GG.AnimalGroups={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,animalGroups:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 GROUPS:GROUPS,ANIMALS:ANIMALS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,defOf:defOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,43,-300,-1180,3,true,2);},
 labelOf:function(){return['SORT','animal groups'];},
 promptOf:function(){
@@ -76666,6 +76572,7 @@ void AG;
 /* ==== src/game/planets.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1365;
 var CW=600,CH=400;
@@ -76727,8 +76634,6 @@ GG.PLANET_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function plOf(id){for(var i=0;i<PLANETS.length;i++)if(PLANETS[i].id===id)return PLANETS[i];return null;}
 var POOL=PLANETS.filter(function(P){return P.at!==EARTH;});
 function order(){
@@ -76759,7 +76664,6 @@ var PL=GG.Planets={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,planets:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PLANETS:PLANETS,POOL:POOL,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,EARTH:EARTH,
 order:order,slotX:slotX,stripX:stripX,radius:radius,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,44,1180,-300,3,true,2);},
 labelOf:function(){return['ORDER','planet line-up'];},
 promptOf:function(){
@@ -76887,6 +76791,7 @@ void PL;
 /* ==== src/game/puppet.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1395;
 var CW=600,CH=400;
@@ -76953,8 +76858,6 @@ GG.PUPPET_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry,rot){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),rot||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function edge(x){return x<0?Math.min(x,-0.06):Math.max(x,0.06);}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function nameOf(g){for(var i=0;i<GUESSES.length;i++)if(GUESSES[i].id===g)return GUESSES[i].name;return g;}
@@ -76985,7 +76888,6 @@ var PZ=GG.Puppet={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,puppet:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESSES:GUESSES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,scaleAt:scaleAt,WX:WX,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,45,-1180,300,3,true,2);},
 labelOf:function(){return['TRY','shadow puppet'];},
 promptOf:function(){
@@ -77105,6 +77007,7 @@ void PZ;void nameOf;
 /* ==== src/game/washing.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp;
 var TAU=Math.PI*2;
 var WAIT=1425;
 var CW=600,CH=400;
@@ -77163,8 +77066,6 @@ GG.WASHING_FACTS=[
 'In a fair test, you change just one thing and keep everything else the same.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function raceOf(id){for(var i=0;i<RACES.length;i++)if(RACES[i].id===id)return RACES[i];return null;}
 function aLeft(R){return GG.answerOrder?GG.answerOrder('washing-side-'+R.id,2)[0]===0:true;}
 function rightGuess(R){return R.win==='same'?'same':((R.win==='a')===aLeft(R)?'left':'right');}
@@ -77234,7 +77135,6 @@ var WL=GG.Washing={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,washing:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 RACES:RACES,GUESS:GUESS,QS:QS,PER_DAY:PER_DAY,DRY:DRY,
 order:order,rightGuess:rightGuess,aLeft:aLeft,runTime:runTime,wet:wet,sides:sides,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,46,1180,300,3,true,2);},
 labelOf:function(){return['DRY','washing line'];},
 promptOf:function(){
@@ -77323,6 +77223,7 @@ void WL;
 /* ==== src/game/symbols.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1455;
 var CW=600,CH=400;
@@ -77372,8 +77273,6 @@ GG.SYMBOL_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function partOf(id){for(var i=0;i<PARTS.length;i++)if(PARTS[i].id===id)return PARTS[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('symbols-order',PARTS.length):PARTS.map(function(x,i){return i;}),out=[];
@@ -77455,7 +77354,6 @@ var SY=GG.Symbols={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,symbols:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PARTS:PARTS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,drawSymbol:drawSymbol,drawReal:drawReal,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,47,-300,1180,3,true,2);},
 labelOf:function(){return['MATCH','circuit symbols'];},
 promptOf:function(){
@@ -77555,6 +77453,7 @@ void SY;
 /* ==== src/game/loudness.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1485;
 var CW=600,CH=400;
@@ -77620,8 +77519,6 @@ GG.LOUD_FACTS=[
 'Sound has to travel through something, like air, water or a solid. Sounds cannot be heard in outer space.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('loudness-order',TRIES.length):TRIES.map(function(x,i){return i;}),out=[],skip=[];
@@ -77643,7 +77540,6 @@ var LD=GG.Loudness={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,loudness:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TRIES:TRIES,GUESSES:GUESSES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,level:level,pose:pose,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,48,300,-1180,3,true,2);},
 labelOf:function(){return['LISTEN','sound meter'];},
 promptOf:function(){
@@ -77766,6 +77662,7 @@ GG.tableBase(LD,{key:'loudness',pre:'ld',hint:'Near here there is a drum and a s
 /* ==== src/game/separate.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1515;
 var CW=600,CH=400;
@@ -77838,8 +77735,6 @@ GG.SEPARATE_FACTS=[
 'Magnets are used at recycling centres and scrap yards to separate magnetic materials from non-magnetic ones.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function span(f,a,b){return ease((f-a)/(b-a));}
 function rnd(i){var s=Math.sin(i*12.9898+4.1)*43758.5453;return s-Math.floor(s);}
 function mixOf(id){for(var i=0;i<MIXES.length;i++)if(MIXES[i].id===id)return MIXES[i];return null;}
@@ -78043,7 +77938,6 @@ var SX=GG.Separate={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,separate:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 MIXES:MIXES,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,49,-1180,-300,3,true,2);},
 labelOf:function(){return['SORT','separating table'];},
 promptOf:function(){
@@ -78137,6 +78031,7 @@ GG.tableBase(SX,{key:'separate',pre:'sx',hint:'Near here there is a table with a
 /* ==== src/game/watercycle.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1545;
 var CW=600,CH=400;
@@ -78202,8 +78097,6 @@ GG.WATER_FACTS=[
 'The water cycle does not only happen on hot, sunny days.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function rnd(i){var s=Math.sin(i*12.9898+7.3)*43758.5453;return s-Math.floor(s);}
 function momentOf(id){for(var i=0;i<MOMENTS.length;i++)if(MOMENTS[i].id===id)return MOMENTS[i];return null;}
 function nameOf(id){for(var i=0;i<NAMES.length;i++)if(NAMES[i].id===id)return NAMES[i].name;return'';}
@@ -78291,7 +78184,6 @@ var WC=GG.WaterCycle={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,watercycle:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 MOMENTS:MOMENTS,NAMES:NAMES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,50,-300,-1180,3,true,2);},
 labelOf:function(){return['CYCLE','water cycle'];},
 promptOf:function(){
@@ -78381,6 +78273,7 @@ GG.tableBase(WC,{key:'watercycle',pre:'wc',hint:'Near here there is a little mod
 /* ==== src/game/skeleton.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1575;
 var CW=600,CH=400;
@@ -78462,9 +78355,6 @@ GG.SKELETON_FACTS=[
 'Insects, like beetles and ants, have an exoskeleton: a hard outer covering, with jointed legs.',
 'Some invertebrates, like earthworms and jellyfish, have no bones at all: their bodies are filled with fluid.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function choicesOf(P){return P.kind==='body'?BONES:BODIES;}
 function nameOf(P,id){var L=choicesOf(P);for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i].name;return'';}
@@ -78589,7 +78479,6 @@ var XR=GG.Skeleton={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,skeleton:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,BONES:BONES,BODIES:BODIES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,51,300,1180,4,true,2);},
 labelOf:function(){return['BONES','skeleton table'];},
 promptOf:function(){
@@ -78693,6 +78582,7 @@ GG.tableBase(XR,{key:'skeleton',pre:'xr',hint:'Near here there is a table with a
 /* ==== src/game/fossil.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1605;
 var CW=600,CH=400;
@@ -78778,9 +78668,6 @@ GG.FOSSIL_FACTS=[
 'Amber is hardened tree resin. Sometimes an insect was trapped inside it, long ago.',
 'A palaeontologist is a scientist who studies fossils. Mary Anning was one of the greatest fossil hunters ever.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function choicesOf(P){
 if(P.kind==='how')return KINDS.map(function(k){return{id:k.id,label:k.name,cls:'half'};});
@@ -79023,7 +78910,6 @@ var FO=GG.Fossil={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,fossil:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,LIVING:LIVING,KINDS:KINDS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,52,1180,300,4,true,2);},
 labelOf:function(){return['DIG','fossil table'];},
 promptOf:function(){
@@ -79114,6 +79000,7 @@ GG.tableBase(FO,{key:'fossil',pre:'fo',hint:'Near here there is a table with a s
 /* ==== src/game/plantneeds.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1635;
 var CW=600,CH=400;
@@ -79188,9 +79075,6 @@ GG.PLANTNEEDS_FACTS=[
 'To test what a plant needs, take away just one thing and keep everything else the same.',
 'A botanist is a scientist who studies plants.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function lerp(a,b,t){return a+(b-a)*t;}
 function testOf(id){for(var i=0;i<TESTS.length;i++)if(TESTS[i].id===id)return TESTS[i];return null;}
 function choicesOf(T){return T.opts.map(function(id){return{id:id,label:LOOKS[id]};});}
@@ -79263,7 +79147,6 @@ var PN=GG.PlantNeeds={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,plantneeds:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 TESTS:TESTS,LOOKS:LOOKS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,53,-1180,300,4,true,2);},
 labelOf:function(){return['GROW','plant test'];},
 promptOf:function(){
@@ -79378,6 +79261,7 @@ GG.tableBase(PN,{key:'plantneeds',pre:'pn',hint:'Near here there is a table with
 /* ==== src/game/wherelive.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1665;
 var CW=600,CH=400;
@@ -79453,9 +79337,6 @@ GG.WHERELIVE_FACTS=[
 'Hedgehogs have spikes, turtles have shells, bees have stingers, and stick insects are camouflaged, all to stay safe.',
 'A hippo spends most of its time in water, to keep its skin wet, so a desert would not suit it.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function animalOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
 function namesOf(A){return A.kind==='home'?HOMES:SAFE;}
 function choicesOf(A){var N=namesOf(A);return A.opts.map(function(id){return{id:id,label:N[id]};});}
@@ -79621,7 +79502,6 @@ var HW=GG.WhereLive={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,wherelive:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 ANIMALS:ANIMALS,HOMES:HOMES,SAFE:SAFE,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,54,300,-1180,4,true,2);},
 labelOf:function(){return['WHERE','habitat table'];},
 promptOf:function(){
@@ -79714,6 +79594,7 @@ GG.tableBase(HW,{key:'wherelive',pre:'hw',hint:'Near here there is a table with 
 /* ==== src/game/living.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1695;
 var CW=600,CH=400;
@@ -79791,9 +79672,6 @@ GG.LIVING_FACTS=[
 'Not everything that moves is alive: a ball and an escalator move, but they have never been alive.',
 'When scientists group things, they put similar things together.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
 function boxOf(id){for(var i=0;i<BOXES.length;i++)if(BOXES[i].id===id)return BOXES[i];return BOXES[0];}
 function order(){
@@ -79887,7 +79765,6 @@ var AL=GG.Living={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,living:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 THINGS:THINGS,BOXES:BOXES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,55,-300,-1180,4,true,2);},
 labelOf:function(){return['ALIVE?','living things table'];},
 promptOf:function(){
@@ -79981,6 +79858,7 @@ GG.tableBase(AL,{key:'livingthings',pre:'al',hint:'Near here there is a table wi
 /* ==== src/game/scales.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp;
 var TAU=Math.PI*2;
 var WAIT=1725;
 var CW=600,CH=400;
@@ -80087,8 +79965,6 @@ GG.SCALES_FACTS=[
 'It is easiest to measure from 0. If something does not start at 0, its length is the difference between the numbers at its start and its end.',
 'Intervals are the spaces between the numbers on a scale. Count in steps to work out what each mark is worth.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function numText(v){return v<0?'\u2212'+(-v):String(v);}
 function order(){
@@ -80370,7 +80246,6 @@ var RS=GG.Scales={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,scales:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,KINDS:KINDS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,steps:steps,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,56,-1180,-300,4,true,2);},
 labelOf:function(){return['READ','measuring table'];},
 promptOf:function(){
@@ -80460,6 +80335,7 @@ GG.tableBase(RS,{key:'scales',pre:'rs',hint:'Near here there is a table with a r
 /* ==== src/game/nature.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1755;
 var CW=600,CH=400;
@@ -80536,9 +80412,6 @@ GG.NATURE_FACTS=[
 'Recycling and reusing things keeps rubbish out of landfill, where waste is buried in the ground.',
 'Factories can use solar and wind power instead of gas and coal, to make less pollution.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
 function trayOf(id){for(var i=0;i<TRAYS.length;i++)if(TRAYS[i].id===id)return TRAYS[i];return TRAYS[0];}
 function order(){
@@ -80632,7 +80505,6 @@ var HN=GG.Nature={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,nature:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CARDS:CARDS,TRAYS:TRAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,57,1180,-300,4,true,2);},
 labelOf:function(){return['HELP?','nature noticeboard'];},
 promptOf:function(){
@@ -80725,6 +80597,7 @@ GG.tableBase(HN,{key:'nature',pre:'hn',hint:'Near here there is a noticeboard wi
 /* ==== src/game/daynight.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1785;
 var CW=600,CH=400;
@@ -80789,9 +80662,6 @@ GG.DAYNIGHT_FACTS=[
 'The Sun does not really move across the sky: it only looks that way because the Earth is turning.',
 'Never look straight at the Sun. It is dangerous, even with sunglasses on.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function flagOf(id){for(var i=0;i<FLAGS.length;i++)if(FLAGS[i].id===id)return FLAGS[i];return null;}
 function timeOf(id){for(var i=0;i<TIMES.length;i++)if(TIMES[i].id===id)return TIMES[i];return TIMES[0];}
 function order(){
@@ -80867,7 +80737,6 @@ var DN=GG.DayNight={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,daynight:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 FLAGS:FLAGS,TIMES:TIMES,SAYS:SAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,58,-1180,300,4,true,2);},
 labelOf:function(){return['SPIN','spinning globe'];},
 promptOf:function(){
@@ -80959,6 +80828,7 @@ GG.tableBase(DN,{key:'daynight',pre:'dn',hint:'Near here there is a table with a
 /* ==== src/game/materials.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp;
 var TAU=Math.PI*2;
 var WAIT=1815;
 var CW=600,CH=400;
@@ -81029,8 +80899,6 @@ GG.MATERIAL_FACTS=[
 'Metals are the best materials for conducting electricity. Plastic, rubber, wood, glass and air are electrical insulators.',
 'Scientists and engineers choose materials for each job by their physical properties.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function jobOf(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===id)return JOBS[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('materials-order',JOBS.length):JOBS.map(function(x,i){return i;});
@@ -81145,7 +81013,6 @@ var MT=GG.Materials={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,materials:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 JOBS:JOBS,MATS:MATS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,59,300,-1180,4,true,2);},
 labelOf:function(){return['MAKE','material workbench'];},
 promptOf:function(){
@@ -81229,6 +81096,7 @@ GG.tableBase(MT,{key:'materials',pre:'mt',hint:'Near here there is a workbench w
 /* ==== src/game/brightness.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1845;
 var CW=600,CH=400;
@@ -81308,9 +81176,6 @@ GG.BRIGHT_FACTS=[
 'You cannot tell a cell\u2019s voltage from its size. A voltage that is too high can make a bulb blow.',
 'Brightness can be measured with a light sensor and a data logger, in lux.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function changeOf(id){for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].id===id)return CHANGES[i];return null;}
 function answerOf(id){for(var i=0;i<ANSWERS.length;i++)if(ANSWERS[i].id===id)return ANSWERS[i];return ANSWERS[0];}
 function glow(S){
@@ -81375,7 +81240,6 @@ var BD=GG.Brightness={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,brightness:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CHANGES:CHANGES,ANSWERS:ANSWERS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,glow:glow,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,60,-300,-1180,4,true,2);},
 labelOf:function(){return['GLOW','bulb board'];},
 promptOf:function(){
@@ -81462,6 +81326,7 @@ GG.tableBase(BD,{key:'brightness',pre:'bd',hint:'Near here there is a board with
 /* ==== src/game/heartrate.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1875;
 var CW=600,CH=400;
@@ -81524,9 +81389,6 @@ GG.HEART_FACTS=[
 'The heart is a muscle about the size of your fist, and it beats around 115,000 times each day.',
 'A real heart is not shaped like a love heart. Some say it looks more like an upside-down pear.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function readOf(id){for(var i=0;i<READS.length;i++)if(READS[i].id===id)return READS[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('heartrate-order',READS.length):READS.map(function(x,i){return i;}),out=[],i;
@@ -81631,7 +81493,6 @@ var HR=GG.HeartRate={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,heartrate:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 READS:READS,SETS:SETS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,beat:beat,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,61,1180,-300,4,true,2);},
 labelOf:function(){return['BEAT','heart rate watch'];},
 promptOf:function(){
@@ -81718,6 +81579,7 @@ GG.tableBase(HR,{key:'heartrate',pre:'hr',hint:'Near here there is a model heart
 /* ==== src/game/lifewheel.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1905;
 var CW=600,CH=400;
@@ -81782,9 +81644,6 @@ GG.LIFEWHEEL_FACTS=[
 'Mammals, like rabbits and humans, are born alive from their mother: baby, young, adult.',
 'Animals can have young of their own once they are adults, so the life cycle goes round again.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function wheelOf(id){for(var i=0;i<WHEELS.length;i++)if(WHEELS[i].id===id)return WHEELS[i];return null;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('lifewheel-order',WHEELS.length):WHEELS.map(function(x,i){return i;}),out=[],i;
@@ -81886,7 +81745,6 @@ var LW=GG.LifeWheel={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,lifewheel:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 WHEELS:WHEELS,ANIMALS:ANIMALS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,choicesOf:choicesOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,62,-1180,-300,4,true,2);},
 labelOf:function(){return['CYCLE','life cycle wheel'];},
 promptOf:function(){
@@ -81991,6 +81849,7 @@ GG.tableBase(LW,{key:'lifewheel',pre:'lw',hint:'Near here there is a life cycle 
 /* ==== src/game/seedtravel.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1935;
 var CW=600,CH=400;
@@ -82063,9 +81922,6 @@ GG.SEEDTRAVEL_FACTS=[
 'Seeds with hooks, like burdock, cleavers and geum, catch on fur, feathers and clothes, and are carried away.',
 'The ripe pods of Himalayan balsam and squirting cucumbers burst and throw their seeds away.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function seedOf(id){for(var i=0;i<SEEDS.length;i++)if(SEEDS[i].id===id)return SEEDS[i];return null;}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
 function order(){
@@ -82175,7 +82031,6 @@ var SV=GG.SeedTravel={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,seedtravel:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 SEEDS:SEEDS,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,63,1180,300,4,true,2);},
 labelOf:function(){return['SORT','seed tray'];},
 promptOf:function(){
@@ -82290,6 +82145,7 @@ GG.tableBase(SV,{key:'seedtravel',pre:'sv',hint:'Near here there is a tray of se
 /* ==== src/game/pushpull.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1965;
 var CW=600,CH=400;
@@ -82366,10 +82222,7 @@ GG.PUSHPULL_FACTS=[
 'Opposite poles of two magnets attract each other. Like poles repel each other, and push each other away.',
 'Friction is a contact force that slows moving things down.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
 function order(){
@@ -82509,7 +82362,6 @@ var PU=GG.PushPull={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,pushpull:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CARDS:CARDS,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,64,-1180,300,4,true,2);},
 labelOf:function(){return['FORCE','force cards'];},
 promptOf:function(){
@@ -82589,6 +82441,7 @@ GG.tableBase(PU,{key:'pushpull',pre:'fp',hint:'Near here there are some force ca
 /* ==== src/game/inherit.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=1995;
 var CW=600,CH=400;
@@ -82668,10 +82521,7 @@ GG.INHERIT_FACTS=[
 'Brothers and sisters can look different because each has a different combination of their parents\u2019 characteristics.',
 'A generation is all of the people born and living around the same time.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function photoOf(id){for(var i=0;i<PHOTOS.length;i++)if(PHOTOS[i].id===id)return PHOTOS[i];return null;}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
 function order(){
@@ -82750,7 +82600,6 @@ var IH=GG.Inherit={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,inherit:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PHOTOS:PHOTOS,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,65,300,-1180,4,true,2);},
 labelOf:function(){return['PHOTO','family photos'];},
 promptOf:function(){
@@ -82853,6 +82702,7 @@ GG.tableBase(IH,{key:'inherit',pre:'ih',hint:'Near here there are some family ph
 /* ==== src/game/newplants.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2025;
 var CW=600,CH=400,GROUND=250;
@@ -82922,9 +82772,6 @@ GG.NEWPLANT_FACTS=[
 'Daffodils make new bulbs of their own, so a clump of daffodils slowly grows bigger.',
 'A cutting, a small piece cut from a plant, can grow into a new plant too. Herbs such as mint, rosemary and basil can be grown from cuttings.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function plantOf(id){for(var i=0;i<PLANTS.length;i++)if(PLANTS[i].id===id)return PLANTS[i];return null;}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
 function order(){
@@ -83013,7 +82860,6 @@ var NP=GG.NewPlants={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,newplants:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PLANTS:PLANTS,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,66,-300,-1180,4,true,2);},
 labelOf:function(){return['GROW','growing box'];},
 promptOf:function(){
@@ -83097,6 +82943,7 @@ GG.tableBase(NP,{key:'newplants',pre:'np',hint:'Near here there is a growing box
 /* ==== src/game/rocktypes.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2055;
 var CW=600,CH=400;
@@ -83184,9 +83031,6 @@ GG.ROCKTYPE_FACTS=[
 'Metamorphic rock forms when heat and pressure inside the Earth change an older rock. Marble was once limestone, slate was once shale, and some gneiss was once granite.',
 'Rocks are made of one or more minerals.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function rockOf(id){for(var i=0;i<ROCKS.length;i++)if(ROCKS[i].id===id)return ROCKS[i];return null;}
 function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
 function order(){
@@ -83352,7 +83196,6 @@ var RT=GG.RockTypes={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,rocktypes:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 ROCKS:ROCKS,KINDS:KINDS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,67,1180,-300,4,true,2);},
 labelOf:function(){return['ROCKS','rock shelf'];},
 promptOf:function(){
@@ -83447,6 +83290,7 @@ GG.tableBase(RT,{key:'rocktypes',pre:'rt',hint:'Near here there is a rock shelf.
 /* ==== src/game/bloodtrip.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2085;
 var CW=600,CH=400;
@@ -83523,9 +83367,6 @@ GG.BLOODTRIP_FACTS=[
 'The heart has four chambers, two at the top and two at the bottom.',
 'Blood is always red. Diagrams often colour blood vessels red and blue just to tell them apart.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function stopOf(id){for(var i=0;i<STOPS.length;i++)if(STOPS[i].id===id)return STOPS[i];return null;}
 function answersOf(S){return S.kind==='next'?GOES:TUBES;}
 function nameOf(S,id){var A=answersOf(S);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i].name;return'';}
@@ -83650,7 +83491,6 @@ var BT=GG.BloodTrip={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,bloodtrip:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 STOPS:STOPS,GOES:GOES,TUBES:TUBES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,answersOf:answersOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,68,-1180,-300,4,true,2);},
 labelOf:function(){return['PUMP','heart chart'];},
 promptOf:function(){
@@ -83733,6 +83573,7 @@ GG.tableBase(BT,{key:'bloodtrip',pre:'hc',hint:'Near here there is a heart chart
 /* ==== src/game/lightsrc.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2115;
 var CW=600,CH=400;
@@ -83818,9 +83659,6 @@ GG.LIGHTSRC_FACTS=[
 'High-vis clothing is designed to reflect light, so the person wearing it is easy to see.',
 'Light travels in straight lines, out from a light source in all directions. We need light to see.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
 function order(){
@@ -83954,7 +83792,6 @@ var LS=GG.LightSource={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,lightsrc:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 THINGS:THINGS,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,69,1180,300,4,true,2);},
 labelOf:function(){return['SHINE','light box'];},
 promptOf:function(){
@@ -84033,6 +83870,7 @@ GG.tableBase(LS,{key:'lightsrc',pre:'ls',hint:'Near here there is a light box. D
 /* ==== src/game/forcekind.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2145;
 var CW=600,CH=400;
@@ -84117,9 +83955,6 @@ GG.FORCEKIND_FACTS=[
 'Air resistance and water resistance are kinds of friction. They act between the air or water and the surface of a moving thing, the opposite way to its movement.',
 'The bigger the surface area of a moving thing, the more air resistance or water resistance there is on it. Aeroplanes are long and thin to keep air resistance low.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function picOf(id){for(var i=0;i<PICS.length;i++)if(PICS[i].id===id)return PICS[i];return null;}
 function forceOf(id){for(var i=0;i<FORCES.length;i++)if(FORCES[i].id===id)return FORCES[i];return FORCES[0];}
 function order(){
@@ -84335,7 +84170,6 @@ var FK=GG.ForceKind={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,forcekind:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PICS:PICS,FORCES:FORCES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,70,-1180,300,4,true,2);},
 labelOf:function(){return['WHICH','force finder'];},
 promptOf:function(){
@@ -84414,6 +84248,7 @@ GG.tableBase(FK,{key:'forcekind',pre:'fk',hint:'Near here there is a force finde
 /* ==== src/game/flowerdye.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2175;
 var CW=600,CH=400;
@@ -84489,9 +84324,6 @@ GG.FLOWERDYE_FACTS=[
 'Split the bottom of a stem in two and stand each half in a different colour, and you can make a carnation of more than one colour.',
 'Without water, a plant dries out, loses its strength and begins to wilt.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function setOf(id){for(var i=0;i<SETS.length;i++)if(SETS[i].id===id)return SETS[i];return null;}
 function optOf(S,id){for(var i=0;i<S.opts.length;i++)if(S.opts[i].id===id)return S.opts[i];return S.opts[0];}
 function rgb(a,k){return'rgba('+a[0]+','+a[1]+','+a[2]+','+k+')';}
@@ -84583,7 +84415,6 @@ var FD=GG.FlowerDye={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,flowerdye:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 SETS:SETS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,71,300,-1180,4,true,2);},
 labelOf:function(){return['VASE','flower vase'];},
 promptOf:function(){
@@ -84661,6 +84492,7 @@ GG.tableBase(FD,{key:'flowerdye',pre:'fd',hint:'Near here there is a flower vase
 /* ==== src/game/shapechange.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2205;
 var CW=600,CH=400;
@@ -84754,9 +84586,6 @@ GG.SHAPECHANGE_FACTS=[
 'Some materials, like elastic and thin rubber, go back to their old shape on their own. Others, like dough, stay in their new shape.',
 'The shape of some materials, like rock, cannot be changed by squashing, bending, twisting or stretching.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function answersOf(P){return P.kind==='how'?HOW:LETGO;}
 function nameOf(P,id){var A=answersOf(P);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i].name;return'';}
@@ -84909,7 +84738,6 @@ var SC=GG.ShapeChange={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,shapechange:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,HOW:HOW,LETGO:LETGO,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,72,-300,-1180,4,true,2);},
 labelOf:function(){return['SQUASH','shape tray'];},
 promptOf:function(){
@@ -84987,6 +84815,7 @@ GG.tableBase(SC,{key:'shapechange',pre:'sc',hint:'Near here there is a shape tra
 /* ==== src/game/cycles.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2235;
 var CW=600,CH=400;
@@ -85061,9 +84890,6 @@ GG.CYCLES_FACTS=[
 'North of the equator, the December solstice brings the shortest day and the longest night of the year.',
 'The Sun is at the centre of the solar system, and the planets all travel round it anticlockwise.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function eventOf(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return null;}
 function longOf(id){for(var i=0;i<LONG.length;i++)if(LONG[i].id===id)return LONG[i];return LONG[0];}
 function order(){
@@ -85164,7 +84990,6 @@ var CY=GG.Cycles={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,cycles:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 EVENTS:EVENTS,LONG:LONG,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,73,1180,-300,4,true,2);},
 labelOf:function(){return['TIME','sky clock'];},
 promptOf:function(){
@@ -85243,6 +85068,7 @@ GG.tableBase(CY,{key:'cycles',pre:'cy',hint:'Near here there is a sky clock. Doe
 /* ==== src/game/appliances.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2265;
 var CW=600,CH=400;
@@ -85314,9 +85140,6 @@ GG.APPLIANCES_FACTS=[
 'Never poke anything into an electric socket, never pull a plug out by its cord, and never plug too many appliances into one socket.',
 'Stay away from power lines and substations, and never fly a kite or climb a tree near power lines.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
 function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
 function order(){
@@ -85465,7 +85288,6 @@ var AP=GG.Appliances={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,appliances:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 THINGS:THINGS,WAYS:WAYS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,74,-1180,-300,4,true,2);},
 labelOf:function(){return['PLUG','gadget shelf'];},
 promptOf:function(){
@@ -85542,6 +85364,7 @@ GG.tableBase(AP,{key:'appliances',pre:'ap',hint:'Near here there is a gadget she
 /* ==== src/game/seasonsigns.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2295;
 var CW=600,CH=400;
@@ -85614,9 +85437,6 @@ GG.SEASONSIGNS_FACTS=[
 'North of the equator, the June solstice is the longest day of the year and the December solstice is the shortest.',
 'In spring, frogs lay frogspawn and queen bumblebees wake from hibernation. In autumn, swallows fly south and hedgehogs build nests of leaves and grass to hibernate in.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
 function signOf(id){for(var i=0;i<SIGNS.length;i++)if(SIGNS[i].id===id)return SIGNS[i];return null;}
 function seasonOf(id){for(var i=0;i<SEASONS.length;i++)if(SEASONS[i].id===id)return SEASONS[i];return SEASONS[0];}
@@ -85796,7 +85616,6 @@ var SS=GG.SeasonSigns={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,seasonsigns:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 SIGNS:SIGNS,SEASONS:SEASONS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,75,1180,300,4,true,2);},
 labelOf:function(){return['SEASON','season window'];},
 promptOf:function(){
@@ -85881,6 +85700,7 @@ GG.tableBase(SS,{key:'seasonsigns',pre:'ss',hint:'Near here there is a season wi
 /* ==== src/game/muscles.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2325;
 var CW=600,CH=400;
@@ -85953,9 +85773,6 @@ GG.MUSCLES_FACTS=[
 'A pivot joint lets the head turn from side to side. The bony plates of the skull meet at fixed joints, which do not move.',
 'The heart is made of cardiac muscle, which works on its own without you having to think about it.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
 function answersOf(P){return P.kind==='joint'?JOINTS:PULLS;}
 function nameOf(P,id){var A=answersOf(P);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i].name;return'';}
@@ -86075,7 +85892,6 @@ var MJ=GG.Muscles={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,muscles:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 PUZZLES:PUZZLES,JOINTS:JOINTS,PULLS:PULLS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,answersOf:answersOf,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,76,-1180,300,4,true,2);},
 labelOf:function(){return['BEND','moving model'];},
 promptOf:function(){
@@ -86155,6 +85971,7 @@ GG.tableBase(MJ,{key:'muscles',pre:'mj',hint:'Near here there is a moving model.
 /* ==== src/game/adapt.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2355;
 var CW=600,CH=400;
@@ -86227,9 +86044,6 @@ GG.ADAPT_FACTS=[
 'Caribou have wide hooves for walking on snow, and a walrus\u2019s torpedo-like body moves swiftly through water.',
 'Each toe of a gecko has hundreds of thousands of tiny hairs that stick to surfaces, so it can climb walls.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
 function animalOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
 function useOf(id){for(var i=0;i<USES.length;i++)if(USES[i].id===id)return USES[i];return USES[0];}
@@ -86381,7 +86195,6 @@ var AD=GG.Adapt={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,adapt:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 ANIMALS:ANIMALS,USES:USES,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,77,300,-1180,4,true,2);},
 labelOf:function(){return['WHY','animal album'];},
 promptOf:function(){
@@ -86466,6 +86279,7 @@ GG.tableBase(AD,{key:'adapt',pre:'ad',hint:'Near here there is an animal album. 
 /* ==== src/game/erosion.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2385;
 var CW=600,CH=400;
@@ -86538,10 +86352,7 @@ GG.EROSION_FACTS=[
 'Glaciers wear V-shaped river valleys into U-shaped ones, and the rocks in the ice scratch the rock underneath. Water freezing in a crack can split a rock apart, too.',
 'About 15,000 to 18,000 years ago, an ice dam in northern Idaho held back Glacial Lake Missoula. It burst again and again, and dozens of floods raced across Washington, carving the Channeled Scablands.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
 function poly(c,P){c.beginPath();c.moveTo(P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);c.closePath();c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
 function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
 function agentOf(id){for(var i=0;i<AGENTS.length;i++)if(AGENTS[i].id===id)return AGENTS[i];return AGENTS[0];}
@@ -86720,7 +86531,6 @@ var ER=GG.Erosion={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,erosion:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CARDS:CARDS,AGENTS:AGENTS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,scene:scene,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,78,-300,-1180,4,true,2);},
 labelOf:function(){return['SHAPED','postcard rack'];},
 promptOf:function(){
@@ -86808,6 +86618,7 @@ GG.tableBase(ER,{key:'erosion',pre:'er',hint:'Near here there is a postcard rack
 /* ==== src/game/gauges.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2415;
 var CW=600,CH=400;
@@ -86881,10 +86692,7 @@ GG.GAUGES_FACTS=[
 'A barometer measures air pressure. When the pressure is high, we can usually expect clear skies and light winds.',
 'To tell how far away a storm is, count the seconds between the lightning and the thunder, and divide by 3: that is roughly how many kilometres away it is.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
 function poly(c,P){c.beginPath();c.moveTo(P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);c.closePath();c.fill();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
 function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
 function toolOf(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return TOOLS[0];}
@@ -87052,7 +86860,6 @@ var GS=GG.Gauges={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,gauges:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CARDS:CARDS,TOOLS:TOOLS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,79,1180,-300,5,true,2);},
 labelOf:function(){return['MEASURE','weather station'];},
 promptOf:function(){
@@ -87136,6 +86943,7 @@ GG.tableBase(GS,{key:'gauges',pre:'wx',hint:'Near here there is a weather statio
 /* ==== src/game/plantgroups.js ==== */
 (function(GG){
 'use strict';
+var ell=GG.dr.ell0,clamp=GG.dr.clamp,ease=GG.dr.ease;
 var TAU=Math.PI*2;
 var WAIT=2445;
 var CW=600,CH=400;
@@ -87209,11 +87017,8 @@ GG.PLANTGROUPS_FACTS=[
 'Not every conifer is evergreen. A larch\u2019s needles turn golden and fall in autumn, and its small cones stay on the bare branches.',
 'Some flowers are easy to miss. Catkins are clusters of tiny flowers, and grass has tiny flowers called florets. The wind carries their pollen, so they need no bright petals.'
 ];
-function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
 function poly(c,P){c.beginPath();c.moveTo(P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);c.closePath();c.fill();}
 function line(c,x0,y0,x1,y1){c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();}
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
-function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
 function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
 function groupOf(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return GROUPS[0];}
@@ -87454,7 +87259,6 @@ var PG=GG.PlantGroups={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,plantgroups:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 CARDS:CARDS,GROUPS:GROUPS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
 order:order,
-spotReady:function(){return this._ticks>=WAIT;},
 spot:function(){return GG.tableSpot(this,80,-1180,-300,5,true,2);},
 labelOf:function(){return['SORT','plant groups'];},
 promptOf:function(){
@@ -87541,6 +87345,7 @@ GG.tableBase(PG,{key:'plantgroups',pre:'pg',hint:'Near here there is a plant sor
 /* ==== src/game/snow.js ==== */
 (function(GG){
 'use strict';
+var clamp=GG.dr.clamp;
 var TAU=Math.PI*2;
 var CELL=4;
 var CAP=48;
@@ -87570,7 +87375,6 @@ cow:'hoof',deer:'hoof',horse:'hoof',moose:'hoof',sheep:'hoof',chicken:'bird',duc
 var RING=110;
 var ANGEL_T=1.8;
 var STAND={sign:1,house:1,telescope:1,noticeboard:1,fence:1,leafSpot:1,rockSpot:1,trackMud:1,logPile:1,dipRail:1,mushroom:1};
-function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function field(x,y){
 return GG.noise2(x/90,y/90,401)*0.65+GG.noise2(x/23,y/23,402)*0.35;
 }

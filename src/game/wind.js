@@ -35,6 +35,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the sock walk (195 garden frames) */
@@ -68,7 +70,6 @@
   function hz(i, j, s) { return GG.hash2(i, j, s); }
   function day() { return GG.Time ? GG.Time.day : 0; }
   function block() { return Math.floor(((GG.Time && GG.Time.minutes) || 0) / BLOCK); }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 
   /* ------------------------------------------------------------------
      the scene: everything sways or drifts by how strong the wind is

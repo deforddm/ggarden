@@ -60,6 +60,8 @@
    { day, at, list, named, sq }, log: [[day, kinds]], hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* worked out after the wind watch (225 garden frames) */
@@ -100,7 +102,6 @@
   function hz(i, j, s) { return GG.hash2(i, j, s); }
   function day() { return GG.Time ? GG.Time.day : 0; }
   function nowMin() { return GG.Time ? GG.Time.day * 1440 + GG.Time.minutes : 0; }
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
 
   /* the animals in the moss soaked on a day: two to four kinds, one or two
      of each, rotifers and nematodes the most often */

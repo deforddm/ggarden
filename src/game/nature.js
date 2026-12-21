@@ -44,6 +44,8 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the measuring table */
@@ -127,9 +129,6 @@
     'Factories can use solar and wind power instead of gas and coal, to make less pollution.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function ease(f) { f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
   function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
   function trayOf(id) { for (var i = 0; i < TRAYS.length; i++) if (TRAYS[i].id === id) return TRAYS[i]; return TRAYS[0]; }
   /* today's three, in the day's own order: at least one for each tray */
@@ -230,7 +229,6 @@
     CARDS: CARDS, TRAYS: TRAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 57, 1180, -300, 4, true, 2); },
     labelOf: function () { return ['HELP?', 'nature noticeboard']; },
     promptOf: function () {

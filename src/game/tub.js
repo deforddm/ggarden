@@ -46,6 +46,8 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
+  var ell = GG.dr.ell;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the cup telephone */
@@ -122,7 +124,6 @@
     'Try it: fill a bowl with water and put in an orange. Does it float? Then take off all the peel and try again. Try a piece of the peel on its own too.'
   ];
 
-  function ell(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, TAU); c.fill(); }
   function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
   /* today's three: one from each family, at least one that floats and one
      that sinks, in a new order every day */
@@ -162,7 +163,6 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, yAt: yAt,
     /* ---------- where it is ---------- */
-    spotReady: function () { return this._ticks >= WAIT; },
     spot: function () { return GG.tableSpot(this, 24, 1180, -300, false, false); },
     labelOf: function () { return ['DROP', 'sink or float tub']; },
     promptOf: function () {
