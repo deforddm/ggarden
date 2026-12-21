@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.133.1';
+  GG.VERSION = '1.134.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.134.0', title: 'The heart rate watch',
+      lines: [
+        'In the Spruce Taiga there is a new table with a model heart and a smartwatch that measures heart rate: how many times a heart beats each minute.',
+        'Every day there are three readings to work out: someone wore the watch while resting, walking and doing something fast, such as reading a book, walking to school or playing football. Pick the heart rate the watch showed, then watch the heart beat at that speed.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about hearts, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.133.1', title: 'Fairer questions',
       lines: [

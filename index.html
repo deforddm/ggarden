@@ -1343,6 +1343,23 @@
       <footer><button class="btn primary grow" data-close="screen-brightness">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.134: the heart rate watch (src/game/heartrate.js fills it) -->
+  <div class="panel hidden" id="screen-heartrate">
+    <div class="sheet">
+      <header><h2>The Heart Rate Watch</h2><button class="x" data-close="screen-heartrate">&times;</button></header>
+      <div class="body">
+        <canvas id="hr-stage" width="600" height="400"></canvas>
+        <div id="hr-say"></div>
+        <div id="hr-guess" class="hidden"></div>
+        <div id="hr-pick" class="hidden"></div>
+        <div id="hr-acts"></div>
+        <div class="note" id="hr-note"></div>
+        <div class="favhead">Heart rate</div>
+        <ul id="hr-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-heartrate">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2416,6 +2433,7 @@
   <script src="src/game/daynight.js"></script>
   <script src="src/game/materials.js"></script>
   <script src="src/game/brightness.js"></script>
+  <script src="src/game/heartrate.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

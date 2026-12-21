@@ -2414,6 +2414,18 @@ checks something happens.
   than four. Questions, right answers and their reasons are unchanged.
   `tests19530/fairq.js` (outside the repo, `OLD=` the build before; it
   runs `tests19530/qjson.js` for each build).
+* **The heart rate watch (v1.134.0)** - `src/game/heartrate.js`
+  (`GG.HeartRate`, on `GG.pickTable`, save key and card `heartrate`): six
+  readings from two of Oak National Academy's quiz sets (60, 79 and 125
+  bpm lying down reading, a slow walk and sprinting; 63, 100 and 132 bpm
+  sitting and writing, walking to school and playing football). Three a
+  day, one resting, one walking and one fast; the choices are the set's
+  three heart rates, slowest first. The card's heart (drawn pear-shaped,
+  not as a love heart) beats at the reading (`beat`), the watch counts up
+  to it, and a trace draws a spike for each beat. +1 a day's three, +1
+  when all three were right, +1 for one question a day (eight). Card ids
+  `hr-`, in the notebook's animals topic. Sources in the file.
+  `tests19540/heartrate.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
