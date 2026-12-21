@@ -3327,6 +3327,19 @@ checks something happens.
   Also, as in v1.155.1, the What's new words for 1.150 to 1.159 moved from
   `src/data/changelog.js` to `HISTORY.md` (titles stay in the game): 46.5
   to 38 KB.
+* **Which layer of the rainforest? (v1.174.0)** - `src/game/rainlayers.js`
+  (`GG.RainLayers`, on `GG.pickTable`, save key and card `rainlayers`, ids
+  `rl-`): a rainforest model in the garden's 101st table slot. Twelve
+  cards, three each for the emergent layer (the tallest trees, seeds with
+  wings, small waxy leaves), the canopy (a green roof, pointed tips, the
+  busiest layer), the understorey (big, wide leaves, bright flowers, a tree
+  frog) and the forest floor (the darkest layer, leaves breaking down,
+  shallow roots); each day three, never all one answer. Four buttons. Each
+  card has its own little picture that comes alive once answered. Eight
+  questions, one a day, and nine facts in the notebook under Plants and
+  fungi. Facts from National Geographic Education's "Rain Forest" and the
+  Smithsonian Tropical Research Institute's "Rainforest layers". Test:
+  `tests20340/rainlayers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -14,9 +14,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.173.1';
+  GG.VERSION = '1.174.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.174.0', title: 'Which layer of the rainforest?',
+      lines: [
+        'A new table in the garden: a little model of a rainforest, with a row of green treetops and one tall tree sticking up above them.',
+        'Each day three cards come up, like seeds with wings on the wind, leaves with pointed tips, a bright tree frog or fallen leaves breaking down. Say whether it belongs to the emergent layer, the canopy, the understorey or the forest floor, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.173.1', title: 'A smaller game, part nineteen',
       lines: [

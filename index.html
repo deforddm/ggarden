@@ -2023,6 +2023,23 @@
       <footer><button class="btn primary grow" data-close="screen-storms">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.174: which layer of the rainforest? (src/game/rainlayers.js fills it) -->
+  <div class="panel hidden" id="screen-rainlayers">
+    <div class="sheet">
+      <header><h2>Which layer of the rainforest?</h2><button class="x" data-close="screen-rainlayers">&times;</button></header>
+      <div class="body">
+        <canvas id="rl-stage" width="600" height="400"></canvas>
+        <div id="rl-say"></div>
+        <div id="rl-guess" class="hidden"></div>
+        <div id="rl-pick" class="hidden"></div>
+        <div id="rl-acts"></div>
+        <div class="note" id="rl-note"></div>
+        <div class="favhead">The layers of the rainforest</div>
+        <ul id="rl-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-rainlayers">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3136,6 +3153,7 @@
   <script src="src/game/oceans.js"></script>
   <script src="src/game/heatmove.js"></script>
   <script src="src/game/storms.js"></script>
+  <script src="src/game/rainlayers.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
