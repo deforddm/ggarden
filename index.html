@@ -1394,6 +1394,23 @@
       <footer><button class="btn primary grow" data-close="screen-seedtravel">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.137: push or pull (src/game/pushpull.js fills it) -->
+  <div class="panel hidden" id="screen-pushpull">
+    <div class="sheet">
+      <header><h2>Push or pull?</h2><button class="x" data-close="screen-pushpull">&times;</button></header>
+      <div class="body">
+        <canvas id="fp-stage" width="600" height="400"></canvas>
+        <div id="fp-say"></div>
+        <div id="fp-guess" class="hidden"></div>
+        <div id="fp-pick" class="hidden"></div>
+        <div id="fp-acts"></div>
+        <div class="note" id="fp-note"></div>
+        <div class="favhead">Force cards</div>
+        <ul id="fp-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-pushpull">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2470,6 +2487,7 @@
   <script src="src/game/heartrate.js"></script>
   <script src="src/game/lifewheel.js"></script>
   <script src="src/game/seedtravel.js"></script>
+  <script src="src/game/pushpull.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

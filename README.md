@@ -2473,6 +2473,18 @@ checks something happens.
   (`outerRing`, `farRing`, `fartherRing`, `farthestRing`) are exactly the
   same; the farthest went from about 8 ms to under 2 ms on the title.
   `tests19590/gridring.js` (outside the repo; OLD= the build before).
+* **Push or pull? (v1.137.0)** - `src/game/pushpull.js` (`GG.PushPull`, on
+  `GG.pickTable`, save key and card `pushpull`): nine cards (`CARDS`:
+  doorbell and kick, pushes touching; sledge, zip and catch, pulls
+  touching; paperclip and apple, pulls not touching; two magnets and the
+  magnet car, pushes not touching) and four answers (`WAYS`). Three a day,
+  each a different kind. Once answered the card plays, with an arrow for
+  the force and a "touching" or "not touching" tag. +1 a day's three, +1
+  when all three were right, +1 for one question a day (eight). Card ids
+  `fp-`, in the notebook's forces topic. Sources in the file (Oak National
+  Academy KS2 Contact forces, Magnetic force at a distance, Putting magnets
+  together; KS3 The different kinds of force). `tests19600/pushpull.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

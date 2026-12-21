@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.136.1';
+  GG.VERSION = '1.137.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.137.0', title: 'Push or pull?',
+      lines: [
+        'A new table in the garden: the force cards. Each day three cards come up, one at a time: a doorbell, a kick, a sledge on a rope, a zip, a catch, a magnet and a paperclip, a falling apple, or magnets that push each other away.',
+        'Say what kind of force each one is: a push or a pull, and whether the things are touching or not. Then watch the card play it, with an arrow showing which way the force goes.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about forces. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.136.1', title: 'A quicker start',
       lines: [
