@@ -2255,6 +2255,11 @@ checks something happens.
   right, +1 for one question a day (seven). Card ids `pn-`, in the
   notebook's plants topic. Sources in the file (Oak National Academy).
   `tests19400/plantneeds.js` (outside the repo).
+* **Go there from the map (v1.126.1)** - a tap on `#minimap` within 26
+  (in the map's 640 by 480) of a waiting thing to do's teal dot
+  (`GG.Today.atMap`) closes the Garden Menu and walks her there with
+  `guideTo`. `guideTo` now says no, with a toast, anywhere but out in the
+  garden (`GG.debugScene()`). `tests19410/mapgo.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

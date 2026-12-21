@@ -23,6 +23,7 @@
   }
   /* v1.125.1: how many rows show before the Show all button */
   var SHORT = 10;
+  var INSIDE = 'Go out into the garden first, then tap Go.';
   var NOWAY = 'I can\u2019t find the way there from here. Try walking round a different way.';
   function far(d) { return d < 80 ? 'right here' : (d < 400 ? 'close by' : (d < 1000 ? 'a short walk' : 'a long walk')); }
   function nameOf(k) {
@@ -188,6 +189,8 @@
     guideTo: function (k) {
       var S = GG[k], P = GG.Player;
       if (!S || !S.front || !S.spotReady || !S.spotReady() || !P) return false;
+      /* v1.126.1: only out in the garden, not from inside the house or the lava tube */
+      if (GG.debugScene && GG.debugScene() !== 'world') { GG.UI.toast(INSIDE, 3600); return false; }
       var f = S.front();
       this._go = { k: k, x: f.x, y: f.y, pts: this.route(P.x, P.y, f.x, f.y), i: 0, leg: null, stuck: 0, f: GG.frameNo | 0 };
       if (!this._go.pts) { this._go = null; GG.UI.toast(NOWAY, 4200); return false; }
@@ -308,9 +311,31 @@
       }
       return out;
     },
+    /* v1.126.1: the waiting thing to do nearest a tap on the map (in the
+       map's own 640 by 480), if the tap is within 26 of its dot */
+    atMap: function (mx, my) {
+      var W = GG.World, best = null, bd = 26;
+      if (!W) return null;
+      this.waiting().forEach(function (w) {
+        var d = Math.hypot(w.x / W.W * 640 - mx, w.y / W.H * 480 - my);
+        if (d < bd) { bd = d; best = w; }
+      });
+      return best;
+    },
     init: function () {
       var self = this, b = GG.$('menu-today');
       if (b) b.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-menu'); self.open(); });
+      /* v1.126.1: a tap on a teal dot on the map walks her there too */
+      var mm = GG.$('minimap');
+      if (mm) mm.addEventListener('click', function (e) {
+        var r = mm.getBoundingClientRect(), w = mm.clientWidth, h = mm.clientHeight;
+        if (!w || !h) return;
+        var hit = self.atMap((e.clientX - r.left - mm.clientLeft) / w * 640, (e.clientY - r.top - mm.clientTop) / h * 480);
+        if (!hit) return;
+        if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+        var nm = nameOf(hit.k) || 'there';
+        if (self.guideTo(hit.k)) { GG.UI.close('screen-menu'); GG.UI.toast('Off to ' + nm + '! Move or tap anywhere to stop.', 3600); }
+      });
     }
   };
 })(window.GG = window.GG || {});

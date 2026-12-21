@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.126.0';
+  GG.VERSION = '1.126.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.126.1', title: 'Go there from the map',
+      lines: [
+        'On the map in the Garden Menu, the teal dots show the things to do that are waiting for you. Now you can tap a teal dot, and you walk there by yourself, just like the Go button in the list of Things to do today.',
+        'The Go buttons only work out in the garden. If you tap one inside your house or the lava tube, it tells you to go outside first, instead of saying you are off and then staying put.'
+      ]
+    },
     {
       v: '1.126.0', title: 'What do plants need?',
       lines: [
