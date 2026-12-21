@@ -3171,3 +3171,19 @@ ul.tips li{margin-bottom:3px}
 #ky-note{margin:0 2px 8px}
 #ky-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #ky-facts li{margin-bottom:4px}
+#fv-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#1e4a6a;-webkit-user-select:none;user-select:none}
+#fv-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#fv-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#fv-guess .btn{flex:1 1 30%}
+#fv-guess .btn.wide{flex:1 1 100%}
+#fv-guess .btn.half{flex:1 1 40%}
+#fv-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#fv-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#fv-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#fv-pick .btn{flex:1 1 100%}
+#fv-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#fv-acts{display:flex;gap:6px;margin:2px 0 10px}
+#fv-acts .btn{flex:1 1 0}
+#fv-note{margin:0 2px 8px}
+#fv-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#fv-facts li{margin-bottom:4px}

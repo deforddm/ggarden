@@ -3251,6 +3251,21 @@ checks something happens.
   `/tmp/part19.py` (outside the repo). Test: `tests20270/smaller19.js`
   (outside the repo; every card's pictures by day and by night, and every
   table in the garden, the same as before).
+* **Which ocean? (v1.171.0)** - `src/game/oceans.js` (`GG.Oceans`, on
+  `GG.pickTable`, save key and card `oceans`, ids `fv-`): an ocean map in
+  the garden's 98th table slot. Twelve cards: three for the Pacific (the
+  biggest of all, room for continents, the oldest ocean), two for the
+  Atlantic (between continents, named after Atlas), two for the Indian (the
+  warmest ocean, the Java Trench), three for the Southern (all round
+  Antarctica, the newest name, a mighty current) and two for the Arctic (the
+  smallest of all, ice all year); each day three, never all one answer.
+  Five buttons. The map is the globe table's own (`GG.Continents.LAND`, and
+  now `WATER` for the Caspian), with the five oceans as rough regions
+  (`GG.Oceans.SEA`) drawn under the land; once answered the ocean lights
+  up, a pin goes in and each card adds its own mark. Eight questions, one a
+  day, and nine facts in the notebook under Earth and space. Facts from
+  NOAA's National Ocean Service, NOAA Ocean Exploration and National
+  Geographic Education. Test: `tests20280/oceans.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

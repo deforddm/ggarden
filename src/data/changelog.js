@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.170.1';
+  GG.VERSION = '1.171.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.171.0', title: 'Which ocean?',
+      lines: [
+        'A new table in the garden: a little map of the world, the seas painted blue.',
+        'Each day three cards come up, like the biggest ocean, the one named after Atlas, the warmest, the one all round Antarctica or the smallest. Say whether it is the Pacific, Atlantic, Indian, Southern or Arctic Ocean, then watch that ocean light up on the map.'
+      ]
+    },
     {
       v: '1.170.1', title: 'A smaller game, part eighteen',
       lines: [

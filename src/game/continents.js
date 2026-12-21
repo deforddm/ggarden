@@ -349,7 +349,7 @@
   /* ------------------------------------------------------------------ */
   var CT = GG.Continents = {
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, continents: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, LAND: LAND,
+    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, LAND: LAND, WATER: WATER,
     order: order,
     /* ---------- where it is ---------- */
     spot: function () { return GG.tableSpot(this, 93, 1180, 300, 5, true, 2); },

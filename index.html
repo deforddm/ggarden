@@ -1972,6 +1972,23 @@
       <footer><button class="btn primary grow" data-close="screen-skylayers">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.171: which ocean? (src/game/oceans.js fills it) -->
+  <div class="panel hidden" id="screen-oceans">
+    <div class="sheet">
+      <header><h2>Which ocean?</h2><button class="x" data-close="screen-oceans">&times;</button></header>
+      <div class="body">
+        <canvas id="fv-stage" width="600" height="400"></canvas>
+        <div id="fv-say"></div>
+        <div id="fv-guess" class="hidden"></div>
+        <div id="fv-pick" class="hidden"></div>
+        <div id="fv-acts"></div>
+        <div class="note" id="fv-note"></div>
+        <div class="favhead">The five oceans</div>
+        <ul id="fv-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-oceans">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3082,6 +3099,7 @@
   <script src="src/game/earthwater.js"></script>
   <script src="src/game/energy.js"></script>
   <script src="src/game/skylayers.js"></script>
+  <script src="src/game/oceans.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
