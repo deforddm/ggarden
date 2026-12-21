@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.149.1';
+  GG.VERSION = '1.150.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.150.0', title: 'How does it help?',
+      lines: [
+        'A new table in the garden: the animal album. Each day three pages are turned, each with an animal and one of its features circled: a musk ox\u2019s woolly coat, a polar bear\u2019s small ears, a moose\u2019s hollow hairs, a fennec fox\u2019s huge ears, an elephant\u2019s flapping ears, a desert animal out at night, a snowshoe hare, an arctic fox, a stick insect, a caribou\u2019s wide hooves, a walrus or a gecko\u2019s toes.',
+        'Say how the feature helps: keeping warm, keeping cool, hiding or getting about. Then watch it work.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about adaptations. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.149.1', title: 'Ready sooner, part three',
       lines: [

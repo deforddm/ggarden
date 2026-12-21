@@ -1615,6 +1615,23 @@
       <footer><button class="btn primary grow" data-close="screen-muscles">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.150: how does it help (src/game/adapt.js fills it) -->
+  <div class="panel hidden" id="screen-adapt">
+    <div class="sheet">
+      <header><h2>How does it help?</h2><button class="x" data-close="screen-adapt">&times;</button></header>
+      <div class="body">
+        <canvas id="ad-stage" width="600" height="400"></canvas>
+        <div id="ad-say"></div>
+        <div id="ad-guess" class="hidden"></div>
+        <div id="ad-pick" class="hidden"></div>
+        <div id="ad-acts"></div>
+        <div class="note" id="ad-note"></div>
+        <div class="favhead">Animal album</div>
+        <ul id="ad-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-adapt">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2704,6 +2721,7 @@
   <script src="src/game/appliances.js"></script>
   <script src="src/game/seasonsigns.js"></script>
   <script src="src/game/muscles.js"></script>
+  <script src="src/game/adapt.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

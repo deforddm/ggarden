@@ -2753,6 +2753,21 @@ checks something happens.
   hummock; every other table stays where it was. The moving model's
   sprite is bigger (a stand, thicker bones). Test:
   `tests19850/edgebins.js` (outside the repo).
+* **How does it help? (v1.150.0)** - `src/game/adapt.js` (`GG.Adapt`, on
+  `GG.pickTable`, save key and card `adapt`): a table with an animal
+  album, in the garden's 77th table slot. Twelve animals, three for each
+  use of a feature (keeping warm: musk ox, polar bear, moose; keeping
+  cool: fennec fox, elephant, a desert animal out at night; hiding:
+  snowshoe hare, arctic fox, stick insect; getting about: caribou, walrus,
+  gecko); each day three, never all one answer. The page shows snow and a
+  warm glow, heat drifting away, the animal fading into its
+  surroundings, or it moving along. Eight questions, one a day, and seven
+  facts in the notebook under Animals. Facts from Oak National Academy
+  (Animal adaptations; How are organisms adapted to hot environments?),
+  the US National Park Service (Bering Land Bridge, Alaskan animal
+  adaptations), San Diego Zoo Wildlife Alliance (Fennec fox; Elephant)
+  and Scientific American (How geckos get a grip). Test:
+  `tests19860/adapt.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

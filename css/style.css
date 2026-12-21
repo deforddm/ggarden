@@ -2829,3 +2829,19 @@ ul.tips li{margin-bottom:3px}
 #mj-note{margin:0 2px 8px}
 #mj-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #mj-facts li{margin-bottom:4px}
+#ad-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#cfe0ee;-webkit-user-select:none;user-select:none}
+#ad-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ad-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ad-guess .btn{flex:1 1 30%}
+#ad-guess .btn.wide{flex:1 1 100%}
+#ad-guess .btn.half{flex:1 1 40%}
+#ad-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#ad-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ad-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#ad-pick .btn{flex:1 1 100%}
+#ad-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#ad-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ad-acts .btn{flex:1 1 0}
+#ad-note{margin:0 2px 8px}
+#ad-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#ad-facts li{margin-bottom:4px}
