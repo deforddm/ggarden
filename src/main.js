@@ -2001,6 +2001,7 @@
       return;
     }
     started = true;
+    if (GG.readyPrefound) GG.readyPrefound();   // v1.131.1 (util.js)
     GG.UI.close('screen-title');
     setScene('world');
     checkNews();
@@ -2267,7 +2268,7 @@
     ['screen-menu', 'screen-settings', 'screen-book', 'screen-terrarium', 'screen-shop'].forEach(function (id) {
       GG.UI.close(id);
     });
-    if (!started) { started = true; GG.UI.close('screen-title'); }
+    if (!started) { started = true; if (GG.readyPrefound) GG.readyPrefound(); GG.UI.close('screen-title'); }
     setScene('world');
   }
 

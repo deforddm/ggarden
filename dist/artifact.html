@@ -4972,12 +4972,22 @@ if(S&&S.spot&&S.spotReady&&!S.spotReady()&&GG.World&&GG.World.props){
 var keep=[],j,T;
 for(j=0;j<L.length;j++){T=GG[L[j]];keep.push(T?T._ticks:0);if(T)T._ticks=1e9;}
 GG.stampFresh();
-try{S.spot();}finally{
+try{S.spot();S._prefound=true;}finally{
 for(j=0;j<L.length;j++){T=GG[L[j]];if(T)T._ticks=keep[j];}
 GG.stampFresh();
 }
 }
 return GG._prefound<L.length;
+};
+GG.readyPrefound=function(){
+var L=GG.STATIONS,n=0;
+for(var i=0;i<L.length;i++){
+var T=GG[L[i]];
+if(!T||!T._prefound)break;
+if(T.spotReady&&!T.spotReady()){T._ticks=1e9;n++;}
+}
+if(n&&GG.stampFresh)GG.stampFresh();
+return n;
 };
 var TB_OKB={garden:1,meadow:1,orchard:1,farmyard:1,glade:1,forest:1};
 var TB_OKB4={garden:1,meadow:1,orchard:1,farmyard:1,glade:1,forest:1,hill:1,taiga:1};
@@ -6898,8 +6908,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.131.0';
+GG.VERSION='1.131.1';
 GG.CHANGELOG=[
+{
+v:'1.131.1',title:'Ready when you are',
+lines:[
+'When you went into the garden, the things to do appeared one after another over the first half a minute, so the newest tables were missing from the map and the list of things to do for a while.',
+'The game already works out where each one stands while the title is showing. Now everything it has worked out is there the moment you go in, in exactly the same places. If you tap Play very quickly, the rest still appear one by one, as before.'
+]
+},
 {
 v:'1.131.0',title:'Day and night',
 lines:[
@@ -90274,6 +90291,7 @@ if(!GG.CharSelect.isOpen())GG.CharSelect.open(function(){startGame();});
 return;
 }
 started=true;
+if(GG.readyPrefound)GG.readyPrefound();
 GG.UI.close('screen-title');
 setScene('world');
 checkNews();
@@ -90506,7 +90524,7 @@ if(GG.Sky&&GG.Sky.isOpen())GG.Sky.close();
 ['screen-menu','screen-settings','screen-book','screen-terrarium','screen-shop'].forEach(function(id){
 GG.UI.close(id);
 });
-if(!started){started=true;GG.UI.close('screen-title');}
+if(!started){started=true;if(GG.readyPrefound)GG.readyPrefound();GG.UI.close('screen-title');}
 setScene('world');
 }
 function startSound(){

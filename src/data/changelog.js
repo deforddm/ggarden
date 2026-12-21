@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.131.0';
+  GG.VERSION = '1.131.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.131.1', title: 'Ready when you are',
+      lines: [
+        'When you went into the garden, the things to do appeared one after another over the first half a minute, so the newest tables were missing from the map and the list of things to do for a while.',
+        'The game already works out where each one stands while the title is showing. Now everything it has worked out is there the moment you go in, in exactly the same places. If you tap Play very quickly, the rest still appear one by one, as before.'
+      ]
+    },
     {
       v: '1.131.0', title: 'Day and night',
       lines: [

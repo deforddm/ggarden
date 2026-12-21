@@ -301,12 +301,29 @@
       var keep = [], j, T;
       for (j = 0; j < L.length; j++) { T = GG[L[j]]; keep.push(T ? T._ticks : 0); if (T) T._ticks = 1e9; }
       GG.stampFresh();
-      try { S.spot(); } finally {
+      try { S.spot(); S._prefound = true; } finally {
         for (j = 0; j < L.length; j++) { T = GG[L[j]]; if (T) T._ticks = keep[j]; }
         GG.stampFresh();
       }
     }
     return GG._prefound < L.length;
+  };
+  /* v1.131.1: and once she goes into the garden, every thing to do whose
+     place was already worked out on the title is there straight away, on
+     the map and on the list of things to do too, instead of each waiting
+     its own few seconds (up to half a minute for the newest). They are
+     always worked out in order, so the ones ready are always the first in
+     the list, just as when each waits its turn, and each stands exactly
+     where it would have; the rest still wait their turn. */
+  GG.readyPrefound = function () {
+    var L = GG.STATIONS, n = 0;
+    for (var i = 0; i < L.length; i++) {
+      var T = GG[L[i]];
+      if (!T || !T._prefound) break;
+      if (T.spotReady && !T.spotReady()) { T._ticks = 1e9; n++; }
+    }
+    if (n && GG.stampFresh) GG.stampFresh();
+    return n;
   };
   /* v1.102.1: one number that changes whenever any of the first n things to
      do becomes ready, or any of them looks again for its place. One bit for

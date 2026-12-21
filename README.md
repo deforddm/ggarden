@@ -2345,6 +2345,17 @@ checks something happens.
   (eight). Card ids `dn-`, in the notebook's earth and space topic.
   Sources in the file (Oak National Academy, science and geography).
   `tests19480/daynight.js` (outside the repo).
+* **Ready when you are (v1.131.1)** - `GG.prefindStations` marks each
+  station it works out on the title (`_prefound`), and `GG.readyPrefound`
+  (called from `startGame`, and when a visit starts from the title) sets
+  their waits as done, so they show at once. They are always worked out in
+  order, so the ready ones are a prefix of `GG.STATIONS`, as when each
+  waits its turn, and every spot is found waiting (no spot is worked out
+  again). In the harness the title works them all out after about 6 s;
+  tapping Play sooner leaves the rest to wait as before.
+  `tests19490/readysooner.js` (outside the repo, `OLD=` the build before):
+  59 ready at once instead of 0, the same spots, and the same as before
+  when Play is tapped straight away or part way.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
