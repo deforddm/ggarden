@@ -2725,6 +2725,20 @@ checks something happens.
   runs off its card or onto other text (`/tmp/clipsweep.js`,
   `/tmp/overlapsweep.js`). Test: `tests19820/bigwords7.js` (outside the
   repo).
+* **Muscles and joints (v1.149.0)** - `src/game/muscles.js` (`GG.Muscles`,
+  on `GG.pickTable`, save key and card `muscles`): a table with a moving
+  model, in the garden's 76th table slot. Ten puzzles of two kinds: six
+  joints (elbow and knee: hinge; shoulder and hip: ball and socket; the
+  head turning: pivot; the skull's plates: fixed), with four answers, and
+  four arm moves (bending or lifting a bucket: the biceps; straightening
+  or pushing a wall: the triceps), with two; each day three, never all one
+  answer and never all arm moves. The model then swings, circles, turns
+  or stays locked, or the arm bends or straightens with the pulling
+  muscle red and fat. Eight questions, one a day, and seven facts in the
+  notebook under Animals. Facts from Oak National Academy (KS2 Muscles
+  for movement; KS3 Movement), Science Learning Hub (Skeletal arm) and
+  KidsHealth (Bones, Muscles, and Joints). Test: `tests19830/muscles.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

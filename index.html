@@ -1598,6 +1598,23 @@
       <footer><button class="btn primary grow" data-close="screen-seasonsigns">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.149: muscles and joints (src/game/muscles.js fills it) -->
+  <div class="panel hidden" id="screen-muscles">
+    <div class="sheet">
+      <header><h2>Muscles and joints</h2><button class="x" data-close="screen-muscles">&times;</button></header>
+      <div class="body">
+        <canvas id="mj-stage" width="600" height="400"></canvas>
+        <div id="mj-say"></div>
+        <div id="mj-guess" class="hidden"></div>
+        <div id="mj-pick" class="hidden"></div>
+        <div id="mj-acts"></div>
+        <div class="note" id="mj-note"></div>
+        <div class="favhead">Moving model</div>
+        <ul id="mj-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-muscles">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2686,6 +2703,7 @@
   <script src="src/game/cycles.js"></script>
   <script src="src/game/appliances.js"></script>
   <script src="src/game/seasonsigns.js"></script>
+  <script src="src/game/muscles.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.148.1';
+  GG.VERSION = '1.149.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.149.0', title: 'Muscles and joints',
+      lines: [
+        'A new table in the garden: the moving model, made of bones and muscles. Each day three puzzles come up. Some show a joint, the elbow, the knee, the shoulder, the hip, where the head turns, or the bones of the skull, and you say whether it is a hinge, a ball and socket, a pivot or a fixed joint. Others show the model arm bending or straightening, and you say which muscle pulls: the biceps or the triceps.',
+        'Then the model moves. Hinges swing one way, balls and sockets go round in a circle, and the muscle that pulls goes red and fat while the other one relaxes.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about muscles and joints. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.148.1', title: 'Bigger words, part seven',
       lines: [
