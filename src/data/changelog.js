@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.158.0';
+  GG.VERSION = '1.158.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.158.1', title: 'A smoother title, part seven',
+      lines: [
+        'While you look at the title, the game works out where every table in the garden stands. It checks each spot for trees and bushes in front, and it used to ask about every plant nearby. Now it only asks about the ones close enough in front to matter: about a tenth as many questions, and every table stands just where it did.'
+      ]
+    },
     {
       v: '1.158.0', title: 'Day, night or dusk?',
       lines: [

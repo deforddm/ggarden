@@ -2966,6 +2966,12 @@ checks something happens.
   and Garden Information Center, UC Riverside, Butterfly Conservation,
   the Florida Museum of Natural History and the Cornell Lab of
   Ornithology. Test: `tests20020/awake.js` (outside the repo).
+* **A smoother title, part seven (v1.158.1)** - `src/core/util.js`
+  (`GG.propsClear`): the test of whether a prop is tall (a tree or bush,
+  a regular expression) now comes after the cheap test of whether it is
+  in the box in front of the spot, instead of before it. The same answer
+  for every spot; on the title about 120 thousand of these tests instead
+  of 1.07 million. Test: `tests20030/smoother7.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

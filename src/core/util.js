@@ -229,7 +229,10 @@
           if (SP[q.type] && (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) < 140 * 140) return false;
           if (q.x > x - ua && q.x < x + ua && q.y > y - ut && q.y < y + ub) { if (!UN[q.type]) return false; un.push(q); continue; }
           if (!LO[q.type] && q.x > x - fa && q.x < x + fa && q.y > y - ft && q.y < y + fb) return false;
-          if (TL && TL.test(q.type) && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q.y < y + 110) return false;
+          /* (v1.158.1) whether it is a tree or a bush is asked last, only of
+             a prop close enough in front to matter: the same answer, with
+             a tenth as many questions */
+          if (TL && q.x > x - 100 && q.x < x + 100 && q.y > y - 10 && q.y < y + 110 && TL.test(q.type)) return false;
         }
       }
     }
