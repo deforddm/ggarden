@@ -2877,6 +2877,20 @@ checks something happens.
   the spruce and the moss carpet are layers, and so are the folds of the
   ropy lava; the many small dots and lines elsewhere are filled or
   stroked in one go. Test: `tests19950/lighter.js` (outside the repo).
+* **Which sense? (v1.155.0)** - `src/game/senses.js` (`GG.Senses`, on
+  `GG.pickTable`, save key and card `senses`): a senses table, in the
+  garden's 82nd table slot. Twelve animals, three for each sense (sight:
+  bee and ultraviolet, dragonfly, chameleon; hearing: bat, barn owl,
+  fennec fox; smell: snake, moth, dog; touch: cat's whiskers, spider's
+  web, star-nosed mole); each day three, never all one answer. The bat,
+  snake, bee, dragonfly, moth and spider are the garden's own pictures
+  (`GG.AnimalArt`, `GG.BugArt`). Eight questions, one a day, and nine
+  facts in the notebook under Animals. Facts from the NPS (echolocation),
+  USDA Forest Service (visual cues), WWT (dragonfly eyes), Smithsonian's
+  National Zoo (chameleon; fennec fox; snakes), Barn Owl Trust, Butterfly
+  Conservation, PBS NOVA (dogs' noses), Cats Protection (whiskers),
+  Smithsonian Magazine (spider webs) and the National Wildlife Federation
+  (star-nosed mole). Test: `tests19960/senses.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

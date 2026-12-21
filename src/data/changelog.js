@@ -12,9 +12,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.154.1';
+  GG.VERSION = '1.155.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.155.0', title: 'Which sense?',
+      lines: [
+        'A new table in the garden: the senses table, with four cards standing on it, an eye, an ear, a nose and a hand.',
+        'Each day three animals come up, each doing something clever: a bat finding its way in the dark, a bee following patterns we cannot see, a snake flicking its tongue, a spider waiting in its web, a star-nosed mole patting its way along, and more. Say whether it is using sight, hearing, smell or touch, then watch that card light up.'
+      ]
+    },
     {
       v: '1.154.1', title: 'Lighter plant and volcano cards',
       lines: [
