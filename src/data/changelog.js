@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.126.1';
+  GG.VERSION = '1.127.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.127.0', title: 'Where does it live?',
+      lines: [
+        'Far to the north of your house, in the Spruce Taiga, a little way west of the plant test, there is a table with a picture board of habitats.',
+        'Every day three animals come up. For most of them, a camel, a polar bear, a clownfish, a squirrel, an iguana or a crab, say which habitat it lives in, and the board fills in round it. For one of them, a hedgehog, a turtle, a stick insect or a bee, say how it keeps itself safe.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about habitats, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.126.1', title: 'Go there from the map',
       lines: [

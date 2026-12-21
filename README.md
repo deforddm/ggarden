@@ -2260,6 +2260,18 @@ checks something happens.
   (`GG.Today.atMap`) closes the Garden Menu and walks her there with
   `guideTo`. `guideTo` now says no, with a toast, anywhere but out in the
   garden (`GG.debugScene()`). `tests19410/mapgo.js` (outside the repo).
+* **Where does it live? (v1.127.0)** - `src/game/wherelive.js`
+  (`GG.WhereLive`, on `GG.pickTable`): ten animals, three a day. Six ask
+  which habitat each lives in (camel, polar bear, clownfish, squirrel,
+  iguana, crab; desert, the Arctic, a coral reef, a woodland, a rainforest,
+  the sea shore), and the habitat fills in round it; one a day of the other
+  four (hedgehog, turtle, stick insect, bee) asks how it keeps itself safe.
+  Seed-7 world -680,-1860, in the Spruce Taiga west of the plant test,
+  worked out at 1665 garden frames. +1 a day's three, +1 when all three were
+  right, +1 for one question a day (seven). Card ids `hw-`, in the
+  notebook's animals topic. Sources in the file (Oak National Academy; San
+  Diego Zoo Wildlife Alliance; Two Oceans Aquarium).
+  `tests19420/wherelive.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
