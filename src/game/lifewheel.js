@@ -119,7 +119,7 @@
     'Animals can have young of their own once they are adults, so the life cycle goes round again.'
   ];
 
-  function wheelOf(id) { for (var i = 0; i < WHEELS.length; i++) if (WHEELS[i].id === id) return WHEELS[i]; return null; }
+  var wheelOf = GG.dr.finder(WHEELS);
   /* today's three: three different animals */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('lifewheel-order', WHEELS.length) : WHEELS.map(function (x, i) { return i; }), out = [], i;
@@ -249,7 +249,7 @@
       var v = this.v, cv = GG.$('lw-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextWheel() : null), t = -1;
       if (!P && v.last) P = wheelOf(v.last);
       if (!P) P = order()[0];
@@ -304,7 +304,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(ANIMALS[o2.a].name, dn ? 50 : 60, oy, 84);
         if (dn) { var ok2 = G[o2.id] === o2.opts[0]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', 98, oy); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(LW, {

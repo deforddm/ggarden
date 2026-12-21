@@ -104,7 +104,7 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function loadOf(id) { for (var i = 0; i < LOADS.length; i++) if (LOADS[i].id === id) return LOADS[i]; return null; }
+  var loadOf = GG.dr.finder(LOADS);
   /* today's three, out of the five */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('lever-order', LOADS.length) : [0, 1, 2, 3, 4];
@@ -317,7 +317,7 @@
       var v = this.v, cv = GG.$('lv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the sky behind, the grass and the low table */
       rect(c, '#dff0f8', 0, 0, CW, CH);
       rect(c, '#a8d48a', 0, GY + 34, CW, CH - GY - 34);
@@ -383,7 +383,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(cap(o2.name.replace(/^the /, '')), done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[o2.id] <= 2; c.fillStyle = ok ? '#4a9a3a' : '#c08a2a'; c.fillText(ok ? '\u2713' : '\u25cb', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
     init: function () { this.bind(); }
   };

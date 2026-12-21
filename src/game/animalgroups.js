@@ -125,8 +125,8 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function anOf(id) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i].id === id) return ANIMALS[i]; return null; }
-  function grOf(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
+  var anOf = GG.dr.finder(ANIMALS);
+  var grOf = GG.dr.finder(GROUPS);
   function defOf(A) { return A.fish ? (GG.FISH_BY_ID || {})[A.id] : (GG.ANIMAL_BY_ID || {})[A.id]; }
   function nameOf(A) { var d = defOf(A); return d && d.name ? d.name : A.id; }
   /* today's four: in the day's own order, each from a different group */
@@ -168,7 +168,7 @@
       var v = this.v, cv = GG.$('ag-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       rect(c, '#eef0e4', 0, 0, CW, CH);
       c.fillStyle = 'rgba(120,140,100,0.08)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
       /* which animal is on show: the one just answered, else the next, else the last one done */
@@ -225,7 +225,7 @@
         var line = (G1.id === 'fish' ? 'Fish' : G1.name + 's') + ': ' + G1.more.charAt(0).toLowerCase() + G1.more.slice(1), cut = line.indexOf('. ');
         if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 360, 548); c.fillText(line.slice(cut + 2), 300, 381, 548); } else c.fillText(line, 300, 371, 548);
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(AG, {

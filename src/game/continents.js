@@ -227,10 +227,10 @@
     alps: [[7, 45.8], [9, 46.3], [11, 46.8], [13, 47], [15, 47.2], [6.5, 44.5]]
   };
 
-  function circ(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, TAU); c.fill(); }
-  function oval(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function kindOf(id) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i]; return KINDS[0]; }
+  var circ = GG.dr.circ;
+  var oval = GG.dr.ell0;
+  var cardOf = GG.dr.finder(CARDS);
+  var kindOf = GG.dr.finder(KINDS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('continents-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

@@ -128,7 +128,7 @@
     'Without water, a plant dries out, loses its strength and begins to wilt.'
   ];
 
-  function setOf(id) { for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i]; return null; }
+  var setOf = GG.dr.finder(SETS);
   function optOf(S, id) { for (var i = 0; i < S.opts.length; i++) if (S.opts[i].id === id) return S.opts[i]; return S.opts[0]; }
   function rgb(a, k) { return 'rgba(' + a[0] + ',' + a[1] + ',' + a[2] + ',' + k + ')'; }
   /* today's three: never all three of the coloured-water ones */

@@ -108,7 +108,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function raceOf(id) { for (var i = 0; i < RACES.length; i++) if (RACES[i].id === id) return RACES[i]; return null; }
+  var raceOf = GG.dr.finder(RACES);
   /* which side today's a goes on: the same all day, shuffled from day to day */
   function aLeft(R) { return GG.answerOrder ? GG.answerOrder('washing-side-' + R.id, 2)[0] === 0 : true; }
   function rightGuess(R) { return R.win === 'same' ? 'same' : ((R.win === 'a') === aLeft(R) ? 'left' : 'right'); }
@@ -221,7 +221,7 @@
       var v = this.v, cv = GG.$('wl-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* a garden: sky, grass */
       rect(c, '#cfe8f6', 0, 0, CW, CH);
       rect(c, '#9ccc78', 0, GROUND, CW, CH - GROUND);
@@ -261,7 +261,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[o2.id] === rightGuess(o2); c.fillStyle = ok ? '#3a8a2a' : '#b0482a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3);
     },
   };
   GG.pickTable(WL, {

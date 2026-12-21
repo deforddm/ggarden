@@ -124,8 +124,8 @@
   ];
 
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function animalOf(id) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i].id === id) return ANIMALS[i]; return null; }
-  function useOf(id) { for (var i = 0; i < USES.length; i++) if (USES[i].id === id) return USES[i]; return USES[0]; }
+  var animalOf = GG.dr.finder(ANIMALS);
+  var useOf = GG.dr.finder(USES, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('adapt-order', ANIMALS.length) : ANIMALS.map(function (x, i) { return i; }), out = [], i;

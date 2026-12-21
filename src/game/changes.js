@@ -117,7 +117,7 @@
   ];
 
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function chOf(id) { for (var i = 0; i < CHANGES.length; i++) if (CHANGES[i].id === id) return CHANGES[i]; return null; }
+  var chOf = GG.dr.finder(CHANGES);
   /* today's four: in the day's own order, two that can change back and two that cannot */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('changes-order', CHANGES.length) : CHANGES.map(function (x, i) { return i; }), out = [], r = 0, n = 0;
@@ -159,7 +159,7 @@
       var v = this.v, cv = GG.$('cn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall and the table top */
       rect(c, '#f0ebe0', 0, 0, CW, CH);
       c.fillStyle = 'rgba(150,120,80,0.08)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
@@ -210,7 +210,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 8 : tx, 17);
         if (done) { var ok = G[o2.id] === (o2.rev ? 'yes' : 'no'); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 56, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(CN, {

@@ -116,7 +116,7 @@
     'A real heart is not shaped like a love heart. Some say it looks more like an upside-down pear.'
   ];
 
-  function readOf(id) { for (var i = 0; i < READS.length; i++) if (READS[i].id === id) return READS[i]; return null; }
+  var readOf = GG.dr.finder(READS);
   /* today's three: one from each pair (rest, walk, fast), from either child */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('heartrate-order', READS.length) : READS.map(function (x, i) { return i; }), out = [], i;
@@ -255,7 +255,7 @@
       var v = this.v, cv = GG.$('hr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextRead() : null), t = -1;
       if (!P && v.last) P = readOf(v.last);
       if (!P) P = order()[0];
@@ -290,7 +290,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === String(o2.bpm); c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(HR, {

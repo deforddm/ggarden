@@ -161,7 +161,7 @@
     'A palaeontologist is a scientist who studies fossils. Mary Anning was one of the greatest fossil hunters ever.'
   ];
 
-  function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  var puzzleOf = GG.dr.finder(PUZZLES);
   function choicesOf(P) {
     if (P.kind === 'how') return KINDS.map(function (k) { return { id: k.id, label: k.name, cls: 'half' }; });
     return P.opts.map(function (id) { return { id: id, label: LIVING[id] }; });
@@ -440,7 +440,7 @@
       var v = this.v, cv = GG.$('fo-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* which fossil is on show: the one running, else the next, else the last one done */
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzzleOf(v.last);
@@ -476,7 +476,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 19, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 19); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(FO, {

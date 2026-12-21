@@ -3241,6 +3241,16 @@ checks something happens.
   Earth's Atmosphere", NASA Science's "Earth's Atmosphere: A Multi-layered
   Cake" and NASA Space Place's "Earth's Atmosphere". Test:
   `tests20260/skylayers.js` (outside the repo).
+* **A smaller game, part eighteen (v1.170.1)** - `src/core/util.js`:
+  `GG.dr.circ`, `GG.dr.poly`, `GG.dr.finder(list, first)` (a look-up by
+  id; with `first`, the list's first entry when nothing matches),
+  `GG.dr.night()` (before 7:00 or from 19:00) and `GG.dr.dusk(c, CW, CH,
+  a, lamp)` (a card's night dimming, with or without the warm glow in the
+  middle). 124 look-ups by id, 14 dots, 18 shapes, 6 ovals (`GG.dr.ell0`),
+  48 night checks and 47 dimmings in 86 table files now use them, by
+  `/tmp/part19.py` (outside the repo). Test: `tests20270/smaller19.js`
+  (outside the repo; every card's pictures by day and by night, and every
+  table in the garden, the same as before).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

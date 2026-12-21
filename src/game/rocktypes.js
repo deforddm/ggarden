@@ -147,8 +147,8 @@
     'Rocks are made of one or more minerals.'
   ];
 
-  function rockOf(id) { for (var i = 0; i < ROCKS.length; i++) if (ROCKS[i].id === id) return ROCKS[i]; return null; }
-  function kindOf(id) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i]; return KINDS[0]; }
+  var rockOf = GG.dr.finder(ROCKS);
+  var kindOf = GG.dr.finder(KINDS, true);
   /* today's three: one of each kind */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('rocktypes-order', ROCKS.length) : ROCKS.map(function (x, i) { return i; }), out = [], i;
@@ -348,7 +348,7 @@
       var v = this.v, cv = GG.$('rt-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var R = v.run || (v.stage === 'guess' ? this.nextRock() : null), t = -1;
       if (!R && v.last) R = rockOf(v.last);
       if (!R) R = order()[0];
@@ -382,7 +382,7 @@
       }
       /* the three rocks along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), R, G, v, 'kind', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(RT, {

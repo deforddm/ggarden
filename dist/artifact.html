@@ -4762,6 +4762,14 @@ if(c){c.setTransform(S,0,0,S,26*S,oy*S);paint(c);}
 T._spr=cv;
 return cv;
 },
+circ:function(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,Math.PI*2);c.fill();},
+poly:function(c,P){GG.dr.pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);GG.dr.shut(c);},
+finder:function(L,first){return function(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return first?L[0]:null;};},
+night:function(){var Tm=GG.Time||{};return Tm.minutes<7*60||Tm.minutes>=19*60;},
+dusk:function(c,CW,CH,a,lamp){
+GG.dr.rect(c,'rgba(20,24,60,'+a+')',0,0,CW,CH);
+if(lamp){c.fillStyle='rgba(255,220,140,0.16)';GG.dr.ell(c,CW/2,CH/2,320,200);}
+},
 ctx:function(T,v,cv){
 if(!v||!cv)return null;
 var c=cv.getContext('2d'),d=T._dpr||1;
@@ -6630,8 +6638,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.170.0';
+GG.VERSION='1.170.1';
 GG.CHANGELOG=[
+{
+v:'1.170.1',title:'A smaller game, part eighteen',
+lines:[
+'Eighty-six of the tables each had their own copy of a few little helpers: finding a card by its name, drawing a dot or a shape, telling whether it is night, and dimming the card after dark. Now they all share one copy, so the game is a little smaller to download. Every table and every card looks exactly as it did, by day and by night.'
+]
+},
 {
 v:'1.170.0',title:'Up through the sky',
 lines:[
@@ -65306,7 +65320,7 @@ if(!v||!cv)return;
 var c=cv.getContext('2d'),dpr=this._dpr||1,i,now=Date.now();
 if(!c)return;
 c.setTransform(dpr,0,0,dpr,0,0);
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var lv=this.levels(),mode=this.mode(),T=this.tune()[1],done=this.doneToday();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#f3e6cc');g.addColorStop(1,'#e2cfa8');
@@ -65774,7 +65788,7 @@ draw:function(){
 var v=this.v,cv=GG.$('pb-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#b88a58',0,0,CW,CH);
 nib(c,'rgba(120,80,40,0.25)',2);
 for(i=0;i<9;i++){pen(c,0,22+i*46);c.bezierCurveTo(200,14+i*46,400,32+i*46,CW,24+i*46);c.stroke();}
@@ -65805,7 +65819,7 @@ c.fillStyle='rgba(255,252,240,0.7)';roundRect(c,CW/2-bw/2,TY+TH+22,bw,14,7);c.fi
 c.fillStyle='#7aa95a';roundRect(c,CW/2-bw/2,TY+TH+22,Math.max(14,bw*k),14,7);c.fill();
 }
 c.textAlign='left';
-if(night){rect(c,'rgba(20,24,60,0.32)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.32,true);
 },
 bind:function(){
 if(this._bound)return;
@@ -66278,7 +66292,7 @@ draw:function(){
 var v=this.v,cv=GG.$('spr-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var S=this.waiting(),K=v.stage==='done'&&v.last?kindOf(v.last.kind):this.kind();
 var paper=v.stage==='done'&&v.last?v.last.paper:v.paper,bowl=v.stage==='done'&&v.last?v.last.bowl:v.bowl;
 rect(c,'#b88a58',0,0,CW,CH);
@@ -66326,7 +66340,7 @@ if(left>0)c.fillText(clock((S.min|0)+READY),MX,MY+2);
 }
 }
 c.textAlign='left';
-if(night){rect(c,'rgba(20,24,60,0.32)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.32,true);
 },
 bind:function(){
 if(this._bound)return;
@@ -66340,7 +66354,7 @@ if(GG.onFreshPictures)GG.onFreshPictures(function(){self._spr=null;});
 init:function(){this.bind();}
 };
 var FAR=0.55;
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return null;}
+var kindOf=GG.dr.finder(KINDS);
 function colourName(c){for(var i=0;i<COLOURS.length;i++)if(COLOURS[i][0]===c)return COLOURS[i][1].toLowerCase();return c||'nothing';}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function drawUnder(c,x,y,K){
@@ -66488,7 +66502,7 @@ m=((m%1440)+1440)%1440;
 var h=Math.floor(m/60),mm=m%60,hh=h%12||12;
 return hh+':'+(mm<10?'0':'')+mm+(h<12?'am':'pm');
 }
-function placeOf(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return null;}
+var placeOf=GG.dr.finder(PLACES);
 var JX=40,JW=150,JTOP=52,JBOT=352,SOILH=120,MARK=SOILH/MARKS,RX=JX+JW+14,BX0=420;
 var SJ=GG.Soil={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,soiljar:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
@@ -66814,7 +66828,7 @@ draw:function(){
 var v=this.v,cv=GG.$('sj-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var D=this.data(),J=this.jar(),P=v.place;
 rect(c,'#c9b48e',0,0,CW,CH);
 nib(c,'rgba(110,80,50,0.22)',2);
@@ -66879,7 +66893,7 @@ c.fillText(e2>=CLAY?'Clear!':'Clear at',470,112);
 if(e2<CLAY)c.fillText(clock((J.min|0)+CLAY),470,132);
 }
 c.textAlign='left';
-if(night){rect(c,'rgba(20,24,60,0.32)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.32,true);
 },
 bind:function(){
 if(this._bound)return;
@@ -66991,8 +67005,8 @@ GG.MELT_FACTS=[
 function day(){return GG.Time?GG.Time.day:0;}
 function night(){var m=GG.Time?GG.Time.minutes:600;return m<7*60||m>=19*60;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function spotOf(id){for(var i=0;i<SPOTS.length;i++)if(SPOTS[i].id===id)return SPOTS[i];return null;}
-function cubeOf(id){for(var i=0;i<CUBES.length;i++)if(CUBES[i].id===id)return CUBES[i];return null;}
+var spotOf=GG.dr.finder(SPOTS);
+var cubeOf=GG.dr.finder(CUBES);
 var SX0=90,SDX=140,SY=318,CUBE=66;
 var MR=GG.Melt={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,meltrace:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
@@ -67492,8 +67506,8 @@ GG.BLUBBER_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return null;}
-function animalOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
+var wayOf=GG.dr.finder(WAYS);
+var animalOf=GG.dr.finder(ANIMALS);
 var BG=GG.Blubber={
 v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,blubber:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
 WAYS:WAYS,ANIMALS:ANIMALS,QS:QS,BARE:BARE,LONG:LONG,
@@ -67962,7 +67976,7 @@ GG.CABBAGE_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function colOf(id){for(var i=0;i<COLS.length;i++)if(COLS[i].id===id)return COLS[i];return null;}
+var colOf=GG.dr.finder(COLS);
 function mix(a,b,k){return'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')';}
 var GX0=76,GDX=112,GY=330;
 var CB=GG.Cabbage={
@@ -68111,7 +68125,7 @@ draw:function(){
 var v=this.v,cv=GG.$('cb-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#efe6d2',0,0,CW,CH);
 c.fillStyle='rgba(160,130,90,0.12)';
 for(i=0;i<6;i++)c.fillRect(0,26+i*52,CW,2);
@@ -68150,7 +68164,7 @@ c.textAlign='left';c.fillText('Acid',sx,54);
 c.textAlign='center';c.fillText('Neutral',sx+sw*0.47,54);
 c.textAlign='right';c.fillText('Alkali',sx+sw,54);
 c.textAlign='left';
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 void now;
 },
 init:function(){this.bind();}
@@ -68238,8 +68252,8 @@ GG.LAYERS_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function liq(id){for(var i=0;i<LIQS.length;i++)if(LIQS[i].id===id)return LIQS[i];return null;}
-function stopOf(id){for(var i=0;i<STOPS.length;i++)if(STOPS[i].id===id)return STOPS[i];return null;}
+var liq=GG.dr.finder(LIQS);
+var stopOf=GG.dr.finder(STOPS);
 function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
 var JX=180,JW=130,JBOT=330,LH=50,POUR=600,SETTLE=1400,FALL=1100;
 var BX0=340,BDX=72;
@@ -68436,7 +68450,7 @@ draw:function(){
 var v=this.v,cv=GG.$('ly-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#efe6d2',0,0,CW,CH);
 c.fillStyle='rgba(160,130,90,0.12)';
 for(i=0;i<6;i++)c.fillRect(0,26+i*52,CW,2);
@@ -68510,7 +68524,7 @@ c.font='800 15px Nunito, sans-serif';c.fillStyle='#4a3420';
 c.fillText('1 goes at the bottom, 4 at the top',BX0+BDX*1.5,116);
 }
 if(!v.shown&&v.pourT0&&k>=1){v.shown=true;this.render(true);}
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 init:function(){this.bind();}
 };
@@ -68598,7 +68612,7 @@ GG.BALLOON_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function doesOf(id){for(var i=0;i<DOES.length;i++)if(DOES[i].id===id)return DOES[i];return null;}
+var doesOf=GG.dr.finder(DOES);
 function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
 var BX=300,BY=150,RUB=1600,SHOW=1600;
 var BL=GG.Balloon={
@@ -68762,7 +68776,7 @@ draw:function(){
 var v=this.v,cv=GG.$('bl-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#e9eef2',0,0,CW,CH);
 c.fillStyle='rgba(120,140,160,0.10)';
 for(i=0;i<6;i++)c.fillRect(0,26+i*52,CW,2);
@@ -68804,7 +68818,7 @@ var ok=G[th.id]===th.does;
 c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx,39);
 }
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 init:function(){this.bind();}
 };
@@ -68942,7 +68956,7 @@ GG.PENDULUM_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function clamp01(v){return v<0?0:(v>1?1:v);}
-function guessOf(id){for(var i=0;i<GUESS.length;i++)if(GUESS[i].id===id)return GUESS[i];return null;}
+var guessOf=GG.dr.finder(GUESS);
 function period(P){return T60*Math.sqrt(P.len/60)*(1+P.amp*P.amp/16);}
 function angle(P,t){return P.amp*Math.cos(TAU*t/period(P));}
 function aLeft(R){return GG.answerOrder?GG.answerOrder('pendulum-side-'+R.id,2)[0]===0:true;}
@@ -69106,7 +69120,7 @@ draw:function(){
 var v=this.v,cv=GG.$('pd-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#eef0e6',0,0,CW,CH);
 c.fillStyle='rgba(120,130,100,0.10)';
 for(i=0;i<7;i++)c.fillRect(0,22+i*52,CW,2);
@@ -69149,7 +69163,7 @@ c.fillRect(tx-40,6,80,22);
 c.fillStyle='#4a3a28';c.fillText(rr.name,done?tx-8:tx,17,done?56:70);
 if(done){var ok=G[rr.id]===rightGuess(rr);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+28,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 init:function(){this.bind();}
 };
@@ -69229,7 +69243,7 @@ GG.HELI_FACTS=[
 'Try it: cut and fold a strip of paper into a helicopter with two blades, put a paper clip on the bottom, and drop it from somewhere high. Then try longer or shorter blades.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function guessOf(id){for(var i=0;i<GUESS.length;i++)if(GUESS[i].id===id)return GUESS[i];return null;}
+var guessOf=GG.dr.finder(GUESS);
 var BAR=58,TOPY=84,FLOOR=346,LX=200,RX=400,HOLD=2.2,TAUF=0.3,K=1.7;
 function fallen(P,t){return P.v*Math.max(0,t-TAUF*(1-Math.exp(-t/TAUF)));}
 function landT(P){
@@ -69395,7 +69409,7 @@ draw:function(){
 var v=this.v,cv=GG.$('hl-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
 rect(c,g,0,0,CW,CH);
@@ -69439,7 +69453,7 @@ c.fillRect(tx-40,6,80,22);
 c.fillStyle='#4a3a28';c.fillText(rr.name,done?tx-8:tx,17,done?56:70);
 if(done){var ok=G[rr.id]===rightGuess(rr);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+28,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 init:function(){this.bind();}
 };
@@ -69526,7 +69540,7 @@ GG.TELE_FACTS=[
 'Sound cannot travel through the vacuum of space, because there is almost nothing there for it to travel through.',
 'Try it with a grown-up: make a small hole in the bottom of two paper cups, push the ends of a long string through, and tape each end inside its cup. Pull the string tight, then one of you talks into a cup while the other holds the other cup over their ear. Then try it with the string sagging.'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){var o=GG.answerOrder?GG.answerOrder('tele-order',TRIES.length):[0,1,2];return o.map(function(k){return TRIES[k];});}
 function rightGuess(R){return R.heard?'hear':'not';}
 var CY=196,LB=120,RB=480,FLOOR=330,SAG=78,MID=300;
@@ -69581,7 +69595,7 @@ draw:function(){
 var v=this.v,cv=GG.$('tp-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
 rect(c,g,0,0,CW,CH);
@@ -69651,7 +69665,7 @@ c.fillRect(tx-40,6,80,22);
 c.fillStyle='#4a3a28';c.fillText(rr2.name,done?tx-8:tx,17,done?56:70);
 if(done){var ok=G[rr2.id]===rightGuess(rr2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+30,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(TP,{
@@ -69771,7 +69785,7 @@ GG.TUB_FACTS=[
 'The ability to float in water or another liquid is called buoyancy.',
 'Try it: fill a bowl with water and put in an orange. Does it float? Then take off all the peel and try again. Try a piece of the peel on its own too.'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var picks=FAMS.map(function(f){
 var L=TRIES.filter(function(T){return T.fam===f;});
@@ -69823,7 +69837,7 @@ draw:function(){
 var v=this.v,cv=GG.$('tb-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
 rect(c,g,0,0,CW,CH);
@@ -69874,7 +69888,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(TB,{
@@ -69996,7 +70010,7 @@ GG.PEPPER_FACTS=[
 'Small insects with long legs, like pond skaters (also called water striders), can walk about on top of water.',
 'Try it with a grown-up: sprinkle ground pepper on a plate of water, then touch the middle with a toothpick dipped in washing-up liquid. Keep the pepper away from your eyes, and wash your hands afterwards.'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function optsOf(R){return SAYS[R.fam];}
 function order(){
 var ctl=TRIES[1+(GG.answerOrder?GG.answerOrder('pepper-ctl',2)[0]:0)];
@@ -70058,7 +70072,7 @@ draw:function(){
 var v=this.v,cv=GG.$('pp-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
 rect(c,g,0,0,CW,CH);
@@ -70098,7 +70112,7 @@ c.fillRect(tx-62,6,124,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-8:tx,17,done?100:114);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+50,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 drawPepper:function(c,R,t,act){
 var fresh=t<0,push=R.right==='move'?1-Math.pow(1-Math.min(1,act*2.2),3):0,i;
@@ -70236,7 +70250,7 @@ GG.CHROMA_FACTS=[
 'Police use chromatography to help solve crimes, and art experts use it to find out which paints were used in old pictures.',
 'Try it with a grown-up: draw a thick dot of washable felt-tip pen near the bottom of a strip cut from a white coffee filter. Dip the end below the dot into a little water, and watch which colours appear.'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var picks=FAMS.map(function(f){
 var L=TRIES.filter(function(T){return T.fam===f;});
@@ -70292,7 +70306,7 @@ draw:function(){
 var v=this.v,cv=GG.$('cr-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
 rect(c,g,0,0,CW,CH);
@@ -70352,7 +70366,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(CR,{
@@ -70443,7 +70457,7 @@ GG.RAMP_FACTS=[
 'Friction is not only a nuisance: the friction between a car\u2019s tyres and the road is what lets the car move.',
 'Try it with a grown-up: make a ramp from a piece of cardboard and a pile of books, and roll a toy car down it. Mark how far it goes, then lay a towel at the bottom of the ramp and try again.'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('ramp-order',3):[0,1,2];
 return o.map(function(k){return TRIES[k];});
@@ -70487,7 +70501,7 @@ draw:function(){
 var v=this.v,cv=GG.$('rp-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
 rect(c,g,0,0,CW,CH);
@@ -70542,7 +70556,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(RP,{
@@ -70646,7 +70660,7 @@ GG.BULB_FACTS=[
 'Pencil lead is really graphite. It conducts electricity, but much less well than metals such as copper.',
 'Only use a battery for testing things like this, with a grown-up. Electricity from the sockets on the wall is very dangerous.'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('bulb-order',TRIES.length):[0,1,4,2,3,5,6,7];
 var a=o.slice(0,3).map(function(k){return TRIES[k];}),i;
@@ -70700,7 +70714,7 @@ draw:function(){
 var v=this.v,cv=GG.$('bu-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,210);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
 rect(c,g,0,0,CW,210);
@@ -70778,7 +70792,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(BT,{
@@ -70941,7 +70955,7 @@ GG.DISSOLVE_FACTS=[
 'Pour salty, sandy water through a coffee filter, and the dissolved salt goes through while the sand is caught. When the water evaporates, the salt is left behind.',
 'Try it with a grown-up: stir a teaspoon of sugar into one glass of warm water and a teaspoon of sand into another. Which one can you still see?'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('dissolve-order',TRIES.length):[0,3,1,4,2,5];
 var a=o.slice(0,3).map(function(k){return TRIES[k];}),i;
@@ -70991,7 +71005,7 @@ draw:function(){
 var v=this.v,cv=GG.$('dv-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,GBOT);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
 rect(c,g,0,0,CW,GBOT);
@@ -71031,7 +71045,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(DV,{
@@ -71174,7 +71188,7 @@ GG.MAGNET_FACTS=[
 'Magnetic forces work through other materials, like paper, as long as the magnet is close enough.',
 'Try it with a grown-up: go round the kitchen with a fridge magnet. Which metal things does it stick to, and which does it not?'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('magnet-order',TRIES.length):[0,4,1,5,2,6,3,7];
 var a=o.slice(0,3).map(function(k){return TRIES[k];}),i;
@@ -71222,7 +71236,7 @@ draw:function(){
 var v=this.v,cv=GG.$('mg-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,330);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
 rect(c,g,0,0,CW,330);
@@ -71268,7 +71282,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(MG,{
@@ -71404,7 +71418,7 @@ GG.SOAK_FACTS=[
 'To make the test fair, use the same size piece of each material, with the same amount of water, at the same time.',
 'Try it with a grown-up: drip water onto kitchen roll, a sponge and a piece of plastic bag. Which soak it up, and which leave the drops on top?'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('soak-order',TRIES.length):[0,5,1,6,2,7,3,4];
 var a=o.slice(0,3).map(function(k){return TRIES[k];}),i;
@@ -71466,7 +71480,7 @@ draw:function(){
 var v=this.v,cv=GG.$('ab-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var g=c.createLinearGradient(0,0,0,330);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
 rect(c,g,0,0,CW,330);
@@ -71533,7 +71547,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[r2.id]===rightGuess(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(SK,{
@@ -71694,7 +71708,7 @@ GG.TORCH_FACTS=[
 'Kitchen foil is opaque, and it is shiny because it reflects light.',
 'Try it with a grown-up: in a room that is as dark as possible, shine a torch at a window, a sheet of paper and a book. Which let the light through?'
 ];
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('torch-order',TRIES.length):[0,2,5,1,3,6,4,7];
 var a=o.slice(0,3).map(function(k){return TRIES[k];}),i;
@@ -71952,7 +71966,7 @@ GG.MIRROR_FACTS=[
 'Try it with a grown-up: in a dim room, shine a torch at a mirror and tilt the mirror a little. Where does the spot of light go?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function levelOf(id){for(var i=0;i<LEVELS.length;i++)if(LEVELS[i].id===id)return LEVELS[i];return null;}
+var levelOf=GG.dr.finder(LEVELS);
 function order(){
 var out=[];
 for(var t=0;t<3;t++){
@@ -72304,7 +72318,7 @@ GG.PARTS_FACTS=[
 'Try it with a grown-up: look closely at a flower with a magnifying glass. Can you find its petals, and the anthers with their pollen?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function jobOf(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===id)return JOBS[i];return null;}
+var jobOf=GG.dr.finder(JOBS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('parts-order',JOBS.length):[0,4,2,6,1,5,3,7];
 var a=o.slice(0,3).map(function(k){return JOBS[k];}),i;
@@ -72675,7 +72689,7 @@ GG.BUGKEY_FACTS=[
 function day(){return GG.Time?GG.Time.day:0;}
 function line(c,x1,y1,x2,y2){sline(c,x1,y1,x2,y2);}
 function bent(c,x1,y1,x2,y2,x3,y3){pen(c,x1,y1);c.lineTo(x2,y2);c.lineTo(x3,y3);c.stroke();}
-function beastOf(id){for(var i=0;i<BEASTS.length;i++)if(BEASTS[i].id===id)return BEASTS[i];return null;}
+var beastOf=GG.dr.finder(BEASTS);
 function path(B){
 var out=[],s='legs',k=0;
 while(s&&s.charAt(0)!=='='&&k++<8){var a=B.a[s];out.push([s,a]);s=STEPS[s].next[a];}
@@ -73134,7 +73148,7 @@ GG.SHAPE_FACTS=[
 'Try it with a grown-up: make two lumps of modelling clay the same size, roll one into a ball and squash the other flat, and drop them together into two tall jars of water. Which reaches the bottom first?'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function raceOf(id){for(var i=0;i<RACES.length;i++)if(RACES[i].id===id)return RACES[i];return null;}
+var raceOf=GG.dr.finder(RACES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('shaperace-order',RACES.length):[0,1,2,3];
 return o.slice(0,3).map(function(k){return RACES[k];});
@@ -73294,7 +73308,7 @@ draw:function(){
 var v=this.v,cv=GG.$('sr-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#f1ead8',0,0,CW,CH);
 c.fillStyle='rgba(160,130,80,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 rect(c,'#c49a68',0,BOT+14,CW,CH-BOT-14);
@@ -73341,7 +73355,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(r2.name,done?tx-12:tx,17,done?150:174);
 if(done){var ok=G[r2.id]===winner(r2);c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 init:function(){this.bind();}
 };
@@ -73447,7 +73461,7 @@ GG.STATE_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
+var thingOf=GG.dr.finder(THINGS);
 function stateName(s){for(var i=0;i<STATES.length;i++)if(STATES[i][0]===s)return'a '+s;return'';}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('states-order',THINGS.length):THINGS.map(function(T,i){return i;});
@@ -73626,7 +73640,7 @@ draw:function(){
 var v=this.v,cv=GG.$('sg-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#eee8f2',0,0,CW,CH);
 c.fillStyle='rgba(130,110,160,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 rect(c,'#c49a68',0,BOT,CW,CH-BOT);
@@ -73670,7 +73684,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(cap(o2.name.replace(/^(a|an|some|the) /,'')),done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[o2.id]===o2.state;c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 inBox:function(c,T,t){
 var i;
@@ -73907,7 +73921,7 @@ GG.CIRCUIT_FACTS=[
 'Batteries are safe to play with, but the electricity from sockets in the wall is very dangerous. Keep your hands dry around anything electrical, and do not use electrical things in the bathroom.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function faultOf(id){for(var i=0;i<FAULTS.length;i++)if(FAULTS[i].id===id)return FAULTS[i];return null;}
+var faultOf=GG.dr.finder(FAULTS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('circuits-order',FAULTS.length):[0,1,2,3,4,5,6];
 return o.slice(0,3).map(function(k){return FAULTS[k];});
@@ -74081,7 +74095,7 @@ draw:function(){
 var v=this.v,cv=GG.$('cd-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#e6eef2',0,0,CW,CH);
 c.fillStyle='rgba(90,120,140,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 rect(c,'#c49a68',0,336,CW,CH-336);
@@ -74109,7 +74123,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(o2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[o2.id]===true;c.fillStyle=ok?'#4a9a3a':'#c08a2a';c.fillText(ok?'\u2713':'\u25cb',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 if(on&&F.comp==='bulb'){
 var g=c.createRadialGradient(300,82,4,300,82,120);
 g.addColorStop(0,'rgba(255,240,150,0.55)');g.addColorStop(1,'rgba(255,240,150,0)');
@@ -74266,7 +74280,7 @@ GG.LEVER_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-function loadOf(id){for(var i=0;i<LOADS.length;i++)if(LOADS[i].id===id)return LOADS[i];return null;}
+var loadOf=GG.dr.finder(LOADS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('lever-order',LOADS.length):[0,1,2,3,4];
 return o.slice(0,3).map(function(k){return LOADS[k];});
@@ -74455,7 +74469,7 @@ draw:function(){
 var v=this.v,cv=GG.$('lv-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#dff0f8',0,0,CW,CH);
 rect(c,'#a8d48a',0,GY+34,CW,CH-GY-34);
 rect(c,'#c49a68',60,GY,480,14);
@@ -74512,7 +74526,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(cap(o2.name.replace(/^the /,'')),done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[o2.id]<=2;c.fillStyle=ok?'#4a9a3a':'#c08a2a';c.fillText(ok?'\u2713':'\u25cb',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 init:function(){this.bind();}
 };
@@ -74613,7 +74627,7 @@ GG.GEAR_FACTS=[
 'Gears are not only in bicycles and cars: lots of machines use them to turn things.'
 ];
 var COLS=['#e8a030','#4a90c8','#6aa84f','#c0504d'];
-function puzOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzOf=GG.dr.finder(PUZZLES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('gears-order',PUZZLES.length):[0,1,2,3,4,5,6],out=[];
 for(var i=0;i<o.length&&out.length<3;i++){
@@ -74666,7 +74680,7 @@ draw:function(){
 var v=this.v,cv=GG.$('gr-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#eceaf4',0,0,CW,CH);
 c.fillStyle='rgba(110,100,150,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 rect(c,'#c49a68',0,336,CW,CH-336);
@@ -74710,7 +74724,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(o2.name,done?tx-10:tx,17);
 if(done){var ok=G[o2.id]===o2.right;c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(GR,{
@@ -74821,7 +74835,7 @@ GG.PULLEY_FACTS=[
 'Pulleys are not always hung from a ceiling. Lifts in tall buildings and garage doors often use them.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();}
-function puzOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzOf=GG.dr.finder(PUZZLES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('pulley-order',PUZZLES.length):[0,1,2,3,4,5],out=[];
 for(var i=0;i<o.length&&out.length<3;i++){
@@ -74876,7 +74890,7 @@ draw:function(){
 var v=this.v,cv=GG.$('pu-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#dcecf4',0,0,CW,CH);
 rect(c,'#8fbf6a',0,250,CW,90);
 rect(c,'#6fa64e',0,GROUND,CW,CH-GROUND);
@@ -74953,7 +74967,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#4a3a28';c.fillText(o2.name,done?tx-12:tx,17,done?150:178);
 if(done){var ok=G[o2.id]===o2.right;c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(PU,{
@@ -75054,7 +75068,7 @@ GG.CHANGE_FACTS=[
 'Only try burning or heating things with a grown-up.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function chOf(id){for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].id===id)return CHANGES[i];return null;}
+var chOf=GG.dr.finder(CHANGES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('changes-order',CHANGES.length):CHANGES.map(function(x,i){return i;}),out=[],r=0,n=0;
 for(var i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -75088,7 +75102,7 @@ draw:function(){
 var v=this.v,cv=GG.$('cn-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#f0ebe0',0,0,CW,CH);
 c.fillStyle='rgba(150,120,80,0.08)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 rect(c,'#c49a68',0,252,CW,CH-252);
@@ -75134,7 +75148,7 @@ c.fillRect(tx-70,6,140,22);
 c.fillStyle='#4a3a28';c.fillText(o2.name,done?tx-8:tx,17);
 if(done){var ok=G[o2.id]===(o2.rev?'yes':'no');c.fillStyle=ok?'#4a9a3a':'#b0583a';c.fillText(ok?'\u2713':'\u2717',tx+56,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(CN,{
@@ -75340,8 +75354,8 @@ GG.GROUP_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function anOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
-function grOf(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return null;}
+var anOf=GG.dr.finder(ANIMALS);
+var grOf=GG.dr.finder(GROUPS);
 function defOf(A){return A.fish?(GG.FISH_BY_ID||{})[A.id]:(GG.ANIMAL_BY_ID||{})[A.id];}
 function nameOf(A){var d=defOf(A);return d&&d.name?d.name:A.id;}
 function order(){
@@ -75375,7 +75389,7 @@ draw:function(){
 var v=this.v,cv=GG.$('ag-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#eef0e4',0,0,CW,CH);
 c.fillStyle='rgba(120,140,100,0.08)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
@@ -75427,7 +75441,7 @@ c.fillStyle='rgba(58,74,42,'+f+')';c.font='800 16px Nunito, sans-serif';c.textAl
 var line=(G1.id==='fish'?'Fish':G1.name+'s')+': '+G1.more.charAt(0).toLowerCase()+G1.more.slice(1),cut=line.indexOf('. ');
 if(cut>0){c.fillText(line.slice(0,cut+1),300,360,548);c.fillText(line.slice(cut+2),300,381,548);}else c.fillText(line,300,371,548);
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(AG,{
@@ -75513,7 +75527,7 @@ GG.PLANET_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function plOf(id){for(var i=0;i<PLANETS.length;i++)if(PLANETS[i].id===id)return PLANETS[i];return null;}
+var plOf=GG.dr.finder(PLANETS);
 var POOL=PLANETS.filter(function(P){return P.at!==EARTH;});
 function order(){
 var o=GG.answerOrder?GG.answerOrder('planets-order',POOL.length):POOL.map(function(x,i){return i;}),out=[];
@@ -75727,7 +75741,7 @@ GG.PUPPET_FACTS=[
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry,rot){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),rot||0,0,TAU);c.fill();}
 function edge(x){return x<0?Math.min(x,-0.06):Math.max(x,0.06);}
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function nameOf(g){for(var i=0;i<GUESSES.length;i++)if(GUESSES[i].id===g)return GUESSES[i].name;return g;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('puppet-order',TRIES.length):TRIES.map(function(x,i){return i;}),out=[];
@@ -75920,7 +75934,7 @@ GG.WASHING_FACTS=[
 'In a fair test, you change just one thing and keep everything else the same.'
 ];
 function day(){return GG.Time?GG.Time.day:0;}
-function raceOf(id){for(var i=0;i<RACES.length;i++)if(RACES[i].id===id)return RACES[i];return null;}
+var raceOf=GG.dr.finder(RACES);
 function aLeft(R){return GG.answerOrder?GG.answerOrder('washing-side-'+R.id,2)[0]===0:true;}
 function rightGuess(R){return R.win==='same'?'same':((R.win==='a')===aLeft(R)?'left':'right');}
 function sides(R){return aLeft(R)?[R.a,R.b]:[R.b,R.a];}
@@ -76016,7 +76030,7 @@ draw:function(){
 var v=this.v,cv=GG.$('wl-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#cfe8f6',0,0,CW,CH);
 rect(c,'#9ccc78',0,GROUND,CW,CH-GROUND);
 var R=v.run||(v.stage==='guess'?this.nextRace():null),t=-1,T=0;
@@ -76051,7 +76065,7 @@ c.fillRect(tx-92,6,184,22);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,17,done?160:174);
 if(done){var ok=G[o2.id]===rightGuess(o2);c.fillStyle=ok?'#3a8a2a':'#b0482a';c.fillText(ok?'\u2713':'\u2717',tx+78,17);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.3);
 },
 };
 GG.pickTable(WL,{
@@ -76125,7 +76139,7 @@ GG.SYMBOL_FACTS=[
 ];
 function day(){return GG.Time?GG.Time.day:0;}
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function partOf(id){for(var i=0;i<PARTS.length;i++)if(PARTS[i].id===id)return PARTS[i];return null;}
+var partOf=GG.dr.finder(PARTS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('symbols-order',PARTS.length):PARTS.map(function(x,i){return i;}),out=[];
 for(var i=0;i<o.length&&out.length<PER_DAY;i++)out.push(PARTS[o[i]]);
@@ -76230,7 +76244,7 @@ draw:function(){
 var v=this.v,cv=GG.$('sy-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#e8e0cc',0,0,CW,CH);
 var S=v.run||(v.stage==='guess'?this.nextSymbol():null),t=-1;
 if(!S&&v.last)S=partOf(v.last);
@@ -76269,7 +76283,7 @@ c.fillRect(tx-70,6,140,24);
 c.fillStyle='#3a3a28';c.fillText('Symbol '+(i+1),done?tx-9:tx,18,done?112:130);
 if(done){var ok2=G[o2.id]===o2.id;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+56,18);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 },
 };
 GG.pickTable(SY,{
@@ -76357,7 +76371,7 @@ GG.LOUD_FACTS=[
 'Sound has to travel through something, like air, water or a solid. Sounds cannot be heard in outer space.'
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
-function tryOf(id){for(var i=0;i<TRIES.length;i++)if(TRIES[i].id===id)return TRIES[i];return null;}
+var tryOf=GG.dr.finder(TRIES);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('loudness-order',TRIES.length):TRIES.map(function(x,i){return i;}),out=[],skip=[];
 for(var i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -76401,7 +76415,7 @@ draw:function(){
 var v=this.v,cv=GG.$('ld-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#eef0e4',0,0,CW,CH);
 rect(c,'#c8b090',0,FLOOR,CW,CH-FLOOR);
 var T=v.run||(v.stage==='guess'?this.nextTry():null),t=-1;
@@ -76464,7 +76478,7 @@ c.fillRect(tx-92,6,184,24);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,18,done?160:174);
 if(done){var ok2=G[o2.id]===o2.ans;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+78,18);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 }
 };
 GG.pickTable(LD,{
@@ -76561,8 +76575,8 @@ GG.SEPARATE_FACTS=[
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
 function span(f,a,b){return ease((f-a)/(b-a));}
 function rnd(i){var s=Math.sin(i*12.9898+4.1)*43758.5453;return s-Math.floor(s);}
-function mixOf(id){for(var i=0;i<MIXES.length;i++)if(MIXES[i].id===id)return MIXES[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return null;}
+var mixOf=GG.dr.finder(MIXES);
+var wayOf=GG.dr.finder(WAYS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('separate-order',MIXES.length):MIXES.map(function(x,i){return i;}),out=[],skip=[];
 for(var i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -76782,7 +76796,7 @@ draw:function(){
 var v=this.v,cv=GG.$('sx-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 rect(c,'#eee8dc',0,0,CW,CH);
 rect(c,'#c49a68',0,TOP,CW,CH-TOP);
 rect(c,'#a87c50',0,TOP,CW,5);
@@ -76819,7 +76833,7 @@ c.fillRect(tx-92,6,184,24);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,18,done?160:174);
 if(done){var ok2=G[o2.id]===o2.ans;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+78,18);}
 }
-if(night){rect(c,'rgba(20,24,60,0.3)',0,0,CW,CH);c.fillStyle='rgba(255,220,140,0.16)';ell(c,CW/2,CH/2,320,200);}
+if(night)GG.dr.dusk(c,CW,CH,0.3,true);
 }
 };
 GG.pickTable(SX,{
@@ -76908,7 +76922,7 @@ GG.WATER_FACTS=[
 ];
 function ell(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),0,0,TAU);c.fill();}
 function rnd(i){var s=Math.sin(i*12.9898+7.3)*43758.5453;return s-Math.floor(s);}
-function momentOf(id){for(var i=0;i<MOMENTS.length;i++)if(MOMENTS[i].id===id)return MOMENTS[i];return null;}
+var momentOf=GG.dr.finder(MOMENTS);
 function nameOf(id){for(var i=0;i<NAMES.length;i++)if(NAMES[i].id===id)return NAMES[i].name;return'';}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('watercycle-order',MOMENTS.length):MOMENTS.map(function(x,i){return i;}),out=[],skip=[];
@@ -77014,7 +77028,7 @@ draw:function(){
 var v=this.v,cv=GG.$('wc-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var M=v.run||(v.stage==='guess'?this.nextMoment():null),t=-1;
 if(!M&&v.last)M=momentOf(v.last);
 if(!M)M=order()[0];
@@ -77047,7 +77061,7 @@ c.fillRect(tx-92,6,184,24);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,18,done?160:174);
 if(done){var ok2=G[o2.id]===o2.ans;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+78,18);}
 }
-if(night){rect(c,'rgba(20,24,60,0.25)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.25);
 }
 };
 GG.pickTable(WC,{
@@ -77151,7 +77165,7 @@ GG.SKELETON_FACTS=[
 'Insects, like beetles and ants, have an exoskeleton: a hard outer covering, with jointed legs.',
 'Some invertebrates, like earthworms and jellyfish, have no bones at all: their bodies are filled with fluid.'
 ];
-function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzzleOf=GG.dr.finder(PUZZLES);
 function choicesOf(P){return P.kind==='body'?BONES:BODIES;}
 function nameOf(P,id){var L=choicesOf(P);for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i].name;return'';}
 function order(){
@@ -77293,7 +77307,7 @@ draw:function(){
 var v=this.v,cv=GG.$('xr-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
@@ -77341,7 +77355,7 @@ c.fillRect(tx-92,6,184,24);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,18,done?160:174);
 if(done){var ok2=G[o2.id]===o2.ans;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+78,18);}
 }
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(XR,{
@@ -77449,7 +77463,7 @@ GG.FOSSIL_FACTS=[
 'Amber is hardened tree resin. Sometimes an insect was trapped inside it, long ago.',
 'A palaeontologist is a scientist who studies fossils. Mary Anning was one of the greatest fossil hunters ever.'
 ];
-function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzzleOf=GG.dr.finder(PUZZLES);
 function choicesOf(P){
 if(P.kind==='how')return KINDS.map(function(k){return{id:k.id,label:k.name,cls:'half'};});
 return P.opts.map(function(id){return{id:id,label:LIVING[id]};});
@@ -77712,7 +77726,7 @@ draw:function(){
 var v=this.v,cv=GG.$('fo-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
@@ -77745,7 +77759,7 @@ c.fillRect(tx-92,6,184,26);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,19,done?160:174);
 if(done){var ok2=G[o2.id]===o2.ans;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+78,19);}
 }
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(FO,{
@@ -77843,7 +77857,7 @@ GG.PLANTNEEDS_FACTS=[
 'A botanist is a scientist who studies plants.'
 ];
 function lerp(a,b,t){return a+(b-a)*t;}
-function testOf(id){for(var i=0;i<TESTS.length;i++)if(TESTS[i].id===id)return TESTS[i];return null;}
+var testOf=GG.dr.finder(TESTS);
 function choicesOf(T){return T.opts.map(function(id){return{id:id,label:LOOKS[id]};});}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('plantneeds-order',TESTS.length):TESTS.map(function(x,i){return i;}),out=[],skip=[],i;
@@ -78090,7 +78104,7 @@ GG.WHERELIVE_FACTS=[
 'Hedgehogs have spikes, turtles have shells, bees have stingers, and stick insects are camouflaged, all to stay safe.',
 'A hippo spends most of its time in water, to keep its skin wet, so a desert would not suit it.'
 ];
-function animalOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
+var animalOf=GG.dr.finder(ANIMALS);
 function namesOf(A){return A.kind==='home'?HOMES:SAFE;}
 function choicesOf(A){var N=namesOf(A);return A.opts.map(function(id){return{id:id,label:N[id]};});}
 function order(){
@@ -78274,7 +78288,7 @@ draw:function(){
 var v=this.v,cv=GG.$('hw-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
 if(!A&&v.last)A=animalOf(v.last);
 if(!A)A=order()[0];
@@ -78311,7 +78325,7 @@ c.fillRect(tx-92,6,184,26);
 c.fillStyle='#3a3a28';c.fillText(o2.name,done?tx-10:tx,19,done?160:174);
 if(done){var ok2=G[o2.id]===o2.ans;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',tx+78,19);}
 }
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(HW,{
@@ -78411,8 +78425,8 @@ GG.LIVING_FACTS=[
 'Not everything that moves is alive: a ball and an escalator move, but they have never been alive.',
 'When scientists group things, they put similar things together.'
 ];
-function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
-function boxOf(id){for(var i=0;i<BOXES.length;i++)if(BOXES[i].id===id)return BOXES[i];return BOXES[0];}
+var thingOf=GG.dr.finder(THINGS);
+var boxOf=GG.dr.finder(BOXES,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('living-order',THINGS.length):THINGS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -78521,7 +78535,7 @@ draw:function(){
 var v=this.v,cv=GG.$('al-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
 if(!T)T=order()[0];
@@ -78553,7 +78567,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 18px Nunito, sans-serif');
 c.fillText(B.name+(ok?'  \u2713':'  \u2717'),300,256,260);
 }
 GG.dr.topCards(c,order(),T,G,v,'ans',10,160);
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(AL,{
@@ -78682,7 +78696,7 @@ GG.SCALES_FACTS=[
 'It is easiest to measure from 0. If something does not start at 0, its length is the difference between the numbers at its start and its end.',
 'Intervals are the spaces between the numbers on a scale. Count in steps to work out what each mark is worth.'
 ];
-function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzzleOf=GG.dr.finder(PUZZLES);
 function numText(v){return v<0?'\u2212'+(-v):String(v);}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('scales-order',PUZZLES.length):PUZZLES.map(function(x,i){return i;}),out=[],i;
@@ -78985,7 +78999,7 @@ draw:function(){
 var v=this.v,cv=GG.$('rs-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
@@ -79016,7 +79030,7 @@ c.fillRect(ox-92,6,184,26);
 c.fillStyle='#3a3a28';c.fillText(o2.name,dn?ox-10:ox,19,dn?160:174);
 if(dn){var ok2=G[o2.id]==='a';c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',ox+78,19);}
 }
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(RS,{
@@ -79115,8 +79129,8 @@ GG.NATURE_FACTS=[
 'Recycling and reusing things keeps rubbish out of landfill, where waste is buried in the ground.',
 'Factories can use solar and wind power instead of gas and coal, to make less pollution.'
 ];
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function trayOf(id){for(var i=0;i<TRAYS.length;i++)if(TRAYS[i].id===id)return TRAYS[i];return TRAYS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var trayOf=GG.dr.finder(TRAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('nature-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -79229,7 +79243,7 @@ draw:function(){
 var v=this.v,cv=GG.$('hn-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var T=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!T&&v.last)T=cardOf(v.last);
 if(!T)T=order()[0];
@@ -79259,7 +79273,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 18px Nunito, sans-serif');
 c.fillText(B.name+(ok?'  \u2713':'  \u2717'),300,256,260);
 }
 GG.dr.topCards(c,order(),T,G,v,'ans',10,160);
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(HN,{
@@ -79346,8 +79360,8 @@ GG.DAYNIGHT_FACTS=[
 'The Sun does not really move across the sky: it only looks that way because the Earth is turning.',
 'Never look straight at the Sun. It is dangerous, even with sunglasses on.'
 ];
-function flagOf(id){for(var i=0;i<FLAGS.length;i++)if(FLAGS[i].id===id)return FLAGS[i];return null;}
-function timeOf(id){for(var i=0;i<TIMES.length;i++)if(TIMES[i].id===id)return TIMES[i];return TIMES[0];}
+var flagOf=GG.dr.finder(FLAGS);
+var timeOf=GG.dr.finder(TIMES,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('daynight-order',FLAGS.length):FLAGS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -79441,7 +79455,7 @@ draw:function(){
 var v=this.v,cv=GG.$('dn-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextFlag():null),t=-1;
 if(!P&&v.last)P=flagOf(v.last);
 if(!P)P=order()[0];
@@ -79466,7 +79480,7 @@ c.fillText(timeOf(P.ans).name+(ok?'  \u2713':'  \u2717'),514,302,150);
 }
 }
 GG.dr.topCards(c,order(),P,G,v,'ans',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(DN,{
@@ -79561,7 +79575,7 @@ GG.MATERIAL_FACTS=[
 'Metals are the best materials for conducting electricity. Plastic, rubber, wood, glass and air are electrical insulators.',
 'Scientists and engineers choose materials for each job by their physical properties.'
 ];
-function jobOf(id){for(var i=0;i<JOBS.length;i++)if(JOBS[i].id===id)return JOBS[i];return null;}
+var jobOf=GG.dr.finder(JOBS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('materials-order',JOBS.length):JOBS.map(function(x,i){return i;});
 return o.slice(0,PER_DAY).map(function(i){return JOBS[i];});
@@ -79693,7 +79707,7 @@ draw:function(){
 var v=this.v,cv=GG.$('mt-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextJob():null),t=-1;
 if(!P&&v.last)P=jobOf(v.last);
 if(!P)P=order()[0];
@@ -79721,7 +79735,7 @@ c.fillRect(ox-92,6,184,26);
 c.fillStyle='#3a3a28';c.fillText(o2.name,dn?ox-10:ox,19,dn?160:174);
 if(dn){var ok2=G[o2.id]===o2.opts[0];c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',ox+78,19);}
 }
-if(night){rect(c,'rgba(20,24,60,0.2)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.2);
 }
 };
 GG.pickTable(MT,{
@@ -79824,8 +79838,8 @@ GG.BRIGHT_FACTS=[
 'You cannot tell a cell\u2019s voltage from its size. A voltage that is too high can make a bulb blow.',
 'Brightness can be measured with a light sensor and a data logger, in lux.'
 ];
-function changeOf(id){for(var i=0;i<CHANGES.length;i++)if(CHANGES[i].id===id)return CHANGES[i];return null;}
-function answerOf(id){for(var i=0;i<ANSWERS.length;i++)if(ANSWERS[i].id===id)return ANSWERS[i];return ANSWERS[0];}
+var changeOf=GG.dr.finder(CHANGES);
+var answerOf=GG.dr.finder(ANSWERS,true);
 function glow(S){
 var v=0;S.cells.forEach(function(x){v+=x;});
 return v/S.bulbs/3;
@@ -79907,7 +79921,7 @@ draw:function(){
 var v=this.v,cv=GG.$('bd-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextChange():null),t=-1;
 if(!P&&v.last)P=changeOf(v.last);
 if(!P)P=order()[0];
@@ -79930,7 +79944,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 19px Nunito, sans-serif');
 c.fillText(answerOf(P.ans).name+(ok?'  \u2713':'  \u2717'),256,361,190);
 }
 GG.dr.topCards(c,order(),P,G,v,'ans',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(BD,{
@@ -80015,7 +80029,7 @@ GG.HEART_FACTS=[
 'The heart is a muscle about the size of your fist, and it beats around 115,000 times each day.',
 'A real heart is not shaped like a love heart. Some say it looks more like an upside-down pear.'
 ];
-function readOf(id){for(var i=0;i<READS.length;i++)if(READS[i].id===id)return READS[i];return null;}
+var readOf=GG.dr.finder(READS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('heartrate-order',READS.length):READS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -80134,7 +80148,7 @@ draw:function(){
 var v=this.v,cv=GG.$('hr-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextRead():null),t=-1;
 if(!P&&v.last)P=readOf(v.last);
 if(!P)P=order()[0];
@@ -80168,7 +80182,7 @@ c.fillRect(ox-92,6,184,26);
 c.fillStyle='#3a3a28';c.fillText(o2.name,dn?ox-10:ox,19,dn?160:174);
 if(dn){var ok2=G[o2.id]===String(o2.bpm);c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',ox+78,19);}
 }
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(HR,{
@@ -80255,7 +80269,7 @@ GG.LIFEWHEEL_FACTS=[
 'Mammals, like rabbits and humans, are born alive from their mother: baby, young, adult.',
 'Animals can have young of their own once they are adults, so the life cycle goes round again.'
 ];
-function wheelOf(id){for(var i=0;i<WHEELS.length;i++)if(WHEELS[i].id===id)return WHEELS[i];return null;}
+var wheelOf=GG.dr.finder(WHEELS);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('lifewheel-order',WHEELS.length):WHEELS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -80375,7 +80389,7 @@ draw:function(){
 var v=this.v,cv=GG.$('lw-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextWheel():null),t=-1;
 if(!P&&v.last)P=wheelOf(v.last);
 if(!P)P=order()[0];
@@ -80426,7 +80440,7 @@ c.fillRect(8,oy-13,104,26);
 c.fillStyle='#3a3a28';c.fillText(ANIMALS[o2.a].name,dn?50:60,oy,84);
 if(dn){var ok2=G[o2.id]===o2.opts[0];c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',98,oy);}
 }
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(LW,{
@@ -80522,8 +80536,8 @@ GG.SEEDTRAVEL_FACTS=[
 'Seeds with hooks, like burdock, cleavers and geum, catch on fur, feathers and clothes, and are carried away.',
 'The ripe pods of Himalayan balsam and squirting cucumbers burst and throw their seeds away.'
 ];
-function seedOf(id){for(var i=0;i<SEEDS.length;i++)if(SEEDS[i].id===id)return SEEDS[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
+var seedOf=GG.dr.finder(SEEDS);
+var wayOf=GG.dr.finder(WAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('seedtravel-order',SEEDS.length):SEEDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -80649,7 +80663,7 @@ draw:function(){
 var v=this.v,cv=GG.$('sv-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextSeed():null),t=-1;
 if(!P&&v.last)P=seedOf(v.last);
 if(!P)P=order()[0];
@@ -80701,7 +80715,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 19px Nunito, sans-serif');
 c.fillText(wayOf(P.way).name+(ok?'  \u2713':'  \u2717'),300,363,190);
 }
 GG.dr.topCards(c,order(),P,G,v,'way',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(SV,{
@@ -80801,8 +80815,8 @@ GG.PUSHPULL_FACTS=[
 'Friction is a contact force that slows moving things down.'
 ];
 function rr(c,x,y,w,h,r){pen(c,x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var wayOf=GG.dr.finder(WAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('pushpull-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -80958,7 +80972,7 @@ draw:function(){
 var v=this.v,cv=GG.$('fp-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!P&&v.last)P=cardOf(v.last);
 if(!P)P=order()[0];
@@ -80975,7 +80989,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 19px Nunito, sans-serif');
 c.fillText(wayOf(P.way).name+(ok?'  \u2713':'  \u2717'),300,377,250);
 }
 GG.dr.topCards(c,order(),P,G,v,'way',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(PU,{
@@ -81078,8 +81092,8 @@ GG.INHERIT_FACTS=[
 'A generation is all of the people born and living around the same time.'
 ];
 function rr(c,x,y,w,h,r){pen(c,x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
-function photoOf(id){for(var i=0;i<PHOTOS.length;i++)if(PHOTOS[i].id===id)return PHOTOS[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
+var photoOf=GG.dr.finder(PHOTOS);
+var wayOf=GG.dr.finder(WAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('inherit-order',PHOTOS.length):PHOTOS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++)out.push(PHOTOS[o[i]]);
@@ -81176,7 +81190,7 @@ draw:function(){
 var v=this.v,cv=GG.$('ih-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextPhoto():null),t=-1;
 if(!P&&v.last)P=photoOf(v.last);
 if(!P)P=order()[0];
@@ -81214,7 +81228,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 19px Nunito, sans-serif');
 c.fillText(wayOf(P.way).name+(ok?'  \u2713':'  \u2717'),300,375,290);
 }
 GG.dr.topCards(c,order(),P,G,v,'way',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(IH,{
@@ -81306,8 +81320,8 @@ GG.NEWPLANT_FACTS=[
 'Daffodils make new bulbs of their own, so a clump of daffodils slowly grows bigger.',
 'A cutting, a small piece cut from a plant, can grow into a new plant too. Herbs such as mint, rosemary and basil can be grown from cuttings.'
 ];
-function plantOf(id){for(var i=0;i<PLANTS.length;i++)if(PLANTS[i].id===id)return PLANTS[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
+var plantOf=GG.dr.finder(PLANTS);
+var wayOf=GG.dr.finder(WAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('newplants-order',PLANTS.length):PLANTS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -81413,7 +81427,7 @@ draw:function(){
 var v=this.v,cv=GG.$('np-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var P=v.run||(v.stage==='guess'?this.nextPlant():null),t=-1;
 if(!P&&v.last)P=plantOf(v.last);
 if(!P)P=order()[0];
@@ -81433,7 +81447,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 19px Nunito, sans-serif');
 c.fillText(wayOf(P.way).name+(ok?'  \u2713':'  \u2717'),495,61,180);
 }
 GG.dr.topCards(c,order(),P,G,v,'way',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(NP,{
@@ -81543,8 +81557,8 @@ GG.ROCKTYPE_FACTS=[
 'Metamorphic rock forms when heat and pressure inside the Earth change an older rock. Marble was once limestone, slate was once shale, and some gneiss was once granite.',
 'Rocks are made of one or more minerals.'
 ];
-function rockOf(id){for(var i=0;i<ROCKS.length;i++)if(ROCKS[i].id===id)return ROCKS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var rockOf=GG.dr.finder(ROCKS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('rocktypes-order',ROCKS.length):ROCKS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -81726,7 +81740,7 @@ draw:function(){
 var v=this.v,cv=GG.$('rt-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var R=v.run||(v.stage==='guess'?this.nextRock():null),t=-1;
 if(!R&&v.last)R=rockOf(v.last);
 if(!R)R=order()[0];
@@ -81758,7 +81772,7 @@ c.fillStyle=ok?'#3e7a2a':'#b0583a';cfont(c,'800 19px Nunito, sans-serif');
 c.fillText(kindOf(R.kind).name+(ok?'  \u2713':'  \u2717'),458,69,176);
 }
 GG.dr.topCards(c,order(),R,G,v,'kind',10,160);
-if(night){rect(c,'rgba(20,24,60,0.15)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.15);
 }
 };
 GG.pickTable(RT,{
@@ -81857,7 +81871,7 @@ GG.BLOODTRIP_FACTS=[
 'The heart has four chambers, two at the top and two at the bottom.',
 'Blood is always red. Diagrams often colour blood vessels red and blue just to tell them apart.'
 ];
-function stopOf(id){for(var i=0;i<STOPS.length;i++)if(STOPS[i].id===id)return STOPS[i];return null;}
+var stopOf=GG.dr.finder(STOPS);
 function answersOf(S){return S.kind==='next'?GOES:TUBES;}
 function nameOf(S,id){var A=answersOf(S);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i].name;return'';}
 function order(){
@@ -82001,7 +82015,7 @@ draw:function(){
 var v=this.v,cv=GG.$('hc-stage');
 var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
+var night=GG.dr.night();
 var S=v.run||(v.stage==='guess'?this.nextStop():null),t=-1;
 if(!S&&v.last)S=stopOf(v.last);
 if(!S)S=order()[0];
@@ -82026,7 +82040,7 @@ c.fillRect(ox-92,6,184,26);
 c.fillStyle='#3a3a28';c.fillText(o2.name,dn?ox-10:ox,19,dn?160:174);
 if(dn){var ok2=G[o2.id]===o2.right;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',ox+78,19);}
 }
-if(night){rect(c,'rgba(20,24,60,0.12)',0,0,CW,CH);}
+if(night)GG.dr.dusk(c,CW,CH,0.12);
 }
 };
 GG.pickTable(BT,{
@@ -82135,8 +82149,8 @@ GG.LIGHTSRC_FACTS=[
 'High-vis clothing is designed to reflect light, so the person wearing it is easy to see.',
 'Light travels in straight lines, out from a light source in all directions. We need light to see.'
 ];
-function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
+var thingOf=GG.dr.finder(THINGS);
+var wayOf=GG.dr.finder(WAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('lightsrc-order',THINGS.length):THINGS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -82409,8 +82423,8 @@ GG.FORCEKIND_FACTS=[
 'Air resistance and water resistance are kinds of friction. They act between the air or water and the surface of a moving thing, the opposite way to its movement.',
 'The bigger the surface area of a moving thing, the more air resistance or water resistance there is on it. Aeroplanes are long and thin to keep air resistance low.'
 ];
-function picOf(id){for(var i=0;i<PICS.length;i++)if(PICS[i].id===id)return PICS[i];return null;}
-function forceOf(id){for(var i=0;i<FORCES.length;i++)if(FORCES[i].id===id)return FORCES[i];return FORCES[0];}
+var picOf=GG.dr.finder(PICS);
+var forceOf=GG.dr.finder(FORCES,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('forcekind-order',PICS.length):PICS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -82751,7 +82765,7 @@ GG.FLOWERDYE_FACTS=[
 'Split the bottom of a stem in two and stand each half in a different colour, and you can make a carnation of more than one colour.',
 'Without water, a plant dries out, loses its strength and begins to wilt.'
 ];
-function setOf(id){for(var i=0;i<SETS.length;i++)if(SETS[i].id===id)return SETS[i];return null;}
+var setOf=GG.dr.finder(SETS);
 function optOf(S,id){for(var i=0;i<S.opts.length;i++)if(S.opts[i].id===id)return S.opts[i];return S.opts[0];}
 function rgb(a,k){return'rgba('+a[0]+','+a[1]+','+a[2]+','+k+')';}
 function order(){
@@ -82991,7 +83005,7 @@ GG.SHAPECHANGE_FACTS=[
 'Some materials, like elastic and thin rubber, go back to their old shape on their own. Others, like dough, stay in their new shape.',
 'The shape of some materials, like rock, cannot be changed by squashing, bending, twisting or stretching.'
 ];
-function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzzleOf=GG.dr.finder(PUZZLES);
 function answersOf(P){return P.kind==='how'?HOW:LETGO;}
 function nameOf(P,id){var A=answersOf(P);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i].name;return'';}
 function order(){
@@ -83273,8 +83287,8 @@ GG.CYCLES_FACTS=[
 'North of the equator, the December solstice brings the shortest day and the longest night of the year.',
 'The Sun is at the centre of the solar system, and the planets all travel round it anticlockwise.'
 ];
-function eventOf(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return null;}
-function longOf(id){for(var i=0;i<LONG.length;i++)if(LONG[i].id===id)return LONG[i];return LONG[0];}
+var eventOf=GG.dr.finder(EVENTS);
+var longOf=GG.dr.finder(LONG,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('cycles-order',EVENTS.length):EVENTS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -83496,8 +83510,8 @@ GG.APPLIANCES_FACTS=[
 'Never poke anything into an electric socket, never pull a plug out by its cord, and never plug too many appliances into one socket.',
 'Stay away from power lines and substations, and never fly a kite or climb a tree near power lines.'
 ];
-function thingOf(id){for(var i=0;i<THINGS.length;i++)if(THINGS[i].id===id)return THINGS[i];return null;}
-function wayOf(id){for(var i=0;i<WAYS.length;i++)if(WAYS[i].id===id)return WAYS[i];return WAYS[0];}
+var thingOf=GG.dr.finder(THINGS);
+var wayOf=GG.dr.finder(WAYS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('appliances-order',THINGS.length):THINGS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -83772,8 +83786,8 @@ GG.SEASONSIGNS_FACTS=[
 'In spring, frogs lay frogspawn and queen bumblebees wake from hibernation. In autumn, swallows fly south and hedgehogs build nests of leaves and grass to hibernate in.'
 ];
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function signOf(id){for(var i=0;i<SIGNS.length;i++)if(SIGNS[i].id===id)return SIGNS[i];return null;}
-function seasonOf(id){for(var i=0;i<SEASONS.length;i++)if(SEASONS[i].id===id)return SEASONS[i];return SEASONS[0];}
+var signOf=GG.dr.finder(SIGNS);
+var seasonOf=GG.dr.finder(SEASONS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('seasonsigns-order',SIGNS.length):SIGNS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -84085,7 +84099,7 @@ GG.MUSCLES_FACTS=[
 'A pivot joint lets the head turn from side to side. The bony plates of the skull meet at fixed joints, which do not move.',
 'The heart is made of cardiac muscle, which works on its own without you having to think about it.'
 ];
-function puzzleOf(id){for(var i=0;i<PUZZLES.length;i++)if(PUZZLES[i].id===id)return PUZZLES[i];return null;}
+var puzzleOf=GG.dr.finder(PUZZLES);
 function answersOf(P){return P.kind==='joint'?JOINTS:PULLS;}
 function nameOf(P,id){var A=answersOf(P);for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i].name;return'';}
 function order(){
@@ -84330,8 +84344,8 @@ GG.ADAPT_FACTS=[
 'Each toe of a gecko has hundreds of thousands of tiny hairs that stick to surfaces, so it can climb walls.'
 ];
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function animalOf(id){for(var i=0;i<ANIMALS.length;i++)if(ANIMALS[i].id===id)return ANIMALS[i];return null;}
-function useOf(id){for(var i=0;i<USES.length;i++)if(USES[i].id===id)return USES[i];return USES[0];}
+var animalOf=GG.dr.finder(ANIMALS);
+var useOf=GG.dr.finder(USES,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('adapt-order',ANIMALS.length):ANIMALS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -84605,10 +84619,10 @@ GG.EROSION_FACTS=[
 'Glaciers wear V-shaped river valleys into U-shaped ones, and the rocks in the ice scratch the rock underneath. Water freezing in a crack can split a rock apart, too.',
 'About 15,000 to 18,000 years ago, an ice dam in northern Idaho held back Glacial Lake Missoula. It burst again and again, and dozens of floods raced across Washington, carving the Channeled Scablands.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function agentOf(id){for(var i=0;i<AGENTS.length;i++)if(AGENTS[i].id===id)return AGENTS[i];return AGENTS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var agentOf=GG.dr.finder(AGENTS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('erosion-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -84908,10 +84922,10 @@ GG.GAUGES_FACTS=[
 'A barometer measures air pressure. When the pressure is high, we can usually expect clear skies and light winds.',
 'To tell how far away a storm is, count the seconds between the lightning and the thunder, and divide by 3: that is roughly how many kilometres away it is.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function toolOf(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return TOOLS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var toolOf=GG.dr.finder(TOOLS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('gauges-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -85199,12 +85213,12 @@ GG.PLANTGROUPS_FACTS=[
 'Not every conifer is evergreen. A larch\u2019s needles turn golden and fall in autumn, and its small cones stay on the bare branches.',
 'Some flowers are easy to miss. Catkins are clusters of tiny flowers, and grass has tiny flowers called florets. The wind carries their pollen, so they need no bright petals.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function line(c,x0,y0,x1,y1){sline(c,x0,y0,x1,y1);}
 function seg(c,x0,y0,x1,y1){c.moveTo(x0,y0);c.lineTo(x1,y1);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function groupOf(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return GROUPS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var groupOf=GG.dr.finder(GROUPS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('plantgroups-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -85619,11 +85633,11 @@ GG.VOLCANO_FACTS=[
 'Lava has Hawaiian names: pahoehoe is smooth and ropy, and aa is rough and broken into blocks.',
 'Volcanic ash and lava are rich in minerals, and in time they break down to help make soil.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function line(c,x0,y0,x1,y1){sline(c,x0,y0,x1,y1);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function partOf(id){for(var i=0;i<PARTS.length;i++)if(PARTS[i].id===id)return PARTS[i];return PARTS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var partOf=GG.dr.finder(PARTS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('volcano-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -85938,11 +85952,11 @@ GG.SENSES_FACTS=[
 'The star of a star-nosed mole has 22 fleshy rays, covered in tiny bumps that are very sensitive to touch. It can touch ten things in a second.',
 'Many male moths have feathery antennae that catch a female\u2019s scent on the air. They have been known to find one five miles (about 8 kilometres) away.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function line(c,x0,y0,x1,y1){sline(c,x0,y0,x1,y1);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function senseOf(id){for(var i=0;i<SENSES.length;i++)if(SENSES[i].id===id)return SENSES[i];return SENSES[0];}
+var cardOf=GG.dr.finder(CARDS);
+var senseOf=GG.dr.finder(SENSES,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('senses-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -86284,11 +86298,11 @@ GG.RIVER_FACTS=[
 'At a river\u2019s mouth there may be an estuary, where the river meets the sea, or a delta, made from the mud and sand the river drops there.',
 'Rocks carried by a river get smaller and rounder as they go downstream.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function line(c,x0,y0,x1,y1){sline(c,x0,y0,x1,y1);}
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function partOf(id){for(var i=0;i<PARTS.length;i++)if(PARTS[i].id===id)return PARTS[i];return PARTS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var partOf=GG.dr.finder(PARTS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('river-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -86607,11 +86621,11 @@ GG.MACHINES_FACTS=[
 'A wedge forces things apart, like the blade of an axe splitting wood. A doorstop is a wedge too.',
 'A screw is an inclined plane wrapped round a rod. Screws join things together, and a bolt is a screw.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
+var poly=GG.dr.poly;
 function line(c,x0,y0,x1,y1){sline(c,x0,y0,x1,y1);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var circ=GG.dr.circ;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('machines-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -87054,11 +87068,11 @@ GG.AWAKE_FACTS=[
 'Hummingbirds are busy in the day. At night most go into torpor, a state even deeper than sleep, and their bodies cool down.',
 'Some animals change with the seasons: snakes and lizards are out in the day in spring and autumn, but at dawn and dusk in the heat of summer.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function timeOf(id){for(var i=0;i<TIMES.length;i++)if(TIMES[i].id===id)return TIMES[i];return TIMES[0];}
+var cardOf=GG.dr.finder(CARDS);
+var timeOf=GG.dr.finder(TIMES,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('awake-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -87320,12 +87334,12 @@ GG.STATECHANGE_FACTS=[
 'Condensing is a gas turning into a liquid as it cools.',
 'Mirrors, windows and glasses steam up when warm air with water vapour in it touches the cold glass, and droplets of water form.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
 function mix(a,b,f){var p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16),r=function(s){return Math.round(((p>>s)&255)+(((q>>s)&255)-((p>>s)&255))*f);};return'rgb('+r(16)+','+r(8)+','+r(0)+')';}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('statechange-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -87637,11 +87651,11 @@ GG.RENEW_FACTS=[
 'Uranium is a metal mined from rocks. It is not a fossil fuel, but it is non-renewable. Nuclear power stations split its atoms to make heat.',
 'Wood is biomass, which comes from plants. Plants store energy from the Sun.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('renew-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -87924,11 +87938,11 @@ GG.EARTHLAYERS_FACTS=[
 'The outer core is liquid metal, between 4,500\u00b0C and 5,500\u00b0C. Its churning makes the Earth\u2019s magnetic field.',
 'The inner core is a solid ball of iron and nickel, about 5,200\u00b0C. The pressure of the rest of the planet stops it from melting.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('earthlayers-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -88144,11 +88158,11 @@ GG.SKYBODIES_FACTS=[
 'Moons go round planets, and some go round dwarf planets or asteroids. Pluto has a moon called Charon.',
 'Titan, Saturn\u2019s largest moon, is the only moon with a thick atmosphere. It has clouds, rain, rivers and lakes of liquid methane.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('skybodies-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -88366,10 +88380,10 @@ GG.BRIDGES_FACTS=[
 'In a cable-stayed bridge the cables are fixed to the towers, which carry the load. The cables can spread out like a fan, or run side by side.',
 'The Millau Viaduct in France crosses the Tarn valley. Its road hangs from seven steel pylons, each holding 11 cables on each side.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('bridges-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -88673,11 +88687,11 @@ GG.OCEANZONES_FACTS=[
 'The abyss reaches from 4,000 to 6,000 metres down. Its name comes from Greek and means no bottom, and three-quarters of the deep-ocean floor lies in it.',
 'Below the abyss are the trenches. The deepest point, in the Mariana Trench, is 10,994 metres down.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
 function hz(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function zoneBottom(id){return id==='sun'?ZTOP.twi:id==='twi'?ZTOP.mid:id==='mid'?ZTOP.abyss:FLOOR;}
 function order(){
 var o=GG.answerOrder?GG.answerOrder('oceanzones-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
@@ -88899,11 +88913,11 @@ GG.ORCHESTRA_FACTS=[
 'The trumpet, French horn, trombone and tuba are all long brass tubes, curled up into different shapes.',
 'Percussion instruments make sounds when they are hit, shaken, scraped or rubbed. Many are played with a stick or a mallet, and most keep the rhythm.'
 ];
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function oval(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var poly=GG.dr.poly;
+var circ=GG.dr.circ;
+var oval=GG.dr.ell0;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('orchestra-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -89300,10 +89314,10 @@ rockies:[[-120,55],[-116,51],[-113,47],[-110,44],[-107,40],[-106,36],[-118,58]],
 andes:[[-75,0],[-77,-5],[-76,-10],[-72,-15],[-69,-20],[-68,-25],[-70,-30],[-70,-35],[-71,-40],[-72,-45]],
 alps:[[7,45.8],[9,46.3],[11,46.8],[13,47],[15,47.2],[6.5,44.5]]
 };
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function oval(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var circ=GG.dr.circ;
+var oval=GG.dr.ell0;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('continents-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -89542,10 +89556,10 @@ GG.ORGAN_FACTS=[
 'Skin is our largest organ. It keeps germs out, and helps control body temperature by sweating when we are hot.',
 'Skin has three layers. The cells in the top layer, the epidermis, are completely replaced about every 28 days.'
 ];
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function oval(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var circ=GG.dr.circ;
+var oval=GG.dr.ell0;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('organs-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -89830,11 +89844,11 @@ GG.EARTHWATER_FACTS=[
 'Most lakes hold fresh water. Lake Baikal is the world\u2019s oldest, largest and deepest freshwater lake.',
 'The oceans supply about 90 percent of the water that evaporates into the water cycle.'
 ];
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function oval(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var circ=GG.dr.circ;
+var oval=GG.dr.ell0;
+var poly=GG.dr.poly;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('earthwater-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -90055,11 +90069,11 @@ GG.ENERGY_FACTS=[
 'Chemical energy is stored in the bonds of atoms and molecules. Batteries, coal, petroleum and natural gas all hold chemical energy.',
 'Energy changes form. Riding down a steep hill turns gravitational energy into motion energy, and burning wood turns chemical energy into heat.'
 ];
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function oval(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var circ=GG.dr.circ;
+var oval=GG.dr.ell0;
+var poly=GG.dr.poly;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('energy-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){
@@ -90351,11 +90365,11 @@ GG.SKYLAYER_FACTS=[
 'Many scientists use the K\u00e1rm\u00e1n line, about 100 kilometres up, as the edge of space.',
 'The exosphere is the outermost layer. Its air is so thin that bits of it slowly escape into space.'
 ];
-function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0.1,r),0,TAU);c.fill();}
-function oval(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
-function poly(c,P){pen(c,P[0],P[1]);for(var i=2;i<P.length;i+=2)c.lineTo(P[i],P[i+1]);shut(c);}
-function cardOf(id){for(var i=0;i<CARDS.length;i++)if(CARDS[i].id===id)return CARDS[i];return null;}
-function kindOf(id){for(var i=0;i<KINDS.length;i++)if(KINDS[i].id===id)return KINDS[i];return KINDS[0];}
+var circ=GG.dr.circ;
+var oval=GG.dr.ell0;
+var poly=GG.dr.poly;
+var cardOf=GG.dr.finder(CARDS);
+var kindOf=GG.dr.finder(KINDS,true);
 function order(){
 var o=GG.answerOrder?GG.answerOrder('skylayers-order',CARDS.length):CARDS.map(function(x,i){return i;}),out=[],i;
 for(i=0;i<o.length&&out.length<PER_DAY;i++){

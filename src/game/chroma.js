@@ -127,7 +127,7 @@
     'Try it with a grown-up: draw a thick dot of washable felt-tip pen near the bottom of a strip cut from a white coffee filter. Dip the end below the dot into a little water, and watch which colours appear.'
   ];
 
-  function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+  var tryOf = GG.dr.finder(TRIES);
   /* today's three: one pen of each colour, at least one washable and one
      permanent, in a new order every day */
   function order() {
@@ -199,7 +199,7 @@
       var v = this.v, cv = GG.$('cr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the sky, a hedge far off, the grass and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
@@ -270,7 +270,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(CR, {

@@ -114,7 +114,7 @@
   ];
 
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); }
-  function puzOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  var puzOf = GG.dr.finder(PUZZLES);
   /* today's three: in the day's own order, never all three asking the same thing */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('pulley-order', PUZZLES.length) : [0, 1, 2, 3, 4, 5], out = [];
@@ -187,7 +187,7 @@
       var v = this.v, cv = GG.$('pu-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the sky, the hedge and the grass the frame stands on */
       rect(c, '#dcecf4', 0, 0, CW, CH);
       rect(c, '#8fbf6a', 0, 250, CW, 90);
@@ -279,7 +279,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 12 : tx, 17, done ? 150 : 178);
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(PU, {

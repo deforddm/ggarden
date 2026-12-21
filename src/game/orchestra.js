@@ -119,11 +119,11 @@
     'Percussion instruments make sounds when they are hit, shaken, scraped or rubbed. Many are played with a stick or a mallet, and most keep the rhythm.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
-  function circ(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, TAU); c.fill(); }
-  function oval(c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, TAU); c.fill(); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function kindOf(id) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i]; return KINDS[0]; }
+  var poly = GG.dr.poly;
+  var circ = GG.dr.circ;
+  var oval = GG.dr.ell0;
+  var cardOf = GG.dr.finder(CARDS);
+  var kindOf = GG.dr.finder(KINDS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('orchestra-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

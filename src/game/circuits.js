@@ -124,7 +124,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function faultOf(id) { for (var i = 0; i < FAULTS.length; i++) if (FAULTS[i].id === id) return FAULTS[i]; return null; }
+  var faultOf = GG.dr.finder(FAULTS);
   /* today's three, out of the seven */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('circuits-order', FAULTS.length) : [0, 1, 2, 3, 4, 5, 6];
@@ -322,7 +322,7 @@
       var v = this.v, cv = GG.$('cd-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall behind and the table top, and the board the circuit is on */
       rect(c, '#e6eef2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(90,120,140,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
@@ -354,7 +354,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[o2.id] === true; c.fillStyle = ok ? '#4a9a3a' : '#c08a2a'; c.fillText(ok ? '\u2713' : '\u25cb', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
       if (on && F.comp === 'bulb') {
         /* the light shines out over everything, even at night */
         var g = c.createRadialGradient(300, 82, 4, 300, 82, 120);

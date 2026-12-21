@@ -127,10 +127,10 @@
     'To tell how far away a storm is, count the seconds between the lightning and the thunder, and divide by 3: that is roughly how many kilometres away it is.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
+  var poly = GG.dr.poly;
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function toolOf(id) { for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i]; return TOOLS[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var toolOf = GG.dr.finder(TOOLS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('gauges-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

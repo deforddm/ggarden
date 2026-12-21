@@ -118,12 +118,12 @@
     'Mirrors, windows and glasses steam up when warm air with water vapour in it touches the cold glass, and droplets of water form.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
-  function circ(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, TAU); c.fill(); }
+  var poly = GG.dr.poly;
+  var circ = GG.dr.circ;
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   function mix(a, b, f) { var p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), r = function (s) { return Math.round(((p >> s) & 255) + (((q >> s) & 255) - ((p >> s) & 255)) * f); }; return 'rgb(' + r(16) + ',' + r(8) + ',' + r(0) + ')'; }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function kindOf(id) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i]; return KINDS[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var kindOf = GG.dr.finder(KINDS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('statechange-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

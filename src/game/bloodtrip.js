@@ -126,7 +126,7 @@
     'Blood is always red. Diagrams often colour blood vessels red and blue just to tell them apart.'
   ];
 
-  function stopOf(id) { for (var i = 0; i < STOPS.length; i++) if (STOPS[i].id === id) return STOPS[i]; return null; }
+  var stopOf = GG.dr.finder(STOPS);
   function answersOf(S) { return S.kind === 'next' ? GOES : TUBES; }
   function nameOf(S, id) { var A = answersOf(S); for (var i = 0; i < A.length; i++) if (A[i].id === id) return A[i].name; return ''; }
   /* today's three: at least one of each kind, and three different answers */
@@ -291,7 +291,7 @@
       var v = this.v, cv = GG.$('hc-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var S = v.run || (v.stage === 'guess' ? this.nextStop() : null), t = -1;
       if (!S && v.last) S = stopOf(v.last);
       if (!S) S = order()[0];
@@ -317,7 +317,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === o2.right; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.12)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.12);
     }
   };
   GG.pickTable(BT, {

@@ -117,7 +117,7 @@
     var h = Math.floor(m / 60), mm = m % 60, hh = h % 12 || 12;
     return hh + ':' + (mm < 10 ? '0' : '') + mm + (h < 12 ? 'am' : 'pm');
   }
-  function placeOf(id) { for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i]; return null; }
+  var placeOf = GG.dr.finder(PLACES);
 
   /* on the card: the jar on the left with a ruler beside it, the bench on the right */
   var JX = 40, JW = 150, JTOP = 52, JBOT = 352, SOILH = 120, MARK = SOILH / MARKS, RX = JX + JW + 14, BX0 = 420;
@@ -474,7 +474,7 @@
       var v = this.v, cv = GG.$('sj-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var D = this.data(), J = this.jar(), P = v.place;
       /* the potting table and the wall behind */
       rect(c, '#c9b48e', 0, 0, CW, CH);
@@ -552,7 +552,7 @@
         if (e2 < CLAY) c.fillText(clock((J.min | 0) + CLAY), 470, 132);
       }
       c.textAlign = 'left';
-      if (night) { rect(c, 'rgba(20,24,60,0.32)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.32, true);
     },
     bind: function () {
       if (this._bound) return;

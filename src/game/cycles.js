@@ -119,8 +119,8 @@
     'The Sun is at the centre of the solar system, and the planets all travel round it anticlockwise.'
   ];
 
-  function eventOf(id) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i]; return null; }
-  function longOf(id) { for (var i = 0; i < LONG.length; i++) if (LONG[i].id === id) return LONG[i]; return LONG[0]; }
+  var eventOf = GG.dr.finder(EVENTS);
+  var longOf = GG.dr.finder(LONG, true);
   /* today's three: never all the same length */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('cycles-order', EVENTS.length) : EVENTS.map(function (x, i) { return i; }), out = [], i;

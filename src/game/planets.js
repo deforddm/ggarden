@@ -117,7 +117,7 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function plOf(id) { for (var i = 0; i < PLANETS.length; i++) if (PLANETS[i].id === id) return PLANETS[i]; return null; }
+  var plOf = GG.dr.finder(PLANETS);
   /* the seven she can be asked about: every planet but the Earth */
   var POOL = PLANETS.filter(function (P) { return P.at !== EARTH; });
   /* today's four, in the day's own order */

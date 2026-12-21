@@ -113,8 +113,8 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-  function liq(id) { for (var i = 0; i < LIQS.length; i++) if (LIQS[i].id === id) return LIQS[i]; return null; }
-  function stopOf(id) { for (var i = 0; i < STOPS.length; i++) if (STOPS[i].id === id) return STOPS[i]; return null; }
+  var liq = GG.dr.finder(LIQS);
+  var stopOf = GG.dr.finder(STOPS);
   function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
 
   /* on the card: the jar, its layers and the bottles */
@@ -333,7 +333,7 @@
       var v = this.v, cv = GG.$('ly-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall and the table */
       rect(c, '#efe6d2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,90,0.12)';
@@ -415,7 +415,7 @@
       }
       /* the stream ends: show the result once it has settled */
       if (!v.shown && v.pourT0 && k >= 1) { v.shown = true; this.render(true); }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
     init: function () { this.bind(); }
   };

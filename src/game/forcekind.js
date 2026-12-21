@@ -144,8 +144,8 @@
     'The bigger the surface area of a moving thing, the more air resistance or water resistance there is on it. Aeroplanes are long and thin to keep air resistance low.'
   ];
 
-  function picOf(id) { for (var i = 0; i < PICS.length; i++) if (PICS[i].id === id) return PICS[i]; return null; }
-  function forceOf(id) { for (var i = 0; i < FORCES.length; i++) if (FORCES[i].id === id) return FORCES[i]; return FORCES[0]; }
+  var picOf = GG.dr.finder(PICS);
+  var forceOf = GG.dr.finder(FORCES, true);
   /* today's three: never all the same force */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('forcekind-order', PICS.length) : PICS.map(function (x, i) { return i; }), out = [], i;

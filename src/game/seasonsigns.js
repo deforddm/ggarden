@@ -132,8 +132,8 @@
   ];
 
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function signOf(id) { for (var i = 0; i < SIGNS.length; i++) if (SIGNS[i].id === id) return SIGNS[i]; return null; }
-  function seasonOf(id) { for (var i = 0; i < SEASONS.length; i++) if (SEASONS[i].id === id) return SEASONS[i]; return SEASONS[0]; }
+  var signOf = GG.dr.finder(SIGNS);
+  var seasonOf = GG.dr.finder(SEASONS, true);
   /* today's three: never all the same season */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('seasonsigns-order', SIGNS.length) : SIGNS.map(function (x, i) { return i; }), out = [], i;

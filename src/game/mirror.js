@@ -103,7 +103,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function levelOf(id) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i]; return null; }
+  var levelOf = GG.dr.finder(LEVELS);
   /* today's three: one of each kind, easiest first */
   function order() {
     var out = [];

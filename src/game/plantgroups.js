@@ -142,13 +142,13 @@
     'Some flowers are easy to miss. Catkins are clusters of tiny flowers, and grass has tiny flowers called florets. The wind carries their pollen, so they need no bright petals.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
+  var poly = GG.dr.poly;
   function line(c, x0, y0, x1, y1) { sline(c, x0, y0, x1, y1); }
   /* v1.154.1: adds a line to the path being built, so that many can be drawn at once */
   function seg(c, x0, y0, x1, y1) { c.moveTo(x0, y0); c.lineTo(x1, y1); }
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function groupOf(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return GROUPS[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var groupOf = GG.dr.finder(GROUPS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('plantgroups-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

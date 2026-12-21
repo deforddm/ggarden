@@ -123,8 +123,8 @@
     'The ripe pods of Himalayan balsam and squirting cucumbers burst and throw their seeds away.'
   ];
 
-  function seedOf(id) { for (var i = 0; i < SEEDS.length; i++) if (SEEDS[i].id === id) return SEEDS[i]; return null; }
-  function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return WAYS[0]; }
+  var seedOf = GG.dr.finder(SEEDS);
+  var wayOf = GG.dr.finder(WAYS, true);
   /* today's three: three different ways */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('seedtravel-order', SEEDS.length) : SEEDS.map(function (x, i) { return i; }), out = [], i;
@@ -264,7 +264,7 @@
       var v = this.v, cv = GG.$('sv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextSeed() : null), t = -1;
       if (!P && v.last) P = seedOf(v.last);
       if (!P) P = order()[0];
@@ -319,7 +319,7 @@
       }
       /* the three seeds along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), P, G, v, 'way', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(SV, {

@@ -134,7 +134,7 @@
     'Some invertebrates, like earthworms and jellyfish, have no bones at all: their bodies are filled with fluid.'
   ];
 
-  function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  var puzzleOf = GG.dr.finder(PUZZLES);
   function choicesOf(P) { return P.kind === 'body' ? BONES : BODIES; }
   function nameOf(P, id) { var L = choicesOf(P); for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i].name; return ''; }
   /* today's three, in the day's own order: at least one of each kind, never all the same answer */
@@ -294,7 +294,7 @@
       var v = this.v, cv = GG.$('xr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* which puzzle is on show: the one running, else the next, else the last one done */
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzzleOf(v.last);
@@ -347,7 +347,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(XR, {

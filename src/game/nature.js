@@ -129,8 +129,8 @@
     'Factories can use solar and wind power instead of gas and coal, to make less pollution.'
   ];
 
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function trayOf(id) { for (var i = 0; i < TRAYS.length; i++) if (TRAYS[i].id === id) return TRAYS[i]; return TRAYS[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var trayOf = GG.dr.finder(TRAYS, true);
   /* today's three, in the day's own order: at least one for each tray */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('nature-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
@@ -253,7 +253,7 @@
       var v = this.v, cv = GG.$('hn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var T = v.run || (v.stage === 'guess' ? this.nextCard() : null), t = -1;
       if (!T && v.last) T = cardOf(v.last);
       if (!T) T = order()[0];
@@ -287,7 +287,7 @@
       }
       /* the three cards along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), T, G, v, 'ans', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(HN, {

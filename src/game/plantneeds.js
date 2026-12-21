@@ -127,7 +127,7 @@
   ];
 
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function testOf(id) { for (var i = 0; i < TESTS.length; i++) if (TESTS[i].id === id) return TESTS[i]; return null; }
+  var testOf = GG.dr.finder(TESTS);
   function choicesOf(T) { return T.opts.map(function (id) { return { id: id, label: LOOKS[id] }; }); }
   /* today's three, in the day's own order: three different answers */
   function order() {

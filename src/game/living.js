@@ -119,8 +119,8 @@
     'When scientists group things, they put similar things together.'
   ];
 
-  function thingOf(id) { for (var i = 0; i < THINGS.length; i++) if (THINGS[i].id === id) return THINGS[i]; return null; }
-  function boxOf(id) { for (var i = 0; i < BOXES.length; i++) if (BOXES[i].id === id) return BOXES[i]; return BOXES[0]; }
+  var thingOf = GG.dr.finder(THINGS);
+  var boxOf = GG.dr.finder(BOXES, true);
   /* today's three, in the day's own order: one for each box */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('living-order', THINGS.length) : THINGS.map(function (x, i) { return i; }), out = [], i;
@@ -239,7 +239,7 @@
       var v = this.v, cv = GG.$('al-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* which thing is on show: the one running, else the next, else the last one done */
       var T = v.run || (v.stage === 'guess' ? this.nextThing() : null), t = -1;
       if (!T && v.last) T = thingOf(v.last);
@@ -276,7 +276,7 @@
       }
       /* the three things along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), T, G, v, 'ans', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(AL, {

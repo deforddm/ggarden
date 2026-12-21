@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.170.0';
+  GG.VERSION = '1.170.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.170.1', title: 'A smaller game, part eighteen',
+      lines: [
+        'Eighty-six of the tables each had their own copy of a few little helpers: finding a card by its name, drawing a dot or a shape, telling whether it is night, and dimming the card after dark. Now they all share one copy, so the game is a little smaller to download. Every table and every card looks exactly as it did, by day and by night.'
+      ]
+    },
     {
       v: '1.170.0', title: 'Up through the sky',
       lines: [

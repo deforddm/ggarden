@@ -119,8 +119,8 @@
     'Stay away from power lines and substations, and never fly a kite or climb a tree near power lines.'
   ];
 
-  function thingOf(id) { for (var i = 0; i < THINGS.length; i++) if (THINGS[i].id === id) return THINGS[i]; return null; }
-  function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return WAYS[0]; }
+  var thingOf = GG.dr.finder(THINGS);
+  var wayOf = GG.dr.finder(WAYS, true);
   /* today's three: never all the same way */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('appliances-order', THINGS.length) : THINGS.map(function (x, i) { return i; }), out = [], i;

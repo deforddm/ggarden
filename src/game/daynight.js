@@ -109,8 +109,8 @@
     'Never look straight at the Sun. It is dangerous, even with sunglasses on.'
   ];
 
-  function flagOf(id) { for (var i = 0; i < FLAGS.length; i++) if (FLAGS[i].id === id) return FLAGS[i]; return null; }
-  function timeOf(id) { for (var i = 0; i < TIMES.length; i++) if (TIMES[i].id === id) return TIMES[i]; return TIMES[0]; }
+  var flagOf = GG.dr.finder(FLAGS);
+  var timeOf = GG.dr.finder(TIMES, true);
   /* today's three, in the day's own order: three different times of day */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('daynight-order', FLAGS.length) : FLAGS.map(function (x, i) { return i; }), out = [], i;
@@ -222,7 +222,7 @@
       var v = this.v, cv = GG.$('dn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextFlag() : null), t = -1;
       if (!P && v.last) P = flagOf(v.last);
       if (!P) P = order()[0];
@@ -249,7 +249,7 @@
       }
       /* the three flags along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), P, G, v, 'ans', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(DN, {

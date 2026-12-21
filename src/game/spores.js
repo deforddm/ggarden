@@ -508,7 +508,7 @@
       var v = this.v, cv = GG.$('spr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var S = this.waiting(), K = v.stage === 'done' && v.last ? kindOf(v.last.kind) : this.kind();
       var paper = v.stage === 'done' && v.last ? v.last.paper : v.paper, bowl = v.stage === 'done' && v.last ? v.last.bowl : v.bowl;
       /* the table */
@@ -560,7 +560,7 @@
         }
       }
       c.textAlign = 'left';
-      if (night) { rect(c, 'rgba(20,24,60,0.32)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.32, true);
     },
     bind: function () {
       if (this._bound) return;
@@ -576,7 +576,7 @@
   /* how far it keeps from the others, as a part of their usual distance */
   var FAR = 0.55;
 
-  function kindOf(id) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i]; return null; }
+  var kindOf = GG.dr.finder(KINDS);
   function colourName(c) { for (var i = 0; i < COLOURS.length; i++) if (COLOURS[i][0] === c) return COLOURS[i][1].toLowerCase(); return c || 'nothing'; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 

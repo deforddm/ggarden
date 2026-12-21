@@ -133,8 +133,8 @@
   ];
 
   function rr(c, x, y, w, h, r) { pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
-  function photoOf(id) { for (var i = 0; i < PHOTOS.length; i++) if (PHOTOS[i].id === id) return PHOTOS[i]; return null; }
-  function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return WAYS[0]; }
+  var photoOf = GG.dr.finder(PHOTOS);
+  var wayOf = GG.dr.finder(WAYS, true);
   /* today's three: at least one of each kind */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('inherit-order', PHOTOS.length) : PHOTOS.map(function (x, i) { return i; }), out = [], i;
@@ -250,7 +250,7 @@
       var v = this.v, cv = GG.$('ih-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextPhoto() : null), t = -1;
       if (!P && v.last) P = photoOf(v.last);
       if (!P) P = order()[0];
@@ -291,7 +291,7 @@
       }
       /* the three photos along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), P, G, v, 'way', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(IH, {

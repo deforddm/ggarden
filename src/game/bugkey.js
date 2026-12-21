@@ -142,7 +142,7 @@
   function day() { return GG.Time ? GG.Time.day : 0; }
   function line(c, x1, y1, x2, y2) { sline(c, x1, y1, x2, y2); }
   function bent(c, x1, y1, x2, y2, x3, y3) { pen(c, x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.stroke(); }
-  function beastOf(id) { for (var i = 0; i < BEASTS.length; i++) if (BEASTS[i].id === id) return BEASTS[i]; return null; }
+  var beastOf = GG.dr.finder(BEASTS);
   /* the path through the key for a minibeast: [[step, answer], ...] and where it ends */
   function path(B) {
     var out = [], s = 'legs', k = 0;

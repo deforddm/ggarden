@@ -125,8 +125,8 @@
     'Brightness can be measured with a light sensor and a data logger, in lux.'
   ];
 
-  function changeOf(id) { for (var i = 0; i < CHANGES.length; i++) if (CHANGES[i].id === id) return CHANGES[i]; return null; }
-  function answerOf(id) { for (var i = 0; i < ANSWERS.length; i++) if (ANSWERS[i].id === id) return ANSWERS[i]; return ANSWERS[0]; }
+  var changeOf = GG.dr.finder(CHANGES);
+  var answerOf = GG.dr.finder(ANSWERS, true);
   /* how bright a bulb is, for the picture only: the push shared between the bulbs */
   function glow(S) {
     var v = 0; S.cells.forEach(function (x) { v += x; });
@@ -222,7 +222,7 @@
       var v = this.v, cv = GG.$('bd-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextChange() : null), t = -1;
       if (!P && v.last) P = changeOf(v.last);
       if (!P) P = order()[0];
@@ -249,7 +249,7 @@
       }
       /* the three changes along the top, with a tick or a cross once done */
       GG.dr.topCards(c, order(), P, G, v, 'ans', 10, 160);
-      if (night) { rect(c, 'rgba(20,24,60,0.15)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };
   GG.pickTable(BD, {

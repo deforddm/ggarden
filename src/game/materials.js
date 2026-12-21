@@ -118,7 +118,7 @@
     'Scientists and engineers choose materials for each job by their physical properties.'
   ];
 
-  function jobOf(id) { for (var i = 0; i < JOBS.length; i++) if (JOBS[i].id === id) return JOBS[i]; return null; }
+  var jobOf = GG.dr.finder(JOBS);
   /* today's three, in the day's own order */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('materials-order', JOBS.length) : JOBS.map(function (x, i) { return i; });
@@ -263,7 +263,7 @@
       var v = this.v, cv = GG.$('mt-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextJob() : null), t = -1;
       if (!P && v.last) P = jobOf(v.last);
       if (!P) P = order()[0];
@@ -293,7 +293,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === o2.opts[0]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(MT, {

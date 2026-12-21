@@ -120,7 +120,7 @@
     'The heart is made of cardiac muscle, which works on its own without you having to think about it.'
   ];
 
-  function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  var puzzleOf = GG.dr.finder(PUZZLES);
   function answersOf(P) { return P.kind === 'joint' ? JOINTS : PULLS; }
   function nameOf(P, id) { var A = answersOf(P); for (var i = 0; i < A.length; i++) if (A[i].id === id) return A[i].name; return ''; }
   /* today's three: never all the same answer, and not all of one kind */

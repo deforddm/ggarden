@@ -123,7 +123,7 @@
     'A hippo spends most of its time in water, to keep its skin wet, so a desert would not suit it.'
   ];
 
-  function animalOf(id) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i].id === id) return ANIMALS[i]; return null; }
+  var animalOf = GG.dr.finder(ANIMALS);
   function namesOf(A) { return A.kind === 'home' ? HOMES : SAFE; }
   function choicesOf(A) { var N = namesOf(A); return A.opts.map(function (id) { return { id: id, label: N[id] }; }); }
   /* today's three, in the day's own order: two habitats and one way of staying safe */
@@ -319,7 +319,7 @@
       var v = this.v, cv = GG.$('hw-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* which animal is on show: the one running, else the next, else the last one done */
       var A = v.run || (v.stage === 'guess' ? this.nextAnimal() : null), t = -1;
       if (!A && v.last) A = animalOf(v.last);
@@ -359,7 +359,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 19, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 19); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(HW, {

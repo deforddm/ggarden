@@ -120,8 +120,8 @@
   /* no sunshine on the windowsill at night */
   function night() { var m = GG.Time ? GG.Time.minutes : 600; return m < 7 * 60 || m >= 19 * 60; }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-  function spotOf(id) { for (var i = 0; i < SPOTS.length; i++) if (SPOTS[i].id === id) return SPOTS[i]; return null; }
-  function cubeOf(id) { for (var i = 0; i < CUBES.length; i++) if (CUBES[i].id === id) return CUBES[i]; return null; }
+  var spotOf = GG.dr.finder(SPOTS);
+  var cubeOf = GG.dr.finder(CUBES);
 
   /* on the card: the four saucers along the shelf */
   var SX0 = 90, SDX = 140, SY = 318, CUBE = 66;

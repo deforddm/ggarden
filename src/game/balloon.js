@@ -111,7 +111,7 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-  function doesOf(id) { for (var i = 0; i < DOES.length; i++) if (DOES[i].id === id) return DOES[i]; return null; }
+  var doesOf = GG.dr.finder(DOES);
   function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
 
   /* on the card */
@@ -295,7 +295,7 @@
       var v = this.v, cv = GG.$('bl-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall and the table */
       rect(c, '#e9eef2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(120,140,160,0.10)';
@@ -343,7 +343,7 @@
           c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx, 39);
         }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
     init: function () { this.bind(); }
   };

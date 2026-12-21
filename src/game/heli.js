@@ -109,7 +109,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function guessOf(id) { for (var i = 0; i < GUESS.length; i++) if (GUESS[i].id === id) return GUESS[i]; return null; }
+  var guessOf = GG.dr.finder(GUESS);
   /* on the card: where the pegs hold them, and the floor */
   var BAR = 58, TOPY = 84, FLOOR = 346, LX = 200, RX = 400, HOLD = 2.2, TAUF = 0.3, K = 1.7;
   /* how far it has fallen t seconds after letting go: speeding up for a moment, then steady */
@@ -294,7 +294,7 @@
       var v = this.v, cv = GG.$('hl-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the sky, a maple at the side, the grass, and the stand */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
@@ -343,7 +343,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(rr.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
         if (done) { var ok = G[rr.id] === rightGuess(rr); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 28, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
     init: function () { this.bind(); }
   };

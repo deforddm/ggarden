@@ -116,7 +116,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function jobOf(id) { for (var i = 0; i < JOBS.length; i++) if (JOBS[i].id === id) return JOBS[i]; return null; }
+  var jobOf = GG.dr.finder(JOBS);
   /* today's three, with at least one on the whole plant and one in the close-up */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('parts-order', JOBS.length) : [0, 4, 2, 6, 1, 5, 3, 7];

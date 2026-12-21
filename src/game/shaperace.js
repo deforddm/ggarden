@@ -102,7 +102,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function raceOf(id) { for (var i = 0; i < RACES.length; i++) if (RACES[i].id === id) return RACES[i]; return null; }
+  var raceOf = GG.dr.finder(RACES);
   /* today's three, out of the four */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('shaperace-order', RACES.length) : [0, 1, 2, 3];
@@ -285,7 +285,7 @@
       var v = this.v, cv = GG.$('sr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall behind and the table top */
       rect(c, '#f1ead8', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
@@ -339,7 +339,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 12 : tx, 17, done ? 150 : 174);
         if (done) { var ok = G[r2.id] === winner(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
     init: function () { this.bind(); }
   };

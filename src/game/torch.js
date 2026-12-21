@@ -122,7 +122,7 @@
     'Try it with a grown-up: in a room that is as dark as possible, shine a torch at a window, a sheet of paper and a book. Which let the light through?'
   ];
 
-  function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+  var tryOf = GG.dr.finder(TRIES);
   /* today's three, in a new order every day, never all of the same kind */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('torch-order', TRIES.length) : [0, 2, 5, 1, 3, 6, 4, 7];

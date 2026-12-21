@@ -144,10 +144,10 @@
     'About 15,000 to 18,000 years ago, an ice dam in northern Idaho held back Glacial Lake Missoula. It burst again and again, and dozens of floods raced across Washington, carving the Channeled Scablands.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
+  var poly = GG.dr.poly;
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function agentOf(id) { for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i]; return AGENTS[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var agentOf = GG.dr.finder(AGENTS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('erosion-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

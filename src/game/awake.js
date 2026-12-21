@@ -126,11 +126,11 @@
     'Some animals change with the seasons: snakes and lizards are out in the day in spring and autumn, but at dawn and dusk in the heat of summer.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
-  function circ(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, TAU); c.fill(); }
+  var poly = GG.dr.poly;
+  var circ = GG.dr.circ;
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function timeOf(id) { for (var i = 0; i < TIMES.length; i++) if (TIMES[i].id === id) return TIMES[i]; return TIMES[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var timeOf = GG.dr.finder(TIMES, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('awake-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

@@ -102,7 +102,7 @@
     'Try it with a grown-up: make a small hole in the bottom of two paper cups, push the ends of a long string through, and tape each end inside its cup. Pull the string tight, then one of you talks into a cup while the other holds the other cup over their ear. Then try it with the string sagging.'
   ];
 
-  function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+  var tryOf = GG.dr.finder(TRIES);
   /* today's order of the three tries */
   function order() { var o = GG.answerOrder ? GG.answerOrder('tele-order', TRIES.length) : [0, 1, 2]; return o.map(function (k) { return TRIES[k]; }); }
   function rightGuess(R) { return R.heard ? 'hear' : 'not'; }
@@ -171,7 +171,7 @@
       var v = this.v, cv = GG.$('tp-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the sky, a hedge far off, and the grass */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#eef6ea');
@@ -251,7 +251,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(rr2.name, done ? tx - 8 : tx, 17, done ? 56 : 70);
         if (done) { var ok = G[rr2.id] === rightGuess(rr2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 30, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(TP, {

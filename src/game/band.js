@@ -480,7 +480,7 @@
       var c = cv.getContext('2d'), dpr = this._dpr || 1, i, now = Date.now();
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var lv = this.levels(), mode = this.mode(), T = this.tune()[1], done = this.doneToday();
       /* the wall behind and the shelf */
       var g = c.createLinearGradient(0, 0, 0, CH);

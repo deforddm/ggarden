@@ -113,7 +113,7 @@
     'Try it with a grown-up: stir a teaspoon of sugar into one glass of warm water and a teaspoon of sand into another. Which one can you still see?'
   ];
 
-  function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+  var tryOf = GG.dr.finder(TRIES);
   /* today's three, in a new order every day, with at least one that
      dissolves and one that does not */
   function order() {
@@ -178,7 +178,7 @@
       var v = this.v, cv = GG.$('dv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the garden behind, and the table */
       var g = c.createLinearGradient(0, 0, 0, GBOT);
       g.addColorStop(0, '#cfe9f8'); g.addColorStop(1, '#e6f2e2');
@@ -227,7 +227,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(DV, {

@@ -115,7 +115,7 @@
   function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot || 0, 0, TAU); c.fill(); }
   /* a cut-out turned edge-on still shows a sliver */
   function edge(x) { return x < 0 ? Math.min(x, -0.06) : Math.max(x, 0.06); }
-  function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+  var tryOf = GG.dr.finder(TRIES);
   function nameOf(g) { for (var i = 0; i < GUESSES.length; i++) if (GUESSES[i].id === g) return GUESSES[i].name; return g; }
   /* today's three, in the day's own order (there are only two of each answer, so never all three alike) */
   function order() {

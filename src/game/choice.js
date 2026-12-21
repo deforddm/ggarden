@@ -420,7 +420,7 @@
       var v = this.v, cv = GG.$('pb-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the table */
       rect(c, '#b88a58', 0, 0, CW, CH);
       nib(c, 'rgba(120,80,40,0.25)', 2);
@@ -457,7 +457,7 @@
         c.fillStyle = '#7aa95a'; roundRect(c, CW / 2 - bw / 2, TY + TH + 22, Math.max(14, bw * k), 14, 7); c.fill();
       }
       c.textAlign = 'left';
-      if (night) { rect(c, 'rgba(20,24,60,0.32)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.32, true);
     },
     bind: function () {
       if (this._bound) return;

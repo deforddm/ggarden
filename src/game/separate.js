@@ -134,8 +134,8 @@
   function span(f, a, b) { return ease((f - a) / (b - a)); }
   /* a steady number from 0 to 1 for the i-th grain, so the picture is the same every frame */
   function rnd(i) { var s = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); }
-  function mixOf(id) { for (var i = 0; i < MIXES.length; i++) if (MIXES[i].id === id) return MIXES[i]; return null; }
-  function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return null; }
+  var mixOf = GG.dr.finder(MIXES);
+  var wayOf = GG.dr.finder(WAYS);
   /* today's three, in the day's own order, each with a different best way */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('separate-order', MIXES.length) : MIXES.map(function (x, i) { return i; }), out = [], skip = [];
@@ -385,7 +385,7 @@
       var v = this.v, cv = GG.$('sx-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       rect(c, '#eee8dc', 0, 0, CW, CH);
       rect(c, '#c49a68', 0, TOP, CW, CH - TOP);
       rect(c, '#a87c50', 0, TOP, CW, 5);
@@ -425,7 +425,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     }
   };
   GG.pickTable(SX, {

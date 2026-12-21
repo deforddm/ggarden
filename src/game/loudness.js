@@ -110,7 +110,7 @@
   ];
 
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function tryOf(id) { for (var i = 0; i < TRIES.length; i++) if (TRIES[i].id === id) return TRIES[i]; return null; }
+  var tryOf = GG.dr.finder(TRIES);
   /* today's three, in the day's own order, never all three with the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('loudness-order', TRIES.length) : TRIES.map(function (x, i) { return i; }), out = [], skip = [];
@@ -163,7 +163,7 @@
       var v = this.v, cv = GG.$('ld-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       rect(c, '#eef0e4', 0, 0, CW, CH);
       rect(c, '#c8b090', 0, FLOOR, CW, CH - FLOOR);
       /* which try is on show: the one running, else the next, else the last one done */
@@ -235,7 +235,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     }
   };
   GG.pickTable(LD, {

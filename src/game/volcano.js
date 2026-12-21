@@ -141,11 +141,11 @@
     'Volcanic ash and lava are rich in minerals, and in time they break down to help make soil.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
+  var poly = GG.dr.poly;
   function line(c, x0, y0, x1, y1) { sline(c, x0, y0, x1, y1); }
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function partOf(id) { for (var i = 0; i < PARTS.length; i++) if (PARTS[i].id === id) return PARTS[i]; return PARTS[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var partOf = GG.dr.finder(PARTS, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('volcano-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

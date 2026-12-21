@@ -122,8 +122,8 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-  function wayOf(id) { for (var i = 0; i < WAYS.length; i++) if (WAYS[i].id === id) return WAYS[i]; return null; }
-  function animalOf(id) { for (var i = 0; i < ANIMALS.length; i++) if (ANIMALS[i].id === id) return ANIMALS[i]; return null; }
+  var wayOf = GG.dr.finder(WAYS);
+  var animalOf = GG.dr.finder(ANIMALS);
 
   /* ------------------------------------------------------------------ */
   var BG = GG.Blubber = {

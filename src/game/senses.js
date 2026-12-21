@@ -140,11 +140,11 @@
     'Many male moths have feathery antennae that catch a female\u2019s scent on the air. They have been known to find one five miles (about 8 kilometres) away.'
   ];
 
-  function poly(c, P) { pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); shut(c); }
+  var poly = GG.dr.poly;
   function line(c, x0, y0, x1, y1) { sline(c, x0, y0, x1, y1); }
   function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function cardOf(id) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i]; return null; }
-  function senseOf(id) { for (var i = 0; i < SENSES.length; i++) if (SENSES[i].id === id) return SENSES[i]; return SENSES[0]; }
+  var cardOf = GG.dr.finder(CARDS);
+  var senseOf = GG.dr.finder(SENSES, true);
   /* today's three: never all the same answer */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('senses-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;

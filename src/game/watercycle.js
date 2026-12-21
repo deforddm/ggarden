@@ -114,7 +114,7 @@
 
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   function rnd(i) { var s = Math.sin(i * 12.9898 + 7.3) * 43758.5453; return s - Math.floor(s); }
-  function momentOf(id) { for (var i = 0; i < MOMENTS.length; i++) if (MOMENTS[i].id === id) return MOMENTS[i]; return null; }
+  var momentOf = GG.dr.finder(MOMENTS);
   function nameOf(id) { for (var i = 0; i < NAMES.length; i++) if (NAMES[i].id === id) return NAMES[i].name; return ''; }
   /* today's three, in the day's own order, one of each */
   function order() {
@@ -241,7 +241,7 @@
       var v = this.v, cv = GG.$('wc-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* which moment is on show: the one running, else the next, else the last one done */
       var M = v.run || (v.stage === 'guess' ? this.nextMoment() : null), t = -1;
       if (!M && v.last) M = momentOf(v.last);
@@ -277,7 +277,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 160 : 174);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 78, 18); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.25)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.25);
     }
   };
   GG.pickTable(WC, {

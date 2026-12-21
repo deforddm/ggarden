@@ -108,7 +108,7 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-  function colOf(id) { for (var i = 0; i < COLS.length; i++) if (COLS[i].id === id) return COLS[i]; return null; }
+  var colOf = GG.dr.finder(COLS);
   function mix(a, b, k) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')'; }
 
   /* on the card: the five glasses along the table */
@@ -276,7 +276,7 @@
       var v = this.v, cv = GG.$('cb-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall and the table */
       rect(c, '#efe6d2', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,90,0.12)';
@@ -321,7 +321,7 @@
       c.textAlign = 'center'; c.fillText('Neutral', sx + sw * 0.47, 54);
       c.textAlign = 'right'; c.fillText('Alkali', sx + sw, 54);
       c.textAlign = 'left';
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
       void now;
     },
     init: function () { this.bind(); }

@@ -160,7 +160,7 @@
     'Intervals are the spaces between the numbers on a scale. Count in steps to work out what each mark is worth.'
   ];
 
-  function puzzleOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  var puzzleOf = GG.dr.finder(PUZZLES);
   function numText(v) { return v < 0 ? '\u2212' + (-v) : String(v); }
   /* today's three, in the day's own order: one on each */
   function order() {
@@ -494,7 +494,7 @@
       var v = this.v, cv = GG.$('rs-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzzleOf(v.last);
       if (!P) P = order()[0];
@@ -527,7 +527,7 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
         if (dn) { var ok2 = G[o2.id] === 'a'; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.2)', 0, 0, CW, CH); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };
   GG.pickTable(RS, {

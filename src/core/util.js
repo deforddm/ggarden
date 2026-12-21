@@ -757,6 +757,21 @@
       T._spr = cv;
       return cv;
     },
+    /* v1.170.1: and a few more that many tables wrote out for themselves:
+       a little round dot (circ), a filled shape from a list of corners
+       (poly), finding one of a list by its id (finder: give it the list,
+       and true to have the first answer when nothing matches), whether it
+       is night out in the garden (before seven in the morning or from seven
+       in the evening), and the dusk laid over a card at night (dusk: how
+       dark, and whether the warm lamp glow goes in the middle) */
+    circ: function (c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, Math.PI * 2); c.fill(); },
+    poly: function (c, P) { GG.dr.pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); GG.dr.shut(c); },
+    finder: function (L, first) { return function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return first ? L[0] : null; }; },
+    night: function () { var Tm = GG.Time || {}; return Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60; },
+    dusk: function (c, CW, CH, a, lamp) {
+      GG.dr.rect(c, 'rgba(20,24,60,' + a + ')', 0, 0, CW, CH);
+      if (lamp) { c.fillStyle = 'rgba(255,220,140,0.16)'; GG.dr.ell(c, CW / 2, CH / 2, 320, 200); }
+    },
     ctx: function (T, v, cv) {
       if (!v || !cv) return null;
       var c = cv.getContext('2d'), d = T._dpr || 1;

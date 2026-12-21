@@ -106,7 +106,7 @@
   ];
 
   var COLS = ['#e8a030', '#4a90c8', '#6aa84f', '#c0504d'];
-  function puzOf(id) { for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === id) return PUZZLES[i]; return null; }
+  var puzOf = GG.dr.finder(PUZZLES);
   /* today's three: in the day's own order, never all three about the same thing */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('gears-order', PUZZLES.length) : [0, 1, 2, 3, 4, 5, 6], out = [];
@@ -174,7 +174,7 @@
       var v = this.v, cv = GG.$('gr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       /* the wall, the table and the board the gears are fixed to */
       rect(c, '#eceaf4', 0, 0, CW, CH);
       c.fillStyle = 'rgba(110,100,150,0.10)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
@@ -224,7 +224,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(o2.name, done ? tx - 10 : tx, 17);
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(GR, {

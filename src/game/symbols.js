@@ -100,7 +100,7 @@
 
   function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
-  function partOf(id) { for (var i = 0; i < PARTS.length; i++) if (PARTS[i].id === id) return PARTS[i]; return null; }
+  var partOf = GG.dr.finder(PARTS);
   /* today's four, in the day's own order */
   function order() {
     var o = GG.answerOrder ? GG.answerOrder('symbols-order', PARTS.length) : PARTS.map(function (x, i) { return i; }), out = [];
@@ -216,7 +216,7 @@
       var v = this.v, cv = GG.$('sy-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
+      var night = GG.dr.night();
       rect(c, '#e8e0cc', 0, 0, CW, CH);
       /* which symbol is on show: the one just answered, else the next, else the last one done */
       var S = v.run || (v.stage === 'guess' ? this.nextSymbol() : null), t = -1;
@@ -260,7 +260,7 @@
         c.fillStyle = '#3a3a28'; c.fillText('Symbol ' + (i + 1), done ? tx - 9 : tx, 18, done ? 112 : 130);
         if (done) { var ok2 = G[o2.id] === o2.id; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 56, 18); }
       }
-      if (night) { rect(c, 'rgba(20,24,60,0.3)', 0, 0, CW, CH); c.fillStyle = 'rgba(255,220,140,0.16)'; ell(c, CW / 2, CH / 2, 320, 200); }
+      if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
   };
   GG.pickTable(SY, {
