@@ -15,9 +15,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.179.0';
+  GG.VERSION = '1.179.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.179.1', title: 'The map opens sooner',
+      lines: [
+        'The first time you opened the map each day, it took about a fifth of a second to colour in the land and water and to find a clear spot for every place name. Now the colours are worked out while the title shows, and each name only looks at the dots close enough to touch it, so the map opens about five times sooner. It looks exactly the same.'
+      ]
+    },
     {
       v: '1.179.0', title: 'Which kind of weather front?',
       lines: [

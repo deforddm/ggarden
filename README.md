@@ -3455,6 +3455,17 @@ checks something happens.
   Weather and ice. Facts from NOAA's JetStream ("How to read surface
   weather maps") and NOAA NESDIS ("How to read a weather map"). Test:
   `tests20440/fronts.js` (outside the repo).
+* **The map opens sooner (v1.179.1)** - `src/main.js`: `mapRows(W, n)`
+  works out the map's colour for each 20 px square (`_mapDots`, the palette
+  in first-seen order, as before) a few rows at a time: two a frame as the
+  last title warm-up step (`WARM_CACHES`), one a spare frame in the garden
+  once every place is found, and the rest at once if the map opens first.
+  `GG.mapLabelLayout` gives each name only the dots and names that can
+  touch any of its nudged spots (`MAP_NUDGE.x0` and so on), counts names
+  first, and stops counting once a spot cannot beat the best so far. First
+  opening about 200 ms to 40 ms in the test harness. Tests:
+  `tests20450/mapsame.js` (the same map picture, opened at once or later)
+  and `/tmp/laycmp.js`-style layout hashes (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
