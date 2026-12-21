@@ -405,6 +405,7 @@
   };
   function ringBm(W, k) { return function () { return GG.ringBiome(W, k); }; }
   function placeBm(W, x, y) { return function () { return W.biomeAt(x, y); }; }
+  var tsMemo = null;   // v1.132.1: see tableSpot
   /* v1.124.2: the first table of things to do she is standing at, if any */
   GG.tableNear = function (P) {
     var L = GG.STATIONS;
@@ -433,7 +434,9 @@
     add(GG.Galls && GG.Galls.spot ? GG.Galls.spot() : null, 320);
     add(GG.Lichens && GG.Lichens.spot ? GG.Lichens.spot() : null, 260);
     add(GG.Pellets && GG.Pellets.spot ? GG.Pellets.spot() : null, 260);
+    var o0 = others.length;
     olds.forEach(function (o) { add(o, 320); });
+    var o1 = others.length;
     /* (v1.103) the torch test, so the button in front of it is always its own */
     if (underToo && GG.Under && GG.Under.ensure) {
       GG.Under.ensure();
@@ -453,35 +456,56 @@
     var KN = GG.spotSharedLists(W), RK = wide ? 'ringW' : 'ring', OK2 = wide ? 'outerW' : 'outer';
     if (!KN[RK]) KN[RK] = [];
     if (!KN[OK2]) KN[OK2] = [];
+    /* v1.132.1: where the last table to look stopped in each list of spots.
+       The tables look in order, each keeping clear of every table before it
+       and of the very same other things, so a spot passed over by one table
+       is passed over by every table after it too: the next one starts where
+       the last one stopped, and finds exactly the spot it always would have.
+       Only while the world, the yard and those other things are just as
+       they were, and every table before the last one still stands where it
+       did; otherwise it starts at the beginning, as before. */
+    var fixed = others.slice(0, o0).concat(others.slice(o1)).join(';'), MM = tsMemo, ST = null;
+    if (MM && MM.props === W.props && MM.KN === KN && MM.hx === H.x && MM.hy === H.y && MM.fixed === fixed && n > MM.n) {
+      ST = MM.at;
+      for (i = 0; i < MM.n && ST; i++) {
+        var a1 = MM.olds[i], b1 = olds[i];
+        if (a1 ? !(b1 && a1.x === b1.x && a1.y === b1.y) : b1) ST = null;
+      }
+    }
+    var AT = {}, from = function (kind) { return ST && ST[kind] ? ST[kind] : 0; };
+    if (ST) for (var kn in ST) AT[kn] = ST[kn];
     var tryAt = function (x, y, bm, kind, idx) {
       if (KN[kind][idx] === null) return null;
       if (!GG.clearOf(others, x, y)) return null;
       return GG.spotShared(W, kind, idx, function () { return still(x, y, bm); });
     };
-    for (var k = span[0]; k < span[1] && !found; k++) {
+    for (var k = Math.max(span[0], from(RK)); k < span[1] && !found; k++) {
       if (RB && (bk = RB[k]) !== undefined && !TB_OKB[bk]) continue;
       var kk = k, un = tryAt(H.x + cand[k][1], H.y + cand[k][2], function () { return GG.ringBiome(W, kk); }, RK, k);
       if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
     }
+    AT[RK] = found ? k - 1 : Math.max(k, from(RK));
     /* the ring round the house is full, so the table looks further out,
        from 1100 px, in the same order as the others */
     if (!found) {
       var far = GG.outerRing(), lim = all ? far.n : far.near;
-      for (var q = 0; q < lim && !found; q++) {
+      for (var q = from(OK2); q < lim && !found; q++) {
         var fx = H.x + far.dx[q], fy = H.y + far.dy[q];
         var un2 = tryAt(fx, fy, function () { return W.biomeAt(fx, fy); }, OK2, q);
         if (un2) { found = { x: fx, y: fy }; under = un2; }
       }
+      AT[OK2] = found ? q - 1 : Math.max(q, from(OK2));
     }
     /* (v1.105) all 2: further out still, to 1900 px, if there is no room nearer in */
     if (!found && all >= 2 && wide) {
       if (!KN.farW) KN.farW = [];
       var fr = GG.farRing();
-      for (var q2 = 0; q2 < fr.n && !found; q2++) {
+      for (var q2 = from('farW'); q2 < fr.n && !found; q2++) {
         var gx = H.x + fr.dx[q2], gy = H.y + fr.dy[q2];
         var un3 = tryAt(gx, gy, function () { return W.biomeAt(gx, gy); }, 'farW', q2);
         if (un3) { found = { x: gx, y: gy }; under = un3; }
       }
+      AT.farW = found ? q2 - 1 : Math.max(q2, from('farW'));
     }
     /* (v1.110) all 3: the near rings are full of tables now, so further out
        still, from 1900 to 2600 px, inside the edges of the world. Its
@@ -490,12 +514,13 @@
     if (!found && all >= 3 && wide) {
       if (!KN.farW2) KN.farW2 = [];
       var f2 = GG.fartherRing();
-      for (var q3 = 0; q3 < f2.n && !found; q3++) {
+      for (var q3 = from('farW2'); q3 < f2.n && !found; q3++) {
         var hx = H.x + f2.dx[q3], hy = H.y + f2.dy[q3];
         if (hx < 120 || hy < 120 || hx > W.W - 120 || hy > W.H - 120) { KN.farW2[q3] = null; continue; }
         var un4 = tryAt(hx, hy, function () { return W.biomeAt(hx, hy); }, 'farW2', q3);
         if (un4) { found = { x: hx, y: hy }; under = un4; }
       }
+      AT.farW2 = found ? q3 - 1 : Math.max(q3, from('farW2'));
     }
     /* (v1.123) all 4: by the fifty-second table the meadows, gardens,
        orchards and woods within 2600 px are full, so the newest also take the
@@ -506,7 +531,7 @@
       var still4 = GG.spotStillFn(W, wide, TB_OKB4), RINGS = [['farW2b', GG.fartherRing()], ['farW3', GG.farthestRing()]];
       for (var rr = 0; rr < RINGS.length && !found; rr++) {
         var nm = RINGS[rr][0], RG = RINGS[rr][1], L4 = KN[nm] || (KN[nm] = []);
-        for (var q4 = 0; q4 < RG.n && !found; q4++) {
+        for (var q4 = from(nm); q4 < RG.n && !found; q4++) {
           var jx = H.x + RG.dx[q4], jy = H.y + RG.dy[q4];
           if (L4[q4] === null) continue;
           if (jx < 240 || jy < 240 || jx > W.W - 240 || jy > W.H - 240) { L4[q4] = null; continue; }
@@ -515,8 +540,10 @@
           if (un5 === undefined) un5 = L4[q4] = still4(jx, jy, function () { return W.biomeAt(jx, jy); });
           if (un5) { found = { x: jx, y: jy }; under = un5; }
         }
+        AT[nm] = found ? q4 - 1 : Math.max(q4, from(nm));
       }
     }
+    tsMemo = { props: W.props, KN: KN, hx: H.x, hy: H.y, fixed: fixed, n: n, olds: olds.map(function (o) { return o ? { x: o.x, y: o.y } : null; }), at: AT };
     Tb._spotProps = W.props; Tb._spotKey = key;
     Tb._spot = found || { x: H.x + fbx, y: H.y + fby };
     GG.spotRuns++; Tb._spotStamp = GG.stationStamp(n);
@@ -823,16 +850,26 @@
      powers of two; a table that becomes ready partway through a frame is
      seen the next frame, and a table that looks again for its place
      (GG.spotRuns) is seen at once. */
-  var stampPre = null, stampPow = null, stampF = -1;
+  /* v1.132.1: with more than fifty tables the sums (one 2 to the power of
+     each table's place) grew too big for a number to hold exactly, so a
+     change to one of the first tables could go unseen by the newest ones.
+     Now each list of which tables are ready (as a string of 0s and 1s, one
+     for each of the first n tables) is given its own small number the
+     first time it is seen, and kept; the answer is spotRuns times 2^21
+     plus that number, exact for any number of tables. A different list,
+     or a table looking again, always gives a different answer, and the
+     same list the same answer, all game long. */
+  var stampPre = null, stampF = -1, stampIds = new Map(), STAMP_IDS = 2097152;
   GG.stationStamp = function (n) {
     var L = GG.STATIONS, f = GG.frameNo;
     if (!stampPre || stampF !== f || f === undefined || stampPre.length !== L.length + 1) {
-      var m = 0, b = 1;
-      stampPre = [0]; stampPow = [1];
-      for (var i = 0; i < L.length; i++, b *= 2) { var s = GG[L[i]]; if (s && s.spotReady && s.spotReady()) m += b; stampPre.push(m); stampPow.push(b * 2); }
+      if (stampIds.size > STAMP_IDS - L.length - 2) { stampIds.clear(); GG.spotRuns++; }
+      var p = '', id = function (k) { var v = stampIds.get(k); if (v === undefined) { v = stampIds.size; stampIds.set(k, v); } return v; };
+      stampPre = [id(p)];
+      for (var i = 0; i < L.length; i++) { var s = GG[L[i]]; p += s && s.spotReady && s.spotReady() ? '1' : '0'; stampPre.push(id(p)); }
       stampF = f === undefined ? -1 : f;
     }
-    return GG.spotRuns * stampPow[n] + stampPre[n];
+    return GG.spotRuns * STAMP_IDS + stampPre[n];
   };
   GG.stampFresh = function () { stampF = -1; };
   /* v1.96.1: the answers about each spot round the house that do not

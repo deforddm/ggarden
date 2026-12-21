@@ -2368,6 +2368,32 @@ checks something happens.
   when all three were right, +1 for one question a day (eight). Card ids
   `mt-`, in the notebook's materials topic. Sources in the file (Oak
   National Academy). `tests19500/materials.js` (outside the repo).
+* **Finding places faster (v1.132.1)** - `GG.tableSpot` keeps, in
+  `tsMemo`, where the last table to look stopped in each list of spots
+  (the house ring, the outer ring, `farW`, `farW2`, `farW2b`, `farW3`). A
+  table looks for the first spot clear of every table before it and of the
+  other things (`fixed`: the snow stick, shadow stick, seed tower and the
+  rest, the torch test's logs, Bird Town, the door, the holes under the
+  snow), and the rest of what it asks about a spot is kept per spot for the
+  same list. So a spot passed over by table n is passed over by every later
+  table whose list of tables before it starts with the same places, and
+  the next table starts where n stopped. Used only while the props, the
+  shared answers (`spotSharedLists`), the house, `fixed` and those places
+  are the same; otherwise it starts at the beginning. The title's place
+  finding drops from about 390 ms to about 220 ms in the harness, and the
+  newest tables each take 1 to 6 ms instead of 10 to 26.
+  `tests19510/spotmemo.js` (outside the repo): the same spots, `under`
+  lists and spot runs as the build before, after plants are taken, when
+  everything is worked out afresh newest first, when only some are ready,
+  and in winter (the world is the same for everyone; three harness seeds).
+  Also `GG.stationStamp` is now exact past 53 tables: the sums of powers of
+  two lost their low bits, so a change to an early table's readiness could
+  be missed by the newest. Each readiness list (a string of 0s and 1s for
+  the first n tables) gets its own number the first time it is seen
+  (`stampIds`), and the stamp is `spotRuns * 2^21` plus it.
+  `tests19511/stampexact.js` (outside the repo; `tests19161/stampcache.js`
+  checking what a stamp means rather than its sum): all good on this build
+  and on 1.124.1, and it fails on 1.125.0 to 1.132.0 as the old check does.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

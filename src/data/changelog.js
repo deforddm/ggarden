@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.132.0';
+  GG.VERSION = '1.132.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.132.1', title: 'Finding places faster',
+      lines: [
+        'Before each table of things to do appears, the game works out where it stands, keeping clear of all the tables before it. With sixty tables, each one was looking again through thousands of spots that the tables before it had already found were taken.',
+        'Now each table starts where the one before it stopped, so the newest find their places in a few thousandths of a second instead of up to a fortieth of a second, and the title spends a little over half as long working out places. Every table stands exactly where it did.',
+        'Each table also keeps a number that says which of the tables before it are ready, so it knows when to look again. With more than fifty tables that number got too big to be kept exactly, so a change to one of the first tables could have been missed by the newest. It is now kept a different way that stays exact however many tables there are.'
+      ]
+    },
     {
       v: '1.132.0', title: 'The right material',
       lines: [
