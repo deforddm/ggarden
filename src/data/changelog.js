@@ -11,9 +11,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.151.1';
+  GG.VERSION = '1.152.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.152.0', title: 'Which instrument?',
+      lines: [
+        'A new table in the garden: the weather station, with a white box on legs, a rain gauge and a tall mast with spinning cups and a wind vane.',
+        'Each day three cards come up. Some show an instrument up close, and some ask what you would use to find something out: how warm the air is, how much rain fell in the night, whether there is wind enough for a kite, or which way the wind is coming from. Pick the thermometer, the rain gauge, the anemometer or the wind vane, then watch it measure.'
+      ]
+    },
     {
       v: '1.151.1', title: 'Go there from What\u2019s new',
       lines: [

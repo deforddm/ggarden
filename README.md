@@ -2808,6 +2808,20 @@ checks something happens.
   (`pendStep`, from `tick`: called off by her own walking or tapping,
   going indoors, or after a minute). From the title the card has no
   buttons. Test: `tests19890/newsgo.js` (outside the repo).
+* **Which instrument? (v1.152.0)** - `src/game/gauges.js` (`GG.Gauges`,
+  on `GG.pickTable`, save key and card `gauges`): a weather station, in
+  the garden's 79th table slot. Twelve cards, three for each instrument
+  (thermometer: how warm, the Stevenson screen, freezing; rain gauge: rain
+  in the night, the funnel, wetter than yesterday; anemometer: kite
+  weather, the cups, a storm; wind vane: the arrow, which way, north or
+  south); each day three, never all one answer. Each shows its
+  instrument at work in a panel at the side: the thermometer rising or
+  falling past 0 degrees, the gauge filling, the cups spinning, the vane
+  swinging round. Eight questions, one a day, and eight facts in the
+  notebook under Weather and ice. Facts from the Met Office (How do we
+  measure the weather?; How we measure temperature; How we measure
+  rainfall; How wind speeds are measured). Test: `tests19900/gauges.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

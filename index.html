@@ -1649,6 +1649,23 @@
       <footer><button class="btn primary grow" data-close="screen-erosion">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.152: which instrument (src/game/gauges.js fills it) (src/game/gauges.js fills it) (src/game/gauges.js fills it) -->
+  <div class="panel hidden" id="screen-gauges">
+    <div class="sheet">
+      <header><h2>Which instrument?</h2><button class="x" data-close="screen-gauges">&times;</button></header>
+      <div class="body">
+        <canvas id="wx-stage" width="600" height="400"></canvas>
+        <div id="wx-say"></div>
+        <div id="wx-guess" class="hidden"></div>
+        <div id="wx-pick" class="hidden"></div>
+        <div id="wx-acts"></div>
+        <div class="note" id="wx-note"></div>
+        <div class="favhead">Weather station</div>
+        <ul id="wx-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-gauges">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2740,6 +2757,7 @@
   <script src="src/game/muscles.js"></script>
   <script src="src/game/adapt.js"></script>
   <script src="src/game/erosion.js"></script>
+  <script src="src/game/gauges.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
