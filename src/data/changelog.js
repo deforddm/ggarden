@@ -9,13 +9,21 @@
    said is in HISTORY.md, beside the README, and no longer in the game.
    v1.150.1: the same for the versions before 1.130.
    v1.153.1: and for the versions before 1.140.
-   v1.155.1: and for the versions before 1.150. */
+   v1.155.1: and for the versions before 1.150.
+   v1.173.1: and for the versions before 1.160. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.173.0';
+  GG.VERSION = '1.173.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.173.1', title: 'A smaller game, part nineteen',
+      lines: [
+        'Every table in the garden has the same kind of page, and the look of each part of it, like the buttons, the question and the list of facts, was written out again for every table: about 1,500 copies. Now each one is written once, for all the tables together, so the game\u2019s style sheet is about a quarter smaller. Every page looks exactly the same.',
+        'And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.150 to 1.159, not everything each one said, so there is less for the game to load.'
+      ]
+    },
     {
       v: '1.173.0', title: 'Which kind of storm?',
       lines: [
@@ -194,143 +202,83 @@
     },
     {
       v: '1.159.1', title: 'Ready sooner, part four',
-      lines: [
-        'If you press Play straight away, the tables in the garden now all find their places sooner. The game looks at the kind of ground at each spot first, and most spots far from the house are on ground no table stands on, so it rules those out quickly and moves on. Every table stands just where it did.'
-      ]
+      lines: []
     },
     {
       v: '1.159.0', title: 'Which change of state?',
-      lines: [
-        'A new table in the garden: a chart of solids, liquids and gases.',
-        'Each day three cards come up: a candle, a snowman in the sun, a pond freezing over, wet washing on a line, a steamy mirror, and more. Say whether it is melting, freezing, evaporating or condensing, then watch the change happen and its arrow light up on the chart.'
-      ]
+      lines: []
     },
     {
       v: '1.158.1', title: 'A smoother title, part seven',
-      lines: [
-        'While you look at the title, the game works out where every table in the garden stands. It checks each spot for trees and bushes in front, and it used to ask about every plant nearby. Now it only asks about the ones close enough in front to matter: about a tenth as many questions, and every table stands just where it did.'
-      ]
+      lines: []
     },
     {
       v: '1.158.0', title: 'Day, night or dusk?',
-      lines: [
-        'A new table in the garden: a day and night board.',
-        'Each day three animal cards come up: a little brown bat, a raccoon, a mule deer, a honey bee, a hummingbird, and more. Say whether it is busiest in the day, at night, or at dawn and dusk, then watch the sky turn to that time.'
-      ]
+      lines: []
     },
     {
       v: '1.157.1', title: 'Smaller and smoother',
-      lines: [
-        'The copy of the game that comes as one single file is smaller again, so there is room for more new things to do. The pictures pick a pen colour, draw a straight line and centre their words thousands of times, and those steps are now written once and shared. Every picture looks exactly the same as before.',
-        'The six newest tables, out on the mountains, the tundra and the badlands, used to each make the title stop for a moment while they worked out where to stand. Now the title works that out ahead, a little at a time, and they stand just where they did.'
-      ]
+      lines: []
     },
     {
       v: '1.157.0', title: 'Which simple machine?',
-      lines: [
-        'A new table in the garden: a shelf of tiny simple machines.',
-        'Each day three cards come up: a seesaw, a flagpole, an axe splitting a log, a wheelchair ramp, a light bulb, a crane, and more. Say whether it is a lever, a wheel and axle, a pulley, an inclined plane, a wedge or a screw, then watch that machine light up on the shelf.'
-      ]
+      lines: []
     },
     {
       v: '1.156.1', title: 'A smaller game, part thirteen',
-      lines: [
-        'The copy of the game that comes as one single file is smaller again, by about 80 KB, so there is lots of room for more new things to do.',
-        'The pictures start a shape, close a shape and fill a box thousands of times. Each of those little steps is now written once and shared. Every picture looks exactly the same as before.'
-      ]
+      lines: []
     },
     {
       v: '1.156.0', title: 'A river\u2019s journey',
-      lines: [
-        'A new table in the garden: a long river model, from a hill at one end to the sea at the other.',
-        'Each day three cards come up: water bubbling out of a hillside, a little stream joining a big river, water crashing over hard rock, a river looping across flat fields, a delta at the edge of the sea, and more. Say whether it is the source, a tributary, a waterfall, a meander or the mouth, then watch that part light up on the model.',
-        'The little hint words under the plant group, volcano and senses cards are a bit bigger, so they are easier to read.'
-      ]
+      lines: []
     },
     {
       v: '1.155.1', title: 'A smaller game, part twelve',
-      lines: [
-        'The copy of the game that comes as one single file is smaller again, so there is room for more new things to do.',
-        'Lots of the things to do drew the same little wooden table, and worked out the same timings, each in their own way. Now they share one. The game itself is exactly the same.'
-      ]
+      lines: []
     },
     {
       v: '1.155.0', title: 'Which sense?',
-      lines: [
-        'A new table in the garden: the senses table, with four cards standing on it, an eye, an ear, a nose and a hand.',
-        'Each day three animals come up, each doing something clever: a bat finding its way in the dark, a bee following patterns we cannot see, a snake flicking its tongue, a spider waiting in its web, a star-nosed mole patting its way along, and more. Say whether it is using sight, hearing, smell or touch, then watch that card light up.'
-      ]
+      lines: []
     },
     {
       v: '1.154.1', title: 'Lighter plant and volcano cards',
-      lines: [
-        'The plant sorting table and the volcano model are lighter work for your tablet now. The parts of a picture that never move, like a wall of moss cushions, are painted once instead of over and over, and the many little dots and lines are drawn together. They look just the same.'
-      ]
+      lines: []
     },
     {
       v: '1.154.0', title: 'Inside a volcano',
-      lines: [
-        'A new table in the garden: a model volcano, cut in half so you can see inside it.',
-        'Each day three cards come up: melted rock deep underground, a red-hot river down the mountain, lava like coils of rope, a crack puffing out gas, a great bowl at the top, a tall grey cloud, and more. Say whether it is magma, lava, the vent, the crater or the ash cloud, then watch that part light up on the model.',
-        'The big idea: melted rock is called magma while it is underground, and lava once it is out on the surface.'
-      ]
+      lines: []
     },
     {
       v: '1.153.1', title: 'A smaller game, part eleven',
-      lines: [
-        'The copy of the game that comes as one single file is a little smaller again, so there is room for more new things to do.',
-        'Most of the things to do each had their own copy of the same few drawing tools. Now they all share one. The game itself is exactly the same.'
-      ]
+      lines: []
     },
     {
       v: '1.153.0', title: 'Which plant group?',
-      lines: [
-        'A new table in the garden: the plant sorting table, with four little trays for flowering plants, conifers, ferns and mosses.',
-        'Each day three cards come up, each with a plant or a part of one to look at: a sunflower, an oak tree in spring, grass, a pine, a larch, a spruce, bracken, brown dots under a frond, curled-up new fronds, moss cushions, tiny capsules on stalks, or moss after rain. Say which group it is in, then watch for its secret: seeds in a flower, a cone opening, a fern\u2019s spores, or a moss capsule opening.',
-        'Some are tricky: an oak tree and grass both have flowers, though they are easy to miss, and a larch is a conifer that drops its needles in autumn.'
-      ]
+      lines: []
     },
     {
       v: '1.152.1', title: 'Go from the short list too',
-      lines: [
-        'After a long time away, the What\u2019s new card shows the three newest things in full and lists the rest underneath. Now every new thing to do in that list has its own green Go button too, so you can walk straight to any of them.'
-      ]
+      lines: []
     },
     {
       v: '1.152.0', title: 'Which instrument?',
-      lines: [
-        'A new table in the garden: the weather station, with a white box on legs, a rain gauge and a tall mast with spinning cups and a wind vane.',
-        'Each day three cards come up. Some show an instrument up close, and some ask what you would use to find something out: how warm the air is, how much rain fell in the night, whether there is wind enough for a kite, or which way the wind is coming from. Pick the thermometer, the rain gauge, the anemometer or the wind vane, then watch it measure.'
-      ]
+      lines: []
     },
     {
       v: '1.151.1', title: 'Go there from What\u2019s new',
-      lines: [
-        'When the garden has grown and the card says what is new, each new thing to do on it now has a Go there button. Tap it and you walk all the way there, round the water and the trees, just like Go on the list of things to do.',
-        'If its place is still being worked out in your first few seconds back in the garden, you set off as soon as it is ready. Move or tap anywhere to stop.'
-      ]
+      lines: []
     },
     {
       v: '1.151.0', title: 'What wore it away?',
-      lines: [
-        'A new table in the garden: the postcard rack. Each day three postcards come out, each of a wild place with one part circled: a deep canyon, rounded river pebbles, the dry coulees of Washington\u2019s scablands, a sea cave, a sea arch, a sea stack, sand dunes, a dune with one steep side, a desert rock cut with grooves, a U-shaped valley, a rock covered in scratches or a rock split by frost.',
-        'Say what shaped it: running water, waves, wind or ice. Then watch it at work.'
-      ]
+      lines: []
     },
     {
       v: '1.150.1', title: 'A smaller game, part ten',
-      lines: [
-        'The copy of the game that comes as one single file is smaller again, so there is room for more new tables.',
-        'The settings for how each table\u2019s card looks were written out again for every one of the seventy-eight tables. Now the ones that are the same everywhere are written once, and the spare spaces and notes are left out. The words of What\u2019s new for the versions before 1.130 have moved to the history page too. Everything looks and plays exactly the same.'
-      ]
+      lines: []
     },
     {
       v: '1.150.0', title: 'How does it help?',
-      lines: [
-        'A new table in the garden: the animal album. Each day three pages are turned, each with an animal and one of its features circled: a musk ox\u2019s woolly coat, a polar bear\u2019s small ears, a moose\u2019s hollow hairs, a fennec fox\u2019s huge ears, an elephant\u2019s flapping ears, a desert animal out at night, a snowshoe hare, an arctic fox, a stick insect, a caribou\u2019s wide hooves, a walrus or a gecko\u2019s toes.',
-        'Say how the feature helps: keeping warm, keeping cool, hiding or getting about. Then watch it work.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about adaptations. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.149.1', title: 'Ready sooner, part three',

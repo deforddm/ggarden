@@ -3313,6 +3313,20 @@ checks something happens.
   National Severe Storms Laboratory (Severe Weather 101: thunderstorms and
   winter weather), NOAA's "Tornadoes 101" and NOAA SciJinks, "How does a
   hurricane form?". Test: `tests20320/storms.js` (outside the repo).
+* **A smaller game, part nineteen (v1.173.1)** - `css/style.css`: the
+  rules each table's page repeated with its own two-letter prefix (`say`,
+  `guess`, `pick`, `acts`, `note`, `facts` and the rest; not `stage`, whose
+  background differs) are now one rule each, with every table's id in its
+  selector list, where the first table's rule stood: 1,517 copies gone, 224
+  to 163 KB. Each rule keeps its own specificity, and no two rules that can
+  style the same element with the same weight changed order. The wiring of
+  a new table adds its prefix to every list that names the table before it.
+  Test: `tests20330/cssgroup.js` (outside the repo): for 12,933 elements,
+  with and without the @media rules, every property's winning value (by
+  !important, specificity, then order) is the same as before.
+  Also, as in v1.155.1, the What's new words for 1.150 to 1.159 moved from
+  `src/data/changelog.js` to `HISTORY.md` (titles stay in the game): 46.5
+  to 38 KB.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
