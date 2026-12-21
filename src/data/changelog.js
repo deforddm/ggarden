@@ -12,9 +12,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.154.0';
+  GG.VERSION = '1.154.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.154.1', title: 'Lighter plant and volcano cards',
+      lines: [
+        'The plant sorting table and the volcano model are lighter work for your tablet now. The parts of a picture that never move, like a wall of moss cushions, are painted once instead of over and over, and the many little dots and lines are drawn together. They look just the same.'
+      ]
+    },
     {
       v: '1.154.0', title: 'Inside a volcano',
       lines: [

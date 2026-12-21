@@ -51,7 +51,7 @@
    'crater' or 'ash'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, dot = GG.dr.dot;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the plant sorting table */
@@ -203,6 +203,22 @@
     c.fillStyle = 'rgba(0,0,0,0.12)'; poly(c, [x + 10 * s, g - 170 * s, x + 40 * s, g - 170 * s, x + 230 * s, g, x + 60 * s, g]);
   }
   function puff(c, x, y, r, col) { c.fillStyle = col; ell(c, x, y, r, r * 0.8); ell(c, x - r * 0.7, y + r * 0.2, r * 0.7, r * 0.55); ell(c, x + r * 0.7, y + r * 0.15, r * 0.75, r * 0.55); }
+  /* v1.154.1: the parts of a scene that never move are painted once, into a
+     layer of their own, and copied in each frame. One layer at a time, let
+     go when the card closes */
+  var LAYER = null, LAYER_KEY = '', DPR = 1;
+  function layer(c, key, fn) {
+    var k = key + '@' + DPR;
+    if (LAYER_KEY !== k) {
+      LAYER = null; LAYER_KEY = '';
+      var L = document.createElement('canvas'), x;
+      L.width = Math.round(CW * DPR); L.height = Math.round(CH * DPR);
+      x = L.getContext && L.getContext('2d');
+      if (!x) { fn(c); return; }
+      x.setTransform(DPR, 0, 0, DPR, 0, 0); fn(x); LAYER = L; LAYER_KEY = k;
+    }
+    c.drawImage(LAYER, 0, 0, CW, CH);
+  }
   function label(c, text, x, y) {
     c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     var w = c.measureText(text).width + 16;
@@ -241,15 +257,18 @@
       c.fillStyle = '#ffe070'; for (i = 0; i < 8; i++) { var f2 = ((t * 0.25 + i / 8) % 1); var q = 1 - f2; var px = q * q * q * 230 + 3 * q * q * f2 * 250 + 3 * q * f2 * f2 * 210 + f2 * f2 * f2 * 260, pyy = q * q * q * 128 + 3 * q * q * f2 * 180 + 3 * q * f2 * f2 * 230 + f2 * f2 * f2 * 280; ell(c, px, pyy, 4, 3); }
       puff(c, 236, 100, 26, 'rgba(150,150,155,0.8)');
     } else if (C.id === 'ropes') {
-      sky(c, '#2a2a30', '#3a3a40');
       c.fillStyle = '#2e2c2e'; c.fillRect(0, 0, CW, CH);
+      /* the glow in the cracks pulses; the folds on top stay still */
       for (i = 0; i < 8; i++) {
         var cy2 = 60 + i * 44;
         c.strokeStyle = 'rgba(255,110,30,' + (0.3 + 0.2 * Math.sin(t * 2 + i)) + ')'; c.lineWidth = 6;
         c.beginPath(); for (a = 0; a <= 1.001; a += 0.02) { var xx = 20 + a * 420, yy = cy2 + Math.sin(a * 6 + i) * 10 + Math.pow(Math.sin(a * 22), 2) * 8; if (a === 0) c.moveTo(xx, yy); else c.lineTo(xx, yy); } c.stroke();
-        c.strokeStyle = '#4a4648'; c.lineWidth = 3;
-        for (a = 0; a < 1; a += 0.035) { var x3 = 20 + a * 420, y3 = cy2 - 10 + Math.sin(a * 6 + i) * 10; c.beginPath(); c.moveTo(x3, y3); c.quadraticCurveTo(x3 + 8, y3 + 12, x3, y3 + 22); c.stroke(); }
       }
+      layer(c, 'ropes', function (c) {
+        c.strokeStyle = '#4a4648'; c.lineWidth = 3; c.beginPath();
+        for (var r = 0; r < 8; r++) for (var b = 0; b < 1; b += 0.035) { var x3 = 20 + b * 420, y3 = 60 + r * 44 - 10 + Math.sin(b * 6 + r) * 10; c.moveTo(x3, y3); c.quadraticCurveTo(x3 + 8, y3 + 12, x3, y3 + 22); }
+        c.stroke();
+      });
     } else if (C.id === 'rubble') {
       sky(c, '#5a5560', '#8a8088');
       c.fillStyle = '#ff7a20'; c.fillRect(0, 230, CW, 30);
@@ -298,8 +317,8 @@
       sky(c, '#7a7676', '#aaa4a0');
       puff(c, 160, 40, 80, 'rgba(90,86,88,0.9)'); puff(c, 380, 50, 90, 'rgba(100,96,96,0.9)');
       c.fillStyle = '#4a7a3a'; ell(c, 140, 330, 70, 20, -0.2); ell(c, 330, 320, 80, 22, 0.2);
-      c.fillStyle = '#9a9490'; for (i = 0; i < 40; i++) ell(c, 90 + hz(i, 4) * 300, 318 + hz(i, 5) * 14, 2, 1.5);
-      c.fillStyle = '#5a5654'; for (i = 0; i < 80; i++) { var gx = (hz(i, 1) * 460 + Math.sin(t + i) * 6), gy = (hz(i, 2) * 300 + t * 40) % 300 + 60; ell(c, gx, gy, 1.6 + hz(i, 3) * 1.4, 1.6 + hz(i, 3) * 1.4); }
+      c.fillStyle = '#9a9490'; c.beginPath(); for (i = 0; i < 40; i++) dot(c, 90 + hz(i, 4) * 300, 318 + hz(i, 5) * 14, 2, 1.5); c.fill();
+      c.fillStyle = '#5a5654'; c.beginPath(); for (i = 0; i < 80; i++) { var gx = (hz(i, 1) * 460 + Math.sin(t + i) * 6), gy = (hz(i, 2) * 300 + t * 40) % 300 + 60; dot(c, gx, gy, 1.6 + hz(i, 3) * 1.4, 1.6 + hz(i, 3) * 1.4); } c.fill();
     }
   }
   /* the model at the side: the part lights up, with what it is */
@@ -364,6 +383,7 @@
       if (!v || !cv) return;
       var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
       if (!c) return;
+      DPR = dpr;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var C = v.run || (v.stage === 'guess' ? this.nextCard() : null), t = -1;
       if (!C && v.last) C = cardOf(v.last);
@@ -413,4 +433,7 @@
     note: function (D, qn) { return 'Days at the volcano model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(VO, { key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  /* v1.154.1: let go of the still layer when the card closes */
+  var close0 = VO.close;
+  VO.close = function () { LAYER = null; LAYER_KEY = ''; return close0.apply(this, arguments); };
 })(window.GG = window.GG || {});

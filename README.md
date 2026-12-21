@@ -2868,6 +2868,15 @@ checks something happens.
   USGS (magma and lava; Volcano Hazards Program glossary) and the
   Geological Society's KS2 volcano factsheet. Test:
   `tests19940/volcano.js` (outside the repo).
+* **Lighter plant and volcano cards (v1.154.1)** - `src/core/util.js`
+  (`GG.dr.dot`, which adds an ellipse to the path being built), and in
+  `src/game/plantgroups.js` and `src/game/volcano.js` a `layer(c, key,
+  fn)` that paints the parts of a scene that never move once, at the
+  card's pixel ratio, and copies them in each frame (one layer at a time,
+  let go when the card closes). The moss cushions, the fern's brown dots,
+  the spruce and the moss carpet are layers, and so are the folds of the
+  ropy lava; the many small dots and lines elsewhere are filled or
+  stroked in one go. Test: `tests19950/lighter.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -619,7 +619,13 @@
     ell: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); c.fill(); },
     ell0: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, Math.PI * 2); c.fill(); },
     clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
-    ease: function (f) { f = GG.dr.clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+    ease: function (f) { f = GG.dr.clamp(f, 0, 1); return f * f * (3 - 2 * f); },
+    /* v1.154.1: adds an ellipse to the path being built, so that many of one
+       colour can be filled at once (c.beginPath(), dot, dot, ..., c.fill()) */
+    dot: function (c, x, y, rx, ry, a) {
+      rx = Math.max(0.1, rx); ry = Math.max(0.1, ry); a = a || 0;
+      c.moveTo(x + Math.cos(a) * rx, y + Math.sin(a) * rx); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2);
+    }
   };
   GG.tableBase = function (T, o) {
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
