@@ -362,7 +362,7 @@
     else if (p === 'hearing') { ear(c, cx + 10, 200, 1.4); waves(c, cx - 30, 190, Math.PI, -t, 'rgba(80,140,220,' + (0.4 + 0.6 * e) + ')', 3, 0.6); }
     else if (p === 'smell') { nose(c, cx + 10, 200, 1.4); scent(c, cx - 70, 250, cx + 10, 232, t, 'rgba(190,110,190,' + (0.3 + 0.5 * e) + ')'); }
     else { hand(c, cx, 220, 1.4); c.strokeStyle = 'rgba(250,180,60,' + e + ')'; c.lineWidth = 3; for (var j = 0; j < 3; j++) { var r = 8 + j * 9 + Math.sin(t * 8) * 2; c.beginPath(); c.arc(cx - 6, 148, r, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } }
-    c.fillStyle = '#3a3a28'; c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#3a3a28'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(senseOf(p).secret, cx, 318, 160);
     c.restore();
   }

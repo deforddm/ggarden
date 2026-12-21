@@ -13,9 +13,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.155.1';
+  GG.VERSION = '1.156.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.156.0', title: 'A river\u2019s journey',
+      lines: [
+        'A new table in the garden: a long river model, from a hill at one end to the sea at the other.',
+        'Each day three cards come up: water bubbling out of a hillside, a little stream joining a big river, water crashing over hard rock, a river looping across flat fields, a delta at the edge of the sea, and more. Say whether it is the source, a tributary, a waterfall, a meander or the mouth, then watch that part light up on the model.',
+        'The little hint words under the plant group, volcano and senses cards are a bit bigger, so they are easier to read.'
+      ]
+    },
     {
       v: '1.155.1', title: 'A smaller game, part twelve',
       lines: [

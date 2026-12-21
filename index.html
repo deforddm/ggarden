@@ -1717,6 +1717,23 @@
       <footer><button class="btn primary grow" data-close="screen-senses">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.156: a river's journey (src/game/river.js fills it) -->
+  <div class="panel hidden" id="screen-river">
+    <div class="sheet">
+      <header><h2>A river’s journey</h2><button class="x" data-close="screen-river">&times;</button></header>
+      <div class="body">
+        <canvas id="rv-stage" width="600" height="400"></canvas>
+        <div id="rv-say"></div>
+        <div id="rv-guess" class="hidden"></div>
+        <div id="rv-pick" class="hidden"></div>
+        <div id="rv-acts"></div>
+        <div class="note" id="rv-note"></div>
+        <div class="favhead">Rivers</div>
+        <ul id="rv-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-river">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2812,6 +2829,7 @@
   <script src="src/game/plantgroups.js"></script>
   <script src="src/game/volcano.js"></script>
   <script src="src/game/senses.js"></script>
+  <script src="src/game/river.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

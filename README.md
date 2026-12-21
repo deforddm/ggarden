@@ -2899,6 +2899,19 @@ checks something happens.
   lines in 34 sprites and 50 cards' `draw`. What's new words for 1.140 to
   1.149 moved to `HISTORY.md` (titles stay). Test:
   `tests19970/smaller12.js` (outside the repo).
+* **A river's journey (v1.156.0)** - `src/game/river.js` (`GG.River`, on
+  `GG.pickTable`, save key and card `river`): a river model, in the
+  garden's 83rd table slot. Fifteen cards, three for each part (source:
+  bubbling up, the hilltop, the very start; tributary: joining in, where
+  they meet, on the map; waterfall: over the edge, high in the hills,
+  hard and soft rock; meander: the big loop, the outside bank, the inside
+  beach; mouth: the end, an estuary, a delta); each day three, never all
+  one answer. A small map of the whole river at the side lights up the
+  part. Eight questions, one a day (one on the surprise that rivers are
+  faster lower down), and eight facts in the notebook under Earth and
+  space. Facts from Oak National Academy (KS2 geography, The river's
+  journey) and the Royal Geographical Society's KS2 Journey of a river
+  factsheet. Test: `tests19980/river.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -439,7 +439,7 @@
       else { c.fillStyle = '#c89a4a'; ell(c, cx + 40 + e * 20, 160 + e * 60, 8, 5, 1 + e * 3); }
       c.fillStyle = 'rgba(150,100,40,0.85)'; for (i = 0; i < 26; i++) { var mf = clamp((e - 0.4) * 2 - hz(i, 3) * 0.4, 0, 1); if (mf > 0) ell(c, cx + 16 + (hz(i, 4) - 0.5) * 60 * mf, 166 - mf * (20 + hz(i, 5) * 40), 1.4, 1.4); }
     }
-    c.fillStyle = '#3a3a28'; c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#3a3a28'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(groupOf(C.g).secret, cx, 318, 160);
     c.restore();
   }

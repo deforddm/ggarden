@@ -339,7 +339,7 @@
     var rx = p === 'magma' ? 52 : p === 'crater' ? 26 : 16, ry = p === 'magma' ? 24 : p === 'crater' ? 10 : 14;
     if (e > 0) { c.globalAlpha = k * e; ring(c, p === 'lava' ? cx + 34 : hx, hy, rx, ry, t); }
     c.restore();
-    c.fillStyle = '#3a3a28'; c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#3a3a28'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(partOf(p).secret, cx, 318, 160);
     c.restore();
   }

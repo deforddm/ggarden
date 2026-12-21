@@ -2931,3 +2931,19 @@ ul.tips li{margin-bottom:3px}
 #sn-note{margin:0 2px 8px}
 #sn-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #sn-facts li{margin-bottom:4px}
+#rv-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#dcecf2;-webkit-user-select:none;user-select:none}
+#rv-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#rv-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#rv-guess .btn{flex:1 1 30%}
+#rv-guess .btn.wide{flex:1 1 100%}
+#rv-guess .btn.half{flex:1 1 40%}
+#rv-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#rv-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#rv-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#rv-pick .btn{flex:1 1 100%}
+#rv-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#rv-acts{display:flex;gap:6px;margin:2px 0 10px}
+#rv-acts .btn{flex:1 1 0}
+#rv-note{margin:0 2px 8px}
+#rv-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#rv-facts li{margin-bottom:4px}
