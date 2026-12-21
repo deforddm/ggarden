@@ -6,9 +6,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.125.1';
+  GG.VERSION = '1.126.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.126.0', title: 'What do plants need?',
+      lines: [
+        'Far to the north of your house, in the Spruce Taiga, beside the skeleton table, there is a table with little pots of plants and a calendar.',
+        'Every day three plant tests come up. A plant is kept without light, or without water, or without warmth, or with everything it needs: a bean plant shut in a box, a plant nobody waters, the lawn in winter, a cactus left dry. Say how it will look when the time is up, then watch the days go by on the calendar.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about plants, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.125.1', title: 'A shorter list of things to do',
       lines: [

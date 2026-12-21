@@ -2244,6 +2244,17 @@ checks something happens.
   behind `#td-more`, Show all / Show only the nearest 10, remembered while
   the game is open (`GG.Today._all`). A list of twelve or fewer shows whole.
   `tests19390/shortlist.js` (outside the repo).
+* **What do plants need? (v1.126.0)** - `src/game/plantneeds.js`
+  (`GG.PlantNeeds`, on `GG.pickTable`): eight plant tests, three a day with
+  three different answers. Each plant is kept without light, water or
+  warmth, or with all three (two tests for each), and she says how it will
+  look: green and strong, tall and yellow, dry and droopy, or stopped
+  growing. A calendar runs through the days while the plant changes.
+  Seed-7 world -220,-1900, in the Spruce Taiga beside the skeleton table,
+  worked out at 1635 garden frames. +1 a day's three, +1 when all three were
+  right, +1 for one question a day (seven). Card ids `pn-`, in the
+  notebook's plants topic. Sources in the file (Oak National Academy).
+  `tests19400/plantneeds.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

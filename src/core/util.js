@@ -235,7 +235,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds'];
   /* v1.114.1: the first of the things to do near the house (in the order
      they came) that a tap at x, y lands on, or null */
   GG.tableTapped = function (x, y) {
