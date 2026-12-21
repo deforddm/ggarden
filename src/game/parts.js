@@ -296,12 +296,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var G0 = this.got(), n = v.J ? order().filter(function (J) { return J.id in G0; }).length + (v.stage === 'play' ? 1 : 0) : 0;
       if (v.stage === 'play') this.say((n === 1 ? 'Here is a flowering plant, with a close-up of its flower cut in half. ' : '') + 'Job ' + n + ' of 3. ' + v.J.ask);
       else if (keepSay && v.said) this.say(v.said + (v.stage === 'done' && v.asked ? ' And a question about plants:' : ''));

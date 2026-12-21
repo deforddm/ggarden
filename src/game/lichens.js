@@ -226,14 +226,7 @@
     },
     close: function () { this.open_ = false; this.v = null; },
     say: function (s) { var e = GG.$('lc-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('lc-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
+    fit: function () { GG.dr.fit(this, 'lc-stage', CW, CH); },
     pick: function (form) {
       var v = this.v;
       if (!v || v.stage !== 'sort' || !FORMS[form]) return;

@@ -727,14 +727,7 @@
       this._raf = requestAnimationFrame(step);
     },
     say: function (s) { var e = GG.$('cl-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('cl-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
+    fit: function () { GG.dr.fit(this, 'cl-stage', CW, CH); },
     pickH: function (hgt) {
       var v = this.v;
       if (!v || v.stage !== 'h' || !HEIGHTS[hgt]) return;

@@ -602,8 +602,7 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x + 30, sy = y - 44;
-        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
+        GG.dr.glint(c, sx, sy);
       }
     },
 
@@ -627,14 +626,7 @@
       if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
     },
     say: function (s) { var e = GG.$('bk-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('bk-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
+    fit: function () { GG.dr.fit(this, 'bk-stage', CW, CH); },
     food: function () { var R = this.run(); return R.order[Math.min(R.i, R.order.length - 1)]; },
     intro: function () {
       var R = this.run(), f = FOODS[this.food()];

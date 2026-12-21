@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.165.0';
+  GG.VERSION = '1.165.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.165.1', title: 'A smaller game, part sixteen',
+      lines: [
+        'Many of the older tables each had their own copy of the same four little bits: the glint that twinkles over a table while something is waiting there, fitting the card\u2019s picture to the screen, picking the day\u2019s question, and working out which card the picture shows. Now they share one copy of each, so the game is a little smaller to download. Every card and every table looks exactly as it did.'
+      ]
+    },
     {
       v: '1.165.0', title: 'Which orchestra family?',
       lines: [

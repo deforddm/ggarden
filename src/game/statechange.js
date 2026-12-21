@@ -361,13 +361,8 @@
       var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var C = v.run || (v.stage === 'guess' ? this.nextCard() : null), t = -1;
-      if (!C && v.last) C = cardOf(v.last);
-      if (!C) C = order()[0];
-      if (v.stage === 'run' && v.run) {
-        t = GG.dr.run(this, v, now, RUN, HOLD);
-        if (t === null) return;
-      } else if (v.last === C.id) t = RUN;
+      var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
+      if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;
       c.save();
       scene(c, C, play ? t : tt, play ? clamp(t / 2.6, 0, 1) : 0.15);

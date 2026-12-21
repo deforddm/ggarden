@@ -200,8 +200,7 @@
         var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 62;
-        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
+        GG.dr.glint(c, sx, sy);
       }
     },
 
@@ -269,12 +268,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var R = this.nextRace(), n = R ? RACES.indexOf(R) + 1 : 0;
       var ask = R ? ' Race ' + n + ' of 3: ' + R.set + ' Which will finish ten swings first?' : '';
       if (v.stage === 'race') this.say('And they\u2019re off! Watch the swings add up\u2026');

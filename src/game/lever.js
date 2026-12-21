@@ -275,12 +275,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var L = this.nextLoad(), G0 = this.got(), n = L ? order().filter(function (U2) { return U2.id in G0; }).length + 1 : 0;
       var ask = L ? (n === 1 && !v.pushes ? ' You always push down on the right end of the plank just as hard, but you can slide the pivot along under it.' : '') +
         (v.pushes ? '' : ' Load ' + n + ' of 3: ' + L.name + '. Where should the pivot go to lift it as high as you can?') : '';

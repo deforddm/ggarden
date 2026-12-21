@@ -323,12 +323,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var G0 = this.got(), n = v.B ? order().filter(function (B) { return B.id in G0; }).length + (v.stage === 'play' ? 1 : 0) : 0;
       if (v.stage === 'play') {
         var first = n === 1 && v.step === 'legs';

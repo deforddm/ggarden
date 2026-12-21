@@ -176,8 +176,7 @@
         var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
         c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
         var sx = x, sy = y - 34;
-        pen(c, sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-        c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); shut(c);
+        GG.dr.glint(c, sx, sy);
       }
     },
 
@@ -228,12 +227,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var B = this.nextBottle();
       if (keepSay && v.said) this.say(v.said + (v.stage === 'test' && B ? ' Next: ' + B.name.toLowerCase() + '. What colour?' : ''));
       else if (v.stage === 'test' && B) this.say((B === BOTTLES[0] ? 'Purple cabbage water in every glass. ' : '') + 'Next: ' + B.name.toLowerCase() + '. What colour will it turn the cabbage water?');

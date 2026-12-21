@@ -189,14 +189,7 @@
     },
     close: function () { this.open_ = false; this.v = null; if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; } },
     say: function (s) { var e = GG.$('ev-say'); if (e) e.textContent = s; },
-    fit: function () {
-      var cv = GG.$('ev-stage');
-      if (!cv) return;
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.round(CW * dpr), hh = Math.round(CH * dpr);
-      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-      this._dpr = dpr;
-    },
+    fit: function () { GG.dr.fit(this, 'ev-stage', CW, CH); },
     /* step 1 of the key */
     bundles: function (yes) {
       var v = this.v;

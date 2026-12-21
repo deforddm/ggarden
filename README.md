@@ -3122,6 +3122,16 @@ checks something happens.
   ("Meet the Instrument Families"), Carnegie Hall Link Up and Oak National
   Academy. Uses `GG.dr.cardLabel`, `GG.dr.resultBar` and `GG.dr.topCards`.
   Test: `tests20160/orchestra.js` (outside the repo).
+* **A smaller game, part sixteen (v1.165.1)** - `src/core/util.js`:
+  `GG.dr.glint` (the four-pointed glint over a table while something waits
+  there, for 28 tables), `GG.dr.fit` (sizing a card's canvas to the
+  screen, for 24), `GG.dr.askToday` (the day's question once the cards are
+  done, for 15) and `GG.dr.cardAt` (which card the picture shows and how far
+  through its run, leaving the card in `v._C`, for 15). Moved word for word
+  (`/tmp/part17.py`); dist 4.308 MB to 4.295 MB. Test:
+  `tests20170/smaller17.js` (outside the repo; every card picture of every
+  table before and at five moments of three runs, and every table in the
+  garden with and without its glint, all the same).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -249,12 +249,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var R = this.nextRace(), G0 = this.got(), n = R ? order().filter(function (T) { return T.id in G0; }).length + 1 : 0;
       var ask = R ? (n === 1 ? ' Every lump is the same amount of modelling clay, so they all weigh the same: only their shapes are different.' : '') +
         ' Race ' + n + ' of 3: ' + SHAPES[R.L].name + ' in the left jar, and ' + SHAPES[R.R].name + ' in the right. Which will reach the bottom first?' : '';

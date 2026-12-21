@@ -736,6 +736,42 @@
       if (el >= run + hold) { T.finished(); if (v.stage === 'guess') { T.draw(); return null; } }
       return Math.min(el, run);
     },
+    /* v1.165.1: four more pieces that many tables wrote out word for word:
+       the little four-pointed glint over a table while something waits
+       there (twenty-eight tables), fitting the card's canvas to the screen
+       (twenty-four), the day's question once the cards are done (fifteen),
+       and which card the picture shows and how far through its run it is
+       (fifteen). cardAt gives the time (null: stop drawing) and leaves the
+       card in v._C. */
+    glint: function (c, sx, sy) {
+      c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
+      c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+    },
+    fit: function (T, id, cw, ch) {
+      var cv = GG.$(id);
+      if (!cv) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var w = Math.round(cw * dpr), hh = Math.round(ch * dpr);
+      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+      T._dpr = dpr;
+    },
+    askToday: function (T, v, D, QS, today) {
+      if (v.stage === 'done' && D.day === today && !v.asked) {
+        var Q = null, j;
+        if (D.qDay === today) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
+        else { Q = T.question(); if (Q) { D.qDay = today; D.qId = Q.id; GG.Save.save(); } }
+        v.asked = Q;
+      }
+    },
+    cardAt: function (T, v, now, run, hold, cardOf, order) {
+      var C = v.run || (v.stage === 'guess' ? T.nextCard() : null), t = -1;
+      if (!C && v.last) C = cardOf(v.last);
+      if (!C) C = order()[0];
+      if (v.stage === 'run' && v.run) t = GG.dr.run(T, v, now, run, hold);
+      else if (v.last === C.id) t = run;
+      v._C = C;
+      return t;
+    },
     /* v1.156.1: three little steps that come up thousands of times in the
        pictures, written once: start a new shape at a point; close a shape and
        fill it; fill a rectangle in a colour (the colour stays set after, as
@@ -838,14 +874,7 @@
       },
       close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
       say: function (s) { var e = GG.$(o.pre + '-say'); if (e) e.textContent = s; },
-      fit: function () {
-        var cv = GG.$(o.pre + '-stage');
-        if (!cv) return;
-        var dpr = Math.min(2, window.devicePixelRatio || 1);
-        var w = Math.round(o.cw * dpr), hh = Math.round(o.ch * dpr);
-        if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
-        this._dpr = dpr;
-      },
+      fit: function () { GG.dr.fit(this, o.pre + '-stage', o.cw, o.ch); },
       /* v1.111.1: the tries she has made on the puzzle she is part way
          through today (its id), kept in the save, so closing the card and
          coming back does not forget them. n: how many, k: anything more
@@ -902,8 +931,7 @@
           var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
           c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
           var sx = x, sy = y - 54;
-          c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
-          c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();
+          GG.dr.glint(c, sx, sy);
         }
       },
       loop: function () {
@@ -1018,12 +1046,7 @@
         var v = this.v;
         if (!this.open_ || !v) return;
         var D = this.data(), QS = o.qs;
-        if (v.stage === 'done' && D.day === day() && !v.asked) {
-          var Q = null, j;
-          if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-          else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-          v.asked = Q;
-        }
+        GG.dr.askToday(this, v, D, QS, day());
         var S = this.next(), G0 = this.got(), n = S ? o.order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
         var ask = S ? ' ' + o.ask(n, S) : '';
         if (v.stage === 'run') this.say(typeof o.run === 'function' ? o.run(v.run) : o.run);

@@ -318,12 +318,7 @@
       var v = this.v;
       if (!this.open_ || !v) return;
       var D = this.data();
-      if (v.stage === 'done' && D.day === day() && !v.asked) {
-        var Q = null, j;
-        if (D.qDay === day()) { for (j = 0; j < QS.length; j++) if (QS[j].id === D.qId && !D.q[D.qId]) Q = QS[j]; }
-        else { Q = this.question(); if (Q) { D.qDay = day(); D.qId = Q.id; GG.Save.save(); } }
-        v.asked = Q;
-      }
+      GG.dr.askToday(this, v, D, QS, day());
       var T = this.nextThing(), G0 = this.got(), n = T ? order().filter(function (U) { return U.id in G0; }).length + 1 : 0;
       var ask = T ? (n === 1 ? ' Put each thing into the glass box and watch what it does. Does it keep its own shape, does it flow and settle into the bottom of the box, or does it spread out to fill the whole box?' : '') +
         ' Thing ' + n + ' of 3: ' + T.name + '.' : '';
