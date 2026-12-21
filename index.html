@@ -1819,6 +1819,23 @@
       <footer><button class="btn primary grow" data-close="screen-earthlayers">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.162: star, planet or moon? (src/game/skybodies.js fills it) -->
+  <div class="panel hidden" id="screen-skybodies">
+    <div class="sheet">
+      <header><h2>Star, planet or moon?</h2><button class="x" data-close="screen-skybodies">&times;</button></header>
+      <div class="body">
+        <canvas id="sb-stage" width="600" height="400"></canvas>
+        <div id="sb-say"></div>
+        <div id="sb-guess" class="hidden"></div>
+        <div id="sb-pick" class="hidden"></div>
+        <div id="sb-acts"></div>
+        <div class="note" id="sb-note"></div>
+        <div class="favhead">Sky bodies</div>
+        <ul id="sb-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-skybodies">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2920,6 +2937,7 @@
   <script src="src/game/statechange.js"></script>
   <script src="src/game/renew.js"></script>
   <script src="src/game/earthlayers.js"></script>
+  <script src="src/game/skybodies.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

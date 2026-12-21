@@ -3040,6 +3040,19 @@ checks something happens.
   source, 21 KB less in the single-file copy. Every table in the same
   place, with the same plants under it, on three worlds, and every hint
   the same. Test: `tests20090/smaller15.js` (outside the repo).
+* **Star, planet or moon? (v1.162.0)** - `src/game/skybodies.js`
+  (`GG.SkyBodies`, on `GG.pickTable`, save key and card `skybodies`): a
+  chart of things in space, in the garden's 89th table slot. Twelve cards,
+  three each for stars (the Sun, Proxima Centauri, Sirius), planets
+  (Jupiter, Mars, Neptune), dwarf planets (Pluto, Ceres, Eris) and moons
+  (the Moon, Titan, Charon); each day three, never all one answer. A star
+  glows, a planet goes round the Sun on a clear path, a dwarf planet goes
+  round among lots of other bits, and a moon goes round its planet. Eight
+  questions, one a day, and nine facts in the notebook under Earth and
+  space. Facts from NASA (Space Place on the Sun and the Kuiper Belt;
+  NASA Science on Proxima Centauri, Sirius, what a planet is, dwarf
+  planets, moons and Titan). Test: `tests20100/skybodies.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

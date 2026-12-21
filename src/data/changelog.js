@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.161.1';
+  GG.VERSION = '1.162.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.162.0', title: 'Star, planet or moon?',
+      lines: [
+        'A new table in the garden: a chart of things in space.',
+        'Each day three cards come up: the Sun, Sirius, Jupiter, Mars, Pluto, Ceres, the Moon, Titan and more. Say whether each is a star, a planet, a dwarf planet or a moon, then watch it glow, or go round the Sun, or go round its planet.'
+      ]
+    },
     {
       v: '1.161.1', title: 'A smaller game, part fourteen',
       lines: [
