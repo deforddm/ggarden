@@ -323,12 +323,7 @@
       }
     }
   }
-  function label(c, text, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = c.measureText(text).width + 16;
-    rect(c, 'rgba(255,255,255,0.94)', x - w / 2, y - 13, w, 26);
-    c.fillStyle = '#3a3a28'; c.fillText(text, x, y);
-  }
+  var label = GG.dr.cardLabel;
   function ring(c, x, y, r, t) {
     nib(c, 'rgba(240,160,30,' + (0.6 + 0.3 * Math.sin(t * 5)) + ')', 4);
     c.setLineDash([8, 6]); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.setLineDash([]);
@@ -389,23 +384,10 @@
       if (play) effect(c, C, f, t, P); else ring(c, P[0], P[1], P[2], tt);
       if (!play) { c.fillStyle = '#e09a10'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 546, 96); }
       c.restore();
-      if (t >= RUN) {
-        var ok = G[C.id] === C.by;
-        rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 17px Nunito, sans-serif');
-        c.fillText(agentOf(C.by).name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
-      }
+      if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.by, agentOf(C.by).name);
       if (play && f > 0.3) label(c, C.name, 300, CH - 24);
       /* the three postcards along the top, with a tick or a cross once done */
-      var O = order(), running = v.stage === 'run';
-      cfont(c, '800 16px Nunito, sans-serif');
-      for (i = 0; i < O.length; i++) {
-        var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
-        c.fillStyle = o2 === C ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';
-        c.fillRect(ox - 92, 6, 184, 26);
-        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 12 : ox, 19, dn ? 152 : 174);
-        if (dn) { var ok2 = G[o2.id] === o2.by; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
-      }
+      GG.dr.topCards(c, order(), C, G, v, 'by', 12, 152);
     }
   };
   GG.pickTable(ER, {

@@ -747,7 +747,36 @@
        straight line; set a font, with the words centred on the point */
     nib: function (c, s, w) { c.strokeStyle = s; c.lineWidth = w; },
     sline: function (c, x0, y0, x1, y1) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); },
-    cfont: function (c, f) { c.font = f; c.textAlign = 'center'; c.textBaseline = 'middle'; }
+    cfont: function (c, f) { c.font = f; c.textAlign = 'center'; c.textBaseline = 'middle'; },
+    /* v1.164.1: three pieces of a card that thirty-two of the tables each
+       wrote out word for word, shared. cardLabel: a name in a white box.
+       resultBar: once a card has run, the right answer at the top right,
+       with a tick or a cross for hers. topCards: today's three cards along
+       the top, the one showing lit up, a tick or a cross on each one
+       answered (field names the right answer on each card; pad and wd
+       place the name once it has its tick). The very same drawing. */
+    cardLabel: function (c, text, x, y) {
+      GG.dr.cfont(c, '800 16px Nunito, sans-serif');
+      var w = c.measureText(text).width + 16;
+      GG.dr.rect(c, 'rgba(255,255,255,0.94)', x - w / 2, y - 13, w, 26);
+      c.fillStyle = '#3a3a28'; c.fillText(text, x, y);
+    },
+    resultBar: function (c, ok, name) {
+      GG.dr.rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
+      c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; GG.dr.cfont(c, '800 17px Nunito, sans-serif');
+      c.fillText(name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
+    },
+    topCards: function (c, O, cur, G, v, field, pad, wd) {
+      var running = v.stage === 'run', i;
+      GG.dr.cfont(c, '800 16px Nunito, sans-serif');
+      for (i = 0; i < O.length; i++) {
+        var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
+        c.fillStyle = o2 === cur ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';
+        c.fillRect(ox - 92, 6, 184, 26);
+        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - pad : ox, 19, dn ? wd : 174);
+        if (dn) { var ok2 = G[o2.id] === o2[field]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
+      }
+    }
   };
   GG.tableBase = function (T, o) {
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;

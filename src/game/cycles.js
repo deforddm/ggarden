@@ -279,22 +279,9 @@
       } else if (v.last === T.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, G = this.got();
       c.save(); scene(c, T, f, t >= 0); c.restore();
-      if (t >= RUN) {
-        var ok = G[T.id] === T.right;
-        rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 17px Nunito, sans-serif');
-        c.fillText(longOf(T.right).name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
-      }
+      if (t >= RUN) GG.dr.resultBar(c, G[T.id] === T.right, longOf(T.right).name);
       /* the three happenings along the top, with a tick or a cross once done */
-      var O = order(), running = v.stage === 'run';
-      cfont(c, '800 16px Nunito, sans-serif');
-      for (i = 0; i < O.length; i++) {
-        var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
-        c.fillStyle = o2 === T ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';
-        c.fillRect(ox - 92, 6, 184, 26);
-        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 10 : ox, 19, dn ? 160 : 174);
-        if (dn) { var ok2 = G[o2.id] === o2.right; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
-      }
+      GG.dr.topCards(c, order(), T, G, v, 'right', 10, 160);
     }
   };
   GG.pickTable(CY, {

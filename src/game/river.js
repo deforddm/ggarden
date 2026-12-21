@@ -172,12 +172,7 @@
   }
   function hills(c, col, y) { c.fillStyle = col; pen(c, 0, y); c.quadraticCurveTo(150, y - 70, 300, y - 10); c.quadraticCurveTo(450, y + 40, 600, y - 30); c.lineTo(600, 400); c.lineTo(0, 400); shut(c); }
   function rocks(c, n, y0, y1, s) { c.fillStyle = '#8a8a86'; c.beginPath(); for (var i = 0; i < n; i++) dot(c, hz(i, 3) * 600, y0 + hz(i, 4) * (y1 - y0), (6 + hz(i, 5) * 10) * (s || 1), (4 + hz(i, 6) * 6) * (s || 1)); c.fill(); }
-  function label(c, text, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = c.measureText(text).width + 16;
-    rect(c, 'rgba(255,255,255,0.94)', x - w / 2, y - 13, w, 26);
-    c.fillStyle = '#3a3a28'; c.fillText(text, x, y);
-  }
+  var label = GG.dr.cardLabel;
   /* the whole river from hill to sea, small, for the panel: returns where each part is */
   var MAP = { source: [448, 112], fall: [470, 150], trib: [512, 196], meander: [522, 240], mouth: [560, 284] };
   function miniMap(c, t) {
@@ -378,23 +373,10 @@
       if (play) effect(c, C, f, t);
       else { c.fillStyle = '#e09a10'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 546, 96); }
       c.restore();
-      if (t >= RUN) {
-        var ok = G[C.id] === C.p;
-        rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 17px Nunito, sans-serif');
-        c.fillText(partOf(C.p).name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
-      }
+      if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.p, partOf(C.p).name);
       if (play && f > 0.3) label(c, C.name, 210, CH - 24);
       /* the three cards along the top, with a tick or a cross once done */
-      var O = order(), running = v.stage === 'run';
-      cfont(c, '800 16px Nunito, sans-serif');
-      for (i = 0; i < O.length; i++) {
-        var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
-        c.fillStyle = o2 === C ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';
-        c.fillRect(ox - 92, 6, 184, 26);
-        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 12 : ox, 19, dn ? 152 : 174);
-        if (dn) { var ok2 = G[o2.id] === o2.p; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
-      }
+      GG.dr.topCards(c, order(), C, G, v, 'p', 12, 152);
     }
   };
   GG.pickTable(RV, {

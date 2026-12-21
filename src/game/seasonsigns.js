@@ -377,15 +377,7 @@
         c.fillText(seasonOf(S.season).name + (ok ? '  \u2713' : '  \u2717'), 470, 376, 176);
       }
       /* the three signs along the top, with a tick or a cross once done */
-      var O = order(), running = v.stage === 'run';
-      cfont(c, '800 16px Nunito, sans-serif');
-      for (i = 0; i < O.length; i++) {
-        var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
-        c.fillStyle = o2 === S ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';
-        c.fillRect(ox - 92, 6, 184, 26);
-        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 12 : ox, 19, dn ? 152 : 174);
-        if (dn) { var ok2 = G[o2.id] === o2.season; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
-      }
+      GG.dr.topCards(c, order(), S, G, v, 'season', 12, 152);
     }
   };
   GG.pickTable(SS, {

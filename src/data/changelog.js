@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.164.0';
+  GG.VERSION = '1.164.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.164.1', title: 'A smaller game, part fifteen',
+      lines: [
+        'Thirty-two of the newer tables each had their own copy of the same three bits of drawing: the name of each card in a white box, the right answer at the top once a card has run, and the row of today\u2019s three cards with their ticks and crosses. Now they share one copy of each, so the game is a little smaller to download. Every card looks exactly as it did.'
+      ]
+    },
     {
       v: '1.164.0', title: 'Down through the ocean',
       lines: [

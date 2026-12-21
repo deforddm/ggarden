@@ -3099,6 +3099,16 @@ checks something happens.
   facts in the notebook under Earth and space. Facts from NOAA JetStream,
   "Layers of the Ocean". Test: `tests20140/oceanzones.js` (outside the
   repo).
+* **A smaller game, part fifteen (v1.164.1)** - `src/core/util.js`:
+  `GG.dr.cardLabel` (a card's name in a white box, for the 15 tables with
+  their own `label`), `GG.dr.resultBar` (the right answer at the top right
+  once a card has run, for 18 tables) and `GG.dr.topCards` (today's three
+  cards along the top with ticks and crosses, for 32 tables; it takes the
+  card being shown, the name of each card's right answer and where its name
+  sits once ticked). Moved word for word (`/tmp/part16.py`); dist 4.307 MB
+  to 4.289 MB. Test: `tests20150/smaller16.js` (outside the repo; 1,027
+  card pictures, every table before and at five moments of three runs, all
+  the same).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
