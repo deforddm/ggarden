@@ -2921,6 +2921,21 @@ checks something happens.
   before had ended, and nothing in the arguments touches the canvas).
   About 80 KB off the single file. Test: `tests19990/smaller13.js`
   (outside the repo).
+* **Which simple machine? (v1.157.0)** - `src/game/machines.js`
+  (`GG.Machines`, on `GG.pickTable`, save key and card `machines`): a
+  shelf of six tiny simple machines, in the garden's 84th table slot.
+  Eighteen cards, three for each machine (lever: seesaw, claw hammer,
+  crowbar; wheel and axle: handcart, roundabout, well winder; pulley:
+  flagpole, crane, window blind; inclined plane: wheelchair ramp, ferry,
+  skate ramp; wedge: axe, doorstop, spade; screw: light bulb, nut and
+  bolt, screwdriver); each day three, never all one answer. The shelf at
+  the side lights up the machine. Eight questions, one a day (one on the
+  misconception that every machine needs an engine), and eight facts in
+  the notebook under Forces and magnets. Facts from Oak National Academy
+  (KS2 science, Simple machines), TeachEngineering (University of
+  Colorado Boulder), NOAA Ocean Exploration's simple machines handout and
+  Science Trek (Idaho Public Television). Test: `tests20000/machines.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.156.1';
+  GG.VERSION = '1.157.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.157.0', title: 'Which simple machine?',
+      lines: [
+        'A new table in the garden: a shelf of tiny simple machines.',
+        'Each day three cards come up: a seesaw, a flagpole, an axe splitting a log, a wheelchair ramp, a light bulb, a crane, and more. Say whether it is a lever, a wheel and axle, a pulley, an inclined plane, a wedge or a screw, then watch that machine light up on the shelf.'
+      ]
+    },
     {
       v: '1.156.1', title: 'A smaller game, part thirteen',
       lines: [

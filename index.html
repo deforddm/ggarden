@@ -1734,6 +1734,23 @@
       <footer><button class="btn primary grow" data-close="screen-river">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.157: which simple machine? (src/game/machines.js fills it) -->
+  <div class="panel hidden" id="screen-machines">
+    <div class="sheet">
+      <header><h2>Which simple machine?</h2><button class="x" data-close="screen-machines">&times;</button></header>
+      <div class="body">
+        <canvas id="mx-stage" width="600" height="400"></canvas>
+        <div id="mx-say"></div>
+        <div id="mx-guess" class="hidden"></div>
+        <div id="mx-pick" class="hidden"></div>
+        <div id="mx-acts"></div>
+        <div class="note" id="mx-note"></div>
+        <div class="favhead">Simple machines</div>
+        <ul id="mx-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-machines">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2830,6 +2847,7 @@
   <script src="src/game/volcano.js"></script>
   <script src="src/game/senses.js"></script>
   <script src="src/game/river.js"></script>
+  <script src="src/game/machines.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
