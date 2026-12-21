@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.146.0';
+  GG.VERSION = '1.146.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.146.1', title: 'A smoother title, part six',
+      lines: [
+        'On the title, the game gets the far parts of the garden ready a few hundred spots at a time, so the things to do out there find their places quickly. Many of those spots are past the edge of the world, and each of them took up part of a moment\u2019s share, though it is ruled out at once.',
+        'Now they do not count, so getting ready takes about a third fewer moments, and every thing to do is worked out sooner, each in exactly the same place.'
+      ]
+    },
     {
       v: '1.146.0', title: 'A day, a month or a year?',
       lines: [

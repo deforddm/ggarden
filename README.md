@@ -2668,6 +2668,13 @@ checks something happens.
   around the Sun), NASA Space Place (Moon phases; What causes the
   seasons?) and NASA (December solstice). Test: `tests19770/cycles.js`
   (outside the repo).
+* **A smoother title, part six (v1.146.1)** - `src/core/util.js`
+  (`GG.warmSpots`): a far spot past the world's edge is set to null before
+  it counts towards the moment's share (`done`), so warming the far lists
+  (most of farW3 and farW4 lie outside the world) takes 127 moments in
+  the harness instead of 202, and every station is worked out by frame
+  262 instead of 337. The lists' answers and every spot are unchanged.
+  Test: `tests19780/edgefast.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

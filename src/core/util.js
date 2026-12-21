@@ -419,8 +419,10 @@
         var x, y, bm;
         if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; bm = ringBm(W, k); }
         else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; bm = placeBm(W, x, y); }
-        done++;
+        /* (v1.146.1) a spot past the edge of the world is ruled out in no
+           time, so it does not count towards this moment's share */
         if (far && (x < edge || y < edge || x > W.W - edge || y > W.H - edge)) { L[k] = null; continue; }
+        done++;
         if (!still) still = kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, TB_OKB4) : GG.spotStillFn(W, true);
         L[k] = still(x, y, bm);
       }
