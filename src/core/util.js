@@ -892,27 +892,45 @@
      the order the rings below had when they were sorted as lists of
      [distance, dx, dy], and it takes a fraction of the time (the spots
      from 1900 to 2600 px out made one moment of the title 20 ms long) */
+  /* v1.136.1: the same spots in the same order, made faster. They are
+     counted out by distance squared, a whole number of 20 px steps, so no
+     sort is needed: going along dx and then dy, each spot is put straight
+     after the spots its distance had already, which is just the order the
+     sort gave them. Then each handful of spots the same distance squared
+     apart is put in order where it lies, by Math.hypot, then dx, then dy,
+     without making a little list for every handful (the farthest ring alone
+     has thousands of them). The title's longest moments were these rings
+     being made, one after another */
   function gridRing(r0, r1) {
-    var a2 = r0 * r0, b2 = r1 * r1, keys = [], dx, dy, i;
-    for (dx = -r1; dx <= r1; dx += 20) {
-      for (dy = -r1; dy <= r1; dy += 20) {
-        var d2 = dx * dx + dy * dy;
-        if (d2 > a2 && d2 <= b2) keys.push(d2 * 67108864 + (dx + 4096) * 8192 + (dy + 4096));
+    var a0 = r0 / 20, a1 = r1 / 20, s0 = Math.floor(a0 * a0), s1 = Math.floor(a1 * a1), top = Math.floor(a1), cnt = new Int32Array(s1 - s0 + 2), a, b, i, k, n = 0;
+    for (a = -top; a <= top; a++) {
+      for (b = -top; b <= top; b++) {
+        var q = a * a + b * b;
+        if (q > s0 && q <= s1) { cnt[q - s0]++; n++; }
       }
     }
-    var K = new Float64Array(keys).sort(), n = K.length, X = new Int16Array(n), Y = new Int16Array(n);
-    for (i = 0; i < n; i++) { var lo = K[i] % 67108864; X[i] = Math.floor(lo / 8192) - 4096; Y[i] = lo % 8192 - 4096; }
+    for (i = 0, k = 0; i < cnt.length; i++) { var c = cnt[i]; cnt[i] = k; k += c; }
+    var X = new Int16Array(n), Y = new Int16Array(n), S = new Int32Array(n), Hy = new Float64Array(16);
+    for (a = -top; a <= top; a++) {
+      for (b = -top; b <= top; b++) {
+        var q2 = a * a + b * b;
+        if (q2 > s0 && q2 <= s1) { k = cnt[q2 - s0]++; X[k] = a * 20; Y[k] = b * 20; S[k] = q2; }
+      }
+    }
     /* spots the same distance squared apart are put in just the order the
        old sort gave them, by Math.hypot (which can differ in its last
        place between them), then dx, then dy */
     for (i = 0; i < n;) {
-      var j = i + 1, q = Math.floor(K[i] / 67108864);
-      while (j < n && Math.floor(K[j] / 67108864) === q) j++;
+      var j = i + 1;
+      while (j < n && S[j] === S[i]) j++;
       if (j - i > 1) {
-        var run = [];
-        for (var k = i; k < j; k++) run.push([Math.hypot(X[k], Y[k]), X[k], Y[k]]);
-        run.sort(function (u, v) { return u[0] - v[0] || u[1] - v[1] || u[2] - v[2]; });
-        for (k = i; k < j; k++) { X[k] = run[k - i][1]; Y[k] = run[k - i][2]; }
+        if (j - i > Hy.length) Hy = new Float64Array(j - i);
+        for (k = i; k < j; k++) Hy[k - i] = Math.hypot(X[k], Y[k]);
+        for (k = i + 1; k < j; k++) {
+          var h = Hy[k - i], x = X[k], y = Y[k], m = k - 1;
+          while (m >= i && (Hy[m - i] > h || (Hy[m - i] === h && (X[m] > x || (X[m] === x && Y[m] > y))))) { Hy[m + 1 - i] = Hy[m - i]; X[m + 1] = X[m]; Y[m + 1] = Y[m]; m--; }
+          Hy[m + 1 - i] = h; X[m + 1] = x; Y[m + 1] = y;
+        }
       }
       i = j;
     }

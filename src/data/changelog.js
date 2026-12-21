@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.136.0';
+  GG.VERSION = '1.136.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.136.1', title: 'A quicker start',
+      lines: [
+        'Before you press Play, the game works out where every table in the garden stands. Part of that is making long lists of spots round the house, nearest first, and the biggest list held the title still for a moment.',
+        'The biggest of those lists are now made about five times faster, with exactly the same spots in exactly the same order, so every table stands just where it did.'
+      ]
+    },
     {
       v: '1.136.0', title: 'The seed tray',
       lines: [

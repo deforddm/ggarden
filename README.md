@@ -2465,6 +2465,14 @@ checks something happens.
   the notebook's plants topic. Sources in the file (Oak National Academy,
   RHS, Natural Resources Wales, New York Botanical Garden).
   `tests19580/seedtravel.js` (outside the repo).
+* **A quicker start (v1.136.1)** - `gridRing(r0, r1)` in `src/core/util.js`
+  (the spots on a 20 px grid between two distances from the house, nearest
+  first) counts the spots out by distance squared instead of sorting them,
+  and puts each handful at the same distance in order where it lies (by
+  `Math.hypot`, then dx, then dy) without a list for each. The four rings
+  (`outerRing`, `farRing`, `fartherRing`, `farthestRing`) are exactly the
+  same; the farthest went from about 8 ms to under 2 ms on the title.
+  `tests19590/gridring.js` (outside the repo; OLD= the build before).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
