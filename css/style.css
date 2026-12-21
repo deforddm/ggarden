@@ -3155,3 +3155,19 @@ ul.tips li{margin-bottom:3px}
 #en-note{margin:0 2px 8px}
 #en-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #en-facts li{margin-bottom:4px}
+#ky-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#2e4a72;-webkit-user-select:none;user-select:none}
+#ky-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ky-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ky-guess .btn{flex:1 1 30%}
+#ky-guess .btn.wide{flex:1 1 100%}
+#ky-guess .btn.half{flex:1 1 40%}
+#ky-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#ky-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ky-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#ky-pick .btn{flex:1 1 100%}
+#ky-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#ky-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ky-acts .btn{flex:1 1 0}
+#ky-note{margin:0 2px 8px}
+#ky-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#ky-facts li{margin-bottom:4px}

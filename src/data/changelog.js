@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.169.1';
+  GG.VERSION = '1.170.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.170.0', title: 'Up through the sky',
+      lines: [
+        'A new table in the garden: a tall glass tower, banded blue from pale at the bottom to nearly black at the top, the layers of the air.',
+        'Each day three cards come up, like rain clouds, the ozone layer, a shooting star, the Space Station or an aurora. Say which layer each is in, from the troposphere up to the exosphere, then watch the picture come alive and the tower light up that layer.'
+      ]
+    },
     {
       v: '1.169.1', title: 'Less drawn off the edges',
       lines: [

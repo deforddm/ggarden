@@ -3226,6 +3226,21 @@ checks something happens.
   `tests20250/offedge.js` (outside the repo; 40 screens at home, round the
   tables, in the wilds and indoors, standing and walking, at both sizes,
   pixel for pixel the same).
+* **Up through the sky (v1.170.0)** - `src/game/skylayers.js`
+  (`GG.SkyLayers`, on `GG.pickTable`, save key and card `skylayers`, ids
+  `ky-`): a sky tower in the garden's 97th table slot. Twelve cards: three
+  for the troposphere (rain and storms, water vapour, climbing higher), two
+  for the stratosphere (the ozone layer, warmer going up), three for the
+  mesosphere (a shooting star, the coldest air, the highest clouds), two for
+  the thermosphere (the Space Station, the aurora) and two for the
+  exosphere (air drifting away, the very outside); each day three, never all
+  one answer. Five buttons. Each card has its own little picture that comes
+  alive once answered, and the tower at the side lights up its layer. Eight
+  questions, one a day, and nine facts in the notebook under Earth and
+  space. Facts from the UCAR Center for Science Education's "Layers of
+  Earth's Atmosphere", NASA Science's "Earth's Atmosphere: A Multi-layered
+  Cake" and NASA Space Place's "Earth's Atmosphere". Test:
+  `tests20260/skylayers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
