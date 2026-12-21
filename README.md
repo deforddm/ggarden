@@ -3352,6 +3352,18 @@ checks something happens.
   Test: `tests20350/tablepage.js` (outside the repo): the whole page, part
   for part, after loading and after every table has been opened, is the
   same as before.
+* **Which kind of wetland? (v1.175.0)** - `src/game/wetlands.js`
+  (`GG.Wetlands`, on `GG.pickTable`, save key and card `wetlands`, ids
+  `wt-`): a wetland model in the garden's 102nd table slot. Twelve cards,
+  three each for marshes (cattails and reeds, with the tides, herons and
+  otters), swamps (trees in the water, river floodwater, shrubs by a
+  stream), bogs (fed by rain, a carpet of moss, a pond filling in) and fens
+  (fed by groundwater, less acidic, sedges and flowers); each day three,
+  never all one answer. Four buttons. Each card has its own little picture
+  that comes alive once answered. Eight questions, one a day, and nine
+  facts in the notebook under Earth and space. Facts from the US EPA's
+  "Classification and Types of Wetlands". Test: `tests20360/wetlands.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

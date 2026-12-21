@@ -14,9 +14,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.174.1';
+  GG.VERSION = '1.175.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.175.0', title: 'Which kind of wetland?',
+      lines: [
+        'A new table in the garden: a little model of a wetland, with a tiny pond and cattails at its edge.',
+        'Each day three cards come up, like cattails and reeds, trees standing in water, a carpet of sphagnum moss or a wetland fed by groundwater. Say whether it is a marsh, a swamp, a bog or a fen, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.174.1', title: 'A smaller game, part twenty',
       lines: [
