@@ -1870,6 +1870,23 @@
       <footer><button class="btn primary grow" data-close="screen-oceanzones">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.165: which orchestra family? (src/game/orchestra.js fills it) -->
+  <div class="panel hidden" id="screen-orchestra">
+    <div class="sheet">
+      <header><h2>Which orchestra family?</h2><button class="x" data-close="screen-orchestra">&times;</button></header>
+      <div class="body">
+        <canvas id="oc-stage" width="600" height="400"></canvas>
+        <div id="oc-say"></div>
+        <div id="oc-guess" class="hidden"></div>
+        <div id="oc-pick" class="hidden"></div>
+        <div id="oc-acts"></div>
+        <div class="note" id="oc-note"></div>
+        <div class="favhead">Orchestra families</div>
+        <ul id="oc-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-orchestra">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2974,6 +2991,7 @@
   <script src="src/game/skybodies.js"></script>
   <script src="src/game/bridges.js"></script>
   <script src="src/game/oceanzones.js"></script>
+  <script src="src/game/orchestra.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

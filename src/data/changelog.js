@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.164.1';
+  GG.VERSION = '1.165.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.165.0', title: 'Which orchestra family?',
+      lines: [
+        'A new table in the garden: a music stand with a little drum.',
+        'Each day three instruments come up: the violin, the cello, the flute, the bassoon, the trumpet, the tuba, the timpani, the cymbals and more. Say whether each is in the strings, the woodwind, the brass or the percussion, then watch it being played and see the sound spread out.'
+      ]
+    },
     {
       v: '1.164.1', title: 'A smaller game, part fifteen',
       lines: [

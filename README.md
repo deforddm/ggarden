@@ -3109,6 +3109,19 @@ checks something happens.
   to 4.289 MB. Test: `tests20150/smaller16.js` (outside the repo; 1,027
   card pictures, every table before and at five moments of three runs, all
   the same).
+* **Which orchestra family? (v1.165.0)** - `src/game/orchestra.js`
+  (`GG.Orchestra`, on `GG.pickTable`, save key and card `orchestra`): a
+  music stand in the garden's 92nd table slot. Twelve instruments, three
+  each for the strings (violin, cello, double bass), woodwind (flute,
+  clarinet, bassoon), brass (trumpet, trombone, tuba) and percussion
+  (timpani, snare drum, cymbals); each day three, never all one answer.
+  Each is played (a bow drawn, strings plucked, a reed shaking, lips
+  buzzing, a slide moving, drums struck, cymbals crashed) and the sound
+  spreads out from it. Eight questions, one a day, and nine facts in the
+  notebook under Light and sound. Facts from the San Francisco Symphony
+  ("Meet the Instrument Families"), Carnegie Hall Link Up and Oak National
+  Academy. Uses `GG.dr.cardLabel`, `GG.dr.resultBar` and `GG.dr.topCards`.
+  Test: `tests20160/orchestra.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

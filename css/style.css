@@ -3075,3 +3075,19 @@ ul.tips li{margin-bottom:3px}
 #oz-note{margin:0 2px 8px}
 #oz-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #oz-facts li{margin-bottom:4px}
+#oc-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#5a3a5a;-webkit-user-select:none;user-select:none}
+#oc-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#oc-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#oc-guess .btn{flex:1 1 30%}
+#oc-guess .btn.wide{flex:1 1 100%}
+#oc-guess .btn.half{flex:1 1 40%}
+#oc-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#oc-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#oc-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#oc-pick .btn{flex:1 1 100%}
+#oc-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#oc-acts{display:flex;gap:6px;margin:2px 0 10px}
+#oc-acts .btn{flex:1 1 0}
+#oc-note{margin:0 2px 8px}
+#oc-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#oc-facts li{margin-bottom:4px}
