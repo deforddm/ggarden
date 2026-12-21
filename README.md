@@ -2272,6 +2272,11 @@ checks something happens.
   notebook's animals topic. Sources in the file (Oak National Academy; San
   Diego Zoo Wildlife Alliance; Two Oceans Aquarium).
   `tests19420/wherelive.js` (outside the repo).
+* **A smaller game, part eight (v1.127.1)** - the lines of every
+  changelog entry before 1.100 moved out of `src/data/changelog.js` into
+  `HISTORY.md` (180 entries, 551 lines; the entries keep their version and
+  title, with `lines: []`, so the What's new card still counts and lists
+  them). The single-file build is about 105 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

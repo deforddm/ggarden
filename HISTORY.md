@@ -1,0 +1,1094 @@
+# Guin's Garden: the history
+
+What each version before 1.100 brought, as the game's What's new card said it at the time. From 1.100 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.99.1: New things first
+
+- When you come back after lots of updates, the card that says what has changed now shows the three newest new things to do in full, like the bulb tester and the ramp race. Before, a speed-up could take one of those three places.
+- The other new things are listed underneath in short, and the speed-ups and fixes are counted in one line, as before. Show everything still shows every change, newest first.
+
+## 1.99.0: The bulb tester
+
+- North of your house, next to the colour detective and close to Bird Town, there is a little table with a battery, a bulb in a holder and some wires. Two of the wires end in crocodile clips, with a gap between them.
+- Every day there are three things to put in the gap, out of eight, like a metal spoon, a coin, a wooden lolly stick or a glass marble. Before each one, say whether the bulb will light up or stay dark, then watch the clips close on it.
+- It is all about conductors and insulators. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about electricity, worth a sparkle too.
+
+## 1.98.1: Less memory, part four
+
+- Ten of the things to do near your house, from the static balloon to the ramp race, look for their place a little further out, because the ground close to the house is full. Each one used to keep its own long list of the places out there, about 4 megabytes between them. Now they share one small list, made once.
+- And a place that one of them has already found is no good, because of water, a tree or the house, is now passed over straight away by the others, so the title has a little less to do. Everything stands exactly where it did before.
+
+## 1.98.0: The ramp race
+
+- East of your house, just past the pepper dish, there is a wooden ramp propped on a pile of books, with a little red toy car at the top and a yellow flag along the board at the bottom.
+- The flag shows where the car stopped on its first run. Every day there are three tries: carpet on the floor, a steeper ramp and a gentler ramp. Before each one, say whether the car will roll further than the flag or not as far, then let it go.
+- It is all about friction and slopes. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about friction, worth a sparkle too.
+
+## 1.97.2: Updates wait their turn
+
+- When a new version of the game arrives, it now waits until you tap Update on the bar that says an update is ready, or until the game is closed and opened again. Before, it could take over while the game was still starting, and then the title could come up without its pictures until the game was opened again.
+- Nothing in your garden changes when it updates, and the update bar and the Update button in the Garden Menu work just as before.
+
+## 1.97.1: Notebook news
+
+- When you try a thing to do near your house for the first time, a little note now tells you that your science notebook has a new page for it.
+- And the first time the quiz of the day is ready, a note says so too. The pages you already have are not announced again.
+
+## 1.97.0: The quiz of the day
+
+- My science notebook now has a quiz of the day: three questions to answer again, picked from the questions you have already got right at the things to do near your house, like the cup telephone or the pepper dish.
+- If an answer is not right, it shows why, and you can try again. Today’s three questions are worth a sparkle, and getting all three right first time is worth one more. Tomorrow there are three more.
+
+## 1.96.1: Little helps
+
+- In the Garden Menu, the Things to do today button now says how many of the things to do near your house are still waiting for you today.
+- The game also works out where the things to do near your house stand a little faster when it starts, so the title screen stays smoother. Every one of them stands just where it did before.
+
+## 1.96.0: The colour detective
+
+- North of your house, near Bird Town, there is a new table with a tall glass of water on it, and a strip of white paper hanging into the water from a pencil.
+- Every day there are three pens to test: a black one, a green one and a brown one. Each is either a washable felt-tip pen or a permanent marker. A dot of its ink goes on the paper just above the water. Say what you think the ink will do when the water climbs up past it, then watch.
+- It is all about chromatography. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about chromatography, worth a sparkle too.
+
+## 1.95.1: Smaller updates, part two
+
+- When the game saves itself for playing with no internet, it now asks the website whether the copy the phone already has is still the newest, instead of downloading every part again. On the very first visit that saves downloading the whole game twice.
+- Anything new is still fetched fresh, and each part is still checked, so nothing old is ever kept by mistake.
+
+## 1.95.0: My science notebook
+
+- In the Garden Menu there is a new button: My science notebook. Every thing to do near your house that you have tried adds a page to it, with all the facts from its card, so you can read back over what you have found out without walking to each table.
+- Tap a page to open it. At the top there is one fact to remember today, picked from your pages. Tomorrow there is a new one.
+
+## 1.94.1: Kinder to fast screens, part two
+
+- The cards for the things to do, like the cup telephone, the sink or float tub and the pepper dish, and the terrarium too, are now drawn about 60 times a second on screens that refresh 120 times a second, instead of 120. They look just as smooth, and the battery lasts longer.
+- On screens that refresh 60 or 90 times a second, nothing changes.
+
+## 1.94.0: The pepper dish
+
+- East of your house, next to the static balloon, there is a white dish of water on a little table, with ground pepper sprinkled on top.
+- Every day there are four tries. Touch the middle of the peppery water with a toothpick dipped in washing-up liquid, and with one dipped in cooking oil or milk. Then, in a fresh dish, a metal sewing pin is placed carefully on the water, and after that a few drops of washing-up liquid go in. Before each one, say what you think will happen, then watch.
+- It is all about surface tension. Each day’s four tries are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about surface tension, worth a sparkle too.
+
+## 1.93.1: Kinder to fast screens
+
+- On phones and tablets whose screens refresh 120 times a second, the garden was being drawn 120 times a second, twice as often as it needs to look smooth. Now it is drawn about 60 times a second on those screens, which saves battery. On other screens nothing changes.
+- The Critter Compendium now lets go of its little drawings when you close it. A page of the Bug Book holds a drawing for every bug, about 13 megabytes of pictures, and that memory used to stay taken while you played. The terrarium’s drawing lets go too. Both are drawn again the moment you open them.
+
+## 1.93.0: The sink or float tub
+
+- In the meadow north-west of your house, next to the cup telephone, there is a clear tub of water on a little wooden table.
+- Every day there are three things to drop in: an orange (with its peel, without it, or just a piece of peel), an egg (in tap water, or in very salty water) and some kitchen foil (crumpled loosely, or squeezed into a tiny, tight ball). Before each one, say whether it will float or sink, then drop it in and watch.
+- It is all about floating, sinking and density. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about floating, worth a sparkle too.
+
+## 1.92.1: Smaller updates
+
+- Until now, every new version of the game downloaded the whole game again, about five megabytes, even when only a few of its files had changed. From the next version on, only the files that changed are downloaded, usually a few hundred kilobytes, and the rest are copied across from the version you already have.
+- Every file that is downloaded is checked against a list of exactly what it should hold. If one does not match, it is downloaded again with the next version, so an old file is never kept by mistake.
+- This version still downloads everything once, while it makes that list for the first time.
+
+## 1.92.0: The cup telephone
+
+- In the meadow north-west of your house, near the helicopter drop, there are two paper cups joined by a long string, each lying on a little post.
+- Every day there are three tries, in a new order each day: the string pulled tight, the string sagging in the middle, and the string pulled tight but pinched by a hand. Before each one, say whether your friend at the other cup will hear you, then speak into your cup and watch where the sound goes.
+- It is all about how sound travels. Each day’s three tries are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about sound, worth a sparkle too.
+
+## 1.91.1: Less memory, part three
+
+- Three more drawings now let go of their memory when you close them: the map in the Garden Menu (and the picture it is painted from), the strip of bugs on the What’s new card, and the big drawing of the night sky. Together that is a few megabytes the phone gets back while you play.
+- Each one is drawn again the moment you open it, and looks just the same. The map remembers its colours, so it still opens straight away.
+
+## 1.91.0: Badges for things to do
+
+- Each of the things to do near your house now has a badge to earn. Do it on 3 different days for a bronze badge, on 7 for a silver one and on 15 for a gold one. Bronze is worth a sparkle, silver two and gold three.
+- Things to do today shows each badge as a little medal, with how many days you have done it, and how many more days until the next badge. Counting starts from today, so every thing to do begins at nought.
+- Things to do today no longer says Done for today for the prism when the sun is not out. It says the prism needs sunshine.
+
+## 1.90.1: The map opens straight away
+
+- The first time you opened the Garden Menu, and again each time you came back to the game, the map was painted as more than eighty thousand tiny squares, one at a time, which took about half a second. Now it is made from one little picture that is stretched to fit, and the colours are remembered, so the menu opens straight away. The map looks just the same.
+- The prism card now rests while nothing on it moves, like the other cards. The rain and snow at the window still fall.
+
+## 1.90.0: Things to do on the map
+
+- The map in the Garden Menu now shows the things to do near your house that are still waiting for you today. Each one is a teal dot with a little white sparkle, so you can see at a glance where to go next.
+- When you have done one for the day, its dot goes away. Things to do today tells you about the dots too.
+
+## 1.89.1: All sound off means off
+
+- Turn all sound off in Settings now really switches the sound off. Before, the music box went on playing its notes and the wind and birds went on too, just turned down to nothing, so the phone kept busy making sounds nobody could hear. Now the sound goes to sleep until you turn it back on.
+- Each slider works the same way: with the music at nothing, no notes are played at all, and with the sounds of the place at nothing, the wind, water and birds switch themselves off. With every slider at nothing, the sound goes to sleep.
+- Footsteps, swishes of the net and splashes now use the same few little bursts of sound again and again, instead of making a brand new one for every single step.
+
+## 1.89.0: The helicopter drop
+
+- In the meadow north-west of your house, not far from Bird Town, there is a tall wooden stand with two paper helicopters held up by clothes pegs.
+- Every day there are three drops: long blades against short ones, one paper clip against three, and a paper helicopter against the same paper crumpled into a ball. Before each drop, say which one you think will stay in the air longer, or whether they will land together, then let them go and watch them spin down.
+- It is all about the winged seeds of sycamore, ash and maple trees, which spin in just the same way. Each day’s three drops are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about helicopter seeds, worth a sparkle too.
+
+## 1.88.1: Cards rest when nothing moves, part two
+
+- Six more cards stop drawing their picture over and over while nothing in it is moving: the blubber glove, the ice race, the bottle band, the bean jar, the cone in a bottle and the water bear hunt. While you read, they draw it twice a second instead of sixty times, which saves battery.
+- Anything that moves on its own still moves: rain and snow at the window, bubbles in the water, the breath when you blow across the bottles, and the animals under the lens. On a test that tapped through each card, by day, at night and in the rain, the pictures were exactly the same at every moment.
+
+## 1.88.0: The pendulum race
+
+- In the meadow west of your house, next to the ice art table, there is a wooden frame with two pendulums hanging side by side.
+- Every day there are three races to ten swings: a short string against a long one, a little wooden bead against a heavy metal weight, and one pulled back a little against one pulled back much further. Before each race, say which one you think will finish first, or whether they will finish together, then watch them swing. Some of the answers are surprising!
+- Each day’s three races are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about pendulums, worth a sparkle too.
+
+## 1.87.2: Fairer questions
+
+- On eight of the things to do near your house, the right answer to the daily question was always the first button. Now the answers come in a shuffled order, so you have to really know it! The order stays the same all day, so the buttons do not jump about.
+- Things to do today no longer says Done for today for something that is only resting. At night the squirrel’s stash says the squirrel is only out in the daytime, the ice art table says when the ice is still freezing, and the wind watch says when you have read it for now.
+- The Things to do today button in the Garden Menu now has a round picture like the others: a little list with ticks.
+
+## 1.87.1: Cards rest when nothing moves
+
+- Six cards (the static balloon, the cabbage colour test, the pill bug box, the density tower, the soil jar and the spore print table) now stop drawing their picture over and over while nothing in it is moving. While you read, they draw it twice a second instead of sixty times, which saves battery.
+- As soon as you tap, click or turn the screen, they wake up, and every animation plays just as before. On a test that tapped all the way through each of the six, the pictures were exactly the same at every moment.
+
+## 1.87.0: The static balloon
+
+- In the meadow next to the wind watch, there is a little wooden stand with a woolly jumper on a peg and a balloon on a string.
+- Rub the balloon on the jumper to give it a charge of static electricity. Then try it on four things, one at a time: scraps of paper, a thin stream of water from a tap, an empty can and a second balloon. Before each one, say whether you think the balloon will pull it closer, push it away or do nothing, and watch what happens.
+- Each day’s tries are worth a sparkle, getting all four right is worth one more, and afterwards there is a question about static electricity, worth a sparkle too.
+
+## 1.86.1: Less memory for the shop and the character maker
+
+- The Decoration Box and the character maker now let go of their pictures’ memory when you close them, and draw them again when you open them. They already drew them again on every open, so they look exactly the same.
+- On a test that opened each of them once, about 15 megabytes more were freed on a phone.
+
+## 1.86.0: Things to do today
+
+- There are now twenty things to do near your house, from the ice art table to the density tower. The Garden Menu has a new button, Things to do today, that lists them all.
+- The ones still waiting for you today come first, nearest first, and each one says which way it is from where you are standing, using the eight compass ways, and whether it is close by, a short walk or a long walk. The ones you have done today go to the bottom with a tick.
+
+## 1.85.1: Less memory for pictures, part two
+
+- Five more cards now let go of their big drawing’s memory when you close them: the evergreen key, the tree rings, the hole under the snow, the sledge run and the ice art. Each one draws its picture again when you open it.
+- On a test that opened each of the five once, about 22 megabytes more were freed on a phone. Everything looks exactly the same.
+
+## 1.85.0: The density tower
+
+- In the meadow south of your house, near the cone in a bottle, there is a little table with a tall glass jar and four bottles: honey, washing-up liquid, water and vegetable oil.
+- Say which one you think will end up at the bottom, then the next one up, and so on, and pour them in that order. Whatever order they go in, they sort themselves into layers by density, so you will see which ones you had right. Then drop in a coin, a plastic bead and a bit of polystyrene, and say where each one will stop.
+- Each day’s tower is worth a sparkle, getting all four layers in the right order is worth one more, and afterwards there is a question about density, worth a sparkle too.
+
+## 1.84.1: Less memory for pictures
+
+- Each of the things to do near your house has its own card with a big drawing on it. When you closed a card, its drawing still kept all its memory, so after visiting lots of them the closed cards were holding on to a lot of memory between them. The title’s sky and hills held on to theirs too, long after you pressed Play.
+- Now a card lets go of its drawing’s memory when you close it, and draws it again when you open it, and the title lets go of its pictures once you are in the garden. On a test with every card opened once, about 100 megabytes were freed on a phone. Everything looks exactly the same, and a tablet with less memory to spare is less likely to run short.
+
+## 1.84.0: The cabbage colour test
+
+- South of your house, past the blubber glove and close to the beach, there is a little table with a jug of purple cabbage water, five glasses and five bottles: lemon juice, vinegar, plain water, baking powder water and washing powder water.
+- Every glass gets some purple cabbage water. Then, one bottle at a time, say what colour you think it will turn the cabbage water, and add a splash. Acids like lemon juice turn it red, alkalis turn it blue-green or green-yellow, and plain water leaves it purple.
+- Each day’s rainbow is worth a sparkle, getting at least four of the five colours right is worth one more, and afterwards there is a question about acids and alkalis, worth a sparkle too.
+
+## 1.83.1: Pictures ready before you play
+
+- Some things in the garden keep a picture of themselves, so they are only painted once: your garden beds, and the spots where you find a rock, a leaf or animal tracks. Each one was painted the first time you saw it, which made your very first moment in the garden a little slower.
+- Now the ones you will see first are painted while the title is showing. On a test, that first moment got about 3 thousandths of a second quicker, and everything looks exactly the same.
+
+## 1.83.0: The blubber glove
+
+- In the meadow south of your house, not far from the soil jar, there is a bench with a bucket of icy water and a blubber glove: a mitten with a thick layer of fat all round it.
+- Each day you meet an animal that swims in icy water, like a seal, a sea otter or a duck, and say how it keeps warm. Then put one hand in the blubber glove and the other in an empty bag, dip them both in, and feel the difference.
+- Each day’s dip is worth a sparkle, saying how the animal keeps warm at the first try is worth one more, and after the dip there is a question about keeping warm, worth a sparkle too.
+
+## 1.82.1: A lighter first moment in the garden
+
+- The very first moment after you press Play is the busiest one. Two small jobs were still waiting for it: clearing the flowers off the shadow stick’s tape, and, in winter, listing the pine trees where cones can be found.
+- Now both are done while the title is showing, each in a moment of its own. On a test, that first moment got about 4 thousandths of a second quicker, and the tape and the pines are exactly as before.
+
+## 1.82.0: The ice melt race
+
+- In the meadow west of your house there is a little table with a tray of four ice cubes and three shakers: salt, sugar and sand.
+- Take the tray indoors and choose a place for the race: the sunny windowsill or the shady shelf. Sprinkle salt on one cube, sugar on the next and sand on the third, and leave the fourth plain. Then say which cube will melt away first, and watch the race on the stopwatch.
+- Each day’s race is worth a sparkle, picking the winner beforehand is worth one more, and after each race there is a question about ice and salt, worth a sparkle too. Try both places: the sand cube does something different in the sunshine.
+
+## 1.81.1: Smoother nests on the title
+
+- In winter the game works out, while the title is showing, which tree each old nest is in. It used to place all eight kinds of nest in one moment, the slowest moment of the title.
+- Now it places one kind of nest at a time, one in each moment. On a test, that moment went from about 17 thousandths of a second to about 10, and every nest is in exactly the same tree as before.
+
+## 1.81.0: The soil jar
+
+- In the meadow south of your house there is a potting table with a tall glass jar and three buckets of soil: from the vegetable bed, the beach and the stream bank.
+- Spoon some soil into the jar, add water, and shake it into one even mud. Then watch it settle: the sand drops at once, the silt takes about two hours on the garden clock, and the clay stays in the water until the next day. Then measure the layers against the ruler to find out what that soil is made of.
+- Each jar you measure is worth a sparkle, and saying beforehand which layer will be thickest is worth one more. After each one there is a question about soil, worth a sparkle too.
+
+## 1.80.1: A smoother title in winter
+
+- While the title is showing, the game gets the garden ready behind it. In winter two of those jobs were big: finding where the snowdrifts lie, and working out the shape of the frozen pond. Each was done all in one moment, so the bugs on the title could jerk.
+- Now each is done a few rows at a time, over several moments. On a test, the slowest moment of the title in winter went from about 20 thousandths of a second to about 13, and the drifts and the pond come out exactly the same.
+
+## 1.80.0: Spore prints
+
+- In the meadow west of your house there is a table with a basket of mushrooms from the shop, some card and a glass bowl.
+- Each day, take a mushroom, choose a card, and lay its cap gills down. Decide whether to put the bowl over it, and say what colour you think its spores are. Two hours later on the garden clock, lift the bowl and see the pattern of the gills, drawn in thousands of tiny spores.
+- Each day’s print is worth a sparkle, saying its colour beforehand is worth one more, and after each print there is a question about mushrooms, worth a sparkle too. You can make one at home as well, with a grown-up and a mushroom from the shop. Wash your hands afterwards!
+
+## 1.79.1: Settled in before you start
+
+- Each of the things to do round your house, like the bottle band or the pill bug box, has to find its own clear patch of ground. Until now each one looked for its spot in turn during your first few seconds in the garden, one every second, and each search made that moment a little slower.
+- Now they all find their spots while the title is showing, one in each moment, so your first walk is smooth from the start. On a test, the fourteen slow moments in the garden each lost about 3 thousandths of a second, and every spot came out exactly the same.
+
+## 1.79.0: The pill bug choice box
+
+- In the meadow north of your house there is a table with a shallow tray on it, called a choice box, and a log where pill bugs live.
+- Each day there is one question, like “Do pill bugs like damp or dry?” Set up the tray as a fair test, with wet paper or a cover on one side, so only one thing is different. Say where you think most of the pill bugs will go, then put ten in the middle and watch.
+- Each day’s test is worth a sparkle, and saying beforehand where most of them will end up is worth one more. Afterwards the pill bugs go back under their log.
+
+## 1.78.1: The title shows sooner
+
+- When the game starts, it gets the garden ready before the title can show. Two of those jobs, working out where the snowdrifts lie and the shape of the frozen pond, now wait until the title is showing, and are done in its first few moments instead.
+- On a test, the time before the title shows went from about 430 thousandths of a second to about 400. The snowdrifts and the pond come out exactly the same.
+
+## 1.78.0: The bottle band
+
+- In the garden west of your house, near the stream, there is a table with five glass bottles and a jug of water.
+- Tap a bottle with the spoon to hear its note, and a dot shows where that note sits on the tune card. Pour water in or out until every dot lands in its ring, and the five bottles play the day’s little tune. Each day’s tune is worth a sparkle.
+- The next time, you blow across the tops instead of tapping them. Does the water work the same way? After each tune there is a question about sounds, worth a sparkle too.
+
+## 1.77.1: Smaller steps for new ground
+
+- When you walk somewhere new, the game paints the ground there a step at a time, a little in each moment, so the garden keeps moving smoothly.
+- The heaviest step left was working out which place, like meadow, beach or wood, each bit of the new ground belongs to. Now it is done in two halves, in two moments. On a test, the slowest of those moments went from about 13 thousandths of a second to about 6.
+- And while the title is showing, the game now also makes the pictures of the trees, willows, pines, logs, stumps and mushrooms near your house, so your first moment in the garden does not have to. Everything looks exactly the same.
+
+## 1.77.0: The leaf compass
+
+- In the farmyard south of your house, near the bean jar, there is a little round table with a bowl of water, a sewing needle, a magnet and some leaves.
+- Stroke the needle with the magnet, always the same way, and it becomes a magnet too. Float it on a leaf and watch it swing round until it points north and south. Making your compass is worth a sparkle.
+- Then each day you see the table from a different side, and a dotted line shows the way to somewhere in the garden. Use your compass to work out which way that is. Each day’s answer is worth a sparkle.
+
+## 1.76.1: Quicker plant pictures
+
+- The first time a plant comes into view, the game makes a picture of it, so that after that it can be stamped on the screen in one go instead of being painted bit by bit.
+- To make each picture, it paints the plant on a big empty sheet and then looks over the dots of the sheet to find where the plant is. For grass, flowers, ferns, cherry trees and 22 other kinds of plant and stone, it now only looks over the part of the sheet the plant can reach, usually about a sixth of it, and it looks along each row of dots faster.
+- On a test walk, the moment a cherry tree first came into view went from about 25 thousandths of a second to about 16. Every plant looks exactly the same as before.
+
+## 1.76.0: The rainbow maker
+
+- In the meadow south of your house, not far from the sand, there is a little table with a glass prism on a stand and a white card on an easel.
+- On a sunny day, a beam of sunshine shines through the prism. Turn the prism until the light coming out of it lands on the card, and see what the white sunshine is really made of.
+- Each day’s rainbow is worth a sparkle. After it there is a question about light and rainbows, and each of the five questions is worth a sparkle the first time you answer it.
+- The prism needs the sun, so it works between 7 in the morning and 6 in the evening, when it is not raining or snowing.
+
+## 1.75.1: Smoother first seconds
+
+- In your first few seconds in the garden, each of the ten things to do near your house, from the ice art to the cone in a bottle, works out where it stands.
+- Each one used to do that with its own copy of the same checks, and the first time any piece of the game runs it is slow. Now they all share one set of checks, so after the first one the rest go quicker.
+- On a test run, the slowest of those moments went from about 15 thousandths of a second to about 11. Everything stands exactly where it was.
+
+## 1.75.0: The cone in a bottle
+
+- In the farmyard south-west of your house, among the vegetable patches, there is a little bench with a bowl of water, a glass bottle and some pine cones. A weather cone hangs on a post beside it.
+- A pine cone’s scales close up in damp air and open in dry air. Look at the weather cone each day and say whether the air is damp or dry.
+- An open pine cone is far too wide for the neck of the bottle. Soak one in the bowl for an hour of the garden’s day until it closes up, slide it into the bottle, and come back over the next few days to see what happens as it dries.
+- Each day’s weather-cone reading is worth a sparkle, and so is your first cone to close up. Each cone that opens up in a bottle is worth 2.
+
+## 1.74.1: The ground is ready in time
+
+- While you walk, the game paints the ground just ahead of you, so it is ready before you get there.
+- On a long test walk, twice it was still painting a piece of ground when you reached it, and the garden stuttered. Now it paints the piece you will reach soonest first, and it keeps the pieces ahead of you instead of throwing one away to make room. On the same walk, every piece was ready in time.
+- Two of the biggest jobs in painting a piece of ground now come in smaller bits, spread over more moments. The ground looks exactly the same as before.
+
+## 1.74.0: The bean jar
+
+- In the garden south of your house, beside a tree, there is a little plant stand with a clear glass jar on it.
+- Slide a pinto bean between a damp paper towel and the glass, then come back each day to wet the paper and see what has happened overnight. Your bean swells, sends out its first root, grows root hairs and side roots, and lifts itself up on a hooked stem until its first leaves open.
+- Each day, read the root’s length off the ruler. Once the root is a few centimetres long, you can turn the jar on its side and watch the root bend round to grow down again.
+- Each stage you see for the first time is worth a sparkle, and so is your first bent root. The day’s reading is worth 1 sparkle, and each bean you plant out in the garden is worth 2.
+
+## 1.73.1: Fewer stutters by the water
+
+- While you walk, the game paints the ground just ahead of you a little at a time, so it is ready before you get there.
+- The rivers, ponds and sea, and the patches of straw, lichen and turf, used to come in big pieces that could make the garden stutter for a moment. Now they come in smaller pieces, spread over more moments.
+- On a long test walk in the snow, the big stutters went from five to one. The ground looks exactly the same as before.
+
+## 1.73.0: The water bear hunt
+
+- In the meadow south-east of your house, by a willow not far from the wind watch, there is a little table with a microscope, a jar of rainwater and a clump of moss.
+- Soak the moss in the rainwater, then come back three hours later in the garden’s day, squeeze the water out and look at a drop under the microscope.
+- Tiny animals live in moss: water bears, rotifers, nematodes and moss mites. Tap each one you see and work out what it is from the clues. Sometimes a water bear has dried up into a tiny barrel called a tun, and wakes up in the water.
+- Each new kind is worth a sparkle, and all four are worth 2 more. Naming everything in a day’s drop is worth 1 sparkle too.
+
+## 1.72.1: Less checking near the house
+
+- Each of the things to do near your house, from the ice art to the wind watch, keeps a little way away from the ones that came before it.
+- To be sure, each one kept asking all the older ones where they were, many times a second, and each of those asked all of theirs. With every new thing to do, the asking doubled.
+- Now each one asks again only when something has really changed, so the garden does far less work every moment and has room for more. Every one of them is exactly where it was.
+- Your own picture, and some of the trees the game looks for, are now got ready while the title screen is showing, so stepping into the garden is a little smoother too.
+
+## 1.72.0: The wind watch
+
+- In the orchard south-east of your house, not far from the beak buffet, there is a wind watch post with a little flag, a weather vane and a notebook.
+- Look at the smoke from the chimney, the weather vane, the flag, a bush and two trees, and work out how strong the wind is on the Beaufort scale, from force 0 (calm) to force 7 (a near gale).
+- The wind changes every two hours of the garden’s day, so come back and read it again. Every reading goes in your wind log.
+- Each force you read right for the first time is worth a sparkle, and all eight are worth 2 more. Your first right reading each day is worth 1 sparkle too.
+
+## 1.71.1: A smoother step into the garden
+
+- The first moment in the garden used to work out where ten of the things to do are, all at once: the holes in the snow, the shadow stick, the old nests, the seed tower and more.
+- Now the game works them out one at a time while the title screen is showing, so stepping into the garden is smoother. Every one of them is exactly where it was.
+
+## 1.71.0: The sock walk
+
+- In the orchard north-east of your house, not far from the compost heap, there is a basket of woolly socks and a magnifying glass.
+- Pull a sock over your shoe, then walk through the long grass and weeds of the meadow, the garden or the orchard. Seeds will hitch a ride on the wool, just as they do on animals.
+- Take the sock back to the basket and look at each seed through the magnifying glass. Can you tell which plant it came from? There are five kinds to find, and one of them gave someone the idea for Velcro.
+- Then hang the damp sock in a bag in a sunny window, and come back in about a week to see what has sprouted.
+- Each new kind of seed is worth a sparkle, and all five are worth 2 more. A full sock with every seed named is worth 1 sparkle, once a day, and a sock garden that sprouts is worth 1 more.
+
+## 1.70.1: The garden loads a little faster
+
+- When the game starts, it lays out the whole island: the water, the muddy patches for animal tracks, the rock spots and the fallen leaves. Each of those now checks the quickest things first, and looks things up in a simple list instead of a slower one.
+- So the game is ready to play a little sooner after you open it. The island, and everything on it, is exactly where it was.
+
+## 1.70.0: Bark rubbings
+
+- In the meadow north-west of your house, by a willow, there is a crate with a clipboard of paper and a tin of crayons.
+- Rub the crayon over the paper with your finger, and the pattern of a tree’s bark comes up where you rub. When enough of it shows, work out which tree it came from. Each tree has a clue about its bark to help you.
+- There are three trees to rub every day, out of eight. Each tree you name goes into your bark book, with a fact about its bark.
+- Each new tree is worth a sparkle, and all eight in your book are worth 2 more. Rubbing all three of the day’s trees is worth 1 sparkle, once a day.
+
+## 1.69.1: A quicker start in winter
+
+- In the snowy months the garden works out the ice on the pond and where the snowdrifts lie while it is loading. Both now take about half as long, so the garden is ready a little sooner.
+- Planting the fruit and flowers round the island checks the quickest things first, too. The ice, the drifts and every plant are exactly where they were.
+
+## 1.69.0: The beak buffet
+
+- In the orchard, east of your house, a picnic table is laid with six dishes of bird food and a jar of kitchen tools: tweezers, a nutcracker, a straw, a sieve and long tongs.
+- At each dish, try the tools one at a time and see what each one gets. When you find the tool that works, pick the bird whose beak works the same way.
+- The last dish is a tightly closed pine cone, and none of the tools can open it. Which bird can?
+- Each new bird is worth a sparkle, and your first whole buffet 2 more. After that, a whole buffet is worth 1 sparkle once a day. The dishes come in a new order every day.
+
+## 1.68.1: Quicker into the garden
+
+- The things to do near your house each look round it for a good place to stand. Now each one first skips any place that is the wrong sort of ground, which most of them are, before its slower checks.
+- So the first moment in the garden after you press Play is quicker, and so is the moment a new habitat is set up in your yard. Every one of them is exactly where it was.
+
+## 1.68.0: The compost heap
+
+- In the orchard, north-east of your house, there is a wooden compost bin with a kitchen caddy beside it and a sack of dry leaves.
+- Every day the caddy has six things in it. Decide which belong in the heap and which do not: sort all six right for a sparkle.
+- Then look after the heap: two to three armfuls of brown for every green, damp like a squeezed-out sponge, and turned with the fork to let air in. When it is all right, the heap warms up.
+- Keep it going and the bottom turns into dark, crumbly compost to dig out, worth 4 sparkles the first time and 3 after that. Real compost takes months, so the garden’s is much quicker!
+
+## 1.67.1: Smoother first seconds
+
+- While the title shows, the garden now works out what sort of ground lies all round your house, so the things to do near it find their places more quickly.
+- The squirrel’s stump is worked out a second after the ice art table, so the two never make the same moment stutter.
+- And when a moment is already busier than usual, painting the ground ahead waits for the next one.
+
+## 1.67.0: The squirrel’s stash
+
+- East of your house, near a tree, a fox squirrel sits on an old stump beside a little pile of hazelnuts.
+- Watch it bury each nut in a hole of its own. Then the wind blows leaves over everything, and you have to remember where they went. You get two more digs than there are nuts.
+- Find them all and the squirrel hides more next time, up to six. Sometimes another squirrel is watching, and then the squirrel plays a trick: it digs one pretend hole and keeps the nut in its teeth.
+- Finding them all is worth 2 sparkles, and finding some is worth 1, once a day. Read about how real squirrels remember thousands of hidden nuts.
+
+## 1.66.2: Peeking under the ice again
+
+- In the snowy months, tapping PEEK by the frozen pond opened the ice suncatcher card by mistake. Now it opens Under the Ice again, and the little table in the meadow opens the suncatcher card.
+
+## 1.66.1: A tidier What’s new card
+
+- If you have been away for a while, the What’s new card now shows the three newest updates in full, then one short line for each other new thing, so it is quick to read.
+- Tap Show everything to see every change in full, just as before.
+- The garden also does a little less work when it is being built, when it clears plants away that you cannot bump into.
+
+## 1.66.0: Ice suncatchers
+
+- In the snowy months there is a little wooden table with a tin on it in the meadow west of your house, under a frame for hanging things.
+- Lay up to six bits from the garden in the tin of water: leaves, a pine sprig, a cone, rose hips, a dried orange slice, a fern or a twig. Then leave it out in the frost.
+- A few hours later in the game it has frozen solid. Pop it out and hang it on the frame, where the light shines through it. Three can hang there at once.
+- Your first suncatcher is worth 2 sparkles, and every one after that 1 more. You can make real ones at home on a night below freezing, with a grown-up to help.
+
+## 1.65.1: A quicker first moment
+
+- While the title is showing, the game now also works out today’s sunrise, sunset and noon, and makes its lists of what is near your house, a little at a time.
+- So the first moment in the garden after you press Play has about a tenth less work to do, and every spot and picture is exactly where it was.
+
+## 1.65.0: The feather finder
+
+- Every day in the game, a feather lies on the grass by the bird bath in Bird Town, where birds come to bathe and preen.
+- First work out what kind of feather it is from its shape: a lopsided wing feather, an even tail feather, a short body feather, or a fluffy bit of down.
+- Then read the field notes and work out whose it is. Is that blue from a Steller’s jay? Is that red underside from a flicker?
+- Draw it in your feather book, then leave it where it lies: in the United States you need a permit to keep a feather from a wild native bird. There are ten feathers to find, 3 sparkles for each new one, 1 for one you have found before, and 5 more for all ten.
+
+## 1.64.1: Quicker first steps
+
+- While the title is showing, the game now also gets the pictures of the flowers, berries and vegetables you can pick near your house ready.
+- So the very first moment in the garden after you press Play takes about a sixth less work, and everything looks exactly as it did.
+
+## 1.64.0: The gall detective
+
+- From October to March, a clump of old goldenrod stalks stands in the meadow north of your house. The round brown lumps on them are galls, and each one was the winter home of a tiny fly larva.
+- Every day there are five galls to solve. Look at the outside first: is it still sealed, did a woodpecker chisel a neat hole, or did a chickadee tear its way in?
+- Then cut it open and see. Is the fly larva still at home, waiting for spring? Or is there a surprise inside?
+- Your first day as a gall detective is worth 2 sparkles, and every day after that is worth 1 more.
+
+## 1.63.1: A lighter sky
+
+- When you lie on the picnic blanket, the sky with its drifting clouds now takes about a third of the drawing work it did, so a phone stays cooler while you watch.
+- Finding the best place for the blanket also takes less time, and the blanket, the sky and every cloud look exactly as they did.
+
+## 1.63.0: Cloud spotting
+
+- There is a red-and-white picnic blanket in the meadow south of your house, beside the farmyard. In the daytime, lie on it and look up at the sky!
+- What kind of cloud is up there? First work out how high it is: high, middle or low. Then pick which of the three clouds at that height it is.
+- There are nine kinds to find, and each one goes in your cloud book with what its name means. Cumulus is Latin for a heap!
+- The sky changes in the morning, the middle of the day and the afternoon, and when it rains or snows there is a special cloud to find.
+- Each new kind of cloud is worth 3 sparkles, spotting one you know again is worth 1, and finding all nine is worth 5 more.
+
+## 1.62.1: Quicker loading
+
+- When the game opens, it builds the whole island. Finding a good spot at the marsh’s edge for each muskrat lodge, sunk log and boardwalk now looks at the nearest spots first and stops at the first one that fits.
+- So building the island takes a little less time, and every lodge, log, boardwalk and plant is exactly where it was.
+
+## 1.62.0: Pine, spruce or fir?
+
+- Three evergreen trees near your house now have little white tags with a question mark on them. One is a pine, one is a spruce and one is a fir, but which is which?
+- Look at a twig from each one, made big, and use the key: are the needles in bundles? If not, roll a needle between your fingers. Does it roll, or is it flat?
+- Spruce is spiky, and fir is friendly! Each tree you name is worth 3 sparkles, and naming all three is worth 3 more.
+
+## 1.61.1: Smoother first moments
+
+- While the title is showing, the game now gets the pictures of the plants, flowers and stones around your house ready, a few at a time.
+- So the first moments in the garden after you press Play take about a quarter less work to draw. Everything looks just as it did.
+
+## 1.61.0: The lichen stone
+
+- Up north on the tundra, the big boulder nearest to your house has a hand lens lying beside it. Look through it at the lichens growing on the stone and on the ground at its foot.
+- Every day there is a new patch of six lichens to sort by their shape. Crusty ones lie flat like paint, leafy ones have little lobes like leaves, and shrubby ones stand up like a tiny bush or a beard.
+- Then find out what they say about the air: lots of leafy and shrubby lichens mean the air is very clean!
+- Your first patch is worth 2 sparkles, and every day after that there is a new one for 1 more.
+
+## 1.60.1: Hints wait their turn
+
+- When the garden has grown and this card comes up, a hint that pops up at the same moment now waits until you close the card.
+- Before, a hint could sit on top of the card’s button, or be gone before you had read it.
+
+## 1.60.0: Owl pellets
+
+- In winter, look under the pine tree where the owls were calling the night before. In the daytime you might find owl pellets lying on the fallen needles!
+- An owl pellet is the fur and bones that an owl could not digest, coughed back up in a little ball. Pick the fur away bit by bit to find the bones inside.
+- Count the skulls to find out how many animals the owl ate. Then look at each skull’s teeth and shape: was it a mouse or a vole, a shrew, or a small bird?
+- Your first pellet is worth 2 sparkles, and every day there is a new one to pick apart for 1 more.
+
+## 1.59.1: Quicker nests
+
+- When you start playing, the game works out which winter trees hold the old nests and where the holes in the deep snow are.
+- That now takes about half as long, so the garden is ready a little sooner. Every nest and every hole is exactly where it was.
+
+## 1.59.0: The trail camera
+
+- Near your house there is now a trail camera on a little post. It takes pictures by itself whenever something warm moves in front of it, by day and by night.
+- Every day you can look at its pictures from the day before. The ones taken in the dark are black and white, because the camera lights them up with infrared light that people cannot see.
+- Say who set the camera off each time. Sometimes it was nobody at all, just the plants moving in the sun or the wind! Then find out whether that animal comes out at night, at dawn and dusk, or by day.
+- Each visitor you get right first time goes into your camera log and is worth 1 sparkle. Fill the whole log for 3 more.
+
+## 1.58.1: Quicker start
+
+- When you start playing, the game works out where the snow board, the shadow stick, the seed tower and the Winter Plans board stand near your house.
+- Each of them now shares the same map of what is near the house, so working it out takes about a third as long and the garden is ready sooner. Everything stands exactly where it did.
+
+## 1.58.0: Winter plans
+
+- Near your house there is a new board called Winter Plans. Every day it has six animals for you to sort: does each one fly south for the winter, hibernate, or stay out in the cold all winter?
+- After every answer, right or wrong, you find out what that animal really does. A hoary bat flies south, but a little brown bat hibernates in a cave!
+- Each animal you get right first time goes up on your winter board for good and is worth 1 sparkle. Get all 13 on the board for 3 more.
+- Come back each day for a new mix. The animals you have not got yet come round first.
+
+## 1.57.1: Quicker ground
+
+- When you walk somewhere new, the game paints the ground there: its colours, its light and shade, and its patches of straw, moss and lichen.
+- Working out the light and shade now takes about half as long, so new places appear more smoothly. Everything looks exactly the same as before.
+
+## 1.57.0: Tree rings
+
+- Out in the woods there are old tree stumps. Stand beside one and press COUNT to count its rings. Every ring is one year of growing, so the rings tell you how old the tree was!
+- Tap each dark line on the big strip to number it, then find a hard year: a very thin ring, from a year when the tree hardly grew. Every stump has its own rings.
+- Your first stump is worth 2 sparkles, then 1 for each new one, for up to 3 stumps a day.
+
+## 1.56.1: Smoother water
+
+- When you walk somewhere new, the game paints that bit of ground and its water. Painting the water is now much quicker, so walking along the shore, the river and the ponds is smoother.
+- The winter nests also find their trees a little sooner. Everything looks exactly the same as before.
+
+## 1.56.0: The seed tower
+
+- A wooden seed tower now stands not far from your house. It is 10 metres tall, with a windsock on top. Climb up and drop seeds into the wind!
+- Pick a seed and a wind, then watch where it lands. Dandelion, birch, maple, redwood and basswood seeds ride the wind, but an acorn and a burdock burr need an animal to carry them away.
+- Every seed falls from the same height in the same wind, so it is a fair test. Try them all, then work out which seeds go furthest. Each new seed is worth 1 sparkle, and the right answer is worth 2.
+
+## 1.55.1: Water ready sooner
+
+- When you press Play, the game works out how far every spot is from the sea, the river, the rock pools and dry land. Now it skips the rows of the map that have none of the thing it is measuring from.
+- The stream edges also wobble the same as before but are worked out once per spot, so the water is ready a little sooner. Every pool, beach and riverbank is exactly where it was.
+
+## 1.55.0: The Moon diary
+
+- Look through a telescope after dark and you will find a new Moon diary button at the top of the night sky.
+- It shows the real Moon for tonight. Work out which of the 8 phases it is: is it a thin crescent, a half, or more than half, and is it getting bigger or smaller? Then it goes in your diary, so you can watch the Moon change from night to night.
+- The diary also tells you how many days until the next full Moon and the next new Moon. Your first Moon is worth 3 sparkles, then 1 on each new day.
+
+## 1.54.1: Quicker set-up
+
+- When you press Play, the game sets out Bird Town, clears the trees away from in front of the signposts, and finds an open spot for the shadow stick.
+- Each of those now skips the places that are too far away to matter, so the island is ready a little sooner. Everything is exactly where it was before.
+
+## 1.54.0: Winter nests
+
+- In winter, with the leaves down, you can spot old nests up in the trees. There are 8 to find around the island. Stand under one and the big button says LOOK UP.
+- Your clues are where it is, its shape, what it is made of (look through your binoculars) and how big it is. Then work out who built it: a robin, a magpie, a hawk, an oriole and more. Two of them were not made by birds at all!
+- Each new nest is worth 2 sparkles and goes in your nest notebook. Remember: look, but never touch or take a nest.
+
+## 1.53.1: Quicker water
+
+- When you press Play, the game draws a map of every bit of water on the island, from the sea to the smallest tide pool, and then works out how far every spot is from the shore, the sea, the river and the pools.
+- Now it skips the dry land that no water can reach, and does the measuring in simpler sweeps across and down. The water is ready in about half the time, and every pond, beach and riverbank is exactly where it was.
+
+## 1.53.0: The shadow stick
+
+- A shadow stick now stands out in the open near your house: a straight stick 1 metre tall, with a tape measure lying on the ground beside it. Stand by it and the big button says MEASURE.
+- The card shows the stick at solar noon today, when the Sun is at its highest. Slide the red pin to the end of the shadow and read the tape, then say which way the shadow points.
+- Every day goes in your shadow notebook. Noon shadows are longest at the winter solstice in December, and shortest at the summer solstice in June, so you can watch them change. Your first shadow is worth 3 sparkles, then 1 on each new day.
+
+## 1.52.1: Quicker hiding places
+
+- When the island is built, the game hunts for good spots to hide muddy tracks, rocks and fallen leaves. Now it does the quickest checks first, and stops looking for rocks and leaves as soon as every place has all it can take.
+- So the island is ready a little sooner, and every track, rock and leaf is in exactly the same spot as before.
+
+## 1.52.0: Winter twigs
+
+- In winter, the trees that drop their leaves have a new puzzle. When you have worked out the leaf under one of them, look again: a twig has fallen beside it.
+- With no leaves on the trees, the buds are your clues. Are they in pairs, or do they take turns up the twig? What do they look like through your hand lens? What is at the tip, and what is the twig itself like? Then pick the tree.
+- Each new tree is worth 2 sparkles, and its winter twig goes on that tree’s page in your Tree Book. There are 8 to find, from the bigleaf maple to the cherry.
+
+## 1.51.1: Quicker look-ups
+
+- The game is always asking which part of the island a spot is in: when it builds the island, and when it picks which bugs to send out near you. The edges between places wiggle, and it used to work out the wiggle every single time.
+- Now it knows where the wiggle cannot reach, so in the middle of a place it skips that sum. The island is built faster when you press Play, and every place is exactly where it was.
+
+## 1.51.0: The winter moth
+
+- A new moth flies on winter nights in your garden, orchard, Cherry Grove and woods. It is the winter moth, and it only comes out from November to January.
+- The boys are drawn to lights, so one may land on your moth sheet too. Like the other moths, it stays in while snow is falling, so look for it on a still, clear night.
+- Catch one and turn to its page in your bug book. It has five true things to tell you, including why the girl winter moth cannot fly.
+
+## 1.50.1: A lighter world build
+
+- When the game starts, it builds your whole island: the water, the marsh, the places where tracks and rocks are waiting. Some of that work has been tidied up, so the island is built a little faster each time you open the game.
+- The squirrels still run up exactly the same trees when a dog chases them, and everything looks just as it did.
+
+## 1.50.0: Life under the snow
+
+- When the snow is deep (six inches or more on your measuring stick), look for little holes in the snow round your house, with tiny tracks beside them. Stand by one and the big button says PEEK.
+- You look down the air shaft into the secret world under the snow, where it stays close to freezing however cold it is above. Find six things down there: a vole, a mouse, a shrew, a grass nest, a store of seeds and the air shaft itself. Each one tells you something true.
+- Finding all six is worth 4 sparkles the first time, then 1 on each new day. The things are in different places down each hole, and every day.
+
+## 1.49.1: A quicker start
+
+- While the title is on the screen, the game now quietly paints the ground (and the snow on it) where you will be standing when you press Play, a little bit each moment.
+- So when you press Play, the garden is already waiting: it opens much faster, and the first steps are smoother. Everything looks just the same as before.
+
+## 1.49.0: Measuring the snow
+
+- In winter a snow station stands out in the open behind your house: a square white snow board with a little red flag, and a measuring stick. When snow is lying, stand by it and the big button says MEASURE.
+- Push the stick down to the ground in three places, and tap where the top of the snow meets it, to the nearest half inch. Bend down so your eye is level with the snow, or you will read it wrong! Then the card helps you work out the average, and it goes in your snow notebook.
+- Your first measurement is worth 4 sparkles, then 1 each new day, and 1 more when all three readings are right first time. The card tells you how real weather volunteers measure snow, and why fresh snow keeps the ground warm.
+
+## 1.48.1: Fewer drawing steps
+
+- Your phone used to ask the screen where it was pointing about two hundred times every frame, and every answer was a new little bit of rubbish to tidy away. Now the game keeps track of it itself, so it hardly ever needs to ask.
+- Every leg on a beetle, ant or millipede used to be drawn as a separate line. Now all of a bug’s legs are drawn in one go. At home that is about sixty fewer drawing steps every frame.
+- The screen is no longer wiped clean before every frame, because the ground covers all of it anyway, and the game finds the logs, stones and leaf piles near each path a little faster when it builds your world. Everything looks just the same as before.
+
+## 1.48.0: Water for winter birds
+
+- When it is cold enough for the snow to lie, the bird bath in Bird Town freezes solid every night. Stand by it and the big button says REFILL: you lift out the ice, pour in fresh water, and put in some dark stones and a stick for the birds to stand on.
+- Then, while you are nearby, the birds come down to drink: dark-eyed juncos, chickadees, red-breasted nuthatches, and American goldfinches in their plain brown winter feathers.
+- Your first morning is worth 4 sparkles, every morning after that 1, and you get 1 more for each kind of bird you see drinking there. A card tells you why fresh water helps birds in winter, and what never to put in a bird bath.
+
+## 1.47.1: Quicker on the way back
+
+- The ground is painted in big squares as you walk, and each one used to work out again, spot by spot, which place every bit of it belongs to. Now the game remembers the answers, so a square painted again when you walk back (or when you come back to the game) is about a fifth quicker to paint.
+- The plants that sway in the wind no longer leave a little bit of rubbish behind every frame for your phone to tidy away. Everything looks exactly the same as before.
+
+## 1.47.0: Sledging
+
+- When the snow lies deep, a red sledge waits at the top of the slope in the Pebble Hills, by the Hills sign. Stand by it and the big button says SLEDGE.
+- Sit facing forward with your feet downhill and your helmet on, then whoosh down the hill! Slide your finger left and right (or use the arrow keys) to steer through the pairs of flags and catch the snowflakes. At the bottom you glide to a stop on the long flat bit, then walk back up at the side of the hill.
+- Your first run is worth 5 sparkles, and getting through every pair of flags is worth 2 more, once a day. Every run tells you something true about sledging safely, or about sledges long ago.
+
+## 1.46.1: A quicker house and bee hotel
+
+- Your house used to be painted from about ninety little shapes, sixty times a second. Now it is painted once as a picture and simply put down, with a fresh picture only when its windows light up at night or more snow settles on the roof.
+- The bee hotel is the same: one picture, made again only when a tunnel changes, with the grass tufts in the wasps’ doors still swaying on top. Being at home is a little lighter work for your phone, and everything looks just as it did.
+
+## 1.46.0: Owl prowl
+
+- It is the hooting season! On winter evenings and nights, a pair of great horned owls calls from one of the pines at the edge of the woods, a different pine each night. Go near the woods and listen: the closer you get, the louder they hoot.
+- Find their pine and the big button says LISTEN. Keep very still, and you will hear the female hoot first and the male answer in a lower voice. Then there they are, up on a branch.
+- Finding them the first time is worth 5 sparkles, and 2 on any night after that. The owls stay in their pine for the rest of the night.
+
+## 1.45.1: Less painting every moment
+
+- The soft shading round the edges of the screen used to be painted over the whole screen, sixty times a second, even though its middle is completely clear. Now only the edges are painted, which saves about a quarter of a screen’s worth of painting every moment, everywhere in the garden.
+- The wooden sides and soil of your garden beds are now painted once and kept, with only the plants drawn fresh. Everything looks the same.
+
+## 1.45.0: Pine cone feeders
+
+- All winter, pine cones lie under some of the pines in the woods. Stand by one and the big button says CONE: pick it up. You can carry three.
+- Take them to the big tree next to your house and the button says MAKE. Make a pine cone bird feeder just as you would at home: warm the lard, mix in birdseed, push it in between the scales, and let it set. Then hang it on the tree. Three can hang there, and making one is worth 3 sparkles (twice a day).
+- Chickadees and nuthatches come to eat, and a junco hops about underneath for the seeds they drop. Each new kind of visitor is worth 2 sparkles. When the birds have eaten every bit, you take the feeder down and fill the cone again.
+
+## 1.44.1: Fewer stutters on long walks
+
+- The ground ahead of you is painted a little at a time before you reach it. It turns out the screen was quietly saving most of that painting up and doing it all at once, just as the new ground came into view, which could make the garden stutter on a long walk. Now each bit really is painted as it goes, so walking across the garden should feel smoother. It looks exactly the same.
+- The news that the Christmas Bird Count is on now waits until no other message is showing, so it never covers one you have not read yet.
+
+## 1.44.0: The Christmas Bird Count
+
+- From 14 December to 5 January, real birdwatchers all over the world go out for the Christmas Bird Count, and now you can do your own. Count the birds at three different feeders in Bird Town on the same day, and your numbers are added up into a tally.
+- Finish your count for 10 sparkles, once a day. The bird feeder card also tells you how the Christmas Bird Count began on Christmas Day in 1900, when a bird scientist suggested counting birds for the holiday instead of hunting them.
+
+## 1.43.1: Less tidying up
+
+- The garden used to make about two hundred little throwaway notes every moment while drawing its plants, which the phone then had to tidy away. Now it makes about twenty, so there should be fewer tiny pauses while you play. Everything looks exactly the same.
+
+## 1.43.0: Snowy branches
+
+- When snow lies on the garden, it lies on the trees too. Pines, leafy trees, apple trees and bushes wear white caps: a dusting at first, and thick caps once the snow is deep.
+- Heavy snow can break branches, so stand by a pine or a bush loaded with it and the big button says BRUSH. Gently brush the snow off and watch it fall, and find out something about snow. The first six you brush each snowfall are worth a sparkle each.
+- Fresh snow falling covers them all again.
+
+## 1.42.1: Lighter grass and flowers
+
+- Every grass tuft and flower is now put in its place in one step instead of three, so the garden asks the screen to do about a fifth less work each moment. It should feel smoother on a phone or tablet, and it looks the same as before.
+
+## 1.42.0: Under the ice
+
+- When the snow lies deep, the Lily Pond starts to freeze at its edges. Ice creeps out from the bank, white and cracked near the shore and clearer at its edge, while the middle stays open for fishing.
+- Stand on the bank by the ice and the big button says PEEK. Peek under the ice to see who is spending the winter in the pond: fish resting in the deep water, a painted turtle half buried in the mud, and a bullfrog lying on the bottom.
+- Tap the ice, the water and each animal to find out how it gets through the winter. Find out about all five for 8 sparkles, once a day.
+
+## 1.41.1: Smoother plants and stones
+
+- The garden spends about a third less time drawing its plants, ferns and stones each moment, so walking about should feel smoother on a phone or tablet. Everything looks exactly the same as before.
+- Feeder Watch now only redraws when birds are moving, and every bird has flown off before time is up, so none is left hanging in the air at the end.
+
+## 1.41.0: Feeder Watch
+
+- Stand by a bird feeder in the daytime and the big button says WATCH. Sit and watch for thirty seconds while chickadees and nuthatches visit the tray and juncos feed on the ground underneath.
+- Count the way real bird scientists do for Project FeederWatch: for each kind of bird, the most you could see at one time, and not every bird that lands. That way you never count the same bird twice.
+- Your first count each day is worth 3 sparkles for every kind you get right, and 5 more if you get them all.
+
+## 1.40.0: The shortest day
+
+- The Star Book now has The Sun today: when the real Sun comes up and goes down where you live, how long it is up, and how much shorter or longer that is than yesterday. It is worked out to within a few seconds.
+- It also tells you when the next solstice or equinox is. The winter solstice in 2026 is on Monday 21 December: the shortest day of the year here, and the longest night. After it, the days start to get longer again.
+- On the day of a solstice or an equinox, the garden tells you when you arrive.
+
+## 1.39.0: Who is out in winter
+
+- From December to February, the friends who sleep through the winter or fly south for it no longer turn up in the wild. Black bears, marmots, little brown bats and big brown bats are hibernating, the snakes are tucked away in their winter hiding places, and painted turtles are down in their ponds under the ice.
+- Rufous and ruby-throated hummingbirds, violet-green swallows and hoary bats have flown south, some of them all the way to Mexico or Central America.
+- Every one of them has a new In winter line in the Friends Book that tells you where it is, and they all come back in spring.
+- Bats living in your yard sleep through the winter nights too.
+
+## 1.38.0: Snow angels
+
+- When the snow has stopped and lies deep, stand still in an open spot and the round button says ANGEL. Tap it to lie back in the snow and sweep your arms and legs. Then you get up and step out, and there is your snow angel!
+- Your first three snow angels in each snowfall are worth 5 sparkles each, and every one comes with something true about snow. They melt away when the snow does.
+- Your net and the soil in the garden beds now take fewer steps to draw. They look the same.
+
+## 1.37.0: Tracks in the snow
+
+- When snow lies on a track patch, the tracks are pressed into the snow instead of the mud. Who walked across the snow today?
+- In winter, black bears are asleep in their dens, painted turtles are down in their ponds under the ice, and garter snakes are tucked away until spring, so you will not find their tracks until spring comes. Your track list tells you where they are.
+- A friend who walks with you leaves footprints in the snow too: paw prints, hoof prints or little bird toes, right beside yours.
+- Snow settles on the cottage roof and the window boxes, and icicles hang from the eaves when it lies deep.
+- No more snowy footprints on the bare sand, and the snow now thins out softly at the edge of the beach instead of in steps.
+- Snow that is melting or settling now redraws about four times faster.
+
+## 1.36.1: Smoother by the water
+
+- The fish shadows in the ponds, the stream and the river, and the dipping platform on the Lily Pond, now take fewer steps to draw, so the water is a little smoother on a phone. They look just the same.
+
+## 1.36.0: The snowflake lens
+
+- While it snows, the round blue button turns into LENS. Tap it to catch a snowflake on your dark mitten and look at it through your hand lens.
+- There are eleven real kinds of snow crystal to find: stars with branches, stars like ferns, flat plates and plain hexagons, needles, hollow columns, capped columns like cotton reels, rare triangles, even rarer twelve-armed ones, and graupel, which looks like a tiny snowball.
+- Every kind tells you true things about how it grows. Look at which kinds fall from which clouds: a cloud about 5 °F (−15 °C) makes big stars, one just below freezing makes flat plates, and one in between makes needles and columns.
+- A new kind is worth 20 sparkles, and your collection is on the lens card.
+- Updates now always fetch every file fresh, so a new version can never get mixed up with an older one.
+
+## 1.35.1: Smooth snow
+
+- The snow on the ground no longer shows faint straight lines across it.
+
+## 1.35.0: Snow days
+
+- In December, January and February, most of the showers now fall as snow. It settles on the ground, a little at a time, and slowly melts away again afterwards. Some winter mornings it is already lying when you arrive.
+- When the snow lies deep, look for soft snowdrifts with a twinkle on top. Tap one to roll a snowman, one ball at a time: the bottom, the middle and the head. Every snowman you finish tells you something true about snow.
+- Snow fleas, snow flies and snow scorpionflies really do come out onto fresh snow in winter, so now you can find them on the snow in the woods and gardens too, not just up on Cloudtop Ridge.
+- The snow crunches under your boots and keeps your footprints for a while. It is quieter too: no crickets, and fewer birds singing.
+
+## 1.34.2: Twinkles on the map
+
+- The map in the Garden Menu now shows a little twinkle wherever something is waiting to be worked out today: green for a fallen leaf, gold for an interesting rock and brown for animal tracks. Once you work one out, its twinkle goes until tomorrow.
+
+## 1.34.1: Clear sound
+
+- The scratchy sound is fixed. A lot of the music and the wind, sea and fire sounds were so deep that a phone speaker could not play them, and it buzzed trying. That deep rumble is filtered out now, and the music’s low notes have moved up to where a phone can play them.
+- The sound keeps a little more in reserve, so it does not crackle when the garden is busy, and garden sounds you cannot hear are switched off instead of playing silently.
+- The game goes quiet while you are away in another app, and the sound comes back when you return.
+
+## 1.34.0: Leaf detective
+
+- Fallen leaves now lie twinkling under some of the trees: in the Whispering Woods and the Mossy Rainforest, the Apple Orchard and the Cherry Grove, the Oak Savanna, by the river, up Cloudtop Ridge, in the Spruce Taiga and out on the Lichen Tundra.
+- Tap one to find out which tree it fell from, using your tree kit: a hand lens for the edge and the back of the leaf, counting the lobes or the needles, looking up at the whole tree, a crayon rubbing of the bark, and looking down for seeds, cones and fruit.
+- There are fifteen trees to work out, from the bigleaf maple with the biggest maple leaves of all to the Douglas-fir with mouse tails on its cones, the western hemlock (Washington’s state tree) and the tiny arctic willow you could step over.
+- There is an eighth book on your shelf: the Tree Book. Every tree you work out gets a page, with its leaf, its seeds, a picture of the whole tree and true facts about it.
+
+## 1.33.3: A little tidy-up
+
+- How to play fits on the screen again, even on a small phone, with the new Grow a garden row in it.
+- Creatures you find under a stone step apart straight away if they bump into each other.
+
+## 1.33.2: The whole garden, every time
+
+- Fixed: coming back to the game could show the garden drawn small in the top corner, with dark all round it. The game now checks its picture is the right size twice a second and mends it straight away.
+- Long messages near the bottom of the screen, like the one by animal tracks you already worked out, now fit on the screen instead of running off both sides.
+- Looking under a stone: what you find no longer comes up in a heap on top of each other, or on top of you. They sit side by side beside the stone, take their time, and long ones like the centipede are a better size.
+
+## 1.33.1: Clear pictures
+
+- Fixed: the Bamboo Grove could fill up with coloured static, like a broken TV. The bamboo and the other busy plants now keep their pictures in a safer way.
+- When you come back to the game after doing something else, all of its pictures are painted again, fresh, so nothing comes back spoiled.
+
+## 1.33.0: Rock hounding
+
+- Interesting rocks now lie waiting in the rocky places of the island: by the river, on Shell Beach and the Tidepools, in the Pebble Hills and up on Cloudtop Ridge, on the Lichen Tundra, in the Scablands, the Sagebrush Desert and on the Mesa. Look for a little twinkle.
+- Tap a rock to test it with your rock kit: a hand lens, a lamp, a scratch test, a streak tile, a magnet, a drop of vinegar and a bowl of water. Each one tells you something true about it. Then pick which of three rocks it is.
+- There are fifteen to work out, from basalt and obsidian to a thunderegg with a star inside and petrified wood with its tree rings. A different rock waits at each spot every day.
+- There is a seventh book on your shelf: the Rock Book. Every rock you work out gets a page, with what your kit showed and true facts about it. Then you put the rock back where you found it, for the next rockhound.
+- A new favour can turn up on the board: find an interesting rock and work out what it is.
+
+## 1.32.1: A quicker start
+
+- The garden gets ready faster when you start the game. Working out where all the water is, and where the marsh things sit, now takes much less time, and everything is in exactly the same place as before.
+
+## 1.32.0: Animal tracks
+
+- Patches of soft mud, and of sand in the desert, now lie all around: by the ponds and streams, in the woods, the meadows, the taiga and the mountains, and one in the Flower Garden.
+- Every day there are fresh tracks in each patch. Tap a patch to see the whole trail. Count the toes, look for claw marks and measure a print with the ruler, then pick which of three animals walked there.
+- There are fifteen kinds of tracks to work out, from a house cat and a garter snake to a black bear and a moose. Each one you work out shows up on that animal's page in your Friends Book, with how big its prints really are.
+- A new favour can turn up on the board: find some animal tracks and work out who made them.
+
+## 1.31.0: The Pond Book
+
+- There is a sixth book on your shelf now: the Pond Book. It has room for all nineteen pond animals, and fills in a page for each one you find pond dipping at the Lily Pond.
+- Tap a page to see the animal swimming in a white tray, how big it really is, how many times it has been in your tray, and all its true facts. The ones that can nip are marked, and so are the two that tell you your pond water is clean.
+- Every new pond animal counts as one more step towards your next rank, just like a new bug or fish. If you have already been dipping, those finds count too.
+- Two new favours can turn up on the board: go pond dipping at the Lily Pond, and look under a log or a flat stone, then put it back gently.
+- The shadows of the clouds now take much less work to draw, so the garden can run more smoothly on a phone.
+
+## 1.30.0: Pond dipping
+
+- A little wooden dipping platform now reaches out over the east side of the Lily Pond, with a sign that says Pond Dipping.
+- Walk out to the end and dip your net. Sweep it through the water, then tip what you caught into a white tray to see the tiny animals that live in the pond. Nineteen kinds can turn up: snails, water fleas, tadpoles, dragonfly and damselfly nymphs, water boatmen, diving beetles and more.
+- Tap an animal in the tray to see it big, how big it really is, and true facts about it. A few of them can nip, so the card tells you which ones not to pick up. Mayfly nymphs and caddisfly larvae are good news: most kinds only live in clean water.
+- When you are done, pour them all gently back into the pond. Fish can feel your feet thump on the boards, so walk softly if you want to fish from the end.
+
+## 1.29.0: The bee hotel
+
+- A bee hotel now stands on a post at the right-hand end of your garden fence. Its front is full of little tunnels: drilled holes in two sizes, and a row of hollow stems.
+- On sunny days, bees that live alone move in. Watch a mother fly back and forth between her tunnel and the flowers. When your garden beds are in flower, they come sooner.
+- Three kinds can come. The blue orchard mason bee seals her tunnel with mud, the leafcutter bee with round pieces of leaf, and the grass-carrying wasp with a tuft of grass.
+- Tap the hotel to look inside a tunnel: the rooms, the pollen and the babies growing. Stay close by in the daytime and you can watch the young ones chew their way out. Then swap in a fresh tunnel, the way real bee hotel keepers do.
+
+## 1.28.0: From egg to butterfly
+
+- When a monarch visits the showy milkweed in your garden beds, or a cabbage white visits your nasturtiums, it may lay a tiny egg on the plant.
+- Then you can watch it grow, right there in your bed: the egg hatches, the caterpillar eats and grows, and it makes a chrysalis. A monarch’s is jade green with gold dots.
+- When it is nearly ready, it waits for you. Stay by the bed and the butterfly comes out while you watch, pumps up its crumpled wings, dries them and flies off. Catch it, or wave goodbye!
+- Tap the bed to see each stage, how long it takes in real life, and true facts about it. The card keeps count of every butterfly you have raised.
+
+## 1.27.1: Smoother in Dog’s Paradise and the woods
+
+- The Standard Poodle’s pompons, curls and fluffy edge are now drawn as ready pictures. It looks just the same, and Dog’s Paradise needs about a fifth less drawing.
+- Mushrooms, stumps and fallen logs carry their soft shadows in the same picture, and so does the trunk of each pine. The Whispering Woods need about a seventh less drawing, and the Golden Glade a little less too.
+
+## 1.27.0: Under logs and stones
+
+- You can now lift fallen logs in the Whispering Woods, and flat stones on the riverbank, in the Pebble Hills and in the Sagebrush Desert, to see who lives underneath.
+- Who you find depends on where you are: pill bugs and millipedes under logs, stoneflies and springtails by the water, scorpions and Jerusalem crickets in the dry places. Eighteen kinds live under there, and the first time you find each one you learn something true about it.
+- They stay on the damp patch for a little while, so you can catch them with your net. Sometimes nobody is home.
+- When you are done, put the log or stone back the way it was, so their home stays dark and damp. You can look under each one once a day.
+
+## 1.26.0: The moth sheet
+
+- A white sheet now hangs on two poles between the house and the creek, with a lantern on a hook beside it.
+- In the evening or at night, walk up to it and switch the lantern on. Moths, lacewings, caddisflies, beetles and other night visitors fly in and land on the cloth, up to four at a time. Nineteen different kinds can come.
+- The first time each one lands you learn something true about it. Look at the sheet to see who is on it now and which visitors you have met. You can catch them with your net from the front of the sheet.
+- When morning comes the lantern goes off by itself, so the moths can fly away and hide before the birds wake up.
+
+## 1.25.4: Smoother by the water and on the oak savanna
+
+- Garry oaks and cliff oaks, kelp, lily pads, vine maples, devil’s club and palm grass are now drawn as one picture each, and they still sway and bob in the wind just as before.
+- So are the muskrat lodges in the marsh, straw bales and nest boxes in the farmyard, the wind-bent little trees and snow patches up high, basalt, driftwood and shells on the shore, the fence, the boardwalks and the signs.
+- The oak savanna needs about half the drawing it did, the shore and the marsh about a third less, and the desert, mountain, beach and rainforest about a quarter less.
+
+## 1.25.3: Smoother in the taiga and the dog park
+
+- Black spruces, Labrador tea, wet rocks and fallen logs in the taiga, the bird feeders in Bird Town, the jumps, tunnels, dog houses, hydrants, benches, balls and bones in the dog park, and the berry bushes and strawberry patches are now drawn as one picture each.
+- The taiga needs about half the drawing it did, and the dog park and the orchard about a third less. On big tablets the fruit in the orchard and the glade is no longer painted again every moment, so they stay smooth too.
+- After an update, the game starts more reliably.
+
+## 1.25.2: Smoother in the woods and the scablands
+
+- The big mossy trunks of the rainforest, the alpine firs, the berry bushes on the hill, the flood ripples and basalt columns of the scablands, boulders, rocks, bushes and every tree trunk are now drawn as one picture each.
+- The scablands need about a quarter of the drawing they did, and the rainforest, the hill and the mountain about a third less. Berries still ripen and the hanging moss still sways.
+
+## 1.25.1: Smoother in the grass
+
+- Grass tufts, little flowers, tulips and reeds are on every screen, sometimes a hundred or more at once. Each one is now drawn as a single picture instead of several shapes, so the meadows, the orchard, the riverbank and the dog park run about a quarter faster. They look and sway just the same.
+
+## 1.25.0: Garden beds of her own
+
+- Your cottage has four garden beds of its own now, by the front door. Walk up to one to plant seeds from your seed tin.
+- Seeds only grow while the soil is wet, so water them and they sprout, grow leaves and then flower. Rain waters them for you, and wet beds keep growing while you sleep.
+- Four new wild flowers to grow: showy milkweed, goldenrod, wild bergamot and pale evening primrose. You start with sunflower and radish seeds too, and anything else you pick out in the world, like nasturtiums, lupines, carrots, peas and zucchini, adds its seeds to your tin.
+- Real visitors come to your flowers. Monarchs to the milkweed, crab spiders to the goldenrod, hawk moths to the evening primrose after dark. The bed card keeps a list of everyone who has come.
+- Pale evening primrose only opens in the evening, at night and early in the morning, just like the real one.
+
+## 1.24.5: Smoother everywhere
+
+- The same fix that smoothed the Bamboo Grove now covers the rest of the map. The orchard, the glade, the Cherry Grove and the hillside bushes were the next slowest places, and they should run smoothly too.
+
+## 1.24.4: More eye colours
+
+- Twelve eye colours to choose from now, all of them colours real eyes come in: light brown, amber, olive green, blue-green, light blue and dark blue are new. Change yours from My character in the menu.
+
+## 1.24.3: A smoother grove and marsh
+
+- The Bamboo Grove and the Cattail Marsh were slow and jerky. They should run smoothly now.
+
+## 1.24.2: Tidier buttons
+
+- The round buttons no longer have a slice of colour poking out underneath them.
+- At Dog’s Paradise the THROW button shows a ball now, not a fish.
+
+## 1.24.1: No more clicks
+
+- The little clicks and ticks in the sound are gone. Footsteps, the net, the music and the wind and water all start and stop smoothly now.
+- Walking on stone is a soft scuff instead of a sharp tick, and loud moments no longer crackle.
+
+## 1.24.0: Better buttons and livelier fish
+
+- Every button has had a polish. The menu buttons each have a little picture now, so you can find the one you want at a glance.
+- The big round button shows a picture of what it will do: a net, a flower, an eye, a star, a book.
+- The fish in the water really swim now. Their bodies bend and their tails beat, their fins scull, and they leave a little wake behind them.
+- Different fish have different shapes. A pike is long, a sunfish is round, an eel wriggles like a ribbon, and crabs scuttle with their claws out. Can you guess what it is before you catch it?
+
+## 1.23.0: A polish, top to toe
+
+- The girl and the boy really look different now. He is broader with a big toothy grin and thick eyebrows, and he swings his arms when he walks. She has taller eyes with long lashes and rosy cheeks, and a lighter step.
+- Switch between girl and boy in My character and the hair and clothes change to suit. You can still pick any hair and any outfit you like.
+- Listen to your feet! Grass, sand, stone, snow, the wooden bridge and splashing through the stream all sound different.
+- The music rings on with a soft echo, and a little harp joins in now and then.
+- Cloud shadows drift across the garden in the daytime.
+- Your feet kick up dust, sand and snow, and make rings on the water. The net leaves a swoosh, and a catch goes off in a ring of sparkles.
+
+## 1.22.0: Favours and ranks
+
+- You have a rank now! Every page in your books counts as one step, and the steps add up: Seedling, Sprout, Bug Spotter, all the way to Guardian of the Garden. Everything you have already found counts.
+- There is a Favour Board beside the cottage, next to the telescope. Every day three of the animals ask you a small favour, like catching a bug that hops, picking a flower or throwing the ball for the dogs.
+- Each favour gives you sparkles, and doing all three gets a big thank-you. Tomorrow there are three new ones. If you miss a day, nothing is lost.
+- You can read the board from the Garden Menu too, and see your medal and how far it is to the next rank.
+
+## 1.21.0: The night sky
+
+- There is a telescope in the garden now, beside the cottage. Walk up to it after dark and press STARS to look up. In the daytime it lets you wait until the stars come out.
+- It is the REAL sky! The stars are in the right places for tonight, where you live. So is the Moon, with tonight’s real shape. Afterwards, go outside and find the same stars for real.
+- Tap a bright star to start a join-the-dots puzzle. Touch every star with a ring round it and you have found a constellation. There are 26 to find, like the Hunter, the Great Bear and the Swan.
+- Slide the night along from dusk to dawn and watch the whole sky turn round the North Star.
+- Some constellations only come out in summer, and some only in winter, exactly like the real sky. Your new Star Book tells you when to look.
+- Watch for shooting stars. Press WISH quickly when you see one!
+- There is a second telescope up on top of the Mesa. It is far from the cottage lights, so the sky there is much darker. Climb up to see the Milky Way and the faint treasures you cannot see from home.
+- A new Star Book in your Compendium, with a page for everything you find up there.
+
+## 1.20.1: Round letters everywhere
+
+- The bouncy rounded letters on the buttons and signs are part of the game now, so they show up even with no internet.
+
+## 1.20.0: Brighter, bouncier, and all about you
+
+- Make your own character! Choose a girl or a boy, give them a name, and pick their skin, hair, hair colour, eyes, outfit and a hat or clip. Change it any time from My character in the Garden Menu.
+- The whole garden is brighter and more colourful, with petals, fluff and leaves drifting about, glowing light at sunrise and sunset, and sparkly water.
+- Confetti when you catch something new, and bouncy new buttons and menus.
+- Decorate your home! Use the easel by the window to choose the walls, the floor, a rug, a quilt, curtains, and 24 things to put in the room.
+- Your Garden Habitats are outside now. Each one is a fenced home in the Flower Garden round the cottage, sized for who lives in it, and you can watch your friends walking about inside. Walk up and press VISIT to open it.
+- The Mesa! Guin asked for it, so here it is: a big flat-topped rock out in the Scablands, in the far west, with one trail up the cliff. Find bitterroot and balsamroot on top, three new bugs, a yellow-bellied marmot and a canyon wren. Stay on the trail and back from the edge!
+- Play fetch at Dog’s Paradise! Press THROW and a dog runs to bring the ball back. Two sparkles for every fetch.
+- Tap somewhere far away, even deep in the woods, and you find your own way round the trees to get there.
+- The bear, the moose and the rattlesnake need you to back away only half as far, so it fits on a phone screen.
+
+## 1.19.0: A tidier, smoother garden
+
+- How to play is short now: eight little pictures, one line each.
+- Settings and How to play close the Garden Menu when they open, so nothing is hiding behind anything.
+- The garden runs a lot faster, and it no longer works hard while a book or a tank is open.
+- Things you can pick twinkle when you are near them, and a dotted ring shows which one PICK means. If a bug is right in front of you, the button stays NET.
+- When you walk under a big tree you can still see yourself through the leaves.
+- Tap somewhere past a tree or a bush and you walk round it instead of stopping.
+- Bugs give you nearly a second after the ! before they fly off, fish give you longer to tap CATCH, and there are always fish close by to cast at.
+- The NEW! card waits for you to read it before a tap can close it, and a double tap on a door no longer walks you straight back out.
+- Emptying a tank takes two taps now, and you can put everything back.
+- Bird Town has lots more nest boxes and feeders, the signs fit their words, and nothing you can pick is hiding under a tree.
+
+## 1.18.0: Dog’s Paradise, and a garden full of things to pick
+
+- There is a dog park now! Dog’s Paradise is on the lawn west of the Flower Garden, with jumps, weave poles, a tunnel, kennels, benches, water bowls, and tennis balls everywhere. The notice board tells you something new about dogs each time you go in.
+- Six new dogs come to play there: a Golden Retriever, a German Shepherd, a Dachshund, a Dalmatian, a Standard Poodle and an Australian Shepherd. Your other dogs visit the park too.
+- Forty-two new things to pick. Peaches, apricots, plums, Rainier cherries and grapes in the orchard. Carrots, radishes, potatoes, Walla Walla onions, corn, snap peas, tomatoes, zucchini, pumpkins, watermelons and asparagus in vegetable beds in the Farmyard and the Flower Garden.
+- Wild berries grow where they really grow: huckleberries, salmonberries, thimbleberries, salal, crowberries and more, out in the woods, the rainforest, the mountains and the tundra. And there are flowers to pick, from sunflowers and tulips to fireweed and lupines.
+- Some of them are poisonous, like baneberry, foxglove and daffodils. Every page says clearly whether it is food, and what to be careful of.
+- The Fruit Book is now the Garden Book, with shelves for fruit, berries, vegetables and flowers. Every new kind you pick unlocks a basket, a punnet, a crate or a jar of it for your tanks.
+
+## 1.17.0: Walk anywhere, or just tap where you want to go
+
+- Tap anywhere in the garden and you walk there all by yourself. A little ring shows where you are going.
+- Or put your thumb down anywhere on the screen, not just on the left, and slide it to steer.
+- On a computer, click to walk there, or hold the mouse down and drag to steer.
+
+## 1.16.0: A cottage your size, hats that fit, and a calmer horse
+
+- Your cottage has been rebuilt to fit you. The bed is a real bed, the door is a real door, and the bookshelf is only a little taller than you are. There is a fireplace now, with a fire in it.
+- Friends waiting at home walk round the bed instead of getting stuck on top of it.
+- Silly hats sit on top of the head now, between the ears, instead of balancing on the tips of them.
+- When your horse is walking with you, nothing pops up. Stop and stand still, and she comes up beside you with her shoulder to you, and a little RIDE? button appears.
+
+## 1.15.1: A new sign on the bookshelf
+
+- The bookshelf at home says Collections now, because it holds all four of your books — bugs, fish, friends and fruit.
+
+## 1.15.0: The Critter Compendium, fishing in the marsh, and Cookie
+
+- Your Bug Book has grown into the Critter Compendium. Open it and there are four books on the shelf — the Bug Book, the Fish Book, the Friends Book and the Fruit Book — each with how far you have got.
+- You can fish in the Cattail Marsh now. It had no water in it before, which is a funny sort of marsh. There are dark open pools between the cattails, with duckweed floating on them and seven fish to find.
+- The lava tube has a proper GO IN button, and it is on the map as a little dark arch. The footbridge is on the map too.
+- Only a honeybee dies after she stings you, because her stinger is barbed and stays in your skin. Every other bee and wasp flies off afterwards, and now they really do. Each one also tells you the true thing about her own sting — and a thatching ant has no stinger at all. That was a bite.
+- Each look-don’t-catch creature can be looked at once. After that she goes back to what she was doing.
+- Hybrid tanks hold 8 bugs and 6 fish, and fish tanks hold 8 rock-pool creatures. The sea grass, shells and treasure chest go down on the sand under the water. And crabs climb up onto the bank for a walk, because shore crabs and hermit crabs really do.
+- Thirteen new creatures in the Cherry Grove and the Bamboo Grove — including a butterfly that looks dipped in paint, a moth dressed as a wasp, a wasp that flies home with a blade of grass, a spider with six eyes, and a Japanese beetle, which really was found near Pasco.
+- There is only one Cookie. Wherever she is — walking with you, waiting at home, or visiting a habitat — that is the only place she is.
+
+## 1.14.0: Thirty-one new friends, seven new places, and a horse to ride
+
+- The garden has grown again, west this time, and there are seven more places in it.
+- Out past the desert are the Scablands — bare black rock, round potholes, and ripples in the ground the size of sand dunes. A flood made those. A real one, bigger than any river on Earth, and it happened here dozens of times.
+- South of that is the Oak Savanna, where every tree stands on its own with gold grass all round it, and each one throws its own island of shade.
+- Below the pond is the Cattail Marsh, with muskrat lodges, a boardwalk to stand on, and new fish — including a lamprey, which has no jaws at all and is older than trees.
+- There is a Bamboo Grove somebody planted and rather regretted, a Cherry Grove, a Bird Town full of nest boxes, and a Farmyard.
+- And up on Cloudtop Ridge there is a hole in the rock. It is a lava tube — a pipe left behind by a river of melted stone — and you can walk into it with a lantern. Wipe your boots on the brush first: people carry a sickness that kills bats in on their boots. Nothing grows in the dark down there, so everything the cave animals eat was carried in from outside, mostly by bats coming home. The bats are not visitors. They are the farmers.
+- Thirty-one new friends. Rabbits, squirrels, a turtle, a raccoon, a fox, deer, a bear, a moose, cows, sheep, chickens, ducks, an otter, a burrowing owl — and six little songbirds for Bird Town, four snakes, and five animals that live a very long way from here and whose pages say so: a giant panda, a koala, an ocelot, a red panda and an axolotl.
+- Two of the friends you never go near. The black bear and the moose are the first ones where the ring fills as you BACK AWAY, not as you creep closer. Walk towards them and it stops. That is the real rule, and now it is the game.
+- There is one venomous snake in Washington and she is here: a western rattlesnake, LOOK, DON’T CATCH, like the black widow.
+- You can ride a horse. Come round to her shoulder — never behind her, she cannot see you there — ask her person first, put a helmet on, and up you go. You cannot ride a cow or a deer or a moose, and their pages tell you exactly why. (People really did try it with moose. It did not work.)
+- Dogs chase squirrels now, and it is a game, not a hunt — the squirrel runs up a tree, stops halfway, turns round to face the dog and tells it off. Garter snakes chase frogs, and the frog always gets away.
+- Friends who meet each other do something together — two dogs bow at each other and bounce. And if you step into the stream, the fish scatter. Wade slowly and they let you come close.
+
+## 1.13.0: Six new places, berries, and friends that hunt
+
+- The garden has grown. There are six new places to walk to, and the map is nearly twice the size it was.
+- Go north and it gets colder: first the Spruce Taiga, full of narrow black spruces and fallen logs, and then past the very last tree into the Lichen Tundra, where the ground is a patchwork of grey-green lichen and the only willow lies flat so the wind cannot get it.
+- Go west and you climb Cloudtop Ridge — talus, snow patches that have not melted, and little alpine gardens tucked between the rocks. Over the far side is the Sagebrush Desert, and it is a cold desert, not a Sahara: silver sagebrush, bunchgrass with bare dirt between the clumps, black basalt and a cactus that only comes up to your ankle.
+- The reason the desert is there is the ridge. The sea is in the south-east, so the wet air comes off it, crosses the forest, climbs the mountains and drops its rain on the way up. What is left over is dry.
+- In the south-east corner, right by the sea, is the Mossy Rainforest, where every fallen log has a row of little trees growing along the top of it. And hidden inside the Whispering Woods there is a Golden Glade — a bright hole in a dark ceiling, with long grass, fireweed and one big fallen log.
+- Forty-eight new creatures live in the six new places, and a lot of the old ones turn out to live there too. There is a worm that spends its whole life inside a glacier, a fly with no wings that walks about on snow, a beetle that clicks itself into the air, a spider that changes colour to match her flower, and a water bear you can only find by squeezing a cushion of wet moss.
+- Two of the new ones are LOOK, DON’T CATCH — but not because they are dangerous. The ice worm and the ice crawler are both killed by a warm hand. You are the dangerous one.
+- There are berries in the orchard now: blackberries, raspberries, strawberries, red currants and gooseberries, all pickable, all with a decoration to unlock. And there is one you must never eat — bittersweet nightshade, which climbs up through the brambles and hangs its shiny red berries right where a currant would be.
+- Your friends hunt now. Every one of them goes after what it really eats and nothing else — a bat after moths, a hummingbird after gnats and spiders, a robin listening for a worm. Nothing is ever caught; it always gets away.
+- And your rule is kept. Friends never hunt friends. A cat that spots a hummingbird stops, sits down, and watches it instead.
+
+## 1.12.1: One you look at and leave alone
+
+- There is a black widow spider out on the Pebble Hills after dark, and she is the one creature in the whole garden you never catch. Your net will not take her, however hard you swing.
+- Walk up to her and the button says LOOK instead of NET. Tap it and she gets a card of her own with the real reason: never put your hand anywhere you cannot see. Lift the far edge of a rock, have a look, and put it back exactly how it was.
+- Meeting her is what opens her page in the Bug Book — it says Met instead of Caught — and the page tells you the true things about her, including that Washington has no brown recluse spiders at all.
+
+## 1.12.0: Fruit to pick, a footbridge, and twenty new bugs
+
+- You can pick fruit now! Walk up to a tree in the Apple Orchard or a bush in the Pebble Hills and the button turns into PICK. There are ten kinds — apples, cherries, pears, and five wild ones from the hills.
+- Every new kind of fruit you pick unlocks a decoration for your tanks. They are in the shop under "Picked, not bought", and you cannot buy them with sparkles — you have to go and find them.
+- There is a new Fruit tab in your book. Every fruit says whether it is good to eat, and two of them are not, so have a read before you nibble anything.
+- A wooden footbridge has been built near Shell Beach, where the river opens out into Gull Inlet. You can walk right across it instead of going all the way round, and you can fish off the side.
+- Twenty new bugs. Ten for the orchard, including a bee fly like a tiny flying teddy bear and a snakefly that rears its head up like a snake.
+- Ten more for the Pebble Hills, which were rather empty before — a Jerusalem cricket, a real Washington scorpion that glows under ultraviolet light, a windscorpion, and a beetle that stands on its head when it is frightened.
+
+## 1.11.1: Your friend really comes with you
+
+- When you ask a friend along there is no longer a copy of them left wandering about the garden — they properly come with you.
+- They follow you into the house now, and stay by you while you look at your books and your tanks.
+- When you ask a different friend along, the one who was with you goes and waits at your house instead of just disappearing. Up to eight friends can be pottering about indoors, and asking one back out again takes them out of the house.
+
+## 1.11.0: Everything Guin asked for
+
+- Cookie is in the game! She is an Alaskan Husky with a bandit mask, pointy ears and a curly tail, and she turns up in the garden, the meadow, the woods and the hills.
+- Your friends walk properly now — dogs trot with their legs swinging, cats stand up and pad along on all four paws, and parrots hop.
+- Silly hats! Open any friend in the Friends Book and give them a party hat, a crown, a wizard hat, silly antlers, a propeller beanie and eight more. They wear it everywhere.
+- You can have ten tanks now instead of six, and you can change a tank into a different kind whenever you like — tap "Type". It is free, and anything that cannot live in the new kind goes safely back to your books.
+- Cats really hate water and will not go near it, frogs love it and stay close to the pond, and cats cannot resist chasing a butterfly (they never, ever catch one).
+- There is a food chain now. A ladybug hunts aphids, a pike hunts minnows, a sea star hunts limpets, and every book page tells you what a creature hunts and what hunts it. But nothing is ever eaten in your garden — whoever is being chased always gets away.
+
+## 1.10.1: Getting rid of a tank
+
+- You can throw a tank away now. Open it, tap "Get rid of it", and it shows you a picture of that very tank and what is inside before it asks you if you are sure.
+- Nothing is ever lost: everything living in the tank goes straight back to your books, and every decoration you bought stays bought.
+- Your last tank cannot be thrown away, so you always have somewhere to keep things.
+
+## 1.10.0: Garden Friends
+
+- Twenty-two new animals live in the garden now: hummingbirds, frogs, bats, dogs, cats and parrots. You do not catch these ones — you make friends with them.
+- Walk up to one and a green button tells you the right way to say hello to that kind of animal. Then stand very still while the little heart fills up. Move about and it only slips back a bit, and nobody ever runs away for good.
+- Every friend gets a page in the new Friends Book, with a Good manners note telling you the real way to be kind and safe with that animal.
+- Tap "Ask them along" and a friend will follow you round the garden all day.
+- A brand new kind of tank: the Garden Habitat, a corner of the garden out under the sky where your friends come to visit. Eleven new things to buy for it, from a nectar feeder and a bird bath to a bat house, a dog kennel and a cat basket.
+
+## 1.9.2: Quieter water
+
+- The sea and the river were far too loud, and you could hear them all over the garden and even inside the house. Now they are much softer, and you only hear them when you are close to the water.
+- Indoors it is properly cosy: just the fire, and the rain on the roof if it is raining.
+
+## 1.9.1: Rock-pool creatures need water
+
+- Crabs, sea stars, urchins, limpets, periwinkles and sea slugs need water to live in, so now they can only go in a fish tank or a hybrid tank. They settle on the sand at the bottom and potter about.
+- A terrarium will politely say no if you try to put one in, and the Bug Book tells you which tank each creature needs.
+
+## 1.9.0: Music, settings and a friend pass
+
+- There is music now, and the garden makes its own sounds: birds in the morning, crickets after dark, frogs by the pond, the river burbling and waves on the beach.
+- A new Settings button lets you turn the music, the garden sounds and the beeps up and down on their own.
+- A friend can tap "Let a friend play" on the title screen for a little visit. They get their own garden to mess about in, and yours is kept completely safe.
+- Lots of new things for your tanks: sea plants and coral for fish, a rock pool with a starfish for the hybrid tanks, a fairy house, a teacup, a driftwood branch and more.
+- The "start a brand new garden" button has moved into Settings and now asks you twice, so nobody can wipe your garden by accident.
+
+## 1.8.0: Rivers, the beach and rock pools
+
+- The garden is twice as big! A stream starts up in the hills, grows into a river, and opens into Gull Inlet where it meets the sea.
+- Shell Beach and The Tidepools are past the inlet. You can wade into the rock pools and net hermit crabs, sea stars, urchins and sea slugs.
+- 15 new fish, each in its own kind of water, and 20 new creatures to find.
+
+## 1.7.0: Lots more bugs
+
+- 34 new bugs to find, including worms, centipedes, millipedes, lacewings, cicadas, lanternflies and the beautiful Picasso bug.
