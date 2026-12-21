@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.144.1';
+  GG.VERSION = '1.145.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.145.0', title: 'Squash, bend, twist or stretch?',
+      lines: [
+        'A new table in the garden: the shape tray, with a sponge, play dough, pipe cleaners, a plastic ruler, a wet sock, paper strips, a hair tie, a rubber glove and a pebble.',
+        'Each day there are three puzzles. Some ask how a thing is changing shape: squashing, bending, twisting or stretching. Others ask what happens when you let go: does it go back, stay in its new shape, or not change at all? Then watch it happen.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about changing shape. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.144.1', title: 'Bigger words, part five',
       lines: [

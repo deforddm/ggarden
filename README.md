@@ -2638,6 +2638,16 @@ checks something happens.
   two-word bucket names on two lines (the stream bank was clipped at the
   right edge). Tests: the cards' own tests (tests181/soil, 19680, 19700,
   19720, 19740), pictures checked.
+* **Squash, bend, twist or stretch? (v1.145.0)** - `src/game/shapechange.js`
+  (`GG.ShapeChange`, on `GG.pickTable`, save key and card `shapechange`):
+  a table with a shape tray, in the garden's 72nd table slot. Fourteen
+  puzzles: eight ask how a thing changes shape (two each of squashing,
+  bending, twisting and stretching), six what happens on letting go (goes
+  back, stays changed, or never changes: the pebble); each day three,
+  with both kinds. Yellow arrows show her hands. Eight questions, one a
+  day, and seven facts in the notebook under Materials. Facts from Oak
+  National Academy KS1 (Changing shape: plan and do; Changing shape:
+  review). Test: `tests19750/shapechange.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

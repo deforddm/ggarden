@@ -1530,6 +1530,23 @@
       <footer><button class="btn primary grow" data-close="screen-flowerdye">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.145: squash, bend, twist or stretch (src/game/shapechange.js fills it) -->
+  <div class="panel hidden" id="screen-shapechange">
+    <div class="sheet">
+      <header><h2>Squash, bend, twist or stretch?</h2><button class="x" data-close="screen-shapechange">&times;</button></header>
+      <div class="body">
+        <canvas id="sc-stage" width="600" height="400"></canvas>
+        <div id="sc-say"></div>
+        <div id="sc-guess" class="hidden"></div>
+        <div id="sc-pick" class="hidden"></div>
+        <div id="sc-acts"></div>
+        <div class="note" id="sc-note"></div>
+        <div class="favhead">Shape tray</div>
+        <ul id="sc-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-shapechange">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2614,6 +2631,7 @@
   <script src="src/game/lightsrc.js"></script>
   <script src="src/game/forcekind.js"></script>
   <script src="src/game/flowerdye.js"></script>
+  <script src="src/game/shapechange.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
