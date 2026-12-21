@@ -395,7 +395,13 @@
     while (st.job < WARM_JOBS.length) {
       var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
       var far = kind === 'farW2' || kind === 'farW2b' || kind === 'farW3', edge = kind === 'farW2' ? 120 : 240;
+      /* (v1.142.1) each list's ring of spots and the props it looks at are
+         made in a moment of their own, before its first answers */
+      if (st.ready !== st.job && done > 0) return true;
+      var hadRing = st.ring === st.job;
       var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : far ? GG.fartherRing() : GG.farRing();
+      if (!hadRing) { st.ring = st.job; return true; }
+      if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, far && kind !== 'farW2' ? TB_OKB4 : undefined); return true; }
       var lo = 0, hi = R.n;
       if (kind === 'ringW') { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
       if (st.i < lo) st.i = lo;

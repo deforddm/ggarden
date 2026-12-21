@@ -1798,6 +1798,7 @@
   /* ---------- loop ---------- */
   var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
   var _findT = 0;   // v1.139.1: frames since the last place worked out in the garden
+  var _warmedHere = false;   // v1.142.1: every spot answered ahead (until the props change, when it is not set again: GG.warmSpots then starts afresh by itself)
   function loop(now) {
     requestAnimationFrame(loop);
     /* v1.93.1: a screen that refreshes 120 times a second (or more) asks
@@ -1881,10 +1882,17 @@
        stands exactly where it would have. Each is ready as soon as it is
        found, instead of waiting its own turn (up to half a minute or more
        for the newest, now that there are so many). */
-    if (!paused && scene === 'world' && _spare && GG.prefindStations && (GG._prefound | 0) < GG.STATIONS.length && ++_findT >= 4) {
-      _findT = 0;
-      GG.prefindStations();
-      if (GG.readyPrefound) GG.readyPrefound();
+    /* v1.142.1: and on the frames between, the spots the tables search are
+       answered ahead, a few ms at a time (GG.warmSpots, as on the title),
+       so no table's look makes one frame in the garden slow */
+    if (!paused && scene === 'world' && _spare && GG.prefindStations && (GG._prefound | 0) < GG.STATIONS.length) {
+      if (++_findT >= 4) {
+        _findT = 0;
+        GG.prefindStations();
+        if (GG.readyPrefound) GG.readyPrefound();
+      } else if (GG.warmSpots && GG.World && !_warmedHere) {
+        if (!GG.warmSpots(GG.World, 400, 4)) _warmedHere = true;
+      }
     }
 
     setText($('chip-time'), (GG.view.cssW < 400 ? '' : 'Day ' + GG.Time.day + ' · ') + GG.Time.label() +

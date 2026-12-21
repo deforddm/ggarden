@@ -5382,7 +5382,11 @@ var now=ms&&typeof performance!=='undefined'&&performance.now?function(){return 
 while(st.job<WARM_JOBS.length){
 var kind=WARM_JOBS[st.job],L=KN[kind]||(KN[kind]=[]),still=null;
 var far=kind==='farW2'||kind==='farW2b'||kind==='farW3',edge=kind==='farW2'?120:240;
+if(st.ready!==st.job&&done>0)return true;
+var hadRing=st.ring===st.job;
 var R=kind==='ringW'?GG.houseRing():kind==='outerW'?GG.outerRing():kind==='farW'?GG.farRing():kind==='farW3'?GG.farthestRing():far?GG.fartherRing():GG.farRing();
+if(!hadRing){st.ring=st.job;return true;}
+if(st.ready!==st.job){st.ready=st.job;GG.spotStillFn(W,kind==='farW2'||far?2:true,far&&kind!=='farW2'?TB_OKB4:undefined);return true;}
 var lo=0,hi=R.n;
 if(kind==='ringW'){var sp=GG.ringSpan(R,360,1100);lo=sp[0];hi=sp[1];}
 if(st.i<lo)st.i=lo;
@@ -7303,8 +7307,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.142.0';
+GG.VERSION='1.142.1';
 GG.CHANGELOG=[
+{
+v:'1.142.1',title:'A smoother first minute',
+lines:[
+'When she goes into the garden straight from the title, the game works out where the rest of the things to do stand, one every few moments. The tables further out each had thousands of spots to look at in one go, and the garden could stutter.',
+'Now, in the moments between, those spots are looked at a few hundred at a time beforehand, just as on the title. Every table is ready just as soon, in exactly the same place.'
+]
+},
 {
 v:'1.142.0',title:'Shines or reflects?',
 lines:[
@@ -93775,6 +93786,7 @@ function(){return!!(GG.prefindStations&&GG.prefindStations());}
 ];
 var _workAvg=8;
 var _findT=0;
+var _warmedHere=false;
 function loop(now){
 requestAnimationFrame(loop);
 var _gap=now-lastTime;
@@ -93821,10 +93833,14 @@ var pdx=lastCamX===null?0:cam.x-lastCamX,pdy=lastCamY===null?0:cam.y-lastCamY;
 lastCamX=cam.x;lastCamY=cam.y;
 GG.World.prewarm(cam,GG.view.w,GG.view.h,pdx,pdy);
 }
-if(!paused&&scene==='world'&&_spare&&GG.prefindStations&&(GG._prefound|0)<GG.STATIONS.length&&++_findT>=4){
+if(!paused&&scene==='world'&&_spare&&GG.prefindStations&&(GG._prefound|0)<GG.STATIONS.length){
+if(++_findT>=4){
 _findT=0;
 GG.prefindStations();
 if(GG.readyPrefound)GG.readyPrefound();
+}else if(GG.warmSpots&&GG.World&&!_warmedHere){
+if(!GG.warmSpots(GG.World,400,4))_warmedHere=true;
+}
 }
 setText($('chip-time'),(GG.view.cssW<400?'':'Day '+GG.Time.day+' · ')+GG.Time.label()+
 (GG.Time.rain?' ☔':(GG.Time.snow?' ❄':'')));

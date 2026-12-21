@@ -2586,6 +2586,15 @@ checks something happens.
   `ls-`, in the notebook's light and sound topic. Sources in the file (Oak
   National Academy KS2 Light sources and light reflectors; Light sources).
   `tests19700/lightsrc.js` (outside the repo).
+* **A smoother first minute (v1.142.1)** - in the garden, while tables
+  are still being found (v1.139.1), the frames between their looks each run
+  a moment of `GG.warmSpots(W, 400, 4)` until it has answered every list, so
+  the far tables find their spots ready. `GG.warmSpots` also now makes each
+  list's ring of spots, and then its rules (the props it looks at), in
+  moments of their own before its first answers. From a 0.5 s title the
+  slowest look from the soak test on went from 30 to 52 ms in the harness to
+  about 3 ms, all ready on the same frame, every spot the same
+  (`tests19710/gardenwarm.js`, outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

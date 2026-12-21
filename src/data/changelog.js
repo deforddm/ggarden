@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.142.0';
+  GG.VERSION = '1.142.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.142.1', title: 'A smoother first minute',
+      lines: [
+        'When she goes into the garden straight from the title, the game works out where the rest of the things to do stand, one every few moments. The tables further out each had thousands of spots to look at in one go, and the garden could stutter.',
+        'Now, in the moments between, those spots are looked at a few hundred at a time beforehand, just as on the title. Every table is ready just as soon, in exactly the same place.'
+      ]
+    },
     {
       v: '1.142.0', title: 'Shines or reflects?',
       lines: [
