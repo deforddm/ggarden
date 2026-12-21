@@ -3043,3 +3043,19 @@ ul.tips li{margin-bottom:3px}
 #sb-note{margin:0 2px 8px}
 #sb-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #sb-facts li{margin-bottom:4px}
+#br-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d8eef8;-webkit-user-select:none;user-select:none}
+#br-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#br-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#br-guess .btn{flex:1 1 30%}
+#br-guess .btn.wide{flex:1 1 100%}
+#br-guess .btn.half{flex:1 1 40%}
+#br-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#br-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#br-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#br-pick .btn{flex:1 1 100%}
+#br-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#br-acts{display:flex;gap:6px;margin:2px 0 10px}
+#br-acts .btn{flex:1 1 0}
+#br-note{margin:0 2px 8px}
+#br-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#br-facts li{margin-bottom:4px}

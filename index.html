@@ -1836,6 +1836,23 @@
       <footer><button class="btn primary grow" data-close="screen-skybodies">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.163: which kind of bridge? (src/game/bridges.js fills it) -->
+  <div class="panel hidden" id="screen-bridges">
+    <div class="sheet">
+      <header><h2>Which kind of bridge?</h2><button class="x" data-close="screen-bridges">&times;</button></header>
+      <div class="body">
+        <canvas id="br-stage" width="600" height="400"></canvas>
+        <div id="br-say"></div>
+        <div id="br-guess" class="hidden"></div>
+        <div id="br-pick" class="hidden"></div>
+        <div id="br-acts"></div>
+        <div class="note" id="br-note"></div>
+        <div class="favhead">Bridge kinds</div>
+        <ul id="br-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-bridges">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2938,6 +2955,7 @@
   <script src="src/game/renew.js"></script>
   <script src="src/game/earthlayers.js"></script>
   <script src="src/game/skybodies.js"></script>
+  <script src="src/game/bridges.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

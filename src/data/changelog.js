@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.162.1';
+  GG.VERSION = '1.163.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.163.0', title: 'Which kind of bridge?',
+      lines: [
+        'A new table in the garden: a model of a river, ready for a bridge.',
+        'Each day three cards come up: Tarr Steps, the Sydney Harbour Bridge, the Pont du Gard, the Golden Gate Bridge, the Millau Viaduct and more. Say whether each is a beam, an arch, a suspension or a cable-stayed bridge, then watch it being built from both banks, see something cross it, and see where its weight goes.'
+      ]
+    },
     {
       v: '1.162.1', title: 'Less to do each frame',
       lines: [

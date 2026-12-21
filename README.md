@@ -3061,6 +3061,21 @@ checks something happens.
   frames), so every stamp is the very same number as before. Making the list
   takes about 9 microseconds a frame instead of 22 to 36 on a computer.
   Test: `tests20110/stampsame.js` (outside the repo).
+* **Which kind of bridge? (v1.163.0)** - `src/game/bridges.js`
+  (`GG.Bridges`, on `GG.pickTable`, save key and card `bridges`): a model
+  river in the garden's 90th table slot. Twelve cards, three each for beam
+  bridges (a log over a stream, Tarr Steps, a deck on piers), arch bridges
+  (the Sydney Harbour Bridge, the Pont du Gard, a stone arch), suspension
+  bridges (the Golden Gate Bridge and two described ones) and cable-stayed
+  bridges (the Queensferry Crossing, the Millau Viaduct, a fan of cables);
+  each day three, never all one answer. The bridge is built from both banks
+  at once, a car (or a walker, or water) crosses it, and orange arrows show
+  where its weight goes. Eight questions, one a day, and eleven facts in the
+  notebook under Forces and magnets. Facts from PBS (Building Big, NOVA),
+  Historic England and Exmoor National Park (Tarr Steps), the Institution
+  of Civil Engineers (Sydney Harbour Bridge, Queensferry Crossing, Millau
+  Viaduct), pontdugard.fr and goldengate.org. Test:
+  `tests20120/bridges.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
