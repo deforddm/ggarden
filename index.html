@@ -1496,6 +1496,23 @@
       <footer><button class="btn primary grow" data-close="screen-lightsrc">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.143: which force is it (src/game/forcekind.js fills it) -->
+  <div class="panel hidden" id="screen-forcekind">
+    <div class="sheet">
+      <header><h2>Which force is it?</h2><button class="x" data-close="screen-forcekind">&times;</button></header>
+      <div class="body">
+        <canvas id="fk-stage" width="600" height="400"></canvas>
+        <div id="fk-say"></div>
+        <div id="fk-guess" class="hidden"></div>
+        <div id="fk-pick" class="hidden"></div>
+        <div id="fk-acts"></div>
+        <div class="note" id="fk-note"></div>
+        <div class="favhead">Force finder</div>
+        <ul id="fk-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-forcekind">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2578,6 +2595,7 @@
   <script src="src/game/rocktypes.js"></script>
   <script src="src/game/bloodtrip.js"></script>
   <script src="src/game/lightsrc.js"></script>
+  <script src="src/game/forcekind.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

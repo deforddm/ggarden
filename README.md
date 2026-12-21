@@ -2595,6 +2595,18 @@ checks something happens.
   slowest look from the soak test on went from 30 to 52 ms in the harness to
   about 3 ms, all ready on the same frame, every spot the same
   (`tests19710/gardenwarm.js`, outside the repo).
+* **Which force is it? (v1.143.0)** - `src/game/forcekind.js`
+  (`GG.ForceKind`, on `GG.pickTable`, save key and card `forcekind`):
+  a table with a force finder, in the garden's 70th table slot. Each day
+  three of twelve pictures (three each for gravity, friction, air
+  resistance and water resistance, never all one force) show one at a
+  time; she picks the force, then the picture plays with the force as a
+  yellow arrow and the movement as a dashed white one. Eight questions,
+  one a day, and seven facts in the notebook under Forces and magnets.
+  Facts from Oak National Academy (KS2 forces: Introduction to gravity,
+  Friction, Air resistance, Water resistance, What are contact forces?)
+  and Wellcome Explorify (Forces: tackle the tricky bits). Test:
+  `tests19720/forcekind.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

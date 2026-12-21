@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.142.1';
+  GG.VERSION = '1.143.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.143.0', title: 'Which force is it?',
+      lines: [
+        'A new table in the garden: the force finder, a little board with a picture on it. Each day three pictures show, one at a time: a falling apple, a thrown ball, rain, a parachute, a bike ride, two pieces of paper, a swimmer, a sailing boat, running in a pool, bike brakes, rubbing hands or an icy path.',
+        'Say which force is at work: gravity, friction, air resistance or water resistance. Then watch the picture move, with the force drawn as a yellow arrow and the way things move as a dashed one.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about forces. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.142.1', title: 'A smoother first minute',
       lines: [
