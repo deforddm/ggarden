@@ -2822,6 +2822,13 @@ checks something happens.
   measure the weather?; How we measure temperature; How we measure
   rainfall; How wind speeds are measured). Test: `tests19900/gauges.js`
   (outside the repo).
+* **Go from the short list too (v1.152.1)** - `src/main.js` (`showNews`,
+  `goButton`): out in the garden, each row of the What's new card's short
+  list ("Also new since you last played") that is a thing to do, found by
+  its card's title, ends with a green Go button (`.newsgo2`), which does
+  what Go there does. The row's own text stays its first child. Test:
+  `tests19910/newsgo2.js` (outside the repo); `tests1991/news.js` reads
+  each row's first child.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

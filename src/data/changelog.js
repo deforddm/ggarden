@@ -11,9 +11,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.152.0';
+  GG.VERSION = '1.152.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.152.1', title: 'Go from the short list too',
+      lines: [
+        'After a long time away, the What\u2019s new card shows the three newest things in full and lists the rest underneath. Now every new thing to do in that list has its own green Go button too, so you can walk straight to any of them.'
+      ]
+    },
     {
       v: '1.152.0', title: 'Which instrument?',
       lines: [

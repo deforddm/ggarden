@@ -309,6 +309,10 @@ ul.tips li{margin-bottom:3px}
 #news-more{margin-top:10px;width:100%}
 /* v1.151.1: Go there, under a new thing to do */
 .newsgo{display:block;width:auto;margin:2px 0 8px auto;padding:6px 16px}
+/* v1.152.1: a little Go on each row of the short list */
+.newsbrief.withgo{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.newsgo2{flex:0 0 auto;min-width:52px;min-height:40px;padding:8px 12px;border:none;border-radius:12px;background:#5aa63a;color:#fff;font-family:var(--display);font-weight:800;font-size:15px;line-height:1;box-shadow:0 2px 0 #3f7a28;cursor:pointer}
+.newsgo2:active{transform:translateY(2px);box-shadow:none}
 #title-card .btn#btn-guest{background:var(--gloss),linear-gradient(#f4efff,#dccfff);box-shadow:0 4px 0 #a88fe0,0 7px 14px rgba(80,50,160,.18);color:#4a2f9a}
 .tag.wet{background:#dff0f6;color:#2a6a86}
 

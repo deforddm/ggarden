@@ -184,6 +184,9 @@ ul.tips li{margin-bottom:3px}
 .newsbrief.quiet{color:var(--ink2);font-style:italic;border-bottom:0}
 #news-more{margin-top:10px;width:100%}
 .newsgo{display:block;width:auto;margin:2px 0 8px auto;padding:6px 16px}
+.newsbrief.withgo{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.newsgo2{flex:0 0 auto;min-width:52px;min-height:40px;padding:8px 12px;border:none;border-radius:12px;background:#5aa63a;color:#fff;font-family:var(--display);font-weight:800;font-size:15px;line-height:1;box-shadow:0 2px 0 #3f7a28;cursor:pointer}
+.newsgo2:active{transform:translateY(2px);box-shadow:none}
 #title-card .btn#btn-guest{background:var(--gloss),linear-gradient(#f4efff,#dccfff);box-shadow:0 4px 0 #a88fe0,0 7px 14px rgba(80,50,160,.18);color:#4a2f9a}
 .tag.wet{background:#dff0f6;color:#2a6a86}
 #btn-friend{pointer-events:auto;position:absolute;right:calc(30px + env(safe-area-inset-right));bottom:calc(224px + env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.9) 0,rgba(255,255,255,.3) 18%,rgba(255,255,255,0) 34%), linear-gradient(#c6f7b8,#4cbc45);color:#0f3d0f;font-family:var(--display);font-weight:700;font-size:14px;line-height:1.05;box-shadow:0 5px 0 #2e8a2b,0 10px 18px rgba(0,0,0,.3);transition:transform .06s,box-shadow .06s}
@@ -6083,8 +6086,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.152.0';
+GG.VERSION='1.152.1';
 GG.CHANGELOG=[
+{
+v:'1.152.1',title:'Go from the short list too',
+lines:[
+'After a long time away, the What\u2019s new card shows the three newest things in full and lists the rest underneath. Now every new thing to do in that list has its own green Go button too, so you can walk straight to any of them.'
+]
+},
 {
 v:'1.152.0',title:'Which instrument?',
 lines:[
@@ -96004,17 +96013,20 @@ var d=GG.el('div','newsline');
 d.innerHTML='<b>&#10022;</b> '+l;
 body.appendChild(d);
 });
+var go=goButton(e,'btn small newsgo','Go there');
+if(go)body.appendChild(go);
+}
+function goButton(e,cls,text){
 var k=String(e.v).split('.')[2]==='0'&&inGarden?stationFor(e.title):null;
-if(k&&GG.Today&&GG.Today.goWhenReady){
-var go=GG.el('button','btn small newsgo','Go there');
+if(!k||!GG.Today||!GG.Today.goWhenReady)return null;
+var go=GG.el('button',cls,text);
 go.setAttribute('aria-label','Walk to '+e.title);
 go.addEventListener('click',function(){
 GG.Sfx.click();
 GG.UI.close('screen-news');
 GG.Today.goWhenReady(k);
 });
-body.appendChild(go);
-}
+return go;
 }
 if(entries.length<=NEWS_FULL+1){entries.forEach(full);}
 else{
@@ -96028,7 +96040,10 @@ box.appendChild(GG.el('div','newsver','Also new since you last played'));
 entries.forEach(function(e){
 if(shown.indexOf(e)>=0)return;
 if(!isNew(e)){small++;return;}
-box.appendChild(GG.el('div','newsbrief','Version '+e.v.replace(/\.0$/,'')+' \u00b7 '+e.title));
+var row=GG.el('div','newsbrief','Version '+e.v.replace(/\.0$/,'')+' \u00b7 '+e.title);
+var go2=goButton(e,'newsgo2','Go');
+if(go2){row.classList.add('withgo');row.appendChild(go2);}
+box.appendChild(row);
 });
 if(small)box.appendChild(GG.el('div','newsbrief quiet',
 'and '+small+(small===1?' speed-up or fix':' speed-ups and fixes')));

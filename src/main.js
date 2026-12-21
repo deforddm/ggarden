@@ -2241,17 +2241,21 @@
         body.appendChild(d);
       });
       /* v1.151.1: a new thing to do gets a Go there button, out in the garden */
+      var go = goButton(e, 'btn small newsgo', 'Go there');
+      if (go) body.appendChild(go);
+    }
+    /* v1.152.1: and so does each one in the short list of the rest */
+    function goButton(e, cls, text) {
       var k = String(e.v).split('.')[2] === '0' && inGarden ? stationFor(e.title) : null;
-      if (k && GG.Today && GG.Today.goWhenReady) {
-        var go = GG.el('button', 'btn small newsgo', 'Go there');
-        go.setAttribute('aria-label', 'Walk to ' + e.title);
-        go.addEventListener('click', function () {
-          GG.Sfx.click();
-          GG.UI.close('screen-news');
-          GG.Today.goWhenReady(k);
-        });
-        body.appendChild(go);
-      }
+      if (!k || !GG.Today || !GG.Today.goWhenReady) return null;
+      var go = GG.el('button', cls, text);
+      go.setAttribute('aria-label', 'Walk to ' + e.title);
+      go.addEventListener('click', function () {
+        GG.Sfx.click();
+        GG.UI.close('screen-news');
+        GG.Today.goWhenReady(k);
+      });
+      return go;
     }
     /* v1.66.1: after a long gap, three in full and a short list of the rest.
        v1.99.1: the three in full are the newest new things (the versions
@@ -2271,7 +2275,10 @@
       entries.forEach(function (e) {
         if (shown.indexOf(e) >= 0) return;
         if (!isNew(e)) { small++; return; }
-        box.appendChild(GG.el('div', 'newsbrief', 'Version ' + e.v.replace(/\.0$/, '') + ' \u00b7 ' + e.title));
+        var row = GG.el('div', 'newsbrief', 'Version ' + e.v.replace(/\.0$/, '') + ' \u00b7 ' + e.title);
+        var go2 = goButton(e, 'newsgo2', 'Go');
+        if (go2) { row.classList.add('withgo'); row.appendChild(go2); }
+        box.appendChild(row);
       });
       if (small) box.appendChild(GG.el('div', 'newsbrief quiet',
         'and ' + small + (small === 1 ? ' speed-up or fix' : ' speed-ups and fixes')));
