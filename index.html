@@ -1241,6 +1241,23 @@
       <footer><button class="btn primary grow" data-close="screen-wherelive">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.128: alive, dead or never alive (src/game/living.js fills it) -->
+  <div class="panel hidden" id="screen-livingthings">
+    <div class="sheet">
+      <header><h2>Alive, Dead or Never Alive?</h2><button class="x" data-close="screen-livingthings">&times;</button></header>
+      <div class="body">
+        <canvas id="al-stage" width="600" height="400"></canvas>
+        <div id="al-say"></div>
+        <div id="al-guess" class="hidden"></div>
+        <div id="al-pick" class="hidden"></div>
+        <div id="al-acts"></div>
+        <div class="note" id="al-note"></div>
+        <div class="favhead">Alive, dead or never alive?</div>
+        <ul id="al-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-livingthings">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2308,6 +2325,7 @@
   <script src="src/game/fossil.js"></script>
   <script src="src/game/plantneeds.js"></script>
   <script src="src/game/wherelive.js"></script>
+  <script src="src/game/living.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

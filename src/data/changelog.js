@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.127.1';
+  GG.VERSION = '1.128.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.128.0', title: 'Alive, dead or never alive?',
+      lines: [
+        'Far to the north-west of your house, at the edge of the Spruce Taiga, there is a table with a tray and three sorting boxes: alive, dead and never alive.',
+        'Every day three things come up on the tray, one for each box: a rabbit, a dandelion, an earthworm or some cress; fallen leaves, old bones or a fallen log; a teddy, a bicycle, an escalator or a wind-up toy ladybird. Say which box each one goes in, and watch it slide across. Careful: some things move but have never been alive, and some living things hardly seem to move at all.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about living things, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.127.1', title: 'A smaller game, part eight',
       lines: [

@@ -2277,6 +2277,15 @@ checks something happens.
   `HISTORY.md` (180 entries, 551 lines; the entries keep their version and
   title, with `lines: []`, so the What's new card still counts and lists
   them). The single-file build is about 105 KB smaller.
+* **Alive, dead or never alive? (v1.128.0)** - `src/game/living.js`
+  (`GG.Living`, on `GG.pickTable`, save key and card `livingthings`):
+  eleven things (four alive, three dead, four never alive), three a day,
+  one for each box, and each slides into its box. Seed-7 world
+  -1280,-1520, at the edge of the Spruce Taiga, worked out at 1695 garden
+  frames. +1 a day's three, +1 when all three were right, +1 for one
+  question a day (seven). Card ids `al-`, in the notebook's animals topic.
+  Sources in the file (Oak National Academy). `tests19430/living.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
