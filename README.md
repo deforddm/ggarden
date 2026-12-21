@@ -2799,6 +2799,15 @@ checks something happens.
   river rocks round, 2014), the National Snow and Ice Data Center (frost
   wedging) and Earle's Physical Geology (BCcampus). Test:
   `tests19880/erosion.js` (outside the repo).
+* **Go there from What's new (v1.151.1)** - `src/main.js` (`showNews`,
+  `stationFor`): out in the garden, each new version (x.y.0) shown in full
+  on the What's new card gets a Go there button when a thing to do's card
+  (`screen-<key>`) has the version's title as its heading. A tap closes
+  the card and calls `GG.Today.goWhenReady` (`src/ui/today.js`), which
+  starts `guideTo` at once if the place is known, or waits for it
+  (`pendStep`, from `tick`: called off by her own walking or tapping,
+  going indoors, or after a minute). From the title the card has no
+  buttons. Test: `tests19890/newsgo.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

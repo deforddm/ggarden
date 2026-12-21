@@ -11,9 +11,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.151.0';
+  GG.VERSION = '1.151.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.151.1', title: 'Go there from What\u2019s new',
+      lines: [
+        'When the garden has grown and the card says what is new, each new thing to do on it now has a Go there button. Tap it and you walk all the way there, round the water and the trees, just like Go on the list of things to do.',
+        'If its place is still being worked out in your first few seconds back in the garden, you set off as soon as it is ready. Move or tap anywhere to stop.'
+      ]
+    },
     {
       v: '1.151.0', title: 'What wore it away?',
       lines: [

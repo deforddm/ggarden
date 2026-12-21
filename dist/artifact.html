@@ -183,6 +183,7 @@ ul.tips li{margin-bottom:3px}
 .newsbrief{font-size:13.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06)}
 .newsbrief.quiet{color:var(--ink2);font-style:italic;border-bottom:0}
 #news-more{margin-top:10px;width:100%}
+.newsgo{display:block;width:auto;margin:2px 0 8px auto;padding:6px 16px}
 #title-card .btn#btn-guest{background:var(--gloss),linear-gradient(#f4efff,#dccfff);box-shadow:0 4px 0 #a88fe0,0 7px 14px rgba(80,50,160,.18);color:#4a2f9a}
 .tag.wet{background:#dff0f6;color:#2a6a86}
 #btn-friend{pointer-events:auto;position:absolute;right:calc(30px + env(safe-area-inset-right));bottom:calc(224px + env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.9) 0,rgba(255,255,255,.3) 18%,rgba(255,255,255,0) 34%), linear-gradient(#c6f7b8,#4cbc45);color:#0f3d0f;font-family:var(--display);font-weight:700;font-size:14px;line-height:1.05;box-shadow:0 5px 0 #2e8a2b,0 10px 18px rgba(0,0,0,.3);transition:transform .06s,box-shadow .06s}
@@ -6044,8 +6045,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.151.0';
+GG.VERSION='1.151.1';
 GG.CHANGELOG=[
+{
+v:'1.151.1',title:'Go there from What\u2019s new',
+lines:[
+'When the garden has grown and the card says what is new, each new thing to do on it now has a Go there button. Tap it and you walk all the way there, round the water and the trees, just like Go on the list of things to do.',
+'If its place is still being worked out in your first few seconds back in the garden, you set off as soon as it is ready. Move or tap anywhere to stop.'
+]
+},
 {
 v:'1.151.0',title:'What wore it away?',
 lines:[
@@ -92730,6 +92738,7 @@ return L;
 days:function(k){return(this.log().n[k])|0;},
 badge:function(k){return levelOf(this.days(k));},
 tick:function(dt){
+if(this._pend)this.pendStep();
 if(this._go)this.goStep();
 this._t=(this._t||0)+dt;
 if(this._t<1.5)return;
@@ -92850,6 +92859,38 @@ var f=S.front();
 this._go={k:k,x:f.x,y:f.y,pts:this.route(P.x,P.y,f.x,f.y),i:0,leg:null,stuck:0,f:GG.frameNo|0};
 if(!this._go.pts){this._go=null;GG.UI.toast(NOWAY,4200);return false;}
 return true;
+},
+goWhenReady:function(k){
+var S=GG[k],nm=nameOf(k)||'it';
+this._pend=null;
+if(!S||!S.spotReady)return false;
+if(GG.debugScene&&GG.debugScene()!=='world'){GG.UI.toast(INSIDE,3600);return false;}
+if(S.spotReady()){
+if(!this.guideTo(k))return false;
+GG.UI.toast('Off to '+nm+'! Move or tap anywhere to stop.',3600);
+return true;
+}
+this._pend={k:k,f:GG.frameNo|0,n:0};
+GG.UI.toast('Finding the way to '+nm+'\u2026',2600);
+return true;
+},
+pending:function(){return this._pend?this._pend.k:null;},
+pendStep:function(){
+var Pd=this._pend,I=GG.Input,f=GG.frameNo|0;
+if(!Pd||!I)return;
+if(f-Pd.f>5){this._pend=null;return;}
+Pd.f=f;
+var keyed=false;
+for(var kk in I.keys)if(I.keys[kk])keyed=true;
+if((I.stick&&I.stick.active)||keyed||I.moveTarget){this._pend=null;return;}
+if(GG.UI&&GG.UI.anyOpen&&GG.UI.anyOpen())return;
+if(++Pd.n>3600){this._pend=null;return;}
+var S=GG[Pd.k];
+if(S&&S.spotReady&&S.spotReady()){
+var k=Pd.k;
+this._pend=null;
+if(this.guideTo(k))GG.UI.toast('Off to '+(nameOf(k)||'it')+'! Move or tap anywhere to stop.',3600);
+}
 },
 going:function(){return this._go?this._go.k:null;},
 stopGoing:function(){this._go=null;},
@@ -95562,12 +95603,25 @@ yes.addEventListener(ev,armStop);
 yes.addEventListener('click',function(e){e.preventDefault();});
 }
 var NEWS_FULL=3;
+var _newsKeys=null;
+function newsKey(t){return String(t).toLowerCase().replace(/\u2019/g,"'").replace(/\s+/g,' ').trim();}
+function stationFor(title){
+if(!_newsKeys){
+_newsKeys={};
+(GG.STATIONS||[]).forEach(function(k){
+var p=$('screen-'+k.toLowerCase()),h=p&&p.querySelector('h2');
+if(h&&h.textContent)_newsKeys[newsKey(h.textContent)]=k;
+});
+}
+return _newsKeys[newsKey(title)]||null;
+}
 function showNews(entries,manual){
 if(!entries||!entries.length){
 if(manual)GG.UI.toast('You are on the newest version');
 return;
 }
 $('news-title').textContent=manual?'What\u2019s new':'The garden has grown!';
+var inGarden=GG.debugScene&&GG.debugScene()==='world';
 var body=$('news-body');
 body.innerHTML='';
 function full(e){
@@ -95577,6 +95631,17 @@ var d=GG.el('div','newsline');
 d.innerHTML='<b>&#10022;</b> '+l;
 body.appendChild(d);
 });
+var k=String(e.v).split('.')[2]==='0'&&inGarden?stationFor(e.title):null;
+if(k&&GG.Today&&GG.Today.goWhenReady){
+var go=GG.el('button','btn small newsgo','Go there');
+go.setAttribute('aria-label','Walk to '+e.title);
+go.addEventListener('click',function(){
+GG.Sfx.click();
+GG.UI.close('screen-news');
+GG.Today.goWhenReady(k);
+});
+body.appendChild(go);
+}
 }
 if(entries.length<=NEWS_FULL+1){entries.forEach(full);}
 else{

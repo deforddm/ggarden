@@ -307,6 +307,8 @@ ul.tips li{margin-bottom:3px}
 .newsbrief{font-size:13.5px;line-height:1.35;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06)}
 .newsbrief.quiet{color:var(--ink2);font-style:italic;border-bottom:0}
 #news-more{margin-top:10px;width:100%}
+/* v1.151.1: Go there, under a new thing to do */
+.newsgo{display:block;width:auto;margin:2px 0 8px auto;padding:6px 16px}
 #title-card .btn#btn-guest{background:var(--gloss),linear-gradient(#f4efff,#dccfff);box-shadow:0 4px 0 #a88fe0,0 7px 14px rgba(80,50,160,.18);color:#4a2f9a}
 .tag.wet{background:#dff0f6;color:#2a6a86}
 

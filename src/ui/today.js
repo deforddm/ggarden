@@ -56,6 +56,7 @@
     badge: function (k) { return levelOf(this.days(k)); },
     /* a few times a second at most: which have been done today */
     tick: function (dt) {
+      if (this._pend) this.pendStep();
       if (this._go) this.goStep();
       this._t = (this._t || 0) + dt;
       if (this._t < 1.5) return;
@@ -196,6 +197,43 @@
       this._go = { k: k, x: f.x, y: f.y, pts: this.route(P.x, P.y, f.x, f.y), i: 0, leg: null, stuck: 0, f: GG.frameNo | 0 };
       if (!this._go.pts) { this._go = null; GG.UI.toast(NOWAY, 4200); return false; }
       return true;
+    },
+    /* v1.151.1: Go there from the What's new card. If the place is still
+       being worked out (the first few seconds in the garden), she waits
+       for it and then sets off; walking or tapping first calls it off. */
+    goWhenReady: function (k) {
+      var S = GG[k], nm = nameOf(k) || 'it';
+      this._pend = null;
+      if (!S || !S.spotReady) return false;
+      if (GG.debugScene && GG.debugScene() !== 'world') { GG.UI.toast(INSIDE, 3600); return false; }
+      if (S.spotReady()) {
+        if (!this.guideTo(k)) return false;
+        GG.UI.toast('Off to ' + nm + '! Move or tap anywhere to stop.', 3600);
+        return true;
+      }
+      this._pend = { k: k, f: GG.frameNo | 0, n: 0 };
+      GG.UI.toast('Finding the way to ' + nm + '\u2026', 2600);
+      return true;
+    },
+    pending: function () { return this._pend ? this._pend.k : null; },
+    pendStep: function () {
+      var Pd = this._pend, I = GG.Input, f = GG.frameNo | 0;
+      if (!Pd || !I) return;
+      /* she went indoors or into a cave: forget it */
+      if (f - Pd.f > 5) { this._pend = null; return; }
+      Pd.f = f;
+      var keyed = false;
+      for (var kk in I.keys) if (I.keys[kk]) keyed = true;
+      if ((I.stick && I.stick.active) || keyed || I.moveTarget) { this._pend = null; return; }
+      if (GG.UI && GG.UI.anyOpen && GG.UI.anyOpen()) return;
+      /* give up after a minute (it is found in a few seconds) */
+      if (++Pd.n > 3600) { this._pend = null; return; }
+      var S = GG[Pd.k];
+      if (S && S.spotReady && S.spotReady()) {
+        var k = Pd.k;
+        this._pend = null;
+        if (this.guideTo(k)) GG.UI.toast('Off to ' + (nameOf(k) || 'it') + '! Move or tap anywhere to stop.', 3600);
+      }
     },
     going: function () { return this._go ? this._go.k : null; },
     stopGoing: function () { this._go = null; },

@@ -2210,12 +2210,27 @@
 
   /* ---------- what's new ---------- */
   var NEWS_FULL = 3;
+  /* v1.151.1: the thing to do that a version brought, found by the title
+     on its card, so the What's new card can offer to walk her there */
+  var _newsKeys = null;
+  function newsKey(t) { return String(t).toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim(); }
+  function stationFor(title) {
+    if (!_newsKeys) {
+      _newsKeys = {};
+      (GG.STATIONS || []).forEach(function (k) {
+        var p = $('screen-' + k.toLowerCase()), h = p && p.querySelector('h2');
+        if (h && h.textContent) _newsKeys[newsKey(h.textContent)] = k;
+      });
+    }
+    return _newsKeys[newsKey(title)] || null;
+  }
   function showNews(entries, manual) {
     if (!entries || !entries.length) {
       if (manual) GG.UI.toast('You are on the newest version');
       return;
     }
     $('news-title').textContent = manual ? 'What\u2019s new' : 'The garden has grown!';
+    var inGarden = GG.debugScene && GG.debugScene() === 'world';
     var body = $('news-body');
     body.innerHTML = '';
     function full(e) {
@@ -2225,6 +2240,18 @@
         d.innerHTML = '<b>&#10022;</b> ' + l;
         body.appendChild(d);
       });
+      /* v1.151.1: a new thing to do gets a Go there button, out in the garden */
+      var k = String(e.v).split('.')[2] === '0' && inGarden ? stationFor(e.title) : null;
+      if (k && GG.Today && GG.Today.goWhenReady) {
+        var go = GG.el('button', 'btn small newsgo', 'Go there');
+        go.setAttribute('aria-label', 'Walk to ' + e.title);
+        go.addEventListener('click', function () {
+          GG.Sfx.click();
+          GG.UI.close('screen-news');
+          GG.Today.goWhenReady(k);
+        });
+        body.appendChild(go);
+      }
     }
     /* v1.66.1: after a long gap, three in full and a short list of the rest.
        v1.99.1: the three in full are the newest new things (the versions
