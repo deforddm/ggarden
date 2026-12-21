@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.167.1';
+  GG.VERSION = '1.168.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.168.0', title: 'Where is Earth\u2019s water?',
+      lines: [
+        'A new table in the garden: a little model of a mountain with its glacier, a lake and a river, the ground cut open, and the sea.',
+        'Each day three clues come up, like salt water, frozen fresh water, tiny spaces between rocks or Lake Baikal. Say whether that water is in the oceans, in ice and glaciers, under the ground, or in lakes and rivers, then watch that part of the model come alive.'
+      ]
+    },
     {
       v: '1.167.1', title: 'Less to do each frame, part three',
       lines: [

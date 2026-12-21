@@ -3178,6 +3178,19 @@ checks something happens.
   55 below). Test: `tests20210/nearask.js` (outside the repo; two worlds
   from a fresh start with jumps to every table's front and round its edge:
   the same button every frame and the same tables drawn).
+* **Where is Earth's water? (v1.168.0)** - `src/game/earthwater.js`
+  (`GG.EarthWater`, on `GG.pickTable`, save key and card `earthwater`): a
+  water model in the garden's 95th table slot. Twelve clues, three each for
+  the oceans (nearly all of it, salt water, up into the sky), ice and
+  glaciers (frozen fresh water, mostly in Antarctica, snow pressed down),
+  groundwater (in tiny spaces, pumped up by wells, thirty percent) and lakes
+  and rivers (Lake Baikal, mostly fresh, creeks and streams); each day
+  three, never all one answer. A cut-open slice of land: the waves send
+  vapour up, snow falls on the glacier, water creeps through the rock and up
+  the well, or the river runs, and that part is ringed. Eight questions,
+  one a day, and nine facts in the notebook under Earth and space. Facts
+  from the USGS Water Science School. Test: `tests20220/earthwater.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

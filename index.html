@@ -1921,6 +1921,23 @@
       <footer><button class="btn primary grow" data-close="screen-organs">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.168: where is Earth's water? (src/game/earthwater.js fills it) -->
+  <div class="panel hidden" id="screen-earthwater">
+    <div class="sheet">
+      <header><h2>Where is Earth’s water?</h2><button class="x" data-close="screen-earthwater">&times;</button></header>
+      <div class="body">
+        <canvas id="ew-stage" width="600" height="400"></canvas>
+        <div id="ew-say"></div>
+        <div id="ew-guess" class="hidden"></div>
+        <div id="ew-pick" class="hidden"></div>
+        <div id="ew-acts"></div>
+        <div class="note" id="ew-note"></div>
+        <div class="favhead">Earth's water</div>
+        <ul id="ew-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-earthwater">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3028,6 +3045,7 @@
   <script src="src/game/orchestra.js"></script>
   <script src="src/game/continents.js"></script>
   <script src="src/game/organs.js"></script>
+  <script src="src/game/earthwater.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
