@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.176.1';
+  GG.VERSION = '1.177.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.177.0', title: 'Which kind of glacier?',
+      lines: [
+        'A new table in the garden: a little model of a glacier, a tongue of ice between two snowy peaks.',
+        'Each day three cards come up, like ice covering Antarctica, a giant tongue of ice, icebergs breaking off into the sea or a fan of ice at the foot of the mountains. Say whether it is an ice sheet, a valley glacier, a tidewater glacier or a piedmont glacier, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.176.1', title: 'Less work in dry places',
       lines: [

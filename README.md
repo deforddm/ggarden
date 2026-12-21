@@ -3395,6 +3395,20 @@ checks something happens.
   `HISTORY.md`. `tests19870/tidy.js`'s budget for the single-file page is
   now 4.5 MB (each new table adds about 20 KB). Test:
   `tests20390/dryfish.js` (outside the repo).
+* **Which kind of glacier? (v1.177.0)** - `src/game/glaciers.js`
+  (`GG.Glaciers`, on `GG.pickTable`, save key and card `glaciers`, ids
+  `gc-`): a glacier model in the garden's 104th table slot. Twelve cards,
+  three each for ice sheets (covering Antarctica, spreading every way,
+  continent-sized), valley glaciers (a giant tongue, between the walls, up
+  in the mountains), tidewater glaciers (reaching the sea, icebergs break
+  off, Chenega Glacier) and piedmont glaciers (a fan of ice, out onto a
+  plain, Malaspina Glacier); each day three, never all one answer. Four
+  half-width buttons. Each card has its own little picture that comes alive
+  once answered. Eight questions, one a day, and nine facts in the notebook
+  under Weather and ice. Facts from the National Snow and Ice Data
+  Center's "Science of glaciers" and the US Geological Survey's "Glacier
+  types" (Open-File Report 2004-1216). Test: `tests20400/glaciers.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
