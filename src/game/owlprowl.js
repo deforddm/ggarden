@@ -31,7 +31,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
   var REACH = 110, HEAR = 760, STILL = 2.6, FIRST_PAY = 5, PAY = 2;
   var FACTS = [
     'Great horned owls call to each other most in autumn and winter, when they are courting. Most pairs stay together for life, and by January they are already sitting on their nest, far earlier than most other birds.',
@@ -179,7 +179,7 @@
       /* the pine's branch */
       g.fillStyle = '#1d3a2c';
       pen(g, 0, H * 0.66); g.quadraticCurveTo(W * 0.5, H * 0.6, W, H * 0.7); g.lineTo(W, H); g.lineTo(0, H); shut(g);
-      g.strokeStyle = '#4a3423'; g.lineWidth = 12; g.lineCap = 'round';
+      nib(g, '#4a3423', 12); g.lineCap = 'round';
       pen(g, -10, H * 0.72); g.quadraticCurveTo(W * 0.45, H * 0.64, W * 0.9, H * 0.74); g.stroke();
       /* the pair: the bigger female and the smaller male */
       if (GG.AnimalArt) {

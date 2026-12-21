@@ -39,7 +39,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* worked out after the cabbage colour test (585 garden frames) */
@@ -383,7 +383,7 @@
       }
       /* the jar */
       rect(c, 'rgba(255,255,255,0.25)', x0 + 10, slotY(3) - 10, 8, LH * 4);
-      c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4;
+      nib(c, 'rgba(255,255,255,0.95)', 4);
       pen(c, x0, 60); c.lineTo(x0, JBOT + 4); c.lineTo(x0 + JW, JBOT + 4); c.lineTo(x0 + JW, 60); c.stroke();
       c.fillStyle = 'rgba(60,40,20,0.18)'; ell(c, JX + 4, JBOT + 10, JW / 2 + 8, 6);
       /* a tick or a cross beside each layer, once they have settled */
@@ -391,7 +391,7 @@
         for (i = 0; i < ord.length; i++) {
           var ok = liq(ord[i]).rank === i, ty = slotY(i) + LH / 2, tx = x0 - 22;
           c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; ell(c, tx, ty, 12, 12);
-          c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath();
+          nib(c, '#fff', 3); c.beginPath();
           if (ok) { c.moveTo(tx - 5, ty); c.lineTo(tx - 1, ty + 5); c.lineTo(tx + 6, ty - 6); }
           else { c.moveTo(tx - 4, ty - 4); c.lineTo(tx + 4, ty + 4); c.moveTo(tx + 4, ty - 4); c.lineTo(tx - 4, ty + 4); }
           c.stroke();
@@ -438,7 +438,7 @@
     rect(c, b.bottle, x - 13, y - 34, 26, 34);
     rect(c, '#6c7a86', x - 7, y - 70, 14, 8);
     rect(c, '#fffaf0', x - 14, y - 28, 28, 15);
-    c.fillStyle = '#4a3420'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#4a3420'; cfont(c, '800 9px Nunito, sans-serif');
     c.fillText(b.id === 'soap' ? 'Washing' : b.name.split(' ')[0], x, y - 20.5);
   }
   /* a coin, a bead or a bit of polystyrene */

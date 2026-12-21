@@ -27,7 +27,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TARGET_FISH = 12;
   /* v1.36.1: the body shadow, rgba(12,44,62,0.44), with its tint laid over
@@ -471,7 +471,7 @@
           /* a round body, eight legs that scuttle, two claws out in front */
           c.globalAlpha = fade;
           var r0 = len * 0.42;
-          c.strokeStyle = 'rgba(12,44,62,0.42)'; c.lineWidth = Math.max(1.2, r0 * 0.16); c.lineCap = 'round';
+          nib(c, 'rgba(12,44,62,0.42)', Math.max(1.2, r0 * 0.16)); c.lineCap = 'round';
           for (var lg = 0; lg < 4; lg++) {
             var la = 0.5 + lg * 0.42, kick = Math.sin(s.t * 9 + lg * 1.6) * 0.18;
             for (var sd = -1; sd <= 1; sd += 2) {
@@ -557,7 +557,7 @@
           if (tint) { c.globalAlpha = fade * 0.16; c.fillStyle = tint; c.fill(); c.globalAlpha = fade; }
         }
         /* light along its back */
-        c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = Math.max(1, len * F.deep * 0.3); c.lineCap = 'round';
+        nib(c, 'rgba(255,255,255,0.13)', Math.max(1, len * F.deep * 0.3)); c.lineCap = 'round';
         pen(c, px[1], py[1]);
         for (k = 2; k <= N - 2; k++) c.lineTo(px[k], py[k]);
         c.stroke();
@@ -565,7 +565,7 @@
         /* a V of wake behind a fish that is moving, and now and then a
            ring where it comes up to the top */
         var wk = GG.clamp((hurry - 0.7) * 0.22, 0.05, 0.3) * fade;
-        c.strokeStyle = 'rgba(255,255,255,' + wk.toFixed(3) + ')'; c.lineWidth = 1.3; c.lineCap = 'round';
+        nib(c, 'rgba(255,255,255,' + wk.toFixed(3) + ')', 1.3); c.lineCap = 'round';
         var bx0 = sx + Math.cos(s.ang) * len * 0.7, by0 = sy + Math.sin(s.ang) * len * 0.7;
         c.beginPath();   /* v1.36.1: both arms of the V in one stroke */
         for (var w = -1; w <= 1; w += 2) {
@@ -602,7 +602,7 @@
 
       // line from the rod tip
       var rod = this.rodTip(player, cam);
-      c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1;
+      nib(c, 'rgba(255,255,255,0.75)', 1);
       pen(c, rod.x, rod.y);
       c.quadraticCurveTo((rod.x + bx) / 2, (rod.y + by) / 2 + 6, bx, by + dip);
       c.stroke();
@@ -612,7 +612,7 @@
       c.beginPath(); c.arc(bx, by + dip, 4.4, Math.PI, 0); c.fill();
       c.fillStyle = '#f6f2e6';
       c.beginPath(); c.arc(bx, by + dip, 4.4, 0, Math.PI); c.fill();
-      c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(0,0,0,0.25)', 0.8);
       c.beginPath(); c.arc(bx, by + dip, 4.4, 0, Math.PI * 2); c.stroke();
 
       if (this.state === 'bite') {
@@ -635,8 +635,8 @@
       var a = player.angle;
       var hx = sx + Math.cos(a) * 5, hy = sy - 13;
       var tx = sx + Math.cos(a) * 20, ty = sy - 20 + Math.sin(a) * 8;
-      c.strokeStyle = '#b8875a'; c.lineWidth = 2.4; c.lineCap = 'round';
-      pen(c, hx - Math.cos(a) * 7, hy + 4); c.lineTo(tx, ty); c.stroke();
+      nib(c, '#b8875a', 2.4); c.lineCap = 'round';
+      sline(c, hx - Math.cos(a) * 7, hy + 4, tx, ty);
       c.fillStyle = '#6b5540';
       c.beginPath(); c.arc(hx, hy + 2, 2.2, 0, Math.PI * 2); c.fill();
     }

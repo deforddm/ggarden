@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the change-back table */
@@ -163,7 +163,7 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
         rect(c, '#f4efe2', -16, -42, 32, 28);
-        c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-16, -42, 32, 28);
+        nib(c, '#a88a5a', 0.8); c.strokeRect(-16, -42, 32, 28);
         var RC = ['#4a90c8', '#6aa84f', '#c8a040', '#e07a40', '#a8643a'];
         for (var i = 0; i < 5; i++) { rect(c, RC[i], -13, -39 + i * 5, 6, 3); rect(c, '#9a8a70', -5, -38.5 + i * 5, 17, 1.6); }
       }
@@ -191,7 +191,7 @@
       var f = t < 0 ? 0 : ease(t / RUN), said = this.got()[A.id];
       /* the animal on its picture stand */
       c.fillStyle = 'rgba(255,255,255,0.75)'; GG.roundRect(c, 20, 40, 260, 300, 16); c.fill();
-      c.strokeStyle = 'rgba(140,150,110,0.5)'; c.lineWidth = 2; GG.roundRect(c, 20, 40, 260, 300, 16); c.stroke();
+      nib(c, 'rgba(140,150,110,0.5)', 2); GG.roundRect(c, 20, 40, 260, 300, 16); c.stroke();
       rect(c, '#d4e6c0', 32, 214, 236, 70);
       var def = defOf(A);
       if (def) {

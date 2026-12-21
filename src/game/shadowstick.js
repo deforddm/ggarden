@@ -33,7 +33,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var TAU = Math.PI * 2, D2R = Math.PI / 180;
   var REACH = 58, HINT = 520;
   var FLORA = { flower: 1, grassTuft: 1, clover: 1 };
@@ -371,8 +371,8 @@
       var dx = -Math.cos(alt), dy = -Math.sin(alt);
       var reach = Math.min((SX - 36) / Math.cos(alt), (top - 30) / Math.max(0.01, Math.sin(alt)));
       var sx = SX + dx * reach, sy = top + dy * reach;
-      c.strokeStyle = 'rgba(255,200,60,0.55)'; c.lineWidth = 2; c.setLineDash([6, 6]);
-      pen(c, sx, sy); c.lineTo(tipX, GY); c.stroke();
+      nib(c, 'rgba(255,200,60,0.55)', 2); c.setLineDash([6, 6]);
+      sline(c, sx, sy, tipX, GY);
       c.setLineDash([]);
       c.fillStyle = 'rgba(255,214,80,0.35)';
       c.beginPath(); c.arc(sx, sy, 30, 0, TAU); c.fill();
@@ -384,7 +384,7 @@
       /* the tape: every 10 cm, bigger every 50 cm, numbered every metre */
       var tY = GY + 14;
       rect(c, '#f4d64a', SX - 6, tY, TAPE * PXM + 12, 26);
-      c.strokeStyle = '#c9a830'; c.lineWidth = 1; c.strokeRect(SX - 6, tY, TAPE * PXM + 12, 26);
+      nib(c, '#c9a830', 1); c.strokeRect(SX - 6, tY, TAPE * PXM + 12, 26);
       c.fillStyle = '#3a2e14'; c.font = '800 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       for (var i = 0; i <= TAPE * 10; i++) {
         var x = this.xOf(i / 10);
@@ -404,15 +404,15 @@
       c.textAlign = 'right'; c.fillText(v.stage === 'mark' || v.stage === 'dir' ? '? \u2192' : 'north \u2192', CW - 8, GY - 8);
       /* her pin */
       var px = this.xOf(v.stage === 'mark' ? v.pin : T.L);
-      c.strokeStyle = '#7a1a14'; c.lineWidth = 2.5;
-      pen(c, px, tY + 6); c.lineTo(px, GY - 34); c.stroke();
+      nib(c, '#7a1a14', 2.5);
+      sline(c, px, tY + 6, px, GY - 34);
       c.fillStyle = '#e8483f';
       pen(c, px, GY - 34); c.lineTo(px + 22, GY - 28); c.lineTo(px, GY - 22); shut(c);
       if (v.stage !== 'mark') {
         c.fillStyle = '#1f6b45'; c.font = '900 16px system-ui, sans-serif'; c.textAlign = 'center';
         c.fillText(metres(T.L), px, GY - 42);
         /* the Sun's height, where its light meets the ground */
-        c.strokeStyle = 'rgba(200,120,20,0.9)'; c.lineWidth = 2;
+        nib(c, 'rgba(200,120,20,0.9)', 2);
         c.beginPath(); c.arc(tipX, GY, 64, Math.PI + 0.02, Math.PI + alt, false); c.stroke();
         c.fillStyle = '#a0560e'; c.font = '800 13px system-ui, sans-serif'; c.textAlign = 'right';
         c.fillText(Math.round(T.alt) + "\u00b0", tipX - 68, GY - 8);
@@ -427,10 +427,10 @@
       c.fillStyle = '#3a2e14'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'left';
       c.fillText('My noon shadows', 14, 22);
       var base = H - 30, top = 40, mx = 3, bw = Math.min(40, (W - 60) / Math.max(1, L.length) - 8);
-      c.strokeStyle = 'rgba(60,50,30,0.25)'; c.lineWidth = 1;
+      nib(c, 'rgba(60,50,30,0.25)', 1);
       for (var m = 0; m <= mx; m++) {
         var gy = base - (base - top) * m / mx;
-        pen(c, 40, gy); c.lineTo(W - 10, gy); c.stroke();
+        sline(c, 40, gy, W - 10, gy);
         c.fillStyle = 'rgba(60,50,30,0.7)'; c.font = '700 12px system-ui, sans-serif'; c.textAlign = 'right';
         c.fillText(m + ' m', 34, gy + 4);
       }

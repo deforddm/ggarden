@@ -52,7 +52,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pulley lift */
@@ -200,10 +200,10 @@
           arrowL(c, 332, 168, 268, '#4a9a3a', b);
         } else if (b > 0.3) {
           c.fillStyle = '#b0583a'; c.fillText('It cannot change back: a new material was made.', 300, 290);
-          c.strokeStyle = '#c0392b'; c.lineWidth = 6; c.lineCap = 'round';
+          nib(c, '#c0392b', 6); c.lineCap = 'round';
           var k = Math.min(1, (b - 0.3) / 0.4);
-          pen(c, 286, 156); c.lineTo(286 + 28 * k, 156 + 28 * k); c.stroke();
-          if (k >= 1) { pen(c, 314, 156); c.lineTo(286, 184); c.stroke(); }
+          sline(c, 286, 156, 286 + 28 * k, 156 + 28 * k);
+          if (k >= 1) { sline(c, 314, 156, 286, 184); }
         }
       } else {
         c.font = '800 21px Nunito, sans-serif'; c.fillStyle = '#4a3a28';
@@ -238,26 +238,26 @@
   var PY = 206;
   function panel(c, x, y, label) {
     c.fillStyle = 'rgba(255,255,255,0.55)'; GG.roundRect(c, x, y, 230, 204, 14); c.fill();
-    c.strokeStyle = 'rgba(160,130,90,0.5)'; c.lineWidth = 2; GG.roundRect(c, x, y, 230, 204, 14); c.stroke();
+    nib(c, 'rgba(160,130,90,0.5)', 2); GG.roundRect(c, x, y, 230, 204, 14); c.stroke();
     c.fillStyle = '#6a5a44'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 18px Nunito, sans-serif';
     c.fillText(label, x + 115, y + 18);
   }
   function arrowR(c, x0, y, x1, col) {
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
-    pen(c, x0, y); c.lineTo(x1 - 10, y); c.stroke();
+    sline(c, x0, y, x1 - 10, y);
     pen(c, x1, y); c.lineTo(x1 - 12, y - 8); c.lineTo(x1 - 12, y + 8); shut(c);
   }
   function arrowL(c, x0, y, x1, col, f) {
     var xe = x0 + (x1 - x0) * clamp(f * 1.4, 0, 1);
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
-    pen(c, x0, y); c.lineTo(xe + 10, y); c.stroke();
+    sline(c, x0, y, xe + 10, y);
     pen(c, xe, y); c.lineTo(xe + 12, y - 8); c.lineTo(xe + 12, y + 8); shut(c);
   }
   /* a saucer, a glass, a pan, a dish or a jar, standing at (x, y) */
   function saucer(c, x, y) { c.fillStyle = '#e8eef4'; ell(c, x, y, 58, 12); c.fillStyle = '#d4dce4'; ell(c, x, y - 2, 44, 7); }
   function glass(c, x, y, h, water, tint) {
     rect(c, tint || 'rgba(90,150,210,0.5)', x - 30, y - water, 60, water);
-    c.strokeStyle = 'rgba(120,150,180,0.9)'; c.lineWidth = 2.5;
+    nib(c, 'rgba(120,150,180,0.9)', 2.5);
     pen(c, x - 32, y - h); c.lineTo(x - 30, y); c.lineTo(x + 30, y); c.lineTo(x + 32, y - h); c.stroke();
     rect(c, 'rgba(255,255,255,0.35)', x - 24, y - h + 8, 5, h - 16);
   }
@@ -272,7 +272,7 @@
       saucer(c, x, y);
       if (s > 0) { c.fillStyle = 'rgba(110,170,220,0.55)'; ell(c, x, y - 3, 40 * s, 7 * s); }
       var e = 46 * (1 - s);
-      if (e > 2) { rect(c, '#c4e6f6', x - e / 2, y - 4 - e, e, e); rect(c, 'rgba(255,255,255,0.7)', x - e / 2 + 5, y - e, e * 0.2, e * 0.2); c.strokeStyle = '#8ec4e0'; c.lineWidth = 1.5; c.strokeRect(x - e / 2, y - 4 - e, e, e); }
+      if (e > 2) { rect(c, '#c4e6f6', x - e / 2, y - 4 - e, e, e); rect(c, 'rgba(255,255,255,0.7)', x - e / 2 + 5, y - e, e * 0.2, e * 0.2); nib(c, '#8ec4e0', 1.5); c.strokeRect(x - e / 2, y - 4 - e, e, e); }
     } else if (id === 'salt' || id === 'sand') {
       var sand = id === 'sand';
       glass(c, x + 30, y, 110, 80, sand && s > 0 ? 'rgba(170,140,90,0.6)' : null);
@@ -291,7 +291,7 @@
       rect(c, '#8a9098', x - 50, y - 62, 100, 42); c.fillRect(x + 50, y - 58, 34, 6);
       rect(c, 'rgba(90,150,210,0.7)', x - 46, y - 56 + 18 * s, 92, 32 - 18 * s);
       if (s > 0) {
-        c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 4; c.lineCap = 'round';
+        nib(c, 'rgba(255,255,255,0.95)', 4); c.lineCap = 'round';
         for (i = 0; i < 3; i++) { var sx = x - 26 + i * 26; pen(c, sx, y - 70); c.bezierCurveTo(sx - 12, y - 90, sx + 12, y - 104, sx, y - 126); c.stroke(); }
       }
     } else if (id === 'paper') {
@@ -306,7 +306,7 @@
       }
     } else if (id === 'nail') {
       rect(c, 'rgba(220,232,224,0.55)', x - 32, y - 120, 64, 120);
-      c.strokeStyle = 'rgba(140,160,150,0.9)'; c.lineWidth = 2.5; c.strokeRect(x - 32, y - 120, 64, 120);
+      nib(c, 'rgba(140,160,150,0.9)', 2.5); c.strokeRect(x - 32, y - 120, 64, 120);
       rect(c, 'rgba(90,150,210,0.25)', x - 30, y - 18, 60, 16);
       c.save(); c.translate(x, y - 60); c.rotate(0.25);
       rect(c, s ? '#8a4a24' : '#b8c0c8', -3, -44, 6, 82); c.fillRect(-10, -48, 20, 6);
@@ -346,10 +346,10 @@
     } else if (id === 'sand') {
       /* a sieve over a bowl: the sand stays, the water runs through */
       c.fillStyle = '#e8eef4'; ell(c, x, y - 8, 64, 14); c.fillStyle = 'rgba(90,150,210,0.6)'; ell(c, x, y - 10, 50 * r, 8 * r);
-      c.strokeStyle = '#7a7e84'; c.lineWidth = 2; c.beginPath(); c.arc(x, y - 92, 52, 0.1, Math.PI - 0.1); c.stroke();
-      pen(c, x + 52, y - 92); c.lineTo(x + 92, y - 100); c.stroke();
-      c.strokeStyle = 'rgba(122,126,132,0.5)'; c.lineWidth = 1;
-      for (i = -4; i <= 4; i++) { pen(c, x + i * 11, y - 92); c.lineTo(x + i * 9, y - 46); c.stroke(); }
+      nib(c, '#7a7e84', 2); c.beginPath(); c.arc(x, y - 92, 52, 0.1, Math.PI - 0.1); c.stroke();
+      sline(c, x + 52, y - 92, x + 92, y - 100);
+      nib(c, 'rgba(122,126,132,0.5)', 1);
+      for (i = -4; i <= 4; i++) { sline(c, x + i * 11, y - 92, x + i * 9, y - 46); }
       c.fillStyle = '#d8b878'; ell(c, x, y - 52 - 6 * r, 30 * (0.4 + 0.6 * r), 8 * (0.4 + 0.6 * r));
       if (r < 1) { c.fillStyle = 'rgba(90,150,210,0.6)'; for (i = 0; i < 4; i++) ell(c, x - 12 + i * 8, y - 38 + ((r * 4 + i * 0.3) % 1) * 24, 2.5, 3.5); }
       label(c, r >= 1 ? 'sand and water apart' : 'sieving', x, y + 22);
@@ -362,6 +362,6 @@
       label(c, r >= 1 ? 'drops of water again' : 'condensing', x, y + 22);
     }
   }
-  function label(c, s, x, y) { c.fillStyle = '#4a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y, 222); }
+  function label(c, s, x, y) { c.fillStyle = '#4a3a28'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText(s, x, y, 222); }
   void CN;
 })(window.GG = window.GG || {});

@@ -36,7 +36,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the heart chart */
@@ -204,29 +204,29 @@
       for (i = 0; i < 14; i++) { var fx = x - 70 + (i * 37) % 150, fy = y - 40 + (i * 53) % 96; c.fillStyle = i % 2 ? 'rgba(255,255,255,' + 0.6 * k + ')' : 'rgba(60,64,72,0.3)'; pen(c, fx, fy); c.lineTo(fx + 16, fy + 6); c.lineTo(fx + 4, fy + 18); shut(c); }
     } else if (id === 'coin') {
       c.fillStyle = 'rgb(' + Math.round(90 + 130 * k) + ',' + Math.round(92 + 130 * k) + ',' + Math.round(100 + 128 * k) + ')'; ell(c, x, y, 56, 56);
-      c.strokeStyle = 'rgba(80,84,96,0.6)'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 46, 0, TAU); c.stroke();
+      nib(c, 'rgba(80,84,96,0.6)', 4); c.beginPath(); c.arc(x, y, 46, 0, TAU); c.stroke();
       c.fillStyle = 'rgba(80,84,96,0.5)'; ell(c, x, y - 4, 18, 22); c.fillStyle = 'rgba(255,255,255,' + 0.7 * k + ')'; ell(c, x - 22, y - 24, 10, 5, -0.7);
     } else if (id === 'hivis') {
       c.fillStyle = '#d8e840'; pen(c, x - 70, y - 80); c.lineTo(x - 30, y - 80); c.lineTo(x, y - 40); c.lineTo(x + 30, y - 80); c.lineTo(x + 70, y - 80); c.lineTo(x + 76, y + 80); c.lineTo(x - 76, y + 80); shut(c);
       rect(c, 'rgb(' + Math.round(120 + 135 * k) + ',' + Math.round(124 + 131 * k) + ',' + Math.round(130 + 125 * k) + ')', x - 74, y + 10, 148, 14); c.fillRect(x - 74, y + 44, 148, 14);
     } else if (id === 'bike') {
-      c.strokeStyle = '#3a3a3a'; c.lineWidth = 6; c.beginPath(); c.arc(x - 20, y + 20, 80, 0, TAU); c.stroke();
-      c.lineWidth = 2; for (i = 0; i < 12; i++) { var a = i * TAU / 12; pen(c, x - 20, y + 20); c.lineTo(x - 20 + Math.cos(a) * 78, y + 20 + Math.sin(a) * 78); c.stroke(); }
+      nib(c, '#3a3a3a', 6); c.beginPath(); c.arc(x - 20, y + 20, 80, 0, TAU); c.stroke();
+      c.lineWidth = 2; for (i = 0; i < 12; i++) { var a = i * TAU / 12; sline(c, x - 20, y + 20, x - 20 + Math.cos(a) * 78, y + 20 + Math.sin(a) * 78); }
       c.fillStyle = 'rgb(' + Math.round(110 + 145 * k) + ',' + Math.round(20 + 40 * k) + ',' + Math.round(20 + 40 * k) + ')'; ell(c, x + 36, y - 8, 26, 16, 0.6);
-      c.strokeStyle = 'rgba(255,200,200,' + 0.6 * k + ')'; c.lineWidth = 1.5; for (i = -1; i <= 1; i++) { pen(c, x + 22 + i * 8, y - 20); c.lineTo(x + 50 + i * 8, y + 4); c.stroke(); }
+      nib(c, 'rgba(255,200,200,' + 0.6 * k + ')', 1.5); for (i = -1; i <= 1; i++) { sline(c, x + 22 + i * 8, y - 20, x + 50 + i * 8, y + 4); }
     }
   }
   function eye(c) {
     c.fillStyle = '#ffffff'; ell(c, EYE[0], EYE[1], 30, 16);
     c.fillStyle = '#6a4a2a'; ell(c, EYE[0] - 6, EYE[1], 11, 11); c.fillStyle = '#1a1a1a'; ell(c, EYE[0] - 6, EYE[1], 5, 5);
-    c.strokeStyle = '#3a2a1a'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(EYE[0], EYE[1], 30, 16, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
-    c.fillStyle = '#f0f0e0'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('your eye', EYE[0], EYE[1] + 30);
+    nib(c, '#3a2a1a', 2.5); c.beginPath(); c.ellipse(EYE[0], EYE[1], 30, 16, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+    c.fillStyle = '#f0f0e0'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText('your eye', EYE[0], EYE[1] + 30);
   }
   /* a ray from a to b, drawn as far as f, with an arrowhead */
   function ray(c, a, b, f, col) {
     if (f <= 0) return;
     var x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    c.strokeStyle = col; c.lineWidth = 3; pen(c, a[0], a[1]); c.lineTo(x, y); c.stroke();
+    nib(c, col, 3); sline(c, a[0], a[1], x, y);
     c.fillStyle = col; pen(c, x + Math.cos(ang) * 8, y + Math.sin(ang) * 8); c.lineTo(x + Math.cos(ang + 2.5) * 8, y + Math.sin(ang + 2.5) * 8); c.lineTo(x + Math.cos(ang - 2.5) * 8, y + Math.sin(ang - 2.5) * 8); shut(c);
   }
   var LIGHT = { sun: [70, 80], torch: [64, 120] };
@@ -265,7 +265,7 @@
         ray(c, hit, [EYE[0] - 32, EYE[1] - 6], g2, '#fff2a0');
       }
     }
-    if (!play) { c.fillStyle = '#ffd860'; c.font = '800 54px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 520, 180); }
+    if (!play) { c.fillStyle = '#ffd860'; cfont(c, '800 54px Nunito, sans-serif'); c.fillText('?', 520, 180); }
   }
 
   /* ------------------------------------------------------------------ */
@@ -317,12 +317,12 @@
       if (t >= RUN) {
         var ok = G[T.id] === T.way;
         rect(c, 'rgba(255,255,255,0.94)', 330, 44, 260, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 17px Nunito, sans-serif');
         c.fillText(wayOf(T.way).name + (ok ? '  \u2713' : '  \u2717'), 460, 61, 250);
       }
       /* the three things along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

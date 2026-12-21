@@ -9,13 +9,13 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
   var TAU = Math.PI * 2;
   function ell(c, x, y, rx, ry, rot) {
     c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
   }
   function legs(c, col, w, pairs, y0, gap, reach, t, sp) {
-    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    nib(c, col, w); c.lineCap = 'round';
     for (var s = -1; s <= 1; s += 2) {
       for (var i = 0; i < pairs; i++) {
         var y = y0 + i * gap, k = Math.sin(t * (sp || 6) + i * 1.7 + (s > 0 ? 0 : 1.6)) * 1.1;
@@ -34,7 +34,7 @@
      arms, and the little heart that you can see beating through it. */
   S.water_flea = function (c, t, o) {
     var beat = Math.sin(t * 9);
-    c.strokeStyle = 'rgba(120,90,40,0.85)'; c.lineWidth = 1.1; c.lineCap = 'round';
+    nib(c, 'rgba(120,90,40,0.85)', 1.1); c.lineCap = 'round';
     /* the feelers, rowing */
     for (var s = -1; s <= 1; s += 2) {
       var a = beat * 0.35 * s;
@@ -48,9 +48,9 @@
     pen(c, 0, -8); c.bezierCurveTo(6, -7, 6.6, 3, 2.2, 8);
     c.lineTo(0, 11.5); c.lineTo(-2.2, 8);
     c.bezierCurveTo(-6.6, 3, -6, -7, 0, -8); shut(c);
-    c.strokeStyle = 'rgba(150,110,40,0.7)'; c.lineWidth = 0.8; c.stroke();
+    nib(c, 'rgba(150,110,40,0.7)', 0.8); c.stroke();
     /* the gut, a line of green it has eaten */
-    c.strokeStyle = 'rgba(90,130,50,0.8)'; c.lineWidth = 1.4;
+    nib(c, 'rgba(90,130,50,0.8)', 1.4);
     pen(c, 0, -4); c.quadraticCurveTo(1.6, 1, 0, 6); c.stroke();
     /* the heart */
     c.fillStyle = 'rgba(214,90,70,' + (0.55 + 0.35 * Math.max(0, Math.sin(t * 14))) + ')';
@@ -69,8 +69,8 @@
       var x = Math.sin(ph - u * 4.2) * (2 + u * 4.5);
       if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
     }
-    c.strokeStyle = '#a3241c'; c.lineWidth = 2.6; c.stroke();
-    c.strokeStyle = '#d8483a'; c.lineWidth = 1.2; c.stroke();
+    nib(c, '#a3241c', 2.6); c.stroke();
+    nib(c, '#d8483a', 1.2); c.stroke();
     c.fillStyle = '#5a1712'; ell(c, Math.sin(ph) * 2, -11.2, 1.4, 1.3);
   };
 
@@ -90,8 +90,8 @@
     c.fillStyle = '#7c8a46';
     pen(c, -1.6, -3); c.quadraticCurveTo(-1.3 + w * 0.3, 3, -0.7 + w * 0.6, 8.2);
     c.lineTo(0.7 + w * 0.6, 8.2); c.quadraticCurveTo(1.3 + w * 0.3, 3, 1.6, -3); shut(c);
-    c.strokeStyle = 'rgba(70,80,36,0.7)'; c.lineWidth = 0.4;
-    for (var r = 0; r < 5; r++) { pen(c, -1.4, -1 + r * 1.8); c.lineTo(1.4, -1 + r * 1.8); c.stroke(); }
+    nib(c, 'rgba(70,80,36,0.7)', 0.4);
+    for (var r = 0; r < 5; r++) { sline(c, -1.4, -1 + r * 1.8, 1.4, -1 + r * 1.8); }
     /* wing pads */
     c.fillStyle = '#93a258';
     for (var s = -1; s <= 1; s += 2) { pen(c, s * 0.5, -4.2); c.quadraticCurveTo(s * 2.6, -2.4, s * 1.4, 1.2); c.lineTo(s * 0.3, -1); c.fill(); }
@@ -99,7 +99,7 @@
     /* the head and its big eyes */
     c.fillStyle = '#7c8a46'; ell(c, 0, -7.6, 3.6, 1.9);
     c.fillStyle = '#2b2e1c'; ell(c, -3, -7.8, 1.3, 1.3); ell(c, 3, -7.8, 1.3, 1.3);
-    c.strokeStyle = '#5c6a30'; c.lineWidth = 0.5;
+    nib(c, '#5c6a30', 0.5);
     pen(c, -1, -9.2); c.lineTo(-2, -12); c.moveTo(1, -9.2); c.lineTo(2, -12); c.stroke();
   };
 
@@ -108,7 +108,7 @@
   S.mayfly_nymph = function (c, t, o) {
     legs(c, '#8a7444', 1, 3, -5.2, 2.3, 7.2, t, 7);
     /* three tails */
-    c.strokeStyle = '#8a7444'; c.lineWidth = 0.6;
+    nib(c, '#8a7444', 0.6);
     for (var q = -1; q <= 1; q++) {
       pen(c, q * 0.4, 6.6);
       c.quadraticCurveTo(q * 2.2 + Math.sin(t * 3 + q) * 0.6, 10.6, q * 3.4, 14.6); c.stroke();
@@ -122,13 +122,13 @@
     /* body */
     c.fillStyle = '#a68e58';
     pen(c, -2.4, -3); c.quadraticCurveTo(-2.6, 3, -0.8, 7); c.lineTo(0.8, 7); c.quadraticCurveTo(2.6, 3, 2.4, -3); shut(c);
-    c.strokeStyle = 'rgba(110,90,50,0.6)'; c.lineWidth = 0.4;
-    for (var r = 0; r < 5; r++) { pen(c, -2.1, -0.8 + r * 1.5); c.lineTo(2.1, -0.8 + r * 1.5); c.stroke(); }
+    nib(c, 'rgba(110,90,50,0.6)', 0.4);
+    for (var r = 0; r < 5; r++) { sline(c, -2.1, -0.8 + r * 1.5, 2.1, -0.8 + r * 1.5); }
     c.fillStyle = '#937c4a'; ell(c, 0, -4.4, 2.8, 2.4);
     c.fillStyle = '#b39b62'; for (var s2 = -1; s2 <= 1; s2 += 2) ell(c, s2 * 1.3, -3.4, 1.2, 2.2, s2 * 0.3);
     c.fillStyle = '#a68e58'; ell(c, 0, -7.4, 3, 2);
     c.fillStyle = '#2a2418'; ell(c, -2, -7.8, 0.9, 0.9); ell(c, 2, -7.8, 0.9, 0.9);
-    c.strokeStyle = '#8a7444'; c.lineWidth = 0.45;
+    nib(c, '#8a7444', 0.45);
     pen(c, -0.8, -9.2); c.lineTo(-2.2, -12.4); c.moveTo(0.8, -9.2); c.lineTo(2.2, -12.4); c.stroke();
   };
 
@@ -137,7 +137,7 @@
   S.caddis_larva = function (c, t, o) {
     var k = Math.sin(t * 5) * 0.8;
     /* the head and legs out of the front */
-    c.strokeStyle = '#4a3a22'; c.lineWidth = 1; c.lineCap = 'round';
+    nib(c, '#4a3a22', 1); c.lineCap = 'round';
     for (var s = -1; s <= 1; s += 2) {
       for (var i = 0; i < 3; i++) {
         pen(c, s * 1, -8 + i * 0.9);
@@ -179,13 +179,13 @@
     for (var i = 0; i <= n; i++) { var u = i / n; c.lineTo(Math.sin(ph - u * 3) * amp * u + 2.6 * (1 - u), 3 + u * 13); }
     for (i = n; i >= 0; i--) { u = i / n; c.lineTo(Math.sin(ph - u * 3) * amp * u - 2.6 * (1 - u), 3 + u * 13); }
     shut(c);
-    c.strokeStyle = '#4e4a30'; c.lineWidth = 1.6; c.lineCap = 'round';
+    nib(c, '#4e4a30', 1.6); c.lineCap = 'round';
     c.beginPath();
     for (i = 0; i <= n; i++) { u = i / n; var x = Math.sin(ph - u * 3) * amp * u, y = 3 + u * 12; if (i) c.lineTo(x, y); else c.moveTo(x, y); }
     c.stroke();
     /* back legs, if it has them yet */
     if (o.legs) {
-      c.strokeStyle = '#4a4630'; c.lineWidth = 1.1;
+      nib(c, '#4a4630', 1.1);
       for (var s = -1; s <= 1; s += 2) {
         pen(c, s * 1.6, 3.6); c.lineTo(s * 4, 5.4); c.lineTo(s * 3.2, 8.2); c.stroke();
       }
@@ -220,7 +220,7 @@
 
   /* A water mite: a round red ball scurrying on eight legs. */
   S.water_mite = function (c, t, o) {
-    c.strokeStyle = '#9a1f18'; c.lineWidth = 0.9; c.lineCap = 'round';
+    nib(c, '#9a1f18', 0.9); c.lineCap = 'round';
     for (var s = -1; s <= 1; s += 2) {
       for (var i = 0; i < 4; i++) {
         var a = (-0.9 + i * 0.6) , k = Math.sin(t * 14 + i * 1.6 + (s > 0 ? 0 : 1.3)) * 0.25;
@@ -237,14 +237,14 @@
      legs, long feelers, and two forked prongs at the back. */
   S.water_sowbug = function (c, t, o) {
     legs(c, '#6a6152', 0.8, 7, -5.8, 1.7, 6.6, t, 8);
-    c.strokeStyle = '#6a6152'; c.lineWidth = 0.6;
+    nib(c, '#6a6152', 0.6);
     pen(c, -1, -7.6); c.quadraticCurveTo(-4, -11, -5.6, -14); c.moveTo(1, -7.6); c.quadraticCurveTo(4, -11, 5.6, -14); c.stroke();
     pen(c, -1, 6.6); c.lineTo(-2.6, 10.4); c.moveTo(1, 6.6); c.lineTo(2.6, 10.4); c.stroke();
     c.fillStyle = '#857b69';
     pen(c, 0, -8.4); c.quadraticCurveTo(4.4, -7.6, 4.2, -1); c.quadraticCurveTo(4, 5.4, 0, 7.4);
     c.quadraticCurveTo(-4, 5.4, -4.2, -1); c.quadraticCurveTo(-4.4, -7.6, 0, -8.4); shut(c);
-    c.strokeStyle = 'rgba(80,72,60,0.7)'; c.lineWidth = 0.5;
-    for (var r = 0; r < 8; r++) { var y = -6.2 + r * 1.7, hw = 3.9 - Math.abs(r - 3) * 0.3; pen(c, -hw, y); c.lineTo(hw, y); c.stroke(); }
+    nib(c, 'rgba(80,72,60,0.7)', 0.5);
+    for (var r = 0; r < 8; r++) { var y = -6.2 + r * 1.7, hw = 3.9 - Math.abs(r - 3) * 0.3; sline(c, -hw, y, hw, y); }
     c.fillStyle = 'rgba(180,170,150,0.35)'; ell(c, 0, -1, 1.2, 5.6);
     c.fillStyle = '#2c2820'; ell(c, -1.6, -7.2, 0.5, 0.5); ell(c, 1.6, -7.2, 0.5, 0.5);
   };
@@ -254,7 +254,7 @@
   S.water_tiger = function (c, t, o) {
     var strike = o.strike || 0;
     legs(c, '#7a6a4a', 0.9, 3, -5, 2, 7.4, t, 3);
-    c.strokeStyle = '#8a7650'; c.lineWidth = 0.7;
+    nib(c, '#8a7650', 0.7);
     pen(c, -0.5, 11); c.lineTo(-1.6, 14.4); c.moveTo(0.5, 11); c.lineTo(1.6, 14.4); c.stroke();
     /* the segments */
     c.fillStyle = '#b8a17a';
@@ -266,7 +266,7 @@
     for (i = 0; i < 9; i++) ell(c, 0, -5 + i * 1.8, 0.7, 0.5);
     /* the head and jaws */
     c.fillStyle = '#a58c62'; ell(c, 0, -7.6, 3.1, 2.4);
-    c.strokeStyle = '#4a3a22'; c.lineWidth = 1; c.lineCap = 'round';
+    nib(c, '#4a3a22', 1); c.lineCap = 'round';
     var open = 0.5 + strike * 0.6;
     for (var s = -1; s <= 1; s += 2) {
       pen(c, s * 1.4, -9.4);
@@ -285,12 +285,12 @@
     if (w.kind === 'leaf') {
       c.fillStyle = 'rgba(120,86,46,0.75)';
       pen(c, 0, -7); c.quadraticCurveTo(5, -1, 0, 7); c.quadraticCurveTo(-5, -1, 0, -7); c.fill();
-      c.strokeStyle = 'rgba(80,56,30,0.6)'; c.lineWidth = 0.6;
-      pen(c, 0, -6); c.lineTo(0, 6.5); c.stroke();
+      nib(c, 'rgba(80,56,30,0.6)', 0.6);
+      sline(c, 0, -6, 0, 6.5);
       return;
     }
     /* a sprig of waterweed: a stem with little leaves in rings */
-    c.strokeStyle = '#3f7d34'; c.lineWidth = 1; c.lineCap = 'round';
+    nib(c, '#3f7d34', 1); c.lineCap = 'round';
     pen(c, 0, -12); c.quadraticCurveTo(1.5, 0, 0, 12); c.stroke();
     c.fillStyle = '#5a9e45';
     for (var i = 0; i < 7; i++) {

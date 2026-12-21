@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* worked out after the bottle band (405 garden frames) */
@@ -465,15 +465,15 @@
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the table */
       rect(c, '#b88a58', 0, 0, CW, CH);
-      c.strokeStyle = 'rgba(120,80,40,0.25)'; c.lineWidth = 2;
+      nib(c, 'rgba(120,80,40,0.25)', 2);
       for (i = 0; i < 9; i++) { pen(c, 0, 22 + i * 46); c.bezierCurveTo(200, 14 + i * 46, 400, 32 + i * 46, CW, 24 + i * 46); c.stroke(); }
       /* the tray */
       c.fillStyle = 'rgba(60,40,20,0.3)'; roundRect(c, TX - 6, TY - 2, TW + 16, TH + 16, 14); c.fill();
       c.fillStyle = '#f1f4f6'; roundRect(c, TX - 10, TY - 10, TW + 20, TH + 20, 14); c.fill();
       drawHalf(c, TX, TY, TW / 2, TH, v.L, now);
       drawHalf(c, MID, TY, TW / 2, TH, v.R, now);
-      c.strokeStyle = 'rgba(80,90,100,0.45)'; c.lineWidth = 2; c.setLineDash([8, 7]);
-      pen(c, MID, TY); c.lineTo(MID, TY + TH); c.stroke(); c.setLineDash([]);
+      nib(c, 'rgba(80,90,100,0.45)', 2); c.setLineDash([8, 7]);
+      sline(c, MID, TY, MID, TY + TH); c.setLineDash([]);
       /* the pill bugs */
       var bugs = v.sim ? v.sim.bugs : null;
       if (!bugs && v.stage === 'done' && v.counts) bugs = restBugs(v.counts);
@@ -482,7 +482,7 @@
       if (v.L.dark) drawCover(c, TX, TY, TW / 2, TH);
       if (v.R.dark) drawCover(c, MID, TY, TW / 2, TH);
       /* labels and, at the end, the count */
-      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 15px Nunito, sans-serif');
       var lab = function (S) { return (S.wet ? 'damp' : 'dry') + ' \u00b7 ' + (S.dark ? 'dark' : 'light'); };
       c.fillStyle = 'rgba(60,35,15,0.85)';
       c.fillText(lab(v.L), TX + TW / 4, TY - 30); c.fillText(lab(v.R), MID + TW / 4, TY - 30);
@@ -522,8 +522,8 @@
   function drawHalf(c, x, y, w, h, S) {
     c.fillStyle = S.wet ? '#a9bccb' : '#eadcb8';
     c.fillRect(x, y, w, h);
-    c.strokeStyle = S.wet ? 'rgba(70,100,130,0.25)' : 'rgba(150,120,70,0.18)'; c.lineWidth = 1;
-    for (var i = 1; i < 12; i++) { pen(c, x + 4, y + i * h / 12); c.lineTo(x + w - 4, y + i * h / 12 + (i % 2 ? 2 : -2)); c.stroke(); }
+    nib(c, S.wet ? 'rgba(70,100,130,0.25)' : 'rgba(150,120,70,0.18)', 1);
+    for (var i = 1; i < 12; i++) { sline(c, x + 4, y + i * h / 12, x + w - 4, y + i * h / 12 + (i % 2 ? 2 : -2)); }
     if (S.wet) {
       c.fillStyle = 'rgba(255,255,255,0.35)';
       for (i = 0; i < 9; i++) ell(c, x + 20 + ((i * 53) % (w - 40)), y + 24 + ((i * 97) % (h - 48)), 6, 3.5);
@@ -532,12 +532,12 @@
   /* a dark card over one half */
   function drawCover(c, x, y, w, h) {
     rect(c, 'rgba(40,30,25,0.58)', x, y, w, h);
-    c.strokeStyle = 'rgba(30,20,15,0.8)'; c.lineWidth = 3; c.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3);
+    nib(c, 'rgba(30,20,15,0.8)', 3); c.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3);
   }
   /* a pill bug from above: a grey oval in bands, feelers in front, legs that move as it walks */
   function drawBug(c, x, y, a, moved) {
     c.save(); c.translate(x, y); c.rotate(a);
-    c.strokeStyle = '#3c3c46'; c.lineWidth = 1.1;
+    nib(c, '#3c3c46', 1.1);
     var ph = moved * 0.6;
     for (var i = 0; i < 4; i++) {
       var lx = -4 + i * 2.8, sw = Math.sin(ph + i * 1.3) * 1.6;
@@ -545,8 +545,8 @@
     }
     pen(c, 7, -1.5); c.lineTo(12, -4.5); c.moveTo(7, 1.5); c.lineTo(12, 4.5); c.stroke();
     c.fillStyle = '#6b6b78'; ell(c, 0, 0, 8, 5);
-    c.strokeStyle = 'rgba(40,40,50,0.6)'; c.lineWidth = 0.9;
-    for (i = -2; i <= 2; i++) { pen(c, i * 2.6, -4.6); c.lineTo(i * 2.6, 4.6); c.stroke(); }
+    nib(c, 'rgba(40,40,50,0.6)', 0.9);
+    for (i = -2; i <= 2; i++) { sline(c, i * 2.6, -4.6, i * 2.6, 4.6); }
     c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, -1, -2, 5, 1.4);
     c.restore();
   }

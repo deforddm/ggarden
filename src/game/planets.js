@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the animal groups table */
@@ -138,7 +138,7 @@
   function drawPlanet(c, P, x, y, r, a) {
     c.save();
     if (a < 1) c.globalAlpha = a;
-    if (P.rings) { c.strokeStyle = 'rgba(200,176,120,0.9)'; c.lineWidth = Math.max(1, r * 0.22); c.beginPath(); c.ellipse(x, y, r * 1.45, r * 0.4, -0.2, Math.PI, TAU); c.stroke(); }
+    if (P.rings) { nib(c, 'rgba(200,176,120,0.9)', Math.max(1, r * 0.22)); c.beginPath(); c.ellipse(x, y, r * 1.45, r * 0.4, -0.2, Math.PI, TAU); c.stroke(); }
     c.fillStyle = P.col; ell(c, x, y, r, r);
     c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip();
     if (P.id === 'earth') { c.fillStyle = P.col2; ell(c, x - r * 0.3, y - r * 0.2, r * 0.45, r * 0.35); ell(c, x + r * 0.35, y + r * 0.35, r * 0.3, r * 0.25); }
@@ -146,7 +146,7 @@
     else { c.fillStyle = P.col2; ell(c, x + r * 0.3, y - r * 0.25, r * 0.22, r * 0.18); ell(c, x - r * 0.35, y + r * 0.3, r * 0.18, r * 0.15); }
     c.fillStyle = 'rgba(20,20,40,0.28)'; ell(c, x + r * 0.45, y + r * 0.1, r * 0.95, r * 1.1);
     c.restore();
-    if (P.rings) { c.strokeStyle = 'rgba(214,190,130,0.95)'; c.lineWidth = Math.max(1, r * 0.22); c.beginPath(); c.ellipse(x, y, r * 1.45, r * 0.4, -0.2, 0, Math.PI); c.stroke(); }
+    if (P.rings) { nib(c, 'rgba(214,190,130,0.95)', Math.max(1, r * 0.22)); c.beginPath(); c.ellipse(x, y, r * 1.45, r * 0.4, -0.2, 0, Math.PI); c.stroke(); }
     c.restore();
   }
 
@@ -211,12 +211,12 @@
       c.fillStyle = '#ffd860'; ell(c, -48, SLOT_Y - 10, 70, 70);
       c.fillStyle = '#7a4a10'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 18px Nunito, sans-serif'; c.fillText('Sun', 22, SLOT_Y);
       /* the eight places: the Earth's always filled, others once answered today */
-      c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 1.5; pen(c, 48, SLOT_Y); c.lineTo(CW - 8, SLOT_Y); c.stroke();
+      nib(c, 'rgba(255,255,255,0.14)', 1.5); sline(c, 48, SLOT_Y, CW - 8, SLOT_Y);
       for (i = 0; i < 8; i++) {
         var at = i + 1, x = slotX(at), Q2 = PLANETS[i], placed = at === EARTH || (Q2.id in G && !(running && Q2 === v.run) && Q2 !== P), lit = t >= 0 && P && P.at === at;
         var said = P && G[P.id], wrongHere = t >= 0 && P && said === at && said !== P.at;
-        if (!placed && !lit) { c.setLineDash ? c.setLineDash([4, 4]) : 0; c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 2; c.beginPath(); c.arc(x, SLOT_Y, 12, 0, TAU); c.stroke(); if (c.setLineDash) c.setLineDash([]); }
-        if (wrongHere) { c.strokeStyle = 'rgba(240,110,80,0.9)'; c.lineWidth = 3; c.beginPath(); c.arc(x, SLOT_Y, 16, 0, TAU); c.stroke(); }
+        if (!placed && !lit) { c.setLineDash ? c.setLineDash([4, 4]) : 0; nib(c, 'rgba(255,255,255,0.45)', 2); c.beginPath(); c.arc(x, SLOT_Y, 12, 0, TAU); c.stroke(); if (c.setLineDash) c.setLineDash([]); }
+        if (wrongHere) { nib(c, 'rgba(240,110,80,0.9)', 3); c.beginPath(); c.arc(x, SLOT_Y, 16, 0, TAU); c.stroke(); }
         if (placed) drawPlanet(c, Q2, x, SLOT_Y, radius(Q2), 1);
         c.fillStyle = lit ? '#ffd860' : wrongHere ? '#f08a6a' : 'rgba(230,232,250,0.85)'; c.font = '800 16px Nunito, sans-serif';
         c.fillText(PLACE[i], x, SLOT_Y + 44);
@@ -226,7 +226,7 @@
       if (P) {
         var x0 = 300, y0 = 74, x1 = slotX(P.at), r = radius(P);
         var px = x0 + (x1 - x0) * f, py = y0 + (SLOT_Y - y0) * f;
-        if (t >= 0 && f >= 1) { c.strokeStyle = 'rgba(255,216,96,0.9)'; c.lineWidth = 3; c.beginPath(); c.arc(x1, SLOT_Y, r + 6, 0, TAU); c.stroke(); }
+        if (t >= 0 && f >= 1) { nib(c, 'rgba(255,216,96,0.9)', 3); c.beginPath(); c.arc(x1, SLOT_Y, r + 6, 0, TAU); c.stroke(); }
         drawPlanet(c, P, px, py, r, 1);
         if (t < 0) { c.fillStyle = '#ffffff'; c.font = '800 20px Nunito, sans-serif'; c.fillText(P.name + '?', x0, y0 + r + 18); }
       }
@@ -245,7 +245,7 @@
       c.fillStyle = 'rgba(230,232,250,0.9)'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'left';
       c.fillText('Drawn to scale, the distances look like this:', 22, 278);
       c.fillStyle = '#f6b030'; ell(c, STRIP_X0 - 22, 306, 9, 9);
-      c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 1; pen(c, STRIP_X0 - 12, 306); c.lineTo(STRIP_X1 + 6, 306); c.stroke();
+      nib(c, 'rgba(255,255,255,0.3)', 1); sline(c, STRIP_X0 - 12, 306, STRIP_X1 + 6, 306);
       for (i = 0; i < 8; i++) {
         var Q3 = PLANETS[i], known = Q3.at === EARTH || (Q3.id in G && !(running && Q3 === v.run)) || (t >= 0 && P === Q3 && f >= 1);
         var sxp = stripX(Q3);

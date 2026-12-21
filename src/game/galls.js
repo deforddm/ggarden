@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
   var REACH = 54, HINT = 380, FIRST_PAY = 2, PAY = 1, COUNT = 5;
   var CW = 600, CH = 380;
@@ -221,16 +221,16 @@
       c.lineCap = 'round';
       for (i = 0; i < S.length; i++) {
         var st = S[i], tx = x + st[0] + st[2], ty = y - st[1];
-        c.strokeStyle = st[4] ? '#a88a5c' : '#8f744b'; c.lineWidth = 2;
+        nib(c, st[4] ? '#a88a5c' : '#8f744b', 2);
         pen(c, x + st[0], y); c.quadraticCurveTo(x + st[0] + st[2] * 0.3, y - st[1] * 0.5, tx, ty); c.stroke();
         /* a dry, arching seed head */
-        c.strokeStyle = '#c9b48a'; c.lineWidth = 1.4;
+        nib(c, '#c9b48a', 1.4);
         pen(c, tx, ty); c.quadraticCurveTo(tx + st[3] * 6, ty - 6, tx + st[3] * 11, ty - 1); c.stroke();
         c.fillStyle = 'rgba(232,222,196,0.85)';
         c.beginPath(); c.arc(tx + st[3] * 11, ty - 1, 1.8, 0, TAU); c.arc(tx + st[3] * 7, ty - 4.5, 1.6, 0, TAU); c.fill();
         /* a withered leaf */
-        c.strokeStyle = '#7d6a48'; c.lineWidth = 1.2;
-        pen(c, x + st[0] + st[2] * 0.15, y - st[1] * 0.3); c.lineTo(x + st[0] + st[2] * 0.15 - st[3] * 7, y - st[1] * 0.3 + 4); c.stroke();
+        nib(c, '#7d6a48', 1.2);
+        sline(c, x + st[0] + st[2] * 0.15, y - st[1] * 0.3, x + st[0] + st[2] * 0.15 - st[3] * 7, y - st[1] * 0.3 + 4);
         if (st[5]) {
           /* the gall, part way up the stem */
           var gx = x + st[0] + st[2] * 0.38, gy = y - st[1] * 0.55;
@@ -415,12 +415,12 @@
       var rnd = GG.mulberry32(Math.floor(g.seed * 99991) + 11), i;
       var fate = g.fate, hole = fate === 'woodpecker' || fate === 'chickadee';
       /* the stem through it */
-      c.strokeStyle = '#9a7c50'; c.lineWidth = R * 0.16; c.lineCap = 'round';
-      pen(c, cx - R * 0.08, CH + 10); c.lineTo(cx + R * 0.06, -10); c.stroke();
-      c.strokeStyle = 'rgba(70,52,30,0.35)'; c.lineWidth = R * 0.04;
-      pen(c, cx - R * 0.04, CH + 10); c.lineTo(cx + R * 0.1, -10); c.stroke();
+      nib(c, '#9a7c50', R * 0.16); c.lineCap = 'round';
+      sline(c, cx - R * 0.08, CH + 10, cx + R * 0.06, -10);
+      nib(c, 'rgba(70,52,30,0.35)', R * 0.04);
+      sline(c, cx - R * 0.04, CH + 10, cx + R * 0.1, -10);
       /* withered leaves above and below */
-      c.strokeStyle = '#7d6a48'; c.lineWidth = 3;
+      nib(c, '#7d6a48', 3);
       pen(c, cx + R * 0.03, cy - R * 1.25); c.quadraticCurveTo(cx + R * 0.5, cy - R * 1.5, cx + R * 0.75, cy - R * 1.25);
       c.moveTo(cx - R * 0.05, cy + R * 1.3); c.quadraticCurveTo(cx - R * 0.5, cy + R * 1.45, cx - R * 0.8, cy + R * 1.65);
       c.stroke();
@@ -435,14 +435,14 @@
         c.beginPath(); c.ellipse(0, 0, R * sx, R * sy, 0, 0, TAU); c.fill();
         c.fillStyle = 'rgba(' + (120 + Math.round(g.red * 40)) + ',60,50,0.18)';
         for (i = 0; i < 9; i++) { c.beginPath(); c.ellipse((rnd() - 0.5) * R * 1.3, (rnd() - 0.5) * R * 1.4, R * (0.15 + rnd() * 0.2), R * (0.1 + rnd() * 0.15), rnd() * 3, 0, TAU); c.fill(); }
-        c.strokeStyle = 'rgba(60,40,22,0.35)'; c.lineWidth = 1.5;
+        nib(c, 'rgba(60,40,22,0.35)', 1.5);
         c.beginPath();
         for (i = 0; i < 14; i++) {
           var a = rnd() * TAU, rr = R * (0.3 + rnd() * 0.6);
           c.moveTo(Math.cos(a) * rr, Math.sin(a) * rr * sy); c.lineTo(Math.cos(a) * rr + (rnd() - 0.5) * 10, Math.sin(a) * rr * sy + (rnd() - 0.5) * 10);
         }
         c.stroke();
-        c.strokeStyle = 'rgba(50,34,18,0.55)'; c.lineWidth = 2.2;
+        nib(c, 'rgba(50,34,18,0.55)', 2.2);
         c.beginPath(); c.ellipse(0, 0, R * sx, R * sy, 0, 0, TAU); c.stroke();
         if (fate === 'woodpecker') {
           /* a crisp, chiselled hole, wider at the mouth */
@@ -451,7 +451,7 @@
           c.beginPath(); c.ellipse(hx, hy, R * 0.34, R * 0.3, 0.2, 0, TAU); c.fill();
           c.fillStyle = '#3a2716';
           c.beginPath(); c.ellipse(hx + 2, hy + 1, R * 0.2, R * 0.17, 0.2, 0, TAU); c.fill();
-          c.strokeStyle = 'rgba(40,26,14,0.7)'; c.lineWidth = 2;
+          nib(c, 'rgba(40,26,14,0.7)', 2);
           c.beginPath(); c.ellipse(hx, hy, R * 0.34, R * 0.3, 0.2, 0, TAU); c.stroke();
         } else if (fate === 'chickadee') {
           /* an untidy, torn mess with shreds sticking out */
@@ -464,7 +464,7 @@
           c.beginPath();
           for (i = 0; i < n; i++) { var ta2 = i / n * TAU, tr2 = R * (0.18 + rnd() * 0.12); var px2 = tx + Math.cos(ta2) * tr2, py2 = ty + Math.sin(ta2) * tr2 * 0.85; if (i) c.lineTo(px2, py2); else c.moveTo(px2, py2); }
           shut(c);
-          c.strokeStyle = '#e4d1aa'; c.lineWidth = 2.4;
+          nib(c, '#e4d1aa', 2.4);
           c.beginPath();
           for (i = 0; i < 9; i++) { var fa = rnd() * TAU, fr = R * 0.45; c.moveTo(tx + Math.cos(fa) * fr * 0.8, ty + Math.sin(fa) * fr * 0.7); c.lineTo(tx + Math.cos(fa) * fr * 1.35, ty + Math.sin(fa) * fr * 1.15 + (rnd() - 0.5) * 8); }
           c.stroke();
@@ -497,14 +497,14 @@
           c.beginPath(); c.ellipse(0, 0, ch, ch * 0.85, 0, 0, TAU); c.fill();
           if (fate === 'fly') {
             /* the tunnel it chewed, almost to the outside */
-            c.strokeStyle = '#7b5a36'; c.lineWidth = R * 0.09;
-            pen(c, ch * 0.6, 0); c.lineTo(R * 0.88, R * 0.02); c.stroke();
+            nib(c, '#7b5a36', R * 0.09);
+            sline(c, ch * 0.6, 0, R * 0.88, R * 0.02);
           }
           this.larva(c, fate, ch);
         }
         c.restore();
         /* the hard, corky rind */
-        c.strokeStyle = '#6b4c2c'; c.lineWidth = R * 0.07;
+        nib(c, '#6b4c2c', R * 0.07);
         c.beginPath(); c.ellipse(0, 0, R * sx * 0.97, R * sy * 0.97, 0, 0, TAU); c.stroke();
       }
       c.restore();
@@ -515,7 +515,7 @@
         /* plump, round and cream-coloured, in segments */
         c.fillStyle = '#fbf3dc';
         c.beginPath(); c.ellipse(0, 0, ch * 0.78, ch * 0.62, 0.15, 0, TAU); c.fill();
-        c.strokeStyle = 'rgba(170,150,110,0.6)'; c.lineWidth = 1.4;
+        nib(c, 'rgba(170,150,110,0.6)', 1.4);
         c.beginPath();
         for (i = -2; i <= 2; i++) { c.moveTo(i * ch * 0.22, -ch * 0.52 + Math.abs(i) * ch * 0.08); c.quadraticCurveTo(i * ch * 0.26, 0, i * ch * 0.22, ch * 0.52 - Math.abs(i) * ch * 0.08); }
         c.stroke();
@@ -525,15 +525,15 @@
         /* a smaller grub, curled */
         c.fillStyle = '#f2e6b8';
         c.beginPath(); c.ellipse(-ch * 0.1, ch * 0.05, ch * 0.45, ch * 0.32, -0.4, 0, TAU); c.fill();
-        c.strokeStyle = 'rgba(170,150,100,0.6)'; c.lineWidth = 1.2;
+        nib(c, 'rgba(170,150,100,0.6)', 1.2);
         c.beginPath(); c.ellipse(-ch * 0.1, ch * 0.05, ch * 0.45, ch * 0.32, -0.4, 0, TAU); c.stroke();
         c.fillStyle = 'rgba(140,110,60,0.55)';
         c.beginPath(); c.arc(-ch * 0.48, ch * 0.24, ch * 0.07, 0, TAU); c.fill();
       } else {
         /* a slim, curved beetle larva */
-        c.strokeStyle = '#f0e2bc'; c.lineWidth = ch * 0.26; c.lineCap = 'round';
+        nib(c, '#f0e2bc', ch * 0.26); c.lineCap = 'round';
         c.beginPath(); c.arc(0, ch * 0.05, ch * 0.5, Math.PI * 0.85, Math.PI * 2.1); c.stroke();
-        c.strokeStyle = 'rgba(160,135,90,0.55)'; c.lineWidth = 1;
+        nib(c, 'rgba(160,135,90,0.55)', 1);
         c.beginPath();
         for (i = 0; i < 6; i++) { var a = Math.PI * (0.95 + i * 0.2); c.moveTo(Math.cos(a) * ch * 0.38, ch * 0.05 + Math.sin(a) * ch * 0.38); c.lineTo(Math.cos(a) * ch * 0.62, ch * 0.05 + Math.sin(a) * ch * 0.62); }
         c.stroke();
@@ -551,7 +551,7 @@
       var bg = c.createLinearGradient(0, 0, 0, CH);
       bg.addColorStop(0, '#dde6ea'); bg.addColorStop(1, '#c9c3a8');
       rect(c, bg, 0, 0, CW, CH);
-      c.strokeStyle = 'rgba(150,130,90,0.35)'; c.lineWidth = 2; c.lineCap = 'round';
+      nib(c, 'rgba(150,130,90,0.35)', 2); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < 26; i++) { var bx = 12 + i * 23, bh = 60 + (i * 37 % 50); c.moveTo(bx, CH); c.lineTo(bx + 6, CH - bh); }
       c.stroke();
@@ -565,7 +565,7 @@
         c.save(); c.globalAlpha = k; this.gall(c, G0, 300, 205, R, true); c.restore();
       } else this.gall(c, G0, 300, 205, R, showOpen);
       /* the five galls along the top: done ones show what was found */
-      c.font = '900 12px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '900 12px system-ui, sans-serif');
       for (i = 0; i < COUNT; i++) {
         var gx = 44 + i * 46, gy = 30, on = i === cur && v.stage !== 'done';
         c.fillStyle = on ? '#f2b72e' : 'rgba(255,255,255,0.75)';

@@ -61,7 +61,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the shape race */
@@ -243,13 +243,13 @@
         /* the glass box with its lid, a little water in the bottom */
         rect(c, 'rgba(210,235,248,0.6)', -2, -32, 20, 18);
         rect(c, 'rgba(110,170,230,0.6)', -2, -18, 20, 4);
-        c.strokeStyle = 'rgba(110,140,160,0.95)'; c.lineWidth = 0.8; c.strokeRect(-2, -32, 20, 18);
+        nib(c, 'rgba(110,140,160,0.95)', 0.8); c.strokeRect(-2, -32, 20, 18);
         rect(c, '#7a8a96', -3, -34, 22, 2);
         /* a pebble, a little jug and a balloon beside it */
         c.fillStyle = '#9a9890'; ell(c, -16, -15.5, 3.4, 2);
         rect(c, '#e8e4d8', -11, -22, 6, 8);
         c.fillStyle = '#e8628e'; ell(c, -8, -30, 2.8, 3.4);
-        c.strokeStyle = '#8a7a6a'; c.lineWidth = 0.5; pen(c, -8, -26.6); c.lineTo(-8, -22); c.stroke();
+        nib(c, '#8a7a6a', 0.5); sline(c, -8, -26.6, -8, -22);
       }
       this._spr = cv;
       return cv;
@@ -393,7 +393,7 @@
       rect(c, 'rgba(225,240,250,0.7)', BX0 - 6, BY0 - 6, BX1 - BX0 + 12, BY1 - BY0 + 10);
       if (!fresh) this.inBox(c, T, t);
       rect(c, 'rgba(255,255,255,0.28)', BX0 + 6, BY0 + 4, 9, BY1 - BY0 - 8);
-      c.strokeStyle = 'rgba(90,120,140,0.95)'; c.lineWidth = 4; c.strokeRect(BX0 - 6, BY0 - 6, BX1 - BX0 + 12, BY1 - BY0 + 10);
+      nib(c, 'rgba(90,120,140,0.95)', 4); c.strokeRect(BX0 - 6, BY0 - 6, BX1 - BX0 + 12, BY1 - BY0 + 10);
       var lidUp = !fresh && T.kind !== 'gas' && t > 0.4 && t < RT - 0.25 ? Math.min(1, (t - 0.4) / 0.3, (RT - 0.25 - t) / 0.3) : 0;
       /* the lid slides off to the side while something goes in */
       c.save(); c.translate(BX1 + 8 + lidUp * 190, BY0 - 8 - lidUp * 14);
@@ -448,22 +448,22 @@
         if (t > 3.0) {
           var a = clamp((t - 3.0) / 0.4, 0, 1), mx = BX1 - 56, my = BY0 + 64, R = 44;
           c.save(); c.globalAlpha = a;
-          c.strokeStyle = '#6a5a44'; c.lineWidth = 7; pen(c, mx - 30, my + 30); c.lineTo(MID + w * 0.3, BY1 - h * 0.6); c.stroke();
+          nib(c, '#6a5a44', 7); sline(c, mx - 30, my + 30, MID + w * 0.3, BY1 - h * 0.6);
           c.fillStyle = '#dde6ee'; c.beginPath(); c.arc(mx, my, R, 0, TAU); c.fill();
           c.save(); c.beginPath(); c.arc(mx, my, R - 2, 0, TAU); c.clip();
           var r3 = GG.mulberry32(T.id === 'sand' ? 11 : 23);
           for (i = 0; i < 14; i++) {
             var px = mx - R + r3() * R * 2, py = my - R + r3() * R * 2, s = 7 + r3() * 6, rot = r3() * TAU;
             c.save(); c.translate(px, py); c.rotate(rot);
-            c.fillStyle = T.col; c.strokeStyle = T.edge; c.lineWidth = 1.5;
+            c.fillStyle = T.col; nib(c, T.edge, 1.5);
             c.beginPath();
             if (T.id === 'sugar') c.rect(-s / 2, -s / 2, s, s);
             else { c.moveTo(-s * 0.6, -s * 0.2); c.lineTo(-s * 0.1, -s * 0.6); c.lineTo(s * 0.55, -s * 0.3); c.lineTo(s * 0.5, s * 0.4); c.lineTo(-s * 0.3, s * 0.55); c.closePath(); }
             c.fill(); c.stroke(); c.restore();
           }
           c.restore();
-          c.strokeStyle = '#6a5a44'; c.lineWidth = 4; c.beginPath(); c.arc(mx, my, R, 0, TAU); c.stroke();
-          c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#4a3a28'; c.fillText('Close up', mx, my - R - 11);
+          nib(c, '#6a5a44', 4); c.beginPath(); c.arc(mx, my, R, 0, TAU); c.stroke();
+          cfont(c, '800 15px Nunito, sans-serif'); c.fillStyle = '#4a3a28'; c.fillText('Close up', mx, my - R - 11);
           c.restore();
         }
         return;
@@ -482,7 +482,7 @@
           rect(c, T.top, BX0, BY1 - d - 1, BX1 - BX0, 2);
           /* a ripple or two while it is still settling */
           if (!T.thick && t > 1.0 && t < end + 0.4) {
-            c.strokeStyle = T.top; c.lineWidth = 1.5;
+            nib(c, T.top, 1.5);
             for (i = 1; i <= 2; i++) { var rr = (t * 60 + i * 30) % 90 + 4; c.beginPath(); c.ellipse(MID, BY1 - d, rr, 2.5, 0, 0, TAU); c.stroke(); }
           }
         }
@@ -507,7 +507,7 @@
       }
       /* little swirls drifting about in it */
       var r4 = GG.mulberry32(5);
-      c.strokeStyle = 'rgba(' + T.col + ',0.55)'; c.lineWidth = 2;
+      nib(c, 'rgba(' + T.col + ',0.55)', 2);
       for (i = 0; i < 9; i++) {
         var qx = BX0 + 20 + r4() * (BX1 - BX0 - 40), qy = BY0 + 20 + r4() * (BY1 - BY0 - 40);
         if (f < 1 && Math.hypot(qx - sx, qy - sy) > rad * 0.9) continue;
@@ -530,7 +530,7 @@
       if (T.kind === 'gas') {
         /* a balloon, or a bottle of fizzy water, joined to the box by a tube through its lid */
         var f = spreadAt(t < 0 ? 0 : t), bx = HOMEX, ix = BX0 + 22, iy = BY0 - 12;
-        c.strokeStyle = 'rgba(140,150,160,0.95)'; c.lineWidth = 6;
+        nib(c, 'rgba(140,150,160,0.95)', 6);
         c.beginPath();
         if (T.id === 'air') { c.moveTo(bx + 30, HOMEY - 92); c.quadraticCurveTo(ix - 40, 40, ix, iy); }
         else { c.moveTo(bx, HOMEY - 122); c.quadraticCurveTo(bx + 20, 46, ix, iy); }
@@ -538,7 +538,7 @@
         rect(c, '#5e6c78', ix - 6, iy - 2, 12, 12);
         if (T.id === 'air') {
           var sz = 1 - 0.78 * ease(f);
-          c.strokeStyle = '#8a7a6a'; c.lineWidth = 2; pen(c, bx, HOMEY - 40); c.lineTo(bx, HOMEY); c.stroke();
+          nib(c, '#8a7a6a', 2); sline(c, bx, HOMEY - 40, bx, HOMEY);
           rect(c, '#a89478', bx - 18, HOMEY - 4, 36, 6);
           c.fillStyle = '#e8628e'; ell(c, bx, HOMEY - 70 - 30 * sz, 16 + 30 * sz, 20 + 36 * sz);
           c.fillStyle = 'rgba(255,255,255,0.4)'; ell(c, bx - 10 * sz - 4, HOMEY - 82 - 40 * sz, 4 + 6 * sz, 6 + 10 * sz, -0.4);
@@ -550,7 +550,7 @@
           var r = GG.mulberry32(3), tt = t < 0 ? 0 : t;
           c.fillStyle = 'rgba(255,255,255,0.85)';
           for (i = 0; i < 16; i++) { var by = HOMEY - 8 - (r() * 70 + tt * (30 + r() * 30)) % 70, bxx = bx - 14 + r() * 28; ell(c, bxx, by, 2.2, 2.2); }
-          c.strokeStyle = 'rgba(80,120,100,0.9)'; c.lineWidth = 2; GG.roundRect(c, bx - 22, HOMEY - 104, 44, 104, 10); c.stroke();
+          nib(c, 'rgba(80,120,100,0.9)', 2); GG.roundRect(c, bx - 22, HOMEY - 104, 44, 104, 10); c.stroke();
         }
         return;
       }
@@ -566,12 +566,12 @@
         rect(c, T.col, -18, -40 * left, 36, 40 * left);
         var r5 = GG.mulberry32(9); c.fillStyle = T.dot;
         for (i = 0; i < 22 * left; i++) c.fillRect(-16 + r5() * 32, -38 * left * r5() - 2, 1.6, 1.6);
-        c.strokeStyle = 'rgba(90,120,140,0.95)'; c.lineWidth = 2.5; c.strokeRect(-18, -50, 36, 50);
+        nib(c, 'rgba(90,120,140,0.95)', 2.5); c.strokeRect(-18, -50, 36, 50);
       } else {
         var jug = function () { pen(c, -20, 0); c.lineTo(-22, -58); c.lineTo(18, -58); c.lineTo(28, -66); c.lineTo(22, -50); c.lineTo(20, 0); c.closePath(); };
         c.fillStyle = 'rgba(235,245,250,0.9)'; jug(); c.fill();
         rect(c, T.col, -20, -46 * left, 40, 46 * left);
-        c.strokeStyle = 'rgba(90,120,140,0.95)'; c.lineWidth = 2.5; jug(); c.stroke();
+        nib(c, 'rgba(90,120,140,0.95)', 2.5); jug(); c.stroke();
         pen(c, -22, -50); c.quadraticCurveTo(-40, -30, -21, -14); c.stroke();
       }
       c.restore();
@@ -590,7 +590,7 @@
       rect(c, '#6e6c66', -12, -14, 2, 2); c.fillRect(8, -20, 2, 2); c.fillRect(14, -12, 2, 2);
     } else if (id === 'ice') {
       c.fillStyle = 'rgba(200,232,250,0.85)'; GG.roundRect(c, -22, -42, 44, 42, 7); c.fill();
-      c.strokeStyle = 'rgba(120,170,210,0.9)'; c.lineWidth = 2; GG.roundRect(c, -22, -42, 44, 42, 7); c.stroke();
+      nib(c, 'rgba(120,170,210,0.9)', 2); GG.roundRect(c, -22, -42, 44, 42, 7); c.stroke();
       rect(c, 'rgba(255,255,255,0.75)', -15, -36, 6, 22); c.fillRect(-15, -36, 18, 5);
     } else {
       c.fillStyle = '#f2d24a'; GG.roundRect(c, -34, -30, 68, 30, 6); c.fill();

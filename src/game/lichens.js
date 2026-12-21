@@ -41,7 +41,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
   var REACH = 50, HINT = 380, FIRST_PAY = 2, PAY = 1, COUNT = 6;
   var CW = 600, CH = 380, GROUND = 286;
@@ -162,11 +162,11 @@
       var x = s.x - cam.x + s.r * 0.95, y = s.y - cam.y + 2;
       c.fillStyle = 'rgba(30,30,20,0.2)';
       c.beginPath(); c.ellipse(x + 3, y + 2, 11, 3, 0, 0, TAU); c.fill();
-      c.strokeStyle = '#7a4f2a'; c.lineWidth = 3; c.lineCap = 'round';
-      pen(c, x + 4, y - 1); c.lineTo(x + 13, y + 1); c.stroke();
+      nib(c, '#7a4f2a', 3); c.lineCap = 'round';
+      sline(c, x + 4, y - 1, x + 13, y + 1);
       c.fillStyle = 'rgba(190,225,240,0.85)';
       c.beginPath(); c.ellipse(x - 3, y - 2, 6, 4, -0.15, 0, TAU); c.fill();
-      c.strokeStyle = '#3d3a36'; c.lineWidth = 1.6;
+      nib(c, '#3d3a36', 1.6);
       c.beginPath(); c.ellipse(x - 3, y - 2, 6, 4, -0.15, 0, TAU); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.9)';
       c.beginPath(); c.ellipse(x - 5, y - 3.5, 1.8, 1, -0.4, 0, TAU); c.fill();
@@ -354,13 +354,13 @@
           if (i) c.lineTo(px, py); else c.moveTo(px, py);
         }
         shut(c);
-        c.strokeStyle = 'rgba(30,30,25,0.55)'; c.lineWidth = 1.4; c.stroke();
+        nib(c, 'rgba(30,30,25,0.55)', 1.4); c.stroke();
         c.fillStyle = 'rgba(40,35,30,0.55)';
         for (i = 0; i < 9; i++) {
           c.beginPath(); c.arc((rnd() - 0.5) * r * 1.1, (rnd() - 0.5) * r * 0.75, 1.6 + rnd() * 1.8, 0, TAU); c.fill();
         }
         /* a few cracks, as in a dried-out crust */
-        c.strokeStyle = 'rgba(30,30,25,0.35)'; c.lineWidth = 1;
+        nib(c, 'rgba(30,30,25,0.35)', 1);
         c.beginPath();
         for (i = 0; i < 4; i++) {
           var x0 = (rnd() - 0.5) * r, y0 = (rnd() - 0.5) * r * 0.6;
@@ -380,9 +380,9 @@
             } else {
               c.fillStyle = l.col;
               c.beginPath(); c.ellipse(cx, cy, lr * 0.52, lr * 0.36, la, 0, TAU); c.fill();
-              c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 1.6;
+              nib(c, 'rgba(255,255,255,0.55)', 1.6);
               c.beginPath(); c.ellipse(cx, cy, lr * 0.52, lr * 0.36, la, -0.9, 0.9); c.stroke();
-              c.strokeStyle = 'rgba(40,45,30,0.35)'; c.lineWidth = 1;
+              nib(c, 'rgba(40,45,30,0.35)', 1);
               c.beginPath(); c.ellipse(cx, cy, lr * 0.52, lr * 0.36, la, 0, TAU); c.stroke();
             }
           }
@@ -435,7 +435,7 @@
       pen(c, 0, GROUND + 6);
       for (i = 0; i <= 12; i++) c.lineTo(i * 50, GROUND + (i % 2 ? -4 : 8) + rnd() * 6);
       c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
-      c.strokeStyle = '#7c8a4c'; c.lineWidth = 2; c.lineCap = 'round';
+      nib(c, '#7c8a4c', 2); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < 46; i++) {
         var gx = rnd() * CW, gy = GROUND + 18 + rnd() * (CH - GROUND - 22);
@@ -444,11 +444,11 @@
       c.stroke();
       for (i = 0; i < P.list.length; i++) this.lichen(c, P.list[i]);
       /* the numbers, and a ring round the one she is on */
-      c.font = '900 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '900 13px system-ui, sans-serif');
       for (i = 0; i < P.list.length; i++) {
         var l = P.list[i];
         if ((v.stage === 'sort' || v.stage === 'told') && i === v.cur) {
-          c.strokeStyle = '#f2b72e'; c.lineWidth = 4;
+          nib(c, '#f2b72e', 4);
           c.beginPath(); c.ellipse(l.x, l.y - (l.form === 'shrubby' ? l.r * 0.45 : 0), l.r + 14, l.r * 0.8 + 12, 0, 0, TAU); c.stroke();
         }
         var nx = l.x - l.r - 6, ny = l.y - l.r * 0.7 - 6;

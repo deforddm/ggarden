@@ -38,7 +38,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the rainbow maker (345 garden frames) */
@@ -258,7 +258,7 @@
         c.fillStyle = '#6fb0d8'; ell(c, -3, -22.6, 9, 3.4);
         /* the leaf, with the needle on it */
         c.fillStyle = '#5aa84a'; ell(c, -3, -22.8, 4.4, 1.6, -0.15);
-        c.strokeStyle = '#d8dde4'; c.lineWidth = 0.7; pen(c, -7.5, -22.2); c.lineTo(1.5, -23.4); c.stroke();
+        nib(c, '#d8dde4', 0.7); sline(c, -7.5, -22.2, 1.5, -23.4);
         c.fillStyle = '#d83c32'; ell(c, -7.4, -22.2, 0.8, 0.8);
         /* the magnet beside it */
         rect(c, '#d83c32', 8, -22, 5, 2.6);
@@ -425,10 +425,10 @@
       var t = (now - v.t0) / 1000, Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the table top, seen from above */
       rect(c, '#b88a58', 0, 0, CW, CH);
-      c.strokeStyle = 'rgba(120,80,40,0.25)'; c.lineWidth = 2;
+      nib(c, 'rgba(120,80,40,0.25)', 2);
       for (i = 0; i < 9; i++) { pen(c, 0, 22 + i * 46); c.bezierCurveTo(200, 14 + i * 46, 400, 32 + i * 46, CW, 24 + i * 46); c.stroke(); }
-      c.strokeStyle = 'rgba(90,60,30,0.35)'; c.lineWidth = 1.5;
-      for (i = 1; i < 4; i++) { pen(c, i * 150, 0); c.lineTo(i * 150, CH); c.stroke(); }
+      nib(c, 'rgba(90,60,30,0.35)', 1.5);
+      for (i = 1; i < 4; i++) { sline(c, i * 150, 0, i * 150, CH); }
       var north = T ? T.rot : 0;
       /* the dotted way to the day's place: a line from the bowl to the
          place's name, near the edge of the table */
@@ -443,8 +443,8 @@
         /* the line stops just short of the box */
         var back = Math.min(Math.abs(dx) > 1e-6 ? (bw / 2) / Math.abs(dx) : 1e9, Math.abs(dy) > 1e-6 ? (bh / 2) / Math.abs(dy) : 1e9);
         var E = Math.max(BR + 40, L - back - 10), hx = BX + dx * E, hy = BY + dy * E;
-        c.strokeStyle = '#fff8e0'; c.lineWidth = 5; c.setLineDash([10, 9]); c.lineCap = 'round';
-        pen(c, BX + dx * (BR + 10), BY + dy * (BR + 10)); c.lineTo(hx - dx * 10, hy - dy * 10); c.stroke();
+        nib(c, '#fff8e0', 5); c.setLineDash([10, 9]); c.lineCap = 'round';
+        sline(c, BX + dx * (BR + 10), BY + dy * (BR + 10), hx - dx * 10, hy - dy * 10);
         c.setLineDash([]);
         c.fillStyle = '#fff8e0';
         pen(c, hx + dx * 4, hy + dy * 4); c.lineTo(hx - dx * 14 - dy * 10, hy - dy * 14 + dx * 10); c.lineTo(hx - dx * 14 + dy * 10, hy - dy * 14 - dx * 10); shut(c);
@@ -458,7 +458,7 @@
       var g = c.createRadialGradient(BX - 30, BY - 30, 10, BX, BY, BR);
       g.addColorStop(0, '#9fd2ee'); g.addColorStop(1, '#5c9fca');
       c.fillStyle = g; ell(c, BX, BY, BR, BR);
-      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2;
+      nib(c, 'rgba(255,255,255,0.35)', 2);
       for (i = 0; i < 3; i++) { var rr = ((t * 18 + i * 40) % 110) + 10; c.globalAlpha = 1 - rr / 120; c.beginPath(); c.arc(BX + 10, BY - 6, rr, 0, TAU); c.stroke(); }
       c.globalAlpha = 1;
       var made = this.made(), ang = this.needleAngle(now);
@@ -509,13 +509,13 @@
   function drawNeedle(c, x0, y0, x1, y1, red) {
     var L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;
     c.lineCap = 'round';
-    c.strokeStyle = 'rgba(40,40,50,0.35)'; c.lineWidth = 5; pen(c, x0 + 2, y0 + 3); c.lineTo(x1 + 2, y1 + 3); c.stroke();
-    c.strokeStyle = '#9aa2ac'; c.lineWidth = 4.2; pen(c, x0, y0); c.lineTo(x1 - ux * 10, y1 - uy * 10); c.stroke();
-    c.strokeStyle = '#e8edf2'; c.lineWidth = 1.6; pen(c, x0 + ux * 4, y0 + uy * 4 - 0.8); c.lineTo(x1 - ux * 12, y1 - uy * 12 - 0.8); c.stroke();
+    nib(c, 'rgba(40,40,50,0.35)', 5); sline(c, x0 + 2, y0 + 3, x1 + 2, y1 + 3);
+    nib(c, '#9aa2ac', 4.2); sline(c, x0, y0, x1 - ux * 10, y1 - uy * 10);
+    nib(c, '#e8edf2', 1.6); sline(c, x0 + ux * 4, y0 + uy * 4 - 0.8, x1 - ux * 12, y1 - uy * 12 - 0.8);
     /* the point */
     c.fillStyle = '#9aa2ac'; pen(c, x1, y1); c.lineTo(x1 - ux * 12 - uy * 2.2, y1 - uy * 12 + ux * 2.2); c.lineTo(x1 - ux * 12 + uy * 2.2, y1 - uy * 12 - ux * 2.2); shut(c);
     /* the eye */
-    c.strokeStyle = '#7a828c'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(x0 + ux * 6, y0 + uy * 6, 4, 1.6, Math.atan2(uy, ux), 0, TAU); c.stroke();
+    nib(c, '#7a828c', 1.4); c.beginPath(); c.ellipse(x0 + ux * 6, y0 + uy * 6, 4, 1.6, Math.atan2(uy, ux), 0, TAU); c.stroke();
     if (red) { c.fillStyle = '#e03a30'; c.beginPath(); c.arc(x1 - ux * 16, y1 - uy * 16, 5, 0, TAU); c.fill(); }
     c.lineCap = 'butt';
   }
@@ -533,7 +533,7 @@
     c.save(); c.translate(x, y); c.rotate(a); c.scale(k, k);
     c.fillStyle = '#4f9a40';
     pen(c, -32, 0); c.quadraticCurveTo(-6, -17, 30, 0); c.quadraticCurveTo(-6, 17, -32, 0); shut(c);
-    c.strokeStyle = '#3c7c30'; c.lineWidth = 1.2; pen(c, -36, 0); c.lineTo(26, 0); c.stroke();
+    nib(c, '#3c7c30', 1.2); sline(c, -36, 0, 26, 0);
     for (var i = -2; i <= 2; i++) { if (!i) continue; pen(c, i * 8, 0); c.lineTo(i * 8 + 6, -8); c.moveTo(i * 8, 0); c.lineTo(i * 8 + 6, 8); c.stroke(); }
     c.restore();
   }

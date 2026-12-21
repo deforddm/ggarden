@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* worked out after the leaf compass (375 garden frames) */
@@ -295,7 +295,7 @@
         /* the jug */
         rect(c, '#e8d6b8', 16, -27, 7, 9);
         rect(c, '#c8b090', 16, -27, 7, 1.6);
-        c.strokeStyle = '#c8b090'; c.lineWidth = 1; c.beginPath(); c.arc(23.5, -22.5, 2.4, -1.4, 1.4); c.stroke();
+        nib(c, '#c8b090', 1); c.beginPath(); c.arc(23.5, -22.5, 2.4, -1.4, 1.4); c.stroke();
       }
       this._spr = cv;
       return cv;
@@ -531,21 +531,21 @@
       c.fillStyle = '#fffdf6'; roundRect(c, 14, 8, CW - 32, 146, 10); c.fill();
       c.font = '800 15px Nunito, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center';
       for (i = 0; i < MARKS; i++) {
-        c.strokeStyle = 'rgba(90,70,50,0.16)'; c.lineWidth = 1;
-        pen(c, 58, ry(i)); c.lineTo(CW - 34, ry(i)); c.stroke();
+        nib(c, 'rgba(90,70,50,0.16)', 1);
+        sline(c, 58, ry(i), CW - 34, ry(i));
         c.fillStyle = COLS[i]; c.fillText(NOTES[i], 38, ry(i) + 1);
       }
       for (i = 0; i < N; i++) {
         var x = BXS[i], want = T[i], k = this.noteOf(lv[i], mode);
         /* the ring each bottle's note should land in; it pulses while the tune plays */
         var tp = (now - v.tuneT) / 1000 - i * 0.45, pulse = tp > 0 && tp < 0.45 ? 1 + 0.35 * Math.sin(tp / 0.45 * Math.PI) : 1;
-        c.strokeStyle = COLS[want]; c.lineWidth = 3;
+        nib(c, COLS[want], 3);
         c.beginPath(); c.arc(x, ry(want), 9 * pulse, 0, TAU); c.stroke();
-        if (i < N - 1) { c.strokeStyle = 'rgba(90,70,50,0.18)'; c.lineWidth = 2; c.setLineDash([4, 5]); pen(c, x + 11, ry(want)); c.lineTo(BXS[i + 1] - 11, ry(T[i + 1])); c.stroke(); c.setLineDash([]); }
+        if (i < N - 1) { nib(c, 'rgba(90,70,50,0.18)', 2); c.setLineDash([4, 5]); sline(c, x + 11, ry(want), BXS[i + 1] - 11, ry(T[i + 1])); c.setLineDash([]); }
         /* where the bottle's own note is, once she has heard it */
         if (v.heard[i] && now >= v.ring[i]) {
           c.fillStyle = COLS[k]; ell(c, x, ry(k), 7, 7);
-          if (k === want) { c.strokeStyle = '#fff'; c.lineWidth = 2; pen(c, x - 3.5, ry(k)); c.lineTo(x - 1, ry(k) + 3); c.lineTo(x + 4, ry(k) - 3); c.stroke(); }
+          if (k === want) { nib(c, '#fff', 2); pen(c, x - 3.5, ry(k)); c.lineTo(x - 1, ry(k) + 3); c.lineTo(x + 4, ry(k) - 3); c.stroke(); }
         }
       }
       c.textAlign = 'left';
@@ -600,7 +600,7 @@
     /* the ring of sound going out from it */
     if (age >= 0 && age < 900) {
       var k = age / 900;
-      c.strokeStyle = col; c.lineWidth = 3;
+      nib(c, col, 3);
       for (i = 0; i < 2; i++) {
         var kk = k - i * 0.25;
         if (kk <= 0) continue;
@@ -629,20 +629,20 @@
     /* the glass */
     bottlePath(c, x, foot);
     c.fillStyle = 'rgba(225,242,250,0.28)'; c.fill();
-    c.strokeStyle = 'rgba(120,160,180,0.9)'; c.lineWidth = 2.2; c.stroke();
-    c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3.5;
-    pen(c, x - BW / 2 + 9, foot - 16); c.lineTo(x - BW / 2 + 9, foot - BH + 70); c.stroke();
+    nib(c, 'rgba(120,160,180,0.9)', 2.2); c.stroke();
+    nib(c, 'rgba(255,255,255,0.85)', 3.5);
+    sline(c, x - BW / 2 + 9, foot - 16, x - BW / 2 + 9, foot - BH + 70);
     /* the water marks */
-    c.strokeStyle = 'rgba(70,100,120,0.35)'; c.lineWidth = 1.2;
-    for (i = 1; i < MARKS; i++) { var my = inner - i * 15; pen(c, x + BW / 2 - 12, my); c.lineTo(x + BW / 2 - 4, my); c.stroke(); }
+    nib(c, 'rgba(70,100,120,0.35)', 1.2);
+    for (i = 1; i < MARKS; i++) { var my = inner - i * 15; sline(c, x + BW / 2 - 12, my, x + BW / 2 - 4, my); }
     /* its number */
-    c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 15px Nunito, sans-serif');
     c.fillStyle = '#fffaf0'; c.fillText(String(BXS.indexOf(x) + 1), x, foot + 8);
     c.textAlign = 'left';
   }
   function drawJug(c, x, foot) {
     c.fillStyle = 'rgba(60,40,20,0.25)'; ell(c, x + 2, foot - 2, 18, 4);
-    c.strokeStyle = '#d6c2a0'; c.lineWidth = 5; c.beginPath(); c.arc(x + 14, foot - 30, 10, -1.3, 1.3); c.stroke();
+    nib(c, '#d6c2a0', 5); c.beginPath(); c.arc(x + 14, foot - 30, 10, -1.3, 1.3); c.stroke();
     c.fillStyle = '#efe0c4';
     pen(c, x - 14, foot - 2); c.lineTo(x - 15, foot - 50); c.lineTo(x - 20, foot - 57); c.lineTo(x + 14, foot - 57); c.lineTo(x + 15, foot - 2); shut(c);
     rect(c, '#d6c2a0', x - 18, foot - 59, 33, 4);
@@ -655,7 +655,7 @@
     c.restore();
   }
   function drawBreath(c, x, y, t) {
-    c.strokeStyle = 'rgba(110,150,190,0.8)'; c.lineWidth = 3; c.lineCap = 'round';
+    nib(c, 'rgba(110,150,190,0.8)', 3); c.lineCap = 'round';
     for (var i = 0; i < 3; i++) {
       var o = ((t * 30 + i * 22) % 44);
       pen(c, x + o - 4, y + i * 9); c.quadraticCurveTo(x + o + 10, y + i * 9 - 7, x + o + 22, y + i * 9); c.stroke();

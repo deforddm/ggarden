@@ -30,7 +30,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var PAY = 2;   // sparkles, the first time each tree's twig is worked out
@@ -195,8 +195,8 @@
     c.save();
     c.translate(x, y); c.rotate(ang);
     if (A.stalk) {
-      c.strokeStyle = shade(A.twig, -0.1); c.lineWidth = 2.2 * sc; c.lineCap = 'round';
-      pen(c, 0, 0); c.lineTo(5 * sc, 0); c.stroke();
+      nib(c, shade(A.twig, -0.1), 2.2 * sc); c.lineCap = 'round';
+      sline(c, 0, 0, 5 * sc, 0);
       c.translate(5 * sc, 0);
     }
     /* the bud: rounded at the base, blunt or pointed at the end */
@@ -217,7 +217,7 @@
       c.quadraticCurveTo(len * 0.35, w * 0.5, 0, w * 0.45); shut(c);
     }
     /* the scales: lines across, or one smooth cap with a single seam */
-    c.strokeStyle = shade(A.bud, -0.28); c.lineWidth = Math.max(0.6, 0.9 * sc);
+    nib(c, shade(A.bud, -0.28), Math.max(0.6, 0.9 * sc));
     if (A.cap) {
       pen(c, len * 0.12, -w * 0.2); c.quadraticCurveTo(len * 0.6, -w * 0.05, len * 0.94, 0); c.stroke();
     } else {
@@ -295,26 +295,26 @@
       for (i = 0; i < 22; i++) {
         t = 0.04 + 0.9 * ((i * 0.618) % 1);
         px = x0 + t * L; py = y0 + twigY(t) * sc + (((i * 0.37) % 1) - 0.5) * thick(A, t) * sc * 0.6;
-        if (A.dots === 'dash') { pen(c, px, py - 1.6 * sc); c.lineTo(px, py + 1.6 * sc); c.stroke(); }
+        if (A.dots === 'dash') { sline(c, px, py - 1.6 * sc, px, py + 1.6 * sc); }
         else { c.beginPath(); c.arc(px, py, Math.max(0.5, 0.75 * sc), 0, TAU); c.fill(); }
       }
     }
     if (A.hairy) {
-      c.strokeStyle = 'rgba(225,222,215,0.65)'; c.lineWidth = Math.max(0.4, 0.6 * sc);
+      nib(c, 'rgba(225,222,215,0.65)', Math.max(0.4, 0.6 * sc));
       for (i = 0; i < 70; i++) {
         t = 0.04 + 0.93 * (i / 70);
         px = x0 + t * L; py = y0 + twigY(t) * sc + (i % 2 ? -1 : 1) * thick(A, t) * sc * 0.5;
-        pen(c, px, py); c.lineTo(px + 1.2 * sc, py + (i % 2 ? -1.6 : 1.6) * sc); c.stroke();
+        sline(c, px, py, px + 1.2 * sc, py + (i % 2 ? -1.6 : 1.6) * sc);
       }
     }
     /* spurs: short stubby shoots, with a bud (apple) or a bunch (cherry) */
     if (A.tip === 'spurs' || A.tip === 'bunch') {
       [0.3, 0.68].forEach(function (st, k) {
         var sx = x0 + st * L, sy = y0 + twigY(st) * sc, dir = k ? 1 : -1, sl = 22 * sc;
-        c.strokeStyle = shade(A.twig, -0.08); c.lineWidth = A.th * sc * 0.85;
-        pen(c, sx, sy); c.lineTo(sx + 4 * sc, sy + dir * sl); c.stroke();
-        c.strokeStyle = shade(A.twig, -0.3); c.lineWidth = Math.max(0.5, 0.7 * sc);
-        for (var r = 1; r < 4; r++) { pen(c, sx + r * 1.2 * sc - 2.5 * sc, sy + dir * sl * r / 4); c.lineTo(sx + r * 1.2 * sc + 2.5 * sc, sy + dir * sl * r / 4); c.stroke(); }
+        nib(c, shade(A.twig, -0.08), A.th * sc * 0.85);
+        sline(c, sx, sy, sx + 4 * sc, sy + dir * sl);
+        nib(c, shade(A.twig, -0.3), Math.max(0.5, 0.7 * sc));
+        for (var r = 1; r < 4; r++) { sline(c, sx + r * 1.2 * sc - 2.5 * sc, sy + dir * sl * r / 4, sx + r * 1.2 * sc + 2.5 * sc, sy + dir * sl * r / 4); }
         var ex = sx + 4 * sc, ey = sy + dir * sl, ba = dir * Math.PI / 2;
         if (A.tip === 'bunch') { for (var b = -2; b <= 2; b++) bud(c, A, ex, ey, ba + b * 0.42, sc * BUD * 0.8); }
         else bud(c, A, ex, ey, ba, sc * BUD);
@@ -347,8 +347,8 @@
       /* three catkins hanging down, and two tiny woody cones */
       for (var ck = 0; ck < 3; ck++) {
         var cx = tx - (24 + ck * 9) * sc, cy = y0 + twigY((cx - x0) / L) * sc;
-        c.strokeStyle = shade(A.twig, -0.1); c.lineWidth = 1.2 * sc;
-        pen(c, cx, cy); c.lineTo(cx + (ck - 1) * 3 * sc, cy + 6 * sc); c.stroke();
+        nib(c, shade(A.twig, -0.1), 1.2 * sc);
+        sline(c, cx, cy, cx + (ck - 1) * 3 * sc, cy + 6 * sc);
         var kx = cx + (ck - 1) * 3 * sc, ky = cy + 6 * sc, kl = (34 - ck * 3) * sc;
         for (var seg = 0; seg < 9; seg++) {
           c.fillStyle = seg % 2 ? '#8a5a3a' : '#a06a44';
@@ -357,13 +357,13 @@
       }
       for (var cn = 0; cn < 2; cn++) {
         var nx2 = tx - (62 + cn * 10) * sc, ny2 = y0 + twigY((nx2 - x0) / L) * sc;
-        c.strokeStyle = shade(A.twig, -0.1); c.lineWidth = 1.4 * sc;
-        pen(c, nx2, ny2); c.lineTo(nx2 + (cn ? 4 : -4) * sc, ny2 - 9 * sc); c.stroke();
+        nib(c, shade(A.twig, -0.1), 1.4 * sc);
+        sline(c, nx2, ny2, nx2 + (cn ? 4 : -4) * sc, ny2 - 9 * sc);
         var cx2 = nx2 + (cn ? 4 : -4) * sc, cy2 = ny2 - 15 * sc;
         c.fillStyle = '#5a3a22';
         c.beginPath(); c.ellipse(cx2, cy2, 4.2 * sc, 6.5 * sc, cn ? 0.2 : -0.2, 0, TAU); c.fill();
-        c.strokeStyle = '#3a2414'; c.lineWidth = Math.max(0.5, 0.8 * sc);
-        for (var sl2 = -1; sl2 <= 1; sl2++) { pen(c, cx2 - 4 * sc, cy2 + sl2 * 3 * sc); c.lineTo(cx2 + 4 * sc, cy2 + sl2 * 3 * sc); c.stroke(); }
+        nib(c, '#3a2414', Math.max(0.5, 0.8 * sc));
+        for (var sl2 = -1; sl2 <= 1; sl2++) { sline(c, cx2 - 4 * sc, cy2 + sl2 * 3 * sc, cx2 + 4 * sc, cy2 + sl2 * 3 * sc); }
       }
     } else bud(c, A, tx - 1 * sc, ty, -0.05, bs, 1.1);   // spurs and bunches: an ordinary end bud
     c.restore();
@@ -629,33 +629,33 @@
       c.scale(W / 64, W / 64);
       c.lineCap = 'round'; c.lineJoin = 'round';
       if (tool === 'pairs') {
-        c.strokeStyle = '#7a4a2c'; c.lineWidth = 4;
-        pen(c, 8, 32); c.lineTo(58, 32); c.stroke();
+        nib(c, '#7a4a2c', 4);
+        sline(c, 8, 32, 58, 32);
         c.fillStyle = '#b5523a';
         [[20, -1], [20, 1], [42, -1], [42, 1]].forEach(function (q) {
           c.beginPath(); c.ellipse(q[0] + 4, 32 + q[1] * 7, 6, 3.4, q[1] * 0.6, 0, TAU); c.fill();
         });
-        c.fillStyle = '#d23a32'; c.font = '900 12px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#d23a32'; cfont(c, '900 12px system-ui, sans-serif');
         c.beginPath(); c.arc(52, 12, 9, 0, TAU); c.fill();
         c.fillStyle = '#fff'; c.fillText('2', 52, 13);
       } else if (tool === 'lens') {
-        c.strokeStyle = '#6b4a2c'; c.lineWidth = 7;
-        pen(c, 40, 40); c.lineTo(56, 56); c.stroke();
+        nib(c, '#6b4a2c', 7);
+        sline(c, 40, 40, 56, 56);
         c.fillStyle = 'rgba(190,225,240,0.8)'; c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.fill();
         c.fillStyle = '#b5523a'; c.beginPath(); c.ellipse(27, 28, 7, 4.5, -0.5, 0, TAU); c.fill();
-        c.strokeStyle = '#4a5560'; c.lineWidth = 5; c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.stroke();
+        nib(c, '#4a5560', 5); c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.stroke();
       } else if (tool === 'tip') {
-        c.strokeStyle = '#7a5a42'; c.lineWidth = 5;
-        pen(c, 4, 44); c.lineTo(34, 36); c.stroke();
+        nib(c, '#7a5a42', 5);
+        sline(c, 4, 44, 34, 36);
         c.fillStyle = '#b89a72';
         [-0.7, -0.25, 0.2, 0.65].forEach(function (a) { c.beginPath(); c.ellipse(34 + Math.cos(a) * 9, 36 + Math.sin(a) * 9, 7, 4, a, 0, TAU); c.fill(); });
-        c.strokeStyle = '#3f6fb5'; c.lineWidth = 3.5;
+        nib(c, '#3f6fb5', 3.5);
         pen(c, 58, 8); c.lineTo(50, 18); c.moveTo(50, 9); c.lineTo(50, 18); c.lineTo(59, 18); c.stroke();
       } else if (tool === 'twig') {
         c.save(); c.translate(32, 32); c.rotate(-0.5);
         c.fillStyle = '#7a5a4a'; GG.roundRect(c, -28, -7, 56, 14, 7); c.fill();
-        c.strokeStyle = '#c9b49a'; c.lineWidth = 2;
-        for (var i = -20; i <= 20; i += 8) { pen(c, i, -4); c.lineTo(i, 4); c.stroke(); }
+        nib(c, '#c9b49a', 2);
+        for (var i = -20; i <= 20; i += 8) { sline(c, i, -4, i, 4); }
         c.restore();
       }
       c.restore();
@@ -674,7 +674,7 @@
       } else if (tool === 'pairs') {
         drawTwig(c, id, x0, y0, Ln, { shadow: true });
         var sc = Ln / 300;
-        c.font = '900 15px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        cfont(c, '900 15px system-ui, sans-serif');
         var num = 0;
         NODES.forEach(function (nt, k) {
           if ((A.tip === 'spurs' || A.tip === 'bunch') && (k === 1 || k === 2)) return;
@@ -685,12 +685,12 @@
             var my = ny + s * (thick(A, nt) * sc * 0.5 + 34);
             c.fillStyle = A.arr === 'opp' ? '#3f7a3a' : '#d23a32';
             c.beginPath(); c.arc(nx, my, 12, 0, TAU); c.fill();
-            c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
+            nib(c, '#fff', 2.5); c.stroke();
             c.fillStyle = '#fff'; c.fillText(String(num), nx, my + 1);
           });
           if (A.arr === 'opp') {
-            c.strokeStyle = 'rgba(63,122,58,0.7)'; c.lineWidth = 2; c.setLineDash([4, 4]);
-            pen(c, nx, ny - thick(A, nt) * sc * 0.5 - 22); c.lineTo(nx, ny + thick(A, nt) * sc * 0.5 + 22); c.stroke();
+            nib(c, 'rgba(63,122,58,0.7)', 2); c.setLineDash([4, 4]);
+            sline(c, nx, ny - thick(A, nt) * sc * 0.5 - 22, nx, ny + thick(A, nt) * sc * 0.5 + 22);
             c.setLineDash([]);
           }
         });
@@ -713,13 +713,13 @@
         g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(0.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,150,170,0.25)');
         rect(c, g, lx - lr, ly - lr, lr * 2, lr * 2);
         c.restore();
-        c.strokeStyle = 'rgba(74,85,96,0.5)'; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+        nib(c, 'rgba(74,85,96,0.5)', 1.5); c.setLineDash([4, 4]);
         c.beginPath(); c.arc(fp[0], fp[1], 10, 0, TAU); c.stroke();
-        pen(c, fp[0] + 10, fp[1]); c.lineTo(lx - lr, ly); c.stroke();
+        sline(c, fp[0] + 10, fp[1], lx - lr, ly);
         c.setLineDash([]);
-        c.strokeStyle = '#6b4a2c'; c.lineWidth = 18; c.lineCap = 'round';
-        pen(c, lx + lr * 0.74, ly + lr * 0.74); c.lineTo(lx + lr * 1.02, ly + lr * 1.02); c.stroke();
-        c.strokeStyle = '#4a5560'; c.lineWidth = 10;
+        nib(c, '#6b4a2c', 18); c.lineCap = 'round';
+        sline(c, lx + lr * 0.74, ly + lr * 0.74, lx + lr * 1.02, ly + lr * 1.02);
+        nib(c, '#4a5560', 10);
         c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
         caption = tool === 'lens' ? R.lens[0] : R.twig[0];
       } else if (tool === 'tip') {

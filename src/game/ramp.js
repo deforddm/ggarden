@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the colour detective */
@@ -156,14 +156,14 @@
         var B = ['#c0504a', '#4a7ac0', '#e0b040'];
         for (var i = 0; i < B.length; i++) { rect(c, B[i], -23, -6 - i * 5, 14, 5); rect(c, 'rgba(255,255,255,0.6)', -22, -5 - i * 5, 12, 1); }
         /* the ramp */
-        c.strokeStyle = '#a87c50'; c.lineWidth = 3; c.lineCap = 'round';
-        pen(c, -14, -20); c.lineTo(-2, -1); c.stroke();
+        nib(c, '#a87c50', 3); c.lineCap = 'round';
+        sline(c, -14, -20, -2, -1);
         /* the car, part way along the board */
         rect(c, '#d83a3a', 6, -8, 11, 5); c.fillRect(8, -11, 6, 3);
         rect(c, '#bfe0f0', 9, -10.5, 4, 2);
         c.fillStyle = '#2a2a2a'; ell(c, 8.5, -2.5, 1.8, 1.8); ell(c, 14.5, -2.5, 1.8, 1.8);
         /* the yellow flag */
-        c.strokeStyle = '#6a5a44'; c.lineWidth = 0.8; pen(c, 21, -2); c.lineTo(21, -13); c.stroke();
+        nib(c, '#6a5a44', 0.8); sline(c, 21, -2, 21, -13);
         c.fillStyle = '#f2c230'; pen(c, 21, -13); c.lineTo(26, -11); c.lineTo(21, -9); shut(c);
       }
       this._spr = cv;
@@ -201,7 +201,7 @@
         for (i = FOOT + 2; i < CW; i += 5) c.fillRect(i, TOPT - 4, 2, 9);
       }
       rect(c, '#f4e8b0', FOOT, TOPT + 14, CW - FOOT, 12);
-      c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1;
+      nib(c, 'rgba(110,90,50,0.8)', 1);
       c.beginPath();
       for (i = 0; FOOT + i <= CW; i += 10) { var hi = i % 50 === 0 ? 8 : 4; c.moveTo(FOOT + i + 0.5, TOPT + 14); c.lineTo(FOOT + i + 0.5, TOPT + 14 + hi); }
       c.stroke();
@@ -211,14 +211,14 @@
         rect(c, BC[i % BC.length], 16 - (i % 2) * 3, TOPT - (i + 1) * BOOK, 52, BOOK - 1);
         rect(c, 'rgba(255,255,255,0.55)', 20 - (i % 2) * 3, TOPT - (i + 1) * BOOK + 3, 44, 2);
       }
-      c.strokeStyle = '#8a6440'; c.lineWidth = 9; c.lineCap = 'round';
-      pen(c, RX0, y0); c.lineTo(FOOT, TOPT - 1); c.stroke();
-      c.strokeStyle = '#c49a68'; c.lineWidth = 5;
-      pen(c, RX0, y0 - 1); c.lineTo(FOOT, TOPT - 2); c.stroke();
+      nib(c, '#8a6440', 9); c.lineCap = 'round';
+      sline(c, RX0, y0, FOOT, TOPT - 1);
+      nib(c, '#c49a68', 5);
+      sline(c, RX0, y0 - 1, FOOT, TOPT - 2);
       c.lineCap = 'butt';
       /* the yellow flag where the first run stopped */
       var fx = FOOT + FLAG;
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, fx, TOPT); c.lineTo(fx, TOPT - 44); c.stroke();
+      nib(c, '#6a5a44', 2); sline(c, fx, TOPT, fx, TOPT - 44);
       c.fillStyle = '#f2c230'; pen(c, fx, TOPT - 44); c.lineTo(fx + 22, TOPT - 37); c.lineTo(fx, TOPT - 30); shut(c);
       /* the car */
       var P = carAt(R, fresh ? 0 : t);
@@ -266,8 +266,8 @@
       var wx = k * 10;
       c.fillStyle = '#2a2a2a'; ell(c, wx, -4, 5, 5);
       c.fillStyle = '#c8ccd2'; ell(c, wx, -4, 2, 2);
-      c.strokeStyle = 'rgba(200,204,210,0.9)'; c.lineWidth = 1;
-      var r = t * 24; pen(c, wx + Math.cos(r) * 4, -4 + Math.sin(r) * 4); c.lineTo(wx - Math.cos(r) * 4, -4 - Math.sin(r) * 4); c.stroke();
+      nib(c, 'rgba(200,204,210,0.9)', 1);
+      var r = t * 24; sline(c, wx + Math.cos(r) * 4, -4 + Math.sin(r) * 4, wx - Math.cos(r) * 4, -4 - Math.sin(r) * 4);
     }
     c.restore();
   }

@@ -31,7 +31,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
   var REACH = 52, HINT = 380, PAY = 3, ALL_PAY = 3;
   var CW = 600, CH = 380;
@@ -157,18 +157,18 @@
       var o = d.evergreen;
       if (!o) return;
       var x = o.x - cam.x, y = o.y - cam.y - 14, got = this.isFound(o.kind);
-      c.strokeStyle = '#6d5a3e'; c.lineWidth = 1;
-      pen(c, x, y - 9); c.lineTo(x, y - 6); c.stroke();
+      nib(c, '#6d5a3e', 1);
+      sline(c, x, y - 9, x, y - 6);
       c.fillStyle = 'rgba(30,30,20,0.25)';
       GG.roundRect(c, x - 6, y - 5, 13, 12, 2.5); c.fill();
       c.fillStyle = '#fbfaf4';
       GG.roundRect(c, x - 7, y - 6, 13, 12, 2.5); c.fill();
-      c.strokeStyle = '#b9b29c'; c.lineWidth = 0.8; c.stroke();
+      nib(c, '#b9b29c', 0.8); c.stroke();
       if (got) {
-        c.strokeStyle = '#3f9a45'; c.lineWidth = 2; c.lineCap = 'round';
+        nib(c, '#3f9a45', 2); c.lineCap = 'round';
         pen(c, x - 4, y); c.lineTo(x - 1.5, y + 2.6); c.lineTo(x + 3, y - 2.6); c.stroke();
       } else {
-        c.fillStyle = '#2e6bd1'; c.font = '900 10px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#2e6bd1'; cfont(c, '900 10px system-ui, sans-serif');
         c.fillText('?', x - 0.5, y + 0.5);
         c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       }
@@ -345,11 +345,11 @@
       /* the twig, from bottom left to the right */
       var x0 = 40, y0 = 300, x1 = 560, y1 = 170;
       var at = function (u) { return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - Math.sin(u * Math.PI) * 30]; };
-      c.strokeStyle = '#7b5a3a'; c.lineWidth = 9; c.lineCap = 'round';
+      nib(c, '#7b5a3a', 9); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i <= 20; i++) { var p = at(i / 20); if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }
       c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.18)'; c.lineWidth = 2;
+      nib(c, 'rgba(255,255,255,0.18)', 2);
       c.beginPath();
       for (i = 0; i <= 20; i++) { var p2 = at(i / 20); if (i) c.lineTo(p2[0], p2[1] - 2.5); else c.moveTo(p2[0], p2[1] - 2.5); }
       c.stroke();
@@ -362,7 +362,7 @@
           var base = -Math.PI / 2 * side + 0.5 + (rnd() - 0.5) * 0.3;
           for (j = 0; j < n; j++) {
             var a = base + (j - (n - 1) / 2) * 0.16, L = 95 + rnd() * 25;
-            c.strokeStyle = j % 2 ? '#3f7a48' : '#4c8a52'; c.lineWidth = 3; c.lineCap = 'round';
+            nib(c, j % 2 ? '#3f7a48' : '#4c8a52', 3); c.lineCap = 'round';
             pen(c, q[0], q[1]);
             c.quadraticCurveTo(q[0] + Math.cos(a) * L * 0.5, q[1] + Math.sin(a) * L * 0.5 - 6, q[0] + Math.cos(a) * L, q[1] + Math.sin(a) * L);
             c.stroke();
@@ -384,8 +384,8 @@
             rect(c, '#6b5a3e', 0, -2, 4, 4);
             c.fillStyle = '#3d6b55';
             pen(c, 3, -2); c.lineTo(L2 - 4, -1.6); c.lineTo(L2 + 2, 0); c.lineTo(L2 - 4, 1.6); c.lineTo(3, 2); shut(c);
-            c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 0.8;
-            pen(c, 4, 0); c.lineTo(L2 - 2, 0); c.stroke();
+            nib(c, 'rgba(255,255,255,0.25)', 0.8);
+            sline(c, 4, 0, L2 - 2, 0);
           } else {
             /* soft, flat and blunt, from a round base */
             c.fillStyle = '#3e7a4c';
@@ -411,17 +411,17 @@
         c.translate(ft[0], ft[1] - 3);
         c.fillStyle = '#5c4a6a';
         c.beginPath(); c.ellipse(0, -36, 15, 38, 0, 0, TAU); c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.2)'; c.lineWidth = 1.2;
+        nib(c, 'rgba(255,255,255,0.2)', 1.2);
         for (i = 0; i < 6; i++) { pen(c, -12, -62 + i * 10); c.quadraticCurveTo(0, -57 + i * 10, 12, -62 + i * 10); c.stroke(); }
       } else {
         /* hanging down below the twig */
         c.translate(k === 'pine' ? 330 : 360, k === 'pine' ? 228 : 222);
-        c.strokeStyle = '#6b4e32'; c.lineWidth = 3;
-        pen(c, 0, -8); c.lineTo(0, 4); c.stroke();
+        nib(c, '#6b4e32', 3);
+        sline(c, 0, -8, 0, 4);
         var w = k === 'pine' ? 20 : 12, h = k === 'pine' ? 44 : 52;
         c.fillStyle = k === 'pine' ? '#8a5f37' : '#9a7448';
         c.beginPath(); c.ellipse(0, 4 + h / 2, w, h / 2, 0, 0, TAU); c.fill();
-        c.strokeStyle = 'rgba(60,40,20,0.45)'; c.lineWidth = 1.2;
+        nib(c, 'rgba(60,40,20,0.45)', 1.2);
         for (i = 0; i < 6; i++) {
           var yy = 10 + i * (h / 6.5);
           pen(c, -w * 0.85, yy); c.quadraticCurveTo(0, yy + 6, w * 0.85, yy); c.stroke();
@@ -435,7 +435,7 @@
       c.save();
       c.fillStyle = 'rgba(255,255,255,0.92)';
       c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
-      c.strokeStyle = '#b9c2b0'; c.lineWidth = 2; c.stroke();
+      nib(c, '#b9c2b0', 2); c.stroke();
       c.fillStyle = '#e8b796';
       c.beginPath(); c.ellipse(cx, cy - 34, 44, 15, 0, 0, TAU); c.fill();
       c.beginPath(); c.ellipse(cx, cy + 34, 44, 15, 0, 0, TAU); c.fill();
@@ -444,12 +444,12 @@
         /* a square end, turning over and over */
         c.rotate(t * Math.PI * 3);
         rect(c, '#3d6b55', -12, -12, 24, 24);
-        c.strokeStyle = '#294a3a'; c.lineWidth = 2; c.strokeRect(-12, -12, 24, 24);
+        nib(c, '#294a3a', 2); c.strokeRect(-12, -12, 24, 24);
       } else {
         /* a flat end, that only tips over and lies flat */
         c.rotate(Math.min(1, t * 2) * 0.12);
         rect(c, '#3e7a4c', -22, -5, 44, 10);
-        c.strokeStyle = '#2b5a37'; c.lineWidth = 2; c.strokeRect(-22, -5, 44, 10);
+        nib(c, '#2b5a37', 2); c.strokeRect(-22, -5, 44, 10);
       }
       c.restore();
       c.fillStyle = '#334'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'center';

@@ -34,7 +34,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the habitat table */
@@ -144,28 +144,28 @@
     } else if (id === 'dandelion') {
       c.fillStyle = '#4a9a3a';
       for (i = -1; i <= 1; i += 2) { pen(c, 0, 70); for (var j = 0; j < 5; j++) { c.lineTo(i * (16 + j * 10), 70 - j * 12); c.lineTo(i * (8 + j * 10), 62 - j * 12); } c.lineTo(0, 30); c.fill(); }
-      c.strokeStyle = '#5aaa4a'; c.lineWidth = 4; pen(c, 0, 70); c.lineTo(4, -40); c.stroke();
+      nib(c, '#5aaa4a', 4); sline(c, 0, 70, 4, -40);
       c.fillStyle = '#f8d020'; for (i = 0; i < 16; i++) { var a = i / 16 * TAU; ell(c, 4 + Math.cos(a) * 16, -54 + Math.sin(a) * 16, 9, 4, a); }
       c.fillStyle = '#f0b010'; ell(c, 4, -54, 11, 11);
     } else if (id === 'worm') {
-      c.strokeStyle = '#d88a8a'; c.lineWidth = 18;
+      nib(c, '#d88a8a', 18);
       c.beginPath(); for (i = 0; i <= 20; i++) { var u = i / 20, wx = -100 + u * 200, wy = Math.sin(u * TAU * 1.2) * 22; if (i) c.lineTo(wx, wy); else c.moveTo(wx, wy); } c.stroke();
-      c.strokeStyle = 'rgba(150,70,70,0.45)'; c.lineWidth = 2;
-      for (i = 2; i < 20; i += 2) { var ux = -100 + i * 10, uy = Math.sin(i / 20 * TAU * 1.2) * 22; pen(c, ux, uy - 8); c.lineTo(ux, uy + 8); c.stroke(); }
+      nib(c, 'rgba(150,70,70,0.45)', 2);
+      for (i = 2; i < 20; i += 2) { var ux = -100 + i * 10, uy = Math.sin(i / 20 * TAU * 1.2) * 22; sline(c, ux, uy - 8, ux, uy + 8); }
       c.fillStyle = '#c87070'; ell(c, -40, Math.sin(0.3 * TAU * 1.2) * 22, 12, 11);
     } else if (id === 'cress') {
       rect(c, '#e8e0d0', -80, 30, 160, 30);
       rect(c, '#ffffff', -74, 24, 148, 10);
       for (i = 0; i < 18; i++) {
         var cx2 = -68 + i * 8;
-        c.strokeStyle = '#f0f0e0'; c.lineWidth = 2; pen(c, cx2, 28); c.lineTo(cx2 + (i % 3 - 1) * 2, -10 - (i % 4) * 6); c.stroke();
+        nib(c, '#f0f0e0', 2); sline(c, cx2, 28, cx2 + (i % 3 - 1) * 2, -10 - (i % 4) * 6);
         c.fillStyle = '#5aaa3a'; ell(c, cx2 - 4 + (i % 3 - 1) * 2, -12 - (i % 4) * 6, 5, 3, -0.4); ell(c, cx2 + 4 + (i % 3 - 1) * 2, -12 - (i % 4) * 6, 5, 3, 0.4);
       }
     } else if (id === 'leaves') {
       var lc = ['#a86a30', '#c08a3a', '#8a5a28', '#b87a40'];
       for (i = 0; i < 12; i++) { c.fillStyle = lc[i % 4]; ell(c, -70 + (i * 37) % 140, 30 - (i % 4) * 14, 26, 12, (i * 0.9) % 3); }
-      c.strokeStyle = 'rgba(80,50,20,0.5)'; c.lineWidth = 1.5;
-      for (i = 0; i < 12; i++) { var lx = -70 + (i * 37) % 140, ly = 30 - (i % 4) * 14, la = (i * 0.9) % 3; pen(c, lx - Math.cos(la) * 22, ly - Math.sin(la) * 22); c.lineTo(lx + Math.cos(la) * 22, ly + Math.sin(la) * 22); c.stroke(); }
+      nib(c, 'rgba(80,50,20,0.5)', 1.5);
+      for (i = 0; i < 12; i++) { var lx = -70 + (i * 37) % 140, ly = 30 - (i % 4) * 14, la = (i * 0.9) % 3; sline(c, lx - Math.cos(la) * 22, ly - Math.sin(la) * 22, lx + Math.cos(la) * 22, ly + Math.sin(la) * 22); }
     } else if (id === 'bones') {
       [[-0.4, 0], [0.5, 10]].forEach(function (b) {
         c.save(); c.translate(0, b[1]); c.rotate(b[0]);
@@ -177,7 +177,7 @@
       rect(c, '#7a5434', -90, -30, 170, 60);
       c.fillStyle = '#6a4428'; for (i = 0; i < 5; i++) c.fillRect(-80 + i * 32, -26 + (i % 2) * 30, 24, 3);
       c.fillStyle = '#c8a070'; ell(c, 80, 0, 18, 30);
-      c.strokeStyle = '#8a6440'; c.lineWidth = 1.5;
+      nib(c, '#8a6440', 1.5);
       for (i = 1; i < 4; i++) { c.beginPath(); c.ellipse(80, 0, 18 - i * 4.5, 30 - i * 7.5, 0, 0, TAU); c.stroke(); }
       c.fillStyle = '#6aa04a'; ell(c, -40, -30, 16, 6); ell(c, 10, -31, 12, 5);
     } else if (id === 'teddy') {
@@ -188,23 +188,23 @@
       c.fillStyle = '#222'; ell(c, -13, -52, 4.5, 4.5); ell(c, 13, -52, 4.5, 4.5); ell(c, 0, -40, 6, 4);
       c.fillStyle = '#d04a4a'; pen(c, -14, -14); c.lineTo(0, -8); c.lineTo(14, -14); c.lineTo(14, -2); c.lineTo(0, -8); c.lineTo(-14, -2); c.fill();
     } else if (id === 'bike') {
-      c.strokeStyle = '#333'; c.lineWidth = 6;
+      nib(c, '#333', 6);
       c.beginPath(); c.arc(-58, 26, 34, 0, TAU); c.stroke(); c.beginPath(); c.arc(58, 26, 34, 0, TAU); c.stroke();
-      c.strokeStyle = '#d04a4a'; c.lineWidth = 6;
+      nib(c, '#d04a4a', 6);
       pen(c, -58, 26); c.lineTo(-10, 26); c.lineTo(36, -24); c.lineTo(-24, -24); c.lineTo(-10, 26); c.moveTo(36, -24); c.lineTo(58, 26); c.moveTo(-24, -24); c.lineTo(-30, -40); c.moveTo(36, -24); c.lineTo(40, -48); c.stroke();
-      c.strokeStyle = '#333'; c.lineWidth = 5; pen(c, -42, -40); c.lineTo(-18, -40); c.moveTo(30, -50); c.lineTo(52, -50); c.stroke();
+      nib(c, '#333', 5); pen(c, -42, -40); c.lineTo(-18, -40); c.moveTo(30, -50); c.lineTo(52, -50); c.stroke();
       c.fillStyle = '#f0c020'; ell(c, 46, -58, 6, 6);
     } else if (id === 'escalator') {
       c.fillStyle = '#9aa4b0';
       pen(c, -100, 60); c.lineTo(-60, 60); c.lineTo(60, -50); c.lineTo(100, -50); c.lineTo(100, -30); c.lineTo(70, -30); c.lineTo(-50, 80); c.lineTo(-100, 80); shut(c);
       c.fillStyle = '#d8dde4';
       for (i = 0; i < 8; i++) { var ex = -60 + i * 15, ey = 60 - i * 13.75; c.fillRect(ex, ey - 4, 16, 5); }
-      c.strokeStyle = '#2a2a2a'; c.lineWidth = 6;
+      nib(c, '#2a2a2a', 6);
       pen(c, -100, 26); c.lineTo(-64, 26); c.lineTo(56, -84); c.lineTo(100, -84); c.stroke();
     } else if (id === 'ladybird') {
       c.fillStyle = '#222'; ell(c, 52, 0, 18, 16);
       c.fillStyle = '#e03a2a'; ell(c, 0, 0, 56, 44);
-      c.strokeStyle = '#222'; c.lineWidth = 3; pen(c, -56, 0); c.lineTo(56, 0); c.stroke();
+      nib(c, '#222', 3); sline(c, -56, 0, 56, 0);
       c.fillStyle = '#222'; [[-30, -20], [-22, 20], [10, -24], [14, 22], [36, -6], [-46, -2]].forEach(function (p) { ell(c, p[0], p[1], 8, 8); });
       /* the wind-up key on its back */
       rect(c, '#c8c8d0', -6, -60, 12, 18); ell(c, -14, -66, 12, 8); ell(c, 14, -66, 12, 8);
@@ -267,7 +267,7 @@
         rect(c, 'rgba(0,0,0,0.12)', b.x - 84, 294, 172, 92);
         rect(c, b.col, b.x - 88, 288, 176, 90);
         rect(c, 'rgba(255,255,255,0.25)', b.x - 88, 288, 176, 10);
-        c.fillStyle = '#ffffff'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#ffffff'; cfont(c, '800 17px Nunito, sans-serif');
         c.fillText(b.name, b.x, 360, 160);
         /* things already sorted today sit in their box */
         if (done[b.id] && done[b.id] !== T) drawThing(c, done[b.id].id, b.x, 318, 0.32);
@@ -280,12 +280,12 @@
       if (t >= 0 && f >= 1) {
         var said = G[T.id], ok = said === T.ans;
         rect(c, 'rgba(255,255,255,0.92)', 160, 240, 280, 30);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(B.name + (ok ? '  \u2713' : '  \u2717'), 300, 256, 260);
       }
       /* the three things along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

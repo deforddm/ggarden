@@ -3,7 +3,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   function ell(c, x, y, rx, ry, rot) {
     c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI * 2); c.fill();
@@ -16,7 +16,7 @@
   }
 
   function mouth(c, x, y, w, col) {
-    c.strokeStyle = col; c.lineWidth = 1.2; c.lineCap = 'round';
+    nib(c, col, 1.2); c.lineCap = 'round';
     pen(c, x, y); c.quadraticCurveTo(x - w * 0.5, y + 1.4, x - w, y + 0.6); c.stroke();
   }
 
@@ -69,7 +69,7 @@
       var r2 = GG.mulberry32(31);
       for (var k = 0; k < 10; k++) ell(c, (r2() - 0.5) * L * 1.5, (r2() - 0.5) * D * 1.3, 1.5, 1.5);
     } else if (p === 'worm') {
-      c.strokeStyle = a.accent; c.lineWidth = 1.2; c.lineCap = 'round';
+      nib(c, a.accent, 1.2); c.lineCap = 'round';
       for (var w = 0; w < 6; w++) {
         var wx = -L * 0.7 + w * L * 0.26;
         pen(c, wx, -D * 0.72);
@@ -85,7 +85,7 @@
         ell(c, -L * 0.85 + (q % 6) * L * 0.3, (q < 6 ? -1 : 1) * D * 0.32, L * 0.09, 1.5);
       }
     } else if (p === 'scales') {
-      c.strokeStyle = a.accent; c.lineWidth = 0.7; c.globalAlpha = 0.6;
+      nib(c, a.accent, 0.7); c.globalAlpha = 0.6;
       for (var sy = -1; sy <= 1; sy++) {
         for (var sx = -4; sx <= 3; sx++) {
           c.beginPath();
@@ -185,7 +185,7 @@
     // dark ear flap at the back of the gill cover
     c.fillStyle = a.accent;
     ell(c, 3.4, -2.6, 2.4, 3.1, -0.25);
-    c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 0.9;
+    nib(c, 'rgba(0,0,0,0.25)', 0.9);
     pen(c, 6.5, -8); c.quadraticCurveTo(4, 0, 6.5, 8); c.stroke();
   };
 
@@ -198,14 +198,14 @@
   S.carp = function (c, a, t) {
     standard(c, a, t, { L: 22, D: 10.5, tail: 'fork', tailD: 10, hump: 1.02, dorsal: 1.5, eye: 2.6, mouth: 6 });
     // barbels
-    c.strokeStyle = a.fin; c.lineWidth = 1.1; c.lineCap = 'round';
+    nib(c, a.fin, 1.1); c.lineCap = 'round';
     pen(c, 20.5, 1.5); c.quadraticCurveTo(25, 3, 25.5, 6.5); c.stroke();
     pen(c, 19.5, 3); c.quadraticCurveTo(23, 6, 22.5, 9); c.stroke();
   };
 
   S.catfish = function (c, a, t) {
     standard(c, a, t, { L: 21, D: 8, tail: 'round', tailD: 8, hump: 0.85, dorsal: 1.7, eye: 2.1, mouth: 8 });
-    c.strokeStyle = a.fin; c.lineWidth = 1.2; c.lineCap = 'round';
+    nib(c, a.fin, 1.2); c.lineCap = 'round';
     [[-0.4, 5.5], [0.4, 8], [1.2, 10]].forEach(function (p) {
       pen(c, 19, p[0] + 1);
       c.quadraticCurveTo(26, p[0] + p[1] * 0.5, 27, p[1]);
@@ -242,8 +242,8 @@
     c.fillStyle = a.belly; ell(c, -L * 0.1, D * 0.8, L * 1.05, D * 0.6);
     pattern(c, a, L, D);
     c.restore();
-    c.strokeStyle = '#2b2b33'; c.lineWidth = 1.1;
-    pen(c, L * 1.0, 1.4); c.lineTo(L * 0.58, 2.2); c.stroke();
+    nib(c, '#2b2b33', 1.1);
+    sline(c, L * 1.0, 1.4, L * 0.58, 2.2);
     eye(c, L * 0.52, -D * 0.35, 2.4);
   };
 
@@ -276,7 +276,7 @@
     pattern(c, a, L, D);
     c.restore();
     // barbels under the pointed snout
-    c.strokeStyle = a.fin; c.lineWidth = 1; c.lineCap = 'round';
+    nib(c, a.fin, 1); c.lineCap = 'round';
     for (var i = 0; i < 3; i++) {
       pen(c, L * 0.72 + i * 2, D * 0.16);
       c.lineTo(L * 0.68 + i * 2, D * 0.75);
@@ -296,9 +296,9 @@
     shut(c);
     rect(c, '#3f3227', -10, 10, 30, 4);
     rect(c, '#7a6550', -8, -14, 14, 4);
-    c.strokeStyle = '#9a8468'; c.lineWidth = 1.2;
+    nib(c, '#9a8468', 1.2);
     for (var i = 0; i < 3; i++) {
-      pen(c, -6, -9 + i * 4); c.lineTo(4, -11 + i * 4); c.stroke();
+      sline(c, -6, -9 + i * 4, 4, -11 + i * 4);
     }
   };
   S.can = function (c) {
@@ -307,7 +307,7 @@
     c.fillStyle = '#b7bfc4'; ell(c, 0, -8, 12, 3.6);
     rect(c, '#c85a3f', -12, -3, 24, 7);
     rect(c, 'rgba(255,255,255,0.35)', -9, -6, 3, 14);
-    c.strokeStyle = '#7d868b'; c.lineWidth = 1;
+    nib(c, '#7d868b', 1);
     c.beginPath(); c.arc(0, -8, 7, 0, Math.PI * 2); c.stroke();
   };
   S.news = function (c) {
@@ -315,7 +315,7 @@
     pen(c, -14, -9); c.quadraticCurveTo(0, -13, 14, -8);
     c.lineTo(13, 10); c.quadraticCurveTo(0, 14, -13, 9);
     shut(c);
-    c.strokeStyle = '#b9b3a2'; c.lineWidth = 1; c.stroke();
+    nib(c, '#b9b3a2', 1); c.stroke();
     c.fillStyle = '#a8a293';
     for (var i = 0; i < 5; i++) c.fillRect(-10, -5 + i * 3.4, 20 - (i % 2) * 6, 1.6);
     rect(c, '#8a8474', -10, -8, 14, 2.4);
@@ -350,7 +350,7 @@
     pen(c, -19, -1.4); c.quadraticCurveTo(0, -5.4, 17, -2);
     c.stroke(); c.globalAlpha = 1;
     /* the little chin whisker */
-    c.strokeStyle = a.fin; c.lineWidth = 1.1; c.lineCap = 'round';
+    nib(c, a.fin, 1.1); c.lineCap = 'round';
     pen(c, 20.4, 2.6); c.quadraticCurveTo(21.6, 6, 20, 8); c.stroke();
     /* three dorsal fins, the cod's giveaway */
     c.fillStyle = a.fin;
@@ -371,7 +371,7 @@
     c.fillStyle = a.fin;
     ell(c, -16, -5.6, 2.4, 1.4, -0.2);
     /* the hooked jaw of a spawning male */
-    c.strokeStyle = a.accent; c.lineWidth = 1.6; c.lineCap = 'round';
+    nib(c, a.accent, 1.6); c.lineCap = 'round';
     pen(c, 21, 1.6); c.quadraticCurveTo(26.5, 2.4, 25.5, -1.6);
     c.stroke();
   };
@@ -391,7 +391,7 @@
     }
     shut(c);
     /* the fin running all along the back and round the tail */
-    c.strokeStyle = a.fin; c.lineWidth = 1.6; c.globalAlpha = 0.85;
+    nib(c, a.fin, 1.6); c.globalAlpha = 0.85;
     c.beginPath();
     for (var k = 14; k >= -25; k -= 3) {
       var y = Math.sin(k * 0.16 + t * 3.2) * (2.6 * (1 - (k + 24) / 52)) - 3.4;
@@ -463,7 +463,7 @@
   S.seacrab = function (c, a, t) {
     var step = Math.sin(t * 4);
     /* seen from above, facing right */
-    c.strokeStyle = GG.shade(a.back, -0.2); c.lineWidth = 1.7; c.lineCap = 'round';
+    nib(c, GG.shade(a.back, -0.2), 1.7); c.lineCap = 'round';
     for (var s2 = -1; s2 <= 1; s2 += 2) {
       for (var i = 0; i < 3; i++) {
         var xx = -2 + i * 4.4;
@@ -479,11 +479,11 @@
       c.fillStyle = GG.shade(a.back, 0.1);
       ell(c, -18, s2 * 13.4, 3.6, 1.9, s2 * 0.7);
       /* the claw arms */
-      c.strokeStyle = GG.shade(a.back, -0.15); c.lineWidth = 2.2;
+      nib(c, GG.shade(a.back, -0.15), 2.2);
       pen(c, 6, s2 * 5);
       c.quadraticCurveTo(13, s2 * 8, 17, s2 * 5.6 + step * s2);
       c.stroke();
-      c.strokeStyle = GG.shade(a.back, -0.2); c.lineWidth = 1.7;
+      nib(c, GG.shade(a.back, -0.2), 1.7);
     }
     /* the claws */
     for (var g = -1; g <= 1; g += 2) {
@@ -514,7 +514,7 @@
 
   S.crayfish = function (c, a, t) {
     var step = Math.sin(t * 4.5);
-    c.strokeStyle = GG.shade(a.back, -0.2); c.lineWidth = 1.3; c.lineCap = 'round';
+    nib(c, GG.shade(a.back, -0.2), 1.3); c.lineCap = 'round';
     for (var s2 = -1; s2 <= 1; s2 += 2) {
       for (var i = 0; i < 4; i++) {
         var xx = 1 + i * 3.4;
@@ -564,7 +564,7 @@
     pen(c, 14, -1.4); c.lineTo(20, 0); c.lineTo(14, 1.4); shut(c);
     c.fillStyle = '#22252a';
     ell(c, 13, -2.6, 1.1, 1.1); ell(c, 13, 2.6, 1.1, 1.1);
-    c.strokeStyle = a.accent; c.lineWidth = 0.8;
+    nib(c, a.accent, 0.8);
     pen(c, 15, -1.6); c.quadraticCurveTo(22, -5, 27, -7.4); c.stroke();
     pen(c, 15, 1.6); c.quadraticCurveTo(22, 5, 27, 7.4); c.stroke();
   };
@@ -670,13 +670,13 @@
     pen(c, -L * 0.6, D * 0.5); c.quadraticCurveTo(-L * 0.3, D * 1.5, -L * 0.04, D * 0.75);
     shut(c);
     /* the three spines, standing up, drawn last so they read */
-    c.strokeStyle = a.spine || '#3a443e'; c.lineWidth = 1.5; c.lineCap = 'round';
+    nib(c, a.spine || '#3a443e', 1.5); c.lineCap = 'round';
     [[5.6, 3.4], [1.6, 3.8], [-2.4, 3]].forEach(function (p) {
       pen(c, p[0], -D * 0.95);
       c.lineTo(p[0] - p[1] * 0.55, -D * 0.95 - p[1]); c.stroke();
     });
     /* one spine on the belly too */
-    pen(c, 1.8, D * 0.95); c.lineTo(0.4, D * 0.95 + 2.8); c.stroke();
+    sline(c, 1.8, D * 0.95, 0.4, D * 0.95 + 2.8);
     eye(c, L * 0.72, -1.3, 2.1);
     mouth(c, L + 2.4, 0.4, 3.4, '#2b2b33');
   };
@@ -701,8 +701,8 @@
     c.fillStyle = a.chisel || '#e0d8bc';
     pen(c, 20.4, 0.4); c.lineTo(15.4, 2.6); c.lineTo(15.8, 4.2); c.lineTo(20.6, 2.2);
     shut(c);
-    c.strokeStyle = GG.shade(a.chisel || '#e0d8bc', -0.35); c.lineWidth = 0.7;
-    pen(c, 20.4, 0.6); c.lineTo(15.5, 2.8); c.stroke();
+    nib(c, GG.shade(a.chisel || '#e0d8bc', -0.35), 0.7);
+    sline(c, 20.4, 0.6, 15.5, 2.8);
   };
 
   /* Tench: thick-set and dark olive, tiny scales, every fin rounded off,
@@ -746,7 +746,7 @@
     c.quadraticCurveTo(L * 0.02, D * 0.86, L * 0.34, D * 0.56);
     shut(c);
     /* one short barbel at each corner of the mouth */
-    c.strokeStyle = GG.shade(a.back, 0.2); c.lineWidth = 1.1; c.lineCap = 'round';
+    nib(c, GG.shade(a.back, 0.2), 1.1); c.lineCap = 'round';
     pen(c, 19.6, 1.4); c.quadraticCurveTo(21.6, 3.2, 21, 5.2); c.stroke();
     mouth(c, L * 0.96, 0.8, 4, '#2b2b33');
     /* the small red eye, drawn last */

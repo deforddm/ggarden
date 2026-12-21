@@ -43,7 +43,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the magnet test */
@@ -267,7 +267,7 @@
       var dx = px + (nx - px) * mv * mv * (3 - 2 * mv);
       var sq = 0;
       for (i = 0; i < 3; i++) { var s2 = tt - DROPT[i]; if (s2 > -0.15 && s2 < 0.15) sq = Math.max(sq, 1 - Math.abs(s2) / 0.15); }
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, dx, 46); c.lineTo(dx, 54); c.stroke();
+      nib(c, '#6a5a44', 2); sline(c, dx, 46, dx, 54);
       c.fillStyle = '#d8402e'; c.beginPath(); c.ellipse(dx, 66, 11 - sq * 3, 13, 0, 0, TAU); c.fill();
       c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, dx - 4, 61, 3, 5);
       rect(c, 'rgba(235,245,250,0.85)', dx - 5, 78, 10, TIP - 80);
@@ -334,7 +334,7 @@
       case 'tissue':
         c.fillStyle = '#ead0d8'; c.fillRect(x - 96, t + 6, 200, h);
         c.fillStyle = '#f7e6ec'; face(c, x, t); c.fill();
-        c.strokeStyle = 'rgba(210,170,185,0.6)'; c.lineWidth = 1;
+        nib(c, 'rgba(210,170,185,0.6)', 1);
         pen(c, x - 60, t + 5); c.lineTo(x - 40, t - 10); c.moveTo(x + 20, t + 5); c.lineTo(x + 46, t - 11); c.moveTo(x - 10, t - 6); c.lineTo(x + 60, t - 2); c.stroke();
         break;
       case 'felt':
@@ -354,7 +354,7 @@
         c.fillStyle = 'rgba(200,220,240,0.6)'; c.fillRect(x - 96, t + 6, 200, h);
         c.fillStyle = 'rgba(232,242,252,0.72)'; face(c, x, t); c.fill();
         rect(c, 'rgba(255,255,255,0.8)', x - 60, t - 6, 50, 2); c.fillRect(x + 20, t - 1, 60, 1.5);
-        c.strokeStyle = 'rgba(150,180,210,0.6)'; c.lineWidth = 1; face(c, x, t); c.stroke();
+        nib(c, 'rgba(150,180,210,0.6)', 1); face(c, x, t); c.stroke();
         break;
       case 'foil':
         c.fillStyle = '#aab0b8'; c.fillRect(x - 96, t + 6, 200, h);

@@ -15,7 +15,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var TW = 600, TH = 380;                              // the tray canvas
@@ -456,19 +456,19 @@
       /* the net: its hoop, the mesh, the bag trailing behind, the pole */
       var n = this.net(this.tm);
       c.save();
-      c.strokeStyle = '#8a6238'; c.lineWidth = 9; c.lineCap = 'round';
-      pen(c, TW + 20, TH + 20); c.lineTo(n.x + 40, n.y + 24); c.stroke();
+      nib(c, '#8a6238', 9); c.lineCap = 'round';
+      sline(c, TW + 20, TH + 20, n.x + 40, n.y + 24);
       c.translate(n.x, n.y); c.rotate(n.ang);
       c.fillStyle = 'rgba(240,240,225,0.22)';
       ell(c, -8, 6, 52, 34);
       c.fillStyle = 'rgba(30,60,50,0.35)';
       ell(c, 0, 0, 48, 30);
-      c.strokeStyle = 'rgba(235,235,220,0.45)'; c.lineWidth = 1;
+      nib(c, 'rgba(235,235,220,0.45)', 1);
       for (var m = -40; m <= 40; m += 8) {
-        pen(c, m, -28); c.lineTo(m, 28); c.stroke();
-        pen(c, -46, m * 0.65); c.lineTo(46, m * 0.65); c.stroke();
+        sline(c, m, -28, m, 28);
+        sline(c, -46, m * 0.65, 46, m * 0.65);
       }
-      c.strokeStyle = '#d0d4d6'; c.lineWidth = 4;
+      nib(c, '#d0d4d6', 4);
       c.beginPath(); c.ellipse(0, 0, 48, 30, 0, 0, TAU); c.stroke();
       c.restore();
     },
@@ -503,7 +503,7 @@
       c.fillStyle = 'rgba(176,206,186,' + (0.42 * (1 - tip * 0.8)).toFixed(3) + ')';
       c.fillRect(TRAY.x, TRAY.y + tip * 40, TRAY.w, TRAY.h);
       /* light on the water, slowly moving */
-      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1.3;
+      nib(c, 'rgba(255,255,255,0.35)', 1.3);
       for (var k = 0; k < 5; k++) {
         var yy = TRAY.y + 50 + k * 58;
         c.beginPath();
@@ -531,7 +531,7 @@
       var S = this.sel;
       if (S && S.a && this.st === 'tray') {
         var rr = Math.max(26, 15 * S.a.s);
-        c.strokeStyle = 'rgba(255,111,158,0.9)'; c.lineWidth = 3;
+        nib(c, 'rgba(255,111,158,0.9)', 3);
         c.setLineDash([8, 6]); c.lineDashOffset = -t * 20;
         c.beginPath(); c.arc(S.a.x, S.a.y, rr, 0, TAU); c.stroke();
         c.setLineDash([]);
@@ -544,7 +544,7 @@
         c.scale(1, 0.55 + 0.3 * (1 - lift));
         c.fillStyle = 'rgba(230,232,222,0.75)';
         ell(c, 0, 0, 60, 26);
-        c.strokeStyle = '#c4c8ca'; c.lineWidth = 5;
+        nib(c, '#c4c8ca', 5);
         c.beginPath(); c.ellipse(0, 0, 60, 26, 0, 0, TAU); c.stroke();
         c.restore();
       }
@@ -567,7 +567,7 @@
       c.clearRect(0, 0, W, H);
       c.fillStyle = '#e9f2ee';
       c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 6, 0, TAU); c.fill();
-      c.strokeStyle = '#c3d3cd'; c.lineWidth = 6;
+      nib(c, '#c3d3cd', 6);
       c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 6, 0, TAU); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.5)';
       ell(c, W * 0.34, H * 0.28, W * 0.12, H * 0.05, -0.6);
@@ -763,7 +763,7 @@
       c.fillStyle = 'rgba(20,40,60,0.22)';
       c.fillRect(X0 + 3, Y0 + 5, XE - X0, Hh);
       var lap = Math.sin(t * 1.6) * 0.8;
-      c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 1;
+      nib(c, 'rgba(255,255,255,0.28)', 1);
       c.beginPath(); c.ellipse(X0 + 3, Y1 + 2, 6 + lap, 2.2, 0, 0, TAU); c.stroke();
       c.beginPath(); c.ellipse((X0 + XE) / 2, Y1 + 2, 6 - lap, 2.2, 0, 0, TAU); c.stroke();
       c.beginPath(); c.ellipse(X0 + 3, Y0 + 1, 5 - lap, 1.8, 0, 0, TAU); c.stroke();

@@ -29,7 +29,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, pen = GG.dr.pen;
+  var clamp = GG.dr.clamp, pen = GG.dr.pen, nib = GG.dr.nib;
   var TAU = Math.PI * 2;
   var CELL = 4;              // ground cells of the snow picture, in world px
   var CAP = 48;              // chunk pictures kept at once
@@ -625,7 +625,7 @@
         c.moveTo(x + 7, y - 17); c.arc(x, y - 17, 7, 0, TAU);
         c.globalAlpha = al;
         c.fillStyle = 'rgba(150,170,208,0.42)'; c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 1.2; c.stroke();
+        nib(c, 'rgba(255,255,255,0.8)', 1.2); c.stroke();
       }
       c.globalAlpha = 1;
     },
@@ -691,7 +691,7 @@
         }
         if (s === 1 && m.stage >= 2) {
           /* twig arms */
-          c.strokeStyle = '#6b4a2b'; c.lineWidth = 1.4; c.lineCap = 'round';
+          nib(c, '#6b4a2b', 1.4); c.lineCap = 'round';
           pen(c, bx - r * 0.8, by - 1); c.lineTo(bx - r * 1.9, by - r * 0.9); c.moveTo(bx - r * 1.55, by - r * 0.62); c.lineTo(bx - r * 1.75, by - r * 1.2);
           c.moveTo(bx + r * 0.8, by - 1); c.lineTo(bx + r * 1.9, by - r * 0.7); c.moveTo(bx + r * 1.6, by - r * 0.55); c.lineTo(bx + r * 2.0, by - r * 0.95);
           c.stroke();

@@ -38,7 +38,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the shadow puppet */
@@ -129,14 +129,14 @@
     var w = wet(C, t), dry = [236, 222, 196], soak = [150, 120, 96];
     var col = 'rgb(' + dry.map(function (d, i) { return Math.round(d + (soak[i] - d) * w); }).join(',') + ')';
     var sway = C.look === 'breeze' ? Math.sin(now / 260) * 6 : 0;
-    c.fillStyle = col; c.strokeStyle = 'rgba(90,70,50,0.6)'; c.lineWidth = 1.5;
+    c.fillStyle = col; nib(c, 'rgba(90,70,50,0.6)', 1.5);
     if (C.look === 'bunched') {
       ell(c, x, LINE + 34, 30, 28); c.beginPath(); c.ellipse(x, LINE + 34, 30, 28, 0, 0, TAU); c.stroke();
       c.strokeStyle = 'rgba(90,70,50,0.35)'; pen(c, x - 18, LINE + 26); c.quadraticCurveTo(x, LINE + 40, x + 16, LINE + 22); c.moveTo(x - 12, LINE + 46); c.quadraticCurveTo(x + 4, LINE + 36, x + 20, LINE + 48); c.stroke();
     } else {
       pen(c, x - 52, LINE); c.lineTo(x + 52, LINE); c.lineTo(x + 52 + sway, LINE + 118); c.lineTo(x - 52 + sway, LINE + 118); shut(c); c.stroke();
-      c.strokeStyle = 'rgba(160,120,80,0.35)'; c.lineWidth = 3;
-      pen(c, x - 52 + sway * 0.9, LINE + 104); c.lineTo(x + 52 + sway * 0.9, LINE + 104); c.stroke();
+      nib(c, 'rgba(160,120,80,0.35)', 3);
+      sline(c, x - 52 + sway * 0.9, LINE + 104, x + 52 + sway * 0.9, LINE + 104);
     }
     /* pegs */
     rect(c, '#c8945a', x - 40, LINE - 7, 5, 14); c.fillRect(x + 35, LINE - 7, 5, 14);
@@ -148,7 +148,7 @@
     }
     /* wisps of water vapour rising while it dries (only drawn to show it: the gas itself cannot be seen) */
     if (t > 0 && w > 0) {
-      c.strokeStyle = 'rgba(255,255,255,' + (0.5 * Math.min(1, w * 2)).toFixed(2) + ')'; c.lineWidth = 2;
+      nib(c, 'rgba(255,255,255,' + (0.5 * Math.min(1, w * 2)).toFixed(2) + ')', 2);
       for (var j = 0; j < 3; j++) {
         var ph = ((now / 900) + j / 3) % 1, wx = x + (j - 1) * 28, wy = LINE - 8 - ph * 50;
         pen(c, wx, wy + 14); c.quadraticCurveTo(wx + 8, wy + 7, wx, wy); c.quadraticCurveTo(wx - 8, wy - 7, wx, wy - 14); c.stroke();
@@ -156,7 +156,7 @@
     }
     if (w <= 0 && t > 0) {
       c.fillStyle = 'rgba(255,255,255,0.9)'; GG.roundRect(c, x - 30, LINE - 46, 60, 24, 8); c.fill();
-      c.fillStyle = '#3e7a2a'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Dry!', x, LINE - 34);
+      c.fillStyle = '#3e7a2a'; cfont(c, '800 17px Nunito, sans-serif'); c.fillText('Dry!', x, LINE - 34);
     }
   }
   /* what is around a cloth: the sun, the shed's shade, the breeze, the fence */
@@ -168,9 +168,9 @@
       rect(c, 'rgba(40,50,70,0.28)', x - 110, 40, 220, GROUND - 40);
       rect(c, '#8a6a4a', x + 62, 120, 52, GROUND - 120);
       c.fillStyle = '#6a4a30'; pen(c, x + 54, 124); c.lineTo(x + 88, 96); c.lineTo(x + 122, 124); shut(c);
-      c.fillStyle = '#f4ead8'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('shed', x + 88, 150);
+      c.fillStyle = '#f4ead8'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('shed', x + 88, 150);
     } else if (C.look === 'breeze') {
-      c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2.5;
+      nib(c, 'rgba(255,255,255,0.75)', 2.5);
       for (var k = 0; k < 4; k++) {
         var ph = ((now / 1400) + k / 4) % 1, bx = x - 120 + ph * 90, by = 130 + k * 34;
         pen(c, bx, by); c.quadraticCurveTo(bx + 20, by - 8, bx + 40, by); c.stroke();
@@ -179,7 +179,7 @@
       c.fillStyle = '#a07a50';
       for (var f = 0; f < 5; f++) { c.fillRect(x - 106 + f * 13, 140, 11, GROUND - 140); pen(c, x - 106 + f * 13, 140); c.lineTo(x - 100.5 + f * 13, 132); c.lineTo(x - 95 + f * 13, 140); c.fill(); }
       rect(c, '#8a6440', x - 108, 170, 68, 6); c.fillRect(x - 108, 260, 68, 6);
-      c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2.5;
+      nib(c, 'rgba(255,255,255,0.75)', 2.5);
       for (var k2 = 0; k2 < 3; k2++) { var ph2 = ((now / 1400) + k2 / 3) % 1, bx2 = x - 190 + ph2 * 60, by2 = 160 + k2 * 40; pen(c, bx2, by2); c.quadraticCurveTo(bx2 + 15, by2 - 6, bx2 + 30, by2); c.stroke(); }
     }
   }
@@ -207,7 +207,7 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 2, 26, 4);
         rect(c, '#8a6440', -24, -40, 3, 42); c.fillRect(21, -40, 3, 42);
-        c.strokeStyle = '#e8e4da'; c.lineWidth = 0.8; pen(c, -22, -37); c.quadraticCurveTo(0, -33, 22, -37); c.stroke();
+        nib(c, '#e8e4da', 0.8); pen(c, -22, -37); c.quadraticCurveTo(0, -33, 22, -37); c.stroke();
         rect(c, '#9a7a5e', -17, -35, 14, 16);
         rect(c, '#e8dcc0', 3, -35, 14, 16);
         rect(c, '#c8945a', -15, -37, 1.5, 4); c.fillRect(-6, -37, 1.5, 4); c.fillRect(5, -37, 1.5, 4); c.fillRect(14, -37, 1.5, 4);
@@ -242,7 +242,7 @@
       drawPlace(c, S[0], LX, now); drawPlace(c, S[1], RX, now);
       /* the posts and the line */
       rect(c, '#8a6440', 54, LINE - 16, 10, GROUND - LINE + 16); c.fillRect(CW - 64, LINE - 16, 10, GROUND - LINE + 16);
-      c.strokeStyle = '#f4f0e6'; c.lineWidth = 2.5; pen(c, 59, LINE - 10); c.quadraticCurveTo(CW / 2, LINE + 8, CW - 59, LINE - 10); c.stroke();
+      nib(c, '#f4f0e6', 2.5); pen(c, 59, LINE - 10); c.quadraticCurveTo(CW / 2, LINE + 8, CW - 59, LINE - 10); c.stroke();
       drawCloth(c, S[0], LX, Math.max(0, t), now); drawCloth(c, S[1], RX, Math.max(0, t), now);
       /* how wet each still is, under it */
       c.textAlign = 'center'; c.textBaseline = 'middle';

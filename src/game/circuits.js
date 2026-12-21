@@ -50,7 +50,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after solid, liquid or gas */
@@ -191,8 +191,8 @@
         rect(c, '#a87c50', -22, -10, 44, 1.5);
         /* a board standing up at the back, with a loop of wire */
         rect(c, '#e8dcc0', -16, -38, 32, 24);
-        c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-16, -38, 32, 24);
-        c.strokeStyle = '#c0392b'; c.lineWidth = 1.2; pen(c, 3, -18); c.lineTo(11, -18); c.lineTo(11, -32); c.lineTo(3, -32); c.stroke();
+        nib(c, '#a88a5a', 0.8); c.strokeRect(-16, -38, 32, 24);
+        nib(c, '#c0392b', 1.2); pen(c, 3, -18); c.lineTo(11, -18); c.lineTo(11, -32); c.lineTo(3, -32); c.stroke();
         c.strokeStyle = '#2c2c2c'; pen(c, -3, -18); c.lineTo(-11, -18); c.lineTo(-11, -32); c.lineTo(-3, -32); c.stroke();
         /* the battery and a little bulb */
         rect(c, '#3a6ab0', -5, -20, 10, 4);
@@ -343,7 +343,7 @@
       rect(c, '#c49a68', 0, 336, CW, CH - 336);
       rect(c, '#a87c50', 0, 336, CW, 4);
       c.fillStyle = '#efe3c6'; GG.roundRect(c, 70, 40, 460, 296, 14); c.fill();
-      c.strokeStyle = '#b8996a'; c.lineWidth = 3; GG.roundRect(c, 70, 40, 460, 296, 14); c.stroke();
+      nib(c, '#b8996a', 3); GG.roundRect(c, 70, 40, 460, 296, 14); c.stroke();
       /* which circuit is on show: the one being fixed, else the next, else the last one done */
       var F = v.run || (v.stage === 'look' ? this.nextFault() : null), t = -1;
       if (!F && v.last) F = faultOf(v.last);
@@ -380,14 +380,14 @@
     board: function (c, F, f, on, t) {
       var id = F.id, i;
       function wire(col, pts) {
-        c.strokeStyle = 'rgba(0,0,0,0.18)'; c.lineWidth = 9; c.lineJoin = 'round'; c.lineCap = 'round';
+        nib(c, 'rgba(0,0,0,0.18)', 9); c.lineJoin = 'round'; c.lineCap = 'round';
         pen(c, pts[0][0] + 1, pts[0][1] + 2); for (var k = 1; k < pts.length; k++) c.lineTo(pts[k][0] + 1, pts[k][1] + 2); c.stroke();
-        c.strokeStyle = col; c.lineWidth = 6;
+        nib(c, col, 6);
         pen(c, pts[0][0], pts[0][1]); for (k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]); c.stroke();
       }
       function clip(x, y, a, open) {
         c.save(); c.translate(x, y); c.rotate(a || 0);
-        c.fillStyle = '#b8bcc0'; c.strokeStyle = '#6e7276'; c.lineWidth = 1.5;
+        c.fillStyle = '#b8bcc0'; nib(c, '#6e7276', 1.5);
         pen(c, -14, -5); c.lineTo(0, open ? -8 : -3); c.lineTo(0, -1); c.lineTo(-14, -1); shut(c); c.stroke();
         pen(c, -14, 5); c.lineTo(0, open ? 8 : 3); c.lineTo(0, 1); c.lineTo(-14, 1); shut(c); c.stroke();
         c.restore();
@@ -455,11 +455,11 @@
         if (id === 'bulb') by = f < 0.5 ? -f * 2 * 40 : -(1 - f) * 2 * 40;
         c.save(); c.translate(0, by);
         rect(c, '#b0b4b8', 288, PY - 16, 24, 14);
-        c.strokeStyle = '#8a8e92'; c.lineWidth = 1.5; for (i = 0; i < 3; i++) { pen(c, 288, PY - 13 + i * 4); c.lineTo(312, PY - 11 + i * 4); c.stroke(); }
+        nib(c, '#8a8e92', 1.5); for (i = 0; i < 3; i++) { sline(c, 288, PY - 13 + i * 4, 312, PY - 11 + i * 4); }
         c.fillStyle = on ? 'rgba(255,236,140,0.98)' : 'rgba(235,245,250,0.85)'; ell(c, 300, PY - 42, 22, 26);
-        c.strokeStyle = 'rgba(120,140,150,0.9)'; c.lineWidth = 2; c.beginPath(); c.ellipse(300, PY - 42, 22, 26, 0, 0, TAU); c.stroke();
+        nib(c, 'rgba(120,140,150,0.9)', 2); c.beginPath(); c.ellipse(300, PY - 42, 22, 26, 0, 0, TAU); c.stroke();
         /* the thin wire inside: whole, or snapped in two */
-        c.strokeStyle = on ? '#e07a10' : '#6a5a4a'; c.lineWidth = 1.6; pen(c, 293, PY - 17); c.lineTo(293, PY - 40);
+        nib(c, on ? '#e07a10' : '#6a5a4a', 1.6); pen(c, 293, PY - 17); c.lineTo(293, PY - 40);
         if (broken) { c.lineTo(297, PY - 46); c.moveTo(303, PY - 49); c.lineTo(307, PY - 40); }
         else { c.lineTo(296, PY - 48); c.lineTo(300, PY - 42); c.lineTo(304, PY - 48); c.lineTo(307, PY - 40); }
         c.lineTo(307, PY - 17); c.stroke();
@@ -476,7 +476,7 @@
         }
         if (on) {
           var ph = (t * 6) % 1;
-          c.strokeStyle = 'rgba(200,90,40,' + (0.9 - ph * 0.6).toFixed(2) + ')'; c.lineWidth = 3;
+          nib(c, 'rgba(200,90,40,' + (0.9 - ph * 0.6).toFixed(2) + ')', 3);
           for (i = 0; i < 3; i++) { c.beginPath(); c.arc(300, PY - 26, 40 + i * 12 + ph * 10, -0.5, 0.5); c.stroke(); c.beginPath(); c.arc(300, PY - 26, 40 + i * 12 + ph * 10, Math.PI - 0.5, Math.PI + 0.5); c.stroke(); }
           c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#b0502a'; c.fillText('Bzzz!', 300, PY - 66);
         }

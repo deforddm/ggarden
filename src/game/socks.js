@@ -62,7 +62,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the bark rubbings (165 garden frames), so the two
@@ -131,14 +131,14 @@
     c.lineCap = 'round';
     if (id === 'burdock') {
       /* spines all round, with hooked tips, on a brown ball */
-      c.strokeStyle = '#8a6438'; c.lineWidth = 2.2;
+      nib(c, '#8a6438', 2.2);
       for (i = 0; i < 46; i++) { a = i / 46 * TAU + R() * 0.1; hook(c, Math.cos(a) * 22, Math.sin(a) * 22, a, 18 + R() * 6, 3.2); }
       c.fillStyle = '#7a5530'; ell(c, 0, 0, 26, 26);
       c.fillStyle = '#946a3e';
       for (i = 0; i < 30; i++) { a = R() * TAU; var rr = R() * 20; ell(c, Math.cos(a) * rr, Math.sin(a) * rr, 4, 2.4, a); }
     } else if (id === 'hound') {
       /* one flat, rounded nutlet, bristling with short hooks */
-      c.strokeStyle = '#5e4e36'; c.lineWidth = 1.6;
+      nib(c, '#5e4e36', 1.6);
       for (i = 0; i < 40; i++) { a = i / 40 * TAU; hook(c, Math.cos(a) * 28, Math.sin(a) * 34, a, 7, 1.8); }
       c.fillStyle = '#8c7a5c'; ell(c, 0, 0, 30, 36);
       c.fillStyle = 'rgba(0,0,0,0.12)'; ell(c, 5, 6, 18, 24);
@@ -149,22 +149,22 @@
       }
     } else if (id === 'cleavers') {
       /* two round halves joined, covered in hooked hairs */
-      c.strokeStyle = '#6a6a3a'; c.lineWidth = 1.5;
+      nib(c, '#6a6a3a', 1.5);
       for (var h = -1; h <= 1; h += 2) {
         for (i = 0; i < 34; i++) { a = i / 34 * TAU; hook(c, h * 19 + Math.cos(a) * 18, Math.sin(a) * 18, a, 10, 2.2); }
       }
       c.fillStyle = '#7a7a44'; ell(c, -19, 0, 20, 20); ell(c, 19, 0, 20, 20);
       c.fillStyle = 'rgba(255,255,255,0.18)'; ell(c, -24, -6, 8, 6); ell(c, 14, -6, 8, 6);
-      c.strokeStyle = '#4e4e28'; c.lineWidth = 2; pen(c, 0, -18); c.lineTo(0, 18); c.stroke();
+      nib(c, '#4e4e28', 2); sline(c, 0, -18, 0, 18);
     } else if (id === 'beggar') {
       /* a flat, dark brown seed, wider at the top, with two barbed prongs */
       c.fillStyle = '#4a3220';
       pen(c, -14, -22); c.lineTo(14, -22); c.lineTo(5, 36); c.lineTo(-5, 36); shut(c);
-      c.strokeStyle = 'rgba(255,255,255,0.15)'; c.lineWidth = 1.4; pen(c, 0, -18); c.lineTo(0, 30); c.stroke();
-      c.strokeStyle = '#3a2614'; c.lineWidth = 2.6;
+      nib(c, 'rgba(255,255,255,0.15)', 1.4); sline(c, 0, -18, 0, 30);
+      nib(c, '#3a2614', 2.6);
       for (var p = -1; p <= 1; p += 2) {
         var bx = p * 11, by = -22, tx = p * 18, ty = -60;
-        pen(c, bx, by); c.lineTo(tx, ty); c.stroke();
+        sline(c, bx, by, tx, ty);
         /* barbs pointing back down the prong */
         c.lineWidth = 1.4;
         for (i = 1; i <= 4; i++) {
@@ -179,9 +179,9 @@
       c.fillStyle = '#7a6a8a';
       pen(c, 0, 44); c.quadraticCurveTo(15, 0, 0, -40); c.quadraticCurveTo(-15, 0, 0, 44); c.fill();
       c.fillStyle = '#8a9a64'; pen(c, 0, 38); c.quadraticCurveTo(7, 0, 0, -32); c.quadraticCurveTo(-4, 0, 0, 38); c.fill();
-      c.strokeStyle = 'rgba(240,240,240,0.65)'; c.lineWidth = 0.9;
+      nib(c, 'rgba(240,240,240,0.65)', 0.9);
       for (i = 0; i < 18; i++) { var yy = -32 + i * 4; pen(c, -7, yy); c.lineTo(-11, yy - 3); c.moveTo(7, yy); c.lineTo(11, yy - 3); c.stroke(); }
-      c.strokeStyle = '#8a7a6a'; c.lineWidth = 2;
+      nib(c, '#8a7a6a', 2);
       pen(c, 0, -40); c.quadraticCurveTo(6, -70, 3, -104); c.stroke();
       c.restore();
     }
@@ -210,8 +210,8 @@
     for (var k = 0; k < 260; k++) c.fillRect(hz(k, 1, 81) * w, hz(k, 2, 81) * h, 2, 1);
     c.restore();
     rect(c, '#d8d0c0', -2, -4, leg + 4, 12);
-    c.strokeStyle = 'rgba(0,0,0,0.08)'; c.lineWidth = 1;
-    for (var r = 0; r < leg; r += 4) { pen(c, r, -4); c.lineTo(r, 8); c.stroke(); }
+    nib(c, 'rgba(0,0,0,0.08)', 1);
+    for (var r = 0; r < leg; r += 4) { sline(c, r, -4, r, 8); }
     c.restore();
   }
 
@@ -435,14 +435,14 @@
         /* the basket */
         c.fillStyle = '#c09050';
         pen(c, -20, -12); c.lineTo(16, -12); c.lineTo(13, 2); c.lineTo(-17, 2); shut(c);
-        c.strokeStyle = '#9a7038'; c.lineWidth = 1;
-        for (var r = -9; r < 2; r += 3.5) { pen(c, -19, r); c.lineTo(15, r); c.stroke(); }
-        for (var k = -16; k < 16; k += 4) { pen(c, k, -12); c.lineTo(k + 0.5, 2); c.stroke(); }
+        nib(c, '#9a7038', 1);
+        for (var r = -9; r < 2; r += 3.5) { sline(c, -19, r, 15, r); }
+        for (var k = -16; k < 16; k += 4) { sline(c, k, -12, k + 0.5, 2); }
         rect(c, '#a87a40', -21, -13.5, 38, 3);
         /* the magnifying glass, leaning on it */
-        c.strokeStyle = '#5a4a3a'; c.lineWidth = 2.4; pen(c, 22, 2); c.lineTo(19, -6); c.stroke();
+        nib(c, '#5a4a3a', 2.4); sline(c, 22, 2, 19, -6);
         c.fillStyle = 'rgba(200,230,250,0.75)'; ell(c, 18, -11, 6, 6);
-        c.strokeStyle = '#7a7a7a'; c.lineWidth = 1.6; c.beginPath(); c.arc(18, -11, 6, 0, TAU); c.stroke();
+        nib(c, '#7a7a7a', 1.6); c.beginPath(); c.arc(18, -11, 6, 0, TAU); c.stroke();
         c.fillStyle = 'rgba(255,255,255,0.8)'; ell(c, 16, -13, 1.6, 1.2);
       }
       this._spr = cv;
@@ -691,40 +691,40 @@
         drawSeed(c, W2.seeds[i], 0.34);
         c.restore();
         if (i === v.pick) {
-          c.strokeStyle = '#f0b030'; c.lineWidth = 3;
+          nib(c, '#f0b030', 3);
           c.beginPath(); c.arc(spots[i].x, spots[i].y, 22, 0, TAU); c.stroke();
         }
       }
       if (v.pick >= 0) {
         var LX = 430, LY = 160, LR = 118;
-        c.strokeStyle = 'rgba(240,176,48,0.6)'; c.lineWidth = 3; c.setLineDash([6, 6]);
-        pen(c, spots[v.pick].x + 22, spots[v.pick].y); c.lineTo(LX - LR, LY); c.stroke(); c.setLineDash([]);
+        nib(c, 'rgba(240,176,48,0.6)', 3); c.setLineDash([6, 6]);
+        sline(c, spots[v.pick].x + 22, spots[v.pick].y, LX - LR, LY); c.setLineDash([]);
         /* the glass */
         c.fillStyle = '#5a4a3a'; c.save(); c.translate(LX, LY); c.rotate(0.7); c.fillRect(-9, LR, 18, 60); c.restore();
         c.fillStyle = '#fbfaf4'; ell(c, LX, LY, LR, LR);
         c.save(); c.beginPath(); c.arc(LX, LY, LR - 4, 0, TAU); c.clip();
         c.translate(LX, LY); drawSeed(c, W2.seeds[v.pick], 1.25);
         c.restore();
-        c.strokeStyle = '#8a8a8a'; c.lineWidth = 8; c.beginPath(); c.arc(LX, LY, LR, 0, TAU); c.stroke();
+        nib(c, '#8a8a8a', 8); c.beginPath(); c.arc(LX, LY, LR, 0, TAU); c.stroke();
         c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, LX - 50, LY - 56, 28, 16, -0.6);
       }
     },
     /* the bag in the window, with shoots that grow over the week */
     drawBag: function (c, x, y, days) {
       c.save(); c.translate(x, y);
-      c.strokeStyle = '#8a8a8a'; c.lineWidth = 1.5; pen(c, 0, -30); c.lineTo(0, 0); c.stroke();
+      nib(c, '#8a8a8a', 1.5); sline(c, 0, -30, 0, 0);
       c.fillStyle = 'rgba(220,235,245,0.75)';
       pen(c, -28, 0); c.lineTo(28, 0); c.lineTo(26, 74); c.lineTo(-26, 74); shut(c);
       rect(c, '#c86a58', -16, 30, 32, 40);
       rect(c, '#e8e0d0', -16, 40, 32, 6); c.fillRect(-16, 56, 32, 6);
       var g = Math.min(days, SPROUT_DAYS) / SPROUT_DAYS;
-      c.strokeStyle = '#4a9a3a'; c.lineWidth = 2;
+      nib(c, '#4a9a3a', 2);
       for (var i = 0; i < 4 && g > 0; i++) {
         var bx = -12 + i * 8, h = 6 + 22 * g * (0.6 + 0.4 * hz(i, 5, 92));
         pen(c, bx, 32); c.quadraticCurveTo(bx + 4, 32 - h / 2, bx + 2, 32 - h); c.stroke();
         c.fillStyle = '#5aa84a'; ell(c, bx + 4, 32 - h, 3, 1.6, -0.5);
       }
-      c.strokeStyle = 'rgba(120,140,150,0.6)'; c.lineWidth = 1.2; c.strokeRect(-28, 0, 56, 74);
+      nib(c, 'rgba(120,140,150,0.6)', 1.2); c.strokeRect(-28, 0, 56, 74);
       c.fillStyle = '#4a4a44'; c.font = '15px Nunito, sans-serif'; c.textAlign = 'center';
       var bt = days >= SPROUT_DAYS ? 'Sprouted!' : 'Day ' + days + ' of about ' + SPROUT_DAYS, bw = c.measureText ? c.measureText(bt).width : 110;
       /* v1.147.1: bigger words, so they are kept off the card's right edge */

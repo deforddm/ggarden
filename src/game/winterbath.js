@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, rect = GG.dr.rect;
+  var pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var COLD = 0.3;              // snow this deep, and the water freezes overnight
   var REACH = 62, HINT = 360, WATCH = 430;
   var FIRST_PAY = 4, PAY = 1, BIRD_PAY = 1;
@@ -203,7 +203,7 @@
       /* the ice she lifted out, lying in the snow beside the bath */
       c.fillStyle = 'rgba(214,234,246,0.92)';
       c.beginPath(); c.ellipse(x + r * 1.15, y + r * 0.12, r * 0.46, r * 0.15, -0.12, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = 'rgba(150,182,206,0.9)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(150,182,206,0.9)', 0.8);
       pen(c, x + r * 0.86, y + r * 0.1); c.lineTo(x + r * 1.1, y + r * 0.16); c.lineTo(x + r * 1.3, y + r * 0.06); c.stroke();
       /* and the birds */
       for (var i = 0; i < this.visits.length; i++) {
@@ -216,7 +216,7 @@
       c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.fill();
       c.fillStyle = 'rgba(255,255,255,0.7)';
       c.beginPath(); c.ellipse(cx - rx * 0.3, cy - ry * 0.3, rx * 0.45, ry * 0.38, -0.1, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = 'rgba(140,175,200,0.85)'; c.lineWidth = 0.7;
+      nib(c, 'rgba(140,175,200,0.85)', 0.7);
       pen(c, cx - rx * 0.7, cy + ry * 0.2); c.lineTo(cx - rx * 0.2, cy - ry * 0.05); c.lineTo(cx + rx * 0.25, cy + ry * 0.35);
       c.moveTo(cx - rx * 0.2, cy - ry * 0.05); c.lineTo(cx + rx * 0.1, cy - ry * 0.6);
       c.stroke();
@@ -230,8 +230,8 @@
       c.fillStyle = 'rgba(255,255,255,0.22)';
       for (i = 0; i < S.length; i++) { c.beginPath(); c.ellipse(x + (S[i][0] - 0.04) * r, y + (S[i][1] - 0.03) * r, S[i][2] * r * 0.45, S[i][2] * r * 0.22, 0, 0, Math.PI * 2); c.fill(); }
       /* the stick, across the water */
-      c.strokeStyle = '#6b4a2c'; c.lineWidth = Math.max(1.4, r * 0.07); c.lineCap = 'round';
-      pen(c, x - r * 0.62, y - r * 0.99); c.lineTo(x + r * 0.58, y - r * 0.8); c.stroke();
+      nib(c, '#6b4a2c', Math.max(1.4, r * 0.07)); c.lineCap = 'round';
+      sline(c, x - r * 0.62, y - r * 0.99, x + r * 0.58, y - r * 0.8);
     },
     /* the four places a bird stands: the left and right of the rim, the
        back of the rim, and the stick */

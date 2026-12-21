@@ -58,7 +58,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
   var REACH = 46, HINT = 380, PAY_NEW = 3, PAY = 1, ALL_PAY = 5;
   var CW = 600, CH = 380;
@@ -244,8 +244,8 @@
         }
       }
     }
-    c.strokeStyle = '#e8e2d4'; c.lineWidth = fine ? 3 : 1.5;
-    pen(c, 0, 0); c.lineTo(R * 0.22, R * 0.22); c.stroke();
+    nib(c, '#e8e2d4', fine ? 3 : 1.5);
+    sline(c, 0, 0, R * 0.22, R * 0.22);
   }
   function outline(c, S, L, side) {
     var N = 36, i, t;
@@ -271,7 +271,7 @@
         if (we <= 0.001) continue;
         c.strokeStyle = colourAt(kind, t, side, n);
         c.lineWidth = Math.max(1, (L / N) * 1.5);
-        pen(c, t * L, 0); c.lineTo(te * L, side * we * L); c.stroke();
+        sline(c, t * L, 0, te * L, side * we * L);
       }
     }
     if (fine) {
@@ -283,7 +283,7 @@
           var te2 = Math.min(0.999, t + slant), we2 = widthAt(S, side, te2);
           if (we2 <= 0.001) continue;
           c.strokeStyle = i % 4 ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.13)';
-          pen(c, t * L, side * 1.5); c.lineTo(te2 * L, side * we2 * L * 0.98); c.stroke();
+          sline(c, t * L, side * 1.5, te2 * L, side * we2 * L * 0.98);
         }
       }
     }
@@ -296,12 +296,12 @@
     }
     if (fine) {
       /* a few splits in the vane, where the barbs have come unhooked */
-      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1;
+      nib(c, 'rgba(255,255,255,0.35)', 1);
       for (i = 0; i < 3; i++) {
         side = i % 2 ? 1 : -1; t = 0.35 + i * 0.17;
         var w2 = widthAt(S, side, t + slant);
         if (w2 < 0.02) continue;
-        pen(c, t * L + 2, side * 2); c.lineTo((t + slant) * L, side * w2 * L); c.stroke();
+        sline(c, t * L + 2, side * 2, (t + slant) * L, side * w2 * L);
       }
     }
     /* fluff at the base */
@@ -319,25 +319,25 @@
     }
     if (kind === 'owl_wing' && fine) {
       /* the comb on the front edge, and the soft fringe at the back */
-      c.strokeStyle = 'rgba(120,90,60,0.9)'; c.lineWidth = 1;
+      nib(c, 'rgba(120,90,60,0.9)', 1);
       for (i = 0; i < 40; i++) {
         t = 0.2 + 0.68 * i / 40;
         var wl = widthAt(S, -1, t) * L;
-        pen(c, t * L, -wl); c.lineTo(t * L + 5, -wl - 4); c.stroke();
+        sline(c, t * L, -wl, t * L + 5, -wl - 4);
       }
       c.strokeStyle = 'rgba(230,214,190,0.7)';
       for (i = 0; i < 70; i++) {
         t = 0.2 + 0.75 * i / 70;
         var wt = widthAt(S, 1, t) * L;
-        pen(c, t * L, wt - 1); c.lineTo(t * L + 3, wt + 4 + GG.hash2(i, 9, 6504) * 3); c.stroke();
+        sline(c, t * L, wt - 1, t * L + 3, wt + 4 + GG.hash2(i, 9, 6504) * 3);
       }
     }
     /* the shaft, and the bare quill at the base */
     c.strokeStyle = rachisOf(kind); c.lineCap = 'round';
     c.lineWidth = fine ? Math.max(2, L * 0.012) : Math.max(1, L * 0.03);
-    pen(c, S.quill * L * 0.5, 0); c.lineTo(L * 0.985, 0); c.stroke();
-    c.strokeStyle = '#ece6d8'; c.lineWidth = fine ? Math.max(2.4, L * 0.016) : Math.max(1.2, L * 0.035);
-    pen(c, 0, 0); c.lineTo(S.quill * L, 0); c.stroke();
+    sline(c, S.quill * L * 0.5, 0, L * 0.985, 0);
+    nib(c, '#ece6d8', fine ? Math.max(2.4, L * 0.016) : Math.max(1.2, L * 0.035));
+    sline(c, 0, 0, S.quill * L, 0);
   }
   GG.paintFeather = paint;
 
@@ -716,7 +716,7 @@
       var lab = v.stage === 'done' || v.stage === 'seen' ? (F.bird ? BIRDS[F.bird].name + ' \u00b7 ' + F.small : 'Down feather')
         : v.stage === 'bird' ? TYPES[F.type].name : '';
       if (lab) {
-        c.font = '900 16px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        cfont(c, '900 16px system-ui, sans-serif');
         var tw = c.measureText(lab).width + 24;
         c.fillStyle = 'rgba(30,40,24,0.78)'; GG.roundRect(c, CW / 2 - tw / 2, CH - 42, tw, 28, 12); c.fill();
         c.fillStyle = '#fff'; c.fillText(lab, CW / 2, CH - 27.5);

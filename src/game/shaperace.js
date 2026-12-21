@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the minibeast key */
@@ -174,7 +174,7 @@
         [-9, 5].forEach(function (x) {
           rect(c, 'rgba(200,230,245,0.55)', x - 4, -40, 8, 26);
           rect(c, 'rgba(120,180,220,0.55)', x - 4, -34, 8, 20);
-          c.strokeStyle = 'rgba(110,140,160,0.9)'; c.lineWidth = 0.7; c.strokeRect(x - 4, -40, 8, 26);
+          nib(c, 'rgba(110,140,160,0.9)', 0.7); c.strokeRect(x - 4, -40, 8, 26);
         });
         /* a lump on its way down in each, and a ball of clay on the table */
         c.fillStyle = '#e06a4a'; ell(c, -9, -24, 2, 2);
@@ -323,19 +323,19 @@
         rect(c, 'rgba(225,240,248,0.9)', x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
         rect(c, 'rgba(120,180,225,0.55)', x - JW, TOP, JW * 2, BOT - TOP + 14);
         rect(c, 'rgba(255,255,255,0.35)', x - JW + 6, TOP - 30, 7, BOT - TOP + 40);
-        c.strokeStyle = 'rgba(90,120,140,0.9)'; c.lineWidth = 3; c.strokeRect(x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
+        nib(c, 'rgba(90,120,140,0.9)', 3); c.strokeRect(x - JW, TOP - 34, JW * 2, BOT - TOP + 48);
         rect(c, 'rgba(90,150,200,0.7)', x - JW, TOP - 1, JW * 2, 3);
         /* the lump, held over the water until she lets go */
         var P = lumpAt(J[1], fresh ? 0 : t);
         drawLump(c, J[1], x + P[1], fresh ? TOP - 26 : P[0], P[2]);
         /* a little flag on the one that got there first, once the race is over */
         if (ended && winner(R) === (x === JL ? 'L' : 'R')) {
-          c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, x + JW + 10, BOT + 12); c.lineTo(x + JW + 10, BOT - 24); c.stroke();
+          nib(c, '#6a5a44', 2); sline(c, x + JW + 10, BOT + 12, x + JW + 10, BOT - 24);
           c.fillStyle = '#f2c230'; pen(c, x + JW + 10, BOT - 24); c.lineTo(x + JW + 28, BOT - 18); c.lineTo(x + JW + 10, BOT - 12); shut(c);
         }
       });
       rect(c, '#f4e8b0', 290, TOP, 20, BOT - TOP + 14);
-      c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1; c.beginPath();
+      nib(c, 'rgba(110,90,50,0.8)', 1); c.beginPath();
       for (i = 0; TOP + i <= BOT + 14; i += 12) { var hi = i % 60 === 0 ? 10 : 5; c.moveTo(290, TOP + i + 0.5); c.lineTo(290 + hi, TOP + i + 0.5); }
       c.stroke();
       /* what is in each jar, under it */

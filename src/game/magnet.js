@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the dissolving glass */
@@ -181,7 +181,7 @@
         rect(c, '#9aa0a8', -6, -18, 8, 1.5);
         /* the stand and the magnet on its string */
         rect(c, '#8a6440', 13, -40, 2.5, 26); c.fillRect(-4, -40, 19, 2.5);
-        c.strokeStyle = '#6a5a44'; c.lineWidth = 0.6; pen(c, -2, -38); c.lineTo(-2, -31); c.stroke();
+        nib(c, '#6a5a44', 0.6); sline(c, -2, -38, -2, -31);
         rect(c, '#d8402e', -8, -31, 6, 5);
         rect(c, '#3a6ad0', -2, -31, 6, 5);
       }
@@ -221,7 +221,7 @@
       /* the thing on test, lifted when the magnet has it */
       thing(c, R, MX, TRAY - up);
       /* the string and the bar magnet: red north, blue south */
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, MX, 46); c.lineTo(MX, mb - 34); c.stroke();
+      nib(c, '#6a5a44', 2); sline(c, MX, 46, MX, mb - 34);
       rect(c, 'rgba(40,30,20,0.18)', MX - 66, mb - 30, 136, 34);
       rect(c, '#d8402e', MX - 70, mb - 34, 70, 34);
       rect(c, '#3a6ad0', MX, mb - 34, 70, 34);
@@ -231,7 +231,7 @@
       c.fillText('N', MX - 35, mb - 16); c.fillText('S', MX + 35, mb - 16);
       /* a little pull showing, when the magnet has something */
       if (up > 0 && tt < RUN) {
-        c.strokeStyle = 'rgba(255,220,80,0.8)'; c.lineWidth = 2;
+        nib(c, 'rgba(255,220,80,0.8)', 2);
         c.beginPath();
         for (i = 0; i < 3; i++) { var yy = mb + 6 + i * 2; c.moveTo(MX - 84 - i * 8, yy - 12); c.lineTo(MX - 76 - i * 8, yy); c.moveTo(MX + 84 + i * 8, yy - 12); c.lineTo(MX + 76 + i * 8, yy); }
         c.stroke();
@@ -290,7 +290,7 @@
         break;
       case 'screw':
         c.fillStyle = '#9aa0a8'; c.fillRect(-26, -10, 46, 8); c.fillRect(-32, -13, 8, 14);
-        c.strokeStyle = '#6a7078'; c.lineWidth = 1.2; c.beginPath(); for (i = 0; i < 8; i++) { c.moveTo(-22 + i * 5.5, -10); c.lineTo(-19 + i * 5.5, -2); } c.stroke();
+        nib(c, '#6a7078', 1.2); c.beginPath(); for (i = 0; i < 8; i++) { c.moveTo(-22 + i * 5.5, -10); c.lineTo(-19 + i * 5.5, -2); } c.stroke();
         c.fillStyle = '#9aa0a8'; pen(c, 20, -10); c.lineTo(28, -6); c.lineTo(20, -2); shut(c);
         break;
       case 'can':
@@ -307,7 +307,7 @@
         break;
       case 'ring':
         c.strokeStyle = '#d6dbe2'; c.lineWidth = 3.5; c.beginPath(); c.ellipse(0, -7, 15, 6, 0, 0, TAU); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 1; c.beginPath(); c.ellipse(0, -8, 13, 4.5, 0, Math.PI * 1.1, Math.PI * 1.8); c.stroke();
+        nib(c, 'rgba(255,255,255,0.8)', 1); c.beginPath(); c.ellipse(0, -8, 13, 4.5, 0, Math.PI * 1.1, Math.PI * 1.8); c.stroke();
         break;
       case 'spoon':
         c.fillStyle = '#c89860'; c.fillRect(-26, -9, 82, 6); ell(c, -38, -7, 18, 8);

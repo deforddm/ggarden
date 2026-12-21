@@ -50,7 +50,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* worked out after the ice race (525 garden frames) */
@@ -280,7 +280,7 @@
         pen(c, -16, -27); c.lineTo(2, -27); c.lineTo(0, -14); c.lineTo(-14, -14); shut(c);
         c.fillStyle = '#6fb0d8'; ell(c, -7, -27, 9, 2.2);
         rect(c, 'rgba(235,248,255,0.95)', -11, -28.4, 3, 2.4); c.fillRect(-5, -28, 3, 2.2);
-        c.strokeStyle = '#6b7882'; c.lineWidth = 0.8; c.beginPath(); c.arc(-7, -27, 9, Math.PI, TAU); c.stroke();
+        nib(c, '#6b7882', 0.8); c.beginPath(); c.arc(-7, -27, 9, Math.PI, TAU); c.stroke();
         /* the glove: a bag with a thick layer of fat */
         rect(c, 'rgba(230,238,244,0.9)', 6, -24, 12, 10);
         rect(c, '#f3e6b6', 7, -23, 10, 8);
@@ -553,7 +553,7 @@
     /* the hand inside */
     c.fillStyle = glove ? 'rgba(242,201,165,0.95)' : '#f2c9a5';
     roundRect(c, x - 20, top + 28, 40, 66, 16); c.fill();
-    c.strokeStyle = 'rgba(150,170,185,0.9)'; c.lineWidth = 3; roundRect(c, x - 50, top + 10, 100, bot - top, 14); c.stroke();
+    nib(c, 'rgba(150,170,185,0.9)', 3); roundRect(c, x - 50, top + 10, 100, bot - top, 14); c.stroke();
   }
   /* a thermometer: red and full while it is cosy, blue as it gets cold */
   function drawWarm(c, x, w) {
@@ -561,7 +561,7 @@
     var h = 150 * w, col = w > 0.6 ? '#e0533d' : (w > 0.3 ? '#e8a33a' : '#4a8fd0');
     c.fillStyle = col; roundRect(c, x - 7, 240 - h, 14, h + 4, 7); c.fill();
     ell(c, x, 252, 14, 14);
-    c.strokeStyle = 'rgba(90,100,110,0.8)'; c.lineWidth = 2; roundRect(c, x - 14, 80, 28, 170, 14); c.stroke();
+    nib(c, 'rgba(90,100,110,0.8)', 2); roundRect(c, x - 14, 80, 28, 170, 14); c.stroke();
   }
   /* the icy sea, with the day's animal */
   function drawSea(c, id, now) {
@@ -585,7 +585,7 @@
       c.fillStyle = '#c9b49a'; ell(c, 215, y - 14, 30, 26); ell(c, 300, y - 6, 60, 12);
       c.fillStyle = '#6b4a32'; ell(c, 270, y - 18, 10, 7); ell(c, 330, y - 18, 10, 7); ell(c, 392, y - 4, 16, 8);
       c.fillStyle = '#1e1a16'; ell(c, 205, y - 20, 3.5, 3.5); ell(c, 224, y - 20, 3.5, 3.5); ell(c, 214, y - 8, 5, 3.5);
-      c.strokeStyle = 'rgba(60,40,30,0.8)'; c.lineWidth = 1.5;
+      nib(c, 'rgba(60,40,30,0.8)', 1.5);
       pen(c, 196, y - 6); c.lineTo(178, y - 10); c.moveTo(196, y - 3); c.lineTo(178, y - 1); c.moveTo(232, y - 6); c.lineTo(250, y - 10); c.moveTo(232, y - 3); c.lineTo(250, y - 1); c.stroke();
     } else if (id === 'whale') {
       c.fillStyle = '#22262e'; c.beginPath(); c.ellipse(300, 250 + bob, 190, 56, 0, Math.PI, TAU); c.fill();

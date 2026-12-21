@@ -58,7 +58,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the beak buffet (135 garden frames), so the two
@@ -147,8 +147,8 @@
       c.globalAlpha = 1;
       /* a few loose fibres across */
       cut(function () {
-        c.strokeStyle = '#000'; c.lineWidth = 1.2;
-        for (var k = 0; k < 14; k++) { var yy = R() * PH, xx = R() * PW; pen(c, xx, yy); c.lineTo(xx + 8 + R() * 18, yy + 30 + R() * 30); c.stroke(); }
+        nib(c, '#000', 1.2);
+        for (var k = 0; k < 14; k++) { var yy = R() * PH, xx = R() * PW; sline(c, xx, yy, xx + 8 + R() * 18, yy + 30 + R() * 30); }
       });
     } else if (id === 'dougfir') {
       /* broad ridges, broken into long blocks, with deep furrows between */
@@ -168,8 +168,8 @@
       }
       c.globalAlpha = 1;
       cut(function () {
-        c.strokeStyle = '#000'; c.lineWidth = 1;
-        for (var k = 0; k < 60; k++) { var xx = R() * PW, yy = R() * PH; pen(c, xx, yy); c.lineTo(xx + 6 + R() * 10, yy + (R() - 0.5) * 4); c.stroke(); }
+        nib(c, '#000', 1);
+        for (var k = 0; k < 60; k++) { var xx = R() * PW, yy = R() * PH; sline(c, xx, yy, xx + 6 + R() * 10, yy + (R() - 0.5) * 4); }
       });
     } else if (id === 'alder') {
       /* smooth: an even wash, with lichen patches and a few faint marks */
@@ -205,7 +205,7 @@
       }
       c.globalAlpha = 1;
       cut(function () {
-        c.strokeStyle = '#000'; c.lineWidth = 1.1;
+        nib(c, '#000', 1.1);
         for (var k = 0; k < 90; k++) { var xx = R() * PW, yy = R() * PH; c.beginPath(); c.arc(xx, yy, 3 + R() * 4, Math.PI * 0.1, Math.PI * 0.9); c.stroke(); }
       });
     } else if (id === 'garryoak') {

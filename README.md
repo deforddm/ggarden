@@ -2936,6 +2936,21 @@ checks something happens.
   Colorado Boulder), NOAA Ocean Exploration's simple machines handout and
   Science Trek (Idaho Public Television). Test: `tests20000/machines.js`
   (outside the repo).
+* **Smaller and smoother (v1.157.1)** - `src/core/util.js`
+  (`GG.dr.nib`, set the stroke colour and line width; `GG.dr.sline`, one
+  straight stroked line; `GG.dr.cfont`, set a font centred on the point,
+  both ways). They take the place of 1922 `strokeStyle = ...; lineWidth =
+  ...;` pairs, 762 `pen(); lineTo(); stroke();` runs and 192 font,
+  `textAlign = 'center'` and `textBaseline = 'middle'` runs in 149
+  scripts (only where the line before had ended, and nothing in the
+  arguments touches the canvas). About 53 KB off the single file. Test:
+  `tests20010/smaller14.js` (outside the repo). And `GG.warmSpots` now
+  also answers `farW5a` on the title (the farther ring with `TB_OKB5`, where
+  the tables from the weather station on look), copying an answer from
+  `farW2b` where the ground was allowed there already (`sameAs4`; only the
+  kinds of ground differ), so their looks drop from up to 21 ms to under
+  6 ms; `tableSpot` takes the same short cut. Every table stands where it
+  did. Test: `tests19670/warmfar.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

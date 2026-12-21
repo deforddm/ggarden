@@ -61,7 +61,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the wind watch (225 garden frames) */
@@ -135,7 +135,7 @@
       for (var side = -1; side <= 1; side += 2) {
         c.fillStyle = 'rgba(196,150,96,0.9)';
         ell(c, lx + sw * side * 0.5, side * 11, 3.4, 5);
-        c.strokeStyle = 'rgba(70,50,30,0.85)'; c.lineWidth = 0.9;
+        nib(c, 'rgba(70,50,30,0.85)', 0.9);
         pen(c, lx - 2 + sw * side * 0.5, side * 15.5); c.lineTo(lx - 3 + sw * side * 0.5, side * 18);
         c.moveTo(lx + sw * side * 0.5, side * 15.8); c.lineTo(lx + sw * side * 0.5, side * 18.4);
         c.moveTo(lx + 2 + sw * side * 0.5, side * 15.5); c.lineTo(lx + 3 + sw * side * 0.5, side * 18);
@@ -144,7 +144,7 @@
     }
     /* the plump, ridged body */
     c.fillStyle = 'rgba(214,172,116,0.92)'; ell(c, 0, 0, 27, 12.5);
-    c.strokeStyle = 'rgba(150,108,62,0.5)'; c.lineWidth = 1;
+    nib(c, 'rgba(150,108,62,0.5)', 1);
     for (i = -2; i <= 2; i++) { c.beginPath(); c.ellipse(i * 9, 0, 3, 11.5, 0, -1.2, 1.2); c.stroke(); }
     c.fillStyle = 'rgba(255,240,210,0.45)'; ell(c, -4, -5, 16, 4);
     /* the green of the moss juice it has sucked up, inside */
@@ -157,20 +157,20 @@
   /* a tun: a dried water bear, curled into a wrinkled barrel */
   function drawTun(c) {
     c.fillStyle = 'rgba(150,104,60,0.95)'; ell(c, 0, 0, 13, 9);
-    c.strokeStyle = 'rgba(80,52,28,0.7)'; c.lineWidth = 1;
+    nib(c, 'rgba(80,52,28,0.7)', 1);
     for (var i = -2; i <= 2; i++) { c.beginPath(); c.ellipse(i * 4.5, 0, 2, 8.5, 0, -1.3, 1.3); c.stroke(); }
     c.fillStyle = 'rgba(255,230,190,0.35)'; ell(c, -2, -3.5, 7, 2);
   }
   function drawRotifer(c, t, ph) {
     var e = 0.72 + 0.28 * Math.sin(t * 1.3 + ph), L = 46 * e, W = 9 / Math.sqrt(e), i;
     /* the foot with its two little toes, at the back */
-    c.strokeStyle = 'rgba(150,190,170,0.85)'; c.lineWidth = 3.4; c.lineCap = 'round';
-    pen(c, -L * 0.5, 0); c.lineTo(-L * 0.5 - 12, 0); c.stroke();
+    nib(c, 'rgba(150,190,170,0.85)', 3.4); c.lineCap = 'round';
+    sline(c, -L * 0.5, 0, -L * 0.5 - 12, 0);
     c.lineWidth = 1.6;
     pen(c, -L * 0.5 - 12, 0); c.lineTo(-L * 0.5 - 17, -3); c.moveTo(-L * 0.5 - 12, 0); c.lineTo(-L * 0.5 - 17, 3); c.stroke();
     /* the see-through body, and the busy jaws inside */
     c.fillStyle = 'rgba(196,228,212,0.7)'; ell(c, 0, 0, L * 0.55, W);
-    c.strokeStyle = 'rgba(110,160,140,0.7)'; c.lineWidth = 1; c.beginPath(); c.ellipse(0, 0, L * 0.55, W, 0, 0, TAU); c.stroke();
+    nib(c, 'rgba(110,160,140,0.7)', 1); c.beginPath(); c.ellipse(0, 0, L * 0.55, W, 0, 0, TAU); c.stroke();
     c.fillStyle = 'rgba(120,150,90,0.6)'; ell(c, L * 0.05, 0, L * 0.18, W * 0.5);
     c.fillStyle = 'rgba(90,110,80,0.75)'; ell(c, L * 0.3, 0, 2.6, 2.2);
     /* the crown: two discs of tiny hairs, whirling when it is stretched out */
@@ -179,7 +179,7 @@
       for (var side = -1; side <= 1; side += 2) {
         var cx = L * 0.55 + 2, cy = side * 4.5;
         c.fillStyle = 'rgba(200,232,216,0.8)'; ell(c, cx, cy, 4.4, 4.4);
-        c.strokeStyle = 'rgba(90,140,120,0.85)'; c.lineWidth = 0.8;
+        nib(c, 'rgba(90,140,120,0.85)', 0.8);
         c.beginPath();
         for (i = 0; i < 10; i++) {
           var a = spin * side + i * TAU / 10;
@@ -202,13 +202,13 @@
         var a = pt(i), b = pt(i + 1), u = (i + 0.5) / n;
         c.lineWidth = (pass ? 3.4 : 6) * (0.35 + Math.sin(u * Math.PI) * 0.75);
         c.lineCap = 'round';
-        pen(c, a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+        sline(c, a[0], a[1], b[0], b[1]);
       }
     }
   }
   function drawMite(c, t) {
     var i;
-    c.strokeStyle = 'rgba(80,46,24,0.95)'; c.lineWidth = 1.5; c.lineCap = 'round';
+    nib(c, 'rgba(80,46,24,0.95)', 1.5); c.lineCap = 'round';
     c.beginPath();
     for (i = 0; i < 4; i++) {
       var lx = -4 + i * 3.2, sw = Math.sin(t * 9 + i * 1.7) * 2.2;
@@ -651,7 +651,7 @@
         /* the jar of rainwater */
         rect(c, 'rgba(170,210,235,0.55)', 70, 110, 110, 140);
         rect(c, 'rgba(140,190,225,0.6)', 70, 140, 110, 110);
-        c.strokeStyle = 'rgba(90,120,140,0.6)'; c.lineWidth = 3; c.strokeRect(70, 110, 110, 140);
+        nib(c, 'rgba(90,120,140,0.6)', 3); c.strokeRect(70, 110, 110, 140);
         rect(c, '#d0c0a0', 64, 100, 122, 12);
         if (v.stage === 'soaking') {
           c.fillStyle = '#4e7c34'; ell(c, 125, 214, 38, 18);
@@ -663,7 +663,7 @@
         if (v.stage === 'start' || v.stage === 'done') {
           c.fillStyle = '#4e7c34'; ell(c, 330, 232, 64, 26);
           c.fillStyle = '#6ea044'; ell(c, 322, 222, 46, 16);
-          c.strokeStyle = '#3e6a28'; c.lineWidth = 2; c.beginPath();
+          nib(c, '#3e6a28', 2); c.beginPath();
           for (i = 0; i < 16; i++) { var mx = 280 + i * 6.5; c.moveTo(mx, 224); c.lineTo(mx + Math.sin(i * 1.7) * 3, 206 + Math.sin(i * 2.3) * 4); }
           c.stroke();
         }
@@ -677,7 +677,7 @@
           c.fillStyle = '#3e6a28'; ell(c, 420, 120, 56 * k2, 30 * k2);
           c.fillStyle = '#5a8a3a'; ell(c, 416, 112, 40 * k2, 18 * k2);
           /* a finger and thumb pressing it from each side */
-          c.fillStyle = '#f0c8a0'; c.strokeStyle = '#d0a07a'; c.lineWidth = 2;
+          c.fillStyle = '#f0c8a0'; nib(c, '#d0a07a', 2);
           c.beginPath(); c.ellipse(420 - 56 * k2 - 10, 118, 16, 26, 0.25, 0, TAU); c.fill(); c.stroke();
           c.beginPath(); c.ellipse(420 + 56 * k2 + 10, 118, 16, 26, -0.25, 0, TAU); c.fill(); c.stroke();
           c.fillStyle = 'rgba(150,200,230,0.85)';
@@ -703,7 +703,7 @@
         var px = VX + (hz(C.day, i, 7531) - 0.5) * VR * 1.8, py = VY + (hz(C.day, i, 7532) - 0.5) * VR * 1.8, r = hz(C.day, i, 7533);
         if (i < 6) { c.fillStyle = 'rgba(96,150,70,0.55)'; ell(c, px, py, 14 + r * 10, 4 + r * 2, r * 3); }
         else if (i < 11) { c.fillStyle = 'rgba(150,140,120,0.55)'; ell(c, px, py, 3 + r * 3, 2.5 + r * 2.5); }
-        else { c.strokeStyle = 'rgba(140,170,180,0.6)'; c.lineWidth = 1.2; c.beginPath(); c.arc(px, py, 5 + r * 6, 0, TAU); c.stroke(); }
+        else { nib(c, 'rgba(140,170,180,0.6)', 1.2); c.beginPath(); c.arc(px, py, 5 + r * 6, 0, TAU); c.stroke(); }
       }
       v.pos = [];
       var names = [];
@@ -716,7 +716,7 @@
         drawKind(c, k, t, hz(C.day, i, 7541) * TAU, wake);
         c.restore();
         if (i === v.sel) {
-          c.strokeStyle = C.named[i] ? 'rgba(80,170,90,0.9)' : 'rgba(240,176,48,0.95)'; c.lineWidth = 3;
+          nib(c, C.named[i] ? 'rgba(80,170,90,0.9)' : 'rgba(240,176,48,0.95)', 3);
           c.setLineDash([6, 5]); c.beginPath(); c.arc(p.x, p.y, 36, 0, TAU); c.stroke(); c.setLineDash([]);
         }
         if (C.named[i]) names.push([KINDS[k].name, p.x, p.y]);
@@ -733,7 +733,7 @@
         c.fillStyle = '#2e4a2e'; c.fillText(nm, lx, ly + 15);
       }
       c.restore();
-      c.strokeStyle = '#0e1014'; c.lineWidth = 8; c.beginPath(); c.arc(VX, VY, VR, 0, TAU); c.stroke();
+      nib(c, '#0e1014', 8); c.beginPath(); c.arc(VX, VY, VR, 0, TAU); c.stroke();
       c.fillStyle = '#e8e8e0'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'left';
       c.fillText('40\u00d7', 24, 32);
       c.textAlign = 'right';

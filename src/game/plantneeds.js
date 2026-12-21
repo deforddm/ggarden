@@ -43,7 +43,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the fossil table */
@@ -141,7 +141,7 @@
     return out;
   }
   function label(c, s, x, y, col, mw) {
-    c.fillStyle = col || '#3a3020'; c.font = '700 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = col || '#3a3020'; cfont(c, '700 16px Nunito, sans-serif');
     c.fillText(s, x, y, mw || 200);
   }
   function rgb(a, b, t) { return 'rgb(' + Math.round(lerp(a[0], b[0], t)) + ',' + Math.round(lerp(a[1], b[1], t)) + ',' + Math.round(lerp(a[2], b[2], t)) + ')'; }
@@ -157,7 +157,7 @@
   function drawPlant(c, x, y, S, pale) {
     var col = S.g >= 0.999 ? rgb(GREEN, GREEN, 0) : (pale ? rgb(YELLOW, GREEN, S.g) : rgb(DULL, GREEN, S.g));
     var tipX = x + S.dr * 70, tipY = y - S.h + S.dr * S.h * 0.55;
-    c.strokeStyle = col; c.lineWidth = pale ? 4 : 6; c.lineCap = 'round';
+    nib(c, col, pale ? 4 : 6); c.lineCap = 'round';
     pen(c, x, y); c.quadraticCurveTo(x, y - S.h * 0.75, tipX, tipY); c.stroke();
     var n = Math.round(S.n);
     for (var i = 0; i < n; i++) {
@@ -175,7 +175,7 @@
     c.fillStyle = '#4a8a4a';
     pen(c, x - 20, y); c.lineTo(x - 20, y - 90); c.quadraticCurveTo(x, y - 112, x + 20, y - 90); c.lineTo(x + 20, y); shut(c);
     pen(c, x + 18, y - 40); c.lineTo(x + 40, y - 40); c.lineTo(x + 40, y - 70); c.quadraticCurveTo(x + 48, y - 80, x + 54, y - 70); c.lineTo(x + 54, y - 30); c.lineTo(x + 18, y - 26); c.fill();
-    c.strokeStyle = '#e8e0c0'; c.lineWidth = 1.5;
+    nib(c, '#e8e0c0', 1.5);
     for (var i = 0; i < 9; i++) { var sy = y - 12 - i * 10; pen(c, x - 20, sy); c.lineTo(x - 28, sy - 3); c.moveTo(x + 20, sy - 5); c.lineTo(x + 28, sy - 8); c.stroke(); }
     rect(c, 'rgba(255,255,255,0.2)', x - 12, y - 88, 6, 80);
   }
@@ -184,8 +184,8 @@
     rect(c, '#f2e6cc', 0, 0, CW, CH);
     rect(c, sun ? '#a8d8f8' : '#c0c8d0', 150, 50, 300, 200);
     if (sun) { c.fillStyle = '#ffd84a'; ell(c, 400, 92, 26, 26); }
-    c.strokeStyle = '#ffffff'; c.lineWidth = 10; c.strokeRect(150, 50, 300, 200);
-    pen(c, 300, 50); c.lineTo(300, 250); c.stroke();
+    nib(c, '#ffffff', 10); c.strokeRect(150, 50, 300, 200);
+    sline(c, 300, 50, 300, 250);
     rect(c, '#c8a070', 120, 250, 360, 18);
     rect(c, '#e8dcc0', 0, 268, CW, CH - 268);
   }
@@ -196,8 +196,8 @@
     for (var i = 0; i < 110; i++) {
       s = (s * 9301 + 49297) % 233280; var u = s / 233280; s = (s * 9301 + 49297) % 233280; var w = s / 233280;
       var gx = u * CW, gy = 190 + w * 200;
-      c.strokeStyle = frost ? '#b4c4ae' : '#4a8a3a'; c.lineWidth = 2;
-      pen(c, gx, gy); c.lineTo(gx + 2, gy - 10); c.stroke();
+      nib(c, frost ? '#b4c4ae' : '#4a8a3a', 2);
+      sline(c, gx, gy, gx + 2, gy - 10);
     }
   }
 
@@ -226,7 +226,7 @@
         [-12, 0, 12].forEach(function (px, i) {
           c.fillStyle = ['#4a9a3a', '#d8cc60', '#7a8a4a'][i];
           ell(c, px - 2.4, -24 - (i === 1 ? 4 : 0), 2.6, 1.4, -0.4); ell(c, px + 2.4, -22 - (i === 1 ? 4 : 0), 2.6, 1.4, 0.4);
-          c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; pen(c, px, -18); c.lineTo(px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0)); c.stroke();
+          c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; sline(c, px, -18, px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0));
           c.fillStyle = '#c0643a'; pen(c, px - 4, -19); c.lineTo(px + 4, -19); c.lineTo(px + 3, -14); c.lineTo(px - 3, -14); shut(c);
         });
       }
@@ -255,8 +255,8 @@
         /* a ruler beside the grass: the same height all week */
         rect(c, '#f0d060', 380, 200, 18, 120);
         c.fillStyle = '#5a4a20'; for (i = 0; i < 12; i++) c.fillRect(380, 204 + i * 10, i % 5 ? 6 : 10, 1.5);
-        c.strokeStyle = '#3e6a3a'; c.lineWidth = 3;
-        for (i = 0; i < 16; i++) { pen(c, 220 + i * 10, 320); c.lineTo(222 + i * 10, 296); c.stroke(); }
+        nib(c, '#3e6a3a', 3);
+        for (i = 0; i < 16; i++) { sline(c, 220 + i * 10, 320, 222 + i * 10, 296); }
         c.fillStyle = 'rgba(255,255,255,0.7)'; for (i = 0; i < 30; i++) ell(c, 30 + (i * 97) % 540, 200 + (i * 53) % 180, 2, 2);
       } else if (T.scene === 'cold') {
         drawLawn(c, true);
@@ -284,18 +284,18 @@
       var dayN = t < 0 ? 1 : 1 + Math.floor(k * (T.days - 1) + 0.0001);
       rect(c, '#ffffff', 492, 44, 92, 72);
       rect(c, '#d04a3a', 492, 44, 92, 22);
-      c.fillStyle = '#ffffff'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif');
       c.fillText('DAY', 538, 56, 80);
       c.fillStyle = '#3a3020'; c.font = '800 30px Nunito, sans-serif'; c.fillText(String(dayN), 538, 92, 80);
       if (t >= 0 && f >= 1) {
         var said = this.got()[T.id], ok = said === T.ans;
         rect(c, 'rgba(255,255,255,0.92)', 160, 362, 280, 30);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(LOOKS[T.ans] + (ok ? '  \u2713' : '  \u2717'), 300, 378, 260);
       }
       /* the three tests along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

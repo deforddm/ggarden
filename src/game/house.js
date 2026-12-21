@@ -23,7 +23,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var W = 560, H = 440;
 
@@ -428,7 +428,7 @@
         c.fillStyle = '#ffffff';
         c.beginPath(); c.ellipse(wx + 16, wy + 14, 9, 4, 0, 0, Math.PI * 2); c.fill();
       }
-      c.strokeStyle = '#8a6a45'; c.lineWidth = 3;
+      nib(c, '#8a6a45', 3);
       pen(c, wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
       c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2);
       c.stroke();
@@ -526,7 +526,7 @@
           rect(c, '#7fc46a', gx, gy + 13, gw, 7);
         }
         c.restore();
-        c.strokeStyle = '#cfe9f5'; c.lineWidth = 1.2;
+        nib(c, '#cfe9f5', 1.2);
         GG.roundRect(c, gx, gy, gw, gh, 3); c.stroke();
       }
 

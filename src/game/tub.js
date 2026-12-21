@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the cup telephone */
@@ -185,7 +185,7 @@
         /* the tub: clear plastic, two thirds full of water */
         rect(c, 'rgba(120,180,220,0.55)', -14, -36, 28, 19);
         rect(c, 'rgba(200,230,245,0.5)', -14, -44, 28, 8);
-        c.strokeStyle = 'rgba(90,130,160,0.9)'; c.lineWidth = 1; c.strokeRect(-14, -44, 28, 27);
+        nib(c, 'rgba(90,130,160,0.9)', 1); c.strokeRect(-14, -44, 28, 27);
         rect(c, 'rgba(255,255,255,0.7)', -14, -36.5, 28, 1);
         /* an orange floating, and an egg on the bottom */
         c.fillStyle = '#f39a2a'; ell(c, -4, -37, 4.2, 4.2);
@@ -237,13 +237,13 @@
         for (i = 0; i < 2; i++) {
           var rr = 14 + (wt - i * 0.25) * 70;
           if (rr < 14 || rr > 125) continue;
-          c.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - rr / 125)).toFixed(2) + ')'; c.lineWidth = 2;
+          nib(c, 'rgba(255,255,255,' + (0.8 * (1 - rr / 125)).toFixed(2) + ')', 2);
           c.beginPath(); c.ellipse(300, WATER, rr, rr * 0.12, 0, 0, TAU); c.stroke();
         }
       }
       rect(c, 'rgba(255,255,255,0.75)', TL, WATER - 1, TR - TL, 2);
       /* the front of the tub */
-      c.strokeStyle = 'rgba(80,120,150,0.85)'; c.lineWidth = 3;
+      nib(c, 'rgba(80,120,150,0.85)', 3);
       c.strokeRect(TL, TTOP, TR - TL, TBOT - TTOP);
       rect(c, 'rgba(255,255,255,0.35)', TL + 10, TTOP + 8, 8, TBOT - TTOP - 16);
       /* what she is about to drop, held over the tub */
@@ -280,7 +280,7 @@
   function drawThing(c, R, x, y, t) {
     var r = sizeOf(R), tilt = Math.sin(t * 3) * 0.12 * Math.max(0, 1 - t / RUN);
     c.save(); c.translate(x, y); c.rotate(tilt);
-    c.strokeStyle = 'rgba(90,60,30,0.55)'; c.lineWidth = 1.5;
+    nib(c, 'rgba(90,60,30,0.55)', 1.5);
     if (R.id === 'orange') {
       c.fillStyle = '#f39a2a'; ell(c, 0, 0, r, r); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke();
       c.fillStyle = 'rgba(200,110,20,0.5)';
@@ -290,7 +290,7 @@
       rect(c, '#6a4a2a', -1.5, -r - 3, 3, 5);
     } else if (R.id === 'peeled') {
       c.fillStyle = '#f7b955'; ell(c, 0, 0, r, r * 0.94); c.beginPath(); c.ellipse(0, 0, r, r * 0.94, 0, 0, TAU); c.stroke();
-      c.strokeStyle = 'rgba(255,240,210,0.9)'; c.lineWidth = 1.6;
+      nib(c, 'rgba(255,240,210,0.9)', 1.6);
       for (var s = -2; s <= 2; s++) { pen(c, 0, -r * 0.94); c.quadraticCurveTo(s * r * 0.42, 0, 0, r * 0.94); c.stroke(); }
     } else if (R.id === 'peel') {
       c.fillStyle = '#f39a2a'; c.strokeStyle = 'rgba(160,80,10,0.7)';
@@ -302,8 +302,8 @@
     } else {
       /* kitchen foil: crumpled loosely, or squeezed tight */
       c.fillStyle = '#c8ccd2'; ell(c, 0, 0, r, r * 0.92);
-      c.strokeStyle = 'rgba(90,96,104,0.8)'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(0, 0, r, r * 0.92, 0, 0, TAU); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = R.id === 'tight' ? 1 : 1.4;
+      nib(c, 'rgba(90,96,104,0.8)', 1.2); c.beginPath(); c.ellipse(0, 0, r, r * 0.92, 0, 0, TAU); c.stroke();
+      nib(c, 'rgba(255,255,255,0.85)', R.id === 'tight' ? 1 : 1.4);
       var n = R.id === 'tight' ? 3 : 8;
       c.beginPath();
       for (var j = 0; j < n; j++) { var a2 = j * 2.3, a3 = a2 + 1.1; c.moveTo(Math.cos(a2) * r * 0.75, Math.sin(a2) * r * 0.7); c.lineTo(Math.cos(a3) * r * 0.25, Math.sin(a3) * r * 0.3); }
@@ -316,11 +316,11 @@
   }
   /* a salt shaker standing on the table */
   function drawShaker(c, x, y) {
-    c.fillStyle = '#ffffff'; c.strokeStyle = 'rgba(110,110,120,0.8)'; c.lineWidth = 1.5;
+    c.fillStyle = '#ffffff'; nib(c, 'rgba(110,110,120,0.8)', 1.5);
     pen(c, x - 11, y); c.lineTo(x - 9, y - 34); c.lineTo(x + 9, y - 34); c.lineTo(x + 11, y); shut(c); c.stroke();
     rect(c, '#aab2bc', x - 10, y - 42, 20, 9); c.strokeRect(x - 10, y - 42, 20, 9);
     c.fillStyle = '#5a6068'; ell(c, x - 4, y - 38, 1.2, 1.2); ell(c, x + 4, y - 38, 1.2, 1.2); ell(c, x, y - 36, 1.2, 1.2);
-    c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#6a7078'; c.fillText('SALT', x, y - 16);
+    cfont(c, '800 9px Nunito, sans-serif'); c.fillStyle = '#6a7078'; c.fillText('SALT', x, y - 16);
   }
   void TB;
 })(window.GG = window.GG || {});

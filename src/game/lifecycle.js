@@ -13,7 +13,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var FLY = 24;          // seconds from the chrysalis opening to flying off
@@ -36,15 +36,15 @@
       if (K.id === 'monarch') {
         c.fillStyle = '#7f9a74'; ell(c, 0.5, 0.4, 6.4, 2, -0.08);
         c.fillStyle = '#a3b897'; ell(c, 0, -0.3, 6, 1.6, -0.08);
-        c.strokeStyle = '#c9d6bd'; c.lineWidth = 0.4;
-        pen(c, -5.4, 0.2); c.lineTo(5.6, -0.6); c.stroke();
+        nib(c, '#c9d6bd', 0.4);
+        sline(c, -5.4, 0.2, 5.6, -0.6);
       } else {
         c.fillStyle = '#4f8a35'; ell(c, 0.3, 0.5, 5, 2.2);
         c.fillStyle = '#76b04f'; ell(c, 0, 0, 4.7, 1.9);
-        c.strokeStyle = '#a9d48a'; c.lineWidth = 0.35;
+        nib(c, '#a9d48a', 0.35);
         for (var k = 0; k < 6; k++) {
           var a = k / 6 * TAU;
-          pen(c, 0, 0); c.lineTo(Math.cos(a) * 4.2, Math.sin(a) * 1.7); c.stroke();
+          sline(c, 0, 0, Math.cos(a) * 4.2, Math.sin(a) * 1.7);
         }
       }
     },
@@ -90,7 +90,7 @@
           rect(c, '#f2c230', bx + h * 0.22, by - h * 0.8, h * 0.26, h * 1.6);
         }
         /* the feelers: long ones at the front, short ones at the back */
-        c.strokeStyle = '#141210'; c.lineWidth = Math.max(0.25, h * 0.22); c.lineCap = 'round';
+        nib(c, '#141210', Math.max(0.25, h * 0.22)); c.lineCap = 'round';
         pen(c, xs[1], ys[1] - h * 0.6);
         c.quadraticCurveTo(xs[1] - h * 1.2, ys[1] - h * 2.6, xs[1] - h * 2.4, ys[1] - h * 2.4); c.stroke();
         pen(c, xs[n - 2], ys[n - 2] - h * 0.6);
@@ -99,7 +99,7 @@
         c.fillStyle = '#f6f3e6'; ell(c, xs[0] - h * 0.55, ys[0] - h * 0.2, h * 0.3, h * 0.45);
       } else {
         /* the thin yellow stripe down its back */
-        c.strokeStyle = '#e7df6a'; c.lineWidth = Math.max(0.2, h * 0.28);
+        nib(c, '#e7df6a', Math.max(0.2, h * 0.28));
         pen(c, xs[1], ys[1] - h * 0.75);
         for (k = 2; k < n; k++) c.lineTo(xs[k], ys[k] - h * 0.75);
         c.stroke();
@@ -123,29 +123,29 @@
         }
         var H = P[P.length - 1];
         c.fillStyle = '#1e1c1a'; ell(c, H[0], H[1] - 0.3, r * 0.9, r * 0.9);
-        c.strokeStyle = '#141210'; c.lineWidth = 0.3;
-        pen(c, H[0] - 0.2, H[1] - 0.6); c.lineTo(H[0] - 1.6, H[1] - 2.2 + Math.sin(t * 2) * 0.2); c.stroke();
+        nib(c, '#141210', 0.3);
+        sline(c, H[0] - 0.2, H[1] - 0.6, H[0] - 1.6, H[1] - 2.2 + Math.sin(t * 2) * 0.2);
       } else {
         for (k = 0; k <= 8; k++) P.push([Math.sin(k * 0.5 + t) * 0.12, -k * 1.05]);
         c.fillStyle = '#3f6b25';
         for (k = 0; k < P.length; k++) ell(c, P[k][0], P[k][1], 1.3, 1.3);
         for (k = 0; k < P.length; k++) { c.fillStyle = k % 2 ? '#8cc152' : '#97ca5a'; ell(c, P[k][0], P[k][1], 1, 1); }
         c.fillStyle = '#6aa13c'; ell(c, P[8][0], P[8][1] - 0.4, 0.9, 0.9);
-        c.strokeStyle = '#e7df6a'; c.lineWidth = 0.25;
-        pen(c, 0.55, -0.5); c.lineTo(0.55, -7.5); c.stroke();
+        nib(c, '#e7df6a', 0.25);
+        sline(c, 0.55, -0.5, 0.55, -7.5);
         this.girdle(c, -5.4);
       }
     },
     girdle: function (c, y) {
-      c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 0.3;
+      nib(c, 'rgba(255,255,255,0.9)', 0.3);
       pen(c, -1.6, y - 0.9); c.quadraticCurveTo(0, y + 0.6, 1.6, y - 0.9); c.stroke();
     },
     /* the chrysalis. `ready` shows the wings through it (a monarch's turn
        dark, with orange and white showing). `open` is the empty case. */
     chrysalis: function (c, K, col, ready, open) {
       if (K.id === 'monarch') {
-        c.strokeStyle = '#151311'; c.lineWidth = 0.55;
-        pen(c, 0, 0); c.lineTo(0, 1.3); c.stroke();
+        nib(c, '#151311', 0.55);
+        sline(c, 0, 0, 0, 1.3);
         if (open) {
           c.save(); c.globalAlpha = 0.8;
           c.fillStyle = '#dfe9dc';
@@ -164,7 +164,7 @@
           c.fillStyle = '#e8842a';
           pen(c, -0.6, 3.2); c.bezierCurveTo(1.8, 3.1, 2.4, 5.6, 1.2, 7.4);
           c.bezierCurveTo(0.4, 6.4, -0.4, 4.8, -0.6, 3.2); c.fill();
-          c.strokeStyle = '#24201f'; c.lineWidth = 0.25;
+          nib(c, '#24201f', 0.25);
           pen(c, -0.3, 3.6); c.lineTo(1.6, 5.2); c.moveTo(-0.1, 4.6); c.lineTo(1.3, 6.6); c.stroke();
           c.fillStyle = '#f4f1e8'; ell(c, 1.95, 5.2, 0.2, 0.2); ell(c, 1.75, 6.3, 0.2, 0.2); ell(c, 1.3, 7.2, 0.18, 0.18);
         } else {
@@ -189,8 +189,8 @@
         c.lineTo(1.1, -0.6); c.lineTo(0, -0.1); c.lineTo(-1.1, -0.6); c.lineTo(-1.8, -3.4);
         c.lineTo(-0.6, -5.4); c.lineTo(-0.8, -6.6); shut(c);
         if (!open) {
-          c.strokeStyle = 'rgba(255,255,230,0.55)'; c.lineWidth = 0.25;
-          pen(c, 0, -8.6); c.lineTo(0, -0.6); c.stroke();
+          nib(c, 'rgba(255,255,230,0.55)', 0.25);
+          sline(c, 0, -8.6, 0, -0.6);
         }
         c.restore();
         if (!open) this.girdle(c, -4.6);
@@ -207,7 +207,7 @@
       c.fillStyle = mon ? '#1d1b1a' : '#4a463e';
       ell(c, 0, 3.8, 0.75, 3);
       ell(c, 0, 0.6, 0.85, 0.85);
-      c.strokeStyle = mon ? '#1d1b1a' : '#4a463e'; c.lineWidth = 0.25;
+      nib(c, mon ? '#1d1b1a' : '#4a463e', 0.25);
       pen(c, -0.3, 0); c.quadraticCurveTo(-1, -1.8, -1.4, -3); c.stroke();
       pen(c, 0.3, 0); c.quadraticCurveTo(0.9, -1.8, 1.2, -3.1); c.stroke();
       c.save();
@@ -226,7 +226,7 @@
       c.quadraticCurveTo(Wl * 0.2, Wl * 0.7 - jig, 0, Wl * 0.36);
       shut(c);
       if (mon) {
-        c.strokeStyle = '#1d1b1a'; c.lineWidth = 0.45;
+        nib(c, '#1d1b1a', 0.45);
         c.stroke();
         c.lineWidth = 0.25;
         pen(c, 0.2, 0.4); c.lineTo(Wl * 0.44, Wl * 0.8);
@@ -241,7 +241,7 @@
         c.fillStyle = '#2f2d29'; ell(c, Wl * 0.36, Wl * 0.55, 0.35, 0.35);
       }
       if (crumple > 0.1) {
-        c.strokeStyle = 'rgba(40,30,20,' + (0.4 * crumple) + ')'; c.lineWidth = 0.25;
+        nib(c, 'rgba(40,30,20,' + (0.4 * crumple) + ')', 0.25);
         pen(c, Wl * 0.1, Wl * 0.3); c.lineTo(Wl * 0.35, Wl * 0.45); c.lineTo(Wl * 0.2, Wl * 0.62);
         c.stroke();
       }
@@ -450,8 +450,8 @@
       c.restore();
     },
     stem: function (c) {
-      c.strokeStyle = '#5d8f3a'; c.lineWidth = 0.8;
-      pen(c, 0.2, 2); c.lineTo(0, -12); c.stroke();
+      nib(c, '#5d8f3a', 0.8);
+      sline(c, 0.2, 2, 0, -12);
     },
 
     /* ---------- the bed's card ---------- */
@@ -509,12 +509,12 @@
       for (var k = 0; k < 4; k++) {
         var cx = cw * k + cw / 2;
         if (k < 3) {
-          c.strokeStyle = k < cur ? '#7cc35e' : '#e3d3b2'; c.lineWidth = 2;
-          pen(c, cx + 22, mid); c.lineTo(cx + cw - 22, mid); c.stroke();
+          nib(c, k < cur ? '#7cc35e' : '#e3d3b2', 2);
+          sline(c, cx + 22, mid, cx + cw - 22, mid);
         }
         c.fillStyle = k === cur ? '#fff1c4' : (k < cur ? '#eaf6dc' : '#f5efe2');
         ell(c, cx, mid, 21, 21);
-        if (k === cur) { c.strokeStyle = '#f5a623'; c.lineWidth = 2; c.beginPath(); c.arc(cx, mid, 21, 0, TAU); c.stroke(); }
+        if (k === cur) { nib(c, '#f5a623', 2); c.beginPath(); c.arc(cx, mid, 21, 0, TAU); c.stroke(); }
         c.save();
         c.globalAlpha = k > cur ? 0.35 : 1;
         c.translate(cx, mid);
@@ -534,7 +534,7 @@
         c.fillText(GG.LIFE_STEPS[k], cx, 60);
         if (k < cur) {
           c.fillStyle = '#34a02f'; ell(c, cx + 15, mid - 15, 6, 6);
-          c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.lineCap = 'round';
+          nib(c, '#fff', 1.6); c.lineCap = 'round';
           pen(c, cx + 12.4, mid - 15); c.lineTo(cx + 14.4, mid - 12.8); c.lineTo(cx + 17.8, mid - 17.4); c.stroke();
         }
       }

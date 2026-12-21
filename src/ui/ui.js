@@ -2,7 +2,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
   var $ = GG.$;
 
   /* v1.84.1: the cards whose drawings are let go when they close (each one
@@ -227,7 +227,7 @@
         c.fillStyle = g;
         GG.roundRect(c, 0, 0, cv.width, cv.height, 22); c.fill();
         /* a few faint web strands across the dark, for atmosphere */
-        c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1;
+        nib(c, 'rgba(255,255,255,0.07)', 1);
         for (var i = 0; i < 7; i++) {
           pen(c, 0, i * 44 - 20);
           c.quadraticCurveTo(cv.width / 2, i * 30 + Math.sin(t + i) * 8, cv.width, i * 48);

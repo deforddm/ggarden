@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var PAY = 2;   // sparkles, the first time each nest is worked out
@@ -626,13 +626,13 @@
       c.scale(W / 64, W / 64);
       c.lineCap = 'round'; c.lineJoin = 'round';
       if (tool === 'where') {
-        c.strokeStyle = '#6e5038'; c.lineWidth = 4;
+        nib(c, '#6e5038', 4);
         pen(c, 30, 60); c.lineTo(30, 14); c.moveTo(30, 34); c.lineTo(14, 20); c.moveTo(30, 28); c.lineTo(48, 12); c.stroke();
         c.fillStyle = '#8a6a44'; c.beginPath(); c.ellipse(42, 18, 9, 5, 0, 0, Math.PI); c.fill();
-        c.strokeStyle = '#d23a32'; c.lineWidth = 3.5;
+        nib(c, '#d23a32', 3.5);
         pen(c, 56, 44); c.lineTo(46, 26); c.moveTo(46, 26); c.lineTo(45, 35); c.moveTo(46, 26); c.lineTo(54, 30); c.stroke();
       } else if (tool === 'shape') {
-        c.setLineDash([5, 4]); c.strokeStyle = '#3f6fb5'; c.lineWidth = 3;
+        c.setLineDash([5, 4]); nib(c, '#3f6fb5', 3);
         c.beginPath(); c.ellipse(32, 34, 22, 15, 0, 0, TAU); c.stroke();
         c.setLineDash([]);
         c.fillStyle = '#8a6a44'; pen(c, 16, 30); c.quadraticCurveTo(32, 52, 48, 30); shut(c);
@@ -647,7 +647,7 @@
         c.beginPath(); c.arc(17, 33, 3, 0, TAU); c.arc(41, 33, 3, 0, TAU); c.fill();
       } else if (tool === 'size') {
         rect(c, '#f4d64a', 6, 26, 52, 14);
-        c.strokeStyle = '#c9a830'; c.lineWidth = 1.5; c.strokeRect(6, 26, 52, 14);
+        nib(c, '#c9a830', 1.5); c.strokeRect(6, 26, 52, 14);
         c.fillStyle = '#3a2e14';
         for (var i = 0; i <= 10; i++) c.fillRect(8 + i * 4.8, 26, 1.2, i % 5 === 0 ? 9 : 5);
       }
@@ -669,7 +669,7 @@
         var at = closeUp(c, id, W, H, rnd);
         if (tool === 'shape') {
           caption = 'Shape: ' + R.shape[0];
-          c.save(); c.setLineDash([8, 6]); c.strokeStyle = '#3f6fb5'; c.lineWidth = 3;
+          c.save(); c.setLineDash([8, 6]); nib(c, '#3f6fb5', 3);
           c.beginPath(); c.ellipse(at.x, at.y + at.oy, at.rx + 14, at.ry + 14, 0, 0, TAU); c.stroke();
           c.restore();
         } else if (tool === 'made') {
@@ -681,14 +681,14 @@
           rect(c, '#e8eef2', bx - 140, by - 80, 280, 160);
           drawNest(c, id, bx + (at.x - bx) * 0, by + (id === 'oriole' ? 80 : 30), at.s * 3, 1, false);
           c.restore();
-          c.strokeStyle = '#2e343a'; c.lineWidth = 7;
+          nib(c, '#2e343a', 7);
           c.beginPath(); c.arc(bx - br * 0.56, by, br, 0, TAU); c.stroke();
           c.beginPath(); c.arc(bx + br * 0.56, by, br, 0, TAU); c.stroke();
         } else if (tool === 'size') {
           caption = 'How big? ' + R.size[0];
           /* a bar across it, or up its side for one measured high or deep */
           var up = /high|deep/.test(R.size[0]), lx, ly;
-          c.strokeStyle = '#a0560e'; c.lineWidth = 3;
+          nib(c, '#a0560e', 3);
           c.beginPath();
           if (up) {
             var xb = at.x + at.rx + 24, ya = at.y + at.oy - at.ry, yb = at.y + at.oy + at.ry;
@@ -755,7 +755,7 @@
       c.beginPath(); c.ellipse(x, y - s * 0.17, s * 0.82, s * 0.19, 0, 0, TAU); c.fill();
       c.fillStyle = '#c9b582';
       c.beginPath(); c.ellipse(x, y - s * 0.15, s * 0.66, s * 0.13, 0, 0, TAU); c.fill();
-      c.strokeStyle = '#a89262'; c.lineWidth = Math.max(0.8, s * 0.04);
+      nib(c, '#a89262', Math.max(0.8, s * 0.04));
       for (i = 0; i < (small ? 4 : 10); i++) { a = rnd() * TAU; strand(c, x + Math.cos(a) * s * 0.5, y - s * 0.15 + Math.sin(a) * s * 0.08, x + Math.cos(a + 1) * s * 0.5, y - s * 0.15 + Math.sin(a + 1) * s * 0.08, s * 0.1); }
     } else if (id === 'dove') {
       /* a thin, flat platform: twigs and needles crossing, sky between them */
@@ -763,7 +763,7 @@
       for (i = 0; i < (small ? 12 : 30); i++) {
         c.strokeStyle = i % 4 === 0 ? '#7f8a58' : (i % 2 ? '#8e6e48' : '#a5865c');
         var yy2 = y + (rnd() - 0.5) * s * 0.18, a2 = (rnd() - 0.5) * 0.5, L = s * (0.7 + rnd() * 0.5), cx = x + (rnd() - 0.5) * s * 0.8;
-        pen(c, cx - Math.cos(a2) * L, yy2 - Math.sin(a2) * L); c.lineTo(cx + Math.cos(a2) * L, yy2 + Math.sin(a2) * L); c.stroke();
+        sline(c, cx - Math.cos(a2) * L, yy2 - Math.sin(a2) * L, cx + Math.cos(a2) * L, yy2 + Math.sin(a2) * L);
       }
     } else if (id === 'magpie') {
       /* a big ball of sticks with a roof */
@@ -775,19 +775,19 @@
         a = rnd() * TAU; var rr = Math.sqrt(rnd()), px = x + Math.cos(a) * rr * s * 0.85, py = y + Math.sin(a) * rr * s * 1.05;
         var b = rnd() * TAU, l = s * (0.22 + rnd() * 0.3);
         c.strokeStyle = ['#4e3a26', '#6b5134', '#7e6242', '#3e2e1e'][i % 4];
-        pen(c, px - Math.cos(b) * l, py - Math.sin(b) * l); c.lineTo(px + Math.cos(b) * l, py + Math.sin(b) * l); c.stroke();
+        sline(c, px - Math.cos(b) * l, py - Math.sin(b) * l, px + Math.cos(b) * l, py + Math.sin(b) * l);
       }
     } else if (id === 'oriole') {
       /* a woven bag hanging from the branch, the way in near the top */
       var top = y - s * 2.2;
-      c.strokeStyle = '#a89470'; c.lineWidth = Math.max(1, s * 0.08);
+      nib(c, '#a89470', Math.max(1, s * 0.08));
       pen(c, x - s * 0.3, top); c.lineTo(x - s * 0.2, top + s * 0.5); c.moveTo(x + s * 0.3, top); c.lineTo(x + s * 0.25, top + s * 0.5); c.stroke();
       c.fillStyle = '#bfa97e';
       pen(c, x - s * 0.3, top + s * 0.3);
       c.bezierCurveTo(x - s * 0.5, top + s * 1.2, x - s * 1.05, y + s * 0.6, x, y + s * 0.95);
       c.bezierCurveTo(x + s * 1.05, y + s * 0.6, x + s * 0.5, top + s * 1.2, x + s * 0.3, top + s * 0.3);
       shut(c);
-      c.strokeStyle = '#9a8460'; c.lineWidth = Math.max(0.7, s * 0.05);
+      nib(c, '#9a8460', Math.max(0.7, s * 0.05));
       for (i = 0; i < (small ? 6 : 16); i++) {
         var u = rnd();
         strand(c, x - s * (0.3 + u * 0.55), top + s * (0.5 + u * 2.3), x + s * (0.3 + rnd() * 0.5), top + s * (0.5 + rnd() * 2.5), (rnd() - 0.5) * s * 0.6);
@@ -804,7 +804,7 @@
         a = rnd() * TAU; var r2 = Math.sqrt(rnd()), qx = x + Math.cos(a) * r2 * s * 0.95, qy = y + Math.sin(a) * r2 * s * 0.5;
         var b2 = (rnd() - 0.5) * 1.2, l2 = s * (0.3 + rnd() * 0.35);
         c.strokeStyle = ['#5a4430', '#7a6046', '#4a3624', '#8a7052'][i % 4];
-        pen(c, qx - Math.cos(b2) * l2, qy - Math.sin(b2) * l2); c.lineTo(qx + Math.cos(b2) * l2, qy + Math.sin(b2) * l2); c.stroke();
+        sline(c, qx - Math.cos(b2) * l2, qy - Math.sin(b2) * l2, qx + Math.cos(b2) * l2, qy + Math.sin(b2) * l2);
       }
       c.fillStyle = '#6e5a3a';
       c.beginPath(); c.ellipse(x, y - s * 0.32, s * 0.5, s * 0.12, 0, 0, TAU); c.fill();
@@ -820,8 +820,8 @@
         c.beginPath(); c.ellipse(0, 0, s * 0.26, s * 0.12, 0, 0, TAU); c.fill();
         c.restore();
       }
-      c.strokeStyle = '#4a3420'; c.lineWidth = Math.max(1, s * 0.05);
-      for (i = 0; i < (small ? 4 : 9); i++) { a = rnd() * TAU; pen(c, x + Math.cos(a) * s * 0.6, y + Math.sin(a) * s * 0.6); c.lineTo(x + Math.cos(a) * s * 1.1, y + Math.sin(a) * s * 1.1); c.stroke(); }
+      nib(c, '#4a3420', Math.max(1, s * 0.05));
+      for (i = 0; i < (small ? 4 : 9); i++) { a = rnd() * TAU; sline(c, x + Math.cos(a) * s * 0.6, y + Math.sin(a) * s * 0.6, x + Math.cos(a) * s * 1.1, y + Math.sin(a) * s * 1.1); }
     } else if (id === 'hornet') {
       /* a closed grey paper oval, in wavy layers */
       c.fillStyle = '#a7a39a';
@@ -850,7 +850,7 @@
           c.beginPath(); c.arc(px2 + (rnd() - 0.5) * s * 0.06, yr, s * 0.14, 0, TAU); c.fill();
         }
       }
-      c.strokeStyle = '#d8ccb4'; c.lineWidth = Math.max(0.8, s * 0.05);
+      nib(c, '#d8ccb4', Math.max(0.8, s * 0.05));
       strand(c, x - s * 0.6, y - s * 0.36, x - s * 0.1, y - s * 0.5, s * 0.1);
       strand(c, x + s * 0.2, y - s * 0.42, x + s * 0.7, y - s * 0.34, -s * 0.1);
     }
@@ -859,13 +859,13 @@
 
   /* bare branches across the sky, and the nest close up among them */
   function bough(c, x0, y0, x1, y1, w, col) {
-    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    nib(c, col, w); c.lineCap = 'round';
     pen(c, x0, y0); c.quadraticCurveTo((x0 + x1) / 2 + (y1 - y0) * 0.08, (y0 + y1) / 2 - (x1 - x0) * 0.06, x1, y1); c.stroke();
   }
   function twiggy(c, x, y, len, ang, w, depth, rnd, col) {
     var x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len;
-    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
-    pen(c, x, y); c.lineTo(x1, y1); c.stroke();
+    nib(c, col, w); c.lineCap = 'round';
+    sline(c, x, y, x1, y1);
     if (depth <= 0 || w < 0.8) return;
     twiggy(c, x1, y1, len * (0.62 + rnd() * 0.12), ang - 0.35 - rnd() * 0.3, w * 0.66, depth - 1, rnd, col);
     twiggy(c, x1, y1, len * (0.62 + rnd() * 0.12), ang + 0.35 + rnd() * 0.3, w * 0.66, depth - 1, rnd, col);
@@ -875,8 +875,8 @@
     if (id === 'swallow') {
       /* a shed wall of boards under the edge of a roof */
       rect(c, '#b6a98c', 0, 70, W, H - 70);
-      c.strokeStyle = 'rgba(112,98,74,0.6)'; c.lineWidth = 2;
-      for (var bx = 30; bx < W; bx += 60) { pen(c, bx, 70); c.lineTo(bx, H); c.stroke(); }
+      nib(c, 'rgba(112,98,74,0.6)', 2);
+      for (var bx = 30; bx < W; bx += 60) { sline(c, bx, 70, bx, H); }
       c.fillStyle = '#8a9490'; pen(c, 0, 30); c.lineTo(W, 58); c.lineTo(W, 84); c.lineTo(0, 56); shut(c);
       rect(c, '#6a7470', 0, 70, W, 8);
       s = 56; y = 120;
@@ -897,7 +897,7 @@
       /* hanging from a twig across the top */
       bough(c, -10, 40, W + 10, 70, 9, B);
       for (var t = 0; t < 7; t++) twiggy(c, 40 + t * 80, 48 + t * 3, 40, 1.2 + rnd() * 0.6, 3, 2, rnd, B);
-      if (id === 'oriole') { s = 42; y = 150; } else { s = 74; y = 150; c.strokeStyle = B; c.lineWidth = 4; pen(c, x - 10, 56); c.lineTo(x, y - s * 0.9); c.stroke(); }
+      if (id === 'oriole') { s = 42; y = 150; } else { s = 74; y = 150; nib(c, B, 4); sline(c, x - 10, 56, x, y - s * 0.9); }
     } else {
       /* a fork of bare branches holding the nest */
       bough(c, x - 40, H + 10, x - 10, y + 20, 22, B);
@@ -941,10 +941,10 @@
     } else if (id === 'oriole') {
       twiggy(c, x - 40, gy, 110, -Math.PI / 2, 14, 4, rnd, B);
       /* the long, drooping willow twigs */
-      c.strokeStyle = '#7a6a4a'; c.lineWidth = 1.5;
+      nib(c, '#7a6a4a', 1.5);
       for (var d = 0; d < 26; d++) { var dx = x - 200 + d * 15; pen(c, dx, 70 + Math.abs(d - 13) * 4); c.quadraticCurveTo(dx + 8, 140, dx + 4, 200 + (d % 4) * 10); c.stroke(); }
       nx = x + 140; ny = 150; ns = 9;
-      c.strokeStyle = B; c.lineWidth = 2; pen(c, x + 60, 100); c.quadraticCurveTo(x + 110, 112, nx, ny - ns * 2.2); c.stroke();
+      nib(c, B, 2); pen(c, x + 60, 100); c.quadraticCurveTo(x + 110, 112, nx, ny - ns * 2.2); c.stroke();
     } else {
       twiggy(c, x, gy, 100, -Math.PI / 2, 16, 5, rnd, B);
       if (id === 'robin') { nx = x + 14; ny = gy - 92; ns = 11; }
@@ -954,7 +954,7 @@
     }
     drawNest(c, id, nx, ny, ns, 1, true);
     /* a red ring round it */
-    c.strokeStyle = '#d23a32'; c.lineWidth = 3;
+    nib(c, '#d23a32', 3);
     c.beginPath(); c.arc(nx, ny + (id === 'oriole' ? -ns : 0), ns * 1.9 + 8, 0, TAU); c.stroke();
   }
 })(window.GG = window.GG || {});

@@ -57,7 +57,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the water bear hunt (255 garden frames) */
@@ -104,7 +104,7 @@
     for (var i = 0; i < sp.length; i++) ell(c, sp[i][0], sp[i][1], sp[i][2], sp[i][3], i);
     c.fillStyle = '#7a4a30'; ell(c, -2, 6.5, 3, 1.2);   // where the root comes out
     if (wrinkly) {
-      c.strokeStyle = 'rgba(120,80,50,0.45)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(120,80,50,0.45)', 0.8);
       pen(c, -11, -6); c.quadraticCurveTo(-4, -9, 2, -6); c.moveTo(-8, 0); c.quadraticCurveTo(0, -3, 9, -1); c.stroke();
     }
     c.restore();
@@ -131,7 +131,7 @@
     c.lineCap = 'round'; c.lineJoin = 'round';
     /* side roots off the older part */
     if (s >= 4) {
-      c.strokeStyle = 'rgba(176,150,100,0.75)'; c.lineWidth = 1.6;
+      nib(c, 'rgba(176,150,100,0.75)', 1.6);
       for (i = 2; i < Math.min(pts.length - 4, 12); i += 2) {
         var p = pts[i], q = pts[i + 1], ang = Math.atan2(q[1] - p[1], q[0] - p[0]), side = i % 4 ? 1 : -1, len = 10 + hz(seed, i, 7611) * 14;
         /* side roots spread out and droop: none sets off straight up */
@@ -141,11 +141,11 @@
         c.stroke();
       }
     }
-    c.strokeStyle = 'rgba(160,130,80,0.6)'; c.lineWidth = 5.6; strokePts(c, pts);
-    c.strokeStyle = '#f7f0dc'; c.lineWidth = 3.6; strokePts(c, pts);
+    nib(c, 'rgba(160,130,80,0.6)', 5.6); strokePts(c, pts);
+    nib(c, '#f7f0dc', 3.6); strokePts(c, pts);
     /* root hairs: a fuzz a little behind the tip */
     if (s >= 3) {
-      c.strokeStyle = 'rgba(250,248,240,0.9)'; c.lineWidth = 0.7;
+      nib(c, 'rgba(250,248,240,0.9)', 0.7);
       c.beginPath();
       for (i = Math.max(1, pts.length - 9); i < pts.length - 2; i++) {
         var a0 = pts[i], a1 = pts[i + 1], an = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]);
@@ -163,7 +163,7 @@
     c.save(); c.translate(x, y); c.rotate(a);
     c.fillStyle = col;
     pen(c, 0, 0); c.bezierCurveTo(L * 0.3, -W, L * 0.8, -W * 0.8, L, 0); c.bezierCurveTo(L * 0.8, W * 0.8, L * 0.3, W, 0, 0); c.fill();
-    c.strokeStyle = 'rgba(40,90,30,0.5)'; c.lineWidth = 0.8; pen(c, 1, 0); c.lineTo(L * 0.9, 0); c.stroke();
+    nib(c, 'rgba(40,90,30,0.5)', 0.8); sline(c, 1, 0, L * 0.9, 0);
     c.restore();
   }
   /* the stem from the bean's root end, up (screen up when turned) */
@@ -174,8 +174,8 @@
       /* the hook: an arch, still bent over */
       var hx = x + Math.cos(ang) * 34, hy = y + Math.sin(ang) * 34;
       var hook = function () { pen(c, x, y); c.quadraticCurveTo(hx + Math.cos(ang + 1.2) * 12, hy + Math.sin(ang + 1.2) * 12, hx + Math.cos(ang + 2.4) * 14, hy + Math.sin(ang + 2.4) * 14); c.stroke(); };
-      c.strokeStyle = 'rgba(120,140,70,0.55)'; c.lineWidth = 6.4; hook();
-      c.strokeStyle = '#d6e29c'; c.lineWidth = 4.4; hook();
+      nib(c, 'rgba(120,140,70,0.55)', 6.4); hook();
+      nib(c, '#d6e29c', 4.4); hook();
       return null;
     }
     /* straight up (or bending up, when the jar is on its side) */
@@ -185,8 +185,8 @@
       px += Math.cos(aa) * step; py += Math.sin(aa) * step;
       pts.push([px, py]);
     }
-    c.strokeStyle = '#a8c870'; c.lineWidth = 4.6; strokePts(c, pts);
-    c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1.2; strokePts(c, pts);
+    nib(c, '#a8c870', 4.6); strokePts(c, pts);
+    nib(c, 'rgba(255,255,255,0.35)', 1.2); strokePts(c, pts);
     var top = pts[pts.length - 1];
     /* the two halves of the bean: the seed leaves */
     var open = s >= 6 ? 1 : 0.25;
@@ -364,8 +364,8 @@
         rect(c, 'rgba(190,222,240,0.8)', -9, -52, 18, 24);
         rect(c, '#f4f2ea', -7, -48, 14, 19);
         c.fillStyle = '#e8c8a8'; ell(c, -1, -42, 4, 2.6);
-        c.strokeStyle = '#f6f0e0'; c.lineWidth = 1.4; pen(c, -2, -40); c.lineTo(-1, -31); c.stroke();
-        c.strokeStyle = '#7ab84a'; c.lineWidth = 1.6; pen(c, 0, -44); c.lineTo(0, -58); c.stroke();
+        nib(c, '#f6f0e0', 1.4); sline(c, -2, -40, -1, -31);
+        nib(c, '#7ab84a', 1.6); sline(c, 0, -44, 0, -58);
         c.fillStyle = '#5aa83c'; ell(c, -3, -59, 3.4, 1.8, -0.5); ell(c, 3, -59, 3.4, 1.8, 0.5);
         rect(c, '#d0c0a0', -10, -54, 20, 3);
       }
@@ -608,10 +608,10 @@
       c.fillStyle = damp ? '#e6ece8' : '#f8f6ee';
       if (turned) c.fillRect(JX - JW / 2 + 10, JY - JH / 2 + 8, JW - 20, JH - 16);
       else c.fillRect(JX - JW / 2 + 8, JY - JH / 2 + 12, JW - 16, JH - 20);
-      c.strokeStyle = 'rgba(110,150,170,0.7)'; c.lineWidth = 3;
+      nib(c, 'rgba(110,150,170,0.7)', 3);
       c.strokeRect(JX - JW / 2, JY - JH / 2, JW, JH);
       /* the open mouth of the jar, with its thicker glass lip (the left side when turned) */
-      c.strokeStyle = 'rgba(150,190,210,0.95)'; c.lineWidth = 6;
+      nib(c, 'rgba(150,190,210,0.95)', 6);
       c.beginPath();
       if (turned) { c.moveTo(JX - JW / 2, JY - JH / 2 - 3); c.lineTo(JX - JW / 2, JY + JH / 2 + 3); }
       else { c.moveTo(JX - JW / 2 - 3, JY - JH / 2); c.lineTo(JX + JW / 2 + 3, JY - JH / 2); }
@@ -642,15 +642,15 @@
       if (!turned && s >= 2) {
         var rx = Hx + 46, ry = Hy;
         rect(c, 'rgba(250,236,170,0.95)', rx, ry - 6, 26, 7 * CM + 12);
-        c.strokeStyle = '#6a5a30'; c.lineWidth = 1; c.fillStyle = '#4a4024'; c.font = 'bold 13px Nunito, sans-serif'; c.textAlign = 'left';
+        nib(c, '#6a5a30', 1); c.fillStyle = '#4a4024'; c.font = 'bold 13px Nunito, sans-serif'; c.textAlign = 'left';
         for (var m = 0; m <= 14; m++) {
           var yy = ry + m * CM / 2, L = m % 2 ? 6 : 12;
-          pen(c, rx, yy); c.lineTo(rx + L, yy); c.stroke();
+          sline(c, rx, yy, rx + L, yy);
           if (!(m % 2)) c.fillText(String(m / 2), rx + 14, yy + 4);
         }
         c.fillText('cm', rx + 2, ry - 10);
         /* a dotted guide from the root's start to the ruler */
-        c.strokeStyle = 'rgba(120,100,60,0.5)'; c.setLineDash([3, 3]); pen(c, Hx, ry); c.lineTo(rx, ry); c.stroke(); c.setLineDash([]);
+        c.strokeStyle = 'rgba(120,100,60,0.5)'; c.setLineDash([3, 3]); sline(c, Hx, ry, rx, ry); c.setLineDash([]);
       }
       /* a drip of water, just after she wet it */
       if (damp && t < 2) {

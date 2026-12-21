@@ -17,7 +17,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
   var $ = GG.$;
   var TAU = Math.PI * 2;
 
@@ -452,13 +452,13 @@
       } else if (k === 'leafcutter_bee') {
         c.fillStyle = '#4f7f2a'; ell(c, mx, my, w, w * 0.92);
         c.fillStyle = '#76ad45'; ell(c, mx, my - w * 0.08, w * 0.8, w * 0.72);
-        c.strokeStyle = 'rgba(60,100,30,0.75)'; c.lineWidth = Math.max(0.3, w * 0.16);
+        nib(c, 'rgba(60,100,30,0.75)', Math.max(0.3, w * 0.16));
         pen(c, mx - w * 0.55, my - w * 0.1); c.quadraticCurveTo(mx, my + w * 0.25, mx + w * 0.55, my - w * 0.1); c.stroke();
       } else {
         /* a tuft of grass, stuffed in and sticking out */
         if (part !== 'tuft') { c.fillStyle = '#9aa75a'; ell(c, mx, my, w, w * 0.92); }
         if (part === 'base') return;
-        c.strokeStyle = '#b7c46c'; c.lineWidth = Math.max(0.4, w * 0.22); c.lineCap = 'round';
+        nib(c, '#b7c46c', Math.max(0.4, w * 0.22)); c.lineCap = 'round';
         var sw = Math.sin(t * 1.3 + i) * 0.4;
         c.beginPath();
         for (var g = 0; g < 4; g++) {
@@ -648,7 +648,7 @@
           this.young(c, x, cy, st, K, 0.9, i);
         }
         if (st !== 'build' && st !== 'used') {
-          c.strokeStyle = '#b7c46c'; c.lineWidth = 2.2; c.lineCap = 'round';
+          nib(c, '#b7c46c', 2.2); c.lineCap = 'round';
           c.beginPath();
           for (i = 0; i < 9; i++) {
             var gy = cy - r + 3 + i * 2.6;
@@ -664,7 +664,7 @@
             /* a leaf cup */
             c.fillStyle = '#5c8f34'; GG.roundRect(c, x + 1, cy - r + 1.5, w2, r * 2 - 3, 9); c.fill();
             c.fillStyle = '#7cb049'; GG.roundRect(c, x + 3, cy - r + 3.5, w2 - 4, r * 2 - 7, 7); c.fill();
-            c.strokeStyle = 'rgba(60,100,30,0.6)'; c.lineWidth = 1;
+            nib(c, 'rgba(60,100,30,0.6)', 1);
             pen(c, x + 4, cy - 4); c.quadraticCurveTo(x + w2 * 0.5, cy - 9, x + w2 - 3, cy - 3); c.stroke();
           }
           var filling = st === 'build' && i === done;
@@ -709,7 +709,7 @@
       c.save(); c.translate(x, y); c.rotate((i % 2 ? 0.25 : -0.2));
       c.fillStyle = '#a6cf7a'; ell(c, 0, 0, 7, 2.4);
       c.fillStyle = '#c7e39c'; ell(c, -1, -0.8, 4.5, 1.1);
-      c.strokeStyle = '#7fa957'; c.lineWidth = 0.7;
+      nib(c, '#7fa957', 0.7);
       pen(c, -6.5, -0.5); c.lineTo(-11, -3.5); c.moveTo(2, 1.5); c.lineTo(6, 4.2); c.moveTo(-1, 1.6); c.lineTo(-3, 4.4); c.stroke();
       c.restore();
     },

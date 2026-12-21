@@ -43,7 +43,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var MAX_HAVE = 3, SLOTS = 3, LAST = 36 * 60;   // a feeder lasts 36 game hours
   var REACH_PINE = 30, REACH_TREE = 70, PAY = 3, PAY_DAY = 2, PAY_BIRD = 2;
   var HOOKS = [[-0.66, -0.66, 15], [0.62, -0.72, 12], [0.12, -0.5, 18]];   // x, hook y (times r), string length
@@ -114,8 +114,8 @@
       }
     }
     /* the string */
-    g.strokeStyle = '#d8cdb4'; g.lineWidth = 0.6;
-    pen(g, x, y - 6.4); g.lineTo(x, y - 9); g.stroke();
+    nib(g, '#d8cdb4', 0.6);
+    sline(g, x, y - 6.4, x, y - 9);
   }
 
   var CF = GG.ConeFeeder = {
@@ -253,8 +253,8 @@
       var gr = g.createLinearGradient(0, 0, 0, H);
       gr.addColorStop(0, '#fbeedd'); gr.addColorStop(0.62, '#f3dcc0'); gr.addColorStop(0.62, '#c99a6b'); gr.addColorStop(1, '#a87a4f');
       rect(g, gr, 0, 0, W, H);
-      g.strokeStyle = 'rgba(90,55,25,0.25)'; g.lineWidth = 2;
-      for (var k = 0; k < 4; k++) { pen(g, 0, H * 0.7 + k * 22); g.lineTo(W, H * 0.7 + k * 22); g.stroke(); }
+      nib(g, 'rgba(90,55,25,0.25)', 2);
+      for (var k = 0; k < 4; k++) { sline(g, 0, H * 0.7 + k * 22, W, H * 0.7 + k * 22); }
       /* the bowl, with lard in it (soft from step 2, seedy from step 2 on) */
       var bx = 170, by = H * 0.66;
       g.fillStyle = '#e8f0f4';
@@ -286,7 +286,7 @@
       /* the pine cone: bare, then on its string, then filled */
       var cx = 470, cyy = H * 0.5;
       if (s >= 2) {
-        g.strokeStyle = '#d8cdb4'; g.lineWidth = 3;
+        nib(g, '#d8cdb4', 3);
         pen(g, cx, cyy - 64); g.bezierCurveTo(cx + 10, cyy - 110, cx + 60, cyy - 120, cx + 70, cyy - 90); g.stroke();
       }
       g.save();
@@ -409,8 +409,8 @@
         var f = D.feeders[i], h = this.hookOf(f), food = this.foodOf(f);
         var sw = Math.sin(t * 1.3 + f.slot * 2) * 1.2;
         var hx = h.x + sway - cam.x, hy = h.y - cam.y, cx = hx + sw, cy = hy + h.len;
-        c.strokeStyle = 'rgba(232,222,198,0.95)'; c.lineWidth = 0.8;
-        pen(c, hx, hy); c.lineTo(cx, cy - 6); c.stroke();
+        nib(c, 'rgba(232,222,198,0.95)', 0.8);
+        sline(c, hx, hy, cx, cy - 6);
         var kind = food > 0.66 ? 1 : (food > 0.33 ? 0.5 : 0.15);
         c.drawImage(pic(kind), cx - 7, cy - 3, 14, 18);
         var ps = this._pos[f.slot] || (this._pos[f.slot] = { x: 0, y: 0 });

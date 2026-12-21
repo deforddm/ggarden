@@ -2,7 +2,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var Player = GG.Player = {
     x: 4720, y: 2580, vx: 0, vy: 0,
@@ -144,11 +144,11 @@
       c.fillRect(-6, -13.4, 12, 1.8);
 
       // arms
-      c.strokeStyle = '#f3cfae'; c.lineWidth = 3.1; c.lineCap = 'round';
+      nib(c, '#f3cfae', 3.1); c.lineCap = 'round';
       var armSwing = Math.sin(this.walk * 2) * (this.speed > 20 ? 2.4 : 0);
       if (d !== 'up') {
-        pen(c, -5.4, -16.5); c.lineTo(-8.2, -10 + armSwing); c.stroke();
-        pen(c, 5.4, -16.5); c.lineTo(8.2, -10 - armSwing); c.stroke();
+        sline(c, -5.4, -16.5, -8.2, -10 + armSwing);
+        sline(c, 5.4, -16.5, 8.2, -10 - armSwing);
       }
 
       // head
@@ -162,7 +162,7 @@
         // a soft shine and a parting so it reads as the back of her head
         c.fillStyle = 'rgba(255,255,255,0.13)';
         c.beginPath(); c.ellipse(-0.6, -30.4, 7.4, 4.4, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = 'rgba(0,0,0,0.22)'; c.lineWidth = 0.9; c.lineCap = 'round';
+        nib(c, 'rgba(0,0,0,0.22)', 0.9); c.lineCap = 'round';
         for (var hs = -1; hs <= 1; hs++) {
           pen(c, hs * 3.4, -33.4);
           c.quadraticCurveTo(hs * 5.2, -28, hs * 4.6, -20.6);
@@ -201,7 +201,7 @@
         c.fillStyle = 'rgba(255,150,150,0.5)';
         c.beginPath(); c.ellipse(fx - 5.4, -22.8, 1.7, 1.1, 0, 0, Math.PI * 2); c.fill();
         c.beginPath(); c.ellipse(fx + 5.4, -22.8, 1.7, 1.1, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = '#2f2119'; c.lineWidth = 1;
+        nib(c, '#2f2119', 1);
         c.beginPath(); c.arc(fx, -22.6, 2.1, 0.28, Math.PI - 0.28); c.stroke();
       }
       c.restore();
@@ -237,8 +237,8 @@
       var reach = this.swing > 0 ? 20 + Math.sin(Math.min(1, p * 1.6) * Math.PI) * 26 : 16;
       var hx = sx + Math.cos(a) * reach, hy = sy + Math.sin(a) * reach * 0.85 - 6;
 
-      c.strokeStyle = '#c8a878'; c.lineWidth = 2.6; c.lineCap = 'round';
-      pen(c, handX, handY); c.lineTo(hx, hy); c.stroke();
+      nib(c, '#c8a878', 2.6); c.lineCap = 'round';
+      sline(c, handX, handY, hx, hy);
 
       var r = 10.5;
       c.save();
@@ -246,9 +246,9 @@
       c.rotate(a);
       c.fillStyle = 'rgba(255,255,255,0.34)';
       c.beginPath(); c.ellipse(2, 0, r, r * 0.92, 0, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = '#e8e2d2'; c.lineWidth = 2;
+      nib(c, '#e8e2d2', 2);
       c.beginPath(); c.ellipse(2, 0, r, r * 0.92, 0, 0, Math.PI * 2); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(255,255,255,0.55)', 0.8);
       /* v1.38: the mesh as two paths, one each way, instead of ten; lines
          going the same way never touch, so it looks just the same */
       var i;
@@ -261,7 +261,7 @@
       c.restore();
 
       if (this.swing > 0 && p < 0.6) {
-        c.strokeStyle = 'rgba(255,255,255,0.30)'; c.lineWidth = 3;
+        nib(c, 'rgba(255,255,255,0.30)', 3);
         c.beginPath();
         c.arc(sx, sy - 6, reach, this.angle - 0.8, this.angle + sweep);
         c.stroke();

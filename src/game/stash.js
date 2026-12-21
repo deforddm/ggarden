@@ -55,7 +55,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* v1.67.1: worked out a second after the ice art table (45 frames), so
@@ -109,7 +109,7 @@
       c.fillStyle = '#b8b8ae'; c.beginPath(); c.ellipse(x - 6, y - 5, 14, 8, -0.2, 0, TAU); c.fill();
       c.fillStyle = '#7ea05a'; c.beginPath(); c.ellipse(x + 10, y + 4, 7, 4, 0.3, 0, TAU); c.fill();
     } else if (k === 'fern') {
-      c.strokeStyle = '#3f7a34'; c.lineWidth = 2.4;
+      nib(c, '#3f7a34', 2.4);
       for (i = 0; i < 6; i++) {
         var a = -Math.PI / 2 + (i - 2.5) * 0.42, L = 30 + (i % 2) * 6;
         var ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L * 0.8;
@@ -130,11 +130,11 @@
         c.beginPath(); c.ellipse(mx - r * 0.3, my - r * 0.38, r * 0.4, r * 0.16, -0.2, 0, TAU); c.fill();
       }
     } else if (k === 'stick') {
-      c.strokeStyle = '#6e4a2a'; c.lineWidth = 5; c.lineCap = 'round';
-      pen(c, x - 34, y + 8); c.lineTo(x + 32, y - 8); c.stroke();
-      c.lineWidth = 3; pen(c, x + 6, y - 1); c.lineTo(x + 18, y - 16); c.stroke();
-      c.strokeStyle = 'rgba(255,230,200,0.25)'; c.lineWidth = 1.5;
-      pen(c, x - 32, y + 5); c.lineTo(x + 30, y - 10); c.stroke();
+      nib(c, '#6e4a2a', 5); c.lineCap = 'round';
+      sline(c, x - 34, y + 8, x + 32, y - 8);
+      c.lineWidth = 3; sline(c, x + 6, y - 1, x + 18, y - 16);
+      nib(c, 'rgba(255,230,200,0.25)', 1.5);
+      sline(c, x - 32, y + 5, x + 30, y - 10);
       c.lineCap = 'butt';
     } else if (k === 'cone') {
       c.save(); c.translate(x, y); c.rotate(0.5);
@@ -145,10 +145,10 @@
       }
       c.restore();
     } else if (k === 'flower') {
-      c.strokeStyle = '#4a8a3a'; c.lineWidth = 2;
+      nib(c, '#4a8a3a', 2);
       for (i = 0; i < 3; i++) {
         var fx = x + (i - 1) * 12, fy = y - 6 - (i % 2) * 8;
-        pen(c, fx, y + 8); c.lineTo(fx, fy); c.stroke();
+        sline(c, fx, y + 8, fx, fy);
         c.fillStyle = '#e8e0f8';
         for (var p = 0; p < 5; p++) { var pa = p * TAU / 5 + sd; c.beginPath(); c.ellipse(fx + Math.cos(pa) * 4, fy + Math.sin(pa) * 4, 3.2, 2, pa, 0, TAU); c.fill(); }
         c.fillStyle = '#f0c040'; c.beginPath(); c.arc(fx, fy, 2.2, 0, TAU); c.fill();
@@ -163,8 +163,8 @@
     c.save(); c.translate(x, y); c.rotate(a);
     c.fillStyle = col;
     pen(c, -7, 0); c.quadraticCurveTo(0, -5, 7, 0); c.quadraticCurveTo(0, 5, -7, 0); c.fill();
-    c.strokeStyle = 'rgba(80,40,10,0.35)'; c.lineWidth = 0.8;
-    pen(c, -6, 0); c.lineTo(6, 0); c.stroke();
+    nib(c, 'rgba(80,40,10,0.35)', 0.8);
+    sline(c, -6, 0, 6, 0);
     c.restore();
   }
   var LEAF_COLS = ['#c8782c', '#b0542a', '#d8a040', '#a8642c', '#c89848'];
@@ -341,7 +341,7 @@
         rect(c, 'rgba(0,0,0,0.15)', x + 5, y - 14, 8, 15);
         c.fillStyle = '#c8a070';
         c.beginPath(); c.ellipse(x, y - 14, 13, 4.5, 0, 0, TAU); c.fill();
-        c.strokeStyle = 'rgba(110,70,35,0.6)'; c.lineWidth = 0.8;
+        nib(c, 'rgba(110,70,35,0.6)', 0.8);
         c.beginPath(); c.ellipse(x, y - 14, 8, 2.8, 0, 0, TAU); c.stroke();
         c.beginPath(); c.ellipse(x, y - 14, 3.5, 1.2, 0, 0, TAU); c.stroke();
         /* the nuts at its foot */
@@ -621,7 +621,7 @@
       c.fillStyle = 'rgba(120,90,55,0.28)';
       for (i = 0; i < 9; i++) { c.beginPath(); c.ellipse(hz(i, 11, 7302) * CW, 60 + hz(i, 12, 7302) * (CH - 60), 40 + hz(i, 13, 7302) * 50, 16 + hz(i, 14, 7302) * 14, 0, 0, TAU); c.fill(); }
       /* grass */
-      c.strokeStyle = 'rgba(70,110,40,0.55)'; c.lineWidth = 1.4;
+      nib(c, 'rgba(70,110,40,0.55)', 1.4);
       for (i = 0; i < 160; i++) {
         var gx = hz(i, 15, 7302) * CW, gy = hz(i, 16, 7302) * CH;
         pen(c, gx, gy); c.lineTo(gx - 2, gy - 6); c.moveTo(gx + 2, gy); c.lineTo(gx + 3, gy - 7); c.stroke();
@@ -638,7 +638,7 @@
       /* a stump for the other squirrel */
       rect(c, '#6e4a2c', RIVAL.x - 24, RIVAL.y - 6, 48, 22);
       c.fillStyle = '#c8a070'; c.beginPath(); c.ellipse(RIVAL.x, RIVAL.y - 6, 24, 8, 0, 0, TAU); c.fill();
-      c.strokeStyle = 'rgba(110,70,35,0.55)'; c.lineWidth = 1;
+      nib(c, 'rgba(110,70,35,0.55)', 1);
       c.beginPath(); c.ellipse(RIVAL.x, RIVAL.y - 6, 15, 5, 0, 0, TAU); c.stroke();
       c.beginPath(); c.ellipse(RIVAL.x, RIVAL.y - 6, 6, 2, 0, 0, TAU); c.stroke();
     },
@@ -713,7 +713,7 @@
           if (s2.dug) continue;
           if (s2.nut) { c.globalAlpha = 0.75; this.hole(c, s2.x, s2.y, false); nut(c, s2.x, s2.y - 3, 1.7, 0.3); c.globalAlpha = 1; }
           else if (s2.fake) {
-            c.strokeStyle = 'rgba(255,250,230,0.9)'; c.lineWidth = 2.5; c.setLineDash([5, 4]);
+            nib(c, 'rgba(255,250,230,0.9)', 2.5); c.setLineDash([5, 4]);
             c.beginPath(); c.ellipse(s2.x, s2.y, 20, 12, 0, 0, TAU); c.stroke(); c.setLineDash([]);
           }
         }

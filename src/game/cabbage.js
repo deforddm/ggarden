@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* worked out after the blubber glove (555 garden frames) */
@@ -309,15 +309,15 @@
         c.fillStyle = 'rgba(60,40,20,0.2)'; ell(c, x + 3, GY + 6, 36, 6);
         c.fillStyle = gl; pen(c, x - 30, GY - 84); c.lineTo(x + 30, GY - 84); c.lineTo(x + 26, GY + 2); c.lineTo(x - 26, GY + 2); shut(c);
         /* a swirl while the colour spreads */
-        if (k > 0 && k < 1) { c.strokeStyle = 'rgba(255,255,255,' + (0.5 * (1 - k)).toFixed(2) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(x, GY - 40, 8 + k * 16, k * 6, k * 6 + 4); c.stroke(); }
+        if (k > 0 && k < 1) { nib(c, 'rgba(255,255,255,' + (0.5 * (1 - k)).toFixed(2) + ')', 3); c.beginPath(); c.arc(x, GY - 40, 8 + k * 16, k * 6, k * 6 + 4); c.stroke(); }
         rect(c, 'rgba(255,255,255,0.3)', x - 22, GY - 80, 6, 72);
-        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 3;
+        nib(c, 'rgba(255,255,255,0.9)', 3);
         pen(c, x - 33, GY - 100); c.lineTo(x - 27, GY + 4); c.lineTo(x + 27, GY + 4); c.lineTo(x + 33, GY - 100); c.stroke();
         /* a tick or a cross for her guess, once poured */
         if (b.id in G && k >= 1) {
           var ok = G[b.id] === b.col;
           c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; ell(c, x, GY - 112, 13, 13);
-          c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath();
+          nib(c, '#fff', 3); c.beginPath();
           if (ok) { c.moveTo(x - 6, GY - 112); c.lineTo(x - 1, GY - 106); c.lineTo(x + 7, GY - 118); }
           else { c.moveTo(x - 5, GY - 117); c.lineTo(x + 5, GY - 107); c.moveTo(x + 5, GY - 117); c.lineTo(x - 5, GY - 107); }
           c.stroke();
@@ -330,7 +330,7 @@
         g.addColorStop(0, mix(steps[i], steps[i], 0)); g.addColorStop(1, mix(steps[i + 1], steps[i + 1], 0));
         rect(c, g, sx + i * sw / 5, 22, sw / 5 + 1, 18);
       }
-      c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 1.5; c.strokeRect(sx, 22, sw, 18);
+      nib(c, 'rgba(60,40,20,0.5)', 1.5); c.strokeRect(sx, 22, sw, 18);
       c.font = '800 15px Nunito, sans-serif'; c.fillStyle = '#4a3420';
       c.textAlign = 'left'; c.fillText('Acid', sx, 54);
       c.textAlign = 'center'; c.fillText('Neutral', sx + sw * 0.47, 54);
@@ -350,7 +350,7 @@
     rect(c, b.bottle, x - 12, y - 30, 24, 30);
     rect(c, '#6c7a86', x - 7, y - 66, 14, 8);
     rect(c, '#fffaf0', x - 13, y - 26, 26, 14);
-    c.fillStyle = '#4a3420'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#4a3420'; cfont(c, '800 9px Nunito, sans-serif');
     var w = b.name.split(' ');
     c.fillText(w[0], x, y - 19);
   }

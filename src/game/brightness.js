@@ -36,7 +36,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the material workbench */
@@ -150,7 +150,7 @@
     c.fillRect(x - w / 2, y - h / 2, w, h);
     rect(c, 'rgba(255,255,255,0.3)', x - w / 2, y - h / 2 + 3, w, 5);
     rect(c, '#b8b8b8', x + w / 2, y - 6, 7, 12);
-    c.fillStyle = '#ffffff'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif');
     c.fillText((volts > 2 ? '3' : '1.5') + ' V', x - 2, y + 1);
   }
   function drawBulb(c, x, y, g, a) {
@@ -163,12 +163,12 @@
     rect(c, '#8a8a90', x - 20, y - 2, 40, 14);
     c.fillStyle = g > 0.02 ? 'rgba(255,' + Math.round(220 + 30 * clamp(g, 0, 1)) + ',' + Math.round(120 + 80 * clamp(g, 0, 1)) + ',0.95)' : 'rgba(230,236,240,0.9)';
     ell(c, x, y - 22, 17, 20);
-    c.strokeStyle = '#7a6a40'; c.lineWidth = 1.5; pen(c, x - 5, y - 4); c.lineTo(x - 3, y - 26); c.lineTo(x + 3, y - 26); c.lineTo(x + 5, y - 4); c.stroke();
+    nib(c, '#7a6a40', 1.5); pen(c, x - 5, y - 4); c.lineTo(x - 3, y - 26); c.lineTo(x + 3, y - 26); c.lineTo(x + 5, y - 4); c.stroke();
   }
   /* the circuit S, its bulbs glowing g */
   function drawCircuit(c, S, g, a) {
     var i;
-    c.strokeStyle = '#d04a3a'; c.lineWidth = 6; c.lineJoin = 'round';
+    nib(c, '#d04a3a', 6); c.lineJoin = 'round';
     c.strokeRect(LX0, LY0, LX1 - LX0, LY1 - LY0);
     /* the cells along the top, side by side */
     var n = S.cells.length, cw = S.cells[0] > 2 || S.big ? 110 : 80, x0 = (LX0 + LX1) / 2 - (n - 1) * cw / 2;
@@ -185,7 +185,7 @@
     var x = 450, y = 92, w = 130, h = 196;
     rect(c, '#2a3038', x, y, w, h);
     rect(c, '#c8e8c8', x + 8, y + 26, w - 16, h - 34);
-    c.fillStyle = '#e8eef4'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#e8eef4'; cfont(c, '800 16px Nunito, sans-serif');
     c.fillText('light sensor', x + w / 2, y + 13, w - 10);
     var base = y + h - 30, full = h - 72;
     rect(c, '#4a6a4a', x + 22, base - full * clamp(gA, 0, 1.3) / 1.3, 36, full * clamp(gA, 0, 1.3) / 1.3);
@@ -253,12 +253,12 @@
       if (t >= RUN) {
         var ok = G[P.id] === P.ans;
         rect(c, 'rgba(255,255,255,0.94)', 156, 344, 200, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText(answerOf(P.ans).name + (ok ? '  \u2713' : '  \u2717'), 256, 361, 190);
       }
       /* the three changes along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

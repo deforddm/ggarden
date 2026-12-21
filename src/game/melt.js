@@ -53,7 +53,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* worked out after the soil jar (495 garden frames) */
@@ -524,7 +524,7 @@
         rect(c, dark ? '#2c3560' : '#9fd4f2', 60, 20, 480, 210);
         if (!dark) { c.fillStyle = 'rgba(255,255,255,0.8)'; ell(c, 170, 80, 44, 16); ell(c, 205, 70, 30, 14); ell(c, 420, 120, 40, 13); }
         if (!dark) { c.fillStyle = '#ffe27a'; ell(c, 470, 60, 26, 26); }
-        c.strokeStyle = '#f7f3ea'; c.lineWidth = 12; c.strokeRect(60, 20, 480, 210);
+        nib(c, '#f7f3ea', 12); c.strokeRect(60, 20, 480, 210);
         pen(c, 300, 20); c.lineTo(300, 230); c.moveTo(60, 125); c.lineTo(540, 125); c.stroke();
         c.lineWidth = 6;
       } else if (S) {
@@ -560,7 +560,7 @@
           g.addColorStop(0, 'rgba(235,248,255,0.95)'); g.addColorStop(1, 'rgba(170,215,240,0.9)');
           c.fillStyle = g;
           rrect(c, cx, cy, side, h, r); c.fill();
-          c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2; rrect(c, cx, cy, side, h, r); c.stroke();
+          nib(c, 'rgba(255,255,255,0.9)', 2); rrect(c, cx, cy, side, h, r); c.stroke();
           rect(c, 'rgba(255,255,255,0.7)', cx + side * 0.18, cy + h * 0.15, side * 0.14, h * 0.5);
           /* what was sprinkled on it, sitting on the top and sliding down as it melts */
           if (C.grain && v.tops[C.id]) {
@@ -571,13 +571,13 @@
               var gx = cx + 3 + a * (side - 6), gy = cy + 2 + b * Math.min(h * 0.35, 14) + (1 - l) * b * h * 0.5;
               c.fillRect(gx, gy, C.id === 'sand' ? 2.6 : 2.2, C.id === 'sand' ? 2.6 : 2.2);
             }
-            if (C.id !== 'sand') { c.strokeStyle = 'rgba(160,170,180,0.6)'; c.lineWidth = 1; for (k = 0; k < 6; k++) { var a3 = ((k * 41 + 7) % 37) / 37; c.strokeRect(cx + 4 + a3 * (side - 10), cy + 3 + (k % 3) * 3, 2.4, 2.4); } }
+            if (C.id !== 'sand') { nib(c, 'rgba(160,170,180,0.6)', 1); for (k = 0; k < 6; k++) { var a3 = ((k * 41 + 7) % 37) / 37; c.strokeRect(cx + 4 + a3 * (side - 10), cy + 3 + (k % 3) * 3, 2.4, 2.4); } }
           }
         }
         /* sand left behind in the puddle once its cube has gone */
         if (C.id === 'sand' && v.tops.sand && gone > 0.5) { c.fillStyle = 'rgba(150,112,62,0.9)'; for (k = 0; k < 16; k++) c.fillRect(x - 16 + ((k * 13) % 32), SY + 1 + ((k * 7) % 6), 2.6, 2.6); }
         /* names under the saucers */
-        c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        cfont(c, '800 15px Nunito, sans-serif');
         c.fillStyle = sun ? 'rgba(60,45,30,0.9)' : 'rgba(255,248,235,0.95)';
         c.fillText(C.name, x, SY + 52);
       }
@@ -599,14 +599,14 @@
         var wx = 300, wy = 108;
         rect(c, '#5a6672', wx - 7, wy - 66, 14, 12);
         c.fillStyle = 'rgba(255,252,240,0.96)'; ell(c, wx, wy, 56, 56);
-        c.strokeStyle = '#5a6672'; c.lineWidth = 6; c.beginPath(); c.arc(wx, wy, 56, 0, TAU); c.stroke();
-        c.strokeStyle = '#d0453b'; c.lineWidth = 3; pen(c, wx, wy);
+        nib(c, '#5a6672', 6); c.beginPath(); c.arc(wx, wy, 56, 0, TAU); c.stroke();
+        nib(c, '#d0453b', 3); pen(c, wx, wy);
         var ang = -Math.PI / 2 + TAU * ((e % 60) / 60); c.lineTo(wx + Math.cos(ang) * 44, wy + Math.sin(ang) * 44); c.stroke();
         c.fillStyle = '#2f3a44'; ell(c, wx, wy, 4, 4);
         /* the minutes, on a label under the watch */
         c.fillStyle = 'rgba(255,252,240,0.96)'; rrect(c, wx - 44, wy + 62, 88, 28, 10); c.fill();
-        c.strokeStyle = '#5a6672'; c.lineWidth = 2; rrect(c, wx - 44, wy + 62, 88, 28, 10); c.stroke();
-        c.fillStyle = '#2f3a44'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        nib(c, '#5a6672', 2); rrect(c, wx - 44, wy + 62, 88, 28, 10); c.stroke();
+        c.fillStyle = '#2f3a44'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(m + ' min', wx, wy + 77);
         /* the places, once each cube has gone */
         if (S) {

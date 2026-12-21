@@ -14,6 +14,8 @@
    and the ASPCA (ask before you play with somebody's dog). */
 (function (GG) {
   'use strict';
+  /* v1.157.1: drawing helpers shared from util.js (GG.dr) */
+  var nib = GG.dr.nib;
 
   var THROW = 175;          // how far a throw goes, in world px
   var FLY = 0.62;           // seconds in the air
@@ -245,9 +247,9 @@
       var g = c.createRadialGradient(x - 2, by - 2, 0.5, x, by, R + 0.4);
       g.addColorStop(0, '#fbffb0'); g.addColorStop(0.65, '#dcf53c'); g.addColorStop(1, '#a4c21c');
       c.fillStyle = g;
-      c.strokeStyle = 'rgba(70,90,20,0.75)'; c.lineWidth = 1.1;
+      nib(c, 'rgba(70,90,20,0.75)', 1.1);
       c.beginPath(); c.arc(x, by, R, 0, Math.PI * 2); c.fill(); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 1.2;
+      nib(c, 'rgba(255,255,255,0.95)', 1.2);
       var r = (t * 9) % (Math.PI * 2);
       c.beginPath(); c.arc(x - 3 * Math.cos(r), by - 3 * Math.sin(r), 4, r - 0.9, r + 0.9); c.stroke();
       /* a little speed trail while it is in the air */

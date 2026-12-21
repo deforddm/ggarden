@@ -16,7 +16,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
 
@@ -302,8 +302,8 @@
       c.lineTo(x - 33, y + 7);
       shut(c);
       if (edge) {
-        c.strokeStyle = edge; c.lineWidth = 0.7;
-        pen(c, x - 29 + sw * 0.6, bot); c.lineTo(x + 29 + sw * 0.6, bot); c.stroke();
+        nib(c, edge, 0.7);
+        sline(c, x - 29 + sw * 0.6, bot, x + 29 + sw * 0.6, bot);
       }
     },
 
@@ -322,11 +322,11 @@
       c.fillStyle = '#5e3f22';
       ell(c, x - 32, y - 60.5, 2, 1.2); ell(c, x + 32, y - 60.5, 2, 1.2);
       /* the cord */
-      c.strokeStyle = '#d8c9a6'; c.lineWidth = 0.8;
+      nib(c, '#d8c9a6', 0.8);
       pen(c, x - 32, y - 56); c.quadraticCurveTo(x, y - 53, x + 32, y - 56); c.stroke();
       /* the sheet, white, with a few soft folds */
       this.cloth(c, x, y, t, lit ? '#fffdf2' : '#f1eee4', 'rgba(150,140,120,0.35)');
-      c.strokeStyle = 'rgba(150,140,120,0.22)'; c.lineWidth = 1;
+      nib(c, 'rgba(150,140,120,0.22)', 1);
       for (var k = -2; k <= 2; k++) {
         if (k === 0) continue;
         var fx = x + k * 10.5;
@@ -337,9 +337,9 @@
       for (k = -1; k <= 1; k++) c.fillRect(x + k * 20 - 0.8, y - 57, 1.6, 4);
       /* the hook, and the lantern hanging from it */
       var lx = x + L[0], ly = y + L[1];
-      c.strokeStyle = '#3d3a36'; c.lineWidth = 1;
+      nib(c, '#3d3a36', 1);
       pen(c, x - 32, y - 50); c.lineTo(lx - 1, y - 50); c.quadraticCurveTo(lx, y - 50, lx, y - 47); c.stroke();
-      pen(c, lx, y - 47); c.lineTo(lx, ly - 6); c.stroke();
+      sline(c, lx, y - 47, lx, ly - 6);
       c.fillStyle = '#3d3a36';
       pen(c, lx - 3.4, ly - 5); c.lineTo(lx + 3.4, ly - 5); c.lineTo(lx + 2.2, ly - 7.2); c.lineTo(lx - 2.2, ly - 7.2); shut(c);
       c.fillStyle = lit ? '#fff4c2' : '#8b97a0';

@@ -12,7 +12,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   var MAX = 44;
@@ -268,7 +268,7 @@
         } else if (k === FLUFF) {
           /* a dandelion seed: a little parachute of white threads */
           c.globalAlpha = 0.85 * f;
-          c.strokeStyle = '#ffffff'; c.lineWidth = 0.7;
+          nib(c, '#ffffff', 0.7);
           var r = 3.6 * p.s;
           c.beginPath();
           for (var q = 0; q < 5; q++) {

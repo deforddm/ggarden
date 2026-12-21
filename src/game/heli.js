@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the pendulum race */
@@ -172,7 +172,7 @@
         /* a paper helicopter on its peg */
         rect(c, '#d8b070', -1, -53, 2, 4);
         rect(c, '#ffe98a', -1.5, -49, 3, 12);
-        c.strokeStyle = '#ffe98a'; c.lineWidth = 2; pen(c, 0, -49); c.lineTo(-9, -52); c.moveTo(0, -49); c.lineTo(9, -46); c.stroke();
+        nib(c, '#ffe98a', 2); pen(c, 0, -49); c.lineTo(-9, -52); c.moveTo(0, -49); c.lineTo(9, -46); c.stroke();
         rect(c, '#9aa6b0', -1.5, -38, 3, 3);
         /* two winged seeds lying on the grass */
         c.fillStyle = '#b8864e';
@@ -370,7 +370,7 @@
     c.save(); c.translate(x, y); c.scale(K, K);
     if (landed) { c.translate(0, 18); c.rotate(1.35); c.translate(0, -10); }
     var cs = Math.cos(spin), sn = Math.sin(spin);
-    c.fillStyle = PAPER; c.strokeStyle = 'rgba(120,90,40,0.7)'; c.lineWidth = 0.8;
+    c.fillStyle = PAPER; nib(c, 'rgba(120,90,40,0.7)', 0.8);
     c.fillRect(-4, -2, 8, 22); c.strokeRect(-4, -2, 8, 22);
     /* the two blades, folded opposite ways */
     c.fillStyle = cs > 0 ? PAPER : PAPER2;
@@ -378,7 +378,7 @@
     c.fillStyle = cs > 0 ? PAPER2 : PAPER;
     pen(c, 0, -2); c.lineTo(-blade * cs, -6 + 4 * sn); c.lineTo(-blade * cs, 0 + 4 * sn); c.lineTo(0, 3); shut(c); c.stroke();
     /* paper clips */
-    c.strokeStyle = '#6d7880'; c.lineWidth = 1.3;
+    nib(c, '#6d7880', 1.3);
     for (var k = 0; k < clips; k++) { pen(c, -3, 17 + k * 5); c.lineTo(3, 17 + k * 5); c.lineTo(3, 21 + k * 5); c.lineTo(-2, 21 + k * 5); c.stroke(); }
     c.restore();
   }
@@ -386,9 +386,9 @@
   function drawBall(c, x, y, landed) {
     c.save(); c.translate(x, y); c.scale(K, K);
     c.fillStyle = PAPER; ell(c, 0, landed ? 1 : 0, 9, 8.5);
-    c.strokeStyle = 'rgba(120,90,40,0.7)'; c.lineWidth = 0.8;
+    nib(c, 'rgba(120,90,40,0.7)', 0.8);
     pen(c, -6, -2); c.lineTo(-1, 1); c.lineTo(4, -3); c.moveTo(-3, 5); c.lineTo(2, 3); c.lineTo(6, 5); c.moveTo(-2, -7); c.lineTo(1, -4); c.stroke();
-    c.strokeStyle = '#6d7880'; c.lineWidth = 1.3; pen(c, 6, 6); c.lineTo(10, 9); c.stroke();
+    nib(c, '#6d7880', 1.3); sline(c, 6, 6, 10, 9);
     c.restore();
   }
   /* the paper they are all made of, and its folded side */

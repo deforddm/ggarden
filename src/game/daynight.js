@@ -35,7 +35,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the nature noticeboard */
@@ -139,22 +139,22 @@
     /* the night half, away from the Sun */
     rect(c, 'rgba(10,16,50,0.62)', GX, GY - GR, GR, GR * 2);
     c.restore();
-    c.strokeStyle = '#1e4a7a'; c.lineWidth = 3; c.beginPath(); c.arc(GX, GY, GR, 0, TAU); c.stroke();
+    nib(c, '#1e4a7a', 3); c.beginPath(); c.arc(GX, GY, GR, 0, TAU); c.stroke();
     c.fillStyle = '#2a2a2a'; ell(c, GX, GY, 4, 4);
-    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 16px Nunito, sans-serif');
     rect(c, 'rgba(255,255,255,0.9)', GX - 42, GY + 8, 84, 20);
     c.fillStyle = '#2a3a5a'; c.fillText('North Pole', GX, GY + 18);
     /* which way it spins: anticlockwise */
     var A0 = 208 * Math.PI / 180, A1 = 242 * Math.PI / 180, AR = GR + 16;
-    c.strokeStyle = '#ffffff'; c.lineWidth = 4;
+    nib(c, '#ffffff', 4);
     c.beginPath(); c.arc(GX, GY, AR, -A0, -A1, true); c.stroke();
     var hx = GX + Math.cos(A1) * AR, hy = GY - Math.sin(A1) * AR, dx = -Math.sin(A1), dy = -Math.cos(A1);
     c.fillStyle = '#ffffff'; pen(c, hx + dx * 10, hy + dy * 10); c.lineTo(hx - dx * 6 - dy * 9, hy - dy * 6 + dx * 9); c.lineTo(hx - dx * 6 + dy * 9, hy - dy * 6 - dx * 9); c.fill();
     /* the flag, stuck in the edge, pointing out */
     var fx = GX + Math.cos(a) * GR, fy = GY - Math.sin(a) * GR, ox = Math.cos(a), oy = -Math.sin(a);
-    c.strokeStyle = '#3a2a1a'; c.lineWidth = 3;
-    pen(c, fx - ox * 6, fy - oy * 6); c.lineTo(fx + ox * 38, fy + oy * 38); c.stroke();
-    c.fillStyle = P.col; c.strokeStyle = 'rgba(0,0,0,0.5)'; c.lineWidth = 1.5;
+    nib(c, '#3a2a1a', 3);
+    sline(c, fx - ox * 6, fy - oy * 6, fx + ox * 38, fy + oy * 38);
+    c.fillStyle = P.col; nib(c, 'rgba(0,0,0,0.5)', 1.5);
     pen(c, fx + ox * 38, fy + oy * 38); c.lineTo(fx + ox * 24 - oy * 22, fy + oy * 24 + ox * 22); c.lineTo(fx + ox * 12, fy + oy * 12); shut(c); c.stroke();
     c.fillStyle = '#f0e0c0'; ell(c, fx + ox * 38, fy + oy * 38, 3.5, 3.5);
   }
@@ -163,11 +163,11 @@
     var i;
     c.fillStyle = 'rgba(255,230,120,0.22)';
     pen(c, 70, 160); c.lineTo(GX, GY - GR - 6); c.lineTo(GX, GY + GR + 6); c.lineTo(70, 268); c.fill();
-    c.strokeStyle = '#f0b020'; c.lineWidth = 3;
-    for (i = 0; i < 12; i++) { var a = i / 12 * TAU; pen(c, 56 + Math.cos(a) * 36, GY + Math.sin(a) * 36); c.lineTo(56 + Math.cos(a) * 48, GY + Math.sin(a) * 48); c.stroke(); }
+    nib(c, '#f0b020', 3);
+    for (i = 0; i < 12; i++) { var a = i / 12 * TAU; sline(c, 56 + Math.cos(a) * 36, GY + Math.sin(a) * 36, 56 + Math.cos(a) * 48, GY + Math.sin(a) * 48); }
     c.fillStyle = '#ffd040'; ell(c, 56, GY, 30, 30);
     c.fillStyle = '#ffe890'; ell(c, 50, GY - 6, 14, 14);
-    c.fillStyle = '#f8e8b8'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#f8e8b8'; cfont(c, '800 16px Nunito, sans-serif');
     c.fillText('Sun', 56, GY + 64);
   }
   /* the sky from the flag: east on the left, west on the right */
@@ -185,7 +185,7 @@
     }
     rect(c, ans === 'night' ? '#1e3a20' : '#5aa64a', x, y + h - 22, w, 22);
     c.restore();
-    c.fillStyle = '#3a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#3a3a28'; cfont(c, '800 16px Nunito, sans-serif');
     c.fillText('east', x + 20, y + h + 14); c.fillText('west', x + w - 20, y + h + 14);
     c.fillStyle = '#f8e8b8'; c.font = '800 15px Nunito, sans-serif'; c.fillText('The sky there', x + w / 2, y - 18);
     c.restore();
@@ -252,13 +252,13 @@
         if (t >= RUN) {
           var ok = G[P.id] === P.ans;
           rect(c, 'rgba(255,255,255,0.94)', 434, 286, 160, 32);
-          c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
           c.fillText(timeOf(P.ans).name + (ok ? '  \u2713' : '  \u2717'), 514, 302, 150);
         }
       }
       /* the three flags along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

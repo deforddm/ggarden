@@ -36,7 +36,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the sock walk (195 garden frames) */
@@ -106,7 +106,7 @@
     }
     /* the weather vane on the roof: still at force 0 and 1 */
     c.save(); c.translate(95, 140);
-    c.strokeStyle = '#3a3a3a'; c.lineWidth = 2; pen(c, 0, 0); c.lineTo(0, -26); c.stroke();
+    nib(c, '#3a3a3a', 2); sline(c, 0, 0, 0, -26);
     var va = f >= 2 ? 0.05 * Math.sin(t * (2 + f)) : 0.9;
     c.translate(0, -26); c.scale(Math.cos(va), 1);
     c.fillStyle = '#3a3a3a'; pen(c, -16, 0); c.lineTo(10, -2); c.lineTo(10, 2); shut(c);
@@ -114,7 +114,7 @@
     pen(c, 10, -5); c.lineTo(17, 0); c.lineTo(10, 5); shut(c);
     c.restore();
     /* the flag: limp, then stirring, then flying out (force 3 and up) */
-    c.strokeStyle = '#6a6a6a'; c.lineWidth = 3; pen(c, 200, 262); c.lineTo(200, 120); c.stroke();
+    nib(c, '#6a6a6a', 3); sline(c, 200, 262, 200, 120);
     flag(c, 201, 124, 52, 26, f, t);
     /* a leafy bush: still, then rustling, then always moving */
     var bj = f >= 2 ? (f >= 3 ? 1.6 + f * 0.25 : 0.7) : 0;
@@ -162,7 +162,7 @@
       rect(c, '#4a6a9a', -6, -40, 12, 26);
       rect(c, '#3a3a4a', -6, -14, 5, 14); c.fillRect(1, -14, 5, 14);
       c.fillStyle = '#f0d0b0'; ell(c, 0, -48, 8, 8);
-      c.strokeStyle = '#3a3a3a'; c.lineWidth = 2; pen(c, 6, -36); c.lineTo(14, -66); c.stroke();
+      nib(c, '#3a3a3a', 2); sline(c, 6, -36, 14, -66);
       c.save(); c.translate(14, -66); c.rotate(-0.5 + sway(0.25, 7, 1));
       c.fillStyle = '#e8b030';
       pen(c, -20, 4); c.quadraticCurveTo(0, f >= 7 ? 10 : -16, 20, 4); shut(c);

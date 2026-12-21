@@ -9,7 +9,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2, SIX = Math.PI / 3;
   var ICE = 'rgba(214,236,255,0.55)', EDGE = 'rgba(255,255,255,0.96)', LINE = 'rgba(255,255,255,0.7)';
 
@@ -56,9 +56,9 @@
     c.lineTo(R * 0.97, -w * 1.15); c.lineTo(R * 0.97, w * 1.15); c.lineTo(R * 0.66, w * tip);
     c.lineTo(R * 0.52, w * 0.85); c.lineTo(0, w); c.closePath();
     c.fillStyle = ICE; c.fill();
-    c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); c.stroke();
+    nib(c, EDGE, Math.max(1, R * 0.025)); c.stroke();
     /* the markings: a ridge up the middle and a few bars across */
-    c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.014);
+    nib(c, LINE, Math.max(0.7, R * 0.014));
     pen(c, R * 0.1, 0); c.lineTo(R * 0.9, 0);
     for (var i = 0; i < rn.bars.length; i++) { var b = rn.bars[i] * R; c.moveTo(b, -w * 0.6); c.lineTo(b, w * 0.6); }
     c.moveTo(R * 0.7, -w * tip * 0.7); c.lineTo(R * 0.9, 0); c.lineTo(R * 0.7, w * tip * 0.7);
@@ -79,7 +79,7 @@
       g.addColorStop(0, '#26335c'); g.addColorStop(1, '#18213f');
       rect(c, g, 0, 0, W, H);
       /* rows of knitted stitches */
-      c.strokeStyle = 'rgba(120,140,200,0.16)'; c.lineWidth = 2; c.lineCap = 'round';
+      nib(c, 'rgba(120,140,200,0.16)', 2); c.lineCap = 'round';
       c.beginPath();
       for (var y = 6; y < H + 10; y += 13) {
         for (var x = (y / 13) % 2 ? 0 : 6; x < W + 10; x += 12) { c.moveTo(x - 4, y - 4); c.lineTo(x, y + 2); c.lineTo(x + 4, y - 4); }
@@ -90,9 +90,9 @@
         c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
         rect(c, 'rgba(160,190,255,0.12)', lx - lr, ly - lr, lr * 2, lr * 2);
         c.restore();
-        c.strokeStyle = '#d9dee8'; c.lineWidth = 7;
+        nib(c, '#d9dee8', 7);
         c.beginPath(); c.arc(lx, ly, lr + 3, 0, TAU); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
+        nib(c, 'rgba(255,255,255,0.55)', 2);
         c.beginPath(); c.arc(lx, ly, lr + 3, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
       }
     },
@@ -110,17 +110,17 @@
         c.strokeStyle = EDGE;
         var parts = { branches: sh === 'fern' ? rn.fern : rn.branches };
         six(c, x, y, 0, function () { dendriteArm(c, R, parts, sh === 'fern'); });
-        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.012); hexPath(c, x, y, R * 0.15, 0); c.stroke();
+        nib(c, LINE, Math.max(0.7, R * 0.012)); hexPath(c, x, y, R * 0.15, 0); c.stroke();
       } else if (sh === 'starplate') {
         six(c, x, y, 0, function () { plateArm(c, R, rn); });
         c.fillStyle = ICE; hexPath(c, x, y, R * 0.2, 0); c.fill();
-        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.02); hexPath(c, x, y, R * 0.2, 0); c.stroke();
+        nib(c, EDGE, Math.max(1, R * 0.02)); hexPath(c, x, y, R * 0.2, 0); c.stroke();
       } else if (sh === 'sectored' || sh === 'hexplate') {
         var big = sh === 'sectored' ? R * 0.9 : R * 0.72;
         c.fillStyle = ICE; hexPath(c, x, y, big, 0); c.fill();
-        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.03); hexPath(c, x, y, big, 0); c.stroke();
+        nib(c, EDGE, Math.max(1, R * 0.03)); hexPath(c, x, y, big, 0); c.stroke();
         c.shadowBlur = 0;
-        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.016);
+        nib(c, LINE, Math.max(0.7, R * 0.016));
         if (sh === 'sectored') {
           c.beginPath();
           for (var k = 0; k < 6; k++) { c.moveTo(x, y); c.lineTo(x + Math.cos(k * SIX) * big, y + Math.sin(k * SIX) * big); }
@@ -137,7 +137,7 @@
           var a = -0.9 + i * 0.55 + r() * 0.3, L = R * (1.1 + r() * 0.6), ox = (r() - 0.5) * R * 0.7, oy = (r() - 0.5) * R * 0.7;
           c.save(); c.translate(x + ox, y + oy); c.rotate(a);
           rect(c, ICE, -L / 2, -R * 0.035, L, R * 0.07);
-          c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.018); c.strokeRect(-L / 2, -R * 0.035, L, R * 0.07);
+          nib(c, EDGE, Math.max(1, R * 0.018)); c.strokeRect(-L / 2, -R * 0.035, L, R * 0.07);
           c.restore();
         }
       } else if (sh === 'column' || sh === 'capped') {
@@ -147,8 +147,8 @@
         c.fillStyle = ICE;
         pen(c, -cw, -chh); c.lineTo(-cw, chh); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq);
         c.lineTo(cw, chh); c.lineTo(cw, -chh); shut(c);
-        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); c.stroke();
-        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.014);
+        nib(c, EDGE, Math.max(1, R * 0.025)); c.stroke();
+        nib(c, LINE, Math.max(0.7, R * 0.014));
         pen(c, -cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(-cw * 0.5, chh + cw * 0.866 * sq);
         c.moveTo(cw * 0.5, -chh + cw * 0.866 * sq); c.lineTo(cw * 0.5, chh + cw * 0.866 * sq); c.stroke();
         /* the top end, and its hollow */
@@ -163,8 +163,8 @@
           for (var e = -1; e <= 1; e += 2) {
             var py = e * chh;
             c.fillStyle = ICE; hexPath(c, 0, py, R * 0.95, 0, 0.3); c.fill();
-            c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.025); hexPath(c, 0, py, R * 0.95, 0, 0.3); c.stroke();
-            c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.012); hexPath(c, 0, py, R * 0.6, 0, 0.3); c.stroke();
+            nib(c, EDGE, Math.max(1, R * 0.025)); hexPath(c, 0, py, R * 0.95, 0, 0.3); c.stroke();
+            nib(c, LINE, Math.max(0.7, R * 0.012)); hexPath(c, 0, py, R * 0.6, 0, 0.3); c.stroke();
           }
         }
       } else if (sh === 'triangle') {
@@ -176,12 +176,12 @@
         }
         c.translate(x, y);
         c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath();
-        c.fillStyle = ICE; c.fill(); c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.03); c.stroke();
+        c.fillStyle = ICE; c.fill(); nib(c, EDGE, Math.max(1, R * 0.03)); c.stroke();
         c.shadowBlur = 0;
-        c.strokeStyle = LINE; c.lineWidth = Math.max(0.7, R * 0.015);
+        nib(c, LINE, Math.max(0.7, R * 0.015));
         c.beginPath(); pts.forEach(function (p, i) { var px = p[0] * 0.55, py = p[1] * 0.55; if (i) c.lineTo(px, py); else c.moveTo(px, py); }); c.closePath(); c.stroke();
         /* little arms sprouting from the cut corners */
-        c.strokeStyle = EDGE; c.lineWidth = Math.max(1, R * 0.03);
+        nib(c, EDGE, Math.max(1, R * 0.03));
         c.beginPath();
         for (q = 0; q < 3; q++) {
           var aa = -Math.PI / 2 + q * TAU / 3, cx0 = Math.cos(aa) * T * (1 - cut * 1.5), cy0 = Math.sin(aa) * T * (1 - cut * 1.5);
@@ -208,7 +208,7 @@
           c.moveTo(bx + br2, by); c.arc(bx, by, br2, 0, TAU);
         }
         c.fill();
-        c.strokeStyle = 'rgba(150,170,210,0.35)'; c.lineWidth = Math.max(0.7, R * 0.012);
+        nib(c, 'rgba(150,170,210,0.35)', Math.max(0.7, R * 0.012));
         c.beginPath(); c.arc(x, y, R * 0.6, 0, TAU); c.stroke();
       }
       c.restore();
@@ -226,7 +226,7 @@
       if (found) this.draw(c, id, W / 2, H / 2, W * 0.4, seed);
       else {
         c.fillStyle = '#b7bfcd'; hexPath(c, W / 2, H / 2, W * 0.3, 0); c.fill();
-        c.fillStyle = '#fff'; c.font = 'bold ' + Math.round(W * 0.32) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#fff'; cfont(c, 'bold ' + Math.round(W * 0.32) + 'px sans-serif');
         c.fillText('?', W / 2, H / 2 + 1);
       }
     }

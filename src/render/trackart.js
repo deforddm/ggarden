@@ -12,7 +12,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, sline = GG.dr.sline;
   var TAU = Math.PI * 2, D2R = Math.PI / 180;
 
   var MUD = { base: '#7a5a3d', wet: '#684b32', deep: '#3a281a', rim: '#a8875f', fleck: '#8c6c4c', sheen: 'rgba(232,224,205,0.22)' };
@@ -26,13 +26,13 @@
     var a = (deg - 90) * D2R, ca = Math.cos(a), sa = Math.sin(a);
     var x0 = ox + ca * r0, y0 = oy + sa * r0, x1 = ox + ca * r1, y1 = oy + sa * r1;
     c.lineWidth = w; c.lineCap = 'round';
-    pen(c, x0, y0); c.lineTo(x1, y1); c.stroke();
+    sline(c, x0, y0, x1, y1);
     if (tip) ell(c, x1 + ca * tip * 0.6, y1 + sa * tip * 0.6, tip * 0.55, tip * 0.75, a + Math.PI / 2);
   }
   function claw(c, x, y, deg, len, w) {
     var a = (deg - 90) * D2R;
     c.lineWidth = w; c.lineCap = 'round';
-    pen(c, x, y); c.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); c.stroke();
+    sline(c, x, y, x + Math.cos(a) * len, y + Math.sin(a) * len);
   }
 
   /* ---------- the prints, one unit long, pointing up ---------- */
@@ -323,14 +323,14 @@
         /* the faint groove the feet keep dragging */
         c.strokeStyle = pal.deep; c.globalAlpha = 0.28; c.lineWidth = Math.max(1, 0.7 * ppi * big);
         var a = at(0, k * W), b = at(len, k * W);
-        pen(c, a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+        sline(c, a[0], a[1], b[0], b[1]);
         for (s = 0.4; s < len; s += 1.25) {
           for (var t = 0; t < 4; t++) {
             var u0 = k * (W - 0.55 + t * 0.36), p0 = at(s + t * 0.12, u0), p1 = at(s + 0.55 + t * 0.1, u0 + k * 0.28);
             c.strokeStyle = pal.rim; c.globalAlpha = 0.7; c.lineWidth = Math.max(0.8, 0.13 * ppi * big);
-            pen(c, p0[0] + 0.6, p0[1] + 0.8); c.lineTo(p1[0] + 0.6, p1[1] + 0.8); c.stroke();
+            sline(c, p0[0] + 0.6, p0[1] + 0.8, p1[0] + 0.6, p1[1] + 0.8);
             c.strokeStyle = pal.deep; c.globalAlpha = 0.85;
-            pen(c, p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+            sline(c, p0[0], p0[1], p1[0], p1[1]);
           }
         }
       }

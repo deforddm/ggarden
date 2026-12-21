@@ -35,7 +35,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the lever lift */
@@ -170,7 +170,7 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
         rect(c, '#e8dcc0', -18, -40, 36, 26);
-        c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-18, -40, 36, 26);
+        nib(c, '#a88a5a', 0.8); c.strokeRect(-18, -40, 36, 26);
         var G3 = [[-9, -27, 6, 10, COLS[0]], [2, -27, 5, 8, COLS[1]], [11.5, -27, 4.5, 8, COLS[2]]];
         G3.forEach(function (g) { gearShape(c, g[0], g[1], g[2], 1.4, g[3], 0, g[4]); });
       }
@@ -190,7 +190,7 @@
       rect(c, '#c49a68', 0, 336, CW, CH - 336);
       rect(c, '#a87c50', 0, 336, CW, 4);
       c.fillStyle = '#efe3c6'; GG.roundRect(c, 40, 40, 520, 296, 14); c.fill();
-      c.strokeStyle = '#b8996a'; c.lineWidth = 3; GG.roundRect(c, 40, 40, 520, 296, 14); c.stroke();
+      nib(c, '#b8996a', 3); GG.roundRect(c, 40, 40, 520, 296, 14); c.stroke();
       /* which puzzle is on show: the one turning, else the next, else the last one done */
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzOf(v.last);
@@ -220,8 +220,8 @@
       }
       /* the handle on the first gear */
       var h = Ls[0], ha = A[0];
-      c.strokeStyle = '#6a5a44'; c.lineWidth = 6; c.lineCap = 'round';
-      pen(c, h.x, h.y); c.lineTo(h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8); c.stroke();
+      nib(c, '#6a5a44', 6); c.lineCap = 'round';
+      sline(c, h.x, h.y, h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8);
       c.fillStyle = '#d04a2a'; ell(c, h.x + Math.cos(ha) * h.r * 0.8, h.y + Math.sin(ha) * h.r * 0.8, 8, 8);
       /* the three puzzles along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
@@ -265,13 +265,13 @@
     }
     c.closePath();
     c.fillStyle = col; c.fill();
-    c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = Math.max(0.6, h * 0.25); c.stroke();
+    nib(c, 'rgba(0,0,0,0.25)', Math.max(0.6, h * 0.25)); c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.18)'; ell(c, x, y, r * 0.66, r * 0.66);
   }
   /* a curved arrow round a gear, showing which way it went */
   function arrowRound(c, x, y, R, cw, col) {
     var a0 = -Math.PI * 0.85, a1 = -Math.PI * 0.15;
-    c.strokeStyle = col; c.lineWidth = 4; c.lineCap = 'round';
+    nib(c, col, 4); c.lineCap = 'round';
     c.beginPath(); c.arc(x, y, R, a0, a1); c.stroke();
     var e = cw ? a1 : a0, dir = cw ? 1 : -1, ex = x + Math.cos(e) * R, ey = y + Math.sin(e) * R;
     var tx = -Math.sin(e) * dir, ty = Math.cos(e) * dir;

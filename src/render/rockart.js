@@ -11,7 +11,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
   var TAU = Math.PI * 2;
 
   function rng(seed) { return GG.mulberry32 ? GG.mulberry32(Math.floor(seed * 1e6) + 7) : Math.random; }
@@ -91,11 +91,11 @@
       var hx = x + (R() - 0.5) * rx * 1.3, hy = y + (R() - 0.5) * ry * 1.2, hr = s * (0.025 + R() * 0.03);
       c.fillStyle = '#121316';
       c.beginPath(); c.ellipse(hx, hy, hr * 1.2, hr, 0, 0, TAU); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,0.16)'; c.lineWidth = Math.max(0.6, s * 0.006);
+      nib(c, 'rgba(255,255,255,0.16)', Math.max(0.6, s * 0.006));
       c.beginPath(); c.ellipse(hx, hy + hr * 0.15, hr * 1.2, hr, 0, 0.2, Math.PI - 0.2); c.stroke();
     }
     c.restore();
-    smooth(c, pts); c.strokeStyle = '#17181b'; c.lineWidth = Math.max(1, s * 0.016); c.stroke();
+    smooth(c, pts); nib(c, '#17181b', Math.max(1, s * 0.016)); c.stroke();
   };
 
   D.obsidian = function (c, x, y, s, seed) {
@@ -109,7 +109,7 @@
     c.fillStyle = shade(c, x, y, rx, ry, '#4a4452', '#1d1a22', '#09080b'); c.fill();
     c.save(); poly(c, pts); c.clip();
     /* the curved ripples of a shell-like break */
-    c.strokeStyle = 'rgba(200,210,235,0.22)'; c.lineWidth = Math.max(0.8, s * 0.01);
+    nib(c, 'rgba(200,210,235,0.22)', Math.max(0.8, s * 0.01));
     var cx = x + rx * 0.3, cy = y + ry * 0.5;
     for (i = 1; i <= 5; i++) {
       c.beginPath(); c.arc(cx, cy, s * 0.09 * i, Math.PI * 1.05, Math.PI * 1.75); c.stroke();
@@ -119,10 +119,10 @@
     pen(c, x - rx * 0.55, y - ry * 0.2); c.lineTo(x - rx * 0.1, y - ry * 0.62); c.lineTo(x - rx * 0.02, y - ry * 0.5); c.lineTo(x - rx * 0.46, y - ry * 0.08);
     shut(c);
     c.restore();
-    poly(c, pts); c.strokeStyle = '#000'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    poly(c, pts); nib(c, '#000', Math.max(1, s * 0.014)); c.stroke();
     /* a thin edge glowing smoky brown */
-    c.strokeStyle = 'rgba(150,110,80,0.6)'; c.lineWidth = Math.max(0.8, s * 0.01);
-    pen(c, pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); c.stroke();
+    nib(c, 'rgba(150,110,80,0.6)', Math.max(0.8, s * 0.01));
+    sline(c, pts[0][0], pts[0][1], pts[1][0], pts[1][1]);
   };
 
   D.pumice = function (c, x, y, s, seed) {
@@ -140,7 +140,7 @@
       c.beginPath(); c.ellipse(hx, hy + hr * 0.6, hr * 1.3, hr * 0.35, 0.2, 0, TAU); c.fill();
     }
     c.restore();
-    smooth(c, pts); c.strokeStyle = '#8c8676'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    smooth(c, pts); nib(c, '#8c8676', Math.max(1, s * 0.014)); c.stroke();
   };
 
   D.granite = function (c, x, y, s, seed) {
@@ -167,7 +167,7 @@
     }
     c.restore();
     gloss(c, x, y, rx, ry, 0.18);
-    smooth(c, pts); c.strokeStyle = '#8f7b72'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    smooth(c, pts); nib(c, '#8f7b72', Math.max(1, s * 0.014)); c.stroke();
   };
 
   /* one six-sided quartz point, standing at angle a from its base */
@@ -184,7 +184,7 @@
     var cols = tint ? ['rgba(232,232,240,0.92)', 'rgba(250,250,255,0.95)', 'rgba(205,210,222,0.92)']
       : ['rgba(226,234,240,0.9)', 'rgba(248,252,255,0.94)', 'rgba(198,212,224,0.9)'];
     for (var i = 0; i < 3; i++) { poly(c, faces[i]); c.fillStyle = cols[i]; c.fill(); }
-    c.strokeStyle = 'rgba(120,135,150,0.75)'; c.lineWidth = Math.max(0.7, w * 0.04);
+    nib(c, 'rgba(120,135,150,0.75)', Math.max(0.7, w * 0.04));
     poly(c, [[-hw, 0], [-hw, -shoulder], [0, -tip], [hw, -shoulder], [hw, 0]]); c.stroke();
     pen(c, -hw * 0.25, 0); c.lineTo(-hw * 0.25, -shoulder); c.lineTo(0, -tip);
     c.moveTo(hw * 0.4, 0); c.lineTo(hw * 0.4, -shoulder); c.lineTo(0, -tip);
@@ -199,7 +199,7 @@
     var R = rng(seed + 5);
     var pts = outline(x, y + s * 0.12, s * 0.44, s * 0.16, seed, 10, 0.12);
     smooth(c, pts); c.fillStyle = shade(c, x, y + s * 0.12, s * 0.44, s * 0.16, '#f4f2ee', '#d9d6cf', '#aeaaa2'); c.fill();
-    c.strokeStyle = '#9d988f'; c.lineWidth = Math.max(1, s * 0.012); c.stroke();
+    nib(c, '#9d988f', Math.max(1, s * 0.012)); c.stroke();
     quartzPoint(c, x - s * 0.2, y + s * 0.13, s * 0.17, s * 0.42, -0.45 + (R() - 0.5) * 0.1, true);
     quartzPoint(c, x + s * 0.2, y + s * 0.14, s * 0.16, s * 0.36, 0.5 + (R() - 0.5) * 0.1, false);
     quartzPoint(c, x, y + s * 0.16, s * 0.22, s * 0.58, (R() - 0.5) * 0.15, false);
@@ -216,11 +216,11 @@
     poly(c, side); c.fillStyle = 'rgba(214,190,138,0.95)'; c.fill();
     poly(c, top); c.fillStyle = 'rgba(252,244,220,0.97)'; c.fill();
     /* a line seen twice through it */
-    c.strokeStyle = 'rgba(120,90,50,0.45)'; c.lineWidth = Math.max(0.8, s * 0.012);
+    nib(c, 'rgba(120,90,50,0.45)', Math.max(0.8, s * 0.012));
     pen(c, x0 + w * 0.18, y0 + h * 0.4); c.lineTo(x0 + w * 0.78, y0 + h * 0.4);
     c.moveTo(x0 + w * 0.15, y0 + h * 0.56); c.lineTo(x0 + w * 0.75, y0 + h * 0.56);
     c.stroke();
-    c.strokeStyle = 'rgba(150,120,70,0.9)'; c.lineWidth = Math.max(1, s * 0.014);
+    nib(c, 'rgba(150,120,70,0.9)', Math.max(1, s * 0.014));
     poly(c, [[x0 + k, y0 - d], [x0 + k + w, y0 - d], [x0 + k + w - k * 0.35, y0 - d + h], [x0 + w - k * 0.35, y0 + h], [x0 - k * 0.35, y0 + h], [x0, y0]]);
     c.stroke();
     pen(c, x0, y0); c.lineTo(x0 + w, y0); c.lineTo(x0 + k + w, y0 - d);
@@ -244,7 +244,7 @@
     for (i = 0; i <= 3; i++) c.lineTo(top[i][0], top[i][1]);
     for (i = 3; i >= 0; i--) c.lineTo(top[i][0], top[i][1] + th);
     shut(c);
-    c.strokeStyle = 'rgba(255,245,210,0.55)'; c.lineWidth = Math.max(0.5, s * 0.006);
+    nib(c, 'rgba(255,245,210,0.55)', Math.max(0.5, s * 0.006));
     for (var L = 1; L < 7; L++) {
       c.beginPath();
       for (i = 0; i <= 3; i++) c[i ? 'lineTo' : 'moveTo'](top[i][0], top[i][1] + th * L / 7);
@@ -255,7 +255,7 @@
     var g = c.createLinearGradient(x - rx, y - ry, x + rx, y + ry);
     g.addColorStop(0, '#f4ecd0'); g.addColorStop(0.45, '#cdbf94'); g.addColorStop(0.6, '#fff8e2'); g.addColorStop(1, '#bcae84');
     c.fillStyle = g; c.fill();
-    c.strokeStyle = '#7b6d4a'; c.lineWidth = Math.max(1, s * 0.012); c.stroke();
+    nib(c, '#7b6d4a', Math.max(1, s * 0.012)); c.stroke();
     /* one sheet peeling up at a corner */
     c.fillStyle = 'rgba(255,252,236,0.75)';
     pen(c, top[4][0], top[4][1]); c.lineTo(top[5][0], top[5][1]);
@@ -273,7 +273,7 @@
     function face(a, b, d, col) { poly(c, [a, b, d]); c.fillStyle = col; c.fill(); }
     face(top, L, F, '#4c505a'); face(top, F, Rr, '#2d3038'); face(top, B, L, '#5b606c');
     face(bot, L, F, '#24262c'); face(bot, F, Rr, '#16171b');
-    c.strokeStyle = 'rgba(150,160,180,0.55)'; c.lineWidth = Math.max(0.7, s * 0.01);
+    nib(c, 'rgba(150,160,180,0.55)', Math.max(0.7, s * 0.01));
     poly(c, [top, L, bot, Rr]); c.stroke();
     pen(c, top[0], top[1]); c.lineTo(F[0], F[1]); c.lineTo(bot[0], bot[1]);
     c.moveTo(L[0], L[1]); c.lineTo(F[0], F[1]); c.lineTo(Rr[0], Rr[1]); c.stroke();
@@ -306,7 +306,7 @@
     g.addColorStop(0, 'rgba(255,240,200,0.45)'); g.addColorStop(1, 'rgba(255,240,200,0)');
     smooth(c, pts); c.fillStyle = g; c.fill();
     gloss(c, x, y, rx, ry, 0.5);
-    smooth(c, pts); c.strokeStyle = '#8f4e22'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    smooth(c, pts); nib(c, '#8f4e22', Math.max(1, s * 0.014)); c.stroke();
   };
 
   D.jasper = function (c, x, y, s, seed) {
@@ -323,7 +323,7 @@
     }
     c.restore();
     gloss(c, x, y, rx, ry, 0.42);
-    smooth(c, pts); c.strokeStyle = '#5a1c14'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    smooth(c, pts); nib(c, '#5a1c14', Math.max(1, s * 0.014)); c.stroke();
   };
 
   D.petrified = function (c, x, y, s, seed) {
@@ -335,7 +335,7 @@
     pen(c, ex, y - er); c.lineTo(ex + w, y - er * 0.9);
     c.ellipse(ex + w, y + er * 0.05, er * 0.42, er * 0.95, 0, -Math.PI / 2, Math.PI / 2);
     c.lineTo(ex, y + er); shut(c);
-    c.strokeStyle = 'rgba(60,40,25,0.5)'; c.lineWidth = Math.max(0.6, s * 0.008);
+    nib(c, 'rgba(60,40,25,0.5)', Math.max(0.6, s * 0.008));
     for (var i = 0; i < 7; i++) {
       var yy = y - er * 0.8 + i * er * 0.27;
       pen(c, ex + s * 0.05, yy);
@@ -349,13 +349,13 @@
       c.fillStyle = ring[i];
       c.beginPath(); c.ellipse(ex + (1 - k) * s * 0.012, y + (1 - k) * s * 0.01, er * 0.45 * k, er * k, 0, 0, TAU); c.fill();
     }
-    c.strokeStyle = '#4e3826'; c.lineWidth = Math.max(1, s * 0.014);
+    nib(c, '#4e3826', Math.max(1, s * 0.014));
     c.beginPath(); c.ellipse(ex, y, er * 0.45, er, 0, 0, TAU); c.stroke();
     pen(c, ex, y - er); c.lineTo(ex + w, y - er * 0.9);
     c.moveTo(ex, y + er); c.lineTo(ex + w, y + er); c.stroke();
     /* a crack, as old logs have */
     c.strokeStyle = 'rgba(70,45,25,0.8)';
-    pen(c, ex, y); c.lineTo(ex - er * 0.3, y - er * 0.4); c.stroke();
+    sline(c, ex, y, ex - er * 0.3, y - er * 0.4);
   };
 
   D.thunderegg = function (c, x, y, s, seed) {
@@ -364,7 +364,7 @@
     var pts = outline(x, y + s * 0.04, rx, ry, seed, 16, 0.2);
     smooth(c, pts);
     c.fillStyle = shade(c, x, y, rx, ry, '#a1866a', '#7c624a', '#4f3c2b'); c.fill();
-    c.strokeStyle = '#3d2e20'; c.lineWidth = Math.max(1, s * 0.014); c.stroke();
+    nib(c, '#3d2e20', Math.max(1, s * 0.014)); c.stroke();
     c.save(); smooth(c, pts); c.clip();
     for (var i = 0; i < 12; i++) {
       c.fillStyle = 'rgba(60,40,25,0.3)';
@@ -384,12 +384,12 @@
     }
     poly(c, star); c.fillStyle = '#8fa3b8'; c.fill();
     c.save(); poly(c, star); c.clip();
-    c.strokeStyle = 'rgba(230,240,250,0.65)'; c.lineWidth = Math.max(0.6, s * 0.008);
+    nib(c, 'rgba(230,240,250,0.65)', Math.max(0.6, s * 0.008));
     for (i = 1; i < 6; i++) {
       c.beginPath(); c.ellipse(fx, fy, frx * 0.13 * i, fry * 0.13 * i, 0, 0, TAU); c.stroke();
     }
     c.restore();
-    poly(c, star); c.strokeStyle = '#5d6f84'; c.lineWidth = Math.max(0.8, s * 0.01); c.stroke();
+    poly(c, star); nib(c, '#5d6f84', Math.max(0.8, s * 0.01)); c.stroke();
   };
 
   function cube(c, cx, cy, e, a) {
@@ -404,7 +404,7 @@
     poly(c, f1); c.fillStyle = '#c9a640'; c.fill();
     poly(c, top); c.fillStyle = '#ecd273'; c.fill();
     /* the fine stripes on its faces */
-    c.strokeStyle = 'rgba(120,90,20,0.45)'; c.lineWidth = Math.max(0.5, e * 0.03);
+    nib(c, 'rgba(120,90,20,0.45)', Math.max(0.5, e * 0.03));
     for (var i = 1; i < 5; i++) {
       var t = i / 5;
       pen(c, A[0] + (Dd[0] - A[0]) * t, A[1] + (Dd[1] - A[1]) * t);
@@ -414,10 +414,10 @@
       c.lineTo(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t + down);
       c.stroke();
     }
-    c.strokeStyle = '#7a611c'; c.lineWidth = Math.max(0.7, e * 0.04);
+    nib(c, '#7a611c', Math.max(0.7, e * 0.04));
     poly(c, [A, B, C, Dd]); c.stroke();
     poly(c, [Dd, [Dd[0], Dd[1] + down], [A[0], A[1] + down], [B[0], B[1] + down], B]); c.stroke();
-    pen(c, A[0], A[1]); c.lineTo(A[0], A[1] + down); c.stroke();
+    sline(c, A[0], A[1], A[0], A[1] + down);
     c.fillStyle = 'rgba(255,255,240,0.85)';
     c.beginPath(); c.arc(A[0] + dx * 0.35 + ux * 0.4, A[1] + dy * 0.35 - uy * 0.4 - e * 0.04, Math.max(0.6, e * 0.06), 0, TAU); c.fill();
   }
@@ -443,7 +443,7 @@
       g.addColorStop(0, '#d8dde6'); g.addColorStop(0.3, '#6f7480'); g.addColorStop(1, '#25262b');
       c.fillStyle = g;
       c.beginPath(); c.arc(b[0], b[1], b[2], 0, TAU); c.fill();
-      c.strokeStyle = 'rgba(20,20,24,0.6)'; c.lineWidth = Math.max(0.5, s * 0.008); c.stroke();
+      nib(c, 'rgba(20,20,24,0.6)', Math.max(0.5, s * 0.008)); c.stroke();
     });
     c.fillStyle = 'rgba(160,70,48,0.5)';
     for (i = 0; i < 5; i++) {
@@ -462,13 +462,13 @@
     g.addColorStop(0, 'rgba(250,250,252,0.95)'); g.addColorStop(0.5, 'rgba(226,232,238,0.88)'); g.addColorStop(1, 'rgba(196,204,212,0.9)');
     c.fillStyle = g; c.fill();
     /* pearly lines along its length */
-    c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = Math.max(0.6, s * 0.007);
+    nib(c, 'rgba(255,255,255,0.8)', Math.max(0.6, s * 0.007));
     for (var i = 1; i < 6; i++) {
-      pen(c, -w * 0.38, -h / 2 + h * i / 6); c.lineTo(w * 0.42, -h / 2 + h * i / 6 - h * 0.04); c.stroke();
+      sline(c, -w * 0.38, -h / 2 + h * i / 6, w * 0.42, -h / 2 + h * i / 6 - h * 0.04);
     }
     c.fillStyle = 'rgba(255,240,250,0.35)';
     poly(c, [[-w * 0.3, -h / 2], [w * 0.42, -h * 0.46], [w * 0.3, -h * 0.1], [-w * 0.36, -h * 0.12]]); c.fill();
-    poly(c, pts); c.strokeStyle = 'rgba(130,140,150,0.85)'; c.lineWidth = Math.max(0.8, s * 0.012); c.stroke();
+    poly(c, pts); nib(c, 'rgba(130,140,150,0.85)', Math.max(0.8, s * 0.012)); c.stroke();
     c.restore();
   };
 

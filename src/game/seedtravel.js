@@ -43,7 +43,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the life cycle wheel */
@@ -140,27 +140,27 @@
   function drawSeed(c, id, k) {
     var i;
     if (id === 'dandelion') {
-      c.strokeStyle = '#a89a78'; c.lineWidth = 2; pen(c, 0, 28); c.lineTo(0, -6); c.stroke();
+      nib(c, '#a89a78', 2); sline(c, 0, 28, 0, -6);
       c.fillStyle = '#7a5a30'; ell(c, 0, 32, 3, 8);
-      c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 1.4;
-      for (i = 0; i < 18; i++) { var a = -Math.PI + i * Math.PI / 17; pen(c, 0, -6); c.lineTo(Math.cos(a) * 26, -6 + Math.sin(a) * 22); c.stroke(); }
+      nib(c, 'rgba(255,255,255,0.95)', 1.4);
+      for (i = 0; i < 18; i++) { var a = -Math.PI + i * Math.PI / 17; sline(c, 0, -6, Math.cos(a) * 26, -6 + Math.sin(a) * 22); }
     } else if (id === 'sycamore') {
       c.fillStyle = '#c8a058';
       pen(c, -4, 4); c.quadraticCurveTo(-30, -4, -40, -30); c.quadraticCurveTo(-18, -26, -2, -4); c.fill();
       pen(c, 4, 4); c.quadraticCurveTo(30, -4, 40, -30); c.quadraticCurveTo(18, -26, 2, -4); c.fill();
       c.fillStyle = '#8a6a30'; ell(c, -6, 4, 7, 6); ell(c, 6, 4, 7, 6);
-      c.strokeStyle = 'rgba(120,90,40,0.5)'; c.lineWidth = 1; for (i = 0; i < 3; i++) { pen(c, -6, 2); c.lineTo(-24 - i * 5, -12 - i * 5); c.stroke(); pen(c, 6, 2); c.lineTo(24 + i * 5, -12 - i * 5); c.stroke(); }
+      nib(c, 'rgba(120,90,40,0.5)', 1); for (i = 0; i < 3; i++) { sline(c, -6, 2, -24 - i * 5, -12 - i * 5); sline(c, 6, 2, 24 + i * 5, -12 - i * 5); }
     } else if (id === 'coconut') {
       c.fillStyle = '#7a4a24'; ell(c, 0, 0, 30, 26);
-      c.strokeStyle = 'rgba(200,150,90,0.6)'; c.lineWidth = 1.5;
-      for (i = 0; i < 9; i++) { pen(c, -26 + i * 6, -16 + (i % 3) * 4); c.lineTo(-20 + i * 6, 14 - (i % 2) * 4); c.stroke(); }
+      nib(c, 'rgba(200,150,90,0.6)', 1.5);
+      for (i = 0; i < 9; i++) { sline(c, -26 + i * 6, -16 + (i % 3) * 4, -20 + i * 6, 14 - (i % 2) * 4); }
       c.fillStyle = '#3a2410'; ell(c, -7, -8, 3, 3); ell(c, 4, -10, 3, 3); ell(c, -2, -1, 3, 3);
     } else if (id === 'burdock' || id === 'geum' || id === 'cleavers') {
       var n = id === 'burdock' ? 1 : id === 'cleavers' ? 2 : 1, R = id === 'burdock' ? 18 : id === 'cleavers' ? 11 : 14;
       for (var j = 0; j < n; j++) {
         var ox = n === 2 ? (j ? 12 : -12) : 0;
         c.fillStyle = id === 'burdock' ? '#8a6a3a' : id === 'cleavers' ? '#6a7a3a' : '#9a5a3a'; ell(c, ox, 0, R, R);
-        c.strokeStyle = id === 'burdock' ? '#6a4a24' : '#4a5a24'; c.lineWidth = 1.6;
+        nib(c, id === 'burdock' ? '#6a4a24' : '#4a5a24', 1.6);
         var sp = id === 'burdock' ? 20 : 14;
         for (i = 0; i < sp; i++) {
           var b = i * TAU / sp, x1 = ox + Math.cos(b) * R, y1 = Math.sin(b) * R, x2 = ox + Math.cos(b) * (R + 8), y2 = Math.sin(b) * (R + 8);
@@ -170,13 +170,13 @@
     } else if (id === 'balsam') {
       /* a club-shaped green pod on its stalk; burst, its five sides curl back */
       var o = ease(k);
-      c.strokeStyle = '#4a8a30'; c.lineWidth = 3; pen(c, 0, -34); c.lineTo(0, -20); c.stroke();
+      nib(c, '#4a8a30', 3); sline(c, 0, -34, 0, -20);
       if (o < 0.15) {
         c.fillStyle = '#6aa848';
         pen(c, -3, -20); c.quadraticCurveTo(-11, 6, -8, 22); c.quadraticCurveTo(0, 32, 8, 22); c.quadraticCurveTo(11, 6, 3, -20); shut(c);
-        c.strokeStyle = 'rgba(40,90,30,0.5)'; c.lineWidth = 1; pen(c, -4, -14); c.lineTo(-5, 22); c.moveTo(4, -14); c.lineTo(5, 22); c.stroke();
+        nib(c, 'rgba(40,90,30,0.5)', 1); pen(c, -4, -14); c.lineTo(-5, 22); c.moveTo(4, -14); c.lineTo(5, 22); c.stroke();
       } else {
-        c.strokeStyle = '#6aa848'; c.lineWidth = 4; c.lineCap = 'round';
+        nib(c, '#6aa848', 4); c.lineCap = 'round';
         for (i = 0; i < 5; i++) {
           var da = -Math.PI / 2 + (i - 2) * 0.9, r0 = 4 + 10 * (1 - o);
           c.beginPath(); c.arc(Math.cos(da + Math.PI / 2) * r0, -20 + Math.sin(da + Math.PI / 2) * r0 + 10, 7 + 4 * (1 - o), da, da + Math.PI * (1 + o), false); c.stroke();
@@ -186,7 +186,7 @@
     } else if (id === 'cucumber') {
       /* a small, bristly green fruit on its stalk; once it bursts it comes away */
       var q = ease(k);
-      c.strokeStyle = '#4a8a30'; c.lineWidth = 3; pen(c, -36, 0); c.lineTo(-24 + q * 4, 0); c.stroke();
+      nib(c, '#4a8a30', 3); sline(c, -36, 0, -24 + q * 4, 0);
       c.save(); c.translate(q * 10, q * 6); c.rotate(q * 0.5);
       c.fillStyle = q > 0.2 ? '#8ab860' : '#7ab050'; ell(c, 0, 0, 24 - q * 5, 13 - q * 3);
       c.fillStyle = 'rgba(230,240,210,0.85)'; for (i = 0; i < 12; i++) ell(c, -18 + (i % 6) * 7.5, -5 + Math.floor(i / 6) * 10, 1.4, 1.4);
@@ -201,26 +201,26 @@
       rect(c, '#7a5a38', 72, 150, 18, 150);
       c.fillStyle = '#5a9a40'; ell(c, 82, 118, 66, 54); c.fillStyle = '#6aaa48'; ell(c, 62, 104, 36, 28); ell(c, 106, 108, 36, 28);
     } else if (id === 'coconut') {
-      c.strokeStyle = '#8a6a40'; c.lineWidth = 12; pen(c, 50, 300); c.quadraticCurveTo(52, 200, 96, 128); c.stroke();
-      c.strokeStyle = '#4a9a40'; c.lineWidth = 6; c.lineCap = 'round';
+      nib(c, '#8a6a40', 12); pen(c, 50, 300); c.quadraticCurveTo(52, 200, 96, 128); c.stroke();
+      nib(c, '#4a9a40', 6); c.lineCap = 'round';
       for (i = 0; i < 6; i++) { var a = -Math.PI + i * Math.PI / 5 - 0.1; pen(c, 96, 124); c.quadraticCurveTo(96 + Math.cos(a) * 40, 110 + Math.sin(a) * 30, 96 + Math.cos(a) * 66, 132 + Math.sin(a) * 26 + 20); c.stroke(); }
       c.lineCap = 'butt';
     } else if (id === 'dandelion') {
-      c.strokeStyle = '#6a9a40'; c.lineWidth = 3; pen(c, 80, 300); c.quadraticCurveTo(78, 230, 86, 180); c.stroke();
+      nib(c, '#6a9a40', 3); pen(c, 80, 300); c.quadraticCurveTo(78, 230, 86, 180); c.stroke();
       /* the rest of the seed head, still waiting for the wind */
-      c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = 1.2;
-      for (i = 0; i < 22; i++) { var b2 = i * TAU / 22; pen(c, 86, 180); c.lineTo(86 + Math.cos(b2) * 20, 180 + Math.sin(b2) * 20); c.stroke(); }
+      nib(c, 'rgba(255,255,255,0.95)', 1.2);
+      for (i = 0; i < 22; i++) { var b2 = i * TAU / 22; sline(c, 86, 180, 86 + Math.cos(b2) * 20, 180 + Math.sin(b2) * 20); }
       c.fillStyle = '#c8b890'; ell(c, 86, 180, 4, 4);
       c.fillStyle = '#5a9a3a';
       for (i = 0; i < 4; i++) { var sx = i < 2 ? -1 : 1, ln = 30 + (i % 2) * 14; pen(c, 80, 298); c.lineTo(80 + sx * ln, 286 - (i % 2) * 6); c.lineTo(80 + sx * ln * 0.7, 292); c.lineTo(80 + sx * ln * 0.55, 282 - (i % 2) * 6); c.lineTo(80 + sx * ln * 0.3, 292); shut(c); }
     } else if (id === 'cucumber') {
-      c.strokeStyle = '#5a8a3a'; c.lineWidth = 4; pen(c, 40, 298); c.quadraticCurveTo(70, 270, 92, 272); c.stroke();
+      nib(c, '#5a8a3a', 4); pen(c, 40, 298); c.quadraticCurveTo(70, 270, 92, 272); c.stroke();
       c.fillStyle = '#6aa848'; ell(c, 54, 284, 18, 10, -0.5); ell(c, 76, 266, 16, 9, 0.4);
     } else {
       var top = id === 'balsam' ? 150 : 210;
       rect(c, id === 'balsam' ? '#9a5a6a' : '#5a8a3a', 74, top, 7, 300 - top);
       c.fillStyle = '#6aa848'; ell(c, 62, top + 30, 22, 9, -0.4); ell(c, 94, top + 50, 22, 9, 0.4);
-      if (id === 'balsam') { c.strokeStyle = '#4a8a30'; c.lineWidth = 3; pen(c, 80, 170); c.lineTo(118, 162); c.stroke(); c.fillStyle = '#d878a8'; ell(c, 70, top - 6, 12, 9); }
+      if (id === 'balsam') { nib(c, '#4a8a30', 3); sline(c, 80, 170, 118, 162); c.fillStyle = '#d878a8'; ell(c, 70, top - 6, 12, 9); }
       else if (id === 'burdock') { c.fillStyle = '#8a6a3a'; ell(c, 76, top - 6, 10, 10); }
     }
   }
@@ -229,7 +229,7 @@
     c.fillStyle = '#c08850'; ell(c, 0, 0, 34, 16);
     ell(c, 30, -14, 14, 12); c.fillStyle = '#a06a38'; ell(c, 22, -22, 6, 10, -0.4);
     c.fillStyle = '#1a1a1a'; ell(c, 34, -16, 2, 2); ell(c, 44, -12, 3, 2.4);
-    c.strokeStyle = '#c08850'; c.lineWidth = 6; c.lineCap = 'round';
+    nib(c, '#c08850', 6); c.lineCap = 'round';
     var sw = Math.sin(step) * 6;
     pen(c, -22, 10); c.lineTo(-22 + sw, 30); c.moveTo(-10, 10); c.lineTo(-10 - sw, 30); c.moveTo(14, 10); c.lineTo(14 + sw, 30); c.moveTo(24, 10); c.lineTo(24 - sw, 30); c.stroke();
     pen(c, -32, -4); c.quadraticCurveTo(-46, -20, -40, -28); c.stroke();
@@ -287,18 +287,18 @@
       if (way === 'water') {
         rect(c, '#e8d8a8', 0, 300, 170, 100);
         rect(c, '#5aaee0', 170, 290, 430, 110);
-        c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 3;
+        nib(c, 'rgba(255,255,255,0.7)', 3);
         for (i = 0; i < 6; i++) { c.beginPath(); for (var wx = 170; wx <= 600; wx += 10) { var wy = 300 + i * 16 + Math.sin(wx * 0.05 + now / 300 + i) * 3; if (wx === 170) c.moveTo(wx, wy); else c.lineTo(wx, wy); } c.stroke(); }
       } else { rect(c, '#9ac870', 0, 300, CW, 100); }
       parent(c, P.id);
-      c.fillStyle = '#3a3a28'; c.font = '700 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#3a3a28'; cfont(c, '700 15px Nunito, sans-serif');
       c.fillText(P.id === 'sycamore' || P.id === 'coconut' ? 'the parent tree' : 'the parent plant', 80, 320, 150);
       /* the seed, on its way */
       var S0 = START[P.id], x = S0[0], y = S0[1], rot = 0, k = 0, s = way === 'animals' ? 0.7 : 1, dogX = -1;
       if (t >= 0) {
         if (way === 'wind') {
           x = S0[0] + (520 - S0[0]) * ease(f); y = S0[1] - 90 * Math.sin(f * Math.PI) + Math.sin(f * 14) * 10; rot = P.id === 'sycamore' ? f * 30 : Math.sin(f * 8) * 0.3;
-          c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 3;
+          nib(c, 'rgba(255,255,255,0.9)', 3);
           for (i = 0; i < 4; i++) { var lx = ((now / 4 + i * 160) % 640) - 40, ly = 80 + i * 50; pen(c, lx, ly); c.quadraticCurveTo(lx + 30, ly - 10, lx + 60, ly); c.stroke(); }
         } else if (way === 'water') {
           if (f < 0.25) { var g0 = ease(f / 0.25); x = S0[0] + (210 - S0[0]) * g0; y = S0[1] + (294 - S0[1]) * g0 * g0; rot = g0 * 2; }
@@ -323,12 +323,12 @@
       if (t >= RUN) {
         var ok = G[P.id] === P.way;
         rect(c, 'rgba(255,255,255,0.94)', 200, 346, 200, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText(wayOf(P.way).name + (ok ? '  \u2713' : '  \u2717'), 300, 363, 190);
       }
       /* the three seeds along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

@@ -70,7 +70,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib;
 
   var TARGET = 5;              // how many animals are about at once
   var NUDGE = 0.55;            // how much the ring slips back per second of moving
@@ -1688,7 +1688,7 @@
       var dir = (this.companion && this.companion.faceLeft) ? -1 : 1;
 
       /* reins, from her hands forward to the horse's head */
-      c.strokeStyle = 'rgba(60,44,30,0.85)'; c.lineWidth = 1.4; c.lineCap = 'round';
+      nib(c, 'rgba(60,44,30,0.85)', 1.4); c.lineCap = 'round';
       pen(c, px - 5, py - 12);
       c.quadraticCurveTo(px + dir * 13, py - 8, px + dir * 22, py - 13 + this._lift() * 0.5);
       c.stroke();
@@ -1703,7 +1703,7 @@
       c.beginPath(); c.ellipse(hx + dir * 3.4, hy + 0.6, 8.6, 2.4, 0, 0, Math.PI * 2); c.fill();
       c.fillStyle = 'rgba(255,255,255,0.22)';
       c.beginPath(); c.ellipse(hx - dir * 2.6, hy - 4.4, 4.2, 2.2, 0, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = 'rgba(40,48,66,0.9)'; c.lineWidth = 1.1;
+      nib(c, 'rgba(40,48,66,0.9)', 1.1);
       pen(c, hx - 8, hy + 1); c.lineTo(hx - 3, hy + 7);
       c.lineTo(hx + 3, hy + 7); c.lineTo(hx + 8, hy + 1); c.stroke();
       void def;
@@ -1752,9 +1752,9 @@
     },
 
     drawRing: function (c, x, y, p) {
-      c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 3.4;
+      nib(c, 'rgba(255,255,255,0.5)', 3.4);
       c.beginPath(); c.arc(x, y, 13, 0, Math.PI * 2); c.stroke();
-      c.strokeStyle = '#7fe0a0'; c.lineWidth = 3.4; c.lineCap = 'round';
+      nib(c, '#7fe0a0', 3.4); c.lineCap = 'round';
       c.beginPath();
       c.arc(x, y, 13, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * GG.clamp(p, 0, 1));
       c.stroke();

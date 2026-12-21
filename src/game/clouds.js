@@ -70,7 +70,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
   var REACH = 62, HINT = 380, PAY_NEW = 3, PAY = 1, ALL_PAY = 5;
   var CW = 600, CH = 380, SUNX = 452, SUNY = 92, WRAP = CW + 320;
@@ -318,7 +318,7 @@
           if (s.hook) c.quadraticCurveTo(ex + 20, ey - 4, ex + 13, ey - 17);
           c.stroke();
         }
-        c.strokeStyle = 'rgba(255,255,255,' + (s.a * 0.45).toFixed(2) + ')'; c.lineWidth = 1;
+        nib(c, 'rgba(255,255,255,' + (s.a * 0.45).toFixed(2) + ')', 1);
         c.beginPath();
         for (j = -2; j <= 2; j++) {
           if (!j) continue;
@@ -341,7 +341,7 @@
       g = c.createLinearGradient(0, 0, CW, CH);
       g.addColorStop(0, 'rgba(244,247,252,0.62)'); g.addColorStop(1, 'rgba(244,247,252,0.34)');
       rect(c, g, 0, 0, CW, CH);
-      c.strokeStyle = 'rgba(255,255,255,0.13)'; c.lineWidth = 12; c.lineCap = 'round';
+      nib(c, 'rgba(255,255,255,0.13)', 12); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < L.length; i++) { s = L[i]; x = wrapX(s.x, t, 3); c.moveTo(x, s.y); c.quadraticCurveTo(x + s.len / 2, s.y + s.bend, x + s.len, s.y); }
       c.stroke();
@@ -371,7 +371,7 @@
       g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, 'rgba(146,158,178,0.95)'); g.addColorStop(1, 'rgba(176,186,201,0.92)');
       rect(c, g, 0, 0, CW, CH);
-      c.strokeStyle = 'rgba(90,100,120,0.07)'; c.lineWidth = 30; c.lineCap = 'round';
+      nib(c, 'rgba(90,100,120,0.07)', 30); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < L.length; i++) { s = L[i]; x = wrapX(s.x, t, 6); c.moveTo(x, s.y); c.lineTo(x + s.len, s.y + 10); }
       c.stroke();
@@ -435,7 +435,7 @@
       g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#a6acb5'); g.addColorStop(1, '#b9bec5');
       rect(c, g, 0, 0, CW, CH);
-      c.strokeStyle = 'rgba(255,255,255,0.05)'; c.lineWidth = 20;
+      nib(c, 'rgba(255,255,255,0.05)', 20);
       c.beginPath();
       for (i = 0; i < L.length; i++) { c.moveTo(0, L[i].y); c.lineTo(CW, L[i].y + 6); }
       c.stroke();
@@ -458,7 +458,7 @@
         }
         c.fill();
       } else {
-        c.strokeStyle = 'rgba(205,215,230,0.5)'; c.lineWidth = 1.3;
+        nib(c, 'rgba(205,215,230,0.5)', 1.3);
         c.beginPath();
         for (i = 0; i < n; i++) {
           s = D[i];
@@ -661,16 +661,16 @@
       }
       c.fill();
       var T4 = B.st;
-      c.strokeStyle = 'rgba(214,58,52,0.35)'; c.lineWidth = 1;
+      nib(c, 'rgba(214,58,52,0.35)', 1);
       c.beginPath();
       for (i4 = 0; i4 < T4.length; i4 += 4) { c.moveTo(x + T4[i4], y + T4[i4 + 1]); c.lineTo(x + T4[i4 + 2], y + T4[i4 + 3]); }
       c.stroke();
-      c.strokeStyle = '#b8362f'; c.lineWidth = 1.5;
+      nib(c, '#b8362f', 1.5);
       pen(c, x + Q[0], y + Q[1]); c.lineTo(x + Q[2], y + Q[3]); c.lineTo(x + Q[4], y + Q[5]); c.lineTo(x + Q[6], y + Q[7]); c.closePath(); c.stroke();
       /* a cushion at the top, to lie back on */
       c.fillStyle = '#f2d36b';
       GG.roundRect(c, x - 20, y - H2 - 2, 40, 13, 6); c.fill();
-      c.strokeStyle = 'rgba(150,110,30,0.6)'; c.lineWidth = 1.2; c.stroke();
+      nib(c, 'rgba(150,110,30,0.6)', 1.2); c.stroke();
       if (!this.dark() && !this.doneNow()) {
         var t = (GG.Time && GG.Time.minutes || 0), bob = Math.sin(t * 0.6) * 3, ux = x, uy = y - H2 - 26 + bob;
         c.fillStyle = 'rgba(70,90,120,0.25)';
@@ -680,7 +680,7 @@
         c.arc(ux + 1, uy - 2, 8, Math.PI * 1.1, Math.PI * 1.95);
         c.arc(ux + 8, uy + 2, 6, Math.PI * 1.4, Math.PI * 0.35);
         shut(c);
-        c.strokeStyle = 'rgba(90,120,170,0.7)'; c.lineWidth = 1.3; c.stroke();
+        nib(c, 'rgba(90,120,170,0.7)', 1.3); c.stroke();
       }
     },
 
@@ -867,7 +867,7 @@
       drawSky(c, v.kind, v.seed, t, v.h, v.wet, v.snowy);
       if (v.stage === 'done' || v.stage === 'seen') {
         var lab = CLOUDS[v.kind].name;
-        c.font = '900 16px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        cfont(c, '900 16px system-ui, sans-serif');
         var tw = c.measureText(lab).width + 24;
         c.fillStyle = 'rgba(30,40,60,0.8)'; GG.roundRect(c, CW / 2 - tw / 2, 14, tw, 28, 12); c.fill();
         c.fillStyle = '#fff'; c.fillText(lab, CW / 2, 28.5);

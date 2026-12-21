@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the mirror puzzle */
@@ -190,8 +190,8 @@
         rect(c, '#6e4e30', -1, -20, 2, 7);
         rect(c, '#f6f2e4', -16, -42, 32, 23);
         rect(c, '#8a6a48', -15, -27, 14, 7);
-        c.strokeStyle = '#4a7a2a'; c.lineWidth = 0.9; pen(c, -8, -27); c.lineTo(-8, -37); c.stroke();
-        c.strokeStyle = '#e8d8b0'; c.lineWidth = 0.6; pen(c, -8, -27); c.lineTo(-11, -22); c.moveTo(-8, -27); c.lineTo(-5, -22); c.stroke();
+        nib(c, '#4a7a2a', 0.9); sline(c, -8, -27, -8, -37);
+        nib(c, '#e8d8b0', 0.6); pen(c, -8, -27); c.lineTo(-11, -22); c.moveTo(-8, -27); c.lineTo(-5, -22); c.stroke();
         c.fillStyle = '#5aa04a'; ell(c, -10.5, -31, 2.6, 1, -0.5); ell(c, -5.5, -33, 2.6, 1, 0.5);
         c.fillStyle = '#e8608a'; ell(c, -8, -38, 2.6, 2.4);
         c.fillStyle = '#e8608a'; ell(c, 4, -33, 6, 3, -0.5); ell(c, 12, -33, 6, 3, 0.5);
@@ -346,7 +346,7 @@
       /* the board the picture is on */
       rect(c, '#f6f0dc', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.12)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
-      c.strokeStyle = '#c8b48a'; c.lineWidth = 2; pen(c, 300, 24); c.lineTo(300, CH - 24); c.stroke();
+      nib(c, '#c8b48a', 2); sline(c, 300, 24, 300, CH - 24);
       plant(c);
       closeUp(c);
       c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -400,11 +400,11 @@
       pen(c, 156 + r[0], 294 + r[1]); c.quadraticCurveTo(156 + r[2], 294 + r[3], 156 + r[4], 294 + r[5]); c.stroke();
     });
     /* the stem */
-    c.strokeStyle = '#4a8a2a'; c.lineWidth = 8; pen(c, 156, 292); c.quadraticCurveTo(150, 200, 156, 120); c.stroke();
+    nib(c, '#4a8a2a', 8); pen(c, 156, 292); c.quadraticCurveTo(150, 200, 156, 120); c.stroke();
     /* the leaves */
     [[108, 226, -0.45, 42, 15], [204, 196, 0.45, 42, 15], [116, 168, -0.5, 30, 11]].forEach(function (L) {
       c.fillStyle = '#5aa04a'; ell(c, L[0], L[1], L[3], L[4], L[2]);
-      c.strokeStyle = '#3a7a2a'; c.lineWidth = 1.5; pen(c, L[0] - Math.cos(L[2]) * L[3] * 0.9, L[1] - Math.sin(L[2]) * L[3] * 0.9); c.lineTo(L[0] + Math.cos(L[2]) * L[3] * 0.9, L[1] + Math.sin(L[2]) * L[3] * 0.9); c.stroke();
+      nib(c, '#3a7a2a', 1.5); sline(c, L[0] - Math.cos(L[2]) * L[3] * 0.9, L[1] - Math.sin(L[2]) * L[3] * 0.9, L[0] + Math.cos(L[2]) * L[3] * 0.9, L[1] + Math.sin(L[2]) * L[3] * 0.9);
     });
     /* the flower */
     for (i = 0; i < 6; i++) { var a = i * TAU / 6; c.fillStyle = '#e8608a'; ell(c, 156 + Math.cos(a) * 20, 92 + Math.sin(a) * 18, 16, 10, a); }
@@ -421,7 +421,7 @@
     rect(c, '#4a8a2a', 434, 270, 12, 100);
     c.fillStyle = '#6aaa3a'; ell(c, 440, 272, 40, 14);
     /* the anthers, on their thin stalks */
-    c.strokeStyle = '#d8c070'; c.lineWidth = 3;
+    nib(c, '#d8c070', 3);
     pen(c, 428, 262); c.quadraticCurveTo(404, 200, 392, 146); c.moveTo(452, 262); c.quadraticCurveTo(476, 200, 488, 146); c.stroke();
     c.fillStyle = '#e8a020'; ell(c, 392, 138, 12, 8); ell(c, 488, 138, 12, 8);
     c.fillStyle = '#f8d040'; for (var i = 0; i < 6; i++) { ell(c, 386 + (i % 3) * 5, 134 + (i > 2 ? 6 : 0), 1.6, 1.6); ell(c, 482 + (i % 3) * 5, 134 + (i > 2 ? 6 : 0), 1.6, 1.6); }
@@ -435,7 +435,7 @@
   /* an outline round a part, and its name beside it */
   function mark(c, p, col, name) {
     var L = AT[p], e = L[0];
-    c.strokeStyle = col; c.lineWidth = 4;
+    nib(c, col, 4);
     L.forEach(function (q) { c.beginPath(); c.ellipse(q[0], q[1], q[2] + 3, q[3] + 3, q[4], 0, TAU); c.stroke(); });
     var tx = e[0], ty = e[1] - e[3] - 14;
     if (p === 'roots') ty = e[1] + 4;

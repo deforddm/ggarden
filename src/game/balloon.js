@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the density tower (615 garden frames) */
@@ -164,8 +164,8 @@
         rect(c, '#c8433a', -14, -38, 12, 13); c.fillRect(-17, -38, 3, 9); c.fillRect(-2, -38, 3, 9);
         c.fillStyle = 'rgba(255,255,255,0.25)'; for (var k = 0; k < 3; k++) c.fillRect(-13 + k * 4, -36, 1, 10);
         /* the balloon on its string */
-        c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 0.6;
-        pen(c, 8, -39); c.lineTo(8, -24); c.stroke();
+        nib(c, 'rgba(80,60,40,0.7)', 0.6);
+        sline(c, 8, -39, 8, -24);
         c.fillStyle = '#e8508a'; ell(c, 8, -30, 6, 7);
         c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, 6, -33, 1.6, 2.2);
         c.fillStyle = '#c83a70'; pen(c, 8, -23.4); c.lineTo(6.6, -21.6); c.lineTo(9.4, -21.6); shut(c);
@@ -383,7 +383,7 @@
   /* a balloon on its string; minus signs once it has its charge */
   function drawBalloon(c, x, y, minus, col, tilt, hung) {
     c.save(); c.translate(x, y); c.rotate((tilt || 0) + (hung ? Math.PI : 0));
-    c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 1.5;
+    nib(c, 'rgba(80,60,40,0.7)', 1.5);
     if (!hung) {
       pen(c, 0, 38); c.quadraticCurveTo(6, 62, -2, 90); c.stroke();
       /* a hand holding the string */
@@ -418,7 +418,7 @@
       rect(c, '#7aa0b8', 420, 318, 70, 18);
       rect(c, '#8cc4f0', 424, 318, 62, 4);
       var bend = (k >= 0 ? e : 0) * 34;
-      c.strokeStyle = '#5aa8e6'; c.lineWidth = 4; c.lineCap = 'round';
+      nib(c, '#5aa8e6', 4); c.lineCap = 'round';
       pen(c, 455, 122); c.quadraticCurveTo(455 - bend * 1.6, 220, 455 - bend * 0.4, 318); c.stroke();
     } else if (id === 'can') {
       /* an empty can lying on its side, seen end on, rolling towards the balloon */
@@ -431,9 +431,9 @@
     } else if (id === 'balloon') {
       /* the second balloon hangs from a hook and swings away */
       var sw = (k >= 0 ? e : 0) * 0.55;
-      c.strokeStyle = '#7a5434'; c.lineWidth = 3; pen(c, 452, 58); c.lineTo(488, 58); c.moveTo(470, 58); c.lineTo(470, 64); c.stroke();
+      nib(c, '#7a5434', 3); pen(c, 452, 58); c.lineTo(488, 58); c.moveTo(470, 58); c.lineTo(470, 64); c.stroke();
       c.save(); c.translate(470, 64); c.rotate(-sw);
-      c.strokeStyle = 'rgba(80,60,40,0.7)'; c.lineWidth = 1.5; pen(c, 0, 0); c.lineTo(0, 110); c.stroke();
+      nib(c, 'rgba(80,60,40,0.7)', 1.5); sline(c, 0, 0, 0, 110);
       c.restore();
       drawBalloon(c, 470 + Math.sin(sw) * 146, 64 + Math.cos(sw) * 146, 1, '#6a8ae8', -sw, true);
     }

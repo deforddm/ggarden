@@ -13,7 +13,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
 
@@ -74,8 +74,8 @@
     c.fillRect(x - HALF - 1, front, HALF * 2 + 2, y - front);
     c.fillStyle = '#c48d58';
     c.fillRect(x - HALF - 1, front, HALF * 2 + 2, 1.5);
-    c.strokeStyle = 'rgba(80,45,20,0.45)'; c.lineWidth = 0.6;
-    pen(c, x - HALF + 4, front + 3.5); c.lineTo(x + HALF - 6, front + 3.5); c.stroke();
+    nib(c, 'rgba(80,45,20,0.45)', 0.6);
+    sline(c, x - HALF + 4, front + 3.5, x + HALF - 6, front + 3.5);
     c.fillStyle = '#6e4626';
     pen(c, x - HALF + 2.2, front + 3); c.ellipse(x - HALF + 1.5, front + 3, 0.7, 0.7, 0, 0, TAU);
     c.moveTo(x + HALF + 0.2, front + 3); c.ellipse(x + HALF - 0.5, front + 3, 0.7, 0.7, 0, 0, TAU); c.fill();
@@ -84,7 +84,7 @@
       var kx = x + HALF - 5, ky = front - 1;
       rect(c, '#d9c29a', kx - 0.6, ky - 9, 1.2, 9);
       rect(c, '#fff8e6', kx - 3.6, ky - 15, 7.2, 7);
-      c.strokeStyle = 'rgba(120,90,50,0.6)'; c.lineWidth = 0.5; c.strokeRect(kx - 3.6, ky - 15, 7.2, 7);
+      nib(c, 'rgba(120,90,50,0.6)', 0.5); c.strokeRect(kx - 3.6, ky - 15, 7.2, 7);
       tinyIcon(c, def, kx, ky - 11.5, 2.4);
     }
   }
@@ -523,8 +523,8 @@
         var f = (g - 0.12) / 0.3, h = 2 + f * 6;
         for (k = -1; k <= 1; k++) {
           var sx = x + k * 9, sway = world ? Math.sin(t * 1.6 + k * 2 + i) * 0.6 : 0;
-          c.strokeStyle = '#6aa63e'; c.lineWidth = 1;
-          pen(c, sx, y + 1); c.lineTo(sx + sway, y + 1 - h); c.stroke();
+          nib(c, '#6aa63e', 1);
+          sline(c, sx, y + 1, sx + sway, y + 1 - h);
           c.fillStyle = '#8fcf5a';
           ell(c, sx + sway - 1.8 - f, y + 1 - h, 1.8 + f, 1.1 + f * 0.4, -0.4);
           ell(c, sx + sway + 1.8 + f, y + 1 - h, 1.8 + f, 1.1 + f * 0.4, 0.4);

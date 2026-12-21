@@ -34,7 +34,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the circuit symbols */
@@ -156,11 +156,11 @@
         rect(c, '#c0392b', -18, -26, 16, 12);
         c.fillStyle = '#f4ead8'; ell(c, -10, -26, 8, 2.6);
         rect(c, '#e8c070', -11, -27, 1, 1); c.fillRect(-18, -19, 16, 1.2);
-        c.strokeStyle = '#6a5030'; c.lineWidth = 0.9; pen(c, -4, -34); c.lineTo(-9, -28); c.stroke();
-        c.strokeStyle = '#555'; c.lineWidth = 0.7; pen(c, 12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
+        nib(c, '#6a5030', 0.9); sline(c, -4, -34, -9, -28);
+        nib(c, '#555', 0.7); pen(c, 12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
         rect(c, '#3a4a5a', 10, -36, 8, 11);
         rect(c, '#7ad07a', 12, -31, 4, 4);
-        c.strokeStyle = 'rgba(80,80,120,0.45)'; c.lineWidth = 0.6;
+        nib(c, 'rgba(80,80,120,0.45)', 0.6);
         for (var r = 4; r <= 10; r += 3) { c.beginPath(); c.arc(-10, -28, r, -1.2, -0.2); c.stroke(); }
       }
       this._spr = cv;
@@ -189,44 +189,44 @@
       /* rings of sound spreading from the drum, bigger and stronger for harder hits */
       for (i = 0; i < 3; i++) {
         var rp = (ph + i / 3) % 1, rr = 30 + rp * 520, ra = (1 - rp) * 0.55 * clamp(P.h, 0, 1.3) * (P.box > 0.5 ? 0.4 : 1);
-        c.strokeStyle = 'rgba(70,110,200,' + ra.toFixed(3) + ')'; c.lineWidth = 2 + 3 * P.h;
+        nib(c, 'rgba(70,110,200,' + ra.toFixed(3) + ')', 2 + 3 * P.h);
         c.beginPath(); c.arc(DX, DY - 30, rr, -1.1, 1.1); c.stroke();
       }
       /* the drum on its stand */
       rect(c, '#6a5040', DX - 4, DY + 30, 8, FLOOR - DY - 30); c.fillRect(DX - 30, FLOOR - 6, 60, 6);
       rect(c, '#c0392b', DX - 46, DY - 30, 92, 60);
       rect(c, '#e8c070', DX - 46, DY - 30, 92, 6); c.fillRect(DX - 46, DY + 24, 92, 6);
-      c.strokeStyle = '#e8c070'; c.lineWidth = 2;
-      for (i = 0; i < 4; i++) { pen(c, DX - 40 + i * 26, DY - 24); c.lineTo(DX - 27 + i * 26, DY + 24); c.stroke(); }
+      nib(c, '#e8c070', 2);
+      for (i = 0; i < 4; i++) { sline(c, DX - 40 + i * 26, DY - 24, DX - 27 + i * 26, DY + 24); }
       c.fillStyle = '#f4ead8'; ell(c, DX, DY - 30, 46, 10 - (hit ? 3 * P.h : 0));
       /* the stick, red once swapped */
       var sa = hit ? 0.15 : -0.5 - 0.35 * P.h;
       c.save(); c.translate(DX + 70, DY - 80); c.rotate(sa);
-      c.strokeStyle = P.red > 0.5 ? '#c0392b' : '#b08a5a'; c.lineWidth = 6; c.lineCap = 'round';
-      pen(c, 0, 0); c.lineTo(-58, 46); c.stroke();
+      nib(c, P.red > 0.5 ? '#c0392b' : '#b08a5a', 6); c.lineCap = 'round';
+      sline(c, 0, 0, -58, 46);
       c.fillStyle = P.red > 0.5 ? '#8a1a1a' : '#8a6440'; ell(c, -60, 48, 7, 7);
       c.restore();
       /* the cardboard box, coming down over the drum */
       if (P.box > 0) {
         var by = DY - 50 - (1 - P.box) * 170;
         rect(c, '#c89a5a', DX - 56, by, 112, FLOOR - 6 - by > 0 ? Math.min(140, FLOOR - 6 - by) : 0);
-        c.strokeStyle = '#8a6430'; c.lineWidth = 2; c.strokeRect(DX - 56, by, 112, Math.min(140, FLOOR - 6 - by));
-        pen(c, DX - 56, by + 20); c.lineTo(DX + 56, by + 20); c.stroke();
+        nib(c, '#8a6430', 2); c.strokeRect(DX - 56, by, 112, Math.min(140, FLOOR - 6 - by));
+        sline(c, DX - 56, by + 20, DX + 56, by + 20);
       }
       /* the sound meter on its tripod, with its bar */
       var mx = Math.round(P.m);
-      c.strokeStyle = '#555'; c.lineWidth = 3;
+      nib(c, '#555', 3);
       pen(c, mx - 22, FLOOR); c.lineTo(mx, DY - 10); c.lineTo(mx + 22, FLOOR); c.moveTo(mx, FLOOR); c.lineTo(mx, DY - 10); c.stroke();
       c.fillStyle = '#3a4a5a'; GG.roundRect(c, mx - 30, DY - 130, 60, 120, 8); c.fill();
       rect(c, '#1a2430', mx - 18, DY - 118, 36, 96);
       var bh = 92 * L * (hit ? 1 : 0.85), bh0 = 92 * L0;
       rect(c, L > 0.66 ? '#e05a3a' : L > 0.33 ? '#e0b03a' : '#6ac06a', mx - 15, DY - 24 - bh, 30, bh);
-      if (t >= 0) { c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 2; c.setLineDash ? c.setLineDash([4, 3]) : 0; pen(c, mx - 18, DY - 24 - bh0); c.lineTo(mx + 18, DY - 24 - bh0); c.stroke(); if (c.setLineDash) c.setLineDash([]); }
-      c.fillStyle = '#e8eef4'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (t >= 0) { nib(c, 'rgba(255,255,255,0.8)', 2); c.setLineDash ? c.setLineDash([4, 3]) : 0; sline(c, mx - 18, DY - 24 - bh0, mx + 18, DY - 24 - bh0); if (c.setLineDash) c.setLineDash([]); }
+      c.fillStyle = '#e8eef4'; cfont(c, '800 15px Nunito, sans-serif');
       c.fillText('meter', mx, FLOOR + 22);
       c.fillText('drum', DX, FLOOR + 22);
       /* how far apart they are */
-      c.strokeStyle = 'rgba(90,70,50,0.6)'; c.lineWidth = 2; pen(c, DX + 50, FLOOR + 44); c.lineTo(mx - 30, FLOOR + 44); c.stroke();
+      nib(c, 'rgba(90,70,50,0.6)', 2); sline(c, DX + 50, FLOOR + 44, mx - 30, FLOOR + 44);
       c.fillStyle = 'rgba(90,70,50,0.8)'; c.font = '700 15px Nunito, sans-serif'; c.fillText('distance', (DX + 50 + mx - 30) / 2, FLOOR + 58);
       if (t >= 0 && f >= 1) {
         var said = this.got()[T.id], ok = said === T.ans, word = T.ans === 'louder' ? 'It sounded louder' : T.ans === 'quieter' ? 'It sounded quieter' : 'It sounded just the same';
@@ -236,7 +236,7 @@
       }
       /* the three tries along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';

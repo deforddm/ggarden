@@ -385,7 +385,20 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4'];   // (v1.146.0) and farW4, see GG.edgeRing
+  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a'];   // (v1.146.0) and farW4, see GG.edgeRing
+  /* v1.157.1: and farW5a, the farther ring again with the badlands, the
+     desert, the savanna, the tundra and the mountains allowed too, where the
+     newest tables (from the weather station on) stand. Those used to work
+     out up to 1600 of these answers in one moment of the title each. A spot
+     whose answer for farW2b is a place (or whose ground was allowed there
+     already) has just the same answer here, as only the kinds of ground
+     differ, so only the spots on the newly allowed ground are worked out */
+  function sameAs4(W, KN, k, x, y) {
+    var A = KN.farW2b, v = A ? A[k] : undefined;
+    if (v === undefined) return undefined;
+    if (v) return v;
+    return TB_OKB4[W.biomeAt(x, y)] ? null : undefined;
+  }
   /* v1.140.1: and the spots further out still, that the tables from the
      plant-parts table on search (to 2600 px, then the hills and snowy pine
      woods to 3400 px), each answered with the very rules and props a table
@@ -399,18 +412,19 @@
   GG.warmSpots = function (W, n, ms) {
     var H = W && W.HOUSE;
     if (!H || !W.props) return false;
-    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0;
+    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0, quick = 0;
     var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
     while (st.job < WARM_JOBS.length) {
       var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
-      var far = kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
+      var five = kind === 'farW5a', far = five || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
          made in a moment of their own, before its first answers */
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
       var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : far ? GG.fartherRing() : GG.farRing();
+      var okb = five ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined;
       if (!hadRing) { st.ring = st.job; return true; }
-      if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, far && kind !== 'farW2' ? TB_OKB4 : undefined); return true; }
+      if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, okb); return true; }
       var lo = 0, hi = R.n;
       if (kind === 'ringW') { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
       if (st.i < lo) st.i = lo;
@@ -419,15 +433,21 @@
         var k = st.i;
         if (L[k] !== undefined) continue;
         if (RB && RB[k] !== undefined && !TB_OKB[RB[k]]) continue;
-        if (done >= (far ? n * 3 : n) || (now && (done & 31) === 31 && now() - t0 > ms)) return true;
+        if (done >= (far ? n * 3 : n) || (now && (done & (five ? 7 : 31)) === (five ? 7 : 31) && now() - t0 > ms)) return true;
         var x, y, bm;
         if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; bm = ringBm(W, k); }
         else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; bm = placeBm(W, x, y); }
         /* (v1.146.1) a spot past the edge of the world is ruled out in no
            time, so it does not count towards this moment's share */
         if (far && (x < edge || y < edge || x > W.W - edge || y > W.H - edge)) { L[k] = null; continue; }
+        if (five) {
+          /* a look at the ground counts as half an answer towards this moment's share */
+          quick++;
+          if (done + (quick >> 1) >= n * 3 || (now && (quick & 63) === 63 && now() - t0 > ms)) return true;
+          var s4 = sameAs4(W, KN, k, x, y); if (s4 !== undefined) { L[k] = s4; continue; }
+        }
         done++;
-        if (!still) still = kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, TB_OKB4) : GG.spotStillFn(W, true);
+        if (!still) still = kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, okb) : GG.spotStillFn(W, true);
         L[k] = still(x, y, bm);
       }
       st.job++; st.i = -1;
@@ -591,6 +611,7 @@
           if (zx < 240 || zy < 240 || zx > W.W - 240 || zy > W.H - 240) { L5[q5] = null; continue; }
           if (!GG.clearOf(others, zx, zy)) continue;
           var un6 = L5[q5];
+          if (un6 === undefined && r5 === 0) un6 = L5[q5] = sameAs4(W, KN, q5, zx, zy);
           if (un6 === undefined) un6 = L5[q5] = still5(zx, zy, function () { return W.biomeAt(zx, zy); });
           if (un6) { found = { x: zx, y: zy }; under = un6; }
         }
@@ -649,7 +670,12 @@
        before) */
     pen: function (c, x, y) { c.beginPath(); c.moveTo(x, y); },
     shut: function (c) { c.closePath(); c.fill(); },
-    rect: function (c, f, x, y, w, h) { c.fillStyle = f; c.fillRect(x, y, w, h); }
+    rect: function (c, f, x, y, w, h) { c.fillStyle = f; c.fillRect(x, y, w, h); },
+    /* v1.157.1: and three more: set the pen's colour and width; draw one
+       straight line; set a font, with the words centred on the point */
+    nib: function (c, s, w) { c.strokeStyle = s; c.lineWidth = w; },
+    sline: function (c, x0, y0, x1, y1) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); },
+    cfont: function (c, f) { c.font = f; c.textAlign = 'center'; c.textBaseline = 'middle'; }
   };
   GG.tableBase = function (T, o) {
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;

@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the washing line */
@@ -112,10 +112,10 @@
   function drawSymbol(c, id, x, y, w, col) {
     c.save();
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 4; c.lineCap = 'round';
-    function wire(a, b) { pen(c, a, y); c.lineTo(b, y); c.stroke(); }
+    function wire(a, b) { sline(c, a, y, b, y); }
     function cell(cx) {
-      c.lineWidth = 4; pen(c, cx - 8, y - 34); c.lineTo(cx - 8, y + 34); c.stroke();
-      c.lineWidth = 10; pen(c, cx + 8, y - 17); c.lineTo(cx + 8, y + 17); c.stroke();
+      c.lineWidth = 4; sline(c, cx - 8, y - 34, cx - 8, y + 34);
+      c.lineWidth = 10; sline(c, cx + 8, y - 17, cx + 8, y + 17);
       c.lineWidth = 4;
     }
     if (id === 'cell') { wire(x - w, x - 8); wire(x + 8, x + w); cell(x); }
@@ -132,12 +132,12 @@
     } else if (id === 'motor') {
       wire(x - w, x - 34); wire(x + 34, x + w);
       c.beginPath(); c.arc(x, y, 34, 0, TAU); c.stroke();
-      c.font = '800 40px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M', x, y + 2);
+      cfont(c, '800 40px Nunito, sans-serif'); c.fillText('M', x, y + 2);
     } else if (id === 'open' || id === 'closed') {
       wire(x - w, x - 30); wire(x + 30, x + w);
       ell(c, x - 30, y, 5, 5); ell(c, x + 30, y, 5, 5);
       var a = id === 'open' ? -0.5 : 0;
-      pen(c, x - 30, y); c.lineTo(x - 30 + 62 * Math.cos(a), y + 62 * Math.sin(a)); c.stroke();
+      sline(c, x - 30, y, x - 30 + 62 * Math.cos(a), y + 62 * Math.sin(a));
     }
     c.restore();
   }
@@ -149,7 +149,7 @@
       c.fillStyle = '#2a2a2a'; GG.roundRect(c, cx - 36, cy - 12, 66, 24, 5); c.fill();
       c.fillStyle = '#d8a030'; GG.roundRect(c, cx + 8, cy - 12, 22, 24, 5); c.fill(); c.fillRect(cx + 8, cy - 12, 8, 24);
       rect(c, '#b0b0b8', cx + 30, cy - 5, 5, 10); c.fillRect(cx - 38, cy - 9, 3, 18);
-      c.fillStyle = '#fff'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('+', cx + 24, cy);
+      c.fillStyle = '#fff'; cfont(c, '800 13px Nunito, sans-serif'); c.fillText('+', cx + 24, cy);
     }
     if (id === 'cell') aa(x, y);
     else if (id === 'battery') {
@@ -176,7 +176,7 @@
       c.fillStyle = '#c8a070'; GG.roundRect(c, x - 44, y + 4, 88, 16, 4); c.fill();
       rect(c, '#b0b0b8', x - 34, y - 6, 10, 12); c.fillRect(x + 24, y - 6, 10, 12);
       var a = id === 'open' ? -0.7 : 0;
-      c.strokeStyle = '#9098a8'; c.lineWidth = 6; pen(c, x - 29, y - 2); c.lineTo(x - 29 + 62 * Math.cos(a), y - 2 + 62 * Math.sin(a)); c.stroke();
+      nib(c, '#9098a8', 6); sline(c, x - 29, y - 2, x - 29 + 62 * Math.cos(a), y - 2 + 62 * Math.sin(a));
       c.fillStyle = '#222'; ell(c, x - 29 + 66 * Math.cos(a), y - 2 + 66 * Math.sin(a), 5, 5);
     }
     c.restore();
@@ -205,10 +205,10 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
         rect(c, '#f8f6ee', -16, -42, 26, 28);
-        c.strokeStyle = 'rgba(120,150,200,0.35)'; c.lineWidth = 0.4;
-        for (var g = -14; g < 10; g += 4) { pen(c, g, -42); c.lineTo(g, -14); c.stroke(); }
-        for (var h = -40; h < -14; h += 4) { pen(c, -16, h); c.lineTo(10, h); c.stroke(); }
-        c.strokeStyle = '#2a3a5a'; c.lineWidth = 0.9;
+        nib(c, 'rgba(120,150,200,0.35)', 0.4);
+        for (var g = -14; g < 10; g += 4) { sline(c, g, -42, g, -14); }
+        for (var h = -40; h < -14; h += 4) { sline(c, -16, h, 10, h); }
+        nib(c, '#2a3a5a', 0.9);
         pen(c, -13, -28); c.lineTo(-6, -28); c.moveTo(0, -28); c.lineTo(7, -28); c.stroke();
         c.beginPath(); c.arc(-3, -28, 3, 0, TAU); c.stroke();
         pen(c, -5, -30); c.lineTo(-1, -26); c.moveTo(-1, -30); c.lineTo(-5, -26); c.stroke();
@@ -238,30 +238,30 @@
       var f = t < 0 ? 0 : ease(t / RUN), said = this.got()[S.id], ok = said === S.id;
       /* the squared paper with the symbol on it */
       rect(c, '#fbfaf4', 20, 40, 330, 250);
-      c.strokeStyle = 'rgba(110,150,210,0.25)'; c.lineWidth = 1;
-      for (i = 30; i < 350; i += 20) { pen(c, i, 40); c.lineTo(i, 290); c.stroke(); }
-      for (i = 50; i < 290; i += 20) { pen(c, 20, i); c.lineTo(350, i); c.stroke(); }
-      c.strokeStyle = '#a89a80'; c.lineWidth = 2; c.strokeRect(20, 40, 330, 250);
+      nib(c, 'rgba(110,150,210,0.25)', 1);
+      for (i = 30; i < 350; i += 20) { sline(c, i, 40, i, 290); }
+      for (i = 50; i < 290; i += 20) { sline(c, 20, i, 350, i); }
+      nib(c, '#a89a80', 2); c.strokeRect(20, 40, 330, 250);
       drawSymbol(c, S.id, 185, 160, 130, t >= 0 && f >= 1 ? (ok ? '#2a6a2a' : '#2a3a5a') : '#2a3a5a');
       /* the tray: the real part appears once she has said */
       c.fillStyle = '#b89870'; GG.roundRect(c, 370, 60, 210, 210, 14); c.fill();
       c.fillStyle = '#d8c0a0'; GG.roundRect(c, 380, 70, 190, 190, 10); c.fill();
       if (t >= 0) {
         c.save(); c.globalAlpha = f; drawReal(c, S.id, 475, 160); c.restore();
-        c.fillStyle = 'rgba(58,58,40,' + f + ')'; c.font = '800 20px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = 'rgba(58,58,40,' + f + ')'; cfont(c, '800 20px Nunito, sans-serif');
         c.fillText(S.name, 475, 236, 180);
       } else {
-        c.fillStyle = 'rgba(90,70,50,0.55)'; c.font = '800 44px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 475, 160);
+        c.fillStyle = 'rgba(90,70,50,0.55)'; cfont(c, '800 44px Nunito, sans-serif'); c.fillText('?', 475, 160);
       }
       /* what she said, under the paper */
       if (t >= 0 && said) {
         var P2 = partOf(said);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText('You said: ' + (P2 ? P2.name : said) + (ok ? '  \u2713' : '  \u2717'), 185, 320, 320);
       }
       /* the four symbols along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 78 + i * 148, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === S ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';

@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the gear train */
@@ -180,7 +180,7 @@
         rect(c, '#6a6e74', -0.8, -50, 1.6, 4);
         c.fillStyle = '#9aa0a8'; ell(c, 0, -43, 4.2, 4.2);
         c.fillStyle = '#5a5e62'; ell(c, 0, -43, 1.3, 1.3);
-        c.strokeStyle = '#c8a46a'; c.lineWidth = 1.1;
+        nib(c, '#c8a46a', 1.1);
         pen(c, -4.2, -43); c.lineTo(-4.2, -18); c.moveTo(4.2, -43); c.lineTo(4.2, -6); c.stroke();
         rect(c, '#d04a2a', 3, -8, 2.6, 4);
         rect(c, '#b8864e', -13, -18, 18, 16);
@@ -222,11 +222,11 @@
       var crx = L.cx - CRATEW / 2;
       rect(c, '#b8864e', crx, cTop, CRATEW, CRATEH);
       rect(c, '#9a6c3a', crx, cTop + 18, CRATEW, 4); c.fillRect(crx, cTop + 38, CRATEW, 4);
-      c.strokeStyle = '#7a5430'; c.lineWidth = 2; c.strokeRect(crx, cTop, CRATEW, CRATEH);
+      nib(c, '#7a5430', 2); c.strokeRect(crx, cTop, CRATEW, CRATEH);
       /* flowerpots in the crate */
       for (i = 0; i < 4; i++) { c.fillStyle = '#c8643a'; var px = crx + 8 + i * 24; pen(c, px, cTop - 14); c.lineTo(px + 18, cTop - 14); c.lineTo(px + 15, cTop); c.lineTo(px + 3, cTop); shut(c); rect(c, '#a84e2a', px - 1, cTop - 16, 20, 3); }
       /* ropes from the crate's corners up to its hook */
-      c.strokeStyle = '#8a6a40'; c.lineWidth = 2;
+      nib(c, '#8a6a40', 2);
       pen(c, crx + 6, cTop - 2); c.lineTo(L.cx, bY + (n === 1 ? 8 : 24)); c.lineTo(crx + CRATEW - 6, cTop - 2); c.stroke();
       /* the wheels: on the beam, and in the block that goes up with the crate */
       var topY = BEAMY + 8 + L.r;
@@ -244,15 +244,15 @@
       /* the rope: up and down between the wheels, over each wheel on the beam
          and under each one that goes up with the crate, then down to her hand */
       var fx = L.free, handY0 = topY + 30, handY = handY0 + pulled;
-      c.strokeStyle = '#c8a46a'; c.lineWidth = 3; c.lineCap = 'round';
-      for (i = 0; i < n; i++) { pen(c, L.xs[i], i === 0 && L.anchor ? BEAMY - 4 : topY); c.lineTo(L.xs[i], n === 1 ? bY + 8 : bY); c.stroke(); }
+      nib(c, '#c8a46a', 3); c.lineCap = 'round';
+      for (i = 0; i < n; i++) { sline(c, L.xs[i], i === 0 && L.anchor ? BEAMY - 4 : topY, L.xs[i], n === 1 ? bY + 8 : bY); }
       for (i = 0; i < L.wh.length; i++) {
         var w2 = L.wh[i];
         c.beginPath();
         if (w2.top) c.arc(w2.x, topY, L.r, Math.PI, TAU); else c.arc(w2.x, bY, L.r, 0, Math.PI);
         c.stroke();
       }
-      pen(c, fx, topY); c.lineTo(fx, handY); c.stroke();
+      sline(c, fx, topY, fx, handY);
       /* a coloured tag on the rope every metre: one more comes over the wheel for each metre she pulls */
       var TAGS = ['#d04a2a', '#e8a030', '#4a90c8', '#8a5ac0'];
       for (i = 1; i <= 4; i++) {
@@ -308,27 +308,27 @@
   /* a pulley wheel with its groove and spokes, turned to angle a */
   function wheel(c, x, y, r, low, a) {
     c.fillStyle = low ? '#8a9098' : '#9aa0a8'; ell(c, x, y, r, r);
-    c.strokeStyle = '#5a5e62'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.stroke();
+    nib(c, '#5a5e62', 2); c.beginPath(); c.arc(x, y, r - 3, 0, TAU); c.stroke();
     c.lineWidth = 1.5;
-    for (var i = 0; i < 3; i++) { var b = a + i * TAU / 3; pen(c, x, y); c.lineTo(x + Math.cos(b) * (r - 4), y + Math.sin(b) * (r - 4)); c.stroke(); }
+    for (var i = 0; i < 3; i++) { var b = a + i * TAU / 3; sline(c, x, y, x + Math.cos(b) * (r - 4), y + Math.sin(b) * (r - 4)); }
     c.fillStyle = '#4a4e52'; ell(c, x, y, 3, 3);
   }
   /* the force meter: a tube with a scale to 40 newtons and a pointer, its ring held in her hand */
   function meter(c, x, y, N) {
     var top = y, h = 50, w = 16;
     rect(c, '#e8eef2', x - w / 2, top, w, h);
-    c.strokeStyle = '#6a7680'; c.lineWidth = 1.5; c.strokeRect(x - w / 2, top, w, h);
+    nib(c, '#6a7680', 1.5); c.strokeRect(x - w / 2, top, w, h);
     c.fillStyle = '#4a5660';
     for (var i = 0; i <= 4; i++) c.fillRect(x - w / 2, top + 5 + i * 10, i % 2 ? 4 : 7, 1.2);
     if (N >= 0) { rect(c, '#d04a2a', x - w / 2 + 1, top + 5 + (N / LOAD) * 40 - 1.5, w - 2, 3); }
     /* the ring and the hand holding it */
-    c.strokeStyle = '#6a7680'; c.lineWidth = 2.5; c.beginPath(); c.arc(x, top + h + 8, 7, 0, TAU); c.stroke();
+    nib(c, '#6a7680', 2.5); c.beginPath(); c.arc(x, top + h + 8, 7, 0, TAU); c.stroke();
     c.fillStyle = '#f2c8a0'; ell(c, x, top + h + 16, 11, 8);
     rect(c, '#e0b088', x - 10, top + h + 18, 20, 3);
   }
   function arrow(c, x, y, dx, dy, col) {
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 4; c.lineCap = 'round';
-    pen(c, x - dx * 18, y - dy * 18); c.lineTo(x + dx * 12, y + dy * 12); c.stroke();
+    sline(c, x - dx * 18, y - dy * 18, x + dx * 12, y + dy * 12);
     pen(c, x + dx * 22 , y + dy * 22); c.lineTo(x + dy * 8 + dx * 10, y + dx * 8 + dy * 10); c.lineTo(x - dy * 8 + dx * 10, y - dx * 8 + dy * 10); shut(c);
   }
   void PU;

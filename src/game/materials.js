@@ -39,7 +39,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the spinning globe */
@@ -135,11 +135,11 @@
     c.save(); c.clip();
     if (m === 'glass') {
       rect(c, 'rgba(190,230,250,0.55)', x0, y0, w, h);
-      c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 6;
-      for (i = 0; i < 3; i++) { pen(c, x0 + w * (0.15 + i * 0.3), y0 + h); c.lineTo(x0 + w * (0.35 + i * 0.3), y0); c.stroke(); }
+      nib(c, 'rgba(255,255,255,0.85)', 6);
+      for (i = 0; i < 3; i++) { sline(c, x0 + w * (0.15 + i * 0.3), y0 + h, x0 + w * (0.35 + i * 0.3), y0); }
     } else if (m === 'wood') {
       rect(c, '#b07a48', x0, y0, w, h);
-      c.strokeStyle = 'rgba(110,64,30,0.55)'; c.lineWidth = 2;
+      nib(c, 'rgba(110,64,30,0.55)', 2);
       for (i = 0; i < h; i += 9) { pen(c, x0, y0 + i); c.bezierCurveTo(x0 + w * 0.3, y0 + i + 5, x0 + w * 0.6, y0 + i - 5, x0 + w, y0 + i + 2); c.stroke(); }
     } else if (m === 'metal') {
       var g = c.createLinearGradient(x0, y0, x0 + w, y0 + h); g.addColorStop(0, '#d8dde2'); g.addColorStop(0.5, '#8a929a'); g.addColorStop(1, '#c0c6cc');
@@ -147,23 +147,23 @@
       rect(c, 'rgba(255,255,255,0.35)', x0, y0 + h * 0.2, w, h * 0.06);
     } else if (m === 'wool') {
       rect(c, '#d84a6a', x0, y0, w, h);
-      c.strokeStyle = 'rgba(255,220,230,0.6)'; c.lineWidth = 2.5;
+      nib(c, 'rgba(255,220,230,0.6)', 2.5);
       for (var yy = y0 + 6; yy < y0 + h; yy += 10) for (var xx = x0 + 4; xx < x0 + w; xx += 12) { pen(c, xx, yy); c.lineTo(xx + 5, yy + 6); c.lineTo(xx + 10, yy); c.stroke(); }
     } else if (m === 'paper') {
       rect(c, '#fbfbf6', x0, y0, w, h);
-      c.strokeStyle = 'rgba(120,150,200,0.45)'; c.lineWidth = 1.5;
-      for (i = 10; i < h; i += 14) { pen(c, x0, y0 + i); c.lineTo(x0 + w, y0 + i); c.stroke(); }
+      nib(c, 'rgba(120,150,200,0.45)', 1.5);
+      for (i = 10; i < h; i += 14) { sline(c, x0, y0 + i, x0 + w, y0 + i); }
     } else if (m === 'fabric') {
       rect(c, '#4a7ac8', x0, y0, w, h);
-      c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2; c.setLineDash([6, 5]);
-      for (i = 12; i < h; i += 22) { pen(c, x0, y0 + i); c.lineTo(x0 + w, y0 + i); c.stroke(); }
+      nib(c, 'rgba(255,255,255,0.35)', 2); c.setLineDash([6, 5]);
+      for (i = 12; i < h; i += 22) { sline(c, x0, y0 + i, x0 + w, y0 + i); }
       c.setLineDash([]);
     } else if (m === 'plastic') {
       rect(c, '#f4f4f0', x0, y0, w, h);
       c.fillStyle = 'rgba(255,255,255,0.9)'; ell(c, x0 + w * 0.3, y0 + h * 0.25, w * 0.18, h * 0.07, -0.3);
     } else if (m === 'foam') {
       rect(c, '#f4f2ea', x0, y0, w, h);
-      c.strokeStyle = 'rgba(170,165,150,0.6)'; c.lineWidth = 1.2;
+      nib(c, 'rgba(170,165,150,0.6)', 1.2);
       for (i = 0; i < 90; i++) { c.beginPath(); c.arc(x0 + (i * 53) % w, y0 + (i * 29) % h, 3 + (i % 4), 0, TAU); c.stroke(); }
     } else if (m === 'cotton') {
       rect(c, '#f0a8c8', x0, y0, w, h);
@@ -226,11 +226,11 @@
     var B = BOX, top = B.y + B.h + 10 - (B.h + 40) * clamp(f, 0, 1);
     extras(c, P.id, true);
     /* the outline, faint, of what is to be made */
-    c.save(); shape(c, P.id); c.fillStyle = 'rgba(255,255,255,0.35)'; c.fill(); c.setLineDash([7, 6]); c.strokeStyle = 'rgba(90,70,40,0.7)'; c.lineWidth = 2.5; c.stroke(); c.restore();
+    c.save(); shape(c, P.id); c.fillStyle = 'rgba(255,255,255,0.35)'; c.fill(); c.setLineDash([7, 6]); nib(c, 'rgba(90,70,40,0.7)', 2.5); c.stroke(); c.restore();
     if (m && f > 0) {
       c.save(); c.beginPath(); c.rect(B.x - 40, top, B.w + 80, B.h + 60); c.clip();
       shape(c, P.id); paint(c, m, B.x - 40, B.y - 30, B.w + 80, B.h + 60);
-      shape(c, P.id); c.strokeStyle = 'rgba(40,30,20,0.6)'; c.lineWidth = 2.5; c.stroke();
+      shape(c, P.id); nib(c, 'rgba(40,30,20,0.6)', 2.5); c.stroke();
       c.restore();
     }
     extras(c, P.id, false);
@@ -289,12 +289,12 @@
       if (t >= RUN && m) {
         var ok = m === P.opts[0];
         rect(c, 'rgba(255,255,255,0.94)', 170, 334, 260, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText((MATS[m] || '') + (ok ? '  \u2713' : '  \u2717'), 300, 351, 250);
       }
       /* the three jobs along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

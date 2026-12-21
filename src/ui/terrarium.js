@@ -3,7 +3,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var CW = 640, CH = 420;
   var AIR = { flutter: 1, hover: 1, dart: 1, drift: 1, glow: 1 };
@@ -643,7 +643,7 @@
         c.quadraticCurveTo(CW / 2, b.sand - 8, CW, b.sand + 10);
         c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
         // the waterline itself
-        c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
+        nib(c, 'rgba(255,255,255,0.55)', 2);
         pen(c, 0, b.waterTop + 2);
         for (var x = 0; x <= CW; x += 16) c.lineTo(x, b.waterTop + 2 + Math.sin(x * 0.06 + t * 1.6) * 1.8);
         c.stroke();
@@ -721,11 +721,11 @@
       c.quadraticCurveTo(CW / 2, b.ground[0] + 20, CW, b.ground[0] + 40);
       c.lineTo(CW, CH); c.lineTo(0, CH); shut(c);
       /* a few tufts of grass so it does not look bald */
-      c.strokeStyle = GG.shade(bg.ground2, -0.18); c.lineWidth = 2; c.lineCap = 'round';
+      nib(c, GG.shade(bg.ground2, -0.18), 2); c.lineCap = 'round';
       for (var q = 0; q < 26; q++) {
         var gx = (q * 137) % CW, gy = b.ground[0] + 14 + ((q * 53) % 90);
         var lean = Math.sin(t * 1.2 + q) * 3;
-        pen(c, gx, gy); c.lineTo(gx + lean, gy - 9); c.stroke();
+        sline(c, gx, gy, gx + lean, gy - 9);
       }
     },
 
@@ -797,7 +797,7 @@
           GG.BugArt.draw(c, def, pos.x, pos.y + bob, 3.5, m.face, t + it.seed * 6);
         }
         if (this.sel === it) {
-          c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 3;
+          nib(c, 'rgba(255,255,255,0.9)', 3);
           c.setLineDash([6, 6]); c.lineDashOffset = -t * 16;
           c.beginPath(); c.arc(pos.x, pos.y, 34, 0, Math.PI * 2); c.stroke();
           c.setLineDash([]);
@@ -807,17 +807,17 @@
 
       if (b.id === 'habitat') {
         /* no glass on a garden - a wooden edge instead */
-        c.strokeStyle = '#b9884f'; c.lineWidth = 9;
+        nib(c, '#b9884f', 9);
         GG.roundRect(c, 6, 6, CW - 12, CH - 12, 18); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 2.4;
+        nib(c, 'rgba(255,255,255,0.28)', 2.4);
         GG.roundRect(c, 12, 12, CW - 24, CH - 24, 14); c.stroke();
         return;
       }
 
       // glass
-      c.strokeStyle = '#dceef6'; c.lineWidth = 8;
+      nib(c, '#dceef6', 8);
       GG.roundRect(c, 6, 6, CW - 12, CH - 12, 18); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 3;
+      nib(c, 'rgba(255,255,255,0.5)', 3);
       GG.roundRect(c, 12, 12, CW - 24, CH - 24, 14); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.10)';
       pen(c, 40, 14); c.lineTo(150, 14); c.lineTo(70, CH - 14); c.lineTo(14, CH - 14);

@@ -37,7 +37,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the separating table */
@@ -134,7 +134,7 @@
     ell(c, x, y + 12 * s, 58 * s, 14 * s);
   }
   function label(c, s, x, y) {
-    c.fillStyle = '#3a4a3a'; c.font = '700 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#3a4a3a'; cfont(c, '700 16px Nunito, sans-serif');
     c.fillText(s, x, y, 160);
   }
 
@@ -146,12 +146,12 @@
     /* the sun */
     if (!night) {
       c.fillStyle = '#f6d24a'; ell(c, 548, 90, 26, 26);
-      c.strokeStyle = 'rgba(230,190,60,0.8)'; c.lineWidth = 3;
-      for (i = 0; i < 8; i++) { var a = i * TAU / 8; pen(c, 548 + Math.cos(a) * 32, 90 + Math.sin(a) * 32); c.lineTo(548 + Math.cos(a) * 42, 90 + Math.sin(a) * 42); c.stroke(); }
+      nib(c, 'rgba(230,190,60,0.8)', 3);
+      for (i = 0; i < 8; i++) { var a = i * TAU / 8; sline(c, 548 + Math.cos(a) * 32, 90 + Math.sin(a) * 32, 548 + Math.cos(a) * 42, 90 + Math.sin(a) * 42); }
     }
     /* the sea */
     rect(c, '#4a8ac8', SHORE - 20, SEA, CW - SHORE + 20, CH - SEA);
-    c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2;
+    nib(c, 'rgba(255,255,255,0.5)', 2);
     for (i = 0; i < 6; i++) { var wx = SHORE + 10 + i * 36, wy = SEA + 14 + (i % 2) * 18; c.beginPath(); c.arc(wx, wy, 8, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
     /* the land */
     c.fillStyle = '#8ab860';
@@ -163,7 +163,7 @@
     c.fillStyle = '#ffffff';
     pen(c, 120, 150); c.lineTo(120 - 40 * cap, 150 + 48 * cap); c.lineTo(120 - 14 * cap, 150 + 40 * cap); c.lineTo(120, 150 + 50 * cap); c.lineTo(120 + 16 * cap, 150 + 38 * cap); c.lineTo(120 + 30 * cap, 150 + 36 * cap); shut(c);
     /* the river from the mountain to the sea */
-    c.strokeStyle = '#5a9ad8'; c.lineWidth = 7; c.lineCap = 'round';
+    nib(c, '#5a9ad8', 7); c.lineCap = 'round';
     pen(c, 150, 262); c.bezierCurveTo(200, 300, 150, 340, 240, 360); c.bezierCurveTo(300, 372, 330, 330, SHORE, 330); c.stroke();
     /* the path and its puddle */
     c.fillStyle = '#c8b090'; pen(c, 250, CH); c.lineTo(270, 310); c.lineTo(330, 310); c.lineTo(350, CH); shut(c);
@@ -202,11 +202,11 @@
       /* rain or snow from the mountain's cloud */
       var snow = M.id === 'snow', fx = snow ? 120 : 250, top = snow ? 118 : 124, bot = snow ? 170 : 262;
       if (!snow) cloud(c, 250, 112, 0.8, 1);
-      c.strokeStyle = 'rgba(70,110,190,0.85)'; c.lineWidth = 2;
+      nib(c, 'rgba(70,110,190,0.85)', 2);
       for (i = 0; i < 22; i++) {
         var r = ((now / (snow ? 2200 : 700)) + rnd(i + 3)) % 1, rx = fx - 60 + rnd(i + 9) * 120 + (snow ? Math.sin(now / 400 + i) * 4 : 0), ry = top + r * (bot - top);
         if (snow) { c.fillStyle = '#ffffff'; ell(c, rx, ry, 3, 3); }
-        else { pen(c, rx, ry); c.lineTo(rx - 2, ry + 10); c.stroke(); }
+        else { sline(c, rx, ry, rx - 2, ry + 10); }
       }
       label(c, snow ? 'snow' : 'rain', fx + 84, (top + bot) / 2);
     }
@@ -265,7 +265,7 @@
         /* before: the clouds as they are, and a ring round where to look */
         cloud(c, 180, 104, M.id === 'cloud' ? 0.2 : 0.9, 0.95);
         cloud(c, 450, 120, 0.65, 0.95);
-        c.strokeStyle = 'rgba(240,150,30,0.9)'; c.lineWidth = 3;
+        nib(c, 'rgba(240,150,30,0.9)', 3);
         if (c.setLineDash) c.setLineDash([8, 6]);
         c.beginPath(); c.arc(M.x, M.y, M.r, 0, TAU); c.stroke();
         if (c.setLineDash) c.setLineDash([]);
@@ -273,12 +273,12 @@
       if (t >= 0 && f >= 1) {
         var said = this.got()[M.id], ok = said === M.ans;
         rect(c, 'rgba(255,255,255,0.85)', 170, 40, 260, 30);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(nameOf(M.ans) + (ok ? '  \u2713' : '  \u2717'), 300, 56, 240);
       }
       /* the three moments along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === M ? 'rgba(240,176,48,0.75)' : 'rgba(255,255,255,0.85)';

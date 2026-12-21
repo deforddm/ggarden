@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var MIN = 0.1;               // snow at least this deep (GG.Snow.level) can be measured
   var REACH = 60, HINT = 560;
   var FIRST_PAY = 4, PAY = 1, NEAT_PAY = 1;
@@ -223,12 +223,12 @@
       pen(c, bx - 20, by); c.lineTo(bx + 14, by); c.lineTo(bx + 14, by + 3); c.lineTo(bx - 20, by + 3); shut(c);
       c.fillStyle = '#fbfcfd';
       pen(c, bx - 20, by); c.lineTo(bx + 14, by); c.lineTo(bx + 19, by - 13); c.lineTo(bx - 15, by - 13); shut(c);
-      c.strokeStyle = '#b8c3cd'; c.lineWidth = 1; c.stroke();
+      nib(c, '#b8c3cd', 1); c.stroke();
       if (deep && !swept) {
         /* new snow on the board, not measured yet */
         c.fillStyle = '#ffffff';
         c.beginPath(); c.ellipse(bx - 0.5, by - 7 - deep * 2, 17, 6 + deep * 3, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = 'rgba(150,175,200,0.7)'; c.lineWidth = 0.8;
+        nib(c, 'rgba(150,175,200,0.7)', 0.8);
         c.beginPath(); c.ellipse(bx - 0.5, by - 7 - deep * 2, 17, 6 + deep * 3, 0, 0.15, Math.PI - 0.15); c.stroke();
       } else if (deep) {
         /* swept clean this morning: a little heap at the side */
@@ -236,8 +236,8 @@
         c.beginPath(); c.ellipse(bx - 25, by - 1, 7, 3.5, 0, 0, Math.PI * 2); c.fill();
       }
       /* the little red flag that marks where it is */
-      c.strokeStyle = '#5d6670'; c.lineWidth = 1.2; c.lineCap = 'round';
-      pen(c, bx - 17, by - 6); c.lineTo(bx - 17, by - 38); c.stroke();
+      nib(c, '#5d6670', 1.2); c.lineCap = 'round';
+      sline(c, bx - 17, by - 6, bx - 17, by - 38);
       c.fillStyle = '#e8483f';
       pen(c, bx - 17, by - 38); c.lineTo(bx - 4, by - 34.5); c.lineTo(bx - 17, by - 31); shut(c);
       /* the measuring stick, pushed down into the ground */
@@ -258,7 +258,7 @@
         var h = 2 + deep * 7;
         c.fillStyle = '#ffffff';
         c.beginPath(); c.ellipse(sx, y - h * 0.4, 13, h * 0.5 + 1.5, 0, Math.PI, 0); c.lineTo(sx + 13, y + 1); c.lineTo(sx - 13, y + 1); shut(c);
-        c.strokeStyle = 'rgba(150,175,200,0.6)'; c.lineWidth = 0.8;
+        nib(c, 'rgba(150,175,200,0.6)', 0.8);
         c.beginPath(); c.ellipse(sx, y - h * 0.4, 13, h * 0.5 + 1.5, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
       }
     },
@@ -460,7 +460,7 @@
       g.lineTo(CW, CH);
       g.closePath();
       g.fillStyle = '#ffffff'; g.fill();
-      g.strokeStyle = 'rgba(140,170,205,0.75)'; g.lineWidth = 2.5; g.stroke();
+      nib(g, 'rgba(140,170,205,0.75)', 2.5); g.stroke();
       /* a soft blue shadow just under the top, and a few glints */
       var sh = g.createLinearGradient(0, ys, 0, ys + 60);
       sh.addColorStop(0, 'rgba(170,195,225,0.35)'); sh.addColorStop(1, 'rgba(170,195,225,0)');
@@ -497,10 +497,10 @@
       rect(g, '#d5e6f4', 0, 0, CW, CH);
       g.fillStyle = '#fffdf6';
       GG.roundRect(g, 30, 18, CW - 60, CH - 36, 16); g.fill();
-      g.strokeStyle = 'rgba(120,160,210,0.35)'; g.lineWidth = 1.5;
-      for (var y = 96; y < CH - 30; y += 42) { pen(g, 50, y); g.lineTo(CW - 50, y); g.stroke(); }
+      nib(g, 'rgba(120,160,210,0.35)', 1.5);
+      for (var y = 96; y < CH - 30; y += 42) { sline(g, 50, y, CW - 50, y); }
       g.strokeStyle = 'rgba(232,72,63,0.45)';
-      pen(g, 96, 24); g.lineTo(96, CH - 24); g.stroke();
+      sline(g, 96, 24, 96, CH - 24);
       g.fillStyle = '#3a4a6b';
       g.textAlign = 'left'; g.textBaseline = 'middle';
       g.font = '800 26px Fredoka, Nunito, sans-serif';

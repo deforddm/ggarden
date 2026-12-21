@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the circuit detective */
@@ -355,12 +355,12 @@
       /* a measuring stick on the left, with a flag at the highest she has lifted this load */
       var sx = 70, ly0 = GY - 4;
       rect(c, '#f4e8b0', sx - 8, ly0 - 160, 14, 160);
-      c.strokeStyle = 'rgba(110,90,50,0.8)'; c.lineWidth = 1; c.beginPath();
+      nib(c, 'rgba(110,90,50,0.8)', 1); c.beginPath();
       for (i = 0; i <= 160; i += 10) { c.moveTo(sx - 8, ly0 - i + 0.5); c.lineTo(sx - 8 + (i % 50 === 0 ? 10 : 5), ly0 - i + 0.5); }
       c.stroke();
       if (v.high > 0 && v.stage !== 'done') {
         var fy = ly0 - v.high;
-        c.strokeStyle = '#6a5a44'; c.lineWidth = 2; pen(c, sx + 6, fy); c.lineTo(sx + 22, fy); c.stroke();
+        nib(c, '#6a5a44', 2); sline(c, sx + 6, fy, sx + 22, fy);
         c.fillStyle = '#f2c230'; pen(c, sx + 22, fy); c.lineTo(sx + 36, fy - 6); c.lineTo(sx + 22, fy - 12); shut(c);
       }
       /* the pivot block */
@@ -408,8 +408,8 @@
     c.save(); c.translate(x, y);
     if (id === 'can') {
       c.fillStyle = '#4a8ac0'; GG.roundRect(c, -16, -30, 32, 30, 5); c.fill();
-      c.strokeStyle = '#4a8ac0'; c.lineWidth = 4; pen(c, -6, -30); c.quadraticCurveTo(0, -46, 8, -30); c.stroke();
-      pen(c, 14, -12); c.lineTo(32, -30); c.stroke();
+      nib(c, '#4a8ac0', 4); pen(c, -6, -30); c.quadraticCurveTo(0, -46, 8, -30); c.stroke();
+      sline(c, 14, -12, 32, -30);
       rect(c, 'rgba(255,255,255,0.35)', -12, -26, 5, 20);
     } else if (id === 'pumpkin') {
       c.fillStyle = '#e8862a'; ell(c, 0, -20, 26, 20);
@@ -427,7 +427,7 @@
     } else {
       c.fillStyle = '#8a5a30'; GG.roundRect(c, -40, -30, 80, 30, 14); c.fill();
       c.fillStyle = '#c89a62'; ell(c, 34, -15, 8, 14);
-      c.strokeStyle = '#8a5a30'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(34, -15, 4, 8, 0, 0, TAU); c.stroke();
+      nib(c, '#8a5a30', 1.5); c.beginPath(); c.ellipse(34, -15, 4, 8, 0, 0, TAU); c.stroke();
       c.strokeStyle = 'rgba(60,36,16,0.5)'; pen(c, -30, -22); c.lineTo(20, -22); c.moveTo(-34, -10); c.lineTo(16, -10); c.stroke();
     }
     c.restore();

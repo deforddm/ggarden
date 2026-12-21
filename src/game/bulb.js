@@ -50,7 +50,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the ramp race */
@@ -186,9 +186,9 @@
         rect(c, '#5a5a62', 1, -19, 6, 5);
         rect(c, '#c8ccd2', 2, -22, 4, 3);
         c.fillStyle = 'rgba(255,244,190,0.95)'; ell(c, 4, -26, 4, 4.5);
-        c.strokeStyle = 'rgba(120,110,80,0.6)'; c.lineWidth = 0.5; c.beginPath(); c.ellipse(4, -26, 4, 4.5, 0, 0, TAU); c.stroke();
+        nib(c, 'rgba(120,110,80,0.6)', 0.5); c.beginPath(); c.ellipse(4, -26, 4, 4.5, 0, 0, TAU); c.stroke();
         /* the wires, and the two clips with a gap between them */
-        c.strokeStyle = '#d8402e'; c.lineWidth = 1;
+        nib(c, '#d8402e', 1);
         pen(c, -4, -17); c.quadraticCurveTo(-1, -23, 1, -17); c.stroke();
         pen(c, 7, -17); c.quadraticCurveTo(10, -19, 11, -16); c.stroke();
         c.strokeStyle = '#2a2a2a';
@@ -212,7 +212,7 @@
       rect(c, g, 0, 0, CW, 210);
       c.fillStyle = '#9ccc7a'; ell(c, 110, 214, 180, 40); ell(c, 500, 216, 190, 44);
       rect(c, '#d2a873', 0, 206, CW, 176);
-      c.strokeStyle = 'rgba(150,104,60,0.25)'; c.lineWidth = 2;
+      nib(c, 'rgba(150,104,60,0.25)', 2);
       c.beginPath();
       for (i = 0; i < 6; i++) { var gy = 228 + i * 26; c.moveTo(0, gy); c.bezierCurveTo(150, gy - 6, 420, gy + 7, CW, gy - 2); }
       c.stroke();
@@ -250,23 +250,23 @@
       rect(c, '#4a4a52', BX - 26, 180, 52, 20);
       c.fillStyle = '#c8ccd2'; ell(c, BX - 20, 190, 4, 4); ell(c, BX + 20, 190, 4, 4);
       rect(c, '#b8bcc4', BX - 10, 156, 20, 25);
-      c.strokeStyle = '#8a8e96'; c.lineWidth = 1.5;
+      nib(c, '#8a8e96', 1.5);
       c.beginPath(); for (i = 0; i < 4; i++) { c.moveTo(BX - 10, 160 + i * 6); c.lineTo(BX + 10, 163 + i * 6); } c.stroke();
       if (lit > 0) {
         var rg = c.createRadialGradient(BX, BY, 6, BX, BY, 110);
         rg.addColorStop(0, 'rgba(255,236,140,' + (0.85 * lit).toFixed(2) + ')');
         rg.addColorStop(1, 'rgba(255,236,140,0)');
         c.fillStyle = rg; ell(c, BX, BY, 110, 110);
-        c.strokeStyle = 'rgba(255,210,80,' + (0.8 * lit).toFixed(2) + ')'; c.lineWidth = 3;
+        nib(c, 'rgba(255,210,80,' + (0.8 * lit).toFixed(2) + ')', 3);
         c.beginPath();
         for (i = 0; i < 10; i++) { var a = i * TAU / 10 + 0.3; c.moveTo(BX + Math.cos(a) * 42, BY + Math.sin(a) * 42); c.lineTo(BX + Math.cos(a) * 58, BY + Math.sin(a) * 58); }
         c.stroke();
       }
       c.fillStyle = lit > 0 ? 'rgba(255,246,196,' + (0.55 + 0.45 * lit).toFixed(2) + ')' : 'rgba(236,244,250,0.85)';
       ell(c, BX, BY, 30, 32);
-      c.strokeStyle = 'rgba(120,130,140,0.7)'; c.lineWidth = 1.5;
+      nib(c, 'rgba(120,130,140,0.7)', 1.5);
       c.beginPath(); c.ellipse(BX, BY, 30, 32, 0, 0, TAU); c.stroke();
-      c.strokeStyle = lit > 0 ? '#ffb020' : '#8a8478'; c.lineWidth = lit > 0 ? 2.5 : 1.5;
+      nib(c, lit > 0 ? '#ffb020' : '#8a8478', lit > 0 ? 2.5 : 1.5);
       pen(c, BX - 8, 156); c.lineTo(BX - 8, BY + 4); c.lineTo(BX - 5, BY - 4); c.lineTo(BX - 2, BY + 4); c.lineTo(BX + 2, BY - 4); c.lineTo(BX + 5, BY + 4); c.lineTo(BX + 8, BY - 4); c.lineTo(BX + 8, 156); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.55)'; ell(c, BX - 11, BY - 12, 5, 9, -0.4);
       /* the thing on test, and the two clips */
@@ -318,9 +318,9 @@
       [BX - 20, 190], [244, 190], [244, 262], [222, 262]];
   }
   function wire(c, P, a, b, col) {
-    c.strokeStyle = 'rgba(60,40,20,0.25)'; c.lineWidth = 7;
+    nib(c, 'rgba(60,40,20,0.25)', 7);
     pen(c, P[a][0], P[a][1] + 2); for (var i = a + 1; i <= b; i++) c.lineTo(P[i][0], P[i][1] + 2); c.stroke();
-    c.strokeStyle = col; c.lineWidth = 5;
+    nib(c, col, 5);
     pen(c, P[a][0], P[a][1]); for (i = a + 1; i <= b; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
   }
   function loopLen(P) { var L = 0; for (var i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; }
@@ -372,25 +372,25 @@
       case 'coin':
         c.fillStyle = '#c99a3a'; ell(c, 0, 0, R.half, R.half * 0.9);
         c.fillStyle = '#e2b860'; ell(c, -2, -2, R.half - 4, R.half * 0.9 - 4);
-        c.strokeStyle = 'rgba(140,100,30,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(-2, -2, R.half - 8, R.half * 0.9 - 8, 0, 0, TAU); c.stroke();
+        nib(c, 'rgba(140,100,30,0.6)', 1.5); c.beginPath(); c.ellipse(-2, -2, R.half - 8, R.half * 0.9 - 8, 0, 0, TAU); c.stroke();
         break;
       case 'stick':
         c.fillStyle = '#e8cfa0'; pen(c, -R.half + 6, -7); c.lineTo(R.half - 6, -7); c.arc(R.half - 6, 0, 7, -Math.PI / 2, Math.PI / 2); c.lineTo(-R.half + 6, 7); c.arc(-R.half + 6, 0, 7, Math.PI / 2, -Math.PI / 2); c.fill();
-        c.strokeStyle = 'rgba(170,130,80,0.45)'; c.lineWidth = 1; pen(c, -R.half + 10, -2); c.lineTo(R.half - 12, -3); c.moveTo(-R.half + 16, 3); c.lineTo(R.half - 20, 2); c.stroke();
+        nib(c, 'rgba(170,130,80,0.45)', 1); pen(c, -R.half + 10, -2); c.lineTo(R.half - 12, -3); c.moveTo(-R.half + 16, 3); c.lineTo(R.half - 20, 2); c.stroke();
         break;
       case 'ruler':
         c.fillStyle = 'rgba(120,190,230,0.85)'; c.fillRect(-R.half, -10, R.half * 2, 20);
-        c.strokeStyle = 'rgba(30,70,110,0.8)'; c.lineWidth = 1; c.beginPath();
+        nib(c, 'rgba(30,70,110,0.8)', 1); c.beginPath();
         for (i = 0; i <= 20; i++) { var lx = -R.half + 4 + i * (R.half * 2 - 8) / 20; c.moveTo(lx, -10); c.lineTo(lx, i % 5 ? -5 : -1); }
         c.stroke();
         break;
       case 'band':
         c.strokeStyle = '#c87a3a'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 0, R.half, 9, 0, 0, TAU); c.stroke();
-        c.strokeStyle = 'rgba(255,220,180,0.5)'; c.lineWidth = 1; c.beginPath(); c.ellipse(0, -1, R.half - 2, 7, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+        nib(c, 'rgba(255,220,180,0.5)', 1); c.beginPath(); c.ellipse(0, -1, R.half - 2, 7, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
         break;
       case 'marble':
         c.fillStyle = 'rgba(150,210,230,0.85)'; ell(c, 0, 0, R.half, R.half);
-        c.strokeStyle = 'rgba(40,120,180,0.9)'; c.lineWidth = 3; pen(c, -R.half * 0.6, R.half * 0.3); c.bezierCurveTo(-4, -10, 4, 10, R.half * 0.6, -R.half * 0.3); c.stroke();
+        nib(c, 'rgba(40,120,180,0.9)', 3); pen(c, -R.half * 0.6, R.half * 0.3); c.bezierCurveTo(-4, -10, 4, 10, R.half * 0.6, -R.half * 0.3); c.stroke();
         c.fillStyle = 'rgba(255,255,255,0.75)'; ell(c, -6, -7, 5, 3, -0.6);
         break;
     }

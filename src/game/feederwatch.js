@@ -48,7 +48,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, cfont = GG.dr.cfont;
   var $ = GG.$;
   var REACH = 40, LEN = 30, FLY = 0.7;
   var W = 600, H = 320, GROUND = 284, TRAY = 146;
@@ -410,7 +410,7 @@
       if (t < 0) {
         g.fillStyle = 'rgba(255,255,255,0.75)';
         GG.roundRect(g, 150, 18, 300, 34, 12); g.fill();
-        g.fillStyle = '#4a3a1a'; g.font = '700 17px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#4a3a1a'; cfont(g, '700 17px Nunito, sans-serif');
         g.fillText('Ready? Tap Start watching', 300, 35);
       }
     },

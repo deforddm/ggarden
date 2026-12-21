@@ -37,7 +37,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the planet line-up */
@@ -141,7 +141,7 @@
     c.save(); c.translate(x, y); c.scale(sx, 1);
     c.fillStyle = paper ? 'rgba(250,246,230,0.55)' : '#b8874e';
     harePath(c); c.fill();
-    c.strokeStyle = paper ? 'rgba(170,160,130,0.8)' : '#7a5530'; c.lineWidth = 1.5; harePath(c); c.stroke();
+    nib(c, paper ? 'rgba(170,160,130,0.8)' : '#7a5530', 1.5); harePath(c); c.stroke();
     if (!paper && sx > 0) { c.fillStyle = '#2a1a10'; ell(c, 11, -16, 1.8, 1.8); c.fillStyle = '#e8a0a0'; ell(c, 16, -12, 1.6, 1.2); }
     c.restore();
   }
@@ -173,7 +173,7 @@
         rect(c, '#6a5030', -1.5, -22, 0.8, 8);
         c.fillStyle = '#b8874e'; ell(c, -1, -25, 3, 3.6); ell(c, -0.4, -30, 0.8, 2.6);
         rect(c, '#f4efe2', 12, -38, 8, 24);
-        c.strokeStyle = '#a88a5a'; c.lineWidth = 0.6; c.strokeRect(12, -38, 8, 24);
+        nib(c, '#a88a5a', 0.6); c.strokeRect(12, -38, 8, 24);
         c.fillStyle = 'rgba(40,40,50,0.6)'; ell(c, 16, -27, 2.6, 4.4);
       }
       this._spr = cv;
@@ -218,7 +218,7 @@
       c.fillRect(-1.2, 26, 2.4, (FLOOR - TY) );
       c.restore();
       c.restore();
-      c.strokeStyle = '#a89a80'; c.lineWidth = 3; c.strokeRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
+      nib(c, '#a89a80', 3); c.strokeRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
       rect(c, '#7a6040', SX0 + 10, SY1, 6, FLOOR - SY1); c.fillRect(SX1 - 16, SY1, 6, FLOOR - SY1);
       /* the beam, a pale cone from the torch to the screen */
       c.save(); c.beginPath(); c.rect(0, 0, CW, FLOOR - 6); c.clip();

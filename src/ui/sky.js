@@ -26,7 +26,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
   function mod(a, n) { return ((a % n) + n) % n; }
@@ -558,10 +558,10 @@
         /* join the dots: a faint dotted figure, a ring round every star
            still to touch, and a warm line wherever two lit stars meet */
         c.lineCap = 'round';
-        c.setLineDash([2, 7]); c.strokeStyle = 'rgba(190,210,255,0.4)'; c.lineWidth = 1.5;
+        c.setLineDash([2, 7]); nib(c, 'rgba(190,210,255,0.4)', 1.5);
         strokeFigure(con, con.segs);
         c.setLineDash([]);
-        c.strokeStyle = 'rgba(255,240,170,0.9)'; c.lineWidth = 2.2;
+        nib(c, 'rgba(255,240,170,0.9)', 2.2);
         c.beginPath();
         con.lines.forEach(function (L) {
           for (var k = 0; k < L.length - 1; k++) {
@@ -717,8 +717,8 @@
     if (!at(head)) return; var x2 = _p.x, y2 = _p.y;
     var c = ctx, g = c.createLinearGradient(x1, y1, x2, y2);
     g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,250,220,' + (1 - k * 0.6).toFixed(3) + ')');
-    c.strokeStyle = g; c.lineWidth = 2.4; c.lineCap = 'round';
-    pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
+    nib(c, g, 2.4); c.lineCap = 'round';
+    sline(c, x1, y1, x2, y2);
     c.fillStyle = 'rgba(255,255,240,' + (1 - k).toFixed(3) + ')';
     c.beginPath(); c.arc(x2, y2, 2.6, 0, 6.2832); c.fill();
   }
@@ -1237,7 +1237,7 @@
         var k = Math.min((w - pad * 2) / Math.max(0.02, x1 - x0), (h - pad * 2) / Math.max(0.02, y1 - y0));
         var ox = w / 2 - (x0 + x1) / 2 * k, oy = h / 2 - (y0 + y1) / 2 * k;
         if (bright) {
-          c.strokeStyle = 'rgba(160,196,255,0.75)'; c.lineWidth = Math.max(1.5, w / 150); c.lineCap = 'round'; c.lineJoin = 'round';
+          nib(c, 'rgba(160,196,255,0.75)', Math.max(1.5, w / 150)); c.lineCap = 'round'; c.lineJoin = 'round';
           c.beginPath();
           con.lines.forEach(function (L) {
             L.forEach(function (vi, j) {

@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
   var $ = GG.$;
   var MIN = 0.45;        // snow this deep and the pond starts to freeze at its edges
   var MS = 8;            // the world's water cells, in pixels
@@ -288,10 +288,10 @@
         }
         pen(c, pts[0] + 0.6, pts[1] + 0.6);
         for (s = 2; s < pts.length; s += 2) c.lineTo(pts[s] + 0.6, pts[s + 1] + 0.6);
-        c.strokeStyle = 'rgba(90,128,168,0.35)'; c.lineWidth = 0.8; c.stroke();
+        nib(c, 'rgba(90,128,168,0.35)', 0.8); c.stroke();
         pen(c, pts[0], pts[1]);
         for (s = 2; s < pts.length; s += 2) c.lineTo(pts[s], pts[s + 1]);
-        c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 0.7; c.stroke();
+        nib(c, 'rgba(255,255,255,0.85)', 0.7); c.stroke();
       }
       c.globalCompositeOperation = 'source-over';
       return { cv: cv, x: bx, y: by, w: cw * PX, h: ch * PX };
@@ -447,7 +447,7 @@
       var sel = c.sel;
       if (sel) {
         g.save();
-        g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.setLineDash([7, 5]); g.lineDashOffset = -now * 12;
+        nib(g, '#ffffff', 3); g.setLineDash([7, 5]); g.lineDashOffset = -now * 12;
         if (HOT[sel]) {
           HOT[sel].forEach(function (h) { g.beginPath(); g.arc(h[0], h[1], h[2] - 4, 0, Math.PI * 2); g.stroke(); });
         } else if (sel === 'ice') {
@@ -460,7 +460,7 @@
       if (!c.n) {
         g.fillStyle = 'rgba(255,255,255,0.82)';
         GG.roundRect(g, 120, 92, 360, 34, 12); g.fill();
-        g.fillStyle = '#244a66'; g.font = '700 16px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#244a66'; cfont(g, '700 16px Nunito, sans-serif');
         g.fillText('Tap something to find out about it', 300, 109);
       }
     },
@@ -488,7 +488,7 @@
       g.fillStyle = 'rgba(255,255,255,0.7)';
       var rnd = GG.mulberry32(4401);
       for (i = 0; i < 26; i++) { g.beginPath(); g.arc(rnd() * SW, ICE_Y0 + 8 + rnd() * (ICE_Y1 - ICE_Y0 - 12), 1 + rnd() * 1.8, 0, Math.PI * 2); g.fill(); }
-      g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1;
+      nib(g, 'rgba(255,255,255,0.8)', 1);
       for (i = 0; i < 5; i++) {
         var cx = 50 + i * 120 + rnd() * 40, cy = ICE_Y0 + 10 + rnd() * 16;
         pen(g, cx, cy); g.lineTo(cx + 14, cy + 8); g.lineTo(cx + 22, cy + 6); g.lineTo(cx + 34, cy + 16); g.stroke();
@@ -509,7 +509,7 @@
         g.beginPath(); g.ellipse(rnd() * SW, MUD_Y + 10 + rnd() * 28, 6 + rnd() * 5, 2.2, rnd() * 3, 0, Math.PI * 2); g.fill();
       }
       /* pond weed, brown and resting for the winter */
-      g.strokeStyle = 'rgba(96,104,56,0.85)'; g.lineWidth = 2.4; g.lineCap = 'round';
+      nib(g, 'rgba(96,104,56,0.85)', 2.4); g.lineCap = 'round';
       [70, 240, 262, 370, 500].forEach(function (x, k) {
         pen(g, x, MUD_Y + 2);
         g.quadraticCurveTo(x + (k % 2 ? 12 : -10), MUD_Y - 40, x + (k % 2 ? -4 : 6), MUD_Y - 70 - k * 6); g.stroke();

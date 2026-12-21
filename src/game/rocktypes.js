@@ -51,7 +51,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the growing box */
@@ -193,8 +193,8 @@
     } else if (id === 'basalt') {
       for (i = 0; i < 260; i++) { rect(c, r() < 0.5 ? '#4a4a52' : '#2e2e34', x + (r() - 0.5) * w, y + (r() - 0.5) * h, 1.6, 1.6); }
     } else if (id === 'obsidian') {
-      c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 6; c.beginPath(); c.arc(x - w * 0.12, y - h * 0.05, h * 0.32, Math.PI * 1.1, Math.PI * 1.5); c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 3; for (k = 0; k < 3; k++) { c.beginPath(); c.arc(x + w * 0.3, y + h * 0.1, 14 + k * 9, Math.PI * 0.9, Math.PI * 1.4); c.stroke(); }
+      nib(c, 'rgba(255,255,255,0.55)', 6); c.beginPath(); c.arc(x - w * 0.12, y - h * 0.05, h * 0.32, Math.PI * 1.1, Math.PI * 1.5); c.stroke();
+      nib(c, 'rgba(255,255,255,0.25)', 3); for (k = 0; k < 3; k++) { c.beginPath(); c.arc(x + w * 0.3, y + h * 0.1, 14 + k * 9, Math.PI * 0.9, Math.PI * 1.4); c.stroke(); }
     } else if (id === 'pumice') {
       for (i = 0; i < 120; i++) { c.fillStyle = r() < 0.7 ? '#9a968a' : '#b8b4a8'; ell(c, x + (r() - 0.5) * w, y + (r() - 0.5) * h, 1.5 + r() * 3.5, 1 + r() * 2.5); }
     } else if (id === 'sandstone' || id === 'shale') {
@@ -204,7 +204,7 @@
       if (id === 'sandstone') for (i = 0; i < 260; i++) { rect(c, r() < 0.5 ? 'rgba(120,80,30,0.35)' : 'rgba(255,240,200,0.5)', x + (r() - 0.5) * w, y + (r() - 0.5) * h, 1.5, 1.5); }
     } else if (id === 'limestone') {
       for (i = 0; i < 80; i++) { rect(c, 'rgba(150,145,130,0.5)', x + (r() - 0.5) * w, y + (r() - 0.5) * h, 2, 2); }
-      c.strokeStyle = '#8a8676'; c.lineWidth = 2;
+      nib(c, '#8a8676', 2);
       for (i = 0; i < 6; i++) {
         var sx = x + (r() - 0.5) * w * 0.75, sy = y + (r() - 0.5) * h * 0.7, ss = 7 + r() * 7;
         if (i % 2) { c.beginPath(); for (k = 0; k < 30; k++) { var a = k * 0.42, rr = ss * k / 30; if (k) c.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); else c.moveTo(sx, sy); } c.stroke(); }
@@ -212,15 +212,15 @@
       }
     } else if (id === 'chalk') {
       for (i = 0; i < 160; i++) { rect(c, 'rgba(200,196,180,0.5)', x + (r() - 0.5) * w, y + (r() - 0.5) * h, 1.2, 1.2); }
-      c.strokeStyle = 'rgba(190,186,170,0.6)'; c.lineWidth = 1.5; for (k = 1; k < 4; k++) { pen(c, x - w, y - h / 2 + k * h / 4); c.lineTo(x + w, y - h / 2 + k * h / 4 + 4); c.stroke(); }
+      nib(c, 'rgba(190,186,170,0.6)', 1.5); for (k = 1; k < 4; k++) { sline(c, x - w, y - h / 2 + k * h / 4, x + w, y - h / 2 + k * h / 4 + 4); }
     } else if (id === 'marble') {
       for (i = 0; i < 140; i++) { c.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.9)' : 'rgba(210,206,198,0.7)'; var mx = x + (r() - 0.5) * w, my = y + (r() - 0.5) * h, ms = 2 + r() * 3; c.fillRect(mx, my, ms, ms * 0.8); }
-      c.strokeStyle = 'rgba(140,138,134,0.55)'; c.lineWidth = 2.5;
+      nib(c, 'rgba(140,138,134,0.55)', 2.5);
       for (k = 0; k < 3; k++) { pen(c, x - w / 2, y - h * 0.3 + k * h * 0.28); c.bezierCurveTo(x - w * 0.15, y - h * 0.45 + k * h * 0.3, x + w * 0.1, y + k * h * 0.12, x + w / 2, y - h * 0.15 + k * h * 0.3); c.stroke(); }
     } else if (id === 'slate') {
-      c.strokeStyle = 'rgba(30,34,42,0.7)'; c.lineWidth = 1.5;
-      for (k = 0; k < 14; k++) { var ly = y - h / 2 + k * h / 13; pen(c, x - w, ly); c.lineTo(x + w, ly + 2); c.stroke(); }
-      c.strokeStyle = 'rgba(160,170,184,0.5)'; c.lineWidth = 1; for (k = 0; k < 14; k++) { var ly2 = y - h / 2 + k * h / 13 + 2; pen(c, x - w, ly2); c.lineTo(x + w, ly2 + 2); c.stroke(); }
+      nib(c, 'rgba(30,34,42,0.7)', 1.5);
+      for (k = 0; k < 14; k++) { var ly = y - h / 2 + k * h / 13; sline(c, x - w, ly, x + w, ly + 2); }
+      nib(c, 'rgba(160,170,184,0.5)', 1); for (k = 0; k < 14; k++) { var ly2 = y - h / 2 + k * h / 13 + 2; sline(c, x - w, ly2, x + w, ly2 + 2); }
     } else if (id === 'gneiss') {
       var gb = h / 9;
       for (k = 0; k < 11; k++) {
@@ -237,14 +237,14 @@
     gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.22)');
     rect(c, gr, x - w, y - h, w * 2, h * 2);
     c.restore();
-    lump(c, x, y, w, h, id); c.strokeStyle = 'rgba(40,30,20,0.45)'; c.lineWidth = 2; c.stroke();
+    lump(c, x, y, w, h, id); nib(c, 'rgba(40,30,20,0.45)', 2); c.stroke();
     c.restore();
   }
-  function qmark(c, x, y) { c.fillStyle = '#c89020'; c.font = '800 54px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, y); }
+  function qmark(c, x, y) { c.fillStyle = '#c89020'; cfont(c, '800 54px Nunito, sans-serif'); c.fillText('?', x, y); }
   function arrow(c, x0, y0, x1, y1, col) {
     var a = Math.atan2(y1 - y0, x1 - x0);
     c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 6; c.lineCap = 'round';
-    pen(c, x0, y0); c.lineTo(x1 - Math.cos(a) * 10, y1 - Math.sin(a) * 10); c.stroke();
+    sline(c, x0, y0, x1 - Math.cos(a) * 10, y1 - Math.sin(a) * 10);
     pen(c, x1, y1); c.lineTo(x1 - Math.cos(a - 0.5) * 18, y1 - Math.sin(a - 0.5) * 18); c.lineTo(x1 - Math.cos(a + 0.5) * 18, y1 - Math.sin(a + 0.5) * 18); shut(c);
     c.lineCap = 'butt';
   }
@@ -265,7 +265,7 @@
       if (hot > 0.05) { c.fillStyle = 'rgba(255,220,80,' + (0.6 * hot) + ')'; ell(c, cx, T + 210, 60, 30); }
       var nC = Math.floor(70 * ease((f - 0.2) / 0.8)), gc = ['#f0a8a0', '#fafaf4', '#2a2a2a'];
       for (i = 0; i < nC; i++) { var a = r() * TAU, d = Math.sqrt(r()), gs = 2 + 5 * ease((f - 0.2) / 0.8) * (0.5 + r()); rect(c, gc[i % 3], cx + Math.cos(a) * d * 84 - gs / 2, T + 210 + Math.sin(a) * d * 44 - gs / 2, gs, gs); }
-      c.fillStyle = '#fff'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#fff'; cfont(c, '800 15px Nunito, sans-serif');
       c.fillText(f < 0.5 ? 'hot magma' : 'slowly cooling', cx, T + 282);
     } else if (R.how === 'lava' || R.how === 'froth') {
       /* a volcano, with lava running down its side and cooling */
@@ -274,7 +274,7 @@
       rect(c, '#5aa040', L, T + H - 14, W, 14);
       var g = ease(f / 0.6), cool = ease((f - 0.3) / 0.7);
       var to = R.id === 'obsidian' ? '#141418' : R.id === 'pumice' ? '#d8d4c6' : '#3c3c42';
-      c.strokeStyle = mix('#f07a20', to, cool); c.lineWidth = 22; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, mix('#f07a20', to, cool), 22); c.lineCap = 'round'; c.lineJoin = 'round';
       pen(c, cx, T + 112);
       var steps = 12;
       for (i = 1; i <= steps * g; i++) { var t = i / steps; c.lineTo(cx + 22 * t * steps / 3 + Math.sin(i) * 6, T + 112 + 160 * t); }
@@ -282,7 +282,7 @@
       c.fillStyle = mix('#f07a20', '#7a6a5a', cool); ell(c, cx, T + 112, 30, 8);
       if (R.how === 'froth' && f > 0.25) { c.fillStyle = 'rgba(120,116,104,0.8)'; for (i = 0; i < 30; i++) { var bt = r(); if (bt < g) ell(c, cx + 22 * bt * 4 + (r() - 0.5) * 14, T + 112 + 160 * bt + (r() - 0.5) * 12, 2 + r() * 2, 1.6 + r() * 1.5); } }
       if (f < 0.5) { c.fillStyle = 'rgba(160,150,140,0.5)'; for (i = 0; i < 4; i++) ell(c, cx - 10 + i * 8, T + 80 - i * 16 - f * 40, 16 + i * 4, 12 + i * 3); }
-      c.fillStyle = '#3a3028'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#3a3028'; cfont(c, '800 15px Nunito, sans-serif');
       c.fillText(f < 0.5 ? 'hot lava' : 'cooling fast', cx, T + 26);
     } else if (R.how === 'sand' || R.how === 'shells' || R.how === 'tiny') {
       /* water, with sediment drifting down and building layers, then pressed */
@@ -291,16 +291,16 @@
       var cols = R.how === 'sand' ? ['#d8ae6c', '#c89858', '#e4c088', '#cfa060'] : R.how === 'shells' ? ['#c8c4b4', '#bcb8a8', '#d0ccbe'] : ['#f4f2ea', '#ecead8', '#f8f6ee'];
       var nL = Math.floor(1 + 5 * ease(f / 0.8)), bot = T + H, lh = 22, press = ease((f - 0.8) / 0.2);
       for (k = 0; k < nL; k++) { rect(c, cols[k % cols.length], L, bot - (k + 1) * (lh - 6 * press), W, lh - 6 * press + 1); }
-      if (R.how === 'shells') { c.strokeStyle = '#8a8676'; c.lineWidth = 1.5; for (k = 0; k < nL; k++) for (i = 0; i < 4; i++) { var sx2 = L + 30 + i * 72 + (k % 2) * 30, sy2 = bot - (k + 0.5) * (lh - 6 * press); c.beginPath(); c.arc(sx2, sy2 + 4, 7, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } }
+      if (R.how === 'shells') { nib(c, '#8a8676', 1.5); for (k = 0; k < nL; k++) for (i = 0; i < 4; i++) { var sx2 = L + 30 + i * 72 + (k % 2) * 30, sy2 = bot - (k + 0.5) * (lh - 6 * press); c.beginPath(); c.arc(sx2, sy2 + 4, 7, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } }
       var top = bot - nL * (lh - 6 * press);
       if (f < 0.85) for (i = 0; i < 40; i++) {
         var px = L + r() * W, ph = (r() + f * 3) % 1, py = T + 30 + ph * (top - T - 30);
         c.fillStyle = cols[i % cols.length];
-        if (R.how === 'shells') { c.strokeStyle = '#8a8676'; c.lineWidth = 1.5; c.beginPath(); c.arc(px, py, 5, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+        if (R.how === 'shells') { nib(c, '#8a8676', 1.5); c.beginPath(); c.arc(px, py, 5, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
         else ell(c, px, py, R.how === 'tiny' ? 1.6 : 2.4, R.how === 'tiny' ? 1.6 : 2);
       }
       if (press > 0) { arrow(c, cx - 60, T + 40, cx - 60, top - 10, '#b0583a'); arrow(c, cx + 60, T + 40, cx + 60, top - 10, '#b0583a'); }
-      c.fillStyle = '#1e3a4a'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#1e3a4a'; cfont(c, '800 15px Nunito, sans-serif');
       c.fillText(press > 0 ? 'pressed together' : R.how === 'sand' ? 'sand settling' : R.how === 'tiny' ? 'tiny shells settling' : 'shells settling', cx, T + 26);
     } else if (R.how === 'change') {
       /* deep underground: the old rock, heated from below and squeezed from the sides, becomes the new one */
@@ -313,12 +313,12 @@
       var sq = 1 - 0.12 * ch;
       c.globalAlpha = 1 - ch; rock(c, R.from, cx, T + 150, 170 * sq, 110); c.globalAlpha = ch; rock(c, R.id, cx, T + 150, 170 * sq, 110); c.globalAlpha = 1;
       if (f > 0.15) { arrow(c, L + 8, T + 150, cx - 96 * sq, T + 150, '#f0c040'); arrow(c, L + W - 8, T + 150, cx + 96 * sq, T + 150, '#f0c040'); arrow(c, cx, T + 14, cx, T + 86, '#f0c040'); }
-      c.fillStyle = '#fff'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#fff'; cfont(c, '800 15px Nunito, sans-serif');
       c.fillText(ch < 0.5 ? (R.from.charAt(0).toUpperCase() + R.from.slice(1)) : R.name, cx, T + 222);
       c.fillText('heat and pressure', cx, T + 282);
     }
     c.restore();
-    c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 3; c.strokeRect(L, T, W, H);
+    nib(c, 'rgba(60,40,20,0.5)', 3); c.strokeRect(L, T, W, H);
   }
 
   /* ------------------------------------------------------------------ */
@@ -373,25 +373,25 @@
       rect(c, '#6a8a5a', 332, 340, 252, 4);
       rock(c, R.id, 458, 222, 214, 148);
       rect(c, 'rgba(255,255,255,0.9)', 380, 356, 156, 30);
-      c.fillStyle = '#3a3a28'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#3a3a28'; cfont(c, '800 18px Nunito, sans-serif');
       c.fillText(R.name, 458, 371, 148);
       if (t >= 0) how(c, R, f);
       else {
         rect(c, 'rgba(255,255,255,0.55)', L, T, W, H);
-        c.strokeStyle = 'rgba(60,40,20,0.35)'; c.lineWidth = 3; c.strokeRect(L, T, W, H);
+        nib(c, 'rgba(60,40,20,0.35)', 3); c.strokeRect(L, T, W, H);
         qmark(c, L + W / 2, T + H / 2 - 16);
-        c.fillStyle = '#5a4a38'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#5a4a38'; cfont(c, '800 16px Nunito, sans-serif');
         c.fillText('How was it made?', L + W / 2, T + H / 2 + 34, W - 20);
       }
       if (t >= RUN) {
         var ok = G[R.id] === R.kind;
         rect(c, 'rgba(255,255,255,0.94)', 366, 52, 184, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText(kindOf(R.kind).name + (ok ? '  \u2713' : '  \u2717'), 458, 69, 176);
       }
       /* the three rocks along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === R ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

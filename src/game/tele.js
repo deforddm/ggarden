@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the helicopter drop */
@@ -153,7 +153,7 @@
         rect(c, '#7a5434', -20, -26, 3, 28); c.fillRect(17, -26, 3, 28);
         rect(c, '#5e3f26', -20, -26, 3, 1.5); c.fillRect(17, -26, 3, 1.5);
         /* the string, sagging a little while nobody holds it */
-        c.strokeStyle = '#f4ead2'; c.lineWidth = 1;
+        nib(c, '#f4ead2', 1);
         pen(c, -13, -31); c.quadraticCurveTo(0, -24, 13, -31); c.stroke();
         /* the two cups lying on their posts, open ends outwards */
         c.save(); c.translate(-13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, -1, 1.6); c.restore();
@@ -206,10 +206,10 @@
       c.fillStyle = '#3a2a20'; ell(c, 22, CY - 18, 3, 3.5); ell(c, CW - 22, CY - 18, 3, 3.5);
       /* her friend's ear */
       c.fillStyle = '#e8b890'; ell(c, CW - 40, CY + 4, 9, 15);
-      c.strokeStyle = '#c99470'; c.lineWidth = 2; c.beginPath(); c.arc(CW - 39, CY + 4, 5, -1.9, 1.9); c.stroke();
+      nib(c, '#c99470', 2); c.beginPath(); c.arc(CW - 39, CY + 4, 5, -1.9, 1.9); c.stroke();
       /* the string, with the vibration running along it */
       var pf = fresh ? -1 : (t - T_SPEAK) / T_RUN;
-      c.strokeStyle = '#d9cba8'; c.lineWidth = 2.2;
+      nib(c, '#d9cba8', 2.2);
       c.beginPath();
       for (i = 0; i <= 60; i++) {
         var f = i / 60, p = strAt(R, f), off = 0;
@@ -227,7 +227,7 @@
         for (i = 0; i < 3; i++) {
           var rr = 12 + (tp - i * 0.18) * 70;
           if (rr < 12 || rr > 100) continue;
-          c.strokeStyle = 'rgba(240,150,60,' + (0.55 * (1 - rr / 100)).toFixed(2) + ')'; c.lineWidth = 2;
+          nib(c, 'rgba(240,150,60,' + (0.55 * (1 - rr / 100)).toFixed(2) + ')', 2);
           c.beginPath(); c.arc(MID, CY, rr, 0, TAU); c.stroke();
         }
       }
@@ -280,7 +280,7 @@
      out (-1 left, 1 right), its outline lw wide */
   function cupSide(c, x, y, out, lw) {
     var L = 15 * out;
-    c.fillStyle = '#ffffff'; c.strokeStyle = 'rgba(120,110,90,0.8)'; c.lineWidth = lw;
+    c.fillStyle = '#ffffff'; nib(c, 'rgba(120,110,90,0.8)', lw);
     pen(c, x, y - 4.5); c.lineTo(x + L, y - 8); c.lineTo(x + L, y + 8); c.lineTo(x, y + 4.5); shut(c); c.stroke();
     /* a band of colour round the cup */
     c.fillStyle = '#f08c8c';
@@ -292,7 +292,7 @@
   /* a hand coming down from above in a blue sleeve, pinching the string
      between a finger (on top) and a thumb (underneath) */
   function drawHand(c, x, y) {
-    c.strokeStyle = 'rgba(150,100,70,0.75)'; c.lineWidth = 1.4;
+    nib(c, 'rgba(150,100,70,0.75)', 1.4);
     rect(c, '#e9b98f', x - 11, y - 80, 22, 30);
     rect(c, '#6a8fd0', x - 15, y - 130, 30, 56);
     rect(c, '#5a7cbc', x - 15, y - 80, 30, 6);
@@ -307,7 +307,7 @@
   function arcs(c, x, y, f, dir) {
     for (var k = 0; k < 3; k++) {
       var p = (f * 1.4 + k * 0.33) % 1, r = 8 + p * 26;
-      c.strokeStyle = 'rgba(90,120,200,' + (0.7 * (1 - p)).toFixed(2) + ')'; c.lineWidth = 2.4;
+      nib(c, 'rgba(90,120,200,' + (0.7 * (1 - p)).toFixed(2) + ')', 2.4);
       c.beginPath(); c.arc(x + p * 30 * dir - r * dir, y, r, -0.6, 0.6); c.stroke();
     }
   }
@@ -315,7 +315,7 @@
   function bubble(c, x, y, s, fill, ink) {
     c.font = '800 16px Nunito, sans-serif';
     var w = Math.max(60, c.measureText(s).width + 28), h = 34;
-    c.fillStyle = fill; c.strokeStyle = 'rgba(90,80,60,0.45)'; c.lineWidth = 1.5;
+    c.fillStyle = fill; nib(c, 'rgba(90,80,60,0.45)', 1.5);
     if (GG.roundRect) { GG.roundRect(c, x - w / 2, y - h / 2, w, h, 14); c.fill(); c.stroke(); }
     else { c.fillRect(x - w / 2, y - h / 2, w, h); c.strokeRect(x - w / 2, y - h / 2, w, h); }
     c.fillStyle = ink; c.fillText(s, x, y + 1);

@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the measuring table */
@@ -175,17 +175,17 @@
       c.fillStyle = '#5aa0d8'; ell(c, 0, 44, 86, 22);
       c.fillStyle = '#8ac8f0'; ell(c, -16, 40, 40, 8);
       c.fillStyle = '#4a9a3a'; for (i = 0; i < 6; i++) c.fillRect(-96 + i * 8, 22 - (i % 3) * 8, 3, 30 + (i % 3) * 8);
-      c.strokeStyle = '#3a6aa8'; c.lineWidth = 3; pen(c, 20, -20); c.lineTo(70, -20); c.stroke();
+      nib(c, '#3a6aa8', 3); sline(c, 20, -20, 70, -20);
       c.fillStyle = 'rgba(200,230,255,0.85)'; ell(c, 36, -28, 14, 6, -0.3); ell(c, 36, -12, 14, 6, 0.3); ell(c, 52, -28, 12, 5, -0.3); ell(c, 52, -12, 12, 5, 0.3);
       c.fillStyle = '#2a5a98'; ell(c, 72, -20, 5, 5);
     } else if (id === 'meadow') {
       var fc = ['#e8404a', '#f0d020', '#6a6ae0', '#ffffff', '#f08ac0'];
-      for (i = 0; i < 26; i++) { var mx = -104 + (i * 37) % 208, my = 30 + (i * 13) % 34; c.strokeStyle = '#3a8a2a'; c.lineWidth = 2; pen(c, mx, my + 10); c.lineTo(mx, my - 6); c.stroke(); c.fillStyle = fc[i % 5]; ell(c, mx, my - 8, 5, 5); }
+      for (i = 0; i < 26; i++) { var mx = -104 + (i * 37) % 208, my = 30 + (i * 13) % 34; nib(c, '#3a8a2a', 2); sline(c, mx, my + 10, mx, my - 6); c.fillStyle = fc[i % 5]; ell(c, mx, my - 8, 5, 5); }
       rect(c, '#b0b8c0', -112, -72, 50, 90); c.fillRect(70, -60, 42, 78);
       c.fillStyle = '#e8eef4'; for (i = 0; i < 4; i++) { c.fillRect(-104, -64 + i * 20, 12, 10); c.fillRect(-82, -64 + i * 20, 12, 10); c.fillRect(78, -52 + i * 18, 10, 9); c.fillRect(96, -52 + i * 18, 10, 9); }
     } else if (id === 'pickup') {
       c.fillStyle = '#e8e8e8'; pen(c, 20, 10); c.lineTo(60, 10); c.lineTo(66, 60); c.lineTo(14, 60); c.fill();
-      c.strokeStyle = '#3a6ad0'; c.lineWidth = 4; pen(c, -40, -30); c.lineTo(-6, 52); c.stroke();
+      nib(c, '#3a6ad0', 4); sline(c, -40, -30, -6, 52);
       c.lineWidth = 3; pen(c, -6, 52); c.lineTo(-12, 60); c.moveTo(-6, 52); c.lineTo(2, 60); c.stroke();
       rect(c, '#d04040', -10, 56, 12, 8);
       c.fillStyle = '#f0c020'; ell(c, -40, -32, 8, 8);
@@ -210,8 +210,8 @@
       rect(c, '#5a6a5a', 30, -6, 66, 72); rect(c, '#4a5a4a', 26, -12, 74, 10);
       c.fillStyle = 'rgba(255,255,255,0.88)';
       pen(c, -70, -30); c.lineTo(-10, -30); c.lineTo(-4, 40); c.lineTo(-76, 40); c.fill();
-      c.strokeStyle = 'rgba(200,200,210,1)'; c.lineWidth = 5; c.beginPath(); c.arc(-54, -30, 10, Math.PI, 0); c.stroke(); c.beginPath(); c.arc(-26, -30, 10, Math.PI, 0); c.stroke();
-      c.strokeStyle = '#d04a4a'; c.lineWidth = 3; pen(c, 4, 10); c.lineTo(26, 10); c.moveTo(18, 2); c.lineTo(26, 10); c.lineTo(18, 18); c.stroke();
+      nib(c, 'rgba(200,200,210,1)', 5); c.beginPath(); c.arc(-54, -30, 10, Math.PI, 0); c.stroke(); c.beginPath(); c.arc(-26, -30, 10, Math.PI, 0); c.stroke();
+      nib(c, '#d04a4a', 3); pen(c, 4, 10); c.lineTo(26, 10); c.moveTo(18, 2); c.lineTo(26, 10); c.lineTo(18, 18); c.stroke();
     } else if (id === 'litter') {
       c.fillStyle = '#c8d4dc'; c.save(); c.translate(-50, 50); c.rotate(1.2); c.fillRect(-8, -14, 16, 28); c.restore();
       c.fillStyle = '#e8b040'; c.save(); c.translate(10, 56); c.rotate(-0.4); c.fillRect(-14, -6, 28, 12); c.restore();
@@ -280,7 +280,7 @@
         rect(c, 'rgba(0,0,0,0.15)', b.x - 126, 300, 260, 94);
         rect(c, b.col, b.x - 130, 294, 260, 94);
         rect(c, 'rgba(255,255,255,0.25)', b.x - 130, 294, 260, 10);
-        c.fillStyle = '#ffffff'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#ffffff'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText(b.name, b.x, 370, 240);
         /* cards already sorted today sit in their tray */
         (done[b.id] || []).forEach(function (U, j) { if (U !== T) drawCard(c, U.id, b.x - 50 + j * 100, 330, 0.3); });
@@ -291,12 +291,12 @@
       if (t >= 0 && f >= 1) {
         var said = G[T.id], ok = said === T.ans;
         rect(c, 'rgba(255,255,255,0.92)', 160, 240, 280, 30);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(B.name + (ok ? '  \u2713' : '  \u2717'), 300, 256, 260);
       }
       /* the three cards along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

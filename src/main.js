@@ -2,7 +2,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
 
   var canvas, ctx, dpr = 1;
@@ -181,10 +181,10 @@
   }
   function drawRain() {
     if (!rainDrops.length) return;
-    ctx.strokeStyle = 'rgba(200,225,255,0.5)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    nib(ctx, 'rgba(200,225,255,0.5)', 1.4); ctx.lineCap = 'round';
     for (var i = 0; i < rainDrops.length; i++) {
       var d = rainDrops[i];
-      pen(ctx, d.x, d.y); ctx.lineTo(d.x - 3.4, d.y - 12); ctx.stroke();
+      sline(ctx, d.x, d.y, d.x - 3.4, d.y - 12);
     }
   }
 
@@ -1407,7 +1407,7 @@
     var W = GG.World;
     function mapLabel(c, text, x, y, fill, edge) {
       c.lineJoin = 'round';
-      c.strokeStyle = edge; c.lineWidth = 5.5;
+      nib(c, edge, 5.5);
       c.strokeText(text, x, y);
       c.fillStyle = fill;
       c.fillText(text, x, y);
@@ -1426,7 +1426,7 @@
     /* home: a little cottage with a red roof */
     var hx = W.HOUSE.x * sx, hy = W.HOUSE.y * sy;
     c.lineJoin = 'round';
-    c.fillStyle = '#fffaf0'; c.strokeStyle = '#ffffff'; c.lineWidth = 5;
+    c.fillStyle = '#fffaf0'; nib(c, '#ffffff', 5);
     pen(c, hx - 11, hy - 6); c.lineTo(hx, hy - 16); c.lineTo(hx + 11, hy - 6); c.lineTo(hx + 8, hy - 6);
     c.lineTo(hx + 8, hy + 5); c.lineTo(hx - 8, hy + 5); c.lineTo(hx - 8, hy - 6); c.closePath();
     c.stroke(); c.fill();
@@ -1440,7 +1440,7 @@
       var cx0 = cm.x * sx, cy0 = cm.y * sy + 4;
       c.fillStyle = '#8a8378';
       c.beginPath(); c.ellipse(cx0, cy0, 19, 15, 0, Math.PI, 0); c.lineTo(cx0 + 19, cy0 + 5); c.lineTo(cx0 - 19, cy0 + 5); shut(c);
-      c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke();
+      nib(c, '#ffffff', 2.5); c.stroke();
       c.fillStyle = '#1c1612';
       c.beginPath(); c.ellipse(cx0, cy0 + 3, 10, 10, 0, Math.PI, 0); c.lineTo(cx0 + 10, cy0 + 5); c.lineTo(cx0 - 10, cy0 + 5); shut(c);
       c.font = FONT;
@@ -1452,9 +1452,9 @@
       c.translate(br.x * sx, br.y * sy);
       c.rotate(Math.atan2(br.dy, br.dx));
       rect(c, '#c98a4e', -14, -6, 28, 12);
-      c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.strokeRect(-14, -6, 28, 12);
-      c.strokeStyle = '#8a5a2c'; c.lineWidth = 1.5;
-      for (var pl = -7; pl <= 7; pl += 7) { pen(c, pl, -5); c.lineTo(pl, 5); c.stroke(); }
+      nib(c, '#ffffff', 2.5); c.strokeRect(-14, -6, 28, 12);
+      nib(c, '#8a5a2c', 1.5);
+      for (var pl = -7; pl <= 7; pl += 7) { sline(c, pl, -5, pl, 5); }
       c.restore();
     }
     /* v1.21: the telescopes, each a little gold star on a dark blue dot */
@@ -1462,7 +1462,7 @@
       var tx = tp.x * sx, ty = tp.y * sy;
       c.fillStyle = '#26347c';
       c.beginPath(); c.arc(tx, ty, 11, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke();
+      nib(c, '#ffffff', 2.5); c.stroke();
       c.fillStyle = '#ffe36e';
       c.beginPath();
       for (var sp = 0; sp < 10; sp++) {
@@ -1481,7 +1481,7 @@
         c.lineTo(x + Math.cos(qa) * qr, y + Math.sin(qa) * qr);
       }
       c.closePath();
-      c.lineJoin = 'round'; c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.stroke();
+      c.lineJoin = 'round'; nib(c, '#ffffff', 3); c.stroke();
       c.fillStyle = col; c.fill();
     }
     [[GG.Leaves, '#3f9a3a', 'leafOf'], [GG.Rocks, '#e0a20c', 'rockOf'], [GG.Tracks, '#8a5a2c', 'kindOf']].forEach(function (k) {
@@ -1513,7 +1513,7 @@
     c.beginPath(); c.arc(gx, gy, 15, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#ff4f8a';
     c.beginPath(); c.arc(gx, gy, 8, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
+    nib(c, '#fff', 3); c.stroke();
   }
 
   /* ---------- title animation ---------- */

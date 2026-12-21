@@ -12,7 +12,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, rect = GG.dr.rect;
+  var pen = GG.dr.pen, rect = GG.dr.rect, sline = GG.dr.sline;
   var TAU = Math.PI * 2;
   var puffs = [], rings = [], sparks = [], trail = [];
   var blob = null, vig = null, vigKey = '', vigCut = null;
@@ -156,7 +156,7 @@
           if (k <= 0) continue;
           c.strokeStyle = 'rgba(255,255,255,' + (0.5 * k).toFixed(3) + ')';
           c.lineWidth = 2 + 7 * k;
-          pen(c, a.x - cam.x, a.y - cam.y); c.lineTo(b.x - cam.x, b.y - cam.y); c.stroke();
+          sline(c, a.x - cam.x, a.y - cam.y, b.x - cam.x, b.y - cam.y);
         }
       }
       for (i = 0; i < sparks.length; i++) {

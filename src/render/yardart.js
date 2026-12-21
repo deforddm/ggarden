@@ -14,7 +14,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var STYLE = {
     backyard: { fence: 'picket', ground: 'grass', wood: '#f6f2e8', dark: '#cfc6b2' },
@@ -135,7 +135,7 @@
     drawDecor: function (c, id, x, y, s, t) {
       if (id === 'feeder') {
         /* a shepherd's hook */
-        c.strokeStyle = '#5d6166'; c.lineWidth = 2.2 * s; c.lineCap = 'round';
+        nib(c, '#5d6166', 2.2 * s); c.lineCap = 'round';
         pen(c, x + 14 * s, y + 2 * s);
         c.lineTo(x + 14 * s, y - 62 * s);
         c.quadraticCurveTo(x + 14 * s, y - 72 * s, x + 6 * s, y - 70 * s);
@@ -145,8 +145,8 @@
       } else if (id === 'branch') {
         /* a forked post to hold it up */
         c.fillStyle = 'rgba(30,50,25,0.16)'; ell(c, x - 8 * s, y + 1, 7 * s, 2.4 * s);
-        c.strokeStyle = '#7a5a3a'; c.lineWidth = 4 * s; c.lineCap = 'round';
-        pen(c, x - 8 * s, y); c.lineTo(x - 9 * s, y - 34 * s); c.stroke();
+        nib(c, '#7a5a3a', 4 * s); c.lineCap = 'round';
+        sline(c, x - 8 * s, y, x - 9 * s, y - 34 * s);
       }
       var fn = GG.DecorArt[id];
       if (fn) fn(c, x, y, s, t);
@@ -164,13 +164,13 @@
       var base = bg.ground, alt = bg.ground2;
       if (st.ground === 'deck') {
         rect(c, base, x0, y0, w, h);
-        c.strokeStyle = GG.shade(base, -0.18); c.lineWidth = 1;
+        nib(c, GG.shade(base, -0.18), 1);
         for (var py = y0 + 6; py < y0 + h; py += 7) {
-          pen(c, x0, py); c.lineTo(x0 + w, py); c.stroke();
+          sline(c, x0, py, x0 + w, py);
           /* the plank ends, staggered */
           var off = ((py - y0) / 7 % 2) ? 0 : 23;
           for (var px = x0 + off + 10; px < x0 + w; px += 46) {
-            pen(c, px, py - 7); c.lineTo(px, py); c.stroke();
+            sline(c, px, py - 7, px, py);
           }
         }
         c.fillStyle = 'rgba(255,255,255,0.10)';
@@ -199,7 +199,7 @@
             var lx = x0 + R() * w, ly = y0 + R() * h, ang = R() * Math.PI * 2;
             c.fillStyle = R() < 0.5 ? '#2f6f38' : '#4f9a4a';
             ell(c, lx, ly, 7 + R() * 5, 3 + R() * 2, ang);
-            c.strokeStyle = 'rgba(20,60,20,0.5)'; c.lineWidth = 0.6;
+            nib(c, 'rgba(20,60,20,0.5)', 0.6);
             pen(c, lx - Math.cos(ang) * 7, ly - Math.sin(ang) * 7);
             c.lineTo(lx + Math.cos(ang) * 7, ly + Math.sin(ang) * 7); c.stroke();
           }
@@ -212,14 +212,14 @@
           c.fillStyle = '#9fdcea'; ell(c, pcx - pw * 0.2, pcy - ph * 0.25, pw * 0.55, ph * 0.4);
           c.fillStyle = '#5fae55'; ell(c, pcx + pw * 0.35, pcy + ph * 0.2, 5, 3);
           c.fillStyle = '#ff9fc0'; ell(c, pcx + pw * 0.38, pcy + ph * 0.1, 1.6, 1.2);
-          c.strokeStyle = '#6f8a3a'; c.lineWidth = 1.2; c.lineCap = 'round';
+          nib(c, '#6f8a3a', 1.2); c.lineCap = 'round';
           for (var r2 = 0; r2 < 4; r2++) {
             var rx = pcx - pw - 2 + r2 * 3;
-            pen(c, rx, pcy + 2); c.lineTo(rx - 1 + r2, pcy - 12 - r2 * 2); c.stroke();
+            sline(c, rx, pcy + 2, rx - 1 + r2, pcy - 12 - r2 * 2);
           }
         }
         /* tufts, and a few clover flowers on the grassy ones */
-        c.strokeStyle = GG.shade(alt, -0.2); c.lineWidth = 1.1; c.lineCap = 'round';
+        nib(c, GG.shade(alt, -0.2), 1.1); c.lineCap = 'round';
         var tufts = Math.round(w * h / 500);
         for (var tt = 0; tt < tufts; tt++) {
           var tx = x0 + R() * w, ty = y0 + 6 + R() * (h - 6);
@@ -383,7 +383,7 @@
     /* a string of little lights along the top of the rail (Dusk) */
     lights: function (c, xa, xb, y, gap) {
       var COL = ['#ffe27a', '#ff9fc0', '#9fe0ff', '#c6ff9f'];
-      c.strokeStyle = 'rgba(40,30,20,0.7)'; c.lineWidth = 0.7;
+      nib(c, 'rgba(40,30,20,0.7)', 0.7);
       var i = 0;
       for (var x = xa; x < xb; x += 24) {
         var x2 = Math.min(xb, x + 24);
@@ -421,8 +421,8 @@
         rect(c, dark, x - 1.2, y - 17, 2.4, 13);
         rect(c, wood, x - 1.2, y - 17, 1.7, 12.6);
       }
-      c.strokeStyle = dark; c.lineWidth = 1.6;
-      pen(c, gx0 + 3, y - 5); c.lineTo(gx1 - 3, y - 15); c.stroke();
+      nib(c, dark, 1.6);
+      sline(c, gx0 + 3, y - 5, gx1 - 3, y - 15);
       /* the latch */
       c.fillStyle = '#5d6166'; ell(c, gx1 - 4.5, y - 11, 1.3, 1.3);
     },
@@ -450,10 +450,10 @@
       rect(c, '#9a7247', px - 1.4, top + bh - 1, 1.8, py - top - bh + 1);
       c.fillStyle = '#e8cf9c';
       GG.roundRect(c, bx, top, bw, bh, 2.5); c.fill();
-      c.strokeStyle = '#9a7247'; c.lineWidth = 1.2; c.stroke();
+      nib(c, '#9a7247', 1.2); c.stroke();
       rect(c, 'rgba(255,255,255,0.35)', bx + 2, top + 1.6, bw - 4, 1);
       c.fillStyle = '#5b432a';
-      c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, font);
       c.fillText(name, bx + bw / 2, top + bh / 2 + 0.5);
       /* a heart on the gate post, because they live here */
       c.fillStyle = '#ff7fa6';

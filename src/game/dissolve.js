@@ -42,7 +42,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the bulb tester */
@@ -175,8 +175,8 @@
         /* the glass of water, and the spoon in it */
         rect(c, 'rgba(200,228,245,0.55)', 4, -30, 11, 16);
         rect(c, 'rgba(150,200,235,0.75)', 4.5, -26, 10, 11.5);
-        c.strokeStyle = 'rgba(120,150,170,0.8)'; c.lineWidth = 0.6; c.strokeRect(4, -30, 11, 16);
-        c.strokeStyle = '#a8aeb8'; c.lineWidth = 1; pen(c, 12, -17); c.lineTo(16, -33); c.stroke();
+        nib(c, 'rgba(120,150,170,0.8)', 0.6); c.strokeRect(4, -30, 11, 16);
+        nib(c, '#a8aeb8', 1); sline(c, 12, -17, 16, -33);
       }
       this._spr = cv;
       return cv;
@@ -216,10 +216,10 @@
       if (!fresh && tt > POUR * 0.6) grains(c, R, tt, top, bot, half);
       c.restore();
       /* the glass itself */
-      c.strokeStyle = 'rgba(110,140,160,0.85)'; c.lineWidth = 3;
+      nib(c, 'rgba(110,140,160,0.85)', 3);
       pen(c, GX - GW, GTOP); c.lineTo(GX - GW + 10, GBOT - 2); c.lineTo(GX + GW - 10, GBOT - 2); c.lineTo(GX + GW, GTOP); c.stroke();
       rect(c, 'rgba(255,255,255,0.35)', GX - GW + 12, GTOP + 16, 8, GBOT - GTOP - 40);
-      c.strokeStyle = 'rgba(110,140,160,0.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(GX, GTOP, GW, 8, 0, 0, TAU); c.stroke();
+      nib(c, 'rgba(110,140,160,0.5)', 2); c.beginPath(); c.ellipse(GX, GTOP, GW, 8, 0, 0, TAU); c.stroke();
       /* the spoon: tipping the spoonful in, then stirring */
       spoon(c, R, fresh ? -1 : tt);
       /* what is on test */
@@ -309,10 +309,10 @@
     rect(c, 'rgba(225,238,246,0.9)', x - 18, y - 46, 36, 46);
     rect(c, R.col, x - 16, y - 28, 32, 26);
     if (R.how === 'float' || R.id === 'coffee') { c.fillStyle = 'rgba(255,255,255,0.25)'; for (var i = 0; i < 6; i++) c.fillRect(x - 13 + i * 5, y - 26 + (i % 3) * 7, 2, 2); }
-    c.strokeStyle = 'rgba(120,150,170,0.8)'; c.lineWidth = 1.5; c.strokeRect(x - 18, y - 46, 36, 46);
+    nib(c, 'rgba(120,150,170,0.8)', 1.5); c.strokeRect(x - 18, y - 46, 36, 46);
     if (!open) { rect(c, '#c0504a', x - 20, y - 52, 40, 7); }
     rect(c, '#fffaf0', x - 15, y - 40, 30, 10);
-    c.fillStyle = '#5a3c20'; c.font = '800 8px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#5a3c20'; cfont(c, '800 8px Nunito, sans-serif');
     c.fillText(R.name === 'Instant coffee' ? 'Coffee' : R.name, x, y - 35);
   }
   void DV;

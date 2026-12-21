@@ -11,6 +11,8 @@
    hers to put out again for free. */
 (function (GG) {
   'use strict';
+  /* v1.157.1: drawing helpers shared from util.js (GG.dr) */
+  var nib = GG.dr.nib;
   var $ = GG.$;
   var D = function () { return GG.HOME_DECOR; };
 
@@ -91,7 +93,7 @@
           c.strokeStyle = this.mode === 'move' ? '#ff5a8a' : '#ffffff';
           c.lineWidth = 2.4; c.setLineDash([5, 4]);
           GG.roundRect(c, it.x - def.fw / 2 - 5, it.y - def.ht - 5, def.fw + 10, def.ht + 10, 6); c.stroke();
-          c.strokeStyle = 'rgba(60,40,20,0.5)'; c.lineWidth = 1; c.setLineDash([]);
+          nib(c, 'rgba(60,40,20,0.5)', 1); c.setLineDash([]);
           GG.roundRect(c, it.x - def.fw / 2 - 6.5, it.y - def.ht - 6.5, def.fw + 13, def.ht + 13, 7); c.stroke();
           c.restore();
         }

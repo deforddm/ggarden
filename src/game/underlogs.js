@@ -16,7 +16,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen;
+  var pen = GG.dr.pen, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
 
@@ -411,7 +411,7 @@
       c.fillStyle = '#3f2f21';
       c.beginPath(); c.ellipse(cx, cy + ry * 0.1, rx * 0.84, ry * 0.72, 0, 0, TAU); c.fill();
       /* pale threads of fungus, and roots */
-      c.strokeStyle = 'rgba(240,233,214,0.55)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(240,233,214,0.55)', 0.8);
       c.beginPath();
       for (var i = 0; i < 4; i++) {
         var a = seed * 9 + i * 1.7, sx = cx + Math.cos(a) * rx * 0.5, sy = cy + Math.sin(a) * ry * 0.45;
@@ -419,7 +419,7 @@
         c.quadraticCurveTo(sx + rx * 0.2, sy - ry * 0.3, sx + rx * 0.32 * (i % 2 ? -1 : 1), sy + ry * 0.12);
       }
       c.stroke();
-      c.strokeStyle = 'rgba(150,112,72,0.8)'; c.lineWidth = 1.2;
+      nib(c, 'rgba(150,112,72,0.8)', 1.2);
       pen(c, cx - rx * 0.7, cy - ry * 0.2); c.quadraticCurveTo(cx - rx * 0.3, cy + ry * 0.3, cx + rx * 0.1, cy + ry * 0.05);
       c.stroke();
       /* a few little pebbles */

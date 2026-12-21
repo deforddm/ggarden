@@ -15,7 +15,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var REACH = 26;
@@ -353,27 +353,27 @@
       c.scale(W / 64, W / 64);
       c.lineCap = 'round'; c.lineJoin = 'round';
       if (tool === 'lens') {
-        c.strokeStyle = '#6b4a2c'; c.lineWidth = 7;
-        pen(c, 40, 40); c.lineTo(56, 56); c.stroke();
+        nib(c, '#6b4a2c', 7);
+        sline(c, 40, 40, 56, 56);
         c.fillStyle = 'rgba(190,225,240,0.8)'; c.beginPath(); c.arc(27, 27, 17, 0, TAU); c.fill();
-        c.strokeStyle = '#4a5560'; c.lineWidth = 5; c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.5;
+        nib(c, '#4a5560', 5); c.stroke();
+        nib(c, 'rgba(255,255,255,0.9)', 2.5);
         c.beginPath(); c.arc(27, 27, 11, Math.PI * 1.1, Math.PI * 1.5); c.stroke();
       } else if (tool === 'count') {
         GG.LeafArt.leaf(c, 'bigleafMaple', 32, 34, 56, { rot: 0 });
-        c.fillStyle = '#d23a32'; c.font = '900 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#d23a32'; cfont(c, '900 13px system-ui, sans-serif');
         c.beginPath(); c.arc(50, 12, 9, 0, TAU); c.fill();
         c.fillStyle = '#fff'; c.fillText('5', 50, 13);
       } else if (tool === 'up') {
         c.fillStyle = '#2f6e45';
         pen(c, 32, 4); c.lineTo(14, 40); c.lineTo(50, 40); shut(c);
         rect(c, '#6e4a2a', 28, 40, 8, 16);
-        c.strokeStyle = '#3f6fb5'; c.lineWidth = 3.5;
+        nib(c, '#3f6fb5', 3.5);
         pen(c, 54, 58); c.lineTo(54, 30); c.moveTo(47, 37); c.lineTo(54, 28); c.lineTo(61, 37); c.stroke();
       } else if (tool === 'bark') {
         c.fillStyle = '#fbfaf6'; GG.roundRect(c, 6, 8, 44, 50, 4); c.fill();
-        c.strokeStyle = '#c7bfae'; c.lineWidth = 2; c.stroke();
-        c.strokeStyle = '#5a3a24'; c.lineWidth = 3;
+        nib(c, '#c7bfae', 2); c.stroke();
+        nib(c, '#5a3a24', 3);
         for (var i = 0; i < 5; i++) { pen(c, 12 + i * 8, 12); c.quadraticCurveTo(15 + i * 8, 32, 11 + i * 8, 54); c.stroke(); }
         c.save(); c.translate(48, 40); c.rotate(-0.7);
         c.fillStyle = '#3a6fd0'; GG.roundRect(c, -4, -18, 8, 30, 2); c.fill();
@@ -383,7 +383,7 @@
         GG.LeafArt.cone(c, 22, 40, 30, 15, -0.5, '#9a6a3c', '#5a3a1e');
         c.fillStyle = '#b07a3c'; c.beginPath(); c.ellipse(44, 46, 8, 11, 0.2, 0, TAU); c.fill();
         c.fillStyle = '#7a5a34'; c.beginPath(); c.ellipse(45, 37, 9, 5, 0.2, Math.PI, TAU); c.fill();
-        c.strokeStyle = '#3f6fb5'; c.lineWidth = 3.5;
+        nib(c, '#3f6fb5', 3.5);
         pen(c, 54, 4); c.lineTo(54, 24); c.moveTo(47, 17); c.lineTo(54, 26); c.lineTo(61, 17); c.stroke();
       }
       c.restore();
@@ -415,31 +415,31 @@
         g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(0.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,150,170,0.25)');
         rect(c, g, lx - lr, ly - lr, lr * 2, lr * 2);
         c.restore();
-        c.strokeStyle = 'rgba(74,85,96,0.5)'; c.lineWidth = 1.5; c.setLineDash([4, 4]);
+        nib(c, 'rgba(74,85,96,0.5)', 1.5); c.setLineDash([4, 4]);
         c.beginPath(); c.arc(fp[0], fp[1], 9, 0, TAU); c.stroke();
-        pen(c, fp[0] + 9, fp[1]); c.lineTo(lx - lr, ly); c.stroke();
+        sline(c, fp[0] + 9, fp[1], lx - lr, ly);
         c.setLineDash([]);
-        c.strokeStyle = '#6b4a2c'; c.lineWidth = 18; c.lineCap = 'round';
-        pen(c, lx + lr * 0.74, ly + lr * 0.74); c.lineTo(lx + lr * 1.05, ly + lr * 1.05); c.stroke();
-        c.strokeStyle = '#4a5560'; c.lineWidth = 10;
+        nib(c, '#6b4a2c', 18); c.lineCap = 'round';
+        sline(c, lx + lr * 0.74, ly + lr * 0.74, lx + lr * 1.05, ly + lr * 1.05);
+        nib(c, '#4a5560', 10);
         c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
         caption = F.under ? 'the back of the ' + bit(id) : 'hand lens';
       } else if (tool === 'count') {
         var Lc = H * 0.8, xc = W * 0.36, yc = H * 0.5;
         LA.leaf(c, id, xc, yc, Lc, { shadow: true });
         var T = LA.tips(id);
-        c.font = '900 15px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        cfont(c, '900 15px system-ui, sans-serif');
         T.forEach(function (p, i) {
           var q = LA.at(id, xc, yc, Lc, p);
           c.fillStyle = '#d23a32'; c.beginPath(); c.arc(q[0], q[1], 12, 0, TAU); c.fill();
-          c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
+          nib(c, '#fff', 2.5); c.stroke();
           c.fillStyle = '#fff'; c.fillText(String(i + 1), q[0], q[1] + 1);
         });
         c.textBaseline = 'alphabetic';
         this.note(c, W * 0.68, H * 0.3, W * 0.3, R.count[0]);
       } else if (tool === 'up') {
         LA.shape(c, id, 14, 10, W - 28, H - 20);
-        c.strokeStyle = 'rgba(58,44,24,0.25)'; c.lineWidth = 2;
+        nib(c, 'rgba(58,44,24,0.25)', 2);
         c.strokeRect(14, 10, W - 28, H - 20);
         caption = R.up[0];
       } else if (tool === 'bark') {
@@ -490,7 +490,7 @@
     },
     paper: function (c, W, H) {
       rect(c, '#f3ead2', 0, 0, W, H);
-      c.strokeStyle = 'rgba(120,150,170,0.18)'; c.lineWidth = 1;
+      nib(c, 'rgba(120,150,170,0.18)', 1);
       c.beginPath();
       for (var i = 20; i < W; i += 24) { c.moveTo(i, 0); c.lineTo(i, H); }
       for (i = 14; i < H; i += 24) { c.moveTo(0, i); c.lineTo(W, i); }

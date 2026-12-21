@@ -53,7 +53,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var TAU = Math.PI * 2;
   var REACH = 58, HINT = 520, PAY = 1, ALL_PAY = 3, PER = 2;
   var FLORA = { flower: 1, grassTuft: 1, clover: 1 };
@@ -110,7 +110,7 @@
     if (plan === 'south') {
       c.fillStyle = '#ffd23f';
       c.beginPath(); c.arc(x - r * 0.28, y - r * 0.2, r * 0.36, 0, TAU); c.fill();
-      c.strokeStyle = '#ffd23f'; c.lineWidth = Math.max(1, r * 0.1); c.lineCap = 'round';
+      nib(c, '#ffd23f', Math.max(1, r * 0.1)); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < 8; i++) {
         var a = i / 8 * TAU;
@@ -120,7 +120,7 @@
       c.stroke();
       /* an arrow pointing down the map, which is south */
       c.strokeStyle = '#fff'; c.fillStyle = '#fff'; c.lineWidth = Math.max(1.2, r * 0.13);
-      pen(c, x + r * 0.4, y - r * 0.5); c.lineTo(x + r * 0.4, y + r * 0.3); c.stroke();
+      sline(c, x + r * 0.4, y - r * 0.5, x + r * 0.4, y + r * 0.3);
       pen(c, x + r * 0.16, y + r * 0.22); c.lineTo(x + r * 0.64, y + r * 0.22); c.lineTo(x + r * 0.4, y + r * 0.58); shut(c);
       c.lineCap = 'butt';
     } else if (plan === 'sleep') {
@@ -136,7 +136,7 @@
       c.fillText('z', x + r * 0.66, y - r * 0.4);
       c.textBaseline = 'alphabetic';
     } else {
-      c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, r * 0.1); c.lineCap = 'round';
+      nib(c, '#fff', Math.max(1, r * 0.1)); c.lineCap = 'round';
       c.beginPath();
       for (i = 0; i < 6; i++) {
         var b = i / 6 * TAU + Math.PI / 2, cx = Math.cos(b), sy = Math.sin(b);

@@ -15,7 +15,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var W = 1560, H = 720;
   var FLOORY = H - 56;            // the rubble floor
@@ -112,11 +112,11 @@
       pen(c, 0, 0); c.lineTo(W, 0);
       for (x = W; x >= 0; x -= 20) c.lineTo(x, ceilAt(x) + 40);
       shut(c);
-      c.strokeStyle = 'rgba(138,79,46,0.5)'; c.lineWidth = 7;
+      nib(c, 'rgba(138,79,46,0.5)', 7);
       c.beginPath();
       for (x = 0; x <= W; x += 20) { if (x === 0) c.moveTo(x, ceilAt(x) + 42); else c.lineTo(x, ceilAt(x) + 42); }
       c.stroke();
-      c.strokeStyle = 'rgba(122,103,72,0.4)'; c.lineWidth = 3;
+      nib(c, 'rgba(122,103,72,0.4)', 3);
       c.beginPath();
       for (x = 0; x <= W; x += 20) { if (x === 0) c.moveTo(x, ceilAt(x) + 54); else c.lineTo(x, ceilAt(x) + 54); }
       c.stroke();
@@ -135,7 +135,7 @@
 
       /* flow ledges - the high-water mark of a river of rock */
       [0.40, 0.62].forEach(function (f) {
-        c.strokeStyle = 'rgba(70,62,56,0.85)'; c.lineWidth = 5;
+        nib(c, 'rgba(70,62,56,0.85)', 5);
         c.beginPath();
         for (var lx2 = 0; lx2 <= W; lx2 += 24) {
           var ly2 = ceilAt(lx2) + 40 + (FLOORY - ceilAt(lx2) - 40) * f;

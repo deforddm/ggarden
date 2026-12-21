@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the force cards */
@@ -171,15 +171,15 @@
     c.fillStyle = '#ffffff'; ell(c, -11, 2, 7, 6); ell(c, 11, 2, 7, 6);
     c.fillStyle = o.eyes || '#3a2a1a'; ell(c, -11, 3, 4.2, 4.2); ell(c, 11, 3, 4.2, 4.2);
     c.fillStyle = '#111111'; ell(c, -11, 3, 1.8, 1.8); ell(c, 11, 3, 1.8, 1.8);
-    c.strokeStyle = 'rgba(80,40,30,0.55)'; c.lineWidth = 2; c.lineCap = 'round';
-    pen(c, 0, 6); c.lineTo(-2, 14); c.stroke();
+    nib(c, 'rgba(80,40,30,0.55)', 2); c.lineCap = 'round';
+    sline(c, 0, 6, -2, 14);
     c.beginPath(); c.arc(0, 15, 9, 0.35, Math.PI - 0.35); c.stroke(); c.lineCap = 'butt';
     if (o.freck) { c.fillStyle = 'rgba(150,80,40,0.7)'; for (i = 0; i < 6; i++) { ell(c, -15 + (i % 3) * 4, 12 + Math.floor(i / 3) * 4, 1.4, 1.4); ell(c, 7 + (i % 3) * 4, 12 + Math.floor(i / 3) * 4, 1.4, 1.4); } }
-    if (o.old) { c.strokeStyle = 'rgba(80,40,30,0.35)'; c.lineWidth = 1.2; pen(c, -18, -14); c.lineTo(-6, -14); c.moveTo(6, -14); c.lineTo(18, -14); c.stroke(); }
+    if (o.old) { nib(c, 'rgba(80,40,30,0.35)', 1.2); pen(c, -18, -14); c.lineTo(-6, -14); c.moveTo(6, -14); c.lineTo(18, -14); c.stroke(); }
     c.restore();
   }
   function tag(c, x, y, s, col) {
-    c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 15px Nunito, sans-serif');
     var w = Math.min(260, c.measureText(s).width + 16);
     c.fillStyle = 'rgba(255,255,255,0.94)'; rr(c, x - w / 2, y - 13, w, 26, 8); c.fill();
     c.fillStyle = col || '#3a3a28'; c.fillText(s, x, y, w - 8);
@@ -191,16 +191,16 @@
     if (id === 'haircut') {
       /* scissors, snipping */
       var o2 = 0.25 + 0.2 * Math.sin(now / 90);
-      c.translate(x, y); c.strokeStyle = '#8a8a9a'; c.lineWidth = 5; c.lineCap = 'round';
-      c.save(); c.rotate(-o2); pen(c, 0, 0); c.lineTo(46, 0); c.stroke(); c.restore();
-      c.save(); c.rotate(o2); pen(c, 0, 0); c.lineTo(46, 0); c.stroke(); c.restore();
-      c.strokeStyle = '#d8463a'; c.lineWidth = 4;
+      c.translate(x, y); nib(c, '#8a8a9a', 5); c.lineCap = 'round';
+      c.save(); c.rotate(-o2); sline(c, 0, 0, 46, 0); c.restore();
+      c.save(); c.rotate(o2); sline(c, 0, 0, 46, 0); c.restore();
+      nib(c, '#d8463a', 4);
       c.beginPath(); c.arc(-12, -8, 8, 0, TAU); c.stroke(); c.beginPath(); c.arc(-12, 8, 8, 0, TAU); c.stroke();
       c.lineCap = 'butt';
     } else if (id === 'jumper') {
       /* a shop bag */
       c.translate(x, y); c.fillStyle = '#e07aa0'; rr(c, -26, -20, 52, 50, 6); c.fill();
-      c.strokeStyle = '#a04a70'; c.lineWidth = 4; c.beginPath(); c.arc(0, -20, 14, Math.PI, 0); c.stroke();
+      nib(c, '#a04a70', 4); c.beginPath(); c.arc(0, -20, 14, Math.PI, 0); c.stroke();
       c.fillStyle = '#f0c020'; rr(c, -16, -10, 32, 20, 5); c.fill();
     } else if (id === 'accent') {
       /* speech bubbles from the people round her */
@@ -274,7 +274,7 @@
       [[40, 'her ' + P.who], [330, 'the girl']].forEach(function (fr) {
         c.fillStyle = '#7a4a2a'; rr(c, fr[0], 54, 230, 260, 10); c.fill();
         rect(c, '#cfe6f2', fr[0] + 14, 68, 202, 232);
-        c.fillStyle = '#3a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#3a3a28'; cfont(c, '800 16px Nunito, sans-serif');
         c.fillText(fr[1], fr[0] + 115, 334, 220);
       });
       c.save(); c.beginPath(); c.rect(54, 68, 202, 232); c.clip(); person(c, 155, 170, 1.45, skin, P.a); c.restore();
@@ -283,7 +283,7 @@
         if (P.way === 'inh') {
           /* a dotted line from parent to child, drawn across */
           var k = ease(f / 0.6);
-          c.strokeStyle = '#3e7a2a'; c.lineWidth = 5; c.setLineDash([10, 9]);
+          nib(c, '#3e7a2a', 5); c.setLineDash([10, 9]);
           pen(c, 230, 160); c.quadraticCurveTo(300, 110 - 20 * k, 230 + 150 * k, 160); c.stroke(); c.setLineDash([]);
           if (k > 0.95) { c.fillStyle = '#3e7a2a'; pen(c, 384, 160); c.lineTo(366, 146); c.lineTo(364, 168); shut(c); }
           if (f > 0.4) tag(c, 300, 92, 'passed on from parent to child', '#3e7a2a');
@@ -295,12 +295,12 @@
       if (t >= RUN) {
         var ok = G[P.id] === P.way;
         rect(c, 'rgba(255,255,255,0.94)', 150, 358, 300, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText(wayOf(P.way).name + (ok ? '  \u2713' : '  \u2717'), 300, 375, 290);
       }
       /* the three photos along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.157.0';
+  GG.VERSION = '1.157.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.157.1', title: 'Smaller and smoother',
+      lines: [
+        'The copy of the game that comes as one single file is smaller again, so there is room for more new things to do. The pictures pick a pen colour, draw a straight line and centre their words thousands of times, and those steps are now written once and shared. Every picture looks exactly the same as before.',
+        'The six newest tables, out on the mountains, the tundra and the badlands, used to each make the title stop for a moment while they worked out where to stand. Now the title works that out ahead, a little at a time, and they stand just where they did.'
+      ]
+    },
     {
       v: '1.157.0', title: 'Which simple machine?',
       lines: [

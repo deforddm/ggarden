@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var TAU = Math.PI * 2;
   var REACH = 50, HINT = 380, FREEZE = 360, KEEP = 3, FIRST_PAY = 2, PAY = 1, SLOTS_N = 6;
   var CW = 600, CH = 380;
@@ -89,21 +89,21 @@
         c.moveTo(pts[0][0], pts[0][1]);
         for (i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
         shut(c);
-        c.strokeStyle = '#8e2a18'; c.lineWidth = 1.2;
+        nib(c, '#8e2a18', 1.2);
         pen(c, 0, 20); c.lineTo(0, -16); c.moveTo(0, 2); c.lineTo(-15, -3); c.moveTo(0, 2); c.lineTo(15, -3); c.stroke();
         break;
       case 'birch':
         c.fillStyle = '#e8b83a';
         pen(c, 0, -17); c.quadraticCurveTo(13, -6, 0, 14); c.quadraticCurveTo(-13, -6, 0, -17); c.fill();
-        c.strokeStyle = '#a07a1c'; c.lineWidth = 1.1;
+        nib(c, '#a07a1c', 1.1);
         pen(c, 0, 19); c.lineTo(0, -14);
         for (i = 0; i < 4; i++) { var y = -10 + i * 6; c.moveTo(0, y + 3); c.lineTo(-6, y); c.moveTo(0, y + 3); c.lineTo(6, y); }
         c.stroke();
         break;
       case 'pine':
         c.strokeStyle = '#6a4a2a'; c.lineWidth = 1.6;
-        pen(c, 0, 18); c.lineTo(0, -18); c.stroke();
-        c.strokeStyle = '#2f6e3e'; c.lineWidth = 1.3;
+        sline(c, 0, 18, 0, -18);
+        nib(c, '#2f6e3e', 1.3);
         c.beginPath();
         for (i = 0; i < 9; i++) {
           var py = 14 - i * 3.8;
@@ -115,7 +115,7 @@
       case 'cone':
         c.fillStyle = '#7a5230';
         c.beginPath(); c.ellipse(0, 0, 9, 16, 0, 0, TAU); c.fill();
-        c.strokeStyle = '#4e3218'; c.lineWidth = 1;
+        nib(c, '#4e3218', 1);
         for (i = 0; i < 6; i++) {
           var cy = -12 + i * 5;
           pen(c, -8 + Math.abs(cy) * 0.12, cy); c.quadraticCurveTo(0, cy + 4, 8 - Math.abs(cy) * 0.12, cy); c.stroke();
@@ -140,7 +140,7 @@
         c.beginPath(); c.arc(0, 0, 15, 0, TAU); c.fill();
         c.fillStyle = '#f7c46a';
         c.beginPath(); c.arc(0, 0, 12, 0, TAU); c.fill();
-        c.strokeStyle = '#e88a22'; c.lineWidth = 1.2;
+        nib(c, '#e88a22', 1.2);
         c.beginPath();
         for (i = 0; i < 9; i++) { var a = i * TAU / 9; c.moveTo(0, 0); c.lineTo(Math.cos(a) * 12, Math.sin(a) * 12); }
         c.stroke();
@@ -178,7 +178,7 @@
   /* the frozen disc, with its bits inside and the string loop on top */
   function drawIce(c, items, seed, R, frost) {
     /* the string loop */
-    c.strokeStyle = '#d8c8a8'; c.lineWidth = Math.max(1, R * 0.035);
+    nib(c, '#d8c8a8', Math.max(1, R * 0.035));
     pen(c, -R * 0.18, -R * 0.78); c.bezierCurveTo(-R * 0.25, -R * 1.45, R * 0.25, -R * 1.45, R * 0.18, -R * 0.78); c.stroke();
     c.save();
     c.beginPath(); c.arc(0, 0, R, 0, TAU); c.clip();
@@ -194,13 +194,13 @@
       var a = GG.hash2(seed, i, 7102) * TAU, d = Math.sqrt(GG.hash2(seed, i, 7103)) * R * 0.8;
       c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d, Math.max(0.6, R * 0.018 * (0.5 + GG.hash2(seed, i, 7104))), 0, TAU); c.fill();
     }
-    c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = Math.max(0.6, R * 0.012);
+    nib(c, 'rgba(255,255,255,0.45)', Math.max(0.6, R * 0.012));
     pen(c, R * 0.3, -R * 0.9); c.lineTo(R * 0.12, -R * 0.4); c.lineTo(R * 0.24, -R * 0.1); c.stroke();
     c.restore();
     /* the shine on the rim */
-    c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = Math.max(1, R * 0.05);
+    nib(c, 'rgba(255,255,255,0.85)', Math.max(1, R * 0.05));
     c.beginPath(); c.arc(0, 0, R * 0.92, Math.PI * 1.05, Math.PI * 1.45); c.stroke();
-    c.strokeStyle = 'rgba(150,190,215,0.7)'; c.lineWidth = Math.max(0.8, R * 0.02);
+    nib(c, 'rgba(150,190,215,0.7)', Math.max(0.8, R * 0.02));
     c.beginPath(); c.arc(0, 0, R, 0, TAU); c.stroke();
   }
   GG.drawIceArt = drawIce;
@@ -374,8 +374,8 @@
       for (i = 0; i < H.length && i < KEEP; i++) {
         /* each one a disc of radius 8 on its loop of string, from a picture 4x as big */
         var hx = x - 20 + i * 20, sw = Math.sin(t * 0.6 + i * 1.7) * 1.5, sp = this.sprite(H[i]), dy = y - 50;
-        c.strokeStyle = '#d8c8a8'; c.lineWidth = 1;
-        pen(c, hx, y - 65); c.lineTo(hx + sw, dy - 11.4); c.stroke();
+        nib(c, '#d8c8a8', 1);
+        sline(c, hx, y - 65, hx + sw, dy - 11.4);
         c.drawImage(sp, hx + sw - sp.width / 8, dy - 14.8, sp.width / 4, sp.height / 4);
       }
       /* the table */
@@ -585,8 +585,8 @@
         var H = D.hung || [];
         for (i = 0; i < H.length; i++) {
           var hx = 160 + i * 140;
-          c.strokeStyle = '#d8c8a8'; c.lineWidth = 2.5;
-          pen(c, hx, 50); c.lineTo(hx, 92); c.stroke();
+          nib(c, '#d8c8a8', 2.5);
+          sline(c, hx, 50, hx, 92);
           c.save(); c.translate(hx, 172); drawIce(c, H[i].items, H[i].seed, 58, 0.4); c.restore();
         }
         return;
@@ -598,7 +598,7 @@
         rect(c, i % 2 ? 'rgba(255,235,205,0.06)' : 'rgba(60,35,15,0.05)', 0, py, CW, 64);
         rect(c, 'rgba(60,35,15,0.35)', 0, py + 62, CW, 2);
       }
-      c.strokeStyle = 'rgba(70,40,20,0.14)'; c.lineWidth = 1.2;
+      nib(c, 'rgba(70,40,20,0.14)', 1.2);
       for (i = 0; i < 26; i++) {
         var gx = GG.hash2(i, 3, 7106) * CW, gy = GG.hash2(i, 4, 7106) * CH, gl = 40 + GG.hash2(i, 5, 7106) * 90;
         pen(c, gx, gy); c.quadraticCurveTo(gx + gl / 2, gy + 3, gx + gl, gy); c.stroke();
@@ -632,11 +632,11 @@
             gf.addColorStop(0, 'rgba(240,248,255,0)'); gf.addColorStop(1, 'rgba(240,248,255,0.8)');
             rect(c, gf, -R, -R, R * 2, R * 2);
           }
-          c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 2;
+          nib(c, 'rgba(255,255,255,0.4)', 2);
           c.beginPath(); c.arc(-R * 0.2, -R * 0.25, R * 0.5, Math.PI * 1.1, Math.PI * 1.4); c.stroke();
           c.restore();
           /* the string, its ends in the water */
-          c.strokeStyle = '#d8c8a8'; c.lineWidth = 4;
+          nib(c, '#d8c8a8', 4);
           pen(c, -R * 0.18, -R * 0.78); c.bezierCurveTo(-R * 0.3, -R * 1.5, R * 0.3, -R * 1.5, R * 0.18, -R * 0.78); c.stroke();
         } else drawIce(c, items, seed, R, 0.6);
         c.restore();

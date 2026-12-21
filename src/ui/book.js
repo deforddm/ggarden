@@ -5,7 +5,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, rect = GG.dr.rect;
+  var pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib;
   var $ = GG.$;
 
   /* v1.19: the biggest bugs (an atlas moth, a rhinoceros beetle) used to
@@ -547,7 +547,7 @@
         var g = c.createLinearGradient(0, 18, 0, H - 18);
         g.addColorStop(0, '#dcebe6'); g.addColorStop(1, '#c9ddd6');
         c.fillStyle = g; GG.roundRect(c, 18, 18, W - 36, H - 36, 16); c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
+        nib(c, 'rgba(255,255,255,0.55)', 2);
         for (var i = 0; i < 4; i++) {
           c.beginPath();
           c.ellipse(W / 2 + Math.sin(t * 0.5 + i * 1.7) * 160, 70 + i * 52, 120 + i * 10, 4, 0, 0, Math.PI * 2);
@@ -1146,7 +1146,7 @@
         /* soft clouds along the bottom - but the look-only page is a dark
            night scene, so they become faint web strands instead */
         if (def.lookOnly) {
-          c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 1;
+          nib(c, 'rgba(255,255,255,0.07)', 1);
           for (var w = 0; w < 6; w++) {
             pen(c, 0, w * 52 - 10);
             c.quadraticCurveTo(cv.width / 2, w * 38 + Math.sin(t + w) * 7, cv.width, w * 56);

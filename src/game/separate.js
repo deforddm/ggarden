@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the sound meter */
@@ -154,7 +154,7 @@
 
   function drawClip(c, x, y, a) {
     c.save(); c.translate(x, y); c.rotate(a);
-    c.strokeStyle = '#8a9098'; c.lineWidth = 1.6;
+    nib(c, '#8a9098', 1.6);
     pen(c, -6, -2); c.lineTo(5, -2); c.arc(5, 0, 2, -Math.PI / 2, Math.PI / 2); c.lineTo(-4, 2); c.arc(-4, 0.5, 1.5, Math.PI / 2, -Math.PI / 2); c.lineTo(3, -0.5); c.stroke();
     c.restore();
   }
@@ -186,7 +186,7 @@
       c.restore();
     }
     /* the glass, with a spout on the right and a handle on the left */
-    c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; c.lineJoin = 'round';
+    nib(c, 'rgba(90,110,130,0.9)', 3); c.lineJoin = 'round';
     pen(c, -w / 2, top); c.lineTo(-w / 2, -6); c.quadraticCurveTo(-w / 2, 0, -w / 2 + 6, 0); c.lineTo(w / 2 - 6, 0);
     c.quadraticCurveTo(w / 2, 0, w / 2, -6); c.lineTo(w / 2, top); c.lineTo(w / 2 + 10, top - 8); c.stroke();
     pen(c, -w / 2, top + 12); c.bezierCurveTo(-w / 2 - 22, top + 14, -w / 2 - 22, top + 60, -w / 2, top + 62); c.stroke();
@@ -197,29 +197,29 @@
   function drawPour(c, M, tilt, x, y, a) {
     if (a <= 0) return;
     var lx = 56, ly = -120, sx = JX + lx * Math.cos(tilt) - ly * Math.sin(tilt), sy = TOP + lx * Math.sin(tilt) + ly * Math.cos(tilt);
-    c.strokeStyle = M.dry ? M.fine : waterCol(M, 0.75); c.lineWidth = 7; c.lineCap = 'round';
+    nib(c, M.dry ? M.fine : waterCol(M, 0.75), 7); c.lineCap = 'round';
     c.globalAlpha = a;
     pen(c, sx, sy); c.quadraticCurveTo((sx + x) / 2, Math.min(sy, y) - 50, x, y); c.stroke();
     c.globalAlpha = 1;
   }
   function funnel(c, x, y, s) {
     c.save(); c.translate(x, y); c.scale(s, s);
-    c.fillStyle = 'rgba(200,215,225,0.55)'; c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3 / s;
+    c.fillStyle = 'rgba(200,215,225,0.55)'; nib(c, 'rgba(90,110,130,0.9)', 3 / s);
     pen(c, -60, 0); c.lineTo(60, 0); c.lineTo(8, 66); c.lineTo(8, 110); c.lineTo(-8, 110); c.lineTo(-8, 66); shut(c); c.stroke();
     c.fillStyle = '#fbfbf6'; pen(c, -50, 4); c.lineTo(50, 4); c.lineTo(0, 64); shut(c);
-    c.strokeStyle = 'rgba(160,160,150,0.7)'; c.lineWidth = 1 / s; pen(c, 0, 6); c.lineTo(0, 62); c.stroke();
+    nib(c, 'rgba(160,160,150,0.7)', 1 / s); sline(c, 0, 6, 0, 62);
     c.restore();
   }
   function barMagnet(c, x, y, s) {
     c.save(); c.translate(x, y); c.scale(s, s);
     rect(c, '#c0392b', -40, -12, 40, 24);
     rect(c, '#2e5e9e', 0, -12, 40, 24);
-    c.fillStyle = '#fff'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#fff'; cfont(c, '800 16px Nunito, sans-serif');
     c.fillText('N', -20, 1); c.fillText('S', 20, 1);
     c.restore();
   }
   function label(c, s, x, y) {
-    c.fillStyle = '#5a4a38'; c.font = '700 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#5a4a38'; cfont(c, '700 16px Nunito, sans-serif');
     c.fillText(s, x, y, 150);
   }
   /* the four tools on the shelf, before a mixture is separated */
@@ -227,13 +227,13 @@
     var X = [262, 362, 452, 540], y = TOP - 40, i;
     /* the sieve */
     c.fillStyle = 'rgba(210,210,215,0.4)'; c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.fill();
-    c.strokeStyle = 'rgba(100,100,110,0.5)'; c.lineWidth = 1;
-    for (i = -28; i <= 28; i += 7) { pen(c, X[0] + i, y - 34); c.lineTo(X[0] + i * 0.85, y - 34 + Math.sqrt(1024 - i * i) * 0.96); c.stroke(); }
-    c.strokeStyle = '#6a6a70'; c.lineWidth = 3; c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.stroke();
-    pen(c, X[0] + 32, y - 34); c.lineTo(X[0] + 50, y - 38); c.stroke();
+    nib(c, 'rgba(100,100,110,0.5)', 1);
+    for (i = -28; i <= 28; i += 7) { sline(c, X[0] + i, y - 34, X[0] + i * 0.85, y - 34 + Math.sqrt(1024 - i * i) * 0.96); }
+    nib(c, '#6a6a70', 3); c.beginPath(); c.arc(X[0], y - 34, 32, 0, Math.PI); c.stroke();
+    sline(c, X[0] + 32, y - 34, X[0] + 50, y - 38);
     /* the funnel with its paper, on a little beaker */
     funnel(c, X[1], y - 96, 0.62);
-    c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 2; c.strokeRect(X[1] - 22, y - 26, 44, 36);
+    nib(c, 'rgba(90,110,130,0.9)', 2); c.strokeRect(X[1] - 22, y - 26, 44, 36);
     /* the dish */
     c.fillStyle = '#f4f4f0'; ell(c, X[2], y + 2, 36, 10); c.fillStyle = '#d8d8d4'; ell(c, X[2], y - 1, 28, 6);
     /* the magnet */
@@ -247,7 +247,7 @@
     if (M.ans === 'sieve') {
       var sy = TOP - 160, by = TOP - 4;
       /* the bowl below */
-      c.fillStyle = '#e8e2d4'; c.strokeStyle = '#a89878'; c.lineWidth = 3;
+      c.fillStyle = '#e8e2d4'; nib(c, '#a89878', 3);
       pen(c, MX - 84, by - 60); c.quadraticCurveTo(MX, by + 26, MX + 84, by - 60); shut(c); c.stroke();
       /* what has fallen through: soil crumbs, or water */
       k = span(f, 0.1, 0.95);
@@ -261,12 +261,12 @@
       }
       /* the sieve, with the stones or pebbles kept in it */
       c.fillStyle = 'rgba(210,210,215,0.35)'; c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.fill();
-      c.strokeStyle = 'rgba(100,100,110,0.55)'; c.lineWidth = 1;
-      for (i = -56; i <= 56; i += 8) { pen(c, MX + i, sy); c.lineTo(MX + i * 0.85, sy + Math.sqrt(3844 - i * i) * 0.97); c.stroke(); }
-      for (i = 1; i < 7; i++) { var yy = sy + i * 8.5, hw = Math.sqrt(Math.max(0, 3844 - (yy - sy) * (yy - sy))); pen(c, MX - hw, yy); c.lineTo(MX + hw, yy); c.stroke(); }
-      c.strokeStyle = '#6a6a70'; c.lineWidth = 4; c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.stroke();
-      pen(c, MX + 62, sy); c.lineTo(MX + 116, sy - 10); c.stroke();
-      pen(c, MX - 62, sy); c.lineTo(MX - 74, sy - 4); c.stroke();
+      nib(c, 'rgba(100,100,110,0.55)', 1);
+      for (i = -56; i <= 56; i += 8) { sline(c, MX + i, sy, MX + i * 0.85, sy + Math.sqrt(3844 - i * i) * 0.97); }
+      for (i = 1; i < 7; i++) { var yy = sy + i * 8.5, hw = Math.sqrt(Math.max(0, 3844 - (yy - sy) * (yy - sy))); sline(c, MX - hw, yy, MX + hw, yy); }
+      nib(c, '#6a6a70', 4); c.beginPath(); c.arc(MX, sy, 62, 0, Math.PI); c.stroke();
+      sline(c, MX + 62, sy, MX + 116, sy - 10);
+      sline(c, MX - 62, sy, MX - 74, sy - 4);
       c.fillStyle = M.big;
       for (i = 0; i < 7 * clamp(f * 1.6, 0, 1); i++) ell(c, MX - 32 + rnd(i + 11) * 64, sy + 40 + rnd(i + 21) * 12, 9, 6);
       label(c, 'sieve', MX + 150, sy - 12);
@@ -279,7 +279,7 @@
       /* the beaker, filling */
       rect(c, 'rgba(200,215,225,0.3)', bx - 44, bTop, 88, 92);
       rect(c, clear, bx - 41, TOP - 6 - 60 * k, 82, 60 * k);
-      c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 3; pen(c, bx - 44, bTop); c.lineTo(bx - 44, TOP - 4); c.lineTo(bx + 44, TOP - 4); c.lineTo(bx + 44, bTop); c.stroke();
+      nib(c, 'rgba(90,110,130,0.9)', 3); pen(c, bx - 44, bTop); c.lineTo(bx - 44, TOP - 4); c.lineTo(bx + 44, TOP - 4); c.lineTo(bx + 44, bTop); c.stroke();
       funnel(c, bx, fy, 1);
       /* the mixture in the paper, going down, and the sand or mud left on the paper */
       var lv = 1 - k, sh = 8 + 14 * k;
@@ -293,19 +293,19 @@
         c.fillStyle = clear; ell(c, bx, d0 + dp * (d1 - d0), 2.6, 4);
       }
       label(c, 'filter paper', bx + 136, fy + 22);
-      c.strokeStyle = 'rgba(90,74,56,0.6)'; c.lineWidth = 1.5; pen(c, bx + 84, fy + 24); c.lineTo(bx + 38, fy + 26); c.stroke();
+      nib(c, 'rgba(90,74,56,0.6)', 1.5); sline(c, bx + 84, fy + 24, bx + 38, fy + 26);
       label(c, M.id === 'mud' ? 'mud' : 'sand', bx - 120, fy + 52);
-      pen(c, bx - 98, fy + 52); c.lineTo(bx - 14, fy + 52); c.stroke();
+      sline(c, bx - 98, fy + 52, bx - 14, fy + 52);
       label(c, 'water', bx + 96, TOP - 40);
     } else if (M.ans === 'evaporate') {
       /* the sun through a window, the dish on the sill */
       var dx = MX, dy = TOP - 22;
       rect(c, '#d4eaf8', MX - 150, 96, 300, 170);
-      c.strokeStyle = '#a08060'; c.lineWidth = 6; c.strokeRect(MX - 150, 96, 300, 170);
-      pen(c, MX, 96); c.lineTo(MX, 266); c.stroke();
+      nib(c, '#a08060', 6); c.strokeRect(MX - 150, 96, 300, 170);
+      sline(c, MX, 96, MX, 266);
       c.fillStyle = '#f6d24a'; ell(c, MX + 96, 140, 22, 22);
-      c.strokeStyle = 'rgba(230,190,60,0.8)'; c.lineWidth = 3;
-      for (i = 0; i < 8; i++) { var a = i * TAU / 8; pen(c, MX + 96 + Math.cos(a) * 28, 140 + Math.sin(a) * 28); c.lineTo(MX + 96 + Math.cos(a) * 38, 140 + Math.sin(a) * 38); c.stroke(); }
+      nib(c, 'rgba(230,190,60,0.8)', 3);
+      for (i = 0; i < 8; i++) { var a = i * TAU / 8; sline(c, MX + 96 + Math.cos(a) * 28, 140 + Math.sin(a) * 28, MX + 96 + Math.cos(a) * 38, 140 + Math.sin(a) * 38); }
       rect(c, '#a08060', MX - 170, 266, 340, 8);
       /* the dish: the water going, the crystals coming */
       c.fillStyle = '#f4f4f0'; ell(c, dx, dy, 96, 18);
@@ -313,14 +313,14 @@
       k = span(f, 0.08, 0.92);
       if (k < 0.98 && poured > 0) { c.fillStyle = waterCol(M, 0.55 * (1 - k) + 0.1); ell(c, dx, dy - 3, 84 * (1 - 0.35 * k) * poured, 11 * (1 - 0.6 * k) * poured); }
       n = Math.round(40 * span(f, 0.35, 1));
-      c.strokeStyle = 'rgba(140,140,150,0.8)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(140,140,150,0.8)', 0.8);
       for (i = 0; i < n; i++) {
         x = dx - 66 + rnd(i + 3) * 132; y = dy - 9 + rnd(i + 9) * 9;
         rect(c, M.crystal, x, y, 4, 4); c.strokeRect(x, y, 4, 4);
       }
       /* water vapour rising */
       if (f > 0.05 && f < 0.95) {
-        c.strokeStyle = 'rgba(120,140,180,0.5)'; c.lineWidth = 2.5;
+        nib(c, 'rgba(120,140,180,0.5)', 2.5);
         for (i = 0; i < 4; i++) {
           var vp = ((now / 1600) + i / 4) % 1, vx = dx - 54 + i * 36;
           c.globalAlpha = 1 - vp;
@@ -379,9 +379,9 @@
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
         GG.dr.stand(c);
         rect(c, 'rgba(120,90,50,0.7)', -18, -23, 11, 9);
-        c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 0.8; c.strokeRect(-18, -27, 11, 13);
-        c.strokeStyle = '#6a6a70'; c.lineWidth = 1; c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
-        pen(c, 8, -21); c.lineTo(12, -22); c.stroke();
+        nib(c, 'rgba(90,110,130,0.9)', 0.8); c.strokeRect(-18, -27, 11, 13);
+        nib(c, '#6a6a70', 1); c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
+        sline(c, 8, -21, 12, -22);
         c.fillStyle = '#8a8a88'; ell(c, 1, -18, 1.6, 1.1); ell(c, 4, -17.6, 1.4, 1);
         rect(c, '#c0392b', 11, -18, 5, 3); rect(c, '#2e5e9e', 16, -18, 5, 3);
       }
@@ -426,7 +426,7 @@
       }
       /* the three mixtures along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === M ? 'rgba(240,176,48,0.55)' : 'rgba(255,255,255,0.85)';

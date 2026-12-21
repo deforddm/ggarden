@@ -38,7 +38,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the shape tray */
@@ -155,7 +155,7 @@
     if (pin) {
       /* her home: a pink dot on the edge, going round as the Earth spins */
       var px = x + Math.cos(rot) * r * 0.86, py = y + Math.sin(rot) * r * 0.86;
-      c.fillStyle = '#ff4f8a'; ell(c, px, py, r * 0.12, r * 0.12); c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.arc(px, py, r * 0.12, 0, TAU); c.stroke();
+      c.fillStyle = '#ff4f8a'; ell(c, px, py, r * 0.12, r * 0.12); nib(c, '#ffffff', 2); c.beginPath(); c.arc(px, py, r * 0.12, 0, TAU); c.stroke();
     }
   }
   /* the Moon at (x, y), lit from the direction of light */
@@ -165,7 +165,7 @@
     c.beginPath(); c.arc(x, y, r + 0.5, light + Math.PI / 2, light + Math.PI * 1.5); shut(c);
   }
   function label(c, text, x, y, col) {
-    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 16px Nunito, sans-serif');
     var w = c.measureText(text).width + 16;
     x = clamp(x, w / 2 + 4, CW - w / 2 - 4);
     rect(c, 'rgba(255,255,255,0.92)', x - w / 2, y - 13, w, 26);
@@ -174,11 +174,11 @@
   /* how far round, shown as a ring of 24 hours, 28 days or 12 months */
   function dial(c, f, n, text) {
     var x = 520, y = 330, r = 40, i;
-    c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 8; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
+    nib(c, 'rgba(255,255,255,0.35)', 8); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
     c.strokeStyle = '#ffd860'; c.beginPath(); c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * f); c.stroke();
-    c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1.5;
-    for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * TAU / n; pen(c, x + Math.cos(a) * (r - 6), y + Math.sin(a) * (r - 6)); c.lineTo(x + Math.cos(a) * (r + 6), y + Math.sin(a) * (r + 6)); c.stroke(); }
-    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff';
+    nib(c, 'rgba(255,255,255,0.6)', 1.5);
+    for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * TAU / n; sline(c, x + Math.cos(a) * (r - 6), y + Math.sin(a) * (r - 6), x + Math.cos(a) * (r + 6), y + Math.sin(a) * (r + 6)); }
+    cfont(c, '800 16px Nunito, sans-serif'); c.fillStyle = '#ffffff';
     c.fillText(text, x, y + r + 20);
   }
 
@@ -204,7 +204,7 @@
     } else if (T.right === 'month') {
       sun(c, -30, 210, 60);
       earth(c, 300, 210, 34, Math.PI, 0.6, false);
-      c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 1.5; c.setLineDash([4, 6]); c.beginPath(); c.arc(300, 210, 140, 0, TAU); c.stroke(); c.setLineDash([]);
+      nib(c, 'rgba(255,255,255,0.3)', 1.5); c.setLineDash([4, 6]); c.beginPath(); c.arc(300, 210, 140, 0, TAU); c.stroke(); c.setLineDash([]);
       /* full Moon on the far side from the Sun, new Moon between */
       var start = T.id === 'new' ? Math.PI : 0, a = start - g * TAU;
       moon(c, 300 + Math.cos(a) * 140, 210 + Math.sin(a) * 140, 18, Math.PI);
@@ -216,13 +216,13 @@
       seen(c);
     } else {
       sun(c, 300, 200, 34);
-      c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 1.5; c.setLineDash([4, 6]); c.beginPath(); c.ellipse(300, 200, 220, 130, 0, 0, TAU); c.stroke(); c.setLineDash([]);
+      nib(c, 'rgba(255,255,255,0.3)', 1.5); c.setLineDash([4, 6]); c.beginPath(); c.ellipse(300, 200, 220, 130, 0, 0, TAU); c.stroke(); c.setLineDash([]);
       /* anticlockwise as drawn here, from the bottom */
       var b = Math.PI / 2 - g * TAU, ex = 300 + Math.cos(b) * 220, ey = 200 + Math.sin(b) * 130;
       earth(c, ex, ey, 20, Math.atan2(200 - ey, 300 - ex), g * 30, false);
       if (T.id === 'seasons') {
         /* each season by its own part of the trip round, just inside it */
-        c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffffff';
+        cfont(c, '800 16px Nunito, sans-serif'); c.fillStyle = '#ffffff';
         var S = ['winter', 'spring', 'summer', 'autumn'];
         for (i = 0; i < 4; i++) { var sa = Math.PI / 2 - i * Math.PI / 2; c.fillText(S[i], 300 + Math.cos(sa) * 150, 200 + Math.sin(sa) * 84); }
       }
@@ -230,7 +230,7 @@
       if (show) dial(c, g, 12, g >= 0.999 ? '365\u00bc days' : Math.round(g * 365) + ' days');
       seen(c);
     }
-    if (!show) { c.fillStyle = '#ffd860'; c.font = '800 54px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 548, 120); }
+    if (!show) { c.fillStyle = '#ffd860'; cfont(c, '800 54px Nunito, sans-serif'); c.fillText('?', 548, 120); }
   }
 
   /* ------------------------------------------------------------------ */
@@ -282,12 +282,12 @@
       if (t >= RUN) {
         var ok = G[T.id] === T.right;
         rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 17px Nunito, sans-serif');
         c.fillText(longOf(T.right).name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
       }
       /* the three happenings along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === T ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

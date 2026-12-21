@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the bulb board */
@@ -149,7 +149,7 @@
     rect(c, '#7a3a5a', -50, -98, 18, 64);
     c.fillStyle = '#c03244';
     c.fillRect(-2, -94, 7, 22); c.fillRect(11, -98, 7, 24); c.fillRect(24, -94, 7, 22);
-    c.strokeStyle = '#c03244'; c.lineWidth = 20; c.lineCap = 'round';
+    nib(c, '#c03244', 20); c.lineCap = 'round';
     pen(c, -10, -40); c.lineTo(-10, -66); c.quadraticCurveTo(-8, -84, 14, -82); c.quadraticCurveTo(40, -80, 42, -56); c.stroke();
     c.lineCap = 'butt';
     c.fillStyle = '#c8384a';
@@ -161,7 +161,7 @@
     c.fill();
     c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, -36, -22, 14, 22, 0.3);
     /* the groove between its two sides */
-    c.strokeStyle = 'rgba(120,20,40,0.45)'; c.lineWidth = 3;
+    nib(c, 'rgba(120,20,40,0.45)', 3);
     pen(c, -2, -48); c.bezierCurveTo(10, -6, 4, 34, 18, 72); c.stroke();
     c.restore();
   }
@@ -179,7 +179,7 @@
   function drawIcon(c, kind, x, y) {
     c.save(); c.translate(x, y);
     rect(c, '#fffaf0', -58, -58, 116, 116);
-    c.strokeStyle = '#c8b898'; c.lineWidth = 3; c.strokeRect(-58, -58, 116, 116);
+    nib(c, '#c8b898', 3); c.strokeRect(-58, -58, 116, 116);
     if (kind === 'book') {
       rect(c, '#3a6ad0', -40, -22, 38, 50); rect(c, '#d04a3a', 2, -22, 38, 50);
       rect(c, '#fffaf0', -36, -18, 32, 42); c.fillRect(6, -18, 32, 42);
@@ -187,17 +187,17 @@
     } else if (kind === 'shoe' || kind === 'bag') {
       if (kind === 'bag') {
         rect(c, '#e09030', -32, -26, 64, 64); rect(c, '#c07020', -32, 6, 64, 8);
-        c.strokeStyle = '#a06020'; c.lineWidth = 6; c.beginPath(); c.arc(0, -26, 16, Math.PI, TAU); c.stroke();
+        nib(c, '#a06020', 6); c.beginPath(); c.arc(0, -26, 16, Math.PI, TAU); c.stroke();
       } else {
         c.fillStyle = '#4a8ad0'; pen(c, -40, 20); c.lineTo(-40, -10); c.lineTo(-10, -12); c.lineTo(10, 6); c.lineTo(40, 10); c.lineTo(42, 22); c.lineTo(-40, 22); c.fill();
         rect(c, '#f4f4f8', -42, 20, 86, 8);
-        c.strokeStyle = '#f4f4f8'; c.lineWidth = 2; for (var j = 0; j < 3; j++) { pen(c, -24 + j * 8, -8); c.lineTo(-18 + j * 8, 2); c.stroke(); }
+        nib(c, '#f4f4f8', 2); for (var j = 0; j < 3; j++) { sline(c, -24 + j * 8, -8, -18 + j * 8, 2); }
       }
     } else if (kind === 'flag') {
       rect(c, '#6a7a8a', -30, -40, 5, 80);
       c.fillStyle = '#2a2a2a'; for (var r = 0; r < 3; r++) for (var q = 0; q < 4; q++) if ((r + q) % 2 === 0) c.fillRect(-25 + q * 13, -40 + r * 12, 13, 12);
-      c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; c.strokeRect(-25, -40, 52, 36);
-      c.strokeStyle = '#d04a3a'; c.lineWidth = 4; pen(c, -44, 34); c.lineTo(44, 34); c.stroke();
+      nib(c, '#2a2a2a', 2); c.strokeRect(-25, -40, 52, 36);
+      nib(c, '#d04a3a', 4); sline(c, -44, 34, 44, 34);
     } else if (kind === 'pencil') {
       c.save(); c.rotate(-0.6);
       rect(c, '#f0c030', -40, -8, 64, 16); c.fillStyle = '#e8b890'; pen(c, 24, -8); c.lineTo(40, 0); c.lineTo(24, 8); c.fill();
@@ -209,7 +209,7 @@
       c.fillStyle = '#2a2a2a';
       c.beginPath(); for (var p = 0; p < 5; p++) { var an = -Math.PI / 2 + p * TAU / 5; c.lineTo(12 * Math.cos(an), 12 * Math.sin(an)); } c.fill();
       for (var e = 0; e < 5; e++) { var a2 = -Math.PI / 2 + e * TAU / 5; ell(c, 30 * Math.cos(a2), 30 * Math.sin(a2), 6, 6); }
-      c.strokeStyle = '#2a2a2a'; c.lineWidth = 2; ell(c, 0, 0, 0.1, 0.1); c.beginPath(); c.arc(0, 0, 36, 0, TAU); c.stroke();
+      nib(c, '#2a2a2a', 2); ell(c, 0, 0, 0.1, 0.1); c.beginPath(); c.arc(0, 0, 36, 0, TAU); c.stroke();
     }
     c.restore();
   }
@@ -217,9 +217,9 @@
   function drawTrace(c, t, bpm) {
     var x0 = 40, x1 = 560, y = 360, w = x1 - x0, span = 4;
     rect(c, 'rgba(14,20,24,0.9)', x0 - 10, y - 34, w + 20, 52);
-    c.strokeStyle = 'rgba(120,200,140,0.25)'; c.lineWidth = 1;
-    for (var g = 0; g <= 8; g++) { pen(c, x0 + g * w / 8, y - 30); c.lineTo(x0 + g * w / 8, y + 14); c.stroke(); }
-    c.strokeStyle = '#6ae08a'; c.lineWidth = 2.5; c.beginPath();
+    nib(c, 'rgba(120,200,140,0.25)', 1);
+    for (var g = 0; g <= 8; g++) { sline(c, x0 + g * w / 8, y - 30, x0 + g * w / 8, y + 14); }
+    nib(c, '#6ae08a', 2.5); c.beginPath();
     var shown = Math.max(0, Math.min(t, span));
     for (var x = 0; x <= w; x += 2) {
       var tt = x / w * span;
@@ -279,19 +279,19 @@
       var n = t < 0 ? null : Math.round(P.bpm * ease(t / (RUN * 0.6)));
       drawWatch(c, 100, 176, n, s);
       drawIcon(c, P.icon, 500, 176);
-      c.fillStyle = '#3a3a28'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#3a3a28'; cfont(c, '800 16px Nunito, sans-serif');
       c.fillText(P.name, 500, 252, 130);
       drawTrace(c, tb, P.bpm);
       var G = this.got();
       if (t >= RUN) {
         var ok = G[P.id] === String(P.bpm);
         rect(c, 'rgba(255,255,255,0.94)', 200, 270, 200, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 19px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 19px Nunito, sans-serif');
         c.fillText(P.bpm + ' bpm' + (ok ? '  \u2713' : '  \u2717'), 300, 287, 190);
       }
       /* the three readings along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

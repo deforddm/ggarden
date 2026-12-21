@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
   var REACH = 46, HINT = 420, FIRST_PAY = 2, PAY = 1;
   var CW = 600, CH = 380, PX = 300, PY = 196, PRX = 250, PRY = 138;
@@ -177,7 +177,7 @@
       /* a bed of fallen pine needles under the owls' tree */
       c.fillStyle = 'rgba(122,88,50,0.5)';
       c.beginPath(); c.ellipse(x + 1, y + 2, 20, 6.5, 0, 0, TAU); c.fill();
-      c.strokeStyle = 'rgba(150,108,60,0.85)'; c.lineWidth = 0.8;
+      nib(c, 'rgba(150,108,60,0.85)', 0.8);
       c.beginPath();
       for (var i = 0; i < 9; i++) { var nx = x - 16 + i * 4, ny = y + ((i * 5) % 7) - 2; c.moveTo(nx, ny); c.lineTo(nx + 4 - (i % 3) * 3, ny + 2.5); }
       c.stroke();
@@ -412,7 +412,7 @@
       c.save();
       var sc = b.s * (b.kind === 'skull' ? 1.4 : 1);
       c.translate(b.x, b.y); c.rotate(b.kind === 'skull' ? b.a * 0.4 : b.a); c.scale(b.f ? -sc : sc, sc);
-      c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 1.4; c.lineJoin = 'round';
+      c.fillStyle = BONE; nib(c, EDGE, 1.4); c.lineJoin = 'round';
       var k = b.kind, i;
       if (k === 'skull') {
         if (who === 'bird') {
@@ -478,7 +478,7 @@
       for (i = 0; i < 9; i++) c.fillRect(0, i * 44 + 10, CW, 2);
       c.fillStyle = 'rgba(0,0,0,0.18)'; GG.roundRect(c, 22, 30, CW - 40, CH - 50, 18); c.fill();
       c.fillStyle = '#f7f7f2'; GG.roundRect(c, 18, 24, CW - 40, CH - 50, 18); c.fill();
-      c.strokeStyle = '#ddd9cc'; c.lineWidth = 2; GG.roundRect(c, 30, 36, CW - 64, CH - 74, 12); c.stroke();
+      nib(c, '#ddd9cc', 2); GG.roundRect(c, 30, 36, CW - 64, CH - 74, 12); c.stroke();
       /* the bones, as they lie */
       for (i = 0; i < P.bones.length; i++) this.boneShape(c, P.bones[i], P.animals[P.bones[i].who]);
       /* the fur still on them */
@@ -489,7 +489,7 @@
           c.fillStyle = f.t < 0.5 ? '#6e665b' : '#7c7366';
           c.beginPath(); c.ellipse(f.x, f.y, f.r, f.r * 0.78, f.t * 3, 0, TAU); c.fill();
         }
-        c.strokeStyle = 'rgba(160,150,135,0.8)'; c.lineWidth = 1.1;
+        nib(c, 'rgba(160,150,135,0.8)', 1.1);
         c.beginPath();
         for (i = 0; i < P.fur.length; i++) {
           var g = P.fur[i];
@@ -503,11 +503,11 @@
       }
       /* the skulls' numbers, once she has counted, and the one she is on */
       if (v.stage !== 'tease' && v.stage !== 'count') {
-        c.font = '900 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        cfont(c, '900 13px system-ui, sans-serif');
         for (i = 0; i < P.skulls.length; i++) {
           var s = P.skulls[i];
           if ((v.stage === 'who' || v.stage === 'told') && i === v.cur) {
-            c.strokeStyle = '#f2b72e'; c.lineWidth = 4;
+            nib(c, '#f2b72e', 4);
             c.beginPath(); c.ellipse(s.x, s.y, 54, 40, 0, 0, TAU); c.stroke();
           }
           c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(s.x - 42, s.y - 30, 11, 0, TAU); c.fill();

@@ -28,7 +28,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var rect = GG.dr.rect;
+  var rect = GG.dr.rect, nib = GG.dr.nib;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var FIRST_PAY = 3, PAY = 1;
@@ -75,7 +75,7 @@
     /* the dark part, just seen */
     c.fillStyle = '#2c3352';
     c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
-    c.strokeStyle = 'rgba(190,206,255,0.35)'; c.lineWidth = Math.max(1, r * 0.03);
+    nib(c, 'rgba(190,206,255,0.35)', Math.max(1, r * 0.03));
     c.stroke();
     if (k < 0.999) {
       c.save();

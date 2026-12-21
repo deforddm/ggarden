@@ -41,7 +41,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the rock shelf */
@@ -163,12 +163,12 @@
   }
   var RICH = '#e8283a', POOR = '#8a1830';
   function tube(c, P, w, col) {
-    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round';
+    nib(c, col, w); c.lineCap = 'round'; c.lineJoin = 'round';
     pen(c, P[0][0], P[0][1]); for (var i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
     c.lineCap = 'butt'; c.lineJoin = 'miter';
   }
   function label(c, s, x, y, col, size) {
-    c.font = '800 ' + (size || 14) + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 ' + (size || 14) + 'px Nunito, sans-serif');
     var w = c.measureText(s).width + 12;
     rect(c, 'rgba(255,255,255,0.9)', x - w / 2, y - 10, w, 20);
     c.fillStyle = col || '#3a3a28'; c.fillText(s, x, y);
@@ -196,15 +196,15 @@
       var A = ARM.map(function (q) { return [sd > 0 ? q[0] : CW - q[0], q[1]]; });
       tube(c, A, 30, '#c8a088'); tube(c, A, 24, '#f2d2b8');
     });
-    c.fillStyle = '#f2d2b8'; c.strokeStyle = '#c8a088'; c.lineWidth = 3;
+    c.fillStyle = '#f2d2b8'; nib(c, '#c8a088', 3);
     c.beginPath(); c.arc(300, 64, 26, 0, TAU); c.fill(); c.stroke();
     pen(c, 254, 96); c.quadraticCurveTo(300, 86, 346, 96); c.lineTo(360, 230); c.quadraticCurveTo(352, 262, 346, 280);
     c.lineTo(352, 380); c.lineTo(320, 380); c.lineTo(304, 290); c.lineTo(296, 290); c.lineTo(280, 380); c.lineTo(248, 380); c.lineTo(254, 280);
     c.quadraticCurveTo(248, 262, 240, 230); shut(c); c.stroke();
     /* lungs */
     c.fillStyle = '#f4a8b0'; ell(c, LUNG_L[0], LUNG_L[1], 32, 46, 0.12); ell(c, LUNG_R[0], LUNG_R[1], 32, 46, -0.12);
-    c.strokeStyle = 'rgba(180,80,96,0.5)'; c.lineWidth = 1.5;
-    [LUNG_L, LUNG_R].forEach(function (L, k) { for (i = 0; i < 4; i++) { pen(c, L[0], L[1] - 30); c.lineTo(L[0] + (k ? 1 : -1) * (i - 1.5) * 10, L[1] + 20 + i * 4); c.stroke(); } });
+    nib(c, 'rgba(180,80,96,0.5)', 1.5);
+    [LUNG_L, LUNG_R].forEach(function (L, k) { for (i = 0; i < 4; i++) { sline(c, L[0], L[1] - 30, L[0] + (k ? 1 : -1) * (i - 1.5) * 10, L[1] + 20 + i * 4); } });
     /* the vessels: all red, the ones from the heart a little brighter */
     tube(c, [[290, 186], [262, 146], [256, 120]], 7, '#b03040');
     tube(c, [[256, 130], [300, 112], [344, 130], [310, 186]], 7, '#d84050');
@@ -215,14 +215,14 @@
     /* the heart, her right side on your left */
     c.fillStyle = '#c8283a'; ell(c, HX - 12, HY, 18, 23, 0.25); ell(c, HX + 12, HY, 18, 23, -0.25);
     pen(c, HX - 27, HY + 8); c.quadraticCurveTo(HX, HY + 48, HX + 27, HY + 8); c.fill();
-    c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2; pen(c, HX, HY - 18); c.lineTo(HX, HY + 28); c.stroke();
+    nib(c, 'rgba(255,255,255,0.7)', 2); sline(c, HX, HY - 18, HX, HY + 28);
     /* the muscle */
     c.fillStyle = 'rgba(200,90,90,0.35)'; ell(c, 300, 340, 56, 16);
     /* names */
-    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 16px Nunito, sans-serif');
     c.fillStyle = '#6a3a3a';
     c.fillText('lungs', 84, 120); c.fillText('heart', 84, 200); c.fillText('leg muscle', 84, 340);
-    c.strokeStyle = 'rgba(106,58,58,0.6)'; c.lineWidth = 1.5;
+    nib(c, 'rgba(106,58,58,0.6)', 1.5);
     pen(c, 112, 120); c.lineTo(228, 132); c.moveTo(112, 200); c.lineTo(276, 198); c.moveTo(132, 340); c.lineTo(244, 340); c.stroke();
     /* her right side is on your left, as she faces you */
     c.fillText('her right side', 76, 236); c.fillText('her left side', 524, 176);
@@ -236,7 +236,7 @@
     if (S.path === 'tiny') {
       /* a round lens on the muscle, with the tiny vessels in it */
       var lx = 480, ly = 300, lr = 72;
-      c.strokeStyle = 'rgba(80,60,60,0.6)'; c.lineWidth = 2; pen(c, 338, 330); c.lineTo(lx - lr * 0.7, ly + lr * 0.3); c.stroke();
+      nib(c, 'rgba(80,60,60,0.6)', 2); sline(c, 338, 330, lx - lr * 0.7, ly + lr * 0.3);
       c.save(); c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.clip();
       rect(c, '#f2c8c0', lx - lr, ly - lr, lr * 2, lr * 2);
       c.fillStyle = 'rgba(210,120,120,0.5)'; for (var j = 0; j < 14; j++) ell(c, lx - lr + (j * 37) % (lr * 2), ly - lr + (j * 53) % (lr * 2), 10, 7);
@@ -249,7 +249,7 @@
         if (g > 0.2 && g < 0.8) { c.fillStyle = 'rgba(90,150,220,0.85)'; for (j = 0; j < 4; j++) ell(c, dx + 10 + j * 6 + g * 20, dy - 6 + j * 4, 2.2, 2.2); }
       } else drop(c, lx - 30, ly - 28, true, 6);
       c.restore();
-      c.strokeStyle = '#6a4a4a'; c.lineWidth = 4; c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
+      nib(c, '#6a4a4a', 4); c.beginPath(); c.arc(lx, ly, lr, 0, TAU); c.stroke();
       if (!play) label(c, '?', lx + 40, ly - 50, '#c89020', 22);
       return;
     }
@@ -286,10 +286,10 @@
         GG.dr.stand(c);
         rect(c, '#6a4a30', -1, -40, 2, 27);
         rect(c, '#f6efe4', -14, -44, 28, 24);
-        c.strokeStyle = '#a07a50'; c.lineWidth = 1; c.strokeRect(-14, -44, 28, 24);
+        nib(c, '#a07a50', 1); c.strokeRect(-14, -44, 28, 24);
         c.fillStyle = '#f4a8b0'; ell(c, -5, -35, 4, 6); ell(c, 5, -35, 4, 6);
         c.fillStyle = '#c8283a'; ell(c, -1.5, -27, 2.6, 3.2, 0.3); ell(c, 1.5, -27, 2.6, 3.2, -0.3);
-        c.strokeStyle = '#d84050'; c.lineWidth = 1; pen(c, 1, -25); c.lineTo(3, -22); c.moveTo(-1, -25); c.lineTo(-3, -22); c.stroke();
+        nib(c, '#d84050', 1); pen(c, 1, -25); c.lineTo(3, -22); c.moveTo(-1, -25); c.lineTo(-3, -22); c.stroke();
       }
       this._spr = cv;
       return cv;
@@ -313,12 +313,12 @@
       if (t >= RUN) {
         var ok = G[S.id] === S.right;
         rect(c, 'rgba(255,255,255,0.94)', 400, 44, 190, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(nameOf(S, S.right) + (ok ? '  \u2713' : '  \u2717'), 495, 61, 180);
       }
       /* the three puzzles along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 15px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === S ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

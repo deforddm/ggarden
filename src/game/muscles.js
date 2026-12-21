@@ -41,7 +41,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the season window */
@@ -137,19 +137,19 @@
   var BONE = '#f4ecd8', EDGE = '#a89a7a';
   function bone(c, x1, y1, x2, y2, w) {
     c.lineCap = 'round';
-    c.strokeStyle = EDGE; c.lineWidth = w + 4; pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
-    c.strokeStyle = BONE; c.lineWidth = w; pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
+    nib(c, EDGE, w + 4); sline(c, x1, y1, x2, y2);
+    nib(c, BONE, w); sline(c, x1, y1, x2, y2);
     c.lineCap = 'butt';
-    c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 2;
+    c.fillStyle = BONE; nib(c, EDGE, 2);
     c.beginPath(); c.arc(x1, y1, w * 0.62, 0, TAU); c.fill(); c.stroke();
     c.beginPath(); c.arc(x2, y2, w * 0.62, 0, TAU); c.fill(); c.stroke();
   }
   function ring(c, x, y, r, t) {
-    c.strokeStyle = 'rgba(240,160,30,' + (0.55 + 0.35 * Math.sin(t * 5)) + ')'; c.lineWidth = 4;
+    nib(c, 'rgba(240,160,30,' + (0.55 + 0.35 * Math.sin(t * 5)) + ')', 4);
     c.setLineDash([8, 6]); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.setLineDash([]);
   }
   function label(c, text, x, y, col) {
-    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    cfont(c, '800 16px Nunito, sans-serif');
     var w = c.measureText(text).width + 14;
     rect(c, 'rgba(255,255,255,0.92)', x - w / 2, y - 12, w, 24);
     c.fillStyle = col || '#3a3a28'; c.fillText(text, x, y);
@@ -162,7 +162,7 @@
     c.quadraticCurveTo(mx + nx * thick * 2, my + ny * thick * 2, bx, by);
     c.quadraticCurveTo(mx + nx * thick * 0.2, my + ny * thick * 0.2, ax, ay);
     c.fill();
-    c.strokeStyle = on ? '#a8302a' : '#c88078'; c.lineWidth = 2; c.stroke();
+    nib(c, on ? '#a8302a' : '#c88078', 2); c.stroke();
   }
 
   /* the model arm: shoulder S, elbow E, forearm at angle a (0 straight, -1.9 bent up) */
@@ -171,7 +171,7 @@
     var bendTo = P.right === 'biceps', a0 = bendTo ? 0 : -1.85, a1 = bendTo ? -1.85 : 0, k = play ? ease(f / 0.8) : 0;
     var a = a0 + (a1 - a0) * k, bend = -a / 1.85, hx = EX + Math.cos(a) * FL, hy = EY + Math.sin(a) * FL;
     /* the wall to push, or the bucket to lift */
-    if (P.id === 'push') { rect(c, '#c8a878', EX + FL + 14, 120, 60, 220); c.strokeStyle = '#a8885a'; c.lineWidth = 2; for (var r = 0; r < 9; r++) { pen(c, EX + FL + 14, 132 + r * 24); c.lineTo(EX + FL + 74, 132 + r * 24); c.stroke(); } }
+    if (P.id === 'push') { rect(c, '#c8a878', EX + FL + 14, 120, 60, 220); nib(c, '#a8885a', 2); for (var r = 0; r < 9; r++) { sline(c, EX + FL + 14, 132 + r * 24, EX + FL + 74, 132 + r * 24); } }
     /* the body's side and the shoulder */
     rect(c, '#e6d8c0', 40, 140, 70, 200);
     bone(c, SX, SY, EX, EY, 22);
@@ -185,7 +185,7 @@
     c.fillStyle = '#f0c8a0'; ell(c, hx + Math.cos(a) * 14, hy + Math.sin(a) * 14, 18, 14, a);
     if (P.id === 'lift') {
       var bx = hx + Math.cos(a) * 18, by = hy + Math.sin(a) * 18;
-      c.strokeStyle = '#6a6a6a'; c.lineWidth = 3; pen(c, bx, by); c.lineTo(bx, by + 30); c.stroke();
+      nib(c, '#6a6a6a', 3); sline(c, bx, by, bx, by + 30);
       c.fillStyle = '#5a8ad8'; pen(c, bx - 26, by + 30); c.lineTo(bx + 26, by + 30); c.lineTo(bx + 20, by + 76); c.lineTo(bx - 20, by + 76); shut(c);
     }
     /* the names, and what each does once it moves */
@@ -207,37 +207,37 @@
       var b = Math.PI / 2 + 1.0 * (0.5 - 0.5 * Math.cos(Math.max(0, f - 0.1) * TAU * 1.2)) * k;
       bone(c, cx, 70, cx, 200, 24);
       bone(c, cx, 200, cx + Math.cos(b) * 140, 200 + Math.sin(b) * 140, 20);
-      c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 2; ell(c, cx + 16, 200, 10, 12); c.stroke();
+      c.fillStyle = BONE; nib(c, EDGE, 2); ell(c, cx + 16, 200, 10, 12); c.stroke();
       if (!play) ring(c, cx, 200, 32, t);
     } else if (P.id === 'shoulder' || P.id === 'hip') {
       /* the bone's far end goes round and round (it moves every way at once, so seen from the front it traces a loop) */
       var hip = P.id === 'hip', jx = cx, jy = 110, L = 200, ph = play ? Math.max(0, f - 0.1) * TAU * 1.2 : 0;
       var ex2 = jx + Math.sin(ph) * 70 * k, ey2 = jy + L - (1 - Math.cos(ph)) * 18 * k;
       /* the cup it sits in: the shoulder blade, or the hip bone */
-      c.fillStyle = '#e6d8c0'; c.strokeStyle = EDGE; c.lineWidth = 2;
+      c.fillStyle = '#e6d8c0'; nib(c, EDGE, 2);
       if (hip) { pen(c, jx - 150, 70); c.quadraticCurveTo(jx - 120, 160, jx - 30, 140); c.lineTo(jx + 16, 112); c.quadraticCurveTo(jx + 30, 70, jx + 10, 52); c.quadraticCurveTo(jx - 60, 80, jx - 150, 70); shut(c); c.stroke(); }
       else { pen(c, jx - 150, 60); c.lineTo(jx + 14, 86); c.lineTo(jx + 24, 124); c.lineTo(jx - 110, 196); shut(c); c.stroke(); }
-      if (play) { c.strokeStyle = 'rgba(90,140,200,0.55)'; c.lineWidth = 3; c.setLineDash([6, 6]); c.beginPath(); c.ellipse(jx, jy + L - 18, 70, 18, 0, 0, TAU); c.stroke(); c.setLineDash([]); }
+      if (play) { nib(c, 'rgba(90,140,200,0.55)', 3); c.setLineDash([6, 6]); c.beginPath(); c.ellipse(jx, jy + L - 18, 70, 18, 0, 0, TAU); c.stroke(); c.setLineDash([]); }
       bone(c, jx, jy, ex2, ey2, 20);
-      c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 2; c.beginPath(); c.arc(jx, jy, 18, 0, TAU); c.fill(); c.stroke();
+      c.fillStyle = BONE; nib(c, EDGE, 2); c.beginPath(); c.arc(jx, jy, 18, 0, TAU); c.fill(); c.stroke();
       if (!play) ring(c, jx, jy, 32, t);
     } else if (P.id === 'neck') {
       var turn = sw * k;
-      for (i = 0; i < 4; i++) { c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 2; c.fillRect(cx - 18, 250 + i * 26, 36, 18); c.strokeRect(cx - 18, 250 + i * 26, 36, 18); }
-      c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 3; ell(c, cx, 160, 80, 92); c.stroke();
+      for (i = 0; i < 4; i++) { c.fillStyle = BONE; nib(c, EDGE, 2); c.fillRect(cx - 18, 250 + i * 26, 36, 18); c.strokeRect(cx - 18, 250 + i * 26, 36, 18); }
+      c.fillStyle = BONE; nib(c, EDGE, 3); ell(c, cx, 160, 80, 92); c.stroke();
       c.fillStyle = '#6a5a4a'; ell(c, cx - 28 + turn * 22, 150, 16 * (1 - Math.abs(turn) * 0.35), 18); ell(c, cx + 28 + turn * 22, 150, 16 * (1 - Math.abs(turn) * 0.35), 18);
       ell(c, cx + turn * 26, 196, 7, 10);
-      if (play) { c.strokeStyle = '#5a8ad8'; c.lineWidth = 4; c.beginPath(); c.arc(cx, 160, 112, Math.PI * 1.32, Math.PI * 1.68); c.stroke(); }
+      if (play) { nib(c, '#5a8ad8', 4); c.beginPath(); c.arc(cx, 160, 112, Math.PI * 1.32, Math.PI * 1.68); c.stroke(); }
       if (!play) ring(c, cx, 246, 26, t);
     } else if (P.id === 'skull') {
       var shake = play ? 0 : 0;
-      c.fillStyle = BONE; c.strokeStyle = EDGE; c.lineWidth = 3; ell(c, cx + shake, 190, 120, 110); c.stroke();
-      c.strokeStyle = '#8a7a5a'; c.lineWidth = 2.5;
+      c.fillStyle = BONE; nib(c, EDGE, 3); ell(c, cx + shake, 190, 120, 110); c.stroke();
+      nib(c, '#8a7a5a', 2.5);
       pen(c, cx - 6, 82); for (i = 0; i < 10; i++) c.lineTo(cx - 6 + (i % 2 ? 7 : -7), 92 + i * 14); c.stroke();
       pen(c, cx - 110, 160); for (i = 0; i < 16; i++) c.lineTo(cx - 110 + i * 14, 150 + (i % 2 ? 6 : -6) - Math.sin(i / 15 * Math.PI) * 30); c.stroke();
       if (play && f > 0.3) {
         /* the plates are knitted together: a padlock */
-        rect(c, '#c8a040', cx - 18, 200, 36, 30); c.strokeStyle = '#8a6a20'; c.lineWidth = 5; c.beginPath(); c.arc(cx, 200, 12, Math.PI, TAU); c.stroke();
+        rect(c, '#c8a040', cx - 18, 200, 36, 30); nib(c, '#8a6a20', 5); c.beginPath(); c.arc(cx, 200, 12, Math.PI, TAU); c.stroke();
       }
       if (!play) ring(c, cx - 6, 140, 34, t);
     }
@@ -247,7 +247,7 @@
     rect(c, '#eef0ea', 0, 0, CW, CH);
     rect(c, '#dcd4c2', 0, CH - 40, CW, 40);
     if (P.kind === 'pull') arm(c, P, f, play, t); else joint(c, P, f, play, t);
-    if (!play) { c.fillStyle = '#e09a10'; c.font = '800 48px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 520, 110); }
+    if (!play) { c.fillStyle = '#e09a10'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 520, 110); }
     else if (P.kind === 'joint' && f > 0.4) { c.save(); c.globalAlpha = ease((f - 0.4) / 0.2); label(c, 'It ' + MOVES[P.right], 430, 330); c.restore(); }
   }
 
@@ -276,8 +276,8 @@
         /* (v1.149.1) a stand, and a bigger arm: the upper arm along, the forearm up, the red biceps bulging on top */
         rect(c, '#8a6440', -16, -18, 32, 4); c.fillRect(-15, -30, 3, 12);
         c.lineCap = 'round';
-        c.strokeStyle = EDGE; c.lineWidth = 6; pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke();
-        c.strokeStyle = BONE; c.lineWidth = 4; pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke(); c.lineCap = 'butt';
+        nib(c, EDGE, 6); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke();
+        nib(c, BONE, 4); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke(); c.lineCap = 'butt';
         c.fillStyle = '#d8483a'; ell(c, -3, -34, 8, 4.2, 0.05);
         c.fillStyle = '#f0c8a0'; ell(c, 12, -49, 3.4, 3.4);
       }
@@ -302,12 +302,12 @@
       if (t >= RUN) {
         var ok = G[P.id] === P.right;
         rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 17px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 17px Nunito, sans-serif');
         c.fillText(nameOf(P, P.right) + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
       }
       /* the three puzzles along the top, with a tick or a cross once done */
       var O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

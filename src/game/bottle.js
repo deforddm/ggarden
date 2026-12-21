@@ -49,7 +49,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* worked out after the bean jar (285 garden frames) */
@@ -296,7 +296,7 @@
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 1, 3, 21, 4.5);
         /* the post with its cone */
         rect(c, '#7a5434', -21, -50, 3, 52); c.fillRect(-21, -50, 10, 2.5);
-        c.strokeStyle = '#d8c8a0'; c.lineWidth = 0.8; pen(c, -12.5, -48); c.lineTo(-12.5, -42); c.stroke();
+        nib(c, '#d8c8a0', 0.8); sline(c, -12.5, -48, -12.5, -42);
         drawCone(c, -12.5, -42, 14, 0.8, Math.PI / 2);
         /* the bench */
         rect(c, '#8a6440', -14, -16, 3, 18); c.fillRect(17, -16, 3, 18);
@@ -308,7 +308,7 @@
         /* the bottle, with a cone in it */
         rect(c, 'rgba(190,222,240,0.75)', 8, -38, 12, 19); c.fillRect(11.5, -46, 5, 9);
         drawCone(c, 14, -20, 14, 0.9, -Math.PI / 2);
-        c.strokeStyle = 'rgba(120,160,180,0.9)'; c.lineWidth = 0.8; c.strokeRect(8, -38, 12, 19); c.strokeRect(11.5, -46, 5, 8);
+        nib(c, 'rgba(120,160,180,0.9)', 0.8); c.strokeRect(8, -38, 12, 19); c.strokeRect(11.5, -46, 5, 8);
       }
       this._spr = cv;
       return cv;
@@ -503,8 +503,8 @@
       rect(c, T.rain ? '#98a6b2' : (T.snow ? '#c6ced6' : '#bfe2f6'), WX, WY, WW, WH);
       c.save(); c.beginPath(); c.rect(WX, WY, WW, WH); c.clip();
       if (T.rain) {
-        c.strokeStyle = 'rgba(230,240,250,0.75)'; c.lineWidth = 1.4;
-        for (i = 0; i < 26; i++) { var rx = WX + ((i * 37 + t * 40) % WW), ry = WY + ((i * 53 + t * 260) % (WH + 20)) - 10; pen(c, rx, ry); c.lineTo(rx - 3, ry + 10); c.stroke(); }
+        nib(c, 'rgba(230,240,250,0.75)', 1.4);
+        for (i = 0; i < 26; i++) { var rx = WX + ((i * 37 + t * 40) % WW), ry = WY + ((i * 53 + t * 260) % (WH + 20)) - 10; sline(c, rx, ry, rx - 3, ry + 10); }
       } else if (T.snow) {
         c.fillStyle = 'rgba(255,255,255,0.95)';
         for (i = 0; i < 30; i++) ell(c, WX + ((i * 41 + Math.sin(t + i) * 6) % WW), WY + ((i * 29 + t * 22) % (WH + 10)) - 5, 2.2, 2.2);
@@ -512,7 +512,7 @@
         c.fillStyle = 'rgba(255,255,255,0.9)'; ell(c, WX + 50, WY + 40, 22, 9); ell(c, WX + 66, WY + 34, 16, 9); ell(c, WX + 108, WY + 70, 18, 7);
       }
       c.restore();
-      c.strokeStyle = '#a07a50'; c.lineWidth = 6; c.strokeRect(WX, WY, WW, WH);
+      nib(c, '#a07a50', 6); c.strokeRect(WX, WY, WW, WH);
       c.lineWidth = 3; pen(c, WX + WW / 2, WY); c.lineTo(WX + WW / 2, WY + WH); c.moveTo(WX, WY + WH / 2); c.lineTo(WX + WW, WY + WH / 2); c.stroke();
       /* the shelf */
       rect(c, '#b08858', 0, CH - 40, CW, 40);
@@ -520,7 +520,7 @@
       /* the weather cone, hanging from a hook below the window */
       var hx = WX + WW / 2, hy = WY + WH + 26, wo = this.wcOpen();
       rect(c, '#7a5434', hx - 30, hy - 6, 60, 6);
-      c.strokeStyle = '#d8c8a0'; c.lineWidth = 1.5; pen(c, hx, hy); c.lineTo(hx, hy + 22); c.stroke();
+      nib(c, '#d8c8a0', 1.5); sline(c, hx, hy, hx, hy + 22);
       drawCone(c, hx, hy + 22, 120, wo, Math.PI / 2);
       c.fillStyle = '#5a4a34'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'center';
       c.fillText('weather cone', hx, CH - 50);
@@ -530,7 +530,7 @@
       if (soaking) drawCone(c, bx - 54, by - 20, 108, 1 - this.shut(C), -0.06);
       c.fillStyle = 'rgba(120,180,225,0.5)'; c.beginPath(); c.ellipse(bx, by - 8, 78, 16, 0, 0, TAU); c.fill();
       c.fillStyle = '#e8e2d4'; pen(c, bx - 82, by - 8); c.quadraticCurveTo(bx - 76, by + 30, bx, by + 30); c.quadraticCurveTo(bx + 76, by + 30, bx + 82, by - 8); c.closePath(); c.fill();
-      c.strokeStyle = 'rgba(150,140,120,0.8)'; c.lineWidth = 2; c.beginPath(); c.ellipse(bx, by - 8, 82, 18, 0, Math.PI, TAU); c.stroke();
+      nib(c, 'rgba(150,140,120,0.8)', 2); c.beginPath(); c.ellipse(bx, by - 8, 82, 18, 0, Math.PI, TAU); c.stroke();
       if (soaking && this.shut(C) < 1) {
         c.fillStyle = 'rgba(255,255,255,0.8)';
         for (i = 0; i < 4; i++) { var bb = (t * 0.7 + i * 0.25) % 1; ell(c, bx - 30 + i * 18, by - 10 - bb * 30, 2.4, 2.4); }
@@ -548,9 +548,9 @@
       c.lineTo(ox - BW / 2, BT - 6); c.quadraticCurveTo(ox - BW / 2, BT, ox - BW / 2 + 8, BT); c.lineTo(ox + BW / 2 - 8, BT); c.quadraticCurveTo(ox + BW / 2, BT, ox + BW / 2, BT - 6);
       c.lineTo(ox + BW / 2, BT - BH + 40); c.quadraticCurveTo(ox + BW / 2, BT - BH + 6, ox + NW / 2, BT - BH); c.lineTo(ox + NW / 2, NT); c.closePath();
       c.fill();
-      c.strokeStyle = 'rgba(110,150,170,0.85)'; c.lineWidth = 3; c.stroke();
+      nib(c, 'rgba(110,150,170,0.85)', 3); c.stroke();
       rect(c, 'rgba(150,190,210,0.95)', ox - NW / 2 - 4, NT - 6, NW + 8, 8);
-      c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 4; pen(c, ox - BW / 2 + 12, BT - BH + 46); c.lineTo(ox - BW / 2 + 12, BT - 30); c.stroke();
+      nib(c, 'rgba(255,255,255,0.7)', 4); sline(c, ox - BW / 2 + 12, BT - BH + 46, ox - BW / 2 + 12, BT - 30);
       /* the bottles she has made, on a little wall shelf */
       var n = Math.min(D.made, 6);
       if (n) {
@@ -559,7 +559,7 @@
           var sx = 216 + i * 30, sy = 126;
           drawCone(c, sx, sy - 3, 26, 1, -Math.PI / 2);
           rect(c, 'rgba(200,228,242,0.45)', sx - 11, sy - 30, 22, 30); c.fillRect(sx - 4, sy - 40, 8, 10);
-          c.strokeStyle = 'rgba(110,150,170,0.85)'; c.lineWidth = 1.2; c.strokeRect(sx - 11, sy - 30, 22, 30); c.strokeRect(sx - 4, sy - 40, 8, 10);
+          nib(c, 'rgba(110,150,170,0.85)', 1.2); c.strokeRect(sx - 11, sy - 30, 22, 30); c.strokeRect(sx - 4, sy - 40, 8, 10);
         }
       }
       c.fillStyle = '#4a4a44'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'left';

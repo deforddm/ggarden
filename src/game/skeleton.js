@@ -44,7 +44,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the water cycle */
@@ -150,7 +150,7 @@
     return out;
   }
   function label(c, s, x, y, col) {
-    c.fillStyle = col || '#e8f0ff'; c.font = '700 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = col || '#e8f0ff'; cfont(c, '700 16px Nunito, sans-serif');
     c.fillText(s, x, y, 170);
   }
 
@@ -164,10 +164,10 @@
     else { c.fillStyle = 'rgba(255,150,170,0.18)'; ell(c, x - 24, 178, 20, 34); ell(c, x + 24, 178, 20, 34); }
     c.fillStyle = organ === 'heart' ? 'rgba(235,60,80,0.95)' : 'rgba(235,60,80,0.2)'; ell(c, x + 8, 186, 13, 15, 0.4);
     c.fillStyle = organ === 'brain' ? 'rgba(255,150,180,0.95)' : 'rgba(255,150,180,0.2)'; ell(c, x, 74, 24, 18);
-    c.strokeStyle = organ === 'cord' ? 'rgba(255,130,100,1)' : 'rgba(255,130,100,0.25)'; c.lineWidth = 4;
-    pen(c, x, 112); c.lineTo(x, 262); c.stroke();
+    nib(c, organ === 'cord' ? 'rgba(255,130,100,1)' : 'rgba(255,130,100,0.25)', 4);
+    sline(c, x, 112, x, 262);
     /* the skull and jaw */
-    c.strokeStyle = col('skull'); c.lineWidth = litId === 'skull' && lit > 0 ? 6 : 4;
+    nib(c, col('skull'), litId === 'skull' && lit > 0 ? 6 : 4);
     c.beginPath(); c.arc(x, 76, 30, Math.PI * 0.85, Math.PI * 2.15); c.stroke();
     pen(c, x - 26, 92); c.quadraticCurveTo(x, 122, x + 26, 92); c.stroke();
     c.fillStyle = 'rgba(20,30,60,0.9)'; ell(c, x - 11, 80, 6, 5); ell(c, x + 11, 80, 6, 5);
@@ -175,16 +175,16 @@
     c.fillStyle = col('spine');
     for (i = 0; i < 15; i++) { var vy = 112 + i * 10.5; c.fillRect(x - 7, vy, 14, 7); }
     /* collarbones, ribs */
-    c.strokeStyle = bone; c.lineWidth = 3;
+    nib(c, bone, 3);
     pen(c, x - 6, 128); c.lineTo(x - 58, 124); c.moveTo(x + 6, 128); c.lineTo(x + 58, 124); c.stroke();
-    c.strokeStyle = col('ribs'); c.lineWidth = litId === 'ribs' && lit > 0 ? 5 : 3;
+    nib(c, col('ribs'), litId === 'ribs' && lit > 0 ? 5 : 3);
     for (k = 0; k < 6; k++) {
       var ry = 140 + k * 13, w = 46 - Math.abs(k - 2) * 3;
       pen(c, x - 6, ry); c.bezierCurveTo(x - w - 6, ry - 6, x - w - 8, ry + 18, x - 10, ry + 22); c.stroke();
       pen(c, x + 6, ry); c.bezierCurveTo(x + w + 6, ry - 6, x + w + 8, ry + 18, x + 10, ry + 22); c.stroke();
     }
     /* arms, pelvis, legs */
-    c.strokeStyle = bone; c.lineWidth = 5; c.lineCap = 'round';
+    nib(c, bone, 5); c.lineCap = 'round';
     pen(c, x - 60, 128); c.lineTo(x - 74, 204); c.lineTo(x - 82, 266);
     c.moveTo(x + 60, 128); c.lineTo(x + 74, 204); c.lineTo(x + 82, 266);
     c.moveTo(x - 20, 290); c.lineTo(x - 26, 340); c.lineTo(x - 28, 384);
@@ -203,15 +203,15 @@
     if (P.id === 'snake') {
       var pts = [];
       for (i = 0; i <= 40; i++) { var t = i / 40; pts.push([x - 190 + t * 380, y + Math.sin(t * TAU * 1.6) * 46]); }
-      c.strokeStyle = xray ? 'rgba(80,110,150,0.5)' : '#6a9a3a'; c.lineWidth = 26;
+      nib(c, xray ? 'rgba(80,110,150,0.5)' : '#6a9a3a', 26);
       c.beginPath(); pts.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke();
       if (!xray) { c.fillStyle = '#4a7a2a'; for (i = 2; i < 40; i += 3) ell(c, pts[i][0], pts[i][1], 5, 4); c.fillStyle = '#6a9a3a'; ell(c, x + 198, pts[40][1], 18, 13); c.fillStyle = '#222'; ell(c, x + 204, pts[40][1] - 4, 2.5, 2.5); }
       else {
-        c.strokeStyle = 'rgba(235,240,255,0.95)'; c.lineWidth = 3;
+        nib(c, 'rgba(235,240,255,0.95)', 3);
         c.beginPath(); pts.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke();
         for (i = 1; i < 40; i++) {
           var a = Math.atan2(pts[i + 1][1] - pts[i - 1][1], pts[i + 1][0] - pts[i - 1][0]) + Math.PI / 2;
-          pen(c, pts[i][0] - Math.cos(a) * 10, pts[i][1] - Math.sin(a) * 10); c.lineTo(pts[i][0] + Math.cos(a) * 10, pts[i][1] + Math.sin(a) * 10); c.stroke();
+          sline(c, pts[i][0] - Math.cos(a) * 10, pts[i][1] - Math.sin(a) * 10, pts[i][0] + Math.cos(a) * 10, pts[i][1] + Math.sin(a) * 10);
         }
         c.fillStyle = 'rgba(235,240,255,0.95)'; ell(c, x + 198, pts[40][1], 12, 8);
       }
@@ -222,7 +222,7 @@
         c.fillStyle = '#6a4a30'; pen(c, x - 40, y - 20); c.lineTo(x - 110, y - 4); c.lineTo(x - 50, y + 12); shut(c);
         c.fillStyle = '#222'; ell(c, x + 60, y - 48, 4, 4);
         c.fillStyle = '#e0b030'; pen(c, x + 78, y - 44); c.lineTo(x + 96, y - 40); c.lineTo(x + 78, y - 36); shut(c);
-        c.strokeStyle = '#8a6040'; c.lineWidth = 4; pen(c, x - 6, y + 40); c.lineTo(x - 10, y + 92); c.moveTo(x + 14, y + 40); c.lineTo(x + 12, y + 92); c.stroke();
+        nib(c, '#8a6040', 4); pen(c, x - 6, y + 40); c.lineTo(x - 10, y + 92); c.moveTo(x + 14, y + 40); c.lineTo(x + 12, y + 92); c.stroke();
       } else {
         c.fillStyle = 'rgba(80,110,150,0.45)'; ell(c, x, y, 64, 46); ell(c, x + 50, y - 40, 30, 28);
         c.strokeStyle = 'rgba(235,240,255,0.95)'; c.fillStyle = 'rgba(235,240,255,0.95)'; c.lineWidth = 3;
@@ -236,32 +236,32 @@
       var shell = xray ? 'rgba(255,214,90,0.95)' : (P.id === 'beetle' ? '#2a6a4a' : '#5a2a1a');
       var body = P.id === 'beetle' ? [[x - 10, y, 70, 48], [x + 74, y, 20, 18]] : [[x - 70, y + 4, 52, 30], [x + 6, y, 22, 16], [x + 54, y - 4, 22, 20]];
       /* legs, jointed */
-      c.strokeStyle = xray ? 'rgba(255,214,90,0.95)' : '#222'; c.lineWidth = 4;
+      nib(c, xray ? 'rgba(255,214,90,0.95)' : '#222', 4);
       for (i = 0; i < 3; i++) {
         var lx = (P.id === 'beetle' ? x - 30 : x - 4) + i * (P.id === 'beetle' ? 22 : 10);
         pen(c, lx, y - 10); c.lineTo(lx - 20 + i * 10, y - 62); c.lineTo(lx - 36 + i * 22, y - 80); c.stroke();
         pen(c, lx, y + 10); c.lineTo(lx - 20 + i * 10, y + 62); c.lineTo(lx - 36 + i * 22, y + 80); c.stroke();
       }
       body.forEach(function (b) {
-        if (xray) { c.fillStyle = 'rgba(80,110,150,0.25)'; ell(c, b[0], b[1], b[2], b[3]); c.strokeStyle = shell; c.lineWidth = 6; c.beginPath(); c.ellipse(b[0], b[1], b[2], b[3], 0, 0, TAU); c.stroke(); }
+        if (xray) { c.fillStyle = 'rgba(80,110,150,0.25)'; ell(c, b[0], b[1], b[2], b[3]); nib(c, shell, 6); c.beginPath(); c.ellipse(b[0], b[1], b[2], b[3], 0, 0, TAU); c.stroke(); }
         else { c.fillStyle = shell; ell(c, b[0], b[1], b[2], b[3]); c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, b[0] - b[2] * 0.3, b[1] - b[3] * 0.4, b[2] * 0.4, b[3] * 0.2); }
       });
-      if (P.id === 'beetle' && !xray) { c.strokeStyle = 'rgba(0,0,0,0.4)'; c.lineWidth = 2; pen(c, x + 58, y); c.lineTo(x - 78, y); c.stroke(); }
-      c.strokeStyle = xray ? 'rgba(255,214,90,0.95)' : '#222'; c.lineWidth = 3;
+      if (P.id === 'beetle' && !xray) { nib(c, 'rgba(0,0,0,0.4)', 2); sline(c, x + 58, y, x - 78, y); }
+      nib(c, xray ? 'rgba(255,214,90,0.95)' : '#222', 3);
       var hx = P.id === 'beetle' ? x + 88 : x + 70;
       pen(c, hx, y - 8); c.quadraticCurveTo(hx + 20, y - 40, hx + 40, y - 46); c.moveTo(hx, y + 8); c.quadraticCurveTo(hx + 20, y + 40, hx + 40, y + 46); c.stroke();
     } else if (P.id === 'worm') {
       var wp = [];
       for (i = 0; i <= 30; i++) { var u = i / 30; wp.push([x - 170 + u * 340, y + Math.sin(u * TAU) * 30]); }
-      c.strokeStyle = xray ? 'rgba(80,110,150,0.6)' : '#d88a8a'; c.lineWidth = 30;
+      nib(c, xray ? 'rgba(80,110,150,0.6)' : '#d88a8a', 30);
       c.beginPath(); wp.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke();
-      if (xray) { c.strokeStyle = 'rgba(90,170,255,0.9)'; c.lineWidth = 20; c.beginPath(); wp.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); }
-      else { c.strokeStyle = 'rgba(150,70,70,0.5)'; c.lineWidth = 2; for (i = 1; i < 30; i++) { pen(c, wp[i][0], wp[i][1] - 14); c.lineTo(wp[i][0], wp[i][1] + 14); c.stroke(); } c.fillStyle = '#c87070'; ell(c, wp[9][0], wp[9][1], 20, 17); }
+      if (xray) { nib(c, 'rgba(90,170,255,0.9)', 20); c.beginPath(); wp.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); }
+      else { nib(c, 'rgba(150,70,70,0.5)', 2); for (i = 1; i < 30; i++) { sline(c, wp[i][0], wp[i][1] - 14, wp[i][0], wp[i][1] + 14); } c.fillStyle = '#c87070'; ell(c, wp[9][0], wp[9][1], 20, 17); }
     } else {
       /* the jellyfish */
       c.fillStyle = xray ? 'rgba(90,170,255,0.75)' : 'rgba(220,150,220,0.75)';
       pen(c, x - 80, y); c.bezierCurveTo(x - 80, y - 110, x + 80, y - 110, x + 80, y); c.quadraticCurveTo(x, y + 14, x - 80, y); c.fill();
-      c.strokeStyle = xray ? 'rgba(90,170,255,0.75)' : 'rgba(200,120,200,0.8)'; c.lineWidth = 4;
+      nib(c, xray ? 'rgba(90,170,255,0.75)' : 'rgba(200,120,200,0.8)', 4);
       for (i = 0; i < 7; i++) { var tx = x - 60 + i * 20; pen(c, tx, y + 6); c.bezierCurveTo(tx - 12, y + 50, tx + 12, y + 90, tx - 4, y + 130); c.stroke(); }
     }
   }
@@ -290,7 +290,7 @@
         GG.dr.stand(c);
         rect(c, '#5a6a7a', -15, -36, 30, 22);
         rect(c, '#1a2a4a', -13, -34, 26, 18);
-        c.strokeStyle = '#e8f0ff'; c.lineWidth = 0.9;
+        nib(c, '#e8f0ff', 0.9);
         c.beginPath(); c.arc(0, -30, 2.6, 0, TAU); c.moveTo(0, -27); c.lineTo(0, -19); c.stroke();
         for (var i = 0; i < 3; i++) { pen(c, -0.5, -25.5 + i * 2); c.lineTo(-4, -24 + i * 2); c.moveTo(0.5, -25.5 + i * 2); c.lineTo(4, -24 + i * 2); c.stroke(); }
       }
@@ -343,12 +343,12 @@
       if (t >= 0 && f >= 1) {
         var said = this.got()[P.id], ok = said === P.ans;
         rect(c, 'rgba(255,255,255,0.9)', 170, 40, 260, 30);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(nameOf(P, P.ans) + (ok ? '  \u2713' : '  \u2717'), 300, 56, 240);
       }
       /* the three puzzles along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === P ? 'rgba(240,176,48,0.85)' : 'rgba(255,255,255,0.85)';

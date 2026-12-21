@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the torch test */
@@ -193,7 +193,7 @@
         rect(c, '#34405a', -20, -17, 40, 3.5);
         /* the torch at one end, and its beam bouncing off two mirrors */
         rect(c, '#3a6ad0', -20, -21, 6, 3.5);
-        c.strokeStyle = 'rgba(255,236,150,0.95)'; c.lineWidth = 1; pen(c, -14, -19.3); c.lineTo(-5, -19.3); c.lineTo(-5, -27); c.lineTo(8, -27); c.stroke();
+        nib(c, 'rgba(255,236,150,0.95)', 1); pen(c, -14, -19.3); c.lineTo(-5, -19.3); c.lineTo(-5, -27); c.lineTo(8, -27); c.stroke();
         c.fillStyle = '#dfe6ee'; c.save(); c.translate(-5, -20); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
         c.save(); c.translate(-5, -27); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
         /* the gold star card */
@@ -344,7 +344,7 @@
       /* the board, in squares */
       rect(c, '#34405a', BX - 8, BY - 8, COLS * SQ + 16, ROWS * SQ + 16);
       rect(c, '#3c4a66', BX, BY, COLS * SQ, ROWS * SQ);
-      c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 1; c.beginPath();
+      nib(c, 'rgba(255,255,255,0.08)', 1); c.beginPath();
       for (i = 1; i < COLS; i++) { c.moveTo(BX + i * SQ, BY); c.lineTo(BX + i * SQ, BY + ROWS * SQ); }
       for (i = 1; i < ROWS; i++) { c.moveTo(BX, BY + i * SQ); c.lineTo(BX + COLS * SQ, BY + i * SQ); }
       c.stroke();
@@ -355,7 +355,7 @@
       var T = trace(L, st), lit = T.hit;
       c.lineCap = 'round'; c.lineJoin = 'round';
       [[16, 'rgba(255,236,150,0.18)'], [7, 'rgba(255,236,150,0.55)'], [2.5, 'rgba(255,250,220,0.95)']].forEach(function (w) {
-        c.strokeStyle = w[1]; c.lineWidth = w[0]; c.beginPath();
+        nib(c, w[1], w[0]); c.beginPath();
         T.pts.forEach(function (p, k) { var x = cx(p[0]), y = cy(p[1]); if (k) c.lineTo(x, y); else c.moveTo(x, y); });
         c.stroke();
       });

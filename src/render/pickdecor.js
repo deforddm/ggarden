@@ -10,7 +10,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
 
@@ -47,11 +47,11 @@
 
   function basketBack(c, x, y, s) {
     /* the handle, behind the fruit */
-    c.strokeStyle = '#9a7442'; c.lineWidth = 1.6 * s; c.lineCap = 'round';
+    nib(c, '#9a7442', 1.6 * s); c.lineCap = 'round';
     pen(c, x - 10.5 * s, y - 11 * s);
     c.quadraticCurveTo(x, y - 43 * s, x + 10.5 * s, y - 11 * s);
     c.stroke();
-    c.strokeStyle = '#c49a5e'; c.lineWidth = 0.7 * s;
+    nib(c, '#c49a5e', 0.7 * s);
     pen(c, x - 10.5 * s, y - 11.4 * s);
     c.quadraticCurveTo(x, y - 43.4 * s, x + 10.5 * s, y - 11.4 * s);
     c.stroke();
@@ -95,7 +95,7 @@
     c.lineTo(x + 9.6 * s, y);
     c.lineTo(x + 12.6 * s, y - 12.4 * s);
     shut(c);
-    c.strokeStyle = '#a3814c'; c.lineWidth = 0.9 * s;
+    nib(c, '#a3814c', 0.9 * s);
     for (var i = -2; i <= 2; i++) {
       pen(c, x + i * 4.8 * s, y - 12 * s);
       c.lineTo(x + i * 3.7 * s, y - 0.6 * s);
@@ -130,7 +130,7 @@
       c.fillStyle = '#c9a24a'; ell(c, x, y - 2.4 * s, 15 * s, 3.6 * s);
       c.fillStyle = '#e0c068'; ell(c, x, y - 3.2 * s, 13.4 * s, 2.8 * s);
     }
-    c.strokeStyle = front ? '#e8cd78' : '#b8903c'; c.lineWidth = 0.7 * s; c.lineCap = 'round';
+    nib(c, front ? '#e8cd78' : '#b8903c', 0.7 * s); c.lineCap = 'round';
     for (var i = 0; i < (front ? 9 : 16); i++) {
       var sx = x + (rnd() - 0.5) * 28 * s, sy = y - (front ? 0.6 : 2) * s - rnd() * (front ? 2.4 : 4) * s;
       var a = (rnd() - 0.5) * 1.2;
@@ -152,10 +152,10 @@
   function jarFront(c, x, y, s) {
     c.fillStyle = 'rgba(126,186,214,0.22)';
     GG.roundRect(c, x - 7 * s, y - 6.6 * s, 14 * s, 6.2 * s, 2.6 * s); c.fill();
-    c.strokeStyle = 'rgba(150,188,200,0.95)'; c.lineWidth = 0.9 * s;
+    nib(c, 'rgba(150,188,200,0.95)', 0.9 * s);
     GG.roundRect(c, x - 7.5 * s, y - JH * s, 15 * s, JH * s, 3 * s); c.stroke();
-    c.strokeStyle = 'rgba(200,230,240,0.9)'; c.lineWidth = 0.6 * s;
-    pen(c, x - 7 * s, y - 6.6 * s); c.lineTo(x + 7 * s, y - 6.6 * s); c.stroke();
+    nib(c, 'rgba(200,230,240,0.9)', 0.6 * s);
+    sline(c, x - 7 * s, y - 6.6 * s, x + 7 * s, y - 6.6 * s);
     /* the thick glass rim, a ribbon bow, and a shine down the side */
     c.fillStyle = 'rgba(186,216,228,0.95)';
     GG.roundRect(c, x - 8 * s, y - (JH + 1.4) * s, 16 * s, 2.4 * s, 1.2 * s); c.fill();

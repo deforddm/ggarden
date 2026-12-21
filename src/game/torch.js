@@ -45,7 +45,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the soak test */
@@ -321,18 +321,18 @@
     switch (R.id) {
       case 'glass':
         c.fillStyle = 'rgba(200,230,255,0.22)'; face(c, x, y); c.fill();
-        c.strokeStyle = 'rgba(220,240,255,0.85)'; c.lineWidth = 2; face(c, x, y); c.stroke();
-        c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2; pen(c, x - 6, y - 20); c.lineTo(x + 2, y - 30); c.moveTo(x - 4, y + 4); c.lineTo(x + 6, y - 10); c.stroke();
+        nib(c, 'rgba(220,240,255,0.85)', 2); face(c, x, y); c.stroke();
+        nib(c, 'rgba(255,255,255,0.6)', 2); pen(c, x - 6, y - 20); c.lineTo(x + 2, y - 30); c.moveTo(x - 4, y + 4); c.lineTo(x + 6, y - 10); c.stroke();
         break;
       case 'film':
         c.fillStyle = 'rgba(235,245,255,0.16)'; face(c, x, y); c.fill();
-        c.strokeStyle = 'rgba(230,240,255,0.45)'; c.lineWidth = 1;
+        nib(c, 'rgba(230,240,255,0.45)', 1);
         c.beginPath(); for (i = 0; i < 5; i++) { c.moveTo(x - 10, y - 30 + i * 15); c.lineTo(x + 2, y - 24 + i * 15); c.lineTo(x + 10, y - 28 + i * 15); } c.stroke();
         rect(c, '#8a6440', x - 13, y - SH - 9, 26, 5); c.fillRect(x - 13, y + SH + 3, 26, 5);
         break;
       case 'tissue':
         c.fillStyle = 'rgba(250,208,222,0.9)'; face(c, x, y); c.fill();
-        c.strokeStyle = 'rgba(220,170,190,0.7)'; c.lineWidth = 1; pen(c, x - 8, y - 20); c.lineTo(x + 6, y - 6); c.moveTo(x - 6, y + 14); c.lineTo(x + 8, y + 22); c.stroke();
+        nib(c, 'rgba(220,170,190,0.7)', 1); pen(c, x - 8, y - 20); c.lineTo(x + 6, y - 6); c.moveTo(x - 6, y + 14); c.lineTo(x + 8, y + 22); c.stroke();
         break;
       case 'wax':
         c.fillStyle = 'rgba(246,236,206,0.88)'; face(c, x, y); c.fill();
@@ -343,11 +343,11 @@
         break;
       case 'card':
         c.fillStyle = '#b8884f'; face(c, x, y); c.fill();
-        c.strokeStyle = 'rgba(120,80,40,0.45)'; c.lineWidth = 1; c.beginPath(); for (i = 0; i < 9; i++) { c.moveTo(x - 10, y - 34 + i * 9); c.lineTo(x + 10, y - 27 + i * 9); } c.stroke();
+        nib(c, 'rgba(120,80,40,0.45)', 1); c.beginPath(); for (i = 0; i < 9; i++) { c.moveTo(x - 10, y - 34 + i * 9); c.lineTo(x + 10, y - 27 + i * 9); } c.stroke();
         break;
       case 'wood':
         c.fillStyle = '#c99a5c'; face(c, x, y); c.fill();
-        c.strokeStyle = 'rgba(130,86,40,0.55)'; c.lineWidth = 1.2; c.beginPath();
+        nib(c, 'rgba(130,86,40,0.55)', 1.2); c.beginPath();
         for (i = 0; i < 4; i++) { c.moveTo(x - 9 + i * 5, y - SH - 2 + i * 2); c.bezierCurveTo(x - 5 + i * 5, y - 10, x - 11 + i * 5, y + 10, x - 8 + i * 5, y + SH + i * 2); }
         c.stroke();
         break;
@@ -365,7 +365,7 @@
       else if (!k) { c.fillStyle = 'rgba(255,240,170,0.35)'; ell(c, x - 8, y, 7, SH - 4); }
       c.restore();
       if (R.id === 'foil') {
-        c.strokeStyle = 'rgba(255,248,210,0.7)'; c.lineWidth = 2; pen(c, x - 16, y - 18); c.lineTo(x - 44, y - 34); c.moveTo(x - 16, y + 6); c.lineTo(x - 48, y + 2); c.moveTo(x - 16, y + 24); c.lineTo(x - 40, y + 42); c.stroke();
+        nib(c, 'rgba(255,248,210,0.7)', 2); pen(c, x - 16, y - 18); c.lineTo(x - 44, y - 34); c.moveTo(x - 16, y + 6); c.lineTo(x - 48, y + 2); c.moveTo(x - 16, y + 24); c.lineTo(x - 40, y + 42); c.stroke();
       }
     }
     c.restore();

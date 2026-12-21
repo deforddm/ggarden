@@ -46,7 +46,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the static balloon */
@@ -190,8 +190,8 @@
       var t = ((typeof performance !== 'undefined' && performance.now) ? performance.now() : 0) / 1000;
       var swing = function (px, len, T, col, r) {
         var a = 0.3 * Math.cos(TAU * t / T), bx = px + Math.sin(a) * len, by = y - 45 + Math.cos(a) * len;
-        c.strokeStyle = 'rgba(70,50,30,0.8)'; c.lineWidth = 0.8;
-        pen(c, px, y - 45); c.lineTo(bx, by); c.stroke();
+        nib(c, 'rgba(70,50,30,0.8)', 0.8);
+        sline(c, px, y - 45, bx, by);
         c.fillStyle = col; ell(c, bx, by, r, r);
       };
       swing(x - 7, 14, 1.1, '#c8433a', 3);
@@ -346,8 +346,8 @@
         /* waiting for the race: held back at the start; when it ends the picture stops there */
         var a = fresh ? P.amp : angle(P, t);
         var bx = x + Math.sin(a) * P.len, by = BAR + Math.cos(a) * P.len;
-        c.strokeStyle = 'rgba(70,50,30,0.85)'; c.lineWidth = 2;
-        pen(c, x, BAR); c.lineTo(bx, by); c.stroke();
+        nib(c, 'rgba(70,50,30,0.85)', 2);
+        sline(c, x, BAR, bx, by);
         c.fillStyle = '#5e3f26'; ell(c, x, BAR, 4, 4);
         drawBob(c, bx, by, P.bob);
         /* the swings so far */

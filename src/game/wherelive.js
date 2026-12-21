@@ -40,7 +40,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the plant test */
@@ -139,7 +139,7 @@
     return out;
   }
   function label(c, s, x, y, col, mw) {
-    c.fillStyle = col || '#3a3020'; c.font = '700 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = col || '#3a3020'; cfont(c, '700 16px Nunito, sans-serif');
     c.fillText(s, x, y, mw || 200);
   }
 
@@ -171,7 +171,7 @@
           c.fillRect(bx, 340 - bh, 14, bh); ell(c, bx + 7, 340 - bh, 16, 12); ell(c, bx - 10, 340 - bh * 0.6, 10, 8); ell(c, bx + 24, 340 - bh * 0.7, 10, 8);
         }
         /* the anemone */
-        c.strokeStyle = '#c8e070'; c.lineWidth = 6; c.lineCap = 'round';
+        nib(c, '#c8e070', 6); c.lineCap = 'round';
         for (i = 0; i < 11; i++) { pen(c, 300 + (i - 5) * 8, 340); c.quadraticCurveTo(300 + (i - 5) * 16, 300, 300 + (i - 5) * 22 + Math.sin(i) * 10, 250); c.stroke(); }
       } else {
         rect(c, '#a8d8f8', 0, 0, CW, CH);
@@ -196,7 +196,7 @@
         ell(c, 30 + i * 70, 40 + (i % 3) * 30, 70, 50);
         c.save(); c.translate(20 + i * 70, 300); c.rotate(-0.6 + (i % 4) * 0.4); ell(c, 0, -40, 18, 50); c.restore();
       }
-      c.strokeStyle = '#5a8a2a'; c.lineWidth = 4;
+      nib(c, '#5a8a2a', 4);
       for (i = 0; i < 4; i++) { pen(c, 80 + i * 140, 0); c.quadraticCurveTo(100 + i * 140, 120, 70 + i * 140, 200); c.stroke(); }
     }
     c.restore();
@@ -214,7 +214,7 @@
       ell(c, x + 112, y - 86, 22, 13);
       c.fillStyle = '#222'; ell(c, x + 116, y - 92, 3, 3);
     } else if (id === 'bear') {
-      c.fillStyle = '#f6f2e8'; c.strokeStyle = '#c8c0b0'; c.lineWidth = 2;
+      c.fillStyle = '#f6f2e8'; nib(c, '#c8c0b0', 2);
       ell(c, x, y, 86, 50); ell(c, x + 86, y - 22, 34, 28);
       c.fillRect(x - 70, y + 20, 26, 60); c.fillRect(x - 30, y + 26, 26, 56); c.fillRect(x + 30, y + 26, 26, 56); c.fillRect(x + 60, y + 20, 26, 60);
       ell(c, x - 57, y + 82, 18, 8); ell(c, x + 73, y + 82, 18, 8);
@@ -227,7 +227,7 @@
       c.fillStyle = '#f07a20'; ell(c, x, y, 54, 30);
       pen(c, x - 46, y); c.lineTo(x - 82, y - 26); c.lineTo(x - 82, y + 26); shut(c);
       rect(c, '#ffffff', x + 18, y - 28, 12, 56); c.fillRect(x - 14, y - 30, 12, 60); c.fillRect(x - 46, y - 18, 10, 36);
-      c.strokeStyle = '#222'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 54, 30, 0, 0, TAU); c.stroke();
+      nib(c, '#222', 2); c.beginPath(); c.ellipse(x, y, 54, 30, 0, 0, TAU); c.stroke();
       c.fillStyle = '#222'; ell(c, x + 38, y - 8, 4, 4);
     } else if (id === 'squirrel') {
       c.fillStyle = '#b8582a';
@@ -246,7 +246,7 @@
       for (i = 0; i < 9; i++) { pen(c, x - 50 + i * 14, y - 20); c.lineTo(x - 44 + i * 14, y - 36); c.lineTo(x - 38 + i * 14, y - 20); c.fill(); }
       c.fillStyle = '#222'; ell(c, x + 92, y - 16, 3.5, 3.5);
     } else if (id === 'crab') {
-      c.strokeStyle = '#c04a1a'; c.lineWidth = 6;
+      nib(c, '#c04a1a', 6);
       for (i = 0; i < 4; i++) {
         pen(c, x - 30, y + 4 + i * 6); c.lineTo(x - 64, y + 10 + i * 12); c.lineTo(x - 76, y + 34 + i * 10); c.stroke();
         pen(c, x + 30, y + 4 + i * 6); c.lineTo(x + 64, y + 10 + i * 12); c.lineTo(x + 76, y + 34 + i * 10); c.stroke();
@@ -256,8 +256,8 @@
       ell(c, x - 58, y - 52, 16, 12, -0.6); ell(c, x + 58, y - 52, 16, 12, 0.6);
       c.fillStyle = '#222'; ell(c, x - 12, y - 30, 4, 4); ell(c, x + 12, y - 30, 4, 4);
     } else if (id === 'hedgehog') {
-      c.strokeStyle = glow > 0 ? lit : '#5a4030'; c.lineWidth = 3;
-      for (i = 0; i < 40; i++) { var a = Math.PI * (1.05 + i / 40 * 0.95); pen(c, x - 10 + Math.cos(a) * 50, y + Math.sin(a) * 36); c.lineTo(x - 10 + Math.cos(a) * 76, y + Math.sin(a) * 56); c.stroke(); }
+      nib(c, glow > 0 ? lit : '#5a4030', 3);
+      for (i = 0; i < 40; i++) { var a = Math.PI * (1.05 + i / 40 * 0.95); sline(c, x - 10 + Math.cos(a) * 50, y + Math.sin(a) * 36, x - 10 + Math.cos(a) * 76, y + Math.sin(a) * 56); }
       c.fillStyle = '#7a5a40'; ell(c, x - 10, y, 70, 44);
       c.fillStyle = '#d8b890'; ell(c, x + 58, y + 14, 28, 20);
       c.fillStyle = '#222'; ell(c, x + 84, y + 14, 5, 4); ell(c, x + 62, y + 6, 3, 3);
@@ -265,17 +265,17 @@
       c.fillStyle = '#7aa05a';
       ell(c, x + 90, y + 6, 24, 18); ell(c, x - 70, y + 34, 16, 12); ell(c, x + 60, y + 34, 16, 12); ell(c, x - 86, y + 10, 12, 8);
       c.fillStyle = '#6a8a3a'; c.beginPath(); c.ellipse(x, y, 84, 56, 0, Math.PI, 0); c.lineTo(x + 84, y + 14); c.lineTo(x - 84, y + 14); shut(c);
-      c.strokeStyle = glow > 0 ? lit : '#4a6a2a'; c.lineWidth = glow > 0 ? 6 : 3;
+      nib(c, glow > 0 ? lit : '#4a6a2a', glow > 0 ? 6 : 3);
       c.beginPath(); c.ellipse(x, y, 84, 56, 0, Math.PI, 0); c.lineTo(x + 84, y + 14); c.lineTo(x - 84, y + 14); c.closePath(); c.stroke();
       c.lineWidth = 3; c.strokeStyle = '#4a6a2a';
       pen(c, x - 30, y - 50); c.lineTo(x - 40, y + 12); c.moveTo(x + 30, y - 50); c.lineTo(x + 40, y + 12); c.moveTo(x - 76, y - 20); c.lineTo(x + 76, y - 20); c.stroke();
       c.fillStyle = '#222'; ell(c, x + 100, y, 3.5, 3.5);
     } else if (id === 'stick') {
       /* twigs all round, and the stick insect among them */
-      c.strokeStyle = '#7a5a34'; c.lineWidth = 6;
-      [[60, 120, 260, 180], [340, 90, 560, 170], [120, 300, 300, 250], [380, 300, 540, 260]].forEach(function (t) { pen(c, t[0], t[1]); c.lineTo(t[2], t[3]); c.stroke(); });
-      c.strokeStyle = glow > 0 ? lit : '#8a6a3c'; c.lineWidth = glow > 0 ? 9 : 7;
-      pen(c, x - 110, y + 10); c.lineTo(x + 110, y - 10); c.stroke();
+      nib(c, '#7a5a34', 6);
+      [[60, 120, 260, 180], [340, 90, 560, 170], [120, 300, 300, 250], [380, 300, 540, 260]].forEach(function (t) { sline(c, t[0], t[1], t[2], t[3]); });
+      nib(c, glow > 0 ? lit : '#8a6a3c', glow > 0 ? 9 : 7);
+      sline(c, x - 110, y + 10, x + 110, y - 10);
       c.lineWidth = 3; c.strokeStyle = '#8a6a3c';
       for (i = 0; i < 3; i++) { var lx = x - 30 + i * 30; pen(c, lx, y); c.lineTo(lx - 16, y + 40); c.moveTo(lx, y); c.lineTo(lx + 6, y - 40); c.stroke(); }
       pen(c, x + 110, y - 10); c.lineTo(x + 150, y - 40); c.moveTo(x + 110, y - 10); c.lineTo(x + 152, y - 20); c.stroke();
@@ -340,8 +340,8 @@
       var f = t < 0 ? 0 : t / RUN, k = ease(f / 0.7);
       /* a plain board, then the habitat fills in round the animal */
       rect(c, '#fffaf0', 0, 0, CW, CH);
-      c.strokeStyle = '#e8dcc0'; c.lineWidth = 2;
-      for (i = 0; i < 12; i++) { pen(c, 0, 40 + i * 32); c.lineTo(CW, 40 + i * 32); c.stroke(); }
+      nib(c, '#e8dcc0', 2);
+      for (i = 0; i < 12; i++) { sline(c, 0, 40 + i * 32, CW, 40 + i * 32); }
       var ay = A.id === 'clown' ? 220 : A.id === 'bee' ? 200 : 250;
       if (A.kind === 'home' && t >= 0) drawHome(c, A.ans, k);
       if (A.id === 'clown' && !(t >= 0)) { rect(c, '#d8ecf8', 0, 0, CW, CH); }
@@ -355,12 +355,12 @@
       if (t >= 0 && f >= 1) {
         var said = this.got()[A.id], ok = said === A.ans;
         rect(c, 'rgba(255,255,255,0.92)', 160, 362, 280, 30);
-        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; cfont(c, '800 18px Nunito, sans-serif');
         c.fillText(namesOf(A)[A.ans] + (ok ? '  \u2713' : '  \u2717'), 300, 378, 260);
       }
       /* the three animals along the top, with a tick or a cross once done */
       var G = this.got(), O = order(), running = v.stage === 'run';
-      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], tx = 104 + i * 196, done = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === A ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';

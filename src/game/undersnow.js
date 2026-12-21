@@ -41,7 +41,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var DEEP = 0.5;              // GG.Snow.level: six inches at the snow station (0.5 x 12)
   var REACH = 44, HINT = 520, HOLES = 4;
   var FIRST_PAY = 4, PAY = 1;
@@ -295,7 +295,7 @@
       rect(g, sky, 0, 0, CW, SNOW_TOP);
       /* the snow, in its layers, one for each snowfall */
       rect(g, '#fbfdff', 0, SNOW_TOP, CW, GAP_TOP - SNOW_TOP);
-      g.strokeStyle = 'rgba(160,185,215,0.35)'; g.lineWidth = 2;
+      nib(g, 'rgba(160,185,215,0.35)', 2);
       for (i = 1; i <= 4; i++) {
         y = SNOW_TOP + (GAP_TOP - SNOW_TOP) * i / 5;
         g.beginPath();
@@ -311,7 +311,7 @@
       pen(g, 0, GROUND);
       for (x = 0; x <= CW; x += 12) g.lineTo(x, GAP_TOP + 8 + Math.sin(x / 33 + 1) * 5 + Math.sin(x / 11) * 2);
       g.lineTo(CW, GROUND); shut(g);
-      g.strokeStyle = '#8aa06a'; g.lineWidth = 2; g.lineCap = 'round';
+      nib(g, '#8aa06a', 2); g.lineCap = 'round';
       g.beginPath();
       for (x = 14; x < CW; x += 23) {
         var hgt = 26 + ((x * 13) % 17);
@@ -319,7 +319,7 @@
       }
       g.stroke();
       /* the tunnels, along the bottom of the snow */
-      g.strokeStyle = 'rgba(98,118,148,0.55)'; g.lineWidth = 22;
+      nib(g, 'rgba(98,118,148,0.55)', 22);
       pen(g, 40, GAP_TOP + 18);
       g.bezierCurveTo(160, GAP_TOP - 6, 240, GAP_TOP + 30, v.shaftX, GAP_TOP + 6);
       g.bezierCurveTo(400, GAP_TOP - 14, 480, GAP_TOP + 26, 570, GAP_TOP + 10);
@@ -355,7 +355,7 @@
         var it = ITEMS[i];
         if (!v.found[it.id]) continue;
         var p = P[it.id], ly = it.id === 'shaft' ? 150 : p.y - 34;
-        g.strokeStyle = 'rgba(255,200,40,0.95)'; g.lineWidth = 3;
+        nib(g, 'rgba(255,200,40,0.95)', 3);
         g.beginPath();
         if (it.id === 'shaft') g.ellipse(p.x, (SNOW_TOP + GAP_TOP) / 2, SHAFT_W + 6, (GAP_TOP - SNOW_TOP) / 2 + 4, 0, 0, Math.PI * 2);
         else g.arc(p.x, p.y + 8, 30, 0, Math.PI * 2);
@@ -372,7 +372,7 @@
     thermo: function (g, x, y, h, k, label, under) {
       g.fillStyle = 'rgba(255,255,255,0.9)';
       GG.roundRect(g, x - 9, y, 18, h, 9); g.fill();
-      g.strokeStyle = '#8a9bb5'; g.lineWidth = 1.5; g.stroke();
+      nib(g, '#8a9bb5', 1.5); g.stroke();
       g.fillStyle = '#e8483f';
       g.fillRect(x - 3, y + h - 8 - (h - 16) * k, 6, (h - 16) * k + 4);
       g.beginPath(); g.arc(x, y + h - 6, 7, 0, Math.PI * 2); g.fill();
@@ -390,8 +390,8 @@
       g.fillStyle = '#6e5a48';
       g.beginPath(); g.ellipse(0, 0, 19, 11, 0, 0, Math.PI * 2); g.fill();
       g.beginPath(); g.ellipse(14, -2, 9, 8, 0, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#6e5a48'; g.lineWidth = 2.5; g.lineCap = 'round';
-      pen(g, -18, 2); g.lineTo(-26, 5); g.stroke();
+      nib(g, '#6e5a48', 2.5); g.lineCap = 'round';
+      sline(g, -18, 2, -26, 5);
       g.fillStyle = '#8a7360';
       g.beginPath(); g.ellipse(-2, 3, 12, 5, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#5a4838';
@@ -403,7 +403,7 @@
     },
     mouse: function (g, x, y, flip) {
       g.save(); g.translate(x, y); if (flip) g.scale(-1, 1);
-      g.strokeStyle = '#a07d5e'; g.lineWidth = 1.8; g.lineCap = 'round';
+      nib(g, '#a07d5e', 1.8); g.lineCap = 'round';
       pen(g, -14, 3); g.quadraticCurveTo(-30, 10, -38, 0); g.stroke();
       g.fillStyle = '#a5815f';
       g.beginPath(); g.ellipse(0, 0, 15, 9, -0.05, 0, Math.PI * 2); g.fill();
@@ -420,8 +420,8 @@
     },
     shrew: function (g, x, y, flip) {
       g.save(); g.translate(x, y); if (flip) g.scale(-1, 1);
-      g.strokeStyle = '#4a4a50'; g.lineWidth = 2; g.lineCap = 'round';
-      pen(g, -12, 2); g.lineTo(-24, 3); g.stroke();
+      nib(g, '#4a4a50', 2); g.lineCap = 'round';
+      sline(g, -12, 2, -24, 3);
       g.fillStyle = '#4f4f57';
       g.beginPath(); g.ellipse(0, 0, 13, 7.5, 0, 0, Math.PI * 2); g.fill();
       pen(g, 8, -6); g.quadraticCurveTo(22, -3, 25, 1); g.quadraticCurveTo(20, 5, 8, 5); shut(g);
@@ -434,7 +434,7 @@
     nest: function (g, x, y) {
       g.fillStyle = '#b79a5c';
       g.beginPath(); g.ellipse(x, y, 24, 17, 0, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#8d7340'; g.lineWidth = 1.6; g.lineCap = 'round';
+      nib(g, '#8d7340', 1.6); g.lineCap = 'round';
       g.beginPath();
       for (var i = 0; i < 9; i++) {
         var a = i * 0.7;

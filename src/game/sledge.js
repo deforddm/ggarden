@@ -48,7 +48,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var MIN = 0.45;             // snow this deep and the slope is good for sledging
   var REACH = 72, HINT = 560;
   var FIRST_PAY = 5, PAY = 2;
@@ -161,7 +161,7 @@
       c.fillStyle = 'rgba(90,110,150,0.22)';
       GG.roundRect(c, -19, -6, 42, 18, 7); c.fill();
       /* the runners */
-      c.strokeStyle = '#7c2c22'; c.lineWidth = 2.2; c.lineCap = 'round';
+      nib(c, '#7c2c22', 2.2); c.lineCap = 'round';
       pen(c, -17, -6); c.lineTo(15, -6); c.quadraticCurveTo(22, -6, 21, -12);
       c.moveTo(-17, 8); c.lineTo(15, 8); c.quadraticCurveTo(22, 8, 21, 2);
       c.stroke();
@@ -170,10 +170,10 @@
       GG.roundRect(c, -16, -8, 32, 18, 5); c.fill();
       c.fillStyle = '#f0614f';
       GG.roundRect(c, -14, -7, 28, 5, 3); c.fill();
-      c.strokeStyle = 'rgba(120,30,20,0.45)'; c.lineWidth = 1;
+      nib(c, 'rgba(120,30,20,0.45)', 1);
       pen(c, -6, -8); c.lineTo(-6, 10); c.moveTo(4, -8); c.lineTo(4, 10); c.stroke();
       /* its rope, lying in the snow */
-      c.strokeStyle = '#e9d6a8'; c.lineWidth = 1.4;
+      nib(c, '#e9d6a8', 1.4);
       pen(c, 16, -4); c.quadraticCurveTo(30, 0, 24, 10); c.quadraticCurveTo(18, 18, 30, 20); c.stroke();
       c.restore();
       /* a twinkle, so she notices it */
@@ -424,7 +424,7 @@
         rect(g, gr, 0, Math.max(0, flatY - 60), CW, CH);
       }
       /* streaks in the snow that rush past */
-      g.strokeStyle = 'rgba(150,175,215,0.35)'; g.lineWidth = 2; g.lineCap = 'round';
+      nib(g, 'rgba(150,175,215,0.35)', 2); g.lineCap = 'round';
       g.beginPath();
       var row0 = Math.floor(top / 60) - 1;
       for (var row = row0; row < row0 + CH / 60 + 3; row++) {
@@ -438,7 +438,7 @@
       /* the snowbanks along each side */
       this.banks(g, top);
       /* her own track in the snow behind her */
-      g.strokeStyle = 'rgba(140,165,205,0.45)'; g.lineWidth = 3;
+      nib(g, 'rgba(140,165,205,0.45)', 3);
       if (R.trail && R.trail.length > 1) {
         g.beginPath();
         for (var k = 0; k < R.trail.length; k++) {
@@ -492,7 +492,7 @@
         }
         g.lineTo(outer, CH + 20); shut(g);
         /* its blue shadow on the run side */
-        g.strokeStyle = 'rgba(160,185,225,0.6)'; g.lineWidth = 4;
+        nib(g, 'rgba(160,185,225,0.6)', 4);
         g.beginPath();
         for (y = -10; y <= CH + 20; y += 20) {
           var d2 = Math.floor((top + y) / 20), bx = x0 + side * (6 + rnd(d2, side, 8121) * 14);
@@ -514,8 +514,8 @@
     },
     flag: function (g, x, y, col, G, t, right) {
       var faded = G.st === -1, ok = G.st === 1;
-      g.strokeStyle = '#5b4632'; g.lineWidth = 3; g.lineCap = 'round';
-      pen(g, x, y + 4); g.lineTo(x, y - 34); g.stroke();
+      nib(g, '#5b4632', 3); g.lineCap = 'round';
+      sline(g, x, y + 4, x, y - 34);
       var flap = Math.sin(t * 7 + x * 0.05) * 3;
       g.fillStyle = faded ? '#b9c2cf' : col;
       g.beginPath();
@@ -532,7 +532,7 @@
       g.save();
       g.translate(x, y); g.rotate(a * 0.4);
       g.globalAlpha = alpha;
-      g.strokeStyle = '#6fa3e0'; g.lineWidth = 2.4; g.lineCap = 'round';
+      nib(g, '#6fa3e0', 2.4); g.lineCap = 'round';
       g.beginPath();
       for (var i = 0; i < 6; i++) {
         var c = Math.cos(i * Math.PI / 3), s = Math.sin(i * Math.PI / 3);
@@ -556,7 +556,7 @@
       g.fillStyle = 'rgba(110,130,170,0.25)';
       GG.roundRect(g, -20, -28, 44, 70, 12); g.fill();
       /* runners */
-      g.strokeStyle = '#8a3026'; g.lineWidth = 3; g.lineCap = 'round';
+      nib(g, '#8a3026', 3); g.lineCap = 'round';
       pen(g, -15, -30); g.lineTo(-15, 30); g.quadraticCurveTo(-15, 40, -8, 41);
       g.moveTo(15, -30); g.lineTo(15, 30); g.quadraticCurveTo(15, 40, 8, 41);
       g.stroke();
@@ -575,19 +575,19 @@
       /* her coat, and her arms holding the rope */
       g.fillStyle = coat;
       g.beginPath(); g.ellipse(0, -8, 15, 13, 0, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = coat; g.lineWidth = 6;
+      nib(g, coat, 6);
       pen(g, -12, -6); g.lineTo(-9, 10); g.moveTo(12, -6); g.lineTo(9, 10); g.stroke();
       g.fillStyle = skin;
       g.beginPath(); g.arc(-9, 11, 3.2, 0, Math.PI * 2); g.arc(9, 11, 3.2, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#e9d6a8'; g.lineWidth = 1.6;
+      nib(g, '#e9d6a8', 1.6);
       pen(g, -9, 12); g.quadraticCurveTo(0, 36, 9, 12); g.stroke();
       /* her helmet, from above */
       g.fillStyle = '#ff6f91';
       g.beginPath(); g.arc(0, -16, 10.5, 0, Math.PI * 2); g.fill();
       g.fillStyle = 'rgba(255,255,255,0.45)';
       g.beginPath(); g.ellipse(-3, -20, 4, 3, -0.4, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = 'rgba(160,40,80,0.55)'; g.lineWidth = 1.5;
-      pen(g, 0, -26.5); g.lineTo(0, -6); g.stroke();
+      nib(g, 'rgba(160,40,80,0.55)', 1.5);
+      sline(g, 0, -26.5, 0, -6);
       g.restore();
     },
     hud: function (g, R) {

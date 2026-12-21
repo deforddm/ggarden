@@ -13,7 +13,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, rect = GG.dr.rect;
+  var pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var REACH = 30;
@@ -364,7 +364,7 @@
       }
       c.restore();
       this.ruler(c, W, H, ppi);
-      c.strokeStyle = '#5b4631'; c.lineWidth = 4;
+      nib(c, '#5b4631', 4);
       c.beginPath(); c.arc(W / 2, H / 2, W / 2 - 2, 0, TAU); c.stroke();
     },
     ruler: function (c, W, H, ppi) {
@@ -372,7 +372,7 @@
       if (inches < 1) inches = 1;
       var len = inches * ppi, x0 = (W - len) / 2;
       c.save();
-      c.fillStyle = '#f6edcf'; c.strokeStyle = '#7b6440'; c.lineWidth = 1.5;
+      c.fillStyle = '#f6edcf'; nib(c, '#7b6440', 1.5);
       c.beginPath(); c.rect(x0 - 6, y0, len + 12, h); c.fill(); c.stroke();
       c.strokeStyle = '#3a2c18'; c.fillStyle = '#3a2c18';
       c.font = '700 12px system-ui, sans-serif'; c.textAlign = 'center';
@@ -381,7 +381,7 @@
         var v = i * step, x = x0 + v * ppi, whole = Math.abs(v - Math.round(v)) < 1e-6;
         var tl = whole ? 11 : (Math.abs(v * 2 - Math.round(v * 2)) < 1e-6 ? 7 : 4);
         c.lineWidth = whole ? 1.6 : 1;
-        pen(c, x, y0); c.lineTo(x, y0 + tl); c.stroke();
+        sline(c, x, y0, x, y0 + tl);
         if (whole && (inches <= 6 || v % 2 === 0)) c.fillText(String(Math.round(v)), x, y0 + 23);
       }
       c.font = '700 11px system-ui, sans-serif';

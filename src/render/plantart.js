@@ -6,7 +6,7 @@
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
-  var pen = GG.dr.pen, shut = GG.dr.shut;
+  var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   var P = GG.Props = GG.Props || {};
@@ -30,7 +30,7 @@
     return (p && p.ripe != null) ? Math.max(0, Math.min(1, p.ripe)) : 1;
   }
   function line(c, x1, y1, x2, y2) {
-    pen(c, x1, y1); c.lineTo(x2, y2); c.stroke();
+    sline(c, x1, y1, x2, y2);
   }
   /* a simple pointed leaf from (x, y) along angle rot, `len` long */
   function leaf(c, x, y, len, w, col, rot) {
@@ -54,7 +54,7 @@
       if (k === 0) c.moveTo(px, py); else c.lineTo(px, py);
     }
     shut(c);
-    c.strokeStyle = sh(col, -0.2); c.lineWidth = Math.max(0.4, R * 0.06);
+    nib(c, sh(col, -0.2), Math.max(0.4, R * 0.06));
     for (k = 0; k < lobes; k++) {
       var b = k / lobes * TAU;
       line(c, 0, 0, Math.cos(b) * R * 0.75, Math.sin(b) * R * 0.75);
@@ -95,7 +95,7 @@
     ell(c, x, y - r * 0.1, r * 1.0, r * 0.3);
     c.fillStyle = '#6d4a33';
     ell(c, x, y - r * 0.15, r * 0.92, r * 0.23);
-    c.strokeStyle = '#4c3223'; c.lineWidth = Math.max(0.8, r * 0.045); c.lineCap = 'round';
+    nib(c, '#4c3223', Math.max(0.8, r * 0.045)); c.lineCap = 'round';
     for (var k = -1; k <= 1; k += 2) {
       pen(c, x - r * 0.78, y - r * 0.15 + k * r * 0.07);
       c.quadraticCurveTo(x, y - r * 0.12 + k * r * 0.1, x + r * 0.78, y - r * 0.15 + k * r * 0.07);
@@ -113,7 +113,7 @@
     c.fillStyle = skin2; ell(c, x, y, rx, ry);
     c.fillStyle = skin; ell(c, x - rx * 0.12, y - ry * 0.08, rx * 0.84, ry * 0.9);
     if (rings) {
-      c.strokeStyle = sh(skin2, -0.15); c.lineWidth = Math.max(0.4, rx * 0.12);
+      nib(c, sh(skin2, -0.15), Math.max(0.4, rx * 0.12));
       for (var k = 1; k <= rings; k++) {
         c.beginPath(); c.ellipse(x, y - ry * 0.1, rx * (1 - k * 0.12), ry * 0.3, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
       }
@@ -136,7 +136,7 @@
       var k, a;
       if (shape === 'carrot' || shape === 'parsnip') {
         /* feathery fronds */
-        c.strokeStyle = leafC; c.lineWidth = Math.max(0.6, r * 0.035); c.lineCap = 'round';
+        nib(c, leafC, Math.max(0.6, r * 0.035)); c.lineCap = 'round';
         for (k = -2; k <= 2; k++) {
           a = -Math.PI / 2 + k * 0.32;
           var L = r * 0.58 * g * (1 - Math.abs(k) * 0.1);
@@ -154,7 +154,7 @@
       } else if (shape === 'radish' || shape === 'beet' || shape === 'turnip') {
         /* a few broad rounded leaves */
         for (k = -1; k <= 1; k++) {
-          c.strokeStyle = sh(leafC, -0.12); c.lineWidth = Math.max(0.6, r * 0.03);
+          nib(c, sh(leafC, -0.12), Math.max(0.6, r * 0.03));
           a = -Math.PI / 2 + k * 0.62;
           var lx = px + Math.cos(a) * r * 0.26 * g + sw, ly = py + Math.sin(a) * r * 0.26 * g;
           line(c, px, py, lx, ly);
@@ -167,7 +167,7 @@
         }
       } else if (shape === 'onion' || shape === 'garlic' || shape === 'leek') {
         /* tall hollow blue-green tubes */
-        c.strokeStyle = leafC; c.lineWidth = Math.max(0.8, r * 0.05); c.lineCap = 'round';
+        nib(c, leafC, Math.max(0.8, r * 0.05)); c.lineCap = 'round';
         for (k = -2; k <= 2; k++) {
           var H = r * (0.7 - Math.abs(k) * 0.1) * g;
           pen(c, px + k * r * 0.02, py);
@@ -176,14 +176,14 @@
         }
         if (ripe >= 1) shoulder(c, px, py + r * 0.05, r * 0.16, r * 0.16, def.skin, def.skin2, 0);
         if (ripe >= 1) {
-          c.strokeStyle = sh(def.skin2, -0.1); c.lineWidth = Math.max(0.35, r * 0.02);
+          nib(c, sh(def.skin2, -0.1), Math.max(0.35, r * 0.02));
           line(c, px - r * 0.05, py - r * 0.06, px - r * 0.02, py + r * 0.02);
           line(c, px + r * 0.05, py - r * 0.06, px + r * 0.03, py + r * 0.02);
         }
       } else {
         /* potato: a leafy little bush with white flowers */
         var cy = py - r * 0.26 * g;
-        c.strokeStyle = sh(leafC, -0.2); c.lineWidth = Math.max(0.7, r * 0.04);
+        nib(c, sh(leafC, -0.2), Math.max(0.7, r * 0.04));
         line(c, px, py, px + sw, cy);
         for (k = 0; k < 7; k++) {
           a = k / 7 * TAU;
@@ -213,7 +213,7 @@
     [[-0.4, 1.55, -1], [0.38, 1.4, 1], [0, 1.75, 1]].forEach(function (q, i) {
       var bx = x + q[0] * r, by = y - r * 0.15, H = r * q[1] * g;
       var tx = bx + sway * (i === 2 ? 1 : 0.7), ty = by - H;
-      c.strokeStyle = sh(leafC, -0.08); c.lineWidth = Math.max(1.2, r * 0.07); c.lineCap = 'round';
+      nib(c, sh(leafC, -0.08), Math.max(1.2, r * 0.07)); c.lineCap = 'round';
       pen(c, bx, by); c.quadraticCurveTo(bx, by - H * 0.5, tx, ty); c.stroke();
       /* long arching blades, alternating up the stalk */
       for (var k = 0; k < 4; k++) {
@@ -227,7 +227,7 @@
       }
       /* the tassel on top */
       if (ripe > 0.6) {
-        c.strokeStyle = '#c9a85a'; c.lineWidth = Math.max(0.6, r * 0.03);
+        nib(c, '#c9a85a', Math.max(0.6, r * 0.03));
         for (var j = -2; j <= 2; j++) line(c, tx, ty, tx + j * r * 0.07 + sway * 0.3, ty - r * 0.16 + Math.abs(j) * r * 0.04);
       }
       /* the ear, wrapped in husk, with silk out of the top */
@@ -247,7 +247,7 @@
         c.quadraticCurveTo(r * 0.12, -r * 0.02, r * 0.05, -r * 0.1);
         c.quadraticCurveTo(r * 0.03, r * 0.08, -r * 0.02, r * 0.2);
         shut(c);
-        c.strokeStyle = '#a8703a'; c.lineWidth = Math.max(0.5, r * 0.025);
+        nib(c, '#a8703a', Math.max(0.5, r * 0.025));
         line(c, 0, -r * 0.2, -r * 0.04, -r * 0.3);
         line(c, 0, -r * 0.2, r * 0.03, -r * 0.31);
         c.restore();
@@ -261,24 +261,24 @@
     var sway = Math.sin(t * 1.2 + seed * 6) * r * 0.03;
     var top = y - r * 1.35, by = y - r * 0.14;
     /* two canes and some string */
-    c.strokeStyle = '#9a7442'; c.lineWidth = Math.max(1, r * 0.06); c.lineCap = 'round';
+    nib(c, '#9a7442', Math.max(1, r * 0.06)); c.lineCap = 'round';
     line(c, x - r * 0.46, by + r * 0.04, x - r * 0.36, top);
     line(c, x + r * 0.46, by + r * 0.04, x + r * 0.36, top);
-    c.strokeStyle = 'rgba(240,228,200,0.85)'; c.lineWidth = Math.max(0.5, r * 0.022);
+    nib(c, 'rgba(240,228,200,0.85)', Math.max(0.5, r * 0.022));
     for (var k = 0; k < 4; k++) {
       var sy = top + r * 0.12 + k * r * 0.28;
       line(c, x - r * 0.42, sy, x + r * 0.42, sy);
     }
     /* the vine scrambling up it, with its curly tendrils */
     var vt = by - (by - top) * g * 0.95;
-    c.strokeStyle = leafC; c.lineWidth = Math.max(0.8, r * 0.045);
+    nib(c, leafC, Math.max(0.8, r * 0.045));
     for (var v = -1; v <= 1; v += 2) {
       pen(c, x + v * r * 0.12, by);
       c.bezierCurveTo(x + v * r * 0.4, by - (by - vt) * 0.3, x - v * r * 0.1, by - (by - vt) * 0.65,
                       x + v * r * 0.22 + sway, vt);
       c.stroke();
     }
-    c.strokeStyle = sh(leafC, 0.15); c.lineWidth = Math.max(0.4, r * 0.02);
+    nib(c, sh(leafC, 0.15), Math.max(0.4, r * 0.02));
     [[-0.3, 0.55], [0.34, 0.8], [-0.1, 0.95]].forEach(function (q) {
       var cx = x + q[0] * r + sway, cy = by - (by - vt) * q[1];
       c.beginPath(); c.arc(cx, cy, r * 0.05, 0, Math.PI * 1.6); c.stroke();
@@ -301,7 +301,7 @@
       [[-0.18, 0.42, 0.2], [0.2, 0.58, -0.25], [-0.02, 0.78, 0.1], [0.28, 0.3, -0.1]].forEach(function (q) {
         var px = x + q[0] * r + sway * 0.6, py = by - (by - vt) * q[1];
         c.save(); c.translate(px, py); c.rotate(q[2]);
-        c.strokeStyle = sh(leafC, -0.2); c.lineWidth = Math.max(0.4, r * 0.02);
+        nib(c, sh(leafC, -0.2), Math.max(0.4, r * 0.02));
         line(c, 0, -r * 0.04, 0, r * 0.02);
         c.fillStyle = def.skin2;
         ell(c, 0, r * 0.15, r * 0.055, r * 0.15);
@@ -321,7 +321,7 @@
     var by = y - r * 0.14, H = r * 1.3;
     var rings = [[0.08, 0.3], [0.5, 0.42], [0.95, 0.55]];
     function ringAt(q, front) {
-      c.strokeStyle = front ? '#a4abb0' : '#7d858a'; c.lineWidth = Math.max(0.6, r * 0.03);
+      nib(c, front ? '#a4abb0' : '#7d858a', Math.max(0.6, r * 0.03));
       c.beginPath();
       c.ellipse(x, by - H * q[0], r * q[1], r * q[1] * 0.28, 0, front ? 0 : Math.PI, front ? Math.PI : TAU);
       c.stroke();
@@ -357,7 +357,7 @@
       });
     }
     /* the front of the cage and its legs */
-    c.strokeStyle = '#a4abb0'; c.lineWidth = Math.max(0.6, r * 0.03);
+    nib(c, '#a4abb0', Math.max(0.6, r * 0.03));
     [-1, -0.35, 0.35, 1].forEach(function (f) {
       line(c, x + f * r * 0.3, by + r * 0.08, x + f * r * 0.55, by - H * 0.95);
     });
@@ -371,7 +371,7 @@
     var melon = /melon|cucumber/.test(shape);
     var by = y - r * 0.14;
     /* the vines creeping out over the dirt */
-    c.strokeStyle = sh(leafC, 0.08); c.lineWidth = Math.max(0.7, r * 0.04); c.lineCap = 'round';
+    nib(c, sh(leafC, 0.08), Math.max(0.7, r * 0.04)); c.lineCap = 'round';
     pen(c, x, by); c.quadraticCurveTo(x - r * 0.5, by + r * 0.12, x - r * 0.95, by + r * 0.02); c.stroke();
     pen(c, x, by); c.quadraticCurveTo(x + r * 0.5, by + r * 0.14, x + r * 0.92, by - r * 0.02); c.stroke();
     c.beginPath(); c.arc(x + r * 0.95, by - r * 0.08, r * 0.06, 0.5, 5); c.stroke();
@@ -381,7 +381,7 @@
       : [[-0.5, -0.4, 0.36, -0.3], [0.48, -0.42, 0.34, 0.35], [0, -0.66, 0.38, 0.05], [-0.1, -0.22, 0.3, 0.2]];
     leaves.forEach(function (q, i) {
       var lx = x + q[0] * r * (0.6 + 0.4 * g), ly = by + q[1] * r * g;
-      c.strokeStyle = sh(leafC, 0.1); c.lineWidth = Math.max(0.6, r * 0.035);
+      nib(c, sh(leafC, 0.1), Math.max(0.6, r * 0.035));
       line(c, x + q[0] * r * 0.3, by, lx, ly);
       lobedLeaf(c, lx, ly, r * q[2] * g, i % 2 ? sh(leafC, -0.1) : leafC, q[3] + sway,
                 melon ? 5 : 5, melon ? 0.45 : 0.28, 0.66);
@@ -427,7 +427,7 @@
       c.fillStyle = 'rgba(30,50,20,0.2)'; ell(c, mx + r * 0.04, my + mh * 0.85, mw * 0.95, mh * 0.3);
       c.fillStyle = def.skin; ell(c, mx, my, mw, mh);
       c.save(); c.beginPath(); c.ellipse(mx, my, mw, mh, 0, 0, TAU); c.clip();
-      c.strokeStyle = def.skin2; c.lineWidth = Math.max(1, r * 0.05);
+      nib(c, def.skin2, Math.max(1, r * 0.05));
       for (var sI = -2; sI <= 2; sI++) {
         pen(c, mx - mw, my + sI * mh * 0.2);
         for (var sx = -1; sx <= 1.001; sx += 0.1) {
@@ -438,7 +438,7 @@
       c.fillStyle = 'rgba(255,255,255,0.2)'; ell(c, mx - mw * 0.3, my - mh * 0.5, mw * 0.5, mh * 0.2);
       c.fillStyle = 'rgba(230,220,150,0.6)'; ell(c, mx + mw * 0.1, my + mh * 0.85, mw * 0.5, mh * 0.2);
       c.restore();
-      c.strokeStyle = '#7a8a4a'; c.lineWidth = Math.max(0.6, r * 0.03);
+      nib(c, '#7a8a4a', Math.max(0.6, r * 0.03));
       line(c, mx - mw * 0.95, my - mh * 0.1, mx - mw * 1.15, my - mh * 0.35);
       return;
     }
@@ -453,14 +453,14 @@
     ell(c, px + pr * 0.3, py, pr * 0.6, pr * 0.86);
     c.fillStyle = sh(def.skin, 0.1);
     ell(c, px, py, pr * 0.46, pr * 0.88);
-    c.strokeStyle = def.skin2; c.lineWidth = Math.max(0.5, r * 0.025);
+    nib(c, def.skin2, Math.max(0.5, r * 0.025));
     [-0.55, -0.2, 0.2, 0.55].forEach(function (f) {
       pen(c, px + f * pr * 0.5, py - pr * 0.78);
       c.quadraticCurveTo(px + f * pr * 1.25, py, px + f * pr * 0.5, py + pr * 0.8); c.stroke();
     });
     c.fillStyle = 'rgba(255,255,255,0.28)';
     ell(c, px - pr * 0.55, py - pr * 0.35, pr * 0.14, pr * 0.3, 0.3);
-    c.strokeStyle = '#6a7a3a'; c.lineWidth = Math.max(1, r * 0.06); c.lineCap = 'round';
+    nib(c, '#6a7a3a', Math.max(1, r * 0.06)); c.lineCap = 'round';
     pen(c, px, py - pr * 0.8); c.quadraticCurveTo(px + pr * 0.05, py - pr * 1.1, px + pr * 0.25, py - pr * 1.2); c.stroke();
   }
 
@@ -469,7 +469,7 @@
     var sway = Math.sin(t * 1.3 + seed * 8) * r * 0.05;
     var by = y - r * 0.14;
     /* the feathery fern it turns into if you leave it, at the back */
-    c.strokeStyle = sh(leafC, 0.1); c.lineWidth = Math.max(0.5, r * 0.02); c.lineCap = 'round';
+    nib(c, sh(leafC, 0.1), Math.max(0.5, r * 0.02)); c.lineCap = 'round';
     [[-0.6, 0.95, -0.3], [0.62, 0.85, 0.3], [-0.25, 1.15, -0.1]].forEach(function (q) {
       var bx = x + q[0] * r, H = r * q[1] * (ripe >= 1 ? 1 : 0.7 + 0.3 * ripe);
       var tx = bx + q[2] * r + sway, ty = by - H;
@@ -487,9 +487,9 @@
       var q = spots[i];
       var sx = x + q[0] * r, H = r * q[1] * (ripe >= 1 ? 1 : 0.35), tx = sx + q[2] * r;
       var w = Math.max(1.2, r * 0.075);
-      c.strokeStyle = sh(def.skin, -0.12); c.lineWidth = w; c.lineCap = 'round';
+      nib(c, sh(def.skin, -0.12), w); c.lineCap = 'round';
       line(c, sx, by + r * 0.02, tx, by - H);
-      c.strokeStyle = sh(def.skin, 0.12); c.lineWidth = w * 0.4;
+      nib(c, sh(def.skin, 0.12), w * 0.4);
       line(c, sx - w * 0.2, by, tx - w * 0.2, by - H + w * 0.6);
       /* the purple-tipped scales, tight at the top */
       c.fillStyle = def.skin2;
@@ -568,14 +568,14 @@
       c.lineTo(L * (f2 - 0.08), W * 0.6);
     }
     shut(c);
-    c.strokeStyle = sh(col, 0.2); c.lineWidth = Math.max(0.3, W * 0.15);
+    nib(c, sh(col, 0.2), Math.max(0.3, W * 0.15));
     line(c, 0, 0, L * 0.9, 0);
     c.restore();
   }
   /* a straight-stalked compound leaf: `n` leaflets in pairs plus one on the end */
   function pinnate(c, x, y, L, rot, col, pairs, lw, serr) {
     c.save(); c.translate(x, y); c.rotate(rot);
-    c.strokeStyle = sh(col, -0.15); c.lineWidth = Math.max(0.4, lw * 0.25);
+    nib(c, sh(col, -0.15), Math.max(0.4, lw * 0.25));
     line(c, 0, 0, L, 0);
     for (var k = 0; k < pairs; k++) {
       var fx = L * (0.3 + k * (0.6 / Math.max(1, pairs)));
@@ -587,7 +587,7 @@
   }
 
   function woodyStems(c, x, y, r, col, n, spread, height, sway) {
-    c.strokeStyle = col; c.lineWidth = Math.max(1, r * 0.06); c.lineCap = 'round';
+    nib(c, col, Math.max(1, r * 0.06)); c.lineCap = 'round';
     for (var i = 0; i < n; i++) {
       var f = n === 1 ? 0 : (i / (n - 1) - 0.5) * 2;
       pen(c, x + f * r * 0.1, y);
@@ -631,7 +631,7 @@
           var ax = px + (((k * 37) % 5) / 4 - 0.5) * r * q[2] * 1.1;
           var ay = py + (((k * 3) % 5) / 4 - 0.5) * r * q[3] * 1.2;
           c.fillStyle = 'rgba(236,228,180,0.85)'; ell(c, ax, ay, Math.max(0.45, r * 0.016), Math.max(0.45, r * 0.016));
-          c.strokeStyle = 'rgba(240,236,210,0.7)'; c.lineWidth = Math.max(0.35, r * 0.012);
+          nib(c, 'rgba(240,236,210,0.7)', Math.max(0.35, r * 0.012));
           line(c, ax, ay, ax + r * 0.045, ay - r * 0.035);
         }
         if (j >= 3) tops.push([px, py - r * q[3] * 0.9, q[4]]);
@@ -665,7 +665,7 @@
       var runners = [[-1.1, -0.1], [-0.7, -0.38], [-0.2, -0.46], [0.3, -0.44], [0.8, -0.34], [1.1, -0.06], [0, -0.2]];
       runners.forEach(function (q, j) {
         var ex = x + q[0] * r, ey = y + q[1] * r + (j % 2 ? sway * 0.2 : 0);
-        c.strokeStyle = stemCol; c.lineWidth = Math.max(0.6, r * 0.035); c.lineCap = 'round';
+        nib(c, stemCol, Math.max(0.6, r * 0.035)); c.lineCap = 'round';
         pen(c, x, y - r * 0.05);
         c.quadraticCurveTo((x + ex) / 2, ey - r * 0.12, ex, ey); c.stroke();
         for (k = 1; k <= 5; k++) {
@@ -679,7 +679,7 @@
             ell(c, lx - r * 0.02, ly - r * 0.055, r * 0.025, r * 0.012, -0.4);
           } else {
             /* crowberry: little needles all round the stem, like a bottlebrush */
-            c.strokeStyle = (j + k) % 2 ? leafC : sh(leafC, 0.14); c.lineWidth = Math.max(0.5, r * 0.025);
+            nib(c, (j + k) % 2 ? leafC : sh(leafC, 0.14), Math.max(0.5, r * 0.025));
             for (var nn = -2; nn <= 2; nn++) {
               var na = -Math.PI / 2 + nn * 0.6;
               line(c, lx, ly, lx + Math.cos(na) * r * 0.07, ly + Math.sin(na) * r * 0.06);
@@ -704,7 +704,7 @@
       /* upright canes arching over at the top */
       var caneCol = form === 'salmon' ? '#a0703e' : '#8a8c52';
       var tips = [];
-      c.strokeStyle = caneCol; c.lineWidth = Math.max(1.1, r * 0.07); c.lineCap = 'round';
+      nib(c, caneCol, Math.max(1.1, r * 0.07)); c.lineCap = 'round';
       for (i = -2; i <= 2; i++) {
         var tx = x + i * r * 0.42 + sway * (1 + Math.abs(i) * 0.3);
         var ty = y - r * (1.2 - Math.abs(i) * 0.18);
@@ -714,12 +714,12 @@
         tips.push([tx, ty, i]);
         if (form === 'salmon') {
           /* a few fine prickles near the base */
-          c.strokeStyle = '#c89a62'; c.lineWidth = Math.max(0.4, r * 0.02);
+          nib(c, '#c89a62', Math.max(0.4, r * 0.02));
           for (k = 1; k <= 2; k++) {
             var py2 = y - r * 0.25 * k, px2 = x + i * r * 0.08 + i * r * 0.03 * k;
             line(c, px2, py2, px2 + r * 0.05, py2 - r * 0.04);
           }
-          c.strokeStyle = caneCol; c.lineWidth = Math.max(1.1, r * 0.07);
+          nib(c, caneCol, Math.max(1.1, r * 0.07));
         }
       }
       if (form === 'thimble') {
@@ -770,7 +770,7 @@
           var br = r * 0.052 * g, rows = red ? [5, 4, 3, 2] : [7, 6, 5];
           var dx = br * 1.55;
           /* the stalks spreading out like the ribs of an umbrella */
-          c.strokeStyle = '#9a8a5a'; c.lineWidth = Math.max(0.4, r * 0.02);
+          nib(c, '#9a8a5a', Math.max(0.4, r * 0.02));
           for (var n = -2; n <= 2; n++) line(c, ux, uy + r * 0.2, ux + n * dx * 1.2, uy + br);
           rows.forEach(function (cnt, row) {
             for (var m = 0; m < cnt; m++) {
@@ -792,7 +792,7 @@
 
     if (form === 'bane') {
       /* not a shrub: a knee-high forest plant with big lacy leaves */
-      c.strokeStyle = '#6a7a4a'; c.lineWidth = Math.max(0.9, r * 0.05); c.lineCap = 'round';
+      nib(c, '#6a7a4a', Math.max(0.9, r * 0.05)); c.lineCap = 'round';
       line(c, x, y, x - r * 0.3 + sway, y - r * 0.7);
       line(c, x, y, x + r * 0.35 + sway, y - r * 0.62);
       line(c, x, y, x + r * 0.06 + sway, y - r * 1.15);
@@ -803,7 +803,7 @@
         var cx = x + r * 0.06 + sway, cy = y - r * 1.25;
         for (var n = 0; n < 7; n++) {
           var aa = n / 7 * TAU, bx = cx + Math.cos(aa) * r * 0.12, byy = cy + Math.sin(aa) * r * 0.1 - (n % 2) * r * 0.04;
-          c.strokeStyle = '#8a3a2a'; c.lineWidth = Math.max(0.4, r * 0.018);
+          nib(c, '#8a3a2a', Math.max(0.4, r * 0.018));
           line(c, cx, cy + r * 0.14, bx, byy);
           var s = r * 0.065 * g;
           c.fillStyle = sh(def.skin, -0.2); ell(c, bx, byy, s, s);
@@ -858,7 +858,7 @@
       }
     } else {
       /* airy, with small oval leaves along thin zigzag twigs */
-      c.strokeStyle = twig; c.lineWidth = Math.max(0.6, r * 0.03);
+      nib(c, twig, Math.max(0.6, r * 0.03));
       for (i = 0; i < 6; i++) {
         var sx = x + (i / 5 - 0.5) * r * 1.1 + sway, sy = y - r * (0.55 + (i % 3) * 0.2);
         line(c, sx, sy, sx + (i % 2 ? r * 0.2 : -r * 0.2), sy - r * 0.18);
@@ -874,7 +874,7 @@
         /* salal berries hang in a row along a drooping stalk */
         [[-0.3, -0.7], [0.34, -0.62]].forEach(function (q) {
           var sx2 = x + q[0] * r + sway * 0.5, sy2 = y + q[1] * r;
-          c.strokeStyle = '#b05a4a'; c.lineWidth = Math.max(0.5, r * 0.025);
+          nib(c, '#b05a4a', Math.max(0.5, r * 0.025));
           pen(c, sx2, sy2); c.quadraticCurveTo(sx2 + r * 0.1, sy2 + r * 0.05, sx2 + r * 0.14, sy2 + r * 0.3); c.stroke();
           for (var n = 0; n < 4; n++) berry(c, def, sx2 + r * (0.04 + n * 0.035) + (n % 2 ? r * 0.05 : -r * 0.03), sy2 + r * (0.06 + n * 0.08), r * 0.06 * g);
         });

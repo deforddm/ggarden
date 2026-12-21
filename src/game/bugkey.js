@@ -47,7 +47,7 @@
 (function (GG) {
   'use strict';
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
-  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
+  var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   /* garden frames before it works out where it stands, one slot after the plant parts game */
@@ -140,7 +140,7 @@
   ];
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function line(c, x1, y1, x2, y2) { pen(c, x1, y1); c.lineTo(x2, y2); c.stroke(); }
+  function line(c, x1, y1, x2, y2) { sline(c, x1, y1, x2, y2); }
   function bent(c, x1, y1, x2, y2, x3, y3) { pen(c, x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.stroke(); }
   function beastOf(id) { for (var i = 0; i < BEASTS.length; i++) if (BEASTS[i].id === id) return BEASTS[i]; return null; }
   /* the path through the key for a minibeast: [[step, answer], ...] and where it ends */
@@ -205,16 +205,16 @@
         /* the key on its stand: a ladybug in a ring on one side, lines of the key on the other */
         rect(c, '#6e4e30', -1, -20, 2, 7);
         rect(c, '#f6f2e4', -16, -42, 32, 23);
-        c.strokeStyle = '#7a6a50'; c.lineWidth = 1.2; c.beginPath(); c.arc(-8, -31, 6, 0, TAU); c.stroke();
-        c.strokeStyle = '#2a2420'; c.lineWidth = 0.5;
+        nib(c, '#7a6a50', 1.2); c.beginPath(); c.arc(-8, -31, 6, 0, TAU); c.stroke();
+        nib(c, '#2a2420', 0.5);
         for (var i = 0; i < 3; i++) { line(c, -11, -33 + i * 2, -12.8, -34 + i * 2.6); line(c, -5, -33 + i * 2, -3.2, -34 + i * 2.6); }
         c.fillStyle = '#d8402a'; ell(c, -8, -31, 2.8, 3.2);
         c.fillStyle = '#2a2420'; ell(c, -8, -34.2, 1.6, 1); ell(c, -9.2, -31, 0.6, 0.6); ell(c, -6.8, -30, 0.6, 0.6);
         c.fillStyle = '#9a8a70'; for (i = 0; i < 5; i++) c.fillRect(1, -38 + i * 3.6, 8 + (i % 2) * 4, 1.2);
         /* the magnifying glass lying on the table */
-        c.strokeStyle = '#7a5a3a'; c.lineWidth = 1.6; line(c, 10, -15.5, 17, -14.5);
+        nib(c, '#7a5a3a', 1.6); line(c, 10, -15.5, 17, -14.5);
         c.fillStyle = 'rgba(200,230,250,0.8)'; ell(c, 7, -16, 4, 2);
-        c.strokeStyle = '#5a5a60'; c.lineWidth = 0.8; c.beginPath(); c.ellipse(7, -16, 4, 2, 0, 0, TAU); c.stroke();
+        nib(c, '#5a5a60', 0.8); c.beginPath(); c.ellipse(7, -16, 4, 2, 0, 0, TAU); c.stroke();
       }
       this._spr = cv;
       return cv;
@@ -381,7 +381,7 @@
       /* the board */
       rect(c, '#f6f0dc', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.12)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);
-      c.strokeStyle = '#c8b48a'; c.lineWidth = 2; line(c, 318, 24, 318, CH - 24);
+      nib(c, '#c8b48a', 2); line(c, 318, 24, 318, CH - 24);
       /* the minibeast under the magnifying glass */
       var B = v.B, shown = B || (v.stage === 'done' ? order()[2] : null);
       c.fillStyle = '#fbf8ec'; ell(c, 160, 178, 140, 140);
@@ -390,8 +390,8 @@
         DRAW[shown.id](c, 160, 178);
         c.restore();
       }
-      c.strokeStyle = '#8a6a48'; c.lineWidth = 10; c.beginPath(); c.arc(160, 178, 142, 0, TAU); c.stroke();
-      c.strokeStyle = '#b89a70'; c.lineWidth = 3; c.beginPath(); c.arc(160, 178, 137, 0, TAU); c.stroke();
+      nib(c, '#8a6a48', 10); c.beginPath(); c.arc(160, 178, 142, 0, TAU); c.stroke();
+      nib(c, '#b89a70', 3); c.beginPath(); c.arc(160, 178, 137, 0, TAU); c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.18)'; ell(c, 104, 104, 40, 16, -0.7);
       c.textAlign = 'center'; c.textBaseline = 'middle';
       if (shown && v.stage !== 'play') {
@@ -420,7 +420,7 @@
         c.fillText(L[2], 346, y);
         c.textAlign = 'right'; c.fillStyle = L[3].charAt(0) === '\u2192' ? '#8a7050' : '#2a5a8a';
         c.fillText(L[3], 592, y);
-        if (miss) { c.strokeStyle = '#b0503a'; c.lineWidth = 2; line(c, 346, y, 346 + c.measureText(L[2]).width, y); }
+        if (miss) { nib(c, '#b0503a', 2); line(c, 346, y, 346 + c.measureText(L[2]).width, y); }
         lastStep = L[0]; y += 26;
       });
       /* the three minibeasts along the bottom, with a tick once keyed out */
@@ -446,7 +446,7 @@
   }
   var DRAW = {
     ladybug: function (c, x, y) {
-      c.strokeStyle = '#2a2420'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#2a2420', 4); c.lineCap = 'round'; c.lineJoin = 'round';
       legPair(c, x, y - 22, 40, 22, -14, 14, -18);
       legPair(c, x, y + 4, 46, 26, 0, 18, 6);
       legPair(c, x, y + 30, 40, 22, 14, 12, 20);
@@ -454,12 +454,12 @@
       c.fillStyle = '#2a2420'; ell(c, x, y - 62, 24, 16);
       c.fillStyle = '#f4f0e0'; ell(c, x - 12, y - 64, 5, 4); ell(c, x + 12, y - 64, 5, 4);
       c.fillStyle = '#d8402a'; ell(c, x, y + 6, 56, 64);
-      c.strokeStyle = '#2a2420'; c.lineWidth = 3; line(c, x, y - 56, x, y + 70);
+      nib(c, '#2a2420', 3); line(c, x, y - 56, x, y + 70);
       c.fillStyle = '#2a2420'; [[-26, -24, 9], [26, -24, 9], [-32, 16, 10], [32, 16, 10], [-18, 46, 8], [18, 46, 8], [0, -50, 7]].forEach(function (s) { ell(c, x + s[0], y + s[1], s[2], s[2]); });
       c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, x - 24, y - 28, 12, 6, -0.6);
     },
     ant: function (c, x, y) {
-      c.strokeStyle = '#3a2418'; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#3a2418', 3.5); c.lineCap = 'round'; c.lineJoin = 'round';
       /* all six legs come from the middle part, the thorax */
       legPair(c, x, y - 20, 10, 30, -22, 18, -26);
       legPair(c, x, y - 8, 12, 40, 4, 24, 10);
@@ -472,7 +472,7 @@
       c.fillStyle = '#1a1210'; ell(c, x - 15, y - 60, 4, 5); ell(c, x + 15, y - 60, 4, 5);
     },
     grasshopper: function (c, x, y) {
-      c.strokeStyle = '#4a7a2a'; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#4a7a2a', 3.5); c.lineCap = 'round'; c.lineJoin = 'round';
       legPair(c, x, y - 34, 14, 24, -10, 10, -18);
       legPair(c, x, y - 14, 14, 26, 4, 12, 14);
       /* the big back legs, for jumping */
@@ -485,7 +485,7 @@
       c.fillStyle = '#2a3a1a'; ell(c, x - 13, y - 68, 5, 7); ell(c, x + 13, y - 68, 5, 7);
     },
     spider: function (c, x, y) {
-      c.strokeStyle = '#2a2420'; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#2a2420', 3.5); c.lineCap = 'round'; c.lineJoin = 'round';
       /* four legs on each side, all from the front part; no antennae */
       [[-32, -40, -28, -70, -36], [-14, -56, -2, -84, 12], [8, -56, 14, -86, 40], [26, -44, 34, -66, 62]].forEach(function (L, k) {
         var yy = y - 40 + k * 9;
@@ -498,12 +498,12 @@
       c.fillStyle = '#1a1410'; ell(c, x - 6, y - 46, 3, 3); ell(c, x + 6, y - 46, 3, 3); ell(c, x - 12, y - 42, 2.4, 2.4); ell(c, x + 12, y - 42, 2.4, 2.4);
     },
     pillbug: function (c, x, y) {
-      c.strokeStyle = '#4a4a54'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#4a4a54', 3); c.lineCap = 'round'; c.lineJoin = 'round';
       /* seven legs on each side */
       for (var i = 0; i < 7; i++) { var yy = y - 46 + i * 16; bent(c, x - 40, yy, x - 60, yy + 2, x - 68, yy + 10); bent(c, x + 40, yy, x + 60, yy + 2, x + 68, yy + 10); }
       c.lineWidth = 2.5; bent(c, x - 10, y - 74, x - 26, y - 96, x - 40, y - 102); bent(c, x + 10, y - 74, x + 26, y - 96, x + 40, y - 102);
       c.fillStyle = '#6b6b78'; ell(c, x, y - 4, 50, 76);
-      c.strokeStyle = '#4e4e5a'; c.lineWidth = 2.5;
+      nib(c, '#4e4e5a', 2.5);
       for (i = 0; i < 9; i++) { var by = y - 64 + i * 14, hw = 50 * Math.sqrt(Math.max(0, 1 - Math.pow((by - y + 4) / 76, 2))); line(c, x - hw + 2, by, x + hw - 2, by); }
       c.fillStyle = 'rgba(255,255,255,0.2)'; ell(c, x - 18, y - 30, 12, 30, 0.1);
       c.fillStyle = '#2a2a32'; ell(c, x - 16, y - 66, 3.5, 3.5); ell(c, x + 16, y - 66, 3.5, 3.5);
@@ -511,7 +511,7 @@
     centipede: function (c, x, y) {
       /* fifteen body parts, one pair of legs on each, and long antennae */
       var n = 15, top = y - 112, step = 13, i;
-      c.strokeStyle = '#a0522a'; c.lineWidth = 2.8; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#a0522a', 2.8); c.lineCap = 'round'; c.lineJoin = 'round';
       for (i = 0; i < n; i++) {
         var yy = top + 22 + i * step;
         if (i === n - 1) { bent(c, x - 8, yy, x - 16, yy + 18, x - 20, yy + 34); bent(c, x + 8, yy, x + 16, yy + 18, x + 20, yy + 34); }
@@ -525,7 +525,7 @@
     millipede: function (c, x, y) {
       /* twelve body parts, two pairs of legs on each */
       var n = 12, top = y - 110, step = 17, i;
-      c.strokeStyle = '#5a4a3a'; c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round';
+      nib(c, '#5a4a3a', 2.6); c.lineCap = 'round'; c.lineJoin = 'round';
       for (i = 0; i < n; i++) {
         var yy = top + 22 + i * step;
         [4, 12].forEach(function (o) {
@@ -548,11 +548,11 @@
       c.fillStyle = '#c9b48e';
       pen(c, x - 100, y + 58); c.quadraticCurveTo(x - 96, y + 26, x - 70, y + 20); c.lineTo(x + 60, y + 30);
       c.quadraticCurveTo(x + 104, y + 40, x + 110, y + 58); shut(c);
-      c.strokeStyle = '#b09a74'; c.lineWidth = 4; c.lineCap = 'round';
+      nib(c, '#b09a74', 4); c.lineCap = 'round';
       line(c, x - 82, y + 24, x - 96, y - 20); line(c, x - 70, y + 22, x - 74, y - 26);
       c.fillStyle = '#5a4a3a'; ell(c, x - 96, y - 22, 5, 5); ell(c, x - 74, y - 28, 5, 5);
       c.fillStyle = '#b4864a'; ell(c, x + 16, y - 10, 62, 56);
-      c.strokeStyle = '#7a5730'; c.lineWidth = 5;
+      nib(c, '#7a5730', 5);
       c.beginPath(); for (var a = 0; a < 3.4 * TAU; a += 0.1) { var r = 56 - a * 2.5; c.lineTo(x + 16 + Math.cos(a) * r, y - 10 + Math.sin(a) * r * 0.92); } c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.22)'; ell(c, x - 8, y - 40, 16, 8, -0.5);
     },
@@ -563,7 +563,7 @@
       pen(c, x - 110, y + 44); c.quadraticCurveTo(x - 108, y + 2, x - 74, y - 6);
       c.quadraticCurveTo(x + 40, y - 30, x + 120, y + 40); c.lineTo(x + 124, y + 46); shut(c);
       c.fillStyle = '#a89c8a'; ell(c, x - 34, y - 4, 46, 20, -0.06);
-      c.strokeStyle = '#a89c8a'; c.lineWidth = 4; c.lineCap = 'round';
+      nib(c, '#a89c8a', 4); c.lineCap = 'round';
       line(c, x - 96, y - 2, x - 112, y - 44); line(c, x - 82, y - 6, x - 88, y - 50);
       c.fillStyle = '#4a4238'; ell(c, x - 112, y - 46, 4.5, 4.5); ell(c, x - 88, y - 52, 4.5, 4.5);
       c.fillStyle = '#2a2a2a'; [[-50, -6, 5], [-26, -12, 6], [-10, 2, 4.5], [-54, 8, 4], [20, 0, 6], [44, 10, 5], [70, 22, 5], [36, 26, 4], [88, 34, 3.5]].forEach(function (s) { ell(c, x + s[0], y + s[1], s[2] * 1.3, s[2]); });
@@ -574,13 +574,13 @@
       /* a long soft body made of rings, with a smooth band partway along */
       var pts = [], i, N = 60;
       for (i = 0; i <= N; i++) { var t = i / N; pts.push([x - 110 + t * 220, y + Math.sin(t * TAU * 1.2) * 34 - 10]); }
-      c.lineCap = 'round'; c.strokeStyle = '#c98a8a'; c.lineWidth = 22;
+      c.lineCap = 'round'; nib(c, '#c98a8a', 22);
       c.beginPath(); pts.forEach(function (p, k) { if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke();
-      c.strokeStyle = '#d8a0a0'; c.lineWidth = 8;
+      nib(c, '#d8a0a0', 8);
       c.beginPath(); pts.forEach(function (p, k) { if (k) c.lineTo(p[0], p[1] - 4); else c.moveTo(p[0], p[1] - 4); }); c.stroke();
-      c.strokeStyle = '#d49090'; c.lineWidth = 24; c.lineCap = 'butt';
+      nib(c, '#d49090', 24); c.lineCap = 'butt';
       c.beginPath(); for (i = 14; i <= 19; i++) { if (i === 14) c.moveTo(pts[i][0], pts[i][1]); else c.lineTo(pts[i][0], pts[i][1]); } c.stroke();
-      c.strokeStyle = '#a86a6a'; c.lineWidth = 1.6;
+      nib(c, '#a86a6a', 1.6);
       for (i = 1; i < N; i++) {
         if (i >= 14 && i <= 19) continue;
         var p = pts[i], q = pts[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * 10, ny = dx / L * 10;
