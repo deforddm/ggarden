@@ -1360,6 +1360,23 @@
       <footer><button class="btn primary grow" data-close="screen-heartrate">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.135: the life cycle wheel (src/game/lifewheel.js fills it) -->
+  <div class="panel hidden" id="screen-lifewheel">
+    <div class="sheet">
+      <header><h2>The Life Cycle Wheel</h2><button class="x" data-close="screen-lifewheel">&times;</button></header>
+      <div class="body">
+        <canvas id="lw-stage" width="600" height="400"></canvas>
+        <div id="lw-say"></div>
+        <div id="lw-guess" class="hidden"></div>
+        <div id="lw-pick" class="hidden"></div>
+        <div id="lw-acts"></div>
+        <div class="note" id="lw-note"></div>
+        <div class="favhead">Life cycles</div>
+        <ul id="lw-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-lifewheel">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2434,6 +2451,7 @@
   <script src="src/game/materials.js"></script>
   <script src="src/game/brightness.js"></script>
   <script src="src/game/heartrate.js"></script>
+  <script src="src/game/lifewheel.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

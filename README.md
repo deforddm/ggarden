@@ -2435,6 +2435,18 @@ checks something happens.
   are now drawn after the dots and twinkles (before Guin's dot), so none is
   hidden. On the seed-7 map 13 names had dots on them and now 6 touch one,
   all drawn on top. `tests19550/maplabels.js` (outside the repo).
+* **The life cycle wheel (v1.135.0)** - `src/game/lifewheel.js`
+  (`GG.LifeWheel`, on `GG.pickTable`, save key and card `lifewheel`): four
+  animals (`ANIMALS`: frog eggs, tadpole, froglet, frog; ladybird egg,
+  larva, pupa, adult; robin egg, hatchling, fledgling, adult; rabbit baby,
+  young, adult) and eight wheels (`WHEELS`), each hiding one stage, with
+  three choices (the first right; the others are stages of other animals,
+  shuffled by `answerOrder('lifewheel-opt-' + id)`). Three a day, three
+  different animals. The wheel lights its arrows round in turn once
+  answered. +1 a day's three, +1 when all three were right, +1 for one
+  question a day (eight). Card ids `lw-`, in the notebook's animals topic.
+  Sources in the file (Oak National Academy KS1 and KS2 life cycle
+  lessons). `tests19560/lifewheel.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

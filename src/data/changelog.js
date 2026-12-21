@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.134.1';
+  GG.VERSION = '1.135.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.135.0', title: 'The life cycle wheel',
+      lines: [
+        'There is a new table in the Spruce Taiga: a life cycle wheel, a round board that shows how an animal changes as it grows, with arrows going round from the youngest stage to the adult.',
+        'Every day three animals come up, each from a different group: a frog, a ladybird, a robin or a rabbit. One stage is missing. Pick the right one, from a tadpole, a pupa, a fledgling, a baby and more, and watch the wheel turn.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about life cycles, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.134.1', title: 'A clearer map',
       lines: [
