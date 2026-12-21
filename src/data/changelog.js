@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.163.0';
+  GG.VERSION = '1.163.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.163.1', title: 'No bumps after a quick start',
+      lines: [
+        'If you go into the garden the moment the game opens, the tables near the house are still worked out first, one each moment. But since version 1.160.1 the soak test and the tables after it then started looking for their places before the far spots were ready, and the first few made the garden stop for a moment. Now they wait for the far spots, just as they do on the title, so there are no bumps. Every table stands just where it did, ready about a quarter of a second later.'
+      ]
+    },
     {
       v: '1.163.0', title: 'Which kind of bridge?',
       lines: [

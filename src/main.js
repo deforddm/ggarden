@@ -1815,6 +1815,7 @@
   /* ---------- loop ---------- */
   var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
   var _findT = 0;   // v1.139.1: frames since the last place worked out in the garden
+  var _farWait = 0;   // v1.163.1: frames the far tables have waited for the far spots (see below)
   var _warmedHere = false;   // v1.142.1: every spot answered ahead (until the props change, when it is not set again: GG.warmSpots then starts afresh by itself)
   function loop(now) {
     requestAnimationFrame(loop);
@@ -1913,14 +1914,20 @@
          first, as on the title, and are there a second or two sooner. Still
          one look a frame, in the same order, so each stands just where it
          would have */
+      /* v1.163.1: but then the soak test and every table after it, which
+         do look among the far spots, came straight after them, before any of
+         those spots had been answered ahead, and the first few looks made the
+         slowest moments of the first seconds in the garden. Now, as on the
+         title, the far spots are answered first, a few ms a frame, and then
+         the rest are worked out one a frame. (Should that take more than ten
+         seconds, they go back to one look every fourth frame between.) */
       var early = GG.prefindEarly && (GG._prefound | 0) < GG.prefindEarly();
-      if (++_findT >= (_warmedHere || early ? 1 : 4)) {
+      var warming = !_warmedHere && GG.warmSpots && GG.World;
+      if (early || !warming || (++_farWait > 600 && ++_findT >= 4)) {
         _findT = 0;
         GG.prefindStations();
         if (GG.readyPrefound) GG.readyPrefound();
-      } else if (GG.warmSpots && GG.World && !_warmedHere) {
-        if (!GG.warmSpots(GG.World, 400, 4)) _warmedHere = true;
-      }
+      } else if (!GG.warmSpots(GG.World, 400, 4)) _warmedHere = true;
     }
 
     setText($('chip-time'), (GG.view.cssW < 400 ? '' : 'Day ' + GG.Time.day + ' · ') + GG.Time.label() +

@@ -3076,6 +3076,18 @@ checks something happens.
   of Civil Engineers (Sydney Harbour Bridge, Queensferry Crossing, Millau
   Viaduct), pontdugard.fr and goldengate.org. Test:
   `tests20120/bridges.js` (outside the repo).
+* **No bumps after a quick start (v1.163.1)** - `src/main.js`: in the
+  garden, before every table has its place, the tables up to the soak test
+  (`GG.prefindEarly`) are still worked out one a frame, but the rest now wait
+  until `GG.warmSpots` has answered the far spots (as on the title), instead
+  of looking every fourth frame between warming moments. Since v1.160.1 the
+  first of them looked before any far spot was answered, which made the
+  slowest moments of the first seconds (the soak test about 23 to 28 ms in
+  the test). Now the slowest of those looks is under 4 ms and all of them
+  together about a third; every table stands exactly where it did, ready
+  about 14 frames later. If warming ever took more than 600 frames, they go
+  back to one look every fourth frame. Test: `tests20130/farwait.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

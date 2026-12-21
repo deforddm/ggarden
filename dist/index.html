@@ -6420,8 +6420,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.163.0';
+GG.VERSION='1.163.1';
 GG.CHANGELOG=[
+{
+v:'1.163.1',title:'No bumps after a quick start',
+lines:[
+'If you go into the garden the moment the game opens, the tables near the house are still worked out first, one each moment. But since version 1.160.1 the soak test and the tables after it then started looking for their places before the far spots were ready, and the first few made the garden stop for a moment. Now they wait for the far spots, just as they do on the title, so there are no bumps. Every table stands just where it did, ready about a quarter of a second later.'
+]
+},
 {
 v:'1.163.0',title:'Which kind of bridge?',
 lines:[
@@ -98271,6 +98277,7 @@ function(){return!!(GG.prefindStations&&GG.prefindStations());}
 ];
 var _workAvg=8;
 var _findT=0;
+var _farWait=0;
 var _warmedHere=false;
 function loop(now){
 requestAnimationFrame(loop);
@@ -98320,13 +98327,12 @@ GG.World.prewarm(cam,GG.view.w,GG.view.h,pdx,pdy);
 }
 if(!paused&&scene==='world'&&_spare&&GG.prefindStations&&(GG._prefound|0)<GG.STATIONS.length){
 var early=GG.prefindEarly&&(GG._prefound|0)<GG.prefindEarly();
-if(++_findT>=(_warmedHere||early?1:4)){
+var warming=!_warmedHere&&GG.warmSpots&&GG.World;
+if(early||!warming||(++_farWait>600&&++_findT>=4)){
 _findT=0;
 GG.prefindStations();
 if(GG.readyPrefound)GG.readyPrefound();
-}else if(GG.warmSpots&&GG.World&&!_warmedHere){
-if(!GG.warmSpots(GG.World,400,4))_warmedHere=true;
-}
+}else if(!GG.warmSpots(GG.World,400,4))_warmedHere=true;
 }
 setText($('chip-time'),(GG.view.cssW<400?'':'Day '+GG.Time.day+' · ')+GG.Time.label()+
 (GG.Time.rain?' ☔':(GG.Time.snow?' ❄':'')));
