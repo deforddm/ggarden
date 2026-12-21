@@ -11,9 +11,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.150.1';
+  GG.VERSION = '1.151.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.151.0', title: 'What wore it away?',
+      lines: [
+        'A new table in the garden: the postcard rack. Each day three postcards come out, each of a wild place with one part circled: a deep canyon, rounded river pebbles, the dry coulees of Washington\u2019s scablands, a sea cave, a sea arch, a sea stack, sand dunes, a dune with one steep side, a desert rock cut with grooves, a U-shaped valley, a rock covered in scratches or a rock split by frost.',
+        'Say what shaped it: running water, waves, wind or ice. Then watch it at work.'
+      ]
+    },
     {
       v: '1.150.1', title: 'A smaller game, part ten',
       lines: [

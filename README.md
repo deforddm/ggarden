@@ -2781,6 +2781,24 @@ checks something happens.
   its own settings and that, on every element of the page plus stand-ins
   for what the scripts add, the settings of each kind come in the same
   order; and that the tidied markup is the same tree with the same words.
+* **What wore it away? (v1.151.0)** - `src/game/erosion.js` (`GG.Erosion`,
+  on `GG.pickTable`, save key and card `erosion`): a postcard rack, in the
+  garden's 78th table slot. Twelve postcards, three for each thing that
+  wears rock away (running water: a canyon, river pebbles, the Channeled
+  Scablands; waves: a sea cave, a sea arch, a sea stack; wind: dunes, a
+  dune's two slopes, a grooved desert rock; ice: a U-shaped valley,
+  glacial scratches, frost wedging); each day three, never all one
+  answer. Each card shows its answer at work: water flowing, waves
+  splashing, sand blowing, a glacier sliding or a crack freezing. Eight
+  questions, one a day, and seven facts in the notebook under Earth and
+  space. Facts from Oak National Academy (Weathering and erosion of
+  rocks), the US National Park Service (Grand Canyon geology; Ice Age
+  Floods trail; sea caves; Hawai'i Volcanoes sea arches; aeolian
+  landforms; U-shaped valleys; glacial striations), the US Fish and
+  Wildlife Service (How did the Channeled Scablands form?), PLoS ONE (How
+  river rocks round, 2014), the National Snow and Ice Data Center (frost
+  wedging) and Earle's Physical Geology (BCcampus). Test:
+  `tests19880/erosion.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

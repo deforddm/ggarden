@@ -1632,6 +1632,23 @@
       <footer><button class="btn primary grow" data-close="screen-adapt">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.151: what wore it away (src/game/erosion.js fills it) (src/game/erosion.js fills it) -->
+  <div class="panel hidden" id="screen-erosion">
+    <div class="sheet">
+      <header><h2>What wore it away?</h2><button class="x" data-close="screen-erosion">&times;</button></header>
+      <div class="body">
+        <canvas id="er-stage" width="600" height="400"></canvas>
+        <div id="er-say"></div>
+        <div id="er-guess" class="hidden"></div>
+        <div id="er-pick" class="hidden"></div>
+        <div id="er-acts"></div>
+        <div class="note" id="er-note"></div>
+        <div class="favhead">Postcard rack</div>
+        <ul id="er-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-erosion">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2722,6 +2739,7 @@
   <script src="src/game/seasonsigns.js"></script>
   <script src="src/game/muscles.js"></script>
   <script src="src/game/adapt.js"></script>
+  <script src="src/game/erosion.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
