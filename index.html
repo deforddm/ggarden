@@ -1887,6 +1887,23 @@
       <footer><button class="btn primary grow" data-close="screen-orchestra">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.166: which continent? (src/game/continents.js fills it) -->
+  <div class="panel hidden" id="screen-continents">
+    <div class="sheet">
+      <header><h2>Which continent?</h2><button class="x" data-close="screen-continents">&times;</button></header>
+      <div class="body">
+        <canvas id="ct-stage" width="600" height="400"></canvas>
+        <div id="ct-say"></div>
+        <div id="ct-guess" class="hidden"></div>
+        <div id="ct-pick" class="hidden"></div>
+        <div id="ct-acts"></div>
+        <div class="note" id="ct-note"></div>
+        <div class="favhead">The seven continents</div>
+        <ul id="ct-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-continents">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2992,6 +3009,7 @@
   <script src="src/game/bridges.js"></script>
   <script src="src/game/oceanzones.js"></script>
   <script src="src/game/orchestra.js"></script>
+  <script src="src/game/continents.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

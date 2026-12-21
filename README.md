@@ -3132,6 +3132,21 @@ checks something happens.
   `tests20170/smaller17.js` (outside the repo; every card picture of every
   table before and at five moments of three runs, and every table in the
   garden with and without its glint, all the same).
+* **Which continent? (v1.166.0)** - `src/game/continents.js`
+  (`GG.Continents`, on `GG.pickTable`, save key and card `continents`): a
+  globe in the garden's 93rd table slot. Fourteen famous places and things,
+  two for each of the seven continents (Mount Everest and the highest
+  peaks; the Sahara and the Nile; the Rockies and the Great Lakes; the
+  Andes and the Amazon; Antarctica's ice and its having no one living there
+  all the time; the Alps and Europe's rivers; the Great Barrier Reef and
+  the koala); each day three, never all one answer. Seven buttons. A world
+  map drawn from rough outlines (`LAND`, longitude and latitude), a pin
+  drops on the place, the range, river, lakes, desert, reef, ice, research
+  hut or koala is drawn in, and the continent lights up in its colour.
+  Eight questions, one a day, and nine facts in the notebook under Earth
+  and space. Facts from National Geographic Education, "Continent". Uses
+  `GG.dr.cardAt`, `GG.dr.cardLabel`, `GG.dr.resultBar` and
+  `GG.dr.topCards`. Test: `tests20180/continents.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

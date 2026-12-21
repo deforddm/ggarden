@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.165.1';
+  GG.VERSION = '1.166.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.166.0', title: 'Which continent?',
+      lines: [
+        'A new table in the garden: a little globe on a stand.',
+        'Each day three famous places come up, like Mount Everest, the Sahara, the Great Lakes, the Andes, the Alps, the Great Barrier Reef or Antarctica\u2019s thick ice. Say which of the seven continents each one is on, then watch a pin drop onto a map of the world and the continent light up.'
+      ]
+    },
     {
       v: '1.165.1', title: 'A smaller game, part sixteen',
       lines: [
