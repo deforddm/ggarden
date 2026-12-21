@@ -2883,3 +2883,19 @@ ul.tips li{margin-bottom:3px}
 #wx-note{margin:0 2px 8px}
 #wx-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #wx-facts li{margin-bottom:4px}
+#pg-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e4efd8;-webkit-user-select:none;user-select:none}
+#pg-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#pg-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#pg-guess .btn{flex:1 1 30%}
+#pg-guess .btn.wide{flex:1 1 100%}
+#pg-guess .btn.half{flex:1 1 40%}
+#pg-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#pg-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#pg-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#pg-pick .btn{flex:1 1 100%}
+#pg-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#pg-acts{display:flex;gap:6px;margin:2px 0 10px}
+#pg-acts .btn{flex:1 1 0}
+#pg-note{margin:0 2px 8px}
+#pg-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#pg-facts li{margin-bottom:4px}

@@ -2829,6 +2829,23 @@ checks something happens.
   what Go there does. The row's own text stays its first child. Test:
   `tests19910/newsgo2.js` (outside the repo); `tests1991/news.js` reads
   each row's first child.
+* **Which plant group? (v1.153.0)** - `src/game/plantgroups.js`
+  (`GG.PlantGroups`, on `GG.pickTable`, save key and card `plantgroups`):
+  a plant sorting table, in the garden's 80th table slot. Twelve cards,
+  three for each group (flowering plant: sunflower, oak tree with catkins,
+  grass; conifer: pine, larch, spruce; fern: bracken, the brown dots
+  (sori) under a frond, fiddleheads; moss: cushions on a wall, capsules on
+  stalks, dry and wet); each day three, never all one answer. Each shows
+  its group's secret in a panel at the side: a flower turning to seed, a
+  cone opening, spores drifting from a fern's dots, a moss capsule losing
+  its lid. Eight questions, one a day, and eight facts in the notebook
+  under Plants and fungi. Facts from Oak National Academy (How and why we
+  group plants; Grouping plants), the USDA Forest Service (What are
+  ferns?; Fern structure; Wind pollination), the Australian National
+  Botanic Gardens (What is a moss?), the Woodland Trust (catkins; English
+  oak; larch; Norway spruce), Forestry England (Six surprising facts about
+  conifers) and the University of Minnesota (Introduction to grasses).
+  Test: `tests19920/plantgroups.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

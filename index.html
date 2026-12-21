@@ -1632,7 +1632,7 @@
       <footer><button class="btn primary grow" data-close="screen-adapt">Back to the garden</button></footer>
     </div>
   </div>
-  <!-- v1.151: what wore it away (src/game/erosion.js fills it) (src/game/erosion.js fills it) -->
+  <!-- v1.151: what wore it away (src/game/erosion.js fills it) -->
   <div class="panel hidden" id="screen-erosion">
     <div class="sheet">
       <header><h2>What wore it away?</h2><button class="x" data-close="screen-erosion">&times;</button></header>
@@ -1649,7 +1649,7 @@
       <footer><button class="btn primary grow" data-close="screen-erosion">Back to the garden</button></footer>
     </div>
   </div>
-  <!-- v1.152: which instrument (src/game/gauges.js fills it) (src/game/gauges.js fills it) (src/game/gauges.js fills it) -->
+  <!-- v1.152: which instrument (src/game/gauges.js fills it) -->
   <div class="panel hidden" id="screen-gauges">
     <div class="sheet">
       <header><h2>Which instrument?</h2><button class="x" data-close="screen-gauges">&times;</button></header>
@@ -1664,6 +1664,23 @@
         <ul id="wx-facts"></ul>
       </div>
       <footer><button class="btn primary grow" data-close="screen-gauges">Back to the garden</button></footer>
+    </div>
+  </div>
+  <!-- v1.153: which plant group (src/game/plantgroups.js fills it) -->
+  <div class="panel hidden" id="screen-plantgroups">
+    <div class="sheet">
+      <header><h2>Which plant group?</h2><button class="x" data-close="screen-plantgroups">&times;</button></header>
+      <div class="body">
+        <canvas id="pg-stage" width="600" height="400"></canvas>
+        <div id="pg-say"></div>
+        <div id="pg-guess" class="hidden"></div>
+        <div id="pg-pick" class="hidden"></div>
+        <div id="pg-acts"></div>
+        <div class="note" id="pg-note"></div>
+        <div class="favhead">Plant groups</div>
+        <ul id="pg-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-plantgroups">Back to the garden</button></footer>
     </div>
   </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
@@ -2758,6 +2775,7 @@
   <script src="src/game/adapt.js"></script>
   <script src="src/game/erosion.js"></script>
   <script src="src/game/gauges.js"></script>
+  <script src="src/game/plantgroups.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

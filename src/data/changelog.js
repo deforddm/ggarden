@@ -11,9 +11,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.152.1';
+  GG.VERSION = '1.153.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.153.0', title: 'Which plant group?',
+      lines: [
+        'A new table in the garden: the plant sorting table, with four little trays for flowering plants, conifers, ferns and mosses.',
+        'Each day three cards come up, each with a plant or a part of one to look at: a sunflower, an oak tree in spring, grass, a pine, a larch, a spruce, bracken, brown dots under a frond, curled-up new fronds, moss cushions, tiny capsules on stalks, or moss after rain. Say which group it is in, then watch for its secret: seeds in a flower, a cone opening, a fern\u2019s spores, or a moss capsule opening.',
+        'Some are tricky: an oak tree and grass both have flowers, though they are easy to miss, and a larch is a conifer that drops its needles in autumn.'
+      ]
+    },
     {
       v: '1.152.1', title: 'Go from the short list too',
       lines: [
