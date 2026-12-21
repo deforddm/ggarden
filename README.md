@@ -3420,6 +3420,19 @@ checks something happens.
   `tests20410/orders.js` (every table's cards for 90 days, the same) and
   `tests20410/cssgroup2.js` (every element's winning style values the same,
   on the page as the game builds it) (outside the repo).
+* **Which kind of desert? (v1.178.0)** - `src/game/deserts.js`
+  (`GG.Deserts`, on `GG.pickTable`, save key and card `deserts`, ids `ds-`):
+  a desert model in the garden's 105th table slot. Twelve cards, three each
+  for trade wind deserts (dry winds, the Sahara, sunshine on sand), rain
+  shadow deserts (behind the mountains, rain on one side, the Turpan
+  Depression), coastal deserts (a cold current, fog from the sea, the
+  Atacama) and polar deserts (cold and dry, rock and gravel, the Dry
+  Valleys); each day three, never all one answer (`GG.dr.dayPick`). Four
+  half-width buttons. Each card has its own little picture that comes alive
+  once answered. Eight questions, one a day, and nine facts in the notebook
+  under Earth and space. Facts from the US Geological Survey's "Deserts:
+  Geology and Resources" (its page on the types of deserts). Test:
+  `tests20420/deserts.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

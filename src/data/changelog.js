@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.177.1';
+  GG.VERSION = '1.178.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.178.0', title: 'Which kind of desert?',
+      lines: [
+        'A new table in the garden: a little model of a desert, a sand dune under a hot sun.',
+        'Each day three cards come up, like dry winds clearing the clouds, mountains blocking the rain, fog rolling in from a cold sea or cold plains of bare gravel. Say whether it is a trade wind desert, a rain shadow desert, a coastal desert or a polar desert, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.177.1', title: 'A smaller game, part twenty-one',
       lines: [
