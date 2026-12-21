@@ -1292,6 +1292,23 @@
       <footer><button class="btn primary grow" data-close="screen-nature">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.131: day and night (src/game/daynight.js fills it) -->
+  <div class="panel hidden" id="screen-daynight">
+    <div class="sheet">
+      <header><h2>Day and Night</h2><button class="x" data-close="screen-daynight">&times;</button></header>
+      <div class="body">
+        <canvas id="dn-stage" width="600" height="400"></canvas>
+        <div id="dn-say"></div>
+        <div id="dn-guess" class="hidden"></div>
+        <div id="dn-pick" class="hidden"></div>
+        <div id="dn-acts"></div>
+        <div class="note" id="dn-note"></div>
+        <div class="favhead">Day and night</div>
+        <ul id="dn-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-daynight">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2362,6 +2379,7 @@
   <script src="src/game/living.js"></script>
   <script src="src/game/scales.js"></script>
   <script src="src/game/nature.js"></script>
+  <script src="src/game/daynight.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -2333,6 +2333,18 @@ checks something happens.
   232 routes from four places, the same routes; mean 6.4 ms to 1.7 ms (1.2
   ms the second time), worst 80 ms to 14 ms. `tests19470/routefast.js`
   (outside the repo, `OLD=` the build before).
+* **Day and night (v1.131.0)** - `src/game/daynight.js` (`GG.DayNight`, on
+  `GG.pickTable`, save key and card `daynight`): a lamp and a globe seen
+  from above the North Pole (lit half towards the lamp, an arrow showing
+  it spins anticlockwise), with a flag at one of ten angles (three night,
+  two morning, three midday, two evening, each its own colour). Three a
+  day, three different times of day; four buttons. Then the globe spins
+  once and a window shows the sky there (east on the left). Seed-7 world
+  1480,-1540, in the Spruce Taiga, worked out at 1785 garden frames. +1 a
+  day's three, +1 when all three were right, +1 for one question a day
+  (eight). Card ids `dn-`, in the notebook's earth and space topic.
+  Sources in the file (Oak National Academy, science and geography).
+  `tests19480/daynight.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

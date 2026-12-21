@@ -2525,3 +2525,19 @@ ul.tips li{margin-bottom:3px}
 #hn-note{margin:0 2px 8px}
 #hn-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #hn-facts li{margin-bottom:4px}
+#dn-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#2a2a3e;-webkit-user-select:none;user-select:none}
+#dn-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#dn-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#dn-guess .btn{flex:1 1 30%}
+#dn-guess .btn.wide{flex:1 1 100%}
+#dn-guess .btn.half{flex:1 1 40%}
+#dn-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#dn-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#dn-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#dn-pick .btn{flex:1 1 100%}
+#dn-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#dn-acts{display:flex;gap:6px;margin:2px 0 10px}
+#dn-acts .btn{flex:1 1 0}
+#dn-note{margin:0 2px 8px}
+#dn-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#dn-facts li{margin-bottom:4px}

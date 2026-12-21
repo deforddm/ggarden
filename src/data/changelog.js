@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.130.1';
+  GG.VERSION = '1.131.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.131.0', title: 'Day and night',
+      lines: [
+        'Far to the north-east of your house, in the Spruce Taiga, past the nature noticeboard, there is a table with a lamp for the Sun and a globe for the Earth, seen from above the North Pole.',
+        'Every day a little flag is stuck in the globe in three places, one after another. Is it night, morning, midday or evening where the flag is? Then the globe spins once right round, as the Earth does every 24 hours, and a little window shows the sky from the flag.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about day and night, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.130.1', title: 'Finding the way, part three',
       lines: [
