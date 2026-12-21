@@ -14,9 +14,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.175.1';
+  GG.VERSION = '1.176.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.176.0', title: 'Which kind of coral reef?',
+      lines: [
+        'A new table in the garden: a little model of a coral reef, a tiny island in a blue dish with a pink ring of coral round it.',
+        'Each day three cards come up, like a reef straight from the shore, a lagoon of deep water, a sinking island or a ring of coral with little islands on it. Say whether it is a fringing reef, a barrier reef or an atoll, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.175.1', title: 'Easier to tell apart',
       lines: [

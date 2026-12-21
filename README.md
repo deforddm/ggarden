@@ -3373,6 +3373,20 @@ checks something happens.
   (outside the repo: tables within 700 px, pictures compared on an 8 by 8
   grid, then by eye). Test: `tests20370/apart.js` (outside the repo): only
   those three pictures changed, each the same size as before.
+* **Which kind of coral reef? (v1.176.0)** - `src/game/reefs.js`
+  (`GG.Reefs`, on `GG.pickTable`, save key and card `reefs`, ids `rz-`): a
+  reef model in the garden's 103rd table slot. Eleven cards: four for
+  fringing reefs (right by the shore, the most common kind, round a
+  volcano, 10,000 years), three for barrier reefs (across a lagoon, a
+  sinking island, the Florida Keys) and four for atolls (a ring of coral, a
+  volcano sunk, islands on a ring, round or oval); each day three, never
+  all one answer. Three buttons. Each card has its own little picture that
+  comes alive once answered. Eight questions, one a day, and nine facts in
+  the notebook under Earth and space. Facts from NOAA's National Ocean
+  Service ("What are the three main types of coral reefs?" and the Corals
+  tutorial's "Types of reefs") and NOAA's Florida Keys National Marine
+  Sanctuary ("Coral Reefs"). Test: `tests20380/reefs.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
