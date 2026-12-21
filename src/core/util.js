@@ -1052,14 +1052,28 @@
      plus that number, exact for any number of tables. A different list,
      or a table looking again, always gives a different answer, and the
      same list the same answer, all game long. */
-  var stampPre = null, stampF = -1, stampIds = new Map(), STAMP_IDS = 2097152;
+  /* v1.162.1: and every frame that list was written out afresh, as ninety
+     strings each one longer than the last, and each was looked up; nearly
+     every frame it is just what it was the frame before. Now each frame
+     only asks each table whether it is ready, and the strings are made
+     again only from the first table whose answer changed (most frames,
+     none): the very same numbers, for a fraction of the work. */
+  var stampPre = null, stampF = -1, stampIds = new Map(), STAMP_IDS = 2097152, stampBits = [], stampStr = [];
   GG.stationStamp = function (n) {
     var L = GG.STATIONS, f = GG.frameNo;
     if (!stampPre || stampF !== f || f === undefined || stampPre.length !== L.length + 1) {
-      if (stampIds.size > STAMP_IDS - L.length - 2) { stampIds.clear(); GG.spotRuns++; }
-      var p = '', id = function (k) { var v = stampIds.get(k); if (v === undefined) { v = stampIds.size; stampIds.set(k, v); } return v; };
-      stampPre = [id(p)];
-      for (var i = 0; i < L.length; i++) { var s = GG[L[i]]; p += s && s.spotReady && s.spotReady() ? '1' : '0'; stampPre.push(id(p)); }
+      if (stampIds.size > STAMP_IDS - L.length - 2) { stampIds.clear(); GG.spotRuns++; stampPre = null; }
+      var id = function (k) { var v = stampIds.get(k); if (v === undefined) { v = stampIds.size; stampIds.set(k, v); } return v; };
+      var from = stampPre && stampPre.length === L.length + 1 && stampBits.length === L.length ? L.length : 0, i, b;
+      for (i = 0; i < L.length; i++) {
+        var s = GG[L[i]]; b = s && s.spotReady && s.spotReady() ? '1' : '0';
+        if (b !== stampBits[i] && i < from) from = i;
+        stampBits[i] = b;
+      }
+      stampBits.length = L.length;
+      if (!from) { stampPre = [id('')]; stampStr = ['']; }
+      for (i = from; i < L.length; i++) { stampStr[i + 1] = stampStr[i] + stampBits[i]; stampPre[i + 1] = id(stampStr[i + 1]); }
+      stampPre.length = stampStr.length = L.length + 1;
       stampF = f === undefined ? -1 : f;
     }
     return GG.spotRuns * STAMP_IDS + stampPre[n];

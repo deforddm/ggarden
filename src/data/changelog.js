@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.162.0';
+  GG.VERSION = '1.162.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.162.1', title: 'Less to do each frame',
+      lines: [
+        'Many times a second the garden checks which tables are ready, so each one knows if it must look again for its place. That check used to write out the whole list again every time, though it almost never changes. Now it only writes out the part after a change, so the check takes about a third of the time it did. Every table stands just where it did.'
+      ]
+    },
     {
       v: '1.162.0', title: 'Star, planet or moon?',
       lines: [

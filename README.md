@@ -3053,6 +3053,14 @@ checks something happens.
   NASA Science on Proxima Centauri, Sirius, what a planet is, dwarf
   planets, moons and Titan). Test: `tests20100/skybodies.js` (outside the
   repo).
+* **Less to do each frame (v1.162.1)** - `src/core/util.js`:
+  `GG.stationStamp` keeps each table's answer to "are you ready?" from the
+  last frame, with the string for each prefix of the list and its number.
+  Each new frame it asks every table again, and makes the strings and their
+  numbers again only from the first table whose answer changed (none, most
+  frames), so every stamp is the very same number as before. Making the list
+  takes about 9 microseconds a frame instead of 22 to 36 on a computer.
+  Test: `tests20110/stampsame.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
