@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.147.0';
+  GG.VERSION = '1.147.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.147.1', title: 'Bigger words, part six',
+      lines: [
+        'Some of the oldest things to do still had very small words in their pictures: how much of the bark is rubbed and the names in the bark book, the tools and the bird at the beak dishes, too green and too brown at the compost bin, the days on the sock in the window, the names under the microscope, the weather cone and the numbers on the bean\u2019s ruler.',
+        'They are all bigger now. The names under the microscope also sit on top of the tiny animals and stay inside the round lens, and the sock\u2019s days stay clear of the edge.'
+      ]
+    },
     {
       v: '1.147.0', title: 'Plug, batteries or neither?',
       lines: [

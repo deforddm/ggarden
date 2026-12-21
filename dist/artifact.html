@@ -7478,8 +7478,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.147.0';
+GG.VERSION='1.147.1';
 GG.CHANGELOG=[
+{
+v:'1.147.1',title:'Bigger words, part six',
+lines:[
+'Some of the oldest things to do still had very small words in their pictures: how much of the bark is rubbed and the names in the bark book, the tools and the bird at the beak dishes, too green and too brown at the compost bin, the days on the sock in the window, the names under the microscope, the weather cone and the numbers on the bean\u2019s ruler.',
+'They are all bigger now. The names under the microscope also sit on top of the tiny animals and stay inside the round lens, and the sock\u2019s days stay clear of the edge.'
+]
+},
 {
 v:'1.147.0',title:'Plug, batteries or neither?',
 lines:[
@@ -61776,8 +61783,8 @@ c.fillStyle='#e8e2d2';c.fillRect(mx,my,mw,mh);
 var pos=function(q){return mx+Math.min(1,q/5)*mw;};
 c.fillStyle='rgba(90,170,70,0.55)';c.fillRect(pos(2),my,pos(3)-pos(2),mh);
 if(tot>0){c.fillStyle='#3a3a34';c.fillRect(pos(r)-2,my-4,4,mh+8);}
-c.font='12px Nunito, sans-serif';c.fillStyle='#5a5a52';
-c.fillText('too green',mx,my+mh+16);c.textAlign='right';c.fillText('too brown',mx+mw,my+mh+16);
+c.font='15px Nunito, sans-serif';c.fillStyle='#5a5a52';
+c.fillText('too green',mx,my+mh+18);c.textAlign='right';c.fillText('too brown',mx+mw,my+mh+18);
 c.textAlign='left';c.font='bold 14px Nunito, sans-serif';
 c.fillStyle=this.damp(D)?'#2a7aa8':'#a87a3a';c.fillText(this.damp(D)?'\u25cf Damp':'\u25cb Dry',mx,my+74);
 c.fillStyle=this.airy(D)?'#3a8a3a':'#8a8a82';c.fillText(this.airy(D)?'\u25cf Turned':'\u25cb Needs turning',mx,my+98);
@@ -62536,8 +62543,8 @@ if(v.stage==='fact'&&v.bird){
 c.save();c.translate(PANEL.x+PANEL.w/2-20,PANEL.y+120);drawHead(c,v.bird,2.3);c.restore();
 c.fillStyle='#4a4a44';c.textAlign='center';c.font='bold 18px Nunito, sans-serif';
 c.fillText(BIRDS[v.bird].name,PANEL.x+PANEL.w/2,PANEL.y+PANEL.h-44);
-c.font='13px Nunito, sans-serif';c.fillStyle='#5a5a52';
-c.fillText(fid==='cone'?'Better than any tool in the jar!':'A beak that works like '+BIRDS[v.bird].like,PANEL.x+PANEL.w/2,PANEL.y+PANEL.h-22);
+c.font='15px Nunito, sans-serif';c.fillStyle='#5a5a52';
+c.fillText(fid==='cone'?'Better than any tool in the jar!':'A beak that works like '+BIRDS[v.bird].like,PANEL.x+PANEL.w/2,PANEL.y+PANEL.h-20,PANEL.w-12);
 }else{
 c.fillStyle='#4a4a44';c.textAlign='left';c.font='bold 14px Nunito, sans-serif';
 c.fillText('What each tool got',PANEL.x+14,PANEL.y+24);
@@ -62545,8 +62552,8 @@ for(i=0;i<TOOLS.length;i++){
 var T=TOOLS[i],ry=PANEL.y+48+i*46,n=v.tried[T.id];
 c.save();c.translate(PANEL.x+24,ry+14);c.rotate(0.5);c.scale(0.55,0.55);
 c.globalAlpha=n==null?0.4:1;drawTool(c,T.id);c.restore();
-c.fillStyle=n==null?'#9a9a90':'#4a4a44';c.font='bold 13px Nunito, sans-serif';
-c.fillText(T.name,PANEL.x+46,ry+8);
+c.fillStyle=n==null?'#9a9a90':'#4a4a44';c.font='bold 15px Nunito, sans-serif';
+c.fillText(T.name,PANEL.x+46,ry+9);
 c.fillStyle='rgba(0,0,0,0.08)';c.fillRect(PANEL.x+46,ry+15,150,12);
 if(n!=null){
 c.fillStyle=f.best===T.id?'#5aa84a':'#e0a040';
@@ -63170,7 +63177,7 @@ if(all&&v.got){
 c.font='bold 16px Nunito, sans-serif';c.fillText(TREES[v.got].name,mid,PY+58);
 c.save();c.translate(mid,PY+120);c.scale(3.2,3.2);treeIcon(c,v.got,true);c.restore();
 }else{
-c.font='13px Nunito, sans-serif';c.fillStyle='#5a5a52';
+c.font='15px Nunito, sans-serif';c.fillStyle='#5a5a52';
 c.fillText('Rubbed',mid,PY+56);
 c.fillStyle='rgba(0,0,0,0.1)';c.fillRect(sx+16,PY+66,sw-32,14);
 var sh=Math.min(1,this.share());
@@ -63183,7 +63190,7 @@ c.beginPath();c.moveTo(20,-7);c.lineTo(32,0);c.lineTo(20,7);c.closePath();c.fill
 c.fillStyle='rgba(255,255,255,0.35)';c.fillRect(-18,-7,8,14);c.fillRect(4,-7,8,14);
 c.restore();
 }
-c.font='12px Nunito, sans-serif';c.fillStyle='#5a5a52';c.textAlign='center';
+c.font='15px Nunito, sans-serif';c.fillStyle='#5a5a52';c.textAlign='center';
 c.fillText('Bark book',mid,PY+PH-62);
 for(i=0;i<IDS.length;i++){
 c.save();c.translate(sx+22+(i%4)*((sw-44)/3),PY+PH-40+Math.floor(i/4)*26);c.scale(0.9,0.9);treeIcon(c,IDS[i],!!D.got[IDS[i]]);c.restore();
@@ -63211,8 +63218,8 @@ c.drawImage(th,0,0,th.width,Math.min(th.height,Math.round(th.width*h/w)),x,y,w,h
 }else{
 c.fillStyle='rgba(0,0,0,0.12)';c.font='bold 28px Nunito, sans-serif';c.fillText('?',x+w/2,y+h/2+10);
 }
-c.fillStyle='#4a4a44';c.font='bold 12px Nunito, sans-serif';
-c.fillText(D.got[id]?TREES[id].name:'',x+w/2,y+h+16);
+c.fillStyle='#4a4a44';c.font='bold 15px Nunito, sans-serif';
+c.fillText(D.got[id]?TREES[id].name:'',x+w/2,y+h+17,w+12);
 }
 },
 bind:function(){
@@ -63861,8 +63868,9 @@ c.beginPath();c.moveTo(bx,32);c.quadraticCurveTo(bx+4,32-h/2,bx+2,32-h);c.stroke
 c.fillStyle='#5aa84a';ell(c,bx+4,32-h,3,1.6,-0.5);
 }
 c.strokeStyle='rgba(120,140,150,0.6)';c.lineWidth=1.2;c.strokeRect(-28,0,56,74);
-c.fillStyle='#4a4a44';c.font='12px Nunito, sans-serif';c.textAlign='center';
-c.fillText(days>=SPROUT_DAYS?'Sprouted!':'Day '+days+' of about '+SPROUT_DAYS,0,92);
+c.fillStyle='#4a4a44';c.font='15px Nunito, sans-serif';c.textAlign='center';
+var bt=days>=SPROUT_DAYS?'Sprouted!':'Day '+days+' of about '+SPROUT_DAYS,bw=c.measureText?c.measureText(bt).width:110;
+c.fillText(bt,Math.min(0,CW-8-x-bw/2),92);
 c.restore();
 },
 bind:function(){
@@ -64900,6 +64908,7 @@ else if(i<11){c.fillStyle='rgba(150,140,120,0.55)';ell(c,px,py,3+r*3,2.5+r*2.5);
 else{c.strokeStyle='rgba(140,170,180,0.6)';c.lineWidth=1.2;c.beginPath();c.arc(px,py,5+r*6,0,TAU);c.stroke();}
 }
 v.pos=[];
+var names=[];
 for(i=0;i<C.list.length;i++){
 var k=C.list[i],wake=this.wakeOf(i),late=v.tun&&v.tun[i]?this.TUN_T+1.2:0;
 var p=wake<1?placeOf(C.day,i,C.list.length,k,0,true):placeOf(C.day,i,C.list.length,k,t-late,false);
@@ -64911,13 +64920,17 @@ if(i===v.sel){
 c.strokeStyle=C.named[i]?'rgba(80,170,90,0.9)':'rgba(240,176,48,0.95)';c.lineWidth=3;
 c.setLineDash([6,5]);c.beginPath();c.arc(p.x,p.y,36,0,TAU);c.stroke();c.setLineDash([]);
 }
-if(C.named[i]){
-c.font='bold 12px Nunito, sans-serif';c.textAlign='center';
-var lw=c.measureText?c.measureText(KINDS[k].name).width+10:70;
-c.fillStyle='rgba(255,255,255,0.88)';
-c.beginPath();if(c.roundRect)c.roundRect(p.x-lw/2,p.y+22,lw,16,8);else c.rect(p.x-lw/2,p.y+22,lw,16);c.fill();
-c.fillStyle='#2e4a2e';c.fillText(KINDS[k].name,p.x,p.y+34);
+if(C.named[i])names.push([KINDS[k].name,p.x,p.y]);
 }
+c.font='bold 15px Nunito, sans-serif';c.textAlign='center';
+for(i=0;i<names.length;i++){
+var nm=names[i][0],lw=c.measureText?c.measureText(nm).width+12:84,ly=names[i][2]+22;
+if(ly+20>VY+VR-10)ly=names[i][2]-42;
+var hc=Math.sqrt(Math.max(0,VR*VR-(ly+10-VY)*(ly+10-VY)))-6;
+var lx=hc*2<=lw?VX:Math.min(VX+hc-lw/2,Math.max(VX-hc+lw/2,names[i][1]));
+c.fillStyle='rgba(255,255,255,0.88)';
+c.beginPath();if(c.roundRect)c.roundRect(lx-lw/2,ly,lw,20,10);else c.rect(lx-lw/2,ly,lw,20);c.fill();
+c.fillStyle='#2e4a2e';c.fillText(nm,lx,ly+15);
 }
 c.restore();
 c.strokeStyle='#0e1014';c.lineWidth=8;c.beginPath();c.arc(VX,VY,VR,0,TAU);c.stroke();
@@ -65489,7 +65502,7 @@ if(s>=4)drawShoot(c,Hx+sd[0],Hy+sd[1],s,up[0],up[1],turned&&s>C.turnAt,turned?Hy
 if(!turned&&s>=2){
 var rx=Hx+46,ry=Hy;
 c.fillStyle='rgba(250,236,170,0.95)';c.fillRect(rx,ry-6,26,7*CM+12);
-c.strokeStyle='#6a5a30';c.lineWidth=1;c.fillStyle='#4a4024';c.font='bold 10px Nunito, sans-serif';c.textAlign='left';
+c.strokeStyle='#6a5a30';c.lineWidth=1;c.fillStyle='#4a4024';c.font='bold 13px Nunito, sans-serif';c.textAlign='left';
 for(var m=0;m<=14;m++){
 var yy=ry+m*CM/2,L=m%2?6:12;
 c.beginPath();c.moveTo(rx,yy);c.lineTo(rx+L,yy);c.stroke();
@@ -65949,7 +65962,7 @@ var hx=WX+WW/2,hy=WY+WH+26,wo=this.wcOpen();
 c.fillStyle='#7a5434';c.fillRect(hx-30,hy-6,60,6);
 c.strokeStyle='#d8c8a0';c.lineWidth=1.5;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx,hy+22);c.stroke();
 drawCone(c,hx,hy+22,120,wo,Math.PI/2);
-c.fillStyle='#5a4a34';c.font='bold 13px Nunito, sans-serif';c.textAlign='center';
+c.fillStyle='#5a4a34';c.font='bold 15px Nunito, sans-serif';c.textAlign='center';
 c.fillText('weather cone',hx,CH-50);
 var bx=330,by=CH-70;
 var soaking=!!C&&C.inDay<0;

@@ -2687,6 +2687,17 @@ checks something happens.
   Electricity. Facts from Oak National Academy (Electrical appliances),
   UK Power Networks (Power Up, Using electricity safely) and BC Hydro
   (Safety for kids). Test: `tests19790/appliances.js` (outside the repo).
+* **Bigger words, part six (v1.147.1)** - text of 13 px or less on the
+  600-wide card canvases raised to 15 px: `bark.js` (Rubbed, Bark book,
+  the book's tree names, with a maxWidth), `beaks.js` (tool names and the
+  bird line, with a maxWidth), `compost.js` (too green / too brown),
+  `socks.js` (the bag's days, kept off the right edge), `moss.js` (name
+  pills 20 px tall, drawn after every animal and clamped inside the lens,
+  or above the animal near the bottom), `bottle.js` (weather cone) and
+  `bean.js` (ruler numbers 13 px). Each card's own test still passes; the
+  only small text left is jar labels, symbols and the life-cycle strip,
+  which is shown at its own size. Test: `tests19800/bigwords.js` (outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -725,8 +725,10 @@
         c.fillStyle = '#5aa84a'; ell(c, bx + 4, 32 - h, 3, 1.6, -0.5);
       }
       c.strokeStyle = 'rgba(120,140,150,0.6)'; c.lineWidth = 1.2; c.strokeRect(-28, 0, 56, 74);
-      c.fillStyle = '#4a4a44'; c.font = '12px Nunito, sans-serif'; c.textAlign = 'center';
-      c.fillText(days >= SPROUT_DAYS ? 'Sprouted!' : 'Day ' + days + ' of about ' + SPROUT_DAYS, 0, 92);
+      c.fillStyle = '#4a4a44'; c.font = '15px Nunito, sans-serif'; c.textAlign = 'center';
+      var bt = days >= SPROUT_DAYS ? 'Sprouted!' : 'Day ' + days + ' of about ' + SPROUT_DAYS, bw = c.measureText ? c.measureText(bt).width : 110;
+      /* v1.147.1: bigger words, so they are kept off the card's right edge */
+      c.fillText(bt, Math.min(0, CW - 8 - x - bw / 2), 92);
       c.restore();
     },
     bind: function () {

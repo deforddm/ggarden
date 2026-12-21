@@ -706,6 +706,7 @@
         else { c.strokeStyle = 'rgba(140,170,180,0.6)'; c.lineWidth = 1.2; c.beginPath(); c.arc(px, py, 5 + r * 6, 0, TAU); c.stroke(); }
       }
       v.pos = [];
+      var names = [];
       for (i = 0; i < C.list.length; i++) {
         var k = C.list[i], wake = this.wakeOf(i), late = v.tun && v.tun[i] ? this.TUN_T + 1.2 : 0;
         /* a tun lies still; once awake, it plods off from where it lay */
@@ -718,13 +719,18 @@
           c.strokeStyle = C.named[i] ? 'rgba(80,170,90,0.9)' : 'rgba(240,176,48,0.95)'; c.lineWidth = 3;
           c.setLineDash([6, 5]); c.beginPath(); c.arc(p.x, p.y, 36, 0, TAU); c.stroke(); c.setLineDash([]);
         }
-        if (C.named[i]) {
-          c.font = 'bold 12px Nunito, sans-serif'; c.textAlign = 'center';
-          var lw = c.measureText ? c.measureText(KINDS[k].name).width + 10 : 70;
-          c.fillStyle = 'rgba(255,255,255,0.88)';
-          c.beginPath(); if (c.roundRect) c.roundRect(p.x - lw / 2, p.y + 22, lw, 16, 8); else c.rect(p.x - lw / 2, p.y + 22, lw, 16); c.fill();
-          c.fillStyle = '#2e4a2e'; c.fillText(KINDS[k].name, p.x, p.y + 34);
-        }
+        if (C.named[i]) names.push([KINDS[k].name, p.x, p.y]);
+      }
+      /* v1.147.1: the names go on last, on top of every animal, and each is kept inside the lens */
+      c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'center';
+      for (i = 0; i < names.length; i++) {
+        var nm = names[i][0], lw = c.measureText ? c.measureText(nm).width + 12 : 84, ly = names[i][2] + 22;
+        if (ly + 20 > VY + VR - 10) ly = names[i][2] - 42;
+        var hc = Math.sqrt(Math.max(0, VR * VR - (ly + 10 - VY) * (ly + 10 - VY))) - 6;
+        var lx = hc * 2 <= lw ? VX : Math.min(VX + hc - lw / 2, Math.max(VX - hc + lw / 2, names[i][1]));
+        c.fillStyle = 'rgba(255,255,255,0.88)';
+        c.beginPath(); if (c.roundRect) c.roundRect(lx - lw / 2, ly, lw, 20, 10); else c.rect(lx - lw / 2, ly, lw, 20); c.fill();
+        c.fillStyle = '#2e4a2e'; c.fillText(nm, lx, ly + 15);
       }
       c.restore();
       c.strokeStyle = '#0e1014'; c.lineWidth = 8; c.beginPath(); c.arc(VX, VY, VR, 0, TAU); c.stroke();

@@ -641,7 +641,7 @@
       if (!turned && s >= 2) {
         var rx = Hx + 46, ry = Hy;
         c.fillStyle = 'rgba(250,236,170,0.95)'; c.fillRect(rx, ry - 6, 26, 7 * CM + 12);
-        c.strokeStyle = '#6a5a30'; c.lineWidth = 1; c.fillStyle = '#4a4024'; c.font = 'bold 10px Nunito, sans-serif'; c.textAlign = 'left';
+        c.strokeStyle = '#6a5a30'; c.lineWidth = 1; c.fillStyle = '#4a4024'; c.font = 'bold 13px Nunito, sans-serif'; c.textAlign = 'left';
         for (var m = 0; m <= 14; m++) {
           var yy = ry + m * CM / 2, L = m % 2 ? 6 : 12;
           c.beginPath(); c.moveTo(rx, yy); c.lineTo(rx + L, yy); c.stroke();

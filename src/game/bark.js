@@ -697,7 +697,7 @@
         c.font = 'bold 16px Nunito, sans-serif'; c.fillText(TREES[v.got].name, mid, PY + 58);
         c.save(); c.translate(mid, PY + 120); c.scale(3.2, 3.2); treeIcon(c, v.got, true); c.restore();
       } else {
-        c.font = '13px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
+        c.font = '15px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
         c.fillText('Rubbed', mid, PY + 56);
         c.fillStyle = 'rgba(0,0,0,0.1)'; c.fillRect(sx + 16, PY + 66, sw - 32, 14);
         var sh = Math.min(1, this.share());
@@ -712,7 +712,7 @@
         c.restore();
       }
       /* the book so far, along the bottom of the panel */
-      c.font = '12px Nunito, sans-serif'; c.fillStyle = '#5a5a52'; c.textAlign = 'center';
+      c.font = '15px Nunito, sans-serif'; c.fillStyle = '#5a5a52'; c.textAlign = 'center';
       c.fillText('Bark book', mid, PY + PH - 62);
       for (i = 0; i < IDS.length; i++) {
         c.save(); c.translate(sx + 22 + (i % 4) * ((sw - 44) / 3), PY + PH - 40 + Math.floor(i / 4) * 26); c.scale(0.9, 0.9); treeIcon(c, IDS[i], !!D.got[IDS[i]]); c.restore();
@@ -741,8 +741,8 @@
         } else {
           c.fillStyle = 'rgba(0,0,0,0.12)'; c.font = 'bold 28px Nunito, sans-serif'; c.fillText('?', x + w / 2, y + h / 2 + 10);
         }
-        c.fillStyle = '#4a4a44'; c.font = 'bold 12px Nunito, sans-serif';
-        c.fillText(D.got[id] ? TREES[id].name : '', x + w / 2, y + h + 16);
+        c.fillStyle = '#4a4a44'; c.font = 'bold 15px Nunito, sans-serif';
+        c.fillText(D.got[id] ? TREES[id].name : '', x + w / 2, y + h + 17, w + 12);
       }
     },
     bind: function () {

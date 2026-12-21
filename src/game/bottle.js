@@ -522,7 +522,7 @@
       c.fillStyle = '#7a5434'; c.fillRect(hx - 30, hy - 6, 60, 6);
       c.strokeStyle = '#d8c8a0'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx, hy + 22); c.stroke();
       drawCone(c, hx, hy + 22, 120, wo, Math.PI / 2);
-      c.fillStyle = '#5a4a34'; c.font = 'bold 13px Nunito, sans-serif'; c.textAlign = 'center';
+      c.fillStyle = '#5a4a34'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'center';
       c.fillText('weather cone', hx, CH - 50);
       /* the bowl of water, with a cone soaking in it */
       var bx = 330, by = CH - 70;

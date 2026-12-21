@@ -714,8 +714,8 @@
       var pos = function (q) { return mx + Math.min(1, q / 5) * mw; };
       c.fillStyle = 'rgba(90,170,70,0.55)'; c.fillRect(pos(2), my, pos(3) - pos(2), mh);
       if (tot > 0) { c.fillStyle = '#3a3a34'; c.fillRect(pos(r) - 2, my - 4, 4, mh + 8); }
-      c.font = '12px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
-      c.fillText('too green', mx, my + mh + 16); c.textAlign = 'right'; c.fillText('too brown', mx + mw, my + mh + 16);
+      c.font = '15px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
+      c.fillText('too green', mx, my + mh + 18); c.textAlign = 'right'; c.fillText('too brown', mx + mw, my + mh + 18);
       /* damp and air */
       c.textAlign = 'left'; c.font = 'bold 14px Nunito, sans-serif';
       c.fillStyle = this.damp(D) ? '#2a7aa8' : '#a87a3a'; c.fillText(this.damp(D) ? '\u25cf Damp' : '\u25cb Dry', mx, my + 74);

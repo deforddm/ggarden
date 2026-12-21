@@ -858,8 +858,8 @@
         c.save(); c.translate(PANEL.x + PANEL.w / 2 - 20, PANEL.y + 120); drawHead(c, v.bird, 2.3); c.restore();
         c.fillStyle = '#4a4a44'; c.textAlign = 'center'; c.font = 'bold 18px Nunito, sans-serif';
         c.fillText(BIRDS[v.bird].name, PANEL.x + PANEL.w / 2, PANEL.y + PANEL.h - 44);
-        c.font = '13px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
-        c.fillText(fid === 'cone' ? 'Better than any tool in the jar!' : 'A beak that works like ' + BIRDS[v.bird].like, PANEL.x + PANEL.w / 2, PANEL.y + PANEL.h - 22);
+        c.font = '15px Nunito, sans-serif'; c.fillStyle = '#5a5a52';
+        c.fillText(fid === 'cone' ? 'Better than any tool in the jar!' : 'A beak that works like ' + BIRDS[v.bird].like, PANEL.x + PANEL.w / 2, PANEL.y + PANEL.h - 20, PANEL.w - 12);
       } else {
         c.fillStyle = '#4a4a44'; c.textAlign = 'left'; c.font = 'bold 14px Nunito, sans-serif';
         c.fillText('What each tool got', PANEL.x + 14, PANEL.y + 24);
@@ -867,8 +867,8 @@
           var T = TOOLS[i], ry = PANEL.y + 48 + i * 46, n = v.tried[T.id];
           c.save(); c.translate(PANEL.x + 24, ry + 14); c.rotate(0.5); c.scale(0.55, 0.55);
           c.globalAlpha = n == null ? 0.4 : 1; drawTool(c, T.id); c.restore();
-          c.fillStyle = n == null ? '#9a9a90' : '#4a4a44'; c.font = 'bold 13px Nunito, sans-serif';
-          c.fillText(T.name, PANEL.x + 46, ry + 8);
+          c.fillStyle = n == null ? '#9a9a90' : '#4a4a44'; c.font = 'bold 15px Nunito, sans-serif';
+          c.fillText(T.name, PANEL.x + 46, ry + 9);
           c.fillStyle = 'rgba(0,0,0,0.08)'; c.fillRect(PANEL.x + 46, ry + 15, 150, 12);
           if (n != null) {
             c.fillStyle = f.best === T.id ? '#5aa84a' : '#e0a040';
