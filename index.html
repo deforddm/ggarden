@@ -1564,6 +1564,23 @@
       <footer><button class="btn primary grow" data-close="screen-cycles">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.147: plug, batteries or neither (src/game/appliances.js fills it) -->
+  <div class="panel hidden" id="screen-appliances">
+    <div class="sheet">
+      <header><h2>Plug, batteries or neither?</h2><button class="x" data-close="screen-appliances">&times;</button></header>
+      <div class="body">
+        <canvas id="ap-stage" width="600" height="400"></canvas>
+        <div id="ap-say"></div>
+        <div id="ap-guess" class="hidden"></div>
+        <div id="ap-pick" class="hidden"></div>
+        <div id="ap-acts"></div>
+        <div class="note" id="ap-note"></div>
+        <div class="favhead">Gadget shelf</div>
+        <ul id="ap-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-appliances">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2650,6 +2667,7 @@
   <script src="src/game/flowerdye.js"></script>
   <script src="src/game/shapechange.js"></script>
   <script src="src/game/cycles.js"></script>
+  <script src="src/game/appliances.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

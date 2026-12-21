@@ -2781,3 +2781,19 @@ ul.tips li{margin-bottom:3px}
 #cy-note{margin:0 2px 8px}
 #cy-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #cy-facts li{margin-bottom:4px}
+#ap-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f2ece0;-webkit-user-select:none;user-select:none}
+#ap-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ap-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ap-guess .btn{flex:1 1 30%}
+#ap-guess .btn.wide{flex:1 1 100%}
+#ap-guess .btn.half{flex:1 1 40%}
+#ap-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#ap-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ap-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#ap-pick .btn{flex:1 1 100%}
+#ap-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#ap-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ap-acts .btn{flex:1 1 0}
+#ap-note{margin:0 2px 8px}
+#ap-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#ap-facts li{margin-bottom:4px}

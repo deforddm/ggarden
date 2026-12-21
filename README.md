@@ -2675,6 +2675,18 @@ checks something happens.
   the harness instead of 202, and every station is worked out by frame
   262 instead of 337. The lists' answers and every spot are unchanged.
   Test: `tests19780/edgefast.js` (outside the repo).
+* **Plug, batteries or neither? (v1.147.0)** - `src/game/appliances.js`
+  (`GG.Appliances`, on `GG.pickTable`, save key and card `appliances`): a
+  table with a gadget shelf, in the garden's 74th table slot. Twelve
+  things, four each on the mains with a plug (kettle, washing machine,
+  hair dryer, iron), on batteries (torch, TV remote, remote-control car,
+  digital watch) and needing no electricity (candle, bicycle, reflective
+  jacket, kite); each day three, never all the same. The picture runs a
+  cable to a socket, slides batteries in, or shows a no-electricity sign.
+  Eight questions, one a day, and seven facts in the notebook under
+  Electricity. Facts from Oak National Academy (Electrical appliances),
+  UK Power Networks (Power Up, Using electricity safely) and BC Hydro
+  (Safety for kids). Test: `tests19790/appliances.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

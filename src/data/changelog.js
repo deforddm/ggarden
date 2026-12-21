@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.146.1';
+  GG.VERSION = '1.147.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.147.0', title: 'Plug, batteries or neither?',
+      lines: [
+        'A new table in the garden: the gadget shelf. Each day three things stand on it, one at a time: a kettle, a washing machine, a hair dryer, an iron, a torch, a TV remote, a remote-control car, a digital watch, a candle, a bicycle, a reflective jacket or a kite.',
+        'Say where each gets its electricity: from the mains, with a plug, from batteries, or not at all. Then watch a cable reach a socket, batteries slide in, or a sign say it needs none.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about electricity and staying safe with it. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.146.1', title: 'A smoother title, part six',
       lines: [
