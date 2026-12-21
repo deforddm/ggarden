@@ -24,6 +24,20 @@ const CACHE_NAME = 'guins-garden-v' + VERSION;
    start and end of lines, never anything inside a string or a regular
    expression, and keeps every line break where code was, so the code is
    exactly the same. If it cannot read a file it leaves that file as it is. */
+/* v1.129.1: and the spaces inside a line too, except where they are
+   needed: between two words (var x, return a, in, typeof), between two
+   pluses, two minuses or two slashes (a + +b, a - -b), and between a
+   number and a dot. A space before a comment is kept for the comment to
+   take. The words and signs the browser reads are the same; only the gaps
+   between them go (tests19450/tokens.js reads every script both ways). */
+var WORD = /[\w$\\\u0080-\uffff]/;
+function keep(pv, nx, nx2) {
+  if (!pv || nx === undefined || nx === '\n' || nx === '\r') return false;
+  if (nx === '/' && (nx2 === '/' || nx2 === '*')) return true;
+  if (WORD.test(pv) && WORD.test(nx)) return true;
+  if (pv === nx && (pv === '+' || pv === '-' || pv === '/')) return true;
+  return /[0-9]/.test(pv) && nx === '.';
+}
 function bare(src) {
   var out = [], i = 0, n = src.length, line = '';
   function nl() { line = line.replace(/[ \t]+$/, ''); if (line) out.push(line); line = ''; while (i < n && (src[i] === ' ' || src[i] === '\t')) i++; }
@@ -53,6 +67,11 @@ function bare(src) {
         j++; while (j < n && /[a-z]/.test(src[j])) j++;
         line += src.slice(i, j); i = j; continue;
       }
+    }
+    if (c === ' ' || c === '\t') {
+      j = i; while (j < n && (src[j] === ' ' || src[j] === '\t')) j++;
+      if (keep(line.charAt(line.length - 1), src[j], src[j + 1])) line += ' ';
+      i = j; continue;
     }
     line += c; i++;
   }

@@ -2306,6 +2306,13 @@ checks something happens.
   right, +1 for one question a day (nine). Card ids `rs-`, in the
   notebook's forces and magnets topic. Sources in the file (Oak National
   Academy). `tests19440/scales.js` (outside the repo).
+* **A smaller game, part nine (v1.129.1)** - `tests/build.js`: `bare()` now
+  also drops the spaces inside a line, keeping one only between two word
+  characters, between two `+`, two `-` or two `/`, between a digit and a
+  dot, and before a comment. dist/artifact.html 4.37 MB to 3.88 MB.
+  `tests19450/tokens.js` (outside the repo) tokenises every script with
+  acorn, the old way and the new, and finds the same tokens on the same
+  lines; `tests19151/distsame.js` still plays the same.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

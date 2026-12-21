@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.129.0';
+  GG.VERSION = '1.129.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.129.1', title: 'A smaller game, part nine',
+      lines: [
+        'The copy of the game that comes as one single file was getting close to the size it is meant to stay under.',
+        'It already left out the notes in the code. Now it leaves out the spaces inside each line too, wherever the computer does not need them, so it is about half a megabyte smaller. The game itself is exactly the same.'
+      ]
+    },
     {
       v: '1.129.0', title: 'Reading the scales',
       lines: [
