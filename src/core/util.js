@@ -1140,17 +1140,27 @@
      props change, or half a second has gone by, and only the tables within
      160 px of the screen (200 below) are asked. The ones with no spot yet
      are still asked each frame, just as before. */
-  var CT = { props: null, stamp: -1, n: -1, t: 0, xs: [], ys: [] };
-  GG.collectTables = function (list, cam) {
-    var L = GG.STATIONS, n = L.length, W = GG.World, i, T, s, x;
+  /* v1.167.1: the same list of where they stand also spares asking every
+     table, every frame, whether she is near enough to it for its button
+     (GG.tablesKnown, used by updateWorld). Looked at again on a new frame
+     number at most every 30 frames, rather than every 30 calls, now that
+     two things use it. */
+  var CT = { props: null, stamp: -1, n: -1, f: -1, xs: [], ys: [] };
+  GG.tablesKnown = function () {
+    var L = GG.STATIONS, n = L.length, W = GG.World, i, T, s, f = GG.frameNo | 0;
     var st = GG.stationStamp(n), pr = W && W.props;
-    if (CT.props !== pr || CT.stamp !== st || CT.n !== n || --CT.t < 0) {
-      CT.props = pr; CT.stamp = st; CT.n = n; CT.t = 30;
+    if (CT.props !== pr || CT.stamp !== st || CT.n !== n || f - CT.f >= 30 || f < CT.f) {
+      CT.props = pr; CT.stamp = st; CT.n = n; CT.f = f;
       for (i = 0; i < n; i++) {
         T = GG[L[i]]; s = T && T.spot ? T.spot() : null;
         CT.xs[i] = s ? s.x : NaN; CT.ys[i] = s ? s.y : NaN;
       }
     }
+    return CT;
+  };
+  GG.collectTables = function (list, cam) {
+    var L = GG.STATIONS, n = L.length, i, T, x;
+    GG.tablesKnown();
     var x0 = cam.x - 160, x1 = cam.x + GG.view.w + 160, y0 = cam.y - 160, y1 = cam.y + GG.view.h + 200;
     for (i = 0; i < n; i++) {
       x = CT.xs[i];

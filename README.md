@@ -3169,6 +3169,15 @@ checks something happens.
   questions, one a day, and nine facts in the notebook under Animals.
   Facts from Nemours KidsHealth's pages for kids on the heart, the lungs,
   the brain and the skin. Test: `tests20200/organs.js` (outside the repo).
+* **Less to do each frame, part three (v1.167.1)** - `src/core/util.js`
+  `GG.tablesKnown()` keeps where every table stands (looked at again when
+  `GG.stationStamp` or the props change, or 30 frames on, by
+  `GG.frameNo`), and `GG.collectTables` and the table loop in
+  `updateWorld` share it: a table more than 120 px from her either way is
+  not asked whether she is near (each reaches 50 px to the side and about
+  55 below). Test: `tests20210/nearask.js` (outside the repo; two worlds
+  from a fresh start with jumps to every table's front and round its edge:
+  the same button every frame and the same tables drawn).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.167.0';
+  GG.VERSION = '1.167.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.167.1', title: 'Less to do each frame, part three',
+      lines: [
+        'Many times a second, the game used to ask all ninety-five things to do whether she was standing close enough to one to show its button. Now it only asks the ones that are near her, using the same list of where they all stand as in the last update. The buttons come up exactly as before.'
+      ]
+    },
     {
       v: '1.167.0', title: 'Which organ?',
       lines: [

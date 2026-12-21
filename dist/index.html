@@ -5030,17 +5030,22 @@ stampF=f===undefined?-1:f;
 return GG.spotRuns*STAMP_IDS+stampPre[n];
 };
 GG.stampFresh=function(){stampF=-1;};
-var CT={props:null,stamp:-1,n:-1,t:0,xs:[],ys:[]};
-GG.collectTables=function(list,cam){
-var L=GG.STATIONS,n=L.length,W=GG.World,i,T,s,x;
+var CT={props:null,stamp:-1,n:-1,f:-1,xs:[],ys:[]};
+GG.tablesKnown=function(){
+var L=GG.STATIONS,n=L.length,W=GG.World,i,T,s,f=GG.frameNo|0;
 var st=GG.stationStamp(n),pr=W&&W.props;
-if(CT.props!==pr||CT.stamp!==st||CT.n!==n||--CT.t<0){
-CT.props=pr;CT.stamp=st;CT.n=n;CT.t=30;
+if(CT.props!==pr||CT.stamp!==st||CT.n!==n||f-CT.f>=30||f<CT.f){
+CT.props=pr;CT.stamp=st;CT.n=n;CT.f=f;
 for(i=0;i<n;i++){
 T=GG[L[i]];s=T&&T.spot?T.spot():null;
 CT.xs[i]=s?s.x:NaN;CT.ys[i]=s?s.y:NaN;
 }
 }
+return CT;
+};
+GG.collectTables=function(list,cam){
+var L=GG.STATIONS,n=L.length,i,T,x;
+GG.tablesKnown();
 var x0=cam.x-160,x1=cam.x+GG.view.w+160,y0=cam.y-160,y1=cam.y+GG.view.h+200;
 for(i=0;i<n;i++){
 x=CT.xs[i];
@@ -6561,8 +6566,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.167.0';
+GG.VERSION='1.167.1';
 GG.CHANGELOG=[
+{
+v:'1.167.1',title:'Less to do each frame, part three',
+lines:[
+'Many times a second, the game used to ask all ninety-five things to do whether she was standing close enough to one to show its button. Now it only asks the ones that are near her, using the same list of where they all stand as in the last update. The buttons come up exactly as before.'
+]
+},
 {
 v:'1.167.0',title:'Which organ?',
 lines:[
@@ -97923,7 +97934,9 @@ if(featherAt){pickable=null;yardAt=null;}
 var tableAt=null,tableK=null;
 if(!featherAt&&!gallAt&&!cloudAt&&!evgAt&&!lichAt&&!pelAt&&!camAt&&!winterAt&&!ringAt&&!towerAt&&!nestAt&&!shadowAt&&!holeAt&&!depthAt&&!bathAt&&!sledAt&&!owlAt&&!coneAt&&!brushAt&&!iceAt&&!feedAt&&!driftAt&&!leafAt&&!rockAt&&!tracksAt&&!dipAt&&!underAt&&!hotelAt&&!sheetAt&&!bedAt&&!scope&&!board&&!fishing&&!atDoor&&!atCave&&!lookAt&&
 !GG.Friends.busy&&!GG.Friends.riding){
+var stKn=GG.tablesKnown?GG.tablesKnown():null,stX;
 for(var stn=0;stn<GG.STATIONS.length&&!tableAt;stn++){
+if(stKn&&(stX=stKn.xs[stn])===stX&&(Math.abs(P.x-stX)>120||Math.abs(P.y-stKn.ys[stn])>120))continue;
 var stK=GG.STATIONS[stn],stT=GG[stK],stAt=stT?stT.near(P):null;
 if(stAt&&GG.Critters.catchableNear(P,34))stAt=null;
 if(stAt&&pickable&&pickable===GG.Orchard.wanted)stAt=null;

@@ -610,7 +610,11 @@
     var tableAt = null, tableK = null;
     if (!featherAt && !gallAt && !cloudAt && !evgAt && !lichAt && !pelAt && !camAt && !winterAt && !ringAt && !towerAt && !nestAt && !shadowAt && !holeAt && !depthAt && !bathAt && !sledAt && !owlAt && !coneAt && !brushAt && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
       !GG.Friends.busy && !GG.Friends.riding) {
+      /* v1.167.1: a table that stands well away from her (each reaches 50 px
+         to the side and about 55 below) is not asked; see GG.tablesKnown */
+      var stKn = GG.tablesKnown ? GG.tablesKnown() : null, stX;
       for (var stn = 0; stn < GG.STATIONS.length && !tableAt; stn++) {
+        if (stKn && (stX = stKn.xs[stn]) === stX && (Math.abs(P.x - stX) > 120 || Math.abs(P.y - stKn.ys[stn]) > 120)) continue;
         var stK = GG.STATIONS[stn], stT = GG[stK], stAt = stT ? stT.near(P) : null;
         if (stAt && GG.Critters.catchableNear(P, 34)) stAt = null;
         if (stAt && pickable && pickable === GG.Orchard.wanted) stAt = null;
