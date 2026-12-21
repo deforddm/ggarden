@@ -313,15 +313,7 @@
       if (this._ticks < 45) { this._ticks++; return; }
       var D = this.peek();
       if (D && (D.hinted || D.n > 0)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('It is cold enough for ice art! There is a little table with a tin on it in the meadow. Go and make an ice suncatcher.', 6000);
+      GG.hintNear(this, dt, HINT, 'It is cold enough for ice art! There is a little table with a tin on it in the meadow. Go and make an ice suncatcher.', 6000);
     },
 
     /* ---------- in the world ---------- */

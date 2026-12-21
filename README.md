@@ -3030,6 +3030,16 @@ checks something happens.
   and space. Facts from National Geographic Education's encyclopedia
   entries on the crust, the mantle and the core. Test:
   `tests20080/earthlayers.js` (outside the repo).
+* **A smaller game, part fourteen (v1.161.1)** - `src/core/util.js`:
+  three blocks that the older tables each wrote out are shared:
+  `GG.spotOthers` (the other things a table keeps clear of, in the same
+  order and at the same distances, times the table's own share, with the
+  seed tower's 400 px where a table asked for it; 17 tables),
+  `GG.wetNear` (the pond and the water round a spot; 17) and
+  `GG.hintNear` (the first-time hint when she comes near; 18). 29 KB less
+  source, 21 KB less in the single-file copy. Every table in the same
+  place, with the same plants under it, on three worlds, and every hint
+  the same. Test: `tests20090/smaller15.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

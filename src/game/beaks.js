@@ -479,23 +479,7 @@
       var key = at(ice) + '|' + at(st) + '|' + at(cp);
       if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(3); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
-      var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
-      add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
-      add(GG.Shadow && GG.Shadow.where ? GG.Shadow.where() : null, 320);
-      add(GG.SeedTower && GG.SeedTower.where ? GG.SeedTower.where() : null, 320);
-      add(GG.WinterPlans && GG.WinterPlans.where ? GG.WinterPlans.where() : null, 320);
-      add(GG.TrailCam && GG.TrailCam.where ? GG.TrailCam.where() : null, 320);
-      add(GG.Clouds && GG.Clouds.spot ? GG.Clouds.spot() : null, 360);
-      add(GG.Galls && GG.Galls.spot ? GG.Galls.spot() : null, 320);
-      add(GG.Lichens && GG.Lichens.spot ? GG.Lichens.spot() : null, 260);
-      add(GG.Pellets && GG.Pellets.spot ? GG.Pellets.spot() : null, 260);
-      add(ice, 320);
-      add(st, 320);
-      add(cp, 320);
-      if (W.BIRDTOWN) add({ x: W.BIRDTOWN.cx, y: W.BIRDTOWN.cy }, 480);
-      add(W.DOOR, 300);
-      var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
-      for (i = 0; i < holes.length; i++) add(holes[i], 220);
+      GG.spotOthers(others, [ice, st, cp], 1, W);
       var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1] && !found; k++) {
@@ -513,10 +497,7 @@
         if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 40, 20, 14, 54, 80, 90, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 22) || W.blocked(x, y + 30, 12)) continue;
-        var E = W.pond, wet = false;
-        if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) continue; }
-        for (i = 0; i < 12 && !wet; i++) { var a2 = i * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) wet = true; }
-        if (wet) continue;
+        if (GG.wetNear(W, x, y)) continue;
         found = { x: x, y: y }; under = un;
       }
       this._spotProps = W.props; this._spotKey = key;
@@ -551,15 +532,7 @@
       if (this._ticks < WAIT) { this._ticks++; return; }
       var D = this.peek();
       if (D && (D.hinted || D.rounds > 0 || (D.got && Object.keys(D.got).length))) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('Someone has laid a picnic table with bird food and a jar of kitchen tools. Which tool works like which bird\u2019s beak? Go and find out!', 6000);
+      GG.hintNear(this, dt, HINT, 'Someone has laid a picnic table with bird food and a jar of kitchen tools. Which tool works like which bird\u2019s beak? Go and find out!', 6000);
     },
 
     /* ---------- in the world ---------- */

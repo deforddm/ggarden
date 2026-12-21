@@ -135,15 +135,7 @@
       if (!GG.World) return;
       var D = this.peek();
       if (D && (D.hinted || D.n > 0)) return;
-      this._hintT -= dt;
-      if (this._hintT > 0) return;
-      this._hintT = 1;
-      var s = this.spot(), P = GG.Player;
-      if (!s || !P || Math.abs(P.x - s.x) > HINT || Math.abs(P.y - s.y) > HINT || Math.hypot(P.x - s.x, P.y - s.y) > HINT) return;
-      if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
-      this.data().hinted = true;
-      GG.Save.save();
-      GG.UI.toast('That big boulder is covered in lichens, and someone has left a hand lens beside it. Go and have a close look!', 6000);
+      GG.hintNear(this, dt, HINT, 'That big boulder is covered in lichens, and someone has left a hand lens beside it. Go and have a close look!', 6000);
     },
 
     /* ---------- in the world ---------- */

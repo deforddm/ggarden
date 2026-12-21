@@ -4209,6 +4209,41 @@ if(ox*ox+oy*oy<others[i][2]*others[i][2])return false;
 }
 return true;
 };
+GG.spotOthers=function(others,olds,m,W,tower){
+var add=function(o,r){if(o)others.push([o.x,o.y,r*m]);},i;
+add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
+add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
+add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,tower||320);
+add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
+add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
+add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
+add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
+add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
+add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
+for(i=0;i<olds.length;i++)add(olds[i],320);
+if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
+add(W.DOOR,300);
+var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
+for(i=0;i<holes.length;i++)add(holes[i],220);
+return others;
+};
+GG.wetNear=function(W,x,y){
+var E=W.pond;
+if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)return true;}
+for(var i=0;i<12;i++){var a2=i*(Math.PI*2)/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))return true;}
+return false;
+};
+GG.hintNear=function(T,dt,R,text,ms){
+T._hintT-=dt;
+if(T._hintT>0)return;
+T._hintT=1;
+var s=T.spot(),P=GG.Player;
+if(!s||!P||Math.abs(P.x-s.x)>R||Math.abs(P.y-s.y)>R||Math.hypot(P.x-s.x,P.y-s.y)>R)return;
+if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
+T.data().hinted=true;
+GG.Save.save();
+GG.UI.toast(text,ms);
+};
 GG.slotHit=function(S,x,y,m,top){
 for(var i=0;i<S.length;i++){
 var sl=S[i];
@@ -6321,8 +6356,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.161.0';
+GG.VERSION='1.161.1';
 GG.CHANGELOG=[
+{
+v:'1.161.1',title:'A smaller game, part fourteen',
+lines:[
+'Eighteen of the older tables each had their own copy of the same three jobs: working out what to keep clear of, checking for water nearby, and giving their first hint. Now they share one copy of each, so the game is a little smaller to download. Every table stands just where it did, and says just what it did.'
+]
+},
 {
 v:'1.161.0',title:'Inside the Earth',
 lines:[
@@ -55206,15 +55247,7 @@ update:function(dt){
 if(!GG.World)return;
 var D=this.peek();
 if(D&&(D.hinted||D.n>0))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('That big boulder is covered in lichens, and someone has left a hand lens beside it. Go and have a close look!',6000);
+GG.hintNear(this,dt,HINT,'That big boulder is covered in lichens, and someone has left a hand lens beside it. Go and have a close look!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -56845,15 +56878,7 @@ update:function(dt){
 if(!GG.World||!this.season())return;
 var D=this.peek();
 if(D&&(D.hinted||D.n>0))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Some old goldenrod stalks in the meadow have round brown lumps on them. They are galls, and each one has a story. Go and be a gall detective!',6000);
+GG.hintNear(this,dt,HINT,'Some old goldenrod stalks in the meadow have round brown lumps on them. They are galls, and each one has a story. Go and be a gall detective!',6000);
 },
 collect:function(list,cam){
 if(!this.season())return;
@@ -58101,15 +58126,7 @@ if(!GG.World||!this.season())return;
 if(this._ticks<45){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.n>0))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('It is cold enough for ice art! There is a little table with a tin on it in the meadow. Go and make an ice suncatcher.',6000);
+GG.hintNear(this,dt,HINT,'It is cold enough for ice art! There is a little table with a tin on it in the meadow. Go and make an ice suncatcher.',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -58551,21 +58568,7 @@ var ice=GG.IceArt&&GG.IceArt.spot?GG.IceArt.spot():null;
 var key=ice?Math.round(ice.x)+','+Math.round(ice.y):'';
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(1);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-add(ice,320);
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,[ice],1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,tree=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -58596,10 +58599,7 @@ if(!LOWOK[q.type]&&q.x>x-44&&q.x<x+44&&q.y>y-70&&q.y<y+80){bad=true;break;}
 }
 if(bad||!tr)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,18)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;tree=tr.p;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -59291,22 +59291,7 @@ var ice=GG.IceArt&&GG.IceArt.spot?GG.IceArt.spot():null,st=GG.Stash&&GG.Stash.sp
 var key=(ice?Math.round(ice.x)+','+Math.round(ice.y):'')+'|'+(st?Math.round(st.x)+','+Math.round(st.y):'');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(2);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-add(ice,320);
-add(st,320);
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,[ice,st],1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1000),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -59324,10 +59309,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,40,20,14,54,80,90,un))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,22)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -59366,15 +59348,7 @@ this._upT-=dt;
 if(this._upT<=0){this._upT=2;this.advance();}
 var D=this.peek();
 if(D&&(D.hinted||D.n>0||D.cday!=null))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('There is a compost bin near the house, with a caddy of kitchen scraps beside it. Go and see what belongs in the heap!',6000);
+GG.hintNear(this,dt,HINT,'There is a compost bin near the house, with a caddy of kitchen scraps beside it. Go and see what belongs in the heap!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -60094,23 +60068,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=at(ice)+'|'+at(st)+'|'+at(cp);
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(3);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-add(ice,320);
-add(st,320);
-add(cp,320);
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,[ice,st,cp],1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -60128,10 +60086,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,40,20,14,54,80,90,un))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,22)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -60166,15 +60121,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.rounds>0||(D.got&&Object.keys(D.got).length)))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Someone has laid a picnic table with bird food and a jar of kitchen tools. Which tool works like which bird\u2019s beak? Go and find out!',6000);
+GG.hintNear(this,dt,HINT,'Someone has laid a picnic table with bird food and a jar of kitchen tools. Which tool works like which bird\u2019s beak? Go and find out!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -60739,24 +60686,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=at(ice)+'|'+at(st)+'|'+at(cp)+'|'+at(bk2);
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(4);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-add(ice,320);
-add(st,320);
-add(cp,320);
-add(bk2,320);
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,[ice,st,cp,bk2],1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,tree=null,RB=GG.ringBioKnown(W),bkn;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -60787,10 +60717,7 @@ if(!LOWOK[q.type]&&q.x>x-44&&q.x<x+44&&q.y>y-70&&q.y<y+80){bad=true;break;}
 }
 if(bad||!tr)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,18)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;tree=tr.p;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -60825,15 +60752,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days>0||(D.got&&Object.keys(D.got).length)))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('By a tree near the house there is a crate with paper and crayons. Rub the crayon over the paper to see the pattern of the bark, then work out which tree it is!',6000);
+GG.hintNear(this,dt,HINT,'By a tree near the house there is a crate with paper and crayons. Rub the crayon over the paper to see the pattern of the bark, then work out which tree it is!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -61353,25 +61272,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=at(ice)+'|'+at(st)+'|'+at(cp)+'|'+at(bk2)+'|'+at(bx);
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(5);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-add(ice,320);
-add(st,320);
-add(cp,320);
-add(bk2,320);
-add(bx,320);
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,[ice,st,cp,bk2,bx],1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -61389,10 +61290,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,30,16,14,44,70,80,un))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,18)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -61958,21 +61856,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(6);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -61990,10 +61874,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,24,16,14,40,60,80,un))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -62025,15 +61906,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days>0||(D.got&&Object.keys(D.got).length)))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a wind watch post with a flag and a weather vane. Look at the smoke, the flag and the trees, and work out how strong the wind is!',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a wind watch post with a flag and a weather vane. Look at the smoke, the flag and the trees, and work out how strong the wind is!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -62414,21 +62287,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(7);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -62446,10 +62305,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,28,16,14,44,50,80,un))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,18)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -62487,15 +62343,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days>0||D.cur||(D.got&&Object.keys(D.got).length)))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a little table with a microscope and a clump of moss. Tiny animals live in moss: come and look for them!',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a little table with a microscope and a clump of moss. Tiny animals live in moss: come and look for them!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -63034,21 +62882,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(8);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,1,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -63066,10 +62900,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,24,16,14,40,56,80,un))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -63107,15 +62938,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days>0||D.cur||D.grown))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a little plant stand with a jar on it. Plant a bean, and watch it grow a little more every day!',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a little plant stand with a jar on it. Plant a bean, and watch it grow a little more every day!',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -63544,21 +63367,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(9);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*0.72]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,0.72,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -63576,10 +63385,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,24,16,14,40,56,80,un,TALL))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -63619,15 +63425,7 @@ if(T&&(T.rain||T.snow))this._wetAt=now();
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days>0||D.cur||D.made))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a bench with a bowl, a bottle and some pine cones. Can you get a pine cone into the bottle?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a bench with a bowl, a bottle and some pine cones. Can you get a pine cone into the bottle?',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -64075,21 +63873,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(10);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*0.72]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,0.72,W);
 var BS=80,bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -64107,10 +63891,7 @@ var un=[];
 if(!bad&&!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,24,16,14,40,56,80,un,TALL))bad=true;
 if(bad)continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -64147,15 +63928,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days>0))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a little table with a glass prism on it. On a sunny day, can you make a rainbow?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a little table with a glass prism on it. On a sunny day, can you make a rainbow?',6000);
 },
 collect:function(list,cam){
 var s=this.spot();
@@ -64492,21 +64265,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(11);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*0.6]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,0.6,W);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -64521,10 +64280,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,24,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -64560,15 +64316,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.made))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a bowl of water with a needle and a magnet beside it. Can you make a compass?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a bowl of water with a needle and a magnet beside it. Can you make a compass?',6000);
 },
 places:function(){
 var s=this.spot(),W=GG.World,out=[];
@@ -64961,21 +64709,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(12);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*0.5]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,0.5,W);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -64990,10 +64724,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,26,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -65030,15 +64761,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there are five glass bottles and a jug of water on a table. Can you make them play a tune?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there are five glass bottles and a jug of water on a table. Can you make them play a tune?',6000);
 },
 mode:function(){
 var D=this.peek();
@@ -65538,21 +65261,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(13);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*0.55]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,0.55,W);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -65567,10 +65276,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,26,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -65602,15 +65308,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a tray called a choice box. Can you find out what pill bugs like?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a tray called a choice box. Can you find out what pill bugs like?',6000);
 },
 test:function(){
 var D=this.peek();
@@ -66019,21 +65717,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(14);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*FAR]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,FAR,W);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -66048,10 +65732,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,26,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -66087,15 +65768,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.days||D.set))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a table with mushrooms from the shop. Can you make a spore print?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a table with mushrooms from the shop. Can you make a spore print?',6000);
 },
 kind:function(){
 var S=this.waiting();
@@ -66625,21 +66298,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(15);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*FAR]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,320);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,FAR,W);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTS={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -66654,10 +66313,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTS,UNDER,LOWOK,26,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -66693,15 +66349,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.jars||D.jar))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a potting table with a glass jar and three buckets of soil. What is soil made of?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a potting table with a glass jar and three buckets of soil. What is soil made of?',6000);
 },
 settled:function(e){return[1,clamp01(e/SILT),clamp01(e/CLAY)];},
 marks:function(P){return P.mix.map(function(m){return Math.round(m*MARKS/100);});},
@@ -67173,21 +66821,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(16);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*FAR]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,400);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,FAR,W,400);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTP={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -67202,10 +66836,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTP,UNDER,LOWOK,26,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -67240,15 +66871,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.races||D.race))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a tray of ice cubes and three shakers: salt, sugar and sand. Which one melts ice fastest?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a tray of ice cubes and three shakers: salt, sugar and sand. Which one melts ice fastest?',6000);
 },
 question:function(){
 var D=this.data();
@@ -67719,21 +67342,7 @@ var at=function(o){return o?Math.round(o.x)+','+Math.round(o.y):'';};
 var key=olds.map(at).join('|');
 if(this._spotProps===W.props&&this._spot!==undefined&&this._spotKey===key){this._spotStamp=GG.stationStamp(17);return this._spot;}
 var S=(GG.Yard&&GG.Yard.SLOTS)||[],i,others=[];
-var add=function(o,r){if(o)others.push([o.x,o.y,r*FAR]);};
-add(GG.SnowDepth&&GG.SnowDepth.where?GG.SnowDepth.where():null,320);
-add(GG.Shadow&&GG.Shadow.where?GG.Shadow.where():null,320);
-add(GG.SeedTower&&GG.SeedTower.where?GG.SeedTower.where():null,400);
-add(GG.WinterPlans&&GG.WinterPlans.where?GG.WinterPlans.where():null,320);
-add(GG.TrailCam&&GG.TrailCam.where?GG.TrailCam.where():null,320);
-add(GG.Clouds&&GG.Clouds.spot?GG.Clouds.spot():null,360);
-add(GG.Galls&&GG.Galls.spot?GG.Galls.spot():null,320);
-add(GG.Lichens&&GG.Lichens.spot?GG.Lichens.spot():null,260);
-add(GG.Pellets&&GG.Pellets.spot?GG.Pellets.spot():null,260);
-olds.forEach(function(o){add(o,320);});
-if(W.BIRDTOWN)add({x:W.BIRDTOWN.cx,y:W.BIRDTOWN.cy},480);
-add(W.DOOR,300);
-var holes=GG.UnderSnow&&GG.UnderSnow.holes?GG.UnderSnow.holes():[];
-for(i=0;i<holes.length;i++)add(holes[i],220);
+GG.spotOthers(others,olds,FAR,W,400);
 var bins=GG.houseBins(W),NF=GG.houseSolid(W),SPOTP={trackMud:1,rockSpot:1,leafSpot:1,mothSheet:1,beeHotel:1,dipDeck:1,telescope:1,bed:1,noticeboard:1,sign:1,nestBox:1,feederPole:1,birdBath:1};
 var cand=GG.houseRing(),span=GG.ringSpan(cand,360,1100),found=null,under=null,RB=GG.ringBioKnown(W),bk;
 for(var k=span[0];k<span[1]&&!found;k++){
@@ -67748,10 +67357,7 @@ if(!OKB[bm])continue;
 var un=[];
 if(!GG.propsClear(bins,x,y,SPOTP,UNDER,LOWOK,26,16,14,40,56,80,un,TALL))continue;
 if(W.isWater(x,y)||W.isWater(x,y+30)||W.blocked(x,y,16)||W.blocked(x,y+30,12))continue;
-var E=W.pond,wet=false;
-if(E){var ex=(x-E.cx)/(E.rx+160),ey=(y+30-E.cy)/(E.ry+160);if(ex*ex+ey*ey<1)continue;}
-for(i=0;i<12&&!wet;i++){var a2=i*TAU/12;if(W.isWater(x+Math.cos(a2)*110,y+30+Math.sin(a2)*80))wet=true;}
-if(wet)continue;
+if(GG.wetNear(W,x,y))continue;
 found={x:x,y:y};under=un;
 }
 this._spotProps=W.props;this._spotKey=key;
@@ -67785,15 +67391,7 @@ if(!GG.World)return;
 if(this._ticks<WAIT){this._ticks++;return;}
 var D=this.peek();
 if(D&&(D.hinted||D.dips))return;
-this._hintT-=dt;
-if(this._hintT>0)return;
-this._hintT=1;
-var s=this.spot(),P=GG.Player;
-if(!s||!P||Math.abs(P.x-s.x)>HINT||Math.abs(P.y-s.y)>HINT||Math.hypot(P.x-s.x,P.y-s.y)>HINT)return;
-if(GG.UI.anyOpen()||(GG.UI.toastBusy&&GG.UI.toastBusy()))return;
-this.data().hinted=true;
-GG.Save.save();
-GG.UI.toast('Near the house there is a bucket of icy water and a blubber glove. How do seals and whales keep warm in the icy sea?',6000);
+GG.hintNear(this,dt,HINT,'Near the house there is a bucket of icy water and a blubber glove. How do seals and whales keep warm in the icy sea?',6000);
 },
 question:function(){
 var D=this.data();

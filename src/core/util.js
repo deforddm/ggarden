@@ -206,6 +206,55 @@
     }
     return true;
   };
+  /* v1.161.1: the other things the tables round the house keep clear of,
+     shared (seventeen of them each listed the very same ones): the snow
+     depth stick, the shadow stick, the seed tower (tower, if given, is the
+     room it asks: 400 for a table that would hide behind it, else 320), the
+     winter plans, the trail camera, the cloud blanket, the galls, the
+     lichen stone, the owl pellets, the tables before it (olds), the bird
+     town, the door and the holes under the snow; each as far as it always
+     was, times m. Pushed onto others in the same order as before */
+  GG.spotOthers = function (others, olds, m, W, tower) {
+    var add = function (o, r) { if (o) others.push([o.x, o.y, r * m]); }, i;
+    add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
+    add(GG.Shadow && GG.Shadow.where ? GG.Shadow.where() : null, 320);
+    add(GG.SeedTower && GG.SeedTower.where ? GG.SeedTower.where() : null, tower || 320);
+    add(GG.WinterPlans && GG.WinterPlans.where ? GG.WinterPlans.where() : null, 320);
+    add(GG.TrailCam && GG.TrailCam.where ? GG.TrailCam.where() : null, 320);
+    add(GG.Clouds && GG.Clouds.spot ? GG.Clouds.spot() : null, 360);
+    add(GG.Galls && GG.Galls.spot ? GG.Galls.spot() : null, 320);
+    add(GG.Lichens && GG.Lichens.spot ? GG.Lichens.spot() : null, 260);
+    add(GG.Pellets && GG.Pellets.spot ? GG.Pellets.spot() : null, 260);
+    for (i = 0; i < olds.length; i++) add(olds[i], 320);
+    if (W.BIRDTOWN) add({ x: W.BIRDTOWN.cx, y: W.BIRDTOWN.cy }, 480);
+    add(W.DOOR, 300);
+    var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
+    for (i = 0; i < holes.length; i++) add(holes[i], 220);
+    return others;
+  };
+  /* v1.161.1: true if water is too near a spot for a table (the pond with
+     room round it, or any water 110 px either side or 80 px above or below
+     the front of the table), shared by the tables that each checked it */
+  GG.wetNear = function (W, x, y) {
+    var E = W.pond;
+    if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) return true; }
+    for (var i = 0; i < 12; i++) { var a2 = i * (Math.PI * 2) / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return true; }
+    return false;
+  };
+  /* v1.161.1: a table's hint, the first time she comes near it: once a
+     second at most, and only with nothing open and no other message
+     showing. Shared by the eighteen tables that each had it */
+  GG.hintNear = function (T, dt, R, text, ms) {
+    T._hintT -= dt;
+    if (T._hintT > 0) return;
+    T._hintT = 1;
+    var s = T.spot(), P = GG.Player;
+    if (!s || !P || Math.abs(P.x - s.x) > R || Math.abs(P.y - s.y) > R || Math.hypot(P.x - s.x, P.y - s.y) > R) return;
+    if (GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+    T.data().hinted = true;
+    GG.Save.save();
+    GG.UI.toast(text, ms);
+  };
   GG.slotHit = function (S, x, y, m, top) {
     for (var i = 0; i < S.length; i++) {
       var sl = S[i];

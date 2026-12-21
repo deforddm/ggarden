@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.161.0';
+  GG.VERSION = '1.161.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.161.1', title: 'A smaller game, part fourteen',
+      lines: [
+        'Eighteen of the older tables each had their own copy of the same three jobs: working out what to keep clear of, checking for water nearby, and giving their first hint. Now they share one copy of each, so the game is a little smaller to download. Every table stands just where it did, and says just what it did.'
+      ]
+    },
     {
       v: '1.161.0', title: 'Inside the Earth',
       lines: [

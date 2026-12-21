@@ -276,25 +276,7 @@
       var key = at(ice) + '|' + at(st) + '|' + at(cp) + '|' + at(bk2) + '|' + at(bx);
       if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(5); return this._spot; }
       var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
-      var add = function (o, r) { if (o) others.push([o.x, o.y, r]); };
-      add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
-      add(GG.Shadow && GG.Shadow.where ? GG.Shadow.where() : null, 320);
-      add(GG.SeedTower && GG.SeedTower.where ? GG.SeedTower.where() : null, 320);
-      add(GG.WinterPlans && GG.WinterPlans.where ? GG.WinterPlans.where() : null, 320);
-      add(GG.TrailCam && GG.TrailCam.where ? GG.TrailCam.where() : null, 320);
-      add(GG.Clouds && GG.Clouds.spot ? GG.Clouds.spot() : null, 360);
-      add(GG.Galls && GG.Galls.spot ? GG.Galls.spot() : null, 320);
-      add(GG.Lichens && GG.Lichens.spot ? GG.Lichens.spot() : null, 260);
-      add(GG.Pellets && GG.Pellets.spot ? GG.Pellets.spot() : null, 260);
-      add(ice, 320);
-      add(st, 320);
-      add(cp, 320);
-      add(bk2, 320);
-      add(bx, 320);
-      if (W.BIRDTOWN) add({ x: W.BIRDTOWN.cx, y: W.BIRDTOWN.cy }, 480);
-      add(W.DOOR, 300);
-      var holes = GG.UnderSnow && GG.UnderSnow.holes ? GG.UnderSnow.holes() : [];
-      for (i = 0; i < holes.length; i++) add(holes[i], 220);
+      GG.spotOthers(others, [ice, st, cp, bk2, bx], 1, W);
       var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
       var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
       for (var k = span[0]; k < span[1] && !found; k++) {
@@ -312,10 +294,7 @@
         if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 30, 16, 14, 44, 70, 80, un)) bad = true;
         if (bad) continue;
         if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 18) || W.blocked(x, y + 30, 12)) continue;
-        var E = W.pond, wet = false;
-        if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) continue; }
-        for (i = 0; i < 12 && !wet; i++) { var a2 = i * TAU / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) wet = true; }
-        if (wet) continue;
+        if (GG.wetNear(W, x, y)) continue;
         found = { x: x, y: y }; under = un;
       }
       this._spotProps = W.props; this._spotKey = key;
