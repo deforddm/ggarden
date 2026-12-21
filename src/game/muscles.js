@@ -278,11 +278,13 @@
         c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
         c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
         c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-14, -18, 28, 4);
-        c.strokeStyle = BONE; c.lineCap = 'round'; c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(-10, -20); c.lineTo(4, -22); c.lineTo(10, -36); c.stroke(); c.lineCap = 'butt';
-        c.fillStyle = '#d8483a'; ell(c, -2, -25, 6, 3, -0.3);
-        c.fillStyle = '#f0c8a0'; ell(c, 11, -38, 2.6, 2.6);
+        /* (v1.149.1) a stand, and a bigger arm: the upper arm along, the forearm up, the red biceps bulging on top */
+        c.fillStyle = '#8a6440'; c.fillRect(-16, -18, 32, 4); c.fillRect(-15, -30, 3, 12);
+        c.lineCap = 'round';
+        c.strokeStyle = EDGE; c.lineWidth = 6; c.beginPath(); c.moveTo(-13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke();
+        c.strokeStyle = BONE; c.lineWidth = 4; c.beginPath(); c.moveTo(-13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke(); c.lineCap = 'butt';
+        c.fillStyle = '#d8483a'; ell(c, -3, -34, 8, 4.2, 0.05);
+        c.fillStyle = '#f0c8a0'; ell(c, 12, -49, 3.4, 3.4);
       }
       this._spr = cv;
       return cv;

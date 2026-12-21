@@ -6113,7 +6113,7 @@ return[a,lo];
 };
 var FLORA_T={flower:1,grassTuft:1,clover:1};
 GG.houseBins=function(W,wide){
-var c=wide===2?W._houseBinsW2:wide?W._houseBinsW:W._houseBins,far=wide===2?3540:wide?2040:1400;
+var c=wide===2?W._houseBinsW2:wide?W._houseBinsW:W._houseBins,far=wide===2?4500:wide?2040:1400;
 if(c&&c.props===W.props&&c.n===W.props.length)return c.bins;
 var H=W.HOUSE,BS=80,bins=new Map(),P=W.props,abs=Math.abs,floor=Math.floor;
 for(var i=0;i<P.length;i++){
@@ -7544,8 +7544,16 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.149.0';
+GG.VERSION='1.149.1';
 GG.CHANGELOG=[
+{
+v:'1.149.1',title:'Ready sooner, part three',
+lines:[
+'If you go into the garden straight from the title, the game still works out where the farthest things to do stand, one at a time. It used to wait three frames between each, even after it had nothing else to get ready.',
+'Now, once the rest is ready, it works out the next one on every frame that has time to spare, so all of them are ready about a third sooner.',
+'Also, the season window and the moving model, far out in the snowy pine woods, could not see the plants just past where the game looked, so one stood right in front of a moss mound. Now they look that far too and stand in the clear, and the moving model on its table is bigger and easier to make out.'
+]
+},
 {
 v:'1.149.0',title:'Muscles and joints',
 lines:[
@@ -87673,11 +87681,12 @@ c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
 c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
 c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
-c.fillStyle='#8a6440';c.fillRect(-14,-18,28,4);
-c.strokeStyle=BONE;c.lineCap='round';c.lineWidth=3.5;
-c.beginPath();c.moveTo(-10,-20);c.lineTo(4,-22);c.lineTo(10,-36);c.stroke();c.lineCap='butt';
-c.fillStyle='#d8483a';ell(c,-2,-25,6,3,-0.3);
-c.fillStyle='#f0c8a0';ell(c,11,-38,2.6,2.6);
+c.fillStyle='#8a6440';c.fillRect(-16,-18,32,4);c.fillRect(-15,-30,3,12);
+c.lineCap='round';
+c.strokeStyle=EDGE;c.lineWidth=6;c.beginPath();c.moveTo(-13,-30);c.lineTo(6,-28);c.lineTo(11,-46);c.stroke();
+c.strokeStyle=BONE;c.lineWidth=4;c.beginPath();c.moveTo(-13,-30);c.lineTo(6,-28);c.lineTo(11,-46);c.stroke();c.lineCap='butt';
+c.fillStyle='#d8483a';ell(c,-3,-34,8,4.2,0.05);
+c.fillStyle='#f0c8a0';ell(c,12,-49,3.4,3.4);
 }
 this._spr=cv;
 return cv;
@@ -96340,7 +96349,7 @@ lastCamX=cam.x;lastCamY=cam.y;
 GG.World.prewarm(cam,GG.view.w,GG.view.h,pdx,pdy);
 }
 if(!paused&&scene==='world'&&_spare&&GG.prefindStations&&(GG._prefound|0)<GG.STATIONS.length){
-if(++_findT>=4){
+if(++_findT>=(_warmedHere?1:4)){
 _findT=0;
 GG.prefindStations();
 if(GG.readyPrefound)GG.readyPrefound();

@@ -1026,10 +1026,12 @@
      of the outer ring */
   GG.houseBins = function (W, wide) {
     /* (v1.110) wide 2 reaches out to 2740 px, for the tables past the far
-       ring; (v1.123) and now to 3540 px, for the farthest ring. A spot nearer
-       in only ever asks about props within 80 px of it, so it sees just
-       what it saw before */
-    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 3540 : wide ? 2040 : 1400;
+       ring; (v1.123) and now to 3540 px, for the farthest ring; (v1.149.1)
+       and to 4500 px, for the ring at the edge of the world (GG.edgeRing,
+       out to 4400 px), whose tables nearest that line could not see a
+       bush or a moss mound just past it. A spot nearer in only ever asks
+       about props within 110 px of it, so it sees just what it saw before */
+    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 4500 : wide ? 2040 : 1400;
     if (c && c.props === W.props && c.n === W.props.length) return c.bins;
     var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
     for (var i = 0; i < P.length; i++) {

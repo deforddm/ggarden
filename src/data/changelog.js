@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.149.0';
+  GG.VERSION = '1.149.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.149.1', title: 'Ready sooner, part three',
+      lines: [
+        'If you go into the garden straight from the title, the game still works out where the farthest things to do stand, one at a time. It used to wait three frames between each, even after it had nothing else to get ready.',
+        'Now, once the rest is ready, it works out the next one on every frame that has time to spare, so all of them are ready about a third sooner.',
+        'Also, the season window and the moving model, far out in the snowy pine woods, could not see the plants just past where the game looked, so one stood right in front of a moss mound. Now they look that far too and stand in the clear, and the moving model on its table is bigger and easier to make out.'
+      ]
+    },
     {
       v: '1.149.0', title: 'Muscles and joints',
       lines: [

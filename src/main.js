@@ -1902,7 +1902,10 @@
        answered ahead, a few ms at a time (GG.warmSpots, as on the title),
        so no table's look makes one frame in the garden slow */
     if (!paused && scene === 'world' && _spare && GG.prefindStations && (GG._prefound | 0) < GG.STATIONS.length) {
-      if (++_findT >= 4) {
+      /* v1.149.1: once every spot has been answered ahead, there is nothing
+         left to do on the frames between, so the next place is worked out
+         on every frame with time to spare, not every fourth */
+      if (++_findT >= (_warmedHere ? 1 : 4)) {
         _findT = 0;
         GG.prefindStations();
         if (GG.readyPrefound) GG.readyPrefound();

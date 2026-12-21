@@ -2739,6 +2739,20 @@ checks something happens.
   for movement; KS3 Movement), Science Learning Hub (Skeletal arm) and
   KidsHealth (Bones, Muscles, and Joints). Test: `tests19830/muscles.js`
   (outside the repo).
+* **Ready sooner, part three (v1.149.1)** - `src/main.js` (the garden's
+  prefind step): once `GG.warmSpots` has answered every spot
+  (`_warmedHere`), the next table's place is worked out on every frame
+  with time to spare instead of every fourth, still one look a frame.
+  Straight from a 0.5 s title, all 77 are ready 205 garden frames in
+  instead of 308 (3 s title: 129 instead of 184), each in the same place.
+  Test: `tests19840/readyfaster.js` (outside the repo). Also
+  `GG.houseBins(W, 2)` now keeps the props out to 4500 px (was 3540), so
+  the tables in the edge ring (`GG.edgeRing`, to 4400 px) see the props
+  near them: the season window moves to -3540,-1660 and the moving model
+  to -3520,-1900 from the house, clear of a labrador tea bush and a moss
+  hummock; every other table stays where it was. The moving model's
+  sprite is bigger (a stand, thicker bones). Test:
+  `tests19850/edgebins.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
