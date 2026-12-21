@@ -10,6 +10,7 @@
    twinkle drawn over it in the garden). */
 (function (GG) {
   'use strict';
+  var _dots = null;   // v1.145.1: see mapDots
 
   /* v1.123.1: where a thing to do stands, by the name on the map, for the
      ones more than close by: 'in the Spruce Taiga', 'on Shell Beach' */
@@ -340,15 +341,53 @@
       return out;
     },
     /* v1.126.1: the waiting thing to do nearest a tap on the map (in the
-       map's own 640 by 480), if the tap is within 26 of its dot */
+       map's own 640 by 480), if the tap is within 26 of its dot
+       (v1.145.1: of where its dot is drawn, see mapDots) */
     atMap: function (mx, my) {
-      var W = GG.World, best = null, bd = 26;
+      var W = GG.World, best = null, bd = 26, at = this.mapDots();
       if (!W) return null;
       this.waiting().forEach(function (w) {
-        var d = Math.hypot(w.x / W.W * 640 - mx, w.y / W.H * 480 - my);
+        var q = at[w.k] || [w.x / W.W * 640, w.y / W.H * 480], d = Math.hypot(q[0] - mx, q[1] - my);
         if (d < bd) { bd = d; best = w; }
       });
       return best;
+    },
+    /* v1.145.1: where each thing to do's teal dot goes on the map (in its
+       640 by 480): at its own place, but where two dots would overlap,
+       each is moved a little apart (never more than 16), so every dot
+       can be seen and tapped. Worked out from every thing to do with a
+       place, waiting or not, so a dot stays put all day, and worked out
+       again only if one of them moves. Keyed by the thing to do. */
+    mapDots: function () {
+      var W = GG.World, L = GG.STATIONS || [], ks = [], ax = [], ay = [], i, j, it, T, p;
+      if (!W || !W.W) return {};
+      for (i = 0; i < L.length; i++) {
+        T = GG[L[i]]; p = T && T.spotReady && T.spotReady() && T.spot ? T.spot() : null;
+        if (p) { ks.push(L[i]); ax.push(p.x / W.W * 640); ay.push(p.y / W.H * 480); }
+      }
+      var key = ks.map(function (k, n) { return k + Math.round(ax[n] * 10) + ',' + Math.round(ay[n] * 10); }).join(';');
+      if (_dots && _dots.key === key) return _dots.at;
+      var x = ax.slice(), y = ay.slice(), n = ks.length, D = 20, MOST = 16;
+      for (it = 0; it < 80; it++) {
+        var moved = false;
+        for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+          var dx = x[j] - x[i], dy = y[j] - y[i], d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= D) continue;
+          if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+          var push = (D - d) / 2 + 0.01, ux = dx / d, uy = dy / d;
+          x[i] -= ux * push; y[i] -= uy * push; x[j] += ux * push; y[j] += uy * push; moved = true;
+        }
+        for (i = 0; i < n; i++) {
+          var mx = x[i] - ax[i], my = y[i] - ay[i], m = Math.sqrt(mx * mx + my * my);
+          if (m > MOST) { x[i] = ax[i] + mx / m * MOST; y[i] = ay[i] + my / m * MOST; }
+          x[i] = Math.max(10, Math.min(630, x[i])); y[i] = Math.max(10, Math.min(470, y[i]));
+        }
+        if (!moved) break;
+      }
+      var at = {};
+      for (i = 0; i < n; i++) at[ks[i]] = [x[i], y[i]];
+      _dots = { key: key, at: at };
+      return at;
     },
     init: function () {
       var self = this, b = GG.$('menu-today');

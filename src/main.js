@@ -1368,7 +1368,9 @@
   var _mapLay = null;
   GG.mapLabelLayout = function (c, sx, sy) {
     var W = GG.World, L = GG.STATIONS, marks = [], i, j;
-    for (i = 0; i < L.length; i++) { var T = GG[L[i]], p = T && T.spotReady && T.spotReady() && T.spot ? T.spot() : null; if (p) marks.push([p.x * sx, p.y * sy, 12]); }
+    /* (v1.145.1) each teal dot where it is drawn, moved off its neighbours (today.js, mapDots) */
+    var dotAt = GG.Today && GG.Today.mapDots ? GG.Today.mapDots() : {}, ds = c.canvas.width / 640;
+    for (i = 0; i < L.length; i++) { var T = GG[L[i]], p = T && T.spotReady && T.spotReady() && T.spot ? T.spot() : null; if (p) { var q0 = dotAt[L[i]]; marks.push(q0 ? [q0[0] * ds, q0[1] * c.canvas.height / 480, 12] : [p.x * sx, p.y * sy, 12]); } }
     (W.telescopes || []).forEach(function (t) { marks.push([t.x * sx, t.y * sy, 14]); });
     if (W.HOUSE) marks.push([W.HOUSE.x * sx, W.HOUSE.y * sy - 4, 16]);
     if (W.caveMouth) marks.push([W.caveMouth.x * sx, W.caveMouth.y * sy + 4, 21]);
@@ -1488,8 +1490,10 @@
     /* v1.90: the things to do near the house still waiting today (the same
        ones Things to do today lists first), each a teal dot with a little
        white sparkle, so she can see where to go next */
+    var dotAt2 = GG.Today && GG.Today.mapDots ? GG.Today.mapDots() : {};
     (GG.Today && GG.Today.waiting ? GG.Today.waiting() : []).forEach(function (w) {
-      var q = { x: w.x * sx, y: w.y * sy };
+      /* (v1.145.1) where its dot goes, a little apart from its neighbours */
+      var q0 = dotAt2[w.k], q = q0 ? { x: q0[0] * c.canvas.width / 640, y: q0[1] * c.canvas.height / 480 } : { x: w.x * sx, y: w.y * sy };
       c.beginPath(); c.arc(q.x, q.y, 9, 0, Math.PI * 2);
       c.fillStyle = '#22a890'; c.fill();
       c.lineWidth = 2.5; c.strokeStyle = '#ffffff'; c.stroke();

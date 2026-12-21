@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.145.0';
+  GG.VERSION = '1.145.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.145.1', title: 'A tidier map, part two',
+      lines: [
+        'With so many things to do in the garden, some of the teal dots on the map sat on top of each other, so one could hide another and be hard to tap.',
+        'Now dots that would overlap are each moved a tiny bit apart, never more than a dot\u2019s width from where they belong, so you can see every one and tap it to walk there.'
+      ]
+    },
     {
       v: '1.145.0', title: 'Squash, bend, twist or stretch?',
       lines: [

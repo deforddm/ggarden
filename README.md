@@ -2648,6 +2648,13 @@ checks something happens.
   day, and seven facts in the notebook under Materials. Facts from Oak
   National Academy KS1 (Changing shape: plan and do; Changing shape:
   review). Test: `tests19750/shapechange.js` (outside the repo).
+* **A tidier map, part two (v1.145.1)** - `src/ui/today.js`
+  (`GG.Today.mapDots`) and `src/main.js` (minimap): each thing to do's
+  teal dot is drawn at its place, but dots that would overlap (36 pairs
+  before) are pushed apart, at most 16 map px (6.5 in practice), worked
+  out from every placed thing to do so dots stay put all day, and cached
+  until one moves. Taps (`atMap`) and the place-name layout use the same
+  positions. Test: `tests19760/mapdots.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
