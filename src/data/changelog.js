@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.169.0';
+  GG.VERSION = '1.169.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.169.1', title: 'Less drawn off the edges',
+      lines: [
+        'Bits of trees, bamboo, crops and other plants that sit just past the edge of the screen were still being drawn every frame, where nobody could see them. Now they are left out, so a phone draws about 100 fewer pictures each frame. The garden looks exactly the same.'
+      ]
+    },
     {
       v: '1.169.0', title: 'Which kind of energy?',
       lines: [

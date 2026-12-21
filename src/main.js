@@ -54,6 +54,7 @@
     var w = window.innerWidth, h = window.innerHeight;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
+    if (ctx) ctx.__cw = 0;   // v1.169.1: draw everything until the next frame reads the new size
     GG.view.cssW = w; GG.view.cssH = h;
     applyZoom();
   }

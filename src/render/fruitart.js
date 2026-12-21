@@ -1282,7 +1282,7 @@
             sp.used = now;
             var k = r / rb;
             var dx = (Math.round(m.e + (cx - sp.hw * k) * sc) - m.e) / sc, dy = (Math.round(m.f + (cy - sp.up * k) * sc) - m.f) / sc;
-            c.drawImage(sp.cv, dx, dy, sp.w * k, sp.h * k);
+            if (!(GG.offScreen && GG.offScreen(c, dx, dy, sp.w * k, sp.h * k))) c.drawImage(sp.cv, dx, dy, sp.w * k, sp.h * k);   // v1.169.1: not when wholly off the screen
             return;
           }
         }

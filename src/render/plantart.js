@@ -978,6 +978,7 @@
       sprUsed.delete(p); sprUsed.set(p, true);
       /* land on whole device pixels, so the stamp is never resampled soft */
       var dx = Math.round((x - p._sprO) * S) / S, dy = Math.round((y - p._sprU) * S) / S;
+      if (GG.offScreen && GG.offScreen(c, dx, dy, cv.width / S, cv.height / S)) return;   // v1.169.1: wholly off the screen
       c.drawImage(cv, dx, dy, cv.width / S, cv.height / S);
     };
   }

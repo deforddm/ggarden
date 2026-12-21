@@ -6609,8 +6609,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.169.0';
+GG.VERSION='1.169.1';
 GG.CHANGELOG=[
+{
+v:'1.169.1',title:'Less drawn off the edges',
+lines:[
+'Bits of trees, bamboo, crops and other plants that sit just past the edge of the screen were still being drawn every frame, where nobody could see them. Now they are left out, so a phone draws about 100 fewer pictures each frame. The garden looks exactly the same.'
+]
+},
 {
 v:'1.169.0',title:'Which kind of energy?',
 lines:[
@@ -25525,6 +25531,7 @@ return e;
 function stamp(c,e,x,y,k){
 var S=sprS,kk=k||1;
 var dx=Math.round((x-e.w*kk)*S)/S,dy=Math.round((y-e.up*kk)*S)/S;
+if(offScreen(c,dx,dy,e.w*2*kk,e.h*kk))return;
 c.drawImage(e.cv,dx,dy,e.w*2*kk,e.h*kk);
 }
 var KIND_ID={tree:1,pine:2,bush:3,rock:4,log:5,stump:6,willow:7,mushroom:8,
@@ -28727,7 +28734,14 @@ STORES[i].count=0;
 STAMP_PX=0;
 });
 var BUILDS_PER_FRAME=10,buildsNow=0;
-GG.stampFrame=function(){stampTick++;buildsNow=0;if(watched){watched.__mOK=false;if(Array.isArray(watched.__mS))watched.__mS.length=0;}};
+GG.stampFrame=function(){
+stampTick++;buildsNow=0;
+if(watched){
+watched.__mOK=false;if(Array.isArray(watched.__mS))watched.__mS.length=0;
+var sc=watched.canvas;
+watched.__cw=sc?sc.width:0;watched.__ch=sc?sc.height:0;
+}
+};
 GG.stampNow=function(){return stampTick;};
 GG.stampTake=function(){if(buildsNow>=BUILDS_PER_FRAME)return false;buildsNow++;return true;};
 GG.stampRoom=function(){return BUILDS_PER_FRAME-buildsNow;};
@@ -28742,6 +28756,15 @@ if(c.__mHook===true){c.__m=m;c.__mOK=true;}
 return m;
 }
 GG.matOf=matOf;
+function offScreen(c,x,y,w,h){
+var CWd=c.__cw;
+if(!(CWd>0))return false;
+var m=matOf(c);
+if(m.b||m.c||!(m.a>0)||!(m.d>0))return false;
+var X=m.a*x+m.e,Y=m.d*y+m.f;
+return X>CWd+2||X+m.a*w<-2||Y>c.__ch+2||Y+m.d*h<-2;
+}
+GG.offScreen=offScreen;
 var WATCH={
 translate:function(f){return function(x,y){this.__mOK=false;return f.call(this,x,y);};},
 scale:function(f){return function(x,y){this.__mOK=false;return f.call(this,x,y);};},
@@ -28904,10 +28927,19 @@ var sw=sway?sway(t,seed,r):null;
 var ys=(Math.round(m.f+y*sc)-m.f)/sc;
 var tx=x+(sw?sw[2]:0),k=(sw&&sw[0])?-sw[0]/sw[1]:0;
 var s2=(FIT&&rb!==r)?sc*r/rb:sc;
-var raw=c.__mHook===true?c.__setRaw:null;
-if(raw)raw.call(c,s2,0,k*s2,s2,m.e+sc*tx,m.f+sc*ys);
-else c.setTransform(s2,0,k*s2,s2,m.e+sc*tx,m.f+sc*ys);
-for(var i=0;i<sp.length;i++)c.drawImage(sp[i].cv,sp[i].x,sp[i].y,sp[i].w,sp[i].h);
+var raw=c.__mHook===true?c.__setRaw:null,E=m.e+sc*tx,F=m.f+sc*ys,CWd=raw?c.__cw:0;
+if(raw)raw.call(c,s2,0,k*s2,s2,E,F);
+else c.setTransform(s2,0,k*s2,s2,E,F);
+if(CWd>0){
+var CHd=c.__ch,ks=k*s2;
+for(var i=0;i<sp.length;i++){
+var b=sp[i],ya=F+s2*b.y,xa,sh;
+if(ya>CHd+2||ya+s2*b.h<-2)continue;
+xa=E+s2*b.x+ks*b.y;sh=ks*b.h;
+if(xa+(sh<0?sh:0)>CWd+2||xa+s2*b.w+(sh>0?sh:0)<-2)continue;
+c.drawImage(b.cv,b.x,b.y,b.w,b.h);
+}
+}else for(var j=0;j<sp.length;j++)c.drawImage(sp[j].cv,sp[j].x,sp[j].y,sp[j].w,sp[j].h);
 if(raw){raw.call(c,m.a,m.b,m.c,m.d,m.e,m.f);c.__m=m;c.__mOK=true;}
 else c.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);
 return ys;
@@ -32222,7 +32254,7 @@ if(sp){
 sp.used=now;
 var k=r/rb;
 var dx=(Math.round(m.e+(cx-sp.hw*k)*sc)-m.e)/sc,dy=(Math.round(m.f+(cy-sp.up*k)*sc)-m.f)/sc;
-c.drawImage(sp.cv,dx,dy,sp.w*k,sp.h*k);
+if(!(GG.offScreen&&GG.offScreen(c,dx,dy,sp.w*k,sp.h*k)))c.drawImage(sp.cv,dx,dy,sp.w*k,sp.h*k);
 return;
 }
 }
@@ -34180,6 +34212,7 @@ if(old)old._spr=null;
 }
 sprUsed.delete(p);sprUsed.set(p,true);
 var dx=Math.round((x-p._sprO)*S)/S,dy=Math.round((y-p._sprU)*S)/S;
+if(GG.offScreen&&GG.offScreen(c,dx,dy,cv.width/S,cv.height/S))return;
 c.drawImage(cv,dx,dy,cv.width/S,cv.height/S);
 };
 }
@@ -97345,6 +97378,7 @@ _pausedDrawn=false;
 var w=window.innerWidth,h=window.innerHeight;
 canvas.width=Math.round(w*dpr);
 canvas.height=Math.round(h*dpr);
+if(ctx)ctx.__cw=0;
 GG.view.cssW=w;GG.view.cssH=h;
 applyZoom();
 }

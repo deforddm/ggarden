@@ -82,6 +82,7 @@
   function stamp(c, e, x, y, k) {
     var S = sprS, kk = k || 1;
     var dx = Math.round((x - e.w * kk) * S) / S, dy = Math.round((y - e.up * kk) * S) / S;
+    if (offScreen(c, dx, dy, e.w * 2 * kk, e.h * kk)) return;   // v1.169.1
     c.drawImage(e.cv, dx, dy, e.w * 2 * kk, e.h * kk);
   }
   var KIND_ID = { tree: 1, pine: 2, bush: 3, rock: 4, log: 5, stump: 6, willow: 7, mushroom: 8,
@@ -3872,7 +3873,16 @@
      and get their pictures on the next ones. Walking into a meadow can
      never stall on making a hundred pictures at once. */
   var BUILDS_PER_FRAME = 10, buildsNow = 0;
-  GG.stampFrame = function () { stampTick++; buildsNow = 0; if (watched) { watched.__mOK = false; if (Array.isArray(watched.__mS)) watched.__mS.length = 0; } };
+  GG.stampFrame = function () {
+    stampTick++; buildsNow = 0;
+    if (watched) {
+      watched.__mOK = false; if (Array.isArray(watched.__mS)) watched.__mS.length = 0;
+      /* v1.169.1: the screen's size in device pixels, read once a frame, so
+         pictures wholly off the screen can be left out (see stamped below) */
+      var sc = watched.canvas;
+      watched.__cw = sc ? sc.width : 0; watched.__ch = sc ? sc.height : 0;
+    }
+  };
   /* v1.25.3: other picture caches (the ripe crops in fruitart.js) share the
      same clock and the same limit of new pictures in any one frame */
   GG.stampNow = function () { return stampTick; };
@@ -3905,6 +3915,20 @@
     return m;
   }
   GG.matOf = matOf;   // v1.48.1: for others that only read the matrix
+  /* v1.169.1: whether a picture drawn at x, y, w wide and h high, under the
+     canvas's own matrix, would land wholly off the screen - two pixels clear
+     of every edge, so leaving it out cannot change a pixel. Only the game's
+     own canvas knows its size (stampFrame reads it once a frame); for any
+     other canvas, or a turned or flipped matrix, the answer is always no. */
+  function offScreen(c, x, y, w, h) {
+    var CWd = c.__cw;
+    if (!(CWd > 0)) return false;
+    var m = matOf(c);
+    if (m.b || m.c || !(m.a > 0) || !(m.d > 0)) return false;
+    var X = m.a * x + m.e, Y = m.d * y + m.f;
+    return X > CWd + 2 || X + m.a * w < -2 || Y > c.__ch + 2 || Y + m.d * h < -2;
+  }
+  GG.offScreen = offScreen;
   /* v1.44.1: each watcher passes its numbers straight on (no list of
      arguments made and thrown away on every call), and the plants' own
      placing skips the watcher altogether, since it puts the remembered
@@ -4120,10 +4144,24 @@
          drawing them. */
       var tx = x + (sw ? sw[2] : 0), k = (sw && sw[0]) ? -sw[0] / sw[1] : 0;
       var s2 = (FIT && rb !== r) ? sc * r / rb : sc;
-      var raw = c.__mHook === true ? c.__setRaw : null;
-      if (raw) raw.call(c, s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
-      else c.setTransform(s2, 0, k * s2, s2, m.e + sc * tx, m.f + sc * ys);
-      for (var i = 0; i < sp.length; i++) c.drawImage(sp[i].cv, sp[i].x, sp[i].y, sp[i].w, sp[i].h);
+      var raw = c.__mHook === true ? c.__setRaw : null, E = m.e + sc * tx, F = m.f + sc * ys, CWd = raw ? c.__cw : 0;
+      if (raw) raw.call(c, s2, 0, k * s2, s2, E, F);
+      else c.setTransform(s2, 0, k * s2, s2, E, F);
+      if (CWd > 0) {
+        /* v1.169.1: a strip that lies wholly off the screen - the top of a
+           tall pine whose foot is just in view, say - is not drawn at all.
+           Its corners are worked out with the very matrix it would be drawn
+           with, and only a strip clear of every edge by two pixels is left
+           out, so not one pixel on the screen changes. */
+        var CHd = c.__ch, ks = k * s2;
+        for (var i = 0; i < sp.length; i++) {
+          var b = sp[i], ya = F + s2 * b.y, xa, sh;
+          if (ya > CHd + 2 || ya + s2 * b.h < -2) continue;
+          xa = E + s2 * b.x + ks * b.y; sh = ks * b.h;
+          if (xa + (sh < 0 ? sh : 0) > CWd + 2 || xa + s2 * b.w + (sh > 0 ? sh : 0) < -2) continue;
+          c.drawImage(b.cv, b.x, b.y, b.w, b.h);
+        }
+      } else for (var j = 0; j < sp.length; j++) c.drawImage(sp[j].cv, sp[j].x, sp[j].y, sp[j].w, sp[j].h);
       if (raw) { raw.call(c, m.a, m.b, m.c, m.d, m.e, m.f); c.__m = m; c.__mOK = true; }   // put back exactly as it was
       else c.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
       return ys;

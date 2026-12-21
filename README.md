@@ -3213,6 +3213,19 @@ checks something happens.
   Information Administration's Energy Kids, "Forms of energy". Uses
   `GG.dr.sprite`, `GG.dr.ctx` and `GG.dr.cardAt`. Test:
   `tests20240/energy.js` (outside the repo).
+* **Less drawn off the edges (v1.169.1)** - `src/render/propart.js`:
+  `GG.stampFrame` reads the game canvas's size in device pixels once a
+  frame (`__cw`, `__ch` on the watched context; `resize()` in `main.js`
+  clears it). A stamped prop's strips are each tested with the very matrix
+  they are drawn with, and a strip two pixels clear of every edge is not
+  drawn; `GG.offScreen(c, x, y, w, h)` does the same test for one picture
+  under the canvas's own upright matrix, used by tree crowns (`stamp`),
+  ripe crops (`fruitart.js`) and sprited plants (`plantart.js`). Any other
+  canvas, or a turned matrix, draws as before. About 224 to 123 pictures a
+  frame on a 411x845 phone, 383 to 235 at 1280x720. Test:
+  `tests20250/offedge.js` (outside the repo; 40 screens at home, round the
+  tables, in the wilds and indoors, standing and walking, at both sizes,
+  pixel for pixel the same).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
