@@ -2637,3 +2637,19 @@ ul.tips li{margin-bottom:3px}
 #fp-note{margin:0 2px 8px}
 #fp-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #fp-facts li{margin-bottom:4px}
+#ih-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#efe4d0;-webkit-user-select:none;user-select:none}
+#ih-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#ih-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ih-guess .btn{flex:1 1 30%}
+#ih-guess .btn.wide{flex:1 1 100%}
+#ih-guess .btn.half{flex:1 1 40%}
+#ih-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#ih-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#ih-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#ih-pick .btn{flex:1 1 100%}
+#ih-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#ih-acts{display:flex;gap:6px;margin:2px 0 10px}
+#ih-acts .btn{flex:1 1 0}
+#ih-note{margin:0 2px 8px}
+#ih-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#ih-facts li{margin-bottom:4px}

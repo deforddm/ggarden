@@ -2491,6 +2491,18 @@ checks something happens.
   and the house always show whole (`tests1900/map.js` again all good). The
   nudging off the dots from 1.134.1 stays. `tests19550/maplabels.js` now
   checks the names come first (NAMES_LAST=1 for the old order).
+* **Passed on or picked up? (v1.138.0)** - `src/game/inherit.js`
+  (`GG.Inherit`, on `GG.pickTable`, save key and card `inherit`): eight
+  photos (`PHOTOS`, each the girl and one parent alike in one way:
+  inherited brown eyes, curly hair, freckles, red hair; environmental short
+  haircut, yellow jumper, accent, skill with tools) and two answers
+  (`WAYS`). Three a day with at least one of each. Once answered, a dotted
+  line runs from parent to child, or what it came from shows (scissors, a
+  shop bag, speech bubbles, a hammer and bird box). +1 a day's three, +1
+  when all three were right, +1 for one question a day (eight). Card ids
+  `ih-`, in the notebook's animals topic. Sources in the file (Oak National
+  Academy KS2 Inherited characteristics; Offspring: similar but not
+  identical). `tests19620/inherit.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -1411,6 +1411,23 @@
       <footer><button class="btn primary grow" data-close="screen-pushpull">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.138: passed on or picked up (src/game/inherit.js fills it) -->
+  <div class="panel hidden" id="screen-inherit">
+    <div class="sheet">
+      <header><h2>Passed on or picked up?</h2><button class="x" data-close="screen-inherit">&times;</button></header>
+      <div class="body">
+        <canvas id="ih-stage" width="600" height="400"></canvas>
+        <div id="ih-say"></div>
+        <div id="ih-guess" class="hidden"></div>
+        <div id="ih-pick" class="hidden"></div>
+        <div id="ih-acts"></div>
+        <div class="note" id="ih-note"></div>
+        <div class="favhead">Family photos</div>
+        <ul id="ih-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-inherit">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2488,6 +2505,7 @@
   <script src="src/game/lifewheel.js"></script>
   <script src="src/game/seedtravel.js"></script>
   <script src="src/game/pushpull.js"></script>
+  <script src="src/game/inherit.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

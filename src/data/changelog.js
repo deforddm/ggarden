@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.137.1';
+  GG.VERSION = '1.138.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.138.0', title: 'Passed on or picked up?',
+      lines: [
+        'A new table in the garden: the family photos. Each photo shows a girl and someone in her family who are alike in one way: the same brown eyes, curly hair, freckles or red hair, or the same short haircut, yellow jumper, accent or skill with tools.',
+        'Say whether it was inherited, passed on from parent to child, or is environmental, learned or picked up during a lifetime. Then the photos show which.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about inheritance. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.137.1', title: 'Teal dots on top',
       lines: [
