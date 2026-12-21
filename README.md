@@ -2215,6 +2215,16 @@ checks something happens.
   house every one of the 52 things to do is reached (it was 48), and no
   route takes more than about 15 ms. `tests19370/gosweep.js` (outside the
   repo).
+* **Tables come first (v1.124.2)** - `GG.tableNear(P)` (util.js) is the
+  first table she is standing at. In deep snow a snowman drift
+  (`GG.Snow.near`) can lie within reach of a table, and drifts come before
+  tables in main.js, so the table's button could not be had (on the
+  harness's seed-7 world: the blubber glove, the sink or float tub and the
+  changes table; later the spinning globe too). On about one winter day in
+  seven the ice-pond peek (`GG.IcePond.near`) did the same at the moss
+  table. A drift gives way when she stands at a table, unless she tapped
+  the drift, and so does the ice. `tests19540/driftblock.js` and
+  `tests19540/buttonsweep.js` (outside the repo, `DAY=` a day): none taken.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

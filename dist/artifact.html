@@ -4796,6 +4796,11 @@ return false;
 };
 function ringBm(W, k) { return function () { return GG.ringBiome(W, k); }; }
 function placeBm(W, x, y) { return function () { return W.biomeAt(x, y); }; }
+GG.tableNear = function (P) {
+var L = GG.STATIONS;
+for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.near && T.near(P)) return T; }
+return null;
+};
 GG.tableSpot = function (Tb, n, fbx, fby, all, underToo, wide) {
 var W = GG.World, H = W && W.HOUSE;
 if (!W || !H || !W.props || !Tb.spotReady()) return null;
@@ -6659,8 +6664,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.124.1';
+GG.VERSION = '1.124.2';
 GG.CHANGELOG = [
+{
+v: '1.124.2', title: 'Tables come first',
+lines: [
+'When the snow is deep, there are snowdrifts all over the garden for building snowmen, and some lie right beside a table of things to do. Standing at the blubber glove, the sink or float tub or the changes table, the button said ROLL instead of the table\u2019s own, so the table could not be opened. On some winter days the same happened at the water bear hunt by the frozen pond, where the button said PEEK.',
+'Now, when you stand at a table, its own button always comes first. To roll a snowman from a drift by a table, tap the drift itself, and you can peek under the ice from anywhere else along the edge of the pond.'
+]
+},
 {
 v: '1.124.1', title: 'Finding the way',
 lines: [
@@ -87074,6 +87086,7 @@ if (leafAt) { pickable = null; yardAt = null; }
 var driftAt = (GG.Snow && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
 !GG.Friends.busy && !GG.Friends.riding) ? GG.Snow.near(P) : null;
 if (driftAt && driftAt !== GG.Snow.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) driftAt = null;
+if (driftAt && driftAt !== GG.Snow.tapped && GG.tableNear && GG.tableNear(P)) driftAt = null;
 if (driftAt) { pickable = null; yardAt = null; }
 var feedAt = (GG.FeederWatch && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
 !GG.Friends.busy && !GG.Friends.riding) ? GG.FeederWatch.near(P) : null;
@@ -87084,6 +87097,7 @@ var iceAt = (GG.IcePond && !feedAt && !driftAt && !leafAt && !rockAt && !tracksA
 !GG.Friends.busy && !GG.Friends.riding) ? GG.IcePond.near(P) : null;
 if (iceAt && GG.Critters.catchableNear(P, 34)) iceAt = null;
 if (iceAt && pickable && pickable === GG.Orchard.wanted) iceAt = null;
+if (iceAt && GG.tableNear && GG.tableNear(P)) iceAt = null;
 if (iceAt) { pickable = null; yardAt = null; }
 var brushAt = (GG.Brush && !iceAt && !feedAt && !driftAt && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
 !GG.Friends.busy && !GG.Friends.riding) ? GG.Brush.near(P) : null;

@@ -388,6 +388,12 @@
   };
   function ringBm(W, k) { return function () { return GG.ringBiome(W, k); }; }
   function placeBm(W, x, y) { return function () { return W.biomeAt(x, y); }; }
+  /* v1.124.2: the first table of things to do she is standing at, if any */
+  GG.tableNear = function (P) {
+    var L = GG.STATIONS;
+    for (var i = 0; i < L.length; i++) { var T = GG[L[i]]; if (T && T.near && T.near(P)) return T; }
+    return null;
+  };
   GG.tableSpot = function (Tb, n, fbx, fby, all, underToo, wide) {
     var W = GG.World, H = W && W.HOUSE;
     if (!W || !H || !W.props || !Tb.spotReady()) return null;

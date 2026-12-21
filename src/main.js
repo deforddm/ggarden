@@ -466,6 +466,10 @@
     var driftAt = (GG.Snow && !leafAt && !rockAt && !tracksAt && !dipAt && !underAt && !hotelAt && !sheetAt && !bedAt && !scope && !board && !fishing && !atDoor && !atCave && !lookAt &&
       !GG.Friends.busy && !GG.Friends.riding) ? GG.Snow.near(P) : null;
     if (driftAt && driftAt !== GG.Snow.tapped && (GG.Critters.catchableNear(P, 34) || pickable)) driftAt = null;
+    /* v1.124.2: nor when she stands at a table of things to do (a drift can
+       lie close by one, and the table's button could not be had), unless
+       she tapped the drift */
+    if (driftAt && driftAt !== GG.Snow.tapped && GG.tableNear && GG.tableNear(P)) driftAt = null;
     if (driftAt) { pickable = null; yardAt = null; }
     /* v1.41: a bird feeder to sit by and count at - unless a bug is right
        there (NET) and she did not tap the feeder, or she tapped a flower */
@@ -480,6 +484,9 @@
       !GG.Friends.busy && !GG.Friends.riding) ? GG.IcePond.near(P) : null;
     if (iceAt && GG.Critters.catchableNear(P, 34)) iceAt = null;
     if (iceAt && pickable && pickable === GG.Orchard.wanted) iceAt = null;
+    /* v1.124.2: nor when she stands at a table of things to do (she can
+       peek from anywhere else along the edge) */
+    if (iceAt && GG.tableNear && GG.tableNear(P)) iceAt = null;
     if (iceAt) { pickable = null; yardAt = null; }
     /* v1.43: a pine or a bush heavy with snow to brush off - unless a bug is
        right there (NET), or she tapped a flower to pick it */

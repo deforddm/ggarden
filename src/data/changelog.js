@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.124.1';
+  GG.VERSION = '1.124.2';
 
   GG.CHANGELOG = [
+    {
+      v: '1.124.2', title: 'Tables come first',
+      lines: [
+        'When the snow is deep, there are snowdrifts all over the garden for building snowmen, and some lie right beside a table of things to do. Standing at the blubber glove, the sink or float tub or the changes table, the button said ROLL instead of the table\u2019s own, so the table could not be opened. On some winter days the same happened at the water bear hunt by the frozen pond, where the button said PEEK.',
+        'Now, when you stand at a table, its own button always comes first. To roll a snowman from a drift by a table, tap the drift itself, and you can peek under the ice from anywhere else along the edge of the pond.'
+      ]
+    },
     {
       v: '1.124.1', title: 'Finding the way',
       lines: [
