@@ -2485,6 +2485,12 @@ checks something happens.
   Academy KS2 Contact forces, Magnetic force at a distance, Putting magnets
   together; KS3 The different kinds of force). `tests19600/pushpull.js`
   (outside the repo).
+* **Teal dots on top (v1.137.1)** - the map draws the place names from
+  `GG.mapLabelLayout` first, right after the background, as before 1.134.1,
+  so the teal dots of `GG.Today.waiting()`, the twinkles, the telescopes
+  and the house always show whole (`tests1900/map.js` again all good). The
+  nudging off the dots from 1.134.1 stays. `tests19550/maplabels.js` now
+  checks the names come first (NAMES_LAST=1 for the old order).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

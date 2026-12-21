@@ -7150,8 +7150,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.137.0';
+GG.VERSION='1.137.1';
 GG.CHANGELOG=[
+{
+v:'1.137.1',title:'Teal dots on top',
+lines:[
+'Since 1.134.1 the names on the map were drawn last, over everything else. Where a name still touched a teal dot, in the busiest corners of the garden, the name covered part of the dot, and a thing still to do today could be hard to see.',
+'Now the names are drawn first again, under the dots, the twinkles and the house. They still move aside from the dots where they can, so only a few names in busy corners touch one.'
+]
+},
 {
 v:'1.137.0',title:'Push or pull?',
 lines:[
@@ -91812,6 +91819,9 @@ c.fillText(text,x,y);
 var FONT='600 20px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
 c.font=FONT;
 c.textAlign='center';
+GG.mapLabelLayout(c,sx,sy).forEach(function(p){
+mapLabel(c,p[0],p[1],p[2],'#ffffff','rgba(38,78,34,0.78)');
+});
 var hx=W.HOUSE.x*sx,hy=W.HOUSE.y*sy;
 c.lineJoin='round';
 c.fillStyle='#fffaf0';c.strokeStyle='#ffffff';c.lineWidth=5;
@@ -91883,11 +91893,6 @@ var a4=-Math.PI/2+sp4*Math.PI/4,r4=sp4%2?1.6:5.2;
 c.lineTo(q.x+Math.cos(a4)*r4,q.y+Math.sin(a4)*r4);
 }
 c.closePath();c.fill();
-});
-c.font=FONT;
-c.textAlign='center';
-GG.mapLabelLayout(c,sx,sy).forEach(function(p){
-mapLabel(c,p[0],p[1],p[2],'#ffffff','rgba(38,78,34,0.78)');
 });
 var gx=GG.Player.x*sx,gy=GG.Player.y*sy;
 c.fillStyle='rgba(255,95,146,0.28)';

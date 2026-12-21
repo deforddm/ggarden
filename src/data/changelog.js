@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.137.0';
+  GG.VERSION = '1.137.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.137.1', title: 'Teal dots on top',
+      lines: [
+        'Since 1.134.1 the names on the map were drawn last, over everything else. Where a name still touched a teal dot, in the busiest corners of the garden, the name covered part of the dot, and a thing still to do today could be hard to see.',
+        'Now the names are drawn first again, under the dots, the twinkles and the house. They still move aside from the dots where they can, so only a few names in busy corners touch one.'
+      ]
+    },
     {
       v: '1.137.0', title: 'Push or pull?',
       lines: [

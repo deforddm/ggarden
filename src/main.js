@@ -1411,6 +1411,14 @@
     var FONT = '600 20px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
     c.font = FONT;
     c.textAlign = 'center';
+    /* v1.134.1: the names of the places, each nudged off the things to
+       do where it can be. v1.137.1: drawn first again, under everything
+       else, so a name never hides a teal dot, a twinkle, a telescope or
+       the house (a few names in busy corners still touch one, and the
+       mark comes first) */
+    GG.mapLabelLayout(c, sx, sy).forEach(function (p) {
+      mapLabel(c, p[0], p[1], p[2], '#ffffff', 'rgba(38,78,34,0.78)');
+    });
     /* home: a little cottage with a red roof */
     var hx = W.HOUSE.x * sx, hy = W.HOUSE.y * sy;
     c.lineJoin = 'round';
@@ -1492,13 +1500,6 @@
         c.lineTo(q.x + Math.cos(a4) * r4, q.y + Math.sin(a4) * r4);
       }
       c.closePath(); c.fill();
-    });
-    /* v1.134.1: the names of the places last of all (but for Guin), so
-       a dot or a twinkle never hides one */
-    c.font = FONT;
-    c.textAlign = 'center';
-    GG.mapLabelLayout(c, sx, sy).forEach(function (p) {
-      mapLabel(c, p[0], p[1], p[2], '#ffffff', 'rgba(38,78,34,0.78)');
     });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;
