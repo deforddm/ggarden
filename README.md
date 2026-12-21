@@ -2509,6 +2509,17 @@ checks something happens.
   `tests19620/amspell.js` (outside the repo) reads every string with a space
   in it in `src` (acorn's tokenizer) for a list of American spellings, with
   force, newton and sound meters, thermometers and the dog Cookie allowed.
+* **New plants from old (v1.139.0)** - `src/game/newplants.js`
+  (`GG.NewPlants`, on `GG.pickTable`, save key and card `newplants`): seven
+  plants (`PLANTS`: sunflower and broad bean from seeds; strawberry and
+  spider plant from runners; daffodil and garlic from bulbs; potato from a
+  tuber) and four answers (`WAYS`). Three a day, each a different way. Once
+  answered the plant grows, with the soil seen through glass below it. +1 a
+  day's three, +1 when all three were right, +1 for one question a day
+  (eight). Card ids `np-`, in the notebook's plants topic. Sources in the
+  file (Oak National Academy KS2 Asexual reproduction in plants; Plants from
+  cuttings; RHS growing guides). `tests19640/newplants.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

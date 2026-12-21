@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.138.1';
+  GG.VERSION = '1.139.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.139.0', title: 'New plants from old',
+      lines: [
+        'A new table in the garden: the growing box, a long box of soil with a glass side so you can see under the ground. Each day three new plants come up: a sunflower, a broad bean, a strawberry, a spider plant, a daffodil, garlic or a potato.',
+        'Say how each new plant started: from a seed, a runner, a bulb or a tuber. Then watch it grow, above the ground and below it.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about new plants. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.138.1', title: 'Grey squirrels and square metres',
       lines: [

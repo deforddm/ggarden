@@ -1428,6 +1428,23 @@
       <footer><button class="btn primary grow" data-close="screen-inherit">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.139: new plants from old (src/game/newplants.js fills it) -->
+  <div class="panel hidden" id="screen-newplants">
+    <div class="sheet">
+      <header><h2>New plants from old</h2><button class="x" data-close="screen-newplants">&times;</button></header>
+      <div class="body">
+        <canvas id="np-stage" width="600" height="400"></canvas>
+        <div id="np-say"></div>
+        <div id="np-guess" class="hidden"></div>
+        <div id="np-pick" class="hidden"></div>
+        <div id="np-acts"></div>
+        <div class="note" id="np-note"></div>
+        <div class="favhead">Growing box</div>
+        <ul id="np-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-newplants">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2506,6 +2523,7 @@
   <script src="src/game/seedtravel.js"></script>
   <script src="src/game/pushpull.js"></script>
   <script src="src/game/inherit.js"></script>
+  <script src="src/game/newplants.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
