@@ -137,15 +137,7 @@
   var cardOf = GG.dr.finder(CARDS);
   var partOf = GG.dr.finder(PARTS, true);
   /* today's three: never all the same answer */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('river-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = CARDS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.p === T.p; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('river', CARDS, PER_DAY, 'p'); }
 
   /* ---------- the pieces ---------- */
   var WATER = '#4a90c8', LIGHT = '#8ac4ea';

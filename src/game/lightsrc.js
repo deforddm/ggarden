@@ -132,15 +132,7 @@
   var thingOf = GG.dr.finder(THINGS);
   var wayOf = GG.dr.finder(WAYS, true);
   /* today's three: at least one of each */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('lightsrc-order', THINGS.length) : THINGS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = THINGS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.way === T.way; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('lightsrc', THINGS, PER_DAY, 'way'); }
 
   var OX = 300, OY = 210;   // where the thing stands
   var EYE = [520, 330];      // her eye, looking in

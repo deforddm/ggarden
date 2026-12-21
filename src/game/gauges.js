@@ -132,15 +132,7 @@
   var cardOf = GG.dr.finder(CARDS);
   var toolOf = GG.dr.finder(TOOLS, true);
   /* today's three: never all the same answer */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('gauges-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = CARDS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.tool === T.tool; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('gauges', CARDS, PER_DAY, 'tool'); }
 
   /* ---------- the instruments ---------- */
   function screenBox(c, x, y, s, open) {

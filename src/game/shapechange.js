@@ -143,15 +143,7 @@
   function answersOf(P) { return P.kind === 'how' ? HOW : LETGO; }
   function nameOf(P, id) { var A = answersOf(P); for (var i = 0; i < A.length; i++) if (A[i].id === id) return A[i].name; return ''; }
   /* today's three: both kinds of puzzle */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('shapechange-order', PUZZLES.length) : PUZZLES.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = PUZZLES[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.kind === T.kind; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('shapechange', PUZZLES, PER_DAY, 'kind'); }
 
   var TOP = 330, MX = 300, MY = 236;
   /* her hands: a thick yellow arrow from a to b, grown as far as f */

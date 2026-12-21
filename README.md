@@ -3409,6 +3409,17 @@ checks something happens.
   Center's "Science of glaciers" and the US Geological Survey's "Glacier
   types" (Open-File Report 2004-1216). Test: `tests20400/glaciers.js`
   (outside the repo).
+* **A smaller game, part twenty-one (v1.177.1)** - `GG.dr.dayPick(key,
+  list, per, field)` in `src/core/util.js` is the day's cards for the 34
+  tables whose `order()` was the same loop word for word (day order by
+  `GG.answerOrder(key + '-order')`, never all one answer); each keeps a
+  one-line `order()` so nothing else changes. In `css/style.css` the 114
+  `#xx-stage` rules that differed only by `background` now share their other
+  declarations in five selector lists, each table keeping a
+  `#xx-stage{background:...}` of its own (164,399 to 150,471 bytes). Tests:
+  `tests20410/orders.js` (every table's cards for 90 days, the same) and
+  `tests20410/cssgroup2.js` (every element's winning style values the same,
+  on the page as the game builds it) (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -122,15 +122,7 @@
   var eventOf = GG.dr.finder(EVENTS);
   var longOf = GG.dr.finder(LONG, true);
   /* today's three: never all the same length */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('cycles-order', EVENTS.length) : EVENTS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = EVENTS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.right === T.right; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('cycles', EVENTS, PER_DAY, 'right'); }
 
   function stars(c) {
     rect(c, '#141c3a', 0, 0, CW, CH);

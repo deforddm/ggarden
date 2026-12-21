@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.177.0';
+  GG.VERSION = '1.177.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.177.1', title: 'A smaller game, part twenty-one',
+      lines: [
+        'Thirty-four tables each had their own copy of the same few lines that choose the day\u2019s three cards. Now they all share one, and every table still picks exactly the same cards on every day.',
+        'And the picture frames of 114 tables shared all their styles but the colour, written out again for each one. Now they share them once, and each keeps only its own colour. The style sheet is 14 KB smaller, and every part of every page looks just as it did.'
+      ]
+    },
     {
       v: '1.177.0', title: 'Which kind of glacier?',
       lines: [

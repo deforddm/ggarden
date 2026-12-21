@@ -153,15 +153,7 @@
   var cardOf = GG.dr.finder(CARDS);
   var kindOf = GG.dr.finder(KINDS, true);
   /* today's three: never all the same answer */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('machines-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = CARDS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.k === T.k; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('machines', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function sky(c, top, bot) { var g = c.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, top); g.addColorStop(1, bot); rect(c, g, 0, 0, CW, CH); }

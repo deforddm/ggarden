@@ -118,15 +118,7 @@
   ];
   var cardOf = GG.dr.finder(CARDS);
   var kindOf = GG.dr.finder(KINDS, true);
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('oceans-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = CARDS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.k === T.k; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('oceans', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the map: the globe table's own, oceans as rough regions under the land ---------- */
   var MX0 = 14, MY0 = 64, SX = 1.08, SY = 1.5, LON0 = -170, LAT0 = 82, MW = 390, MH = 243;

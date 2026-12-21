@@ -132,15 +132,7 @@
   var cardOf = GG.dr.finder(CARDS);
   var timeOf = GG.dr.finder(TIMES, true);
   /* today's three: never all the same answer */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('awake-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = CARDS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.w === T.w; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('awake', CARDS, PER_DAY, 'w'); }
 
   /* ---------- the pieces ---------- */
   function grad(c, top, bot) { var g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, top); g.addColorStop(1, bot); return g; }

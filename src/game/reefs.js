@@ -112,15 +112,7 @@
   ];
   var cardOf = GG.dr.finder(CARDS);
   var kindOf = GG.dr.finder(KINDS, true);
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('reefs-order', CARDS.length) : CARDS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = CARDS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.k === T.k; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('reefs', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var SEA = '#2a7ab8', SHALLOW = '#5ac0d8', CORAL = '#f08a7a', SAND = '#f0dca0', GREEN = '#5aa04a';

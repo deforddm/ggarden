@@ -127,15 +127,7 @@
   var animalOf = GG.dr.finder(ANIMALS);
   var useOf = GG.dr.finder(USES, true);
   /* today's three: never all the same answer */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('adapt-order', ANIMALS.length) : ANIMALS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = ANIMALS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.use === T.use; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('adapt', ANIMALS, PER_DAY, 'use'); }
 
   var GY = 300;   // the ground line
   function backdrop(c, at, t) {

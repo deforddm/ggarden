@@ -122,15 +122,7 @@
   var thingOf = GG.dr.finder(THINGS);
   var wayOf = GG.dr.finder(WAYS, true);
   /* today's three: never all the same way */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('appliances-order', THINGS.length) : THINGS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = THINGS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.way === T.way; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('appliances', THINGS, PER_DAY, 'way'); }
 
   var SHELF = 316, OX = 240, OY = 230;
   function rr(c, x, y, w, h, r) { pen(c, x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); shut(c); }

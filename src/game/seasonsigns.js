@@ -135,15 +135,7 @@
   var signOf = GG.dr.finder(SIGNS);
   var seasonOf = GG.dr.finder(SEASONS, true);
   /* today's three: never all the same season */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('seasonsigns-order', SIGNS.length) : SIGNS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = SIGNS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.season === T.season; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('seasonsigns', SIGNS, PER_DAY, 'season'); }
 
   /* the round window, and the wheel beside it */
   var WX = 196, WY = 214, WR = 150, HX = 470, HY = 214, HR = 106;

@@ -147,15 +147,7 @@
   var picOf = GG.dr.finder(PICS);
   var forceOf = GG.dr.finder(FORCES, true);
   /* today's three: never all the same force */
-  function order() {
-    var o = GG.answerOrder ? GG.answerOrder('forcekind-order', PICS.length) : PICS.map(function (x, i) { return i; }), out = [], i;
-    for (i = 0; i < o.length && out.length < PER_DAY; i++) {
-      var T = PICS[o[i]];
-      if (out.length === PER_DAY - 1 && out.every(function (U) { return U.force === T.force; })) continue;
-      out.push(T);
-    }
-    return out;
-  }
+  function order() { return GG.dr.dayPick('forcekind', PICS, PER_DAY, 'force'); }
 
   var GROUND = 330;
   function sky(c) {

@@ -766,6 +766,19 @@
        dark, and whether the warm lamp glow goes in the middle) */
     circ: function (c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0.1, r), 0, Math.PI * 2); c.fill(); },
     poly: function (c, P) { GG.dr.pen(c, P[0], P[1]); for (var i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i + 1]); GG.dr.shut(c); },
+    /* v1.177.1: the cards for today, the way 34 tables picked them for
+       themselves: in the day's order for that table (key), as many as it
+       shows a day (per), and never all of them with the same answer (the
+       field f of each card) */
+    dayPick: function (key, L, per, f) {
+      var o = GG.answerOrder ? GG.answerOrder(key + '-order', L.length) : L.map(function (x, i) { return i; }), out = [], i;
+      for (i = 0; i < o.length && out.length < per; i++) {
+        var T = L[o[i]];
+        if (out.length === per - 1 && out.every(function (U) { return U[f] === T[f]; })) continue;
+        out.push(T);
+      }
+      return out;
+    },
     finder: function (L, first) { return function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return first ? L[0] : null; }; },
     night: function () { var Tm = GG.Time || {}; return Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60; },
     dusk: function (c, CW, CH, a, lamp) {
