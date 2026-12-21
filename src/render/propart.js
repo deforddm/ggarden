@@ -4104,6 +4104,18 @@
       cv.width = cv.height = 1;
       return bands;
     }
+    /* v1.171.1: the box round all of a picture's strips, in its own units
+       (null for a picture with nothing in it) */
+    function boxOf(sp) {
+      if (!sp.length) return null;
+      var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (var i = 0; i < sp.length; i++) {
+        var b = sp[i];
+        if (b.x < x0) x0 = b.x; if (b.y < y0) y0 = b.y;
+        if (b.x + b.w > x1) x1 = b.x + b.w; if (b.y + b.h > y1) y1 = b.y + b.h;
+      }
+      return [x0, y0, x1, y1];
+    }
     var drawIt = function (c, x, y, r, t, seed, col, p) {
       if (GG.noSprites || !c.getTransform) return (paint(c, x, y, r, t, seed, col, p), y);
       var m = matOf(c);
@@ -4145,6 +4157,17 @@
       var tx = x + (sw ? sw[2] : 0), k = (sw && sw[0]) ? -sw[0] / sw[1] : 0;
       var s2 = (FIT && rb !== r) ? sc * r / rb : sc;
       var raw = c.__mHook === true ? c.__setRaw : null, E = m.e + sc * tx, F = m.f + sc * ys, CWd = raw ? c.__cw : 0;
+      if (CWd > 0) {
+        /* v1.171.1: a picture wholly off the screen - a grass tuft just
+           past the bottom edge, say - is left out before the canvas is even
+           moved: the box round all its strips, with the same matrix */
+        var bx = sp.box === undefined ? (sp.box = boxOf(sp)) : sp.box;
+        if (bx) {
+          var kb = k * s2, k0 = kb * bx[1], k1 = kb * bx[3], ya0 = F + s2 * bx[1];
+          if (ya0 > c.__ch + 2 || F + s2 * bx[3] < -2 ||
+              E + s2 * bx[0] + (k0 < k1 ? k0 : k1) > CWd + 2 || E + s2 * bx[2] + (k0 > k1 ? k0 : k1) < -2) return ys;
+        }
+      }
       if (raw) raw.call(c, s2, 0, k * s2, s2, E, F);
       else c.setTransform(s2, 0, k * s2, s2, E, F);
       if (CWd > 0) {

@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.171.0';
+  GG.VERSION = '1.171.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.171.1', title: 'Less drawn off the edges, part two',
+      lines: [
+        'Grass, flowers, reeds and other little plants just past the edge of the screen still had the canvas set up for them every frame, even though nothing of them was drawn. Now they are skipped before that, so a phone does about half as much of that work each frame. The garden looks exactly the same.'
+      ]
+    },
     {
       v: '1.171.0', title: 'Which ocean?',
       lines: [

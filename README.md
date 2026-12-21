@@ -3266,6 +3266,15 @@ checks something happens.
   day, and nine facts in the notebook under Earth and space. Facts from
   NOAA's National Ocean Service, NOAA Ocean Exploration and National
   Geographic Education. Test: `tests20280/oceans.js` (outside the repo).
+* **Less drawn off the edges, part two (v1.171.1)** -
+  `src/render/propart.js`: each stamped picture keeps the box round all its
+  strips (`sp.box`, made the first time by `boxOf`), and `drawIt` leaves the
+  whole picture out, before the canvas's matrix is set, when that box (with
+  the same matrix, lean included) lies two pixels clear of the screen.
+  About 297 to 131 matrix settings a frame on a 411x845 phone, 531 to 297
+  at 1280x720, with the same pictures drawn. Test:
+  `tests20290/offwhole.js` (outside the repo; the same 40 screens as
+  `tests20250/offedge.js`, pixel for pixel the same).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
