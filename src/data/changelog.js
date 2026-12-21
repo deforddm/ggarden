@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.179.1';
+  GG.VERSION = '1.180.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.180.0', title: 'Which layer of soil?',
+      lines: [
+        'A new table in the garden: a little model of the ground cut open, with grass on top and the soil\u2019s layers in stripes below.',
+        'Each day three cards come up, like fallen leaves, where roots grow, clay building up, broken-up rock or solid rock deep down. Say whether it is the organic layer, topsoil, subsoil, parent material or bedrock, then watch the picture come alive and see where that layer lies.'
+      ]
+    },
     {
       v: '1.179.1', title: 'The map opens sooner',
       lines: [

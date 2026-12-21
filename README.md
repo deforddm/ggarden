@@ -3466,6 +3466,20 @@ checks something happens.
   opening about 200 ms to 40 ms in the test harness. Tests:
   `tests20450/mapsame.js` (the same map picture, opened at once or later)
   and `/tmp/laycmp.js`-style layout hashes (outside the repo).
+* **Which layer of soil? (v1.180.0)** - `src/game/soillayers.js`
+  (`GG.SoilLayers`, on `GG.pickTable`, save key and card `soillayers`, ids
+  `sz-`): a model of the ground cut open in the garden's 107th table slot.
+  Fifteen cards, three each for the organic layer (fallen leaves, dark with
+  humus, sometimes missing), topsoil (where roots grow, minerals and humus,
+  darker than below), subsoil (washed down here, clay builds up, lighter
+  and denser), parent material (what soil came from, broken-up rock, above
+  the bedrock) and bedrock (solid rock, not soil at all, near or far down);
+  each day three, never all one answer. Five half-width buttons; once
+  answered, a little cut through the ground (`profile`) lights the layer.
+  Eight questions, one a day, and nine facts in the notebook under Earth
+  and space. Facts from the Soil Science Society of America's Soils 4
+  Teachers ("Soil Horizons") and the USDA NRCS booklet "From the Surface
+  Down". Test: `tests20460/soillayers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
