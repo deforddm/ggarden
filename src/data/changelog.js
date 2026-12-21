@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.130.0';
+  GG.VERSION = '1.130.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.130.1', title: 'Finding the way, part three',
+      lines: [
+        'When you tap Go, the game works out a way round everything in the garden. For the longest walks that could take long enough to notice.',
+        'Now it checks the long straight bits faster, and it remembers which ground is open, so the next Go is quicker still, until something new is put out in the garden. The way it finds is just the same, and it is about four times quicker.'
+      ]
+    },
     {
       v: '1.130.0', title: 'Helping or harming?',
       lines: [

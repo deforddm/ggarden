@@ -2324,6 +2324,15 @@ checks something happens.
   notebook's animals topic. Sources in the file (Oak National Academy,
   living things and the environment). `tests19460/nature.js` (outside the
   repo).
+* **Finding the way, part three (v1.130.1)** - `GG.Today.route` keeps the
+  open squares and the ways between them (`_known`: a `Uint8Array` of
+  squares and one of four ways per square, in place of a `Map`) for the
+  next route, until `W.gridN`, `W.solids.length` or the yard's list
+  changes; and `clear()` looks at every sixteenth point along a line first,
+  then the eighths and so on (the same points, so the same answer). Over
+  232 routes from four places, the same routes; mean 6.4 ms to 1.7 ms (1.2
+  ms the second time), worst 80 ms to 14 ms. `tests19470/routefast.js`
+  (outside the repo, `OLD=` the build before).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -232,22 +232,28 @@
       var W = GG.World;
       if (!W || !W.blocked) return null;
       var CELL = 24, RAD = 13, nx = Math.ceil(W.W / CELL), ny = Math.ceil(W.H / CELL), N = nx * ny;
-      var state = new Uint8Array(N);
+      /* v1.130.1: what it learns about which squares are open, and the ways
+         between them, is kept for the next route, until anything solid in
+         the garden changes (a new prop, a habitat put out in the yard) */
+      var Y = GG.Yard && GG.Yard.list, K = this._known;
+      if (!K || K.N !== N || K.grid !== W.gridN || K.ns !== W.solids.length || K.yl !== Y || K.yn !== (Y ? Y.length : 0)) {
+        K = this._known = { N: N, grid: W.gridN, ns: W.solids.length, yl: Y, yn: Y ? Y.length : 0, state: new Uint8Array(N), ways: new Uint8Array(N * 4) };
+      }
+      var state = K.state, ways = K.ways;
       function free(i) {
         if (!state[i]) state[i] = W.blocked((i % nx) * CELL + CELL / 2, ((i / nx) | 0) * CELL + CELL / 2, RAD) ? 2 : 1;
         return state[i] === 1;
       }
       /* v1.128.1: and the way between two squares must be open too, not just
          their middles: a thin snag between them (a reed bed by a rock, say)
-         stopped her dead before */
-      var mids = new Map();
+         stopped her dead before. (v1.130.1) Kept by the square nearer the
+         top and the way it goes: right, down, down-right or down-left. */
       function between(a, b) {
-        var key = a < b ? a * N + b : b * N + a, v = mids.get(key);
-        if (v === undefined) {
-          v = !W.blocked(((a % nx) + (b % nx)) / 2 * CELL + CELL / 2, (((a / nx) | 0) + ((b / nx) | 0)) / 2 * CELL + CELL / 2, RAD);
-          mids.set(key, v);
+        var lo = a < b ? a : b, hi = a < b ? b : a, d = hi - lo, w = d === 1 ? 0 : d === nx ? 1 : d === nx + 1 ? 2 : 3, k = lo * 4 + w, v = ways[k];
+        if (!v) {
+          v = ways[k] = W.blocked(((a % nx) + (b % nx)) / 2 * CELL + CELL / 2, (((a / nx) | 0) + ((b / nx) | 0)) / 2 * CELL + CELL / 2, RAD) ? 2 : 1;
         }
-        return v;
+        return v === 1;
       }
       function cell(x, y) { return GG.clamp(Math.floor(y / CELL), 0, ny - 1) * nx + GG.clamp(Math.floor(x / CELL), 0, nx - 1); }
       /* the nearest open square to a point, within a few squares */
@@ -312,9 +318,17 @@
       for (var c = gi; c >= 0 && c !== si; c = from[c]) pts.push({ x: (c % nx) * CELL + CELL / 2, y: ((c / nx) | 0) * CELL + CELL / 2 });
       pts.reverse();
       pts.push({ x: tx, y: ty });
+      /* (v1.130.1) the same points along the line, but every sixteenth one
+         first, then every eighth and so on, so a line through a bush is
+         found blocked after a few looks, not after walking up to it */
       function clear(ax, ay, bx, by) {
-        var L = Math.hypot(bx - ax, by - ay), n = Math.ceil(L / 6);
-        for (var i = 1; i <= n; i++) if (W.blocked(ax + (bx - ax) * i / n, ay + (by - ay) * i / n, RAD)) return false;
+        var L = Math.hypot(bx - ax, by - ay), n = Math.ceil(L / 6), i, st;
+        for (st = 16; st >= 1; st >>= 1) {
+          for (i = st; i <= n; i += st) {
+            if (st < 16 && i % (st * 2) === 0) continue;
+            if (W.blocked(ax + (bx - ax) * i / n, ay + (by - ay) * i / n, RAD)) return false;
+          }
+        }
         return true;
       }
       var out = [], ax0 = sx, ay0 = sy, at = 0;
