@@ -2951,6 +2951,21 @@ checks something happens.
   kinds of ground differ), so their looks drop from up to 21 ms to under
   6 ms; `tableSpot` takes the same short cut. Every table stands where it
   did. Test: `tests19670/warmfar.js` (outside the repo).
+* **Day, night or dusk? (v1.158.0)** - `src/game/awake.js` (`GG.Awake`,
+  on `GG.pickTable`, save key and card `awake`): a day and night board,
+  in the garden's 85th table slot. Ten animal cards (at night: little
+  brown bat, raccoon, luna moth; at dawn and dusk: mule deer, mountain
+  cottontail, black bear; in the day: fox squirrel, honey bee,
+  hummingbird, butterfly), drawn with `GG.AnimalArt` and `GG.BugArt`;
+  each day three, never all one answer. The sky behind the animal turns
+  to its time, and a dial at the side lights up day, night or both
+  twilights. Eight questions, one a day, and nine facts in the notebook
+  under Animals. Facts from the National Park Service (Arches, Jewel
+  Cave, Devils Tower, Shenandoah), the National Wildlife Federation, the
+  North Carolina Wildlife Resources Commission, Clemson University's Home
+  and Garden Information Center, UC Riverside, Butterfly Conservation,
+  the Florida Museum of Natural History and the Cornell Lab of
+  Ornithology. Test: `tests20020/awake.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

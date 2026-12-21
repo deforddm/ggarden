@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.157.1';
+  GG.VERSION = '1.158.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.158.0', title: 'Day, night or dusk?',
+      lines: [
+        'A new table in the garden: a day and night board.',
+        'Each day three animal cards come up: a little brown bat, a raccoon, a mule deer, a honey bee, a hummingbird, and more. Say whether it is busiest in the day, at night, or at dawn and dusk, then watch the sky turn to that time.'
+      ]
+    },
     {
       v: '1.157.1', title: 'Smaller and smoother',
       lines: [
