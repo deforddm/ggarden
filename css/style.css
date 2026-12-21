@@ -2605,3 +2605,19 @@ ul.tips li{margin-bottom:3px}
 #lw-note{margin:0 2px 8px}
 #lw-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #lw-facts li{margin-bottom:4px}
+#sv-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#d8eef8;-webkit-user-select:none;user-select:none}
+#sv-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#sv-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sv-guess .btn{flex:1 1 30%}
+#sv-guess .btn.wide{flex:1 1 100%}
+#sv-guess .btn.half{flex:1 1 40%}
+#sv-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#sv-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#sv-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#sv-pick .btn{flex:1 1 100%}
+#sv-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#sv-acts{display:flex;gap:6px;margin:2px 0 10px}
+#sv-acts .btn{flex:1 1 0}
+#sv-note{margin:0 2px 8px}
+#sv-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#sv-facts li{margin-bottom:4px}

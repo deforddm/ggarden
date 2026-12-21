@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.135.1';
+  GG.VERSION = '1.136.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.136.0', title: 'The seed tray',
+      lines: [
+        'A new table in the garden: a tray of seeds. Each day three seeds come up, one at a time: a dandelion, a sycamore, a coconut, a burdock burr, cleavers, geum, Himalayan balsam or a squirting cucumber.',
+        'Say how each one travels away from its parent plant: on the wind, on water, on an animal, or by its pod bursting open. Then watch it go, blown away, floating off, caught on a passing dog or flying out of its pod.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about seeds. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.135.1', title: 'Snowmen out of the way',
       lines: [

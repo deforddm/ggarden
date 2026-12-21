@@ -2454,6 +2454,17 @@ checks something happens.
   drifts: by the heart rate watch, measuring table, spinning globe, sink
   or float tub, sock walk, blubber glove, sound meter and changes table).
   `tests19570/snowaway.js` (outside the repo; fails on 1.135.0).
+* **The seed tray (v1.136.0)** - `src/game/seedtravel.js`
+  (`GG.SeedTravel`, on `GG.pickTable`, save key and card `seedtravel`):
+  eight seeds (`SEEDS`: dandelion and sycamore by wind, coconut by water,
+  burdock, cleavers and geum by animals, Himalayan balsam and squirting
+  cucumber by bursting pods) and four answers (`WAYS`). Three a day, each a
+  different way. Once answered the seed goes on its way (blown, floating,
+  caught on a dog, or the pod bursting). +1 a day's three, +1 when all
+  three were right, +1 for one question a day (eight). Card ids `sv-`, in
+  the notebook's plants topic. Sources in the file (Oak National Academy,
+  RHS, Natural Resources Wales, New York Botanical Garden).
+  `tests19580/seedtravel.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
