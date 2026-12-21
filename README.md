@@ -3275,6 +3275,18 @@ checks something happens.
   at 1280x720, with the same pictures drawn. Test:
   `tests20290/offwhole.js` (outside the repo; the same 40 screens as
   `tests20250/offedge.js`, pixel for pixel the same).
+* **How does heat travel? (v1.172.0)** - `src/game/heatmove.js`
+  (`GG.HeatMove`, on `GG.pickTable`, save key and card `heatmove`, ids
+  `hm-`): a heat table in the garden's 99th table slot. Twelve cards, four
+  each for conduction (a spoon in a pot, a hot pan handle, warm ground,
+  cool ground at night), convection (a rising bubble, a boiling pot, a
+  puffy cloud, a breeze) and radiation (by a campfire, sunshine, a dark
+  road, invisible warm rays); each day three, never all one answer. Three
+  buttons. Each card has its own little picture that comes alive once
+  answered. Eight questions, one a day, and nine facts in the notebook
+  under Materials. Facts from NOAA's JetStream, "The Transfer of Heat
+  Energy", and the UCAR Center for Science Education's "Conduction". Test:
+  `tests20300/heatmove.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

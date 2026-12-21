@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.171.1';
+  GG.VERSION = '1.172.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.172.0', title: 'How does heat travel?',
+      lines: [
+        'A new table in the garden: a little pot with a spoon in it, and a little red lamp.',
+        'Each day three cards come up, like a spoon in a pot on the stove, a rising bubble of warm air, a breeze, a campfire or sunshine. Say whether the heat travels by conduction, convection or radiation, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.171.1', title: 'Less drawn off the edges, part two',
       lines: [

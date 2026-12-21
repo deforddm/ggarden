@@ -1989,6 +1989,23 @@
       <footer><button class="btn primary grow" data-close="screen-oceans">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.172: how does heat travel? (src/game/heatmove.js fills it) -->
+  <div class="panel hidden" id="screen-heatmove">
+    <div class="sheet">
+      <header><h2>How does heat travel?</h2><button class="x" data-close="screen-heatmove">&times;</button></header>
+      <div class="body">
+        <canvas id="hm-stage" width="600" height="400"></canvas>
+        <div id="hm-say"></div>
+        <div id="hm-guess" class="hidden"></div>
+        <div id="hm-pick" class="hidden"></div>
+        <div id="hm-acts"></div>
+        <div class="note" id="hm-note"></div>
+        <div class="favhead">How heat travels</div>
+        <ul id="hm-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-heatmove">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3100,6 +3117,7 @@
   <script src="src/game/energy.js"></script>
   <script src="src/game/skylayers.js"></script>
   <script src="src/game/oceans.js"></script>
+  <script src="src/game/heatmove.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
