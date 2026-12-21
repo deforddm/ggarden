@@ -14,9 +14,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.175.0';
+  GG.VERSION = '1.175.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.175.1', title: 'Easier to tell apart',
+      lines: [
+        'Out west, two pairs of tables stood close together and looked almost the same: the globe and the Earth layers model, and the sky tower and the ocean zones model. Now the Earth layers model is half a ball cut through, with its layers in rings, the ocean zones model is a wide fish tank with waves on top, and the sky tower has a cloud at its side and a crescent Moon over it.'
+      ]
+    },
     {
       v: '1.175.0', title: 'Which kind of wetland?',
       lines: [

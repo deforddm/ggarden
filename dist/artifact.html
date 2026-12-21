@@ -5161,8 +5161,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.175.0';
+GG.VERSION='1.175.1';
 GG.CHANGELOG=[
+{
+v:'1.175.1',title:'Easier to tell apart',
+lines:[
+'Out west, two pairs of tables stood close together and looked almost the same: the globe and the Earth layers model, and the sky tower and the ocean zones model. Now the Earth layers model is half a ball cut through, with its layers in rings, the ocean zones model is a wide fish tank with waves on top, and the sky tower has a cloud at its side and a crescent Moon over it.'
+]
+},
 {
 v:'1.175.0',title:'Which kind of wetland?',
 lines:[
@@ -86580,11 +86586,10 @@ return this.canStart()?'Tap to look inside the Earth':'Tap to look at today\u201
 sprite:function(){
 return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
-rect(c,'#8a6a4a',-6,-16,12,2);
-c.fillStyle='#3a7ac8';circ(c,0,-26,10);
-c.fillStyle='#5aa04a';ell(c,-4,-28,4,3,0.4);ell(c,-2,-21,3,4,0);
-var cols=['#8a6a4a','#d8602a','#f0a020','#fff0a0'],rs=[10,9,5.5,2];
-for(var i=0;i<4;i++){c.fillStyle=cols[i];c.beginPath();c.moveTo(0,-26);c.arc(0,-26,rs[i],-Math.PI/2,0);c.closePath();c.fill();}
+rect(c,'#8a6a4a',-14,-16,28,2);
+var cols=['#7a5a3a','#d8602a','#f0a020','#fff0a0'],rs=[13,11.5,6.5,3];
+for(var i=0;i<4;i++){c.fillStyle=cols[i];c.beginPath();c.moveTo(-rs[i],-16);c.arc(0,-16,rs[i],Math.PI,0);c.closePath();c.fill();}
+c.fillStyle='#3a7ac8';c.beginPath();c.arc(0,-16,13,Math.PI*1.05,Math.PI*1.3);c.arc(0,-16,11.5,Math.PI*1.3,Math.PI*1.05,true);c.closePath();c.fill();
 });
 },
 draw:function(){
@@ -87332,13 +87337,19 @@ return this.canStart()?'Tap to sort the ocean zones':'Tap to look at today\u2019
 sprite:function(){
 return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
-rect(c,'#5ab4e6',-9,-36,18,6);
-rect(c,'#2a6aa8',-9,-30,18,6);
-rect(c,'#14305a',-9,-24,18,5);
-rect(c,'#080e22',-9,-19,18,5);
-nib(c,'rgba(255,255,255,0.8)',0.8);c.strokeRect(-9,-36,18,22);
-c.fillStyle='#f0c030';c.beginPath();c.ellipse(-2,-27,2.6,1.6,0,0,TAU);c.fill();
-c.fillStyle='#8cffdc';circ(c,4,-22,0.6);circ(c,-5,-17,0.6);
+rect(c,'#5ab4e6',-15,-32,30,5);
+rect(c,'#2a6aa8',-15,-27,30,5);
+rect(c,'#14305a',-15,-22,30,4);
+rect(c,'#080e22',-15,-18,30,4);
+c.fillStyle='#5ab4e6';c.beginPath();c.moveTo(-15,-32);
+for(var i=0;i<=6;i++)c.quadraticCurveTo(-15+i*5-2.5,-35.5,-15+i*5,-32);
+c.closePath();c.fill();
+nib(c,'rgba(255,255,255,0.85)',0.9);c.strokeRect(-15,-34,30,20);
+c.fillStyle='#f0c030';c.beginPath();c.ellipse(-4,-29,3.4,2,0,0,TAU);c.fill();
+c.beginPath();c.moveTo(-1,-29);c.lineTo(2.5,-31.2);c.lineTo(2.5,-26.8);c.closePath();c.fill();
+c.fillStyle='#1a1a1a';circ(c,-6,-29.4,0.6);
+nib(c,'#3aa870',1.2);c.beginPath();c.moveTo(9,-14);c.quadraticCurveTo(11,-19,9,-24);c.stroke();
+c.fillStyle='#8cffdc';circ(c,4,-20,0.7);circ(c,-9,-16,0.7);
 });
 },
 draw:function(){
@@ -89119,8 +89130,9 @@ GG.dr.stand(c);
 var cols=['#9ccbea','#6a9ad0','#4a6aa8','#33427a','#1e2246'];
 for(var i=0;i<5;i++)rect(c,cols[i],-7,-20-i*6,14,6);
 nib(c,'rgba(255,255,255,0.7)',1);c.strokeRect(-7,-44,14,30);
-c.fillStyle='#ffffff';oval(c,-2,-18,3.5,1.6);oval(c,1,-19,2.5,1.6);
-c.fillStyle='#fff8d0';circ(c,3,-40,0.9);circ(c,-3,-38,0.7);
+c.fillStyle='#ffffff';oval(c,7,-22,5,2.6);oval(c,4,-24,3.6,2.8);oval(c,10,-24,3,2.2);
+c.fillStyle='#fff4b0';circ(c,-1,-46.5,3);c.fillStyle='#1e2246';circ(c,0.5,-47.5,2.5);
+c.fillStyle='#fff8d0';circ(c,3,-40,0.9);circ(c,-3,-36,0.7);
 });
 },
 draw:function(){

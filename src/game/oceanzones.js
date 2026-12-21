@@ -246,13 +246,21 @@
     sprite: function () {
       return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
-        rect(c, '#5ab4e6', -9, -36, 18, 6);
-        rect(c, '#2a6aa8', -9, -30, 18, 6);
-        rect(c, '#14305a', -9, -24, 18, 5);
-        rect(c, '#080e22', -9, -19, 18, 5);
-        nib(c, 'rgba(255,255,255,0.8)', 0.8); c.strokeRect(-9, -36, 18, 22);
-        c.fillStyle = '#f0c030'; c.beginPath(); c.ellipse(-2, -27, 2.6, 1.6, 0, 0, TAU); c.fill();
-        c.fillStyle = '#8cffdc'; circ(c, 4, -22, 0.6); circ(c, -5, -17, 0.6);
+        /* v1.175.1: a wide fish tank with waves on top, so it no longer
+           looks like the sky tower close by */
+        rect(c, '#5ab4e6', -15, -32, 30, 5);
+        rect(c, '#2a6aa8', -15, -27, 30, 5);
+        rect(c, '#14305a', -15, -22, 30, 4);
+        rect(c, '#080e22', -15, -18, 30, 4);
+        c.fillStyle = '#5ab4e6'; c.beginPath(); c.moveTo(-15, -32);
+        for (var i = 0; i <= 6; i++) c.quadraticCurveTo(-15 + i * 5 - 2.5, -35.5, -15 + i * 5, -32);
+        c.closePath(); c.fill();
+        nib(c, 'rgba(255,255,255,0.85)', 0.9); c.strokeRect(-15, -34, 30, 20);
+        c.fillStyle = '#f0c030'; c.beginPath(); c.ellipse(-4, -29, 3.4, 2, 0, 0, TAU); c.fill();
+        c.beginPath(); c.moveTo(-1, -29); c.lineTo(2.5, -31.2); c.lineTo(2.5, -26.8); c.closePath(); c.fill();
+        c.fillStyle = '#1a1a1a'; circ(c, -6, -29.4, 0.6);
+        nib(c, '#3aa870', 1.2); c.beginPath(); c.moveTo(9, -14); c.quadraticCurveTo(11, -19, 9, -24); c.stroke();
+        c.fillStyle = '#8cffdc'; circ(c, 4, -20, 0.7); circ(c, -9, -16, 0.7);
       });
     },
     draw: function () {

@@ -348,8 +348,11 @@
         var cols = ['#9ccbea', '#6a9ad0', '#4a6aa8', '#33427a', '#1e2246'];
         for (var i = 0; i < 5; i++) rect(c, cols[i], -7, -20 - i * 6, 14, 6);
         nib(c, 'rgba(255,255,255,0.7)', 1); c.strokeRect(-7, -44, 14, 30);
-        c.fillStyle = '#ffffff'; oval(c, -2, -18, 3.5, 1.6); oval(c, 1, -19, 2.5, 1.6);
-        c.fillStyle = '#fff8d0'; circ(c, 3, -40, 0.9); circ(c, -3, -38, 0.7);
+        /* v1.175.1: a cloud hanging out from its side and a crescent Moon
+           over its top, so it no longer looks like the ocean tank close by */
+        c.fillStyle = '#ffffff'; oval(c, 7, -22, 5, 2.6); oval(c, 4, -24, 3.6, 2.8); oval(c, 10, -24, 3, 2.2);
+        c.fillStyle = '#fff4b0'; circ(c, -1, -46.5, 3); c.fillStyle = '#1e2246'; circ(c, 0.5, -47.5, 2.5);
+        c.fillStyle = '#fff8d0'; circ(c, 3, -40, 0.9); circ(c, -3, -36, 0.7);
       });
     },
     draw: function () {

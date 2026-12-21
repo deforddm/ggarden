@@ -3364,6 +3364,15 @@ checks something happens.
   facts in the notebook under Earth and space. Facts from the US EPA's
   "Classification and Types of Wetlands". Test: `tests20360/wetlands.js`
   (outside the repo).
+* **Easier to tell apart (v1.175.1)** - the little pictures in the garden
+  of `src/game/earthlayers.js` (now half a ball cut through, rings for the
+  layers), `src/game/oceanzones.js` (a wide tank, waves on top, a fish and
+  weed) and `src/game/skylayers.js` (a cloud at its side, a crescent Moon
+  over it). Each stood within about 320 px of a table that looked much the
+  same (the globe table; each other). Found with `/tmp/lookalike.js`
+  (outside the repo: tables within 700 px, pictures compared on an 8 by 8
+  grid, then by eye). Test: `tests20370/apart.js` (outside the repo): only
+  those three pictures changed, each the same size as before.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

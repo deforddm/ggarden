@@ -239,11 +239,12 @@
     sprite: function () {
       return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
-        rect(c, '#8a6a4a', -6, -16, 12, 2);
-        c.fillStyle = '#3a7ac8'; circ(c, 0, -26, 10);
-        c.fillStyle = '#5aa04a'; ell(c, -4, -28, 4, 3, 0.4); ell(c, -2, -21, 3, 4, 0);
-        var cols = ['#8a6a4a', '#d8602a', '#f0a020', '#fff0a0'], rs = [10, 9, 5.5, 2];
-        for (var i = 0; i < 4; i++) { c.fillStyle = cols[i]; c.beginPath(); c.moveTo(0, -26); c.arc(0, -26, rs[i], -Math.PI / 2, 0); c.closePath(); c.fill(); }
+        /* v1.175.1: half a ball, cut through, its layers in rings, so it
+           no longer looks like the globe on the table close by */
+        rect(c, '#8a6a4a', -14, -16, 28, 2);
+        var cols = ['#7a5a3a', '#d8602a', '#f0a020', '#fff0a0'], rs = [13, 11.5, 6.5, 3];
+        for (var i = 0; i < 4; i++) { c.fillStyle = cols[i]; c.beginPath(); c.moveTo(-rs[i], -16); c.arc(0, -16, rs[i], Math.PI, 0); c.closePath(); c.fill(); }
+        c.fillStyle = '#3a7ac8'; c.beginPath(); c.arc(0, -16, 13, Math.PI * 1.05, Math.PI * 1.3); c.arc(0, -16, 11.5, Math.PI * 1.3, Math.PI * 1.05, true); c.closePath(); c.fill();
       });
     },
     draw: function () {
