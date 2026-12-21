@@ -2607,6 +2607,15 @@ checks something happens.
   Friction, Air resistance, Water resistance, What are contact forces?)
   and Wellcome Explorify (Forces: tackle the tricky bits). Test:
   `tests19720/forcekind.js` (outside the repo).
+* **Ready sooner, part two (v1.143.1)** - `src/main.js` (title steps)
+  and `src/core/util.js` (`GG.prefindEarly`): the title works out where
+  the stations before the soak test stand (one a frame, as
+  `GG.prefindStations` always does) before it warms the far spots
+  (`GG.warmSpots`), since none of those stations searches there; the rest
+  follow after the warming, in order. A short look at the title (1.5 to
+  2.5 s in the test harness) now has about thirty tables ready at once in
+  the garden instead of none, every spot the same. Test:
+  `tests19730/earlyready.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

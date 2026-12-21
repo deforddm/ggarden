@@ -1785,6 +1785,18 @@
     function () { if (GG.fartherRing) GG.fartherRing(); },
     function (W) { if (GG.houseBins) GG.houseBins(W, true); },
     function (W) { if (GG.houseBins) GG.houseBins(W, 2); },
+    /* v1.143.1: then, one a frame, where the older things to do stand, up
+       to the soak test (util.js, GG.prefindEarly). None of them looks among
+       the far spots warmed next, so each takes just as long either way; and
+       if she goes into the garden after only a moment or two, these are
+       there at once instead of none. The rest are still worked out after
+       the far spots, in order, so each stands exactly where it would have. */
+    function () {
+      var E = GG.prefindEarly ? GG.prefindEarly() : 0;
+      if (!GG.prefindStations || (GG._prefound | 0) >= E) return false;
+      GG.prefindStations();
+      return (GG._prefound | 0) < E;
+    },
     /* v1.140.1: and now the furthest spots too, a few ms a moment */
     function (W) { return !!(GG.warmSpots && GG.warmSpots(W, 400, 4)); },
     /* v1.79.1: and last, one a frame, where each of the things to do round

@@ -5375,6 +5375,7 @@ GG.stampFresh();
 }
 return GG._prefound<L.length;
 };
+GG.prefindEarly=function(){var i=GG.STATIONS.indexOf('Soak');return i<0?0:i;};
 GG.readyPrefound=function(){
 var L=GG.STATIONS,n=0;
 for(var i=0;i<L.length;i++){
@@ -7340,8 +7341,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.143.0';
+GG.VERSION='1.143.1';
 GG.CHANGELOG=[
+{
+v:'1.143.1',title:'Ready sooner, part two',
+lines:[
+'On the title, the game works out where each thing to do in the garden stands, one at a time, so they are ready when she goes in. Lately it first got the far edges of the garden ready, which took a few seconds, and only then started on the things to do.',
+'Now it works out the thirty-one older things to do first, because they never look that far out. So if she goes into the garden after only a moment or two, those are there straight away, instead of none. Every one stands in exactly the same place.'
+]
+},
 {
 v:'1.143.0',title:'Which force is it?',
 lines:[
@@ -94203,6 +94211,12 @@ function(){if(GG.farRing)GG.farRing();},
 function(){if(GG.fartherRing)GG.fartherRing();},
 function(W){if(GG.houseBins)GG.houseBins(W,true);},
 function(W){if(GG.houseBins)GG.houseBins(W,2);},
+function(){
+var E=GG.prefindEarly?GG.prefindEarly():0;
+if(!GG.prefindStations||(GG._prefound|0)>=E)return false;
+GG.prefindStations();
+return(GG._prefound|0)<E;
+},
 function(W){return!!(GG.warmSpots&&GG.warmSpots(W,400,4));},
 function(){return!!(GG.prefindStations&&GG.prefindStations());}
 ];

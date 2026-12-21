@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.143.0';
+  GG.VERSION = '1.143.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.143.1', title: 'Ready sooner, part two',
+      lines: [
+        'On the title, the game works out where each thing to do in the garden stands, one at a time, so they are ready when she goes in. Lately it first got the far edges of the garden ready, which took a few seconds, and only then started on the things to do.',
+        'Now it works out the thirty-one older things to do first, because they never look that far out. So if she goes into the garden after only a moment or two, those are there straight away, instead of none. Every one stands in exactly the same place.'
+      ]
+    },
     {
       v: '1.143.0', title: 'Which force is it?',
       lines: [

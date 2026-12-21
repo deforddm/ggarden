@@ -308,6 +308,11 @@
     }
     return GG._prefound < L.length;
   };
+  /* v1.143.1: how many of the things to do, from the first, look for their
+     place without the far spots the title warms (GG.warmSpots): all those
+     before the soak test, the first to look that far. The title works these
+     out before warming the far spots, and the rest after. */
+  GG.prefindEarly = function () { var i = GG.STATIONS.indexOf('Soak'); return i < 0 ? 0 : i; };
   /* v1.131.1: and once she goes into the garden, every thing to do whose
      place was already worked out on the title is there straight away, on
      the map and on the list of things to do too, instead of each waiting
