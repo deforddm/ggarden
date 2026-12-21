@@ -212,7 +212,7 @@
       glass(c, 256, 344, wy, D);
       if (S.id === 'level') {
         c.strokeStyle = '#1a1a1a'; c.lineWidth = 3; c.beginPath(); c.moveTo(250, wy0); c.lineTo(268, wy0); c.stroke();
-        c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3a3a28'; c.fillText('the mark', 244, wy0);
+        c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#3a3a28'; c.fillText('the mark', 244, wy0);
       }
       c.strokeStyle = '#4f9a3a'; c.lineWidth = 9; c.beginPath(); c.moveTo(300, 330); c.lineTo(300, 120); c.stroke();
       c.fillStyle = '#4f9a3a'; c.save(); c.translate(300, 200); c.rotate(-0.6); ell(c, 26, 0, 30, 6); c.restore(); c.save(); c.translate(300, 168); c.rotate(0.6 + Math.PI); ell(c, 26, 0, 30, 6); c.restore();

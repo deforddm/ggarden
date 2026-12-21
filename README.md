@@ -2630,6 +2630,14 @@ checks something happens.
   Buddies (Dyed flowers), Scientific American (Capillary action), Steve
   Spangler Science (Colourful carnations) and National Geographic Kids
   (Rainbow flowers). Test: `tests19740/flowerdye.js` (outside the repo).
+* **Bigger words, part five (v1.144.1)** - canvas words under 15 px on
+  the newest cards raised: heart chart labels 13 to 16 px (leader lines
+  moved to clear them), light box captions 13 to 16 px, force finder
+  labels to 16 px and "moving" to 15 px, the flower vase's mark 14 to
+  16 px, the soil jar ruler numbers 12 to 15 px, and the soil jar's
+  two-word bucket names on two lines (the stream bank was clipped at the
+  right edge). Tests: the cards' own tests (tests181/soil, 19680, 19700,
+  19720, 19740), pictures checked.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

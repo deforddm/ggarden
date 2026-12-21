@@ -166,7 +166,7 @@
     c.fillStyle = '#6aae4a'; c.fillRect(0, GROUND, CW, 4);
   }
   function label(c, text, x, y, col) {
-    c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     var w = c.measureText(text).width + 14;
     x = clamp(x, w / 2 + 4, CW - w / 2 - 4);
     c.fillStyle = 'rgba(255,255,255,0.92)'; c.fillRect(x - w / 2, y - 12, w, 24);
@@ -195,7 +195,7 @@
     c.fillStyle = 'rgba(255,255,255,0.95)'; c.beginPath(); c.moveTo(x + Math.cos(ang) * 4, y + Math.sin(ang) * 4);
     c.lineTo(x + Math.cos(ang + 2.6) * 11, y + Math.sin(ang + 2.6) * 11); c.lineTo(x + Math.cos(ang - 2.6) * 11, y + Math.sin(ang - 2.6) * 11); c.closePath(); c.fill();
     if (f > 0.6) {
-      c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = 'rgba(40,50,60,0.75)'; c.fillText('moving', (a[0] + b[0]) / 2 + (Math.abs(b[0] - a[0]) < 10 ? 32 : 0), (a[1] + b[1]) / 2 + (Math.abs(b[0] - a[0]) < 10 ? 0 : -14));
     }
   }
@@ -284,7 +284,7 @@
       var bf = Math.min(1, Math.pow(f / 0.45, 2)); y = 90 + (GROUND - 14 - 90) * bf;
       c.fillStyle = '#8a909a'; ell(c, 420, y, 16, 16); c.fillStyle = '#f4f4f0'; ell(c, 420, y, 14, 14); c.strokeStyle = '#a8acb4'; c.lineWidth = 1.5;
       c.beginPath(); c.moveTo(412, y - 6); c.lineTo(420, y + 2); c.lineTo(428, y - 4); c.moveTo(414, y + 6); c.lineTo(424, y + 8); c.stroke();
-      c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,50,60,0.8)';
+      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,50,60,0.8)';
       c.fillText('flat sheet', 190, GROUND + 34); c.fillText('scrunched ball', 420, GROUND + 34);
       var sy = 90 + 130 * f;
       arrow(c, [x, sy - 14], [x, sy - 84], g, 'air resistance', x + 104, sy - 60);
@@ -356,7 +356,7 @@
       c.fillStyle = '#7a4a2a'; c.fillRect(-26, -44, 30, 40); c.beginPath(); c.moveTo(-26, -10); c.lineTo(36, -10); c.quadraticCurveTo(44, -2, 36, 0); c.lineTo(-26, 0); c.closePath(); c.fill();
       c.fillStyle = '#3a2a1a'; c.fillRect(-28, -2, 66, 4);
       c.restore();
-      c.font = '800 14px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,50,60,0.8)';
+      c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,50,60,0.8)';
       c.fillText('rough path', 65, GROUND + 50); c.fillText('smooth ice', 380, GROUND + 50);
       arrow(c, [x - 30, y - 24], [x - 62, y - 24], g, 'only a little friction', x - 40, y - 64);
       moving(c, [x - 40, y - 100], [x + 40, y - 100], mv);

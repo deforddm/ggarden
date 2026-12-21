@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.144.0';
+  GG.VERSION = '1.144.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.144.1', title: 'Bigger words, part five',
+      lines: [
+        'A few words in the pictures were still small on a phone: the labels on the heart chart, the Sun, the torch and your eye at the light box, the labels at the force finder, the mark on the flower vase and the numbers on the soil jar\u2019s ruler.',
+        'They are all bigger now. And at the soil jar, the bucket names go on two lines, so the stream bank is no longer cut off at the edge. Nothing else has changed.'
+      ]
+    },
     {
       v: '1.144.0', title: 'Up the stem',
       lines: [

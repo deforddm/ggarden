@@ -220,14 +220,14 @@
     /* the muscle */
     c.fillStyle = 'rgba(200,90,90,0.35)'; ell(c, 300, 340, 56, 16);
     /* names */
-    c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = '#6a3a3a';
     c.fillText('lungs', 84, 120); c.fillText('heart', 84, 200); c.fillText('leg muscle', 84, 340);
     c.strokeStyle = 'rgba(106,58,58,0.6)'; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(110, 120); c.lineTo(228, 132); c.moveTo(108, 200); c.lineTo(276, 198); c.moveTo(126, 340); c.lineTo(244, 340); c.stroke();
+    c.beginPath(); c.moveTo(112, 120); c.lineTo(228, 132); c.moveTo(112, 200); c.lineTo(276, 198); c.moveTo(132, 340); c.lineTo(244, 340); c.stroke();
     /* her right side is on your left, as she faces you */
     c.fillText('her right side', 76, 236); c.fillText('her left side', 524, 176);
-    c.beginPath(); c.moveTo(118, 236); c.lineTo(HX - 14, HY + 6); c.moveTo(484, 176); c.lineTo(HX + 14, HY - 4); c.stroke();
+    c.beginPath(); c.moveTo(134, 236); c.lineTo(HX - 14, HY + 6); c.moveTo(468, 176); c.lineTo(HX + 14, HY - 4); c.stroke();
   }
 
   /* one puzzle at time f: before (play false) the drop waits at the start */

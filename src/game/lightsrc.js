@@ -221,7 +221,7 @@
     c.fillStyle = '#ffffff'; ell(c, EYE[0], EYE[1], 30, 16);
     c.fillStyle = '#6a4a2a'; ell(c, EYE[0] - 6, EYE[1], 11, 11); c.fillStyle = '#1a1a1a'; ell(c, EYE[0] - 6, EYE[1], 5, 5);
     c.strokeStyle = '#3a2a1a'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(EYE[0], EYE[1], 30, 16, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
-    c.fillStyle = '#f0f0e0'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('your eye', EYE[0], EYE[1] + 30);
+    c.fillStyle = '#f0f0e0'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('your eye', EYE[0], EYE[1] + 30);
   }
   /* a ray from a to b, drawn as far as f, with an arrowhead */
   function ray(c, a, b, f, col) {
@@ -256,8 +256,8 @@
     } else {
       var L = LIGHT[T.lit] || LIGHT.torch, g1 = play ? ease(f / 0.45) : 0, g2 = play ? ease((f - 0.45) / 0.45) : 0;
       /* the light that lights it */
-      if (T.lit === 'sun') { c.fillStyle = '#ffd23a'; ell(c, L[0], L[1], 30, 30); c.fillStyle = '#f0f0e0'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('the Sun', L[0], L[1] + 46); }
-      else { c.save(); c.translate(L[0], L[1]); c.rotate(0.45); c.fillStyle = '#3a6ad0'; c.fillRect(-40, -10, 46, 20); c.fillStyle = '#fff6c0'; ell(c, 8, 0, 4, 12); c.restore(); c.fillStyle = '#f0f0e0'; c.font = '800 13px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('a torch', L[0], L[1] + 36); }
+      if (T.lit === 'sun') { c.fillStyle = '#ffd23a'; ell(c, L[0], L[1], 30, 30); c.fillStyle = '#f0f0e0'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('the Sun', L[0], L[1] + 46); }
+      else { c.save(); c.translate(L[0], L[1]); c.rotate(0.45); c.fillStyle = '#3a6ad0'; c.fillRect(-40, -10, 46, 20); c.fillStyle = '#fff6c0'; ell(c, 8, 0, 4, 12); c.restore(); c.fillStyle = '#f0f0e0'; c.font = '800 16px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('a torch', L[0], L[1] + 36); }
       thing(c, T.id, t, play ? g1 : 0.6);
       if (play) {
         /* to the place on it the light falls on, and from there into her eye */

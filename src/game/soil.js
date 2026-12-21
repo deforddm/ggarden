@@ -531,7 +531,12 @@
       /* the three buckets on the bench, the one in use lifted */
       for (i = 0; i < PLACES.length; i++) drawBucket(c, BX0 + i * 70, JBOT, PLACES[i], PLACES[i] === P && (v.stage === 'fill'));
       c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(60,35,15,0.85)';
-      for (i = 0; i < PLACES.length; i++) c.fillText(cap(PLACES[i].short), BX0 + i * 70, JBOT + 28);
+      /* (v1.144.1) a two-word name on two lines, so the last one is not cut off at the edge */
+      for (i = 0; i < PLACES.length; i++) {
+        var nm = cap(PLACES[i].short).split(' ');
+        if (nm.length > 1) { c.fillText(nm[0], BX0 + i * 70, JBOT + 20, 66); c.fillText(nm.slice(1).join(' '), BX0 + i * 70, JBOT + 37, 66); }
+        else c.fillText(nm[0], BX0 + i * 70, JBOT + 28, 66);
+      }
       /* the jar: what is in it */
       var wob = v.stage === 'shake' && now - v.shakeT < 350 ? Math.sin((now - v.shakeT) / 30) * 6 * (1 - (now - v.shakeT) / 350) : 0;
       c.save(); c.translate(JX + JW / 2, JBOT); c.rotate(wob * 0.01); c.translate(-(JX + JW / 2), -JBOT);
@@ -635,7 +640,7 @@
       var y = bot - i * MARK + 0.5, L = i % 5 === 0 ? 14 : 7;
       c.beginPath(); c.moveTo(x, y); c.lineTo(x + L, y); c.stroke();
     }
-    c.font = '700 12px Nunito, sans-serif'; c.fillStyle = 'rgba(90,60,30,0.9)'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.font = '700 15px Nunito, sans-serif'; c.fillStyle = 'rgba(90,60,30,0.9)'; c.textAlign = 'left'; c.textBaseline = 'middle';
     for (i = 5; i <= MARKS; i += 5) c.fillText(String(i), x + 15, bot - i * MARK);
   }
   function drawBucket(c, x, bot, Pl, up) {
