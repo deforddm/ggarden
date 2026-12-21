@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.160.1';
+  GG.VERSION = '1.161.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.161.0', title: 'Inside the Earth',
+      lines: [
+        'A new table in the garden: a model of the Earth, with a slice cut out to show the layers inside.',
+        'Each day three clue cards come up, like the thinnest layer or the one that makes a compass work. Say whether it is the crust, the mantle, the outer core or the inner core, then watch a drill go down to that layer.'
+      ]
+    },
     {
       v: '1.160.1', title: 'Ready sooner, part five',
       lines: [

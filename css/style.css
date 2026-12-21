@@ -3011,3 +3011,19 @@ ul.tips li{margin-bottom:3px}
 #rn-note{margin:0 2px 8px}
 #rn-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #rn-facts li{margin-bottom:4px}
+#el-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#ece2d6;-webkit-user-select:none;user-select:none}
+#el-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#el-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#el-guess .btn{flex:1 1 30%}
+#el-guess .btn.wide{flex:1 1 100%}
+#el-guess .btn.half{flex:1 1 40%}
+#el-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#el-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#el-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#el-pick .btn{flex:1 1 100%}
+#el-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#el-acts{display:flex;gap:6px;margin:2px 0 10px}
+#el-acts .btn{flex:1 1 0}
+#el-note{margin:0 2px 8px}
+#el-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#el-facts li{margin-bottom:4px}

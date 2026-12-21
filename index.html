@@ -1802,6 +1802,23 @@
       <footer><button class="btn primary grow" data-close="screen-renew">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.161: inside the Earth (src/game/earthlayers.js fills it) -->
+  <div class="panel hidden" id="screen-earthlayers">
+    <div class="sheet">
+      <header><h2>Inside the Earth</h2><button class="x" data-close="screen-earthlayers">&times;</button></header>
+      <div class="body">
+        <canvas id="el-stage" width="600" height="400"></canvas>
+        <div id="el-say"></div>
+        <div id="el-guess" class="hidden"></div>
+        <div id="el-pick" class="hidden"></div>
+        <div id="el-acts"></div>
+        <div class="note" id="el-note"></div>
+        <div class="favhead">Earth's layers</div>
+        <ul id="el-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-earthlayers">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2902,6 +2919,7 @@
   <script src="src/game/awake.js"></script>
   <script src="src/game/statechange.js"></script>
   <script src="src/game/renew.js"></script>
+  <script src="src/game/earthlayers.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

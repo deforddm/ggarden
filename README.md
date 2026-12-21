@@ -3019,6 +3019,17 @@ checks something happens.
   stands where it did. Pressing Play straight away, the 31 near the house
   are ready 31 frames into the garden instead of 124, and all 88 by frame
   166 instead of 185. Test: `tests20070/nearfirst.js` (outside the repo).
+* **Inside the Earth (v1.161.0)** - `src/game/earthlayers.js`
+  (`GG.EarthLayers`, on `GG.pickTable`, save key and card `earthlayers`):
+  a model of the Earth with a quarter cut away, in the garden's 88th table
+  slot. Twelve clue cards, three for each layer (crust, mantle, outer
+  core, inner core), each with a little picture of its clue; each day
+  three, never all one answer. A drill goes down into the cut to the
+  layer, which lights up, and a key at the side names the four layers.
+  Eight questions, one a day, and eight facts in the notebook under Earth
+  and space. Facts from National Geographic Education's encyclopedia
+  entries on the crust, the mantle and the core. Test:
+  `tests20080/earthlayers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
