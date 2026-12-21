@@ -661,8 +661,8 @@
         head: '#8a6a45', face: '#d9a05b', ear: '#8a6a45', leg: '#8a6a45',
         tail: '#c08a4e', accent: '#e8d2ae', eye: '#1a1512', nose: '#3a2a20' },
       facts: [
-        'This squirrel is not from here. Eastern fox squirrels and eastern gray squirrels were brought over and let loose in parks and gardens in the early 1900s, and now they are the commonest squirrels in town.',
-        'The squirrels that really belong to Washington live somewhere else. The Douglas squirrel keeps to the mountains and the west side, and the western gray squirrel is endangered — three small groups left in the whole state.',
+        'This squirrel is not from here. Eastern fox squirrels and eastern grey squirrels were brought over and let loose in parks and gardens in the early 1900s, and now they are the commonest squirrels in town.',
+        'The squirrels that really belong to Washington live somewhere else. The Douglas squirrel keeps to the mountains and the west side, and the western grey squirrel is endangered — three small groups left in the whole state.',
         'It does not forget where it buried its nuts. It remembers by landmarks, it sorts them by kind, and it digs up twice as many of its own as it does another squirrel’s.',
         'When a dog comes, it runs up the trunk and then stops halfway, in plain sight, facing the dog, and scolds it with its tail whipping about. It is not hiding. It is saying: I can see you, do not bother.',
         'Its tail is as long as the rest of it and it fluffs out sideways, which is how you tell a tree squirrel from a ground squirrel at a glance.'

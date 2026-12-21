@@ -2503,6 +2503,12 @@ checks something happens.
   `ih-`, in the notebook's animals topic. Sources in the file (Oak National
   Academy KS2 Inherited characteristics; Offspring: similar but not
   identical). `tests19620/inherit.js` (outside the repo).
+* **Grey squirrels and square metres (v1.138.1)** - five American spellings
+  in `src/data` (animals.js: eastern and western gray squirrels; bugs.js and
+  leaves.js: toward; dipping.js: square meter) spelt the British way.
+  `tests19620/amspell.js` (outside the repo) reads every string with a space
+  in it in `src` (acorn's tokenizer) for a list of American spellings, with
+  force, newton and sound meters, thermometers and the dog Cookie allowed.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

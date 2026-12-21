@@ -245,7 +245,7 @@
     subalpineFir: {
       name: 'Subalpine fir', kind: 'conifer',
       lens: ['blunt tips, bluish-white', 'Flat needles with round, blunt tips and a bluish-white coat.'],
-      count: ['needles all curve upward', 'Single, flat needles about 2.5 cm long. They all curve up toward the sky, like a brush.'],
+      count: ['needles all curve upward', 'Single, flat needles about 2.5 cm long. They all curve up towards the sky, like a brush.'],
       up: ['a very narrow spire', 'Very narrow and pointy, like a church spire, with branches right down to the ground.'],
       bark: ['smooth, with resin blisters', 'Smooth and grey, with little blisters full of sticky resin.'],
       down: ['hardly any cones!', 'Hardly any cones on the ground! Its purple cones stand straight up at the top of the tree and fall apart up there.'],

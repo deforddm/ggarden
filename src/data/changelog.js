@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.138.0';
+  GG.VERSION = '1.138.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.138.1', title: 'Grey squirrels and square metres',
+      lines: [
+        'A careful read of every sentence in the game for American spellings found five, now spelt the British way: grey squirrels (twice), a square metre at the pond, and towards (twice).',
+        'A new check reads every sentence in the game for spellings like these, so more do not creep in.'
+      ]
+    },
     {
       v: '1.138.0', title: 'Passed on or picked up?',
       lines: [

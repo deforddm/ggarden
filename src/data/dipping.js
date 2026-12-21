@@ -127,7 +127,7 @@
       facts: [
         'It has eight legs, not six, so it is not an insect. It is a tiny cousin of the spiders.',
         'A baby water mite holds on to a water insect, like a dragonfly nymph, and lives on it for a while. Later it swims free and hunts for itself.',
-        'In a good weedy pond there can be as many as two thousand of them on one square meter of the bottom. That is a patch about the size of a small table.',
+        'In a good weedy pond there can be as many as two thousand of them on one square metre of the bottom. That is a patch about the size of a small table.',
         'Not every water mite is red. The ones that live in streams are mostly dull colours.'
       ]
     },

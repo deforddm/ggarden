@@ -137,7 +137,7 @@
       art: { shape: 'beetle', body: '#12a67a', wing: '#1fd39a', accent: '#0b6b4f', pattern: 'stripes' },
       facts: [
         'Jewel beetles shine like metal and rainbows. People have used their shells to decorate jewellery and clothes.',
-        'Some jewel beetles can feel the heat of a forest fire from miles away and fly toward it to lay their eggs in the burnt wood.'
+        'Some jewel beetles can feel the heat of a forest fire from miles away and fly towards it to lay their eggs in the burnt wood.'
       ]
     },
     {
