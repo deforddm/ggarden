@@ -1547,6 +1547,23 @@
       <footer><button class="btn primary grow" data-close="screen-shapechange">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.146: a day, a month or a year (src/game/cycles.js fills it) -->
+  <div class="panel hidden" id="screen-cycles">
+    <div class="sheet">
+      <header><h2>A day, a month or a year?</h2><button class="x" data-close="screen-cycles">&times;</button></header>
+      <div class="body">
+        <canvas id="cy-stage" width="600" height="400"></canvas>
+        <div id="cy-say"></div>
+        <div id="cy-guess" class="hidden"></div>
+        <div id="cy-pick" class="hidden"></div>
+        <div id="cy-acts"></div>
+        <div class="note" id="cy-note"></div>
+        <div class="favhead">Sky clock</div>
+        <ul id="cy-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-cycles">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2632,6 +2649,7 @@
   <script src="src/game/forcekind.js"></script>
   <script src="src/game/flowerdye.js"></script>
   <script src="src/game/shapechange.js"></script>
+  <script src="src/game/cycles.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

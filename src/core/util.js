@@ -235,7 +235,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds', 'WhereLive', 'Living', 'Scales', 'Nature', 'DayNight', 'Materials', 'Brightness', 'HeartRate', 'LifeWheel', 'SeedTravel', 'PushPull', 'Inherit', 'NewPlants', 'RockTypes', 'BloodTrip', 'LightSource', 'ForceKind', 'FlowerDye', 'ShapeChange'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds', 'WhereLive', 'Living', 'Scales', 'Nature', 'DayNight', 'Materials', 'Brightness', 'HeartRate', 'LifeWheel', 'SeedTravel', 'PushPull', 'Inherit', 'NewPlants', 'RockTypes', 'BloodTrip', 'LightSource', 'ForceKind', 'FlowerDye', 'ShapeChange', 'Cycles'];
   /* v1.114.1: the first of the things to do near the house (in the order
      they came) that a tap at x, y lands on, or null */
   GG.tableTapped = function (x, y) {
@@ -381,7 +381,7 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3'];
+  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4'];   // (v1.146.0) and farW4, see GG.edgeRing
   /* v1.140.1: and the spots further out still, that the tables from the
      plant-parts table on search (to 2600 px, then the hills and snowy pine
      woods to 3400 px), each answered with the very rules and props a table
@@ -399,12 +399,12 @@
     var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
     while (st.job < WARM_JOBS.length) {
       var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
-      var far = kind === 'farW2' || kind === 'farW2b' || kind === 'farW3', edge = kind === 'farW2' ? 120 : 240;
+      var far = kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
          made in a moment of their own, before its first answers */
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
-      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : far ? GG.fartherRing() : GG.farRing();
+      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : far ? GG.fartherRing() : GG.farRing();
       if (!hadRing) { st.ring = st.job; return true; }
       if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, far && kind !== 'farW2' ? TB_OKB4 : undefined); return true; }
       var lo = 0, hi = R.n;
@@ -553,7 +553,8 @@
        3400 px), inside the edges of the world. The tables before them pass 3
        and never look here, so they stay just where they were */
     if (!found && all === 4 && wide) {
-      var still4 = GG.spotStillFn(W, wide, TB_OKB4), RINGS = [['farW2b', GG.fartherRing()], ['farW3', GG.farthestRing()]];
+      /* (v1.146.0) and by the seventy-third table those are full too, so on out to 4400 px (GG.edgeRing), the same way; the tables before it found room nearer in and never look there */
+      var still4 = GG.spotStillFn(W, wide, TB_OKB4), RINGS = [['farW2b', GG.fartherRing()], ['farW3', GG.farthestRing()], ['farW4', GG.edgeRing()]];
       for (var rr = 0; rr < RINGS.length && !found; rr++) {
         var nm = RINGS[rr][0], RG = RINGS[rr][1], L4 = KN[nm] || (KN[nm] = []);
         for (var q4 = from(nm); q4 < RG.n && !found; q4++) {
@@ -987,6 +988,12 @@
   GG.farthestRing = function () {
     if (!FARR3) FARR3 = gridRing(2600, 3400);
     return FARR3;
+  };
+  /* v1.146.0: and from 3400 to 4400 px, out towards the corners of the world */
+  var FARR4 = null;
+  GG.edgeRing = function () {
+    if (!FARR4) FARR4 = gridRing(3400, 4400);
+    return FARR4;
   };
   GG.spotSharedLists = function (W) {
     var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;

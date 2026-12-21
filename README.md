@@ -2655,6 +2655,19 @@ checks something happens.
   out from every placed thing to do so dots stay put all day, and cached
   until one moves. Taps (`atMap`) and the place-name layout use the same
   positions. Test: `tests19760/mapdots.js` (outside the repo).
+* **A day, a month or a year? (v1.146.0)** - `src/game/cycles.js`
+  (`GG.Cycles`, on `GG.pickTable`, save key and card `cycles`): a table
+  with a sky clock, in the garden's 73rd table slot. Nine happenings,
+  three each taking about a day (the Earth's spin, sunrise to sunrise,
+  night to night), a month (the Moon's orbit, full to full, new to new)
+  and a year (the Earth's orbit, the seasons, the shortest day); each day
+  three, never all the same. The picture turns the Earth, the Moon or the
+  Earth's orbit, with a dial of hours or days. Eight questions, one a day,
+  and seven facts in the notebook under Earth and space. Facts from Oak
+  National Academy (The movement of the Moon; The movement of the planets
+  around the Sun), NASA Space Place (Moon phases; What causes the
+  seasons?) and NASA (December solstice). Test: `tests19770/cycles.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

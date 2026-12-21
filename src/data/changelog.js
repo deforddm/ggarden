@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.145.1';
+  GG.VERSION = '1.146.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.146.0', title: 'A day, a month or a year?',
+      lines: [
+        'A new table in the garden: the sky clock, a little dark board with the Sun, the Earth and the Moon. Each day three happenings show, one at a time: the Earth spinning once, sunrise to sunrise, night to night, the Moon going round the Earth, full Moon to full Moon, new Moon to new Moon, the Earth going round the Sun, the seasons, or the shortest day to the next.',
+        'Say whether each takes about a day, a month or a year, then watch it go round, with a dial counting the hours or the days.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the Earth, the Sun and the Moon. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.145.1', title: 'A tidier map, part two',
       lines: [

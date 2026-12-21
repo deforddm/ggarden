@@ -2780,6 +2780,22 @@ ul.tips li{margin-bottom:3px}
 #sc-note{margin:0 2px 8px}
 #sc-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #sc-facts li{margin-bottom:4px}
+#cy-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#141c3a;-webkit-user-select:none;user-select:none}
+#cy-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#cy-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cy-guess .btn{flex:1 1 30%}
+#cy-guess .btn.wide{flex:1 1 100%}
+#cy-guess .btn.half{flex:1 1 40%}
+#cy-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#cy-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cy-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#cy-pick .btn{flex:1 1 100%}
+#cy-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#cy-acts{display:flex;gap:6px;margin:2px 0 10px}
+#cy-acts .btn{flex:1 1 0}
+#cy-note{margin:0 2px 8px}
+#cy-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#cy-facts li{margin-bottom:4px}
 
 </style>
 </head>
@@ -4316,6 +4332,23 @@ ul.tips li{margin-bottom:3px}
       <footer><button class="btn primary grow" data-close="screen-shapechange">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.146: a day, a month or a year (src/game/cycles.js fills it) -->
+  <div class="panel hidden" id="screen-cycles">
+    <div class="sheet">
+      <header><h2>A day, a month or a year?</h2><button class="x" data-close="screen-cycles">&times;</button></header>
+      <div class="body">
+        <canvas id="cy-stage" width="600" height="400"></canvas>
+        <div id="cy-say"></div>
+        <div id="cy-guess" class="hidden"></div>
+        <div id="cy-pick" class="hidden"></div>
+        <div id="cy-acts"></div>
+        <div class="note" id="cy-note"></div>
+        <div class="favhead">Sky clock</div>
+        <ul id="cy-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-cycles">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -5402,7 +5435,7 @@ if(TL&&TL.test(q.type)&&q.x>x-100&&q.x<x+100&&q.y>y-10&&q.y<y+110)return false;
 }
 return true;
 };
-GG.STATIONS=['IceArt','Stash','Compost','Beaks','Bark','Socks','Wind','Moss','Bean','Bottle','Prism','Compass','Band','Choice','Spores','Soil','Melt','Blubber','Cabbage','Layers','Balloon','Pendulum','Heli','Tele','Tub','Pepper','Chroma','Ramp','Bulb','Dissolve','Magnet','Soak','Torch','Mirror','Parts','BugKey','ShapeRace','States','Circuits','Lever','Gears','Pulley','Changes','AnimalGroups','Planets','Puppet','Washing','Symbols','Loudness','Separate','WaterCycle','Skeleton','Fossil','PlantNeeds','WhereLive','Living','Scales','Nature','DayNight','Materials','Brightness','HeartRate','LifeWheel','SeedTravel','PushPull','Inherit','NewPlants','RockTypes','BloodTrip','LightSource','ForceKind','FlowerDye','ShapeChange'];
+GG.STATIONS=['IceArt','Stash','Compost','Beaks','Bark','Socks','Wind','Moss','Bean','Bottle','Prism','Compass','Band','Choice','Spores','Soil','Melt','Blubber','Cabbage','Layers','Balloon','Pendulum','Heli','Tele','Tub','Pepper','Chroma','Ramp','Bulb','Dissolve','Magnet','Soak','Torch','Mirror','Parts','BugKey','ShapeRace','States','Circuits','Lever','Gears','Pulley','Changes','AnimalGroups','Planets','Puppet','Washing','Symbols','Loudness','Separate','WaterCycle','Skeleton','Fossil','PlantNeeds','WhereLive','Living','Scales','Nature','DayNight','Materials','Brightness','HeartRate','LifeWheel','SeedTravel','PushPull','Inherit','NewPlants','RockTypes','BloodTrip','LightSource','ForceKind','FlowerDye','ShapeChange','Cycles'];
 GG.tableTapped=function(x,y){
 var L=GG.STATIONS;
 for(var i=0;i<L.length;i++){var T=GG[L[i]];if(T&&T.at(x,y))return T;}
@@ -5488,7 +5521,7 @@ for(var j=0;j<12;j++){var a2=j*Math.PI*2/12;if(W.isWater(x+Math.cos(a2)*110,y+30
 return un;
 };
 };
-var WARM_JOBS=['ringW','outerW','farW','farW2','farW2b','farW3'];
+var WARM_JOBS=['ringW','outerW','farW','farW2','farW2b','farW3','farW4'];
 GG.warmSpots=function(W,n,ms){
 var H=W&&W.HOUSE;
 if(!H||!W.props)return false;
@@ -5496,10 +5529,10 @@ var KN=GG.spotSharedLists(W),st=KN._warm||(KN._warm={job:0,i:-1}),done=0;
 var now=ms&&typeof performance!=='undefined'&&performance.now?function(){return performance.now();}:null,t0=now?now():0;
 while(st.job<WARM_JOBS.length){
 var kind=WARM_JOBS[st.job],L=KN[kind]||(KN[kind]=[]),still=null;
-var far=kind==='farW2'||kind==='farW2b'||kind==='farW3',edge=kind==='farW2'?120:240;
+var far=kind==='farW2'||kind==='farW2b'||kind==='farW3'||kind==='farW4',edge=kind==='farW2'?120:240;
 if(st.ready!==st.job&&done>0)return true;
 var hadRing=st.ring===st.job;
-var R=kind==='ringW'?GG.houseRing():kind==='outerW'?GG.outerRing():kind==='farW'?GG.farRing():kind==='farW3'?GG.farthestRing():far?GG.fartherRing():GG.farRing();
+var R=kind==='ringW'?GG.houseRing():kind==='outerW'?GG.outerRing():kind==='farW'?GG.farRing():kind==='farW3'?GG.farthestRing():kind==='farW4'?GG.edgeRing():far?GG.fartherRing():GG.farRing();
 if(!hadRing){st.ring=st.job;return true;}
 if(st.ready!==st.job){st.ready=st.job;GG.spotStillFn(W,kind==='farW2'||far?2:true,far&&kind!=='farW2'?TB_OKB4:undefined);return true;}
 var lo=0,hi=R.n;
@@ -5621,7 +5654,7 @@ if(un4){found={x:hx,y:hy};under=un4;}
 AT.farW2=found?q3-1:Math.max(q3,from('farW2'));
 }
 if(!found&&all===4&&wide){
-var still4=GG.spotStillFn(W,wide,TB_OKB4),RINGS=[['farW2b',GG.fartherRing()],['farW3',GG.farthestRing()]];
+var still4=GG.spotStillFn(W,wide,TB_OKB4),RINGS=[['farW2b',GG.fartherRing()],['farW3',GG.farthestRing()],['farW4',GG.edgeRing()]];
 for(var rr=0;rr<RINGS.length&&!found;rr++){
 var nm=RINGS[rr][0],RG=RINGS[rr][1],L4=KN[nm]||(KN[nm]=[]);
 for(var q4=from(nm);q4<RG.n&&!found;q4++){
@@ -5969,6 +6002,11 @@ var FARR3=null;
 GG.farthestRing=function(){
 if(!FARR3)FARR3=gridRing(2600,3400);
 return FARR3;
+};
+var FARR4=null;
+GG.edgeRing=function(){
+if(!FARR4)FARR4=gridRing(3400,4400);
+return FARR4;
 };
 GG.spotSharedLists=function(W){
 var Y=GG.Yard,yn=Y&&Y.list?Y.list.length:0,c=W._spotShared;
@@ -7422,8 +7460,16 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.145.1';
+GG.VERSION='1.146.0';
 GG.CHANGELOG=[
+{
+v:'1.146.0',title:'A day, a month or a year?',
+lines:[
+'A new table in the garden: the sky clock, a little dark board with the Sun, the Earth and the Moon. Each day three happenings show, one at a time: the Earth spinning once, sunrise to sunrise, night to night, the Moon going round the Earth, full Moon to full Moon, new Moon to new Moon, the Earth going round the Sun, the seasons, or the shortest day to the next.',
+'Say whether each takes about a day, a month or a year, then watch it go round, with a dial counting the hours or the days.',
+'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the Earth, the Sun and the Moon. The facts go in the notebook.'
+]
+},
 {
 v:'1.145.1',title:'A tidier map, part two',
 lines:[
@@ -66452,7 +66498,7 @@ var PLACES=[
 ['IceArt','the ice art table'],['Stash','the squirrel\u2019s stash'],['Compost','the compost heap'],
 ['Beaks','the beak buffet'],['Bark','the bark rubbing tree'],['Socks','the sock walk'],
 ['Wind','the wind watch'],['Moss','the water bear hunt'],['Bean','the bean jar'],
-['Bottle','the cone in a bottle'],['Prism','the rainbow maker'],['Band','the bottle band'],['Choice','the pill bug box'],['Spores','the spore print table'],['Soil','the soil jar'],['Melt','the ice race'],['Blubber','the blubber glove'],['Cabbage','the cabbage colour test'],['Layers','the density tower'],['Balloon','the static balloon'],['Pendulum','the pendulum race'],['Heli','the helicopter drop'],['Tele','the cup telephone'],['Tub','the sink or float tub'],['Pepper','the pepper dish'],['Chroma','the colour detective'],['Ramp','the ramp race'],['Bulb','the bulb tester'],['Dissolve','the dissolving glass'],['Magnet','the magnet test'],['Soak','the soak test'],['Torch','the torch test'],['Mirror','the mirror puzzle'],['Parts','the plant parts game'],['BugKey','the minibeast key'],['ShapeRace','the shape race'],['States','the solid, liquid or gas table'],['Circuits','the circuit detective'],['Lever','the lever lift'],['Gears','the gear train'],['Pulley','the pulley lift'],['Changes','the change-back table'],['AnimalGroups','the animal groups table'],['Planets','the planet line-up'],['Puppet','the shadow puppet'],['Washing','the washing line'],['Symbols','the circuit symbols'],['Loudness','the sound meter'],['Separate','the separating table'],['WaterCycle','the water cycle'],['Skeleton','the skeleton table'],['Fossil','the fossil table'],['PlantNeeds','the plant test'],['WhereLive','the habitat table'],['Living','the living things table'],['Scales','the measuring table'],['Nature','the nature noticeboard'],['DayNight','the spinning globe'],['Materials','the material workbench'],['Brightness','the bulb board'],['HeartRate','the heart rate watch'],['LifeWheel','the life cycle wheel'],['SeedTravel','the seed tray'],['PushPull','the force cards'],['Inherit','the family photos'],['NewPlants','the growing box'],['RockTypes','the rock shelf'],['BloodTrip','the heart chart'],['LightSource','the light box'],['ForceKind','the force finder'],['FlowerDye','the flower vase'],['ShapeChange','the shape tray']
+['Bottle','the cone in a bottle'],['Prism','the rainbow maker'],['Band','the bottle band'],['Choice','the pill bug box'],['Spores','the spore print table'],['Soil','the soil jar'],['Melt','the ice race'],['Blubber','the blubber glove'],['Cabbage','the cabbage colour test'],['Layers','the density tower'],['Balloon','the static balloon'],['Pendulum','the pendulum race'],['Heli','the helicopter drop'],['Tele','the cup telephone'],['Tub','the sink or float tub'],['Pepper','the pepper dish'],['Chroma','the colour detective'],['Ramp','the ramp race'],['Bulb','the bulb tester'],['Dissolve','the dissolving glass'],['Magnet','the magnet test'],['Soak','the soak test'],['Torch','the torch test'],['Mirror','the mirror puzzle'],['Parts','the plant parts game'],['BugKey','the minibeast key'],['ShapeRace','the shape race'],['States','the solid, liquid or gas table'],['Circuits','the circuit detective'],['Lever','the lever lift'],['Gears','the gear train'],['Pulley','the pulley lift'],['Changes','the change-back table'],['AnimalGroups','the animal groups table'],['Planets','the planet line-up'],['Puppet','the shadow puppet'],['Washing','the washing line'],['Symbols','the circuit symbols'],['Loudness','the sound meter'],['Separate','the separating table'],['WaterCycle','the water cycle'],['Skeleton','the skeleton table'],['Fossil','the fossil table'],['PlantNeeds','the plant test'],['WhereLive','the habitat table'],['Living','the living things table'],['Scales','the measuring table'],['Nature','the nature noticeboard'],['DayNight','the spinning globe'],['Materials','the material workbench'],['Brightness','the bulb board'],['HeartRate','the heart rate watch'],['LifeWheel','the life cycle wheel'],['SeedTravel','the seed tray'],['PushPull','the force cards'],['Inherit','the family photos'],['NewPlants','the growing box'],['RockTypes','the rock shelf'],['BloodTrip','the heart chart'],['LightSource','the light box'],['ForceKind','the force finder'],['FlowerDye','the flower vase'],['ShapeChange','the shape tray'],['Cycles','the sky clock']
 ];
 GG.COMPASS_FACTS=[
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -86384,6 +86430,262 @@ note:function(D,qn){return'Days at the shape tray: '+D.days+'. Days with all thr
 GG.tableBase(SC,{key:'shapechange',pre:'sc',hint:'Near here there is a shape tray. Squash, bend, twist or stretch?',wait:WAIT,qs:QS,cw:CW,ch:CH});
 })(window.GG=window.GG||{});
 
+/* ==== src/game/cycles.js ==== */
+(function(GG){
+'use strict';
+var TAU=Math.PI*2;
+var WAIT=2235;
+var CW=600,CH=400;
+var PER_DAY=3;
+var LONG=[
+{id:'day',name:'About a day'},
+{id:'month',name:'About a month'},
+{id:'year',name:'About a year'}
+];
+var EVENTS=[
+{id:'spin',name:'The Earth spins',right:'day',
+ask:'The Earth spins round once on its axis.',
+says:'About a day! The Earth spins round once every 24 hours, which gives us one day and one night.'},
+{id:'sunrise',name:'Sunrise to sunrise',right:'day',
+ask:'From one sunrise to the next sunrise.',
+says:'About a day! As the Earth spins, your home turns back round to face the Sun about every 24 hours.'},
+{id:'night',name:'Night to night',right:'day',
+ask:'From the middle of one night to the middle of the next night.',
+says:'About a day! Your side of the Earth turns away from the Sun once every 24 hours.'},
+{id:'moon',name:'The Moon goes round',right:'month',
+ask:'The Moon travels once round the Earth.',
+says:'About a month! It takes about 28 days. To be exact, 27.3 days.'},
+{id:'full',name:'Full Moon to full',right:'month',
+ask:'From one full Moon to the next full Moon.',
+says:'About a month! The Moon goes round the Earth, and it is about 29 and a half days before it looks full again.'},
+{id:'new',name:'New Moon to new',right:'month',
+ask:'From one new Moon to the next new Moon.',
+says:'About a month! It is about 29 and a half days from one new Moon to the next.'},
+{id:'orbit',name:'The Earth goes round',right:'year',
+ask:'The Earth travels once round the Sun.',
+says:'About a year! It takes 365 and a quarter days. Every four years, a leap year adds an extra day to make up for the quarters.'},
+{id:'seasons',name:'The seasons',right:'year',
+ask:'Spring, summer, autumn and winter all come round once.',
+says:'About a year! The Earth\u2019s tilted axis gives us the seasons, one after another, as the Earth goes once round the Sun.'},
+{id:'solstice',name:'The shortest day',right:'year',
+ask:'From one shortest day of the year to the next.',
+says:'About a year! North of the equator, the December solstice brings the shortest day and the longest night, once each time the Earth goes round the Sun.'}
+];
+var RUN=3.6,HOLD=2.4;
+var QS=[
+{id:'leap',q:'What is a leap year?',
+opts:['A year with one extra day added','A year when the Earth goes round the Sun twice','A year with one day fewer than usual'],right:0,
+why:'The Earth takes 365 and a quarter days to go round the Sun, so every four years we add an extra day to make up for the quarters.'},
+{id:'approx',q:'Why do scientists say the Moon takes \u201cabout\u201d 28 days to go round the Earth?',
+opts:['It really takes 27.3 days','Nobody has measured it yet','It changes a lot from month to month'],right:0,
+why:'It is not exactly 28 days. It takes 27.3 days.'},
+{id:'side',q:'As the Moon goes round the Earth, which side of it do we see?',
+opts:['Always the same side','Each side of it in turn','Only the side facing away'],right:0,
+why:'As the Moon orbits the Earth, the same side of it always faces us.'},
+{id:'satellite',q:'Why is the Moon called a satellite?',
+opts:['It moves around the Earth','It makes its own light','It is made of rock and dust'],right:0,
+why:'The Moon is a satellite because it moves around the Earth.'},
+{id:'nottrue',q:'Which of these is not true?',
+opts:['The Sun goes round the Earth','The Earth goes round the Sun','The Moon goes round the Earth'],right:0,
+why:'The Sun does not go round the Earth. The Earth goes round the Sun, and the Moon goes round the Earth.'},
+{id:'way',q:'Which way do the planets travel round the Sun?',
+opts:['Anticlockwise','Clockwise','Some one way, some the other'],right:0,
+why:'The planets all orbit the Sun in an anticlockwise direction.'},
+{id:'tilt',q:'What causes the seasons?',
+opts:['The Earth\u2019s tilted axis','The Earth getting nearer the Sun','The Moon\u2019s light'],right:0,
+why:'The Earth\u2019s tilted axis causes the seasons. It is not how near the Earth is to the Sun: north of the equator, winter comes when the Earth is nearest.'},
+{id:'watch',q:'How could you find out how the Moon changes over a month?',
+opts:['Look each clear night and draw it','Look once, at the full Moon','Look at the Sun instead'],right:0,
+why:'Scientists make observations: looking at the Moon every night for a month shows how it changes.'}
+];
+GG.CYCLES_FACTS=[
+'The Earth spins round once on its axis every 24 hours. That gives us one day and one night.',
+'The Moon goes round the Earth in about 28 days (27.3 days, to be exact). The same side of the Moon always faces us.',
+'From one new Moon to the next is about 29 and a half days.',
+'The Earth goes round the Sun once every 365 and a quarter days: one year. A leap year every four years adds an extra day to make up for the quarters.',
+'The Earth\u2019s tilted axis causes the seasons, not how near the Earth is to the Sun.',
+'North of the equator, the December solstice brings the shortest day and the longest night of the year.',
+'The Sun is at the centre of the solar system, and the planets all travel round it anticlockwise.'
+];
+function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
+function eventOf(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return null;}
+function longOf(id){for(var i=0;i<LONG.length;i++)if(LONG[i].id===id)return LONG[i];return LONG[0];}
+function order(){
+var o=GG.answerOrder?GG.answerOrder('cycles-order',EVENTS.length):EVENTS.map(function(x,i){return i;}),out=[],i;
+for(i=0;i<o.length&&out.length<PER_DAY;i++){
+var T=EVENTS[o[i]];
+if(out.length===PER_DAY-1&&out.every(function(U){return U.right===T.right;}))continue;
+out.push(T);
+}
+return out;
+}
+function stars(c){
+c.fillStyle='#141c3a';c.fillRect(0,0,CW,CH);
+c.fillStyle='rgba(255,255,255,0.55)';
+for(var i=0;i<46;i++)ell(c,(i*131)%600,40+(i*71)%350,i%5?1:1.6,i%5?1:1.6);
+}
+function sun(c,x,y,r){
+var g=c.createRadialGradient(x,y,r*0.4,x,y,r*2.2);g.addColorStop(0,'rgba(255,220,110,0.6)');g.addColorStop(1,'rgba(255,220,110,0)');
+c.fillStyle=g;ell(c,x,y,r*2.2,r*2.2);
+c.fillStyle='#ffd23a';ell(c,x,y,r,r);
+}
+function earth(c,x,y,r,light,rot,pin){
+c.fillStyle='#3a7ad8';ell(c,x,y,r,r);
+c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();
+c.fillStyle='#4fa04a';
+for(var i=0;i<4;i++){var a=rot+i*1.7;ell(c,x+Math.cos(a)*r*0.5,y+Math.sin(a*1.3)*r*0.45,r*0.32,r*0.22,a);}
+c.fillStyle='rgba(10,16,40,0.62)';
+c.beginPath();c.arc(x,y,r+1,light+Math.PI/2,light+Math.PI*1.5);c.closePath();c.fill();
+c.restore();
+if(pin){
+var px=x+Math.cos(rot)*r*0.86,py=y+Math.sin(rot)*r*0.86;
+c.fillStyle='#ff4f8a';ell(c,px,py,r*0.12,r*0.12);c.strokeStyle='#ffffff';c.lineWidth=2;c.beginPath();c.arc(px,py,r*0.12,0,TAU);c.stroke();
+}
+}
+function moon(c,x,y,r,light){
+c.fillStyle='#d8d8d0';ell(c,x,y,r,r);
+c.fillStyle='rgba(10,16,40,0.7)';
+c.beginPath();c.arc(x,y,r+0.5,light+Math.PI/2,light+Math.PI*1.5);c.closePath();c.fill();
+}
+function label(c,text,x,y,col){
+c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';
+var w=c.measureText(text).width+16;
+x=clamp(x,w/2+4,CW-w/2-4);
+c.fillStyle='rgba(255,255,255,0.92)';c.fillRect(x-w/2,y-13,w,26);
+c.fillStyle=col||'#2a2a50';c.fillText(text,x,y);
+}
+function dial(c,f,n,text){
+var x=520,y=330,r=40,i;
+c.strokeStyle='rgba(255,255,255,0.35)';c.lineWidth=8;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();
+c.strokeStyle='#ffd860';c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+TAU*f);c.stroke();
+c.strokeStyle='rgba(255,255,255,0.6)';c.lineWidth=1.5;
+for(i=0;i<n;i++){var a=-Math.PI/2+i*TAU/n;c.beginPath();c.moveTo(x+Math.cos(a)*(r-6),y+Math.sin(a)*(r-6));c.lineTo(x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6));c.stroke();}
+c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffffff';
+c.fillText(text,x,y+r+20);
+}
+function seen(c){
+c.font='700 15px Nunito, sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillStyle='rgba(255,255,255,0.75)';
+c.fillText('seen from far above',12,382);
+}
+function scene(c,T,f,show){
+var g=show?ease(f/0.85):0.12,i;
+stars(c);
+if(T.right==='day'){
+sun(c,-20,210,70);
+var rot=(T.id==='sunrise'?Math.PI/2:T.id==='night'?0:-Math.PI)+g*TAU;
+earth(c,330,210,110,Math.PI,rot,true);
+if(show)dial(c,g,24,Math.round(g*24)+' hours');
+if(T.id==='sunrise'&&show&&(g<0.08||g>0.92))label(c,'sunrise',300,346);
+if(T.id==='night'&&show&&(g<0.08||g>0.92))label(c,'middle of the night',470,150);
+}else if(T.right==='month'){
+sun(c,-30,210,60);
+earth(c,300,210,34,Math.PI,0.6,false);
+c.strokeStyle='rgba(255,255,255,0.3)';c.lineWidth=1.5;c.setLineDash([4,6]);c.beginPath();c.arc(300,210,140,0,TAU);c.stroke();c.setLineDash([]);
+var start=T.id==='new'?Math.PI:0,a=start-g*TAU;
+moon(c,300+Math.cos(a)*140,210+Math.sin(a)*140,18,Math.PI);
+if(T.id==='full'){c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.fillStyle='#ffffff';c.fillText('full Moon',440,250);}
+if(T.id==='new'){c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.fillStyle='#ffffff';c.fillText('new Moon',160,250);}
+var ND=T.id==='moon'?27.3:29.5;
+if(show)dial(c,g,28,g>=0.999?(T.id==='moon'?'27.3 days':'about 29\u00bd days'):Math.round(g*ND)+' days');
+seen(c);
+}else{
+sun(c,300,200,34);
+c.strokeStyle='rgba(255,255,255,0.3)';c.lineWidth=1.5;c.setLineDash([4,6]);c.beginPath();c.ellipse(300,200,220,130,0,0,TAU);c.stroke();c.setLineDash([]);
+var b=Math.PI/2-g*TAU,ex=300+Math.cos(b)*220,ey=200+Math.sin(b)*130;
+earth(c,ex,ey,20,Math.atan2(200-ey,300-ex),g*30,false);
+if(T.id==='seasons'){
+c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffffff';
+var S=['winter','spring','summer','autumn'];
+for(i=0;i<4;i++){var sa=Math.PI/2-i*Math.PI/2;c.fillText(S[i],300+Math.cos(sa)*150,200+Math.sin(sa)*84);}
+}
+if(T.id==='solstice')label(c,'shortest day',300,370);
+if(show)dial(c,g,12,g>=0.999?'365\u00bc days':Math.round(g*365)+' days');
+seen(c);
+}
+if(!show){c.fillStyle='#ffd860';c.font='800 54px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',548,120);}
+}
+var CY=GG.Cycles={
+v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,cycles:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
+EVENTS:EVENTS,LONG:LONG,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
+order:order,
+spotReady:function(){return this._ticks>=WAIT;},
+spot:function(){return GG.tableSpot(this,73,1180,-300,4,true,2);},
+labelOf:function(){return['TIME','sky clock'];},
+promptOf:function(){
+return this.canStart()?'Tap to try the sky clock':'Tap to look at today\u2019s sky clock';
+},
+sprite:function(){
+if(this._spr)return this._spr;
+var cv=document.createElement('canvas'),S=3,OXs=26,OYs=46;
+cv.width=52*S;cv.height=50*S;
+var c=cv.getContext('2d');
+if(c){
+c.setTransform(S,0,0,S,OXs*S,OYs*S);
+c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
+c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
+c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
+c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+c.fillStyle='#8a6440';c.fillRect(-15,-38,30,24);
+c.fillStyle='#141c3a';c.fillRect(-13,-36,26,20);
+c.fillStyle='#ffd23a';ell(c,-6,-26,3.5,3.5);
+c.fillStyle='#3a7ad8';ell(c,5,-26,2.5,2.5);
+c.fillStyle='#d8d8d0';ell(c,9,-31,1.2,1.2);
+}
+this._spr=cv;
+return cv;
+},
+draw:function(){
+var v=this.v,cv=GG.$('cy-stage');
+if(!v||!cv)return;
+var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+if(!c)return;
+c.setTransform(dpr,0,0,dpr,0,0);
+var T=v.run||(v.stage==='guess'?this.nextEvent():null),t=-1;
+if(!T&&v.last)T=eventOf(v.last);
+if(!T)T=order()[0];
+if(v.stage==='run'&&v.run){
+var el=(now-v.runT0)/1000;
+t=Math.min(el,RUN);
+if(el>=RUN)this.tell();
+if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+}else if(v.last===T.id)t=RUN;
+var f=t<0?0:t/RUN,G=this.got();
+c.save();scene(c,T,f,t>=0);c.restore();
+if(t>=RUN){
+var ok=G[T.id]===T.right;
+c.fillStyle='rgba(255,255,255,0.94)';c.fillRect(380,42,210,34);
+c.fillStyle=ok?'#3e7a2a':'#b0583a';c.font='800 17px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';
+c.fillText(longOf(T.right).name+(ok?'  \u2713':'  \u2717'),485,59,200);
+}
+var O=order(),running=v.stage==='run';
+c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';
+for(i=0;i<O.length;i++){
+var o2=O[i],ox=104+i*196,dn=o2.id in G&&!(running&&o2===v.run);
+c.fillStyle=o2===T?'rgba(240,176,48,0.9)':'rgba(255,255,255,0.88)';
+c.fillRect(ox-92,6,184,26);
+c.fillStyle='#3a3a28';c.fillText(o2.name,dn?ox-10:ox,19,dn?160:174);
+if(dn){var ok2=G[o2.id]===o2.right;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',ox+78,19);}
+}
+}
+};
+GG.pickTable(CY,{
+key:'cycles',pre:'cy',per:PER_DAY,order:order,qs:QS,facts:GG.CYCLES_FACTS,next:'nextEvent',
+right:function(T){return T.right;},
+choices:function(){return LONG.map(function(A){return{id:A.id,label:A.name};});},
+ask:function(n,T){
+return(n===1?'The Earth spins, the Moon goes round the Earth, and the Earth goes round the Sun. Each takes its own time. ':'')+
+'Happening '+n+' of 3: '+T.ask+' How long does it take?';
+},
+run:'Watch it go round\u2026',more:'And a question about the Earth, the Sun and the Moon:',
+rest:'Those were today\u2019s three happenings. Come back tomorrow for three more.',
+done:function(n,pay){return'That is all three happenings for today. You said '+n+' of 3 right. \u2726 +'+pay+'.';},
+note:function(D,qn){return'Days at the sky clock: '+D.days+'. Days with all three right: '+D.right+'. Best: '+D.best+' of 3. Questions answered: '+qn+' of '+QS.length+'.';}
+});
+GG.tableBase(CY,{key:'cycles',pre:'cy',hint:'Near here there is a sky clock. Does each thing take about a day, a month or a year?',wait:WAIT,qs:QS,cw:CW,ch:CH});
+})(window.GG=window.GG||{});
+
 /* ==== src/game/snow.js ==== */
 (function(GG){
 'use strict';
@@ -87319,7 +87621,7 @@ self.catchOne();
 'use strict';
 var $=GG.$;
 var FREE={};
-['screen-band','screen-bark','screen-beaks','screen-bean','screen-blubber','screen-bottle','screen-cabbage','screen-layers','screen-balloon','screen-pendulum','screen-heli','screen-tele','screen-tub','screen-pepper','screen-chroma','screen-ramp','screen-bulb','screen-dissolve','screen-magnet','screen-soak','screen-torch','screen-mirror','screen-parts','screen-bugkey','screen-shaperace','screen-states','screen-circuits','screen-lever','screen-gears','screen-pulley','screen-changes','screen-animalgroups','screen-planets','screen-puppet','screen-washing','screen-symbols','screen-loudness','screen-separate','screen-watercycle','screen-skeleton','screen-fossil','screen-plantneeds','screen-wherelive','screen-livingthings','screen-scales','screen-nature','screen-daynight','screen-materials','screen-brightness','screen-heartrate','screen-lifewheel','screen-seedtravel','screen-pushpull','screen-inherit','screen-newplants','screen-rocktypes','screen-bloodtrip','screen-lightsrc','screen-forcekind','screen-flowerdye','screen-shapechange','screen-pillbox','screen-cloud','screen-compass','screen-compost','screen-feather','screen-gall','screen-lichen','screen-melt','screen-moss','screen-pellet','screen-prism','screen-seeds','screen-snowdepth','screen-socks','screen-soil','screen-spores','screen-stash','screen-cam','screen-wind','screen-winter'].forEach(function(id){FREE[id]=1;});
+['screen-band','screen-bark','screen-beaks','screen-bean','screen-blubber','screen-bottle','screen-cabbage','screen-layers','screen-balloon','screen-pendulum','screen-heli','screen-tele','screen-tub','screen-pepper','screen-chroma','screen-ramp','screen-bulb','screen-dissolve','screen-magnet','screen-soak','screen-torch','screen-mirror','screen-parts','screen-bugkey','screen-shaperace','screen-states','screen-circuits','screen-lever','screen-gears','screen-pulley','screen-changes','screen-animalgroups','screen-planets','screen-puppet','screen-washing','screen-symbols','screen-loudness','screen-separate','screen-watercycle','screen-skeleton','screen-fossil','screen-plantneeds','screen-wherelive','screen-livingthings','screen-scales','screen-nature','screen-daynight','screen-materials','screen-brightness','screen-heartrate','screen-lifewheel','screen-seedtravel','screen-pushpull','screen-inherit','screen-newplants','screen-rocktypes','screen-bloodtrip','screen-lightsrc','screen-forcekind','screen-flowerdye','screen-shapechange','screen-cycles','screen-pillbox','screen-cloud','screen-compass','screen-compost','screen-feather','screen-gall','screen-lichen','screen-melt','screen-moss','screen-pellet','screen-prism','screen-seeds','screen-snowdepth','screen-socks','screen-soil','screen-spores','screen-stash','screen-cam','screen-wind','screen-winter'].forEach(function(id){FREE[id]=1;});
 ['screen-evergreen','screen-rings','screen-undersnow','screen-sledge'].forEach(function(id){FREE[id]=1;});
 FREE['screen-iceart']=['ic-stage'];
 ['screen-shop','screen-char'].forEach(function(id){FREE[id]=1;});
@@ -92727,7 +93029,7 @@ Bean:'BEAN_FACTS',Bottle:'BOTTLE_FACTS',Prism:'PRISM_FACTS',Compass:'COMPASS_FAC
 Band:'BAND_FACTS',Choice:'PILLBOX_FACTS',Spores:'SPORE_FACTS',Soil:'SOIL_FACTS',
 Melt:'MELT_FACTS',Blubber:'BLUBBER_FACTS',Cabbage:'CABBAGE_FACTS',Layers:'LAYERS_FACTS',
 Balloon:'BALLOON_FACTS',Pendulum:'PENDULUM_FACTS',Heli:'HELI_FACTS',Tele:'TELE_FACTS',
-Tub:'TUB_FACTS',Pepper:'PEPPER_FACTS',Chroma:'CHROMA_FACTS',Ramp:'RAMP_FACTS',Bulb:'BULB_FACTS',Dissolve:'DISSOLVE_FACTS',Magnet:'MAGNET_FACTS',Soak:'SOAK_FACTS',Torch:'TORCH_FACTS',Mirror:'MIRROR_FACTS',Parts:'PARTS_FACTS',BugKey:'BUGKEY_FACTS',ShapeRace:'SHAPE_FACTS',States:'STATE_FACTS',Circuits:'CIRCUIT_FACTS',Lever:'LEVER_FACTS',Gears:'GEAR_FACTS',Pulley:'PULLEY_FACTS',Changes:'CHANGE_FACTS',AnimalGroups:'GROUP_FACTS',Planets:'PLANET_FACTS',Puppet:'PUPPET_FACTS',Washing:'WASHING_FACTS',Symbols:'SYMBOL_FACTS',Loudness:'LOUD_FACTS',Separate:'SEPARATE_FACTS',WaterCycle:'WATER_FACTS',Skeleton:'SKELETON_FACTS',Fossil:'FOSSIL_FACTS',PlantNeeds:'PLANTNEEDS_FACTS',WhereLive:'WHERELIVE_FACTS',Living:'LIVING_FACTS',Scales:'SCALES_FACTS',Nature:'NATURE_FACTS',DayNight:'DAYNIGHT_FACTS',Materials:'MATERIAL_FACTS',Brightness:'BRIGHT_FACTS',HeartRate:'HEART_FACTS',LifeWheel:'LIFEWHEEL_FACTS',SeedTravel:'SEEDTRAVEL_FACTS',PushPull:'PUSHPULL_FACTS',Inherit:'INHERIT_FACTS',NewPlants:'NEWPLANT_FACTS',RockTypes:'ROCKTYPE_FACTS',BloodTrip:'BLOODTRIP_FACTS',LightSource:'LIGHTSRC_FACTS',ForceKind:'FORCEKIND_FACTS',FlowerDye:'FLOWERDYE_FACTS',ShapeChange:'SHAPECHANGE_FACTS'
+Tub:'TUB_FACTS',Pepper:'PEPPER_FACTS',Chroma:'CHROMA_FACTS',Ramp:'RAMP_FACTS',Bulb:'BULB_FACTS',Dissolve:'DISSOLVE_FACTS',Magnet:'MAGNET_FACTS',Soak:'SOAK_FACTS',Torch:'TORCH_FACTS',Mirror:'MIRROR_FACTS',Parts:'PARTS_FACTS',BugKey:'BUGKEY_FACTS',ShapeRace:'SHAPE_FACTS',States:'STATE_FACTS',Circuits:'CIRCUIT_FACTS',Lever:'LEVER_FACTS',Gears:'GEAR_FACTS',Pulley:'PULLEY_FACTS',Changes:'CHANGE_FACTS',AnimalGroups:'GROUP_FACTS',Planets:'PLANET_FACTS',Puppet:'PUPPET_FACTS',Washing:'WASHING_FACTS',Symbols:'SYMBOL_FACTS',Loudness:'LOUD_FACTS',Separate:'SEPARATE_FACTS',WaterCycle:'WATER_FACTS',Skeleton:'SKELETON_FACTS',Fossil:'FOSSIL_FACTS',PlantNeeds:'PLANTNEEDS_FACTS',WhereLive:'WHERELIVE_FACTS',Living:'LIVING_FACTS',Scales:'SCALES_FACTS',Nature:'NATURE_FACTS',DayNight:'DAYNIGHT_FACTS',Materials:'MATERIAL_FACTS',Brightness:'BRIGHT_FACTS',HeartRate:'HEART_FACTS',LifeWheel:'LIFEWHEEL_FACTS',SeedTravel:'SEEDTRAVEL_FACTS',PushPull:'PUSHPULL_FACTS',Inherit:'INHERIT_FACTS',NewPlants:'NEWPLANT_FACTS',RockTypes:'ROCKTYPE_FACTS',BloodTrip:'BLOODTRIP_FACTS',LightSource:'LIGHTSRC_FACTS',ForceKind:'FORCEKIND_FACTS',FlowerDye:'FLOWERDYE_FACTS',ShapeChange:'SHAPECHANGE_FACTS',Cycles:'CYCLES_FACTS'
 };
 var TOPICS=[
 ['Plants and fungi',['Compost','Bark','Socks','Bean','Bottle','Spores','Parts','PlantNeeds','SeedTravel','NewPlants','FlowerDye']],
@@ -92737,7 +93039,7 @@ var TOPICS=[
 ['Forces and magnets',['Pendulum','Heli','Ramp','ShapeRace','Magnet','Compass','Lever','Gears','Pulley','Scales','PushPull','ForceKind']],
 ['Light and sound',['Prism','Band','Tele','Torch','Mirror','Puppet','Loudness','LightSource']],
 ['Electricity',['Balloon','Bulb','Circuits','Symbols','Brightness']],
-['Earth and space',['Planets','Fossil','DayNight','RockTypes']]
+['Earth and space',['Planets','Fossil','DayNight','RockTypes','Cycles']]
 ];
 var OTHER='More things to find out';
 function topicOf(k){

@@ -2765,3 +2765,19 @@ ul.tips li{margin-bottom:3px}
 #sc-note{margin:0 2px 8px}
 #sc-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #sc-facts li{margin-bottom:4px}
+#cy-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#141c3a;-webkit-user-select:none;user-select:none}
+#cy-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#cy-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cy-guess .btn{flex:1 1 30%}
+#cy-guess .btn.wide{flex:1 1 100%}
+#cy-guess .btn.half{flex:1 1 40%}
+#cy-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#cy-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#cy-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#cy-pick .btn{flex:1 1 100%}
+#cy-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#cy-acts{display:flex;gap:6px;margin:2px 0 10px}
+#cy-acts .btn{flex:1 1 0}
+#cy-note{margin:0 2px 8px}
+#cy-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#cy-facts li{margin-bottom:4px}
