@@ -2356,6 +2356,18 @@ checks something happens.
   `tests19490/readysooner.js` (outside the repo, `OLD=` the build before):
   59 ready at once instead of 0, the same spots, and the same as before
   when Play is tapped straight away or part way.
+* **The right material (v1.132.0)** - `src/game/materials.js`
+  (`GG.Materials`, on `GG.pickTable`, save key and card `materials`):
+  eight jobs (window, warm hat, oven gloves, inside a wire, a plug case, a
+  cool box, a chair, a dress), each with three materials (the first is the
+  most suitable; the buttons in `answerOrder('materials-opt-' + id)`).
+  Three a day. The job's outline is filled with the chosen material
+  (`paint`: glass, wood, metal, wool, paper, thick fabric, plastic, foam,
+  cotton, rubber) from the bottom up. Seed-7 world -1380,-1660, in the
+  Spruce Taiga, worked out at 1815 garden frames. +1 a day's three, +1
+  when all three were right, +1 for one question a day (eight). Card ids
+  `mt-`, in the notebook's materials topic. Sources in the file (Oak
+  National Academy). `tests19500/materials.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

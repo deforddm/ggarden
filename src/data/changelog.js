@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.131.1';
+  GG.VERSION = '1.132.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.132.0', title: 'The right material',
+      lines: [
+        'Far to the north-west of your house, in the Spruce Taiga, near the living things table, there is a workbench with a box of materials.',
+        'Every day there are three jobs: a window, a warm hat, oven gloves, the inside of an electric wire, the case of a plug, a cool box, a chair or a dress. Pick the most suitable material for each, and watch it being made from what you chose, even if it is a glass dress!',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about materials, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.131.1', title: 'Ready when you are',
       lines: [

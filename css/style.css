@@ -2541,3 +2541,19 @@ ul.tips li{margin-bottom:3px}
 #dn-note{margin:0 2px 8px}
 #dn-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #dn-facts li{margin-bottom:4px}
+#mt-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e8dcc4;-webkit-user-select:none;user-select:none}
+#mt-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#mt-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#mt-guess .btn{flex:1 1 30%}
+#mt-guess .btn.wide{flex:1 1 100%}
+#mt-guess .btn.half{flex:1 1 40%}
+#mt-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#mt-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#mt-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#mt-pick .btn{flex:1 1 100%}
+#mt-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#mt-acts{display:flex;gap:6px;margin:2px 0 10px}
+#mt-acts .btn{flex:1 1 0}
+#mt-note{margin:0 2px 8px}
+#mt-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#mt-facts li{margin-bottom:4px}

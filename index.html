@@ -1309,6 +1309,23 @@
       <footer><button class="btn primary grow" data-close="screen-daynight">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.132: the right material (src/game/materials.js fills it) -->
+  <div class="panel hidden" id="screen-materials">
+    <div class="sheet">
+      <header><h2>The Right Material</h2><button class="x" data-close="screen-materials">&times;</button></header>
+      <div class="body">
+        <canvas id="mt-stage" width="600" height="400"></canvas>
+        <div id="mt-say"></div>
+        <div id="mt-guess" class="hidden"></div>
+        <div id="mt-pick" class="hidden"></div>
+        <div id="mt-acts"></div>
+        <div class="note" id="mt-note"></div>
+        <div class="favhead">Materials</div>
+        <ul id="mt-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-materials">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2380,6 +2397,7 @@
   <script src="src/game/scales.js"></script>
   <script src="src/game/nature.js"></script>
   <script src="src/game/daynight.js"></script>
+  <script src="src/game/materials.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
