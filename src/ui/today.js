@@ -226,7 +226,8 @@
        few straight legs: A* over 24 px squares of the whole garden (a square
        is open if she could stand in the middle of it), then pulled tight to
        the furthest corner she can see from each one. Null if there is no
-       way, or it would take too much working out. */
+       way, or it would take too much working out. v1.128.1: the way between
+       two squares has to be open as well as the squares themselves. */
     route: function (sx, sy, tx, ty) {
       var W = GG.World;
       if (!W || !W.blocked) return null;
@@ -235,6 +236,18 @@
       function free(i) {
         if (!state[i]) state[i] = W.blocked((i % nx) * CELL + CELL / 2, ((i / nx) | 0) * CELL + CELL / 2, RAD) ? 2 : 1;
         return state[i] === 1;
+      }
+      /* v1.128.1: and the way between two squares must be open too, not just
+         their middles: a thin snag between them (a reed bed by a rock, say)
+         stopped her dead before */
+      var mids = new Map();
+      function between(a, b) {
+        var key = a < b ? a * N + b : b * N + a, v = mids.get(key);
+        if (v === undefined) {
+          v = !W.blocked(((a % nx) + (b % nx)) / 2 * CELL + CELL / 2, (((a / nx) | 0) + ((b / nx) | 0)) / 2 * CELL + CELL / 2, RAD);
+          mids.set(key, v);
+        }
+        return v;
       }
       function cell(x, y) { return GG.clamp(Math.floor(y / CELL), 0, ny - 1) * nx + GG.clamp(Math.floor(x / CELL), 0, nx - 1); }
       /* the nearest open square to a point, within a few squares */
@@ -289,6 +302,7 @@
           var vi = vy * nx + vx;
           if (shut[vi] || !free(vi)) continue;
           if (k >= 4 && (!free(uy * nx + vx) || !free(vy * nx + ux))) continue;
+          if (!between(cur, vi)) continue;
           var ng = g[cur] + (k < 4 ? 1 : 1.414);
           if (ng < g[vi]) { g[vi] = ng; from[vi] = cur; push(vi, ng + h(vi)); }
         }

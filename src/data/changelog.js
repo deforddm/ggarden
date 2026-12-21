@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.128.0';
+  GG.VERSION = '1.128.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.128.1', title: 'Finding the way, part two',
+      lines: [
+        'From far up in the north, the Go button could lead you to a gap by the stream that was too narrow to squeeze through, and you would stop there.',
+        'Now, when it works out the way, it checks the ground between each step as well as the steps themselves, so it goes round gaps like that. It was tried from the house, the tundra, the desert and the beach to every one of the things to do.'
+      ]
+    },
     {
       v: '1.128.0', title: 'Alive, dead or never alive?',
       lines: [

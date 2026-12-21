@@ -2286,6 +2286,13 @@ checks something happens.
   question a day (seven). Card ids `al-`, in the notebook's animals topic.
   Sources in the file (Oak National Academy). `tests19430/living.js`
   (outside the repo).
+* **Finding the way, part two (v1.128.1)** - `GG.Today.route` also needs
+  the point halfway between two squares to be open (`between`, remembered
+  in a `Map`), so a thin snag between two open squares no longer strands
+  her (one by the stream stopped walks from the tundra). Worst route about
+  30 ms. `tests19370/gosweep.js` with `SX`/`SY` (a start in a rock moves to
+  the nearest open spot), from the house, the tundra, the desert and the
+  beach (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

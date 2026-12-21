@@ -6814,8 +6814,15 @@ for (var n in this.callers) this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function (GG) {
 'use strict';
-GG.VERSION = '1.128.0';
+GG.VERSION = '1.128.1';
 GG.CHANGELOG = [
+{
+v: '1.128.1', title: 'Finding the way, part two',
+lines: [
+'From far up in the north, the Go button could lead you to a gap by the stream that was too narrow to squeeze through, and you would stop there.',
+'Now, when it works out the way, it checks the ground between each step as well as the steps themselves, so it goes round gaps like that. It was tried from the house, the tundra, the desert and the beach to every one of the things to do.'
+]
+},
 {
 v: '1.128.0', title: 'Alive, dead or never alive?',
 lines: [
@@ -86677,6 +86684,15 @@ function free(i) {
 if (!state[i]) state[i] = W.blocked((i % nx) * CELL + CELL / 2, ((i / nx) | 0) * CELL + CELL / 2, RAD) ? 2 : 1;
 return state[i] === 1;
 }
+var mids = new Map();
+function between(a, b) {
+var key = a < b ? a * N + b : b * N + a, v = mids.get(key);
+if (v === undefined) {
+v = !W.blocked(((a % nx) + (b % nx)) / 2 * CELL + CELL / 2, (((a / nx) | 0) + ((b / nx) | 0)) / 2 * CELL + CELL / 2, RAD);
+mids.set(key, v);
+}
+return v;
+}
 function cell(x, y) { return GG.clamp(Math.floor(y / CELL), 0, ny - 1) * nx + GG.clamp(Math.floor(x / CELL), 0, nx - 1); }
 function near(i) {
 if (free(i)) return i;
@@ -86729,6 +86745,7 @@ if (vx < 0 || vy < 0 || vx >= nx || vy >= ny) continue;
 var vi = vy * nx + vx;
 if (shut[vi] || !free(vi)) continue;
 if (k >= 4 && (!free(uy * nx + vx) || !free(vy * nx + ux))) continue;
+if (!between(cur, vi)) continue;
 var ng = g[cur] + (k < 4 ? 1 : 1.414);
 if (ng < g[vi]) { g[vi] = ng; from[vi] = cur; push(vi, ng + h(vi)); }
 }
