@@ -1904,6 +1904,23 @@
       <footer><button class="btn primary grow" data-close="screen-continents">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.167: which organ? (src/game/organs.js fills it) -->
+  <div class="panel hidden" id="screen-organs">
+    <div class="sheet">
+      <header><h2>Which organ?</h2><button class="x" data-close="screen-organs">&times;</button></header>
+      <div class="body">
+        <canvas id="og-stage" width="600" height="400"></canvas>
+        <div id="og-say"></div>
+        <div id="og-guess" class="hidden"></div>
+        <div id="og-pick" class="hidden"></div>
+        <div id="og-acts"></div>
+        <div class="note" id="og-note"></div>
+        <div class="favhead">Body organs</div>
+        <ul id="og-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-organs">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3010,6 +3027,7 @@
   <script src="src/game/oceanzones.js"></script>
   <script src="src/game/orchestra.js"></script>
   <script src="src/game/continents.js"></script>
+  <script src="src/game/organs.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

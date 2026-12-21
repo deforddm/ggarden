@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.166.1';
+  GG.VERSION = '1.167.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.167.0', title: 'Which organ?',
+      lines: [
+        'A new table in the garden: a little model of a person.',
+        'Each day three cards come up about the heart, the lungs, the brain or the skin, like four chambers, tiny air sacs, keeping your balance or sweating. Say which organ each one is about, then watch the model show it at work: the heart beating, the lungs breathing, messages running from the brain, or the skin keeping germs out.'
+      ]
+    },
     {
       v: '1.166.1', title: 'Less to do each frame, part two',
       lines: [

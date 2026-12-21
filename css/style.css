@@ -3107,3 +3107,19 @@ ul.tips li{margin-bottom:3px}
 #ct-note{margin:0 2px 8px}
 #ct-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #ct-facts li{margin-bottom:4px}
+#og-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#e8f4f0;-webkit-user-select:none;user-select:none}
+#og-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#og-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#og-guess .btn{flex:1 1 30%}
+#og-guess .btn.wide{flex:1 1 100%}
+#og-guess .btn.half{flex:1 1 40%}
+#og-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#og-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#og-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#og-pick .btn{flex:1 1 100%}
+#og-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#og-acts{display:flex;gap:6px;margin:2px 0 10px}
+#og-acts .btn{flex:1 1 0}
+#og-note{margin:0 2px 8px}
+#og-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#og-facts li{margin-bottom:4px}

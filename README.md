@@ -3157,6 +3157,18 @@ checks something happens.
   (outside the repo; two worlds from a fresh start, 2,400 frames each with
   jumps from table to table: the same tables drawn in the same order every
   frame and the same pictures; gathering about 11 us, was 30 to 120 us).
+* **Which organ? (v1.167.0)** - `src/game/organs.js` (`GG.Organs`, on
+  `GG.pickTable`, save key and card `organs`): a body model in the
+  garden's 94th table slot. Twelve cards, three each for the heart (a pump
+  for blood, four chambers, lub-dub), the lungs (oxygen in, tiny air sacs,
+  the diaphragm), the brain (the boss, balance, messages on nerves) and the
+  skin (the largest organ, sweating, keeping germs out); each day three,
+  never all one answer. The model shows the organ at work: blood sent out
+  to the arms and legs, air in and out of the windpipe, messages down the
+  spinal cord, the skin glowing with sweat drops and germs kept out. Eight
+  questions, one a day, and nine facts in the notebook under Animals.
+  Facts from Nemours KidsHealth's pages for kids on the heart, the lungs,
+  the brain and the skin. Test: `tests20200/organs.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
