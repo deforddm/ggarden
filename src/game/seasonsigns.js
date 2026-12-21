@@ -339,10 +339,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         c.fillStyle = '#8a6440'; c.fillRect(-2, -20, 4, 7); ell(c, 0, -32, 14, 14);
         c.fillStyle = '#9cd0ec'; ell(c, 0, -32, 11.5, 11.5);
         c.fillStyle = '#f8c8d8'; ell(c, -5, -35, 3, 3); ell(c, -2, -28, 2.5, 2.5);
@@ -362,10 +359,8 @@
       if (!S && v.last) S = signOf(v.last);
       if (!S) S = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === S.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000;
       c.fillStyle = '#f4ead4'; c.fillRect(0, 0, CW, CH);

@@ -149,10 +149,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         /* a saucer with an ice cube, a glass of water, a jar with a nail */
         c.fillStyle = '#e8eef4'; ell(c, -13, -15, 7, 2);
         c.fillStyle = '#bfe4f4'; c.fillRect(-16, -21, 6, 6);
@@ -182,10 +179,8 @@
       if (!C && v.last) C = chOf(v.last);
       if (!C) C = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === C.id) t = RUN;
       var b = t < 0 ? 0 : ease(t / RUN);
       /* before and after, with the change between them */

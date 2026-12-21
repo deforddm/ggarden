@@ -222,10 +222,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         [-12, 0, 12].forEach(function (px, i) {
           c.fillStyle = ['#4a9a3a', '#d8cc60', '#7a8a4a'][i];
           ell(c, px - 2.4, -24 - (i === 1 ? 4 : 0), 2.6, 1.4, -0.4); ell(c, px + 2.4, -22 - (i === 1 ? 4 : 0), 2.6, 1.4, 0.4);
@@ -247,10 +244,8 @@
       if (!T && v.last) T = testOf(v.last);
       if (!T) T = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === T.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, k = ease(f / 0.8);
       var E = ENDS[T.ans], S = { h: lerp(START.h, E.h, k), g: lerp(START.g, E.g, k), dr: lerp(START.dr, E.dr, k), n: lerp(START.n, E.n, k) };

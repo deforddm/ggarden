@@ -625,6 +625,23 @@
     dot: function (c, x, y, rx, ry, a) {
       rx = Math.max(0.1, rx); ry = Math.max(0.1, ry); a = a || 0;
       c.moveTo(x + Math.cos(a) * rx, y + Math.sin(a) * rx); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2);
+    },
+    /* v1.155.1: the little wooden table most things to do stand on, with its
+       shadow, drawn in the sprite's own units */
+    stand: function (c) {
+      c.fillStyle = 'rgba(30,40,20,0.2)'; GG.dr.ell(c, 0, 3, 24, 4.5);
+      c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+      c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
+      c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+    },
+    /* v1.155.1: how far into its run a card's answer is (seconds, at most
+       run): says why once the run is over, and moves on after the hold. null
+       when moving on has already drawn the next card */
+    run: function (T, v, now, run, hold) {
+      var el = (now - v.runT0) / 1000;
+      if (el >= run) T.tell();
+      if (el >= run + hold) { T.finished(); if (v.stage === 'guess') { T.draw(); return null; } }
+      return Math.min(el, run);
     }
   };
   GG.tableBase = function (T, o) {

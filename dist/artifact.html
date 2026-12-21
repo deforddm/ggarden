@@ -4374,6 +4374,18 @@ ease:function(f){f=GG.dr.clamp(f,0,1);return f*f*(3-2*f);},
 dot:function(c,x,y,rx,ry,a){
 rx=Math.max(0.1,rx);ry=Math.max(0.1,ry);a=a||0;
 c.moveTo(x+Math.cos(a)*rx,y+Math.sin(a)*rx);c.ellipse(x,y,rx,ry,a,0,Math.PI*2);
+},
+stand:function(c){
+c.fillStyle='rgba(30,40,20,0.2)';GG.dr.ell(c,0,3,24,4.5);
+c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
+c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
+c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+},
+run:function(T,v,now,run,hold){
+var el=(now-v.runT0)/1000;
+if(el>=run)T.tell();
+if(el>=run+hold){T.finished();if(v.stage==='guess'){T.draw();return null;}}
+return Math.min(el,run);
 }
 };
 GG.tableBase=function(T,o){
@@ -6160,8 +6172,15 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.155.0';
+GG.VERSION='1.155.1';
 GG.CHANGELOG=[
+{
+v:'1.155.1',title:'A smaller game, part twelve',
+lines:[
+'The copy of the game that comes as one single file is smaller again, so there is room for more new things to do.',
+'Lots of the things to do drew the same little wooden table, and worked out the same timings, each in their own way. Now they share one. The game itself is exactly the same.'
+]
+},
 {
 v:'1.155.0',title:'Which sense?',
 lines:[
@@ -6242,154 +6261,83 @@ lines:[
 },
 {
 v:'1.149.1',title:'Ready sooner, part three',
-lines:[
-'If you go into the garden straight from the title, the game still works out where the farthest things to do stand, one at a time. It used to wait three frames between each, even after it had nothing else to get ready.',
-'Now, once the rest is ready, it works out the next one on every frame that has time to spare, so all of them are ready about a third sooner.',
-'Also, the season window and the moving model, far out in the snowy pine woods, could not see the plants just past where the game looked, so one stood right in front of a moss mound. Now they look that far too and stand in the clear, and the moving model on its table is bigger and easier to make out.'
-]
+lines:[]
 },
 {
 v:'1.149.0',title:'Muscles and joints',
-lines:[
-'A new table in the garden: the moving model, made of bones and muscles. Each day three puzzles come up. Some show a joint, the elbow, the knee, the shoulder, the hip, where the head turns, or the bones of the skull, and you say whether it is a hinge, a ball and socket, a pivot or a fixed joint. Others show the model arm bending or straightening, and you say which muscle pulls: the biceps or the triceps.',
-'Then the model moves. Hinges swing one way, balls and sockets go round in a circle, and the muscle that pulls goes red and fat while the other one relaxes.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about muscles and joints. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.148.1',title:'Bigger words, part seven',
-lines:[
-'Twenty of the older things to do still had quite small words in their pictures, like the answers along the top, the names in the minibeast key, the planets\u2019 places, the pulley\u2019s pull and the labels under the jars. On a phone they were hard to read.',
-'They are all bigger now, and the few that would not fit had their boxes made wider or their ticks moved over, so nothing is squashed or covered.'
-]
+lines:[]
 },
 {
 v:'1.148.0',title:'Which season is it?',
-lines:[
-'A new table in the garden: the season window, a round window beside a wheel of the four seasons. Each day three signs show in the window, one at a time: frogspawn, blossom, a queen bumblebee waking up, bright flowers, the longest day, the hottest days, leaves turning, ripe conkers, swallows leaving, a bare tree, frost and ice, or the shortest day.',
-'Say which season each belongs to, then watch the pointer turn to it while petals, sunshine, falling leaves or snowflakes drift across the window.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the seasons. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.147.1',title:'Bigger words, part six',
-lines:[
-'Some of the oldest things to do still had very small words in their pictures: how much of the bark is rubbed and the names in the bark book, the tools and the bird at the beak dishes, too green and too brown at the compost bin, the days on the sock in the window, the names under the microscope, the weather cone and the numbers on the bean\u2019s ruler.',
-'They are all bigger now. The names under the microscope also sit on top of the tiny animals and stay inside the round lens, and the sock\u2019s days stay clear of the edge.'
-]
+lines:[]
 },
 {
 v:'1.147.0',title:'Plug, batteries or neither?',
-lines:[
-'A new table in the garden: the gadget shelf. Each day three things stand on it, one at a time: a kettle, a washing machine, a hair dryer, an iron, a torch, a TV remote, a remote-control car, a digital watch, a candle, a bicycle, a reflective jacket or a kite.',
-'Say where each gets its electricity: from the mains, with a plug, from batteries, or not at all. Then watch a cable reach a socket, batteries slide in, or a sign say it needs none.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about electricity and staying safe with it. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.146.1',title:'A smoother title, part six',
-lines:[
-'On the title, the game gets the far parts of the garden ready a few hundred spots at a time, so the things to do out there find their places quickly. Many of those spots are past the edge of the world, and each of them took up part of a moment\u2019s share, though it is ruled out at once.',
-'Now they do not count, so getting ready takes about a third fewer moments, and every thing to do is worked out sooner, each in exactly the same place.'
-]
+lines:[]
 },
 {
 v:'1.146.0',title:'A day, a month or a year?',
-lines:[
-'A new table in the garden: the sky clock, a little dark board with the Sun, the Earth and the Moon. Each day three happenings show, one at a time: the Earth spinning once, sunrise to sunrise, night to night, the Moon going round the Earth, full Moon to full Moon, new Moon to new Moon, the Earth going round the Sun, the seasons, or the shortest day to the next.',
-'Say whether each takes about a day, a month or a year, then watch it go round, with a dial counting the hours or the days.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the Earth, the Sun and the Moon. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.145.1',title:'A tidier map, part two',
-lines:[
-'With so many things to do in the garden, some of the teal dots on the map sat on top of each other, so one could hide another and be hard to tap.',
-'Now dots that would overlap are each moved a tiny bit apart, never more than a dot\u2019s width from where they belong, so you can see every one and tap it to walk there.'
-]
+lines:[]
 },
 {
 v:'1.145.0',title:'Squash, bend, twist or stretch?',
-lines:[
-'A new table in the garden: the shape tray, with a sponge, play dough, pipe cleaners, a plastic ruler, a wet sock, paper strips, a hair tie, a rubber glove and a pebble.',
-'Each day there are three puzzles. Some ask how a thing is changing shape: squashing, bending, twisting or stretching. Others ask what happens when you let go: does it go back, stay in its new shape, or not change at all? Then watch it happen.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about changing shape. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.144.1',title:'Bigger words, part five',
-lines:[
-'A few words in the pictures were still small on a phone: the labels on the heart chart, the Sun, the torch and your eye at the light box, the labels at the force finder, the mark on the flower vase and the numbers on the soil jar\u2019s ruler.',
-'They are all bigger now. And at the soil jar, the bucket names go on two lines, so the stream bank is no longer cut off at the edge. Nothing else has changed.'
-]
+lines:[]
 },
 {
 v:'1.144.0',title:'Up the stem',
-lines:[
-'A new table in the garden: the flower vase, with glasses of coloured water and white carnations. Each day three set-ups show, one at a time: a carnation in blue, red or green water, one in plain water, one with its stem split between blue and yellow, one with no water at all, a glass with its water level marked, and a close look after just two hours.',
-'Say what you think will happen, then watch the coloured water climb the stem and the petals take the colour.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about how plants take up water. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.143.1',title:'Ready sooner, part two',
-lines:[
-'On the title, the game works out where each thing to do in the garden stands, one at a time, so they are ready when she goes in. Lately it first got the far edges of the garden ready, which took a few seconds, and only then started on the things to do.',
-'Now it works out the thirty-one older things to do first, because they never look that far out. So if she goes into the garden after only a moment or two, those are there straight away, instead of none. Every one stands in exactly the same place.'
-]
+lines:[]
 },
 {
 v:'1.143.0',title:'Which force is it?',
-lines:[
-'A new table in the garden: the force finder, a little board with a picture on it. Each day three pictures show, one at a time: a falling apple, a thrown ball, rain, a parachute, a bike ride, two pieces of paper, a swimmer, a sailing boat, running in a pool, bike brakes, rubbing hands or an icy path.',
-'Say which force is at work: gravity, friction, air resistance or water resistance. Then watch the picture move, with the force drawn as a yellow arrow and the way things move as a dashed one.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about forces. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.142.1',title:'A smoother first minute',
-lines:[
-'When she goes into the garden straight from the title, the game works out where the rest of the things to do stand, one every few moments. The tables further out each had thousands of spots to look at in one go, and the garden could stutter.',
-'Now, in the moments between, those spots are looked at a few hundred at a time beforehand, just as on the title. Every table is ready just as soon, in exactly the same place.'
-]
+lines:[]
 },
 {
 v:'1.142.0',title:'Shines or reflects?',
-lines:[
-'A new table in the garden: the light box, a dark box with a window in the front. Each day three things show in it, one at a time: the Sun, lightning, a torch, a lamp, a candle, a campfire, a television, the Moon, a mirror, kitchen foil, a silver coin, a high-vis vest or a bike reflector.',
-'Say whether each one makes its own light, or only reflects it. Then follow the light: out in straight lines in every direction, or from a light to the thing and bounced off into your eye.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about light. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.141.1',title:'Facts that stay true',
-lines:[
-'A careful read of every fact in the game for words that could go out of date, like \u201chas been doing it since\u201d or \u201cso far\u201d, found four, now put so they stay true: the burrowing owl\u2019s burrows, the Japanese beetle near Pasco, the tench in Lake Washington, and the dog\u2019s play pant.',
-'A new check reads every sentence in the game for words like these, so more do not creep in.'
-]
+lines:[]
 },
 {
 v:'1.141.0',title:'The blood\u2019s round trip',
-lines:[
-'A new table in the garden: the heart chart, a big picture of her heart, lungs and blood vessels. Each day there are three puzzles about a drop of blood on its trip round the body.',
-'Say where the drop goes next, to the lungs, back to the heart or out to the body, or which blood vessel carries it: an artery, a vein or a capillary. Then watch it go, picking up oxygen in the lungs and passing it on in a muscle.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the heart and blood. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.140.1',title:'A smoother title, part five',
-lines:[
-'While the title shows, the game works out where every thing to do will stand in the garden. The tables furthest out, on the hills and in the snowy pine woods, each had thousands of spots to look at, all in one moment, and the title could stutter.',
-'Now those spots are looked at a few hundred at a time, beforehand, so every moment of the title is short. Each table still stands exactly where it did.'
-]
+lines:[]
 },
 {
 v:'1.140.0',title:'Three kinds of rock',
-lines:[
-'A new table in the garden: the rock shelf. Each day three rocks come down from it, one at a time: granite, basalt, obsidian, pumice, sandstone, limestone, chalk, marble, slate or gneiss.',
-'Look at each rock and say what kind it is: igneous, sedimentary or metamorphic. Then watch how it was made, from lava or magma cooling, from layers pressed together, or from an older rock changed by heat and pressure.',
-'Sparkles for each day\u2019s three, more when all three are right, and a question a day about rocks. The facts go in the notebook.'
-]
+lines:[]
 },
 {
 v:'1.139.1',title:'Ready sooner',
@@ -70510,10 +70458,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var fresh=t<0;
 c.fillStyle='#f0c8a0';ell(c,-14,CY-6,52,58);ell(c,CW+14,CY-6,52,58);
@@ -70766,10 +70712,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var fresh=t<0;
 if(R.salty)drawShaker(c,456,TBOT);
@@ -71013,10 +70957,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var fresh=t<0,act=fresh?0:Math.max(0,Math.min(1,(t-T_IN)/T_ACT));
 c.fillStyle='#cfd7de';ell(c,DX,DY+22,RX+16,RY+10);
@@ -71258,10 +71200,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var fresh=t<0;
 drawPen(c,R,470,TBOT-9);
@@ -71461,10 +71401,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var fresh=t<0;
 c.fillStyle='#c49a68';c.fillRect(FOOT-10,TOPT-2,CW-FOOT+10,10);
@@ -71690,10 +71628,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var dd=clipAt(R,t<0?0:t),lit=glow(R,t<0?0:t);
 var P=loopOf(dd);
@@ -71989,10 +71925,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var tt=t<0?0:t,fresh=t<0;
 for(i=0;i<TRIES.length;i++)jar(c,i<3?70+i*52:426+(i-3)*52,GBOT,TRIES[i],TRIES[i]===R&&!fresh);
@@ -72231,10 +72165,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var tt=t<0?0:t,mb=magnetAt(R,tt),up=liftAt(R,tt);
 c.fillStyle='#8a6440';c.fillRect(500,40,14,280);c.fillRect(MX-10,34,524-MX,12);
@@ -72487,10 +72419,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var tt=t<0?0:t,top=topOf(R);
 c.fillStyle='#8a6440';c.fillRect(500,40,14,280);c.fillRect(MX-10,34,524-MX,12);
@@ -72779,10 +72709,8 @@ var R=v.run||(v.stage==='guess'?this.nextTry():null),running=v.stage==='run'&&v.
 if(!R&&v.last)R=tryOf(v.last);
 if(!R)R=order()[0];
 if(running){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id&&v.runT0)t=RUN;
 var tt=t<0?0:t,reach=reachAt(R,tt),on=tt>=ON,k=through(R);
 var lit=Math.min(1,Math.max(0,tt-ON-GROW-PAST)/0.3);
@@ -75783,10 +75711,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#e8dcc0';c.fillRect(-18,-40,36,26);
 c.strokeStyle='#a88a5a';c.lineWidth=0.8;c.strokeRect(-18,-40,36,26);
 var G3=[[-9,-27,6,10,COLS[0]],[2,-27,5,8,COLS[1]],[11.5,-27,4.5,8,COLS[2]]];
@@ -76224,10 +76149,7 @@ cv.width=52*S;cv.height=44*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#e8eef4';ell(c,-13,-15,7,2);
 c.fillStyle='#bfe4f4';c.fillRect(-16,-21,6,6);
 c.fillStyle='rgba(255,255,255,0.7)';c.fillRect(-15,-20,2,2);
@@ -76254,10 +76176,8 @@ var C=v.run||(v.stage==='guess'?this.nextChange():null),t=-1;
 if(!C&&v.last)C=chOf(v.last);
 if(!C)C=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===C.id)t=RUN;
 var b=t<0?0:ease(t/RUN);
 panel(c,20,40,'Before');
@@ -76528,10 +76448,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#f4efe2';c.fillRect(-16,-42,32,28);
 c.strokeStyle='#a88a5a';c.lineWidth=0.8;c.strokeRect(-16,-42,32,28);
 var RC=['#4a90c8','#6aa84f','#c8a040','#e07a40','#a8643a'];
@@ -76553,10 +76470,8 @@ var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
 if(!A&&v.last)A=anOf(v.last);
 if(!A)A=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===A.id)t=RUN;
 var f=t<0?0:ease(t/RUN),said=this.got()[A.id];
 c.fillStyle='rgba(255,255,255,0.75)';GG.roundRect(c,20,40,260,300,16);c.fill();
@@ -76755,10 +76670,8 @@ for(i=0;i<46;i++){var sx=(i*137+i*i*31)%CW,sy=34+(i*i*53+i*29)%226;c.fillRect(sx
 var P=v.run||(v.stage==='guess'?this.nextPlanet():null),t=-1;
 if(!P&&v.last)P=plOf(v.last);
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(P&&v.last===P.id)t=RUN;
 var f=t<0?0:ease(t/RUN),G=this.got(),running=v.stage==='run';
 if(c.createRadialGradient){var gl=c.createRadialGradient(-40,SLOT_Y,84,-40,SLOT_Y,126);gl.addColorStop(0,'rgba(255,200,80,0.5)');gl.addColorStop(1,'rgba(255,200,80,0)');c.fillStyle=gl;ell(c,-40,SLOT_Y,126,126);}
@@ -76952,10 +76865,7 @@ cv.width=52*S;cv.height=44*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#5a6a7a';c.fillRect(-20,-20,7,5);c.fillStyle='#ffe9a0';c.fillRect(-13.5,-20,1.5,5);
 c.fillStyle='rgba(255,240,180,0.35)';c.beginPath();c.moveTo(-12,-19);c.lineTo(12,-34);c.lineTo(12,-15);c.closePath();c.fill();
 c.fillStyle='#6a5030';c.fillRect(-1.5,-22,0.8,8);
@@ -76983,10 +76893,8 @@ var T=v.run||(v.stage==='guess'?this.nextTry():null),t=-1;
 if(!T&&v.last)T=tryOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,P=this.pose(T,f),k=scaleAt(P.tx,P.px),k0=scaleAt(T.t0,T.p0);
 c.fillStyle='#7a6040';c.fillRect(30,FLOOR-6,420,6);
@@ -77418,10 +77326,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#f8f6ee';c.fillRect(-16,-42,26,28);
 c.strokeStyle='rgba(120,150,200,0.35)';c.lineWidth=0.4;
 for(var g=-14;g<10;g+=4){c.beginPath();c.moveTo(g,-42);c.lineTo(g,-14);c.stroke();}
@@ -77448,10 +77353,8 @@ var S=v.run||(v.stage==='guess'?this.nextSymbol():null),t=-1;
 if(!S&&v.last)S=partOf(v.last);
 if(!S)S=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===S.id)t=RUN;
 var f=t<0?0:ease(t/RUN),said=this.got()[S.id],ok=said===S.id;
 c.fillStyle='#fbfaf4';c.fillRect(20,40,330,250);
@@ -77604,10 +77507,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#c0392b';c.fillRect(-18,-26,16,12);
 c.fillStyle='#f4ead8';ell(c,-10,-26,8,2.6);
 c.fillStyle='#e8c070';c.fillRect(-11,-27,1,1);c.fillRect(-18,-19,16,1.2);
@@ -77634,10 +77534,8 @@ var T=v.run||(v.stage==='guess'?this.nextTry():null),t=-1;
 if(!T&&v.last)T=tryOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,P=pose(T,f),L=levelOf(P),L0=levelOf(pose(T,0));
 var ph=((now/1000)%BEAT)/BEAT,hit=ph<0.12;
@@ -78002,10 +77900,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='rgba(120,90,50,0.7)';c.fillRect(-18,-23,11,9);
 c.strokeStyle='rgba(90,110,130,0.9)';c.lineWidth=0.8;c.strokeRect(-18,-27,11,13);
 c.strokeStyle='#6a6a70';c.lineWidth=1;c.beginPath();c.arc(2,-21,6,0,Math.PI);c.stroke();
@@ -78030,10 +77925,8 @@ var M=v.run||(v.stage==='guess'?this.nextTry():null),t=-1;
 if(!M&&v.last)M=mixOf(v.last);
 if(!M)M=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===M.id)t=RUN;
 var f=t<0?0:t/RUN;
 if(t<0){
@@ -78248,10 +78141,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#4a8ac8';c.fillRect(4,-18,17,4);
 c.fillStyle='#8ab860';c.fillRect(-21,-17,26,3);
 c.fillStyle='#8a8070';c.beginPath();c.moveTo(-20,-17);c.lineTo(-11,-30);c.lineTo(-2,-17);c.closePath();c.fill();
@@ -78273,10 +78163,8 @@ var M=v.run||(v.stage==='guess'?this.nextMoment():null),t=-1;
 if(!M&&v.last)M=momentOf(v.last);
 if(!M)M=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===M.id)t=RUN;
 var f=t<0?0:t/RUN;
 drawScene(c,M,ease(f),now,night);
@@ -78543,10 +78431,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#5a6a7a';c.fillRect(-15,-36,30,22);
 c.fillStyle='#1a2a4a';c.fillRect(-13,-34,26,18);
 c.strokeStyle='#e8f0ff';c.lineWidth=0.9;
@@ -78567,10 +78452,8 @@ var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,k=ease(f/0.7);
 if(P.kind==='body'){
@@ -78974,10 +78857,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#b8a888';c.beginPath();c.moveTo(-17,-15);c.lineTo(15,-16);c.lineTo(17,-27);c.lineTo(-14,-28);c.closePath();c.fill();
 c.strokeStyle='#6a5638';c.lineWidth=0.9;
 c.beginPath();
@@ -79000,10 +78880,8 @@ var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,k=ease(f/0.7);
 drawSlab(c);
@@ -79211,10 +79089,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 [-12,0,12].forEach(function(px,i){
 c.fillStyle=['#4a9a3a','#d8cc60','#7a8a4a'][i];
 ell(c,px-2.4,-24-(i===1?4:0),2.6,1.4,-0.4);ell(c,px+2.4,-22-(i===1?4:0),2.6,1.4,0.4);
@@ -79235,10 +79110,8 @@ var T=v.run||(v.stage==='guess'?this.nextTest():null),t=-1;
 if(!T&&v.last)T=testOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,k=ease(f/0.8);
 var E=ENDS[T.ans],S={h:lerp(START.h,E.h,k),g:lerp(START.g,E.g,k),dr:lerp(START.dr,E.dr,k),n:lerp(START.n,E.n,k)};
@@ -79566,10 +79439,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#fffaf0';c.fillRect(-15,-36,30,22);
 c.fillStyle='#f8d88a';c.fillRect(-13,-34,13,9);
 c.fillStyle='#d8ecf8';c.fillRect(0,-34,13,9);
@@ -79590,10 +79460,8 @@ var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
 if(!A&&v.last)A=animalOf(v.last);
 if(!A)A=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===A.id)t=RUN;
 var f=t<0?0:t/RUN,k=ease(f/0.7);
 c.fillStyle='#fffaf0';c.fillRect(0,0,CW,CH);
@@ -79829,10 +79697,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 BOXES.forEach(function(b,i){c.fillStyle=b.col;c.fillRect(-20+i*14,-21,12,7);c.fillStyle='rgba(255,255,255,0.35)';c.fillRect(-20+i*14,-21,12,2);});
 c.fillStyle='#f8d020';ell(c,-14,-25,3,3);
 c.fillStyle='#b07840';ell(c,14,-25,3,3.4);
@@ -79851,10 +79716,8 @@ var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,k=ease(f/0.8);
 c.fillStyle='#e8d4b0';c.fillRect(0,0,CW,CH);
@@ -80310,10 +80173,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#f2d98a';c.fillRect(-20,-17,20,3);
 c.fillStyle='#4a3a1a';for(var i=0;i<6;i++)c.fillRect(-19+i*3.6,-17,0.6,1.4);
 c.fillStyle='#ffffff';c.fillRect(4,-32,5,18);
@@ -80337,10 +80197,8 @@ var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:clamp(t/(RUN*0.85),0,1);
 c.fillStyle='#e8d4b0';c.fillRect(0,0,CW,CH);
@@ -80592,10 +80450,8 @@ var T=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!T&&v.last)T=cardOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,k=ease(f/0.8);
 c.fillStyle='#c89a68';c.fillRect(0,0,CW,CH);
@@ -80801,10 +80657,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#6a6a6a';c.fillRect(-16,-26,2,12);c.fillRect(-19,-15,8,2);
 c.fillStyle='#ffd040';ell(c,-15,-28,5,4);
 c.fillStyle='#8a6440';c.fillRect(7,-18,6,4);
@@ -80826,10 +80679,8 @@ var P=v.run||(v.stage==='guess'?this.nextFlag():null),t=-1;
 if(!P&&v.last)P=flagOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var spin=t<0?0:ease(t/(RUN*0.7))*TAU;
 c.fillStyle='#2a2a3e';c.fillRect(0,0,CW,CH);
@@ -81077,10 +80928,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#8a929a';c.fillRect(-20,-19,6,5);
 c.fillStyle='#b07a48';c.fillRect(-12,-17,14,3);
 c.fillStyle='#d0a060';c.fillRect(5,-22,15,8);
@@ -81100,10 +80948,8 @@ var P=v.run||(v.stage==='guess'?this.nextJob():null),t=-1;
 if(!P&&v.last)P=jobOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 c.fillStyle='#e8dcc4';c.fillRect(0,0,CW,CH);
 c.fillStyle='#c49a68';c.fillRect(0,318,CW,82);
@@ -81304,10 +81150,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#e8dcc0';c.fillRect(-18,-19,26,5);
 c.fillStyle='#4aa04a';c.fillRect(-15,-19,8,3);
 c.fillStyle='rgba(255,240,150,0.6)';ell(c,3,-24,6,6);
@@ -81328,10 +81171,8 @@ var P=v.run||(v.stage==='guess'?this.nextChange():null),t=-1;
 if(!P&&v.last)P=changeOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 c.fillStyle='#3a3448';c.fillRect(0,0,CW,CH);
 c.fillStyle='#e8dcc0';c.fillRect(56,60,380,270);
@@ -81557,10 +81398,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.save();c.translate(-6,-22);c.scale(0.13,0.13);drawHeart(c,0,0,0);c.restore();
 c.fillStyle='#2a3038';c.fillRect(8,-22,10,8);c.fillStyle='#e83a4a';c.fillRect(10,-20,3,3);
 }
@@ -81578,10 +81416,8 @@ var P=v.run||(v.stage==='guess'?this.nextRead():null),t=-1;
 if(!P&&v.last)P=readOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 c.fillStyle='#f4ece0';c.fillRect(0,0,CW,CH);
 c.fillStyle='#e8dcc8';c.fillRect(0,300,CW,100);
@@ -81830,10 +81666,8 @@ var P=v.run||(v.stage==='guess'?this.nextWheel():null),t=-1;
 if(!P&&v.last)P=wheelOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var A=ANIMALS[P.a],n=A.stages.length,cx=300,cy=200,R=n===3?104:112,G=this.got();
 c.fillStyle='#e8f0e0';c.fillRect(0,0,CW,CH);
@@ -82095,10 +81929,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#b08050';c.fillRect(-18,-20,36,6);
 c.fillStyle='#d8b888';for(var i=0;i<4;i++)c.fillRect(-16+i*8.6,-19,7,4);
 var cols=['#ffffff','#c8a058','#7a4a24','#8a6a3a'];
@@ -82118,10 +81949,8 @@ var P=v.run||(v.stage==='guess'?this.nextSeed():null),t=-1;
 if(!P&&v.last)P=seedOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),way=P.way;
 c.fillStyle='#d8eef8';c.fillRect(0,0,CW,CH);
@@ -82426,10 +82255,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#8a6440';c.fillRect(-17,-34,2,20);
 c.fillStyle='#f4ead8';c.fillRect(-21,-38,22,16);
 c.fillStyle='#e05a2a';c.fillRect(-18,-31,11,3);c.beginPath();c.moveTo(-4,-29.5);c.lineTo(-8,-33);c.lineTo(-8,-26);c.closePath();c.fill();
@@ -82449,10 +82275,8 @@ var P=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!P&&v.last)P=cardOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,P.id,f,t>=0,now);c.restore();
@@ -82664,10 +82488,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 [[-14,14,'#d8b048'],[6,11,'#3a2a1a']].forEach(function(f){
 c.fillStyle='#7a4a2a';c.fillRect(f[0]-1,-14-f[1]-1,12,f[1]+2);
 c.fillStyle='#d8eef8';c.fillRect(f[0],-14-f[1],10,f[1]);
@@ -82689,10 +82510,8 @@ var P=v.run||(v.stage==='guess'?this.nextPhoto():null),t=-1;
 if(!P&&v.last)P=photoOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),skin=SKINS[P.skin];
 c.fillStyle='#efe4d0';c.fillRect(0,0,CW,CH);
@@ -82924,10 +82743,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#7a5434';c.fillRect(-19,-22,38,8);
 c.fillStyle='rgba(200,230,255,0.35)';c.fillRect(-19,-22,38,8);
 c.fillStyle='#c8a070';ell(c,-8,-17,3,2);ell(c,9,-16,2.6,2);
@@ -82948,10 +82764,8 @@ var P=v.run||(v.stage==='guess'?this.nextPlant():null),t=-1;
 if(!P&&v.last)P=plantOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,P.id,f,t>=0);c.restore();
@@ -83260,10 +83074,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#d8b8a8';ell(c,-12,-17.5,6,4);
 c.fillStyle='#2a2a2a';c.fillRect(-14,-19,1.5,1.5);c.fillStyle='#f0a8a0';c.fillRect(-10,-18,1.5,1.5);
 c.fillStyle='#d8ae6c';ell(c,1,-18,6,4.5);c.fillStyle='#c89858';c.fillRect(-4,-18,10,1.2);c.fillRect(-4,-20.5,10,1);
@@ -83283,10 +83094,8 @@ var R=v.run||(v.stage==='guess'?this.nextRock():null),t=-1;
 if(!R&&v.last)R=rockOf(v.last);
 if(!R)R=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===R.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.fillStyle='#e8d8bc';c.fillRect(0,0,CW,CH);
@@ -83555,10 +83364,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OX*S,OY*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#6a4a30';c.fillRect(-1,-40,2,27);
 c.fillStyle='#f6efe4';c.fillRect(-14,-44,28,24);
 c.strokeStyle='#a07a50';c.lineWidth=1;c.strokeRect(-14,-44,28,24);
@@ -83580,10 +83386,8 @@ var S=v.run||(v.stage==='guess'?this.nextStop():null),t=-1;
 if(!S&&v.last)S=stopOf(v.last);
 if(!S)S=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===S.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,S,f,t>=0);c.restore();
@@ -83856,10 +83660,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#1a2240';c.fillRect(-16,-32,32,18);
 c.fillStyle='#2a3460';c.fillRect(-16,-32,32,3);
 c.fillStyle='#ffd860';ell(c,-4,-23,3,3);
@@ -83879,10 +83680,8 @@ var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,T,f,t>=0,now/1000);c.restore();
@@ -84234,10 +84033,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#8a6440';c.fillRect(-15,-40,30,26);
 c.fillStyle='#dff2fb';c.fillRect(-13,-38,26,22);
 c.fillStyle='#7cc05a';c.fillRect(-13,-20,26,4);
@@ -84257,10 +84053,8 @@ var P=v.run||(v.stage==='guess'?this.nextPic():null),t=-1;
 if(!P&&v.last)P=picOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0.3:t/RUN,G=this.got();
 c.save();scene(c,P,f,t>=0,now/1000);c.restore();
@@ -84479,10 +84273,7 @@ cv.width=52*S;cv.height=60*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='rgba(58,110,224,0.8)';c.fillRect(-6,-24,12,10);
 c.strokeStyle='rgba(120,150,170,0.9)';c.lineWidth=1;c.strokeRect(-6.5,-28,13,14);
 c.strokeStyle='#4f9a3a';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-15);c.lineTo(0,-44);c.stroke();
@@ -84501,10 +84292,8 @@ var S=v.run||(v.stage==='guess'?this.nextSet():null),t=-1;
 if(!S&&v.last)S=setOf(v.last);
 if(!S)S=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===S.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,S,f,t>=0);c.restore();
@@ -84802,10 +84591,7 @@ cv.width=52*S;cv.height=38*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#e8e0d0';c.fillRect(-18,-16,36,3);
 c.fillStyle='#4a9ae0';ell(c,-10,-19,5,4);
 c.fillStyle='#f2d24a';c.fillRect(-2,-23,9,7);c.fillStyle='#3a9a5a';c.fillRect(-2,-23,9,2);
@@ -84824,10 +84610,8 @@ var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,P,f,t>=0);c.restore();
@@ -85054,10 +84838,7 @@ cv.width=52*S;cv.height=50*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#8a6440';c.fillRect(-15,-38,30,24);
 c.fillStyle='#141c3a';c.fillRect(-13,-36,26,20);
 c.fillStyle='#ffd23a';ell(c,-6,-26,3.5,3.5);
@@ -85077,10 +84858,8 @@ var T=v.run||(v.stage==='guess'?this.nextEvent():null),t=-1;
 if(!T&&v.last)T=eventOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,T,f,t>=0);c.restore();
@@ -85352,10 +85131,7 @@ cv.width=52*S;cv.height=44*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#d8dce4';c.fillRect(-16,-24,10,10);c.fillStyle='#3a3a3a';c.fillRect(-17,-15,12,1.5);
 c.fillStyle='#3a6ad0';c.fillRect(-2,-18,10,4);c.fillStyle='#fff6c0';c.fillRect(8,-18.5,1.5,5);
 c.fillStyle='#f4ecd8';c.fillRect(12,-24,4,10);c.fillStyle='#ffb030';ell(c,14,-26.5,1.2,2.2);
@@ -85373,10 +85149,8 @@ var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
 if(!T)T=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===T.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,T,f,t>=0,now/1000);c.restore();
@@ -85680,10 +85454,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#8a6440';c.fillRect(-2,-20,4,7);ell(c,0,-32,14,14);
 c.fillStyle='#9cd0ec';ell(c,0,-32,11.5,11.5);
 c.fillStyle='#f8c8d8';ell(c,-5,-35,3,3);ell(c,-2,-28,2.5,2.5);
@@ -85703,10 +85474,8 @@ var S=v.run||(v.stage==='guess'?this.nextSign():null),t=-1;
 if(!S&&v.last)S=signOf(v.last);
 if(!S)S=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===S.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000;
 c.fillStyle='#f4ead4';c.fillRect(0,0,CW,CH);
@@ -85956,10 +85725,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#8a6440';c.fillRect(-16,-18,32,4);c.fillRect(-15,-30,3,12);
 c.lineCap='round';
 c.strokeStyle=EDGE;c.lineWidth=6;c.beginPath();c.moveTo(-13,-30);c.lineTo(6,-28);c.lineTo(11,-46);c.stroke();
@@ -85980,10 +85746,8 @@ var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===P.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got();
 c.save();scene(c,P,f,t>=0,now/1000);c.restore();
@@ -86259,10 +86023,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.fillStyle='#5a7a3a';c.fillRect(-18,-34,36,21);
 c.fillStyle='#fbf6e8';c.fillRect(-16,-32,15.5,17);c.fillRect(0.5,-32,15.5,17);
 c.fillStyle='#e8c890';ell(c,-8,-22,5,3);ell(c,-12,-26,2.6,2.4);
@@ -86282,10 +86043,8 @@ var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
 if(!A&&v.last)A=animalOf(v.last);
 if(!A)A=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===A.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
 c.save();
@@ -86595,10 +86354,7 @@ cv.width=52*S;cv.height=54*S;
 var c=cv.getContext('2d');
 if(c){
 c.setTransform(S,0,0,S,OXs*S,OYs*S);
-c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
-c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
-c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
-c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+GG.dr.stand(c);
 c.strokeStyle='#6a6a74';c.lineWidth=1;c.beginPath();c.moveTo(-17,-14);c.lineTo(-15,-36);c.moveTo(17,-14);c.lineTo(15,-36);c.moveTo(-15,-36);c.lineTo(15,-36);c.stroke();
 var cards=[[-15,-33,'#9ad0f0','#3a88b8','#a88a68'],[-4.5,-31,'#8cc8ec','#e09a60','#7a3a2a'],[6,-33,'#9ccaee','#7a8a9a','#f8fbff']];
 for(var i=0;i<3;i++){
@@ -86622,10 +86378,8 @@ var C=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!C&&v.last)C=cardOf(v.last);
 if(!C)C=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===C.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
 c.save();
@@ -86947,10 +86701,8 @@ var C=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!C&&v.last)C=cardOf(v.last);
 if(!C)C=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===C.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
 c.save();
@@ -87388,10 +87140,8 @@ var C=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!C&&v.last)C=cardOf(v.last);
 if(!C)C=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===C.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
 c.save();
@@ -87745,10 +87495,8 @@ var C=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!C&&v.last)C=cardOf(v.last);
 if(!C)C=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===C.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
 c.save();
@@ -88120,10 +87868,8 @@ var C=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!C&&v.last)C=cardOf(v.last);
 if(!C)C=order()[0];
 if(v.stage==='run'&&v.run){
-var el=(now-v.runT0)/1000;
-t=Math.min(el,RUN);
-if(el>=RUN)this.tell();
-if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+t=GG.dr.run(this,v,now,RUN,HOLD);
+if(t===null)return;
 }else if(v.last===C.id)t=RUN;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
 c.save();

@@ -252,10 +252,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         c.save(); c.translate(-6, -22); c.scale(0.13, 0.13); drawHeart(c, 0, 0, 0); c.restore();
         c.fillStyle = '#2a3038'; c.fillRect(8, -22, 10, 8); c.fillStyle = '#e83a4a'; c.fillRect(10, -20, 3, 3);
       }
@@ -273,10 +270,8 @@
       if (!P && v.last) P = readOf(v.last);
       if (!P) P = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       c.fillStyle = '#f4ece0'; c.fillRect(0, 0, CW, CH);
       c.fillStyle = '#e8dcc8'; c.fillRect(0, 300, CW, 100);

@@ -242,10 +242,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         [[-14, 14, '#d8b048'], [6, 11, '#3a2a1a']].forEach(function (f) {
           c.fillStyle = '#7a4a2a'; c.fillRect(f[0] - 1, -14 - f[1] - 1, 12, f[1] + 2);
           c.fillStyle = '#d8eef8'; c.fillRect(f[0], -14 - f[1], 10, f[1]);
@@ -267,10 +264,8 @@
       if (!P && v.last) P = photoOf(v.last);
       if (!P) P = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), skin = SKINS[P.skin];
       /* a wall with two framed photos: her family on the left, the girl on the right */

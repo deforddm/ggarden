@@ -168,10 +168,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         c.fillStyle = '#e8dcc0'; c.fillRect(-18, -40, 36, 26);
         c.strokeStyle = '#a88a5a'; c.lineWidth = 0.8; c.strokeRect(-18, -40, 36, 26);
         var G3 = [[-9, -27, 6, 10, COLS[0]], [2, -27, 5, 8, COLS[1]], [11.5, -27, 4.5, 8, COLS[2]]];

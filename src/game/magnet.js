@@ -207,10 +207,8 @@
       if (!R && v.last) R = tryOf(v.last);
       if (!R) R = order()[0];
       if (running) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === R.id && v.runT0) t = RUN;
       var tt = t < 0 ? 0 : t, mb = magnetAt(R, tt), up = liftAt(R, tt);
       /* the stand */

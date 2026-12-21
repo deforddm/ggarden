@@ -263,10 +263,8 @@
       if (!P && v.last) P = wheelOf(v.last);
       if (!P) P = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       var A = ANIMALS[P.a], n = A.stages.length, cx = 300, cy = 200, R = n === 3 ? 104 : 112, G = this.got();
       c.fillStyle = '#e8f0e0'; c.fillRect(0, 0, CW, CH);

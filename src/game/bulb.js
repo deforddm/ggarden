@@ -223,10 +223,8 @@
       if (!R && v.last) R = tryOf(v.last);
       if (!R) R = order()[0];
       if (running) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === R.id && v.runT0) t = RUN;
       var dd = clipAt(R, t < 0 ? 0 : t), lit = glow(R, t < 0 ? 0 : t);
       /* the wires: the battery's negative end round to the black clip, the red

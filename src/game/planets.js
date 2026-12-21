@@ -201,10 +201,8 @@
       var P = v.run || (v.stage === 'guess' ? this.nextPlanet() : null), t = -1;
       if (!P && v.last) P = plOf(v.last);
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (P && v.last === P.id) t = RUN;
       var f = t < 0 ? 0 : ease(t / RUN), G = this.got(), running = v.stage === 'run';
       /* the Sun, a big glowing curve at the left */

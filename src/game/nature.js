@@ -267,10 +267,8 @@
       if (!T && v.last) T = cardOf(v.last);
       if (!T) T = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === T.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, k = ease(f / 0.8);
       /* the cork board and the two trays */

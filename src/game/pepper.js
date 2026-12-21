@@ -210,10 +210,8 @@
       if (!R && v.last) R = tryOf(v.last);
       if (!R) R = order()[0];
       if (running) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === R.id && v.runT0) t = RUN;
       var fresh = t < 0, act = fresh ? 0 : Math.max(0, Math.min(1, (t - T_IN) / T_ACT));
       /* the dish: its side, its rim, and the water in it */

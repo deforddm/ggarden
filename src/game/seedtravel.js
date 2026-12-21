@@ -258,10 +258,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         c.fillStyle = '#b08050'; c.fillRect(-18, -20, 36, 6);
         c.fillStyle = '#d8b888'; for (var i = 0; i < 4; i++) c.fillRect(-16 + i * 8.6, -19, 7, 4);
         var cols = ['#ffffff', '#c8a058', '#7a4a24', '#8a6a3a'];
@@ -281,10 +278,8 @@
       if (!P && v.last) P = seedOf(v.last);
       if (!P) P = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), way = P.way;
       /* the sky and the ground (a beach and the sea for the coconut) */

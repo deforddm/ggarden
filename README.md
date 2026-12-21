@@ -2891,6 +2891,14 @@ checks something happens.
   Conservation, PBS NOVA (dogs' noses), Cats Protection (whiskers),
   Smithsonian Magazine (spider webs) and the National Wildlife Federation
   (star-nosed mole). Test: `tests19960/senses.js` (outside the repo).
+* **A smaller game, part twelve (v1.155.1)** - `src/core/util.js`
+  (`GG.dr.stand`, the little wooden table with its shadow, drawn in a
+  sprite's units; `GG.dr.run`, how far into its run a card is, which also
+  calls `tell` and `finished` at the right moments and returns null when
+  moving on has drawn the next card). They take the place of the same
+  lines in 34 sprites and 50 cards' `draw`. What's new words for 1.140 to
+  1.149 moved to `HISTORY.md` (titles stay). Test:
+  `tests19970/smaller12.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

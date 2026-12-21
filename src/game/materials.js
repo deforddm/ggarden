@@ -257,10 +257,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         c.fillStyle = '#8a929a'; c.fillRect(-20, -19, 6, 5);
         c.fillStyle = '#b07a48'; c.fillRect(-12, -17, 14, 3);
         c.fillStyle = '#d0a060'; c.fillRect(5, -22, 15, 8);
@@ -280,10 +277,8 @@
       if (!P && v.last) P = jobOf(v.last);
       if (!P) P = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       /* the workbench */
       c.fillStyle = '#e8dcc4'; c.fillRect(0, 0, CW, CH);

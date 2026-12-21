@@ -8,13 +8,21 @@
    are kept here, so the What's new card can still list them; what each one
    said is in HISTORY.md, beside the README, and no longer in the game.
    v1.150.1: the same for the versions before 1.130.
-   v1.153.1: and for the versions before 1.140. */
+   v1.153.1: and for the versions before 1.140.
+   v1.155.1: and for the versions before 1.150. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.155.0';
+  GG.VERSION = '1.155.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.155.1', title: 'A smaller game, part twelve',
+      lines: [
+        'The copy of the game that comes as one single file is smaller again, so there is room for more new things to do.',
+        'Lots of the things to do drew the same little wooden table, and worked out the same timings, each in their own way. Now they share one. The game itself is exactly the same.'
+      ]
+    },
     {
       v: '1.155.0', title: 'Which sense?',
       lines: [
@@ -95,154 +103,83 @@
     },
     {
       v: '1.149.1', title: 'Ready sooner, part three',
-      lines: [
-        'If you go into the garden straight from the title, the game still works out where the farthest things to do stand, one at a time. It used to wait three frames between each, even after it had nothing else to get ready.',
-        'Now, once the rest is ready, it works out the next one on every frame that has time to spare, so all of them are ready about a third sooner.',
-        'Also, the season window and the moving model, far out in the snowy pine woods, could not see the plants just past where the game looked, so one stood right in front of a moss mound. Now they look that far too and stand in the clear, and the moving model on its table is bigger and easier to make out.'
-      ]
+      lines: []
     },
     {
       v: '1.149.0', title: 'Muscles and joints',
-      lines: [
-        'A new table in the garden: the moving model, made of bones and muscles. Each day three puzzles come up. Some show a joint, the elbow, the knee, the shoulder, the hip, where the head turns, or the bones of the skull, and you say whether it is a hinge, a ball and socket, a pivot or a fixed joint. Others show the model arm bending or straightening, and you say which muscle pulls: the biceps or the triceps.',
-        'Then the model moves. Hinges swing one way, balls and sockets go round in a circle, and the muscle that pulls goes red and fat while the other one relaxes.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about muscles and joints. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.148.1', title: 'Bigger words, part seven',
-      lines: [
-        'Twenty of the older things to do still had quite small words in their pictures, like the answers along the top, the names in the minibeast key, the planets\u2019 places, the pulley\u2019s pull and the labels under the jars. On a phone they were hard to read.',
-        'They are all bigger now, and the few that would not fit had their boxes made wider or their ticks moved over, so nothing is squashed or covered.'
-      ]
+      lines: []
     },
     {
       v: '1.148.0', title: 'Which season is it?',
-      lines: [
-        'A new table in the garden: the season window, a round window beside a wheel of the four seasons. Each day three signs show in the window, one at a time: frogspawn, blossom, a queen bumblebee waking up, bright flowers, the longest day, the hottest days, leaves turning, ripe conkers, swallows leaving, a bare tree, frost and ice, or the shortest day.',
-        'Say which season each belongs to, then watch the pointer turn to it while petals, sunshine, falling leaves or snowflakes drift across the window.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the seasons. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.147.1', title: 'Bigger words, part six',
-      lines: [
-        'Some of the oldest things to do still had very small words in their pictures: how much of the bark is rubbed and the names in the bark book, the tools and the bird at the beak dishes, too green and too brown at the compost bin, the days on the sock in the window, the names under the microscope, the weather cone and the numbers on the bean\u2019s ruler.',
-        'They are all bigger now. The names under the microscope also sit on top of the tiny animals and stay inside the round lens, and the sock\u2019s days stay clear of the edge.'
-      ]
+      lines: []
     },
     {
       v: '1.147.0', title: 'Plug, batteries or neither?',
-      lines: [
-        'A new table in the garden: the gadget shelf. Each day three things stand on it, one at a time: a kettle, a washing machine, a hair dryer, an iron, a torch, a TV remote, a remote-control car, a digital watch, a candle, a bicycle, a reflective jacket or a kite.',
-        'Say where each gets its electricity: from the mains, with a plug, from batteries, or not at all. Then watch a cable reach a socket, batteries slide in, or a sign say it needs none.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about electricity and staying safe with it. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.146.1', title: 'A smoother title, part six',
-      lines: [
-        'On the title, the game gets the far parts of the garden ready a few hundred spots at a time, so the things to do out there find their places quickly. Many of those spots are past the edge of the world, and each of them took up part of a moment\u2019s share, though it is ruled out at once.',
-        'Now they do not count, so getting ready takes about a third fewer moments, and every thing to do is worked out sooner, each in exactly the same place.'
-      ]
+      lines: []
     },
     {
       v: '1.146.0', title: 'A day, a month or a year?',
-      lines: [
-        'A new table in the garden: the sky clock, a little dark board with the Sun, the Earth and the Moon. Each day three happenings show, one at a time: the Earth spinning once, sunrise to sunrise, night to night, the Moon going round the Earth, full Moon to full Moon, new Moon to new Moon, the Earth going round the Sun, the seasons, or the shortest day to the next.',
-        'Say whether each takes about a day, a month or a year, then watch it go round, with a dial counting the hours or the days.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the Earth, the Sun and the Moon. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.145.1', title: 'A tidier map, part two',
-      lines: [
-        'With so many things to do in the garden, some of the teal dots on the map sat on top of each other, so one could hide another and be hard to tap.',
-        'Now dots that would overlap are each moved a tiny bit apart, never more than a dot\u2019s width from where they belong, so you can see every one and tap it to walk there.'
-      ]
+      lines: []
     },
     {
       v: '1.145.0', title: 'Squash, bend, twist or stretch?',
-      lines: [
-        'A new table in the garden: the shape tray, with a sponge, play dough, pipe cleaners, a plastic ruler, a wet sock, paper strips, a hair tie, a rubber glove and a pebble.',
-        'Each day there are three puzzles. Some ask how a thing is changing shape: squashing, bending, twisting or stretching. Others ask what happens when you let go: does it go back, stay in its new shape, or not change at all? Then watch it happen.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about changing shape. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.144.1', title: 'Bigger words, part five',
-      lines: [
-        'A few words in the pictures were still small on a phone: the labels on the heart chart, the Sun, the torch and your eye at the light box, the labels at the force finder, the mark on the flower vase and the numbers on the soil jar\u2019s ruler.',
-        'They are all bigger now. And at the soil jar, the bucket names go on two lines, so the stream bank is no longer cut off at the edge. Nothing else has changed.'
-      ]
+      lines: []
     },
     {
       v: '1.144.0', title: 'Up the stem',
-      lines: [
-        'A new table in the garden: the flower vase, with glasses of coloured water and white carnations. Each day three set-ups show, one at a time: a carnation in blue, red or green water, one in plain water, one with its stem split between blue and yellow, one with no water at all, a glass with its water level marked, and a close look after just two hours.',
-        'Say what you think will happen, then watch the coloured water climb the stem and the petals take the colour.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about how plants take up water. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.143.1', title: 'Ready sooner, part two',
-      lines: [
-        'On the title, the game works out where each thing to do in the garden stands, one at a time, so they are ready when she goes in. Lately it first got the far edges of the garden ready, which took a few seconds, and only then started on the things to do.',
-        'Now it works out the thirty-one older things to do first, because they never look that far out. So if she goes into the garden after only a moment or two, those are there straight away, instead of none. Every one stands in exactly the same place.'
-      ]
+      lines: []
     },
     {
       v: '1.143.0', title: 'Which force is it?',
-      lines: [
-        'A new table in the garden: the force finder, a little board with a picture on it. Each day three pictures show, one at a time: a falling apple, a thrown ball, rain, a parachute, a bike ride, two pieces of paper, a swimmer, a sailing boat, running in a pool, bike brakes, rubbing hands or an icy path.',
-        'Say which force is at work: gravity, friction, air resistance or water resistance. Then watch the picture move, with the force drawn as a yellow arrow and the way things move as a dashed one.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about forces. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.142.1', title: 'A smoother first minute',
-      lines: [
-        'When she goes into the garden straight from the title, the game works out where the rest of the things to do stand, one every few moments. The tables further out each had thousands of spots to look at in one go, and the garden could stutter.',
-        'Now, in the moments between, those spots are looked at a few hundred at a time beforehand, just as on the title. Every table is ready just as soon, in exactly the same place.'
-      ]
+      lines: []
     },
     {
       v: '1.142.0', title: 'Shines or reflects?',
-      lines: [
-        'A new table in the garden: the light box, a dark box with a window in the front. Each day three things show in it, one at a time: the Sun, lightning, a torch, a lamp, a candle, a campfire, a television, the Moon, a mirror, kitchen foil, a silver coin, a high-vis vest or a bike reflector.',
-        'Say whether each one makes its own light, or only reflects it. Then follow the light: out in straight lines in every direction, or from a light to the thing and bounced off into your eye.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about light. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.141.1', title: 'Facts that stay true',
-      lines: [
-        'A careful read of every fact in the game for words that could go out of date, like \u201chas been doing it since\u201d or \u201cso far\u201d, found four, now put so they stay true: the burrowing owl\u2019s burrows, the Japanese beetle near Pasco, the tench in Lake Washington, and the dog\u2019s play pant.',
-        'A new check reads every sentence in the game for words like these, so more do not creep in.'
-      ]
+      lines: []
     },
     {
       v: '1.141.0', title: 'The blood\u2019s round trip',
-      lines: [
-        'A new table in the garden: the heart chart, a big picture of her heart, lungs and blood vessels. Each day there are three puzzles about a drop of blood on its trip round the body.',
-        'Say where the drop goes next, to the lungs, back to the heart or out to the body, or which blood vessel carries it: an artery, a vein or a capillary. Then watch it go, picking up oxygen in the lungs and passing it on in a muscle.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about the heart and blood. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.140.1', title: 'A smoother title, part five',
-      lines: [
-        'While the title shows, the game works out where every thing to do will stand in the garden. The tables furthest out, on the hills and in the snowy pine woods, each had thousands of spots to look at, all in one moment, and the title could stutter.',
-        'Now those spots are looked at a few hundred at a time, beforehand, so every moment of the title is short. Each table still stands exactly where it did.'
-      ]
+      lines: []
     },
     {
       v: '1.140.0', title: 'Three kinds of rock',
-      lines: [
-        'A new table in the garden: the rock shelf. Each day three rocks come down from it, one at a time: granite, basalt, obsidian, pumice, sandstone, limestone, chalk, marble, slate or gneiss.',
-        'Look at each rock and say what kind it is: igneous, sedimentary or metamorphic. Then watch how it was made, from lava or magma cooling, from layers pressed together, or from an older rock changed by heat and pressure.',
-        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about rocks. The facts go in the notebook.'
-      ]
+      lines: []
     },
     {
       v: '1.139.1', title: 'Ready sooner',

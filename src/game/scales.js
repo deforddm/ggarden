@@ -481,10 +481,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         /* the ruler lying flat */
         c.fillStyle = '#f2d98a'; c.fillRect(-20, -17, 20, 3);
         c.fillStyle = '#4a3a1a'; for (var i = 0; i < 6; i++) c.fillRect(-19 + i * 3.6, -17, 0.6, 1.4);
@@ -511,10 +508,8 @@
       if (!P && v.last) P = puzzleOf(v.last);
       if (!P) P = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === P.id) t = RUN;
       var f = t < 0 ? 0 : clamp(t / (RUN * 0.85), 0, 1);
       c.fillStyle = '#e8d4b0'; c.fillRect(0, 0, CW, CH);

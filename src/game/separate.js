@@ -377,10 +377,7 @@
       var c = cv.getContext('2d');
       if (c) {
         c.setTransform(S, 0, 0, S, OX * S, OY * S);
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        c.fillStyle = '#8a6440'; c.fillRect(-19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        c.fillStyle = '#c49a68'; c.fillRect(-22, -14, 44, 5);
-        c.fillStyle = '#a87c50'; c.fillRect(-22, -10, 44, 1.5);
+        GG.dr.stand(c);
         c.fillStyle = 'rgba(120,90,50,0.7)'; c.fillRect(-18, -23, 11, 9);
         c.strokeStyle = 'rgba(90,110,130,0.9)'; c.lineWidth = 0.8; c.strokeRect(-18, -27, 11, 13);
         c.strokeStyle = '#6a6a70'; c.lineWidth = 1; c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
@@ -406,10 +403,8 @@
       if (!M && v.last) M = mixOf(v.last);
       if (!M) M = order()[0];
       if (v.stage === 'run' && v.run) {
-        var el = (now - v.runT0) / 1000;
-        t = Math.min(el, RUN);
-        if (el >= RUN) this.tell();
-        if (el >= RUN + HOLD) { this.finished(); if (v.stage === 'guess') { this.draw(); return; } }
+        t = GG.dr.run(this, v, now, RUN, HOLD);
+        if (t === null) return;
       } else if (v.last === M.id) t = RUN;
       var f = t < 0 ? 0 : t / RUN;
       if (t < 0) {
