@@ -2394,6 +2394,19 @@ checks something happens.
   `tests19511/stampexact.js` (outside the repo; `tests19161/stampcache.js`
   checking what a stamp means rather than its sum): all good on this build
   and on 1.124.1, and it fails on 1.125.0 to 1.132.0 as the old check does.
+* **Brighter or dimmer? (v1.133.0)** - `src/game/brightness.js`
+  (`GG.Brightness`, on `GG.pickTable`, save key and card `brightness`):
+  eight changes to a circuit (another cell, one cell fewer, a second bulb,
+  one bulb fewer, the bulb moved closer to the cell, a 3 V battery for a
+  1.5 V cell and back, a bigger 1.5 V cell), each brighter, dimmer or the
+  same. Three a day, with three different answers. The board draws the
+  circuit before, fades in the circuit after with its bulbs' glow (the
+  push shared between the bulbs, `glow`), and the light sensor shows a bar
+  before and after. Seed-7 world, in the Spruce Taiga, worked out at 1845
+  garden frames. +1 a day's three, +1 when all three were right, +1 for one
+  question a day (eight). Card ids `bd-`, in the notebook's electricity
+  topic. Sources in the file (Oak National Academy).
+  `tests19520/brightness.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

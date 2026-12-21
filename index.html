@@ -1326,6 +1326,23 @@
       <footer><button class="btn primary grow" data-close="screen-materials">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.133: brighter or dimmer (src/game/brightness.js fills it) -->
+  <div class="panel hidden" id="screen-brightness">
+    <div class="sheet">
+      <header><h2>Brighter or Dimmer?</h2><button class="x" data-close="screen-brightness">&times;</button></header>
+      <div class="body">
+        <canvas id="bd-stage" width="600" height="400"></canvas>
+        <div id="bd-say"></div>
+        <div id="bd-guess" class="hidden"></div>
+        <div id="bd-pick" class="hidden"></div>
+        <div id="bd-acts"></div>
+        <div class="note" id="bd-note"></div>
+        <div class="favhead">Brighter or dimmer</div>
+        <ul id="bd-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-brightness">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2398,6 +2415,7 @@
   <script src="src/game/nature.js"></script>
   <script src="src/game/daynight.js"></script>
   <script src="src/game/materials.js"></script>
+  <script src="src/game/brightness.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

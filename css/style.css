@@ -2557,3 +2557,19 @@ ul.tips li{margin-bottom:3px}
 #mt-note{margin:0 2px 8px}
 #mt-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #mt-facts li{margin-bottom:4px}
+#bd-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#3a3448;-webkit-user-select:none;user-select:none}
+#bd-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#bd-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#bd-guess .btn{flex:1 1 30%}
+#bd-guess .btn.wide{flex:1 1 100%}
+#bd-guess .btn.half{flex:1 1 40%}
+#bd-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#bd-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#bd-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#bd-pick .btn{flex:1 1 100%}
+#bd-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#bd-acts{display:flex;gap:6px;margin:2px 0 10px}
+#bd-acts .btn{flex:1 1 0}
+#bd-note{margin:0 2px 8px}
+#bd-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#bd-facts li{margin-bottom:4px}

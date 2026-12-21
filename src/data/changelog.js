@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.132.1';
+  GG.VERSION = '1.133.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.133.0', title: 'Brighter or dimmer?',
+      lines: [
+        'Far to the north-east of your house, in the Spruce Taiga, near the spinning globe, there is a bulb board: cells, bulbs and wires on a table, with a light sensor beside them.',
+        'Every day there are three changes to try: another cell, one cell fewer, a second bulb, one bulb fewer, the bulb moved, a higher or a lower voltage, or a bigger cell. Before each one, say whether the bulb will be brighter, dimmer or just the same, then watch the change being made and the light sensor showing before and after.',
+        'Each day\u2019s three are worth a sparkle, getting all three right is worth one more, and afterwards there is a question about circuits, worth a sparkle too.'
+      ]
+    },
     {
       v: '1.132.1', title: 'Finding places faster',
       lines: [
