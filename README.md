@@ -2407,6 +2407,13 @@ checks something happens.
   question a day (eight). Card ids `bd-`, in the notebook's electricity
   topic. Sources in the file (Oak National Academy).
   `tests19520/brightness.js` (outside the repo).
+* **Fairer questions (v1.133.1)** - in the questions after the tables
+  (`QS` on each), the right answer was the strictly longest option in 200
+  of 340 (59%, chance about a third). 76 wrong options on 21 tables are
+  now longer (still plainly wrong), leaving 124 (36%); no table has more
+  than four. Questions, right answers and their reasons are unchanged.
+  `tests19530/fairq.js` (outside the repo, `OLD=` the build before; it
+  runs `tests19530/qjson.js` for each build).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

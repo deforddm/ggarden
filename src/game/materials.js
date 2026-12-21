@@ -81,10 +81,10 @@
 
   var QS = [
     { id: 'suit', q: 'What does suitable mean?',
-      opts: ['Right for the job', 'Very shiny', 'Made of metal'], right: 0,
+      opts: ['Right for the job', 'Very shiny and new', 'Made of metal'], right: 0,
       why: 'Suitable means a material is right for an object and what it has to do.' },
     { id: 'props', q: 'What are the physical properties of a material?',
-      opts: ['Things about it you can observe or measure', 'Its price', 'Where it was made'], right: 0,
+      opts: ['Things about it you can observe or measure', 'Its price', 'Where it was made, and the name of who made it'], right: 0,
       why: 'Physical properties are the features of a material that can be observed or measured, like being hard, bendy or transparent.' },
     { id: 'light', q: 'Which lets the most light through?',
       opts: ['Transparent', 'Translucent', 'Opaque'], right: 0,
@@ -93,7 +93,7 @@
       opts: ['It does not let heat through easily', 'It lets heat through easily', 'It makes heat'], right: 0,
       why: 'A thermal insulator does not let heat pass through it easily. A thermal conductor does.' },
     { id: 'air', q: 'Why are materials with trapped air good thermal insulators?',
-      opts: ['Pockets of trapped air keep the heat in or out', 'Air is heavy', 'Air is shiny'], right: 0,
+      opts: ['Pockets of trapped air keep the heat in or out', 'Air is heavy, so it squashes the heat down flat', 'Air is shiny'], right: 0,
       why: 'Materials that contain trapped pockets of air make good thermal insulators.' },
     { id: 'cold', q: 'Can a thermal insulator keep something cold?',
       opts: ['Yes, like a cool box', 'No, only warm', 'Only if it is wet'], right: 0,

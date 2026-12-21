@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.133.0';
+  GG.VERSION = '1.133.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.133.1', title: 'Fairer questions',
+      lines: [
+        'In the questions after each table, the right answer was very often the longest one: in 200 of the 340 questions, when you would expect about a third. A clever guesser could pick the longest answer and be right most of the time without knowing.',
+        'Now 76 of the wrong answers are longer, so in 124 of the 340 the right answer is the longest, close to what chance would give. Every question, right answer and explanation is just as it was.'
+      ]
+    },
     {
       v: '1.133.0', title: 'Brighter or dimmer?',
       lines: [

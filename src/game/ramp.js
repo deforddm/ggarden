@@ -72,13 +72,13 @@
 
   var QS = [
     { id: 'what', q: 'What is friction?',
-      opts: ['The resistance when two things rub together', 'A kind of magnet', 'A very strong wind'], right: 0,
+      opts: ['The resistance when two things rub together', 'A kind of magnet hidden deep inside the ground', 'A very strong wind'], right: 0,
       why: 'Friction is the resistance to motion when two objects rub together. It slows things down.' },
     { id: 'carpet', q: 'Why does a toy car roll less far on carpet than on a smooth board?',
-      opts: ['There is more friction with the carpet', 'Carpet pulls it like a magnet', 'The car is heavier on carpet'], right: 0,
+      opts: ['There is more friction with the carpet', 'Carpet pulls it like a magnet', 'The car is heavier when it is on a carpet'], right: 0,
       why: 'There is more friction between the car and the carpet, so the car slows down sooner.' },
     { id: 'steep', q: 'A toy car rolls down a steeper ramp. What happens?',
-      opts: ['It picks up more speed and goes further', 'It goes less far', 'It does not move at all'], right: 0,
+      opts: ['It picks up more speed and goes further', 'It goes less far', 'It does not move at all, it stays at the top'], right: 0,
       why: 'A steeper ramp lets the car pick up more speed, so it travels further.' },
     { id: 'rough', q: 'What makes friction happen?',
       opts: ['Rough parts of the two surfaces catch on each other', 'Light shining on them', 'Loud noises nearby'], right: 0,

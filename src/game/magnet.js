@@ -85,7 +85,7 @@
 
   var QS = [
     { id: 'what', q: 'What is a magnetic material?',
-      opts: ['A material that is pulled towards a magnet', 'Any material that is shiny', 'A material that is very heavy'], right: 0,
+      opts: ['A material that is pulled towards a magnet', 'Any material that is shiny', 'A material that is very heavy and hard to lift'], right: 0,
       why: 'Magnetic materials are attracted to a magnet. Non-magnetic materials are not.' },
     { id: 'metals', q: 'Are all metals magnetic?',
       opts: ['No, most metals are not magnetic', 'Yes, every metal is magnetic', 'Only gold is magnetic'], right: 0,
@@ -97,13 +97,13 @@
       opts: ['Iron, nickel and cobalt', 'Gold, silver and copper', 'Aluminium, tin and zinc'], right: 0,
       why: 'The most common magnetic metals are iron, nickel and cobalt. A metal is only magnetic if it contains one of them.' },
     { id: 'cans', q: 'How does a recycling centre sort steel cans from aluminium cans?',
-      opts: ['With a big magnet, which picks up the steel ones', 'By how loud they rattle', 'By weighing every can'], right: 0,
+      opts: ['With a big magnet, which picks up the steel ones', 'By how loud they rattle', 'By weighing every single can on scales, one at a time'], right: 0,
       why: 'Steel is magnetic and aluminium is not, so magnets are used to pick the steel out.' },
     { id: 'poles', q: 'What happens when the north poles of two magnets meet?',
       opts: ['They push each other away', 'They pull together', 'Nothing at all'], right: 0,
       why: 'Two north poles, or two south poles, push each other away. A north pole and a south pole pull together.' },
     { id: 'through', q: 'Can a magnet pull a paper clip through a sheet of paper?',
-      opts: ['Yes, magnetic forces work through other materials', 'No, paper stops it completely', 'Only if the paper is wet'], right: 0,
+      opts: ['Yes, magnetic forces work through other materials', 'No, a sheet of paper stops the magnet working completely', 'Only if the paper is wet'], right: 0,
       why: 'Magnetic forces work through other materials, like paper, as long as the magnet is close enough.' }
   ];
 

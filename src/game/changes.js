@@ -81,7 +81,7 @@
 
   var QS = [
     { id: 'rev', q: 'What is a reversible change?',
-      opts: ['One that can be undone, so the material goes back to how it was', 'One that happens very quickly', 'One that makes a new material'], right: 0,
+      opts: ['One that can be undone, so the material goes back to how it was', 'One that happens very quickly', 'One that makes a new material, so you can never get the old one back'], right: 0,
       why: 'If a change is reversible, it can be undone or changed back. If it is irreversible, it cannot.' },
     { id: 'which', q: 'Which of these changes can be undone?',
       opts: ['Ice melting', 'Paper burning', 'A nail rusting'], right: 0,
@@ -93,10 +93,10 @@
       opts: ['Condensation', 'Melting', 'Burning'], right: 0,
       why: 'Evaporation turns liquid water into water vapour, and condensation turns the vapour back into liquid water.' },
     { id: 'fire', q: 'What does burning need?',
-      opts: ['Fuel, oxygen and a high enough temperature', 'Water, salt and heat', 'Fuel, water and wind'], right: 0,
+      opts: ['Fuel, oxygen and a high enough temperature', 'Water, salt and heat', 'Fuel, water and a strong wind to blow on it'], right: 0,
       why: 'For burning to take place there has to be fuel, oxygen and a high enough temperature.' },
     { id: 'rust', q: 'What does iron or steel need to go rusty?',
-      opts: ['Water and oxygen from the air', 'Only water', 'Only sunshine'], right: 0,
+      opts: ['Water and oxygen from the air', 'Only water', 'Only sunshine and warm weather'], right: 0,
       why: 'Rust forms when iron or steel meets water and oxygen from the air. It is usually a slow change.' },
     { id: 'gas', q: 'Vinegar is mixed with bicarbonate of soda. What are the bubbles?',
       opts: ['Carbon dioxide gas, a new material', 'Air', 'Water vapour'], right: 0,

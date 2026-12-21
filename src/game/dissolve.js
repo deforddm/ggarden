@@ -78,10 +78,10 @@
 
   var QS = [
     { id: 'soluble', q: 'What does soluble mean?',
-      opts: ['It dissolves in water', 'It floats on water', 'It melts in the sun'], right: 0,
+      opts: ['It dissolves in water', 'It floats on water', 'It melts when it is left in the sun'], right: 0,
       why: 'Substances that dissolve in water are called soluble, like sugar and salt.' },
     { id: 'insoluble', q: 'What does insoluble mean?',
-      opts: ['It does not dissolve in water', 'It dissolves very fast', 'It turns water blue'], right: 0,
+      opts: ['It does not dissolve in water', 'It dissolves very fast', 'It turns water blue as soon as it goes in'], right: 0,
       why: 'Substances that do not dissolve in water are called insoluble, like sand and flour.' },
     { id: 'which', q: 'Which of these dissolves in water?',
       opts: ['Sugar', 'Sand', 'Pepper'], right: 0,
@@ -93,7 +93,7 @@
       opts: ['In warm water', 'In cold water', 'Just the same in both'], right: 0,
       why: 'Solids usually dissolve faster in warm or hot water than in cold water.' },
     { id: 'back', q: 'How can you get the salt back out of salty water?',
-      opts: ['Let the water evaporate', 'Stir it faster', 'Add more water'], right: 0,
+      opts: ['Let the water evaporate', 'Stir it faster and faster until it separates', 'Add more water'], right: 0,
       why: 'When the water evaporates, the salt is left behind and you can see it again.' },
     { id: 'solution', q: 'What do you call a solid dissolved in a liquid?',
       opts: ['A solution', 'A shadow', 'A fossil'], right: 0,

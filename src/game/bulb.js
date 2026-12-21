@@ -90,10 +90,10 @@
 
   var QS = [
     { id: 'conductor', q: 'What is a conductor?',
-      opts: ['A material that lets electricity pass through it', 'A material that stops electricity', 'A kind of battery'], right: 0,
+      opts: ['A material that lets electricity pass through it', 'A material that stops electricity from getting through', 'A kind of battery'], right: 0,
       why: 'Materials that let electricity pass through are called conductors. Metals are very good conductors.' },
     { id: 'insulator', q: 'What is an insulator?',
-      opts: ['A material that does not let electricity pass through', 'A material that makes electricity', 'A very bright bulb'], right: 0,
+      opts: ['A material that does not let electricity pass through', 'A material that makes its own electricity, like a battery', 'A very bright bulb'], right: 0,
       why: 'Materials that do not let electricity pass through are called insulators, like plastic, rubber and wood.' },
     { id: 'which', q: 'Which of these is a good conductor?',
       opts: ['A metal paper clip', 'A rubber band', 'A wooden lolly stick'], right: 0,
@@ -105,10 +105,10 @@
       opts: ['Copper', 'Gold', 'Iron'], right: 0,
       why: 'Copper is a good conductor, so it is used to carry the electricity in wires.' },
     { id: 'graphite', q: 'Pencil lead is really graphite. What does it do?',
-      opts: ['It conducts, but much less well than metal', 'It conducts better than any metal', 'It makes its own electricity'], right: 0,
+      opts: ['It conducts, but much less well than metal', 'It conducts better than any metal', 'It makes its own electricity when you write with it'], right: 0,
       why: 'Graphite conducts electricity, but much less well than metals such as copper, so a bulb may glow only dimly, or not at all.' },
     { id: 'electrons', q: 'What moves through a wire when electricity flows?',
-      opts: ['Tiny charged particles called electrons', 'Drops of water', 'Little bits of light'], right: 0,
+      opts: ['Tiny charged particles called electrons', 'Drops of water', 'Little bits of light that shine along the wire'], right: 0,
       why: 'Electricity is tiny charged particles, called electrons, moving through the metal of the wire.' }
   ];
 
