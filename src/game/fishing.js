@@ -128,6 +128,15 @@
           if (cp && this.waterAt(cp.x, cp.y) === far.water) { far.x = cp.x; far.y = cp.y; far.age = 0; }
         }
       }
+      /* v1.176.1: far from any water (the desert, the woods out west) every
+         frame used to try eighty spots for a fish and find none. Now, after
+         a look that finds no water, she must walk 80 px or half a second
+         must pass before the next look. */
+      if (this._dryT > 0) {
+        this._dryT -= dt || 0;
+        if (this._dryT > 0 && player && Math.abs(player.x - this._dryX) + Math.abs(player.y - this._dryY) < 80) return;
+        this._dryT = 0;
+      }
       while (this.swimmers.length < TARGET_FISH && guard++ < TARGET_FISH) {
         /* v1.19: keep a couple of fish where she can see them, so there is
            always a shadow to cast at */
@@ -136,7 +145,7 @@
           if (GG.dist(this.swimmers[q].x, this.swimmers[q].y, player.x, player.y) < 230) close++;
         }
         var p = this.randomWaterPoint(close < 2 ? 'close' : true, player) || this.randomWaterPoint(true, player);
-        if (!p) return;
+        if (!p) { if (player) { this._dryT = 0.5; this._dryX = player.x; this._dryY = player.y; } return; }
         var water = this.waterAt(p.x, p.y);
         var cands = this.eligible(water);
         if (!cands.length) continue;

@@ -3387,6 +3387,14 @@ checks something happens.
   tutorial's "Types of reefs") and NOAA's Florida Keys National Marine
   Sanctuary ("Coral Reefs"). Test: `tests20380/reefs.js` (outside the
   repo).
+* **Less work in dry places (v1.176.1)** - `src/game/fishing.js`
+  `stock()`: when `randomWaterPoint` finds no fishable spot (both looks,
+  40 tries each), stocking rests until half a second has passed or she has
+  walked 80 px (`_dryT`, `_dryX`, `_dryY`). Out west, looks a frame 2.00
+  to about 0.13. Also the What's new words for 1.160 to 1.169 moved to
+  `HISTORY.md`. `tests19870/tidy.js`'s budget for the single-file page is
+  now 4.5 MB (each new table adds about 20 KB). Test:
+  `tests20390/dryfish.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
