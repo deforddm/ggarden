@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.141.1';
+  GG.VERSION = '1.142.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.142.0', title: 'Shines or reflects?',
+      lines: [
+        'A new table in the garden: the light box, a dark box with a window in the front. Each day three things show in it, one at a time: the Sun, lightning, a torch, a lamp, a candle, a campfire, a television, the Moon, a mirror, kitchen foil, a silver coin, a high-vis vest or a bike reflector.',
+        'Say whether each one makes its own light, or only reflects it. Then follow the light: out in straight lines in every direction, or from a light to the thing and bounced off into your eye.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about light. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.141.1', title: 'Facts that stay true',
       lines: [

@@ -1479,6 +1479,23 @@
       <footer><button class="btn primary grow" data-close="screen-bloodtrip">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.142: shines or reflects (src/game/lightsrc.js fills it) -->
+  <div class="panel hidden" id="screen-lightsrc">
+    <div class="sheet">
+      <header><h2>Shines or reflects?</h2><button class="x" data-close="screen-lightsrc">&times;</button></header>
+      <div class="body">
+        <canvas id="ls-stage" width="600" height="400"></canvas>
+        <div id="ls-say"></div>
+        <div id="ls-guess" class="hidden"></div>
+        <div id="ls-pick" class="hidden"></div>
+        <div id="ls-acts"></div>
+        <div class="note" id="ls-note"></div>
+        <div class="favhead">Light box</div>
+        <ul id="ls-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-lightsrc">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2560,6 +2577,7 @@
   <script src="src/game/newplants.js"></script>
   <script src="src/game/rocktypes.js"></script>
   <script src="src/game/bloodtrip.js"></script>
+  <script src="src/game/lightsrc.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

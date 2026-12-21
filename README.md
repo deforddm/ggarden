@@ -2573,6 +2573,19 @@ checks something happens.
   (outside the repo, with `staytrue-scan.js`, acorn's tokenizer) reads every
   string in `src` but the changelog for words like "ever since", "has been
   doing", "to date" or "studied ... so far".
+* **Shines or reflects? (v1.142.0)** - `src/game/lightsrc.js`
+  (`GG.LightSource`, on `GG.pickTable`, save key and card `lightsrc`):
+  thirteen things (`THINGS`: the Sun, lightning, a torch, a lamp, a candle,
+  a campfire and a television make their own light; the Moon, a mirror,
+  kitchen foil, a silver coin, a high-vis vest and a bike reflector reflect
+  it) and two answers (`WAYS`). Three a day with at least one of each.
+  Once answered, a light source sends rays out in straight lines in every
+  direction and one into her eye; a reflector is lit by the Sun (the Moon)
+  or a torch, and the light bounces off into her eye. +1 a day's three, +1
+  when all three were right, +1 for one question a day (eight). Card ids
+  `ls-`, in the notebook's light and sound topic. Sources in the file (Oak
+  National Academy KS2 Light sources and light reflectors; Light sources).
+  `tests19700/lightsrc.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
