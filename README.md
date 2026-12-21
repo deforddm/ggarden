@@ -2855,6 +2855,19 @@ checks something happens.
   so the 63 tables that had the same line leave it out. What's new words
   for 1.130 to 1.139 moved to `HISTORY.md` (titles stay). Test:
   `tests19930/smaller11.js` (outside the repo).
+* **Inside a volcano (v1.154.0)** - `src/game/volcano.js` (`GG.Volcano`,
+  on `GG.pickTable`, save key and card `volcano`): a model volcano cut in
+  half, in the garden's 81st table slot. Fifteen cards, three for each
+  part (magma: deep down, on its way up, close up; lava: a red-hot river,
+  pahoehoe, aa; vent: the way out, puffs of gas, the top of the pipe;
+  crater: the bowl, from the edge, from the sky; ash cloud: rising,
+  falling grit, blown sideways); each day three, never all one answer.
+  The cut-away model at the side lights up the part. Eight questions, one
+  a day, and nine facts in the notebook under Earth and space. Facts from
+  Oak National Academy (KS2 geography, Volcanoes and their features), the
+  USGS (magma and lava; Volcano Hazards Program glossary) and the
+  Geological Society's KS2 volcano factsheet. Test:
+  `tests19940/volcano.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

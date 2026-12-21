@@ -12,9 +12,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.153.1';
+  GG.VERSION = '1.154.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.154.0', title: 'Inside a volcano',
+      lines: [
+        'A new table in the garden: a model volcano, cut in half so you can see inside it.',
+        'Each day three cards come up: melted rock deep underground, a red-hot river down the mountain, lava like coils of rope, a crack puffing out gas, a great bowl at the top, a tall grey cloud, and more. Say whether it is magma, lava, the vent, the crater or the ash cloud, then watch that part light up on the model.',
+        'The big idea: melted rock is called magma while it is underground, and lava once it is out on the surface.'
+      ]
+    },
     {
       v: '1.153.1', title: 'A smaller game, part eleven',
       lines: [

@@ -1683,6 +1683,23 @@
       <footer><button class="btn primary grow" data-close="screen-plantgroups">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.154: inside a volcano (src/game/volcano.js fills it) -->
+  <div class="panel hidden" id="screen-volcano">
+    <div class="sheet">
+      <header><h2>Inside a volcano</h2><button class="x" data-close="screen-volcano">&times;</button></header>
+      <div class="body">
+        <canvas id="vo-stage" width="600" height="400"></canvas>
+        <div id="vo-say"></div>
+        <div id="vo-guess" class="hidden"></div>
+        <div id="vo-pick" class="hidden"></div>
+        <div id="vo-acts"></div>
+        <div class="note" id="vo-note"></div>
+        <div class="favhead">Volcano words</div>
+        <ul id="vo-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-volcano">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2776,6 +2793,7 @@
   <script src="src/game/erosion.js"></script>
   <script src="src/game/gauges.js"></script>
   <script src="src/game/plantgroups.js"></script>
+  <script src="src/game/volcano.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>
