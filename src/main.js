@@ -1785,7 +1785,8 @@
     function () { if (GG.fartherRing) GG.fartherRing(); },
     function (W) { if (GG.houseBins) GG.houseBins(W, true); },
     function (W) { if (GG.houseBins) GG.houseBins(W, 2); },
-    function (W) { return !!(GG.warmSpots && GG.warmSpots(W, 400)); },
+    /* v1.140.1: and now the furthest spots too, a few ms a moment */
+    function (W) { return !!(GG.warmSpots && GG.warmSpots(W, 400, 4)); },
     /* v1.79.1: and last, one a frame, where each of the things to do round
        the house will stand (util.js, GG.prefindStations). Each still shows
        only after its own few seconds in the garden, as before; it is just

@@ -376,14 +376,26 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ringW', 'outerW', 'farW'];
-  GG.warmSpots = function (W, n) {
+  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3'];
+  /* v1.140.1: and the spots further out still, that the tables from the
+     plant-parts table on search (to 2600 px, then the hills and snowy pine
+     woods to 3400 px), each answered with the very rules and props a table
+     uses there (props out to 3540 px; the hills and pine woods allowed only
+     for the farthest looks), and the spots too near the edge of the world
+     ruled out just as a table rules them out. The first table to look that
+     far used to work out thousands of these in one moment of the title.
+     They are quicker to answer, so three times as many a moment. ms: stop
+     for this moment once that long has gone (the answers do not depend on
+     how many are done each moment) */
+  GG.warmSpots = function (W, n, ms) {
     var H = W && W.HOUSE;
     if (!H || !W.props) return false;
-    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), still = null, done = 0;
+    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0;
+    var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
     while (st.job < WARM_JOBS.length) {
-      var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []);
-      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : GG.farRing();
+      var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
+      var far = kind === 'farW2' || kind === 'farW2b' || kind === 'farW3', edge = kind === 'farW2' ? 120 : 240;
+      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : far ? GG.fartherRing() : GG.farRing();
       var lo = 0, hi = R.n;
       if (kind === 'ringW') { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
       if (st.i < lo) st.i = lo;
@@ -392,13 +404,14 @@
         var k = st.i;
         if (L[k] !== undefined) continue;
         if (RB && RB[k] !== undefined && !TB_OKB[RB[k]]) continue;
-        if (done >= n) return true;
-        if (!still) still = GG.spotStillFn(W, true);
+        if (done >= (far ? n * 3 : n) || (now && (done & 31) === 31 && now() - t0 > ms)) return true;
         var x, y, bm;
         if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; bm = ringBm(W, k); }
         else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; bm = placeBm(W, x, y); }
-        L[k] = still(x, y, bm);
         done++;
+        if (far && (x < edge || y < edge || x > W.W - edge || y > W.H - edge)) { L[k] = null; continue; }
+        if (!still) still = kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, TB_OKB4) : GG.spotStillFn(W, true);
+        L[k] = still(x, y, bm);
       }
       st.job++; st.i = -1;
     }

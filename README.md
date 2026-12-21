@@ -2542,6 +2542,16 @@ checks something happens.
   Rocks and minerals; Wellcome Explorify; RGS A guide to rock types;
   geology.com chalk and gneiss). `tests19660/rocktypes.js` (outside the
   repo).
+* **A smoother title, part five (v1.140.1)** - `GG.warmSpots` (util.js)
+  now also answers, on the title, the spots of `farW2` (the further ring,
+  the rules of a wide table), `farW2b` and `farW3` (the further and
+  farthest rings, hills and pine woods allowed), with the props out to
+  3540 px and the same edges a table rules out (120 or 240 px), three times
+  as many a moment as the nearer lists, and now stops a moment at 4 ms as
+  well. The first table to look that far (the family photos) used to make
+  a 38 ms moment of the title in the harness; now no table takes more than
+  about 11 ms, and every spot is the same (`tests19670/warmfar.js`, outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
