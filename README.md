@@ -3489,6 +3489,20 @@ checks something happens.
   4.37 MB. `src/game/deserts.js`: the coast card's Tropic label is 16 px.
   Test: `tests20470/joined.js` (outside the repo) parses every script
   squeezed the old way and the new way and finds the same tree in all 213.
+* **Which kind of plate boundary? (v1.181.0)** - `src/game/plateedges.js`
+  (`GG.PlateEdges`, on `GG.pickTable`, save key and card `plateedges`, ids
+  `pe-`): a model of two pieces of crust in the garden's 108th table slot.
+  Twelve cards, four each for pulling apart (the Mid-Atlantic Ridge,
+  Iceland, the East African Rift, the Red Sea), pushing together (the
+  Andes, the Himalayas, the Mariana Trench, the Aleutian Islands) and
+  sliding past (the San Andreas Fault, the Point Reyes fence, zig-zag
+  ridges on the sea floor, the Pinnacles rocks); each day three, never all
+  one answer. Three buttons; once answered, a little sign in the corner
+  (`motion`) shows which way the plates move. Eight questions, one a day,
+  and nine facts in the notebook under Earth and space. Facts from the US
+  Geological Survey's "This Dynamic Earth" ("Understanding plate
+  motions") and the National Park Service's "Transform Plate Boundaries".
+  Test: `tests20480/plateedges.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

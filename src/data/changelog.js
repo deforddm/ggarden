@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.180.1';
+  GG.VERSION = '1.181.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.181.0', title: 'Which kind of plate boundary?',
+      lines: [
+        'A new table in the garden: a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them.',
+        'Each day three cards come up, like a ridge under the Atlantic, the highest mountains being pushed up, the deepest trench in the ocean or a fence torn in two by an earthquake. Say whether the plates there are pulling apart, pushing together or sliding past each other, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.180.1', title: 'A smaller game, part twenty-two',
       lines: [
