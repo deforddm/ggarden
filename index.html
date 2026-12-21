@@ -1938,6 +1938,23 @@
       <footer><button class="btn primary grow" data-close="screen-earthwater">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.169: which kind of energy? (src/game/energy.js fills it) -->
+  <div class="panel hidden" id="screen-energy">
+    <div class="sheet">
+      <header><h2>Which kind of energy?</h2><button class="x" data-close="screen-energy">&times;</button></header>
+      <div class="body">
+        <canvas id="en-stage" width="600" height="400"></canvas>
+        <div id="en-say"></div>
+        <div id="en-guess" class="hidden"></div>
+        <div id="en-pick" class="hidden"></div>
+        <div id="en-acts"></div>
+        <div class="note" id="en-note"></div>
+        <div class="favhead">Kinds of energy</div>
+        <ul id="en-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-energy">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -3046,6 +3063,7 @@
   <script src="src/game/continents.js"></script>
   <script src="src/game/organs.js"></script>
   <script src="src/game/earthwater.js"></script>
+  <script src="src/game/energy.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

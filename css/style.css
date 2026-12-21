@@ -3139,3 +3139,19 @@ ul.tips li{margin-bottom:3px}
 #ew-note{margin:0 2px 8px}
 #ew-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #ew-facts li{margin-bottom:4px}
+#en-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#4a3a5a;-webkit-user-select:none;user-select:none}
+#en-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#en-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#en-guess .btn{flex:1 1 30%}
+#en-guess .btn.wide{flex:1 1 100%}
+#en-guess .btn.half{flex:1 1 40%}
+#en-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#en-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#en-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#en-pick .btn{flex:1 1 100%}
+#en-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#en-acts{display:flex;gap:6px;margin:2px 0 10px}
+#en-acts .btn{flex:1 1 0}
+#en-note{margin:0 2px 8px}
+#en-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#en-facts li{margin-bottom:4px}

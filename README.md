@@ -3201,6 +3201,18 @@ checks something happens.
   card picture of every table before and at five moments of three runs,
   every table in the garden with and without its glint, and the question
   it asks, all the same).
+* **Which kind of energy? (v1.169.0)** - `src/game/energy.js` (`GG.Energy`,
+  on `GG.pickTable`, save key and card `energy`): an energy table in the
+  garden's 96th slot. Twelve cards, two each for light (sunshine, radio
+  waves), heat (deep in the Earth, faster particles), motion (the wind, down
+  a steep hill), sound (a twanging string, a drum), electrical (lightning,
+  along a wire) and chemical (a battery, coal and gas); each day three,
+  never all one answer. Six buttons. Each card has its own little picture
+  that comes alive once answered. Eight questions, one a day, and nine
+  facts in the notebook under Electricity. Facts from the U.S. Energy
+  Information Administration's Energy Kids, "Forms of energy". Uses
+  `GG.dr.sprite`, `GG.dr.ctx` and `GG.dr.cardAt`. Test:
+  `tests20240/energy.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

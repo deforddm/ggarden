@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.168.1';
+  GG.VERSION = '1.169.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.169.0', title: 'Which kind of energy?',
+      lines: [
+        'A new table in the garden: a little bulb, a spring and a drum.',
+        'Each day three cards come up, like sunshine, the wind, a drum, lightning or a battery. Say whether each is light, heat, motion, sound, electrical or chemical energy, then watch the picture come alive.'
+      ]
+    },
     {
       v: '1.168.1', title: 'A smaller game, part seventeen',
       lines: [
