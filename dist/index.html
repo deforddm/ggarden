@@ -1006,7 +1006,7 @@ ul.tips li{margin-bottom:3px}
 #spr-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 #spr-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
 #spr-pick .btn{flex:1 1 100%}
-#spr-pick .btn.wrong,#lfc-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#spr-pick .btn.wrong{opacity:.45;background:#f8e4e0}
 #spr-acts,#lfc-acts{display:flex;gap:6px;margin:2px 0 10px}
 #spr-acts .btn{flex:1 1 0}
 #spr-note,#lfc-note{margin:0 2px 8px}
@@ -1039,6 +1039,7 @@ ul.tips li{margin-bottom:3px}
 #lfc-make .btn{flex:1 1 0}
 #lfc-pick{flex-wrap:wrap}
 #lfc-pick .btn{flex:1 1 40%}
+#lfc-pick .btn.wrong{opacity:.45;background:#f8e4e0}
 #lfc-acts .btn{flex:1 1 0}
 #sq-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#7a9a52;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #ic-stage{display:block;margin:0 auto;width:min(100%, calc(44vh * 600 / 380));height:auto;border-radius:12px;background:#dceaf3;-webkit-user-select:none;user-select:none}
@@ -1865,1350 +1866,90 @@ garden is cleared out, ready for the next friend.</p>
 <footer><button class="btn primary grow" data-close="screen-blubber">Back to the garden</button></footer>
 </div>
 </div>
-<div class="panel hidden" id="screen-cabbage">
-<div class="sheet">
-<header><h2>The Cabbage Colour Test</h2><button class="x" data-close="screen-cabbage">&times;</button></header>
-<div class="body">
-<canvas id="cb-stage" width="600" height="400"></canvas>
-<div id="cb-say"></div>
-<div id="cb-guess" class="hidden"></div>
-<div id="cb-pick" class="hidden"></div>
-<div id="cb-acts"></div>
-<div class="note" id="cb-note"></div>
-<div class="favhead">Acids, alkalis and cabbage</div>
-<ul id="cb-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-cabbage">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-heli">
-<div class="sheet">
-<header><h2>The Helicopter Drop</h2><button class="x" data-close="screen-heli">&times;</button></header>
-<div class="body">
-<canvas id="hl-stage" width="600" height="400"></canvas>
-<div id="hl-say"></div>
-<div id="hl-guess" class="hidden"></div>
-<div id="hl-pick" class="hidden"></div>
-<div id="hl-acts"></div>
-<div class="note" id="hl-note"></div>
-<div class="favhead">Helicopter seeds</div>
-<ul id="hl-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-heli">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-tele">
-<div class="sheet">
-<header><h2>The Cup Telephone</h2><button class="x" data-close="screen-tele">&times;</button></header>
-<div class="body">
-<canvas id="tp-stage" width="600" height="400"></canvas>
-<div id="tp-say"></div>
-<div id="tp-guess" class="hidden"></div>
-<div id="tp-pick" class="hidden"></div>
-<div id="tp-acts"></div>
-<div class="note" id="tp-note"></div>
-<div class="favhead">How sound travels</div>
-<ul id="tp-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-tele">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-tub">
-<div class="sheet">
-<header><h2>The Sink or Float Tub</h2><button class="x" data-close="screen-tub">&times;</button></header>
-<div class="body">
-<canvas id="tb-stage" width="600" height="400"></canvas>
-<div id="tb-say"></div>
-<div id="tb-guess" class="hidden"></div>
-<div id="tb-pick" class="hidden"></div>
-<div id="tb-acts"></div>
-<div class="note" id="tb-note"></div>
-<div class="favhead">Floating and sinking</div>
-<ul id="tb-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-tub">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-pepper">
-<div class="sheet">
-<header><h2>The Pepper Dish</h2><button class="x" data-close="screen-pepper">&times;</button></header>
-<div class="body">
-<canvas id="pp-stage" width="600" height="400"></canvas>
-<div id="pp-say"></div>
-<div id="pp-guess" class="hidden"></div>
-<div id="pp-pick" class="hidden"></div>
-<div id="pp-acts"></div>
-<div class="note" id="pp-note"></div>
-<div class="favhead">Surface tension</div>
-<ul id="pp-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-pepper">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-chroma">
-<div class="sheet">
-<header><h2>The Colour Detective</h2><button class="x" data-close="screen-chroma">&times;</button></header>
-<div class="body">
-<canvas id="cr-stage" width="600" height="400"></canvas>
-<div id="cr-say"></div>
-<div id="cr-guess" class="hidden"></div>
-<div id="cr-pick" class="hidden"></div>
-<div id="cr-acts"></div>
-<div class="note" id="cr-note"></div>
-<div class="favhead">Chromatography</div>
-<ul id="cr-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-chroma">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-ramp">
-<div class="sheet">
-<header><h2>The Ramp Race</h2><button class="x" data-close="screen-ramp">&times;</button></header>
-<div class="body">
-<canvas id="rp-stage" width="600" height="400"></canvas>
-<div id="rp-say"></div>
-<div id="rp-guess" class="hidden"></div>
-<div id="rp-pick" class="hidden"></div>
-<div id="rp-acts"></div>
-<div class="note" id="rp-note"></div>
-<div class="favhead">Friction and slopes</div>
-<ul id="rp-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-ramp">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-bulb">
-<div class="sheet">
-<header><h2>The Bulb Tester</h2><button class="x" data-close="screen-bulb">&times;</button></header>
-<div class="body">
-<canvas id="bu-stage" width="600" height="400"></canvas>
-<div id="bu-say"></div>
-<div id="bu-guess" class="hidden"></div>
-<div id="bu-pick" class="hidden"></div>
-<div id="bu-acts"></div>
-<div class="note" id="bu-note"></div>
-<div class="favhead">Conductors and insulators</div>
-<ul id="bu-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-bulb">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-dissolve">
-<div class="sheet">
-<header><h2>Will It Dissolve?</h2><button class="x" data-close="screen-dissolve">&times;</button></header>
-<div class="body">
-<canvas id="dv-stage" width="600" height="400"></canvas>
-<div id="dv-say"></div>
-<div id="dv-guess" class="hidden"></div>
-<div id="dv-pick" class="hidden"></div>
-<div id="dv-acts"></div>
-<div class="note" id="dv-note"></div>
-<div class="favhead">Soluble and insoluble</div>
-<ul id="dv-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-dissolve">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-magnet">
-<div class="sheet">
-<header><h2>The Magnet Test</h2><button class="x" data-close="screen-magnet">&times;</button></header>
-<div class="body">
-<canvas id="mg-stage" width="600" height="400"></canvas>
-<div id="mg-say"></div>
-<div id="mg-guess" class="hidden"></div>
-<div id="mg-pick" class="hidden"></div>
-<div id="mg-acts"></div>
-<div class="note" id="mg-note"></div>
-<div class="favhead">Magnetic and non-magnetic</div>
-<ul id="mg-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-magnet">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-soak">
-<div class="sheet">
-<header><h2>The Soak Test</h2><button class="x" data-close="screen-soak">&times;</button></header>
-<div class="body">
-<canvas id="ab-stage" width="600" height="400"></canvas>
-<div id="ab-say"></div>
-<div id="ab-guess" class="hidden"></div>
-<div id="ab-pick" class="hidden"></div>
-<div id="ab-acts"></div>
-<div class="note" id="ab-note"></div>
-<div class="favhead">Absorbent or not</div>
-<ul id="ab-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-soak">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-torch">
-<div class="sheet">
-<header><h2>The Torch Test</h2><button class="x" data-close="screen-torch">&times;</button></header>
-<div class="body">
-<canvas id="lt-stage" width="600" height="400"></canvas>
-<div id="lt-say"></div>
-<div id="lt-guess" class="hidden"></div>
-<div id="lt-pick" class="hidden"></div>
-<div id="lt-acts"></div>
-<div class="note" id="lt-note"></div>
-<div class="favhead">Transparent, translucent and opaque</div>
-<ul id="lt-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-torch">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-mirror">
-<div class="sheet">
-<header><h2>The Mirror Puzzle</h2><button class="x" data-close="screen-mirror">&times;</button></header>
-<div class="body">
-<canvas id="rf-stage" width="600" height="400"></canvas>
-<div id="rf-say"></div>
-<div id="rf-guess" class="hidden"></div>
-<div id="rf-pick" class="hidden"></div>
-<div id="rf-acts"></div>
-<div class="note" id="rf-note"></div>
-<div class="favhead">How light is reflected</div>
-<ul id="rf-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-mirror">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-parts">
-<div class="sheet">
-<header><h2>Parts of a Plant</h2><button class="x" data-close="screen-parts">&times;</button></header>
-<div class="body">
-<canvas id="pt-stage" width="600" height="400"></canvas>
-<div id="pt-say"></div>
-<div id="pt-guess" class="hidden"></div>
-<div id="pt-pick" class="hidden"></div>
-<div id="pt-acts"></div>
-<div class="note" id="pt-note"></div>
-<div class="favhead">Roots, stems, leaves and flowers</div>
-<ul id="pt-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-parts">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-bugkey">
-<div class="sheet">
-<header><h2>The Minibeast Key</h2><button class="x" data-close="screen-bugkey">&times;</button></header>
-<div class="body">
-<canvas id="mk-stage" width="600" height="400"></canvas>
-<div id="mk-say"></div>
-<div id="mk-guess" class="hidden"></div>
-<div id="mk-pick" class="hidden"></div>
-<div id="mk-acts"></div>
-<div class="note" id="mk-note"></div>
-<div class="favhead">Which group is it?</div>
-<ul id="mk-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-bugkey">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-shaperace">
-<div class="sheet">
-<header><h2>The Shape Race</h2><button class="x" data-close="screen-shaperace">&times;</button></header>
-<div class="body">
-<canvas id="sr-stage" width="600" height="400"></canvas>
-<div id="sr-say"></div>
-<div id="sr-guess" class="hidden"></div>
-<div id="sr-pick" class="hidden"></div>
-<div id="sr-acts"></div>
-<div class="note" id="sr-note"></div>
-<div class="favhead">Water resistance</div>
-<ul id="sr-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-shaperace">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-states">
-<div class="sheet">
-<header><h2>Solid, Liquid or Gas?</h2><button class="x" data-close="screen-states">&times;</button></header>
-<div class="body">
-<canvas id="sg-stage" width="600" height="400"></canvas>
-<div id="sg-say"></div>
-<div id="sg-guess" class="hidden"></div>
-<div id="sg-pick" class="hidden"></div>
-<div id="sg-acts"></div>
-<div class="note" id="sg-note"></div>
-<div class="favhead">Solids, liquids and gases</div>
-<ul id="sg-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-states">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-circuits">
-<div class="sheet">
-<header><h2>The Circuit Detective</h2><button class="x" data-close="screen-circuits">&times;</button></header>
-<div class="body">
-<canvas id="cd-stage" width="600" height="400"></canvas>
-<div id="cd-say"></div>
-<div id="cd-guess" class="hidden"></div>
-<div id="cd-pick" class="hidden"></div>
-<div id="cd-acts"></div>
-<div class="note" id="cd-note"></div>
-<div class="favhead">Electrical circuits</div>
-<ul id="cd-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-circuits">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-lever">
-<div class="sheet">
-<header><h2>The Lever Lift</h2><button class="x" data-close="screen-lever">&times;</button></header>
-<div class="body">
-<canvas id="lv-stage" width="600" height="400"></canvas>
-<div id="lv-say"></div>
-<div id="lv-guess" class="hidden"></div>
-<div id="lv-pick" class="hidden"></div>
-<div id="lv-acts"></div>
-<div class="note" id="lv-note"></div>
-<div class="favhead">Levers</div>
-<ul id="lv-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-lever">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-gears">
-<div class="sheet">
-<header><h2>The Gear Train</h2><button class="x" data-close="screen-gears">&times;</button></header>
-<div class="body">
-<canvas id="gr-stage" width="600" height="400"></canvas>
-<div id="gr-say"></div>
-<div id="gr-guess" class="hidden"></div>
-<div id="gr-pick" class="hidden"></div>
-<div id="gr-acts"></div>
-<div class="note" id="gr-note"></div>
-<div class="favhead">Gears</div>
-<ul id="gr-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-gears">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-pulley">
-<div class="sheet">
-<header><h2>The Pulley Lift</h2><button class="x" data-close="screen-pulley">&times;</button></header>
-<div class="body">
-<canvas id="pu-stage" width="600" height="400"></canvas>
-<div id="pu-say"></div>
-<div id="pu-guess" class="hidden"></div>
-<div id="pu-pick" class="hidden"></div>
-<div id="pu-acts"></div>
-<div class="note" id="pu-note"></div>
-<div class="favhead">Pulleys</div>
-<ul id="pu-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-pulley">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-changes">
-<div class="sheet">
-<header><h2>Can It Change Back?</h2><button class="x" data-close="screen-changes">&times;</button></header>
-<div class="body">
-<canvas id="cn-stage" width="600" height="400"></canvas>
-<div id="cn-say"></div>
-<div id="cn-guess" class="hidden"></div>
-<div id="cn-pick" class="hidden"></div>
-<div id="cn-acts"></div>
-<div class="note" id="cn-note"></div>
-<div class="favhead">Reversible and irreversible changes</div>
-<ul id="cn-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-changes">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-animalgroups">
-<div class="sheet">
-<header><h2>Which Animal Group?</h2><button class="x" data-close="screen-animalgroups">&times;</button></header>
-<div class="body">
-<canvas id="ag-stage" width="600" height="400"></canvas>
-<div id="ag-say"></div>
-<div id="ag-guess" class="hidden"></div>
-<div id="ag-pick" class="hidden"></div>
-<div id="ag-acts"></div>
-<div class="note" id="ag-note"></div>
-<div class="favhead">Animal groups</div>
-<ul id="ag-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-animalgroups">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-planets">
-<div class="sheet">
-<header><h2>The Planet Line-up</h2><button class="x" data-close="screen-planets">&times;</button></header>
-<div class="body">
-<canvas id="pl-stage" width="600" height="400"></canvas>
-<div id="pl-say"></div>
-<div id="pl-guess" class="hidden"></div>
-<div id="pl-pick" class="hidden"></div>
-<div id="pl-acts"></div>
-<div class="note" id="pl-note"></div>
-<div class="favhead">The planets</div>
-<ul id="pl-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-planets">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-puppet">
-<div class="sheet">
-<header><h2>The Shadow Puppet</h2><button class="x" data-close="screen-puppet">&times;</button></header>
-<div class="body">
-<canvas id="pz-stage" width="600" height="400"></canvas>
-<div id="pz-say"></div>
-<div id="pz-guess" class="hidden"></div>
-<div id="pz-pick" class="hidden"></div>
-<div id="pz-acts"></div>
-<div class="note" id="pz-note"></div>
-<div class="favhead">Shadows</div>
-<ul id="pz-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-puppet">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-washing">
-<div class="sheet">
-<header><h2>The Washing Line</h2><button class="x" data-close="screen-washing">&times;</button></header>
-<div class="body">
-<canvas id="wl-stage" width="600" height="400"></canvas>
-<div id="wl-say"></div>
-<div id="wl-guess" class="hidden"></div>
-<div id="wl-pick" class="hidden"></div>
-<div id="wl-acts"></div>
-<div class="note" id="wl-note"></div>
-<div class="favhead">Drying</div>
-<ul id="wl-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-washing">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-symbols">
-<div class="sheet">
-<header><h2>Circuit Symbols</h2><button class="x" data-close="screen-symbols">&times;</button></header>
-<div class="body">
-<canvas id="sy-stage" width="600" height="400"></canvas>
-<div id="sy-say"></div>
-<div id="sy-guess" class="hidden"></div>
-<div id="sy-pick" class="hidden"></div>
-<div id="sy-acts"></div>
-<div class="note" id="sy-note"></div>
-<div class="favhead">Circuit symbols</div>
-<ul id="sy-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-symbols">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-loudness">
-<div class="sheet">
-<header><h2>Louder or Quieter?</h2><button class="x" data-close="screen-loudness">&times;</button></header>
-<div class="body">
-<canvas id="ld-stage" width="600" height="400"></canvas>
-<div id="ld-say"></div>
-<div id="ld-guess" class="hidden"></div>
-<div id="ld-pick" class="hidden"></div>
-<div id="ld-acts"></div>
-<div class="note" id="ld-note"></div>
-<div class="favhead">Sound</div>
-<ul id="ld-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-loudness">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-separate">
-<div class="sheet">
-<header><h2>Separating Mixtures</h2><button class="x" data-close="screen-separate">&times;</button></header>
-<div class="body">
-<canvas id="sx-stage" width="600" height="400"></canvas>
-<div id="sx-say"></div>
-<div id="sx-guess" class="hidden"></div>
-<div id="sx-pick" class="hidden"></div>
-<div id="sx-acts"></div>
-<div class="note" id="sx-note"></div>
-<div class="favhead">Separating mixtures</div>
-<ul id="sx-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-separate">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-watercycle">
-<div class="sheet">
-<header><h2>The Water Cycle</h2><button class="x" data-close="screen-watercycle">&times;</button></header>
-<div class="body">
-<canvas id="wc-stage" width="600" height="400"></canvas>
-<div id="wc-say"></div>
-<div id="wc-guess" class="hidden"></div>
-<div id="wc-pick" class="hidden"></div>
-<div id="wc-acts"></div>
-<div class="note" id="wc-note"></div>
-<div class="favhead">The water cycle</div>
-<ul id="wc-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-watercycle">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-skeleton">
-<div class="sheet">
-<header><h2>Skeletons</h2><button class="x" data-close="screen-skeleton">&times;</button></header>
-<div class="body">
-<canvas id="xr-stage" width="600" height="400"></canvas>
-<div id="xr-say"></div>
-<div id="xr-guess" class="hidden"></div>
-<div id="xr-pick" class="hidden"></div>
-<div id="xr-acts"></div>
-<div class="note" id="xr-note"></div>
-<div class="favhead">Skeletons</div>
-<ul id="xr-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-skeleton">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-fossil">
-<div class="sheet">
-<header><h2>Fossils</h2><button class="x" data-close="screen-fossil">&times;</button></header>
-<div class="body">
-<canvas id="fo-stage" width="600" height="400"></canvas>
-<div id="fo-say"></div>
-<div id="fo-guess" class="hidden"></div>
-<div id="fo-pick" class="hidden"></div>
-<div id="fo-acts"></div>
-<div class="note" id="fo-note"></div>
-<div class="favhead">Fossils</div>
-<ul id="fo-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-fossil">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-plantneeds">
-<div class="sheet">
-<header><h2>What Do Plants Need?</h2><button class="x" data-close="screen-plantneeds">&times;</button></header>
-<div class="body">
-<canvas id="pn-stage" width="600" height="400"></canvas>
-<div id="pn-say"></div>
-<div id="pn-guess" class="hidden"></div>
-<div id="pn-pick" class="hidden"></div>
-<div id="pn-acts"></div>
-<div class="note" id="pn-note"></div>
-<div class="favhead">What plants need</div>
-<ul id="pn-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-plantneeds">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-wherelive">
-<div class="sheet">
-<header><h2>Where Does It Live?</h2><button class="x" data-close="screen-wherelive">&times;</button></header>
-<div class="body">
-<canvas id="hw-stage" width="600" height="400"></canvas>
-<div id="hw-say"></div>
-<div id="hw-guess" class="hidden"></div>
-<div id="hw-pick" class="hidden"></div>
-<div id="hw-acts"></div>
-<div class="note" id="hw-note"></div>
-<div class="favhead">Where does it live?</div>
-<ul id="hw-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-wherelive">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-livingthings">
-<div class="sheet">
-<header><h2>Alive, Dead or Never Alive?</h2><button class="x" data-close="screen-livingthings">&times;</button></header>
-<div class="body">
-<canvas id="al-stage" width="600" height="400"></canvas>
-<div id="al-say"></div>
-<div id="al-guess" class="hidden"></div>
-<div id="al-pick" class="hidden"></div>
-<div id="al-acts"></div>
-<div class="note" id="al-note"></div>
-<div class="favhead">Alive, dead or never alive?</div>
-<ul id="al-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-livingthings">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-scales">
-<div class="sheet">
-<header><h2>Reading the Scales</h2><button class="x" data-close="screen-scales">&times;</button></header>
-<div class="body">
-<canvas id="rs-stage" width="600" height="400"></canvas>
-<div id="rs-say"></div>
-<div id="rs-guess" class="hidden"></div>
-<div id="rs-pick" class="hidden"></div>
-<div id="rs-acts"></div>
-<div class="note" id="rs-note"></div>
-<div class="favhead">Measuring</div>
-<ul id="rs-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-scales">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-nature">
-<div class="sheet">
-<header><h2>Helping or Harming?</h2><button class="x" data-close="screen-nature">&times;</button></header>
-<div class="body">
-<canvas id="hn-stage" width="600" height="400"></canvas>
-<div id="hn-say"></div>
-<div id="hn-guess" class="hidden"></div>
-<div id="hn-pick" class="hidden"></div>
-<div id="hn-acts"></div>
-<div class="note" id="hn-note"></div>
-<div class="favhead">Looking after nature</div>
-<ul id="hn-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-nature">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-daynight">
-<div class="sheet">
-<header><h2>Day and Night</h2><button class="x" data-close="screen-daynight">&times;</button></header>
-<div class="body">
-<canvas id="dn-stage" width="600" height="400"></canvas>
-<div id="dn-say"></div>
-<div id="dn-guess" class="hidden"></div>
-<div id="dn-pick" class="hidden"></div>
-<div id="dn-acts"></div>
-<div class="note" id="dn-note"></div>
-<div class="favhead">Day and night</div>
-<ul id="dn-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-daynight">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-materials">
-<div class="sheet">
-<header><h2>The Right Material</h2><button class="x" data-close="screen-materials">&times;</button></header>
-<div class="body">
-<canvas id="mt-stage" width="600" height="400"></canvas>
-<div id="mt-say"></div>
-<div id="mt-guess" class="hidden"></div>
-<div id="mt-pick" class="hidden"></div>
-<div id="mt-acts"></div>
-<div class="note" id="mt-note"></div>
-<div class="favhead">Materials</div>
-<ul id="mt-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-materials">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-brightness">
-<div class="sheet">
-<header><h2>Brighter or Dimmer?</h2><button class="x" data-close="screen-brightness">&times;</button></header>
-<div class="body">
-<canvas id="bd-stage" width="600" height="400"></canvas>
-<div id="bd-say"></div>
-<div id="bd-guess" class="hidden"></div>
-<div id="bd-pick" class="hidden"></div>
-<div id="bd-acts"></div>
-<div class="note" id="bd-note"></div>
-<div class="favhead">Brighter or dimmer</div>
-<ul id="bd-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-brightness">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-heartrate">
-<div class="sheet">
-<header><h2>The Heart Rate Watch</h2><button class="x" data-close="screen-heartrate">&times;</button></header>
-<div class="body">
-<canvas id="hr-stage" width="600" height="400"></canvas>
-<div id="hr-say"></div>
-<div id="hr-guess" class="hidden"></div>
-<div id="hr-pick" class="hidden"></div>
-<div id="hr-acts"></div>
-<div class="note" id="hr-note"></div>
-<div class="favhead">Heart rate</div>
-<ul id="hr-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-heartrate">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-lifewheel">
-<div class="sheet">
-<header><h2>The Life Cycle Wheel</h2><button class="x" data-close="screen-lifewheel">&times;</button></header>
-<div class="body">
-<canvas id="lw-stage" width="600" height="400"></canvas>
-<div id="lw-say"></div>
-<div id="lw-guess" class="hidden"></div>
-<div id="lw-pick" class="hidden"></div>
-<div id="lw-acts"></div>
-<div class="note" id="lw-note"></div>
-<div class="favhead">Life cycles</div>
-<ul id="lw-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-lifewheel">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-seedtravel">
-<div class="sheet">
-<header><h2>The seed tray</h2><button class="x" data-close="screen-seedtravel">&times;</button></header>
-<div class="body">
-<canvas id="sv-stage" width="600" height="400"></canvas>
-<div id="sv-say"></div>
-<div id="sv-guess" class="hidden"></div>
-<div id="sv-pick" class="hidden"></div>
-<div id="sv-acts"></div>
-<div class="note" id="sv-note"></div>
-<div class="favhead">Seed tray</div>
-<ul id="sv-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-seedtravel">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-pushpull">
-<div class="sheet">
-<header><h2>Push or pull?</h2><button class="x" data-close="screen-pushpull">&times;</button></header>
-<div class="body">
-<canvas id="fp-stage" width="600" height="400"></canvas>
-<div id="fp-say"></div>
-<div id="fp-guess" class="hidden"></div>
-<div id="fp-pick" class="hidden"></div>
-<div id="fp-acts"></div>
-<div class="note" id="fp-note"></div>
-<div class="favhead">Force cards</div>
-<ul id="fp-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-pushpull">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-inherit">
-<div class="sheet">
-<header><h2>Passed on or picked up?</h2><button class="x" data-close="screen-inherit">&times;</button></header>
-<div class="body">
-<canvas id="ih-stage" width="600" height="400"></canvas>
-<div id="ih-say"></div>
-<div id="ih-guess" class="hidden"></div>
-<div id="ih-pick" class="hidden"></div>
-<div id="ih-acts"></div>
-<div class="note" id="ih-note"></div>
-<div class="favhead">Family photos</div>
-<ul id="ih-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-inherit">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-newplants">
-<div class="sheet">
-<header><h2>New plants from old</h2><button class="x" data-close="screen-newplants">&times;</button></header>
-<div class="body">
-<canvas id="np-stage" width="600" height="400"></canvas>
-<div id="np-say"></div>
-<div id="np-guess" class="hidden"></div>
-<div id="np-pick" class="hidden"></div>
-<div id="np-acts"></div>
-<div class="note" id="np-note"></div>
-<div class="favhead">Growing box</div>
-<ul id="np-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-newplants">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-rocktypes">
-<div class="sheet">
-<header><h2>Three kinds of rock</h2><button class="x" data-close="screen-rocktypes">&times;</button></header>
-<div class="body">
-<canvas id="rt-stage" width="600" height="400"></canvas>
-<div id="rt-say"></div>
-<div id="rt-guess" class="hidden"></div>
-<div id="rt-pick" class="hidden"></div>
-<div id="rt-acts"></div>
-<div class="note" id="rt-note"></div>
-<div class="favhead">Rock shelf</div>
-<ul id="rt-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-rocktypes">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-bloodtrip">
-<div class="sheet">
-<header><h2>The blood’s round trip</h2><button class="x" data-close="screen-bloodtrip">&times;</button></header>
-<div class="body">
-<canvas id="hc-stage" width="600" height="400"></canvas>
-<div id="hc-say"></div>
-<div id="hc-guess" class="hidden"></div>
-<div id="hc-pick" class="hidden"></div>
-<div id="hc-acts"></div>
-<div class="note" id="hc-note"></div>
-<div class="favhead">Heart chart</div>
-<ul id="hc-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-bloodtrip">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-lightsrc">
-<div class="sheet">
-<header><h2>Shines or reflects?</h2><button class="x" data-close="screen-lightsrc">&times;</button></header>
-<div class="body">
-<canvas id="ls-stage" width="600" height="400"></canvas>
-<div id="ls-say"></div>
-<div id="ls-guess" class="hidden"></div>
-<div id="ls-pick" class="hidden"></div>
-<div id="ls-acts"></div>
-<div class="note" id="ls-note"></div>
-<div class="favhead">Light box</div>
-<ul id="ls-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-lightsrc">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-forcekind">
-<div class="sheet">
-<header><h2>Which force is it?</h2><button class="x" data-close="screen-forcekind">&times;</button></header>
-<div class="body">
-<canvas id="fk-stage" width="600" height="400"></canvas>
-<div id="fk-say"></div>
-<div id="fk-guess" class="hidden"></div>
-<div id="fk-pick" class="hidden"></div>
-<div id="fk-acts"></div>
-<div class="note" id="fk-note"></div>
-<div class="favhead">Force finder</div>
-<ul id="fk-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-forcekind">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-flowerdye">
-<div class="sheet">
-<header><h2>Up the stem</h2><button class="x" data-close="screen-flowerdye">&times;</button></header>
-<div class="body">
-<canvas id="fd-stage" width="600" height="400"></canvas>
-<div id="fd-say"></div>
-<div id="fd-guess" class="hidden"></div>
-<div id="fd-pick" class="hidden"></div>
-<div id="fd-acts"></div>
-<div class="note" id="fd-note"></div>
-<div class="favhead">Flower vase</div>
-<ul id="fd-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-flowerdye">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-shapechange">
-<div class="sheet">
-<header><h2>Squash, bend, twist or stretch?</h2><button class="x" data-close="screen-shapechange">&times;</button></header>
-<div class="body">
-<canvas id="sc-stage" width="600" height="400"></canvas>
-<div id="sc-say"></div>
-<div id="sc-guess" class="hidden"></div>
-<div id="sc-pick" class="hidden"></div>
-<div id="sc-acts"></div>
-<div class="note" id="sc-note"></div>
-<div class="favhead">Shape tray</div>
-<ul id="sc-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-shapechange">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-cycles">
-<div class="sheet">
-<header><h2>A day, a month or a year?</h2><button class="x" data-close="screen-cycles">&times;</button></header>
-<div class="body">
-<canvas id="cy-stage" width="600" height="400"></canvas>
-<div id="cy-say"></div>
-<div id="cy-guess" class="hidden"></div>
-<div id="cy-pick" class="hidden"></div>
-<div id="cy-acts"></div>
-<div class="note" id="cy-note"></div>
-<div class="favhead">Sky clock</div>
-<ul id="cy-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-cycles">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-appliances">
-<div class="sheet">
-<header><h2>Plug, batteries or neither?</h2><button class="x" data-close="screen-appliances">&times;</button></header>
-<div class="body">
-<canvas id="ap-stage" width="600" height="400"></canvas>
-<div id="ap-say"></div>
-<div id="ap-guess" class="hidden"></div>
-<div id="ap-pick" class="hidden"></div>
-<div id="ap-acts"></div>
-<div class="note" id="ap-note"></div>
-<div class="favhead">Gadget shelf</div>
-<ul id="ap-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-appliances">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-seasonsigns">
-<div class="sheet">
-<header><h2>Which season is it?</h2><button class="x" data-close="screen-seasonsigns">&times;</button></header>
-<div class="body">
-<canvas id="ss-stage" width="600" height="400"></canvas>
-<div id="ss-say"></div>
-<div id="ss-guess" class="hidden"></div>
-<div id="ss-pick" class="hidden"></div>
-<div id="ss-acts"></div>
-<div class="note" id="ss-note"></div>
-<div class="favhead">Season window</div>
-<ul id="ss-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-seasonsigns">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-muscles">
-<div class="sheet">
-<header><h2>Muscles and joints</h2><button class="x" data-close="screen-muscles">&times;</button></header>
-<div class="body">
-<canvas id="mj-stage" width="600" height="400"></canvas>
-<div id="mj-say"></div>
-<div id="mj-guess" class="hidden"></div>
-<div id="mj-pick" class="hidden"></div>
-<div id="mj-acts"></div>
-<div class="note" id="mj-note"></div>
-<div class="favhead">Moving model</div>
-<ul id="mj-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-muscles">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-adapt">
-<div class="sheet">
-<header><h2>How does it help?</h2><button class="x" data-close="screen-adapt">&times;</button></header>
-<div class="body">
-<canvas id="ad-stage" width="600" height="400"></canvas>
-<div id="ad-say"></div>
-<div id="ad-guess" class="hidden"></div>
-<div id="ad-pick" class="hidden"></div>
-<div id="ad-acts"></div>
-<div class="note" id="ad-note"></div>
-<div class="favhead">Animal album</div>
-<ul id="ad-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-adapt">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-erosion">
-<div class="sheet">
-<header><h2>What wore it away?</h2><button class="x" data-close="screen-erosion">&times;</button></header>
-<div class="body">
-<canvas id="er-stage" width="600" height="400"></canvas>
-<div id="er-say"></div>
-<div id="er-guess" class="hidden"></div>
-<div id="er-pick" class="hidden"></div>
-<div id="er-acts"></div>
-<div class="note" id="er-note"></div>
-<div class="favhead">Postcard rack</div>
-<ul id="er-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-erosion">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-gauges">
-<div class="sheet">
-<header><h2>Which instrument?</h2><button class="x" data-close="screen-gauges">&times;</button></header>
-<div class="body">
-<canvas id="wx-stage" width="600" height="400"></canvas>
-<div id="wx-say"></div>
-<div id="wx-guess" class="hidden"></div>
-<div id="wx-pick" class="hidden"></div>
-<div id="wx-acts"></div>
-<div class="note" id="wx-note"></div>
-<div class="favhead">Weather station</div>
-<ul id="wx-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-gauges">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-plantgroups">
-<div class="sheet">
-<header><h2>Which plant group?</h2><button class="x" data-close="screen-plantgroups">&times;</button></header>
-<div class="body">
-<canvas id="pg-stage" width="600" height="400"></canvas>
-<div id="pg-say"></div>
-<div id="pg-guess" class="hidden"></div>
-<div id="pg-pick" class="hidden"></div>
-<div id="pg-acts"></div>
-<div class="note" id="pg-note"></div>
-<div class="favhead">Plant groups</div>
-<ul id="pg-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-plantgroups">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-volcano">
-<div class="sheet">
-<header><h2>Inside a volcano</h2><button class="x" data-close="screen-volcano">&times;</button></header>
-<div class="body">
-<canvas id="vo-stage" width="600" height="400"></canvas>
-<div id="vo-say"></div>
-<div id="vo-guess" class="hidden"></div>
-<div id="vo-pick" class="hidden"></div>
-<div id="vo-acts"></div>
-<div class="note" id="vo-note"></div>
-<div class="favhead">Volcano words</div>
-<ul id="vo-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-volcano">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-senses">
-<div class="sheet">
-<header><h2>Which sense?</h2><button class="x" data-close="screen-senses">&times;</button></header>
-<div class="body">
-<canvas id="sn-stage" width="600" height="400"></canvas>
-<div id="sn-say"></div>
-<div id="sn-guess" class="hidden"></div>
-<div id="sn-pick" class="hidden"></div>
-<div id="sn-acts"></div>
-<div class="note" id="sn-note"></div>
-<div class="favhead">Animal senses</div>
-<ul id="sn-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-senses">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-river">
-<div class="sheet">
-<header><h2>A river’s journey</h2><button class="x" data-close="screen-river">&times;</button></header>
-<div class="body">
-<canvas id="rv-stage" width="600" height="400"></canvas>
-<div id="rv-say"></div>
-<div id="rv-guess" class="hidden"></div>
-<div id="rv-pick" class="hidden"></div>
-<div id="rv-acts"></div>
-<div class="note" id="rv-note"></div>
-<div class="favhead">Rivers</div>
-<ul id="rv-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-river">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-machines">
-<div class="sheet">
-<header><h2>Which simple machine?</h2><button class="x" data-close="screen-machines">&times;</button></header>
-<div class="body">
-<canvas id="mx-stage" width="600" height="400"></canvas>
-<div id="mx-say"></div>
-<div id="mx-guess" class="hidden"></div>
-<div id="mx-pick" class="hidden"></div>
-<div id="mx-acts"></div>
-<div class="note" id="mx-note"></div>
-<div class="favhead">Simple machines</div>
-<ul id="mx-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-machines">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-awake">
-<div class="sheet">
-<header><h2>Day, night or dusk?</h2><button class="x" data-close="screen-awake">&times;</button></header>
-<div class="body">
-<canvas id="aw-stage" width="600" height="400"></canvas>
-<div id="aw-say"></div>
-<div id="aw-guess" class="hidden"></div>
-<div id="aw-pick" class="hidden"></div>
-<div id="aw-acts"></div>
-<div class="note" id="aw-note"></div>
-<div class="favhead">Day and night animals</div>
-<ul id="aw-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-awake">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-statechange">
-<div class="sheet">
-<header><h2>Which change of state?</h2><button class="x" data-close="screen-statechange">&times;</button></header>
-<div class="body">
-<canvas id="st-stage" width="600" height="400"></canvas>
-<div id="st-say"></div>
-<div id="st-guess" class="hidden"></div>
-<div id="st-pick" class="hidden"></div>
-<div id="st-acts"></div>
-<div class="note" id="st-note"></div>
-<div class="favhead">Changing state</div>
-<ul id="st-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-statechange">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-renew">
-<div class="sheet">
-<header><h2>Renewable or not?</h2><button class="x" data-close="screen-renew">&times;</button></header>
-<div class="body">
-<canvas id="rn-stage" width="600" height="400"></canvas>
-<div id="rn-say"></div>
-<div id="rn-guess" class="hidden"></div>
-<div id="rn-pick" class="hidden"></div>
-<div id="rn-acts"></div>
-<div class="note" id="rn-note"></div>
-<div class="favhead">Energy sources</div>
-<ul id="rn-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-renew">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-earthlayers">
-<div class="sheet">
-<header><h2>Inside the Earth</h2><button class="x" data-close="screen-earthlayers">&times;</button></header>
-<div class="body">
-<canvas id="el-stage" width="600" height="400"></canvas>
-<div id="el-say"></div>
-<div id="el-guess" class="hidden"></div>
-<div id="el-pick" class="hidden"></div>
-<div id="el-acts"></div>
-<div class="note" id="el-note"></div>
-<div class="favhead">Earth's layers</div>
-<ul id="el-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-earthlayers">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-skybodies">
-<div class="sheet">
-<header><h2>Star, planet or moon?</h2><button class="x" data-close="screen-skybodies">&times;</button></header>
-<div class="body">
-<canvas id="sb-stage" width="600" height="400"></canvas>
-<div id="sb-say"></div>
-<div id="sb-guess" class="hidden"></div>
-<div id="sb-pick" class="hidden"></div>
-<div id="sb-acts"></div>
-<div class="note" id="sb-note"></div>
-<div class="favhead">Sky bodies</div>
-<ul id="sb-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-skybodies">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-bridges">
-<div class="sheet">
-<header><h2>Which kind of bridge?</h2><button class="x" data-close="screen-bridges">&times;</button></header>
-<div class="body">
-<canvas id="br-stage" width="600" height="400"></canvas>
-<div id="br-say"></div>
-<div id="br-guess" class="hidden"></div>
-<div id="br-pick" class="hidden"></div>
-<div id="br-acts"></div>
-<div class="note" id="br-note"></div>
-<div class="favhead">Bridge kinds</div>
-<ul id="br-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-bridges">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-oceanzones">
-<div class="sheet">
-<header><h2>Down through the ocean</h2><button class="x" data-close="screen-oceanzones">&times;</button></header>
-<div class="body">
-<canvas id="oz-stage" width="600" height="400"></canvas>
-<div id="oz-say"></div>
-<div id="oz-guess" class="hidden"></div>
-<div id="oz-pick" class="hidden"></div>
-<div id="oz-acts"></div>
-<div class="note" id="oz-note"></div>
-<div class="favhead">Ocean zones</div>
-<ul id="oz-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-oceanzones">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-orchestra">
-<div class="sheet">
-<header><h2>Which orchestra family?</h2><button class="x" data-close="screen-orchestra">&times;</button></header>
-<div class="body">
-<canvas id="oc-stage" width="600" height="400"></canvas>
-<div id="oc-say"></div>
-<div id="oc-guess" class="hidden"></div>
-<div id="oc-pick" class="hidden"></div>
-<div id="oc-acts"></div>
-<div class="note" id="oc-note"></div>
-<div class="favhead">Orchestra families</div>
-<ul id="oc-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-orchestra">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-continents">
-<div class="sheet">
-<header><h2>Which continent?</h2><button class="x" data-close="screen-continents">&times;</button></header>
-<div class="body">
-<canvas id="ct-stage" width="600" height="400"></canvas>
-<div id="ct-say"></div>
-<div id="ct-guess" class="hidden"></div>
-<div id="ct-pick" class="hidden"></div>
-<div id="ct-acts"></div>
-<div class="note" id="ct-note"></div>
-<div class="favhead">The seven continents</div>
-<ul id="ct-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-continents">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-organs">
-<div class="sheet">
-<header><h2>Which organ?</h2><button class="x" data-close="screen-organs">&times;</button></header>
-<div class="body">
-<canvas id="og-stage" width="600" height="400"></canvas>
-<div id="og-say"></div>
-<div id="og-guess" class="hidden"></div>
-<div id="og-pick" class="hidden"></div>
-<div id="og-acts"></div>
-<div class="note" id="og-note"></div>
-<div class="favhead">Body organs</div>
-<ul id="og-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-organs">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-earthwater">
-<div class="sheet">
-<header><h2>Where is Earth’s water?</h2><button class="x" data-close="screen-earthwater">&times;</button></header>
-<div class="body">
-<canvas id="ew-stage" width="600" height="400"></canvas>
-<div id="ew-say"></div>
-<div id="ew-guess" class="hidden"></div>
-<div id="ew-pick" class="hidden"></div>
-<div id="ew-acts"></div>
-<div class="note" id="ew-note"></div>
-<div class="favhead">Earth's water</div>
-<ul id="ew-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-earthwater">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-energy">
-<div class="sheet">
-<header><h2>Which kind of energy?</h2><button class="x" data-close="screen-energy">&times;</button></header>
-<div class="body">
-<canvas id="en-stage" width="600" height="400"></canvas>
-<div id="en-say"></div>
-<div id="en-guess" class="hidden"></div>
-<div id="en-pick" class="hidden"></div>
-<div id="en-acts"></div>
-<div class="note" id="en-note"></div>
-<div class="favhead">Kinds of energy</div>
-<ul id="en-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-energy">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-skylayers">
-<div class="sheet">
-<header><h2>Up through the sky</h2><button class="x" data-close="screen-skylayers">&times;</button></header>
-<div class="body">
-<canvas id="ky-stage" width="600" height="400"></canvas>
-<div id="ky-say"></div>
-<div id="ky-guess" class="hidden"></div>
-<div id="ky-pick" class="hidden"></div>
-<div id="ky-acts"></div>
-<div class="note" id="ky-note"></div>
-<div class="favhead">The layers of the sky</div>
-<ul id="ky-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-skylayers">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-oceans">
-<div class="sheet">
-<header><h2>Which ocean?</h2><button class="x" data-close="screen-oceans">&times;</button></header>
-<div class="body">
-<canvas id="fv-stage" width="600" height="400"></canvas>
-<div id="fv-say"></div>
-<div id="fv-guess" class="hidden"></div>
-<div id="fv-pick" class="hidden"></div>
-<div id="fv-acts"></div>
-<div class="note" id="fv-note"></div>
-<div class="favhead">The five oceans</div>
-<ul id="fv-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-oceans">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-heatmove">
-<div class="sheet">
-<header><h2>How does heat travel?</h2><button class="x" data-close="screen-heatmove">&times;</button></header>
-<div class="body">
-<canvas id="hm-stage" width="600" height="400"></canvas>
-<div id="hm-say"></div>
-<div id="hm-guess" class="hidden"></div>
-<div id="hm-pick" class="hidden"></div>
-<div id="hm-acts"></div>
-<div class="note" id="hm-note"></div>
-<div class="favhead">How heat travels</div>
-<ul id="hm-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-heatmove">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-storms">
-<div class="sheet">
-<header><h2>Which kind of storm?</h2><button class="x" data-close="screen-storms">&times;</button></header>
-<div class="body">
-<canvas id="sw-stage" width="600" height="400"></canvas>
-<div id="sw-say"></div>
-<div id="sw-guess" class="hidden"></div>
-<div id="sw-pick" class="hidden"></div>
-<div id="sw-acts"></div>
-<div class="note" id="sw-note"></div>
-<div class="favhead">Four kinds of storm</div>
-<ul id="sw-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-storms">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-rainlayers">
-<div class="sheet">
-<header><h2>Which layer of the rainforest?</h2><button class="x" data-close="screen-rainlayers">&times;</button></header>
-<div class="body">
-<canvas id="rl-stage" width="600" height="400"></canvas>
-<div id="rl-say"></div>
-<div id="rl-guess" class="hidden"></div>
-<div id="rl-pick" class="hidden"></div>
-<div id="rl-acts"></div>
-<div class="note" id="rl-note"></div>
-<div class="favhead">The layers of the rainforest</div>
-<ul id="rl-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-rainlayers">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-pendulum">
-<div class="sheet">
-<header><h2>The Pendulum Race</h2><button class="x" data-close="screen-pendulum">&times;</button></header>
-<div class="body">
-<canvas id="pd-stage" width="600" height="400"></canvas>
-<div id="pd-say"></div>
-<div id="pd-guess" class="hidden"></div>
-<div id="pd-pick" class="hidden"></div>
-<div id="pd-acts"></div>
-<div class="note" id="pd-note"></div>
-<div class="favhead">Pendulums</div>
-<ul id="pd-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-pendulum">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-balloon">
-<div class="sheet">
-<header><h2>The Static Balloon</h2><button class="x" data-close="screen-balloon">&times;</button></header>
-<div class="body">
-<canvas id="bl-stage" width="600" height="400"></canvas>
-<div id="bl-say"></div>
-<div id="bl-guess" class="hidden"></div>
-<div id="bl-pick" class="hidden"></div>
-<div id="bl-acts"></div>
-<div class="note" id="bl-note"></div>
-<div class="favhead">Static electricity</div>
-<ul id="bl-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-balloon">Back to the garden</button></footer>
-</div>
-</div>
-<div class="panel hidden" id="screen-layers">
-<div class="sheet">
-<header><h2>The Density Tower</h2><button class="x" data-close="screen-layers">&times;</button></header>
-<div class="body">
-<canvas id="ly-stage" width="600" height="400"></canvas>
-<div id="ly-say"></div>
-<div id="ly-guess" class="hidden"></div>
-<div id="ly-pick" class="hidden"></div>
-<div id="ly-acts"></div>
-<div class="note" id="ly-note"></div>
-<div class="favhead">Density and layers</div>
-<ul id="ly-facts"></ul>
-</div>
-<footer><button class="btn primary grow" data-close="screen-layers">Back to the garden</button></footer>
-</div>
-</div>
+<div class="panel hidden" id="screen-cabbage" data-title="The Cabbage Colour Test" data-fav="Acids, alkalis and cabbage" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-heli" data-title="The Helicopter Drop" data-fav="Helicopter seeds" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-tele" data-title="The Cup Telephone" data-fav="How sound travels" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-tub" data-title="The Sink or Float Tub" data-fav="Floating and sinking" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-pepper" data-title="The Pepper Dish" data-fav="Surface tension" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-chroma" data-title="The Colour Detective" data-fav="Chromatography" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-ramp" data-title="The Ramp Race" data-fav="Friction and slopes" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-bulb" data-title="The Bulb Tester" data-fav="Conductors and insulators" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-dissolve" data-title="Will It Dissolve?" data-fav="Soluble and insoluble" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-magnet" data-title="The Magnet Test" data-fav="Magnetic and non-magnetic" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-soak" data-title="The Soak Test" data-fav="Absorbent or not" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-torch" data-title="The Torch Test" data-fav="Transparent, translucent and opaque" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-mirror" data-title="The Mirror Puzzle" data-fav="How light is reflected" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-parts" data-title="Parts of a Plant" data-fav="Roots, stems, leaves and flowers" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-bugkey" data-title="The Minibeast Key" data-fav="Which group is it?" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-shaperace" data-title="The Shape Race" data-fav="Water resistance" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-states" data-title="Solid, Liquid or Gas?" data-fav="Solids, liquids and gases" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-circuits" data-title="The Circuit Detective" data-fav="Electrical circuits" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-lever" data-title="The Lever Lift" data-fav="Levers" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-gears" data-title="The Gear Train" data-fav="Gears" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-pulley" data-title="The Pulley Lift" data-fav="Pulleys" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-changes" data-title="Can It Change Back?" data-fav="Reversible and irreversible changes" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-animalgroups" data-title="Which Animal Group?" data-fav="Animal groups" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-planets" data-title="The Planet Line-up" data-fav="The planets" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-puppet" data-title="The Shadow Puppet" data-fav="Shadows" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-washing" data-title="The Washing Line" data-fav="Drying" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-symbols" data-title="Circuit Symbols" data-fav="Circuit symbols" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-loudness" data-title="Louder or Quieter?" data-fav="Sound" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-separate" data-title="Separating Mixtures" data-fav="Separating mixtures" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-watercycle" data-title="The Water Cycle" data-fav="The water cycle" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-skeleton" data-title="Skeletons" data-fav="Skeletons" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-fossil" data-title="Fossils" data-fav="Fossils" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-plantneeds" data-title="What Do Plants Need?" data-fav="What plants need" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-wherelive" data-title="Where Does It Live?" data-fav="Where does it live?" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-livingthings" data-title="Alive, Dead or Never Alive?" data-fav="Alive, dead or never alive?" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-scales" data-title="Reading the Scales" data-fav="Measuring" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-nature" data-title="Helping or Harming?" data-fav="Looking after nature" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-daynight" data-title="Day and Night" data-fav="Day and night" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-materials" data-title="The Right Material" data-fav="Materials" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-brightness" data-title="Brighter or Dimmer?" data-fav="Brighter or dimmer" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-heartrate" data-title="The Heart Rate Watch" data-fav="Heart rate" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-lifewheel" data-title="The Life Cycle Wheel" data-fav="Life cycles" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-seedtravel" data-title="The seed tray" data-fav="Seed tray" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-pushpull" data-title="Push or pull?" data-fav="Force cards" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-inherit" data-title="Passed on or picked up?" data-fav="Family photos" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-newplants" data-title="New plants from old" data-fav="Growing box" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-rocktypes" data-title="Three kinds of rock" data-fav="Rock shelf" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-bloodtrip" data-title="The blood’s round trip" data-fav="Heart chart" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-lightsrc" data-title="Shines or reflects?" data-fav="Light box" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-forcekind" data-title="Which force is it?" data-fav="Force finder" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-flowerdye" data-title="Up the stem" data-fav="Flower vase" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-shapechange" data-title="Squash, bend, twist or stretch?" data-fav="Shape tray" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-cycles" data-title="A day, a month or a year?" data-fav="Sky clock" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-appliances" data-title="Plug, batteries or neither?" data-fav="Gadget shelf" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-seasonsigns" data-title="Which season is it?" data-fav="Season window" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-muscles" data-title="Muscles and joints" data-fav="Moving model" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-adapt" data-title="How does it help?" data-fav="Animal album" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-erosion" data-title="What wore it away?" data-fav="Postcard rack" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-gauges" data-title="Which instrument?" data-fav="Weather station" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-plantgroups" data-title="Which plant group?" data-fav="Plant groups" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-volcano" data-title="Inside a volcano" data-fav="Volcano words" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-senses" data-title="Which sense?" data-fav="Animal senses" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-river" data-title="A river’s journey" data-fav="Rivers" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-machines" data-title="Which simple machine?" data-fav="Simple machines" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-awake" data-title="Day, night or dusk?" data-fav="Day and night animals" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-statechange" data-title="Which change of state?" data-fav="Changing state" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-renew" data-title="Renewable or not?" data-fav="Energy sources" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-earthlayers" data-title="Inside the Earth" data-fav="Earth's layers" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-skybodies" data-title="Star, planet or moon?" data-fav="Sky bodies" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-bridges" data-title="Which kind of bridge?" data-fav="Bridge kinds" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-oceanzones" data-title="Down through the ocean" data-fav="Ocean zones" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-orchestra" data-title="Which orchestra family?" data-fav="Orchestra families" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-continents" data-title="Which continent?" data-fav="The seven continents" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-organs" data-title="Which organ?" data-fav="Body organs" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-earthwater" data-title="Where is Earth’s water?" data-fav="Earth's water" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-energy" data-title="Which kind of energy?" data-fav="Kinds of energy" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-skylayers" data-title="Up through the sky" data-fav="The layers of the sky" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-oceans" data-title="Which ocean?" data-fav="The five oceans" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-heatmove" data-title="How does heat travel?" data-fav="How heat travels" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-storms" data-title="Which kind of storm?" data-fav="Four kinds of storm" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-rainlayers" data-title="Which layer of the rainforest?" data-fav="The layers of the rainforest" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-pendulum" data-title="The Pendulum Race" data-fav="Pendulums" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-balloon" data-title="The Static Balloon" data-fav="Static electricity" data-w="600" data-h="400"></div>
+<div class="panel hidden" id="screen-layers" data-title="The Density Tower" data-fav="Density and layers" data-w="600" data-h="400"></div>
 <div class="panel hidden" id="screen-spores">
 <div class="sheet">
 <header><h2>Spore Prints</h2><button class="x" data-close="screen-spores">&times;</button></header>
@@ -4606,8 +3347,32 @@ if(dn){var ok2=G[o2.id]===o2[field];c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillTe
 }
 }
 };
+function tablePage(screen,pre){
+var el=document.getElementById(screen);
+if(!el||el.firstChild||!el.hasAttribute('data-title'))return;
+var mk=function(tag,at,text,kids){
+var e=document.createElement(tag);
+for(var k in at)e.setAttribute(k,at[k]);
+if(text)e.textContent=text;
+if(kids)for(var i=0;i<kids.length;i++)e.appendChild(kids[i]);
+return e;
+};
+el.appendChild(mk('div',{'class':'sheet'},null,[
+mk('header',{},null,[mk('h2',{},el.getAttribute('data-title')),mk('button',{'class':'x','data-close':screen},'\u00d7')]),
+mk('div',{'class':'body'},null,[
+mk('canvas',{id:pre+'-stage',width:el.getAttribute('data-w'),height:el.getAttribute('data-h')}),
+mk('div',{id:pre+'-say'}),mk('div',{id:pre+'-guess','class':'hidden'}),mk('div',{id:pre+'-pick','class':'hidden'}),
+mk('div',{id:pre+'-acts'}),mk('div',{'class':'note',id:pre+'-note'}),
+mk('div',{'class':'favhead'},el.getAttribute('data-fav')),mk('ul',{id:pre+'-facts'})
+]),
+mk('footer',{},null,[mk('button',{'class':'btn primary grow','data-close':screen},'Back to the garden')])
+]));
+['data-title','data-fav','data-w','data-h'].forEach(function(k){el.removeAttribute(k);});
+}
+GG.tablePage=tablePage;
 GG.tableBase=function(T,o){
 var REACH=50,HINT=380,PAY_Q=1,SCREEN='screen-'+o.key;
+tablePage(SCREEN,o.pre);
 var def={
 spotReady:function(){return this._ticks>=o.wait;},
 peek:function(){var s=GG.Save.data[o.key];return s&&typeof s==='object'?s:null;},
@@ -6409,8 +5174,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.174.0';
+GG.VERSION='1.174.1';
 GG.CHANGELOG=[
+{
+v:'1.174.1',title:'A smaller game, part twenty',
+lines:[
+'Eighty-four of the tables in the garden open the same kind of page, and each of those pages was written out in full in the game\u2019s main file, nearly the same every time. Now that file keeps just the outside of each page, with its title, and the game fills in the rest itself as it starts. The main file is about a third smaller, and every page looks and works exactly as before.'
+]
+},
 {
 v:'1.174.0',title:'Which layer of the rainforest?',
 lines:[

@@ -14,9 +14,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.174.0';
+  GG.VERSION = '1.174.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.174.1', title: 'A smaller game, part twenty',
+      lines: [
+        'Eighty-four of the tables in the garden open the same kind of page, and each of those pages was written out in full in the game\u2019s main file, nearly the same every time. Now that file keeps just the outside of each page, with its title, and the game fills in the rest itself as it starts. The main file is about a third smaller, and every page looks and works exactly as before.'
+      ]
+    },
     {
       v: '1.174.0', title: 'Which layer of the rainforest?',
       lines: [

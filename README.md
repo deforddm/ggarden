@@ -3340,6 +3340,18 @@ checks something happens.
   fungi. Facts from National Geographic Education's "Rain Forest" and the
   Smithsonian Tropical Research Institute's "Rainforest layers". Test:
   `tests20340/rainlayers.js` (outside the repo).
+* **A smaller game, part twenty (v1.174.1)** - `index.html` and
+  `src/core/util.js`: the 84 tables on `GG.tableBase` whose pages were the
+  standard fourteen lines (title, close button, picture, say, guess, pick,
+  acts, note, notebook heading, facts list, footer) now keep only the
+  page's outer box in place, carrying `data-title`, `data-fav`, `data-w`
+  and `data-h`; `GG.tablePage` (called first thing in `GG.tableBase`)
+  builds the rest with the same tags, ids, classes and words, and takes
+  the four data attributes off. index.html 149 to 101 KB, the single-file
+  page 4.418 to 4.380 MB. The wiring of a new table copies the box line.
+  Test: `tests20350/tablepage.js` (outside the repo): the whole page, part
+  for part, after loading and after every table has been opened, is the
+  same as before.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

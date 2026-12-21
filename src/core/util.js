@@ -850,8 +850,39 @@
       }
     }
   };
+  /* v1.174.1: every table's page was the same fourteen lines of markup
+     in index.html, with only its title, its notebook heading, its two
+     letters and its picture's size changed. Now index.html keeps just the
+     page's empty outer box, in its old place, with those four things on
+     it (data-title, data-fav, data-w, data-h), and the rest is made here
+     the moment the table's script runs, before the game starts: the very
+     same parts, in the same order, with the same names and classes. */
+  function tablePage(screen, pre) {
+    var el = document.getElementById(screen);
+    if (!el || el.firstChild || !el.hasAttribute('data-title')) return;
+    var mk = function (tag, at, text, kids) {
+      var e = document.createElement(tag);
+      for (var k in at) e.setAttribute(k, at[k]);
+      if (text) e.textContent = text;
+      if (kids) for (var i = 0; i < kids.length; i++) e.appendChild(kids[i]);
+      return e;
+    };
+    el.appendChild(mk('div', { 'class': 'sheet' }, null, [
+      mk('header', {}, null, [mk('h2', {}, el.getAttribute('data-title')), mk('button', { 'class': 'x', 'data-close': screen }, '\u00d7')]),
+      mk('div', { 'class': 'body' }, null, [
+        mk('canvas', { id: pre + '-stage', width: el.getAttribute('data-w'), height: el.getAttribute('data-h') }),
+        mk('div', { id: pre + '-say' }), mk('div', { id: pre + '-guess', 'class': 'hidden' }), mk('div', { id: pre + '-pick', 'class': 'hidden' }),
+        mk('div', { id: pre + '-acts' }), mk('div', { 'class': 'note', id: pre + '-note' }),
+        mk('div', { 'class': 'favhead' }, el.getAttribute('data-fav')), mk('ul', { id: pre + '-facts' })
+      ]),
+      mk('footer', {}, null, [mk('button', { 'class': 'btn primary grow', 'data-close': screen }, 'Back to the garden')])
+    ]));
+    ['data-title', 'data-fav', 'data-w', 'data-h'].forEach(function (k) { el.removeAttribute(k); });
+  }
+  GG.tablePage = tablePage;
   GG.tableBase = function (T, o) {
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
+    tablePage(SCREEN, o.pre);
     var def = {
       /* v1.153.1: ready to work out its place once it has waited its frames */
       spotReady: function () { return this._ticks >= o.wait; },
