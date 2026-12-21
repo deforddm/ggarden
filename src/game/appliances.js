@@ -288,26 +288,17 @@
     /* ---------- in the world ---------- */
     /* a table with a little shelf: a kettle, a torch and a candle. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#d8dce4', -16, -24, 10, 10); rect(c, '#3a3a3a', -17, -15, 12, 1.5);
         rect(c, '#3a6ad0', -2, -18, 10, 4); rect(c, '#fff6c0', 8, -18.5, 1.5, 5);
         rect(c, '#f4ecd8', 12, -24, 4, 10); c.fillStyle = '#ffb030'; ell(c, 14, -26.5, 1.2, 2.2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ap-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var T = v.run || (v.stage === 'guess' ? this.nextThing() : null), t = -1;
       if (!T && v.last) T = thingOf(v.last);
       if (!T) T = order()[0];

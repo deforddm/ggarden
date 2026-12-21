@@ -253,12 +253,7 @@
     },
     /* a low table with a tray on it, half of it under a cover, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 44;
-      cv.width = 52 * S; cv.height = 48 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 44, 48, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         rect(c, '#7a5434', -19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
         rect(c, '#a87c50', -22, -15, 44, 4);
@@ -272,9 +267,7 @@
         /* a log beside it, where they live */
         rect(c, '#6e4a2a', -26, -6, 12, 5);
         c.fillStyle = '#c9a574'; ell(c, -26, -3.5, 1.6, 2.5);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -425,10 +418,8 @@
     still: function () { return this.v.stage !== 'run'; },
     draw: function () {
       var v = this.v, cv = GG.$('pb-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the table */
       rect(c, '#b88a58', 0, 0, CW, CH);

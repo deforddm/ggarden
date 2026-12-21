@@ -4726,6 +4726,22 @@ if(el>=run)T.tell();
 if(el>=run+hold){T.finished();if(v.stage==='guess'){T.draw();return null;}}
 return Math.min(el,run);
 },
+sprite:function(T,oy,h,paint){
+if(T._spr)return T._spr;
+var cv=document.createElement('canvas'),S=3;
+cv.width=52*S;cv.height=h*S;
+var c=cv.getContext('2d');
+if(c){c.setTransform(S,0,0,S,26*S,oy*S);paint(c);}
+T._spr=cv;
+return cv;
+},
+ctx:function(T,v,cv){
+if(!v||!cv)return null;
+var c=cv.getContext('2d'),d=T._dpr||1;
+if(!c)return null;
+c.setTransform(d,0,0,d,0,0);
+return c;
+},
 glint:function(c,sx,sy){
 c.beginPath();c.moveTo(sx,sy-5);c.lineTo(sx+1.3,sy-1.3);c.lineTo(sx+5,sy);c.lineTo(sx+1.3,sy+1.3);
 c.lineTo(sx,sy+5);c.lineTo(sx-1.3,sy+1.3);c.lineTo(sx-5,sy);c.lineTo(sx-1.3,sy-1.3);c.closePath();c.fill();
@@ -6587,8 +6603,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.168.0';
+GG.VERSION='1.168.1';
 GG.CHANGELOG=[
+{
+v:'1.168.1',title:'A smaller game, part seventeen',
+lines:[
+'Eighty-three of the tables each had their own copy of how to start painting their little picture in the garden, and eighty-one had their own copy of how to start drawing their card. Now they share one copy of each, so the game is a little smaller to download. Every table and every card looks exactly as it did.'
+]
+},
 {
 v:'1.168.0',title:'Where is Earth\u2019s water?',
 lines:[
@@ -64995,12 +65017,7 @@ list.length=j;
 list.push(this._entry);
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=56*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,56,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-14,3,16);c.fillRect(16,-14,3,16);
 rect(c,'#a87c50',-22,-17,44,5);
@@ -65014,9 +65031,7 @@ rect(c,'rgba(255,255,255,0.8)',bx-1.8,top+6,0.9,6);
 rect(c,'#e8d6b8',16,-27,7,9);
 rect(c,'#c8b090',16,-27,7,1.6);
 nib(c,'#c8b090',1);c.beginPath();c.arc(23.5,-22.5,2.4,-1.4,1.4);c.stroke();
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -65529,12 +65544,7 @@ list.length=j;
 list.push(this._entry);
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=44;
-cv.width=52*S;cv.height=48*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,44,48,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-12,3,14);c.fillRect(16,-12,3,14);
 rect(c,'#a87c50',-22,-15,44,4);
@@ -65546,9 +65556,7 @@ rect(c,'rgba(50,40,30,0.75)',0,-25.5,18,6);
 c.fillStyle='#5c5c68';ell(c,-9,-20,1.6,1);ell(c,-5,-19,1.6,1);
 rect(c,'#6e4a2a',-26,-6,12,5);
 c.fillStyle='#c9a574';ell(c,-26,-3.5,1.6,2.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -65690,10 +65698,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 still:function(){return this.v.stage!=='run';},
 draw:function(){
 var v=this.v,cv=GG.$('pb-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#b88a58',0,0,CW,CH);
 nib(c,'rgba(120,80,40,0.25)',2);
@@ -65972,12 +65978,7 @@ list.length=j;
 list.push(this._entry);
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=44;
-cv.width=52*S;cv.height=48*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,44,48,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-12,3,14);c.fillRect(16,-12,3,14);
 rect(c,'#a87c50',-22,-15,44,4);
@@ -65990,9 +65991,7 @@ c.fillStyle='rgba(255,255,255,0.7)';ell(c,-7,-23,1.4,2.4,0.5);
 rect(c,'#8f6a3e',9,-22,11,6);
 rect(c,'#c9a26a',9,-22,11,1.4);
 c.fillStyle='#efe7dc';ell(c,12,-23,2.6,1.8);c.fillStyle='#b58c66';ell(c,16.5,-23.2,3,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -66203,10 +66202,8 @@ return!(v.lift0&&now-v.lift0<1200);
 },
 draw:function(){
 var v=this.v,cv=GG.$('spr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var S=this.waiting(),K=v.stage==='done'&&v.last?kindOf(v.last.kind):this.kind();
 var paper=v.stage==='done'&&v.last?v.last.paper:v.paper,bowl=v.stage==='done'&&v.last?v.last.bowl:v.bowl;
@@ -66533,12 +66530,7 @@ list.length=j;
 list.push(this._entry);
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=44;
-cv.width=52*S;cv.height=48*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,44,48,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-12,3,14);c.fillRect(16,-12,3,14);
 rect(c,'#a87c50',-22,-15,44,4);
@@ -66552,9 +66544,7 @@ rect(c,'#6c7a86',-15.5,-32.5,10,2);
 rect(c,'#8a9aa6',b[1]-3,-21,6,5);
 c.fillStyle=b[0];ell(c,b[1],-21,3,1.2);
 });
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -66748,10 +66738,8 @@ return!(v.shakeT&&now-v.shakeT<650)&&!(v.set0&&now-v.set0<1800);
 },
 draw:function(){
 var v=this.v,cv=GG.$('sj-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var D=this.data(),J=this.jar(),P=v.place;
 rect(c,'#c9b48e',0,0,CW,CH);
@@ -67039,12 +67027,7 @@ list.length=j;
 list.push(this._entry);
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,40,44,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-12,3,14);c.fillRect(16,-12,3,14);
 rect(c,'#a87c50',-22,-15,44,4);
@@ -67061,9 +67044,7 @@ rect(c,'rgba(220,235,240,0.9)',b[1]-1.6,-24,3.2,7.4);
 rect(c,b[0],b[1]-1.2,-21,2.4,3.8);
 rect(c,'#9aa8b2',b[1]-1.8,-25.4,3.6,1.8);
 });
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -67253,10 +67234,8 @@ return 1-clamp01(this.elapsed()/v.spot.T[id]);
 still:function(now){var v=this.v;return v.stage!=='race'&&!(v.shook&&v.shakeT&&now-v.shakeT<1000);},
 draw:function(){
 var v=this.v,cv=GG.$('mr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var dark=night();
 var S=v.spot,sun=S&&S.id==='sun';
 rect(c,sun?'#efe2c4':(S?'#b9b2a2':'#e2d8c2'),0,0,CW,CH);
@@ -67546,12 +67525,7 @@ list.length=j;
 list.push(this._entry);
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,40,44,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#a87c50',-22,-13,44,4);
@@ -67564,9 +67538,7 @@ nib(c,'#6b7882',0.8);c.beginPath();c.arc(-7,-27,9,Math.PI,TAU);c.stroke();
 rect(c,'rgba(230,238,244,0.9)',6,-24,12,10);
 rect(c,'#f3e6b6',7,-23,10,8);
 rect(c,'rgba(230,238,244,0.95)',9.5,-21,5,4);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -67734,10 +67706,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 still:function(){var s=this.v.stage;return s!=='dipping'&&s!=='animal';},
 draw:function(){
 var v=this.v,cv=GG.$('bg-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now();
+var c=GG.dr.ctx(this,v,cv),now=Date.now();
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 c.textAlign='center';c.textBaseline='middle';
 if(v.stage==='animal'){
 drawSea(c,v.A.id,now);
@@ -67944,12 +67914,7 @@ promptOf:function(){
 return this.canStart()?'Tap to test five liquids with cabbage water':'Tap to look at today\u2019s cabbage rainbow';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,40,44,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#a87c50',-22,-13,44,4);
@@ -67961,9 +67926,7 @@ var x=-8+i*5.6;
 rect(c,'rgba(225,238,244,0.85)',x,-21,4.2,7);
 rect(c,col,x+0.5,-18.6,3.2,4.2);
 });
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -68072,10 +68035,8 @@ return true;
 },
 draw:function(){
 var v=this.v,cv=GG.$('cb-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#efe6d2',0,0,CW,CH);
 c.fillStyle='rgba(160,130,90,0.12)';
@@ -68239,12 +68200,7 @@ promptOf:function(){
 return this.canStart()?'Tap to build a tower of four liquids':'Tap to look at today\u2019s density tower';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#a87c50',-22,-13,44,4);
@@ -68258,9 +68214,7 @@ var x=1+i*5;
 rect(c,'rgba(225,238,244,0.9)',x,-23,4,9);c.fillRect(x+1.2,-26,1.6,3);
 rect(c,col,x+0.5,-20,3,5.5);
 });
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -68406,10 +68360,8 @@ return true;
 },
 draw:function(){
 var v=this.v,cv=GG.$('ly-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#efe6d2',0,0,CW,CH);
 c.fillStyle='rgba(160,130,90,0.12)';
@@ -68602,12 +68554,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the static balloon':'Tap to look at today\u2019s balloon tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=56;
-cv.width=52*S;cv.height=60*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,56,60,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-18,-40,3,42);c.fillRect(15,-40,3,42);
 rect(c,'#a87c50',-20,-42,40,3);
@@ -68620,9 +68567,7 @@ c.fillStyle='rgba(255,255,255,0.45)';ell(c,6,-33,1.6,2.2);
 c.fillStyle='#c83a70';pen(c,8,-23.4);c.lineTo(6.6,-21.6);c.lineTo(9.4,-21.6);shut(c);
 rect(c,'#9aa6b0',-6,-6,9,5);
 rect(c,'#fffaf0',6,-3,3,2);c.fillRect(10,-2,2.5,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -68741,10 +68686,8 @@ return v.stage!=='rubbing'&&!(v.last&&v.showAt[v.last]&&now-v.showAt[v.last]<SHO
 },
 draw:function(){
 var v=this.v,cv=GG.$('bl-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#e9eef2',0,0,CW,CH);
 c.fillStyle='rgba(120,140,160,0.10)';
@@ -68960,20 +68903,13 @@ promptOf:function(){
 return this.canStart()?'Tap to race the pendulums':'Tap to look at today\u2019s pendulum races';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=56;
-cv.width=52*S;cv.height=60*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,56,60,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-19,-44,3,46);c.fillRect(16,-44,3,46);
 rect(c,'#5e3f26',-22,0,9,3);c.fillRect(13,0,9,3);
 rect(c,'#a87c50',-21,-46,42,3);
 rect(c,'#c49a68',-21,-46,42,1);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -69094,10 +69030,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('pd-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#eef0e6',0,0,CW,CH);
 c.fillStyle='rgba(120,130,100,0.10)';
@@ -69260,12 +69194,7 @@ promptOf:function(){
 return this.canStart()?'Tap to drop the paper helicopters':'Tap to look at today\u2019s helicopter drops';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=66;
-cv.width=52*S;cv.height=70*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,66,70,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,20,4.5);
 rect(c,'#7a5434',-16,-54,3,56);c.fillRect(13,-54,3,56);
 rect(c,'#5e3f26',-14,-36,28,2);c.fillRect(-14,-18,28,2);
@@ -69278,9 +69207,7 @@ rect(c,'#9aa6b0',-1.5,-38,3,3);
 c.fillStyle='#b8864e';
 ell(c,-8,0,1.6,1.6);ell(c,9,-1,1.6,1.6);
 c.fillStyle='rgba(200,160,100,0.85)';ell(c,-4.5,-1.2,4,1.4,-0.3);ell(c,12.5,-2.2,4,1.4,0.4);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -69392,10 +69319,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('hl-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
@@ -69556,12 +69481,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the cup telephone':'Tap to look at today\u2019s cup telephone tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,23,4.5);
 rect(c,'#7a5434',-20,-26,3,28);c.fillRect(17,-26,3,28);
 rect(c,'#5e3f26',-20,-26,3,1.5);c.fillRect(17,-26,3,1.5);
@@ -69569,9 +69489,7 @@ nib(c,'#f4ead2',1);
 pen(c,-13,-31);c.quadraticCurveTo(0,-24,13,-31);c.stroke();
 c.save();c.translate(-13,-31);c.scale(0.42,0.42);cupSide(c,0,0,-1,1.6);c.restore();
 c.save();c.translate(13,-31);c.scale(0.42,0.42);cupSide(c,0,0,1,1.6);c.restore();
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -69587,10 +69505,8 @@ GG.dr.glint(c,sx,sy);
 },
 draw:function(){
 var v=this.v,cv=GG.$('tp-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
@@ -69815,12 +69731,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the sink or float tub':'Tap to look at today\u2019s sink or float tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-17,-14,3,16);c.fillRect(14,-14,3,16);
 rect(c,'#a87c50',-20,-17,40,4);
@@ -69832,16 +69743,12 @@ rect(c,'rgba(255,255,255,0.7)',-14,-36.5,28,1);
 c.fillStyle='#f39a2a';ell(c,-4,-37,4.2,4.2);
 c.fillStyle='#5c9a3a';ell(c,-3,-41.3,1.4,0.8);
 c.fillStyle='#f2e2c4';ell(c,6,-21,3,3.8);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('tb-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
@@ -70048,12 +69955,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the pepper dish':'Tap to look at today\u2019s pepper dish tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=42;
-cv.width=52*S;cv.height=46*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,42,46,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-17,-14,3,16);c.fillRect(14,-14,3,16);
 rect(c,'#a87c50',-20,-17,40,4);
@@ -70064,9 +69966,7 @@ c.fillStyle='#a8d4ec';ell(c,-2,-20,11.5,3.4);
 c.fillStyle='#3a3430';
 for(var k=0;k<14;k++){var a=k*2.4,d=(k%5+1)*1.9;c.fillRect(-2+Math.cos(a)*d-0.4,-20+Math.sin(a)*d*0.3-0.4,0.8,0.8);}
 rect(c,'#3a3a40',11,-28,6,10);rect(c,'#9aa0a8',10.5,-31,7,3.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 drawEntry:function(c,d,cam){
 var s=this.spot();
@@ -70082,10 +69982,8 @@ GG.dr.glint(c,sx,sy);
 },
 draw:function(){
 var v=this.v,cv=GG.$('pp-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
@@ -70295,12 +70193,7 @@ promptOf:function(){
 return this.canStart()?'Tap to be the colour detective':'Tap to look at today\u2019s colour detective tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,22,4.5);
 rect(c,'#7a5434',-17,-14,3,16);c.fillRect(14,-14,3,16);
 rect(c,'#a87c50',-20,-17,40,4);
@@ -70319,16 +70212,12 @@ c.restore();
 c.save();c.translate(-14,-18.5);c.rotate(0.12);
 rect(c,'#262630',-6,-1.2,12,2.4);rect(c,'#d8d8d0',-2,-1.2,3,2.4);
 c.restore();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('cr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
@@ -70506,12 +70395,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the ramp race':'Tap to look at today\u2019s ramp race tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#c49a68',-6,-2,30,3);
 var B=['#c0504a','#4a7ac0','#e0b040'];
@@ -70523,16 +70407,12 @@ rect(c,'#bfe0f0',9,-10.5,4,2);
 c.fillStyle='#2a2a2a';ell(c,8.5,-2.5,1.8,1.8);ell(c,14.5,-2.5,1.8,1.8);
 nib(c,'#6a5a44',0.8);sline(c,21,-2,21,-13);
 c.fillStyle='#f2c230';pen(c,21,-13);c.lineTo(26,-11);c.lineTo(21,-9);shut(c);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('rp-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#eef6ea');
@@ -70721,12 +70601,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the bulb tester':'Tap to look at today\u2019s bulb tester tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -70745,16 +70620,12 @@ c.strokeStyle='#2a2a2a';
 pen(c,-18,-17);c.quadraticCurveTo(-21,-15,-14,-15);c.lineTo(17,-15);c.stroke();
 rect(c,'#d8402e',10,-16.5,3,2);
 rect(c,'#2a2a2a',16,-16.5,3,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('bu-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,210);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
@@ -71025,12 +70896,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the dissolving glass':'Tap to look at today\u2019s dissolving tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -71045,16 +70911,12 @@ rect(c,'rgba(200,228,245,0.55)',4,-30,11,16);
 rect(c,'rgba(150,200,235,0.75)',4.5,-26,10,11.5);
 nib(c,'rgba(120,150,170,0.8)',0.6);c.strokeRect(4,-30,11,16);
 nib(c,'#a8aeb8',1);sline(c,12,-17,16,-33);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('dv-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,GBOT);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
@@ -71269,12 +71131,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the magnet test':'Tap to look at today\u2019s magnet tries';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -71285,16 +71142,12 @@ rect(c,'#8a6440',13,-40,2.5,26);c.fillRect(-4,-40,19,2.5);
 nib(c,'#6a5a44',0.6);sline(c,-2,-38,-2,-31);
 rect(c,'#d8402e',-8,-31,6,5);
 rect(c,'#3a6ad0',-2,-31,6,5);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('mg-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,330);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
@@ -71519,12 +71372,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the soak test':'Tap to look at today\u2019s soak tests';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -71538,16 +71386,12 @@ rect(c,'#d8402e',10.5,-30,5,6);
 rect(c,'#e8eef2',12,-36,2,6);
 rect(c,'#d8dce2',-19,-16,5,2);
 rect(c,'#fbfbf6',2,-16,5,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ab-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var g=c.createLinearGradient(0,0,0,330);
 g.addColorStop(0,'#cfe9f8');g.addColorStop(1,'#e6f2e2');
@@ -71811,12 +71655,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the torch test':'Tap to look at today\u2019s torch tests';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -71829,16 +71668,12 @@ rect(c,'#f4f4f0',1,-25,2.2,10);
 rect(c,'#8a6440',14,-16,2,2);
 rect(c,'#e8ebf0',11,-36,8,21);
 rect(c,'#c8ccd4',17.5,-36,1.5,21);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('lt-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var g=c.createLinearGradient(0,0,0,330);
 g.addColorStop(0,'#1a1e30');g.addColorStop(1,'#2c3250');
 rect(c,g,0,0,CW,330);
@@ -72107,12 +71942,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the mirror puzzle':'Tap to look at today\u2019s mirror puzzles';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -72124,9 +71954,7 @@ c.fillStyle='#dfe6ee';c.save();c.translate(-5,-20);c.rotate(-0.8);c.fillRect(-3.
 c.save();c.translate(-5,-27);c.rotate(-0.8);c.fillRect(-3.5,-0.8,7,1.6);c.restore();
 rect(c,'#f4f0e0',8,-31,9,9);
 c.fillStyle='#e8b020';star(c,12.5,-26.5,3.4,1.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -72240,10 +72068,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('rf-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var g=c.createLinearGradient(0,0,0,CH);
 g.addColorStop(0,'#1a1e30');g.addColorStop(1,'#2a2f48');
 rect(c,g,0,0,CW,CH);
@@ -72455,12 +72281,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the plant parts game':'Tap to look at today\u2019s plant parts';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -72475,9 +72296,7 @@ c.fillStyle='#e8608a';ell(c,-8,-38,2.6,2.4);
 c.fillStyle='#e8608a';ell(c,4,-33,6,3,-0.5);ell(c,12,-33,6,3,0.5);
 c.fillStyle='#7ab44a';ell(c,8,-29,2.6,2.2);
 c.fillStyle='#f0c030';ell(c,5,-38,1.3,1);ell(c,11,-38,1.3,1);
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -72606,10 +72425,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('pt-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 rect(c,'#f6f0dc',0,0,CW,CH);
 c.fillStyle='rgba(160,130,80,0.12)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 nib(c,'#c8b48a',2);sline(c,300,24,300,CH-24);
@@ -72826,12 +72643,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the minibeast key':'Tap to look at today\u2019s minibeasts';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -72847,9 +72659,7 @@ c.fillStyle='#9a8a70';for(i=0;i<5;i++)c.fillRect(1,-38+i*3.6,8+(i%2)*4,1.2);
 nib(c,'#7a5a3a',1.6);line(c,10,-15.5,17,-14.5);
 c.fillStyle='rgba(200,230,250,0.8)';ell(c,7,-16,4,2);
 nib(c,'#5a5a60',0.8);c.beginPath();c.ellipse(7,-16,4,2,0,0,TAU);c.stroke();
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -72995,10 +72805,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('mk-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 rect(c,'#f6f0dc',0,0,CW,CH);
 c.fillStyle='rgba(160,130,80,0.12)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
 nib(c,'#c8b48a',2);line(c,318,24,318,CH-24);
@@ -73296,12 +73104,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the shape race':'Tap to look at today\u2019s shape races';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -73314,9 +73117,7 @@ nib(c,'rgba(110,140,160,0.9)',0.7);c.strokeRect(x-4,-40,8,26);
 c.fillStyle='#e06a4a';ell(c,-9,-24,2,2);
 c.fillStyle='#e06a4a';ell(c,5,-30,3,1);
 c.fillStyle='#4a9ad0';ell(c,15,-16,2.4,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -73417,10 +73218,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('sr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#f1ead8',0,0,CW,CH);
 c.fillStyle='rgba(160,130,80,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
@@ -73635,12 +73434,7 @@ promptOf:function(){
 return this.canStart()?'Tap to sort solids, liquids and gases':'Tap to look at today\u2019s solids, liquids and gases';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -73653,9 +73447,7 @@ c.fillStyle='#9a9890';ell(c,-16,-15.5,3.4,2);
 rect(c,'#e8e4d8',-11,-22,6,8);
 c.fillStyle='#e8628e';ell(c,-8,-30,2.8,3.4);
 nib(c,'#8a7a6a',0.5);sline(c,-8,-26.6,-8,-22);
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -73758,10 +73550,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('sg-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#eee8f2',0,0,CW,CH);
 c.fillStyle='rgba(130,110,160,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
@@ -74084,12 +73874,7 @@ promptOf:function(){
 return this.canStart()?'Tap to be the circuit detective':'Tap to look at today\u2019s circuits';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#c49a68',-22,-14,44,5);
@@ -74102,9 +73887,7 @@ rect(c,'#3a6ab0',-5,-20,10,4);
 rect(c,'#d8a030',5,-19,1.5,2);
 c.fillStyle='rgba(255,230,120,0.9)';ell(c,0,-33,3,3);
 rect(c,'#9a9a9a',-3,-31,6,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -74222,10 +74005,8 @@ function add(el,label,cls,fn){var b=GG.el('button','btn'+(cls?' '+cls:''),label)
 },
 draw:function(){
 var v=this.v,cv=GG.$('cd-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#e6eef2',0,0,CW,CH);
 c.fillStyle='rgba(90,120,140,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
@@ -74452,12 +74233,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the lever lift':'Tap to look at today\u2019s lever lift';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-6,3,8);c.fillRect(16,-6,3,8);
 rect(c,'#c49a68',-22,-10,44,5);
@@ -74468,9 +74244,7 @@ rect(c,'#d8b27a',-20,-1.5,40,3);
 c.restore();
 c.fillStyle='#e8862a';ell(c,-18,-15,4.2,3.4);
 rect(c,'#4a7a2a',-18.5,-19.5,1.2,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 open:function(){
 this.bind();
@@ -74605,10 +74379,8 @@ function add(el,label,cls,fn){var bt=GG.el('button','btn'+(cls?' '+cls:''),label
 },
 draw:function(){
 var v=this.v,cv=GG.$('lv-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#dff0f8',0,0,CW,CH);
 rect(c,'#a8d48a',0,GY+34,CW,CH-GY-34);
@@ -74808,27 +74580,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the gear train':'Tap to look at today\u2019s gear train';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#e8dcc0',-18,-40,36,26);
 nib(c,'#a88a5a',0.8);c.strokeRect(-18,-40,36,26);
 var G3=[[-9,-27,6,10,COLS[0]],[2,-27,5,8,COLS[1]],[11.5,-27,4.5,8,COLS[2]]];
 G3.forEach(function(g){gearShape(c,g[0],g[1],g[2],1.4,g[3],0,g[4]);});
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('gr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#eceaf4',0,0,CW,CH);
 c.fillStyle='rgba(110,100,150,0.10)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
@@ -75020,12 +74783,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the pulley lift':'Tap to look at today\u2019s pulley lift';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=58;
-cv.width=52*S;cv.height=62*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,58,62,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-20,-52,3.5,55);c.fillRect(16.5,-52,3.5,55);
 rect(c,'#a87c50',-23,-55,46,5);
@@ -75038,16 +74796,12 @@ rect(c,'#d04a2a',3,-8,2.6,4);
 rect(c,'#b8864e',-13,-18,18,16);
 rect(c,'#9a6c3a',-13,-12,18,1.4);c.fillRect(-13,-7,18,1.4);
 rect(c,'#c8643a',-11,-22,5,4);c.fillRect(-4,-22,5,4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('pu-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#dcecf4',0,0,CW,CH);
 rect(c,'#8fbf6a',0,250,CW,90);
@@ -75245,12 +74999,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the change-back table':'Tap to look at today\u2019s change-back table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 c.fillStyle='#e8eef4';ell(c,-13,-15,7,2);
 rect(c,'#bfe4f4',-16,-21,6,6);
@@ -75259,16 +75008,12 @@ rect(c,'rgba(200,230,250,0.75)',-3,-26,7,12);
 rect(c,'rgba(90,150,210,0.55)',-3,-21,7,7);
 rect(c,'rgba(220,230,220,0.7)',9,-24,8,10);
 rect(c,'#a0522d',12.3,-23,1.6,8);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('cn-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#f0ebe0',0,0,CW,CH);
 c.fillStyle='rgba(150,120,80,0.08)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
@@ -75544,27 +75289,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the animal groups table':'Tap to look at today\u2019s animal groups table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#f4efe2',-16,-42,32,28);
 nib(c,'#a88a5a',0.8);c.strokeRect(-16,-42,32,28);
 var RC=['#4a90c8','#6aa84f','#c8a040','#e07a40','#a8643a'];
 for(var i=0;i<5;i++){rect(c,RC[i],-13,-39+i*5,6,3);rect(c,'#9a8a70',-5,-38.5+i*5,17,1.6);}
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ag-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#eef0e4',0,0,CW,CH);
 c.fillStyle='rgba(120,140,100,0.08)';for(i=0;i<CW;i+=24)c.fillRect(i,0,1,CH);
@@ -75739,12 +75475,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the planet line-up':'Tap to look at today\u2019s planet line-up';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=30;
-cv.width=52*S;cv.height=36*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,30,36,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6440',-19,-10,3,12);c.fillRect(16,-10,3,12);
 rect(c,'#3a3a5a',-22,-14,44,5);
@@ -75756,16 +75487,12 @@ for(var i=0;i<xs.length;i++){
 rect(c,'#6a5a40',xs[i]-0.4,-17,0.8,3);
 c.fillStyle=PLANETS[ids[i]].col;ell(c,xs[i],-17-rs[i],rs[i],rs[i]);
 }
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('pl-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 rect(c,'#14183a',0,0,CW,CH);
 c.fillStyle='rgba(255,255,255,0.55)';
 for(i=0;i<46;i++){var sx=(i*137+i*i*31)%CW,sy=34+(i*i*53+i*29)%226;c.fillRect(sx,sy,1.5,1.5);}
@@ -75961,12 +75688,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the shadow puppet':'Tap to look at today\u2019s shadow puppet';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#5a6a7a',-20,-20,7,5);rect(c,'#ffe9a0',-13.5,-20,1.5,5);
 c.fillStyle='rgba(255,240,180,0.35)';pen(c,-12,-19);c.lineTo(12,-34);c.lineTo(12,-15);shut(c);
@@ -75975,9 +75697,7 @@ c.fillStyle='#b8874e';ell(c,-1,-25,3,3.6);ell(c,-0.4,-30,0.8,2.6);
 rect(c,'#f4efe2',12,-38,8,24);
 nib(c,'#a88a5a',0.6);c.strokeRect(12,-38,8,24);
 c.fillStyle='rgba(40,40,50,0.6)';ell(c,16,-27,2.6,4.4);
-}
-this._spr=cv;
-return cv;
+});
 },
 pose:function(T,f){
 var e=ease(f);
@@ -75985,10 +75705,8 @@ return{tx:T.t0+(T.t1-T.t0)*e,px:T.p0+(T.p1-T.p0)*e,sx:T.turn?edge(Math.cos(Math.
 },
 draw:function(){
 var v=this.v,cv=GG.$('pz-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 rect(c,'#3a3448',0,0,CW,CH);
 rect(c,'#4a4058',0,FLOOR,CW,CH-FLOOR);
 var T=v.run||(v.stage==='guess'?this.nextTry():null),t=-1;
@@ -76222,10 +75940,8 @@ return cv;
 },
 draw:function(){
 var v=this.v,cv=GG.$('wl-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#cfe8f6',0,0,CW,CH);
 rect(c,'#9ccc78',0,GROUND,CW,CH-GROUND);
@@ -76422,12 +76138,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the circuit symbols':'Tap to look at today\u2019s circuit symbols';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#f8f6ee',-16,-42,26,28);
 nib(c,'rgba(120,150,200,0.35)',0.4);
@@ -76439,16 +76150,12 @@ c.beginPath();c.arc(-3,-28,3,0,TAU);c.stroke();
 pen(c,-5,-30);c.lineTo(-1,-26);c.moveTo(-1,-30);c.lineTo(-5,-26);c.stroke();
 rect(c,'#6a5a40',12,-20,9,6);
 rect(c,'#2a2a2a',13,-22,6,2.5);rect(c,'#d8a030',17,-22,2,2.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('sy-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#e8e0cc',0,0,CW,CH);
 var S=v.run||(v.stage==='guess'?this.nextSymbol():null),t=-1;
@@ -76603,12 +76310,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the sound meter':'Tap to look at today\u2019s sound meter';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#c0392b',-18,-26,16,12);
 c.fillStyle='#f4ead8';ell(c,-10,-26,8,2.6);
@@ -76619,16 +76321,12 @@ rect(c,'#3a4a5a',10,-36,8,11);
 rect(c,'#7ad07a',12,-31,4,4);
 nib(c,'rgba(80,80,120,0.45)',0.6);
 for(var r=4;r<=10;r+=3){c.beginPath();c.arc(-10,-28,r,-1.2,-0.2);c.stroke();}
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ld-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#eef0e4',0,0,CW,CH);
 rect(c,'#c8b090',0,FLOOR,CW,CH-FLOOR);
@@ -76996,12 +76694,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the separating table':'Tap to look at today\u2019s separating table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'rgba(120,90,50,0.7)',-18,-23,11,9);
 nib(c,'rgba(90,110,130,0.9)',0.8);c.strokeRect(-18,-27,11,13);
@@ -77009,16 +76702,12 @@ nib(c,'#6a6a70',1);c.beginPath();c.arc(2,-21,6,0,Math.PI);c.stroke();
 sline(c,8,-21,12,-22);
 c.fillStyle='#8a8a88';ell(c,1,-18,1.6,1.1);ell(c,4,-17.6,1.4,1);
 rect(c,'#c0392b',11,-18,5,3);rect(c,'#2e5e9e',16,-18,5,3);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('sx-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 rect(c,'#eee8dc',0,0,CW,CH);
 rect(c,'#c49a68',0,TOP,CW,CH-TOP);
@@ -77237,12 +76926,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the water cycle':'Tap to look at today\u2019s water cycle';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#4a8ac8',4,-18,17,4);
 rect(c,'#8ab860',-21,-17,26,3);
@@ -77250,16 +76934,12 @@ c.fillStyle='#8a8070';pen(c,-20,-17);c.lineTo(-11,-30);c.lineTo(-2,-17);shut(c);
 c.fillStyle='#fff';pen(c,-11,-30);c.lineTo(-14,-26);c.lineTo(-8,-26);shut(c);
 cloud(c,9,-31,0.12,1);
 c.fillStyle='#5a9ad8';for(var i=0;i<3;i++)c.fillRect(4+i*3,-27+i,0.8,2.4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('wc-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var M=v.run||(v.stage==='guess'?this.nextMoment():null),t=-1;
 if(!M&&v.last)M=momentOf(v.last);
@@ -77526,28 +77206,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the skeleton table':'Tap to look at today\u2019s skeleton table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#5a6a7a',-15,-36,30,22);
 rect(c,'#1a2a4a',-13,-34,26,18);
 nib(c,'#e8f0ff',0.9);
 c.beginPath();c.arc(0,-30,2.6,0,TAU);c.moveTo(0,-27);c.lineTo(0,-19);c.stroke();
 for(var i=0;i<3;i++){pen(c,-0.5,-25.5+i*2);c.lineTo(-4,-24+i*2);c.moveTo(0.5,-25.5+i*2);c.lineTo(4,-24+i*2);c.stroke();}
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('xr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
@@ -77952,12 +77623,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the fossil table':'Tap to look at today\u2019s fossil table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 c.fillStyle='#b8a888';pen(c,-17,-15);c.lineTo(15,-16);c.lineTo(17,-27);c.lineTo(-14,-28);shut(c);
 nib(c,'#6a5638',0.9);
@@ -77966,16 +77632,12 @@ for(var i=0;i<=40;i++){var a=i/40*2.6*TAU,r=0.6+4.4*i/40;if(i)c.lineTo(-3+Math.c
 c.stroke();
 rect(c,'#8a5a2a',7,-26,1.6,8);
 rect(c,'#e8d8a8',6.2,-19,3.2,3);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('fo-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
@@ -78184,12 +77846,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the plant test':'Tap to look at today\u2019s plant test';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 [-12,0,12].forEach(function(px,i){
 c.fillStyle=['#4a9a3a','#d8cc60','#7a8a4a'][i];
@@ -78197,16 +77854,12 @@ ell(c,px-2.4,-24-(i===1?4:0),2.6,1.4,-0.4);ell(c,px+2.4,-22-(i===1?4:0),2.6,1.4,
 c.strokeStyle=c.fillStyle;c.lineWidth=0.9;sline(c,px,-18,px+(i===2?3:0),-27-(i===1?5:0));
 c.fillStyle='#c0643a';pen(c,px-4,-19);c.lineTo(px+4,-19);c.lineTo(px+3,-14);c.lineTo(px-3,-14);shut(c);
 });
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('pn-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var T=v.run||(v.stage==='guess'?this.nextTest():null),t=-1;
 if(!T&&v.last)T=testOf(v.last);
 if(!T)T=order()[0];
@@ -78534,28 +78187,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the habitat table':'Tap to look at today\u2019s habitat table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#fffaf0',-15,-36,30,22);
 rect(c,'#f8d88a',-13,-34,13,9);
 rect(c,'#d8ecf8',0,-34,13,9);
 rect(c,'#2a8ac8',-13,-25,13,9);
 rect(c,'#4a9a3a',0,-25,13,9);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('hw-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
 if(!A&&v.last)A=animalOf(v.last);
@@ -78792,26 +78436,17 @@ promptOf:function(){
 return this.canStart()?'Tap to try the living things table':'Tap to look at today\u2019s living things table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 BOXES.forEach(function(b,i){rect(c,b.col,-20+i*14,-21,12,7);rect(c,'rgba(255,255,255,0.35)',-20+i*14,-21,12,2);});
 c.fillStyle='#f8d020';ell(c,-14,-25,3,3);
 c.fillStyle='#b07840';ell(c,14,-25,3,3.4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('al-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
@@ -79260,12 +78895,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the measuring table':'Tap to look at today\u2019s measuring table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#f2d98a',-20,-17,20,3);
 c.fillStyle='#4a3a1a';for(var i=0;i<6;i++)c.fillRect(-19+i*3.6,-17,0.6,1.4);
@@ -79275,16 +78905,12 @@ rect(c,'#7a7a7a',13,-36,1.4,22);c.fillRect(13,-36,7,1.4);
 rect(c,'#d0d8e0',17.5,-34,4,11);
 rect(c,'#d8342c',17.5,-28,4,1);
 rect(c,'#4aa05a',17,-21,5,4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('rs-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
@@ -79514,12 +79140,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the nature noticeboard':'Tap to look at today\u2019s nature noticeboard';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#7a5434',-19,-36,3,38);c.fillRect(16,-36,3,38);
 rect(c,'#b08458',-22,-38,44,26);
@@ -79528,16 +79149,12 @@ rect(c,'#bfe3f4',-17,-33,13,9);rect(c,'#7ac05a',-17,-26,13,2);
 rect(c,'#c8ccd4',4,-33,13,9);c.fillStyle='#6a6a70';ell(c,12,-30,3,2);
 rect(c,'#4a9a3a',-20,-9,18,6);
 rect(c,'#b0583a',2,-9,18,6);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('hn-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var T=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!T&&v.last)T=cardOf(v.last);
@@ -79736,12 +79353,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the spinning globe':'Tap to look at today\u2019s spinning globe';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#6a6a6a',-16,-26,2,12);c.fillRect(-19,-15,8,2);
 c.fillStyle='#ffd040';ell(c,-15,-28,5,4);
@@ -79749,16 +79361,12 @@ rect(c,'#8a6440',7,-18,6,4);
 c.fillStyle='#3a86c8';ell(c,10,-27,9,9);
 c.fillStyle='#5aa64a';ell(c,7,-30,4,3);ell(c,13,-23,3,2.5);
 c.fillStyle='rgba(10,16,50,0.4)';c.beginPath();c.arc(10,-27,9,-Math.PI/2,Math.PI/2);c.fill();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('dn-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextFlag():null),t=-1;
 if(!P&&v.last)P=flagOf(v.last);
@@ -79999,27 +79607,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the material workbench':'Tap to look at today\u2019s material workbench';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#8a929a',-20,-19,6,5);
 rect(c,'#b07a48',-12,-17,14,3);
 rect(c,'#d0a060',5,-22,15,8);
 rect(c,'#d84a6a',7,-25,4,4);rect(c,'rgba(190,230,250,0.9)',12,-25,4,4);rect(c,'#4a7ac8',16,-24,3,3);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('mt-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextJob():null),t=-1;
 if(!P&&v.last)P=jobOf(v.last);
@@ -80221,28 +79820,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the bulb board':'Tap to look at today\u2019s bulb board';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#e8dcc0',-18,-19,26,5);
 rect(c,'#4aa04a',-15,-19,8,3);
 c.fillStyle='rgba(255,240,150,0.6)';ell(c,3,-24,6,6);
 c.fillStyle='#ffe680';ell(c,3,-23,3,3.5);
 rect(c,'#2a3038',11,-24,8,10);rect(c,'#c8e8c8',12,-22,6,6);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('bd-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextChange():null),t=-1;
 if(!P&&v.last)P=changeOf(v.last);
@@ -80460,25 +80050,16 @@ promptOf:function(){
 return this.canStart()?'Tap to try the heart rate watch':'Tap to look at today\u2019s heart rate watch';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 c.save();c.translate(-6,-22);c.scale(0.13,0.13);drawHeart(c,0,0,0);c.restore();
 rect(c,'#2a3038',8,-22,10,8);rect(c,'#e83a4a',10,-20,3,3);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('hr-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextRead():null),t=-1;
 if(!P&&v.last)P=readOf(v.last);
@@ -80707,28 +80288,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the life cycle wheel':'Tap to look at today\u2019s life cycle wheel';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,18,4);
 rect(c,'#8a6440',-2,-18,4,20);c.fillRect(-12,0,24,3);
 c.fillStyle='#f4ead8';ell(c,0,-28,15,15);
 nib(c,'#a07a50',2);c.beginPath();c.arc(0,-28,15,0,TAU);c.stroke();
 var cols=['#5aa03c','#d8281e','#e0703a','#b89a80'];
 for(var i=0;i<4;i++){var a=-Math.PI/2+i*TAU/4;c.fillStyle=cols[i];ell(c,Math.cos(a)*9,-28+Math.sin(a)*9,3.6,3.6);}
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('lw-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextWheel():null),t=-1;
 if(!P&&v.last)P=wheelOf(v.last);
@@ -80991,27 +80563,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the seed tray':'Tap to look at today\u2019s seed tray';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#b08050',-18,-20,36,6);
 c.fillStyle='#d8b888';for(var i=0;i<4;i++)c.fillRect(-16+i*8.6,-19,7,4);
 var cols=['#ffffff','#c8a058','#7a4a24','#8a6a3a'];
 for(i=0;i<4;i++){c.fillStyle=cols[i];ell(c,-12.5+i*8.6,-17.5,2.2,1.6);}
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('sv-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextSeed():null),t=-1;
 if(!P&&v.last)P=seedOf(v.last);
@@ -81309,27 +80872,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the force cards':'Tap to look at today\u2019s force cards';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6440',-17,-34,2,20);
 rect(c,'#f4ead8',-21,-38,22,16);
 rect(c,'#e05a2a',-18,-31,11,3);pen(c,-4,-29.5);c.lineTo(-8,-33);c.lineTo(-8,-26);shut(c);
 rect(c,'#d8463a',4,-18,7,4);rect(c,'#3a6ad8',11,-18,7,4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('fp-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextCard():null),t=-1;
 if(!P&&v.last)P=cardOf(v.last);
@@ -81534,12 +81088,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the family photos':'Tap to look at today\u2019s family photos';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 [[-14,14,'#d8b048'],[6,11,'#3a2a1a']].forEach(function(f){
 rect(c,'#7a4a2a',f[0]-1,-14-f[1]-1,12,f[1]+2);
@@ -81547,16 +81096,12 @@ rect(c,'#d8eef8',f[0],-14-f[1],10,f[1]);
 c.fillStyle='#f0c8a0';ell(c,f[0]+5,-14-f[1]*0.55,2.6,3);
 c.fillStyle=f[2];ell(c,f[0]+5,-14-f[1]*0.55-2.4,2.8,1.6);
 });
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ih-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextPhoto():null),t=-1;
 if(!P&&v.last)P=photoOf(v.last);
@@ -81781,28 +81326,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the growing box':'Tap to look at today\u2019s growing box';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#7a5434',-19,-22,38,8);
 rect(c,'rgba(200,230,255,0.35)',-19,-22,38,8);
 c.fillStyle='#c8a070';ell(c,-8,-17,3,2);ell(c,9,-16,2.6,2);
 nib(c,'#4a8a30',1.2);pen(c,-8,-22);c.lineTo(-8,-30);c.moveTo(9,-22);c.lineTo(9,-33);c.stroke();
 c.fillStyle='#f0c020';ell(c,9,-34,2.6,2.6);c.fillStyle='#5aa040';ell(c,-11,-28,2.6,1.2,-0.5);ell(c,-5,-30,2.6,1.2,0.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('np-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var P=v.run||(v.stage==='guess'?this.nextPlant():null),t=-1;
 if(!P&&v.last)P=plantOf(v.last);
@@ -82104,27 +81640,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the rock shelf':'Tap to look at today\u2019s rock shelf';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 c.fillStyle='#d8b8a8';ell(c,-12,-17.5,6,4);
 rect(c,'#2a2a2a',-14,-19,1.5,1.5);rect(c,'#f0a8a0',-10,-18,1.5,1.5);
 c.fillStyle='#d8ae6c';ell(c,1,-18,6,4.5);rect(c,'#c89858',-4,-18,10,1.2);c.fillRect(-4,-20.5,10,1);
 c.fillStyle='#4a5260';ell(c,13,-17,5.5,3.5);rect(c,'rgba(30,34,42,0.8)',8.5,-17.5,9,0.8);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('rt-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var R=v.run||(v.stage==='guess'?this.nextRock():null),t=-1;
 if(!R&&v.last)R=rockOf(v.last);
@@ -82386,12 +81913,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the heart chart':'Tap to look at today\u2019s heart chart';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OX=26,OY=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OX*S,OY*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#6a4a30',-1,-40,2,27);
 rect(c,'#f6efe4',-14,-44,28,24);
@@ -82399,16 +81921,12 @@ nib(c,'#a07a50',1);c.strokeRect(-14,-44,28,24);
 c.fillStyle='#f4a8b0';ell(c,-5,-35,4,6);ell(c,5,-35,4,6);
 c.fillStyle='#c8283a';ell(c,-1.5,-27,2.6,3.2,0.3);ell(c,1.5,-27,2.6,3.2,-0.3);
 nib(c,'#d84050',1);pen(c,1,-25);c.lineTo(3,-22);c.moveTo(-1,-25);c.lineTo(-3,-22);c.stroke();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('hc-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var Tm=GG.Time||{},night=Tm.minutes<7*60||Tm.minutes>=19*60;
 var S=v.run||(v.stage==='guess'?this.nextStop():null),t=-1;
 if(!S&&v.last)S=stopOf(v.last);
@@ -82682,28 +82200,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the light box':'Tap to look at today\u2019s light box';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#1a2240',-16,-32,32,18);
 rect(c,'#2a3460',-16,-32,32,3);
 c.fillStyle='#ffd860';ell(c,-4,-23,3,3);
 c.fillStyle='rgba(255,216,96,0.35)';ell(c,-4,-23,7,6);
 c.fillStyle='#c8ccd8';ell(c,8,-22,3,3);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ls-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
 if(!T)T=order()[0];
@@ -83047,28 +82556,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the force finder':'Tap to look at today\u2019s force finder';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6440',-15,-40,30,26);
 rect(c,'#dff2fb',-13,-38,26,22);
 rect(c,'#7cc05a',-13,-20,26,4);
 c.fillStyle='#d8382a';ell(c,-4,-32,2.5,2.5);
 rect(c,'#ffcf3a',4.5,-35,3,9);pen(c,2,-27);c.lineTo(10,-27);c.lineTo(6,-21);shut(c);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('fk-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var P=v.run||(v.stage==='guess'?this.nextPic():null),t=-1;
 if(!P&&v.last)P=picOf(v.last);
 if(!P)P=order()[0];
@@ -83274,27 +82774,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the flower vase':'Tap to look at today\u2019s flower vase';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=56;
-cv.width=52*S;cv.height=60*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,56,60,function(c){
 GG.dr.stand(c);
 rect(c,'rgba(58,110,224,0.8)',-6,-24,12,10);
 nib(c,'rgba(120,150,170,0.9)',1);c.strokeRect(-6.5,-28,13,14);
 nib(c,'#4f9a3a',1.5);sline(c,0,-15,0,-44);
 c.fillStyle='#ffffff';ell(c,0,-47,6,4.5);c.fillStyle='rgba(58,110,224,0.55)';ell(c,-4,-48,2,1.5);ell(c,4,-48,2,1.5);ell(c,0,-51,2,1.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('fd-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var S=v.run||(v.stage==='guess'?this.nextSet():null),t=-1;
 if(!S&&v.last)S=setOf(v.last);
 if(!S)S=order()[0];
@@ -83584,27 +83075,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the shape tray':'Tap to look at today\u2019s shape tray';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=34;
-cv.width=52*S;cv.height=38*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,34,38,function(c){
 GG.dr.stand(c);
 rect(c,'#e8e0d0',-18,-16,36,3);
 c.fillStyle='#4a9ae0';ell(c,-10,-19,5,4);
 rect(c,'#f2d24a',-2,-23,9,7);rect(c,'#3a9a5a',-2,-23,9,2);
 nib(c,'#d84a8a',1.5);c.beginPath();c.ellipse(13,-18,3.5,2,0,0,TAU);c.stroke();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('sc-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
@@ -83823,28 +83305,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the sky clock':'Tap to look at today\u2019s sky clock';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=46;
-cv.width=52*S;cv.height=50*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,46,50,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6440',-15,-38,30,24);
 rect(c,'#141c3a',-13,-36,26,20);
 c.fillStyle='#ffd23a';ell(c,-6,-26,3.5,3.5);
 c.fillStyle='#3a7ad8';ell(c,5,-26,2.5,2.5);
 c.fillStyle='#d8d8d0';ell(c,9,-31,1.2,1.2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('cy-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var T=v.run||(v.stage==='guess'?this.nextEvent():null),t=-1;
 if(!T&&v.last)T=eventOf(v.last);
 if(!T)T=order()[0];
@@ -84103,26 +83576,17 @@ promptOf:function(){
 return this.canStart()?'Tap to try the gadget shelf':'Tap to look at today\u2019s gadget shelf';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#d8dce4',-16,-24,10,10);rect(c,'#3a3a3a',-17,-15,12,1.5);
 rect(c,'#3a6ad0',-2,-18,10,4);rect(c,'#fff6c0',8,-18.5,1.5,5);
 rect(c,'#f4ecd8',12,-24,4,10);c.fillStyle='#ffb030';ell(c,14,-26.5,1.2,2.2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ap-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var T=v.run||(v.stage==='guess'?this.nextThing():null),t=-1;
 if(!T&&v.last)T=thingOf(v.last);
 if(!T)T=order()[0];
@@ -84418,28 +83882,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the season window':'Tap to look at today\u2019s season window';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6440',-2,-20,4,7);ell(c,0,-32,14,14);
 c.fillStyle='#9cd0ec';ell(c,0,-32,11.5,11.5);
 c.fillStyle='#f8c8d8';ell(c,-5,-35,3,3);ell(c,-2,-28,2.5,2.5);
 c.fillStyle='#e0882a';ell(c,5,-36,2.5,1.6,0.5);
 c.fillStyle='#ffffff';ell(c,4,-27,1.5,1.5);ell(c,7,-31,1.2,1.2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ss-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var S=v.run||(v.stage==='guess'?this.nextSign():null),t=-1;
 if(!S&&v.last)S=signOf(v.last);
 if(!S)S=order()[0];
@@ -84681,12 +84136,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the moving model':'Tap to look at today\u2019s moving model';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6440',-16,-18,32,4);c.fillRect(-15,-30,3,12);
 c.lineCap='round';
@@ -84694,16 +84144,12 @@ nib(c,EDGE,6);pen(c,-13,-30);c.lineTo(6,-28);c.lineTo(11,-46);c.stroke();
 nib(c,BONE,4);pen(c,-13,-30);c.lineTo(6,-28);c.lineTo(11,-46);c.stroke();c.lineCap='butt';
 c.fillStyle='#d8483a';ell(c,-3,-34,8,4.2,0.05);
 c.fillStyle='#f0c8a0';ell(c,12,-49,3.4,3.4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('mj-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var P=v.run||(v.stage==='guess'?this.nextPuzzle():null),t=-1;
 if(!P&&v.last)P=puzzleOf(v.last);
 if(!P)P=order()[0];
@@ -84961,28 +84407,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the animal album':'Tap to look at today\u2019s animal album';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 rect(c,'#5a7a3a',-18,-34,36,21);
 rect(c,'#fbf6e8',-16,-32,15.5,17);c.fillRect(0.5,-32,15.5,17);
 c.fillStyle='#e8c890';ell(c,-8,-22,5,3);ell(c,-12,-26,2.6,2.4);
 c.fillStyle='#e8c890';pen(c,-14,-27);c.lineTo(-15,-31);c.lineTo(-12,-28);c.fill();
 c.fillStyle='#9a9aa2';ell(c,8,-23,5,3.4);ell(c,4,-26,2.8,2.6);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ad-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var A=v.run||(v.stage==='guess'?this.nextAnimal():null),t=-1;
 if(!A&&v.last)A=animalOf(v.last);
 if(!A)A=order()[0];
@@ -85274,12 +84711,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the postcard rack':'Tap to look at today\u2019s postcards';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,50,54,function(c){
 GG.dr.stand(c);
 nib(c,'#6a6a74',1);pen(c,-17,-14);c.lineTo(-15,-36);c.moveTo(17,-14);c.lineTo(15,-36);c.moveTo(-15,-36);c.lineTo(15,-36);c.stroke();
 var cards=[[-15,-33,'#9ad0f0','#3a88b8','#a88a68'],[-4.5,-31,'#8cc8ec','#e09a60','#7a3a2a'],[6,-33,'#9ccaee','#7a8a9a','#f8fbff']];
@@ -85290,16 +84722,12 @@ rect(c,q[2],q[0],q[1],9,14);
 rect(c,q[3],q[0],q[1]+8,9,6);
 c.fillStyle=q[4];poly(c,[q[0]+2,q[1]+8,q[0]+4.5,q[1]+3,q[0]+7,q[1]+8]);
 }
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('er-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -85575,12 +85003,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the weather station':'Tap to look at today\u2019s weather station';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=50;
-cv.width=52*S;cv.height=54*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,50,54,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#c8c8c0',-19,-10,2,12);c.fillRect(-5,-10,2,12);
 rect(c,'#fafaf6',-21,-24,20,15);c.fillStyle='#e4e4dc';poly(c,[-23,-24,-11,-29,1,-24]);
@@ -85590,16 +85013,12 @@ rect(c,'#7a7a80',16,-46,2,48);
 nib(c,'#5a5a60',0.8);sline(c,11,-46,23,-46);
 c.fillStyle='#e85a3a';ell(c,11,-46,2,1.6);ell(c,23,-46,2,1.6);ell(c,17,-44,2,1.6);
 rect(c,'#3a3a40',10,-38,14,1.2);poly(c,[24,-37.4,21,-39.5,21,-35.3]);poly(c,[10,-40,13,-37.4,10,-35]);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('wx-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -85987,12 +85406,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the plant sorting table':'Tap to look at today\u2019s plant sorting table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6a44',-20,-10,2.5,12);c.fillRect(17.5,-10,2.5,12);
 rect(c,'#b08a5a',-23,-13,46,4);rect(c,'#9a7648',-23,-9.5,46,1.2);
@@ -86005,9 +85419,7 @@ c.fillStyle='#5aa03a';ell(c,5,-14.5,4.2,2.6);c.fillStyle='#7aba4a';ell(c,4.4,-15
 nib(c,'#4a8a2a',0.9);sline(c,15,-13,15,-24);
 c.fillStyle='#f2a2c2';for(i=0;i<5;i++){var b=i*TAU/5;ell(c,15+Math.cos(b)*2.4,-25+Math.sin(b)*2.4,1.8,1.2,b);}
 c.fillStyle='#e8c83a';ell(c,15,-25,1.1,1.1);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('pg-stage');
@@ -86324,12 +85736,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the volcano model':'Tap to look at today\u2019s volcano model';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6a44',-20,-10,2.5,12);c.fillRect(17.5,-10,2.5,12);
 rect(c,'#b08a5a',-23,-13,46,4);rect(c,'#9a7648',-23,-9.5,46,1.2);
@@ -86338,9 +85745,7 @@ c.fillStyle='#5e5048';poly(c,[-4,-33,-1.5,-31,1.5,-31,4,-33]);
 rect(c,'#e8702a',-1.3,-31,2.6,18);ell(c,0,-14.5,7,2);
 c.fillStyle='#ff9a30';poly(c,[1,-32,5,-27,7,-20,5,-20,3,-26]);
 c.fillStyle='rgba(110,104,104,0.85)';ell(c,0,-37,3.5,2.6);ell(c,3,-40,4,3);ell(c,6,-44,4.6,3.4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('vo-stage');
@@ -86675,12 +86080,7 @@ promptOf:function(){
 return this.canStart()?'Tap to try the senses table':'Tap to look at today\u2019s senses table';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
 rect(c,'#8a6a44',-20,-10,2.5,12);c.fillRect(17.5,-10,2.5,12);
 rect(c,'#b08a5a',-23,-13,46,4);rect(c,'#9a7648',-23,-9.5,46,1.2);
@@ -86690,16 +86090,12 @@ c.save();c.translate(-16.5,-18.5);eye(c,0,0,0.09,0);c.restore();
 c.save();c.translate(-5.4,-18.5);ear(c,0,0,0.11);c.restore();
 c.save();c.translate(5,-18.5);nose(c,0,0,0.11);c.restore();
 c.save();c.translate(16.2,-17.5);hand(c,0,0,0.1);c.restore();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('sn-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -87002,28 +86398,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the river model':'Tap to look at today\u2019s river model';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#8acb5a',-21,-17,42,3);
 c.fillStyle='#8a7a5a';poly(c,[-21,-14,-21,-26,-12,-20,-6,-14]);
 c.fillStyle='#a89a78';poly(c,[-20,-24,-17,-27,-13,-21]);
 rect(c,'#4a90c8',14,-17,7,3);
 nib(c,'#4a90c8',1.2);pen(c,-15,-20);c.quadraticCurveTo(-8,-15,-2,-16);c.quadraticCurveTo(6,-17,14,-15.5);c.stroke();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('rv-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -87478,27 +86865,18 @@ promptOf:function(){
 return this.canStart()?'Tap to try the simple machines':'Tap to look at today\u2019s simple machines';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 c.fillStyle='#d04a3a';poly(c,[-10,-20,-14,-14,-6,-14]);
 c.save();c.translate(-10,-20);c.rotate(-0.2);rect(c,'#c48a4a',-10,-1.5,20,2.5);c.restore();
 c.fillStyle='#9aa0a6';poly(c,[4,-14,20,-14,20,-24]);
 rect(c,'#e0b870',12,-22,4,4);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('mx-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -87748,28 +87126,19 @@ promptOf:function(){
 return this.canStart()?'Tap to try the day and night board':'Tap to look at today\u2019s day and night board';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6440',-1,-18,2,5);
 c.fillStyle='#7ac0f0';c.beginPath();c.arc(0,-24,9,Math.PI,TAU);c.fill();
 c.fillStyle='#1c2448';c.beginPath();c.arc(0,-24,9,0,Math.PI);c.fill();
 c.fillStyle='#ffe46a';circ(c,0,-29,2.2);
 c.fillStyle='#f4f0d0';circ(c,0,-19.5,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('aw-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -88080,26 +87449,17 @@ promptOf:function(){
 return this.canStart()?'Tap to try the changes of state':'Tap to look at today\u2019s changes of state';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#a8d8f4',-17,-21,7,7);rect(c,'rgba(255,255,255,0.7)',-16,-20,3,3);
 c.fillStyle='#4a90d0';pen(c,0,-24);c.quadraticCurveTo(4,-18,3,-16);c.arc(0,-16.5,3,0.2,Math.PI-0.2);c.quadraticCurveTo(-4,-18,0,-24);c.fill();
 c.fillStyle='#c0ccd8';circ(c,13,-18,2.5);circ(c,16,-21,2);circ(c,12,-23,1.8);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('st-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -88371,27 +87731,18 @@ promptOf:function(){
 return this.canStart()?'Tap to sort the energy sources':'Tap to look at today\u2019s energy sources';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 c.fillStyle='#2a4a8a';poly(c,[-20,-15,-9,-15,-11,-22,-18,-22]);
 nib(c,'#e8ecf0',1.2);sline(c,0,-15,0,-27);
 c.fillStyle='#f8fafc';for(var i=0;i<3;i++){var b=i*TAU/3-0.3;poly(c,[0,-27,Math.cos(b)*7-Math.sin(b)*0.8,-27+Math.sin(b)*7+Math.cos(b)*0.8,Math.cos(b)*7+Math.sin(b)*0.8,-27+Math.sin(b)*7-Math.cos(b)*0.8]);}
 c.fillStyle='#1e1e24';circ(c,14,-17.5,3);circ(c,17,-18.5,2.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('rn-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -88598,28 +87949,19 @@ promptOf:function(){
 return this.canStart()?'Tap to look inside the Earth':'Tap to look at today\u2019s Earth layers';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6a4a',-6,-16,12,2);
 c.fillStyle='#3a7ac8';circ(c,0,-26,10);
 c.fillStyle='#5aa04a';ell(c,-4,-28,4,3,0.4);ell(c,-2,-21,3,4,0);
 var cols=['#8a6a4a','#d8602a','#f0a020','#fff0a0'],rs=[10,9,5.5,2];
 for(var i=0;i<4;i++){c.fillStyle=cols[i];c.beginPath();c.moveTo(0,-26);c.arc(0,-26,rs[i],-Math.PI/2,0);c.closePath();c.fill();}
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('el-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -88826,28 +88168,19 @@ promptOf:function(){
 return this.canStart()?'Tap to sort the things in space':'Tap to look at today\u2019s space cards';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#6a5038',-1,-18,2,4);
 rect(c,'#1a1c38',-15,-33,30,16);
 c.fillStyle='#ffd84a';circ(c,-8,-25,3.5);
 c.fillStyle='#4a7ae0';circ(c,4,-25,3);c.fillStyle='#c8c8cc';circ(c,9,-29,1.4);
 c.fillStyle='#ffffff';circ(c,12,-21,0.6);circ(c,-12,-30,0.6);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('sb-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),tt=now/1000,play=t>=0;
@@ -89144,28 +88477,19 @@ promptOf:function(){
 return this.canStart()?'Tap to sort the bridges':'Tap to look at today\u2019s bridges';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#8a6a48',-16,-21,32,3);
 rect(c,'#4a90c8',-10,-21,20,3);
 rect(c,'#9a9ea2',-16,-25,32,2);
 rect(c,'#c0402c',-9,-35,2,14);rect(c,'#c0402c',7,-35,2,14);
 nib(c,'#c0402c',0.8);c.beginPath();c.moveTo(-16,-25);c.lineTo(-8,-35);c.quadraticCurveTo(0,-26,8,-35);c.lineTo(16,-25);c.stroke();
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('br-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),play=t>=0;
@@ -89377,12 +88701,7 @@ promptOf:function(){
 return this.canStart()?'Tap to sort the ocean zones':'Tap to look at today\u2019s ocean zones';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#5ab4e6',-9,-36,18,6);
 rect(c,'#2a6aa8',-9,-30,18,6);
@@ -89391,16 +88710,12 @@ rect(c,'#080e22',-9,-19,18,5);
 nib(c,'rgba(255,255,255,0.8)',0.8);c.strokeRect(-9,-36,18,22);
 c.fillStyle='#f0c030';c.beginPath();c.ellipse(-2,-27,2.6,1.6,0,0,TAU);c.fill();
 c.fillStyle='#8cffdc';circ(c,4,-22,0.6);circ(c,-5,-17,0.6);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('oz-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+var c=GG.dr.ctx(this,v,cv),now=Date.now(),i;
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),play=t>=0;
@@ -89690,12 +89005,7 @@ promptOf:function(){
 return this.canStart()?'Tap to sort the instruments':'Tap to look at today\u2019s instruments';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#3a3a3a',-7,-30,1.2,16);
 rect(c,'#2a2a2a',-14,-36,14,9);
@@ -89703,16 +89013,12 @@ rect(c,'#f8f4e8',-13,-35,12,7);
 nib(c,'#3a3a3a',0.5);for(var i=0;i<3;i++)sline(c,-12,-33.5+i*2,-2,-33.5+i*2);
 rect(c,'#c83a3a',3,-21,11,6);c.fillStyle='#ece4d4';oval(c,8.5,-21,5.5,1.6);
 nib(c,'#c89a5a',0.8);sline(c,6,-22,2,-27);sline(c,11,-22,15,-27);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('oc-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now();
+var c=GG.dr.ctx(this,v,cv),now=Date.now();
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),play=t>=0;
@@ -90039,12 +89345,7 @@ promptOf:function(){
 return this.canStart()?'Tap to find the continents':'Tap to look at today\u2019s places';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#6a4a2a',-6,-15,12,2.5);
 nib(c,'#b89040',1.2);c.beginPath();c.arc(0,-26,11.5,Math.PI*0.6,Math.PI*1.9);c.stroke();
@@ -90052,16 +89353,12 @@ rect(c,'#6a4a2a',-1,-15.5,2,3);
 c.fillStyle='#4a90c8';circ(c,0,-26,10);
 c.fillStyle='#7aae6a';oval(c,-4,-29,3.5,4.5,0.3);oval(c,3.5,-24,3,5,-0.2);oval(c,-2,-19.5,2.5,1.5);
 c.fillStyle='rgba(255,255,255,0.35)';oval(c,-4,-31,3,2,-0.5);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ct-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now();
+var c=GG.dr.ctx(this,v,cv),now=Date.now();
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),play=t>=0;
@@ -90335,12 +89632,7 @@ promptOf:function(){
 return this.canStart()?'Tap to find the organs':'Tap to look at today\u2019s organs';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#6a4a2a',-7,-15,14,2.5);
 c.fillStyle='#f4d2b4';circ(c,0,-34,4.5);
@@ -90349,16 +89641,12 @@ rect(c,'#f4d2b4',-3.8,-21,2.6,6);rect(c,'#f4d2b4',1.2,-21,2.6,6);
 c.fillStyle='#f08a9a';oval(c,-2,-26,1.6,2.6);oval(c,2,-26,1.6,2.6);
 c.fillStyle='#e02a3a';circ(c,1,-24.5,1.3);
 c.fillStyle='#f4a0c0';oval(c,0,-35,3,2);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('og-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now();
+var c=GG.dr.ctx(this,v,cv),now=Date.now();
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),play=t>=0;
@@ -90569,12 +89857,7 @@ promptOf:function(){
 return this.canStart()?'Tap to find where the water is':'Tap to look at today\u2019s water clues';
 },
 sprite:function(){
-if(this._spr)return this._spr;
-var cv=document.createElement('canvas'),S=3,OXs=26,OYs=40;
-cv.width=52*S;cv.height=44*S;
-var c=cv.getContext('2d');
-if(c){
-c.setTransform(S,0,0,S,OXs*S,OYs*S);
+return GG.dr.sprite(this,40,44,function(c){
 GG.dr.stand(c);
 rect(c,'#9a8a78',-14,-21,28,7);
 rect(c,'rgba(60,130,220,0.7)',-14,-17.5,28,3.5);
@@ -90582,16 +89865,12 @@ c.fillStyle='#7a8a9a';poly(c,[-14,-21,-9,-32,-3,-21]);
 c.fillStyle='#ffffff';poly(c,[-11,-27,-9,-32,-7,-27]);
 rect(c,'#2a6ab8',6,-23,8,9);
 c.fillStyle='#5a9ad8';oval(c,0,-21.5,3.5,1);
-}
-this._spr=cv;
-return cv;
+});
 },
 draw:function(){
 var v=this.v,cv=GG.$('ew-stage');
-if(!v||!cv)return;
-var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now();
+var c=GG.dr.ctx(this,v,cv),now=Date.now();
 if(!c)return;
-c.setTransform(dpr,0,0,dpr,0,0);
 var t=GG.dr.cardAt(this,v,now,RUN,HOLD,cardOf,order),C=v._C;
 if(t===null)return;
 var f=t<0?0:t/RUN,G=this.got(),play=t>=0;

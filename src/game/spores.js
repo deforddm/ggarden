@@ -269,12 +269,7 @@
     },
     /* a low table with a half-black card, a glass bowl and a basket, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 44;
-      cv.width = 52 * S; cv.height = 48 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 44, 48, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         rect(c, '#7a5434', -19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
         rect(c, '#a87c50', -22, -15, 44, 4);
@@ -289,9 +284,7 @@
         rect(c, '#8f6a3e', 9, -22, 11, 6);
         rect(c, '#c9a26a', 9, -22, 11, 1.4);
         c.fillStyle = '#efe7dc'; ell(c, 12, -23, 2.6, 1.8); c.fillStyle = '#b58c66'; ell(c, 16.5, -23.2, 3, 2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -513,10 +506,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('spr-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var S = this.waiting(), K = v.stage === 'done' && v.last ? kindOf(v.last.kind) : this.kind();
       var paper = v.stage === 'done' && v.last ? v.last.paper : v.paper, bowl = v.stage === 'done' && v.last ? v.last.bowl : v.bowl;

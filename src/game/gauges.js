@@ -308,12 +308,7 @@
     /* ---------- in the world ---------- */
     /* a little white box on legs, a rain gauge and a mast with cups. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the white box on legs */
         rect(c, '#c8c8c0', -19, -10, 2, 12); c.fillRect(-5, -10, 2, 12);
@@ -326,16 +321,12 @@
         nib(c, '#5a5a60', 0.8); sline(c, 11, -46, 23, -46);
         c.fillStyle = '#e85a3a'; ell(c, 11, -46, 2, 1.6); ell(c, 23, -46, 2, 1.6); ell(c, 17, -44, 2, 1.6);
         rect(c, '#3a3a40', 10, -38, 14, 1.2); poly(c, [24, -37.4, 21, -39.5, 21, -35.3]); poly(c, [10, -40, 13, -37.4, 10, -35]);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('wx-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

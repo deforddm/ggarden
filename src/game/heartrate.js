@@ -245,25 +245,16 @@
     /* ---------- in the world ---------- */
     /* a table with a red model heart and a watch, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         c.save(); c.translate(-6, -22); c.scale(0.13, 0.13); drawHeart(c, 0, 0, 0); c.restore();
         rect(c, '#2a3038', 8, -22, 10, 8); rect(c, '#e83a4a', 10, -20, 3, 3);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('hr-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var P = v.run || (v.stage === 'guess' ? this.nextRead() : null), t = -1;
       if (!P && v.last) P = readOf(v.last);

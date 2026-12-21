@@ -239,27 +239,18 @@
     /* ---------- in the world ---------- */
     /* a table with a glass of blue water and a white flower in it: painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 56;
-      cv.width = 52 * S; cv.height = 60 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 56, 60, function (c) {
         GG.dr.stand(c);
         rect(c, 'rgba(58,110,224,0.8)', -6, -24, 12, 10);
         nib(c, 'rgba(120,150,170,0.9)', 1); c.strokeRect(-6.5, -28, 13, 14);
         nib(c, '#4f9a3a', 1.5); sline(c, 0, -15, 0, -44);
         c.fillStyle = '#ffffff'; ell(c, 0, -47, 6, 4.5); c.fillStyle = 'rgba(58,110,224,0.55)'; ell(c, -4, -48, 2, 1.5); ell(c, 4, -48, 2, 1.5); ell(c, 0, -51, 2, 1.5);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('fd-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var S = v.run || (v.stage === 'guess' ? this.nextSet() : null), t = -1;
       if (!S && v.last) S = setOf(v.last);
       if (!S) S = order()[0];

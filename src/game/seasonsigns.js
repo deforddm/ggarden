@@ -333,28 +333,19 @@
     /* ---------- in the world ---------- */
     /* a table with a round window on a stand, half blossom and half snow. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         GG.dr.stand(c);
         rect(c, '#8a6440', -2, -20, 4, 7); ell(c, 0, -32, 14, 14);
         c.fillStyle = '#9cd0ec'; ell(c, 0, -32, 11.5, 11.5);
         c.fillStyle = '#f8c8d8'; ell(c, -5, -35, 3, 3); ell(c, -2, -28, 2.5, 2.5);
         c.fillStyle = '#e0882a'; ell(c, 5, -36, 2.5, 1.6, 0.5);
         c.fillStyle = '#ffffff'; ell(c, 4, -27, 1.5, 1.5); ell(c, 7, -31, 1.2, 1.2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ss-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var S = v.run || (v.stage === 'guess' ? this.nextSign() : null), t = -1;
       if (!S && v.last) S = signOf(v.last);
       if (!S) S = order()[0];

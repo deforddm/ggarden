@@ -249,12 +249,7 @@
     },
     /* a little table with five bottles and a jug, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 56 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 56, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         /* the legs and the top */
         rect(c, '#7a5434', -19, -14, 3, 16); c.fillRect(16, -14, 3, 16);
@@ -271,9 +266,7 @@
         rect(c, '#e8d6b8', 16, -27, 7, 9);
         rect(c, '#c8b090', 16, -27, 7, 1.6);
         nib(c, '#c8b090', 1); c.beginPath(); c.arc(23.5, -22.5, 2.4, -1.4, 1.4); c.stroke();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();

@@ -146,12 +146,7 @@
     /* ---------- in the world ---------- */
     /* a table with a drum and a little meter on a tripod, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, '#c0392b', -18, -26, 16, 12);
         c.fillStyle = '#f4ead8'; ell(c, -10, -26, 8, 2.6);
@@ -162,16 +157,12 @@
         rect(c, '#7ad07a', 12, -31, 4, 4);
         nib(c, 'rgba(80,80,120,0.45)', 0.6);
         for (var r = 4; r <= 10; r += 3) { c.beginPath(); c.arc(-10, -28, r, -1.2, -0.2); c.stroke(); }
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ld-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       rect(c, '#eef0e4', 0, 0, CW, CH);
       rect(c, '#c8b090', 0, FLOOR, CW, CH - FLOOR);

@@ -371,12 +371,7 @@
     /* ---------- in the world ---------- */
     /* a table with a jug of muddy water, a sieve and a magnet, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, 'rgba(120,90,50,0.7)', -18, -23, 11, 9);
         nib(c, 'rgba(90,110,130,0.9)', 0.8); c.strokeRect(-18, -27, 11, 13);
@@ -384,16 +379,12 @@
         sline(c, 8, -21, 12, -22);
         c.fillStyle = '#8a8a88'; ell(c, 1, -18, 1.6, 1.1); ell(c, 4, -17.6, 1.4, 1);
         rect(c, '#c0392b', 11, -18, 5, 3); rect(c, '#2e5e9e', 16, -18, 5, 3);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('sx-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       rect(c, '#eee8dc', 0, 0, CW, CH);
       rect(c, '#c49a68', 0, TOP, CW, CH - TOP);

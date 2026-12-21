@@ -323,27 +323,18 @@
     /* ---------- in the world ---------- */
     /* a little table with a solar panel, a toy wind turbine and a lump of coal on it. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#2a4a8a'; poly(c, [-20, -15, -9, -15, -11, -22, -18, -22]);
         nib(c, '#e8ecf0', 1.2); sline(c, 0, -15, 0, -27);
         c.fillStyle = '#f8fafc'; for (var i = 0; i < 3; i++) { var b = i * TAU / 3 - 0.3; poly(c, [0, -27, Math.cos(b) * 7 - Math.sin(b) * 0.8, -27 + Math.sin(b) * 7 + Math.cos(b) * 0.8, Math.cos(b) * 7 + Math.sin(b) * 0.8, -27 + Math.sin(b) * 7 - Math.cos(b) * 0.8]); }
         c.fillStyle = '#1e1e24'; circ(c, 14, -17.5, 3); circ(c, 17, -18.5, 2.5);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('rn-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

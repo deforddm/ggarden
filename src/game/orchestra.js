@@ -319,12 +319,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a music stand and a small red drum. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#3a3a3a', -7, -30, 1.2, 16);
         rect(c, '#2a2a2a', -14, -36, 14, 9);
@@ -332,16 +327,12 @@
         nib(c, '#3a3a3a', 0.5); for (var i = 0; i < 3; i++) sline(c, -12, -33.5 + i * 2, -2, -33.5 + i * 2);
         rect(c, '#c83a3a', 3, -21, 11, 6); c.fillStyle = '#ece4d4'; oval(c, 8.5, -21, 5.5, 1.6);
         nib(c, '#c89a5a', 0.8); sline(c, 6, -22, 2, -27); sline(c, 11, -22, 15, -27);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('oc-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now();
+      var c = GG.dr.ctx(this, v, cv), now = Date.now();
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;

@@ -143,12 +143,7 @@
     /* ---------- in the world ---------- */
     /* two little posts with a paper cup on each and a string between, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 23, 4.5);
         rect(c, '#7a5434', -20, -26, 3, 28); c.fillRect(17, -26, 3, 28);
         rect(c, '#5e3f26', -20, -26, 3, 1.5); c.fillRect(17, -26, 3, 1.5);
@@ -158,9 +153,7 @@
         /* the two cups lying on their posts, open ends outwards */
         c.save(); c.translate(-13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, -1, 1.6); c.restore();
         c.save(); c.translate(13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, 1, 1.6); c.restore();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -176,10 +169,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('tp-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the sky, a hedge far off, and the grass */
       var g = c.createLinearGradient(0, 0, 0, CH);

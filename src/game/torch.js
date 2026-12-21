@@ -171,12 +171,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a torch, a sheet in a holder and a white screen, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
         rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
@@ -193,16 +188,12 @@
         rect(c, '#8a6440', 14, -16, 2, 2);
         rect(c, '#e8ebf0', 11, -36, 8, 21);
         rect(c, '#c8ccd4', 17.5, -36, 1.5, 21);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('lt-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* inside the little tent: dark, so the light is easy to see */
       var g = c.createLinearGradient(0, 0, 0, 330);
       g.addColorStop(0, '#1a1e30'); g.addColorStop(1, '#2c3250');

@@ -344,12 +344,7 @@
     /* ---------- in the world ---------- */
     /* a table with a wire rack of three postcards on it. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         GG.dr.stand(c);
         nib(c, '#6a6a74', 1); pen(c, -17, -14); c.lineTo(-15, -36); c.moveTo(17, -14); c.lineTo(15, -36); c.moveTo(-15, -36); c.lineTo(15, -36); c.stroke();
         /* three cards: a sea arch, a canyon, a snowy valley */
@@ -361,16 +356,12 @@
           rect(c, q[3], q[0], q[1] + 8, 9, 6);
           c.fillStyle = q[4]; poly(c, [q[0] + 2, q[1] + 8, q[0] + 4.5, q[1] + 3, q[0] + 7, q[1] + 8]);
         }
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('er-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

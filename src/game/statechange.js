@@ -341,26 +341,17 @@
     /* ---------- in the world ---------- */
     /* a little table with an ice cube, a drop and a puff of steam on it. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#a8d8f4', -17, -21, 7, 7); rect(c, 'rgba(255,255,255,0.7)', -16, -20, 3, 3);
         c.fillStyle = '#4a90d0'; pen(c, 0, -24); c.quadraticCurveTo(4, -18, 3, -16); c.arc(0, -16.5, 3, 0.2, Math.PI - 0.2); c.quadraticCurveTo(-4, -18, 0, -24); c.fill();
         c.fillStyle = '#c0ccd8'; circ(c, 13, -18, 2.5); circ(c, 16, -21, 2); circ(c, 12, -23, 1.8);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('st-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

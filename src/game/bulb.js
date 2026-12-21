@@ -167,12 +167,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a battery, a bulb in its holder and wires, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
         rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
@@ -195,16 +190,12 @@
         pen(c, -18, -17); c.quadraticCurveTo(-21, -15, -14, -15); c.lineTo(17, -15); c.stroke();
         rect(c, '#d8402e', 10, -16.5, 3, 2);
         rect(c, '#2a2a2a', 16, -16.5, 3, 2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('bu-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the garden behind, and the table top seen from a little above */
       var g = c.createLinearGradient(0, 0, 0, 210);

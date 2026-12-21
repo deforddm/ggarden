@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.168.0';
+  GG.VERSION = '1.168.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.168.1', title: 'A smaller game, part seventeen',
+      lines: [
+        'Eighty-three of the tables each had their own copy of how to start painting their little picture in the garden, and eighty-one had their own copy of how to start drawing their card. Now they share one copy of each, so the game is a little smaller to download. Every table and every card looks exactly as it did.'
+      ]
+    },
     {
       v: '1.168.0', title: 'Where is Earth\u2019s water?',
       lines: [

@@ -291,28 +291,19 @@
     /* ---------- in the world ---------- */
     /* a table with a big open album on it, a fox on one page. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         GG.dr.stand(c);
         rect(c, '#5a7a3a', -18, -34, 36, 21);
         rect(c, '#fbf6e8', -16, -32, 15.5, 17); c.fillRect(0.5, -32, 15.5, 17);
         c.fillStyle = '#e8c890'; ell(c, -8, -22, 5, 3); ell(c, -12, -26, 2.6, 2.4);
         c.fillStyle = '#e8c890'; pen(c, -14, -27); c.lineTo(-15, -31); c.lineTo(-12, -28); c.fill();
         c.fillStyle = '#9a9aa2'; ell(c, 8, -23, 5, 3.4); ell(c, 4, -26, 2.8, 2.6);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ad-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var A = v.run || (v.stage === 'guess' ? this.nextAnimal() : null), t = -1;
       if (!A && v.last) A = animalOf(v.last);
       if (!A) A = order()[0];

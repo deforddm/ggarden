@@ -246,12 +246,7 @@
     },
     /* a little table with a tray of four ice cubes and three shakers, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         rect(c, '#7a5434', -19, -12, 3, 14); c.fillRect(16, -12, 3, 14);
         rect(c, '#a87c50', -22, -15, 44, 4);
@@ -270,9 +265,7 @@
           rect(c, b[0], b[1] - 1.2, -21, 2.4, 3.8);
           rect(c, '#9aa8b2', b[1] - 1.8, -25.4, 3.6, 1.8);
         });
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -474,10 +467,8 @@
     still: function (now) { var v = this.v; return v.stage !== 'race' && !(v.shook && v.shakeT && now - v.shakeT < 1000); },
     draw: function () {
       var v = this.v, cv = GG.$('mr-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var dark = night();
       var S = v.spot, sun = S && S.id === 'sun';
       /* the wall, with the window when they are on the sunny windowsill */

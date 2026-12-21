@@ -317,27 +317,18 @@
     /* ---------- in the world ---------- */
     /* a table with a tray on it: a blue ball of dough, a yellow sponge and a pink hair tie. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 34;
-      cv.width = 52 * S; cv.height = 38 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 34, 38, function (c) {
         GG.dr.stand(c);
         rect(c, '#e8e0d0', -18, -16, 36, 3);
         c.fillStyle = '#4a9ae0'; ell(c, -10, -19, 5, 4);
         rect(c, '#f2d24a', -2, -23, 9, 7); rect(c, '#3a9a5a', -2, -23, 9, 2);
         nib(c, '#d84a8a', 1.5); c.beginPath(); c.ellipse(13, -18, 3.5, 2, 0, 0, TAU); c.stroke();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('sc-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzzleOf(v.last);
       if (!P) P = order()[0];

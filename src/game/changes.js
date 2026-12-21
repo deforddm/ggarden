@@ -143,12 +143,7 @@
     /* ---------- in the world ---------- */
     /* a table with an ice cube on a saucer, a glass of water and a rusty nail, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         /* a saucer with an ice cube, a glass of water, a jar with a nail */
         c.fillStyle = '#e8eef4'; ell(c, -13, -15, 7, 2);
@@ -158,16 +153,12 @@
         rect(c, 'rgba(90,150,210,0.55)', -3, -21, 7, 7);
         rect(c, 'rgba(220,230,220,0.7)', 9, -24, 8, 10);
         rect(c, '#a0522d', 12.3, -23, 1.6, 8);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('cn-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall and the table top */
       rect(c, '#f0ebe0', 0, 0, CW, CH);

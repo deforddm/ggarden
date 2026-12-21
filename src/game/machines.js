@@ -502,27 +502,18 @@
     /* ---------- in the world ---------- */
     /* a little table with a tiny seesaw and a tiny ramp on it. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#d04a3a'; poly(c, [-10, -20, -14, -14, -6, -14]);
         c.save(); c.translate(-10, -20); c.rotate(-0.2); rect(c, '#c48a4a', -10, -1.5, 20, 2.5); c.restore();
         c.fillStyle = '#9aa0a6'; poly(c, [4, -14, 20, -14, 20, -24]);
         rect(c, '#e0b870', 12, -22, 4, 4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('mx-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

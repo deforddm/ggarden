@@ -191,12 +191,7 @@
     },
     /* a little table with a key on a stand and a magnifying glass, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
         rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
@@ -215,9 +210,7 @@
         nib(c, '#7a5a3a', 1.6); line(c, 10, -15.5, 17, -14.5);
         c.fillStyle = 'rgba(200,230,250,0.8)'; ell(c, 7, -16, 4, 2);
         nib(c, '#5a5a60', 0.8); c.beginPath(); c.ellipse(7, -16, 4, 2, 0, 0, TAU); c.stroke();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
 
     /* ---------- the card ---------- */
@@ -369,10 +362,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('mk-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* the board */
       rect(c, '#f6f0dc', 0, 0, CW, CH);
       c.fillStyle = 'rgba(160,130,80,0.12)'; for (i = 0; i < CW; i += 24) c.fillRect(i, 0, 1, CH);

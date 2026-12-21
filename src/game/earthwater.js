@@ -250,12 +250,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a model of a mountain, the ground and the sea. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#9a8a78', -14, -21, 28, 7);
         rect(c, 'rgba(60,130,220,0.7)', -14, -17.5, 28, 3.5);
@@ -263,16 +258,12 @@
         c.fillStyle = '#ffffff'; poly(c, [-11, -27, -9, -32, -7, -27]);
         rect(c, '#2a6ab8', 6, -23, 8, 9);
         c.fillStyle = '#5a9ad8'; oval(c, 0, -21.5, 3.5, 1);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ew-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now();
+      var c = GG.dr.ctx(this, v, cv), now = Date.now();
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;

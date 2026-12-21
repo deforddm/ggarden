@@ -240,12 +240,7 @@
     },
     /* a little bench with a bucket of icy water and the glove beside it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
         rect(c, '#a87c50', -22, -13, 44, 4);
@@ -260,9 +255,7 @@
         rect(c, 'rgba(230,238,244,0.9)', 6, -24, 12, 10);
         rect(c, '#f3e6b6', 7, -23, 10, 8);
         rect(c, 'rgba(230,238,244,0.95)', 9.5, -21, 5, 4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -439,10 +432,8 @@
     still: function () { var s = this.v.stage; return s !== 'dipping' && s !== 'animal'; },
     draw: function () {
       var v = this.v, cv = GG.$('bg-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now();
+      var c = GG.dr.ctx(this, v, cv), now = Date.now();
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.textAlign = 'center'; c.textBaseline = 'middle';
       if (v.stage === 'animal') {
         drawSea(c, v.A.id, now);

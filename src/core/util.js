@@ -743,6 +743,27 @@
        and which card the picture shows and how far through its run it is
        (fifteen). cardAt gives the time (null: stop drawing) and leaves the
        card in v._C. */
+    /* v1.168.1: and two more, the start of eighty-three tables' little
+       pictures in the garden (a canvas three times the size, with the
+       middle of the table's foot 26 across and oy down; paint draws on it)
+       and of eighty-one cards' drawing (the canvas, null when the card is
+       not open, sized for the screen) */
+    sprite: function (T, oy, h, paint) {
+      if (T._spr) return T._spr;
+      var cv = document.createElement('canvas'), S = 3;
+      cv.width = 52 * S; cv.height = h * S;
+      var c = cv.getContext('2d');
+      if (c) { c.setTransform(S, 0, 0, S, 26 * S, oy * S); paint(c); }
+      T._spr = cv;
+      return cv;
+    },
+    ctx: function (T, v, cv) {
+      if (!v || !cv) return null;
+      var c = cv.getContext('2d'), d = T._dpr || 1;
+      if (!c) return null;
+      c.setTransform(d, 0, 0, d, 0, 0);
+      return c;
+    },
     glint: function (c, sx, sy) {
       c.beginPath(); c.moveTo(sx, sy - 5); c.lineTo(sx + 1.3, sy - 1.3); c.lineTo(sx + 5, sy); c.lineTo(sx + 1.3, sy + 1.3);
       c.lineTo(sx, sy + 5); c.lineTo(sx - 1.3, sy + 1.3); c.lineTo(sx - 5, sy); c.lineTo(sx - 1.3, sy - 1.3); c.closePath(); c.fill();

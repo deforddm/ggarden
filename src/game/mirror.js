@@ -179,12 +179,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a board, a torch, a star card and two mirrors, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table, with the board on top */
         rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
@@ -199,9 +194,7 @@
         /* the gold star card */
         rect(c, '#f4f0e0', 8, -31, 9, 9);
         c.fillStyle = '#e8b020'; star(c, 12.5, -26.5, 3.4, 1.5);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
 
     /* ---------- the card ---------- */
@@ -324,10 +317,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('rf-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* a dim room, so the beam shows, and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);
       g.addColorStop(0, '#1a1e30'); g.addColorStop(1, '#2a2f48');

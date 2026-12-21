@@ -247,28 +247,19 @@
     /* ---------- in the world ---------- */
     /* a little table with a dark chart on a stand: a star, a planet with a moon. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#6a5038', -1, -18, 2, 4);
         rect(c, '#1a1c38', -15, -33, 30, 16);
         c.fillStyle = '#ffd84a'; circ(c, -8, -25, 3.5);
         c.fillStyle = '#4a7ae0'; circ(c, 4, -25, 3); c.fillStyle = '#c8c8cc'; circ(c, 9, -29, 1.4);
         c.fillStyle = '#ffffff'; circ(c, 12, -21, 0.6); circ(c, -12, -30, 0.6);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('sb-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

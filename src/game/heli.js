@@ -158,12 +158,7 @@
     /* ---------- in the world ---------- */
     /* a tall stand with a paper helicopter on top, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 66;
-      cv.width = 52 * S; cv.height = 70 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 66, 70, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 20, 4.5);
         rect(c, '#7a5434', -16, -54, 3, 56); c.fillRect(13, -54, 3, 56);
         rect(c, '#5e3f26', -14, -36, 28, 2); c.fillRect(-14, -18, 28, 2);
@@ -178,9 +173,7 @@
         c.fillStyle = '#b8864e';
         ell(c, -8, 0, 1.6, 1.6); ell(c, 9, -1, 1.6, 1.6);
         c.fillStyle = 'rgba(200,160,100,0.85)'; ell(c, -4.5, -1.2, 4, 1.4, -0.3); ell(c, 12.5, -2.2, 4, 1.4, 0.4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -299,10 +292,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('hl-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the sky, a maple at the side, the grass, and the stand */
       var g = c.createLinearGradient(0, 0, 0, CH);

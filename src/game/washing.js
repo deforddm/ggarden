@@ -219,10 +219,8 @@
 
     draw: function () {
       var v = this.v, cv = GG.$('wl-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* a garden: sky, grass */
       rect(c, '#cfe8f6', 0, 0, CW, CH);

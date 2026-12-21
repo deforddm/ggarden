@@ -283,28 +283,19 @@
     /* ---------- in the world ---------- */
     /* a table with a dark box on it, a little window in front, a glow inside: painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, '#1a2240', -16, -32, 32, 18);
         rect(c, '#2a3460', -16, -32, 32, 3);
         c.fillStyle = '#ffd860'; ell(c, -4, -23, 3, 3);
         c.fillStyle = 'rgba(255,216,96,0.35)'; ell(c, -4, -23, 7, 6);
         c.fillStyle = '#c8ccd8'; ell(c, 8, -22, 3, 3);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ls-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var T = v.run || (v.stage === 'guess' ? this.nextThing() : null), t = -1;
       if (!T && v.last) T = thingOf(v.last);
       if (!T) T = order()[0];

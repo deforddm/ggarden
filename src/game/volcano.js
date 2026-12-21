@@ -356,12 +356,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a model volcano on it, cut in half. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
         rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
@@ -371,9 +366,7 @@
         rect(c, '#e8702a', -1.3, -31, 2.6, 18); ell(c, 0, -14.5, 7, 2);
         c.fillStyle = '#ff9a30'; poly(c, [1, -32, 5, -27, 7, -20, 5, -20, 3, -26]);
         c.fillStyle = 'rgba(110,104,104,0.85)'; ell(c, 0, -37, 3.5, 2.6); ell(c, 3, -40, 4, 3); ell(c, 6, -44, 4.6, 3.4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('vo-stage');

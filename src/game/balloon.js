@@ -150,12 +150,7 @@
     /* ---------- in the world ---------- */
     /* a little stand with a balloon on a string and a woolly jumper on a peg, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 56;
-      cv.width = 52 * S; cv.height = 60 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 56, 60, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         /* the stand: two posts and a bar */
         rect(c, '#7a5434', -18, -40, 3, 42); c.fillRect(15, -40, 3, 42);
@@ -172,9 +167,7 @@
         /* a can and some paper scraps at the foot */
         rect(c, '#9aa6b0', -6, -6, 9, 5);
         rect(c, '#fffaf0', 6, -3, 3, 2); c.fillRect(10, -2, 2.5, 2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -300,10 +293,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('bl-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall and the table */
       rect(c, '#e9eef2', 0, 0, CW, CH);

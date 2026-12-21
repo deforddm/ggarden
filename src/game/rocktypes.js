@@ -336,27 +336,18 @@
     /* ---------- in the world ---------- */
     /* a table with three rocks on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#d8b8a8'; ell(c, -12, -17.5, 6, 4);
         rect(c, '#2a2a2a', -14, -19, 1.5, 1.5); rect(c, '#f0a8a0', -10, -18, 1.5, 1.5);
         c.fillStyle = '#d8ae6c'; ell(c, 1, -18, 6, 4.5); rect(c, '#c89858', -4, -18, 10, 1.2); c.fillRect(-4, -20.5, 10, 1);
         c.fillStyle = '#4a5260'; ell(c, 13, -17, 5.5, 3.5); rect(c, 'rgba(30,34,42,0.8)', 8.5, -17.5, 9, 0.8);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('rt-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var R = v.run || (v.stage === 'guess' ? this.nextRock() : null), t = -1;
       if (!R && v.last) R = rockOf(v.last);

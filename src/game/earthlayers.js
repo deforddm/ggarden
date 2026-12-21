@@ -237,28 +237,19 @@
     /* ---------- in the world ---------- */
     /* a little table with a model Earth on it, a quarter cut out. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#8a6a4a', -6, -16, 12, 2);
         c.fillStyle = '#3a7ac8'; circ(c, 0, -26, 10);
         c.fillStyle = '#5aa04a'; ell(c, -4, -28, 4, 3, 0.4); ell(c, -2, -21, 3, 4, 0);
         var cols = ['#8a6a4a', '#d8602a', '#f0a020', '#fff0a0'], rs = [10, 9, 5.5, 2];
         for (var i = 0; i < 4; i++) { c.fillStyle = cols[i]; c.beginPath(); c.moveTo(0, -26); c.arc(0, -26, rs[i], -Math.PI / 2, 0); c.closePath(); c.fill(); }
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('el-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

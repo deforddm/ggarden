@@ -361,12 +361,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a globe on a stand. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#6a4a2a', -6, -15, 12, 2.5);
         nib(c, '#b89040', 1.2); c.beginPath(); c.arc(0, -26, 11.5, Math.PI * 0.6, Math.PI * 1.9); c.stroke();
@@ -374,16 +369,12 @@
         c.fillStyle = '#4a90c8'; circ(c, 0, -26, 10);
         c.fillStyle = '#7aae6a'; oval(c, -4, -29, 3.5, 4.5, 0.3); oval(c, 3.5, -24, 3, 5, -0.2); oval(c, -2, -19.5, 2.5, 1.5);
         c.fillStyle = 'rgba(255,255,255,0.35)'; oval(c, -4, -31, 3, 2, -0.5);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ct-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now();
+      var c = GG.dr.ctx(this, v, cv), now = Date.now();
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;

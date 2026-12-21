@@ -143,12 +143,7 @@
     /* ---------- in the world ---------- */
     /* a pile of books with a wooden ramp from it down to a board on the grass, and a little red car, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the board along the grass */
         rect(c, '#c49a68', -6, -2, 30, 3);
@@ -165,16 +160,12 @@
         /* the yellow flag */
         nib(c, '#6a5a44', 0.8); sline(c, 21, -2, 21, -13);
         c.fillStyle = '#f2c230'; pen(c, 21, -13); c.lineTo(26, -11); c.lineTo(21, -9); shut(c);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('rp-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the sky, a hedge far off and the grass */
       var g = c.createLinearGradient(0, 0, 0, CH);

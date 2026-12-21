@@ -216,12 +216,7 @@
     /* ---------- in the world ---------- */
     /* a table with three little pots on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         [-12, 0, 12].forEach(function (px, i) {
           c.fillStyle = ['#4a9a3a', '#d8cc60', '#7a8a4a'][i];
@@ -229,16 +224,12 @@
           c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; sline(c, px, -18, px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0));
           c.fillStyle = '#c0643a'; pen(c, px - 4, -19); c.lineTo(px + 4, -19); c.lineTo(px + 3, -14); c.lineTo(px - 3, -14); shut(c);
         });
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('pn-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* which test is on show: the one running, else the next, else the last one done */
       var T = v.run || (v.stage === 'guess' ? this.nextTest() : null), t = -1;
       if (!T && v.last) T = testOf(v.last);

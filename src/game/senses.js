@@ -379,12 +379,7 @@
     /* ---------- in the world ---------- */
     /* a little table with four cards standing on it: an eye, an ear, a nose and a hand. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
         rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
@@ -394,16 +389,12 @@
         c.save(); c.translate(-5.4, -18.5); ear(c, 0, 0, 0.11); c.restore();
         c.save(); c.translate(5, -18.5); nose(c, 0, 0, 0.11); c.restore();
         c.save(); c.translate(16.2, -17.5); hand(c, 0, 0, 0.1); c.restore();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('sn-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

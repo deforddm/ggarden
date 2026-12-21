@@ -306,28 +306,19 @@
     /* ---------- in the world ---------- */
     /* a table with a picture board on a little easel, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, '#fffaf0', -15, -36, 30, 22);
         rect(c, '#f8d88a', -13, -34, 13, 9);
         rect(c, '#d8ecf8', 0, -34, 13, 9);
         rect(c, '#2a8ac8', -13, -25, 13, 9);
         rect(c, '#4a9a3a', 0, -25, 13, 9);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('hw-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* which animal is on show: the one running, else the next, else the last one done */
       var A = v.run || (v.stage === 'guess' ? this.nextAnimal() : null), t = -1;

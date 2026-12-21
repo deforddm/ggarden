@@ -172,12 +172,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a clear tub of water on it and an orange bobbing in it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
         rect(c, '#a87c50', -20, -17, 40, 4);
@@ -191,16 +186,12 @@
         c.fillStyle = '#f39a2a'; ell(c, -4, -37, 4.2, 4.2);
         c.fillStyle = '#5c9a3a'; ell(c, -3, -41.3, 1.4, 0.8);
         c.fillStyle = '#f2e2c4'; ell(c, 6, -21, 3, 3.8);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('tb-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the sky, a hedge far off, the grass and the table */
       var g = c.createLinearGradient(0, 0, 0, CH);

@@ -266,12 +266,7 @@
     /* ---------- in the world ---------- */
     /* a table with a little model arm on it, bent at the elbow, with a red muscle. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         GG.dr.stand(c);
         /* (v1.149.1) a stand, and a bigger arm: the upper arm along, the forearm up, the red biceps bulging on top */
         rect(c, '#8a6440', -16, -18, 32, 4); c.fillRect(-15, -30, 3, 12);
@@ -280,16 +275,12 @@
         nib(c, BONE, 4); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke(); c.lineCap = 'butt';
         c.fillStyle = '#d8483a'; ell(c, -3, -34, 8, 4.2, 0.05);
         c.fillStyle = '#f0c8a0'; ell(c, 12, -49, 3.4, 3.4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('mj-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var P = v.run || (v.stage === 'guess' ? this.nextPuzzle() : null), t = -1;
       if (!P && v.last) P = puzzleOf(v.last);
       if (!P) P = order()[0];

@@ -165,12 +165,7 @@
     /* ---------- in the world ---------- */
     /* a table with a little Sun and a row of planets on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 30;
-      cv.width = 52 * S; cv.height = 36 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 30, 36, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
         rect(c, '#3a3a5a', -22, -14, 44, 5);
@@ -182,17 +177,13 @@
           rect(c, '#6a5a40', xs[i] - 0.4, -17, 0.8, 3);
           c.fillStyle = PLANETS[ids[i]].col; ell(c, xs[i], -17 - rs[i], rs[i], rs[i]);
         }
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
 
     draw: function () {
       var v = this.v, cv = GG.$('pl-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* a dark sky with a few fixed stars */
       rect(c, '#14183a', 0, 0, CW, CH);
       c.fillStyle = 'rgba(255,255,255,0.55)';

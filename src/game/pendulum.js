@@ -166,20 +166,13 @@
     /* ---------- in the world ---------- */
     /* the wooden frame, painted once; the two pendulums are drawn on it, swinging gently */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 56;
-      cv.width = 52 * S; cv.height = 60 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 56, 60, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
         rect(c, '#7a5434', -19, -44, 3, 46); c.fillRect(16, -44, 3, 46);
         rect(c, '#5e3f26', -22, 0, 9, 3); c.fillRect(13, 0, 9, 3);
         rect(c, '#a87c50', -21, -46, 42, 3);
         rect(c, '#c49a68', -21, -46, 42, 1);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
@@ -308,10 +301,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('pd-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall, the floor, and the frame */
       rect(c, '#eef0e6', 0, 0, CW, CH);

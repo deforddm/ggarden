@@ -209,28 +209,19 @@
     /* ---------- in the world ---------- */
     /* a table with a little board on it, a cell and a glowing bulb, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, '#e8dcc0', -18, -19, 26, 5);
         rect(c, '#4aa04a', -15, -19, 8, 3);
         c.fillStyle = 'rgba(255,240,150,0.6)'; ell(c, 3, -24, 6, 6);
         c.fillStyle = '#ffe680'; ell(c, 3, -23, 3, 3.5);
         rect(c, '#2a3038', 11, -24, 8, 10); rect(c, '#c8e8c8', 12, -22, 6, 6);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('bd-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var P = v.run || (v.stage === 'guess' ? this.nextChange() : null), t = -1;
       if (!P && v.last) P = changeOf(v.last);

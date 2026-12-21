@@ -287,28 +287,19 @@
     /* ---------- in the world ---------- */
     /* a little table with a round board on it, half day and half night. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#8a6440', -1, -18, 2, 5);
         c.fillStyle = '#7ac0f0'; c.beginPath(); c.arc(0, -24, 9, Math.PI, TAU); c.fill();
         c.fillStyle = '#1c2448'; c.beginPath(); c.arc(0, -24, 9, 0, Math.PI); c.fill();
         c.fillStyle = '#ffe46a'; circ(c, 0, -29, 2.2);
         c.fillStyle = '#f4f0d0'; circ(c, 0, -19.5, 2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('aw-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), tt = now / 1000, play = t >= 0;

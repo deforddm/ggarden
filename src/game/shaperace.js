@@ -159,12 +159,7 @@
     /* ---------- in the world ---------- */
     /* a little table with two tall jars of water and a lump of clay, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 50;
-      cv.width = 52 * S; cv.height = 54 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
         rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
@@ -180,9 +175,7 @@
         c.fillStyle = '#e06a4a'; ell(c, -9, -24, 2, 2);
         c.fillStyle = '#e06a4a'; ell(c, 5, -30, 3, 1);
         c.fillStyle = '#4a9ad0'; ell(c, 15, -16, 2.4, 2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
 
     /* ---------- the card ---------- */
@@ -290,10 +283,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('sr-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* the wall behind and the table top */
       rect(c, '#f1ead8', 0, 0, CW, CH);

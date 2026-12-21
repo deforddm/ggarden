@@ -454,12 +454,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a potted fern, a cone, a cushion of moss and a flower. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         /* the table */
         rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
@@ -474,9 +469,7 @@
         nib(c, '#4a8a2a', 0.9); sline(c, 15, -13, 15, -24);
         c.fillStyle = '#f2a2c2'; for (i = 0; i < 5; i++) { var b = i * TAU / 5; ell(c, 15 + Math.cos(b) * 2.4, -25 + Math.sin(b) * 2.4, 1.8, 1.2, b); }
         c.fillStyle = '#e8c83a'; ell(c, 15, -25, 1.1, 1.1);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('pg-stage');

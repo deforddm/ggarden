@@ -228,26 +228,17 @@
     /* ---------- in the world ---------- */
     /* a table with three little sorting boxes on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         BOXES.forEach(function (b, i) { rect(c, b.col, -20 + i * 14, -21, 12, 7); rect(c, 'rgba(255,255,255,0.35)', -20 + i * 14, -21, 12, 2); });
         c.fillStyle = '#f8d020'; ell(c, -14, -25, 3, 3);
         c.fillStyle = '#b07840'; ell(c, 14, -25, 3, 3.4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('al-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* which thing is on show: the one running, else the next, else the last one done */
       var T = v.run || (v.stage === 'guess' ? this.nextThing() : null), t = -1;

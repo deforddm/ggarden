@@ -227,12 +227,7 @@
     /* ---------- in the world ---------- */
     /* a table with a little model of a mountain, a cloud and the sea, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, '#4a8ac8', 4, -18, 17, 4);
         rect(c, '#8ab860', -21, -17, 26, 3);
@@ -240,16 +235,12 @@
         c.fillStyle = '#fff'; pen(c, -11, -30); c.lineTo(-14, -26); c.lineTo(-8, -26); shut(c);
         cloud(c, 9, -31, 0.12, 1);
         c.fillStyle = '#5a9ad8'; for (var i = 0; i < 3; i++) c.fillRect(4 + i * 3, -27 + i, 0.8, 2.4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('wc-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       /* which moment is on show: the one running, else the next, else the last one done */
       var M = v.run || (v.stage === 'guess' ? this.nextMoment() : null), t = -1;

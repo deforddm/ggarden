@@ -313,12 +313,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a model of a person on a stand. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#6a4a2a', -7, -15, 14, 2.5);
         c.fillStyle = '#f4d2b4'; circ(c, 0, -34, 4.5);
@@ -327,16 +322,12 @@
         c.fillStyle = '#f08a9a'; oval(c, -2, -26, 1.6, 2.6); oval(c, 2, -26, 1.6, 2.6);
         c.fillStyle = '#e02a3a'; circ(c, 1, -24.5, 1.3);
         c.fillStyle = '#f4a0c0'; oval(c, 0, -35, 3, 2);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('og-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now();
+      var c = GG.dr.ctx(this, v, cv), now = Date.now();
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;

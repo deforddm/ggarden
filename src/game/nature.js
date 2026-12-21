@@ -238,12 +238,7 @@
     /* ---------- in the world ---------- */
     /* a noticeboard on two posts, with a green tray and a red tray under it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
         rect(c, '#7a5434', -19, -36, 3, 38); c.fillRect(16, -36, 3, 38);
         rect(c, '#b08458', -22, -38, 44, 26);
@@ -252,16 +247,12 @@
         rect(c, '#c8ccd4', 4, -33, 13, 9); c.fillStyle = '#6a6a70'; ell(c, 12, -30, 3, 2);
         rect(c, '#4a9a3a', -20, -9, 18, 6);
         rect(c, '#b0583a', 2, -9, 18, 6);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('hn-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var T = v.run || (v.stage === 'guess' ? this.nextCard() : null), t = -1;
       if (!T && v.last) T = cardOf(v.last);

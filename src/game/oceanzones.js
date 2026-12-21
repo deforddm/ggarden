@@ -244,12 +244,7 @@
     /* ---------- in the world ---------- */
     /* a little table with a tall glass tank, blue at the top and nearly black at the bottom. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#5ab4e6', -9, -36, 18, 6);
         rect(c, '#2a6aa8', -9, -30, 18, 6);
@@ -258,16 +253,12 @@
         nib(c, 'rgba(255,255,255,0.8)', 0.8); c.strokeRect(-9, -36, 18, 22);
         c.fillStyle = '#f0c030'; c.beginPath(); c.ellipse(-2, -27, 2.6, 1.6, 0, 0, TAU); c.fill();
         c.fillStyle = '#8cffdc'; circ(c, 4, -22, 0.6); circ(c, -5, -17, 0.6);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('oz-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;

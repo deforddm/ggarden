@@ -340,28 +340,19 @@
     /* ---------- in the world ---------- */
     /* a little table with a model river and a red suspension bridge over it. Painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OXs = 26, OYs = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OXs * S, OYs * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#8a6a48', -16, -21, 32, 3);
         rect(c, '#4a90c8', -10, -21, 20, 3);
         rect(c, '#9a9ea2', -16, -25, 32, 2);
         rect(c, '#c0402c', -9, -35, 2, 14); rect(c, '#c0402c', 7, -35, 2, 14);
         nib(c, '#c0402c', 0.8); c.beginPath(); c.moveTo(-16, -25); c.lineTo(-8, -35); c.quadraticCurveTo(0, -26, 8, -35); c.lineTo(16, -25); c.stroke();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('br-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
       if (t === null) return;
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;

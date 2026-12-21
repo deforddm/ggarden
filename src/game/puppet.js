@@ -161,12 +161,7 @@
     /* ---------- in the world ---------- */
     /* a table with a torch, a little hare on a stick and a white screen, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 40;
-      cv.width = 52 * S; cv.height = 44 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 40, 44, function (c) {
         GG.dr.stand(c);
         rect(c, '#5a6a7a', -20, -20, 7, 5); rect(c, '#ffe9a0', -13.5, -20, 1.5, 5);
         c.fillStyle = 'rgba(255,240,180,0.35)'; pen(c, -12, -19); c.lineTo(12, -34); c.lineTo(12, -15); shut(c);
@@ -175,9 +170,7 @@
         rect(c, '#f4efe2', 12, -38, 8, 24);
         nib(c, '#a88a5a', 0.6); c.strokeRect(12, -38, 8, 24);
         c.fillStyle = 'rgba(40,40,50,0.6)'; ell(c, 16, -27, 2.6, 4.4);
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
 
     pose: function (T, f) {
@@ -186,10 +179,8 @@
     },
     draw: function () {
       var v = this.v, cv = GG.$('pz-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       /* a dim room, so the torchlight shows */
       rect(c, '#3a3448', 0, 0, CW, CH);
       rect(c, '#4a4058', 0, FLOOR, CW, CH - FLOOR);

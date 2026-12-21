@@ -252,27 +252,18 @@
     /* ---------- in the world ---------- */
     /* a table with a wooden tray of seeds on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         rect(c, '#b08050', -18, -20, 36, 6);
         c.fillStyle = '#d8b888'; for (var i = 0; i < 4; i++) c.fillRect(-16 + i * 8.6, -19, 7, 4);
         var cols = ['#ffffff', '#c8a058', '#7a4a24', '#8a6a3a'];
         for (i = 0; i < 4; i++) { c.fillStyle = cols[i]; ell(c, -12.5 + i * 8.6, -17.5, 2.2, 1.6); }
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('sv-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var P = v.run || (v.stage === 'guess' ? this.nextSeed() : null), t = -1;
       if (!P && v.last) P = seedOf(v.last);

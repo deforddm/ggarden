@@ -3191,6 +3191,16 @@ checks something happens.
   one a day, and nine facts in the notebook under Earth and space. Facts
   from the USGS Water Science School. Test: `tests20220/earthwater.js`
   (outside the repo).
+* **A smaller game, part seventeen (v1.168.1)** - `src/core/util.js`:
+  `GG.dr.sprite(T, oy, h, paint)` (the start and end of 83 tables'
+  `sprite`, a canvas 52 by h at three times the size with the table's foot
+  at 26, oy; `paint(c)` draws on it) and `GG.dr.ctx(T, v, cv)` (the start of
+  81 cards' `draw`: the canvas's context, sized for the screen, or null when
+  the card is not open). Moved word for word (`/tmp/part18.py`); dist 4.351
+  MB to 4.332 MB. Test: `tests20230/smaller18.js` (outside the repo; every
+  card picture of every table before and at five moments of three runs,
+  every table in the garden with and without its glint, and the question
+  it asks, all the same).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

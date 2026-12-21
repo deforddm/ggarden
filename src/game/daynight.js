@@ -206,12 +206,7 @@
     /* ---------- in the world ---------- */
     /* a table with a lamp and a little globe on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         /* the lamp */
         rect(c, '#6a6a6a', -16, -26, 2, 12); c.fillRect(-19, -15, 8, 2);
@@ -221,16 +216,12 @@
         c.fillStyle = '#3a86c8'; ell(c, 10, -27, 9, 9);
         c.fillStyle = '#5aa64a'; ell(c, 7, -30, 4, 3); ell(c, 13, -23, 3, 2.5);
         c.fillStyle = 'rgba(10,16,50,0.4)'; c.beginPath(); c.arc(10, -27, 9, -Math.PI / 2, Math.PI / 2); c.fill();
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('dn-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var P = v.run || (v.stage === 'guess' ? this.nextFlag() : null), t = -1;
       if (!P && v.last) P = flagOf(v.last);

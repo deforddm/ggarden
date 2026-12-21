@@ -236,12 +236,7 @@
     /* ---------- in the world ---------- */
     /* a table with two little framed photos on it, painted once */
     sprite: function () {
-      if (this._spr) return this._spr;
-      var cv = document.createElement('canvas'), S = 3, OX = 26, OY = 46;
-      cv.width = 52 * S; cv.height = 50 * S;
-      var c = cv.getContext('2d');
-      if (c) {
-        c.setTransform(S, 0, 0, S, OX * S, OY * S);
+      return GG.dr.sprite(this, 46, 50, function (c) {
         GG.dr.stand(c);
         [[-14, 14, '#d8b048'], [6, 11, '#3a2a1a']].forEach(function (f) {
           rect(c, '#7a4a2a', f[0] - 1, -14 - f[1] - 1, 12, f[1] + 2);
@@ -249,16 +244,12 @@
           c.fillStyle = '#f0c8a0'; ell(c, f[0] + 5, -14 - f[1] * 0.55, 2.6, 3);
           c.fillStyle = f[2]; ell(c, f[0] + 5, -14 - f[1] * 0.55 - 2.4, 2.8, 1.6);
         });
-      }
-      this._spr = cv;
-      return cv;
+      });
     },
     draw: function () {
       var v = this.v, cv = GG.$('ih-stage');
-      if (!v || !cv) return;
-      var c = cv.getContext('2d'), dpr = this._dpr || 1, now = Date.now(), i;
+      var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
       if (!c) return;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var Tm = GG.Time || {}, night = Tm.minutes < 7 * 60 || Tm.minutes >= 19 * 60;
       var P = v.run || (v.stage === 'guess' ? this.nextPhoto() : null), t = -1;
       if (!P && v.last) P = photoOf(v.last);
