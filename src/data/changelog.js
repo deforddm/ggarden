@@ -6,9 +6,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.125.0';
+  GG.VERSION = '1.125.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.125.1', title: 'A shorter list of things to do',
+      lines: [
+        'There are more than fifty things to do in the garden now, so the list of Things to do today in the Garden Menu had become very long to scroll through.',
+        'Now it shows the ten nearest first, with the ones still waiting for you at the top, as before. To see the rest, tap Show all at the bottom, and tap it again to go back to the nearest ten.'
+      ]
+    },
     {
       v: '1.125.0', title: 'Fossils',
       lines: [

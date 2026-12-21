@@ -2239,6 +2239,11 @@ checks something happens.
   space topic. Sources in the file (Oak National Academy; Natural History
   Museum; British Geological Survey; American Museum of Natural History;
   BBC Countryfile). `tests19380/fossil.js` (outside the repo).
+* **A shorter list (v1.125.1)** - Things to do today shows its first ten
+  rows (waiting first, nearest first) and folds the rest (`li.folded`)
+  behind `#td-more`, Show all / Show only the nearest 10, remembered while
+  the game is open (`GG.Today._all`). A list of twelve or fewer shows whole.
+  `tests19390/shortlist.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

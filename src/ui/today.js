@@ -21,6 +21,8 @@
     if (NOART[n]) return 'in ' + n;
     return 'in the ' + n.replace(/^The /, '');
   }
+  /* v1.125.1: how many rows show before the Show all button */
+  var SHORT = 10;
   var NOWAY = 'I can\u2019t find the way there from here. Try walking round a different way.';
   function far(d) { return d < 80 ? 'right here' : (d < 400 ? 'close by' : (d < 1000 ? 'a short walk' : 'a long walk')); }
   function nameOf(k) {
@@ -111,10 +113,12 @@
       var bh = GG.$('td-badges');
       if (bh) bh.textContent = any ? 'Your badges: ' + [['gold', 'gold'], ['silver', 'silver'], ['bronze', 'bronze']].filter(function (b) { return bs[b[0]]; }).map(function (b) { return bs[b[0]] + ' ' + b[1]; }).join(', ') + '.' :
         'Do a thing on 3 different days to earn a bronze badge for it, on 7 for silver and on 15 for gold.';
+      /* v1.125.1: with fifty things to do, only the nearest come first; the rest wait behind a button */
+      var fold = !this._all && R.length > SHORT + 2;
       if (ul) {
         while (ul.firstChild) ul.removeChild(ul.firstChild);
-        R.forEach(function (r) {
-          var li = GG.el('li', r.todo ? 'todo' : r.later ? 'later' : 'done');
+        R.forEach(function (r, i) {
+          var li = GG.el('li', (r.todo ? 'todo' : r.later ? 'later' : 'done') + (fold && i >= SHORT ? ' folded' : ''));
           li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : r.later ? '\u2026' : '\u2713'));
           var t = GG.el('span', 'what');
           t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
@@ -140,6 +144,21 @@
           else t.appendChild(GG.el('span', 'next', 'Gold badge: done on ' + r.days + ' days'));
           ul.appendChild(li);
         });
+      }
+      var more = GG.$('td-more'), self = this;
+      if (more) {
+        more.classList.toggle('hidden', R.length <= SHORT + 2);
+        more.textContent = this._all ? 'Show only the nearest ' + SHORT : 'Show all ' + R.length + ' things to do';
+        if (!more._bound) {
+          more._bound = true;
+          more.addEventListener('click', function () {
+            if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+            self._all = !self._all;
+            var top = document.querySelector('#screen-today .body'), y = top ? top.scrollTop : 0;
+            self.open();
+            if (top) top.scrollTop = self._all ? y : 0;
+          });
+        }
       }
       GG.UI.open('screen-today');
       var body = document.querySelector('#screen-today .body');
