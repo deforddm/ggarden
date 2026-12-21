@@ -10,9 +10,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.143.1';
+  GG.VERSION = '1.144.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.144.0', title: 'Up the stem',
+      lines: [
+        'A new table in the garden: the flower vase, with glasses of coloured water and white carnations. Each day three set-ups show, one at a time: a carnation in blue, red or green water, one in plain water, one with its stem split between blue and yellow, one with no water at all, a glass with its water level marked, and a close look after just two hours.',
+        'Say what you think will happen, then watch the coloured water climb the stem and the petals take the colour.',
+        'Sparkles for each day\u2019s three, more when all three are right, and a question a day about how plants take up water. The facts go in the notebook.'
+      ]
+    },
     {
       v: '1.143.1', title: 'Ready sooner, part two',
       lines: [

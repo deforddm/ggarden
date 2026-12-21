@@ -2735,6 +2735,22 @@ ul.tips li{margin-bottom:3px}
 #fk-note{margin:0 2px 8px}
 #fk-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
 #fk-facts li{margin-bottom:4px}
+#fd-stage{display:block;margin:0 auto;width:min(100%, calc(42vh * 600 / 400));height:auto;border-radius:12px;background:#f4efe6;-webkit-user-select:none;user-select:none}
+#fd-say{font-size:16px;font-weight:700;line-height:1.45;margin:8px 2px 6px;min-height:42px}
+#fd-guess{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#fd-guess .btn{flex:1 1 30%}
+#fd-guess .btn.wide{flex:1 1 100%}
+#fd-guess .btn.half{flex:1 1 40%}
+#fd-guess .btn.wrong{opacity:.45;background:#f8e4e0}
+#fd-pick{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+#fd-pick .q{flex:1 1 100%;font-size:15px;font-weight:700;line-height:1.4;margin:2px 2px 2px}
+#fd-pick .btn{flex:1 1 100%}
+#fd-pick .btn.wrong{opacity:.45;background:#f8e4e0}
+#fd-acts{display:flex;gap:6px;margin:2px 0 10px}
+#fd-acts .btn{flex:1 1 0}
+#fd-note{margin:0 2px 8px}
+#fd-facts{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45}
+#fd-facts li{margin-bottom:4px}
 
 </style>
 <div id="app">
@@ -4235,6 +4251,23 @@ ul.tips li{margin-bottom:3px}
       <footer><button class="btn primary grow" data-close="screen-forcekind">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.144: up the stem (src/game/flowerdye.js fills it) -->
+  <div class="panel hidden" id="screen-flowerdye">
+    <div class="sheet">
+      <header><h2>Up the stem</h2><button class="x" data-close="screen-flowerdye">&times;</button></header>
+      <div class="body">
+        <canvas id="fd-stage" width="600" height="400"></canvas>
+        <div id="fd-say"></div>
+        <div id="fd-guess" class="hidden"></div>
+        <div id="fd-pick" class="hidden"></div>
+        <div id="fd-acts"></div>
+        <div class="note" id="fd-note"></div>
+        <div class="favhead">Flower vase</div>
+        <ul id="fd-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-flowerdye">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -5321,7 +5354,7 @@ if(TL&&TL.test(q.type)&&q.x>x-100&&q.x<x+100&&q.y>y-10&&q.y<y+110)return false;
 }
 return true;
 };
-GG.STATIONS=['IceArt','Stash','Compost','Beaks','Bark','Socks','Wind','Moss','Bean','Bottle','Prism','Compass','Band','Choice','Spores','Soil','Melt','Blubber','Cabbage','Layers','Balloon','Pendulum','Heli','Tele','Tub','Pepper','Chroma','Ramp','Bulb','Dissolve','Magnet','Soak','Torch','Mirror','Parts','BugKey','ShapeRace','States','Circuits','Lever','Gears','Pulley','Changes','AnimalGroups','Planets','Puppet','Washing','Symbols','Loudness','Separate','WaterCycle','Skeleton','Fossil','PlantNeeds','WhereLive','Living','Scales','Nature','DayNight','Materials','Brightness','HeartRate','LifeWheel','SeedTravel','PushPull','Inherit','NewPlants','RockTypes','BloodTrip','LightSource','ForceKind'];
+GG.STATIONS=['IceArt','Stash','Compost','Beaks','Bark','Socks','Wind','Moss','Bean','Bottle','Prism','Compass','Band','Choice','Spores','Soil','Melt','Blubber','Cabbage','Layers','Balloon','Pendulum','Heli','Tele','Tub','Pepper','Chroma','Ramp','Bulb','Dissolve','Magnet','Soak','Torch','Mirror','Parts','BugKey','ShapeRace','States','Circuits','Lever','Gears','Pulley','Changes','AnimalGroups','Planets','Puppet','Washing','Symbols','Loudness','Separate','WaterCycle','Skeleton','Fossil','PlantNeeds','WhereLive','Living','Scales','Nature','DayNight','Materials','Brightness','HeartRate','LifeWheel','SeedTravel','PushPull','Inherit','NewPlants','RockTypes','BloodTrip','LightSource','ForceKind','FlowerDye'];
 GG.tableTapped=function(x,y){
 var L=GG.STATIONS;
 for(var i=0;i<L.length;i++){var T=GG[L[i]];if(T&&T.at(x,y))return T;}
@@ -7341,8 +7374,16 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.143.1';
+GG.VERSION='1.144.0';
 GG.CHANGELOG=[
+{
+v:'1.144.0',title:'Up the stem',
+lines:[
+'A new table in the garden: the flower vase, with glasses of coloured water and white carnations. Each day three set-ups show, one at a time: a carnation in blue, red or green water, one in plain water, one with its stem split between blue and yellow, one with no water at all, a glass with its water level marked, and a close look after just two hours.',
+'Say what you think will happen, then watch the coloured water climb the stem and the petals take the colour.',
+'Sparkles for each day\u2019s three, more when all three are right, and a question a day about how plants take up water. The facts go in the notebook.'
+]
+},
 {
 v:'1.143.1',title:'Ready sooner, part two',
 lines:[
@@ -66341,7 +66382,7 @@ var PLACES=[
 ['IceArt','the ice art table'],['Stash','the squirrel\u2019s stash'],['Compost','the compost heap'],
 ['Beaks','the beak buffet'],['Bark','the bark rubbing tree'],['Socks','the sock walk'],
 ['Wind','the wind watch'],['Moss','the water bear hunt'],['Bean','the bean jar'],
-['Bottle','the cone in a bottle'],['Prism','the rainbow maker'],['Band','the bottle band'],['Choice','the pill bug box'],['Spores','the spore print table'],['Soil','the soil jar'],['Melt','the ice race'],['Blubber','the blubber glove'],['Cabbage','the cabbage colour test'],['Layers','the density tower'],['Balloon','the static balloon'],['Pendulum','the pendulum race'],['Heli','the helicopter drop'],['Tele','the cup telephone'],['Tub','the sink or float tub'],['Pepper','the pepper dish'],['Chroma','the colour detective'],['Ramp','the ramp race'],['Bulb','the bulb tester'],['Dissolve','the dissolving glass'],['Magnet','the magnet test'],['Soak','the soak test'],['Torch','the torch test'],['Mirror','the mirror puzzle'],['Parts','the plant parts game'],['BugKey','the minibeast key'],['ShapeRace','the shape race'],['States','the solid, liquid or gas table'],['Circuits','the circuit detective'],['Lever','the lever lift'],['Gears','the gear train'],['Pulley','the pulley lift'],['Changes','the change-back table'],['AnimalGroups','the animal groups table'],['Planets','the planet line-up'],['Puppet','the shadow puppet'],['Washing','the washing line'],['Symbols','the circuit symbols'],['Loudness','the sound meter'],['Separate','the separating table'],['WaterCycle','the water cycle'],['Skeleton','the skeleton table'],['Fossil','the fossil table'],['PlantNeeds','the plant test'],['WhereLive','the habitat table'],['Living','the living things table'],['Scales','the measuring table'],['Nature','the nature noticeboard'],['DayNight','the spinning globe'],['Materials','the material workbench'],['Brightness','the bulb board'],['HeartRate','the heart rate watch'],['LifeWheel','the life cycle wheel'],['SeedTravel','the seed tray'],['PushPull','the force cards'],['Inherit','the family photos'],['NewPlants','the growing box'],['RockTypes','the rock shelf'],['BloodTrip','the heart chart'],['LightSource','the light box'],['ForceKind','the force finder']
+['Bottle','the cone in a bottle'],['Prism','the rainbow maker'],['Band','the bottle band'],['Choice','the pill bug box'],['Spores','the spore print table'],['Soil','the soil jar'],['Melt','the ice race'],['Blubber','the blubber glove'],['Cabbage','the cabbage colour test'],['Layers','the density tower'],['Balloon','the static balloon'],['Pendulum','the pendulum race'],['Heli','the helicopter drop'],['Tele','the cup telephone'],['Tub','the sink or float tub'],['Pepper','the pepper dish'],['Chroma','the colour detective'],['Ramp','the ramp race'],['Bulb','the bulb tester'],['Dissolve','the dissolving glass'],['Magnet','the magnet test'],['Soak','the soak test'],['Torch','the torch test'],['Mirror','the mirror puzzle'],['Parts','the plant parts game'],['BugKey','the minibeast key'],['ShapeRace','the shape race'],['States','the solid, liquid or gas table'],['Circuits','the circuit detective'],['Lever','the lever lift'],['Gears','the gear train'],['Pulley','the pulley lift'],['Changes','the change-back table'],['AnimalGroups','the animal groups table'],['Planets','the planet line-up'],['Puppet','the shadow puppet'],['Washing','the washing line'],['Symbols','the circuit symbols'],['Loudness','the sound meter'],['Separate','the separating table'],['WaterCycle','the water cycle'],['Skeleton','the skeleton table'],['Fossil','the fossil table'],['PlantNeeds','the plant test'],['WhereLive','the habitat table'],['Living','the living things table'],['Scales','the measuring table'],['Nature','the nature noticeboard'],['DayNight','the spinning globe'],['Materials','the material workbench'],['Brightness','the bulb board'],['HeartRate','the heart rate watch'],['LifeWheel','the life cycle wheel'],['SeedTravel','the seed tray'],['PushPull','the force cards'],['Inherit','the family photos'],['NewPlants','the growing box'],['RockTypes','the rock shelf'],['BloodTrip','the heart chart'],['LightSource','the light box'],['ForceKind','the force finder'],['FlowerDye','the flower vase']
 ];
 GG.COMPASS_FACTS=[
 'Stroking a needle with a magnet, always the same way, turns the needle into a weak magnet for a while. Five strokes or more will do.',
@@ -85696,6 +85737,253 @@ note:function(D,qn){return'Days at the force finder: '+D.days+'. Days with all t
 GG.tableBase(FK,{key:'forcekind',pre:'fk',hint:'Near here there is a force finder. Which force is at work in each picture?',wait:WAIT,qs:QS,cw:CW,ch:CH});
 })(window.GG=window.GG||{});
 
+/* ==== src/game/flowerdye.js ==== */
+(function(GG){
+'use strict';
+var TAU=Math.PI*2;
+var WAIT=2175;
+var CW=600,CH=400;
+var PER_DAY=3;
+var DYE={blue:[58,110,224],red:[216,52,64],green:[52,160,72],yellow:[236,196,30],plain:[200,226,240]};
+function tintOpts(col,other){
+return[{id:'tint',name:'Tinged with '+col},{id:'white',name:'Still pure white'},{id:'other',name:'Bright '+other+' all over'}];
+}
+var SETS=[
+{id:'blue',name:'Blue water',dye:'blue',right:'tint',opts:tintOpts('blue','red'),later:'a day later',
+ask:'A white carnation stands in a glass of blue water. What will its petals look like a day later?',
+says:'Tinged with blue! The blue water moves up thin tubes in the stem to the petals. There the water evaporates into the air, and the blue is left behind.'},
+{id:'red',name:'Red water',dye:'red',right:'tint',opts:tintOpts('red','green'),later:'a day later',
+ask:'A white carnation stands in a glass of red water. What will its petals look like a day later?',
+says:'Tinged with red! The red water travels up the stem to the flower, and the colour stays in the petals when the water evaporates.'},
+{id:'green',name:'Green water',dye:'green',right:'tint',opts:tintOpts('green','yellow'),later:'a day later',
+ask:'A white carnation stands in a glass of green water. What will its petals look like a day later?',
+says:'Tinged with green! Water travels from the bottom of the stem up to the leaves and flowers, carrying the colour with it.'},
+{id:'plain',name:'Plain water',dye:'plain',right:'white',later:'a day later',
+opts:[{id:'white',name:'Still white'},{id:'tint',name:'Tinged with blue'},{id:'dry',name:'Brown and dry'}],
+ask:'A white carnation stands in plain water, with no colour added. What will its petals look like a day later?',
+says:'Still white! It takes up the water just the same, but there is no colour to leave behind. A plain one shows it was the colouring that changed the others.'},
+{id:'split',name:'A split stem',dye:'split',right:'two',later:'a day later',
+opts:[{id:'two',name:'Partly blue, partly yellow'},{id:'mix',name:'Green all over'},{id:'white',name:'Still pure white'}],
+ask:'The bottom of a white carnation\u2019s stem is split in two. One half stands in blue water, the other in yellow. What will the petals look like?',
+says:'Partly blue, partly yellow! The tiny tubes run all the way up the stem, so each half carries its own colour to its own part of the flower.'},
+{id:'empty',name:'No water',dye:'none',right:'wilt',later:'a few days later',
+opts:[{id:'wilt',name:'Droopy and wilting'},{id:'tint',name:'Tinged with blue'},{id:'fresh',name:'Just as fresh as now'}],
+ask:'A white carnation stands in an empty glass, with no water at all. What will it look like a few days later?',
+says:'Droopy and wilting! Without water, a plant dries out, loses its strength and begins to wilt.'},
+{id:'level',name:'The water level',dye:'blue',right:'down',later:'a day or two later',
+opts:[{id:'down',name:'It goes down'},{id:'up',name:'It goes up'},{id:'same',name:'It stays the same'}],
+ask:'You mark the water level on a glass of blue water with a white carnation in it. What happens to the level a day or two later?',
+says:'It goes down! The carnation takes up water through its stem, so there is less left in the glass.'},
+{id:'spots',name:'Two hours on',dye:'red',right:'edges',later:'two hours later',
+opts:[{id:'edges',name:'In spots near the petal edges'},{id:'all',name:'All over every petal at once'},{id:'leaf',name:'Only on the leaves'}],
+ask:'A white carnation has stood in red water for just two hours. Where does the red show first?',
+says:'In spots near the petal edges! The water evaporates there, so the colour gathers at the edges first. By the next day the whole flower is tinged.'}
+];
+var RUN=3.4,HOLD=2.4;
+var QS=[
+{id:'roots',q:'How does a plant in the ground take in the water it needs?',
+opts:['Its roots soak it up from the soil','Its leaves soak up the rain','Its flowers catch the raindrops'],right:0,
+why:'Plants use their roots to absorb the water they need from the soil.'},
+{id:'stem',q:'What are the jobs of a stem?',
+opts:['Holding the plant up, and carrying water','Making the seeds and the pollen','Soaking up water from the soil'],right:0,
+why:'A stem supports the plant, and transports water and nutrients.'},
+{id:'way',q:'Which way does water travel in a plant?',
+opts:['From the roots up to the leaves and flowers','From the flowers down to the roots','From the leaves down to the roots'],right:0,
+why:'Water travels from the roots, up the stem, to the leaves and flowers.'},
+{id:'leaves',q:'Can leaves and flowers take in water for the plant?',
+opts:['No, the roots take it in','Yes, that is how plants drink','Only when it is raining hard'],right:0,
+why:'Leaves and flowers cannot take in water. The roots take it in, and the stem carries it up.'},
+{id:'tubes',q:'What carries the water up a stem?',
+opts:['Thin tubes inside the stem','Tiny animals living in the stem','The wind blowing on the stem'],right:0,
+why:'The water moves up through thin tubes inside the stem.'},
+{id:'transp',q:'What is it called when water from leaves and petals evaporates?',
+opts:['Transpiration','Condensation','Pollination'],right:0,
+why:'Transpiration is when the water from leaves and flower petals evaporates into the air.'},
+{id:'trial',q:'Some dyes and flowers change faster than others. How can you find out how long yours needs?',
+opts:['Try a test run first','Guess, and check it next year','Use the brightest colour you have'],right:0,
+why:'Different dyes and plants take different amounts of time to change, so a test run first shows how long is needed.'},
+{id:'observe',q:'How can you find out how a plant changes?',
+opts:['Observe it over time','Look at it once, very quickly','Guess from the colour of its pot'],right:0,
+why:'Changes in plants can be observed over time.'}
+];
+GG.FLOWERDYE_FACTS=[
+'Plants use their roots to soak up the water they need from the soil.',
+'A stem holds a plant up, and it carries water and nutrients around the plant.',
+'Water travels from the roots, up the stem, to the leaves and flowers. Leaves and flowers cannot take in water themselves.',
+'Coloured water moves up thin tubes in a stem. A white carnation standing in it takes on the colour, first in spots near the edges of its petals.',
+'When the water reaches the leaves and petals, it evaporates into the air and the colour is left behind. This is called transpiration.',
+'Split the bottom of a stem in two and stand each half in a different colour, and you can make a carnation of more than one colour.',
+'Without water, a plant dries out, loses its strength and begins to wilt.'
+];
+function ell(c,x,y,rx,ry,a){c.beginPath();c.ellipse(x,y,Math.max(0.1,rx),Math.max(0.1,ry),a||0,0,TAU);c.fill();}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function ease(f){f=clamp(f,0,1);return f*f*(3-2*f);}
+function setOf(id){for(var i=0;i<SETS.length;i++)if(SETS[i].id===id)return SETS[i];return null;}
+function optOf(S,id){for(var i=0;i<S.opts.length;i++)if(S.opts[i].id===id)return S.opts[i];return S.opts[0];}
+function rgb(a,k){return'rgba('+a[0]+','+a[1]+','+a[2]+','+k+')';}
+function order(){
+var o=GG.answerOrder?GG.answerOrder('flowerdye-order',SETS.length):SETS.map(function(x,i){return i;}),out=[],i;
+var tint=function(S){return S.right==='tint';};
+for(i=0;i<o.length&&out.length<PER_DAY;i++){
+var T=SETS[o[i]];
+if(out.length===PER_DAY-1&&tint(T)&&out.every(tint))continue;
+out.push(T);
+}
+return out;
+}
+var TOP=336;
+function glass(c,x0,x1,wy,col){
+if(col&&wy<TOP){c.fillStyle=rgb(col,0.78);c.fillRect(x0+3,wy,x1-x0-6,TOP-wy-3);c.fillStyle=rgb([255,255,255],0.35);c.fillRect(x0+3,wy,x1-x0-6,3);}
+c.strokeStyle='rgba(120,150,170,0.9)';c.lineWidth=3;
+c.beginPath();c.moveTo(x0,214);c.lineTo(x0+2,TOP);c.lineTo(x1-2,TOP);c.lineTo(x1,214);c.stroke();
+c.fillStyle='rgba(255,255,255,0.35)';c.fillRect(x0+6,222,5,100);
+}
+function head(c,x,y,s,colL,colR,edge,all,droop){
+var i,k;
+c.save();c.translate(x,y);c.rotate(droop||0);c.scale(s,s);
+c.fillStyle='#4f9a3a';c.beginPath();c.moveTo(-14,22);c.lineTo(14,22);c.lineTo(8,40);c.lineTo(-8,40);c.closePath();c.fill();
+var grey=droop?clamp(droop*1.4,0,0.6):0;
+for(k=0;k<3;k++){
+var r=44-k*11,n=16-k*3;
+for(i=0;i<n;i++){
+var a=i*TAU/n+k*0.3,px=Math.cos(a)*r*0.62,py=Math.sin(a)*r*0.5-k*4;
+var left=px<0,col=left?colL:colR;
+var base=Math.round(250-grey*120),bg=Math.round(248-grey*110);
+c.fillStyle='rgb('+base+','+bg+','+Math.round(242-grey*130)+')';ell(c,px,py,r*0.42,r*0.3,a);
+if(col&&all>0){c.fillStyle=rgb(col,0.5*all);ell(c,px,py,r*0.42,r*0.3,a);}
+if(col&&edge>0&&k===0){c.fillStyle=rgb(col,0.85*edge);ell(c,px+Math.cos(a)*r*0.2,py+Math.sin(a)*r*0.16,r*0.16,r*0.1,a);}
+}
+}
+c.restore();
+}
+function caption(c,text){
+c.font='800 16px Nunito, sans-serif';c.textAlign='left';c.textBaseline='middle';
+var w=c.measureText(text).width+20;c.fillStyle='rgba(255,255,255,0.92)';c.fillRect(14,352,w,30);
+c.fillStyle='#5a3a10';c.fillText(text,24,367);
+}
+function scene(c,S,f,show){
+var g=show?f:0,rise=ease(g/0.45),dye=ease((g-0.35)/0.6),D=DYE[S.dye],i;
+c.fillStyle='#f4efe6';c.fillRect(0,0,CW,CH);
+c.fillStyle='#e8e0d0';for(i=0;i<6;i++)c.fillRect(0,40+i*50,CW,2);
+c.fillStyle='#b8895a';c.fillRect(0,TOP,CW,CH-TOP);c.fillStyle='#a27448';c.fillRect(0,TOP,CW,5);
+c.save();c.translate(-50,0);
+if(S.id==='split'){
+var BL=DYE.blue,YE=DYE.yellow;
+glass(c,196,276,238,BL);glass(c,324,404,238,YE);
+c.strokeStyle='#4f9a3a';c.lineWidth=9;
+c.beginPath();c.moveTo(300,120);c.lineTo(300,214);c.lineTo(240,322);c.moveTo(300,214);c.lineTo(360,322);c.stroke();
+c.lineWidth=3;
+var top2=322-rise*202;
+if(rise>0){
+var yb=Math.max(top2,214),up=(322-yb)*0.556;
+c.strokeStyle=rgb(BL,0.9);c.beginPath();c.moveTo(240,322);c.lineTo(Math.min(297,240+up),yb);if(top2<214)c.lineTo(297,top2);c.stroke();
+c.strokeStyle=rgb(YE,0.95);c.beginPath();c.moveTo(360,322);c.lineTo(Math.max(303,360-up),yb);if(top2<214)c.lineTo(303,top2);c.stroke();
+}
+head(c,300,96,1.2,BL,YE,dye,dye,0);
+}else if(S.id==='empty'){
+glass(c,256,344,TOP,null);
+var dr=show?ease(f):0;
+c.strokeStyle='rgb('+Math.round(79+60*dr)+','+Math.round(154-20*dr)+','+Math.round(58+20*dr)+')';c.lineWidth=9;
+var hx=300+110*dr,hy=110+120*dr;
+c.beginPath();c.moveTo(300,330);c.quadraticCurveTo(300,120+40*dr,hx,hy);c.stroke();
+head(c,hx,hy,1.2-0.15*dr,null,null,0,0,1.6*dr);
+if(show&&f>0.6){c.fillStyle='rgba(200,180,140,'+(f-0.6)*2+')';ell(c,380,330,10,4,0.4);ell(c,420,332,8,3,-0.3);}
+}else{
+var wy0=232,wy=S.id==='level'?wy0+30*ease(g):wy0;
+glass(c,256,344,wy,D);
+if(S.id==='level'){
+c.strokeStyle='#1a1a1a';c.lineWidth=3;c.beginPath();c.moveTo(250,wy0);c.lineTo(268,wy0);c.stroke();
+c.font='800 14px Nunito, sans-serif';c.textAlign='right';c.textBaseline='middle';c.fillStyle='#3a3a28';c.fillText('the mark',244,wy0);
+}
+c.strokeStyle='#4f9a3a';c.lineWidth=9;c.beginPath();c.moveTo(300,330);c.lineTo(300,120);c.stroke();
+c.fillStyle='#4f9a3a';c.save();c.translate(300,200);c.rotate(-0.6);ell(c,26,0,30,6);c.restore();c.save();c.translate(300,168);c.rotate(0.6+Math.PI);ell(c,26,0,30,6);c.restore();
+if(S.dye!=='plain'){c.strokeStyle=rgb(D,0.9);c.lineWidth=3;c.beginPath();c.moveTo(300,330);c.lineTo(300,330-rise*210);c.stroke();}
+var edge=S.dye==='plain'?0:S.id==='spots'?ease((g-0.35)/0.4)*0.8:dye,all=S.dye==='plain'||S.id==='spots'?0:dye;
+head(c,300,96,1.2,S.dye==='plain'?null:D,S.dye==='plain'?null:D,edge,all,0);
+}
+c.restore();
+if(show)caption(c,S.later);
+else{c.fillStyle='#e09a10';c.font='800 54px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',520,220);}
+}
+var FD=GG.FlowerDye={
+v:null,open_:false,_ticks:0,_hintT:0,_entry:{y:0,flowerdye:true},_bound:false,_spot:undefined,_spotProps:null,_spotKey:'',_spotStamp:-1,_spr:null,_raf:0,
+SETS:SETS,QS:QS,RUN:RUN,HOLD:HOLD,PER_DAY:PER_DAY,
+order:order,
+spotReady:function(){return this._ticks>=WAIT;},
+spot:function(){return GG.tableSpot(this,71,300,-1180,4,true,2);},
+labelOf:function(){return['VASE','flower vase'];},
+promptOf:function(){
+return this.canStart()?'Tap to try the flower vase':'Tap to look at today\u2019s flower vase';
+},
+sprite:function(){
+if(this._spr)return this._spr;
+var cv=document.createElement('canvas'),S=3,OXs=26,OYs=56;
+cv.width=52*S;cv.height=60*S;
+var c=cv.getContext('2d');
+if(c){
+c.setTransform(S,0,0,S,OXs*S,OYs*S);
+c.fillStyle='rgba(30,40,20,0.2)';ell(c,0,3,24,4.5);
+c.fillStyle='#8a6440';c.fillRect(-19,-10,3,12);c.fillRect(16,-10,3,12);
+c.fillStyle='#c49a68';c.fillRect(-22,-14,44,5);
+c.fillStyle='#a87c50';c.fillRect(-22,-10,44,1.5);
+c.fillStyle='rgba(58,110,224,0.8)';c.fillRect(-6,-24,12,10);
+c.strokeStyle='rgba(120,150,170,0.9)';c.lineWidth=1;c.strokeRect(-6.5,-28,13,14);
+c.strokeStyle='#4f9a3a';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-15);c.lineTo(0,-44);c.stroke();
+c.fillStyle='#ffffff';ell(c,0,-47,6,4.5);c.fillStyle='rgba(58,110,224,0.55)';ell(c,-4,-48,2,1.5);ell(c,4,-48,2,1.5);ell(c,0,-51,2,1.5);
+}
+this._spr=cv;
+return cv;
+},
+draw:function(){
+var v=this.v,cv=GG.$('fd-stage');
+if(!v||!cv)return;
+var c=cv.getContext('2d'),dpr=this._dpr||1,now=Date.now(),i;
+if(!c)return;
+c.setTransform(dpr,0,0,dpr,0,0);
+var S=v.run||(v.stage==='guess'?this.nextSet():null),t=-1;
+if(!S&&v.last)S=setOf(v.last);
+if(!S)S=order()[0];
+if(v.stage==='run'&&v.run){
+var el=(now-v.runT0)/1000;
+t=Math.min(el,RUN);
+if(el>=RUN)this.tell();
+if(el>=RUN+HOLD){this.finished();if(v.stage==='guess'){this.draw();return;}}
+}else if(v.last===S.id)t=RUN;
+var f=t<0?0:t/RUN,G=this.got();
+c.save();scene(c,S,f,t>=0);c.restore();
+if(t>=RUN){
+var ok=G[S.id]===S.right;
+c.fillStyle='rgba(255,255,255,0.94)';c.fillRect(330,42,260,34);
+c.fillStyle=ok?'#3e7a2a':'#b0583a';c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';
+c.fillText(optOf(S,S.right).name+(ok?'  \u2713':'  \u2717'),460,59,250);
+}
+var O=order(),running=v.stage==='run';
+c.font='800 16px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';
+for(i=0;i<O.length;i++){
+var o2=O[i],ox=104+i*196,dn=o2.id in G&&!(running&&o2===v.run);
+c.fillStyle=o2===S?'rgba(240,176,48,0.9)':'rgba(255,255,255,0.88)';
+c.fillRect(ox-92,6,184,26);
+c.fillStyle='#3a3a28';c.fillText(o2.name,dn?ox-10:ox,19,dn?160:174);
+if(dn){var ok2=G[o2.id]===o2.right;c.fillStyle=ok2?'#3a8a2a':'#b0482a';c.fillText(ok2?'\u2713':'\u2717',ox+78,19);}
+}
+}
+};
+GG.pickTable(FD,{
+key:'flowerdye',pre:'fd',per:PER_DAY,order:order,qs:QS,facts:GG.FLOWERDYE_FACTS,next:'nextSet',
+right:function(S){return S.right;},
+choices:function(S){return S.opts.map(function(A){return{id:A.id,label:A.name,cls:'wide'};});},
+ask:function(n,S){
+return(n===1?'A plant takes up water through its stem. Put a white carnation in coloured water, and you can watch where the water goes. ':'')+
+'Set-up '+n+' of 3: '+S.ask;
+},
+run:'Watch the water\u2026',more:'And a question about how plants take up water:',
+rest:'Those were today\u2019s three set-ups. Come back tomorrow for three more.',
+done:function(n,pay){return'That is all three set-ups for today. You said '+n+' of 3 right. \u2726 +'+pay+'.';},
+note:function(D,qn){return'Days at the flower vase: '+D.days+'. Days with all three right: '+D.right+'. Best: '+D.best+' of 3. Questions answered: '+qn+' of '+QS.length+'.';}
+});
+GG.tableBase(FD,{key:'flowerdye',pre:'fd',hint:'Near here there is a flower vase. What happens to a white flower in coloured water?',wait:WAIT,qs:QS,cw:CW,ch:CH});
+})(window.GG=window.GG||{});
+
 /* ==== src/game/snow.js ==== */
 (function(GG){
 'use strict';
@@ -86631,7 +86919,7 @@ self.catchOne();
 'use strict';
 var $=GG.$;
 var FREE={};
-['screen-band','screen-bark','screen-beaks','screen-bean','screen-blubber','screen-bottle','screen-cabbage','screen-layers','screen-balloon','screen-pendulum','screen-heli','screen-tele','screen-tub','screen-pepper','screen-chroma','screen-ramp','screen-bulb','screen-dissolve','screen-magnet','screen-soak','screen-torch','screen-mirror','screen-parts','screen-bugkey','screen-shaperace','screen-states','screen-circuits','screen-lever','screen-gears','screen-pulley','screen-changes','screen-animalgroups','screen-planets','screen-puppet','screen-washing','screen-symbols','screen-loudness','screen-separate','screen-watercycle','screen-skeleton','screen-fossil','screen-plantneeds','screen-wherelive','screen-livingthings','screen-scales','screen-nature','screen-daynight','screen-materials','screen-brightness','screen-heartrate','screen-lifewheel','screen-seedtravel','screen-pushpull','screen-inherit','screen-newplants','screen-rocktypes','screen-bloodtrip','screen-lightsrc','screen-forcekind','screen-pillbox','screen-cloud','screen-compass','screen-compost','screen-feather','screen-gall','screen-lichen','screen-melt','screen-moss','screen-pellet','screen-prism','screen-seeds','screen-snowdepth','screen-socks','screen-soil','screen-spores','screen-stash','screen-cam','screen-wind','screen-winter'].forEach(function(id){FREE[id]=1;});
+['screen-band','screen-bark','screen-beaks','screen-bean','screen-blubber','screen-bottle','screen-cabbage','screen-layers','screen-balloon','screen-pendulum','screen-heli','screen-tele','screen-tub','screen-pepper','screen-chroma','screen-ramp','screen-bulb','screen-dissolve','screen-magnet','screen-soak','screen-torch','screen-mirror','screen-parts','screen-bugkey','screen-shaperace','screen-states','screen-circuits','screen-lever','screen-gears','screen-pulley','screen-changes','screen-animalgroups','screen-planets','screen-puppet','screen-washing','screen-symbols','screen-loudness','screen-separate','screen-watercycle','screen-skeleton','screen-fossil','screen-plantneeds','screen-wherelive','screen-livingthings','screen-scales','screen-nature','screen-daynight','screen-materials','screen-brightness','screen-heartrate','screen-lifewheel','screen-seedtravel','screen-pushpull','screen-inherit','screen-newplants','screen-rocktypes','screen-bloodtrip','screen-lightsrc','screen-forcekind','screen-flowerdye','screen-pillbox','screen-cloud','screen-compass','screen-compost','screen-feather','screen-gall','screen-lichen','screen-melt','screen-moss','screen-pellet','screen-prism','screen-seeds','screen-snowdepth','screen-socks','screen-soil','screen-spores','screen-stash','screen-cam','screen-wind','screen-winter'].forEach(function(id){FREE[id]=1;});
 ['screen-evergreen','screen-rings','screen-undersnow','screen-sledge'].forEach(function(id){FREE[id]=1;});
 FREE['screen-iceart']=['ic-stage'];
 ['screen-shop','screen-char'].forEach(function(id){FREE[id]=1;});
@@ -92007,10 +92295,10 @@ Bean:'BEAN_FACTS',Bottle:'BOTTLE_FACTS',Prism:'PRISM_FACTS',Compass:'COMPASS_FAC
 Band:'BAND_FACTS',Choice:'PILLBOX_FACTS',Spores:'SPORE_FACTS',Soil:'SOIL_FACTS',
 Melt:'MELT_FACTS',Blubber:'BLUBBER_FACTS',Cabbage:'CABBAGE_FACTS',Layers:'LAYERS_FACTS',
 Balloon:'BALLOON_FACTS',Pendulum:'PENDULUM_FACTS',Heli:'HELI_FACTS',Tele:'TELE_FACTS',
-Tub:'TUB_FACTS',Pepper:'PEPPER_FACTS',Chroma:'CHROMA_FACTS',Ramp:'RAMP_FACTS',Bulb:'BULB_FACTS',Dissolve:'DISSOLVE_FACTS',Magnet:'MAGNET_FACTS',Soak:'SOAK_FACTS',Torch:'TORCH_FACTS',Mirror:'MIRROR_FACTS',Parts:'PARTS_FACTS',BugKey:'BUGKEY_FACTS',ShapeRace:'SHAPE_FACTS',States:'STATE_FACTS',Circuits:'CIRCUIT_FACTS',Lever:'LEVER_FACTS',Gears:'GEAR_FACTS',Pulley:'PULLEY_FACTS',Changes:'CHANGE_FACTS',AnimalGroups:'GROUP_FACTS',Planets:'PLANET_FACTS',Puppet:'PUPPET_FACTS',Washing:'WASHING_FACTS',Symbols:'SYMBOL_FACTS',Loudness:'LOUD_FACTS',Separate:'SEPARATE_FACTS',WaterCycle:'WATER_FACTS',Skeleton:'SKELETON_FACTS',Fossil:'FOSSIL_FACTS',PlantNeeds:'PLANTNEEDS_FACTS',WhereLive:'WHERELIVE_FACTS',Living:'LIVING_FACTS',Scales:'SCALES_FACTS',Nature:'NATURE_FACTS',DayNight:'DAYNIGHT_FACTS',Materials:'MATERIAL_FACTS',Brightness:'BRIGHT_FACTS',HeartRate:'HEART_FACTS',LifeWheel:'LIFEWHEEL_FACTS',SeedTravel:'SEEDTRAVEL_FACTS',PushPull:'PUSHPULL_FACTS',Inherit:'INHERIT_FACTS',NewPlants:'NEWPLANT_FACTS',RockTypes:'ROCKTYPE_FACTS',BloodTrip:'BLOODTRIP_FACTS',LightSource:'LIGHTSRC_FACTS',ForceKind:'FORCEKIND_FACTS'
+Tub:'TUB_FACTS',Pepper:'PEPPER_FACTS',Chroma:'CHROMA_FACTS',Ramp:'RAMP_FACTS',Bulb:'BULB_FACTS',Dissolve:'DISSOLVE_FACTS',Magnet:'MAGNET_FACTS',Soak:'SOAK_FACTS',Torch:'TORCH_FACTS',Mirror:'MIRROR_FACTS',Parts:'PARTS_FACTS',BugKey:'BUGKEY_FACTS',ShapeRace:'SHAPE_FACTS',States:'STATE_FACTS',Circuits:'CIRCUIT_FACTS',Lever:'LEVER_FACTS',Gears:'GEAR_FACTS',Pulley:'PULLEY_FACTS',Changes:'CHANGE_FACTS',AnimalGroups:'GROUP_FACTS',Planets:'PLANET_FACTS',Puppet:'PUPPET_FACTS',Washing:'WASHING_FACTS',Symbols:'SYMBOL_FACTS',Loudness:'LOUD_FACTS',Separate:'SEPARATE_FACTS',WaterCycle:'WATER_FACTS',Skeleton:'SKELETON_FACTS',Fossil:'FOSSIL_FACTS',PlantNeeds:'PLANTNEEDS_FACTS',WhereLive:'WHERELIVE_FACTS',Living:'LIVING_FACTS',Scales:'SCALES_FACTS',Nature:'NATURE_FACTS',DayNight:'DAYNIGHT_FACTS',Materials:'MATERIAL_FACTS',Brightness:'BRIGHT_FACTS',HeartRate:'HEART_FACTS',LifeWheel:'LIFEWHEEL_FACTS',SeedTravel:'SEEDTRAVEL_FACTS',PushPull:'PUSHPULL_FACTS',Inherit:'INHERIT_FACTS',NewPlants:'NEWPLANT_FACTS',RockTypes:'ROCKTYPE_FACTS',BloodTrip:'BLOODTRIP_FACTS',LightSource:'LIGHTSRC_FACTS',ForceKind:'FORCEKIND_FACTS',FlowerDye:'FLOWERDYE_FACTS'
 };
 var TOPICS=[
-['Plants and fungi',['Compost','Bark','Socks','Bean','Bottle','Spores','Parts','PlantNeeds','SeedTravel','NewPlants']],
+['Plants and fungi',['Compost','Bark','Socks','Bean','Bottle','Spores','Parts','PlantNeeds','SeedTravel','NewPlants','FlowerDye']],
 ['Animals',['Stash','Beaks','Moss','Choice','Blubber','BugKey','AnimalGroups','Skeleton','WhereLive','Living','Nature','HeartRate','LifeWheel','Inherit','BloodTrip']],
 ['Materials',['Soil','Cabbage','Layers','Tub','Pepper','Chroma','Dissolve','Soak','States','Changes','Washing','Separate','Materials']],
 ['Weather and ice',['IceArt','Wind','Melt','WaterCycle']],

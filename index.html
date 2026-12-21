@@ -1513,6 +1513,23 @@
       <footer><button class="btn primary grow" data-close="screen-forcekind">Back to the garden</button></footer>
     </div>
   </div>
+  <!-- v1.144: up the stem (src/game/flowerdye.js fills it) -->
+  <div class="panel hidden" id="screen-flowerdye">
+    <div class="sheet">
+      <header><h2>Up the stem</h2><button class="x" data-close="screen-flowerdye">&times;</button></header>
+      <div class="body">
+        <canvas id="fd-stage" width="600" height="400"></canvas>
+        <div id="fd-say"></div>
+        <div id="fd-guess" class="hidden"></div>
+        <div id="fd-pick" class="hidden"></div>
+        <div id="fd-acts"></div>
+        <div class="note" id="fd-note"></div>
+        <div class="favhead">Flower vase</div>
+        <ul id="fd-facts"></ul>
+      </div>
+      <footer><button class="btn primary grow" data-close="screen-flowerdye">Back to the garden</button></footer>
+    </div>
+  </div>
   <!-- v1.88: the pendulum race (src/game/pendulum.js fills it) -->
   <div class="panel hidden" id="screen-pendulum">
     <div class="sheet">
@@ -2596,6 +2613,7 @@
   <script src="src/game/bloodtrip.js"></script>
   <script src="src/game/lightsrc.js"></script>
   <script src="src/game/forcekind.js"></script>
+  <script src="src/game/flowerdye.js"></script>
 <script src="src/game/snow.js"></script>
 <script src="src/render/flakeart.js"></script>
 <script src="src/game/flakes.js"></script>

@@ -2616,6 +2616,20 @@ checks something happens.
   2.5 s in the test harness) now has about thirty tables ready at once in
   the garden instead of none, every spot the same. Test:
   `tests19730/earlyready.js` (outside the repo).
+* **Up the stem (v1.144.0)** - `src/game/flowerdye.js`
+  (`GG.FlowerDye`, on `GG.pickTable`, save key and card `flowerdye`):
+  a table with a flower vase, in the garden's 71st table slot. Each day
+  three of eight set-ups (blue, red or green water, plain water, a split
+  stem in blue and yellow, an empty glass, a marked water level, a look
+  after two hours; never all three of the coloured-water ones) show one
+  at a time, each with its own three answers; then the coloured water
+  climbs the stem and the petals take the colour. Eight questions, one a
+  day, and seven facts in the notebook under Plants and fungi. Facts from
+  Oak National Academy (How water is transported in plants; Plants
+  without water), Science Foundation Ireland (How plants drink), Science
+  Buddies (Dyed flowers), Scientific American (Capillary action), Steve
+  Spangler Science (Colourful carnations) and National Geographic Kids
+  (Rainbow flowers). Test: `tests19740/flowerdye.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
