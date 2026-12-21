@@ -6315,8 +6315,14 @@ for(var n in this.callers)this.callers[n].step(d);
 /* ==== src/data/changelog.js ==== */
 (function(GG){
 'use strict';
-GG.VERSION='1.160.0';
+GG.VERSION='1.160.1';
 GG.CHANGELOG=[
+{
+v:'1.160.1',title:'Ready sooner, part five',
+lines:[
+'If you press Play straight away, the tables near the house are ready about a second and a half sooner, and every table in the garden is ready a little sooner too. Every table stands just where it did.'
+]
+},
 {
 v:'1.160.0',title:'Renewable or not?',
 lines:[
@@ -97775,7 +97781,8 @@ lastCamX=cam.x;lastCamY=cam.y;
 GG.World.prewarm(cam,GG.view.w,GG.view.h,pdx,pdy);
 }
 if(!paused&&scene==='world'&&_spare&&GG.prefindStations&&(GG._prefound|0)<GG.STATIONS.length){
-if(++_findT>=(_warmedHere?1:4)){
+var early=GG.prefindEarly&&(GG._prefound|0)<GG.prefindEarly();
+if(++_findT>=(_warmedHere||early?1:4)){
 _findT=0;
 GG.prefindStations();
 if(GG.readyPrefound)GG.readyPrefound();

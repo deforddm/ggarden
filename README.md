@@ -3010,6 +3010,15 @@ checks something happens.
   sources, nonrenewable sources, geothermal, hydropower, wind, biomass,
   coal, oil, natural gas, uranium) and its Energy Explained page on solar.
   Test: `tests20060/renew.js` (outside the repo).
+* **Ready sooner, part five (v1.160.1)** - `src/main.js` (the garden's
+  place-finding on frames with time to spare): while the things to do
+  near the house, up to the soak test (`GG.prefindEarly`), are still to be
+  worked out, one is worked out every frame, not one every fourth frame
+  with the far spots answered ahead between, as none of them looks among
+  those spots. Still one look a frame, in the same order, so every one
+  stands where it did. Pressing Play straight away, the 31 near the house
+  are ready 31 frames into the garden instead of 124, and all 88 by frame
+  166 instead of 185. Test: `tests20070/nearfirst.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

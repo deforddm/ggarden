@@ -1906,7 +1906,15 @@
       /* v1.149.1: once every spot has been answered ahead, there is nothing
          left to do on the frames between, so the next place is worked out
          on every frame with time to spare, not every fourth */
-      if (++_findT >= (_warmedHere ? 1 : 4)) {
+      /* v1.160.1: and the older things to do near the house, up to the
+         soak test (util.js, GG.prefindEarly), do not look among the far
+         spots answered ahead, so they need not wait for them either: if she
+         went into the garden very quickly, those are worked out one a frame
+         first, as on the title, and are there a second or two sooner. Still
+         one look a frame, in the same order, so each stands just where it
+         would have */
+      var early = GG.prefindEarly && (GG._prefound | 0) < GG.prefindEarly();
+      if (++_findT >= (_warmedHere || early ? 1 : 4)) {
         _findT = 0;
         GG.prefindStations();
         if (GG.readyPrefound) GG.readyPrefound();

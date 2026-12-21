@@ -13,9 +13,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.160.0';
+  GG.VERSION = '1.160.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.160.1', title: 'Ready sooner, part five',
+      lines: [
+        'If you press Play straight away, the tables near the house are ready about a second and a half sooner, and every table in the garden is ready a little sooner too. Every table stands just where it did.'
+      ]
+    },
     {
       v: '1.160.0', title: 'Renewable or not?',
       lines: [
