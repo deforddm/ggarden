@@ -2385,7 +2385,7 @@
         'It has a shiny green head, copper wing covers, and little white fuzzy tufts along its sides.',
         'It munches leaves until only the veins are left, like a lacy leaf skeleton. Cherry trees are on its menu.',
         'It spends about ten months of every year underground as a fat white grub, eating grass roots.',
-        'It is not from here. Scientists found it near Pasco in 2023 and have been trapping it ever since to stop it spreading. If you ever see one, a grown-up can report it to the state.'
+        'It is not from here. A trapper found it near Pasco in 2023, and the state put out more traps all around to find out how far it had spread. If you ever see one, a grown-up can report it to the state.'
       ]
     },
     {

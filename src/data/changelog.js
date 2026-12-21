@@ -10,9 +10,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.141.0';
+  GG.VERSION = '1.141.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.141.1', title: 'Facts that stay true',
+      lines: [
+        'A careful read of every fact in the game for words that could go out of date, like \u201chas been doing it since\u201d or \u201cso far\u201d, found four, now put so they stay true: the burrowing owl\u2019s burrows, the Japanese beetle near Pasco, the tench in Lake Washington, and the dog\u2019s play pant.',
+        'A new check reads every sentence in the game for words like these, so more do not creep in.'
+      ]
+    },
     {
       v: '1.141.0', title: 'The blood\u2019s round trip',
       lines: [

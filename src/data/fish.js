@@ -360,7 +360,7 @@
       art: { shape: 'tench', back: '#4a5530', belly: '#c4c47e', fin: '#3a4526', accent: '#2b331c', pattern: 'scales', eyering: '#c8482f' },
       facts: [
         'This one does not belong here. It comes from Europe, and the United States Fish Commission brought it to the Pacific states in 1895 on purpose, as a fish for people to catch.',
-        'Another batch was put on show at the Seattle world’s fair in 1909 and then tipped into a big pond on the university campus. From there it got into Lake Washington and Lake Union, and it has been spreading ever since.',
+        'Another batch was put on show at the Seattle world’s fair in 1909 and then tipped into a big pond on the university campus. From there it got into Lake Washington and Lake Union, and then spread further.',
         'Now it turns up in the lakes and ponds of the Columbia and Spokane river drainages, which is how it comes to be in a slough near here.',
         'It is thick-bodied and dark olive-green with tiny scales, rounded fins, a small red eye and a whisker at each corner of its mouth.',
         'It eats insect larvae and snails off the bottom and stirs the mud up doing it. This is the blackberry lesson again in fish form: brought here on purpose, for good reasons, by people who did not know what would happen.'

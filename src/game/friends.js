@@ -1787,7 +1787,7 @@
       id: 'playbow', name: 'The play bow',
       does: 'drops its front end right down with its bottom in the air',
       why: 'Dogs say “let’s play!” by putting their front end down and their bottom up. It is called a play bow, and every dog in the world understands it — wolves and puppies do it too. It means everything after this is a game.',
-      honest: 'Dogs do not laugh. There is one thing close to it: a soft breathy panting dogs make only while playing, and almost never at any other time. Scientists have only studied sixteen dogs so far, so the garden shows it, and calls it a play pant, not a laugh.'
+      honest: 'Dogs do not laugh. There is one thing close to it: a soft breathy panting dogs make only while playing, and almost never at any other time. A small study of it listened to just sixteen dogs, so the garden shows it, and calls it a play pant, not a laugh.'
     },
     playcall: {
       id: 'playcall', name: 'The play call',

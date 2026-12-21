@@ -2566,6 +2566,13 @@ checks something happens.
   notebook's animals topic. Sources in the file (Oak National Academy KS2
   Function of blood vessels; KidsHealth; NLM Circulation Station).
   `tests19680/bloodtrip.js` (outside the repo).
+* **Facts that stay true (v1.141.1)** - four facts that said something
+  goes on until now put in the past instead, so they cannot go out of date:
+  the burrowing owl (animals.js), the Japanese beetle (bugs.js), the tench
+  (fish.js) and the dog's play pant (friends.js). `tests19690/staytrue.js`
+  (outside the repo, with `staytrue-scan.js`, acorn's tokenizer) reads every
+  string in `src` but the changelog for words like "ever since", "has been
+  doing", "to date" or "studied ... so far".
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

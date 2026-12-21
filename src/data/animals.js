@@ -942,7 +942,7 @@
         'This is the owl with your address written into it. It nests in Benton, Franklin, Grant and western Adams counties, and Benton and Franklin are the Tri-Cities.',
         'It is an owl that lives in a hole in the ground, and it cannot dig the hole. It moves into one a ground squirrel or a badger left behind, and comes back to the same one year after year.',
         'It is out in the daytime, which most owls are not, and it has long legs for an owl and runs after grasshoppers on foot.',
-        'There are fewer of them than there used to be, so people build burrows for them out of buried pipe and boxes — and the owls move in. Washington has been doing it since 2010.',
+        'There are fewer of them than there used to be, so people build burrows for them out of buried pipe and boxes — and the owls move in.',
         'No owl can turn its head all the way round. It goes about two hundred and seventy degrees, and the reason it has to turn its head at all is that its eyes are fixed tubes that cannot move in their sockets.',
         'A burrowing owl really does take small birds, and young ground squirrels out of the burrows it borrows. Not in this garden: it stands up tall on those long legs and watches them instead, because friends never hunt friends.'
       ],
