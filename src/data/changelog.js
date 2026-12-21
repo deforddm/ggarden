@@ -13,9 +13,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.163.1';
+  GG.VERSION = '1.164.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.164.0', title: 'Down through the ocean',
+      lines: [
+        'A new table in the garden: a tall model of the ocean, from the bright water at the top to the black deep.',
+        'Each day three clue cards come up, like the top 200 metres, very faint sunlight, or light that comes only from animals. Say whether it is the sunlight zone, the twilight zone, the midnight zone or the abyss, then watch a little yellow submersible dive down to it.'
+      ]
+    },
     {
       v: '1.163.1', title: 'No bumps after a quick start',
       lines: [

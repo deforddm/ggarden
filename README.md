@@ -3088,6 +3088,17 @@ checks something happens.
   about 14 frames later. If warming ever took more than 600 frames, they go
   back to one look every fourth frame. Test: `tests20130/farwait.js`
   (outside the repo).
+* **Down through the ocean (v1.164.0)** - `src/game/oceanzones.js`
+  (`GG.OceanZones`, on `GG.pickTable`, save key and card `oceanzones`): a
+  tall model of the ocean in the garden's 91st table slot. Twelve clue
+  cards, three each for the sunlight zone, the twilight zone, the midnight
+  zone and the abyss (depths, light, bioluminescence, cold, the sperm whale,
+  the name, the deep-sea floor); each day three, never all one answer. A
+  yellow submersible dives to the zone, turning its lights on as the water
+  darkens, and the zone lights up. Eight questions, one a day, and nine
+  facts in the notebook under Earth and space. Facts from NOAA JetStream,
+  "Layers of the Ocean". Test: `tests20140/oceanzones.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
