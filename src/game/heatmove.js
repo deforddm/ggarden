@@ -116,9 +116,6 @@
     'It is infrared radiation that makes the warm feeling on our bodies.',
     'Dark things like roads soak up the Sun\u2019s energy faster than light-coloured things, and give it off faster too.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('heatmove', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* warm colour from cool (0) to hot (1) */
@@ -287,12 +284,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var HM = GG.HeatMove = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a pot and its spoon, and a little red lamp. Painted once */
-  };
+  var HM = GG.HeatMove = GG.dr.kit('heatmove', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = HM.order, cardOf = HM.cardOf, kindOf = HM.kindOf;
   GG.pickTable(HM, {
     key: 'heatmove', pre: 'hm', per: PER_DAY, order: order, qs: QS, facts: GG.HEATMOVE_FACTS, next: 'nextCard',
     intro: 'Heat moves in three main ways: conduction, convection and radiation.', q: 'How does the heat travel?',

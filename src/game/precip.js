@@ -130,9 +130,6 @@
     'Cut in half, a hailstone can show layers of clear ice and cloudy ice.',
     'Graupel is a frosty kind of snow, made when very cold drops of water freeze loosely onto snow crystals.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('precip', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* white words on a dark band, so they read on snow as well as sky */
@@ -295,13 +292,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var PQ = GG.Precip = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little window on a stand: a cloud on a wire over a tiny puddle and
-       a snowy patch. Painted once */
-  };
+  var PQ = GG.Precip = GG.dr.kit('precip', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = PQ.order, cardOf = PQ.cardOf, kindOf = PQ.kindOf;
   GG.pickTable(PQ, {
     key: 'precip', pre: 'pq', per: PER_DAY, order: order, qs: QS, facts: GG.PRECIP_FACTS, next: 'nextCard',
     intro: 'Water falls from clouds in different ways. Which one comes depends on how warm or cold the air is on the way down, and hail comes from thunderstorms.', q: 'Is it rain, snow, freezing rain or hail?',

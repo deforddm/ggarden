@@ -134,9 +134,6 @@
     'Gas leaving the corona very fast becomes the solar wind, which travels through the solar system.',
     'Never look straight at the Sun without protecting your eyes.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('sunlayers', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -405,12 +402,7 @@
   var effect = GG.dr.keyFx('Which layer is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var SU = GG.SunLayers = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* an orange Sun on a stand, a quarter cut away. Painted once */
-  };
+  var SU = GG.SunLayers = GG.dr.kit('sunlayers', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SU.order, cardOf = SU.cardOf, kindOf = SU.kindOf;
   GG.pickTable(SU, {
     key: 'sunlayers', pre: 'su', per: PER_DAY, order: order, qs: QS, facts: GG.SUN_LAYER_FACTS, next: 'nextCard',
     intro: 'The Sun has layers: the core in the middle, the photosphere we see and the corona, its outer atmosphere.', q: 'Is it the core, the photosphere or the corona?',

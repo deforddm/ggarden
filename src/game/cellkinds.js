@@ -123,9 +123,6 @@
     'A plant cell\u2019s big vacuole holds watery sap. When it is full, the cell is firm; when the plant is short of water, it wilts.',
     'Animal cells have no cell wall, only the membrane round the outside. Each has a centrosome and lysosomes, which most plant cells do not.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('cellkinds', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -385,12 +382,7 @@
   var effect = GG.dr.keyFx('Which cells?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var CK = GG.CellKinds = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little microscope on a stand. Painted once */
-  };
+  var CK = GG.CellKinds = GG.dr.kit('cellkinds', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = CK.order, cardOf = CK.cardOf, kindOf = CK.kindOf;
   GG.pickTable(CK, {
     key: 'cellkinds', pre: 'ck', per: PER_DAY, order: order, qs: QS, facts: GG.CELL_KIND_FACTS, next: 'nextCard',
     intro: 'Every living thing is made of cells. Plant cells and animal cells share some parts, and each has parts of its own.', q: 'Is it in plant cells, animal cells or both kinds?',

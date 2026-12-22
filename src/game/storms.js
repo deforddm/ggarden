@@ -118,9 +118,6 @@
     'The eye in the middle of a hurricane is calm, about 8 to 48 kilometres (5 to 30 miles) across.',
     'A blizzard is strong wind and blowing snow that make it very hard to see, for at least three hours. It needs no new snow: wind picking up fallen snow makes a ground blizzard.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('storms', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function cloud(c, x, y, s, col) {
@@ -380,12 +377,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var SW = GG.Storms = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a toy storm cloud, its lightning bolt, and a snowflake. Painted once */
-  };
+  var SW = GG.Storms = GG.dr.kit('storms', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SW.order, cardOf = SW.cardOf, kindOf = SW.kindOf;
   GG.pickTable(SW, {
     key: 'storms', pre: 'sw', per: PER_DAY, order: order, qs: QS, facts: GG.STORM_FACTS, next: 'nextCard',
     intro: 'Four big kinds of storm: thunderstorms, tornadoes, hurricanes and blizzards.', q: 'Which kind of storm is it?',

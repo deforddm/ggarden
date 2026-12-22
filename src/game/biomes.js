@@ -121,9 +121,6 @@
     'Grasses keep their stems and buds underground, so fire does not easily destroy them.',
     'Temperate grasslands have some of the darkest, richest soils in the world.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('biomes', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 240;
@@ -241,13 +238,7 @@
   var effect = GG.dr.keyFx('Which biome?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var BI = GG.Biomes = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little open wooden box on a stand with three scenes in it: snowy
-       tundra, a pointy evergreen and tall grass. Painted once */
-  };
+  var BI = GG.Biomes = GG.dr.kit('biomes', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = BI.order, cardOf = BI.cardOf, kindOf = BI.kindOf;
   GG.pickTable(BI, {
     key: 'biomes', pre: 'bi', per: PER_DAY, order: order, qs: QS, facts: GG.BIOME_FACTS, next: 'nextCard',
     intro: 'A biome is a big area of the world with its own kind of weather, plants and animals. The tundra is cold and treeless, the taiga is an evergreen forest, and grasslands are covered in grass.', q: 'Is it the tundra, the taiga or a grassland?',

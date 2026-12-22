@@ -139,9 +139,6 @@
     'The wasp spider looks just like a common wasp, which keeps it safe, even though it is not dangerous itself.',
     'At almost 2 cm long, the hornet mimic hoverfly is the largest hoverfly in the UK. It has no sting.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('animalcolours', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -428,13 +425,7 @@
   var effect = GG.dr.keyFx('Why these colours?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var AC = GG.AnimalColours = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a green board on a stand with a ladybird and a striped beetle on
-       it. Painted once */
-  };
+  var AC = GG.AnimalColours = GG.dr.kit('animalcolours', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = AC.order, cardOf = AC.cardOf, kindOf = AC.kindOf;
   GG.pickTable(AC, {
     key: 'animalcolours', pre: 'ac', per: PER_DAY, order: order, qs: QS, facts: GG.ANIMAL_COLOUR_FACTS, next: 'nextCard',
     intro: 'Animals use their colours in different ways: some hide, some warn that they are dangerous, and some harmless ones copy dangerous animals.', q: 'Is it camouflage, warning colours or mimicry?',

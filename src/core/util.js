@@ -1060,6 +1060,15 @@
        a key panel headed title, the card's kind's clue at the bottom and
        its keyRows between. a holds keyRows's numbers after icon, where
        not the usual ones */
+    /* v1.218.1: what 61 tables each wrote for themselves around their
+       cards: finding a card or a kind by its id, the day's cards (picked
+       by their kind, k) and the table itself, with its cards, kinds,
+       questions and timings */
+    kit: function (key, CARDS, KINDS, QS, RUN, HOLD, per) {
+      return { CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: per,
+        order: function () { return GG.dr.dayPick(key, CARDS, per, 'k'); },
+        cardOf: GG.dr.finder(CARDS), kindOf: GG.dr.finder(KINDS, true) };
+    },
     keyFx: function (title, KINDS, icon, a) {
       var kindOf = GG.dr.finder(KINDS, true);
       a = a || [428, 160, 452, 528, 110];

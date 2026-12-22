@@ -142,9 +142,6 @@
     'Mauna Kea rises more than 10,210 metres from its base on the sea floor, the tallest mountain on Earth, though most of it is underwater.',
     'The Hawaiian shield volcanoes, like Mauna Loa, are the largest mountains on Earth. They are built almost entirely of lava flows.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('mountains', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the land ---------- */
   var TOP = 40, BOT = 336, L = 10, R = 410;
@@ -334,13 +331,7 @@
   var effect = GG.dr.keyFx('Which kind?', KINDS, icon, [432, 152, 456, 528, 100]);
 
   /* ------------------------------------------------------------------ */
-  var MN = GG.Mountains = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* three grey-green peaks with snowy tops on a stand, and a bent band
-       of rock across them. Painted once */
-  };
+  var MN = GG.Mountains = GG.dr.kit('mountains', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = MN.order, cardOf = MN.cardOf, kindOf = MN.kindOf;
   GG.pickTable(MN, {
     key: 'mountains', pre: 'mn', per: PER_DAY, order: order, qs: QS, facts: GG.MOUNTAIN_FACTS, next: 'nextCard',
     intro: 'Mountains are made in different ways: plates push together and fold the rock, a block of crust is lifted along a fault, or eruptions build a volcano.', q: 'Is it a fold, a block or a volcanic mountain?',

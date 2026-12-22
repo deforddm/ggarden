@@ -125,9 +125,6 @@
     'A trolley that is pushed and let go of slows down and stops, because its energy is passed to the surroundings.',
     'Energy is measured in joules.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('energystores', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* the picture on the left; the three tanks on the right */
@@ -307,12 +304,7 @@
   var effect = GG.dr.keyFx('Which store?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var ES = GG.EnergyStores = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* three little tanks on a stand, each a different colour. Painted once */
-  };
+  var ES = GG.EnergyStores = GG.dr.kit('energystores', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = ES.order, cardOf = ES.cardOf, kindOf = ES.kindOf;
   GG.pickTable(ES, {
     key: 'energystores', pre: 'es', per: PER_DAY, order: order, qs: QS, facts: GG.ENERGY_STORE_FACTS, next: 'nextCard',
     intro: 'Moving things have energy in a kinetic store. Raised-up things have it in a gravitational store. Stretched or squashed things have it in an elastic store.', q: 'Which store is its energy in: kinetic, gravitational or elastic?',

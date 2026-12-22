@@ -111,9 +111,6 @@
     'The brain turns the signals into the pictures you see, so seeing depends on your brain as much as on your eyes.',
     'The white outer coating of the eye is the sclera, said SKLEH-ruh.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('eyeparts', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var FX = 96, FY = 190, SX = 300, SY = 190, R = 76, IRIS = '#4a82b8', GLOW = '#f0b030';
@@ -202,10 +199,7 @@
   var effect = GG.dr.keyFx('Which part?', KINDS, icon, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var EY = GG.EyeParts = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order
-  };
+  var EY = GG.EyeParts = GG.dr.kit('eyeparts', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = EY.order, cardOf = EY.cardOf, kindOf = EY.kindOf;
   GG.pickTable(EY, {
     key: 'eyeparts', pre: 'ey', per: PER_DAY, order: order, qs: QS, facts: GG.EYE_PART_FACTS, next: 'nextCard',
     intro: 'Light comes into your eye from the front and travels to the back, where your eye turns it into signals for your brain. Each part has its own job.',

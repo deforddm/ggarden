@@ -112,9 +112,6 @@
     'Cartilage covers the ends of the bones at a joint, so they do not rub against each other. Ligaments hold the bones together.',
     'When you were born, the bones of your skull were flexible. Since then they have joined together, so those joints do not move.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('joints', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 296;
@@ -324,13 +321,7 @@
   var effect = GG.dr.keyFx('Which joint?', KINDS, icon, [428, 160, 448, 526, 124]);
 
   /* ------------------------------------------------------------------ */
-  var JT = GG.Joints = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little wooden posing figure on a pole, one arm up, its round
-       joints darker, on a stand. Painted once */
-  };
+  var JT = GG.Joints = GG.dr.kit('joints', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = JT.order, cardOf = JT.cardOf, kindOf = JT.kindOf;
   GG.pickTable(JT, {
     key: 'joints', pre: 'jt', per: PER_DAY, order: order, qs: QS, facts: GG.JOINT_FACTS, next: 'nextCard',
     intro: 'A joint is where two or more bones meet. Hinge joints bend one way, ball-and-socket joints move in many directions, and pivot joints turn.', q: 'Is it a hinge, ball-and-socket or pivot joint?',

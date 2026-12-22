@@ -124,9 +124,6 @@
     'The auditory nerve carries the signals to the brain, which turns them into sounds that we recognise and understand.',
     'The semicircular canals in the inner ear are three tiny connected tubes filled with fluid. They help you keep your balance.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('earparts', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var GLOW = '#f0b030', SKIN = '#eec4a8', EDGE = '#a87a5c', BONE = '#f6f0e2', BEDGE = '#8a7a60', PINK = '#e8a89a';
@@ -254,10 +251,7 @@
   var effect = GG.dr.keyFx('Where is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var EA = GG.EarParts = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order
-  };
+  var EA = GG.EarParts = GG.dr.kit('earparts', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = EA.order, cardOf = EA.cardOf, kindOf = EA.kindOf;
   GG.pickTable(EA, {
     key: 'earparts', pre: 'ea', per: PER_DAY, order: order, qs: QS, facts: GG.EAR_PART_FACTS, next: 'nextCard',
     intro: 'Your ear has three parts. The outer ear catches sounds, the middle ear passes them on with three tiny bones, and the inner ear turns them into signals for your brain and helps you balance.',

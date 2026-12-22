@@ -111,9 +111,6 @@
     'Living things weather rock too. Tree roots, and even mosses, widen cracks as they grow.',
     'Animals that tunnel underground, like moles and prairie dogs, help break apart rock and soil.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('weathering', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 268;
@@ -278,13 +275,7 @@
   var effect = GG.dr.keyFx('Which kind?', KINDS, icon, [432, 152, 456, 530, 100]);
 
   /* ------------------------------------------------------------------ */
-  var WG = GG.Weathering = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a grey boulder with a dark crack, a green patch of moss and a rusty
-       stain, on a stand. Painted once */
-  };
+  var WG = GG.Weathering = GG.dr.kit('weathering', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = WG.order, cardOf = WG.cardOf, kindOf = WG.kindOf;
   GG.pickTable(WG, {
     key: 'weathering', pre: 'wg', per: PER_DAY, order: order, qs: QS, facts: GG.WEATHERING_FACTS, next: 'nextCard',
     intro: 'Weathering wears rock down in three ways: physical weathering breaks it apart, chemical weathering changes what it is made of, and in biological weathering living things do the work.', q: 'Is it physical, chemical or biological weathering?',

@@ -106,9 +106,6 @@
     'Mohs scale is not evenly spaced: diamond, 10, is about four times harder than corundum, 9.',
     'Hard is not the same as tough. Many minerals are hard, but they can still break.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('hardness', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function shade(col, f) {
@@ -247,13 +244,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var MH = GG.Hardness = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little stand with a glass plate leaning at the back and three
-       coloured mineral pieces in front. Painted once */
-  };
+  var MH = GG.Hardness = GG.dr.kit('hardness', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = MH.order, cardOf = MH.cardOf, kindOf = MH.kindOf;
   GG.pickTable(MH, {
     key: 'hardness', pre: 'mh', per: PER_DAY, order: order, qs: QS, facts: GG.HARDNESS_FACTS, next: 'nextCard',
     intro: 'A harder mineral scratches a softer one. A fingernail scratches soft ones, a knife blade scratches medium ones, and hard ones scratch glass.', q: 'Is it soft, medium or hard?',

@@ -109,9 +109,6 @@
     'Grasshoppers, crickets, praying mantises, cockroaches, earwigs and true bugs all have incomplete metamorphosis.',
     'Young dragonflies are nymphs, also called naiads, and they live under water.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('metamorph', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function bug(c, id, x, y, s, t) {
@@ -288,12 +285,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var MM = GG.Metamorph = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a big green leaf on a stand, with a caterpillar crawling up it and an orange butterfly at the tip. Painted once */
-  };
+  var MM = GG.Metamorph = GG.dr.kit('metamorph', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = MM.order, cardOf = MM.cardOf, kindOf = MM.kindOf;
   GG.pickTable(MM, {
     key: 'metamorph', pre: 'mm', per: PER_DAY, order: order, qs: QS, facts: GG.METAMORPH_FACTS, next: 'nextCard',
     intro: 'Insects change as they grow up. Complete metamorphosis has four stages: egg, larva, pupa and adult. Incomplete metamorphosis has three: egg, nymph and adult.', q: 'Which kind of metamorphosis is it?',

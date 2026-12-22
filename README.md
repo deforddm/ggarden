@@ -4425,6 +4425,15 @@ checks something happens.
   Institute on Deafness and Other Communication Disorders ("How Do We
   Hear?") and Nemours KidsHealth ("Your Ears"). Test:
   `tests21240/earparts.js` (outside the repo).
+* **A smaller game, part thirty-nine (v1.218.1)** - `GG.dr.kit(key,
+  CARDS, KINDS, QS, RUN, HOLD, per)` makes a table's object (its cards,
+  kinds, questions, timings and `order`, the day's cards picked by kind
+  `k` with `GG.dr.dayPick`) with `cardOf` and `kindOf` finders on it. 45
+  table files that wrote all of these out word for word now call it
+  (rewritten by `/tmp/xf2181.py`; four with other things on the object or
+  an object made earlier keep their own). Every table's cards for days 1
+  to 90, its garden picture, label, prompts, place and card questions
+  are the same on 1.218.0 and 1.218.1. About 5 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

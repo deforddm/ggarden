@@ -116,9 +116,6 @@
     'Polar deserts get less than 250 mm of rain and snow a year, and their warmest month averages below 10 \u00b0C.',
     'Polar deserts cover nearly 5 million square kilometres of Earth, mostly bare rock or gravel plains.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('deserts', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function sun(c, x, y, r, t) {
@@ -296,12 +293,7 @@
   var effect = GG.dr.keyFx('Which desert?', KINDS, sign, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var DS = GG.Deserts = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a sand dune under a hot sun. Painted once */
-  };
+  var DS = GG.Deserts = GG.dr.kit('deserts', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = DS.order, cardOf = DS.cardOf, kindOf = DS.kindOf;
   GG.pickTable(DS, {
     key: 'deserts', pre: 'ds', per: PER_DAY, order: order, qs: QS, facts: GG.DESERT_FACTS, next: 'nextCard',
     intro: 'Trade wind deserts, rain shadow deserts, coastal deserts and polar deserts are four kinds of desert.', q: 'Which kind of desert is it?',

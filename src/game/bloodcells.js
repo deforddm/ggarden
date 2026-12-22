@@ -135,9 +135,6 @@
     'Blood cells are made in the bone marrow, inside your bones.',
     'Blood is about 7 to 8 per cent of your body\u2019s weight.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('bloodcells', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -401,13 +398,7 @@
   var effect = GG.dr.keyFx('Which one does it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var BC = GG.BloodCells = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a blood cell model on a stand: a big red disc, a white ball and a
-       few purple specks. Painted once */
-  };
+  var BC = GG.BloodCells = GG.dr.kit('bloodcells', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = BC.order, cardOf = BC.cardOf, kindOf = BC.kindOf;
   GG.pickTable(BC, {
     key: 'bloodcells', pre: 'bc', per: PER_DAY, order: order, qs: QS, facts: GG.BLOOD_CELL_FACTS, next: 'nextCard',
     intro: 'Your blood is a liquid called plasma, with red blood cells, white blood cells and platelets floating in it.', q: 'Is it a red cell, a white cell or a platelet?',

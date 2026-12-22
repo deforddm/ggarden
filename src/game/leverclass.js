@@ -136,9 +136,6 @@
     'One calf muscle can lift your whole body\u2019s weight when you stand on tiptoe.',
     'When people draw a lever, the fulcrum is a triangle, the load is a square and the effort is an arrow.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('leverclass', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -433,12 +430,7 @@
   var effect = GG.dr.keyFx('Which class of lever?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var LC = GG.LeverClass = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a toy wheelbarrow on a stand. Painted once */
-  };
+  var LC = GG.LeverClass = GG.dr.kit('leverclass', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = LC.order, cardOf = LC.cardOf, kindOf = LC.kindOf;
   GG.pickTable(LC, {
     key: 'leverclass', pre: 'fc', per: PER_DAY, order: order, qs: QS, facts: GG.LEVER_CLASS_FACTS, next: 'nextCard',
     intro: 'Every lever has a fulcrum it turns on, an effort that pushes or pulls it, and a load it moves. The middle one tells you its class: the fulcrum in the middle is first class, the load second class and the effort third class.', q: 'Is it a first, second or third class lever?',

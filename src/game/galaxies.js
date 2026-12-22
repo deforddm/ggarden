@@ -129,9 +129,6 @@
     'The Large and Small Magellanic Clouds are small irregular galaxies that go round the Milky Way. They can be seen from the Southern Hemisphere.',
     'The Milky Way will bump into the Andromeda galaxy in about five billion years.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('galaxies', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* the same stars every time: a little generator with its own seed */
@@ -345,13 +342,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var GX = GG.Galaxies = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a dark blue board on a stand with a tiny spiral of stars on it.
-       Painted once */
-  };
+  var GX = GG.Galaxies = GG.dr.kit('galaxies', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = GX.order, cardOf = GX.cardOf, kindOf = GX.kindOf;
   GG.pickTable(GX, {
     key: 'galaxies', pre: 'gx', per: PER_DAY, order: order, qs: QS, facts: GG.GALAXY_FACTS, next: 'nextCard',
     intro: 'Galaxies are sorted by their shape. A spiral has arms that curl out like a pinwheel, an elliptical is a smooth round or oval glow, and an irregular has no clear shape.', q: 'Which kind of galaxy is it?',

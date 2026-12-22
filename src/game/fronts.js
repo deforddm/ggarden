@@ -113,9 +113,6 @@
     'An occluded front is usually a sign that its weather system has reached its mature stage.',
     'On weather maps, high pressure is a blue H and low pressure a red L. Air usually flows from high pressure towards low pressure.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('fronts', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* a front along a path of points; kind 'cold', 'warm', 'still' or 'occl';
@@ -283,12 +280,7 @@
   var effect = GG.dr.keyFx('Which front?', KINDS, sign, [430, 156, 456, 530, 106, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var FR = GG.Fronts = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a weather map board: a blue line of triangles and a red line of half circles. Painted once */
-  };
+  var FR = GG.Fronts = GG.dr.kit('fronts', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = FR.order, cardOf = FR.cardOf, kindOf = FR.kindOf;
   GG.pickTable(FR, {
     key: 'fronts', pre: 'fr', per: PER_DAY, order: order, qs: QS, facts: GG.FRONT_FACTS, next: 'nextCard',
     intro: 'Cold fronts, warm fronts, stationary fronts and occluded fronts are four kinds of weather front.', q: 'Which kind of front is it?',

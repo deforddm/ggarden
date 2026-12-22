@@ -124,9 +124,6 @@
     'Tiny living things in the soil make humus, which helps hold the grains of soil together.',
     'Soils form through climate, living things and the shape of the land, and their layers take time to form.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('soillayers', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* specks of grain over a patch, from a fixed pattern */
@@ -336,12 +333,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var SZ = GG.SoilLayers = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a block of ground cut open: grass on top, the layers in stripes below. Painted once */
-  };
+  var SZ = GG.SoilLayers = GG.dr.kit('soillayers', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SZ.order, cardOf = SZ.cardOf, kindOf = SZ.kindOf;
   GG.pickTable(SZ, {
     key: 'soillayers', pre: 'sz', per: PER_DAY, order: order, qs: QS, facts: GG.SOILLAYER_FACTS, next: 'nextCard',
     intro: 'Soil comes in layers. From the top down: the organic layer, topsoil, subsoil, parent material and bedrock.', q: 'Which layer is it?',

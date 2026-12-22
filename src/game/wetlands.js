@@ -109,9 +109,6 @@
     'Fens are peat wetlands fed by groundwater and by water draining from the land around them. They are less acidic than bogs, with more nutrients.',
     'Fens are often covered in grasses, sedges, rushes and wildflowers, like the showy lady\u2019s slipper.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('wetlands', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function cattail(c, x, y, h, t, s) {
@@ -295,12 +292,7 @@
   var effect = GG.dr.keyFx('Which wetland?', KINDS, sign, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'name', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var WT = GG.Wetlands = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a tiny pond and its cattails. Painted once */
-  };
+  var WT = GG.Wetlands = GG.dr.kit('wetlands', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = WT.order, cardOf = WT.cardOf, kindOf = WT.kindOf;
   GG.pickTable(WT, {
     key: 'wetlands', pre: 'wt', per: PER_DAY, order: order, qs: QS, facts: GG.WETLAND_FACTS, next: 'nextCard',
     intro: 'Marshes, swamps, bogs and fens are four kinds of wetland.', q: 'Which kind of wetland is it?',

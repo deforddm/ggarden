@@ -110,9 +110,6 @@
     'Neap tides have the smallest difference between high and low water. They come twice a month too.',
     'Low tide is the best time to explore rock pools, the pockets of seawater left between the rocks.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('tides', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function sun(c, x, y, r) {
@@ -227,13 +224,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var TG = GG.Tides = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little dish of blue water on a stand with a striped post in it,
-       and a pale Moon on a wire above. Painted once */
-  };
+  var TG = GG.Tides = GG.dr.kit('tides', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = TG.order, cardOf = TG.cardOf, kindOf = TG.kindOf;
   GG.pickTable(TG, {
     key: 'tides', pre: 'tg', per: PER_DAY, order: order, qs: QS, facts: GG.TIDE_FACTS, next: 'nextCard',
     intro: 'The Moon and the Sun pull on the ocean. When their pulls add together the tides are big: a spring tide. When they work against each other the tides are small: a neap tide.', q: 'Which tide does it bring?',

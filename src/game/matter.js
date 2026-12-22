@@ -127,9 +127,6 @@
     'Salt stirred into water makes a mixture that looks the same all through. It is called a solution.',
     'Granite is a rock made of the minerals quartz, feldspar and mica, mixed in different amounts.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('matter', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -370,12 +367,7 @@
   var effect = GG.dr.keyFx('What is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var XM = GG.Matter = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a round magnifier window on a stand. Painted once */
-  };
+  var XM = GG.Matter = GG.dr.kit('matter', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = XM.order, cardOf = XM.cardOf, kindOf = XM.kindOf;
   GG.pickTable(XM, {
     key: 'matter', pre: 'xm', per: PER_DAY, order: order, qs: QS, facts: GG.MATTER_FACTS, next: 'nextCard',
     intro: 'An element is made of only one kind of atom. A compound is different elements joined together. A mixture is things mixed together but not joined.', q: 'Is it an element, a compound or a mixture?',

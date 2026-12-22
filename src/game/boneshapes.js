@@ -111,9 +111,6 @@
     'Irregular bones have no simple shape. Your vertebrae are irregular, and they protect your spinal cord.',
     'A sesamoid bone is small and round, and sits inside a tendon. Your kneecaps are sesamoid bones.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('boneshapes', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var PX0 = 22, PX1 = 182, PY0 = 56, PY1 = 300, PMX = 102, PMY = 178;
@@ -241,12 +238,7 @@
   var effect = GG.dr.keyFx('Which shape?', KINDS, icon, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var BO = GG.BoneShapes = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little board on a stand with a bone on it. Painted once */
-  };
+  var BO = GG.BoneShapes = GG.dr.kit('boneshapes', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = BO.order, cardOf = BO.cardOf, kindOf = BO.kindOf;
   GG.pickTable(BO, {
     key: 'boneshapes', pre: 'bo', per: PER_DAY, order: order, qs: QS, facts: GG.BONE_SHAPE_FACTS, next: 'nextCard',
     intro: 'Bones come in different shapes. Long bones are longer than they are wide. Short bones are like little cubes. Flat bones are thin and curved. Irregular bones have no simple shape.',

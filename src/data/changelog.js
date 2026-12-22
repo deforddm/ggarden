@@ -25,9 +25,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.218.0';
+  GG.VERSION = '1.218.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.218.1', title: 'A smaller game, part thirty-nine',
+      lines: [
+        'Forty-five tables each wrote out the same few lines to find a card or a kind by its name, to pick the day\u2019s three cards, and to keep their cards, kinds and questions together. Now each gives just its own name and lists, and one shared piece does the rest.',
+        'Every table picks the very same cards each day as before, and the one-file copy of the game is about 5 KB smaller.'
+      ]
+    },
     {
       v: '1.218.0', title: 'Outer, middle or inner ear?',
       lines: [

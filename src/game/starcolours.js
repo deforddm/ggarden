@@ -114,9 +114,6 @@
     'Red dwarfs and red giants often look more orange than red.',
     'A star that gives off a mix of all the colours of light usually looks white or yellow.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('starcolours', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function rng(seed) {
@@ -219,13 +216,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var KC = GG.StarColours = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a dark round globe on a brass pole, with three tiny stars in it,
-       red, yellow and blue. Painted once */
-  };
+  var KC = GG.StarColours = GG.dr.kit('starcolours', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = KC.order, cardOf = KC.cardOf, kindOf = KC.kindOf;
   GG.pickTable(KC, {
     key: 'starcolours', pre: 'kc', per: PER_DAY, order: order, qs: QS, facts: GG.STARCOLOUR_FACTS, next: 'nextCard',
     intro: 'Stars come in different colours, and the colour tells how hot a star is: blue stars are the hottest, red stars the coolest, and yellow stars like our Sun are in between.', q: 'Is it a red, a yellow or a blue star?',

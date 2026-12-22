@@ -110,9 +110,6 @@
     'An earwig\u2019s pincers are a pair of hard feelers called cerci, at the end of its abdomen. It uses them to defend itself and to fold its wings.',
     'A caterpillar\u2019s stubby, fleshy prolegs grow on its abdomen. Its six true legs are on its thorax.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('bugparts', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -253,13 +250,7 @@
   var effect = GG.dr.keyFx('Which part is it on?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var BP = GG.BugParts = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a wooden insect on a stand, its head, thorax and abdomen painted in
-       three colours. Painted once */
-  };
+  var BP = GG.BugParts = GG.dr.kit('bugparts', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = BP.order, cardOf = BP.cardOf, kindOf = BP.kindOf;
   GG.pickTable(BP, {
     key: 'bugparts', pre: 'bp', per: PER_DAY, order: order, qs: QS, facts: GG.INSECT_PART_FACTS, next: 'nextCard',
     intro: 'An insect\u2019s body has three main parts: the head at the front, the thorax in the middle and the abdomen at the back.', q: 'Is it on the head, the thorax or the abdomen?',

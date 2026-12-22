@@ -128,9 +128,6 @@
     'Along the San Andreas Fault, the Pacific Plate has been grinding past the North American Plate for about 10 million years.',
     'In the 1906 San Francisco earthquake, the ground slid sideways and moved a fence at Point Reyes by 5 metres.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('plateedges', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function shape(c, pts, col, line) {
@@ -398,12 +395,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var PE = GG.PlateEdges = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with two pieces of crust and a red glowing crack between them, under a strip of sea. Painted once */
-  };
+  var PE = GG.PlateEdges = GG.dr.kit('plateedges', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = PE.order, cardOf = PE.cardOf, kindOf = PE.kindOf;
   GG.pickTable(PE, {
     key: 'plateedges', pre: 'pe', per: PER_DAY, order: order, qs: QS, facts: GG.PLATEEDGE_FACTS, next: 'nextCard',
     intro: 'Earth\u2019s outer shell is broken into huge plates. Where two plates meet, they pull apart, push together or slide past each other.', q: 'Which kind of plate boundary is it?',

@@ -115,9 +115,6 @@
     'There is not an eclipse every month, because the Moon\u2019s path around Earth is tilted compared with Earth\u2019s path around the Sun.',
     'A total solar eclipse happens about every year and a half somewhere on Earth, but any one spot sees a total solar eclipse only about once every 375 years on average.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('eclipses', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function stars(c, a) {
@@ -292,12 +289,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var EC = GG.Eclipses = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with three balls on wires in a row: a yellow Sun, a small grey Moon and a blue and green Earth. Painted once */
-  };
+  var EC = GG.Eclipses = GG.dr.kit('eclipses', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = EC.order, cardOf = EC.cardOf, kindOf = EC.kindOf;
   GG.pickTable(EC, {
     key: 'eclipses', pre: 'ec', per: PER_DAY, order: order, qs: QS, facts: GG.ECLIPSE_FACTS, next: 'nextCard',
     intro: 'In a solar eclipse the Moon gets in the way of the Sun. In a lunar eclipse Earth gets in the way of the sunlight on the Moon.', q: 'Which kind of eclipse is it?',

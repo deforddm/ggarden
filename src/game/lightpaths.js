@@ -123,9 +123,6 @@
     'A dark shirt absorbs more sunshine than a light one, so you get warmer in it.',
     'White sea ice reflects sunshine back out to space, while the dark ocean absorbs it.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('lightpaths', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -327,13 +324,7 @@
   var effect = GG.dr.keyFx('What does light do?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var LP = GG.LightPaths = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a light bench on a stand: a little torch shining at a mirror, a
-       glass block and a black block. Painted once */
-  };
+  var LP = GG.LightPaths = GG.dr.kit('lightpaths', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = LP.order, cardOf = LP.cardOf, kindOf = LP.kindOf;
   GG.pickTable(LP, {
     key: 'lightpaths', pre: 'lp', per: PER_DAY, order: order, qs: QS, facts: GG.LIGHT_PATH_FACTS, next: 'nextCard',
     intro: 'When light meets something, it can reflect (bounce off), refract (bend as it goes through) or be absorbed (soak in).', q: 'Does the light mostly reflect, refract or get absorbed?',

@@ -115,9 +115,6 @@
     'Dark meteorites are easy to spot on the frozen plains of Antarctica and in sandy deserts.',
     'Meteor Crater in Arizona is about 1 kilometre across. It was made by a lump of iron and nickel about 50 metres wide.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('meteors', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -235,13 +232,7 @@
   var effect = GG.dr.keyFx('Where is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var ME = GG.Meteors = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a dark, pitted rock on a little cushion under a glass dome, on a
-       stand, with a gold streak on its sign. Painted once */
-  };
+  var ME = GG.Meteors = GG.dr.kit('meteors', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = ME.order, cardOf = ME.cardOf, kindOf = ME.kindOf;
   GG.pickTable(ME, {
     key: 'meteors', pre: 'me', per: PER_DAY, order: order, qs: QS, facts: GG.SPACE_ROCK_FACTS, next: 'nextCard',
     intro: 'A space rock has a different name in each place: in space it is a meteoroid, burning up in the air it is a meteor, and on the ground it is a meteorite.', q: 'Is it a meteoroid, a meteor or a meteorite?',

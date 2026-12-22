@@ -127,9 +127,6 @@
     'Surface waves usually make the biggest shaking, the kind that can make buildings fall.',
     'There are two kinds of surface wave. Love waves shake the ground from side to side, and Rayleigh waves roll it along like waves on water.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('quakewaves', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -414,13 +411,7 @@
   var effect = GG.dr.keyFx('How does it shake?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var QW = GG.QuakeWaves = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little box on a stand with a drum of paper turning under a pen,
-       a zigzag line drawn on it. Painted once */
-  };
+  var QW = GG.QuakeWaves = GG.dr.kit('quakewaves', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = QW.order, cardOf = QW.cardOf, kindOf = QW.kindOf;
   GG.pickTable(QW, {
     key: 'quakewaves', pre: 'qk', per: PER_DAY, order: order, qs: QS, facts: GG.QUAKE_WAVE_FACTS, next: 'nextCard',
     intro: 'An earthquake sends out three kinds of wave: P waves push and pull, S waves shake across, and surface waves roll along the top of the ground.', q: 'Is it a P wave, an S wave or a surface wave?',

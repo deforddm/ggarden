@@ -117,9 +117,6 @@
     'High sounds and low sounds travel at the same speed.',
     'A healthy coral reef is full of the grunts and chirps of fish, and young corals can hear them.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('soundmedia', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var PX0 = 22, PX1 = 182, PY0 = 56, PY1 = 300, PMX = 102;
@@ -291,12 +288,7 @@
   var effect = GG.dr.keyFx('Through what?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var SM = GG.SoundMedia = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* three little lanes of dots on a stand. Painted once */
-  };
+  var SM = GG.SoundMedia = GG.dr.kit('soundmedia', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SM.order, cardOf = SM.cardOf, kindOf = SM.kindOf;
   GG.pickTable(SM, {
     key: 'soundmedia', pre: 'md', per: PER_DAY, order: order, qs: QS, facts: GG.SOUND_MEDIUM_FACTS, next: 'nextCard',
     intro: 'Sound travels as vibrations, passed along from particle to particle. To reach your ear it needs something to travel through: a solid, a liquid or a gas.',

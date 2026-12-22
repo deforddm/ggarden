@@ -122,9 +122,6 @@
     'Some plants that are perennials in warm, tropical places are grown as annuals where the winters are cold.',
     'Yarrow, daylilies and daisies are perennials that can flower for several months of the year.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('plantlives', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -312,12 +309,7 @@
   var effect = GG.dr.keyFx('How long does it live?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var PV = GG.PlantLives = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a plant calendar on a stand: three rows of little pots. Painted once */
-  };
+  var PV = GG.PlantLives = GG.dr.kit('plantlives', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = PV.order, cardOf = PV.cardOf, kindOf = PV.kindOf;
   GG.pickTable(PV, {
     key: 'plantlives', pre: 'py', per: PER_DAY, order: order, qs: QS, facts: GG.PLANT_LIFE_FACTS, next: 'nextCard',
     intro: 'An annual lives for one year. A biennial lives for two years and flowers in the second. A perennial lives for many years.', q: 'Is it an annual, a biennial or a perennial?',

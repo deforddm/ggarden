@@ -110,9 +110,6 @@
     'If a volcanic island with a fringing reef slowly sinks, the reef becomes a barrier reef. When the island sinks right under the sea, a ring of coral is left: an atoll.',
     'Atolls are usually round or oval, with a lagoon in the middle. An atoll can take as long as 30 million years to form.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('reefs', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var SEA = '#2a7ab8', SHALLOW = '#5ac0d8', CORAL = '#f08a7a', SAND = '#f0dca0', GREEN = '#5aa04a';
@@ -270,12 +267,7 @@
   var effect = GG.dr.keyFx('Which reef?', KINDS, sign, [430, 156, 458, 530, 104, [150, 62, 56, 15, 'name', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var RF = GG.Reefs = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a blue dish, a tiny island and a pink ring of coral. Painted once */
-  };
+  var RF = GG.Reefs = GG.dr.kit('reefs', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = RF.order, cardOf = RF.cardOf, kindOf = RF.kindOf;
   GG.pickTable(RF, {
     key: 'reefs', pre: 'rz', per: PER_DAY, order: order, qs: QS, facts: GG.REEF_FACTS, next: 'nextCard',
     intro: 'The three main kinds of coral reef are fringing reefs, barrier reefs and atolls.', q: 'Which kind of reef is it?',

@@ -113,9 +113,6 @@
     'Tree frogs do well in the damp air of the understorey, which keeps their skin moist.',
     'The forest floor is the darkest layer. Fallen leaves decay quickly there: termites, slugs, worms and fungi turn them into nutrients for the trees\u2019 shallow roots.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('rainlayers', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* a leaf from (x,y), len long and w wide, pointing at angle a */
@@ -355,12 +352,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var RL = GG.RainLayers = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with a model rainforest: low treetops and one tall tree. Painted once */
-  };
+  var RL = GG.RainLayers = GG.dr.kit('rainlayers', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = RL.order, cardOf = RL.cardOf, kindOf = RL.kindOf;
   GG.pickTable(RL, {
     key: 'rainlayers', pre: 'rl', per: PER_DAY, order: order, qs: QS, facts: GG.RAINLAYER_FACTS, next: 'nextCard',
     intro: 'A rainforest has four layers: the emergent layer, the canopy, the understorey and the forest floor.', q: 'Which layer is it?',

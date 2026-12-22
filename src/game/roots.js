@@ -118,9 +118,6 @@
     'An orchid growing on a tree has aerial roots with a spongy skin that soaks up moisture.',
     'A banyan tree starts life high in the branches of another tree. Its aerial roots grow down to the ground and help hold it up.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('roots', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 196;
@@ -309,13 +306,7 @@
   var effect = GG.dr.keyFx('Which roots?', KINDS, icon, [432, 152, 458, 528, 100]);
 
   /* ------------------------------------------------------------------ */
-  var RO = GG.Roots = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a clear box of brown soil on a stand, a green sprout on top and pale
-       roots showing through the side. Painted once */
-  };
+  var RO = GG.Roots = GG.dr.kit('roots', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = RO.order, cardOf = RO.cardOf, kindOf = RO.kindOf;
   GG.pickTable(RO, {
     key: 'roots', pre: 'ro', per: PER_DAY, order: order, qs: QS, facts: GG.ROOT_FACTS, next: 'nextCard',
     intro: 'Roots come in different shapes: a taproot is one main root growing down, fibrous roots are a web of thin roots, and aerial roots grow above the ground.', q: 'Is it a taproot, fibrous roots or aerial roots?',

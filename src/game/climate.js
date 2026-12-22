@@ -117,9 +117,6 @@
     'NOAA works out 30-year averages called Climate Normals and updates them every 10 years. Farmers and gardeners use them, like the usual dates of the first and last freeze, to plan what to grow.',
     'In the northeast of the United States, January is usually cold and snowy, and in the south, July is usually hot and humid. That is their climate.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('climate', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 236;
@@ -291,13 +288,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var CV = GG.Climate = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a calendar page on a little easel, with a sun and a rain cloud on
-       it. Painted once */
-  };
+  var CV = GG.Climate = GG.dr.kit('climate', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = CV.order, cardOf = CV.cardOf, kindOf = CV.kindOf;
   GG.pickTable(CV, {
     key: 'climate', pre: 'cv', per: PER_DAY, order: order, qs: QS, facts: GG.CLIMATE_FACTS, next: 'nextCard',
     choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },

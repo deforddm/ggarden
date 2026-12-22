@@ -116,9 +116,6 @@
     'Piedmont glaciers form when valley glaciers flow out onto flat plains and spread out into fan-shaped lobes. Alaska\u2019s Malaspina Glacier is about 48 kilometres wide.',
     'A hanging glacier starts high on the wall of a valley and comes only part of the way down. Its ice and snow reach the valley floor as avalanches and icefalls.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('glaciers', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   /* a mountain with a snowy top */
@@ -311,12 +308,7 @@
   var effect = GG.dr.keyFx('Which glacier?', KINDS, sign, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
-  var GC = GG.Glaciers = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little table with two snowy peaks and a tongue of ice between them. Painted once */
-  };
+  var GC = GG.Glaciers = GG.dr.kit('glaciers', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = GC.order, cardOf = GC.cardOf, kindOf = GC.kindOf;
   GG.pickTable(GC, {
     key: 'glaciers', pre: 'gc', per: PER_DAY, order: order, qs: QS, facts: GG.GLACIER_FACTS, next: 'nextCard',
     intro: 'Ice sheets, valley glaciers, tidewater glaciers and piedmont glaciers are four kinds of glacier.', q: 'Which kind of glacier is it?',

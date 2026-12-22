@@ -121,9 +121,6 @@
     'The brain stem runs things that happen without you thinking, like breathing, your heartbeat and blinking.',
     'A grown-up\u2019s brain weighs about 1.4 kilograms, which is about 3 pounds.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('brainparts', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -330,12 +327,7 @@
   var effect = GG.dr.keyFx('Which part does it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var BS = GG.BrainParts = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a pink brain model on a stand. Painted once */
-  };
+  var BS = GG.BrainParts = GG.dr.kit('brainparts', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = BS.order, cardOf = BS.cardOf, kindOf = BS.kindOf;
   GG.pickTable(BS, {
     key: 'brainparts', pre: 'bs', per: PER_DAY, order: order, qs: QS, facts: GG.BRAIN_PART_FACTS, next: 'nextCard',
     intro: 'Three big parts of your brain are the cerebrum on top, the cerebellum at the back and the brain stem below.', q: 'Is it the cerebrum, the cerebellum or the brain stem?',

@@ -134,9 +134,6 @@
     'Scots pine needles grow in pairs, and juniper needles grow in threes around the twig.',
     'Young holly plants have prickly leaves, but leaves on older trees and high up are more likely to be smooth.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('leaftypes', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -327,13 +324,7 @@
   var effect = GG.dr.keyFx('Which kind of leaf?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var LK = GG.LeafTypes = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a leaf sorting board on a stand, with a leaf, a sprig of leaflets
-       and a tuft of needles pinned to it. Painted once */
-  };
+  var LK = GG.LeafTypes = GG.dr.kit('leaftypes', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = LK.order, cardOf = LK.cardOf, kindOf = LK.kindOf;
   GG.pickTable(LK, {
     key: 'leaftypes', pre: 'lk', per: PER_DAY, order: order, qs: QS, facts: GG.LEAF_TYPE_FACTS, next: 'nextCard',
     intro: 'A simple leaf is one whole blade. A compound leaf is split into smaller leaflets on one stalk. Conifers have needles.', q: 'Is it a simple leaf, a compound leaf or needles?',

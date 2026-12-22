@@ -117,9 +117,6 @@
     'Strings of party lights are often partly series, so one blown bulb can make part of the string go dark.',
     'Each branch of a parallel circuit gets the same voltage from the battery.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('seriesparallel', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -372,13 +369,7 @@
   var effect = GG.dr.keyFx('How is it wired?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var SP = GG.SeriesParallel = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a pale board on a stand with a little loop of wire and two bulbs.
-       Painted once */
-  };
+  var SP = GG.SeriesParallel = GG.dr.kit('seriesparallel', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SP.order, cardOf = SP.cardOf, kindOf = SP.kindOf;
   GG.pickTable(SP, {
     key: 'seriesparallel', pre: 'sp', per: PER_DAY, order: order, qs: QS, facts: GG.SERIES_PARALLEL_FACTS, next: 'nextCard',
     intro: 'In a series circuit everything is in one single loop. In a parallel circuit the wires split into branches.', q: 'Is it series or parallel?',

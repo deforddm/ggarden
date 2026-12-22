@@ -137,9 +137,6 @@
     'At first quarter the Moon is a quarter of the way through its monthly journey, and we see half of its lit side.',
     'In the Northern Hemisphere, a waxing crescent is a thin curve of light on the right, and a waning crescent is on the left.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('moonphases', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function stars(c, a) {
@@ -289,13 +286,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var MP = GG.MoonPhases = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little dark blue board on a stand with a crescent, a half and a
-       full Moon in a row. Painted once */
-  };
+  var MP = GG.MoonPhases = GG.dr.kit('moonphases', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = MP.order, cardOf = MP.cardOf, kindOf = MP.kindOf;
   GG.pickTable(MP, {
     key: 'moonphases', pre: 'mp', per: PER_DAY, order: order, qs: QS, facts: GG.MOONPHASE_FACTS, next: 'nextCard',
     intro: 'The Sun always lights half of the Moon. As the Moon goes round Earth, we see more or less of that sunny half.', q: 'Which phase of the Moon is it?',

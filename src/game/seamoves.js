@@ -127,9 +127,6 @@
     'Currents carry warm water from the Equator and cold water from the poles. The warm Gulf Stream gives Bergen in Norway milder winters than New York.',
     'A rip current is a strong, narrow current flowing away from the shore. It carries swimmers out like a treadmill, but it does not pull them under.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('seamoves', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336;
@@ -341,13 +338,7 @@
   var effect = GG.dr.keyFx('How does it move?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
-  var SM = GG.SeaMoves = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little glass tank on a stand, blue water inside with a wave
-       curling along the top. Painted once */
-  };
+  var SM = GG.SeaMoves = GG.dr.kit('seamoves', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SM.order, cardOf = SM.cardOf, kindOf = SM.kindOf;
   GG.pickTable(SM, {
     key: 'seamoves', pre: 'wv', per: PER_DAY, order: order, qs: QS, facts: GG.SEA_MOVE_FACTS, next: 'nextCard',
     intro: 'Seawater moves in three main ways: waves ripple across the top, tides rise and fall, and currents carry water from place to place.', q: 'Is it a wave, a tide or a current?',

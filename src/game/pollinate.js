@@ -116,9 +116,6 @@
     'Hummingbirds push their long bills deep into flowers and come out with their faces dusted in pollen.',
     'Bat flowers open at night and are large and pale, with a fruity smell. Bananas, mangoes and the saguaro cactus depend on bats.'
   ];
-  var cardOf = GG.dr.finder(CARDS);
-  var kindOf = GG.dr.finder(KINDS, true);
-  function order() { return GG.dr.dayPick('pollinate', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
   function sky(c, night) {
@@ -326,13 +323,7 @@
   }
 
   /* ------------------------------------------------------------------ */
-  var PO = GG.Pollinate = {
-    CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
-    order: order,
-    /* ---------- in the world ---------- */
-    /* a little box of earth on a stand, with a red tube flower, a yellow
-       flower and a tuft of grass. Painted once */
-  };
+  var PO = GG.Pollinate = GG.dr.kit('pollinate', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = PO.order, cardOf = PO.cardOf, kindOf = PO.kindOf;
   GG.pickTable(PO, {
     key: 'pollinate', pre: 'po', per: PER_DAY, order: order, qs: QS, facts: GG.POLLINATE_FACTS, next: 'nextCard',
     intro: 'Pollen is carried from flower to flower. The shape, colour and smell of a flower give clues to what carries it.', q: 'What carries its pollen?',
