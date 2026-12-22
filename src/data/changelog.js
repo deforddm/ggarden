@@ -23,9 +23,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.214.1';
+  GG.VERSION = '1.215.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.215.0', title: 'Long, short, flat or irregular?',
+      lines: [
+        'A new table in the garden: a bone board, with a little skeleton beside a close-up of one bone.',
+        'Each day three cards come up, like the thigh bone, the wrist bones, a shoulder blade or a vertebra. Look at its shape in the close-up and say whether it is a long bone, a short bone, a flat bone or an irregular bone. Then that bone glows on the skeleton.',
+        'There is a question a day after the cards, and ten facts in the notebook under Your body, from OpenStax Anatomy and Physiology.'
+      ]
+    },
     {
       v: '1.214.1', title: 'A smaller game, part thirty-five',
       lines: [

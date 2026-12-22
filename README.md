@@ -4333,6 +4333,22 @@ checks something happens.
   every table's label, both prompts, its spot and every card's ask for
   n = 1 to 3 is the same, line for line, on 1.214.0 and 1.214.1. About
   15 KB smaller.
+* **Long, short, flat or irregular? (v1.215.0)** -
+  `src/game/boneshapes.js` (`GG.BoneShapes`, key `boneshapes`, prefix
+  `bo`), the garden's 142nd table slot. Twelve cards: long bones (the
+  femur, humerus, tibia and finger phalanges), short bones (the carpals
+  and tarsals, the only short bones), flat bones (the skull, a shoulder
+  blade, the sternum, the ribs) and irregular bones (a vertebra, the
+  face bones with sinuses); each day three, never all one answer, with
+  the four kinds as half-width buttons. A close-up of the bone's shape
+  on the left and a small skeleton on the right, where the bone glows
+  once she answers. Eight questions, one a day, and ten facts in the
+  notebook under Your body. Facts from OpenStax Anatomy and Physiology
+  2e (6.2 "Bone Classification"). It is the first table written with
+  1.214.1's `label`, `prompt`, `spot`, `intro` and `q`. The skeleton is
+  painted once with `GG.dr.still` (about 3.7 to 1.2 ms a frame) and only
+  the glowing part is drawn again over it. Test:
+  `tests21180/boneshapes.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
