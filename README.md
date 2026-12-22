@@ -4569,6 +4569,27 @@ checks something happens.
   and in three worlds with a fifth of the props taken away and 400 more
   put in at random (`/tmp/sz/spotall.js`). What's new keeps only the
   names of 1.217 and 1.218. About 27 KB smaller.
+* **Equilateral, isosceles or scalene? (v1.223.0)** -
+  `src/game/triangles.js` (`GG.Triangles`, key `triangles`, prefix
+  `tt`), the garden's 150th table slot and the first to find its spot in
+  pass 7 of `GG.tableSpot` (so `GG.spotAll` becomes 7 and the title works
+  out the rings of pass 7 ahead). Twelve cards, four of each: equilateral
+  (three 4 cm sides, three 60 degree angles, a US yield sign, three equal
+  straws), isosceles (sides 5, 5 and 6 cm, angles 70, 70 and 40, a 45
+  degree set square, a pointed roof) and scalene (sides 3, 4 and 5 cm, a
+  30 degree set square, a sail, angles 40, 60 and 80); each day three,
+  never all one answer. Each card's triangle is its three sides `s`
+  (`tri` makes its corners, `fit` sizes them); on the left it is drawn
+  on squared paper with its sides or angles measured, or as the thing
+  (`THINGS`), painted once with `GG.dr.still`; on the right a dark board
+  (its dots painted once too) draws it big, and once she answers marks each side and the angle
+  opposite it with a colour and a number of ticks or arcs shared by
+  equal ones (`groups`), and each angle's size. Eight questions, one a
+  day, and ten facts in the notebook under Forces and magnets (beside
+  the bridges; every page must be in a topic of three or more). Facts
+  from OpenStax Contemporary Mathematics 10.3, CK-12 Geometry 4.4
+  (LibreTexts K12) and the US Manual on Uniform Traffic Control Devices
+  section 2B.08. Test: `tests21340/triangles.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

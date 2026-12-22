@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.222.1';
+  GG.VERSION = '1.223.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.223.0', title: 'Equilateral, isosceles or scalene?',
+      lines: [
+        'A new table in the garden: a triangle board, with a triangle on one side, drawn on squared paper or shaped like a thing, and the same triangle drawn big on a dark board on the other.',
+        'Each day three cards come up, like three 4 cm sides, angles of 70\u00b0, 70\u00b0 and 40\u00b0, a yield sign, a set square or a boat\u2019s sail. Say whether it is an equilateral, an isosceles or a scalene triangle. Then the board marks its equal sides and angles in matching colours, and shows how big each angle is.',
+        'There is a question a day after the cards, and ten facts in the notebook under Forces and magnets, beside the bridges, from OpenStax Contemporary Mathematics, a CK-12 geometry book and the US manual for road signs.'
+      ]
+    },
     {
       v: '1.222.1', title: 'A smaller game, part forty',
       lines: [
