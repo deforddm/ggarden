@@ -5,6 +5,38 @@
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var $ = GG.$;
 
+  /* v1.185.1: the Decoration Box drew all of its 134 little pictures
+     before it showed anything, and drew every one of them again after
+     each thing she bought. Now each picture is kept while the box is open
+     (a purchase only changes the words under it, so the pictures stay),
+     the first ones are drawn at once and the rest a few at a time over the
+     next frames, at most twelve or about 6 ms of drawing in a frame. They
+     are all let go when the box closes, as before. */
+  var PICS = {}, JOBS = [], raf = 0, FIRST = 16;
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function picture(key, draw) {
+    var cv = PICS[key];
+    if (cv && cv.width > 1) return cv;
+    cv = GG.el('canvas'); cv.width = 176; cv.height = 112; cv.style.height = '56px';
+    PICS[key] = cv; JOBS.push([cv, draw]);
+    return cv;
+  }
+  function drawOne(J) {
+    var c = J[0].getContext('2d');
+    c.save(); c.scale(2, 2); J[1](c); c.restore();
+  }
+  function work(budget) {
+    var t0 = now(), n = 0;
+    while (JOBS.length && n < 12 && now() - t0 < budget) { drawOne(JOBS.shift()); n++; }
+    if (JOBS.length && !raf && window.requestAnimationFrame) raf = window.requestAnimationFrame(function () { raf = 0; work(6); });
+    else if (JOBS.length && !window.requestAnimationFrame) while (JOBS.length) drawOne(JOBS.shift());
+  }
+  if (GG.UI && GG.UI.whenFreed) GG.UI.whenFreed['screen-shop'] = function () {
+    PICS = {}; JOBS = [];
+    if (raf && window.cancelAnimationFrame) window.cancelAnimationFrame(raf);
+    raf = 0;
+  };
+
   var Shop = GG.Shop = {
     open: function () { GG.UI.open('screen-shop'); this.refresh(); },
 
@@ -30,11 +62,10 @@
         var owned = d.unlockedDecor.indexOf(dec.id) >= 0;
         var fruitDef = dec.fruit && GG.FRUIT_BY_ID ? GG.FRUIT_BY_ID[dec.fruit] : null;
         var el = GG.el('div', 'shopitem' + (owned ? ' owned' : ''));
-        var cv = GG.el('canvas'); cv.width = 176; cv.height = 112; cv.style.height = '56px';
-        var c = cv.getContext('2d'); c.scale(2, 2);
-        var fn = GG.DecorArt[dec.id];
-        if (fn) {
-          if (!owned && fruitDef) {
+        var fn = GG.DecorArt[dec.id], dark = !owned && !!fruitDef;
+        el.appendChild(picture(dec.id + (dark ? '|dark' : ''), function (c) {
+          if (!fn) return;
+          if (dark) {
             /* a shadow of the thing she has not found yet */
             c.save();
             fn(c, 44, 50, 0.9, 1);
@@ -45,8 +76,7 @@
           } else {
             fn(c, 44, 50, 0.9, 1);
           }
-        }
-        el.appendChild(cv);
+        }));
         el.appendChild(GG.el('div', 'nm', (!owned && fruitDef) ? '???' : dec.name));
         el.appendChild(GG.el('div', 'price', owned ? 'owned'
           : (fruitDef ? 'pick one' : '✦ ' + dec.price)));
@@ -77,8 +107,7 @@
         var key = 'bg_' + bg.id;
         var owned = bg.price === 0 || d.unlockedDecor.indexOf(key) >= 0;
         var el = GG.el('div', 'shopitem' + (owned ? ' owned' : ''));
-        var cv = GG.el('canvas'); cv.width = 176; cv.height = 112; cv.style.height = '56px';
-        var c = cv.getContext('2d'); c.scale(2, 2);
+        el.appendChild(picture('bg|' + bg.id, function (c) {
         if (bg.kind === 'water') {
           var wg = c.createLinearGradient(0, 0, 0, 56);
           wg.addColorStop(0, bg.sky); wg.addColorStop(1, bg.deep);
@@ -107,7 +136,7 @@
           pen(c, 0, 49); c.quadraticCurveTo(44, 43, 88, 49);
           c.lineTo(88, 56); c.lineTo(0, 56); shut(c);
         }
-        el.appendChild(cv);
+        }));
         el.appendChild(GG.el('div', 'nm', bg.name));
         el.appendChild(GG.el('div', 'price', owned ? 'owned' : '✦ ' + bg.price));
         el.addEventListener('click', function () {
@@ -121,6 +150,9 @@
         bgs.appendChild(el);
         });
       });
+      /* the first pictures now, the rest over the next frames */
+      for (var f = 0; f < FIRST && JOBS.length; f++) drawOne(JOBS.shift());
+      work(4);
     }
   };
 })(window.GG = window.GG || {});

@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.185.0';
+  GG.VERSION = '1.185.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.185.1', title: 'The Decoration Box opens sooner',
+      lines: [
+        'The Decoration Box drew all 134 of its little pictures before it showed anything, which took about a quarter of a second, and drew every one of them again each time something was bought. Now the first pictures are drawn at once and the rest a few at a time just after, so it opens about ten times sooner.',
+        'Buying something no longer draws the pictures again, because only the words under them change: that went from about a quarter of a second to a hundredth. The pictures look exactly as before.'
+      ]
+    },
     {
       v: '1.185.0', title: 'Soft, medium or hard?',
       lines: [

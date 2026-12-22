@@ -3600,6 +3600,17 @@ checks something happens.
   Gemstones"), the Minerals Education Coalition ("Soft as a Baby's
   Skin") and the Open University ("Minerals and the crystalline state",
   Hardness). Test: `tests20560/hardness.js` (outside the repo).
+* **The Decoration Box opens sooner (v1.185.1)** - `src/ui/shop.js`:
+  each little picture comes from `picture(key, draw)`, which keeps the
+  canvas in `PICS` (keyed by the decoration's id, with `|dark` for the
+  shadow of a fruit not yet picked, or `bg|` and the scene's id) and
+  queues its drawing in `JOBS`. `refresh` draws the first 16 at once and
+  `work` the rest over the next frames, at most 12 or about 6 ms a frame.
+  A purchase calls `refresh` again, which reuses every picture already
+  drawn. `GG.UI.whenFreed['screen-shop']` empties both when the box
+  closes, after its canvases are let go as before. Test harness: opening
+  250 ms to about 22 ms, a purchase 259 ms to 12 ms, and all 134 pictures
+  the same once drawn (`/tmp/shopsame.js`, outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
