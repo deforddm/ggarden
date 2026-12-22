@@ -4018,6 +4018,11 @@ checks something happens.
   Your Brain") and Nemours KidsHealth ("Your Brain & Nervous System").
   `tests19870/tidy.js`'s budget for the single-file page is now 4.7 MB.
   Test: `tests20900/brainparts.js` (outside the repo).
+* **A tidier notebook, part three (v1.202.1)** - `src/ui/notebook.js`:
+  the Animals topic had 24 pages, so Skeleton, HeartRate, Inherit,
+  BloodTrip, Muscles, Organs, Joints and BrainParts are a new topic, Your
+  body, after Animals (which keeps 16). The older table tests for those
+  eight accept either topic name.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

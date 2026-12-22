@@ -25,7 +25,10 @@
      a last group of its own, so a new page is never lost. */
   var TOPICS = [
     ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts', 'PlantNeeds', 'SeedTravel', 'NewPlants', 'FlowerDye', 'PlantGroups', 'RainLayers', 'Pollinate', 'Roots']],
-    ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey', 'AnimalGroups', 'Skeleton', 'WhereLive', 'Living', 'Nature', 'HeartRate', 'LifeWheel', 'Inherit', 'BloodTrip', 'Muscles', 'Adapt', 'Senses', 'Awake', 'Organs', 'Metamorph', 'Joints', 'BugParts', 'BrainParts']],
+    ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey', 'AnimalGroups', 'WhereLive', 'Living', 'Nature', 'LifeWheel', 'Adapt', 'Senses', 'Awake', 'Metamorph', 'BugParts']],
+    /* v1.202.1: Animals had 24 pages, far more than any other topic, so the
+       pages about our own bodies are a topic of their own */
+    ['Your body', ['Skeleton', 'HeartRate', 'Inherit', 'BloodTrip', 'Muscles', 'Organs', 'Joints', 'BrainParts']],
     ['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing', 'Separate', 'Materials', 'ShapeChange', 'StateChange', 'HeatMove']],
     ['Weather and ice', ['IceArt', 'Wind', 'Melt', 'WaterCycle', 'SeasonSigns', 'Gauges', 'Storms', 'Glaciers', 'Fronts', 'SkyLayers', 'Precip', 'Climate']],
     ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley', 'Scales', 'PushPull', 'ForceKind', 'Machines', 'Bridges', 'LeverClass']],

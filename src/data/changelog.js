@@ -19,9 +19,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.202.0';
+  GG.VERSION = '1.202.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.202.1', title: 'A tidier notebook, part three',
+      lines: [
+        'The Animals part of your science notebook had grown to 24 pages, far more than any other part.',
+        'Now the pages about your own body have a part of their own, Your body: bones, muscles and joints, the heart and blood, the organs, the brain, and what is passed on in families. Every page is still there, and Animals keeps the other 16.'
+      ]
+    },
     {
       v: '1.202.0', title: 'Cerebrum, cerebellum or brain stem?',
       lines: [
