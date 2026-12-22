@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.221.1';
+  GG.VERSION = '1.222.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.222.0', title: 'Light, gravity or touch?',
+      lines: [
+        'A new table in the garden: a turning board, with a plant doing something as it grows on one side, and a dark growing box with a seedling in a pot on the other.',
+        'Each day three cards come up, like seedlings leaning to a window, a pot left on its side, a tendril curling round a stick or a root that meets a stone. Say whether the plant is sensing light, gravity or touch. Then the seedling in the box shows it: it bends to a lamp, tips over and turns back up, or coils round a stick.',
+        'There is a question a day after the cards, and eleven facts in the notebook under Plants and fungi, from OpenStax Biology, an open botany textbook and the Sainsbury Laboratory at the University of Cambridge.'
+      ]
+    },
     {
       v: '1.221.1', title: 'Clear ground at the edge of the world',
       lines: [

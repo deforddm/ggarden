@@ -4537,6 +4537,23 @@ checks something happens.
   tables keep their places (`/tmp/spotdump2.js`); the volcano board
   moves to -4300,1400 (savanna), the fingerprint board to -4380,-1140
   and the mirror board to -4360,-1380 (both badlands).
+* **Light, gravity or touch? (v1.222.0)** - `src/game/tropisms.js`
+  (`GG.Tropisms`, key `tropisms`, prefix `ty`), the garden's 149th table
+  slot (pass 6 of `GG.tableSpot`). Twelve cards, four of each: light
+  (seedlings by a window, a seedling through a dark box to a hole,
+  Darwin's grass, a covered tip), gravity (roots going down, a pot on its
+  side, shoots growing up, sinking starch grains) and touch (a tendril, a
+  pea on a trellis, morning glory round a stake, a root that meets a
+  stone); each day three, never all one answer. On the left the card's
+  picture (`THINGS`, painted once with `GG.dr.still`); on the right a
+  dark growing box with a seedling in a pot (`grow`): once she answers
+  it bends to a lamp, its pot tips onto its side and the shoot turns back
+  up beside a falling arrow, or a tendril reaches a stick and coils round
+  it (`stalk`, `coil`). Eight questions, one a day, and eleven facts in
+  the notebook under Plants and fungi. Facts from OpenStax Biology 2e
+  30.6, Ha, Morrow and Algiers' Botany 4.2.1 (LibreTexts) and the
+  Sainsbury Laboratory's (University of Cambridge) "Plant maze". Test:
+  `tests21320/tropisms.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
