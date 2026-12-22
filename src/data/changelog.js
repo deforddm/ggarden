@@ -16,9 +16,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.191.0';
+  GG.VERSION = '1.191.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.191.1', title: 'Smoother galaxy cards',
+      lines: [
+        'The galaxy cards at the star chart were the slowest of all the cards to draw, about four times slower than most, because every frame they drew more than a thousand tiny stars one by one, nearly half of them in the three little galaxies of the key.',
+        'Now the key\u2019s galaxies and the starry sky behind each card are painted once and copied, and the stars keep their own brightness more simply. Each frame takes about half as long, and the cards look just the same.'
+      ]
+    },
     {
       v: '1.191.0', title: 'Fold, block or volcanic mountain?',
       lines: [

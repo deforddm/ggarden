@@ -3749,6 +3749,15 @@ checks something happens.
   ("Mountain Building", "Tectonic Landforms and Mountain Building",
   "Teton Fault", Great Basin "Mountains", "Shield Volcanoes"). Test:
   `tests20680/mountains.js` (outside the repo).
+* **Smoother galaxy cards (v1.191.1)** - `src/game/galaxies.js`: timing
+  every table's card while it plays (`/tmp/drawtime.js`, outside the
+  repo) showed the galaxy cards slowest, about 6 ms a frame in the test
+  browser. The three key icons (a spiral alone is about 460 stars) and the
+  starry background are now painted once for each screen sharpness and
+  copied with `drawImage`; the stars set their brightness through
+  `globalAlpha` and change `fillStyle` only when their colour changes.
+  About 6 to 3.4 ms a frame; the test's 112 pictures match the old ones
+  as closely as two runs of the old code match each other.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

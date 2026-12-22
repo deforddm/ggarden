@@ -170,12 +170,17 @@
     var D = spiralDots(bar), cs = Math.cos(rot), sn = Math.sin(rot);
     c.save(); c.translate(x, y); c.scale(1, tilt);
     glow(c, 0, 0, r * 1.15, 'rgba(120,140,220,0.28)', 'rgba(120,140,220,0)');
+    /* v1.191.1: each star's own brightness goes in globalAlpha, so its
+       colour is set only when it changes, not built anew for every star */
+    var ga = c.globalAlpha, was = -1;
     for (var i = 0; i < D.length; i += 3) {
-      var px = (D[i] * cs - D[i + 1] * sn) * r, py = (D[i] * sn + D[i + 1] * cs) * r, b = D[i + 2];
+      var px = (D[i] * cs - D[i + 1] * sn) * r, py = (D[i] * sn + D[i + 1] * cs) * r, b = D[i + 2], big = b > 0.82 ? 1 : 0;
       var tws = 0.7 + 0.3 * Math.sin((tw || 0) * 3 + i);
-      c.fillStyle = b > 0.82 ? 'rgba(190,210,255,' + (0.9 * tws) + ')' : 'rgba(235,235,255,' + (0.55 + 0.35 * b) * tws + ')';
-      c.fillRect(px - 1, py - 1, b > 0.82 ? 2.6 : 1.8, b > 0.82 ? 2.6 : 1.8);
+      if (big !== was) { c.fillStyle = big ? '#bed2ff' : '#ebebff'; was = big; }
+      c.globalAlpha = ga * (big ? 0.9 * tws : (0.55 + 0.35 * b) * tws);
+      c.fillRect(px - 1, py - 1, big ? 2.6 : 1.8, big ? 2.6 : 1.8);
     }
+    c.globalAlpha = ga;
     if (knots) {
       for (var k = 0; k < 8; k++) {
         var s = 0.25 + k * 0.09, a = (k % 2) * Math.PI + s * 3.6 + rot;
@@ -205,16 +210,29 @@
       var q = CLUMP[i];
       glow(c, x + q[0] * r, y + q[1] * r, r * 0.55 * q[2], 'rgba(200,215,255,0.55)', 'rgba(200,215,255,0)');
     }
-    var R = rng(5);
+    var R = rng(5), ga = c.globalAlpha;
+    c.fillStyle = '#e6ebff';
     for (i = 0; i < 70; i++) {
       var a = R() * TAU, d = Math.pow(R(), 0.7) * r * 0.9, b = R();
-      c.fillStyle = 'rgba(230,235,255,' + (0.4 + 0.5 * b) * (0.7 + 0.3 * Math.sin((tw || 0) * 4 + i)) + ')';
+      c.globalAlpha = ga * (0.4 + 0.5 * b) * (0.7 + 0.3 * Math.sin((tw || 0) * 4 + i));
       c.fillRect(x + Math.cos(a) * d * 1.2, y + Math.sin(a) * d * 0.8, 1.8, 1.8);
     }
+    c.globalAlpha = ga;
     if (knots) for (i = 0; i < 5; i++) glow(c, x + CLUMP[i][0] * r * 0.8, y + CLUMP[i][1] * r * 0.8, r * 0.12, 'rgba(255,130,200,' + 0.7 * knots + ')', 'rgba(255,130,200,0)');
   }
-  /* space: a dark sky with faint stars */
+  /* space: a dark sky with faint stars. v1.191.1: painted once (for each
+     screen sharpness) and then copied, not drawn star by star each frame */
+  var SPACE = {};
   function space(c) {
+    var d = GX._dpr || 1, cv = SPACE[d];
+    if (!cv) {
+      cv = SPACE[d] = document.createElement('canvas');
+      cv.width = Math.round(400 * d); cv.height = Math.round(296 * d);
+      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-10, -40); paintSpace(x);
+    }
+    c.drawImage(cv, 10, 40, 400, 296);
+  }
+  function paintSpace(c) {
     var g = c.createLinearGradient(0, 40, 0, 336);
     g.addColorStop(0, '#060818'); g.addColorStop(1, '#10143a');
     c.fillStyle = g; c.fillRect(10, 40, 400, 296);
@@ -325,6 +343,17 @@
     else if (id === 'elliptical') elliptical(c, x, y, 18, 12, false);
     else irregular(c, x, y, 14, 0, 0);
   }
+  /* v1.191.1: the key's three little galaxies never move, so each is
+     painted once and copied: a spiral is about 460 stars */
+  var ICON = {};
+  function iconImg(id) {
+    var d = GX._dpr || 1, k = id + d;
+    if (ICON[k]) return ICON[k];
+    var cv = document.createElement('canvas');
+    cv.width = cv.height = Math.round(44 * d);
+    var x = cv.getContext('2d'); x.scale(d, d); icon(x, id, 22, 22);
+    return (ICON[k] = cv);
+  }
   function effect(c, C, f) {
     var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
     if (k <= 0) return;
@@ -335,7 +364,7 @@
       var Kd = KINDS[i], y = 150 + i * 62, on = Kd.id === C.k;
       if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 26, 156, 52);
       rect(c, '#141838', 436, y - 21, 42, 42);
-      icon(c, Kd.id, 457, y);
+      c.drawImage(iconImg(Kd.id), 435, y - 22, 44, 44);
       c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(Kd.name, 532, y, 104);
     }
     c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
