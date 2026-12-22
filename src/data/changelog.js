@@ -18,9 +18,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.200.1';
+  GG.VERSION = '1.201.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.201.0', title: 'First, second or third class lever?',
+      lines: [
+        'A new table in the garden: lever models, with a toy wheelbarrow on a stand.',
+        'Each day three cards come up, like a seesaw, scissors, a claw hammer pulling a nail, a wheelbarrow, standing on tiptoe, tweezers, a fishing rod or bending your arm. Say whether it is a first, second or third class lever, and the lever moves with its fulcrum, load and effort marked.',
+        'There is a question a day after the cards, and eleven facts about levers in the notebook under Forces and magnets. The facts come from LEGO Education, Alloprof, the Science Learning Hub, Oak National Academy, Science North and Energy Education.'
+      ]
+    },
     {
       v: '1.200.1', title: 'A smaller game, part twenty-nine',
       lines: [

@@ -3974,6 +3974,25 @@ checks something happens.
   their own names for them (`var label = GG.dr.pillFn(...)` at the top of
   the script). The one-file copy goes from 4.584 to 4.562 MB, and every
   card picture is drawn the same as before.
+* **First, second or third class lever? (v1.201.0)** -
+  `src/game/leverclass.js` (`GG.LeverClass`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `leverclass`, ids `fc-`):
+  lever models (a toy wheelbarrow on a stand) in the garden's 128th table
+  slot. Twelve cards, four of each class: first (a seesaw, scissors, a
+  claw hammer pulling a nail, lifting your head), second (a wheelbarrow,
+  a bottle opener, standing on tiptoe, pushing off for a jump) and third
+  (tweezers, a broom, a fishing rod, bending your arm); each day three,
+  never all one answer. Each picture moves once she answers, with the
+  fulcrum (a triangle), the load (a square) and the effort (an arrow)
+  marked, and a little diagram lights up the middle one. Eight questions,
+  one a day, and eleven facts in the notebook under Forces and magnets.
+  Facts from LEGO Education ("Lever"), Alloprof ("The Lever"), EBSCO
+  Research Starters ("Simple Machines: Lever"), the Science Learning Hub
+  ("What levers does your body use?"), Oak National Academy ("Lever
+  classification", "Levers in sporting actions"), Science North
+  ("Levers"), Energy Education ("Lever"), Body Physics ("Body Levers")
+  and the University of Illinois Physics Van ("Levers"). Test:
+  `tests20880/leverclass.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
