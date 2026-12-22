@@ -21,9 +21,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.209.0';
+  GG.VERSION = '1.209.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.209.1', title: 'Every word checked',
+      lines: [
+        'All of the game\u2019s words, about fourteen thousand lines of them, were checked for American spellings. Only one turned up: the pond dipping bloodworm now has haemoglobin, spelled the British way.',
+        'Every card of every table, over two thousand pictures, was also checked for words drawn too small to read. Only one was: the N on the toy car\u2019s magnet in the push or pull cards, which is now bigger.'
+      ]
+    },
     {
       v: '1.209.0', title: 'Epidermis, dermis or fat layer?',
       lines: [

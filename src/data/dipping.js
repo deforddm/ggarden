@@ -43,8 +43,8 @@
       measure: 'about a quarter of an inch, and some grow bigger',
       facts: [
         'It is not really a worm. It is the baby of a midge, a little fly that does not bite people at all.',
-        'It is red because it has hemoglobin, the same red stuff that carries oxygen round your own blood.',
-        'Its hemoglobin helps it live down in the mud at the bottom, where the water has very little air in it.',
+        'It is red because it has haemoglobin, the same red stuff that carries oxygen round your own blood.',
+        'Its haemoglobin helps it live down in the mud at the bottom, where the water has very little air in it.',
         'It builds itself a little tube out of spit and mud or sand, and lives inside it.'
       ]
     },

@@ -4192,6 +4192,12 @@ checks something happens.
   body. Facts from Nemours KidsHealth ("Your Skin") and the Cleveland
   Clinic ("Skin: Layers, Structure and Function" and "Epidermis").
   Test: `tests21060/skinlayers.js` (outside the repo).
+* **Every word checked (v1.209.1)** - a sweep of every string reachable
+  from `GG` and the page's own text (about 14,000) for American spellings
+  found only "hemoglobin" (`src/data/dipping.js`, now "haemoglobin"); a
+  sweep of all 2,217 table card pictures for text drawn under 14.5 px
+  found only the toy car magnet's N in `src/game/pushpull.js` (12 px, now
+  15 px on a wider magnet).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

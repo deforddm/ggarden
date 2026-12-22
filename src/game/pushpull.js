@@ -270,8 +270,8 @@
       hand(c, hx - 80, 262, 0, false); bar(c, hx - 60, 262, 110, false);
       c.fillStyle = '#3a8ac0'; rr(c, kx, 240, 130, 44, 10); c.fill(); c.fillStyle = '#a8d8f0'; rr(c, kx + 30, 222, 70, 26, 8); c.fill();
       c.fillStyle = '#2a2a2a'; ell(c, kx + 28, 290, 13, 13); ell(c, kx + 102, 290, 13, 13);
-      rect(c, '#d8463a', kx - 10, 248, 14, 28); c.fillStyle = '#ffffff'; cfont(c, '800 12px Nunito, sans-serif'); c.fillText('N', kx - 3, 262);
-      gapMark(c, hx + 50, kx - 10, 230);
+      rect(c, '#d8463a', kx - 14, 248, 18, 28); c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('N', kx - 5, 262);
+      gapMark(c, hx + 50, kx - 14, 230);
       if (play && f > 0.25) { arrow(c, kx + 60, 196, kx + 140, 196); tag(c, 300, 340, 'not touching', '#7a3a8a'); }
     }
   }
