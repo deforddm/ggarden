@@ -3780,6 +3780,20 @@ checks something happens.
   (`/tmp/mvhist4.js`, outside the repo, checks the list is identical).
   `tests/build.js` no longer writes a comment naming each script in the
   one-file pages. The one-file copy goes from 4.568 to 4.544 MB.
+* **Weather or climate? (v1.193.0)** - `src/game/climate.js` (`GG.Climate`,
+  on `GG.pickTable` with two half-width buttons, save key and card
+  `climate`, ids `cv-`): a climate calendar in the garden's 120th table
+  slot. Twelve cards, six weather (a rainstorm, two days of snow, rain
+  then snow, rain a few blocks away, a record high, one hot afternoon) and
+  six climate (snowy in January, humid in July, a 30-year average, desert
+  or tundra, the Big Island's 10 or 11 zones, what you expect); each day
+  three, never all one answer. After she answers, a time line under the
+  picture shows one day of a week lit up, or thirty years filling in with
+  a line for their average. Eight questions, one a day, and nine facts in
+  the notebook under Weather and ice. Facts from NOAA NESDIS ("What's the
+  Difference Between Weather and Climate?") and NOAA ("What's the
+  difference between climate and weather?", "Understanding Climate
+  Normals"). Test: `tests20720/climate.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

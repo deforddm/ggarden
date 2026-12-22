@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.192.1';
+  GG.VERSION = '1.193.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.193.0', title: 'Weather or climate?',
+      lines: [
+        'A new table in the garden: a little climate calendar, a calendar page on an easel with a sun and a rain cloud on it.',
+        'Each day three cards come up, like a rainstorm this afternoon, rain on one street but not the next, snowy Januaries year after year or an average over 30 years. Say whether it is weather or climate, then watch the time line: a day or so for weather, 30 years or more for climate.'
+      ]
+    },
     {
       v: '1.192.1', title: 'A smaller game, part twenty-four',
       lines: [
