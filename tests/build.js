@@ -108,6 +108,12 @@ const bodyEnd = html.indexOf('<script src=');
 const markupSrc = html.slice(bodyStart, bodyEnd).trim();
 const markup = tidy.tidyMarkup(markupSrc);
 const css = fonts(tidy.mergeCss(cssSrc, markupSrc));
+/* v1.197.1: and each long list of table ids in it written once as a short
+   code, written out again by a few lines of script before the page shows
+   (tests/tidy.js packCss); the same style sheet reaches the browser */
+const packed = tidy.packCss(css);
+if (!packed) console.warn('kept the style sheet as it is');
+const styleBlock = packed ? '<style id="ggcss">\n' + packed.css + '\n</style>\n<script>' + packed.script + '</script>' : '<style>\n' + css + '\n</style>';
 
 const iconData = {};
 ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png'].forEach(n => {
@@ -131,9 +137,7 @@ const standalone = `<!doctype html>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Guin's Garden</title>
-<style>
-${css}
-</style>
+${styleBlock}
 </head>
 <body>
 ${markup}
@@ -147,9 +151,7 @@ fs.writeFileSync(path.join(ROOT, 'dist', 'index.html'), standalone);
 
 /* --- 2. artifact page (no doctype/head/body wrapper; fully self-contained) --- */
 const artifact = `<title>Guin's Garden</title>
-<style>
-${css}
-</style>
+${styleBlock}
 ${markup}
 <script>
 ${js.replace("navigator.serviceWorker.register('sw.js')", "Promise.reject()")}

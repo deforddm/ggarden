@@ -201,8 +201,66 @@ function mergeCss(css, markup) {
   return out.join('\n') + '\n';
 }
 
+/* v1.197.1: the one-file pages carry their style sheet with each long list
+   of table ids written once as a short code: "#bn-pick .btn,#bt-pick .btn,
+   ..." (about 130 tables) becomes `MASK -pick .btn`, where MASK says which
+   tables, in 6-table letters over one shared list of table prefixes, in the
+   same order. A few lines of script in front of the page write the lists
+   out again before anything is shown, so the browser gets exactly the same
+   style sheet; the build checks that it does, and if it ever would not, it
+   keeps the style sheet as it is. */
+var PACK_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+var UNPACK = "function(t,K){var B='" + PACK_LETTERS + "';return t.replace(/`(\\S+) ([^`]*)`/g,function(m,k,r){for(var o=[],i=0;i<k.length;i++)for(var v=B.indexOf(k.charAt(i)),j=0;j<6;j++)if(v>>j&1)o.push('#'+K[i*6+j]+r);return o.join(',')})}";
+function packCss(css) {
+  var SEL = /(^|\n)([^@\n{}`][^\n{}`]*)\{/g, ITEM = /^#([a-z]+)(-[^,`]*)$/;
+  function runsOf(sel) { /* [start, end, prefixes, rest] for each run of 3 or more items that differ only in their prefix */
+    var items = splitTop(sel, ','), out = [], i = 0;
+    while (i < items.length) {
+      var m = ITEM.exec(items[i]); if (!m) { i++; continue; }
+      var j = i + 1, pre = [m[1]];
+      while (j < items.length) { var m2 = ITEM.exec(items[j]); if (!m2 || m2[2] !== m[2] || pre.indexOf(m2[1]) >= 0) break; pre.push(m2[1]); j++; }
+      if (pre.length >= 3) out.push([i, j, pre, m[2]]);
+      i = j;
+    }
+    return { items: items, runs: out };
+  }
+  if (css.indexOf('`') >= 0 || splitTop('a,b', ',').length !== 2) return null;
+  var all = [];
+  css.replace(SEL, function (m, a, sel) { if (sel === sel.trim()) runsOf(sel).runs.forEach(function (r) { all.push(r[2]); }); return m; });
+  if (!all.length) return null;
+  /* one shared order for every prefix: longest lists first, each new prefix
+     placed just after the one before it in its own list */
+  var K = [];
+  all.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (seq) {
+    var at = -1;
+    seq.forEach(function (p) { var k = K.indexOf(p); if (k < 0) { K.splice(at + 1, 0, p); at = at + 1; } else at = k; });
+  });
+  function code(seq) { /* null if this list is not in K's order */
+    var last = -1, bits = [];
+    for (var n = 0; n < seq.length; n++) { var k = K.indexOf(seq[n]); if (k <= last) return null; last = k; bits[k] = 1; }
+    var s = '';
+    for (var c = 0; c * 6 < K.length; c++) { var v = 0; for (var j = 0; j < 6; j++) if (bits[c * 6 + j]) v |= 1 << j; s += PACK_LETTERS.charAt(v); }
+    return s.replace(/A+$/, '');
+  }
+  var packed = css.replace(SEL, function (m, a, sel) {
+    if (sel !== sel.trim()) return m;
+    var R = runsOf(sel); if (!R.runs.length) return m;
+    var items = R.items.slice();
+    for (var q = R.runs.length - 1; q >= 0; q--) {
+      var r = R.runs[q], c = code(r[2]); if (!c) continue;
+      var short = '`' + c + ' ' + r[3] + '`';
+      if (short.length < items.slice(r[0], r[1]).join(',').length) items.splice(r[0], r[1] - r[0], short);
+    }
+    return a + items.join(',') + '{';
+  });
+  /* the page must get back exactly what it had */
+  var back = (new Function('return ' + UNPACK))()(packed, K);
+  if (back !== css) return null;
+  return { css: packed, keys: K.join(' '), script: "(function(e){e.textContent=(" + UNPACK + ")(e.textContent,'" + K.join(' ') + "'.split(' '))})(document.getElementById('ggcss'))" };
+}
+
 function tidyMarkup(markup) {
   return markup.replace(/<!--[\s\S]*?-->/g, '').replace(/\n[ \t]*(?=\n)/g, '').replace(/\n[ \t]+/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n');
 }
 
-module.exports = { stripComments: stripComments, statements: statements, specificity: specificity, family: family, mergeCss: mergeCss, tidyMarkup: tidyMarkup, splitTop: splitTop };
+module.exports = { stripComments: stripComments, statements: statements, specificity: specificity, family: family, mergeCss: mergeCss, tidyMarkup: tidyMarkup, splitTop: splitTop, packCss: packCss, UNPACK: UNPACK };

@@ -3884,6 +3884,17 @@ checks something happens.
   Santa Barbara (Kids Do Ecology, UC Santa Barbara: "Tundra", "Taiga",
   "Grassland") and National Geographic Education ("Biomes"). Test:
   `tests20800/biomes.js` (outside the repo).
+* **A smaller game, part twenty-seven (v1.197.1)** - `tests/tidy.js`
+  (`packCss`), `tests/build.js`: the one-file pages carry their style
+  sheet with each run of three or more selectors that differ only in their
+  id prefix (`#bn-pick .btn,#bt-pick .btn,...`) written as one code,
+  `` `MASK -pick .btn` ``, where MASK is six prefixes a letter over one
+  shared list of prefixes in a fixed order. A short script right after the
+  `<style id="ggcss">`, before any markup, writes the lists out again. The
+  build checks that this gives back exactly the same style sheet and keeps
+  it as it is if not. The site's own `css/style.css` is unchanged. The
+  one-file copy goes from 4.586 to 4.561 MB. Test: `tests20810/packedcss.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

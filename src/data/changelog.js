@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.197.0';
+  GG.VERSION = '1.197.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.197.1', title: 'A smaller game, part twenty-seven',
+      lines: [
+        'The part of the game that says how its buttons, cards and panels look named every table again and again in long lists: once for its buttons, again for its words, again for its picture. Each list is now written once as a short code, and the game writes it out in full as it starts, before anything is shown.',
+        'That makes the one-file copy of the game about 25 KB smaller. Every table looks just as before.'
+      ]
+    },
     {
       v: '1.197.0', title: 'Tundra, taiga or grassland?',
       lines: [
