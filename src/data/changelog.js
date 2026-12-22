@@ -21,9 +21,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.209.1';
+  GG.VERSION = '1.210.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.210.0', title: 'Reflect, refract or absorb?',
+      lines: [
+        'A new table in the garden: a light bench, with a little torch shining at a mirror, a glass block and a black block.',
+        'Each day three cards come up, like a still lake, sea ice, a straw in water, a magnifying glass, a dark shirt or dark rocks in the sun. Say whether the light mostly reflects (bounces off), refracts (bends as it goes through) or is absorbed (soaks in). Then a spot of light runs along that path on the bench.',
+        'There is a question a day after the cards, and twelve facts in the notebook under Light and sound, from the Science Learning Hub, the American Museum of Natural History and the UCAR Center for Science Education.'
+      ]
+    },
     {
       v: '1.209.1', title: 'Every word checked',
       lines: [

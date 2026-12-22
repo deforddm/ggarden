@@ -4198,6 +4198,23 @@ checks something happens.
   sweep of all 2,217 table card pictures for text drawn under 14.5 px
   found only the toy car magnet's N in `src/game/pushpull.js` (12 px, now
   15 px on a wider magnet).
+* **Reflect, refract or absorb? (v1.210.0)** -
+  `src/game/lightpaths.js` (`GG.LightPaths`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `lightpaths`, ids `lp-`): a
+  light bench in the garden's 137th table slot. Twelve cards, four for
+  each kind: reflect (a still lake, a sheet of paper, sea ice, a white
+  shirt), refract (a straw in water, a magnifying glass, eyeglasses, your
+  own eye) and absorb (a dark shirt, something black, dark ocean water,
+  dark rocks); each day three, never all one answer. The card's picture
+  is on the left; the bench on the right has a torch shining on a mirror,
+  a glass block and a black block, and once she answers the right row
+  lights up and a spot of light runs along its path (the black block
+  glows warm). Eight questions, one a day, and twelve facts in the
+  notebook under Light and sound. Facts from the Science Learning Hub
+  ("Reflection of light", "Refraction of light", "Colours of light"), the
+  American Museum of Natural History (OLogy, "Refraction") and the UCAR
+  Center for Science Education ("How Sunshine Warms the Earth").
+  Test: `tests21080/lightpaths.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
