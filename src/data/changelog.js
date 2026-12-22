@@ -12,13 +12,22 @@
    v1.155.1: and for the versions before 1.150.
    v1.173.1: and for the versions before 1.160.
    v1.176.1: and for the versions before 1.170.
-   v1.189.1: and for the versions before 1.180. */
+   v1.189.1: and for the versions before 1.180.
+   v1.192.1: and for the versions before 1.190, and those are written
+   short, as their version, a space and their title. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.192.0';
+  GG.VERSION = '1.192.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.192.1', title: 'A smaller game, part twenty-four',
+      lines: [
+        'Just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.180 to 1.189, and the names of all the older versions take up less room.',
+        'The one-file copy of the game also no longer writes each part\u2019s name above it. Together that makes it about 24 KB smaller. Everything works and reads just as before.'
+      ]
+    },
     {
       v: '1.192.0', title: 'Taproot, fibrous or aerial roots?',
       lines: [
@@ -53,1515 +62,371 @@
         'A new table in the garden: a little star lamp, a dark globe on a brass pole with a red, a yellow and a blue star in it.',
         'Each day three cards come up, like Betelgeuse and Rigel in Orion, Proxima Centauri, the hottest stars or our own Sun. Say whether it is a red, a yellow or a blue star, then watch it glow in its own colour, and see that blue stars are the hottest and red ones the coolest.'
       ]
-    },
-    {
-      v: '1.189.1', title: 'A smaller game, part twenty-three',
-      lines: [
-        'Forty of the tables each carried their own copy of the same few lines: the buttons to pick from, and what they say at the end of the day. Now those are written once for all of them.',
-        'And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.170 to 1.179. Together that makes the one-file copy of the game about 17 KB smaller. Everything works and reads just as before.'
-      ]
-    },
-    {
-      v: '1.189.0', title: 'Rain, snow, freezing rain or hail?',
-      lines: [
-        'A new table in the garden: a little weather window on a stand, with a cloud over a tiny puddle and a patch of snow.',
-        'Each day three cards come up, like air that is cold all the way down, frosty graupel, icy roads or a ball of ice as big as a golf ball. Say whether it is rain, snow, freezing rain or hail, then watch it fall, and see where the air is above or below freezing on the way down.'
-      ]
-    },
-    {
-      v: '1.188.1', title: 'A tidier notebook, part two',
-      lines: [
-        'The Earth and space part of your science notebook had grown to 25 pages, far more than any other part.',
-        'Now it is three parts: Rocks and the land, Rivers and oceans, and Space. The layers of the sky have moved to Weather and ice. Every page is still there, and the quiz of the day, which takes its three questions from different parts, has more parts to choose from.'
-      ]
-    },
-    {
-      v: '1.188.0', title: 'Spiral, elliptical or irregular?',
-      lines: [
-        'A new table in the garden: a little star chart on a stand, a dark blue board with a tiny spiral of stars on it.',
-        'Each day three cards come up, like our own Milky Way, the giant galaxy Messier 87, the Magellanic Clouds or a galaxy pulled out of shape. Say whether it is a spiral, an elliptical or an irregular galaxy, then watch it turn, glow or twinkle, and see what that kind looks like.'
-      ]
-    },
-    {
-      v: '1.187.1', title: 'The notebook opens sooner',
-      lines: [
-        'Your science notebook has 115 pages now, with over 900 facts, and it wrote every one of them out each time it opened, even with every page shut.',
-        'Now a page\u2019s facts are written out the first time you open that page, and the notebook keeps its pages between visits until a new one is added. It opens about twice as fast the first time and much faster after that. Every page reads just as before.'
-      ]
-    },
-    {
-      v: '1.187.0', title: 'Spring tide or neap tide?',
-      lines: [
-        'A new table in the garden: a little tide post standing in a dish of water, with a pale Moon on a wire above it.',
-        'Each day three cards come up, like a full moon, a half moon rising at midnight, an eclipse day or rock pools left by a very low tide. Say whether it brings a spring tide or a neap tide, then watch the sea rise and fall on the shore, far or only a little, and see from far above where the Sun and the Moon are pulling.'
-      ]
-    },
-    {
-      v: '1.186.1', title: 'The bee hotel rests in winter',
-      lines: [
-        'Bees were moving into the bee hotel even with deep snow on the ground. Real bees that live alone nest in spring and summer, and their young spend the winter in the sealed tunnels, as the hotel\u2019s own notes say.',
-        'Now, in December, January and February (the months that bring snow to the garden), nobody moves in, nobody builds, and young ones that are ready wait inside until March. The first time you pass by in winter, a note says why it is quiet. You can still swap in fresh tunnels.'
-      ]
-    },
-    {
-      v: '1.186.0', title: 'Who carries the pollen?',
-      lines: [
-        'A new table in the garden: a little box of flowers on a stand, with a red flower, a yellow one and a tuft of grass.',
-        'Each day three cards come up, like grass flowers, a pale flower with a sweet smell at night, a red tube with no smell or the giant saguaro cactus. Say whether the wind, insects, birds or bats carry its pollen, then watch a gust of pollen blow by, or a bee, a butterfly, a moth, a hummingbird or a bat come to the flower.'
-      ]
-    },
-    {
-      v: '1.185.1', title: 'The Decoration Box opens sooner',
-      lines: [
-        'The Decoration Box drew all 134 of its little pictures before it showed anything, which took about a quarter of a second, and drew every one of them again each time something was bought. Now the first pictures are drawn at once and the rest a few at a time just after, so it opens about ten times sooner.',
-        'Buying something no longer draws the pictures again, because only the words under them change: that went from about a quarter of a second to a hundredth. The pictures look exactly as before.'
-      ]
-    },
-    {
-      v: '1.185.0', title: 'Soft, medium or hard?',
-      lines: [
-        'A new table in the garden: a little kit for scratch-testing minerals, with a glass plate and three coloured pieces.',
-        'Each day three cards come up, like talc, purple fluorite, quartz or diamond. Say whether it is soft (a fingernail scratches it), medium (a knife blade scratches it) or hard (it scratches glass), then watch the scratch test and see where it sits on Mohs scale, from 1 to 10.'
-      ]
-    },
-    {
-      v: '1.184.1', title: 'Words that fit, part two',
-      lines: [
-        'Every card on every table was drawn once more, before, during and after its answer, to look for words squeezed narrow to fit their space. Out of more than 1,300 pictures, three still had squashed words: the river\u2019s mouth (\u201cWhere it joins the sea\u201d), the name on the Alaska glacier card, and North American Plate on the Iceland card. All three now fit.'
-      ]
-    },
-    {
-      v: '1.184.0', title: 'Which phase of the Moon?',
-      lines: [
-        'A new table in the garden: a little dark blue board with a crescent, a half and a full Moon on it.',
-        'Each day three cards come up, like a thin curve of Moon before sunrise, a Moon that rises at midday, a nearly round Moon or one that is up all night. Say whether it is a new moon, a crescent, a quarter, a gibbous or a full moon, then watch from far above to see where the Moon is on its way round Earth.'
-      ]
-    },
-    {
-      v: '1.183.1', title: 'Signs you can read',
-      lines: [
-        'The wooden signs round the garden, like Home, Pond and Dog\u2019s Paradise, had very small words, hard to read on a phone. The words are now about half as big again, and each board grows wider to fit them.',
-        'The name on the sign by each habitat\u2019s gate is bigger too. A long name still gets smaller to fit the fence, as before.'
-      ]
-    },
-    {
-      v: '1.183.0', title: 'Solar or lunar eclipse?',
-      lines: [
-        'A new table in the garden: a little model of the Sun, the Moon and Earth on wires.',
-        'Each day three cards come up, like the sky going dark in the middle of the day, a ring of Sun round the Moon, a coppery red Moon or special glasses. Say whether it is about a solar eclipse or a lunar eclipse, then watch the picture come alive and see why.'
-      ]
-    },
-    {
-      v: '1.182.1', title: 'Words that fit',
-      lines: [
-        'On twelve of the tables, the little line under each answer in the key was too long for its space, so the letters were squashed together to fit. Thirty of those lines are now shorter, like \u201cA bar on a pivot\u201d for a lever and \u201cCold catches warm\u201d for an occluded front, so every letter is its proper width. They still say the same thing.',
-        'The Europe card on the continents table is now called \u201cDanube and Rhine\u201d, so its name fits on the card once it has its tick.'
-      ]
-    },
-    {
-      v: '1.182.0', title: 'Which kind of metamorphosis?',
-      lines: [
-        'A new table in the garden: a little board with pictures of an insect growing up.',
-        'Each day three cards come up, like a butterfly, a ladybird, a grasshopper or a dragonfly whose young live under water. Say whether it grows up by complete metamorphosis (egg, larva, pupa, adult) or incomplete metamorphosis (egg, nymph, adult), then watch its stages come up one after another.'
-      ]
-    },
-    {
-      v: '1.181.1', title: 'Quicker to check where the tables stand',
-      lines: [
-        'Each table keeps clear of all the tables before it. Whenever any of them became ready, every table used to check every table before it again, which with more than a hundred tables meant over five thousand checks in one go. Now each table only asks the table just before it, which already knows where all the earlier ones stand.',
-        'Working out where the tables go on the title takes about a third less time, and checking them all again after a change is about ten times quicker. Every table stands exactly where it did.'
-      ]
-    },
-    {
-      v: '1.181.0', title: 'Which kind of plate boundary?',
-      lines: [
-        'A new table in the garden: a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them.',
-        'Each day three cards come up, like a ridge under the Atlantic, the highest mountains being pushed up, the deepest trench in the ocean or a fence torn in two by an earthquake. Say whether the plates there are pulling apart, pushing together or sliding past each other, then watch the picture come alive.'
-      ]
-    },
-    {
-      v: '1.180.1', title: 'A smaller game, part twenty-two',
-      lines: [
-        'The one-file copy of the game had grown past 4.4 MB with all the new tables. Now most of its lines run on into the next one, and numbers like 0.5 are written .5, so it is about 110 KB smaller (4.48 MB to 4.37 MB). The computer reads exactly the same game from it.',
-        'The word Tropic on the desert table\u2019s coast card is a little bigger, like the other words on the cards.'
-      ]
-    },
-    {
-      v: '1.180.0', title: 'Which layer of soil?',
-      lines: [
-        'A new table in the garden: a little model of the ground cut open, with grass on top and the soil\u2019s layers in stripes below.',
-        'Each day three cards come up, like fallen leaves, where roots grow, clay building up, broken-up rock or solid rock deep down. Say whether it is the organic layer, topsoil, subsoil, parent material or bedrock, then watch the picture come alive and see where that layer lies.'
-      ]
-    },
-    {
-      v: '1.179.1', title: 'The map opens sooner',
-      lines: []
-    },
-    {
-      v: '1.179.0', title: 'Which kind of weather front?',
-      lines: []
-    },
-    {
-      v: '1.178.1', title: 'Names that never sit on each other',
-      lines: []
-    },
-    {
-      v: '1.178.0', title: 'Which kind of desert?',
-      lines: []
-    },
-    {
-      v: '1.177.1', title: 'A smaller game, part twenty-one',
-      lines: []
-    },
-    {
-      v: '1.177.0', title: 'Which kind of glacier?',
-      lines: []
-    },
-    {
-      v: '1.176.1', title: 'Less work in dry places',
-      lines: []
-    },
-    {
-      v: '1.176.0', title: 'Which kind of coral reef?',
-      lines: []
-    },
-    {
-      v: '1.175.1', title: 'Easier to tell apart',
-      lines: []
-    },
-    {
-      v: '1.175.0', title: 'Which kind of wetland?',
-      lines: []
-    },
-    {
-      v: '1.174.1', title: 'A smaller game, part twenty',
-      lines: []
-    },
-    {
-      v: '1.174.0', title: 'Which layer of the rainforest?',
-      lines: []
-    },
-    {
-      v: '1.173.1', title: 'A smaller game, part nineteen',
-      lines: []
-    },
-    {
-      v: '1.173.0', title: 'Which kind of storm?',
-      lines: []
-    },
-    {
-      v: '1.172.1', title: 'A clearer map, part two',
-      lines: []
-    },
-    {
-      v: '1.172.0', title: 'How does heat travel?',
-      lines: []
-    },
-    {
-      v: '1.171.1', title: 'Less drawn off the edges, part two',
-      lines: []
-    },
-    {
-      v: '1.171.0', title: 'Which ocean?',
-      lines: []
-    },
-    {
-      v: '1.170.1', title: 'A smaller game, part eighteen',
-      lines: []
-    },
-    {
-      v: '1.170.0', title: 'Up through the sky',
-      lines: []
-    },
-    {
-      v: '1.169.1', title: 'Less drawn off the edges',
-      lines: []
-    },
-    {
-      v: '1.169.0', title: 'Which kind of energy?',
-      lines: []
-    },
-    {
-      v: '1.168.1', title: 'A smaller game, part seventeen',
-      lines: []
-    },
-    {
-      v: '1.168.0', title: 'Where is Earth\u2019s water?',
-      lines: []
-    },
-    {
-      v: '1.167.1', title: 'Less to do each frame, part three',
-      lines: []
-    },
-    {
-      v: '1.167.0', title: 'Which organ?',
-      lines: []
-    },
-    {
-      v: '1.166.1', title: 'Less to do each frame, part two',
-      lines: []
-    },
-    {
-      v: '1.166.0', title: 'Which continent?',
-      lines: []
-    },
-    {
-      v: '1.165.1', title: 'A smaller game, part sixteen',
-      lines: []
-    },
-    {
-      v: '1.165.0', title: 'Which orchestra family?',
-      lines: []
-    },
-    {
-      v: '1.164.1', title: 'A smaller game, part fifteen',
-      lines: []
-    },
-    {
-      v: '1.164.0', title: 'Down through the ocean',
-      lines: []
-    },
-    {
-      v: '1.163.1', title: 'No bumps after a quick start',
-      lines: []
-    },
-    {
-      v: '1.163.0', title: 'Which kind of bridge?',
-      lines: []
-    },
-    {
-      v: '1.162.1', title: 'Less to do each frame',
-      lines: []
-    },
-    {
-      v: '1.162.0', title: 'Star, planet or moon?',
-      lines: []
-    },
-    {
-      v: '1.161.1', title: 'A smaller game, part fourteen',
-      lines: []
-    },
-    {
-      v: '1.161.0', title: 'Inside the Earth',
-      lines: []
-    },
-    {
-      v: '1.160.1', title: 'Ready sooner, part five',
-      lines: []
-    },
-    {
-      v: '1.160.0', title: 'Renewable or not?',
-      lines: []
-    },
-    {
-      v: '1.159.1', title: 'Ready sooner, part four',
-      lines: []
-    },
-    {
-      v: '1.159.0', title: 'Which change of state?',
-      lines: []
-    },
-    {
-      v: '1.158.1', title: 'A smoother title, part seven',
-      lines: []
-    },
-    {
-      v: '1.158.0', title: 'Day, night or dusk?',
-      lines: []
-    },
-    {
-      v: '1.157.1', title: 'Smaller and smoother',
-      lines: []
-    },
-    {
-      v: '1.157.0', title: 'Which simple machine?',
-      lines: []
-    },
-    {
-      v: '1.156.1', title: 'A smaller game, part thirteen',
-      lines: []
-    },
-    {
-      v: '1.156.0', title: 'A river\u2019s journey',
-      lines: []
-    },
-    {
-      v: '1.155.1', title: 'A smaller game, part twelve',
-      lines: []
-    },
-    {
-      v: '1.155.0', title: 'Which sense?',
-      lines: []
-    },
-    {
-      v: '1.154.1', title: 'Lighter plant and volcano cards',
-      lines: []
-    },
-    {
-      v: '1.154.0', title: 'Inside a volcano',
-      lines: []
-    },
-    {
-      v: '1.153.1', title: 'A smaller game, part eleven',
-      lines: []
-    },
-    {
-      v: '1.153.0', title: 'Which plant group?',
-      lines: []
-    },
-    {
-      v: '1.152.1', title: 'Go from the short list too',
-      lines: []
-    },
-    {
-      v: '1.152.0', title: 'Which instrument?',
-      lines: []
-    },
-    {
-      v: '1.151.1', title: 'Go there from What\u2019s new',
-      lines: []
-    },
-    {
-      v: '1.151.0', title: 'What wore it away?',
-      lines: []
-    },
-    {
-      v: '1.150.1', title: 'A smaller game, part ten',
-      lines: []
-    },
-    {
-      v: '1.150.0', title: 'How does it help?',
-      lines: []
-    },
-    {
-      v: '1.149.1', title: 'Ready sooner, part three',
-      lines: []
-    },
-    {
-      v: '1.149.0', title: 'Muscles and joints',
-      lines: []
-    },
-    {
-      v: '1.148.1', title: 'Bigger words, part seven',
-      lines: []
-    },
-    {
-      v: '1.148.0', title: 'Which season is it?',
-      lines: []
-    },
-    {
-      v: '1.147.1', title: 'Bigger words, part six',
-      lines: []
-    },
-    {
-      v: '1.147.0', title: 'Plug, batteries or neither?',
-      lines: []
-    },
-    {
-      v: '1.146.1', title: 'A smoother title, part six',
-      lines: []
-    },
-    {
-      v: '1.146.0', title: 'A day, a month or a year?',
-      lines: []
-    },
-    {
-      v: '1.145.1', title: 'A tidier map, part two',
-      lines: []
-    },
-    {
-      v: '1.145.0', title: 'Squash, bend, twist or stretch?',
-      lines: []
-    },
-    {
-      v: '1.144.1', title: 'Bigger words, part five',
-      lines: []
-    },
-    {
-      v: '1.144.0', title: 'Up the stem',
-      lines: []
-    },
-    {
-      v: '1.143.1', title: 'Ready sooner, part two',
-      lines: []
-    },
-    {
-      v: '1.143.0', title: 'Which force is it?',
-      lines: []
-    },
-    {
-      v: '1.142.1', title: 'A smoother first minute',
-      lines: []
-    },
-    {
-      v: '1.142.0', title: 'Shines or reflects?',
-      lines: []
-    },
-    {
-      v: '1.141.1', title: 'Facts that stay true',
-      lines: []
-    },
-    {
-      v: '1.141.0', title: 'The blood\u2019s round trip',
-      lines: []
-    },
-    {
-      v: '1.140.1', title: 'A smoother title, part five',
-      lines: []
-    },
-    {
-      v: '1.140.0', title: 'Three kinds of rock',
-      lines: []
-    },
-    {
-      v: '1.139.1', title: 'Ready sooner',
-      lines: []
-    },
-    {
-      v: '1.139.0', title: 'New plants from old',
-      lines: []
-    },
-    {
-      v: '1.138.1', title: 'Grey squirrels and square metres',
-      lines: []
-    },
-    {
-      v: '1.138.0', title: 'Passed on or picked up?',
-      lines: []
-    },
-    {
-      v: '1.137.1', title: 'Teal dots on top',
-      lines: []
-    },
-    {
-      v: '1.137.0', title: 'Push or pull?',
-      lines: []
-    },
-    {
-      v: '1.136.1', title: 'A quicker start',
-      lines: []
-    },
-    {
-      v: '1.136.0', title: 'The seed tray',
-      lines: []
-    },
-    {
-      v: '1.135.1', title: 'Snowmen out of the way',
-      lines: []
-    },
-    {
-      v: '1.135.0', title: 'The life cycle wheel',
-      lines: []
-    },
-    {
-      v: '1.134.1', title: 'A clearer map',
-      lines: []
-    },
-    {
-      v: '1.134.0', title: 'The heart rate watch',
-      lines: []
-    },
-    {
-      v: '1.133.1', title: 'Fairer questions',
-      lines: []
-    },
-    {
-      v: '1.133.0', title: 'Brighter or dimmer?',
-      lines: []
-    },
-    {
-      v: '1.132.1', title: 'Finding places faster',
-      lines: []
-    },
-    {
-      v: '1.132.0', title: 'The right material',
-      lines: []
-    },
-    {
-      v: '1.131.1', title: 'Ready when you are',
-      lines: []
-    },
-    {
-      v: '1.131.0', title: 'Day and night',
-      lines: []
-    },
-    {
-      v: '1.130.1', title: 'Finding the way, part three',
-      lines: []
-    },
-    {
-      v: '1.130.0', title: 'Helping or harming?',
-      lines: []
-    },
-    {
-      v: '1.129.1', title: 'A smaller game, part nine',
-      lines: []
-    },
-    {
-      v: '1.129.0', title: 'Reading the scales',
-      lines: []
-    },
-    {
-      v: '1.128.1', title: 'Finding the way, part two',
-      lines: []
-    },
-    {
-      v: '1.128.0', title: 'Alive, dead or never alive?',
-      lines: []
-    },
-    {
-      v: '1.127.1', title: 'A smaller game, part eight',
-      lines: []
-    },
-    {
-      v: '1.127.0', title: 'Where does it live?',
-      lines: []
-    },
-    {
-      v: '1.126.1', title: 'Go there from the map',
-      lines: []
-    },
-    {
-      v: '1.126.0', title: 'What do plants need?',
-      lines: []
-    },
-    {
-      v: '1.125.1', title: 'A shorter list of things to do',
-      lines: []
-    },
-    {
-      v: '1.125.0', title: 'Fossils',
-      lines: []
-    },
-    {
-      v: '1.124.2', title: 'Tables come first',
-      lines: []
-    },
-    {
-      v: '1.124.1', title: 'Finding the way',
-      lines: []
-    },
-    {
-      v: '1.124.0', title: 'Go there',
-      lines: []
-    },
-    {
-      v: '1.123.1', title: 'Where to find things',
-      lines: []
-    },
-    {
-      v: '1.123.0', title: 'Skeletons',
-      lines: []
-    },
-    {
-      v: '1.122.1', title: 'Bigger words, part four',
-      lines: []
-    },
-    {
-      v: '1.122.0', title: 'The water cycle',
-      lines: []
-    },
-    {
-      v: '1.121.1', title: 'A smaller game, part seven',
-      lines: []
-    },
-    {
-      v: '1.121.0', title: 'Separating mixtures',
-      lines: []
-    },
-    {
-      v: '1.120.1', title: 'A smaller game, part six',
-      lines: []
-    },
-    {
-      v: '1.120.0', title: 'Louder or quieter?',
-      lines: []
-    },
-    {
-      v: '1.119.1', title: 'A smaller game, part five',
-      lines: []
-    },
-    {
-      v: '1.119.0', title: 'Circuit symbols',
-      lines: []
-    },
-    {
-      v: '1.118.1', title: 'Less memory, part five',
-      lines: []
-    },
-    {
-      v: '1.118.0', title: 'The washing line',
-      lines: []
-    },
-    {
-      v: '1.117.1', title: 'Bigger words, part three',
-      lines: []
-    },
-    {
-      v: '1.117.0', title: 'The shadow puppet',
-      lines: []
-    },
-    {
-      v: '1.116.1', title: 'Bigger words on the older tables',
-      lines: []
-    },
-    {
-      v: '1.116.0', title: 'The planet line-up',
-      lines: []
-    },
-    {
-      v: '1.115.1', title: 'Bigger words on the newest tables',
-      lines: []
-    },
-    {
-      v: '1.115.0', title: 'Which animal group?',
-      lines: []
-    },
-    {
-      v: '1.114.1', title: 'A smaller game, part four',
-      lines: []
-    },
-    {
-      v: '1.114.0', title: 'Can it change back?',
-      lines: []
-    },
-    {
-      v: '1.113.1', title: 'A quiz with more variety',
-      lines: []
-    },
-    {
-      v: '1.113.0', title: 'The pulley lift',
-      lines: []
-    },
-    {
-      v: '1.112.1', title: 'A tidier science notebook',
-      lines: []
-    },
-    {
-      v: '1.112.0', title: 'The gear train',
-      lines: []
-    },
-    {
-      v: '1.111.1', title: 'Tries remembered',
-      lines: []
-    },
-    {
-      v: '1.111.0', title: 'The lever lift',
-      lines: []
-    },
-    {
-      v: '1.110.1', title: 'A smoother title, part four',
-      lines: []
-    },
-    {
-      v: '1.110.0', title: 'The circuit detective',
-      lines: []
-    },
-    {
-      v: '1.109.1', title: 'A smaller game, part three',
-      lines: []
-    },
-    {
-      v: '1.109.0', title: 'Solid, liquid or gas?',
-      lines: []
-    },
-    {
-      v: '1.108.1', title: 'Groups when you catch',
-      lines: []
-    },
-    {
-      v: '1.108.0', title: 'The shape race',
-      lines: []
-    },
-    {
-      v: '1.107.1', title: 'A quicker Bug Book',
-      lines: []
-    },
-    {
-      v: '1.107.0', title: 'Groups in the Bug Book',
-      lines: []
-    },
-    {
-      v: '1.106.1', title: 'Fewer sums each moment',
-      lines: []
-    },
-    {
-      v: '1.106.0', title: 'The minibeast key',
-      lines: []
-    },
-    {
-      v: '1.105.1', title: 'A lighter one-file copy',
-      lines: []
-    },
-    {
-      v: '1.105.0', title: 'Parts of a plant',
-      lines: []
-    },
-    {
-      v: '1.104.1', title: 'A smaller game, part two',
-      lines: []
-    },
-    {
-      v: '1.104.0', title: 'The mirror puzzle',
-      lines: []
-    },
-    {
-      v: '1.103.2', title: 'Clearer spots far from the house',
-      lines: []
-    },
-    {
-      v: '1.103.1', title: 'A smaller game',
-      lines: []
-    },
-    {
-      v: '1.103.0', title: 'The torch test',
-      lines: []
-    },
-    {
-      v: '1.102.1', title: 'Room for more',
-      lines: []
-    },
-    {
-      v: '1.102.0', title: 'The soak test',
-      lines: []
-    },
-    {
-      v: '1.101.1', title: 'A smoother title, part three',
-      lines: []
-    },
-    {
-      v: '1.101.0', title: 'The magnet test',
-      lines: []
-    },
-    {
-      v: '1.100.1', title: 'Updates on the title',
-      lines: []
-    },
-    {
-      v: '1.100.0', title: 'Will it dissolve?',
-      lines: []
-    },
-    {
-      v: '1.99.1', title: 'New things first',
-      lines: []
-    },
-    {
-      v: '1.99.0', title: 'The bulb tester',
-      lines: []
-    },
-    {
-      v: '1.98.1', title: 'Less memory, part four',
-      lines: []
-    },
-    {
-      v: '1.98.0', title: 'The ramp race',
-      lines: []
-    },
-    {
-      v: '1.97.2', title: 'Updates wait their turn',
-      lines: []
-    },
-    {
-      v: '1.97.1', title: 'Notebook news',
-      lines: []
-    },
-    {
-      v: '1.97.0', title: 'The quiz of the day',
-      lines: []
-    },
-    {
-      v: '1.96.1', title: 'Little helps',
-      lines: []
-    },
-    {
-      v: '1.96.0', title: 'The colour detective',
-      lines: []
-    },
-    {
-      v: '1.95.1', title: 'Smaller updates, part two',
-      lines: []
-    },
-    {
-      v: '1.95.0', title: 'My science notebook',
-      lines: []
-    },
-    {
-      v: '1.94.1', title: 'Kinder to fast screens, part two',
-      lines: []
-    },
-    {
-      v: '1.94.0', title: 'The pepper dish',
-      lines: []
-    },
-    {
-      v: '1.93.1', title: 'Kinder to fast screens',
-      lines: []
-    },
-    {
-      v: '1.93.0', title: 'The sink or float tub',
-      lines: []
-    },
-    {
-      v: '1.92.1', title: 'Smaller updates',
-      lines: []
-    },
-    {
-      v: '1.92.0', title: 'The cup telephone',
-      lines: []
-    },
-    {
-      v: '1.91.1', title: 'Less memory, part three',
-      lines: []
-    },
-    {
-      v: '1.91.0', title: 'Badges for things to do',
-      lines: []
-    },
-    {
-      v: '1.90.1', title: 'The map opens straight away',
-      lines: []
-    },
-    {
-      v: '1.90.0', title: 'Things to do on the map',
-      lines: []
-    },
-    {
-      v: '1.89.1', title: 'All sound off means off',
-      lines: []
-    },
-    {
-      v: '1.89.0', title: 'The helicopter drop',
-      lines: []
-    },
-    {
-      v: '1.88.1', title: 'Cards rest when nothing moves, part two',
-      lines: []
-    },
-    {
-      v: '1.88.0', title: 'The pendulum race',
-      lines: []
-    },
-    {
-      v: '1.87.2', title: 'Fairer questions',
-      lines: []
-    },
-    {
-      v: '1.87.1', title: 'Cards rest when nothing moves',
-      lines: []
-    },
-    {
-      v: '1.87.0', title: 'The static balloon',
-      lines: []
-    },
-    {
-      v: '1.86.1', title: 'Less memory for the shop and the character maker',
-      lines: []
-    },
-    {
-      v: '1.86.0', title: 'Things to do today',
-      lines: []
-    },
-    {
-      v: '1.85.1', title: 'Less memory for pictures, part two',
-      lines: []
-    },
-    {
-      v: '1.85.0', title: 'The density tower',
-      lines: []
-    },
-    {
-      v: '1.84.1', title: 'Less memory for pictures',
-      lines: []
-    },
-    {
-      v: '1.84.0', title: 'The cabbage colour test',
-      lines: []
-    },
-    {
-      v: '1.83.1', title: 'Pictures ready before you play',
-      lines: []
-    },
-    {
-      v: '1.83.0', title: 'The blubber glove',
-      lines: []
-    },
-    {
-      v: '1.82.1', title: 'A lighter first moment in the garden',
-      lines: []
-    },
-    {
-      v: '1.82.0', title: 'The ice melt race',
-      lines: []
-    },
-    {
-      v: '1.81.1', title: 'Smoother nests on the title',
-      lines: []
-    },
-    {
-      v: '1.81.0', title: 'The soil jar',
-      lines: []
-    },
-    {
-      v: '1.80.1', title: 'A smoother title in winter',
-      lines: []
-    },
-    {
-      v: '1.80.0', title: 'Spore prints',
-      lines: []
-    },
-    {
-      v: '1.79.1', title: 'Settled in before you start',
-      lines: []
-    },
-    {
-      v: '1.79.0', title: 'The pill bug choice box',
-      lines: []
-    },
-    {
-      v: '1.78.1', title: 'The title shows sooner',
-      lines: []
-    },
-    {
-      v: '1.78.0', title: 'The bottle band',
-      lines: []
-    },
-    {
-      v: '1.77.1', title: 'Smaller steps for new ground',
-      lines: []
-    },
-    {
-      v: '1.77.0', title: 'The leaf compass',
-      lines: []
-    },
-    {
-      v: '1.76.1', title: 'Quicker plant pictures',
-      lines: []
-    },
-    {
-      v: '1.76.0', title: 'The rainbow maker',
-      lines: []
-    },
-    {
-      v: '1.75.1', title: 'Smoother first seconds',
-      lines: []
-    },
-    {
-      v: '1.75.0', title: 'The cone in a bottle',
-      lines: []
-    },
-    {
-      v: '1.74.1', title: 'The ground is ready in time',
-      lines: []
-    },
-    {
-      v: '1.74.0', title: 'The bean jar',
-      lines: []
-    },
-    {
-      v: '1.73.1', title: 'Fewer stutters by the water',
-      lines: []
-    },
-    {
-      v: '1.73.0', title: 'The water bear hunt',
-      lines: []
-    },
-    {
-      v: '1.72.1', title: 'Less checking near the house',
-      lines: []
-    },
-    {
-      v: '1.72.0', title: 'The wind watch',
-      lines: []
-    },
-    {
-      v: '1.71.1', title: 'A smoother step into the garden',
-      lines: []
-    },
-    {
-      v: '1.71.0', title: 'The sock walk',
-      lines: []
-    },
-    {
-      v: '1.70.1', title: 'The garden loads a little faster',
-      lines: []
-    },
-    {
-      v: '1.70.0', title: 'Bark rubbings',
-      lines: []
-    },
-    {
-      v: '1.69.1', title: 'A quicker start in winter',
-      lines: []
-    },
-    {
-      v: '1.69.0', title: 'The beak buffet',
-      lines: []
-    },
-    {
-      v: '1.68.1', title: 'Quicker into the garden',
-      lines: []
-    },
-    {
-      v: '1.68.0', title: 'The compost heap',
-      lines: []
-    },
-    {
-      v: '1.67.1', title: 'Smoother first seconds',
-      lines: []
-    },
-    {
-      v: '1.67.0', title: 'The squirrel\u2019s stash',
-      lines: []
-    },
-    {
-      v: '1.66.2', title: 'Peeking under the ice again',
-      lines: []
-    },
-    {
-      v: '1.66.1', title: 'A tidier What\u2019s new card',
-      lines: []
-    },
-    {
-      v: '1.66.0', title: 'Ice suncatchers',
-      lines: []
-    },
-    {
-      v: '1.65.1', title: 'A quicker first moment',
-      lines: []
-    },
-    {
-      v: '1.65.0', title: 'The feather finder',
-      lines: []
-    },
-    {
-      v: '1.64.1', title: 'Quicker first steps',
-      lines: []
-    },
-    {
-      v: '1.64.0', title: 'The gall detective',
-      lines: []
-    },
-    {
-      v: '1.63.1', title: 'A lighter sky',
-      lines: []
-    },
-    {
-      v: '1.63.0', title: 'Cloud spotting',
-      lines: []
-    },
-    {
-      v: '1.62.1', title: 'Quicker loading',
-      lines: []
-    },
-    {
-      v: '1.62.0', title: 'Pine, spruce or fir?',
-      lines: []
-    },
-    {
-      v: '1.61.1', title: 'Smoother first moments',
-      lines: []
-    },
-    {
-      v: '1.61.0', title: 'The lichen stone',
-      lines: []
-    },
-    {
-      v: '1.60.1', title: 'Hints wait their turn',
-      lines: []
-    },
-    {
-      v: '1.60.0', title: 'Owl pellets',
-      lines: []
-    },
-    {
-      v: '1.59.1', title: 'Quicker nests',
-      lines: []
-    },
-    {
-      v: '1.59.0', title: 'The trail camera',
-      lines: []
-    },
-    {
-      v: '1.58.1', title: 'Quicker start',
-      lines: []
-    },
-    {
-      v: '1.58.0', title: 'Winter plans',
-      lines: []
-    },
-    {
-      v: '1.57.1', title: 'Quicker ground',
-      lines: []
-    },
-    {
-      v: '1.57.0', title: 'Tree rings',
-      lines: []
-    },
-    {
-      v: '1.56.1', title: 'Smoother water',
-      lines: []
-    },
-    {
-      v: '1.56.0', title: 'The seed tower',
-      lines: []
-    },
-    {
-      v: '1.55.1', title: 'Water ready sooner',
-      lines: []
-    },
-    {
-      v: '1.55.0', title: 'The Moon diary',
-      lines: []
-    },
-    {
-      v: '1.54.1', title: 'Quicker set-up',
-      lines: []
-    },
-    {
-      v: '1.54.0', title: 'Winter nests',
-      lines: []
-    },
-    {
-      v: '1.53.1', title: 'Quicker water',
-      lines: []
-    },
-    {
-      v: '1.53.0', title: 'The shadow stick',
-      lines: []
-    },
-    {
-      v: '1.52.1', title: 'Quicker hiding places',
-      lines: []
-    },
-    {
-      v: '1.52.0', title: 'Winter twigs',
-      lines: []
-    },
-    {
-      v: '1.51.1', title: 'Quicker look-ups',
-      lines: []
-    },
-    {
-      v: '1.51.0', title: 'The winter moth',
-      lines: []
-    },
-    {
-      v: '1.50.1', title: 'A lighter world build',
-      lines: []
-    },
-    {
-      v: '1.50.0', title: 'Life under the snow',
-      lines: []
-    },
-    {
-      v: '1.49.1', title: 'A quicker start',
-      lines: []
-    },
-    {
-      v: '1.49.0', title: 'Measuring the snow',
-      lines: []
-    },
-    {
-      v: '1.48.1', title: 'Fewer drawing steps',
-      lines: []
-    },
-    {
-      v: '1.48.0', title: 'Water for winter birds',
-      lines: []
-    },
-    {
-      v: '1.47.1', title: 'Quicker on the way back',
-      lines: []
-    },
-    {
-      v: '1.47.0', title: 'Sledging',
-      lines: []
-    },
-    {
-      v: '1.46.1', title: 'A quicker house and bee hotel',
-      lines: []
-    },
-    {
-      v: '1.46.0', title: 'Owl prowl',
-      lines: []
-    },
-    {
-      v: '1.45.1', title: 'Less painting every moment',
-      lines: []
-    },
-    {
-      v: '1.45.0', title: 'Pine cone feeders',
-      lines: []
-    },
-    {
-      v: '1.44.1', title: 'Fewer stutters on long walks',
-      lines: []
-    },
-    {
-      v: '1.44.0', title: 'The Christmas Bird Count',
-      lines: []
-    },
-    {
-      v: '1.43.1', title: 'Less tidying up',
-      lines: []
-    },
-    {
-      v: '1.43.0', title: 'Snowy branches',
-      lines: []
-    },
-    {
-      v: '1.42.1', title: 'Lighter grass and flowers',
-      lines: []
-    },
-    {
-      v: '1.42.0', title: 'Under the ice',
-      lines: []
-    },
-    {
-      v: '1.41.1', title: 'Smoother plants and stones',
-      lines: []
-    },
-    {
-      v: '1.41.0', title: 'Feeder Watch',
-      lines: []
-    },
-    {
-      v: '1.40.0', title: 'The shortest day',
-      lines: []
-    },
-    {
-      v: '1.39.0', title: 'Who is out in winter',
-      lines: []
-    },
-    {
-      v: '1.38.0', title: 'Snow angels',
-      lines: []
-    },
-    {
-      v: '1.37.0', title: 'Tracks in the snow',
-      lines: []
-    },
-    {
-      v: '1.36.1', title: 'Smoother by the water',
-      lines: []
-    },
-    {
-      v: '1.36.0', title: 'The snowflake lens',
-      lines: []
-    },
-    {
-      v: '1.35.1', title: 'Smooth snow',
-      lines: []
-    },
-    {
-      v: '1.35.0', title: 'Snow days',
-      lines: []
-    },
-    {
-      v: '1.34.2', title: 'Twinkles on the map',
-      lines: []
-    },
-    {
-      v: '1.34.1', title: 'Clear sound',
-      lines: []
-    },
-    {
-      v: '1.34.0', title: 'Leaf detective',
-      lines: []
-    },
-    {
-      v: '1.33.3', title: 'A little tidy-up',
-      lines: []
-    },
-    {
-      v: '1.33.2', title: 'The whole garden, every time',
-      lines: []
-    },
-    {
-      v: '1.33.1', title: 'Clear pictures',
-      lines: []
-    },
-    {
-      v: '1.33.0', title: 'Rock hounding',
-      lines: []
-    },
-    {
-      v: '1.32.1', title: 'A quicker start',
-      lines: []
-    },
-    {
-      v: '1.32.0', title: 'Animal tracks',
-      lines: []
-    },
-    {
-      v: '1.31.0', title: 'The Pond Book',
-      lines: []
-    },
-    {
-      v: '1.30.0', title: 'Pond dipping',
-      lines: []
-    },
-    {
-      v: '1.29.0', title: 'The bee hotel',
-      lines: []
-    },
-    {
-      v: '1.28.0', title: 'From egg to butterfly',
-      lines: []
-    },
-    {
-      v: '1.27.1', title: 'Smoother in Dog\u2019s Paradise and the woods',
-      lines: []
-    },
-    {
-      v: '1.27.0', title: 'Under logs and stones',
-      lines: []
-    },
-    {
-      v: '1.26.0', title: 'The moth sheet',
-      lines: []
-    },
-    {
-      v: '1.25.4', title: 'Smoother by the water and on the oak savanna',
-      lines: []
-    },
-    {
-      v: '1.25.3', title: 'Smoother in the taiga and the dog park',
-      lines: []
-    },
-    {
-      v: '1.25.2', title: 'Smoother in the woods and the scablands',
-      lines: []
-    },
-    {
-      v: '1.25.1', title: 'Smoother in the grass',
-      lines: []
-    },
-    {
-      v: '1.25.0', title: 'Garden beds of her own',
-      lines: []
-    },
-    {
-      v: '1.24.5', title: 'Smoother everywhere',
-      lines: []
-    },
-    {
-      v: '1.24.4', title: 'More eye colours',
-      lines: []
-    },
-    {
-      v: '1.24.3', title: 'A smoother grove and marsh',
-      lines: []
-    },
-    {
-      v: '1.24.2', title: 'Tidier buttons',
-      lines: []
-    },
-    {
-      v: '1.24.1', title: 'No more clicks',
-      lines: []
-    },
-    {
-      v: '1.24.0', title: 'Better buttons and livelier fish',
-      lines: []
-    },
-    {
-      v: '1.23.0', title: 'A polish, top to toe',
-      lines: []
-    },
-    {
-      v: '1.22.0', title: 'Favours and ranks',
-      lines: []
-    },
-    {
-      v: '1.21.0', title: 'The night sky',
-      lines: []
-    },
-    {
-      v: '1.20.1', title: 'Round letters everywhere',
-      lines: []
-    },
-    {
-      v: '1.20.0', title: 'Brighter, bouncier, and all about you',
-      lines: []
-    },
-    {
-      v: '1.19.0', title: 'A tidier, smoother garden',
-      lines: []
-    },
-    {
-      v: '1.18.0', title: 'Dog\u2019s Paradise, and a garden full of things to pick',
-      lines: []
-    },
-    {
-      v: '1.17.0', title: 'Walk anywhere, or just tap where you want to go',
-      lines: []
-    },
-    {
-      v: '1.16.0', title: 'A cottage your size, hats that fit, and a calmer horse',
-      lines: []
-    },
-    {
-      v: '1.15.1', title: 'A new sign on the bookshelf',
-      lines: []
-    },
-    {
-      v: '1.15.0', title: 'The Critter Compendium, fishing in the marsh, and Cookie',
-      lines: []
-    },
-    {
-      v: '1.14.0', title: 'Thirty-one new friends, seven new places, and a horse to ride',
-      lines: []
-    },
-    {
-      v: '1.13.0', title: 'Six new places, berries, and friends that hunt',
-      lines: []
-    },
-    {
-      v: '1.12.1', title: 'One you look at and leave alone',
-      lines: []
-    },
-    {
-      v: '1.12.0', title: 'Fruit to pick, a footbridge, and twenty new bugs',
-      lines: []
-    },
-    {
-      v: '1.11.1', title: 'Your friend really comes with you',
-      lines: []
-    },
-    {
-      v: '1.11.0', title: 'Everything Guin asked for',
-      lines: []
-    },
-    {
-      v: '1.10.1', title: 'Getting rid of a tank',
-      lines: []
-    },
-    {
-      v: '1.10.0', title: 'Garden Friends',
-      lines: []
-    },
-    {
-      v: '1.9.2', title: 'Quieter water',
-      lines: []
-    },
-    {
-      v: '1.9.1', title: 'Rock-pool creatures need water',
-      lines: []
-    },
-    {
-      v: '1.9.0', title: 'Music, settings and a friend pass',
-      lines: []
-    },
-    {
-      v: '1.8.0', title: 'Rivers, the beach and rock pools',
-      lines: []
-    },
-    {
-      v: '1.7.0', title: 'Lots more bugs',
-      lines: []
     }
-  ];
+  ].concat([
+    '1.189.1 A smaller game, part twenty-three',
+    '1.189.0 Rain, snow, freezing rain or hail?',
+    '1.188.1 A tidier notebook, part two',
+    '1.188.0 Spiral, elliptical or irregular?',
+    '1.187.1 The notebook opens sooner',
+    '1.187.0 Spring tide or neap tide?',
+    '1.186.1 The bee hotel rests in winter',
+    '1.186.0 Who carries the pollen?',
+    '1.185.1 The Decoration Box opens sooner',
+    '1.185.0 Soft, medium or hard?',
+    '1.184.1 Words that fit, part two',
+    '1.184.0 Which phase of the Moon?',
+    '1.183.1 Signs you can read',
+    '1.183.0 Solar or lunar eclipse?',
+    '1.182.1 Words that fit',
+    '1.182.0 Which kind of metamorphosis?',
+    '1.181.1 Quicker to check where the tables stand',
+    '1.181.0 Which kind of plate boundary?',
+    '1.180.1 A smaller game, part twenty-two',
+    '1.180.0 Which layer of soil?',
+    '1.179.1 The map opens sooner',
+    '1.179.0 Which kind of weather front?',
+    '1.178.1 Names that never sit on each other',
+    '1.178.0 Which kind of desert?',
+    '1.177.1 A smaller game, part twenty-one',
+    '1.177.0 Which kind of glacier?',
+    '1.176.1 Less work in dry places',
+    '1.176.0 Which kind of coral reef?',
+    '1.175.1 Easier to tell apart',
+    '1.175.0 Which kind of wetland?',
+    '1.174.1 A smaller game, part twenty',
+    '1.174.0 Which layer of the rainforest?',
+    '1.173.1 A smaller game, part nineteen',
+    '1.173.0 Which kind of storm?',
+    '1.172.1 A clearer map, part two',
+    '1.172.0 How does heat travel?',
+    '1.171.1 Less drawn off the edges, part two',
+    '1.171.0 Which ocean?',
+    '1.170.1 A smaller game, part eighteen',
+    '1.170.0 Up through the sky',
+    '1.169.1 Less drawn off the edges',
+    '1.169.0 Which kind of energy?',
+    '1.168.1 A smaller game, part seventeen',
+    '1.168.0 Where is Earth\u2019s water?',
+    '1.167.1 Less to do each frame, part three',
+    '1.167.0 Which organ?',
+    '1.166.1 Less to do each frame, part two',
+    '1.166.0 Which continent?',
+    '1.165.1 A smaller game, part sixteen',
+    '1.165.0 Which orchestra family?',
+    '1.164.1 A smaller game, part fifteen',
+    '1.164.0 Down through the ocean',
+    '1.163.1 No bumps after a quick start',
+    '1.163.0 Which kind of bridge?',
+    '1.162.1 Less to do each frame',
+    '1.162.0 Star, planet or moon?',
+    '1.161.1 A smaller game, part fourteen',
+    '1.161.0 Inside the Earth',
+    '1.160.1 Ready sooner, part five',
+    '1.160.0 Renewable or not?',
+    '1.159.1 Ready sooner, part four',
+    '1.159.0 Which change of state?',
+    '1.158.1 A smoother title, part seven',
+    '1.158.0 Day, night or dusk?',
+    '1.157.1 Smaller and smoother',
+    '1.157.0 Which simple machine?',
+    '1.156.1 A smaller game, part thirteen',
+    '1.156.0 A river\u2019s journey',
+    '1.155.1 A smaller game, part twelve',
+    '1.155.0 Which sense?',
+    '1.154.1 Lighter plant and volcano cards',
+    '1.154.0 Inside a volcano',
+    '1.153.1 A smaller game, part eleven',
+    '1.153.0 Which plant group?',
+    '1.152.1 Go from the short list too',
+    '1.152.0 Which instrument?',
+    '1.151.1 Go there from What\u2019s new',
+    '1.151.0 What wore it away?',
+    '1.150.1 A smaller game, part ten',
+    '1.150.0 How does it help?',
+    '1.149.1 Ready sooner, part three',
+    '1.149.0 Muscles and joints',
+    '1.148.1 Bigger words, part seven',
+    '1.148.0 Which season is it?',
+    '1.147.1 Bigger words, part six',
+    '1.147.0 Plug, batteries or neither?',
+    '1.146.1 A smoother title, part six',
+    '1.146.0 A day, a month or a year?',
+    '1.145.1 A tidier map, part two',
+    '1.145.0 Squash, bend, twist or stretch?',
+    '1.144.1 Bigger words, part five',
+    '1.144.0 Up the stem',
+    '1.143.1 Ready sooner, part two',
+    '1.143.0 Which force is it?',
+    '1.142.1 A smoother first minute',
+    '1.142.0 Shines or reflects?',
+    '1.141.1 Facts that stay true',
+    '1.141.0 The blood\u2019s round trip',
+    '1.140.1 A smoother title, part five',
+    '1.140.0 Three kinds of rock',
+    '1.139.1 Ready sooner',
+    '1.139.0 New plants from old',
+    '1.138.1 Grey squirrels and square metres',
+    '1.138.0 Passed on or picked up?',
+    '1.137.1 Teal dots on top',
+    '1.137.0 Push or pull?',
+    '1.136.1 A quicker start',
+    '1.136.0 The seed tray',
+    '1.135.1 Snowmen out of the way',
+    '1.135.0 The life cycle wheel',
+    '1.134.1 A clearer map',
+    '1.134.0 The heart rate watch',
+    '1.133.1 Fairer questions',
+    '1.133.0 Brighter or dimmer?',
+    '1.132.1 Finding places faster',
+    '1.132.0 The right material',
+    '1.131.1 Ready when you are',
+    '1.131.0 Day and night',
+    '1.130.1 Finding the way, part three',
+    '1.130.0 Helping or harming?',
+    '1.129.1 A smaller game, part nine',
+    '1.129.0 Reading the scales',
+    '1.128.1 Finding the way, part two',
+    '1.128.0 Alive, dead or never alive?',
+    '1.127.1 A smaller game, part eight',
+    '1.127.0 Where does it live?',
+    '1.126.1 Go there from the map',
+    '1.126.0 What do plants need?',
+    '1.125.1 A shorter list of things to do',
+    '1.125.0 Fossils',
+    '1.124.2 Tables come first',
+    '1.124.1 Finding the way',
+    '1.124.0 Go there',
+    '1.123.1 Where to find things',
+    '1.123.0 Skeletons',
+    '1.122.1 Bigger words, part four',
+    '1.122.0 The water cycle',
+    '1.121.1 A smaller game, part seven',
+    '1.121.0 Separating mixtures',
+    '1.120.1 A smaller game, part six',
+    '1.120.0 Louder or quieter?',
+    '1.119.1 A smaller game, part five',
+    '1.119.0 Circuit symbols',
+    '1.118.1 Less memory, part five',
+    '1.118.0 The washing line',
+    '1.117.1 Bigger words, part three',
+    '1.117.0 The shadow puppet',
+    '1.116.1 Bigger words on the older tables',
+    '1.116.0 The planet line-up',
+    '1.115.1 Bigger words on the newest tables',
+    '1.115.0 Which animal group?',
+    '1.114.1 A smaller game, part four',
+    '1.114.0 Can it change back?',
+    '1.113.1 A quiz with more variety',
+    '1.113.0 The pulley lift',
+    '1.112.1 A tidier science notebook',
+    '1.112.0 The gear train',
+    '1.111.1 Tries remembered',
+    '1.111.0 The lever lift',
+    '1.110.1 A smoother title, part four',
+    '1.110.0 The circuit detective',
+    '1.109.1 A smaller game, part three',
+    '1.109.0 Solid, liquid or gas?',
+    '1.108.1 Groups when you catch',
+    '1.108.0 The shape race',
+    '1.107.1 A quicker Bug Book',
+    '1.107.0 Groups in the Bug Book',
+    '1.106.1 Fewer sums each moment',
+    '1.106.0 The minibeast key',
+    '1.105.1 A lighter one-file copy',
+    '1.105.0 Parts of a plant',
+    '1.104.1 A smaller game, part two',
+    '1.104.0 The mirror puzzle',
+    '1.103.2 Clearer spots far from the house',
+    '1.103.1 A smaller game',
+    '1.103.0 The torch test',
+    '1.102.1 Room for more',
+    '1.102.0 The soak test',
+    '1.101.1 A smoother title, part three',
+    '1.101.0 The magnet test',
+    '1.100.1 Updates on the title',
+    '1.100.0 Will it dissolve?',
+    '1.99.1 New things first',
+    '1.99.0 The bulb tester',
+    '1.98.1 Less memory, part four',
+    '1.98.0 The ramp race',
+    '1.97.2 Updates wait their turn',
+    '1.97.1 Notebook news',
+    '1.97.0 The quiz of the day',
+    '1.96.1 Little helps',
+    '1.96.0 The colour detective',
+    '1.95.1 Smaller updates, part two',
+    '1.95.0 My science notebook',
+    '1.94.1 Kinder to fast screens, part two',
+    '1.94.0 The pepper dish',
+    '1.93.1 Kinder to fast screens',
+    '1.93.0 The sink or float tub',
+    '1.92.1 Smaller updates',
+    '1.92.0 The cup telephone',
+    '1.91.1 Less memory, part three',
+    '1.91.0 Badges for things to do',
+    '1.90.1 The map opens straight away',
+    '1.90.0 Things to do on the map',
+    '1.89.1 All sound off means off',
+    '1.89.0 The helicopter drop',
+    '1.88.1 Cards rest when nothing moves, part two',
+    '1.88.0 The pendulum race',
+    '1.87.2 Fairer questions',
+    '1.87.1 Cards rest when nothing moves',
+    '1.87.0 The static balloon',
+    '1.86.1 Less memory for the shop and the character maker',
+    '1.86.0 Things to do today',
+    '1.85.1 Less memory for pictures, part two',
+    '1.85.0 The density tower',
+    '1.84.1 Less memory for pictures',
+    '1.84.0 The cabbage colour test',
+    '1.83.1 Pictures ready before you play',
+    '1.83.0 The blubber glove',
+    '1.82.1 A lighter first moment in the garden',
+    '1.82.0 The ice melt race',
+    '1.81.1 Smoother nests on the title',
+    '1.81.0 The soil jar',
+    '1.80.1 A smoother title in winter',
+    '1.80.0 Spore prints',
+    '1.79.1 Settled in before you start',
+    '1.79.0 The pill bug choice box',
+    '1.78.1 The title shows sooner',
+    '1.78.0 The bottle band',
+    '1.77.1 Smaller steps for new ground',
+    '1.77.0 The leaf compass',
+    '1.76.1 Quicker plant pictures',
+    '1.76.0 The rainbow maker',
+    '1.75.1 Smoother first seconds',
+    '1.75.0 The cone in a bottle',
+    '1.74.1 The ground is ready in time',
+    '1.74.0 The bean jar',
+    '1.73.1 Fewer stutters by the water',
+    '1.73.0 The water bear hunt',
+    '1.72.1 Less checking near the house',
+    '1.72.0 The wind watch',
+    '1.71.1 A smoother step into the garden',
+    '1.71.0 The sock walk',
+    '1.70.1 The garden loads a little faster',
+    '1.70.0 Bark rubbings',
+    '1.69.1 A quicker start in winter',
+    '1.69.0 The beak buffet',
+    '1.68.1 Quicker into the garden',
+    '1.68.0 The compost heap',
+    '1.67.1 Smoother first seconds',
+    '1.67.0 The squirrel\u2019s stash',
+    '1.66.2 Peeking under the ice again',
+    '1.66.1 A tidier What\u2019s new card',
+    '1.66.0 Ice suncatchers',
+    '1.65.1 A quicker first moment',
+    '1.65.0 The feather finder',
+    '1.64.1 Quicker first steps',
+    '1.64.0 The gall detective',
+    '1.63.1 A lighter sky',
+    '1.63.0 Cloud spotting',
+    '1.62.1 Quicker loading',
+    '1.62.0 Pine, spruce or fir?',
+    '1.61.1 Smoother first moments',
+    '1.61.0 The lichen stone',
+    '1.60.1 Hints wait their turn',
+    '1.60.0 Owl pellets',
+    '1.59.1 Quicker nests',
+    '1.59.0 The trail camera',
+    '1.58.1 Quicker start',
+    '1.58.0 Winter plans',
+    '1.57.1 Quicker ground',
+    '1.57.0 Tree rings',
+    '1.56.1 Smoother water',
+    '1.56.0 The seed tower',
+    '1.55.1 Water ready sooner',
+    '1.55.0 The Moon diary',
+    '1.54.1 Quicker set-up',
+    '1.54.0 Winter nests',
+    '1.53.1 Quicker water',
+    '1.53.0 The shadow stick',
+    '1.52.1 Quicker hiding places',
+    '1.52.0 Winter twigs',
+    '1.51.1 Quicker look-ups',
+    '1.51.0 The winter moth',
+    '1.50.1 A lighter world build',
+    '1.50.0 Life under the snow',
+    '1.49.1 A quicker start',
+    '1.49.0 Measuring the snow',
+    '1.48.1 Fewer drawing steps',
+    '1.48.0 Water for winter birds',
+    '1.47.1 Quicker on the way back',
+    '1.47.0 Sledging',
+    '1.46.1 A quicker house and bee hotel',
+    '1.46.0 Owl prowl',
+    '1.45.1 Less painting every moment',
+    '1.45.0 Pine cone feeders',
+    '1.44.1 Fewer stutters on long walks',
+    '1.44.0 The Christmas Bird Count',
+    '1.43.1 Less tidying up',
+    '1.43.0 Snowy branches',
+    '1.42.1 Lighter grass and flowers',
+    '1.42.0 Under the ice',
+    '1.41.1 Smoother plants and stones',
+    '1.41.0 Feeder Watch',
+    '1.40.0 The shortest day',
+    '1.39.0 Who is out in winter',
+    '1.38.0 Snow angels',
+    '1.37.0 Tracks in the snow',
+    '1.36.1 Smoother by the water',
+    '1.36.0 The snowflake lens',
+    '1.35.1 Smooth snow',
+    '1.35.0 Snow days',
+    '1.34.2 Twinkles on the map',
+    '1.34.1 Clear sound',
+    '1.34.0 Leaf detective',
+    '1.33.3 A little tidy-up',
+    '1.33.2 The whole garden, every time',
+    '1.33.1 Clear pictures',
+    '1.33.0 Rock hounding',
+    '1.32.1 A quicker start',
+    '1.32.0 Animal tracks',
+    '1.31.0 The Pond Book',
+    '1.30.0 Pond dipping',
+    '1.29.0 The bee hotel',
+    '1.28.0 From egg to butterfly',
+    '1.27.1 Smoother in Dog\u2019s Paradise and the woods',
+    '1.27.0 Under logs and stones',
+    '1.26.0 The moth sheet',
+    '1.25.4 Smoother by the water and on the oak savanna',
+    '1.25.3 Smoother in the taiga and the dog park',
+    '1.25.2 Smoother in the woods and the scablands',
+    '1.25.1 Smoother in the grass',
+    '1.25.0 Garden beds of her own',
+    '1.24.5 Smoother everywhere',
+    '1.24.4 More eye colours',
+    '1.24.3 A smoother grove and marsh',
+    '1.24.2 Tidier buttons',
+    '1.24.1 No more clicks',
+    '1.24.0 Better buttons and livelier fish',
+    '1.23.0 A polish, top to toe',
+    '1.22.0 Favours and ranks',
+    '1.21.0 The night sky',
+    '1.20.1 Round letters everywhere',
+    '1.20.0 Brighter, bouncier, and all about you',
+    '1.19.0 A tidier, smoother garden',
+    '1.18.0 Dog\u2019s Paradise, and a garden full of things to pick',
+    '1.17.0 Walk anywhere, or just tap where you want to go',
+    '1.16.0 A cottage your size, hats that fit, and a calmer horse',
+    '1.15.1 A new sign on the bookshelf',
+    '1.15.0 The Critter Compendium, fishing in the marsh, and Cookie',
+    '1.14.0 Thirty-one new friends, seven new places, and a horse to ride',
+    '1.13.0 Six new places, berries, and friends that hunt',
+    '1.12.1 One you look at and leave alone',
+    '1.12.0 Fruit to pick, a footbridge, and twenty new bugs',
+    '1.11.1 Your friend really comes with you',
+    '1.11.0 Everything Guin asked for',
+    '1.10.1 Getting rid of a tank',
+    '1.10.0 Garden Friends',
+    '1.9.2 Quieter water',
+    '1.9.1 Rock-pool creatures need water',
+    '1.9.0 Music, settings and a friend pass',
+    '1.8.0 Rivers, the beach and rock pools',
+    '1.7.0 Lots more bugs'
+  ].map(function (s) { var i = s.indexOf(' '); return { v: s.slice(0, i), title: s.slice(i + 1), lines: [] }; }));
 
   /* Everything newer than `since`, newest first. */
   GG.changesSince = function (since) {

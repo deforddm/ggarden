@@ -98,7 +98,9 @@ function bareOr(s, name) {
 }
 
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-const js = scripts.map(s => '/* ==== ' + s + ' ==== */\n' + bareOr(read(s), s)).join('\n');
+/* v1.192.1: without the comment line naming each script before it (about
+   8 KB over 230 scripts); they are joined by a line break as before. */
+const js = scripts.map(s => bareOr(read(s), s)).join('\n');
 
 // body markup only (between <body> and the first <script>)
 const bodyStart = html.indexOf('<body>') + '<body>'.length;

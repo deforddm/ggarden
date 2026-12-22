@@ -3772,6 +3772,14 @@ checks something happens.
   under Plants and fungi. Facts from OpenStax Biology ("Roots",
   "Angiosperms") and the University of Minnesota's horticulture textbook
   ("Roots"). Test: `tests20700/roots.js` (outside the repo).
+* **A smaller game, part twenty-four (v1.192.1)** - `src/data/changelog.js`:
+  the What's new entries for 1.180 to 1.189 keep only their titles (what
+  they said is in HISTORY.md), and every title-only entry is written as
+  one short string, version and title, turned back into the same
+  `{ v, title, lines: [] }` objects when the script runs
+  (`/tmp/mvhist4.js`, outside the repo, checks the list is identical).
+  `tests/build.js` no longer writes a comment naming each script in the
+  one-file pages. The one-file copy goes from 4.568 to 4.544 MB.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

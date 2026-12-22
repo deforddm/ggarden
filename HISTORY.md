@@ -1,6 +1,105 @@
 # Guin's Garden: the history
 
-What each version before 1.180 brought, as the game's What's new card said it at the time. From 1.180 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.190 brought, as the game's What's new card said it at the time. From 1.190 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.189.1: A smaller game, part twenty-three
+
+- Forty of the tables each carried their own copy of the same few lines: the buttons to pick from, and what they say at the end of the day. Now those are written once for all of them.
+- And just as for the older versions, the What’s new card now keeps only the names of versions 1.170 to 1.179. Together that makes the one-file copy of the game about 17 KB smaller. Everything works and reads just as before.
+
+## 1.189.0: Rain, snow, freezing rain or hail?
+
+- A new table in the garden: a little weather window on a stand, with a cloud over a tiny puddle and a patch of snow.
+- Each day three cards come up, like air that is cold all the way down, frosty graupel, icy roads or a ball of ice as big as a golf ball. Say whether it is rain, snow, freezing rain or hail, then watch it fall, and see where the air is above or below freezing on the way down.
+
+## 1.188.1: A tidier notebook, part two
+
+- The Earth and space part of your science notebook had grown to 25 pages, far more than any other part.
+- Now it is three parts: Rocks and the land, Rivers and oceans, and Space. The layers of the sky have moved to Weather and ice. Every page is still there, and the quiz of the day, which takes its three questions from different parts, has more parts to choose from.
+
+## 1.188.0: Spiral, elliptical or irregular?
+
+- A new table in the garden: a little star chart on a stand, a dark blue board with a tiny spiral of stars on it.
+- Each day three cards come up, like our own Milky Way, the giant galaxy Messier 87, the Magellanic Clouds or a galaxy pulled out of shape. Say whether it is a spiral, an elliptical or an irregular galaxy, then watch it turn, glow or twinkle, and see what that kind looks like.
+
+## 1.187.1: The notebook opens sooner
+
+- Your science notebook has 115 pages now, with over 900 facts, and it wrote every one of them out each time it opened, even with every page shut.
+- Now a page’s facts are written out the first time you open that page, and the notebook keeps its pages between visits until a new one is added. It opens about twice as fast the first time and much faster after that. Every page reads just as before.
+
+## 1.187.0: Spring tide or neap tide?
+
+- A new table in the garden: a little tide post standing in a dish of water, with a pale Moon on a wire above it.
+- Each day three cards come up, like a full moon, a half moon rising at midnight, an eclipse day or rock pools left by a very low tide. Say whether it brings a spring tide or a neap tide, then watch the sea rise and fall on the shore, far or only a little, and see from far above where the Sun and the Moon are pulling.
+
+## 1.186.1: The bee hotel rests in winter
+
+- Bees were moving into the bee hotel even with deep snow on the ground. Real bees that live alone nest in spring and summer, and their young spend the winter in the sealed tunnels, as the hotel’s own notes say.
+- Now, in December, January and February (the months that bring snow to the garden), nobody moves in, nobody builds, and young ones that are ready wait inside until March. The first time you pass by in winter, a note says why it is quiet. You can still swap in fresh tunnels.
+
+## 1.186.0: Who carries the pollen?
+
+- A new table in the garden: a little box of flowers on a stand, with a red flower, a yellow one and a tuft of grass.
+- Each day three cards come up, like grass flowers, a pale flower with a sweet smell at night, a red tube with no smell or the giant saguaro cactus. Say whether the wind, insects, birds or bats carry its pollen, then watch a gust of pollen blow by, or a bee, a butterfly, a moth, a hummingbird or a bat come to the flower.
+
+## 1.185.1: The Decoration Box opens sooner
+
+- The Decoration Box drew all 134 of its little pictures before it showed anything, which took about a quarter of a second, and drew every one of them again each time something was bought. Now the first pictures are drawn at once and the rest a few at a time just after, so it opens about ten times sooner.
+- Buying something no longer draws the pictures again, because only the words under them change: that went from about a quarter of a second to a hundredth. The pictures look exactly as before.
+
+## 1.185.0: Soft, medium or hard?
+
+- A new table in the garden: a little kit for scratch-testing minerals, with a glass plate and three coloured pieces.
+- Each day three cards come up, like talc, purple fluorite, quartz or diamond. Say whether it is soft (a fingernail scratches it), medium (a knife blade scratches it) or hard (it scratches glass), then watch the scratch test and see where it sits on Mohs scale, from 1 to 10.
+
+## 1.184.1: Words that fit, part two
+
+- Every card on every table was drawn once more, before, during and after its answer, to look for words squeezed narrow to fit their space. Out of more than 1,300 pictures, three still had squashed words: the river’s mouth (“Where it joins the sea”), the name on the Alaska glacier card, and North American Plate on the Iceland card. All three now fit.
+
+## 1.184.0: Which phase of the Moon?
+
+- A new table in the garden: a little dark blue board with a crescent, a half and a full Moon on it.
+- Each day three cards come up, like a thin curve of Moon before sunrise, a Moon that rises at midday, a nearly round Moon or one that is up all night. Say whether it is a new moon, a crescent, a quarter, a gibbous or a full moon, then watch from far above to see where the Moon is on its way round Earth.
+
+## 1.183.1: Signs you can read
+
+- The wooden signs round the garden, like Home, Pond and Dog’s Paradise, had very small words, hard to read on a phone. The words are now about half as big again, and each board grows wider to fit them.
+- The name on the sign by each habitat’s gate is bigger too. A long name still gets smaller to fit the fence, as before.
+
+## 1.183.0: Solar or lunar eclipse?
+
+- A new table in the garden: a little model of the Sun, the Moon and Earth on wires.
+- Each day three cards come up, like the sky going dark in the middle of the day, a ring of Sun round the Moon, a coppery red Moon or special glasses. Say whether it is about a solar eclipse or a lunar eclipse, then watch the picture come alive and see why.
+
+## 1.182.1: Words that fit
+
+- On twelve of the tables, the little line under each answer in the key was too long for its space, so the letters were squashed together to fit. Thirty of those lines are now shorter, like “A bar on a pivot” for a lever and “Cold catches warm” for an occluded front, so every letter is its proper width. They still say the same thing.
+- The Europe card on the continents table is now called “Danube and Rhine”, so its name fits on the card once it has its tick.
+
+## 1.182.0: Which kind of metamorphosis?
+
+- A new table in the garden: a little board with pictures of an insect growing up.
+- Each day three cards come up, like a butterfly, a ladybird, a grasshopper or a dragonfly whose young live under water. Say whether it grows up by complete metamorphosis (egg, larva, pupa, adult) or incomplete metamorphosis (egg, nymph, adult), then watch its stages come up one after another.
+
+## 1.181.1: Quicker to check where the tables stand
+
+- Each table keeps clear of all the tables before it. Whenever any of them became ready, every table used to check every table before it again, which with more than a hundred tables meant over five thousand checks in one go. Now each table only asks the table just before it, which already knows where all the earlier ones stand.
+- Working out where the tables go on the title takes about a third less time, and checking them all again after a change is about ten times quicker. Every table stands exactly where it did.
+
+## 1.181.0: Which kind of plate boundary?
+
+- A new table in the garden: a little model of two pieces of Earth’s crust, with a red glowing crack between them.
+- Each day three cards come up, like a ridge under the Atlantic, the highest mountains being pushed up, the deepest trench in the ocean or a fence torn in two by an earthquake. Say whether the plates there are pulling apart, pushing together or sliding past each other, then watch the picture come alive.
+
+## 1.180.1: A smaller game, part twenty-two
+
+- The one-file copy of the game had grown past 4.4 MB with all the new tables. Now most of its lines run on into the next one, and numbers like 0.5 are written .5, so it is about 110 KB smaller (4.48 MB to 4.37 MB). The computer reads exactly the same game from it.
+- The word Tropic on the desert table’s coast card is a little bigger, like the other words on the cards.
+
+## 1.180.0: Which layer of soil?
+
+- A new table in the garden: a little model of the ground cut open, with grass on top and the soil’s layers in stripes below.
+- Each day three cards come up, like fallen leaves, where roots grow, clay building up, broken-up rock or solid rock deep down. Say whether it is the organic layer, topsoil, subsoil, parent material or bedrock, then watch the picture come alive and see where that layer lies.
 
 ## 1.179.1: The map opens sooner
 
