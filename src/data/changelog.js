@@ -19,9 +19,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.202.1';
+  GG.VERSION = '1.203.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.203.0', title: 'Core, photosphere or corona?',
+      lines: [
+        'A new table in the garden: a model of the Sun on a stand, with a quarter cut away to show the layers inside, from the core in the middle out to the glowing corona.',
+        'Each day three cards come up, like hydrogen turning into helium, dark sunspots, a total eclipse or the solar wind. Say which layer of the Sun it is, the core, the photosphere or the corona, and that layer glows.',
+        'There is a question a day after the cards, and thirteen facts about the Sun in the notebook under Space. The facts come from NASA. And remember: never look straight at the Sun without protecting your eyes.'
+      ]
+    },
     {
       v: '1.202.1', title: 'A tidier notebook, part three',
       lines: [

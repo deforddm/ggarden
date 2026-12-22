@@ -4023,6 +4023,23 @@ checks something happens.
   BloodTrip, Muscles, Organs, Joints and BrainParts are a new topic, Your
   body, after Animals (which keeps 16). The older table tests for those
   eight accept either topic name.
+* **Core, photosphere or corona? (v1.203.0)** -
+  `src/game/sunlayers.js` (`GG.SunLayers`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `sunlayers`, ids `su-`):
+  a model of the Sun in the garden's 130th table slot, a quarter cut away
+  to show the core, the radiative and convection zones, the photosphere,
+  the chromosphere and the corona. Twelve cards, four for each layer: the
+  core (hydrogen into helium, the hottest part, the very middle, energy's
+  170,000-year trip out), the photosphere (the surface we see, sunspots,
+  light escaping to space, 400 km thick at 5,500 C) and the corona (a
+  total eclipse, hotter than the layers below, the solar wind, very thin
+  gas); each day three, never all one answer. The picture shows the
+  card's thing beside the model; once she answers, the layer glows, with
+  sparks running between them. Eight questions, one a day, and thirteen
+  facts in the notebook under Space. Facts from NASA Science ("Sun:
+  Facts" and "Layers of the Sun") and NASA Space Place ("What Is the
+  Sun's Corona?").
+  Test: `tests20920/sunlayers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
