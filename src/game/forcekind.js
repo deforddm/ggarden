@@ -407,7 +407,7 @@
     run: 'Watch the force\u2026', more: 'And a question about forces:',
     rest: 'Those were today\u2019s three pictures. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three pictures for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the force finder: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the force finder'
   });
   GG.tableBase(FK, { key: 'forcekind', pre: 'fk', hint: 'Near here there is a force finder. Which force is at work in each picture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

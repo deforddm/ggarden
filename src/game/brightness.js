@@ -262,7 +262,7 @@
     run: 'Making the change\u2026', more: 'And a question about circuits:',
     rest: 'Those were today\u2019s three changes. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three changes for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the bulb board: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the bulb board'
   });
   GG.tableBase(BD, { key: 'brightness', pre: 'bd', hint: 'Near here there is a board with cells and bulbs, and a light sensor. Will the bulb be brighter or dimmer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

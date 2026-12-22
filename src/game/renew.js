@@ -348,7 +348,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Is it renewable or non-renewable?';
     },
     run: 'Watch how much is left\u2026', more: 'And a question about energy:',
-    note: function (D, qn) { return 'Days at the energy sources: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the energy sources'
   });
   GG.tableBase(RN, { key: 'renew', pre: 'rn', hint: 'Near here there is a table of energy sources. Which ones will nature keep making?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

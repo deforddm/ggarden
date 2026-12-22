@@ -306,7 +306,7 @@
     run: 'The days go by\u2026', more: 'And a question about plants:',
     rest: 'Those were today\u2019s three tests. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three tests for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the plant test: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the plant test'
   });
   GG.tableBase(PN, { key: 'plantneeds', pre: 'pn', hint: 'Near here there is a table with little pots of plants. What do plants need to grow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -290,7 +290,7 @@
     run: 'Into the box it goes\u2026', more: 'And a question about living things:',
     rest: 'Those were today\u2019s three things. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the living things table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the living things table'
   });
   GG.tableBase(AL, { key: 'livingthings', pre: 'al', hint: 'Near here there is a table with three sorting boxes: alive, dead and never alive. Where does each thing go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

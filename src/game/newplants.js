@@ -279,7 +279,7 @@
     run: 'Watch it grow\u2026', more: 'And a question about new plants:',
     rest: 'Those were today\u2019s three plants. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three plants for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the growing box: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the growing box'
   });
   GG.tableBase(NP, { key: 'newplants', pre: 'np', hint: 'Near here there is a growing box. Did each new plant start from a seed, a runner, a bulb or a tuber?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

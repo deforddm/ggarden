@@ -3840,6 +3840,15 @@ checks something happens.
   (National Institutes of Health, "Health Lesson: Learning About
   Joints") and Lumen Learning's "Joints and Skeletal Movement" (from
   OpenStax Biology). Test: `tests20760/joints.js` (outside the repo).
+* **A smaller game, part twenty-six (v1.195.1)** - `src/core/util.js`:
+  `GG.dr.keyPanel` draws the key beside a card (the white panel, its
+  heading, the answer's clue at the foot) for the 35 tables whose
+  `effect` began and ended the same way, each passing only its heading,
+  its rows and, where it differs, the panel's place; `GG.dr.keyLit` is
+  the highlight behind the right answer's row (33 places). `GG.pickTable`
+  writes the note under the cards from the place's name (`at`) for the 77
+  tables whose note said the same thing. The one-file copy goes from
+  4.573 to 4.553 MB.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

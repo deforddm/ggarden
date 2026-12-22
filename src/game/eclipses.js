@@ -288,21 +288,17 @@
 
   /* the key at the side: which body is in the middle, for each kind; the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which one?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 166 + i * 100, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 44, 156, 88);
-      sun(c, 452, y - 16, 10, false);
-      if (i === 0) { moon(c, 506, y - 16, 6); earth(c, 556, y - 16, 12, 0); }
-      else { earth(c, 506, y - 16, 12, 0); moon(c, 562, y - 16, 6, RED); }
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.name, 508, y + 14, 150);
-      cfont(c, '700 15px Nunito, sans-serif'); c.fillText(i ? 'Earth in the middle' : 'Moon in the middle', 508, y + 34, 150);
-    }
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which one?', null, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 166 + i * 100, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 44, 156, 88);
+        sun(c, 452, y - 16, 10, false);
+        if (i === 0) { moon(c, 506, y - 16, 6); earth(c, 556, y - 16, 12, 0); }
+        else { earth(c, 506, y - 16, 12, 0); moon(c, 562, y - 16, 6, RED); }
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.name, 508, y + 14, 150);
+        cfont(c, '700 15px Nunito, sans-serif'); c.fillText(i ? 'Earth in the middle' : 'Moon in the middle', 508, y + 34, 150);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -337,7 +333,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of eclipse is it?';
     },
     run: 'Watch the sky\u2026', more: 'And a question about eclipses:',
-    note: function (D, qn) { return 'Days at the eclipse model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the eclipse model'
   });
   GG.tableBase(EC, { key: 'eclipses', pre: 'ec', hint: 'Near here there is a little model of the Sun, the Moon and Earth on wires. Which kind of eclipse is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

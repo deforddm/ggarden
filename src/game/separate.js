@@ -438,7 +438,7 @@
     run: 'Watch it separate\u2026', more: 'And a question about mixtures:',
     rest: 'Those were today\u2019s three mixtures. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three mixtures for today. You picked the best way for ' + n + ' of 3. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the separating table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the separating table'
   });
   GG.tableBase(SX, { key: 'separate', pre: 'sx', hint: 'Near here there is a table with a sieve, a funnel, a dish and a magnet. Which is the best way to take each mixture apart?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

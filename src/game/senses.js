@@ -411,7 +411,7 @@
     run: 'Watch it work\u2026', more: 'And a question about senses:',
     rest: 'Those were today\u2019s three animals. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the senses table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the senses table'
   });
   GG.tableBase(SN, { key: 'senses', pre: 'sn', hint: 'Near here there is a senses table. Which sense is each animal using?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

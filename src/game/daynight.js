@@ -263,7 +263,7 @@
     more: 'And a question about day and night:',
     rest: 'Those were today\u2019s three flags. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three flags for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the spinning globe: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the spinning globe'
   });
   /* each flag's words are the ones for its time of day */
   FLAGS.forEach(function (P) { P.says = SAYS[P.ans]; P.ask = P.name.charAt(0) + P.name.slice(1).toLowerCase() + ' is stuck in the globe. Is it night, morning, midday or evening there?'; });

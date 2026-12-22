@@ -354,20 +354,14 @@
     c.restore();
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which kind?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 432, y - 24, 152, 48);
-      icon(c, K.id, 456, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 100);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 432, y - 24, 152, 48);
+        icon(c, K.id, 456, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 100);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -402,7 +396,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Is it a fold, a block or a volcanic mountain?';
     },
     run: 'Look inside the mountain\u2026', more: 'And a question about mountains:',
-    note: function (D, qn) { return 'Days at the mountain model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the mountain model'
   });
   GG.tableBase(MN, { key: 'mountains', pre: 'mn', hint: 'Near here there is a little mountain model. Is each card a fold, a block or a volcanic mountain?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

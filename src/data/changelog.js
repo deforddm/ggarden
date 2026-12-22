@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.195.0';
+  GG.VERSION = '1.195.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.195.1', title: 'A smaller game, part twenty-six',
+      lines: [
+        'Thirty-five tables each drew the frame of the key beside their cards the same way, and seventy-seven wrote the same note under their cards with only the place\u2019s name changed. Each is now written once and shared.',
+        'That makes the one-file copy of the game about 20 KB smaller. Every table works, reads and looks just as before.'
+      ]
+    },
     {
       v: '1.195.0', title: 'Hinge, ball-and-socket or pivot joint?',
       lines: [

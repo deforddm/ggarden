@@ -282,18 +282,14 @@
 
   /* the key at the side: the two kinds and their stages, the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which kind?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 160 + i * 96, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 36, 156, 80);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 508, y - 12, 150);
-      cfont(c, '700 15px Nunito, sans-serif'); c.fillText(i ? 'egg, nymph,' : 'egg, larva,', 508, y + 10, 150); c.fillText(i ? 'adult' : 'pupa, adult', 508, y + 30, 150);
-    }
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which kind?', null, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 160 + i * 96, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 36, 156, 80);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 508, y - 12, 150);
+        cfont(c, '700 15px Nunito, sans-serif'); c.fillText(i ? 'egg, nymph,' : 'egg, larva,', 508, y + 10, 150); c.fillText(i ? 'adult' : 'pupa, adult', 508, y + 30, 150);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -328,7 +324,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of metamorphosis is it?';
     },
     run: 'Watch it grow up\u2026', more: 'And a question about how insects grow:',
-    note: function (D, qn) { return 'Days at the insect stages board: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the insect stages board'
   });
   GG.tableBase(MM, { key: 'metamorph', pre: 'mm', hint: 'Near here there is a little board with pictures of an insect growing up. Which kind of metamorphosis is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

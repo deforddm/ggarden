@@ -332,7 +332,7 @@
     run: 'Off it goes\u2026', more: 'And a question about seeds:',
     rest: 'Those were today\u2019s three seeds. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three seeds for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the seed tray: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the seed tray'
   });
   GG.tableBase(SV, { key: 'seedtravel', pre: 'sv', hint: 'Near here there is a tray of seeds. How does each one travel away from its parent plant?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

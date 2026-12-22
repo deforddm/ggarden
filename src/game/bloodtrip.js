@@ -331,7 +331,7 @@
     more: 'And a question about the heart and blood:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the heart chart: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the heart chart'
   });
   GG.tableBase(BT, { key: 'bloodtrip', pre: 'hc', hint: 'Near here there is a heart chart. Follow a drop of blood on its trip round the body.', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

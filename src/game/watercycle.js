@@ -290,7 +290,7 @@
     run: 'Watch the water\u2026', more: 'And a question about the water cycle:',
     rest: 'Those were today\u2019s three moments. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three moments for today. You named ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the water cycle: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the water cycle'
   });
   GG.tableBase(WC, { key: 'watercycle', pre: 'wc', hint: 'Near here there is a little model of a mountain, a river and the sea. Where does the water go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

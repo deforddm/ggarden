@@ -307,7 +307,7 @@
     yes: 'Just right! ', no: 'Not that one. ',
     rest: 'Those were today\u2019s three jobs. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three jobs for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the material workbench: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the material workbench'
   });
   GG.tableBase(MT, { key: 'materials', pre: 'mt', hint: 'Near here there is a workbench with a box of materials. Which one is right for each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

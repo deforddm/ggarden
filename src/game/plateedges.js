@@ -396,20 +396,14 @@
 
   /* the key at the side: the three kinds, each with its little sign, the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which way?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 146 + i * 66, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 30, 156, 60);
-      motion(c, 508, y - 8, K.id, 1);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 508, y + 22, 150);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which way?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 146 + i * 66, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 30, 156, 60);
+        motion(c, 508, y - 8, K.id, 1);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 508, y + 22, 150);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -445,7 +439,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of plate boundary is it?';
     },
     run: 'Watch the plates\u2026', more: 'And a question about plates:',
-    note: function (D, qn) { return 'Days at the plate boundary model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the plate boundary model'
   });
   GG.tableBase(PE, { key: 'plateedges', pre: 'pe', hint: 'Near here there is a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them. Which kind of plate boundary is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

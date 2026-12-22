@@ -218,23 +218,17 @@
 
   /* the key at the side */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which tide?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 160 + i * 90, on = K.id === C.k, x0 = 446;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 40, 156, 80);
-      /* a little post with the range marked */
-      rect(c, '#f2eee4', x0 - 4, y - 30, 8, 60);
-      rect(c, SEA, x0 - 10, y - (i ? 10 : 26), 20, i ? 20 : 52);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.name, 524, y - 10, 120);
-      cfont(c, '700 15px Nunito, sans-serif'); c.fillText(i ? 'smallest range' : 'biggest range', 524, y + 12, 120);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which tide?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 160 + i * 90, on = K.id === C.k, x0 = 446;
+        if (on) GG.dr.keyLit(c, e, 430, y - 40, 156, 80);
+        /* a little post with the range marked */
+        rect(c, '#f2eee4', x0 - 4, y - 30, 8, 60);
+        rect(c, SEA, x0 - 10, y - (i ? 10 : 26), 20, i ? 20 : 52);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.name, 524, y - 10, 120);
+        cfont(c, '700 15px Nunito, sans-serif'); c.fillText(i ? 'smallest range' : 'biggest range', 524, y + 12, 120);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -270,7 +264,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which tide does it bring?';
     },
     run: 'Watch the water\u2026', more: 'And a question about tides:',
-    note: function (D, qn) { return 'Days at the tide post: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the tide post'
   });
   GG.tableBase(TG, { key: 'tides', pre: 'tg', hint: 'Near here there is a little tide post in a dish of water. Does each card bring a spring tide or a neap tide?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

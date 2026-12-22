@@ -280,20 +280,14 @@
     else { c.fillStyle = '#c83a3a'; rect(c, '#c83a3a', x - 9, y - 3, 18, 10); c.fillStyle = '#ece4d4'; oval(c, x, y - 3, 9, 3); }
   }
   function effect(c, C, f, t) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 420, 82, 170, 252);
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which family?', 505, 102, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 428, y - 16, 154, 32);
-      rect(c, '#f4ece0', 434, y - 13, 26, 26); icon(c, id, 447, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 466, y, 112); c.textAlign = 'center';
-    }
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 505, 306, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which family?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
+        if (on) GG.dr.keyLit(c, e, 428, y - 16, 154, 32);
+        rect(c, '#f4ece0', 434, y - 13, 26, 26); icon(c, id, 447, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 466, y, 112); c.textAlign = 'center';
+      }
+    }, [420, 82, 170, 252, '#3a3a28', 505, 102, 505, 306]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -347,7 +341,7 @@
     run: 'Listen to it play\u2026', more: 'And a question about music:',
     rest: 'Those were today\u2019s three instruments. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three instruments for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the music stand: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the music stand'
   });
   GG.tableBase(OC, { key: 'orchestra', pre: 'oc', hint: 'Near here there is a music stand with a little drum. Which family of the orchestra does each instrument belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

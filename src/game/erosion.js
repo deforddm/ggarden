@@ -378,7 +378,7 @@
     run: 'Watch it at work\u2026', more: 'And a question about rocks wearing away:',
     rest: 'Those were today\u2019s three postcards. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three postcards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the postcard rack: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the postcard rack'
   });
   GG.tableBase(ER, { key: 'erosion', pre: 'er', hint: 'Near here there is a postcard rack. What shaped each wild place?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

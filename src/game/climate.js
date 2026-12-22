@@ -292,19 +292,15 @@
     c.restore();
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which one?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 160 + i * 80, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 432, y - 30, 152, 60);
-      icon(c, K.id, 458, y - 8);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y - 8, 100);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, '700 15px Nunito, sans-serif'); c.fillText(K.secret, 508, y + 18, 150);
-    }
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which one?', null, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 160 + i * 80, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 432, y - 30, 152, 60);
+        icon(c, K.id, 458, y - 8);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y - 8, 100);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, '700 15px Nunito, sans-serif'); c.fillText(K.secret, 508, y + 18, 150);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -343,7 +339,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Is it weather or climate?';
     },
     run: 'Watch the time line\u2026', more: 'And a question about weather and climate:',
-    note: function (D, qn) { return 'Days at the climate calendar: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the climate calendar'
   });
   GG.tableBase(CV, { key: 'climate', pre: 'cv', hint: 'Near here there is a little climate calendar. Is each card weather or climate?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

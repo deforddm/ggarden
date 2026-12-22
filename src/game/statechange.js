@@ -364,7 +364,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which change of state is it?';
     },
     run: 'Watch the change\u2026', more: 'And a question about changing state:',
-    note: function (D, qn) { return 'Days at the changes of state: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the changes of state'
   });
   GG.tableBase(SC, { key: 'statechange', pre: 'st', hint: 'Near here there is a chart of the states of matter. Which change of state is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

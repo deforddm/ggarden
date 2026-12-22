@@ -360,7 +360,7 @@
     run: 'The X-ray shows\u2026', more: 'And a question about skeletons:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the skeleton table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the skeleton table'
   });
   GG.tableBase(XR, { key: 'skeleton', pre: 'xr', hint: 'Near here there is a table with a light box for looking at X-rays. Which bones protect what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

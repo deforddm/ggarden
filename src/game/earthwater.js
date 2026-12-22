@@ -211,20 +211,14 @@
     else { c.fillStyle = '#5a9ad8'; oval(c, x, y + 2, 11, 5); rect(c, '#6aa84a', x - 11, y - 5, 22, 3); }
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 82, 168, 252);
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Where is it?', 508, 102, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 16, 156, 32);
-      rect(c, '#f4ece0', 436, y - 13, 26, 26); icon(c, id, 449, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 468, y, 116); c.textAlign = 'center';
-    }
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 306, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Where is it?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 16, 156, 32);
+        rect(c, '#f4ece0', 436, y - 13, 26, 26); icon(c, id, 449, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 468, y, 116); c.textAlign = 'center';
+      }
+    }, [424, 82, 168, 252, '#3a3a28', 508, 102, 508, 306]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -262,7 +256,7 @@
     run: 'Watch the model\u2026', more: 'And a question about Earth\u2019s water:',
     rest: 'Those were today\u2019s three clues. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three clues for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the water model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the water model'
   });
   GG.tableBase(EW, { key: 'earthwater', pre: 'ew', hint: 'Near here there is a little model of a mountain, the ground and the sea. Where is Earth\u2019s water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

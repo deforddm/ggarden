@@ -299,25 +299,19 @@
   /* the tower at the side: the five layers, the lowest at the bottom, the
      one it is in lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a3a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which layer?', 508, 104, 160);
-    var y0 = 116, bh = 40, on;
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[KINDS.length - 1 - i], y = y0 + i * bh;
-      on = K.id === C.k;
-      rect(c, K.col, 432, y, 152, bh);
-      c.fillStyle = i < 2 ? '#e8ecf8' : (i < 4 ? '#ffffff' : '#1a2a3a');
-      cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 508, y + bh / 2 + 1, 144);
-    }
-    for (i = 0; i < KINDS.length; i++) if (KINDS[KINDS.length - 1 - i].id === C.k) {
-      nib(c, 'rgba(255,214,90,' + (0.5 + 0.5 * e).toFixed(3) + ')', 4); c.strokeRect(434, y0 + i * bh + 2, 148, bh - 4);
-    }
-    c.fillStyle = '#2a2a3a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e) {
+      var y0 = 116, bh = 40, on;
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[KINDS.length - 1 - i], y = y0 + i * bh;
+        on = K.id === C.k;
+        rect(c, K.col, 432, y, 152, bh);
+        c.fillStyle = i < 2 ? '#e8ecf8' : (i < 4 ? '#ffffff' : '#1a2a3a');
+        cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 508, y + bh / 2 + 1, 144);
+      }
+      for (i = 0; i < KINDS.length; i++) if (KINDS[KINDS.length - 1 - i].id === C.k) {
+        nib(c, 'rgba(255,214,90,' + (0.5 + 0.5 * e).toFixed(3) + ')', 4); c.strokeRect(434, y0 + i * bh + 2, 148, bh - 4);
+      }
+    }, [424, 84, 168, 266, '#2a2a3a', 508, 104, 508, 336]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -371,7 +365,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it in?';
     },
     run: 'Up through the sky\u2026', more: 'And a question about the sky:',
-    note: function (D, qn) { return 'Days at the sky tower: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the sky tower'
   });
   GG.tableBase(SK, { key: 'skylayers', pre: 'ky', hint: 'Near here there is a little table with a tall blue tower. Which layer of the sky is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

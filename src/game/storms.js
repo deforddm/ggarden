@@ -377,20 +377,14 @@
     else flake(c, x, y, 11, '#5a8ac8');
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a3a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which storm?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 22, 156, 44);
-      sign(c, K.id, 452, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 526, y + 1, 110);
-    }
-    c.fillStyle = '#2a2a3a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which storm?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
+        sign(c, K.id, 452, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 526, y + 1, 110);
+      }
+    }, [424, 84, 168, 266, '#2a2a3a', 508, 104, 508, 336]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -423,7 +417,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of storm is it?';
     },
     run: 'Watch the storm\u2026', more: 'And a question about storms:',
-    note: function (D, qn) { return 'Days at the storm table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the storm table'
   });
   GG.tableBase(SW, { key: 'storms', pre: 'sw', hint: 'Near here there is a little table with a toy storm cloud and a snowflake. Which kind of storm is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

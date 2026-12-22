@@ -277,7 +277,7 @@
     run: 'Watch it go round\u2026', more: 'And a question about the Earth, the Sun and the Moon:',
     rest: 'Those were today\u2019s three happenings. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three happenings for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the sky clock: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the sky clock'
   });
   GG.tableBase(CY, { key: 'cycles', pre: 'cy', hint: 'Near here there is a sky clock. Does each thing take about a day, a month or a year?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

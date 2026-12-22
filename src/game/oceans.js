@@ -244,20 +244,14 @@
 
   /* the key at the side: the five oceans, the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 420, 84, 170, 272);
-    c.fillStyle = '#2a3a48'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which ocean?', 505, 102, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 134 + i * 38, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 426, y - 15, 158, 30);
-      c.fillStyle = K.col; circ(c, 442, y, 8); nib(c, 'rgba(40,60,80,0.5)', 1); c.beginPath(); c.arc(442, y, 8, 0, TAU); c.stroke();
-      c.fillStyle = on ? '#3a2a10' : '#5a6470'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(K.name, 458, y, 122); c.textAlign = 'center';
-    }
-    c.fillStyle = '#2a3a48'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 505, 342, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which ocean?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 134 + i * 38, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 426, y - 15, 158, 30);
+        c.fillStyle = K.col; circ(c, 442, y, 8); nib(c, 'rgba(40,60,80,0.5)', 1); c.beginPath(); c.arc(442, y, 8, 0, TAU); c.stroke();
+        c.fillStyle = on ? '#3a2a10' : '#5a6470'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(K.name, 458, y, 122); c.textAlign = 'center';
+      }
+    }, [420, 84, 170, 272, '#2a3a48', 505, 102, 505, 342]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -306,7 +300,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which ocean is it?';
     },
     run: 'Across the world\u2026', more: 'And a question about the oceans:',
-    note: function (D, qn) { return 'Days at the ocean map: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the ocean map'
   });
   GG.tableBase(FV, { key: 'oceans', pre: 'fv', hint: 'Near here there is a little table with a map of the world. Which ocean is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

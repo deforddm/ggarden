@@ -526,7 +526,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which simple machine is it?';
     },
     run: 'Watch the machine shelf\u2026', more: 'And a question about simple machines:',
-    note: function (D, qn) { return 'Days at the simple machines: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the simple machines'
   });
   GG.tableBase(MC, { key: 'machines', pre: 'mx', hint: 'Near here there is a shelf of simple machines. Which machine is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

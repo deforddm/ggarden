@@ -301,20 +301,14 @@
     else { sline(c, x, y - 10, x, y + 8); sline(c, x, y - 8, x - 10, y + 3); sline(c, x, y - 8, x + 10, y + 3); sline(c, x, y - 4, x - 5, y + 3); sline(c, x, y - 4, x + 5, y + 3); sline(c, x - 11, y + 3, x + 11, y + 3); }
   }
   function effect(c, C, f, t) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 420, 82, 170, 252);
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which kind?', 505, 102, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 428, y - 16, 154, 32);
-      rect(c, '#e8eef2', 434, y - 13, 26, 26); icon(c, id, 447, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 466, y, 112); c.textAlign = 'center';
-    }
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 505, 306, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
+        if (on) GG.dr.keyLit(c, e, 428, y - 16, 154, 32);
+        rect(c, '#e8eef2', 434, y - 13, 26, 26); icon(c, id, 447, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 466, y, 112); c.textAlign = 'center';
+      }
+    }, [420, 82, 170, 252, '#3a3a28', 505, 102, 505, 306]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -367,7 +361,7 @@
     run: 'Watch it being built\u2026', more: 'And a question about bridges:',
     rest: 'Those were today\u2019s three bridges. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three bridges for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the bridge model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the bridge model'
   });
   GG.tableBase(BR_, { key: 'bridges', pre: 'br', hint: 'Near here there is a model of a river with a bridge over it. Is it a beam, an arch, a suspension or a cable-stayed bridge?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

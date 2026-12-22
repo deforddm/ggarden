@@ -299,20 +299,14 @@
     else { c.fillStyle = GREY; c.fillRect(x - 20, y + 6, 40, 8); snowflake(c, x, y - 6, 8); c.fillStyle = '#7a8a9a'; circ(c, x, y - 6, 2); }
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which desert?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 22, 156, 44);
-      sign(c, K.id, 456, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 528, y + 1, 110);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which desert?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
+        sign(c, K.id, 456, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 528, y + 1, 110);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -346,7 +340,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of desert is it?';
     },
     run: 'Watch the desert\u2026', more: 'And a question about deserts:',
-    note: function (D, qn) { return 'Days at the desert model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the desert model'
   });
   GG.tableBase(DS, { key: 'deserts', pre: 'ds', hint: 'Near here there is a little model of a desert, with a sand dune under a hot sun. Which kind of desert is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

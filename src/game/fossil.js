@@ -489,7 +489,7 @@
     run: 'The brush sweeps the dust away\u2026', more: 'And a question about fossils:',
     rest: 'Those were today\u2019s three fossils. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three fossils for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the fossil table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the fossil table'
   });
   GG.tableBase(FO, { key: 'fossil', pre: 'fo', hint: 'Near here there is a table with a slab of stone and a brush. What do the fossils in it tell you?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

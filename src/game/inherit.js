@@ -304,7 +304,7 @@
     run: 'Look at the photos\u2026', more: 'And a question about inheritance:',
     rest: 'Those were today\u2019s three photos. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three photos for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the family photos: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the family photos'
   });
   GG.tableBase(IH, { key: 'inherit', pre: 'ih', hint: 'Near here there are some family photos. Was each thing passed on from a parent, or picked up in life?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

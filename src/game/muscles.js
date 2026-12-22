@@ -305,7 +305,7 @@
     run: 'Watch the model move\u2026', more: 'And a question about muscles and joints:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the moving model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the moving model'
   });
   GG.tableBase(MJ, { key: 'muscles', pre: 'mj', hint: 'Near here there is a moving model. Which joint, and which muscle pulls?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

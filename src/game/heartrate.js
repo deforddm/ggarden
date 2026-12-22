@@ -303,7 +303,7 @@
     run: 'Measuring\u2026', more: 'And a question about hearts:',
     rest: 'Those were today\u2019s three readings. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three readings for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the heart rate watch: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the heart rate watch'
   });
   GG.tableBase(HR, { key: 'heartrate', pre: 'hr', hint: 'Near here there is a model heart and a smartwatch. How fast does a heart beat?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

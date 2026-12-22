@@ -332,7 +332,7 @@
         'Card ' + n + ' of 3: ' + P.ask;
     },
     run: 'Watch the card\u2026', more: 'And a question about forces:',
-    note: function (D, qn) { return 'Days at the force cards: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the force cards'
   });
   GG.tableBase(PU, { key: 'pushpull', pre: 'fp', hint: 'Near here there are some force cards. Is each one a push or a pull, and are the things touching?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -318,7 +318,7 @@
     run: 'Turning the wheel\u2026', more: 'And a question about life cycles:',
     rest: 'Those were today\u2019s three wheels. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three wheels for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the life cycle wheel: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the life cycle wheel'
   });
   GG.tableBase(LW, { key: 'lifewheel', pre: 'lw', hint: 'Near here there is a life cycle wheel. Which stage of an animal\u2019s life is missing?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

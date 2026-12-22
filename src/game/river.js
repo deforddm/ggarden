@@ -365,7 +365,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which part of the river is it?';
     },
     run: 'Watch the river model\u2026', more: 'And a question about rivers:',
-    note: function (D, qn) { return 'Days at the river model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the river model'
   });
   GG.tableBase(RV, { key: 'river', pre: 'rv', hint: 'Near here there is a river model. Which part of a river is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -277,20 +277,14 @@
     else { nib(c, '#e8a020', 2.5); c.beginPath(); for (i = 0; i <= 12; i++) { var xx = x - 22 + i * 4, yy = y + Math.sin(i * 1.4) * 5; if (i) c.lineTo(xx, yy); else c.moveTo(xx, yy); } c.stroke(); }
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#3a2a20'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('How does it travel?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 26, 156, 54);
-      sign(c, K.id, 508, y - 8, 0);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 508, y + 14, 150);
-    }
-    c.fillStyle = '#3a2a20'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'How does it travel?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 26, 156, 54);
+        sign(c, K.id, 508, y - 8, 0);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 508, y + 14, 150);
+      }
+    }, [424, 84, 168, 266, '#3a2a20', 508, 104, 508, 336]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -324,7 +318,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' How does the heat travel?';
     },
     run: 'Watch the heat\u2026', more: 'And a question about heat:',
-    note: function (D, qn) { return 'Days at the heat table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the heat table'
   });
   GG.tableBase(HM, { key: 'heatmove', pre: 'hm', hint: 'Near here there is a little table with a pot, a spoon and a little red lamp. How does the heat travel on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

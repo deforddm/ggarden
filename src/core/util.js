@@ -917,8 +917,29 @@
       if (t >= run) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       GG.dr.cardLabel(c, C.name, 210, 376);
       GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
-    }
+    },
+    /* v1.195.1: the key beside a card's picture, which fades in once she
+       answers: a white panel, its heading at the top and the answer's clue
+       at the bottom, all as thirty-five tables each wrote it. rows draws
+       what is in between, given e, how far the answer's highlight has come
+       (and k, how far the panel has faded in). P, where given, is the
+       panel's place [x, y, w, h], the words' colour, the heading's place
+       and the clue's place; most use the usual ones. keyLit: the
+       highlight behind the right answer's row. */
+    keyPanel: function (c, f, title, clue, rows, P) {
+      var k = GG.dr.ease(f / 0.4), e = GG.dr.ease((f - 0.3) / 0.5);
+      if (k <= 0) return;
+      P = P || KEYP;
+      c.save(); c.globalAlpha = k;
+      GG.dr.rect(c, 'rgba(255,255,255,0.92)', P[0], P[1], P[2], P[3]);
+      c.fillStyle = P[4]; GG.dr.cfont(c, '800 15px Nunito, sans-serif'); c.fillText(title, P[5], P[6], 160);
+      rows(e, k);
+      if (clue != null) { c.fillStyle = P[4]; GG.dr.cfont(c, '800 15px Nunito, sans-serif'); c.fillText(clue, P[7], P[8], 160); }
+      c.restore();
+    },
+    keyLit: function (c, e, x, y, w, h) { GG.dr.rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', x, y, w, h); }
   };
+  var KEYP = [424, 84, 168, 266, '#2a2a2a', 508, 104, 508, 336];
   /* v1.174.1: every table's page was the same fourteen lines of markup
      in index.html, with only its title, its notebook heading, its two
      letters and its picture's size changed. Now index.html keeps just the
@@ -1122,6 +1143,8 @@
     if (!o.choices && T.KINDS) o.choices = function () { return T.KINDS.map(function (A) { return T.KINDS.length > 3 ? { id: A.id, label: A.name, cls: 'half' } : { id: A.id, label: A.name }; }); };
     if (o.rest == null) o.rest = 'Those were today\u2019s three cards. Come back tomorrow for three more.';
     if (!o.done) o.done = function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; };
+    /* v1.195.1: and the note under the card, from the place's name alone (at) */
+    if (!o.note && o.at) o.note = function (D, qn) { return 'Days at ' + o.at + ': ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + o.qs.length + '.'; };
     var SCREEN = 'screen-' + o.key, PER = o.per, YES = o.yes || 'Right! ', NO = o.no || 'Not quite. ', QK = o.qkey || o.key + '-q-';
     function day() { return GG.Time ? GG.Time.day : 0; }
     var def = {

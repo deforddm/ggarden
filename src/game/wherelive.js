@@ -372,7 +372,7 @@
     run: 'The board fills in\u2026', more: 'And a question about habitats:',
     rest: 'Those were today\u2019s three animals. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the habitat table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the habitat table'
   });
   GG.tableBase(HW, { key: 'wherelive', pre: 'hw', hint: 'Near here there is a table with a picture board of habitats. Where does each animal live?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

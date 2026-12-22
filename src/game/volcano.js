@@ -389,7 +389,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which part is it?';
     },
     run: 'Watch the model\u2026', more: 'And a question about volcanoes:',
-    note: function (D, qn) { return 'Days at the volcano model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the volcano model'
   });
   GG.tableBase(VO, { key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   /* v1.154.1: let go of the still layer when the card closes */

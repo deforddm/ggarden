@@ -320,20 +320,14 @@
   /* the key at the side: the four carriers, the right one lit up */
   var KEYCOL = { wind: '#c8e4f0', insects: '#f6d02a', birds: '#d82a3a', bats: '#5a4050' };
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Who carries it?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 140 + i * 46, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 20, 156, 40);
-      rect(c, KEYCOL[K.id], 440, y - 11, 22, 22);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 526, y + 1, 110);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Who carries it?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 140 + i * 46, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 20, 156, 40);
+        rect(c, KEYCOL[K.id], 440, y - 11, 22, 22);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 526, y + 1, 110);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -369,7 +363,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' What carries its pollen?';
     },
     run: 'Watch who comes\u2026', more: 'And a question about pollen:',
-    note: function (D, qn) { return 'Days at the pollen flower box: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the pollen flower box'
   });
   GG.tableBase(PO, { key: 'pollinate', pre: 'po', hint: 'Near here there is a little box of flowers on a stand. What carries the pollen for each card\u2019s flower?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

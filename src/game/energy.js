@@ -274,20 +274,14 @@
 
   /* the key at the side: the six kinds, the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which energy?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 132 + i * 34, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 15, 156, 30);
-      c.fillStyle = K.col; circ(c, 446, y, 8);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(K.name, 462, y, 120); c.textAlign = 'center';
-    }
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which energy?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 132 + i * 34, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 15, 156, 30);
+        c.fillStyle = K.col; circ(c, 446, y, 8);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(K.name, 462, y, 120); c.textAlign = 'center';
+      }
+    }, [424, 84, 168, 266, '#3a3a28', 508, 104, 508, 336]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -320,7 +314,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of energy is it?';
     },
     run: 'Watch the energy\u2026', more: 'And a question about energy:',
-    note: function (D, qn) { return 'Days at the energy table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the energy table'
   });
   GG.tableBase(EN, { key: 'energy', pre: 'en', hint: 'Near here there is a little table with a bulb, a spring and a drum. Which kind of energy is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

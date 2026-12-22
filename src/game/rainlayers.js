@@ -343,22 +343,16 @@
 
   /* the key at the side: the forest cut through, its four layers, the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which layer?', 508, 104, 160);
-    var y0 = 118, bh = 48;
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = y0 + i * bh, on = K.id === C.k;
-      rect(c, K.col, 432, y, 152, bh);
-      c.fillStyle = i === 0 ? '#1a3a4a' : '#ffffff';
-      cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 508, y + bh / 2 + 1, 144);
-      if (on) { nib(c, 'rgba(255,214,90,' + (0.5 + 0.5 * e).toFixed(3) + ')', 4); c.strokeRect(434, y + 2, 148, bh - 4); }
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e) {
+      var y0 = 118, bh = 48;
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = y0 + i * bh, on = K.id === C.k;
+        rect(c, K.col, 432, y, 152, bh);
+        c.fillStyle = i === 0 ? '#1a3a4a' : '#ffffff';
+        cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 508, y + bh / 2 + 1, 144);
+        if (on) { nib(c, 'rgba(255,214,90,' + (0.5 + 0.5 * e).toFixed(3) + ')', 4); c.strokeRect(434, y + 2, 148, bh - 4); }
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -391,7 +385,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it?';
     },
     run: 'Watch the rainforest\u2026', more: 'And a question about the rainforest:',
-    note: function (D, qn) { return 'Days at the rainforest model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the rainforest model'
   });
   GG.tableBase(RL, { key: 'rainlayers', pre: 'rl', hint: 'Near here there is a little model of a rainforest, with one tall tree. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -320,20 +320,14 @@
     c.restore();
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which roots?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 432, y - 24, 152, 48);
-      icon(c, K.id, 458, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 100);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which roots?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 432, y - 24, 152, 48);
+        icon(c, K.id, 458, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 100);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -370,7 +364,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Is it a taproot, fibrous roots or aerial roots?';
     },
     run: 'Watch the roots grow\u2026', more: 'And a question about roots:',
-    note: function (D, qn) { return 'Days at the root box: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the root box'
   });
   GG.tableBase(RO, { key: 'roots', pre: 'ro', hint: 'Near here there is a little root box. Does each plant have a taproot, fibrous roots or aerial roots?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

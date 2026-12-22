@@ -263,7 +263,7 @@
     run: 'Watch the shadow on the screen\u2026', more: 'And a question about shadows:',
     rest: 'Those were today\u2019s three tries. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the shadow puppet: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the shadow puppet'
   });
   GG.tableBase(PZ, { key: 'puppet', pre: 'pz', hint: 'Near here there is a torch, a screen and a cut-out hare. What happens to its shadow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void PZ; void nameOf;

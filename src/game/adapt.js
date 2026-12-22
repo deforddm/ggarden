@@ -326,7 +326,7 @@
     run: 'Watch it help\u2026', more: 'And a question about adaptations:',
     rest: 'Those were today\u2019s three pages. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three pages for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the animal album: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the animal album'
   });
   GG.tableBase(AD, { key: 'adapt', pre: 'ad', hint: 'Near here there is an animal album. How does each feature help?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

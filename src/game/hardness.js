@@ -235,22 +235,16 @@
 
   /* the key at the side: the three tests, the right one lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which one?', 508, 104, 160);
-    var rng = ['up to 2.5', '2.5 to 5.5', 'over 5.5'];
-    for (var i = 0; i < KINDS.length; i++) {
-      var Kd = KINDS[i], y = 150 + i * 62, on = Kd.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 26, 156, 52);
-      rect(c, Kd.col, 440, y - 11, 22, 22);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(Kd.name, 524, y - 9, 110);
-      cfont(c, '700 15px Nunito, sans-serif'); c.fillText(rng[i], 524, y + 11, 110);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which one?', kindOf(C.k).secret, function (e) {
+      var rng = ['up to 2.5', '2.5 to 5.5', 'over 5.5'];
+      for (var i = 0; i < KINDS.length; i++) {
+        var Kd = KINDS[i], y = 150 + i * 62, on = Kd.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 26, 156, 52);
+        rect(c, Kd.col, 440, y - 11, 22, 22);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(Kd.name, 524, y - 9, 110);
+        cfont(c, '700 15px Nunito, sans-serif'); c.fillText(rng[i], 524, y + 11, 110);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -286,7 +280,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Is it soft, medium or hard?';
     },
     run: 'Watch the scratch test\u2026', more: 'And a question about how hard minerals are:',
-    note: function (D, qn) { return 'Days at the mineral scratch kit: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the mineral scratch kit'
   });
   GG.tableBase(MH, { key: 'hardness', pre: 'mh', hint: 'Near here there is a little kit for scratch-testing minerals, with a glass plate. Is each mineral soft, medium or hard?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -280,7 +280,7 @@
     run: 'Watch the water\u2026', more: 'And a question about how plants take up water:',
     rest: 'Those were today\u2019s three set-ups. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three set-ups for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the flower vase: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the flower vase'
   });
   GG.tableBase(FD, { key: 'flowerdye', pre: 'fd', hint: 'Near here there is a flower vase. What happens to a white flower in coloured water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

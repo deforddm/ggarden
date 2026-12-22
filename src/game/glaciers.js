@@ -314,20 +314,14 @@
     else { c.fillStyle = ROCK; poly(c, [x - 12, y - 4, x, y - 18, x + 12, y - 4]); c.fillStyle = ICE; poly(c, [x - 3, y - 8, x + 3, y - 8, x + 3, y]); c.fillStyle = ICE2; c.beginPath(); c.ellipse(x, y, 20, 14, 0, 0, Math.PI); c.fill(); c.fillStyle = ICE; c.beginPath(); c.ellipse(x, y, 17, 11, 0, 0, Math.PI); c.fill(); }
   }
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 424, 84, 168, 266);
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which glacier?', 508, 104, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 430, y - 22, 156, 44);
-      sign(c, K.id, 456, y);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 528, y + 1, 110);
-    }
-    c.fillStyle = '#2a2a2a'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 508, 336, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which glacier?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
+        sign(c, K.id, 456, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 528, y + 1, 110);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -362,7 +356,7 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of glacier is it?';
     },
     run: 'Watch the glacier\u2026', more: 'And a question about glaciers:',
-    note: function (D, qn) { return 'Days at the glacier model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the glacier model'
   });
   GG.tableBase(GC, { key: 'glaciers', pre: 'gc', hint: 'Near here there is a little model of a glacier, with a tongue of ice between two snowy peaks. Which kind of glacier is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

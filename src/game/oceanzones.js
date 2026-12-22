@@ -205,20 +205,14 @@
 
   /* the key at the side: the four zones, the one it is lit up */
   function effect(c, C, f, t) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 420, 82, 170, 252);
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which zone?', 505, 102, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 428, y - 16, 154, 32);
-      rect(c, KINDS[i].col, 434, y - 13, 26, 26);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 466, y, 112); c.textAlign = 'center';
-    }
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 505, 306, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which zone?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
+        if (on) GG.dr.keyLit(c, e, 428, y - 16, 154, 32);
+        rect(c, KINDS[i].col, 434, y - 13, 26, 26);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 466, y, 112); c.textAlign = 'center';
+      }
+    }, [420, 82, 170, 252, '#3a3a28', 505, 102, 505, 306]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -281,7 +275,7 @@
     run: 'Watch the submersible dive\u2026', more: 'And a question about the ocean:',
     rest: 'Those were today\u2019s three ocean cards. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three ocean cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the ocean model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the ocean model'
   });
   GG.tableBase(OZ, { key: 'oceanzones', pre: 'oz', hint: 'Near here there is a tall model of the ocean, from the bright top to the dark deep. Which zone is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

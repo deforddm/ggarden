@@ -317,7 +317,7 @@
     run: 'Follow the light\u2026', more: 'And a question about light:',
     rest: 'Those were today\u2019s three things. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the light box: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the light box'
   });
   GG.tableBase(LS, { key: 'lightsrc', pre: 'ls', hint: 'Near here there is a light box. Does each thing make its own light, or reflect it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -320,7 +320,7 @@
     run: 'Watch where its electricity comes from\u2026', more: 'And a question about electricity:',
     rest: 'Those were today\u2019s three things. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the gadget shelf: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the gadget shelf'
   });
   GG.tableBase(AP, { key: 'appliances', pre: 'ap', hint: 'Near here there is a gadget shelf. Mains, batteries, or no electricity at all?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -275,7 +275,7 @@
     run: 'Watch them dry\u2026', more: 'And a question about drying:',
     rest: 'Those were today\u2019s three races. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three races for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the washing line: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the washing line'
   });
   GG.tableBase(WL, { key: 'washing', pre: 'wl', hint: 'Near here there is a washing line with two wet cloths on it. Which will dry first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void WL;

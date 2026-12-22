@@ -350,7 +350,7 @@
     run: 'Watch the shape\u2026', more: 'And a question about changing shape:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the shape tray: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the shape tray'
   });
   GG.tableBase(SC, { key: 'shapechange', pre: 'sc', hint: 'Near here there is a shape tray. Squash, bend, twist or stretch?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

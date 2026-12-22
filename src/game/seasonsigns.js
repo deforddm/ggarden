@@ -373,7 +373,7 @@
     run: 'Watch the season wheel\u2026', more: 'And a question about the seasons:',
     rest: 'Those were today\u2019s three signs. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three signs for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the season window: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the season window'
   });
   GG.tableBase(SS, { key: 'seasonsigns', pre: 'ss', hint: 'Near here there is a season window. Spring, summer, autumn or winter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

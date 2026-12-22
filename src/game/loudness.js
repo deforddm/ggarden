@@ -248,7 +248,7 @@
     run: 'Listen, and watch the meter\u2026', more: 'And a question about sound:',
     rest: 'Those were today\u2019s three tries. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the sound meter: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the sound meter'
   });
   GG.tableBase(LD, { key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

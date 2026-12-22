@@ -337,20 +337,14 @@
 
   /* the key at the side: the seven continents, the one it is lit up */
   function effect(c, C, f) {
-    var k = ease(f / 0.4), e = ease((f - 0.3) / 0.5);
-    if (k <= 0) return;
-    c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 420, 84, 170, 272);
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Which continent?', 505, 102, 160);
-    for (var i = 0; i < KINDS.length; i++) {
-      var K = KINDS[i], y = 128 + i * 31, on = K.id === C.k;
-      if (on) rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', 426, y - 14, 158, 28);
-      c.fillStyle = K.col; circ(c, 440, y, 7);
-      c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(K.name, 454, y, 126); c.textAlign = 'center';
-    }
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, 505, 342, 160);
-    c.restore();
+    GG.dr.keyPanel(c, f, 'Which continent?', kindOf(C.k).secret, function (e) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 128 + i * 31, on = K.id === C.k;
+        if (on) GG.dr.keyLit(c, e, 426, y - 14, 158, 28);
+        c.fillStyle = K.col; circ(c, 440, y, 7);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(K.name, 454, y, 126); c.textAlign = 'center';
+      }
+    }, [420, 84, 170, 272, '#3a3a28', 505, 102, 505, 342]);
   }
 
   /* ------------------------------------------------------------------ */
@@ -388,7 +382,7 @@
     run: 'Watch the map\u2026', more: 'And a question about the world:',
     rest: 'Those were today\u2019s three places. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three places for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
-    note: function (D, qn) { return 'Days at the globe: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    at: 'the globe'
   });
   GG.tableBase(CT, { key: 'continents', pre: 'ct', hint: 'Near here there is a little globe on a table. Which continent is each famous place on?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});
