@@ -3661,6 +3661,23 @@ checks something happens.
   opening about 50 to 27 ms and later ones about 2 ms, and with every page
   open the words are the same as 1.187.0 (`tests20610/notebookfast.js`,
   outside the repo).
+* **Spiral, elliptical or irregular? (v1.188.0)** - `src/game/galaxies.js`
+  (`GG.Galaxies`, on `GG.pickTable`, save key and card `galaxies`, ids
+  `gx-`): a star chart in the garden's 115th table slot. Twelve cards,
+  four each for spiral galaxies (the Milky Way, Andromeda, a giant
+  pinwheel, stars being born in the arms), elliptical galaxies (Messier
+  87, a smooth oval, old red stars, stars that go every which way) and
+  irregular galaxies (the Magellanic Clouds, a blob, toothpicks and
+  rings, one pulled out of shape); each day three, never all one answer.
+  Three buttons. The galaxies are drawn from a fixed set of star dots
+  worked out once (`spiralDots`), soft glows (`glow`) and clumps
+  (`irregular`); after answering, a spiral turns, an elliptical's stars
+  go round every which way, and an irregular twinkles. Eight questions,
+  one a day, and nine facts in the notebook under Earth and space. Facts
+  from NASA Science ("Galaxies: Types", the Universe glossary, the
+  Hubble Messier catalogue's "Messier 87"), NASA Goddard's Imagine the
+  Universe! ("Galaxies") and NASA Space Place ("What Is a Galaxy?").
+  Test: `tests20620/galaxies.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

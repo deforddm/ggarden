@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.187.1';
+  GG.VERSION = '1.188.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.188.0', title: 'Spiral, elliptical or irregular?',
+      lines: [
+        'A new table in the garden: a little star chart on a stand, a dark blue board with a tiny spiral of stars on it.',
+        'Each day three cards come up, like our own Milky Way, the giant galaxy Messier 87, the Magellanic Clouds or a galaxy pulled out of shape. Say whether it is a spiral, an elliptical or an irregular galaxy, then watch it turn, glow or twinkle, and see what that kind looks like.'
+      ]
+    },
     {
       v: '1.187.1', title: 'The notebook opens sooner',
       lines: [
