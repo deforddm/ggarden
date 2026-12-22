@@ -4122,6 +4122,11 @@ checks something happens.
   Society of Hematology ("Blood Basics") and the American Red Cross
   ("Blood Components").
   Test: `tests21000/bloodcells.js` (outside the repo).
+* **Words that fit, part three (v1.206.1)** - a sweep of all 2,109 card
+  pictures (every card of every table, before, half way and at the end)
+  for text squeezed by its `maxWidth`: the only one was the animal colours
+  key panel's title, squeezed 7%; it is now "Why these colours?". Random
+  taps on every table card (seed 83) and every menu (seed 71): no errors.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

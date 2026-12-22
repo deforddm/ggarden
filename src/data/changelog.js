@@ -20,9 +20,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.206.0';
+  GG.VERSION = '1.206.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.206.1', title: 'Words that fit, part three',
+      lines: [
+        'Every card of every table, more than two thousand pictures, was drawn and checked for words squeezed to fit their space.',
+        'Only one was: the question over the key on the animal colours cards. It now reads \u201cWhy these colours?\u201d and fits without squeezing.'
+      ]
+    },
     {
       v: '1.206.0', title: 'Red cell, white cell or platelet?',
       lines: [
