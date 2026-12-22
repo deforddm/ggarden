@@ -4223,6 +4223,22 @@ checks something happens.
   source), `seedtravel.js` (how a coconut travels), `sunlayers.js` (what
   never to do without protecting your eyes) and `joints.js` (the saddle
   joint at the base of the thumb).
+* **Annual, biennial or perennial? (v1.211.0)** -
+  `src/game/plantlives.js` (`GG.PlantLives`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `plantlives`, ids `py-`): a
+  plant calendar in the garden's 138th table slot. Twelve cards, four for
+  each kind: annuals (sweet pea, marigold, zinnia, seed to seed in a
+  year), biennials (foxglove, evening primrose, sweet William, flowers in
+  year two) and perennials (peony, daylily, spruce, back every spring);
+  each day three, never all one answer. The plant is on the left; the
+  calendar on the right has a row of three pots (years one to three) for
+  each kind, and once she answers the right row lights up and grows year
+  by year. Eight questions, one a day, and eleven facts in the notebook
+  under Plants and fungi. Facts from Oregon State University Extension
+  ("Know the life cycles of plants"), Nakano's "Plant Identification"
+  (Kwantlen Polytechnic University, BCcampus) and Penn State Extension
+  ("Plant Life Cycles").
+  Test: `tests21100/plantlives.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

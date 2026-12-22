@@ -21,9 +21,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.210.1';
+  GG.VERSION = '1.211.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.211.0', title: 'Annual, biennial or perennial?',
+      lines: [
+        'A new table in the garden: a plant calendar, with three rows of little pots across three years.',
+        'Each day three plants come up, like a sweet pea, a marigold, a foxglove, a sweet William, a peony or a spruce tree. Say whether it is an annual (one year), a biennial (two years) or a perennial (many years). Then its row on the calendar plays out, year by year.',
+        'There is a question a day after the cards, and eleven facts in the notebook under Plants and fungi, from Oregon State University, Penn State and a Kwantlen Polytechnic University textbook.'
+      ]
+    },
     {
       v: '1.210.1', title: 'No question asked twice',
       lines: [
