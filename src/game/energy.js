@@ -332,15 +332,11 @@
   };
   GG.pickTable(EN, {
     key: 'energy', pre: 'en', per: PER_DAY, order: order, qs: QS, facts: GG.ENERGY_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Energy comes in many kinds. Here are six: light, heat, motion, sound, electrical and chemical. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of energy is it?';
     },
     run: 'Watch the energy\u2026', more: 'And a question about energy:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the energy table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(EN, { key: 'energy', pre: 'en', hint: 'Near here there is a little table with a bulb, a spring and a drum. Which kind of energy is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });

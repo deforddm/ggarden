@@ -361,8 +361,6 @@
   };
   GG.pickTable(BR_, {
     key: 'bridges', pre: 'br', per: PER_DAY, order: order, qs: QS, facts: GG.BRIDGES_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Here are four kinds of bridge: beam, arch, suspension and cable-stayed. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of bridge is it?';

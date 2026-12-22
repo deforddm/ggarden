@@ -1,6 +1,99 @@
 # Guin's Garden: the history
 
-What each version before 1.170 brought, as the game's What's new card said it at the time. From 1.170 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.180 brought, as the game's What's new card said it at the time. From 1.180 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.179.1: The map opens sooner
+
+- The first time you opened the map each day, it took about a fifth of a second to colour in the land and water and to find a clear spot for every place name. Now the colours are worked out while the title shows, and each name only looks at the dots close enough to touch it, so the map opens about five times sooner. It looks exactly the same.
+
+## 1.179.0: Which kind of weather front?
+
+- A new table in the garden: a little weather map board, with a blue line of triangles and a red line of half circles across it.
+- Each day three cards come up, like cold air pushing in, clouds coming lower before the rain, rain that stays in one place for days or a fast front catching up with a slow one. Say whether it is a cold front, a warm front, a stationary front or an occluded front, then watch the picture come alive.
+
+## 1.178.1: Names that never sit on each other
+
+- On the map, the names Orchard and Cherry had ended up on top of each other, so you could not read either one. Now a name moves out of the way of another name before it moves out of the way of a dot, and any name still sitting on another one looks again for a clear spot once all the others are in place. No two names on the map overlap now.
+
+## 1.178.0: Which kind of desert?
+
+- A new table in the garden: a little model of a desert, a sand dune under a hot sun.
+- Each day three cards come up, like dry winds clearing the clouds, mountains blocking the rain, fog rolling in from a cold sea or cold plains of bare gravel. Say whether it is a trade wind desert, a rain shadow desert, a coastal desert or a polar desert, then watch the picture come alive.
+
+## 1.177.1: A smaller game, part twenty-one
+
+- Thirty-four tables each had their own copy of the same few lines that choose the day’s three cards. Now they all share one, and every table still picks exactly the same cards on every day.
+- And the picture frames of 114 tables shared all their styles but the colour, written out again for each one. Now they share them once, and each keeps only its own colour. The style sheet is 14 KB smaller, and every part of every page looks just as it did.
+
+## 1.177.0: Which kind of glacier?
+
+- A new table in the garden: a little model of a glacier, a tongue of ice between two snowy peaks.
+- Each day three cards come up, like ice covering Antarctica, a giant tongue of ice, icebergs breaking off into the sea or a fan of ice at the foot of the mountains. Say whether it is an ice sheet, a valley glacier, a tidewater glacier or a piedmont glacier, then watch the picture come alive.
+
+## 1.176.1: Less work in dry places
+
+- Far from any water, like out in the desert or the woods by the newest tables, the game looked for somewhere to put a fish twice every frame, and tried eighty spots each time. Now, once it finds no water, it waits until you have walked a little way or half a second has gone by. By the pond, the river and the sea the fish are just as they were.
+- And just as for the older versions, the What’s new card now keeps only the names of versions 1.160 to 1.169, not everything each one said.
+
+## 1.176.0: Which kind of coral reef?
+
+- A new table in the garden: a little model of a coral reef, a tiny island in a blue dish with a pink ring of coral round it.
+- Each day three cards come up, like a reef straight from the shore, a lagoon of deep water, a sinking island or a ring of coral with little islands on it. Say whether it is a fringing reef, a barrier reef or an atoll, then watch the picture come alive.
+
+## 1.175.1: Easier to tell apart
+
+- Out west, two pairs of tables stood close together and looked almost the same: the globe and the Earth layers model, and the sky tower and the ocean zones model. Now the Earth layers model is half a ball cut through, with its layers in rings, the ocean zones model is a wide fish tank with waves on top, and the sky tower has a cloud at its side and a crescent Moon over it.
+
+## 1.175.0: Which kind of wetland?
+
+- A new table in the garden: a little model of a wetland, with a tiny pond and cattails at its edge.
+- Each day three cards come up, like cattails and reeds, trees standing in water, a carpet of sphagnum moss or a wetland fed by groundwater. Say whether it is a marsh, a swamp, a bog or a fen, then watch the picture come alive.
+
+## 1.174.1: A smaller game, part twenty
+
+- Eighty-four of the tables in the garden open the same kind of page, and each of those pages was written out in full in the game’s main file, nearly the same every time. Now that file keeps just the outside of each page, with its title, and the game fills in the rest itself as it starts. The main file is about a third smaller, and every page looks and works exactly as before.
+
+## 1.174.0: Which layer of the rainforest?
+
+- A new table in the garden: a little model of a rainforest, with a row of green treetops and one tall tree sticking up above them.
+- Each day three cards come up, like seeds with wings on the wind, leaves with pointed tips, a bright tree frog or fallen leaves breaking down. Say whether it belongs to the emergent layer, the canopy, the understorey or the forest floor, then watch the picture come alive.
+
+## 1.173.1: A smaller game, part nineteen
+
+- Every table in the garden has the same kind of page, and the look of each part of it, like the buttons, the question and the list of facts, was written out again for every table: about 1,500 copies. Now each one is written once, for all the tables together, so the game’s style sheet is about a quarter smaller. Every page looks exactly the same.
+- And just as for the older versions, the What’s new card now keeps only the names of versions 1.150 to 1.159, not everything each one said, so there is less for the game to load.
+
+## 1.173.0: Which kind of storm?
+
+- A new table in the garden: a little toy storm cloud with a yellow lightning bolt, and a snowflake beside it.
+- Each day three cards come up, like a rumble of thunder, a narrow spinning column of air, a calm eye in a giant storm or snow blown off the ground. Say whether it is a thunderstorm, a tornado, a hurricane or a blizzard, then watch the picture come alive.
+
+## 1.172.1: A clearer map, part two
+
+- With a hundred things to do, the map had a hundred teal dots on it, and they hid the names of the places. Now things to do close together share one dot, with a number on it to say how many are waiting there. Tap it and you go to the nearest one.
+
+## 1.172.0: How does heat travel?
+
+- A new table in the garden: a little pot with a spoon in it, and a little red lamp.
+- Each day three cards come up, like a spoon in a pot on the stove, a rising bubble of warm air, a breeze, a campfire or sunshine. Say whether the heat travels by conduction, convection or radiation, then watch the picture come alive.
+
+## 1.171.1: Less drawn off the edges, part two
+
+- Grass, flowers, reeds and other little plants just past the edge of the screen still had the canvas set up for them every frame, even though nothing of them was drawn. Now they are skipped before that, so a phone does about half as much of that work each frame. The garden looks exactly the same.
+
+## 1.171.0: Which ocean?
+
+- A new table in the garden: a little map of the world, the seas painted blue.
+- Each day three cards come up, like the biggest ocean, the one named after Atlas, the warmest, the one all round Antarctica or the smallest. Say whether it is the Pacific, Atlantic, Indian, Southern or Arctic Ocean, then watch that ocean light up on the map.
+
+## 1.170.1: A smaller game, part eighteen
+
+- Eighty-six of the tables each had their own copy of a few little helpers: finding a card by its name, drawing a dot or a shape, telling whether it is night, and dimming the card after dark. Now they all share one copy, so the game is a little smaller to download. Every table and every card looks exactly as it did, by day and by night.
+
+## 1.170.0: Up through the sky
+
+- A new table in the garden: a tall glass tower, banded blue from pale at the bottom to nearly black at the top, the layers of the air.
+- Each day three cards come up, like rain clouds, the ozone layer, a shooting star, the Space Station or an aurora. Say which layer each is in, from the troposphere up to the exosphere, then watch the picture come alive and the tower light up that layer.
 
 ## 1.169.1: Less drawn off the edges
 

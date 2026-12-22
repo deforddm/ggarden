@@ -366,8 +366,6 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which part of the river is it?';
     },
     run: 'Watch the river model\u2026', more: 'And a question about rivers:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the river model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(RV, { key: 'river', pre: 'rv', hint: 'Near here there is a river model. Which part of a river is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });

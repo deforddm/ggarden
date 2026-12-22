@@ -374,15 +374,11 @@
   };
   GG.pickTable(GC, {
     key: 'glaciers', pre: 'gc', per: PER_DAY, order: order, qs: QS, facts: GG.GLACIER_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Ice sheets, valley glaciers, tidewater glaciers and piedmont glaciers are four kinds of glacier. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of glacier is it?';
     },
     run: 'Watch the glacier\u2026', more: 'And a question about glaciers:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the glacier model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(GC, { key: 'glaciers', pre: 'gc', hint: 'Near here there is a little model of a glacier, with a tongue of ice between two snowy peaks. Which kind of glacier is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

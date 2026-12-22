@@ -349,15 +349,11 @@
   };
   GG.pickTable(EC, {
     key: 'eclipses', pre: 'ec', per: PER_DAY, order: order, qs: QS, facts: GG.ECLIPSE_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'In a solar eclipse the Moon gets in the way of the Sun. In a lunar eclipse Earth gets in the way of the sunlight on the Moon. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of eclipse is it?';
     },
     run: 'Watch the sky\u2026', more: 'And a question about eclipses:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the eclipse model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(EC, { key: 'eclipses', pre: 'ec', hint: 'Near here there is a little model of the Sun, the Moon and Earth on wires. Which kind of eclipse is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

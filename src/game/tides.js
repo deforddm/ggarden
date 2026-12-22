@@ -283,15 +283,11 @@
   };
   GG.pickTable(TG, {
     key: 'tides', pre: 'tg', per: PER_DAY, order: order, qs: QS, facts: GG.TIDE_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'The Moon and the Sun pull on the ocean. When their pulls add together the tides are big: a spring tide. When they work against each other the tides are small: a neap tide. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which tide does it bring?';
     },
     run: 'Watch the water\u2026', more: 'And a question about tides:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the tide post: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(TG, { key: 'tides', pre: 'tg', hint: 'Near here there is a little tide post in a dish of water. Does each card bring a spring tide or a neap tide?', wait: WAIT, qs: QS, cw: CW, ch: CH });

@@ -341,8 +341,6 @@
   };
   GG.pickTable(OC, {
     key: 'orchestra', pre: 'oc', per: PER_DAY, order: order, qs: QS, facts: GG.ORCHESTRA_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'An orchestra has four families of instruments: strings, woodwind, brass and percussion. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which family is it in?';

@@ -360,15 +360,11 @@
   };
   GG.pickTable(SC, {
     key: 'statechange', pre: 'st', per: PER_DAY, order: order, qs: QS, facts: GG.STATECHANGE_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Heating and cooling can change a material from one state to another: solid, liquid or gas. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which change of state is it?';
     },
     run: 'Watch the change\u2026', more: 'And a question about changing state:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the changes of state: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(SC, { key: 'statechange', pre: 'st', hint: 'Near here there is a chart of the states of matter. Which change of state is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });

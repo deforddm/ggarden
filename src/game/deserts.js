@@ -358,15 +358,11 @@
   };
   GG.pickTable(DS, {
     key: 'deserts', pre: 'ds', per: PER_DAY, order: order, qs: QS, facts: GG.DESERT_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Trade wind deserts, rain shadow deserts, coastal deserts and polar deserts are four kinds of desert. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of desert is it?';
     },
     run: 'Watch the desert\u2026', more: 'And a question about deserts:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the desert model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(DS, { key: 'deserts', pre: 'ds', hint: 'Near here there is a little model of a desert, with a sand dune under a hot sun. Which kind of desert is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

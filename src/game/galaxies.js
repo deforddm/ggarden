@@ -390,15 +390,11 @@
   };
   GG.pickTable(GX, {
     key: 'galaxies', pre: 'gx', per: PER_DAY, order: order, qs: QS, facts: GG.GALAXY_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Galaxies are sorted by their shape. A spiral has arms that curl out like a pinwheel, an elliptical is a smooth round or oval glow, and an irregular has no clear shape. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of galaxy is it?';
     },
     run: 'Watch the galaxy\u2026', more: 'And a question about galaxies:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the star chart: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(GX, { key: 'galaxies', pre: 'gx', hint: 'Near here there is a little star chart. Is each galaxy a spiral, an elliptical or an irregular one?', wait: WAIT, qs: QS, cw: CW, ch: CH });

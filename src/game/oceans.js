@@ -279,15 +279,11 @@
   };
   GG.pickTable(FV, {
     key: 'oceans', pre: 'fv', per: PER_DAY, order: order, qs: QS, facts: GG.OCEAN_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'The world\u2019s ocean is divided into five named oceans: the Pacific, Atlantic, Indian, Southern and Arctic. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which ocean is it?';
     },
     run: 'Across the world\u2026', more: 'And a question about the oceans:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the ocean map: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(FV, { key: 'oceans', pre: 'fv', hint: 'Near here there is a little table with a map of the world. Which ocean is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

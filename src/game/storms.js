@@ -435,15 +435,11 @@
   };
   GG.pickTable(SW, {
     key: 'storms', pre: 'sw', per: PER_DAY, order: order, qs: QS, facts: GG.STORM_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Four big kinds of storm: thunderstorms, tornadoes, hurricanes and blizzards. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of storm is it?';
     },
     run: 'Watch the storm\u2026', more: 'And a question about storms:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the storm table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(SW, { key: 'storms', pre: 'sw', hint: 'Near here there is a little table with a toy storm cloud and a snowflake. Which kind of storm is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });

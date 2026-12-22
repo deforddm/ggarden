@@ -272,8 +272,6 @@
   };
   GG.pickTable(EW, {
     key: 'earthwater', pre: 'ew', per: PER_DAY, order: order, qs: QS, facts: GG.EARTHWATER_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Earth\u2019s water is in the oceans, in ice and glaciers, under the ground, and in lakes and rivers. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Where is this water?';

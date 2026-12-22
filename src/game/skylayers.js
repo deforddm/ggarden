@@ -367,15 +367,11 @@
   };
   GG.pickTable(SK, {
     key: 'skylayers', pre: 'ky', per: PER_DAY, order: order, qs: QS, facts: GG.SKYLAYER_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'The air around the Earth comes in layers. Going up, they are the troposphere, stratosphere, mesosphere, thermosphere and exosphere. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it in?';
     },
     run: 'Up through the sky\u2026', more: 'And a question about the sky:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the sky tower: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(SK, { key: 'skylayers', pre: 'ky', hint: 'Near here there is a little table with a tall blue tower. Which layer of the sky is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

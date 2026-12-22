@@ -275,8 +275,6 @@
   };
   GG.pickTable(OZ, {
     key: 'oceanzones', pre: 'oz', per: PER_DAY, order: order, qs: QS, facts: GG.OCEANZONES_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'The ocean has layers called zones: the sunlight zone, the twilight zone, the midnight zone and the abyss. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which zone is it?';

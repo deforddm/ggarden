@@ -356,15 +356,11 @@
   };
   GG.pickTable(WT, {
     key: 'wetlands', pre: 'wt', per: PER_DAY, order: order, qs: QS, facts: GG.WETLAND_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Marshes, swamps, bogs and fens are four kinds of wetland. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of wetland is it?';
     },
     run: 'Watch the wetland\u2026', more: 'And a question about wetlands:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the wetland model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(WT, { key: 'wetlands', pre: 'wt', hint: 'Near here there is a little model of a wetland, with a tiny pond and cattails. Which kind of wetland is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

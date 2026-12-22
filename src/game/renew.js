@@ -343,15 +343,12 @@
   };
   GG.pickTable(RN, {
     key: 'renew', pre: 'rn', per: PER_DAY, order: order, qs: QS, facts: GG.RENEW_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
     choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Some energy sources are renewable: nature keeps making more of them. Others are non-renewable: there is only so much, and it takes far too long to make more. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Is it renewable or non-renewable?';
     },
     run: 'Watch how much is left\u2026', more: 'And a question about energy:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the energy sources: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(RN, { key: 'renew', pre: 'rn', hint: 'Near here there is a table of energy sources. Which ones will nature keep making?', wait: WAIT, qs: QS, cw: CW, ch: CH });

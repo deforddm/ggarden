@@ -390,8 +390,6 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which part is it?';
     },
     run: 'Watch the model\u2026', more: 'And a question about volcanoes:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the volcano model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(VO, { key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });

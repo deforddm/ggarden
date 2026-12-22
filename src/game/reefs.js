@@ -330,15 +330,11 @@
   };
   GG.pickTable(RF, {
     key: 'reefs', pre: 'rz', per: PER_DAY, order: order, qs: QS, facts: GG.REEF_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'The three main kinds of coral reef are fringing reefs, barrier reefs and atolls. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of reef is it?';
     },
     run: 'Watch the reef\u2026', more: 'And a question about coral reefs:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the reef model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(RF, { key: 'reefs', pre: 'rz', hint: 'Near here there is a little model of a coral reef, a tiny island in a blue dish. Which kind of reef is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

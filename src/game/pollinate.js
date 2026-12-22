@@ -382,15 +382,11 @@
   };
   GG.pickTable(PO, {
     key: 'pollinate', pre: 'po', per: PER_DAY, order: order, qs: QS, facts: GG.POLLINATE_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Pollen is carried from flower to flower. The shape, colour and smell of a flower give clues to what carries it. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' What carries its pollen?';
     },
     run: 'Watch who comes\u2026', more: 'And a question about pollen:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the pollen flower box: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(PO, { key: 'pollinate', pre: 'po', hint: 'Near here there is a little box of flowers on a stand. What carries the pollen for each card\u2019s flower?', wait: WAIT, qs: QS, cw: CW, ch: CH });

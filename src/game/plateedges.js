@@ -457,15 +457,11 @@
   };
   GG.pickTable(PE, {
     key: 'plateedges', pre: 'pe', per: PER_DAY, order: order, qs: QS, facts: GG.PLATEEDGE_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Earth\u2019s outer shell is broken into huge plates. Where two plates meet, they pull apart, push together or slide past each other. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of plate boundary is it?';
     },
     run: 'Watch the plates\u2026', more: 'And a question about plates:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the plate boundary model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(PE, { key: 'plateedges', pre: 'pe', hint: 'Near here there is a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them. Which kind of plate boundary is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

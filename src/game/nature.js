@@ -299,8 +299,6 @@
         'Card ' + n + ' of 3: ' + T.ask;
     },
     run: 'Into the tray it goes\u2026', more: 'And a question about looking after nature:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the nature noticeboard: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(HN, { key: 'nature', pre: 'hn', hint: 'Near here there is a noticeboard with two trays: helps nature and harms nature. Where does each card go?', wait: WAIT, qs: QS, cw: CW, ch: CH });

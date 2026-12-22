@@ -348,15 +348,11 @@
   };
   GG.pickTable(FR, {
     key: 'fronts', pre: 'fr', per: PER_DAY, order: order, qs: QS, facts: GG.FRONT_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Cold fronts, warm fronts, stationary fronts and occluded fronts are four kinds of weather front. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of front is it?';
     },
     run: 'Watch the weather\u2026', more: 'And a question about weather fronts:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the weather map board: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(FR, { key: 'fronts', pre: 'fr', hint: 'Near here there is a little weather map board, with a blue line of triangles and a red line of half circles. Which kind of front is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

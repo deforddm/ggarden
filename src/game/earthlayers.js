@@ -259,15 +259,11 @@
   };
   GG.pickTable(EL, {
     key: 'earthlayers', pre: 'el', per: PER_DAY, order: order, qs: QS, facts: GG.EARTHLAYERS_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'The Earth has four layers: the crust, the mantle, the outer core and the inner core. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it?';
     },
     run: 'Watch the drill go down\u2026', more: 'And a question about the inside of the Earth:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the Earth model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(EL, { key: 'earthlayers', pre: 'el', hint: 'Near here there is a model of the Earth, cut open. Which layer is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });

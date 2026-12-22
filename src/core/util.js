@@ -1082,6 +1082,14 @@
      class (cls, such as 'half' for a pair side by side), and run may be a
      function of the thing being tried, for words that depend on it. */
   GG.pickTable = function (T, o) {
+    /* v1.189.1: what most tables say and do the same way is written once,
+       here, and a table gives its own only where it differs: the answer is
+       the card's k, the buttons are its KINDS (two to a row from four
+       kinds up), and the words at the end of the day */
+    if (!o.right) o.right = function (X) { return X.k; };
+    if (!o.choices && T.KINDS) o.choices = function () { return T.KINDS.map(function (A) { return T.KINDS.length > 3 ? { id: A.id, label: A.name, cls: 'half' } : { id: A.id, label: A.name }; }); };
+    if (o.rest == null) o.rest = 'Those were today\u2019s three cards. Come back tomorrow for three more.';
+    if (!o.done) o.done = function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; };
     var SCREEN = 'screen-' + o.key, PER = o.per, YES = o.yes || 'Right! ', NO = o.no || 'Not quite. ', QK = o.qkey || o.key + '-q-';
     function day() { return GG.Time ? GG.Time.day : 0; }
     var def = {

@@ -315,8 +315,6 @@
         'Card ' + n + ' of 3: ' + T.ask + ' When is it busiest?';
     },
     run: 'Watch the sky\u2026', more: 'And a question about day and night animals:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the day and night board: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(AW, { key: 'awake', pre: 'aw', hint: 'Near here there is a day and night board. When is each animal busiest?', wait: WAIT, qs: QS, cw: CW, ch: CH });

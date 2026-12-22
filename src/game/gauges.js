@@ -342,8 +342,6 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which instrument?';
     },
     run: 'Watch it measure\u2026', more: 'And a question about measuring the weather:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the weather station: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(GS, { key: 'gauges', pre: 'wx', hint: 'Near here there is a weather station. Which instrument measures what?', wait: WAIT, qs: QS, cw: CW, ch: CH });

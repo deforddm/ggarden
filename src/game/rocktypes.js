@@ -388,7 +388,6 @@
   GG.pickTable(RT, {
     key: 'rocktypes', pre: 'rt', per: PER_DAY, order: order, qs: QS, facts: GG.ROCKTYPE_FACTS, next: 'nextRock',
     right: function (R) { return R.kind; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, R) {
       return (n === 1 ? 'Rocks come in three kinds, from how they were made. Igneous rock cooled from hot, melted rock. Sedimentary rock was made of layers, pressed together. Metamorphic rock was changed by heat and pressure. ' : '') +
         'Rock ' + n + ' of 3: ' + R.ask + ' What kind of rock is it?';

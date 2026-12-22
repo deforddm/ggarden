@@ -390,15 +390,11 @@
   };
   GG.pickTable(SZ, {
     key: 'soillayers', pre: 'sz', per: PER_DAY, order: order, qs: QS, facts: GG.SOILLAYER_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Soil comes in layers. From the top down: the organic layer, topsoil, subsoil, parent material and bedrock. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it?';
     },
     run: 'Watch the ground\u2026', more: 'And a question about soil layers:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the soil layers model: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(SZ, { key: 'soillayers', pre: 'sz', hint: 'Near here there is a little model of the ground cut open, with the soil\u2019s layers in stripes. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

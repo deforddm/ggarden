@@ -333,8 +333,6 @@
         'Card ' + n + ' of 3: ' + P.ask;
     },
     run: 'Watch the card\u2026', more: 'And a question about forces:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the force cards: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(PU, { key: 'pushpull', pre: 'fp', hint: 'Near here there are some force cards. Is each one a push or a pull, and are the things touching?', wait: WAIT, qs: QS, cw: CW, ch: CH });

@@ -340,15 +340,11 @@
   };
   GG.pickTable(MM, {
     key: 'metamorph', pre: 'mm', per: PER_DAY, order: order, qs: QS, facts: GG.METAMORPH_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Insects change as they grow up. Complete metamorphosis has four stages: egg, larva, pupa and adult. Incomplete metamorphosis has three: egg, nymph and adult. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Which kind of metamorphosis is it?';
     },
     run: 'Watch it grow up\u2026', more: 'And a question about how insects grow:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the insect stages board: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(MM, { key: 'metamorph', pre: 'mm', hint: 'Near here there is a little board with pictures of an insect growing up. Which kind of metamorphosis is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });

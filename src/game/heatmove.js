@@ -336,15 +336,11 @@
   };
   GG.pickTable(HM, {
     key: 'heatmove', pre: 'hm', per: PER_DAY, order: order, qs: QS, facts: GG.HEATMOVE_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Heat moves in three main ways: conduction, convection and radiation. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' How does the heat travel?';
     },
     run: 'Watch the heat\u2026', more: 'And a question about heat:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the heat table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(HM, { key: 'heatmove', pre: 'hm', hint: 'Near here there is a little table with a pot, a spoon and a little red lamp. How does the heat travel on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });

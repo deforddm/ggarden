@@ -268,15 +268,11 @@
   };
   GG.pickTable(SB, {
     key: 'skybodies', pre: 'sb', per: PER_DAY, order: order, qs: QS, facts: GG.SKYBODIES_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Out in space there are stars, planets, dwarf planets and moons. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' What is it?';
     },
     run: 'Watch where it goes\u2026', more: 'And a question about space:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the space chart: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(SB, { key: 'skybodies', pre: 'sb', hint: 'Near here there is a chart of things in space. Is it a star, a planet, a dwarf planet or a moon?', wait: WAIT, qs: QS, cw: CW, ch: CH });

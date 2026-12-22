@@ -3700,6 +3700,14 @@ checks something happens.
   ("What Is Precipitation?", "What Makes It Rain?"), the National Weather
   Service ("Winter Precipitation Types") and NOAA NSSL ("Severe Weather
   101: Hail Basics"). Test: `tests20640/precip.js` (outside the repo).
+* **A smaller game, part twenty-three (v1.189.1)** - `GG.pickTable` in
+  `src/core/util.js` gives a table the usual `right` (the card's `k`),
+  `choices` (its `KINDS`, two to a row from four kinds up), `rest` and
+  `done` when it does not give its own, and 40 tables drop those lines.
+  The What's new entries for 1.170 to 1.179 keep only their titles; what
+  they said is in HISTORY.md. The one-file copy goes from 4.53 to 4.52 MB.
+  Every table's answers, buttons and words compared before and after
+  (`/tmp/picksame.js`, outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

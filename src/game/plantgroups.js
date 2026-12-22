@@ -493,8 +493,6 @@
         'Card ' + n + ' of 3: ' + T.ask + ' Which group is it in?';
     },
     run: 'Watch for its secret\u2026', more: 'And a question about plant groups:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the plant sorting table: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(PG, { key: 'plantgroups', pre: 'pg', hint: 'Near here there is a plant sorting table. Which group is each plant in?', wait: WAIT, qs: QS, cw: CW, ch: CH });

@@ -349,15 +349,11 @@
   };
   GG.pickTable(PQ, {
     key: 'precip', pre: 'pq', per: PER_DAY, order: order, qs: QS, facts: GG.PRECIP_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'Water falls from clouds in different ways. Which one comes depends on how warm or cold the air is on the way down, and hail comes from thunderstorms. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Is it rain, snow, freezing rain or hail?';
     },
     run: 'Watch it fall\u2026', more: 'And a question about what falls from clouds:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the weather window: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(PQ, { key: 'precip', pre: 'pq', hint: 'Near here there is a little weather window. Is each card rain, snow, freezing rain or hail?', wait: WAIT, qs: QS, cw: CW, ch: CH });

@@ -299,15 +299,11 @@
   };
   GG.pickTable(MH, {
     key: 'hardness', pre: 'mh', per: PER_DAY, order: order, qs: QS, facts: GG.HARDNESS_FACTS, next: 'nextCard',
-    right: function (T) { return T.k; },
-    choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name }; }); },
     ask: function (n, T) {
       return (n === 1 ? 'A harder mineral scratches a softer one. A fingernail scratches soft ones, a knife blade scratches medium ones, and hard ones scratch glass. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Is it soft, medium or hard?';
     },
     run: 'Watch the scratch test\u2026', more: 'And a question about how hard minerals are:',
-    rest: 'Those were today\u2019s three cards. Come back tomorrow for three more.',
-    done: function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the mineral scratch kit: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(MH, { key: 'hardness', pre: 'mh', hint: 'Near here there is a little kit for scratch-testing minerals, with a glass plate. Is each mineral soft, medium or hard?', wait: WAIT, qs: QS, cw: CW, ch: CH });
