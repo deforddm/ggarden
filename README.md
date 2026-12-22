@@ -4702,6 +4702,14 @@ checks something happens.
   `close`) and `notRun` (five copies of `still`). The What's new card
   keeps only the names of 1.223 and 1.224, and their words are now in
   `HISTORY.md`. About 3 KB smaller.
+* **Sphere, cylinder or cone? (v1.228)** - a shapes board
+  (`src/game/solids.js`, `GG.Solids`, slot 155): twelve everyday things,
+  three a day, and she says which solid shape each is. Then the shape
+  grows on the board and slowly tips (`solid`, drawn round its middle
+  with its far edges dashed), with its flat circles lit gold and their
+  names (base, vertex) beside them. From OpenStax Prealgebra 9.6. Its
+  facts are in the notebook under Forces and magnets, beside the angle
+  board.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

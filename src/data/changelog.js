@@ -29,9 +29,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.227.1';
+  GG.VERSION = '1.228.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.228.0', title: 'Sphere, cylinder or cone?',
+      lines: [
+        'A new shapes board stands north-east of the house. A sphere is curved all over, like a ball. A cylinder has a circle at each end, like a drum. A cone has one circle and a point, like a party hat.',
+        'Each day three of twelve things come up, from a basketball, a globe and a marble to a candle, an AA battery, a wizard\u2019s hat and a sharpened pencil. Say which shape each is, and watch the shape itself grow on the board and tip, so its flat circles and its point light up.'
+      ]
+    },
     {
       v: '1.227.1', title: 'A smaller game, part forty-three',
       lines: [
