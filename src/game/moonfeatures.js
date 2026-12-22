@@ -348,17 +348,7 @@
     c.restore();
   }
   var MF;
-  function back(c) {
-    var S = GG.cardStore('screen-moonfeatures'), d = MF._dpr || 1;
-    if (S.key !== d) {
-      if (S.cv) { S.cv.width = S.cv.height = 1; }
-      var cv = document.createElement('canvas');
-      cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);
-      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-L, -TOP); paintBack(x);
-      S.cv = cv; S.key = d;
-    }
-    c.drawImage(S.cv, L, TOP, R - L, BOT - TOP);
-  }
+  function back(c) { GG.dr.still(c, 'screen-moonfeatures', 'back', '', MF._dpr || 1, L, TOP, R - L, BOT - TOP, paintBack); }
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
@@ -392,7 +382,7 @@
     c.restore();
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which part of the Moon?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
+    GG.dr.keyPanel(c, f, 'Which part?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
   }
 
   /* ------------------------------------------------------------------ */

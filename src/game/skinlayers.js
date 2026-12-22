@@ -184,17 +184,7 @@
     nib(c, '#c88a6a', 2); sline(c, BX0, 112, BX1, 112);
   }
   var SD;
-  function back(c) {
-    var S = GG.cardStore('screen-skinlayers'), d = SD._dpr || 1;
-    if (S.key !== d) {
-      if (S.cv) { S.cv.width = S.cv.height = 1; }
-      var cv = document.createElement('canvas');
-      cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);
-      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-L, -TOP); paintBack(x);
-      S.cv = cv; S.key = d;
-    }
-    c.drawImage(S.cv, L, TOP, R - L, BOT - TOP);
-  }
+  function back(c) { GG.dr.still(c, 'screen-skinlayers', 'back', '', SD._dpr || 1, L, TOP, R - L, BOT - TOP, paintBack); }
 
   /* a little picture in a bubble at the top left saying what the card is
      about, before and after she answers */

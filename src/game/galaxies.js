@@ -222,15 +222,7 @@
   }
   /* space: a dark sky with faint stars. v1.191.1: painted once (for each
      screen sharpness) and then copied, not drawn star by star each frame */
-  function space(c) {
-    var d = GX._dpr || 1, SPACE = GG.cardStore('screen-galaxies'), cv = SPACE['sky' + d];
-    if (!cv) {
-      cv = SPACE['sky' + d] = document.createElement('canvas');
-      cv.width = Math.round(400 * d); cv.height = Math.round(296 * d);
-      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-10, -40); paintSpace(x);
-    }
-    c.drawImage(cv, 10, 40, 400, 296);
-  }
+  function space(c) { GG.dr.still(c, 'screen-galaxies', 'sky', '', GX._dpr || 1, 10, 40, 400, 296, paintSpace); }
   function paintSpace(c) {
     var g = c.createLinearGradient(0, 40, 0, 336);
     g.addColorStop(0, '#060818'); g.addColorStop(1, '#10143a');
@@ -343,14 +335,7 @@
   }
   /* v1.191.1: the key's three little galaxies never move, so each is
      painted once and copied: a spiral is about 460 stars */
-  function iconImg(id) {
-    var d = GX._dpr || 1, k = id + d, ICON = GG.cardStore('screen-galaxies');
-    if (ICON[k]) return ICON[k];
-    var cv = document.createElement('canvas');
-    cv.width = cv.height = Math.round(44 * d);
-    var x = cv.getContext('2d'); x.scale(d, d); icon(x, id, 22, 22);
-    return (ICON[k] = cv);
-  }
+  function iconImg(id) { return GG.dr.stillImg('screen-galaxies', id, '', GX._dpr || 1, 44, 44, function (x) { icon(x, id, 22, 22); }); }
   function effect(c, C, f) {
     GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) {
       for (var i = 0; i < KINDS.length; i++) {

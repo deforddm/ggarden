@@ -210,17 +210,7 @@
   /* v1.204.1: a card's background is painted once and copied each frame
      (the sand alone is 260 grains); only the one in use is kept, in the
      card's store, so it is let go when the card closes */
-  function back(c, name) {
-    var S = GG.cardStore('screen-animalcolours'), d = AC._dpr || 1, k = name + d;
-    if (S.key !== k) {
-      if (S.cv) { S.cv.width = S.cv.height = 1; }
-      var cv = document.createElement('canvas');
-      cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);
-      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-L, -TOP); BACK[name](x);
-      S.cv = cv; S.key = k;
-    }
-    c.drawImage(S.cv, L, TOP, R - L, BOT - TOP);
-  }
+  function back(c, name) { GG.dr.still(c, 'screen-animalcolours', 'back', name, AC._dpr || 1, L, TOP, R - L, BOT - TOP, BACK[name]); }
   var BACK_OF = { flounder: 'sand', octopus: 'reef', leaf: 'leaves', shark: 'sea', frog: 'forest', skunk: 'grass', ladybird: 'leaves', coral: 'sand', hoverfly: 'garden', beetle: 'log', caterpillar: 'stem', king: 'sand' };
 
   /* ---------- the animals, each drawn round 0, 0 ---------- */

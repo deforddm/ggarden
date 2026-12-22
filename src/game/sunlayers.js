@@ -158,15 +158,7 @@
   /* the starry sky and the still parts of the Sun. v1.203: painted once
      (for each screen sharpness) and then copied, not drawn afresh each frame;
      kept in the card's store, so it is let go when the card closes */
-  function still(c) {
-    var d = SU._dpr || 1, STILL = GG.cardStore('screen-sunlayers'), cv = STILL[d];
-    if (!cv) {
-      cv = STILL[d] = document.createElement('canvas');
-      cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);
-      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-L, -TOP); back(x); paintSun(x);
-    }
-    c.drawImage(cv, L, TOP, R - L, BOT - TOP);
-  }
+  function still(c) { GG.dr.still(c, 'screen-sunlayers', 'still', '', SU._dpr || 1, L, TOP, R - L, BOT - TOP, function (x) { back(x); paintSun(x); }); }
   function paintSun(c) {
     var i, a;
     /* the corona: a pale glow with streamers */

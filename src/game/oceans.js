@@ -214,16 +214,8 @@
     land(c);
     c.restore();
   }
-  function layer(name, paint) {
-    var d = FV._dpr || 1, key = name + d, LAYER = GG.cardStore('screen-oceans');
-    if (LAYER[key]) return LAYER[key];
-    var cv = document.createElement('canvas');
-    cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);
-    var x = cv.getContext('2d'); x.scale(d, d); paint(x);
-    /* the land comes from the globe table; keep it only once it is there */
-    if (name === 'back' || (GG.Continents && GG.Continents.LAND)) LAYER[key] = cv;
-    return cv;
-  }
+  /* the land comes from the globe table; keep it only once it is there */
+  function layer(name, paint) { return GG.dr.stillImg('screen-oceans', name, '', FV._dpr || 1, CW, CH, paint, name === 'back' || !!(GG.Continents && GG.Continents.LAND)); }
   function scene(c, C, t, play) {
     c.drawImage(layer('back', paintBack), 0, 0, CW, CH);
     c.save();

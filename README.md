@@ -4239,6 +4239,20 @@ checks something happens.
   (Kwantlen Polytechnic University, BCcampus) and Penn State Extension
   ("Plant Life Cycles").
   Test: `tests21100/plantlives.js` (outside the repo).
+* **A smaller game, part thirty-three (v1.211.1)** - `src/core/util.js`:
+  `GG.dr.stillImg(id, slot, key, d, w, h, paint, keep)` gives a picture
+  painted once at screen sharpness `d` and kept in the card's store
+  (`GG.cardStore(id)`) under `slot`, painted again only when `key` or `d`
+  changes (the old one let go); `GG.dr.still(c, id, slot, key, d, x, y, w,
+  h, paint)` draws one at x, y. The nine cards that each did this their
+  own way (animal colours, blood cells, globe, galaxies' sky and key
+  icons, moon map, mountain inside, ocean layers, skin model, Sun model)
+  now use it. The card-memory check gives the same pictures, hash for
+  hash, on both versions. `src/data/changelog.js` keeps only the version
+  and title of 1.205 to 1.209; their words moved to the top of
+  `HISTORY.md`. About 6 KB smaller in all. The key titles on the moon
+  map and light bench were drawn about 6 to 10% narrow to fit; now "Which
+  part?" and "What does light do?".
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

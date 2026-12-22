@@ -168,17 +168,7 @@
     c.restore();
     nib(c, '#5a4a52', 3); c.beginPath(); c.arc(LX, LY, LR, 0, TAU); c.stroke();
   }
-  function back(c) {
-    var S = GG.cardStore('screen-bloodcells'), d = BC._dpr || 1;
-    if (S.key !== d) {
-      if (S.cv) { S.cv.width = S.cv.height = 1; }
-      var cv = document.createElement('canvas');
-      cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);
-      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-L, -TOP); paintBack(x);
-      S.cv = cv; S.key = d;
-    }
-    c.drawImage(S.cv, L, TOP, R - L, BOT - TOP);
-  }
+  function back(c) { GG.dr.still(c, 'screen-bloodcells', 'back', '', BC._dpr || 1, L, TOP, R - L, BOT - TOP, paintBack); }
 
   /* the three kinds, each drawn round x, y */
   function redCell(c, x, y, s, a) {

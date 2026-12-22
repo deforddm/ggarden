@@ -891,6 +891,26 @@
       c.fillStyle = rim; c.fillRect(2, 32, 416, 312);
       if (clip) { c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip(); c.textAlign = 'center'; c.textBaseline = 'middle'; }
     },
+    /* v1.211.1: a still picture painted once and copied each frame. Nine
+       cards did this each in their own way. id is the card's store (let go
+       when the card closes), slot names the picture, key says which one it
+       is (with the screen sharpness d); a slot keeps only its latest one.
+       paint gets a context in card units, w by h from x, y. keep false: not
+       kept, painted again next time (the oceans before the globe's land) */
+    stillImg: function (id, slot, key, d, w, h, paint, keep) {
+      var S = GG.cardStore(id), o = S[slot], k = key + '|' + d;
+      if (o && o._gk === k) return o;
+      var cv = document.createElement('canvas'), x;
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      x = cv.getContext('2d'); x.scale(d, d); paint(x);
+      if (keep === false) return cv;
+      if (o) { o.width = o.height = 1; }
+      cv._gk = k; S[slot] = cv;
+      return cv;
+    },
+    still: function (c, id, slot, key, d, x, y, w, h, paint) {
+      c.drawImage(GG.dr.stillImg(id, slot, key, d, w, h, function (e) { e.translate(-x, -y); paint(e); }), x, y, w, h);
+    },
     /* v1.157.1: and three more: set the pen's colour and width; draw one
        straight line; set a font, with the words centred on the point */
     nib: function (c, s, w) { c.strokeStyle = s; c.lineWidth = w; },

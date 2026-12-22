@@ -312,13 +312,7 @@
     c.restore();
   }
   function scene(c, C, t, play) {
-    var d = CT._dpr || 1, MAP = GG.cardStore('screen-continents'), cv = MAP[d];
-    if (!cv) {
-      cv = MAP[d] = document.createElement('canvas');
-      cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);
-      var x = cv.getContext('2d'); x.scale(d, d); paintMap(x);
-    }
-    c.drawImage(cv, 0, 0, CW, CH);
+    GG.dr.still(c, 'screen-continents', 'map', '', CT._dpr || 1, 0, 0, CW, CH, paintMap);
     c.save();
     c.beginPath(); c.rect(MX0, MY0, MW, MH); c.clip();
     var lit = play ? ease(clamp((t - 1.2) / 0.8, 0, 1)) : 0;

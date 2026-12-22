@@ -17,13 +17,22 @@
    short, as their version, a space and their title.
    v1.201.1: and for the versions before 1.195.
    v1.205.1: and for the versions before 1.200.
-   v1.208.1: and for the versions before 1.205. */
+   v1.208.1: and for the versions before 1.205.
+   v1.211.1: and for the versions before 1.210. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.211.0';
+  GG.VERSION = '1.211.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.211.1', title: 'A smaller game, part thirty-three',
+      lines: [
+        'Nine cards paint their still backgrounds once and copy them while they play, like the Moon, the skin model and the starry sky behind the galaxies. Each did it in its own way; now they all share one, and every picture looks just the same.',
+        'And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.205 to 1.209. Between them the one-file copy of the game is about 6 KB smaller, a little more room for the next new tables.',
+        'And the questions over the keys on the moon map and the light bench were squeezed a little narrow to fit, so they are shorter now: \u201cWhich part?\u201d and \u201cWhat does light do?\u201d'
+      ]
+    },
     {
       v: '1.211.0', title: 'Annual, biennial or perennial?',
       lines: [
@@ -46,83 +55,18 @@
         'Each day three cards come up, like a still lake, sea ice, a straw in water, a magnifying glass, a dark shirt or dark rocks in the sun. Say whether the light mostly reflects (bounces off), refracts (bends as it goes through) or is absorbed (soaks in). Then a spot of light runs along that path on the bench.',
         'There is a question a day after the cards, and twelve facts in the notebook under Light and sound, from the Science Learning Hub, the American Museum of Natural History and the UCAR Center for Science Education.'
       ]
-    },
-    {
-      v: '1.209.1', title: 'Every word checked',
-      lines: [
-        'All of the game\u2019s words, about fourteen thousand lines of them, were checked for American spellings. Only one turned up: the pond dipping bloodworm now has haemoglobin, spelled the British way.',
-        'Every card of every table, over two thousand pictures, was also checked for words drawn too small to read. Only one was: the N on the toy car\u2019s magnet in the push or pull cards, which is now bigger.'
-      ]
-    },
-    {
-      v: '1.209.0', title: 'Epidermis, dermis or fat layer?',
-      lines: [
-        'A new table in the garden: a skin model, a block of skin cut open to show its three layers.',
-        'Each day three cards come up, like skin colour, new skin, sweat, hair roots, feeling touch or keeping warm. Say which layer does it: the epidermis on top, the dermis in the middle or the fat layer at the bottom. Then that layer lights up and you see it at work, like a drop of sweat climbing up to a pore.',
-        'There is a question a day after the cards, and twelve facts in the notebook under Your body, from KidsHealth and the Cleveland Clinic.'
-      ]
-    },
-    {
-      v: '1.208.1', title: 'How to say mare',
-      lines: [
-        'On the moon map, a mare is not a horse: it is a dark lava plain on the Moon, and it is said MAH-ray. The first card and the notebook now say so.',
-        'Just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.200 to 1.204 (their words go to the history page), which makes the one-file copy of the game about 5 KB smaller.'
-      ]
-    },
-    {
-      v: '1.208.0', title: 'Crater, mare or highland?',
-      lines: [
-        'A new table in the garden: a moon map, a pale Moon with its dark seas.',
-        'Each day three cards come up, like the crater Tycho, the Sea of Tranquillity where Apollo 11 landed, the Ocean of Storms or the Moon\u2019s first crust. Say whether it is a crater, a mare (a dark plain of old lava) or a highland (the pale, old, cratered land). Then the place lights up on the Moon beside the close-up.',
-        'There is a question a day after the cards, and twelve facts in the notebook under Space, from OpenStax, NASA, the Open University and BBC Sky at Night Magazine.'
-      ]
-    },
-    {
-      v: '1.207.1', title: 'A smaller game, part thirty-two',
-      lines: [
-        'Thirty-nine tables began every card by drawing the same few things: its dark ground, the pale panel for the picture and the picture\u2019s own space. Now they all share one way of drawing them.',
-        'That makes the one-file copy of the game about 3 KB smaller, and all 1,410 of their card pictures look exactly as before.'
-      ]
-    },
-    {
-      v: '1.207.0', title: 'Simple, compound or needles?',
-      lines: [
-        'A new table in the garden: a leaf sorting board, with a leaf, a sprig of leaflets and a tuft of needles pinned to it.',
-        'Each day three trees come up, like an oak, a sycamore, an ash, a horse chestnut, a Scots pine or a larch. Say whether its leaf is simple (one whole blade), compound (split into leaflets) or needles. Then the board lights up that kind: the one blade and its bud, the leaflets counted one by one, or the needles.',
-        'There is a question a day after the cards, and eleven facts in the notebook under Plants and fungi, from the Woodland Trust, the University of Wisconsin-Green Bay and Cornell University.'
-      ]
-    },
-    {
-      v: '1.206.1', title: 'Words that fit, part three',
-      lines: [
-        'Every card of every table, more than two thousand pictures, was drawn and checked for words squeezed to fit their space.',
-        'Only one was: the question over the key on the animal colours cards. It now reads \u201cWhy these colours?\u201d and fits without squeezing.'
-      ]
-    },
-    {
-      v: '1.206.0', title: 'Red cell, white cell or platelet?',
-      lines: [
-        'A new table in the garden: a blood cell model, with a big red disc, a white ball and a few tiny purple bits.',
-        'Each day three cards come up, like carrying oxygen, fighting germs, making antibodies or making a plug at a cut. Say whether red blood cells, white blood cells or platelets do it. Then, in a round magnified view of a blood vessel, that kind lights up and does its job.',
-        'There is a question a day after the cards, and twelve facts in the notebook under Your body, from KidsHealth, the MSD Manual, Johns Hopkins Medicine, the American Society of Hematology and the American Red Cross.'
-      ]
-    },
-    {
-      v: '1.205.1', title: 'A smaller game, part thirty-one',
-      lines: [
-        'Just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.195 to 1.199.',
-        'That makes the one-file copy of the game about 5 KB smaller, a little more room for the next new tables. Everything else plays and looks just as before.'
-      ]
-    },
-    {
-      v: '1.205.0', title: 'Series or parallel circuit?',
-      lines: [
-        'A new table in the garden: a wiring board, all about the two ways to join things up in a circuit.',
-        'Each day three cards come up, like a train on a single loop of track, a string of party lights, the lights in a home or a switch for each lamp. Say whether it is a series circuit, one single loop, or a parallel circuit, which splits into branches. Then the board draws that circuit, with the current flowing round as little dots.',
-        'There is a question a day after the cards, and eleven facts in the notebook under Electricity, from Oak National Academy, UK Power Networks and Ausgrid.'
-      ]
     }
   ].concat([
+    '1.209.1 Every word checked',
+    '1.209.0 Epidermis, dermis or fat layer?',
+    '1.208.1 How to say mare',
+    '1.208.0 Crater, mare or highland?',
+    '1.207.1 A smaller game, part thirty-two',
+    '1.207.0 Simple, compound or needles?',
+    '1.206.1 Words that fit, part three',
+    '1.206.0 Red cell, white cell or platelet?',
+    '1.205.1 A smaller game, part thirty-one',
+    '1.205.0 Series or parallel circuit?',
     '1.204.1 Smoother animal colours cards',
     '1.204.0 Camouflage, warning colours or mimicry?',
     '1.203.1 Less memory, part six',

@@ -252,17 +252,7 @@
   }
   /* the inside is drawn once for each card, at twice the size, and then
      only faded in: about 20 times quicker on every frame of the run */
-  function insideImg(v, C, P) {
-    var K = GG.cardStore('screen-mountains');
-    if (K.cv && K.id === C.id) return K.cv;
-    if (K.cv) { K.cv.width = K.cv.height = 1; }
-    var cv = document.createElement('canvas'), x;
-    cv.width = (R - L) * 2; cv.height = (BOT - TOP) * 2;
-    x = cv.getContext('2d'); x.scale(2, 2); x.translate(-L, -TOP);
-    inside(x, C, P, 1);
-    K.id = C.id; K.cv = cv;
-    return cv;
-  }
+  function insideImg(v, C, P) { return GG.dr.stillImg('screen-mountains', 'inside', C.id, 2, R - L, BOT - TOP, function (x) { x.translate(-L, -TOP); inside(x, C, P, 1); }); }
   function yAt(P, x) {
     for (var i = 1; i < P.length; i++) if (P[i][0] >= x) { var a = P[i - 1], b = P[i], f = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * f; }
     return P[P.length - 1][1];
