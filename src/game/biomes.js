@@ -238,9 +238,7 @@
     else { rect(c, '#cfe6f4', x - 16, y - 16, 32, 22); rect(c, '#b8a858', x - 16, y + 6, 32, 10); tuft(c, x - 6, y + 12, 16, '#7a9a3a'); tuft(c, x + 7, y + 12, 14, '#8aaa3a'); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which biome?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which biome?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var BI = GG.Biomes = {

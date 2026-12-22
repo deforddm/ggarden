@@ -382,9 +382,7 @@
     }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which cells?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which cells?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var CK = GG.CellKinds = {

@@ -321,9 +321,7 @@
     else { nib(c, EDGE, 3); c.beginPath(); c.arc(x, y, 12, 0, TAU); c.stroke(); c.fillStyle = WOOD; circ(c, x, y, 7); nib(c, LIT, 2.5); c.beginPath(); c.arc(x, y, 16, -2.6, -0.6); c.stroke(); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which joint?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 448, 526, 124); });
-  }
+  var effect = GG.dr.keyFx('Which joint?', KINDS, icon, [428, 160, 448, 526, 124]);
 
   /* ------------------------------------------------------------------ */
   var JT = GG.Joints = {

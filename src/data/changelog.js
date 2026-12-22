@@ -20,13 +20,21 @@
    v1.208.1: and for the versions before 1.205.
    v1.211.1: and for the versions before 1.210.
    v1.213.1: and for the versions before 1.213.
-   v1.215.1: and for the versions before 1.215. */
+   v1.215.1: and for the versions before 1.215.
+   v1.217.1: and for the versions before 1.217. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.217.0';
+  GG.VERSION = '1.217.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.217.1', title: 'A smaller game, part thirty-eight',
+      lines: [
+        'Thirty-one tables each wrote out the same few lines to draw the key that fades in beside a card once she answers. Now each gives just its heading and its little pictures, and one shared piece draws the rest. Every key looks just as it did.',
+        'And the What\u2019s new card now keeps only the names of versions 1.215 and 1.216. That leaves a little more room for the next new tables.'
+      ]
+    },
     {
       v: '1.217.0', title: 'Cornea, iris, lens or retina?',
       lines: [
@@ -34,38 +42,12 @@
         'Each day three cards come up, like the clear dome at the front, the coloured ring, focusing far and near, or turning light into signals. Say which part of the eye it is: the cornea, the iris, the lens or the retina. Then that part glows and a beam of light runs through the eye to the back.',
         'There is a question a day after the cards, and ten facts in the notebook under Your body, from the National Eye Institute.'
       ]
-    },
-    {
-      v: '1.216.1', title: 'A smaller game, part thirty-seven',
-      lines: [
-        'A hundred and twenty-five tables each wrote out the same few lines to paint their little picture in the garden, and forty-nine the same few lines to draw their card. Now each gives just its own numbers and painting, and one shared piece does the rest.',
-        'Every table looks just the same in the garden and on its card, and the one-file copy of the game is about 6 KB smaller.'
-      ]
-    },
-    {
-      v: '1.216.0', title: 'Through a solid, a liquid or a gas?',
-      lines: [
-        'A new table in the garden: three sound lanes, one of packed particles (a solid), one of close, jumbled ones (a liquid) and one of spread-out ones (a gas).',
-        'Each day three cards come up, like a string telephone, a whale\u2019s song, a dolphin\u2019s clicks or a friend calling across the playground. Say what the sound travels through to reach the ear. Then that lane lights up and a pulse of sound runs along its particles.',
-        'There is a question a day after the cards, and ten facts in the notebook under Light and sound, from Oak National Academy, NOAA, Woods Hole Oceanographic Institution and the Smithsonian\u2019s Air and Space Museum.'
-      ]
-    },
-    {
-      v: '1.215.1', title: 'A smaller game, part thirty-six',
-      lines: [
-        'Forty-one more tables wrote out how they ask about each card in the same few lines, only calling a card their own word, like a page, a try or a change. Now they give just those words too, and every table asks just what it asked before.',
-        'And the What\u2019s new card now keeps only the names of versions 1.213 and 1.214. That leaves a little more room for the next new tables.'
-      ]
-    },
-    {
-      v: '1.215.0', title: 'Long, short, flat or irregular?',
-      lines: [
-        'A new table in the garden: a bone board, with a little skeleton beside a close-up of one bone.',
-        'Each day three cards come up, like the thigh bone, the wrist bones, a shoulder blade or a vertebra. Look at its shape in the close-up and say whether it is a long bone, a short bone, a flat bone or an irregular bone. Then that bone glows on the skeleton.',
-        'There is a question a day after the cards, and ten facts in the notebook under Your body, from OpenStax Anatomy and Physiology.'
-      ]
     }
   ].concat([
+    '1.216.1 A smaller game, part thirty-seven',
+    '1.216.0 Through a solid, a liquid or a gas?',
+    '1.215.1 A smaller game, part thirty-six',
+    '1.215.0 Long, short, flat or irregular?',
     '1.214.1 A smaller game, part thirty-five',
     '1.214.0 Kinetic, gravitational or elastic?',
     '1.213.1 A smaller game, part thirty-four',

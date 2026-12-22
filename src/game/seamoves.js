@@ -338,9 +338,7 @@
     else { nib(c, '#ffffff', 3.5); sline(c, x - 12, y + 4, x + 6, y - 2); arrowHead(c, x + 10, y - 4, -0.3, 7, '#ffffff'); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How does it move?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('How does it move?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var SM = GG.SeaMoves = {

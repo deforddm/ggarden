@@ -250,9 +250,7 @@
     nib(c, '#5a4a3a', 1.2); sline(c, x + 2, y + 5, x, y + 11); sline(c, x + 5, y + 5, x + 6, y + 11); sline(c, x + 14, y - 4, x + 16, y - 11);
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which part is it on?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which part is it on?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var BP = GG.BugParts = {

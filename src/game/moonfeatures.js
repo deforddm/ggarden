@@ -381,9 +381,7 @@
     else { rect(c, PALE, x - 16, y - 16, 32, 32); pit(c, x - 7, y - 6, 5, PALE); pit(c, x + 7, y + 2, 6, PALE); pit(c, x - 4, y + 9, 3.5, PALE); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which part?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which part?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   MF = GG.MoonFeatures = {

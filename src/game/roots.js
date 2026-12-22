@@ -306,9 +306,7 @@
     }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which roots?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 432, 152, 458, 528, 100); });
-  }
+  var effect = GG.dr.keyFx('Which roots?', KINDS, icon, [432, 152, 458, 528, 100]);
 
   /* ------------------------------------------------------------------ */
   var RO = GG.Roots = {

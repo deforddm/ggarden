@@ -304,9 +304,7 @@
     } else { nib(c, '#4aa84a', 3); zigzag(c, x, y - 12, y + 12, 7, 6); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which store?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which store?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var ES = GG.EnergyStores = {

@@ -411,9 +411,7 @@
     else { c.fillStyle = '#bfe0f4'; c.fillRect(x - 16, y - 16, 32, 14); nib(c, '#6a9a4a', 4); c.beginPath(); for (i = -16; i <= 16; i++) { var y2 = y - 2 + 4 * Math.sin(i / 16 * TAU); if (i === -16) c.moveTo(x + i, y2); else c.lineTo(x + i, y2); } c.stroke(); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How does it shake?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('How does it shake?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var QW = GG.QuakeWaves = {

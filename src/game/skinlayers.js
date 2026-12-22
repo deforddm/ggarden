@@ -279,9 +279,7 @@
     nib(c, '#c84a20', 2.5); c.strokeRect(x - 16, r[0], 32, r[1]);
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which layer of skin?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which layer of skin?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   SD = GG.SkinLayers = {

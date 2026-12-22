@@ -324,9 +324,7 @@
     else { nib(c, TWIG, 2); sline(c, x - 12, y + 10, x + 12, y - 10); for (var i = 0; i < 5; i++) { needle(c, x - 9 + i * 5, y + 7 - i * 4, 9, -1.9, '#2a6a3a', 1.6); needle(c, x - 9 + i * 5, y + 7 - i * 4, 9, 0.3, '#2a6a3a', 1.6); } }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which kind of leaf?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which kind of leaf?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var LK = GG.LeafTypes = {

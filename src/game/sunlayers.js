@@ -402,9 +402,7 @@
     c.fillStyle = on('core'); circ(c, x, y, 4.5);
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which layer is it?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which layer is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var SU = GG.SunLayers = {

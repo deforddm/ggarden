@@ -293,9 +293,7 @@
     else if (id === 'coast') { c.fillStyle = SEA; c.fillRect(x - 20, y + 2, 18, 12); c.fillStyle = SAND; poly(c, [x - 2, y + 14, x - 2, y + 2, x + 8, y - 4, x + 20, y + 2, x + 20, y + 14]); }
     else { c.fillStyle = GREY; c.fillRect(x - 20, y + 6, 40, 8); snowflake(c, x, y - 6, 8); c.fillStyle = '#7a8a9a'; circ(c, x, y - 6, 2); }
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which desert?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which desert?', KINDS, sign, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
   var DS = GG.Deserts = {

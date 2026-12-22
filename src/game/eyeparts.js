@@ -199,9 +199,7 @@
     else { nib(c, '#e8807a', 4); c.lineCap = 'round'; c.beginPath(); c.arc(x - 6, y, 14, -1, 1); c.stroke(); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which part?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which part?', KINDS, icon, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
   var EY = GG.EyeParts = {

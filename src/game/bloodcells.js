@@ -398,9 +398,7 @@
     else { platelet(c, x - 6, y - 5, 1.2, 0.4); platelet(c, x + 6, y + 1, 1.2, -0.5); platelet(c, x - 2, y + 8, 1.2, 1.2); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which one does it?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which one does it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var BC = GG.BloodCells = {

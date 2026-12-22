@@ -327,9 +327,7 @@
     c.fillStyle = on('cerebrum'); ell(c, x - 1, y - 3, 13, 9);
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which part does it?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Which part does it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var BS = GG.BrainParts = {

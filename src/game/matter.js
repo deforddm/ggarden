@@ -367,9 +367,7 @@
     }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'What is it?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('What is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var XM = GG.Matter = {

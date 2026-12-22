@@ -331,9 +331,7 @@
     }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 432, 152, 456, 528, 100); });
-  }
+  var effect = GG.dr.keyFx('Which kind?', KINDS, icon, [432, 152, 456, 528, 100]);
 
   /* ------------------------------------------------------------------ */
   var MN = GG.Mountains = {

@@ -275,9 +275,7 @@
     else { c.fillStyle = '#9a9a96'; ell(c, x, y + 4, 15, 9); nib(c, '#7a5a3a', 2); sline(c, x, y - 6, x - 2, y + 8); c.fillStyle = '#4e8a3a'; ell(c, x, y - 10, 9, 5); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 432, 152, 456, 530, 100); });
-  }
+  var effect = GG.dr.keyFx('Which kind?', KINDS, icon, [432, 152, 456, 530, 100]);
 
   /* ------------------------------------------------------------------ */
   var WG = GG.Weathering = {

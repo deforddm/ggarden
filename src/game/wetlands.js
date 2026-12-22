@@ -292,9 +292,7 @@
     else if (id === 'bog') { moss(c, x - 6, y + 4, 1.3, '#c8604a'); moss(c, x + 7, y + 6, 1.3, '#8aba4a'); nib(c, '#5a8ac8', 2); sline(c, x - 4, y - 14, x - 6, y - 8); sline(c, x + 6, y - 16, x + 4, y - 10); }
     else { sedge(c, x, y + 10, 20); arrow(c, x + 14, y + 14, x + 14, y - 6, '#3a8ac8'); }
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which wetland?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'name', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which wetland?', KINDS, sign, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'name', 1]]);
 
   /* ------------------------------------------------------------------ */
   var WT = GG.Wetlands = {

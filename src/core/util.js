@@ -1055,6 +1055,17 @@
         GG.dr.cfont(c, (on ? '800' : '700') + ' ' + o[3] + 'px Nunito, sans-serif');
         c.fillText(K[o[4]], tx, y + o[5], mw);
       }
+    },
+    /* v1.217.1: the whole key beside a card, as 31 tables each wrote it:
+       a key panel headed title, the card's kind's clue at the bottom and
+       its keyRows between. a holds keyRows's numbers after icon, where
+       not the usual ones */
+    keyFx: function (title, KINDS, icon, a) {
+      var kindOf = GG.dr.finder(KINDS, true);
+      a = a || [428, 160, 452, 528, 110];
+      return function (c, C, f) {
+        GG.dr.keyPanel(c, f, title, kindOf(C.k).secret, function (e) { GG.dr.keyRows.apply(GG.dr, [c, e, KINDS, C.k, icon].concat(a)); });
+      };
     }
   };
   var KEYP = [424, 84, 168, 266, '#2a2a2a', 508, 104, 508, 336];

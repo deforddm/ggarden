@@ -369,9 +369,7 @@
     else { path(c, [x - 12, y - 10, x + 12, y - 10]); path(c, [x - 12, y + 10, x + 12, y + 10]); path(c, [x - 12, y - 10, x - 12, y + 10]); path(c, [x, y - 10, x, y + 10]); path(c, [x + 12, y - 10, x + 12, y + 10]); c.fillStyle = '#e8a020'; circ(c, x, y, 4); circ(c, x + 12, y, 4); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How is it wired?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('How is it wired?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var SP = GG.SeriesParallel = {

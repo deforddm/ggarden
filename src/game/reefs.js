@@ -267,9 +267,7 @@
     else if (id === 'barrier') { c.fillStyle = SHALLOW; circ(c, x, y, 16); island(c, x, y, 8, 7); ring(c, x, y, 16, 16, 20, 0, null, 0.38); }
     else { c.fillStyle = SHALLOW; circ(c, x, y, 16); ring(c, x, y, 16, 16, 20, 0, null, 0.38); }
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which reef?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 458, 530, 104, [150, 62, 56, 15, 'name', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which reef?', KINDS, sign, [430, 156, 458, 530, 104, [150, 62, 56, 15, 'name', 1]]);
 
   /* ------------------------------------------------------------------ */
   var RF = GG.Reefs = {

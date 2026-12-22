@@ -280,9 +280,7 @@
 
   /* the key at the side: the four kinds, each with its own symbol, the one it is lit up */
   function sign(c, id, x, y) { c.lineCap = 'round'; front(c, [x - 20, y + 6, x + 20, y + 6], id, -1, 0.55); c.lineCap = 'butt'; }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which front?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 530, 106, [140, 48, 44, 15, 'short', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which front?', KINDS, sign, [430, 156, 456, 530, 106, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
   var FR = GG.Fronts = {

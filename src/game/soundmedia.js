@@ -288,9 +288,7 @@
     else [[-9, -8], [7, -6], [-2, 3], [9, 9], [-8, 10]].forEach(function (p) { circ(c, x + p[0], y + p[1], 4); });
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Through what?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Through what?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var SM = GG.SoundMedia = {

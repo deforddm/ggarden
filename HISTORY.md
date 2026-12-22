@@ -1,6 +1,28 @@
 # Guin's Garden: the history
 
-What each version before 1.215 brought, as the game's What's new card said it at the time. From 1.215 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.217 brought, as the game's What's new card said it at the time. From 1.217 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.216.1: A smaller game, part thirty-seven
+
+- A hundred and twenty-five tables each wrote out the same few lines to paint their little picture in the garden, and forty-nine the same few lines to draw their card. Now each gives just its own numbers and painting, and one shared piece does the rest.
+- Every table looks just the same in the garden and on its card, and the one-file copy of the game is about 6 KB smaller.
+
+## 1.216.0: Through a solid, a liquid or a gas?
+
+- A new table in the garden: three sound lanes, one of packed particles (a solid), one of close, jumbled ones (a liquid) and one of spread-out ones (a gas).
+- Each day three cards come up, like a string telephone, a whale’s song, a dolphin’s clicks or a friend calling across the playground. Say what the sound travels through to reach the ear. Then that lane lights up and a pulse of sound runs along its particles.
+- There is a question a day after the cards, and ten facts in the notebook under Light and sound, from Oak National Academy, NOAA, Woods Hole Oceanographic Institution and the Smithsonian’s Air and Space Museum.
+
+## 1.215.1: A smaller game, part thirty-six
+
+- Forty-one more tables wrote out how they ask about each card in the same few lines, only calling a card their own word, like a page, a try or a change. Now they give just those words too, and every table asks just what it asked before.
+- And the What’s new card now keeps only the names of versions 1.213 and 1.214. That leaves a little more room for the next new tables.
+
+## 1.215.0: Long, short, flat or irregular?
+
+- A new table in the garden: a bone board, with a little skeleton beside a close-up of one bone.
+- Each day three cards come up, like the thigh bone, the wrist bones, a shoulder blade or a vertebra. Look at its shape in the close-up and say whether it is a long bone, a short bone, a flat bone or an irregular bone. Then that bone glows on the skeleton.
+- There is a question a day after the cards, and ten facts in the notebook under Your body, from OpenStax Anatomy and Physiology.
 
 ## 1.214.1: A smaller game, part thirty-five
 

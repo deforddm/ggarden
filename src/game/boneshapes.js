@@ -238,9 +238,7 @@
     else vert(c, x, y - 2, 1, BONE);
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which shape?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which shape?', KINDS, icon, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
   var BO = GG.BoneShapes = {

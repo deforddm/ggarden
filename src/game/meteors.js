@@ -232,9 +232,7 @@
     else { c.fillStyle = '#7ab0e0'; c.fillRect(x - 16, y - 16, 32, 20); c.fillStyle = '#6a8a4a'; c.fillRect(x - 16, y + 4, 32, 12); rock(c, x, y + 2, 7); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Where is it?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('Where is it?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var ME = GG.Meteors = {

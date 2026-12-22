@@ -308,9 +308,7 @@
     else if (id === 'tide') { c.fillStyle = SEA; c.fillRect(x - 20, y + 2, 40, 12); c.fillStyle = ICE; poly(c, [x - 20, y - 14, x + 4, y - 4, x + 4, y + 6, x - 20, y + 6]); berg(c, x + 13, y + 4, 0.35); }
     else { c.fillStyle = ROCK; poly(c, [x - 12, y - 4, x, y - 18, x + 12, y - 4]); c.fillStyle = ICE; poly(c, [x - 3, y - 8, x + 3, y - 8, x + 3, y]); c.fillStyle = ICE2; c.beginPath(); c.ellipse(x, y, 20, 14, 0, 0, Math.PI); c.fill(); c.fillStyle = ICE; c.beginPath(); c.ellipse(x, y, 17, 11, 0, 0, Math.PI); c.fill(); }
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which glacier?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]); });
-  }
+  var effect = GG.dr.keyFx('Which glacier?', KINDS, sign, [430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]]);
 
   /* ------------------------------------------------------------------ */
   var GC = GG.Glaciers = {

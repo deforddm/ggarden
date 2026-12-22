@@ -324,9 +324,7 @@
     else { rect(c, '#18181e', x - 2, y - 12, 16, 24); ray(c, x - 14, y, x - 5, y, '#e0a010', 2); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'What does light do?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('What does light do?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var LP = GG.LightPaths = {

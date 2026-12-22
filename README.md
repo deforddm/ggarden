@@ -4399,6 +4399,15 @@ checks something happens.
   one a day, and ten facts in the notebook under Your body. Facts from
   the National Eye Institute ("How the Eyes Work" and NEI for Kids
   "Parts of the Eye"). Test: `tests21220/eyeparts.js` (outside the repo).
+* **A smaller game, part thirty-eight (v1.217.1)** - `GG.dr.keyFx(title,
+  KINDS, icon, a)` makes a card's `effect` (the key panel with its
+  heading, `keyRows` and the card's kind's clue) from its heading, kinds
+  and icon, and `a`, the `keyRows` numbers after `icon` where not the
+  usual 428, 160, 452, 528, 110. 31 table files use it in place of their
+  one-line `effect` (rewritten by `/tmp/xf2171.py`); the storms key, with
+  a panel of its own, keeps its own. `src/data/changelog.js` keeps only
+  the version and title of 1.215 and 1.216; their words moved to the top
+  of `HISTORY.md`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

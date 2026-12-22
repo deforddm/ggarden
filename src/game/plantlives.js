@@ -309,9 +309,7 @@
     for (var i = 0; i < n; i++) { var px = x - (n - 1) * 5 + i * 10; nib(c, STEM, 2); sline(c, px, y + 12, px, y - 2); c.fillStyle = '#e8508a'; circ(c, px, y - 5, 4); }
     c.restore();
   }
-  function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How long does it live?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
-  }
+  var effect = GG.dr.keyFx('How long does it live?', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var PV = GG.PlantLives = {
