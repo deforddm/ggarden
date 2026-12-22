@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.229.1';
+  GG.VERSION = '1.230.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.230.0', title: 'Half, third or quarter?',
+      lines: [
+        'A new fractions board stands north of the house. A fraction shows part of a whole cut into equal parts: cut into two, each part is a half; into three, a third; into four, a quarter.',
+        'Each day three of twelve things come up, from a folded sheet of paper and a domino to a traffic light, a window and three clocks. Say what fraction the lit part is, and watch a circle cut into that many equal slices, with its fraction written beside it.'
+      ]
+    },
     {
       v: '1.229.1', title: 'A tidier notebook, part four',
       lines: [

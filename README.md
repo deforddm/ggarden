@@ -4738,6 +4738,13 @@ checks something happens.
   `Solids`, `LinePairs`) move out of Forces and magnets into a new topic,
   Shapes and numbers, after it. `src/data/changelog.js` keeps only the names
   of 1.225 and 1.226; their words are in `HISTORY.md`.
+* **Half, third or quarter? (v1.230)** - a fractions board
+  (`src/game/fractions.js`, `GG.Fractions`, slot 157): twelve everyday
+  things cut into equal parts with one part lit, three a day, and she says
+  which fraction the lit part is. Then the board cuts a circle into that
+  many slices (`pie`), lifts the lit one out and writes the fraction with
+  its top and bottom numbers named. From OpenStax Prealgebra 2e 4.1. Its
+  facts are in the notebook under Shapes and numbers.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
