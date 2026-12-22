@@ -4215,6 +4215,14 @@ checks something happens.
   American Museum of Natural History (OLogy, "Refraction") and the UCAR
   Center for Science Education ("How Sunshine Warms the Earth").
   Test: `tests21080/lightpaths.js` (outside the repo).
+* **No question asked twice (v1.210.1)** - a check of every table's `QS`
+  (956 questions) found four asked at more than one table; the later
+  copies now ask something else from that table's own facts, keeping
+  their ids (so saved answers still match): `puppet.js` (why the puppet
+  leaves a dark shape), `lightsrc.js` (which way light goes out from a
+  source), `seedtravel.js` (how a coconut travels), `sunlayers.js` (what
+  never to do without protecting your eyes) and `joints.js` (the saddle
+  joint at the base of the thumb).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

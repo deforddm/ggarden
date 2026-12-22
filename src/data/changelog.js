@@ -21,9 +21,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.210.0';
+  GG.VERSION = '1.210.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.210.1', title: 'No question asked twice',
+      lines: [
+        'All of the tables\u2019 nine hundred and fifty or so questions were checked for ones that come up at more than one table. Four did, like \u201cHow does light travel?\u201d, which was asked at three.',
+        'Now each is asked at just one table, and the others ask something new from their own facts instead, like which way light goes out from a light source, how a coconut travels and which joint is at the base of your thumb.'
+      ]
+    },
     {
       v: '1.210.0', title: 'Reflect, refract or absorb?',
       lines: [
