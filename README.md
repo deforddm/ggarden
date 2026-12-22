@@ -4253,6 +4253,23 @@ checks something happens.
   `HISTORY.md`. About 6 KB smaller in all. The key titles on the moon
   map and light bench were drawn about 6 to 10% narrow to fit; now "Which
   part?" and "What does light do?".
+* **Plant cell, animal cell or both? (v1.212.0)** -
+  `src/game/cellkinds.js` (`GG.CellKinds`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `cellkinds`, ids `ck-`): a
+  cell model in the garden's 139th table slot. Twelve cards, four for
+  each kind: plant cells only (a cell wall, chloroplasts, a big vacuole, a
+  root cell with no chloroplasts), animal cells only (a centrosome,
+  lysosomes, no cell wall, a cell from her own body) and both kinds (a
+  nucleus, a cell membrane, mitochondria, cytoplasm); each day three,
+  never all one answer. A close-up in a bubble at the top; below it a
+  plant cell and an animal cell, painted once with `GG.dr.still` (the
+  plant cell without chloroplasts for the root card). Once she answers,
+  dashed lines run from the close-up to the part in each cell that has it
+  and it glows, and a cell without it fades back. Eight questions, one a
+  day, and thirteen facts in the notebook under Animals. Facts from
+  OpenStax Biology 2e (4.1 "Studying Cells", 4.3 "Eukaryotic Cells") and
+  Oak National Academy (KS3 "Plant cell structures and their
+  functions"). Test: `tests21120/cellkinds.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

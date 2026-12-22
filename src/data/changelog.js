@@ -22,9 +22,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.211.1';
+  GG.VERSION = '1.212.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.212.0', title: 'Plant cell, animal cell or both?',
+      lines: [
+        'A new table in the garden: a cell model beside a little microscope, with a plant cell and an animal cell side by side.',
+        'Each day three cards come up, like a cell wall, chloroplasts, a root cell, a centrosome, a cell from your own body or a nucleus. Say whether plant cells have it, animal cells have it, or both kinds do. Then lines run from the close-up to that part in each cell, and it glows.',
+        'There is a question a day after the cards, and thirteen facts in the notebook under Animals, from OpenStax Biology and Oak National Academy.'
+      ]
+    },
     {
       v: '1.211.1', title: 'A smaller game, part thirty-three',
       lines: [
