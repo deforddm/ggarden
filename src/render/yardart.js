@@ -430,8 +430,10 @@
     /* ---------- the name, on a post by the gate ---------- */
     sign: function (c, e) {
       var name = GG.Yard.nameOf(e);
-      var fs = 9, font, tw, maxW = Math.max(60, e.w - 16);
-      for (; fs >= 7; fs--) {
+      /* v1.183.1: the name starts at 12 pixels (it was 9), and only a long
+         name that will not fit steps down, no smaller than 8 */
+      var fs = 12, font, tw, maxW = Math.max(60, e.w - 16);
+      for (; fs >= 8; fs--) {
         font = 'bold ' + fs + 'px "Trebuchet MS", sans-serif';
         c.font = font; tw = c.measureText(name).width;
         if (tw + 10 <= maxW) break;

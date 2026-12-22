@@ -720,17 +720,20 @@
   };
 
   /* The board grows to fit its words ("Dog's Paradise" ran off both ends
-     of the old fixed-width board). Text widths are remembered per label. */
+     of the old fixed-width board). Text widths are remembered per label.
+     v1.183.1: the words were 9 pixels tall, a little smaller than a
+     phone's smallest print once the garden is drawn; now 13, as big as
+     the board's face allows, and the board grows wider to fit them. */
   var signTextW = {};
   P.sign = function (c, x, y, r, t, seed, label) {
-    var font = 'bold ' + Math.round(r * 0.36) + 'px "Trebuchet MS", sans-serif';
+    var font = 'bold ' + Math.round(r * 0.5) + 'px "Trebuchet MS", sans-serif';
     var w = r * 1.8;
     if (label) {
       c.font = font;
       var key = label + '|' + font;
       var tw = signTextW[key];
       if (tw == null) tw = signTextW[key] = c.measureText(label).width;
-      w = Math.max(w, tw + r * 0.5);
+      w = Math.max(w, tw + r * 0.7);
     }
     shadow(c, x + 2, y, r * 0.5, r * 0.18);
     c.fillStyle = '#8a6238';
@@ -4284,7 +4287,7 @@
   stamped('nestBox', [0.58, 2.32, 0.2], null, 1, null, { step: 2 });
   stamped('fence', [1.15, 1.38, 0.24], null, 1, null, { step: 2 });
   stamped('boardwalk', [1.62, 1.68, 0.24], null, 1, null, { step: 1 });
-  stamped('sign', [2.2, 2.0, 0.3], null, 1, function (p, col) { return typeof col === 'string' ? col : ''; }, { step: 2 });
+  stamped('sign', [2.6, 2.0, 0.3], null, 1, function (p, col) { return typeof col === 'string' ? col : ''; }, { step: 2 });
   /* and the ones that sway: the wind leans each picture just as far as it
      bent the shapes before. The oaks pass how far the wind has pushed them
      in the "t" place, so the lean is that and nothing more. */

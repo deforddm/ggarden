@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.183.0';
+  GG.VERSION = '1.183.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.183.1', title: 'Signs you can read',
+      lines: [
+        'The wooden signs round the garden, like Home, Pond and Dog\u2019s Paradise, had very small words, hard to read on a phone. The words are now about half as big again, and each board grows wider to fit them.',
+        'The name on the sign by each habitat\u2019s gate is bigger too. A long name still gets smaller to fit the fence, as before.'
+      ]
+    },
     {
       v: '1.183.0', title: 'Solar or lunar eclipse?',
       lines: [

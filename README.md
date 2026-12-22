@@ -3554,6 +3554,13 @@ checks something happens.
   ("Lunar eclipses and solar eclipses"), NASA Science ("Types of
   eclipses") and NASA's March 2025 total lunar eclipse page (its general
   parts). Test: `tests20520/eclipses.js` (outside the repo).
+* **Signs you can read (v1.183.1)** - `src/render/propart.js` `P.sign`:
+  the words on the garden's signs are `r * 0.5` (13px) instead of
+  `r * 0.36` (9px), the board is the words' width plus `r * 0.7`, and the
+  stamped picture's box is 2.6 radii each side (was 2.2) so the widest,
+  "Dog's Paradise", still fits. `src/render/yardart.js` `sign`: a
+  habitat's name starts at 12px and steps down to 8px only if it will not
+  fit (was 9 to 7).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
