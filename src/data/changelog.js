@@ -20,9 +20,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.206.1';
+  GG.VERSION = '1.207.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.207.0', title: 'Simple, compound or needles?',
+      lines: [
+        'A new table in the garden: a leaf sorting board, with a leaf, a sprig of leaflets and a tuft of needles pinned to it.',
+        'Each day three trees come up, like an oak, a sycamore, an ash, a horse chestnut, a Scots pine or a larch. Say whether its leaf is simple (one whole blade), compound (split into leaflets) or needles. Then the board lights up that kind: the one blade and its bud, the leaflets counted one by one, or the needles.',
+        'There is a question a day after the cards, and eleven facts in the notebook under Plants and fungi, from the Woodland Trust, the University of Wisconsin-Green Bay and Cornell University.'
+      ]
+    },
     {
       v: '1.206.1', title: 'Words that fit, part three',
       lines: [

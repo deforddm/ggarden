@@ -4127,6 +4127,22 @@ checks something happens.
   for text squeezed by its `maxWidth`: the only one was the animal colours
   key panel's title, squeezed 7%; it is now "Why these colours?". Random
   taps on every table card (seed 83) and every menu (seed 71): no errors.
+* **Simple, compound or needles? (v1.207.0)** -
+  `src/game/leaftypes.js` (`GG.LeafTypes`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `leaftypes`, ids `lk-`): a
+  leaf sorting board in the garden's 134th table slot. Twelve trees, four
+  for each kind: simple (oak, sycamore, holly, beech), compound (ash,
+  rowan, horse chestnut, elder) and needles (Scots pine, Norway spruce,
+  larch, juniper); each day three, never all one answer. The tree's leaf
+  lies on paper on the left; the board on the right holds the three
+  kinds, and once she answers the right one grows and lights up (the bud
+  at the base of the whole leaf ringed, the leaflets counted). Eight
+  questions, one a day, and eleven facts in the notebook under Plants and
+  fungi. Facts from the Woodland Trust ("Basic tree identification tips"
+  and its A-Z of British trees), the University of Wisconsin-Green Bay
+  Herbarium ("Simple and compound leaves") and Cornell Small Farms
+  ("Features of Trees Useful for Identification").
+  Test: `tests21020/leaftypes.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
