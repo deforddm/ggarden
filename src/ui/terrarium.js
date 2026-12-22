@@ -1181,8 +1181,9 @@
       $('tank-rename').addEventListener('click', function () {
         GG.Sfx.click();
         var tk = self.tank();
-        var v = window.prompt('What should this tank be called?', tk.name);
-        if (v != null && v.trim()) { tk.name = v.trim().slice(0, 28); GG.Save.save(); self.refresh(); }
+        GG.UI.ask({ title: 'A new name', q: 'What should this tank be called?', value: tk.name, yes: 'Save the name' }, function (v) {
+          if (v != null && v.trim()) { tk.name = v.trim().slice(0, 28); GG.Save.save(); self.refresh(); }
+        });
       });
       $('tank-bg').addEventListener('click', function () {
         GG.Sfx.click();

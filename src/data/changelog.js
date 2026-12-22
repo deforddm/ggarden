@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.196.0';
+  GG.VERSION = '1.196.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.196.1', title: 'Questions in the game\u2019s own cards',
+      lines: [
+        'Renaming a tank, digging up a plant and finishing a friend\u2019s visit asked their question in the browser\u2019s own plain pop-up box, which looks nothing like the game. Inside the copy of the game in Claude that box may not be allowed to open at all, so those buttons did nothing there.',
+        'Now each one asks in a card of the game\u2019s own, with clear buttons like Dig it up and Keep it, and a box to type the tank\u2019s new name in.'
+      ]
+    },
     {
       v: '1.196.0', title: 'Meteoroid, meteor or meteorite?',
       lines: [

@@ -70,6 +70,16 @@
       document.querySelectorAll('[data-close]').forEach(function (b) {
         b.addEventListener('click', function () { GG.Sfx.click(); self.close(b.getAttribute('data-close')); });
       });
+      /* v1.196.1: the in-game question (see ask) */
+      var askIn = $('ask-input');
+      function askEnd(yes) {
+        var f = self._askThen; self._askThen = null;
+        GG.Sfx.click(); self.close('screen-ask');
+        if (f) f(yes ? (askIn.hidden ? true : askIn.value) : null);
+      }
+      $('ask-yes').addEventListener('click', function () { askEnd(true); });
+      $('ask-no').addEventListener('click', function () { askEnd(false); });
+      askIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); askEnd(true); } });
       /* v1.19: a card that has only just opened ignores taps for a moment.
          Her next tap on NET used to land on the dark background and close
          the NEW! card before she had read a word of it. */
@@ -98,6 +108,26 @@
       if (this.openPanels.indexOf(id) < 0) this.openPanels.push(id);
       this._panelClass();
       GG.pokeCards();
+    },
+    /* v1.196.1: digging up a plant, renaming a tank and ending a friend's
+       visit asked with the browser's own pop-up boxes, which look nothing
+       like the game, and which a page shown inside another page (like the
+       copy that opens in Claude) may not be allowed to show at all, so the
+       answer was always no. Now the game asks in a card of its own. o: the
+       card's title (title), its question (q), the words on its two buttons
+       (yes, no) and, to ask for a name, the name to start from (value).
+       then gets true (or the name she typed) for yes, and null for no. */
+    ask: function (o, then) {
+      var inp = $('ask-input');
+      $('ask-title').textContent = o.title || 'Are you sure?';
+      $('ask-q').textContent = o.q || '';
+      inp.hidden = o.value == null;
+      if (o.value != null) inp.value = o.value;
+      $('ask-yes').textContent = o.yes || 'Yes';
+      $('ask-no').textContent = o.no || 'Not now';
+      this._askThen = then;
+      this.open('screen-ask');
+      if (o.value != null) setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
     },
     close: function (id) {
       var el = $(id); if (!el) return;

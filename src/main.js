@@ -2470,9 +2470,9 @@
     });
     $('menu-endguest').addEventListener('click', function () {
       GG.Sfx.click();
-      if (window.confirm('Finish the visit? The guest garden is cleared, and Guin\u2019s comes back exactly as she left it.')) {
-        endGuest();
-      }
+      GG.UI.ask({ title: 'Finish the visit?', q: 'The guest garden is cleared, and Guin\u2019s comes back exactly as she left it.', yes: 'Finish the visit', no: 'Keep playing' }, function (yes) {
+        if (yes) endGuest();
+      });
     });
   }
 

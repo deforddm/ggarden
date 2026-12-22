@@ -3862,6 +3862,14 @@ checks something happens.
   eleven facts in the notebook under Space. Facts from NASA Science
   ("Meteors and Meteorites: Facts"). Test: `tests20780/meteors.js`
   (outside the repo).
+* **Questions in the game's own cards (v1.196.1)** - `index.html`
+  (`screen-ask`), `src/ui/ui.js` (`GG.UI.ask`): renaming a tank
+  (`src/ui/terrarium.js`), digging up a plant (`src/game/beds.js`) and
+  finishing a friend's visit (`src/main.js`) used `window.prompt` and
+  `window.confirm`, which a sandboxed page (such as the copy in Claude)
+  may block, always answering no. Now a card of the game's own asks, with
+  a title, the question, two buttons and, for a name, a text box (Enter
+  saves). Test: `tests20790/askcard.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

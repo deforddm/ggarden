@@ -1747,6 +1747,21 @@
     </div>
   </div>
 
+  <!-- v1.196.1: a question asked inside the game, in place of the browser's own pop-up boxes -->
+  <div class="panel hidden" id="screen-ask">
+    <div class="sheet">
+      <header><h2 id="ask-title">Are you sure?</h2></header>
+      <div class="body">
+        <p class="note" id="ask-q"></p>
+        <input type="text" id="ask-input" maxlength="28" hidden>
+      </div>
+      <footer>
+        <button class="btn grow" id="ask-no">Not now</button>
+        <button class="btn primary grow" id="ask-yes">Yes</button>
+      </footer>
+    </div>
+  </div>
+
   <!-- toasts sit above every panel, so a message said from inside a book or a tank is seen -->
   <div id="toast"></div>
 </div>

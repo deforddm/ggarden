@@ -604,11 +604,12 @@
       });
       if (b.p && b.g >= 1 && st !== 'pick') btn('Water it', '', function () { self.water(i); self.render(); });
       if (b.p) btn('Dig it up', 'small', function () {
-        if (!window.confirm('Dig up the ' + (def ? def.name : 'plant') + '?' + (GG.Life ? GG.Life.digWarn(i) : '') +
-          ' You keep its seeds, so you can plant it again.')) return;
-        GG.Sfx.click();
-        self.dig(i);
-        self.render();
+        GG.UI.ask({ title: 'Dig it up?', q: 'Dig up the ' + (def ? def.name : 'plant') + '?' + (GG.Life ? GG.Life.digWarn(i) : '') +
+          ' You keep its seeds, so you can plant it again.', yes: 'Dig it up', no: 'Keep it' }, function (yes) {
+          if (!yes) return;
+          self.dig(i);
+          self.render();
+        });
       });
       acts.style.display = acts.children.length ? '' : 'none';
       if (GG.Life) GG.Life.render(i);   // v1.28: from egg to butterfly
