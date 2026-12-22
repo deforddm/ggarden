@@ -829,6 +829,57 @@
     Tb._under = under && under.length ? new Set(under) : null;
     return Tb._spot;
   };
+  /* v1.222.1: the spot of each of fourteen of the first tables near the
+     house (the beak and sock tables, the bottles, the prism, the compass and
+     the others), which each found it with the very same forty lines, only
+     their numbers differing; now each gives just its numbers: n, its place
+     in GG.STATIONS (it keeps clear of the n before it); wait, the frames
+     before it looks; m, how far it keeps from the others (GG.spotOthers);
+     six, whether farmyards, glades and woods are allowed as well as gardens,
+     meadows and orchards; w and t, half its width and its height above its
+     foot, where only flowers, tufts and clover may be (and its own spot is
+     clear); fa, ft and fb, the wider box round it where only low plants may
+     be; tall, whether no tree or bush may stand just in front of it; r, the
+     room it needs on the ground; dx and dy, where it stands if no spot is
+     found; tower, its room from the seed tower (320 if not given) */
+  var TB_OK3 = { garden: 1, meadow: 1, orchard: 1 };
+  function spotAt(o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; }
+  GG.ringSpot = function (n, wait, m, six, w, t, fa, ft, fb, tall, r, dx, dy, tower) {
+    var OK = six ? TB_OKB : TB_OK3, TL = tall ? TB_TALL : undefined;
+    return function () {
+      var W = GG.World, H = W && W.HOUSE;
+      if (!W || !H || !W.props || this._ticks < wait) return null;
+      var stamp = GG.stationStamp(n);
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
+      var olds = GG.STATIONS.slice(0, n).map(function (k) { return GG[k] && GG[k].spot ? GG[k].spot() : null; });
+      var key = olds.map(spotAt).join('|');
+      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(n); return this._spot; }
+      var S = (GG.Yard && GG.Yard.SLOTS) || [], others = [];
+      GG.spotOthers(others, olds, m, W, tower);
+      var bins = GG.houseBins(W), NF = GG.houseSolid(W);
+      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
+      for (var k = span[0]; k < span[1] && !found; k++) {
+        var x = H.x + cand[k][1], y = H.y + cand[k][2];
+        if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;
+        if (RB && (bk = RB[k]) !== undefined && !OK[bk]) continue;
+        if (NF.inside(x - w, x + w, y - t, y + 14)) continue;
+        if (!GG.clearOf(others, x, y)) continue;
+        if (GG.slotHit(S, x, y, 80, 130)) continue;
+        if (!OK[GG.ringBiome(W, k)]) continue;
+        var un = [];
+        if (!GG.propsClear(bins, x, y, TB_SPOTP, TB_UNDER, TB_LOWOK, w, t, 14, fa, ft, fb, un, TL)) continue;
+        if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, r) || W.blocked(x, y + 30, 12)) continue;
+        if (GG.wetNear(W, x, y)) continue;
+        found = { x: x, y: y }; under = un;
+      }
+      this._spotProps = W.props; this._spotKey = key;
+      this._spot = found || { x: H.x + dx, y: H.y + dy };
+      GG.spotRuns++; this._spotStamp = GG.stationStamp(n);
+      this._fallback = !found;
+      this._under = under && under.length ? new Set(under) : null;
+      return this._spot;
+    };
+  };
   /* v1.104.1: the parts that every table of things to do from the cabbage
      test on had a copy of, the same in each but for a few names: where she
      stands to use it, the hint when she first comes near, drawing it in the

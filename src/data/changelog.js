@@ -25,9 +25,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.222.0';
+  GG.VERSION = '1.222.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.222.1', title: 'A smaller game, part forty',
+      lines: [
+        'Fourteen of the first tables near the house, like the beak table, the bottles, the prism and the compass, each found their spot in the garden with the same forty lines. Now each gives just its own numbers, and one shared way finds the spot.',
+        'Every table stands just where it stood. And the What\u2019s new card now keeps only the names of versions 1.217 and 1.218. The one-file copy of the game is about 27 KB smaller, room for more new tables.'
+      ]
+    },
     {
       v: '1.222.0', title: 'Light, gravity or touch?',
       lines: [
@@ -81,38 +88,12 @@
         'Each day three cards come up, like Mount Fuji, a volcano that grew on a farm, the biggest volcanoes on Earth or a volcano that erupts just once. Say which kind it is. Then that volcano lights up and erupts in its own way.',
         'There is a question a day after the cards, and ten facts in the notebook under Rocks and the land, from the US Geological Survey and the US National Park Service.'
       ]
-    },
-    {
-      v: '1.218.1', title: 'A smaller game, part thirty-nine',
-      lines: [
-        'Forty-five tables each wrote out the same few lines to find a card or a kind by its name, to pick the day\u2019s three cards, and to keep their cards, kinds and questions together. Now each gives just its own name and lists, and one shared piece does the rest.',
-        'Every table picks the very same cards each day as before, and the one-file copy of the game is about 5 KB smaller.'
-      ]
-    },
-    {
-      v: '1.218.0', title: 'Outer, middle or inner ear?',
-      lines: [
-        'A new table in the garden: an ear model, with an ear cut open from the side, from the flap you can see to the snail-shaped cochlea deep inside.',
-        'Each day three cards come up, like earwax, three tiny bones, the smallest bone in your body or the tubes that help you balance. Say where it is: the outer ear, the middle ear or the inner ear. Then that part of the ear glows and a sound runs through it.',
-        'There is a question a day after the cards, and ten facts in the notebook under Your body, from the US National Institute on Deafness and Other Communication Disorders and KidsHealth.'
-      ]
-    },
-    {
-      v: '1.217.1', title: 'A smaller game, part thirty-eight',
-      lines: [
-        'Thirty-one tables each wrote out the same few lines to draw the key that fades in beside a card once she answers. Now each gives just its heading and its little pictures, and one shared piece draws the rest. Every key looks just as it did.',
-        'And the What\u2019s new card now keeps only the names of versions 1.215 and 1.216. That leaves a little more room for the next new tables.'
-      ]
-    },
-    {
-      v: '1.217.0', title: 'Cornea, iris, lens or retina?',
-      lines: [
-        'A new table in the garden: an eye model, with the eye seen from the front beside a cut-away view from the side.',
-        'Each day three cards come up, like the clear dome at the front, the coloured ring, focusing far and near, or turning light into signals. Say which part of the eye it is: the cornea, the iris, the lens or the retina. Then that part glows and a beam of light runs through the eye to the back.',
-        'There is a question a day after the cards, and ten facts in the notebook under Your body, from the National Eye Institute.'
-      ]
     }
   ].concat([
+    '1.218.1 A smaller game, part thirty-nine',
+    '1.218.0 Outer, middle or inner ear?',
+    '1.217.1 A smaller game, part thirty-eight',
+    '1.217.0 Cornea, iris, lens or retina?',
     '1.216.1 A smaller game, part thirty-seven',
     '1.216.0 Through a solid, a liquid or a gas?',
     '1.215.1 A smaller game, part thirty-six',

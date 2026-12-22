@@ -76,7 +76,6 @@
   var WAIT = 135;
   var REACH = 50, HINT = 380, CW = 600, CH = 340, ANIM = 1.3;
   var PAY_BIRD = 1, PAY_ALL = 2, PAY_DAY = 1;
-  var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var DISH = { x: 150, y: 206 };          // the middle of the food on the card
   var PANEL = { x: 318, y: 46, w: 268, h: 282 };
 
@@ -468,45 +467,7 @@
        moment, and again only if the props change */
     /* v1.72.1: ready to have a spot (see GG.stationStamp) */
     spotReady: function () { return this._ticks >= WAIT; },
-    spot: function () {
-      var W = GG.World, H = W && W.HOUSE;
-      if (!W || !H || !W.props || this._ticks < WAIT) return null;
-      var stamp = GG.stationStamp(3);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
-      var ice = GG.IceArt && GG.IceArt.spot ? GG.IceArt.spot() : null, st = GG.Stash && GG.Stash.spot ? GG.Stash.spot() : null;
-      var cp = GG.Compost && GG.Compost.spot ? GG.Compost.spot() : null;
-      var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
-      var key = at(ice) + '|' + at(st) + '|' + at(cp);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(3); return this._spot; }
-      var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
-      GG.spotOthers(others, [ice, st, cp], 1, W);
-      var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
-      for (var k = span[0]; k < span[1] && !found; k++) {
-        var x = H.x + cand[k][1], y = H.y + cand[k][2];
-        if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;
-        if (RB && (bk = RB[k]) !== undefined && bk !== 'garden' && bk !== 'meadow' && bk !== 'orchard') continue;
-        if (NF.inside(x - 40, x + 40, y - 20, y + 14)) continue;
-        var bad = false;
-        if (!GG.clearOf(others, x, y)) bad = true;
-        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
-        if (bad) continue;
-        var bm = GG.ringBiome(W, k);
-        if (bm !== 'garden' && bm !== 'meadow' && bm !== 'orchard') continue;
-        var un = [];
-        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 40, 20, 14, 54, 80, 90, un)) bad = true;
-        if (bad) continue;
-        if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 22) || W.blocked(x, y + 30, 12)) continue;
-        if (GG.wetNear(W, x, y)) continue;
-        found = { x: x, y: y }; under = un;
-      }
-      this._spotProps = W.props; this._spotKey = key;
-      this._spot = found || { x: H.x + 520, y: H.y + 480 };
-      GG.spotRuns++; this._spotStamp = GG.stationStamp(3);
-      this._fallback = !found;
-      this._under = under && under.length ? new Set(under) : null;
-      return this._spot;
-    },
+    spot: GG.ringSpot(3, WAIT, 1, 0, 40, 20, 54, 80, 90, 0, 22, 520, 480),
     near: function (P) {
       var s = this.spot();
       if (!s) return null;

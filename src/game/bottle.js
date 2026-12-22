@@ -59,11 +59,6 @@
   var SOAK = 60;                       // an hour of the garden's day in the bowl
   var DRY_DAYS = 2;                    // fully open on the second day after
   var OPEN_MIN = 120;                  // the weather cone opens over two hours after rain or snow
-  /* the near places are crowded with things to do by now, so the bench may
-     also stand in the farmyard, a glade or at the edge of the wood */
-  var OKB = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1 };
-  var TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
-  var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
 
   GG.BOTTLE_FACTS = [
     'A pine cone\u2019s scales bend in and close up when they are damp, and bend out and open when they are dry.',
@@ -173,45 +168,8 @@
 
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
-    spot: function () {
-      var W = GG.World, H = W && W.HOUSE;
-      if (!W || !H || !W.props || this._ticks < WAIT) return null;
-      var stamp = GG.stationStamp(9);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
-      var olds = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean'].map(function (k) { return GG[k] && GG[k].spot ? GG[k].spot() : null; });
-      var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
-      var key = olds.map(at).join('|');
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(9); return this._spot; }
-      var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
-      /* a small bench: it keeps a little less far from the others than they do from each other */
-      GG.spotOthers(others, olds, 0.72, W);
-      var BS = 80, bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
-      for (var k = span[0]; k < span[1] && !found; k++) {
-        var x = H.x + cand[k][1], y = H.y + cand[k][2];
-        if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;
-        if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        if (NF.inside(x - 24, x + 24, y - 16, y + 14)) continue;
-        var bad = false;
-        if (!GG.clearOf(others, x, y)) bad = true;
-        if (!bad && GG.slotHit(S, x, y, 80, 130)) bad = true;
-        if (bad) continue;
-        var bm = GG.ringBiome(W, k);
-        if (!OKB[bm]) continue;
-        var un = [];
-        if (!bad && !GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 24, 16, 14, 40, 56, 80, un, TALL)) bad = true;
-        if (bad) continue;
-        if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) continue;
-        if (GG.wetNear(W, x, y)) continue;
-        found = { x: x, y: y }; under = un;
-      }
-      this._spotProps = W.props; this._spotKey = key;
-      this._spot = found || { x: H.x + 700, y: H.y + 300 };
-      GG.spotRuns++; this._spotStamp = GG.stationStamp(9);
-      this._fallback = !found;
-      this._under = under && under.length ? new Set(under) : null;
-      return this._spot;
-    },
+    /* a small bench: it keeps a little less far from the others than they do from each other */
+    spot: GG.ringSpot(9, WAIT, 0.72, 1, 24, 16, 40, 56, 80, 1, 16, 700, 300),
     near: function (P) {
       var s = this.spot();
       if (!s) return null;

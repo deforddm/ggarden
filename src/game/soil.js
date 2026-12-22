@@ -58,9 +58,6 @@
   var WAIT = 495;
   var REACH = 50, HINT = 380, CW = 600, CH = 400;
   var PAY_JAR = 1, PAY_GUESS = 1, SILT = 120, CLAY = 1440, SHAKES = 6, MARKS = 20;
-  var OKB = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1 };
-  var TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
-  var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
 
   /* the three buckets, one jar each in turn; mix is sand, silt, clay */
   var PLACES = [
@@ -155,43 +152,9 @@
     nextPlace: function () { var D = this.peek(), n = D ? D.started | 0 : 0; return PLACES[((n % 3) + 3) % 3]; },
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
-    spot: function () {
-      var W = GG.World, H = W && W.HOUSE;
-      if (!W || !H || !W.props || this._ticks < WAIT) return null;
-      var stamp = GG.stationStamp(15);
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotStamp === stamp) return this._spot;
-      var olds = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores'].map(function (k) { return GG[k] && GG[k].spot ? GG[k].spot() : null; });
-      var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
-      var key = olds.map(at).join('|');
-      if (this._spotProps === W.props && this._spot !== undefined && this._spotKey === key) { this._spotStamp = GG.stationStamp(15); return this._spot; }
-      var S = (GG.Yard && GG.Yard.SLOTS) || [], i, others = [];
-      /* a small table: it keeps about half as far from the others as they
+    /* a small table: it keeps about half as far from the others as they
          keep from each other */
-      GG.spotOthers(others, olds, FAR, W);
-      var bins = GG.houseBins(W), NF = GG.houseSolid(W), SPOTS = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
-      var cand = GG.houseRing(), span = GG.ringSpan(cand, 360, 1100), found = null, under = null, RB = GG.ringBioKnown(W), bk;
-      for (var k = span[0]; k < span[1] && !found; k++) {
-        var x = H.x + cand[k][1], y = H.y + cand[k][2];
-        if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) continue;
-        if (RB && (bk = RB[k]) !== undefined && !OKB[bk]) continue;
-        if (NF.inside(x - 26, x + 26, y - 16, y + 14)) continue;
-        if (!GG.clearOf(others, x, y)) continue;
-        if (GG.slotHit(S, x, y, 80, 130)) continue;
-        var bm = GG.ringBiome(W, k);
-        if (!OKB[bm]) continue;
-        var un = [];
-        if (!GG.propsClear(bins, x, y, SPOTS, UNDER, LOWOK, 26, 16, 14, 40, 56, 80, un, TALL)) continue;
-        if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) continue;
-        if (GG.wetNear(W, x, y)) continue;
-        found = { x: x, y: y }; under = un;
-      }
-      this._spotProps = W.props; this._spotKey = key;
-      this._spot = found || { x: H.x - 860, y: H.y + 420 };
-      GG.spotRuns++; this._spotStamp = GG.stationStamp(15);
-      this._fallback = !found;
-      this._under = under && under.length ? new Set(under) : null;
-      return this._spot;
-    },
+    spot: GG.ringSpot(15, WAIT, 0.55, 1, 26, 16, 40, 56, 80, 1, 16, -860, 420),
     near: function (P) {
       var s = this.spot();
       if (!s) return null;
@@ -512,8 +475,6 @@
     },
     init: function () { this.bind(); }
   };
-  /* how far it keeps from the others, as a part of their usual distance */
-  var FAR = 0.55;
 
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   /* speckles, the same every frame */

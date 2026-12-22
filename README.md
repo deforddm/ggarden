@@ -4554,6 +4554,21 @@ checks something happens.
   30.6, Ha, Morrow and Algiers' Botany 4.2.1 (LibreTexts) and the
   Sainsbury Laboratory's (University of Cambridge) "Plant maze". Test:
   `tests21320/tropisms.js` (outside the repo).
+* **A smaller game, part forty (v1.222.1)** - `GG.ringSpot(n, wait, m,
+  six, w, t, fa, ft, fb, tall, r, dx, dy, tower)` in `src/core/util.js`
+  makes the `spot` method that fourteen of the first tables (`beaks`,
+  `socks`, `wind`, `moss`, `bean`, `bottle`, `prism`, `compass`, `band`,
+  `choice`, `spores`, `soil`, `melt`, `blubber`) each wrote out in the
+  same forty lines, only their numbers differing (the ring round the
+  house, keeping clear of the `n` tables before them, of the yard and of
+  props, with `TB_SPOTP`, `TB_UNDER`, `TB_LOWOK` and `TB_TALL`). Their
+  own copies of the prop and ground sets went with it. The bark, stash,
+  ice, cloud and gall tables find their spots their own ways and keep
+  them. Every table's place, whether it fell back, and the flowers and
+  tufts it hides are the same on 1.222.0 and 1.222.1 in the game's world
+  and in three worlds with a fifth of the props taken away and 400 more
+  put in at random (`/tmp/sz/spotall.js`). What's new keeps only the
+  names of 1.217 and 1.218. About 27 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
