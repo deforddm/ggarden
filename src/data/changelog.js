@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.186.0';
+  GG.VERSION = '1.186.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.186.1', title: 'The bee hotel rests in winter',
+      lines: [
+        'Bees were moving into the bee hotel even with deep snow on the ground. Real bees that live alone nest in spring and summer, and their young spend the winter in the sealed tunnels, as the hotel\u2019s own notes say.',
+        'Now, in December, January and February (the months that bring snow to the garden), nobody moves in, nobody builds, and young ones that are ready wait inside until March. The first time you pass by in winter, a note says why it is quiet. You can still swap in fresh tunnels.'
+      ]
+    },
     {
       v: '1.186.0', title: 'Who carries the pollen?',
       lines: [

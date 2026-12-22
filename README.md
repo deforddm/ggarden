@@ -3627,6 +3627,16 @@ checks something happens.
   Service ("Pollinator Syndromes", "Wind and Water Pollination", "Bird
   Pollination", "Bat Pollination"). Test: `tests20580/pollinate.js`
   (outside the repo).
+* **The bee hotel rests in winter (v1.186.1)** - `src/game/beehotel.js`:
+  `Hotel.winter()` is `GG.Snow.season()` (December to February, the
+  months of the garden's snow), and `workTime()` is false then, so no
+  mother arrives (`arrive`), none builds and none hatches (`hatching`
+  waits for work time). The prompt, the panel's heading (`bh-kick`) and
+  its line (`bh-state`) say it is resting, or that young ones wait for
+  spring; used tunnels can still be swapped. Once a session, near it in
+  winter, a note says why. Test: `tests20590/hotelwinter.js` (outside
+  the repo): in winter nobody moves in and ready young stay inside; with
+  `GG.Snow.force = false` a mother moves in and young come out, as before.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

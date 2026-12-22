@@ -99,8 +99,13 @@
     prop: function () { return GG.World && GG.World.beeHotel; },
     workTime: function () {
       var ph = GG.Time.phase();
-      return (ph === 'morning' || ph === 'day') && !GG.Time.rain && !GG.Time.snow;
+      return (ph === 'morning' || ph === 'day') && !GG.Time.rain && !GG.Time.snow && !this.winter();
     },
+    /* v1.186.1: in the winter months (the same ones that bring the garden's
+       snow) the hotel rests. Bees that live alone nest in spring and summer,
+       and their young wait in the sealed tunnels until spring, so no mother
+       moves in, none builds and none comes out until March. */
+    winter: function () { return !!(GG.Snow && GG.Snow.season && GG.Snow.season()); },
     /* where a tunnel is on the tube: empty, build, egg, grub, cocoon, ready or used */
     stage: function (q) {
       if (!q) return 'empty';
@@ -158,6 +163,10 @@
     },
     promptOf: function () {
       var o = this.counts();
+      if (this.winter()) {
+        if (o.used && !o.empty) return 'The tunnels are used. Tap to swap in fresh ones';
+        return o.sealed ? 'Young ones are waiting in your bee hotel for spring. Tap to look' : 'Your bee hotel is resting for the winter. Tap to look';
+      }
       if (o.ready) return 'Some babies are nearly ready to come out. Tap to look';
       if (o.build) return 'A mother is busy in your bee hotel. Tap to look';
       if (o.used && !o.empty) return 'The tunnels are used. Tap to swap in fresh ones';
@@ -211,6 +220,11 @@
       var dist = GG.dist(P.x, P.y, S.x, S.y), i;
       if (this.tapped && !GG.Input.moveTarget && !this.near(P)) this.tapped = false;
 
+      /* v1.186.1: once a visit in winter, say why it is quiet */
+      if (!this.winterSaid && this.winter() && dist < 170 && !GG.UI.anyOpen() && !GG.UI.toastBusy()) {
+        this.winterSaid = true;
+        GG.UI.toast('Your bee hotel is resting for the winter. Bees that live alone nest in spring and summer, and their young wait in the sealed tunnels until spring.', 5600);
+      }
       /* the first sunny day she comes by, tell her what it is for */
       if (!this.hinted && work && dist < 170 && !(H && H.hint) && !GG.UI.anyOpen() && !GG.UI.toastBusy()) {
         this.hinted = true;
@@ -544,16 +558,18 @@
         this.drawProp(c, 25, 68, 0, 0, H);
         c.setTransform(1, 0, 0, 1, 0, 0);
       }
-      $('bh-kick').textContent = o.build ? (o.build === 1 ? 'A mother at work' : o.build + ' mothers at work')
+      $('bh-kick').textContent = this.winter() ? (o.sealed ? 'Waiting for spring' : 'Resting for the winter')
+        : o.build ? (o.build === 1 ? 'A mother at work' : o.build + ' mothers at work')
         : (o.ready ? 'Nearly ready to open' : (o.sealed ? 'Babies growing inside' : (work ? 'Open for guests' : 'Quiet for now')));
       $('bh-name').textContent = 'Your Bee Hotel';
       var parts = [];
-      if (o.build) parts.push(o.build + (o.build === 1 ? ' tunnel being filled' : ' tunnels being filled'));
+      if (o.build) parts.push(o.build + (this.winter() ? ' half filled until spring' : (o.build === 1 ? ' tunnel being filled' : ' tunnels being filled')));
       if (o.sealed) parts.push(o.sealed + ' sealed');
       if (o.used) parts.push(o.used + ' used');
       parts.push(o.empty + ' empty');
       var line = parts.join(', ') + '.';
-      if (!o.build && !o.sealed && !o.used) line = work ? 'All ' + N + ' tunnels are empty. Bees move in on sunny days, sooner if your beds are in flower.' : 'Bees move in on sunny days. Come back in the daytime.';
+      if (!o.build && !o.sealed && !o.used) line = work ? 'All ' + N + ' tunnels are empty. Bees move in on sunny days, sooner if your beds are in flower.' : (this.winter() ? 'All ' + N + ' tunnels are empty. Bees move in again in the spring.' : 'Bees move in on sunny days. Come back in the daytime.');
+      if (this.winter()) line += ' Bees that live alone nest in spring and summer. In winter, their young wait in the sealed tunnels until spring.';
       $('bh-state').textContent = line;
 
       var acts = $('bh-acts');
