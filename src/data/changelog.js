@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.230.0';
+  GG.VERSION = '1.230.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.230.1', title: 'A smaller game, part forty-four',
+      lines: [
+        'Inside the game\u2019s words, about 1,700 letters like the curly apostrophe and the degree sign were written out as six-character codes. The one-file copy of the game now writes each one as the letter itself.',
+        'Every word reads exactly as before, and the one-file copy is about 8,600 characters shorter, room for more new tables.'
+      ]
+    },
     {
       v: '1.230.0', title: 'Half, third or quarter?',
       lines: [

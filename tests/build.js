@@ -47,6 +47,24 @@ function keep(pv, nx, nx2) {
   if (pv === nx && (pv === '+' || pv === '-' || pv === '/')) return true;
   return /[0-9]/.test(pv) && nx === '.';
 }
+/* v1.230.1: and in a string in quotes, a letter written as its code
+   (\u2019 for a curly apostrophe, \u00b0 for the degree sign, about 1,700
+   of them) is written as the letter itself, one character for six; the
+   page is UTF-8, and the string holds exactly the same letters. Codes
+   that do not show (spaces of no width, marks that join or turn text,
+   line and paragraph separators, halves of a pair) and any below U+00A0
+   stay as they are, and so does anything in a `template`. */
+function plainU(s) {
+  var o = '', k = 0;
+  while (k < s.length) {
+    if (s[k] !== '\\') { o += s[k]; k++; continue; }
+    var m = /^u([0-9a-fA-F]{4})/.exec(s.slice(k + 1, k + 6)), cp = m ? parseInt(m[1], 16) : -1;
+    if (cp >= 0xA0 && cp !== 0xAD && !(cp >= 0x300 && cp <= 0x36F) && !(cp >= 0x2000 && cp <= 0x200F) && !(cp >= 0x2028 && cp <= 0x202F) && !(cp >= 0x205F && cp <= 0x206F) &&
+        !(cp >= 0xD800 && cp <= 0xDFFF) && !(cp >= 0xFE00 && cp <= 0xFE0F) && cp !== 0xFEFF && cp < 0xFFF0) { o += String.fromCharCode(cp); k += 6; continue; }
+    o += s.substr(k, 2); k += 2;
+  }
+  return o;
+}
 function bare(src) {
   var out = [], i = 0, n = src.length, line = '';
   function nl() { line = line.replace(/[ \t]+$/, ''); if (line) out.push(line); line = ''; while (i < n && (src[i] === ' ' || src[i] === '\t')) i++; }
@@ -66,7 +84,7 @@ function bare(src) {
     }
     if (c === '"' || c === "'" || c === '`') {
       j = i + 1; while (j < n && src[j] !== c) { if (src[j] === '\\') j++; else if (c !== '`' && src[j] === '\n') throw new Error('newline in string at ' + i); j++; }
-      line += src.slice(i, j + 1); i = j + 1; continue;
+      line += c === '`' ? src.slice(i, j + 1) : plainU(src.slice(i, j + 1)); i = j + 1; continue;
     }
     if (c === '/') {
       var p = prevSig();

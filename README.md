@@ -4745,6 +4745,13 @@ checks something happens.
   many slices (`pie`), lifts the lit one out and writes the fraction with
   its top and bottom numbers named. From OpenStax Prealgebra 2e 4.1. Its
   facts are in the notebook under Shapes and numbers.
+* **A smaller game, part forty-four (v1.230.1)** - `tests/build.js`:
+  `plainU` writes each `\uXXXX` code in a quoted string as the letter
+  itself in the one-file pages (from U+00A0 up, leaving codes that do not
+  show, joiners, direction marks, line separators, variation selectors and
+  surrogate halves as they are; templates and regular expressions are not
+  touched). About 1,700 codes, 8,600 characters. The trees match
+  (tests20470/joined.js); test: `tests21490/plainu.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
