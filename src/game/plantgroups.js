@@ -227,7 +227,8 @@
   }
   /* v1.154.1: the parts of a scene that never move are painted once, into a
      layer of their own, and copied in each frame. One layer at a time, let
-     go when the card closes */
+     go when the card closes. v1.228.1: and for five more cards (the oak,
+     the pine, the larch, the fiddleheads and the dry and wet moss) */
   var LAYER = null, LAYER_KEY = '', DPR = 1;
   function layer(c, key, fn) {
     var k = key + '@' + DPR;
@@ -255,15 +256,18 @@
       c.fillStyle = '#6a3a14'; ell(c, fx, fy, 48, 48);
       c.fillStyle = '#3a2008'; c.beginPath(); for (i = 0; i < 140; i++) { var r = 3.9 * Math.sqrt(i), b = i * 2.39996; if (r < 45) dot(c, fx + Math.cos(b) * r, fy + Math.sin(b) * r, 1.8, 1.8); } c.fill();
     } else if (C.id === 'oak') {
+      layer(c, 'oak', function (c) {
       sky(c, '#9ad0f2', '#e8f4fa'); ground(c, 330, '#86c04e');
       c.fillStyle = '#6a4a2a'; poly(c, [200, 400, 260, 400, 250, 230, 212, 230]);
       nib(c, '#6a4a2a', 12); line(c, 230, 260, 150, 180); line(c, 232, 250, 318, 170);
       c.fillStyle = '#4e8a30';
       var blobs = [[150, 150, 64], [230, 110, 80], [320, 140, 66], [190, 190, 56], [282, 196, 56], [110, 200, 40], [360, 200, 40]];
-      for (i = 0; i < blobs.length; i++) ell(c, blobs[i][0], blobs[i][1], blobs[i][2], blobs[i][2] * 0.72);
+      for (var i = 0; i < blobs.length; i++) ell(c, blobs[i][0], blobs[i][1], blobs[i][2], blobs[i][2] * 0.72);
       /* round-lobed leaves at the edge */
       c.fillStyle = '#62a03a';
       c.beginPath(); for (i = 0; i < 10; i++) { var lx = 70 + i * 34, ly = 224 + Math.sin(i * 1.7) * 18; for (var k = 0; k < 3; k++) dot(c, lx + (k - 1) * 5, ly + Math.abs(k - 1) * 3, 6, 9); } c.fill();
+      });
+      var k;
       /* the hanging catkins, and pollen on the air */
       c.strokeStyle = '#d8b830'; c.fillStyle = '#e8c83a'; c.lineWidth = 2;
       var cats = [];
@@ -298,9 +302,11 @@
       c.fillStyle = 'rgba(240,220,110,0.85)'; c.beginPath(); for (i = 0; i < 30; i++) { var wx = (hz(i, 7) * 500 + t * 40) % 520 + 20, wy = 70 + hz(i, 8) * 140 + Math.sin(t * 2 + i) * 6; dot(c, wx, wy, 1.6, 1.6); } c.fill();
       nib(c, 'rgba(255,255,255,0.6)', 2); c.beginPath(); for (i = 0; i < 3; i++) { var ax = (t * 90 + i * 170) % 640 - 40, ay = 90 + i * 38; seg(c, ax, ay, ax + 44, ay); } c.stroke();
     } else if (C.id === 'pine') {
+      layer(c, 'pine', function (c) {
       sky(c, '#8ec8ee', '#e2f0fa'); ground(c, 330, '#7aa84a');
       rect(c, '#7a4a2a', 222, 120, 18, 280);
       nib(c, '#7a4a2a', 6); line(c, 231, 200, 140, 170); line(c, 231, 160, 320, 128); line(c, 231, 250, 330, 226); line(c, 231, 280, 128, 262);
+      });
       var tufts = [[140, 170], [320, 128], [330, 226], [128, 262], [231, 110], [180, 140], [290, 180], [180, 220], [280, 262]];
       for (i = 0; i < tufts.length; i++) {
         var p = tufts[i];
@@ -309,14 +315,16 @@
       }
       cone(c, 150, 186, 34, 12, 0.1, '#8a5a2a', 0); cone(c, 318, 144, 30, 11, -0.1, '#8a5a2a', 0); cone(c, 300, 240, 34, 12, 0.15, '#8a5a2a', 0);
     } else if (C.id === 'larch') {
+      layer(c, 'larch', function (c) {
       sky(c, '#c8d8e8', '#f0ece4'); ground(c, 330, '#a8a060');
       rect(c, '#7a5a3a', 224, 90, 14, 310);
       nib(c, '#7a5a3a', 4);
-      c.beginPath(); for (i = 0; i < 6; i++) { var by = 120 + i * 36, bl = 50 + i * 16; seg(c, 231, by, 231 - bl, by + 26); seg(c, 231, by + 10, 231 + bl, by + 34); } c.stroke();
+      c.beginPath(); for (var i = 0; i < 6; i++) { var by = 120 + i * 36, bl = 50 + i * 16; seg(c, 231, by, 231 - bl, by + 26); seg(c, 231, by + 10, 231 + bl, by + 34); } c.stroke();
       c.fillStyle = '#e8b02a';
       c.beginPath(); for (i = 0; i < 60; i++) { var row = i % 6, side = i % 2 ? 1 : -1, d = (hz(i, 1) * 0.8 + 0.2) * (50 + row * 16), yy = 120 + row * 36 + (side > 0 ? 10 : 0) + d * 26 / (50 + row * 16) + (side > 0 ? 8 : 0); dot(c, 231 + side * d, yy - 4, 6, 4); } c.fill();
       c.fillStyle = '#a06a3a';
       for (i = 0; i < 9; i++) { var row2 = i % 6, side2 = i % 2 ? 1 : -1, d2 = (0.4 + hz(i, 9) * 0.5) * (50 + row2 * 16); cone(c, 231 + side2 * d2, 122 + row2 * 36 + d2 * 26 / (50 + row2 * 16) + (side2 > 0 ? 18 : 0), 13, 6, 0, '#9a6a3a', 0.3); }
+      });
       c.fillStyle = '#e8b02a'; c.beginPath(); for (i = 0; i < 16; i++) { var fx2 = 60 + hz(i, 11) * 360 + Math.sin(t + i) * 12, fy2 = (hz(i, 12) * 260 + t * 30) % 260 + 80; dot(c, fx2, fy2, 4, 1.4, t * 2 + i); } c.fill();
       c.fillStyle = '#d89a2a'; c.beginPath(); for (i = 0; i < 30; i++) dot(c, 120 + hz(i, 13) * 240, 340 + hz(i, 14) * 40, 4, 1.4, hz(i, 15) * 3); c.fill();
     } else if (C.id === 'spruce') {
@@ -351,8 +359,10 @@
       c.restore();
       });
     } else if (C.id === 'fiddle') {
+      layer(c, 'fiddle', function (c) {
       sky(c, '#a8d4f0', '#eaf4fa'); ground(c, 320, '#8a6a4a');
-      c.fillStyle = '#6a5038'; c.beginPath(); for (i = 0; i < 20; i++) dot(c, hz(i, 1) * 600, 330 + hz(i, 2) * 70, 10, 3, hz(i, 3)); c.fill();
+      c.fillStyle = '#6a5038'; c.beginPath(); for (var i = 0; i < 20; i++) dot(c, hz(i, 1) * 600, 330 + hz(i, 2) * 70, 10, 3, hz(i, 3)); c.fill();
+      });
       var opens = [0.05, 0.25, 0.5, 0.15, 0.35];
       for (i = 0; i < 5; i++) fiddlehead(c, 80 + i * 76, 380, 110 + hz(i, 4) * 60, clamp(opens[i] + Math.sin(t * 0.5) * 0.05, 0, 1));
     } else if (C.id === 'cushion') {
@@ -380,12 +390,14 @@
       });
       for (i = 0; i < 11; i++) capsule(c, 30 + i * 38 + hz(i, 4) * 12, 304, 120 + hz(i, 5) * 70, 14 + Math.sin(t * 1.3 + i) * 4, false);
     } else if (C.id === 'dry') {
+      layer(c, 'dry', function (c) {
       sky(c, '#e8dcc0', '#f2ece0');
       rect(c, '#d8cfa8', 0, 300, 300, 100);
       rect(c, '#8ab0c8', 300, 0, 300, 300); rect(c, '#6a8a4a', 300, 300, 300, 100);
       c.fillStyle = '#9aaab8'; ell(c, 450, 60, 90, 30); ell(c, 390, 70, 50, 22); ell(c, 510, 70, 50, 22);
-      for (i = 0; i < 9; i++) mossShoot(c, 40 + i * 28, 340, 110 + hz(i, 1) * 30, false, '#8a9a4a');
+      for (var i = 0; i < 9; i++) mossShoot(c, 40 + i * 28, 340, 110 + hz(i, 1) * 30, false, '#8a9a4a');
       for (i = 0; i < 9; i++) mossShoot(c, 340 + i * 28, 340, 110 + hz(i, 2) * 30, true, '#4e9a34');
+      });
       nib(c, 'rgba(60,110,190,0.7)', 2); c.beginPath(); for (i = 0; i < 26; i++) { var rx2 = 310 + hz(i, 5) * 280, ry2 = (hz(i, 6) * 220 + t * 220) % 220 + 90; seg(c, rx2, ry2, rx2 - 2, ry2 + 10); } c.stroke();
       label(c, 'Dry', 44, 284); label(c, 'Wet', 344, 284);
       nib(c, 'rgba(90,80,60,0.5)', 2); line(c, 300, 40, 300, 400);

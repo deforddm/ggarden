@@ -151,6 +151,23 @@
     for (i = 0; i < 90; i++) { a = R() * TAU; r = Math.pow(R(), 1.6) * 1.05; out.push(r * Math.cos(a), r * Math.sin(a), R() * 0.5); }
     return (DOTS[key] = out);
   }
+  /* v1.228.1: the stars are sorted into a few steps of brightness, and
+     each step filled in one go, not one star at a time with its own
+     brightness (about 460 stars a frame on a spiral card). bucket keeps
+     a star (colour number, brightness 0 to 1, x, y, size); flush draws
+     them all, in the colours given */
+  var STEP = 10, BK = [];
+  function bucket(col, a, x, y, s) { var n = col * (STEP + 1) + Math.round(clamp(a, 0, 1) * STEP); (BK[n] || (BK[n] = [])).push(x, y, s); }
+  function flush(c, cols) {
+    var ga = c.globalAlpha;
+    for (var n = 0; n < BK.length; n++) {
+      var L = BK[n]; if (!L || !L.length) continue;
+      c.globalAlpha = ga * (n % (STEP + 1)) / STEP; c.fillStyle = cols[(n / (STEP + 1)) | 0];
+      c.beginPath(); for (var j = 0; j < L.length; j += 3) c.rect(L[j], L[j + 1], L[j + 2], L[j + 2]);
+      c.fill(); L.length = 0;
+    }
+    c.globalAlpha = ga;
+  }
   /* a soft round glow */
   function glow(c, x, y, r, inner, outer) {
     var g = c.createRadialGradient(x, y, 0, x, y, r);
@@ -163,17 +180,12 @@
     var D = spiralDots(bar), cs = Math.cos(rot), sn = Math.sin(rot);
     c.save(); c.translate(x, y); c.scale(1, tilt);
     glow(c, 0, 0, r * 1.15, 'rgba(120,140,220,0.28)', 'rgba(120,140,220,0)');
-    /* v1.191.1: each star's own brightness goes in globalAlpha, so its
-       colour is set only when it changes, not built anew for every star */
-    var ga = c.globalAlpha, was = -1;
     for (var i = 0; i < D.length; i += 3) {
       var px = (D[i] * cs - D[i + 1] * sn) * r, py = (D[i] * sn + D[i + 1] * cs) * r, b = D[i + 2], big = b > 0.82 ? 1 : 0;
       var tws = 0.7 + 0.3 * Math.sin((tw || 0) * 3 + i);
-      if (big !== was) { c.fillStyle = big ? '#bed2ff' : '#ebebff'; was = big; }
-      c.globalAlpha = ga * (big ? 0.9 * tws : (0.55 + 0.35 * b) * tws);
-      c.fillRect(px - 1, py - 1, big ? 2.6 : 1.8, big ? 2.6 : 1.8);
+      bucket(big, big ? 0.9 * tws : (0.55 + 0.35 * b) * tws, px - 1, py - 1, big ? 2.6 : 1.8);
     }
-    c.globalAlpha = ga;
+    flush(c, SPIRAL_COLS);
     if (knots) {
       for (var k = 0; k < 8; k++) {
         var s = 0.25 + k * 0.09, a = (k % 2) * Math.PI + s * 3.6 + rot;
@@ -198,19 +210,18 @@
   }
   /* an irregular galaxy: patchy clumps around x, y */
   var CLUMP = [[0, 0, 1], [-0.5, -0.25, 0.7], [0.45, 0.2, 0.75], [-0.15, 0.45, 0.55], [0.6, -0.4, 0.45], [-0.7, 0.3, 0.4]];
+  var SPIRAL_COLS = ['#ebebff', '#bed2ff'], CLUMP_COLS = ['#e6ebff'], STREAM_COLS = ['#dce1ff'];
   function irregular(c, x, y, r, knots, tw) {
     for (var i = 0; i < CLUMP.length; i++) {
       var q = CLUMP[i];
       glow(c, x + q[0] * r, y + q[1] * r, r * 0.55 * q[2], 'rgba(200,215,255,0.55)', 'rgba(200,215,255,0)');
     }
-    var R = rng(5), ga = c.globalAlpha;
-    c.fillStyle = '#e6ebff';
+    var R = rng(5);
     for (i = 0; i < 70; i++) {
       var a = R() * TAU, d = Math.pow(R(), 0.7) * r * 0.9, b = R();
-      c.globalAlpha = ga * (0.4 + 0.5 * b) * (0.7 + 0.3 * Math.sin((tw || 0) * 4 + i));
-      c.fillRect(x + Math.cos(a) * d * 1.2, y + Math.sin(a) * d * 0.8, 1.8, 1.8);
+      bucket(0, (0.4 + 0.5 * b) * (0.7 + 0.3 * Math.sin((tw || 0) * 4 + i)), x + Math.cos(a) * d * 1.2, y + Math.sin(a) * d * 0.8, 1.8);
     }
-    c.globalAlpha = ga;
+    flush(c, CLUMP_COLS);
     if (knots) for (i = 0; i < 5; i++) glow(c, x + CLUMP[i][0] * r * 0.8, y + CLUMP[i][1] * r * 0.8, r * 0.12, 'rgba(255,130,200,' + 0.7 * knots + ')', 'rgba(255,130,200,0)');
   }
   /* space: a dark sky with faint stars. v1.191.1: painted once (for each
@@ -225,6 +236,14 @@
       c.fillStyle = 'rgba(255,255,255,' + (0.25 + R() * 0.55) + ')';
       c.fillRect(12 + R() * 396, 42 + R() * 292, 1.4, 1.4);
     }
+  }
+  function paintBand(c) {
+    c.translate(210, 180); c.rotate(-0.45);
+    var bg = c.createLinearGradient(0, -46, 0, 46);
+    bg.addColorStop(0, 'rgba(200,210,255,0)'); bg.addColorStop(0.5, 'rgba(210,215,250,0.42)'); bg.addColorStop(1, 'rgba(200,210,255,0)');
+    c.fillStyle = bg; c.fillRect(-300, -46, 600, 92);
+    var R = rng(3);
+    for (var i = 0; i < 160; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.3 + R() * 0.6) + ')'; c.fillRect(R() * 600 - 300, (R() + R() - 1) * 40, 1.5, 1.5); }
   }
   /* the night sky from the ground: a dark hill along the bottom */
   function ground(c) {
@@ -250,14 +269,8 @@
       case 'band':
         /* from the ground: the Milky Way as a band of light; then, from
            far outside, what it really is: a barred spiral */
-        c.save(); c.globalAlpha = 1 - e;
-        c.translate(210, 180); c.rotate(-0.45);
-        var bg = c.createLinearGradient(0, -46, 0, 46);
-        bg.addColorStop(0, 'rgba(200,210,255,0)'); bg.addColorStop(0.5, 'rgba(210,215,250,0.42)'); bg.addColorStop(1, 'rgba(200,210,255,0)');
-        c.fillStyle = bg; c.fillRect(-300, -46, 600, 92);
-        var R = rng(3);
-        for (var i = 0; i < 160; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.3 + R() * 0.6) + ')'; c.fillRect(R() * 600 - 300, (R() + R() - 1) * 40, 1.5, 1.5); }
-        c.restore();
+        /* (v1.228.1: the band and its 160 stars painted once, then copied) */
+        if (e < 1) { c.save(); c.globalAlpha = 1 - e; GG.dr.still(c, 'screen-galaxies', 'band', '', GX._dpr || 1, 10, 40, 400, 296, paintBand); c.restore(); }
         if (e < 1) { c.save(); c.globalAlpha = 1 - e; ground(c); c.restore(); }
         if (e > 0) { c.save(); c.globalAlpha = e; spiral(c, cx, cy, 120, rot, 0.62, true, 0, t); c.restore(); }
         break;
@@ -306,9 +319,9 @@
         var R2 = rng(21), pull = play ? 0.4 + 0.6 * e : 0.4;
         for (var p = 0; p < 50; p++) {
           var u = R2();
-          c.fillStyle = 'rgba(220,225,255,' + (0.35 + 0.5 * R2()) + ')';
-          c.fillRect(190 + u * 110 * pull + (R2() - 0.5) * 10, 190 + u * 60 * pull + (R2() - 0.5) * 12, 1.8, 1.8);
+          bucket(0, 0.35 + 0.5 * R2(), 190 + u * 110 * pull + (R2() - 0.5) * 10, 190 + u * 60 * pull + (R2() - 0.5) * 12, 1.8);
         }
+        flush(c, STREAM_COLS);
         irregular(c, 320, 250, 40, 0, t);
         break;
     }

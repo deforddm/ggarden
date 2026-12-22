@@ -4710,6 +4710,20 @@ checks something happens.
   names (base, vertex) beside them. From OpenStax Prealgebra 9.6. Its
   facts are in the notebook under Forces and magnets, beside the angle
   board.
+* **Smoother picture cards (v1.228.1)** - timing each card of every table
+  on its own (`/tmp/sh/cardtime.js`, outside the repo: it sets the card
+  through `GG.dr.cardAt` and times `draw` before and at set moments of the
+  run) found three slow places. The root box's lawn cards (`roots.js`, about
+  6 ms a frame in the test browser): `fibrous` now gathers a tuft's roots
+  and draws their edges and middles in one path each (`rootLines`), the sky
+  and soil are a still picture, and once the roots have grown (`grown`) the
+  grass and roots join that picture, with `R0` moved on the same 90 draws
+  so the rain falls where it did; under 1 ms once grown, and the roots are
+  a little paler where they cross. The galaxy stars (`galaxies.js`) go into
+  eleven steps of brightness (`bucket`, `flush`) and the Milky Way band is
+  a still picture (`paintBand`): about 3.5 to 2.2 ms. Five plant group
+  cards (`plantgroups.js`: oak, pine, larch, fiddle, dry) paint what never
+  moves into the one `layer`: about half the time.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

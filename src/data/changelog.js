@@ -29,9 +29,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.228.0';
+  GG.VERSION = '1.228.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.228.1', title: 'Smoother picture cards',
+      lines: [
+        'The cards at the root box, the star chart and the plant groups table drew more slowly than any others. The lawn cards at the root box were slowest of all, so their soil is now painted once, each tuft\u2019s roots are drawn together, and once the roots have grown the whole picture is kept still. Their roots look a little paler where they cross.',
+        'The galaxy stars are now drawn in a few steps of brightness instead of one by one, and the Milky Way band is painted once. Five plant group cards paint their sky, ground and anything that never moves just once. Everything else looks just as before.'
+      ]
+    },
     {
       v: '1.228.0', title: 'Sphere, cylinder or cone?',
       lines: [

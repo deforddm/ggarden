@@ -153,14 +153,32 @@
       rootLine(c, sp, 2, clamp((e - i / main.length) * 3, 0, 1));
     }
   }
-  /* many thin roots spreading from a base */
+  /* many thin roots spreading from a base. v1.228.1: each tuft's roots
+     are drawn together, their dark edges in one go and then their pale
+     middles, and then their side roots the same way (about 380 lines a
+     frame on a lawn card, each drawn alone, had made it the slowest card
+     in the garden while its roots grew) */
   function fibrous(c, x, y, size, e, seed) {
-    var R0 = rng(seed || 3);
+    var R0 = rng(seed || 3), M = [], S = [];
     for (var i = 0; i < 16; i++) {
       var a = Math.PI / 2 + (i / 15 - 0.5) * 2.6 + (R0() - 0.5) * 0.2, len = size * (0.55 + R0() * 0.5) * (1 - 0.4 * Math.abs(i / 15 - 0.5));
       var P = path(R0, x + (R0() - 0.5) * 6, y, a, len, 0.7);
-      rootLine(c, P, 1.8, e);
-      if (P.length > 3 && e > 0.5) rootLine(c, path(R0, P[2][0], P[2][1], a + (R0() - 0.5) * 1.6, len * 0.35, 0.8), 1.2, (e - 0.5) * 2);
+      M.push(P);
+      if (P.length > 3 && e > 0.5) S.push(path(R0, P[2][0], P[2][1], a + (R0() - 0.5) * 1.6, len * 0.35, 0.8));
+    }
+    rootLines(c, M, 1.8, e); rootLines(c, S, 1.2, (e - 0.5) * 2);
+  }
+  function rootLines(c, list, w, f) {
+    if (f <= 0 || !list.length) return;
+    for (var k = 0; k < 2; k++) {
+      nib(c, k ? ROOT : EDGE, k ? w : w + 2); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath();
+      for (var j = 0; j < list.length; j++) {
+        var P = list[j], n = Math.max(2, Math.round(P.length * f));
+        c.moveTo(P[0][0], P[0][1]);
+        for (var i = 1; i < n; i++) c.lineTo(P[i][0], P[i][1]);
+      }
+      c.stroke();
     }
   }
   /* a root in the air, from x0, y0 down to x1, y1, grown by e */
@@ -188,16 +206,21 @@
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.sin(a) * l * 0.4, y - l * 0.6, x + Math.sin(a) * l, y - l * Math.cos(a)); c.stroke();
     }
   }
-  var SAYS = { tap: 'one main root growing down', fibrous: 'a web of thin roots', aerial: 'roots growing above the ground' };
-
-  /* draws a card's plant; t is the time into the run (0 before) */
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, '#2e3a26', '#c8c4b4', true);
-    var look = C.look, e = play ? ease(clamp((t - 0.3) / 1.4, 0, 1)) : 0, R0 = rng(41), i, x;
+  /* six tufts of grass with their roots, grown by e */
+  function lawn(c, look, e, R0) {
+    var i, x;
+    for (i = 0; i < 6; i++) {
+      x = 40 + i * 66 + (R0() - 0.5) * 14;
+      fibrous(c, x, gy(look, x), look === 'slope' ? 70 : 58, e, 20 + i);
+    }
+    for (i = 0; i < 6; i++) { x = 40 + i * 66; grassTuft(c, x, gy(look, x) + 1, 34, R0); }
+  }
+  /* the sky, and the soil seen from the side as if through glass */
+  function soil(c, look) {
+    var R0 = rng(41), i, x;
     var sky = c.createLinearGradient(0, TOP, 0, GY);
     sky.addColorStop(0, '#9fd0ee'); sky.addColorStop(1, '#e4f4fa');
     c.fillStyle = sky; c.fillRect(L, TOP, R - L, BOT - TOP);
-    /* the soil, seen from the side as if through glass */
     var sg = c.createLinearGradient(0, 150, 0, BOT);
     sg.addColorStop(0, '#8a6440'); sg.addColorStop(1, '#5a3e26');
     c.fillStyle = sg; c.beginPath(); c.moveTo(L, gy(look, L));
@@ -205,6 +228,23 @@
     c.lineTo(R, BOT); c.lineTo(L, BOT); c.closePath(); c.fill();
     c.fillStyle = 'rgba(40,26,14,0.35)';
     for (i = 0; i < 60; i++) { x = L + R0() * 400; var y = gy(look, x) + 6 + R0() * 140; ell(c, x, y, 1.5 + R0() * 2, 1 + R0() * 1.5); }
+  }
+  var SAYS = { tap: 'one main root growing down', fibrous: 'a web of thin roots', aerial: 'roots growing above the ground' };
+
+  /* draws a card's plant; t is the time into the run (0 before) */
+  function scene(c, C, t, play) {
+    GG.dr.frame(c, '#2e3a26', '#c8c4b4', true);
+    var look = C.look, e = play ? ease(clamp((t - 0.3) / 1.4, 0, 1)) : 0, R0 = rng(41), i, x;
+    /* v1.228.1: the sky and the soil with its specks painted once (flat
+       or on a bank), then copied; R0 is moved on past the specks the same.
+       Once a lawn's roots have grown, they and its grass go in the same
+       still picture */
+    var bank = look === 'slope' ? 'slope' : 'flat', grown = e >= 1 && (look === 'grass' || look === 'slope');
+    GG.dr.still(c, 'screen-roots', 'soil', grown ? C.id : bank, RO._dpr || 1, L, TOP, R - L, BOT - TOP, function (e2) {
+      soil(e2, bank);
+      if (grown) { var Q = rng(41); for (var j = 0; j < 240; j++) Q(); lawn(e2, look, 1, Q); }
+    });
+    for (i = 0; i < 240; i++) R0();
     switch (look) {
       case 'dandelion': case 'flower':
         taproot(c, 210, GY, look === 'dandelion' ? 128 : 112, e, look === 'dandelion' ? 7 : 11);
@@ -235,12 +275,8 @@
         fibrous(c, 210, GY, 74, e, 9);
         break;
       case 'grass': case 'slope':
-        for (i = 0; i < 6; i++) {
-          x = 40 + i * 66 + (R0() - 0.5) * 14;
-          var g0 = gy(look, x);
-          fibrous(c, x, g0, look === 'slope' ? 70 : 58, e, 20 + i);
-        }
-        for (i = 0; i < 6; i++) { x = 40 + i * 66; grassTuft(c, x, gy(look, x) + 1, 34, R0); }
+        /* (90 draws from R0: 6 for the tufts' places, 14 for each tuft) */
+        if (grown) for (i = 0; i < 90; i++) R0(); else lawn(c, look, e, R0);
         if (look === 'slope') {
           /* rain on the bank */
           nib(c, 'rgba(70,120,190,0.55)', 2);
