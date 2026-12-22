@@ -270,16 +270,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a round board on it, half day and half night. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a6440', -1, -18, 2, 5);
-        c.fillStyle = '#7ac0f0'; c.beginPath(); c.arc(0, -24, 9, Math.PI, TAU); c.fill();
-        c.fillStyle = '#1c2448'; c.beginPath(); c.arc(0, -24, 9, 0, Math.PI); c.fill();
-        c.fillStyle = '#ffe46a'; circ(c, 0, -29, 2.2);
-        c.fillStyle = '#f4f0d0'; circ(c, 0, -19.5, 2);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('aw-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -306,5 +296,12 @@
     run: 'Watch the sky\u2026', more: 'And a question about day and night animals:',
     at: 'the day and night board'
   });
-  GG.tableBase(AW, { label: ['AWAKE', 'day and night board'], prompt: ['Tap to try the day and night board', 'Tap to look at today\u2019s day and night board'], spot: [85, 1180, -300, 5, true, 2], key: 'awake', pre: 'aw', hint: 'Near here there is a day and night board. When is each animal busiest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AW, { label: ['AWAKE', 'day and night board'], prompt: ['Tap to try the day and night board', 'Tap to look at today\u2019s day and night board'], spot: [85, 1180, -300, 5, true, 2], key: 'awake', pre: 'aw', hint: 'Near here there is a day and night board. When is each animal busiest?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a6440', -1, -18, 2, 5);
+        c.fillStyle = '#7ac0f0'; c.beginPath(); c.arc(0, -24, 9, Math.PI, TAU); c.fill();
+        c.fillStyle = '#1c2448'; c.beginPath(); c.arc(0, -24, 9, 0, Math.PI); c.fill();
+        c.fillStyle = '#ffe46a'; circ(c, 0, -29, 2.2);
+        c.fillStyle = '#f4f0d0'; circ(c, 0, -19.5, 2);
+      }] });
 })(window.GG = window.GG || {});

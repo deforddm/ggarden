@@ -236,13 +236,6 @@
     order: order, choicesOf: choicesOf, beat: beat,
     /* ---------- in the world ---------- */
     /* a table with a red model heart and a watch, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        c.save(); c.translate(-6, -22); c.scale(0.13, 0.13); drawHeart(c, 0, 0, 0); c.restore();
-        rect(c, '#2a3038', 8, -22, 10, 8); rect(c, '#e83a4a', 10, -20, 3, 3);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('hr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -295,5 +288,9 @@
     done: function (n, pay) { return 'That is all three readings for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the heart rate watch'
   });
-  GG.tableBase(HR, { label: ['BEAT', 'heart rate watch'], prompt: ['Tap to try the heart rate watch', 'Tap to look at today\u2019s heart rate watch'], spot: [61, 1180, -300, 4, true, 2], key: 'heartrate', pre: 'hr', hint: 'Near here there is a model heart and a smartwatch. How fast does a heart beat?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HR, { label: ['BEAT', 'heart rate watch'], prompt: ['Tap to try the heart rate watch', 'Tap to look at today\u2019s heart rate watch'], spot: [61, 1180, -300, 4, true, 2], key: 'heartrate', pre: 'hr', hint: 'Near here there is a model heart and a smartwatch. How fast does a heart beat?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        c.save(); c.translate(-6, -22); c.scale(0.13, 0.13); drawHeart(c, 0, 0, 0); c.restore();
+        rect(c, '#2a3038', 8, -22, 10, 8); rect(c, '#e83a4a', 10, -20, 3, 3);
+      }] });
 })(window.GG = window.GG || {});

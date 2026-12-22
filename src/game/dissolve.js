@@ -145,27 +145,6 @@
     rightGuess: rightGuess, order: order, left: left, settle: settle,
     /* ---------- in the world ---------- */
     /* a little table with a glass of water, a spoon and jars, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the jars */
-        var J = ['#ffffff', '#d8b878', '#5a3418'];
-        for (var i = 0; i < 3; i++) {
-          rect(c, 'rgba(220,235,245,0.9)', -19 + i * 6, -21, 5, 7);
-          rect(c, J[i], -18.5 + i * 6, -18, 4, 4);
-          rect(c, '#c0504a', -19 + i * 6, -22, 5, 1.5);
-        }
-        /* the glass of water, and the spoon in it */
-        rect(c, 'rgba(200,228,245,0.55)', 4, -30, 11, 16);
-        rect(c, 'rgba(150,200,235,0.75)', 4.5, -26, 10, 11.5);
-        nib(c, 'rgba(120,150,170,0.8)', 0.6); c.strokeRect(4, -30, 11, 16);
-        nib(c, '#a8aeb8', 1); sline(c, 12, -17, 16, -33);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('dv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -220,7 +199,7 @@
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(DV, {
     key: 'dissolve', pre: 'dv', per: 3, order: order, qs: QS, facts: GG.DISSOLVE_FACTS, next: 'nextTry',
@@ -232,7 +211,25 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(DV, { label: ['MIX', 'dissolving glass'], prompt: ['Tap to try the dissolving glass', 'Tap to look at today\u2019s dissolving tries'], spot: [29, 1180, -300, true, false], key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(DV, { label: ['MIX', 'dissolving glass'], prompt: ['Tap to try the dissolving glass', 'Tap to look at today\u2019s dissolving tries'], spot: [29, 1180, -300, true, false], key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the jars */
+        var J = ['#ffffff', '#d8b878', '#5a3418'];
+        for (var i = 0; i < 3; i++) {
+          rect(c, 'rgba(220,235,245,0.9)', -19 + i * 6, -21, 5, 7);
+          rect(c, J[i], -18.5 + i * 6, -18, 4, 4);
+          rect(c, '#c0504a', -19 + i * 6, -22, 5, 1.5);
+        }
+        /* the glass of water, and the spoon in it */
+        rect(c, 'rgba(200,228,245,0.55)', 4, -30, 11, 16);
+        rect(c, 'rgba(150,200,235,0.75)', 4.5, -26, 10, 11.5);
+        nib(c, 'rgba(120,150,170,0.8)', 0.6); c.strokeRect(4, -30, 11, 16);
+        nib(c, '#a8aeb8', 1); sline(c, 12, -17, 16, -33);
+      }] });
 
 
 

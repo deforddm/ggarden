@@ -437,24 +437,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a potted fern, a cone, a cushion of moss and a flower. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
-        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
-        /* the four trays' things: a potted fern, a cone, moss and a flower */
-        c.fillStyle = '#b8623a'; poly(c, [-20, -13, -12, -13, -13, -19, -19, -19]);
-        nib(c, '#4e9a34', 1);
-        for (var i = 0; i < 5; i++) { var a = -2.3 + i * 0.4; pen(c, -16, -19); c.quadraticCurveTo(-16 + Math.cos(a) * 6, -19 + Math.sin(a) * 10, -16 + Math.cos(a) * 10, -19 + Math.sin(a) * 12); c.stroke(); }
-        c.fillStyle = '#8a5a2a'; ell(c, -5, -15.5, 2.4, 3.2);
-        nib(c, 'rgba(60,34,12,0.7)', 0.5); for (i = 0; i < 3; i++) { sline(c, -7, -17 + i * 1.6, -3, -17 + i * 1.6); }
-        c.fillStyle = '#5aa03a'; ell(c, 5, -14.5, 4.2, 2.6); c.fillStyle = '#7aba4a'; ell(c, 4.4, -15.2, 2.8, 1.6);
-        nib(c, '#4a8a2a', 0.9); sline(c, 15, -13, 15, -24);
-        c.fillStyle = '#f2a2c2'; for (i = 0; i < 5; i++) { var b = i * TAU / 5; ell(c, 15 + Math.cos(b) * 2.4, -25 + Math.sin(b) * 2.4, 1.8, 1.2, b); }
-        c.fillStyle = '#e8c83a'; ell(c, 15, -25, 1.1, 1.1);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('pg-stage');
       if (!v || !cv) return;
@@ -484,7 +466,22 @@
     run: 'Watch for its secret\u2026', more: 'And a question about plant groups:',
     at: 'the plant sorting table'
   });
-  GG.tableBase(PG, { label: ['SORT', 'plant groups'], prompt: ['Tap to try the plant sorting table', 'Tap to look at today\u2019s plant sorting table'], spot: [80, -1180, -300, 5, true, 2], key: 'plantgroups', pre: 'pg', hint: 'Near here there is a plant sorting table. Which group is each plant in?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PG, { label: ['SORT', 'plant groups'], prompt: ['Tap to try the plant sorting table', 'Tap to look at today\u2019s plant sorting table'], spot: [80, -1180, -300, 5, true, 2], key: 'plantgroups', pre: 'pg', hint: 'Near here there is a plant sorting table. Which group is each plant in?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
+        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
+        /* the four trays' things: a potted fern, a cone, moss and a flower */
+        c.fillStyle = '#b8623a'; poly(c, [-20, -13, -12, -13, -13, -19, -19, -19]);
+        nib(c, '#4e9a34', 1);
+        for (var i = 0; i < 5; i++) { var a = -2.3 + i * 0.4; pen(c, -16, -19); c.quadraticCurveTo(-16 + Math.cos(a) * 6, -19 + Math.sin(a) * 10, -16 + Math.cos(a) * 10, -19 + Math.sin(a) * 12); c.stroke(); }
+        c.fillStyle = '#8a5a2a'; ell(c, -5, -15.5, 2.4, 3.2);
+        nib(c, 'rgba(60,34,12,0.7)', 0.5); for (i = 0; i < 3; i++) { sline(c, -7, -17 + i * 1.6, -3, -17 + i * 1.6); }
+        c.fillStyle = '#5aa03a'; ell(c, 5, -14.5, 4.2, 2.6); c.fillStyle = '#7aba4a'; ell(c, 4.4, -15.2, 2.8, 1.6);
+        nib(c, '#4a8a2a', 0.9); sline(c, 15, -13, 15, -24);
+        c.fillStyle = '#f2a2c2'; for (i = 0; i < 5; i++) { var b = i * TAU / 5; ell(c, 15 + Math.cos(b) * 2.4, -25 + Math.sin(b) * 2.4, 1.8, 1.2, b); }
+        c.fillStyle = '#e8c83a'; ell(c, 15, -25, 1.1, 1.1);
+      }] });
   /* v1.154.1: let go of the still layer when the card closes */
   var close0 = PG.close;
   PG.close = function () { LAYER = null; LAYER_KEY = ''; return close0.apply(this, arguments); };

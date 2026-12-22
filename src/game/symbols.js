@@ -188,21 +188,6 @@
     order: order, drawSymbol: drawSymbol, drawReal: drawReal,
     /* ---------- in the world ---------- */
     /* a table with a sheet of squared paper and a little tray, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#f8f6ee', -16, -42, 26, 28);
-        nib(c, 'rgba(120,150,200,0.35)', 0.4);
-        for (var g = -14; g < 10; g += 4) { sline(c, g, -42, g, -14); }
-        for (var h = -40; h < -14; h += 4) { sline(c, -16, h, 10, h); }
-        nib(c, '#2a3a5a', 0.9);
-        pen(c, -13, -28); c.lineTo(-6, -28); c.moveTo(0, -28); c.lineTo(7, -28); c.stroke();
-        c.beginPath(); c.arc(-3, -28, 3, 0, TAU); c.stroke();
-        pen(c, -5, -30); c.lineTo(-1, -26); c.moveTo(-1, -30); c.lineTo(-5, -26); c.stroke();
-        rect(c, '#6a5a40', 12, -20, 9, 6);
-        rect(c, '#2a2a2a', 13, -22, 6, 2.5); rect(c, '#d8a030', 17, -22, 2, 2.5);
-      });
-    },
 
     draw: function () {
       var v = this.v, cv = GG.$('sy-stage');
@@ -253,7 +238,7 @@
         if (done) { var ok2 = G[o2.id] === o2.id; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 56, 18); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(SY, {
     key: 'symbols', pre: 'sy', per: PER_DAY, order: order, qs: QS, facts: GG.SYMBOL_FACTS, next: 'nextSymbol',
@@ -267,6 +252,18 @@
     done: function (n, pay) { return 'That is all four symbols for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the circuit symbols: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(SY, { label: ['MATCH', 'circuit symbols'], prompt: ['Tap to try the circuit symbols', 'Tap to look at today\u2019s circuit symbols'], spot: [47, -300, 1180, 3, true, 2], key: 'symbols', pre: 'sy', hint: 'Near here there is a table of circuit symbols. Which part does each one stand for?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SY, { label: ['MATCH', 'circuit symbols'], prompt: ['Tap to try the circuit symbols', 'Tap to look at today\u2019s circuit symbols'], spot: [47, -300, 1180, 3, true, 2], key: 'symbols', pre: 'sy', hint: 'Near here there is a table of circuit symbols. Which part does each one stand for?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#f8f6ee', -16, -42, 26, 28);
+        nib(c, 'rgba(120,150,200,0.35)', 0.4);
+        for (var g = -14; g < 10; g += 4) { sline(c, g, -42, g, -14); }
+        for (var h = -40; h < -14; h += 4) { sline(c, -16, h, 10, h); }
+        nib(c, '#2a3a5a', 0.9);
+        pen(c, -13, -28); c.lineTo(-6, -28); c.moveTo(0, -28); c.lineTo(7, -28); c.stroke();
+        c.beginPath(); c.arc(-3, -28, 3, 0, TAU); c.stroke();
+        pen(c, -5, -30); c.lineTo(-1, -26); c.moveTo(-1, -30); c.lineTo(-5, -26); c.stroke();
+        rect(c, '#6a5a40', 12, -20, 9, 6);
+        rect(c, '#2a2a2a', 13, -22, 6, 2.5); rect(c, '#d8a030', 17, -22, 2, 2.5);
+      }] });
   void SY;
 })(window.GG = window.GG || {});

@@ -229,18 +229,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a noticeboard on two posts, with a green tray and a red tray under it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        rect(c, '#7a5434', -19, -36, 3, 38); c.fillRect(16, -36, 3, 38);
-        rect(c, '#b08458', -22, -38, 44, 26);
-        rect(c, '#e8d8b0', -20, -36, 40, 22);
-        rect(c, '#bfe3f4', -17, -33, 13, 9); rect(c, '#7ac05a', -17, -26, 13, 2);
-        rect(c, '#c8ccd4', 4, -33, 13, 9); c.fillStyle = '#6a6a70'; ell(c, 12, -30, 3, 2);
-        rect(c, '#4a9a3a', -20, -9, 18, 6);
-        rect(c, '#b0583a', 2, -9, 18, 6);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('hn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -290,5 +278,14 @@
     run: 'Into the tray it goes\u2026', more: 'And a question about looking after nature:',
     at: 'the nature noticeboard'
   });
-  GG.tableBase(HN, { label: ['HELP?', 'nature noticeboard'], prompt: ['Tap to try the nature noticeboard', 'Tap to look at today\u2019s nature noticeboard'], spot: [57, 1180, -300, 4, true, 2], key: 'nature', pre: 'hn', hint: 'Near here there is a noticeboard with two trays: helps nature and harms nature. Where does each card go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HN, { label: ['HELP?', 'nature noticeboard'], prompt: ['Tap to try the nature noticeboard', 'Tap to look at today\u2019s nature noticeboard'], spot: [57, 1180, -300, 4, true, 2], key: 'nature', pre: 'hn', hint: 'Near here there is a noticeboard with two trays: helps nature and harms nature. Where does each card go?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        rect(c, '#7a5434', -19, -36, 3, 38); c.fillRect(16, -36, 3, 38);
+        rect(c, '#b08458', -22, -38, 44, 26);
+        rect(c, '#e8d8b0', -20, -36, 40, 22);
+        rect(c, '#bfe3f4', -17, -33, 13, 9); rect(c, '#7ac05a', -17, -26, 13, 2);
+        rect(c, '#c8ccd4', 4, -33, 13, 9); c.fillStyle = '#6a6a70'; ell(c, 12, -30, 3, 2);
+        rect(c, '#4a9a3a', -20, -9, 18, 6);
+        rect(c, '#b0583a', 2, -9, 18, 6);
+      }] });
 })(window.GG = window.GG || {});

@@ -153,15 +153,6 @@
     order: order, answerOf: answerOf, angles: angles, layout: layout, turnAt: turnAt,
     /* ---------- in the world ---------- */
     /* a table with a board standing up on it and three gears, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#e8dcc0', -18, -40, 36, 26);
-        nib(c, '#a88a5a', 0.8); c.strokeRect(-18, -40, 36, 26);
-        var G3 = [[-9, -27, 6, 10, COLS[0]], [2, -27, 5, 8, COLS[1]], [11.5, -27, 4.5, 8, COLS[2]]];
-        G3.forEach(function (g) { gearShape(c, g[0], g[1], g[2], 1.4, g[3], 0, g[4]); });
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('gr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -217,7 +208,7 @@
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(GR, {
     key: 'gears', pre: 'gr', per: 3, order: order, qs: QS, facts: GG.GEAR_FACTS, next: 'nextPuzzle',
@@ -229,7 +220,13 @@
     done: function (n, pay) { return 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(GR, { label: ['TURN', 'gear train'], prompt: ['Tap to try the gear train', 'Tap to look at today\u2019s gear train'], spot: [40, 300, 1180, 3, true, 2], key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GR, { label: ['TURN', 'gear train'], prompt: ['Tap to try the gear train', 'Tap to look at today\u2019s gear train'], spot: [40, 300, 1180, 3, true, 2], key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#e8dcc0', -18, -40, 36, 26);
+        nib(c, '#a88a5a', 0.8); c.strokeRect(-18, -40, 36, 26);
+        var G3 = [[-9, -27, 6, 10, COLS[0]], [2, -27, 5, 8, COLS[1]], [11.5, -27, 4.5, 8, COLS[2]]];
+        G3.forEach(function (g) { gearShape(c, g[0], g[1], g[2], 1.4, g[3], 0, g[4]); });
+      }] });
 
   /* how far a gear has gone round, in words: whole turns and quarters */
   function fmtTurns(x) {

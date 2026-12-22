@@ -351,18 +351,6 @@
     /* ---------- in the world ---------- */
     /* a dark blue board on a stand with a tiny spiral of stars on it.
        Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#5a4a3a'; c.fillRect(-17, -44, 34, 28);
-        c.fillStyle = '#141838'; c.fillRect(-15, -42, 30, 24);
-        c.fillStyle = 'rgba(200,210,255,0.35)'; c.beginPath(); c.arc(0, -30, 9, 0, TAU); c.fill();
-        c.fillStyle = '#e8ecff';
-        for (var i = 0; i < 16; i++) { var s = i / 16, a = (i % 2) * Math.PI + s * 3.4, r = 2 + s * 8; c.fillRect(Math.cos(a) * r - 0.6, -30 + Math.sin(a) * r * 0.8 - 0.6, 1.3, 1.3); }
-        c.fillStyle = '#fff2c8'; c.beginPath(); c.arc(0, -30, 2.2, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'gx-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(GX, {
     key: 'galaxies', pre: 'gx', per: PER_DAY, order: order, qs: QS, facts: GG.GALAXY_FACTS, next: 'nextCard',
@@ -370,5 +358,13 @@
     run: 'Watch the galaxy\u2026', more: 'And a question about galaxies:',
     at: 'the star chart'
   });
-  GG.tableBase(GX, { label: ['GALAXIES', 'star chart'], prompt: ['Tap to find out what kind of galaxy each card shows', 'Tap to look at today\u2019s galaxy cards'], spot: [115, 1180, -300, 5, true, 2], key: 'galaxies', pre: 'gx', hint: 'Near here there is a little star chart. Is each galaxy a spiral, an elliptical or an irregular one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GX, { label: ['GALAXIES', 'star chart'], prompt: ['Tap to find out what kind of galaxy each card shows', 'Tap to look at today\u2019s galaxy cards'], spot: [115, 1180, -300, 5, true, 2], key: 'galaxies', pre: 'gx', hint: 'Near here there is a little star chart. Is each galaxy a spiral, an elliptical or an irregular one?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#5a4a3a'; c.fillRect(-17, -44, 34, 28);
+        c.fillStyle = '#141838'; c.fillRect(-15, -42, 30, 24);
+        c.fillStyle = 'rgba(200,210,255,0.35)'; c.beginPath(); c.arc(0, -30, 9, 0, TAU); c.fill();
+        c.fillStyle = '#e8ecff';
+        for (var i = 0; i < 16; i++) { var s = i / 16, a = (i % 2) * Math.PI + s * 3.4, r = 2 + s * 8; c.fillRect(Math.cos(a) * r - 0.6, -30 + Math.sin(a) * r * 0.8 - 0.6, 1.3, 1.3); }
+        c.fillStyle = '#fff2c8'; c.beginPath(); c.arc(0, -30, 2.2, 0, TAU); c.fill();
+      }], draw: ['gx-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

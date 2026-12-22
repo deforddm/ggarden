@@ -137,20 +137,6 @@
     order: order, level: level, pose: pose,
     /* ---------- in the world ---------- */
     /* a table with a drum and a little meter on a tripod, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#c0392b', -18, -26, 16, 12);
-        c.fillStyle = '#f4ead8'; ell(c, -10, -26, 8, 2.6);
-        rect(c, '#e8c070', -11, -27, 1, 1); c.fillRect(-18, -19, 16, 1.2);
-        nib(c, '#6a5030', 0.9); sline(c, -4, -34, -9, -28);
-        nib(c, '#555', 0.7); pen(c, 12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
-        rect(c, '#3a4a5a', 10, -36, 8, 11);
-        rect(c, '#7ad07a', 12, -31, 4, 4);
-        nib(c, 'rgba(80,80,120,0.45)', 0.6);
-        for (var r = 4; r <= 10; r += 3) { c.beginPath(); c.arc(-10, -28, r, -1.2, -0.2); c.stroke(); }
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ld-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -240,5 +226,16 @@
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the sound meter'
   });
-  GG.tableBase(LD, { label: ['LISTEN', 'sound meter'], prompt: ['Tap to try the sound meter', 'Tap to look at today\u2019s sound meter'], spot: [48, 300, -1180, 3, true, 2], key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LD, { label: ['LISTEN', 'sound meter'], prompt: ['Tap to try the sound meter', 'Tap to look at today\u2019s sound meter'], spot: [48, 300, -1180, 3, true, 2], key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#c0392b', -18, -26, 16, 12);
+        c.fillStyle = '#f4ead8'; ell(c, -10, -26, 8, 2.6);
+        rect(c, '#e8c070', -11, -27, 1, 1); c.fillRect(-18, -19, 16, 1.2);
+        nib(c, '#6a5030', 0.9); sline(c, -4, -34, -9, -28);
+        nib(c, '#555', 0.7); pen(c, 12, -14); c.lineTo(14, -26); c.moveTo(16, -14); c.lineTo(14, -26); c.stroke();
+        rect(c, '#3a4a5a', 10, -36, 8, 11);
+        rect(c, '#7ad07a', 12, -31, 4, 4);
+        nib(c, 'rgba(80,80,120,0.45)', 0.6);
+        for (var r = 4; r <= 10; r += 3) { c.beginPath(); c.arc(-10, -28, r, -1.2, -0.2); c.stroke(); }
+      }] });
 })(window.GG = window.GG || {});

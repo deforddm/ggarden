@@ -290,8 +290,14 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a weather map board: a blue line of triangles and a red line of half circles. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(FR, {
+    key: 'fronts', pre: 'fr', per: PER_DAY, order: order, qs: QS, facts: GG.FRONT_FACTS, next: 'nextCard',
+    intro: 'Cold fronts, warm fronts, stationary fronts and occluded fronts are four kinds of weather front.', q: 'Which kind of front is it?',
+    run: 'Watch the weather\u2026', more: 'And a question about weather fronts:',
+    at: 'the weather map board'
+  });
+  GG.tableBase(FR, { label: ['FRONTS', 'weather map board'], prompt: ['Tap to find out which kind of front', 'Tap to look at today\u2019s weather front cards'], spot: [106, -1180, 300, 5, true, 2], key: 'fronts', pre: 'fr', hint: 'Near here there is a little weather map board, with a blue line of triangles and a red line of half circles. Which kind of front is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#6a5a4a'; c.fillRect(-1, -22, 2, 6);
         c.fillStyle = '#fafaf4'; c.fillRect(-15, -40, 30, 20);
@@ -300,15 +306,5 @@
         c.fillStyle = BLUE; for (var i = 0; i < 3; i++) poly(c, [-10 + i * 8, -34, -6 + i * 8, -34, -8 + i * 8, -37.5]);
         GG.dr.nib(c, RED, 1.2); GG.dr.sline(c, -12, -26, 12, -26);
         c.fillStyle = RED; for (i = 0; i < 3; i++) { c.beginPath(); c.arc(-8 + i * 8, -26, 2, Math.PI, TAU); c.fill(); }
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'fr-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
-  };
-  GG.pickTable(FR, {
-    key: 'fronts', pre: 'fr', per: PER_DAY, order: order, qs: QS, facts: GG.FRONT_FACTS, next: 'nextCard',
-    intro: 'Cold fronts, warm fronts, stationary fronts and occluded fronts are four kinds of weather front.', q: 'Which kind of front is it?',
-    run: 'Watch the weather\u2026', more: 'And a question about weather fronts:',
-    at: 'the weather map board'
-  });
-  GG.tableBase(FR, { label: ['FRONTS', 'weather map board'], prompt: ['Tap to find out which kind of front', 'Tap to look at today\u2019s weather front cards'], spot: [106, -1180, 300, 5, true, 2], key: 'fronts', pre: 'fr', hint: 'Near here there is a little weather map board, with a blue line of triangles and a red line of half circles. Which kind of front is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['fr-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

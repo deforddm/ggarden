@@ -335,18 +335,6 @@
     /* ---------- in the world ---------- */
     /* a light bench on a stand: a little torch shining at a mirror, a
        glass block and a black block. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#e2e0da'; c.fillRect(-16, -38, 32, 26);
-        c.fillStyle = '#4a5a7a'; c.fillRect(-14, -28, 7, 5);
-        GG.dr.nib(c, '#ffd040', 1.4); c.beginPath(); c.moveTo(-7, -26); c.lineTo(0, -26); c.stroke();
-        c.fillStyle = '#c8ccd8'; c.fillRect(1, -36, 2, 9);
-        c.fillStyle = 'rgba(150,200,240,0.85)'; c.fillRect(5, -34, 5, 8);
-        c.fillStyle = '#18181e'; c.fillRect(5, -22, 6, 7);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'lp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(LP, {
     key: 'lightpaths', pre: 'lp', per: PER_DAY, order: order, qs: QS, facts: GG.LIGHT_PATH_FACTS, next: 'nextCard',
@@ -354,5 +342,13 @@
     run: 'Watch the light\u2026', more: 'And a question about light:',
     at: 'the light bench'
   });
-  GG.tableBase(LP, { label: ['LIGHT', 'light bench'], prompt: ['Tap to see what the light does', 'Tap to look at today\u2019s light cards'], spot: [137, 300, -1180, 5, true, 2], key: 'lightpaths', pre: 'lp', hint: 'Near here there is a light bench. Does the light reflect, refract or get absorbed?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LP, { label: ['LIGHT', 'light bench'], prompt: ['Tap to see what the light does', 'Tap to look at today\u2019s light cards'], spot: [137, 300, -1180, 5, true, 2], key: 'lightpaths', pre: 'lp', hint: 'Near here there is a light bench. Does the light reflect, refract or get absorbed?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#e2e0da'; c.fillRect(-16, -38, 32, 26);
+        c.fillStyle = '#4a5a7a'; c.fillRect(-14, -28, 7, 5);
+        GG.dr.nib(c, '#ffd040', 1.4); c.beginPath(); c.moveTo(-7, -26); c.lineTo(0, -26); c.stroke();
+        c.fillStyle = '#c8ccd8'; c.fillRect(1, -36, 2, 9);
+        c.fillStyle = 'rgba(150,200,240,0.85)'; c.fillRect(5, -34, 5, 8);
+        c.fillStyle = '#18181e'; c.fillRect(5, -22, 6, 7);
+      }], draw: ['lp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

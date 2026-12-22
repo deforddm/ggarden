@@ -207,17 +207,6 @@
     order: order, choicesOf: choicesOf,
     /* ---------- in the world ---------- */
     /* a table with three little pots on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        [-12, 0, 12].forEach(function (px, i) {
-          c.fillStyle = ['#4a9a3a', '#d8cc60', '#7a8a4a'][i];
-          ell(c, px - 2.4, -24 - (i === 1 ? 4 : 0), 2.6, 1.4, -0.4); ell(c, px + 2.4, -22 - (i === 1 ? 4 : 0), 2.6, 1.4, 0.4);
-          c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; sline(c, px, -18, px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0));
-          c.fillStyle = '#c0643a'; pen(c, px - 4, -19); c.lineTo(px + 4, -19); c.lineTo(px + 3, -14); c.lineTo(px - 3, -14); shut(c);
-        });
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('pn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -298,5 +287,13 @@
     done: function (n, pay) { return 'That is all three tests for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the plant test'
   });
-  GG.tableBase(PN, { label: ['GROW', 'plant test'], prompt: ['Tap to try the plant test', 'Tap to look at today\u2019s plant test'], spot: [53, -1180, 300, 4, true, 2], key: 'plantneeds', pre: 'pn', hint: 'Near here there is a table with little pots of plants. What do plants need to grow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PN, { label: ['GROW', 'plant test'], prompt: ['Tap to try the plant test', 'Tap to look at today\u2019s plant test'], spot: [53, -1180, 300, 4, true, 2], key: 'plantneeds', pre: 'pn', hint: 'Near here there is a table with little pots of plants. What do plants need to grow?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        [-12, 0, 12].forEach(function (px, i) {
+          c.fillStyle = ['#4a9a3a', '#d8cc60', '#7a8a4a'][i];
+          ell(c, px - 2.4, -24 - (i === 1 ? 4 : 0), 2.6, 1.4, -0.4); ell(c, px + 2.4, -22 - (i === 1 ? 4 : 0), 2.6, 1.4, 0.4);
+          c.strokeStyle = c.fillStyle; c.lineWidth = 0.9; sline(c, px, -18, px + (i === 2 ? 3 : 0), -27 - (i === 1 ? 5 : 0));
+          c.fillStyle = '#c0643a'; pen(c, px - 4, -19); c.lineTo(px + 4, -19); c.lineTo(px + 3, -14); c.lineTo(px - 3, -14); shut(c);
+        });
+      }] });
 })(window.GG = window.GG || {});

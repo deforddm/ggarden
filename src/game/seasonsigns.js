@@ -316,16 +316,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a round window on a stand, half blossom and half snow. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a6440', -2, -20, 4, 7); ell(c, 0, -32, 14, 14);
-        c.fillStyle = '#9cd0ec'; ell(c, 0, -32, 11.5, 11.5);
-        c.fillStyle = '#f8c8d8'; ell(c, -5, -35, 3, 3); ell(c, -2, -28, 2.5, 2.5);
-        c.fillStyle = '#e0882a'; ell(c, 5, -36, 2.5, 1.6, 0.5);
-        c.fillStyle = '#ffffff'; ell(c, 4, -27, 1.5, 1.5); ell(c, 7, -31, 1.2, 1.2);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ss-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -365,5 +355,12 @@
     done: function (n, pay) { return 'That is all three signs for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the season window'
   });
-  GG.tableBase(SS, { label: ['SEASON', 'season window'], prompt: ['Tap to try the season window', 'Tap to look at today\u2019s season window'], spot: [75, 1180, 300, 4, true, 2], key: 'seasonsigns', pre: 'ss', hint: 'Near here there is a season window. Spring, summer, autumn or winter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SS, { label: ['SEASON', 'season window'], prompt: ['Tap to try the season window', 'Tap to look at today\u2019s season window'], spot: [75, 1180, 300, 4, true, 2], key: 'seasonsigns', pre: 'ss', hint: 'Near here there is a season window. Spring, summer, autumn or winter?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a6440', -2, -20, 4, 7); ell(c, 0, -32, 14, 14);
+        c.fillStyle = '#9cd0ec'; ell(c, 0, -32, 11.5, 11.5);
+        c.fillStyle = '#f8c8d8'; ell(c, -5, -35, 3, 3); ell(c, -2, -28, 2.5, 2.5);
+        c.fillStyle = '#e0882a'; ell(c, 5, -36, 2.5, 1.6, 0.5);
+        c.fillStyle = '#ffffff'; ell(c, 4, -27, 1.5, 1.5); ell(c, 7, -31, 1.2, 1.2);
+      }] });
 })(window.GG = window.GG || {});

@@ -170,24 +170,6 @@
     nextLevel: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- in the world ---------- */
     /* a little table with a board, a torch, a star card and two mirrors, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table, with the board on top */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        rect(c, '#34405a', -20, -17, 40, 3.5);
-        /* the torch at one end, and its beam bouncing off two mirrors */
-        rect(c, '#3a6ad0', -20, -21, 6, 3.5);
-        nib(c, 'rgba(255,236,150,0.95)', 1); pen(c, -14, -19.3); c.lineTo(-5, -19.3); c.lineTo(-5, -27); c.lineTo(8, -27); c.stroke();
-        c.fillStyle = '#dfe6ee'; c.save(); c.translate(-5, -20); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
-        c.save(); c.translate(-5, -27); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
-        /* the gold star card */
-        rect(c, '#f4f0e0', 8, -31, 9, 9);
-        c.fillStyle = '#e8b020'; star(c, 12.5, -26.5, 3.4, 1.5);
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -383,7 +365,22 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(RF, { label: ['TRY', 'mirror puzzle'], prompt: ['Tap to try the mirror puzzle', 'Tap to look at today\u2019s mirror puzzles'], spot: [33, -300, -1180, true, true, true], key: 'mirror', pre: 'rf', hint: 'Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RF, { label: ['TRY', 'mirror puzzle'], prompt: ['Tap to try the mirror puzzle', 'Tap to look at today\u2019s mirror puzzles'], spot: [33, -300, -1180, true, true, true], key: 'mirror', pre: 'rf', hint: 'Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table, with the board on top */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        rect(c, '#34405a', -20, -17, 40, 3.5);
+        /* the torch at one end, and its beam bouncing off two mirrors */
+        rect(c, '#3a6ad0', -20, -21, 6, 3.5);
+        nib(c, 'rgba(255,236,150,0.95)', 1); pen(c, -14, -19.3); c.lineTo(-5, -19.3); c.lineTo(-5, -27); c.lineTo(8, -27); c.stroke();
+        c.fillStyle = '#dfe6ee'; c.save(); c.translate(-5, -20); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
+        c.save(); c.translate(-5, -27); c.rotate(-0.8); c.fillRect(-3.5, -0.8, 7, 1.6); c.restore();
+        /* the gold star card */
+        rect(c, '#f4f0e0', 8, -31, 9, 9);
+        c.fillStyle = '#e8b020'; star(c, 12.5, -26.5, 3.4, 1.5);
+      }] });
 
   /* a way to set the mirrors that lights the star, with the fewest turns from the start */
   function solvedSlants(L) {

@@ -266,16 +266,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a dark box on it, a little window in front, a glow inside: painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#1a2240', -16, -32, 32, 18);
-        rect(c, '#2a3460', -16, -32, 32, 3);
-        c.fillStyle = '#ffd860'; ell(c, -4, -23, 3, 3);
-        c.fillStyle = 'rgba(255,216,96,0.35)'; ell(c, -4, -23, 7, 6);
-        c.fillStyle = '#c8ccd8'; ell(c, 8, -22, 3, 3);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ls-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -309,5 +299,12 @@
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the light box'
   });
-  GG.tableBase(LS, { label: ['SHINE', 'light box'], prompt: ['Tap to try the light box', 'Tap to look at today\u2019s light box'], spot: [69, 1180, 300, 4, true, 2], key: 'lightsrc', pre: 'ls', hint: 'Near here there is a light box. Does each thing make its own light, or reflect it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LS, { label: ['SHINE', 'light box'], prompt: ['Tap to try the light box', 'Tap to look at today\u2019s light box'], spot: [69, 1180, 300, 4, true, 2], key: 'lightsrc', pre: 'ls', hint: 'Near here there is a light box. Does each thing make its own light, or reflect it?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#1a2240', -16, -32, 32, 18);
+        rect(c, '#2a3460', -16, -32, 32, 3);
+        c.fillStyle = '#ffd860'; ell(c, -4, -23, 3, 3);
+        c.fillStyle = 'rgba(255,216,96,0.35)'; ell(c, -4, -23, 7, 6);
+        c.fillStyle = '#c8ccd8'; ell(c, 8, -22, 3, 3);
+      }] });
 })(window.GG = window.GG || {});

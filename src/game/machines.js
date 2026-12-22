@@ -485,15 +485,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a tiny seesaw and a tiny ramp on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#d04a3a'; poly(c, [-10, -20, -14, -14, -6, -14]);
-        c.save(); c.translate(-10, -20); c.rotate(-0.2); rect(c, '#c48a4a', -10, -1.5, 20, 2.5); c.restore();
-        c.fillStyle = '#9aa0a6'; poly(c, [4, -14, 20, -14, 20, -24]);
-        rect(c, '#e0b870', 12, -22, 4, 4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('mx-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -518,5 +509,11 @@
     run: 'Watch the machine shelf\u2026', more: 'And a question about simple machines:',
     at: 'the simple machines'
   });
-  GG.tableBase(MC, { label: ['MACHINE', 'simple machines'], prompt: ['Tap to try the simple machines', 'Tap to look at today\u2019s simple machines'], spot: [84, -300, -1180, 5, true, 2], key: 'machines', pre: 'mx', hint: 'Near here there is a shelf of simple machines. Which machine is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MC, { label: ['MACHINE', 'simple machines'], prompt: ['Tap to try the simple machines', 'Tap to look at today\u2019s simple machines'], spot: [84, -300, -1180, 5, true, 2], key: 'machines', pre: 'mx', hint: 'Near here there is a shelf of simple machines. Which machine is which?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#d04a3a'; poly(c, [-10, -20, -14, -14, -6, -14]);
+        c.save(); c.translate(-10, -20); c.rotate(-0.2); rect(c, '#c48a4a', -10, -1.5, 20, 2.5); c.restore();
+        c.fillStyle = '#9aa0a6'; poly(c, [4, -14, 20, -14, 20, -24]);
+        rect(c, '#e0b870', 12, -22, 4, 4);
+      }] });
 })(window.GG = window.GG || {});

@@ -226,18 +226,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a model of a mountain, the ground and the sea. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#9a8a78', -14, -21, 28, 7);
-        rect(c, 'rgba(60,130,220,0.7)', -14, -17.5, 28, 3.5);
-        c.fillStyle = '#7a8a9a'; poly(c, [-14, -21, -9, -32, -3, -21]);
-        c.fillStyle = '#ffffff'; poly(c, [-11, -27, -9, -32, -7, -27]);
-        rect(c, '#2a6ab8', 6, -23, 8, 9);
-        c.fillStyle = '#5a9ad8'; oval(c, 0, -21.5, 3.5, 1);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ew-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(EW, {
     key: 'earthwater', pre: 'ew', per: PER_DAY, order: order, qs: QS, facts: GG.EARTHWATER_FACTS, next: 'nextCard',
@@ -247,5 +235,13 @@
     done: function (n, pay) { return 'That is all three clues for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the water model'
   });
-  GG.tableBase(EW, { label: ['DRIP', 'water model'], prompt: ['Tap to find where the water is', 'Tap to look at today\u2019s water clues'], spot: [95, 300, -1180, 5, true, 2], key: 'earthwater', pre: 'ew', hint: 'Near here there is a little model of a mountain, the ground and the sea. Where is Earth\u2019s water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EW, { label: ['DRIP', 'water model'], prompt: ['Tap to find where the water is', 'Tap to look at today\u2019s water clues'], spot: [95, 300, -1180, 5, true, 2], key: 'earthwater', pre: 'ew', hint: 'Near here there is a little model of a mountain, the ground and the sea. Where is Earth\u2019s water?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#9a8a78', -14, -21, 28, 7);
+        rect(c, 'rgba(60,130,220,0.7)', -14, -17.5, 28, 3.5);
+        c.fillStyle = '#7a8a9a'; poly(c, [-14, -21, -9, -32, -3, -21]);
+        c.fillStyle = '#ffffff'; poly(c, [-11, -27, -9, -32, -7, -27]);
+        rect(c, '#2a6ab8', 6, -23, 8, 9);
+        c.fillStyle = '#5a9ad8'; oval(c, 0, -21.5, 3.5, 1);
+      }], draw: ['ew-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

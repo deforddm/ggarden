@@ -291,22 +291,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little white box on legs, a rain gauge and a mast with cups. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the white box on legs */
-        rect(c, '#c8c8c0', -19, -10, 2, 12); c.fillRect(-5, -10, 2, 12);
-        rect(c, '#fafaf6', -21, -24, 20, 15); c.fillStyle = '#e4e4dc'; poly(c, [-23, -24, -11, -29, 1, -24]);
-        nib(c, '#cfcfc6', 0.7); for (var i = 0; i < 4; i++) { sline(c, -20, -21 + i * 3, -2, -20 + i * 3); }
-        /* the rain gauge */
-        rect(c, '#e8ecf0', 3, -6, 7, 8); rect(c, '#8a98a2', 2, -8, 9, 2);
-        /* the mast, with cups and a vane */
-        rect(c, '#7a7a80', 16, -46, 2, 48);
-        nib(c, '#5a5a60', 0.8); sline(c, 11, -46, 23, -46);
-        c.fillStyle = '#e85a3a'; ell(c, 11, -46, 2, 1.6); ell(c, 23, -46, 2, 1.6); ell(c, 17, -44, 2, 1.6);
-        rect(c, '#3a3a40', 10, -38, 14, 1.2); poly(c, [24, -37.4, 21, -39.5, 21, -35.3]); poly(c, [10, -40, 13, -37.4, 10, -35]);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('wx-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -333,5 +317,18 @@
     run: 'Watch it measure\u2026', more: 'And a question about measuring the weather:',
     at: 'the weather station'
   });
-  GG.tableBase(GS, { label: ['MEASURE', 'weather station'], prompt: ['Tap to try the weather station', 'Tap to look at today\u2019s weather station'], spot: [79, 1180, -300, 5, true, 2], key: 'gauges', pre: 'wx', hint: 'Near here there is a weather station. Which instrument measures what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GS, { label: ['MEASURE', 'weather station'], prompt: ['Tap to try the weather station', 'Tap to look at today\u2019s weather station'], spot: [79, 1180, -300, 5, true, 2], key: 'gauges', pre: 'wx', hint: 'Near here there is a weather station. Which instrument measures what?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the white box on legs */
+        rect(c, '#c8c8c0', -19, -10, 2, 12); c.fillRect(-5, -10, 2, 12);
+        rect(c, '#fafaf6', -21, -24, 20, 15); c.fillStyle = '#e4e4dc'; poly(c, [-23, -24, -11, -29, 1, -24]);
+        nib(c, '#cfcfc6', 0.7); for (var i = 0; i < 4; i++) { sline(c, -20, -21 + i * 3, -2, -20 + i * 3); }
+        /* the rain gauge */
+        rect(c, '#e8ecf0', 3, -6, 7, 8); rect(c, '#8a98a2', 2, -8, 9, 2);
+        /* the mast, with cups and a vane */
+        rect(c, '#7a7a80', 16, -46, 2, 48);
+        nib(c, '#5a5a60', 0.8); sline(c, 11, -46, 23, -46);
+        c.fillStyle = '#e85a3a'; ell(c, 11, -46, 2, 1.6); ell(c, 23, -46, 2, 1.6); ell(c, 17, -44, 2, 1.6);
+        rect(c, '#3a3a40', 10, -38, 14, 1.2); poly(c, [24, -37.4, 21, -39.5, 21, -35.3]); poly(c, [10, -40, 13, -37.4, 10, -35]);
+      }] });
 })(window.GG = window.GG || {});

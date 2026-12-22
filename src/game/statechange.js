@@ -324,14 +324,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with an ice cube, a drop and a puff of steam on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#a8d8f4', -17, -21, 7, 7); rect(c, 'rgba(255,255,255,0.7)', -16, -20, 3, 3);
-        c.fillStyle = '#4a90d0'; pen(c, 0, -24); c.quadraticCurveTo(4, -18, 3, -16); c.arc(0, -16.5, 3, 0.2, Math.PI - 0.2); c.quadraticCurveTo(-4, -18, 0, -24); c.fill();
-        c.fillStyle = '#c0ccd8'; circ(c, 13, -18, 2.5); circ(c, 16, -21, 2); circ(c, 12, -23, 1.8);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('st-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -356,5 +348,10 @@
     run: 'Watch the change\u2026', more: 'And a question about changing state:',
     at: 'the changes of state'
   });
-  GG.tableBase(SC, { label: ['CHANGE', 'state changes'], prompt: ['Tap to try the changes of state', 'Tap to look at today\u2019s changes of state'], spot: [86, -1180, -300, 5, true, 2], key: 'statechange', pre: 'st', hint: 'Near here there is a chart of the states of matter. Which change of state is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SC, { label: ['CHANGE', 'state changes'], prompt: ['Tap to try the changes of state', 'Tap to look at today\u2019s changes of state'], spot: [86, -1180, -300, 5, true, 2], key: 'statechange', pre: 'st', hint: 'Near here there is a chart of the states of matter. Which change of state is which?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#a8d8f4', -17, -21, 7, 7); rect(c, 'rgba(255,255,255,0.7)', -16, -20, 3, 3);
+        c.fillStyle = '#4a90d0'; pen(c, 0, -24); c.quadraticCurveTo(4, -18, 3, -16); c.arc(0, -16.5, 3, 0.2, Math.PI - 0.2); c.quadraticCurveTo(-4, -18, 0, -24); c.fill();
+        c.fillStyle = '#c0ccd8'; circ(c, 13, -18, 2.5); circ(c, 16, -21, 2); circ(c, 12, -23, 1.8);
+      }] });
 })(window.GG = window.GG || {});

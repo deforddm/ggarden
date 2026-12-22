@@ -290,17 +290,6 @@
     /* ---------- in the world ---------- */
     /* a skin model on a stand: a block of skin cut open to show its
        three layers, with a hair. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#f0c4a0'; c.fillRect(-16, -38, 32, 5);
-        c.fillStyle = '#f2a49a'; c.fillRect(-16, -33, 32, 12);
-        c.fillStyle = '#f6dc8e'; c.fillRect(-16, -21, 32, 9);
-        GG.dr.nib(c, '#5a3a22', 1.5); c.beginPath(); c.moveTo(-6, -26); c.lineTo(-6, -38); c.lineTo(-2, -44); c.stroke();
-        GG.dr.nib(c, '#e8c020', 1.2); c.beginPath(); c.moveTo(8, -12); c.lineTo(8, -30); c.stroke();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'sd-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(SD, {
     key: 'skinlayers', pre: 'sd', per: PER_DAY, order: order, qs: QS, facts: GG.SKIN_LAYER_FACTS, next: 'nextCard',
@@ -308,5 +297,12 @@
     run: 'Watch the skin\u2026', more: 'And a question about skin:',
     at: 'the skin model'
   });
-  GG.tableBase(SD, { label: ['SKIN', 'skin model'], prompt: ['Tap to find each job\u2019s layer of skin', 'Tap to look at today\u2019s skin cards'], spot: [136, -1180, 300, 5, true, 2], key: 'skinlayers', pre: 'sd', hint: 'Near here there is a skin model. Which layer of skin does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SD, { label: ['SKIN', 'skin model'], prompt: ['Tap to find each job\u2019s layer of skin', 'Tap to look at today\u2019s skin cards'], spot: [136, -1180, 300, 5, true, 2], key: 'skinlayers', pre: 'sd', hint: 'Near here there is a skin model. Which layer of skin does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#f0c4a0'; c.fillRect(-16, -38, 32, 5);
+        c.fillStyle = '#f2a49a'; c.fillRect(-16, -33, 32, 12);
+        c.fillStyle = '#f6dc8e'; c.fillRect(-16, -21, 32, 9);
+        GG.dr.nib(c, '#5a3a22', 1.5); c.beginPath(); c.moveTo(-6, -26); c.lineTo(-6, -38); c.lineTo(-2, -44); c.stroke();
+        GG.dr.nib(c, '#e8c020', 1.2); c.beginPath(); c.moveTo(8, -12); c.lineTo(8, -30); c.stroke();
+      }], draw: ['sd-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

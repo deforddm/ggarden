@@ -416,18 +416,6 @@
     order: order, choicesOf: choicesOf,
     /* ---------- in the world ---------- */
     /* a table with a slab of stone, an ammonite in it and a brush, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#b8a888'; pen(c, -17, -15); c.lineTo(15, -16); c.lineTo(17, -27); c.lineTo(-14, -28); shut(c);
-        nib(c, '#6a5638', 0.9);
-        c.beginPath();
-        for (var i = 0; i <= 40; i++) { var a = i / 40 * 2.6 * TAU, r = 0.6 + 4.4 * i / 40; if (i) c.lineTo(-3 + Math.cos(a) * r, -21.5 + Math.sin(a) * r * 0.9); else c.moveTo(-3 + Math.cos(a) * r, -21.5 + Math.sin(a) * r * 0.9); }
-        c.stroke();
-        rect(c, '#8a5a2a', 7, -26, 1.6, 8);
-        rect(c, '#e8d8a8', 6.2, -19, 3.2, 3);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('fo-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -481,5 +469,14 @@
     done: function (n, pay) { return 'That is all three fossils for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the fossil table'
   });
-  GG.tableBase(FO, { label: ['DIG', 'fossil table'], prompt: ['Tap to try the fossil table', 'Tap to look at today\u2019s fossil table'], spot: [52, 1180, 300, 4, true, 2], key: 'fossil', pre: 'fo', hint: 'Near here there is a table with a slab of stone and a brush. What do the fossils in it tell you?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FO, { label: ['DIG', 'fossil table'], prompt: ['Tap to try the fossil table', 'Tap to look at today\u2019s fossil table'], spot: [52, 1180, 300, 4, true, 2], key: 'fossil', pre: 'fo', hint: 'Near here there is a table with a slab of stone and a brush. What do the fossils in it tell you?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#b8a888'; pen(c, -17, -15); c.lineTo(15, -16); c.lineTo(17, -27); c.lineTo(-14, -28); shut(c);
+        nib(c, '#6a5638', 0.9);
+        c.beginPath();
+        for (var i = 0; i <= 40; i++) { var a = i / 40 * 2.6 * TAU, r = 0.6 + 4.4 * i / 40; if (i) c.lineTo(-3 + Math.cos(a) * r, -21.5 + Math.sin(a) * r * 0.9); else c.moveTo(-3 + Math.cos(a) * r, -21.5 + Math.sin(a) * r * 0.9); }
+        c.stroke();
+        rect(c, '#8a5a2a', 7, -26, 1.6, 8);
+        rect(c, '#e8d8a8', 6.2, -19, 3.2, 3);
+      }] });
 })(window.GG = window.GG || {});

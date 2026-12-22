@@ -162,31 +162,6 @@
     rightGuess: rightGuess, order: order, frontAt: frontAt, dyeY: dyeY, DOTY: DOTY,
     /* ---------- in the world ---------- */
     /* a little table with a glass of water, a paper strip with bands of colour in it, and two pens, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
-        rect(c, '#a87c50', -20, -17, 40, 4);
-        rect(c, '#c49a68', -20, -17, 40, 1.5);
-        /* the glass, with a little water in the bottom */
-        rect(c, 'rgba(220,238,248,0.6)', -9, -42, 16, 25);
-        rect(c, 'rgba(120,180,220,0.6)', -9, -24, 16, 7);
-        nib(c, 'rgba(90,130,160,0.9)', 1); c.strokeRect(-9, -42, 16, 25);
-        /* the pencil across the top, and the paper strip hanging from it */
-        rect(c, '#f2c230', -13, -44, 24, 2.4);
-        rect(c, '#fbfbf6', -3.5, -42, 6, 21);
-        rect(c, 'rgba(150,180,200,0.35)', -3.5, -34, 6, 13);
-        var B = [['#f0c22c', -34], ['#de4a8c', -31], ['#8a3db4', -28.5], ['#3657c8', -26]];
-        for (var i = 0; i < B.length; i++) { rect(c, B[i][0], -3, B[i][1], 5, 1.6); }
-        /* two pens lying on the table */
-        c.save(); c.translate(13, -18.5); c.rotate(-0.15);
-        rect(c, '#2e8a3c', -6, -1.2, 12, 2.4); rect(c, '#f4f4f0', -1, -1.2, 3, 2.4);
-        c.restore();
-        c.save(); c.translate(-14, -18.5); c.rotate(0.12);
-        rect(c, '#262630', -6, -1.2, 12, 2.4); rect(c, '#d8d8d0', -2, -1.2, 3, 2.4);
-        c.restore();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('cr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -263,7 +238,7 @@
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(CR, {
     key: 'chroma', pre: 'cr', per: 3, order: order, qs: QS, facts: GG.CHROMA_FACTS, next: 'nextTry',
@@ -275,7 +250,29 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(CR, { label: ['TEST', 'colour detective'], prompt: ['Tap to be the colour detective', 'Tap to look at today\u2019s colour detective tries'], spot: [26, 1180, -300, false, false], key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CR, { label: ['TEST', 'colour detective'], prompt: ['Tap to be the colour detective', 'Tap to look at today\u2019s colour detective tries'], spot: [26, 1180, -300, false, false], key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
+        rect(c, '#a87c50', -20, -17, 40, 4);
+        rect(c, '#c49a68', -20, -17, 40, 1.5);
+        /* the glass, with a little water in the bottom */
+        rect(c, 'rgba(220,238,248,0.6)', -9, -42, 16, 25);
+        rect(c, 'rgba(120,180,220,0.6)', -9, -24, 16, 7);
+        nib(c, 'rgba(90,130,160,0.9)', 1); c.strokeRect(-9, -42, 16, 25);
+        /* the pencil across the top, and the paper strip hanging from it */
+        rect(c, '#f2c230', -13, -44, 24, 2.4);
+        rect(c, '#fbfbf6', -3.5, -42, 6, 21);
+        rect(c, 'rgba(150,180,200,0.35)', -3.5, -34, 6, 13);
+        var B = [['#f0c22c', -34], ['#de4a8c', -31], ['#8a3db4', -28.5], ['#3657c8', -26]];
+        for (var i = 0; i < B.length; i++) { rect(c, B[i][0], -3, B[i][1], 5, 1.6); }
+        /* two pens lying on the table */
+        c.save(); c.translate(13, -18.5); c.rotate(-0.15);
+        rect(c, '#2e8a3c', -6, -1.2, 12, 2.4); rect(c, '#f4f4f0', -1, -1.2, 3, 2.4);
+        c.restore();
+        c.save(); c.translate(-14, -18.5); c.rotate(0.12);
+        rect(c, '#262630', -6, -1.2, 12, 2.4); rect(c, '#d8d8d0', -2, -1.2, 3, 2.4);
+        c.restore();
+      }] });
 
   /* the pen lying on the table, its body in its colour and its kind written on a white band */
   function drawPen(c, R, x, y) {

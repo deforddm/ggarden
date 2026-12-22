@@ -214,17 +214,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a model Earth on it, a quarter cut out. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        /* v1.175.1: half a ball, cut through, its layers in rings, so it
-           no longer looks like the globe on the table close by */
-        rect(c, '#8a6a4a', -14, -16, 28, 2);
-        var cols = ['#7a5a3a', '#d8602a', '#f0a020', '#fff0a0'], rs = [13, 11.5, 6.5, 3];
-        for (var i = 0; i < 4; i++) { c.fillStyle = cols[i]; c.beginPath(); c.moveTo(-rs[i], -16); c.arc(0, -16, rs[i], Math.PI, 0); c.closePath(); c.fill(); }
-        c.fillStyle = '#3a7ac8'; c.beginPath(); c.arc(0, -16, 13, Math.PI * 1.05, Math.PI * 1.3); c.arc(0, -16, 11.5, Math.PI * 1.3, Math.PI * 1.05, true); c.closePath(); c.fill();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('el-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -249,5 +238,13 @@
     run: 'Watch the drill go down\u2026', more: 'And a question about the inside of the Earth:',
     at: 'the Earth model'
   });
-  GG.tableBase(EL, { label: ['EARTH', 'Earth layers model'], prompt: ['Tap to look inside the Earth', 'Tap to look at today\u2019s Earth layers'], spot: [88, -1180, 300, 5, true, 2], key: 'earthlayers', pre: 'el', hint: 'Near here there is a model of the Earth, cut open. Which layer is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EL, { label: ['EARTH', 'Earth layers model'], prompt: ['Tap to look inside the Earth', 'Tap to look at today\u2019s Earth layers'], spot: [88, -1180, 300, 5, true, 2], key: 'earthlayers', pre: 'el', hint: 'Near here there is a model of the Earth, cut open. Which layer is which?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        /* v1.175.1: half a ball, cut through, its layers in rings, so it
+           no longer looks like the globe on the table close by */
+        rect(c, '#8a6a4a', -14, -16, 28, 2);
+        var cols = ['#7a5a3a', '#d8602a', '#f0a020', '#fff0a0'], rs = [13, 11.5, 6.5, 3];
+        for (var i = 0; i < 4; i++) { c.fillStyle = cols[i]; c.beginPath(); c.moveTo(-rs[i], -16); c.arc(0, -16, rs[i], Math.PI, 0); c.closePath(); c.fill(); }
+        c.fillStyle = '#3a7ac8'; c.beginPath(); c.arc(0, -16, 13, Math.PI * 1.05, Math.PI * 1.3); c.arc(0, -16, 11.5, Math.PI * 1.3, Math.PI * 1.05, true); c.closePath(); c.fill();
+      }] });
 })(window.GG = window.GG || {});

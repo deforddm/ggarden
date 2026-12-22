@@ -360,15 +360,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a model rainforest: low treetops and one tall tree. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        GG.dr.nib(c, '#6a4a2a', 2); GG.dr.sline(c, 4, -14, 4, -30);
-        for (var i = 0; i < 4; i++) { c.fillStyle = i % 2 ? '#2e7a32' : '#3a8a3a'; circ(c, -14 + i * 9, -18, 6); }
-        c.fillStyle = '#4a9a3a'; circ(c, 4, -32, 6); circ(c, 0, -29, 4); circ(c, 8, -29, 4);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'rl-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(RL, {
     key: 'rainlayers', pre: 'rl', per: PER_DAY, order: order, qs: QS, facts: GG.RAINLAYER_FACTS, next: 'nextCard',
@@ -376,5 +367,10 @@
     run: 'Watch the rainforest\u2026', more: 'And a question about the rainforest:',
     at: 'the rainforest model'
   });
-  GG.tableBase(RL, { label: ['FOREST', 'rainforest model'], prompt: ['Tap to find out about the rainforest\u2019s layers', 'Tap to look at today\u2019s rainforest cards'], spot: [101, 300, -1180, 5, true, 2], key: 'rainlayers', pre: 'rl', hint: 'Near here there is a little model of a rainforest, with one tall tree. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RL, { label: ['FOREST', 'rainforest model'], prompt: ['Tap to find out about the rainforest\u2019s layers', 'Tap to look at today\u2019s rainforest cards'], spot: [101, 300, -1180, 5, true, 2], key: 'rainlayers', pre: 'rl', hint: 'Near here there is a little model of a rainforest, with one tall tree. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        GG.dr.nib(c, '#6a4a2a', 2); GG.dr.sline(c, 4, -14, 4, -30);
+        for (var i = 0; i < 4; i++) { c.fillStyle = i % 2 ? '#2e7a32' : '#3a8a3a'; circ(c, -14 + i * 9, -18, 6); }
+        c.fillStyle = '#4a9a3a'; circ(c, 4, -32, 6); circ(c, 0, -29, 4); circ(c, 8, -29, 4);
+      }], draw: ['rl-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

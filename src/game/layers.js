@@ -152,25 +152,6 @@
 
     /* ---------- in the world ---------- */
     /* a little table with a tall jar of four layers and a row of bottles, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#a87c50', -22, -13, 44, 4);
-        rect(c, '#c49a68', -22, -14.4, 44, 2);
-        /* the tall jar, its four layers from the bottom up */
-        rect(c, 'rgba(225,238,244,0.85)', -16, -42, 12, 28);
-        ['#d48a26', '#5cbf56', '#4b9be0', '#efd677'].forEach(function (col, i) {
-          rect(c, col, -15, -19.5 - i * 5, 10, 5);
-        });
-        /* four little bottles */
-        ['#e7a23a', '#7fd477', '#8cc4f0', '#f6e49a'].forEach(function (col, i) {
-          var x = 1 + i * 5;
-          rect(c, 'rgba(225,238,244,0.9)', x, -23, 4, 9); c.fillRect(x + 1.2, -26, 1.6, 3);
-          rect(c, col, x + 0.5, -20, 3, 5.5);
-        });
-      });
-    },
     drawEntry: GG.entryFn(26, 46, 52, 50, 0, 50),
 
     /* ---------- the card ---------- */
@@ -402,7 +383,23 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(LY, { label: ['LAYERS', 'density tower'], prompt: ['Tap to build a tower of four liquids', 'Tap to look at today\u2019s density tower'], spot: [19, 1180, -300, false, false], key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LY, { label: ['LAYERS', 'density tower'], prompt: ['Tap to build a tower of four liquids', 'Tap to look at today\u2019s density tower'], spot: [19, 1180, -300, false, false], key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#a87c50', -22, -13, 44, 4);
+        rect(c, '#c49a68', -22, -14.4, 44, 2);
+        /* the tall jar, its four layers from the bottom up */
+        rect(c, 'rgba(225,238,244,0.85)', -16, -42, 12, 28);
+        ['#d48a26', '#5cbf56', '#4b9be0', '#efd677'].forEach(function (col, i) {
+          rect(c, col, -15, -19.5 - i * 5, 10, 5);
+        });
+        /* four little bottles */
+        ['#e7a23a', '#7fd477', '#8cc4f0', '#f6e49a'].forEach(function (col, i) {
+          var x = 1 + i * 5;
+          rect(c, 'rgba(225,238,244,0.9)', x, -23, 4, 9); c.fillRect(x + 1.2, -26, 1.6, 3);
+          rect(c, col, x + 0.5, -20, 3, 5.5);
+        });
+      }] });
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {

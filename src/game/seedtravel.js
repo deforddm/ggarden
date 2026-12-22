@@ -243,15 +243,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a wooden tray of seeds on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#b08050', -18, -20, 36, 6);
-        c.fillStyle = '#d8b888'; for (var i = 0; i < 4; i++) c.fillRect(-16 + i * 8.6, -19, 7, 4);
-        var cols = ['#ffffff', '#c8a058', '#7a4a24', '#8a6a3a'];
-        for (i = 0; i < 4; i++) { c.fillStyle = cols[i]; ell(c, -12.5 + i * 8.6, -17.5, 2.2, 1.6); }
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('sv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -324,5 +315,11 @@
     done: function (n, pay) { return 'That is all three seeds for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the seed tray'
   });
-  GG.tableBase(SV, { label: ['SORT', 'seed tray'], prompt: ['Tap to try the seed tray', 'Tap to look at today\u2019s seed tray'], spot: [63, 1180, 300, 4, true, 2], key: 'seedtravel', pre: 'sv', hint: 'Near here there is a tray of seeds. How does each one travel away from its parent plant?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SV, { label: ['SORT', 'seed tray'], prompt: ['Tap to try the seed tray', 'Tap to look at today\u2019s seed tray'], spot: [63, 1180, 300, 4, true, 2], key: 'seedtravel', pre: 'sv', hint: 'Near here there is a tray of seeds. How does each one travel away from its parent plant?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#b08050', -18, -20, 36, 6);
+        c.fillStyle = '#d8b888'; for (var i = 0; i < 4; i++) c.fillRect(-16 + i * 8.6, -19, 7, 4);
+        var cols = ['#ffffff', '#c8a058', '#7a4a24', '#8a6a3a'];
+        for (i = 0; i < 4; i++) { c.fillStyle = cols[i]; ell(c, -12.5 + i * 8.6, -17.5, 2.2, 1.6); }
+      }] });
 })(window.GG = window.GG || {});

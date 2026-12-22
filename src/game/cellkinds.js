@@ -392,8 +392,14 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little microscope on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(CK, {
+    key: 'cellkinds', pre: 'ck', per: PER_DAY, order: order, qs: QS, facts: GG.CELL_KIND_FACTS, next: 'nextCard',
+    intro: 'Every living thing is made of cells. Plant cells and animal cells share some parts, and each has parts of its own.', q: 'Is it in plant cells, animal cells or both kinds?',
+    run: 'Watch the cell model\u2026', more: 'And a question about cells:',
+    at: 'the cell model'
+  });
+  GG.tableBase(CK, { label: ['CELLS', 'cell model'], prompt: ['Tap to find out what is in plant and animal cells', 'Tap to look at today\u2019s cell cards'], spot: [139, 1180, -300, 5, true, 2], key: 'cellkinds', pre: 'ck', hint: 'Near here there is a cell model. Is each part in plant cells, animal cells or both?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#3a4048'; c.fillRect(-12, -18, 22, 4);
         c.fillStyle = '#5a6068'; c.fillRect(4, -38, 5, 22);
@@ -404,15 +410,5 @@
         c.restore();
         c.fillStyle = '#5a9a3a'; c.fillRect(13, -24, 6, 8);
         c.fillStyle = '#f0c8bc'; c.beginPath(); c.arc(16, -30, 3.5, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ck-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(CK, {
-    key: 'cellkinds', pre: 'ck', per: PER_DAY, order: order, qs: QS, facts: GG.CELL_KIND_FACTS, next: 'nextCard',
-    intro: 'Every living thing is made of cells. Plant cells and animal cells share some parts, and each has parts of its own.', q: 'Is it in plant cells, animal cells or both kinds?',
-    run: 'Watch the cell model\u2026', more: 'And a question about cells:',
-    at: 'the cell model'
-  });
-  GG.tableBase(CK, { label: ['CELLS', 'cell model'], prompt: ['Tap to find out what is in plant and animal cells', 'Tap to look at today\u2019s cell cards'], spot: [139, 1180, -300, 5, true, 2], key: 'cellkinds', pre: 'ck', hint: 'Near here there is a cell model. Is each part in plant cells, animal cells or both?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['ck-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

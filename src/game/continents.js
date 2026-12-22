@@ -346,18 +346,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a globe on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#6a4a2a', -6, -15, 12, 2.5);
-        nib(c, '#b89040', 1.2); c.beginPath(); c.arc(0, -26, 11.5, Math.PI * 0.6, Math.PI * 1.9); c.stroke();
-        rect(c, '#6a4a2a', -1, -15.5, 2, 3);
-        c.fillStyle = '#4a90c8'; circ(c, 0, -26, 10);
-        c.fillStyle = '#7aae6a'; oval(c, -4, -29, 3.5, 4.5, 0.3); oval(c, 3.5, -24, 3, 5, -0.2); oval(c, -2, -19.5, 2.5, 1.5);
-        c.fillStyle = 'rgba(255,255,255,0.35)'; oval(c, -4, -31, 3, 2, -0.5);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ct-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 505); }
   };
   GG.pickTable(CT, {
     key: 'continents', pre: 'ct', per: PER_DAY, order: order, qs: QS, facts: GG.CONTINENT_FACTS, next: 'nextCard',
@@ -367,5 +355,13 @@
     done: function (n, pay) { return 'That is all three places for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the globe'
   });
-  GG.tableBase(CT, { label: ['GLOBE', 'globe table'], prompt: ['Tap to find the continents', 'Tap to look at today\u2019s places'], spot: [93, 1180, 300, 5, true, 2], key: 'continents', pre: 'ct', hint: 'Near here there is a little globe on a table. Which continent is each famous place on?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CT, { label: ['GLOBE', 'globe table'], prompt: ['Tap to find the continents', 'Tap to look at today\u2019s places'], spot: [93, 1180, 300, 5, true, 2], key: 'continents', pre: 'ct', hint: 'Near here there is a little globe on a table. Which continent is each famous place on?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#6a4a2a', -6, -15, 12, 2.5);
+        nib(c, '#b89040', 1.2); c.beginPath(); c.arc(0, -26, 11.5, Math.PI * 0.6, Math.PI * 1.9); c.stroke();
+        rect(c, '#6a4a2a', -1, -15.5, 2, 3);
+        c.fillStyle = '#4a90c8'; circ(c, 0, -26, 10);
+        c.fillStyle = '#7aae6a'; oval(c, -4, -29, 3.5, 4.5, 0.3); oval(c, 3.5, -24, 3, 5, -0.2); oval(c, -2, -19.5, 2.5, 1.5);
+        c.fillStyle = 'rgba(255,255,255,0.35)'; oval(c, -4, -31, 3, 2, -0.5);
+      }], draw: ['ct-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 505] });
 })(window.GG = window.GG || {});

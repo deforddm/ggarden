@@ -296,17 +296,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a music stand and a small red drum. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#3a3a3a', -7, -30, 1.2, 16);
-        rect(c, '#2a2a2a', -14, -36, 14, 9);
-        rect(c, '#f8f4e8', -13, -35, 12, 7);
-        nib(c, '#3a3a3a', 0.5); for (var i = 0; i < 3; i++) sline(c, -12, -33.5 + i * 2, -2, -33.5 + i * 2);
-        rect(c, '#c83a3a', 3, -21, 11, 6); c.fillStyle = '#ece4d4'; oval(c, 8.5, -21, 5.5, 1.6);
-        nib(c, '#c89a5a', 0.8); sline(c, 6, -22, 2, -27); sline(c, 11, -22, 15, -27);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('oc-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now();
@@ -333,5 +322,13 @@
     done: function (n, pay) { return 'That is all three instruments for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the music stand'
   });
-  GG.tableBase(OC, { label: ['MUSIC', 'orchestra music stand'], prompt: ['Tap to sort the instruments', 'Tap to look at today\u2019s instruments'], spot: [92, -1180, -300, 5, true, 2], key: 'orchestra', pre: 'oc', hint: 'Near here there is a music stand with a little drum. Which family of the orchestra does each instrument belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(OC, { label: ['MUSIC', 'orchestra music stand'], prompt: ['Tap to sort the instruments', 'Tap to look at today\u2019s instruments'], spot: [92, -1180, -300, 5, true, 2], key: 'orchestra', pre: 'oc', hint: 'Near here there is a music stand with a little drum. Which family of the orchestra does each instrument belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#3a3a3a', -7, -30, 1.2, 16);
+        rect(c, '#2a2a2a', -14, -36, 14, 9);
+        rect(c, '#f8f4e8', -13, -35, 12, 7);
+        nib(c, '#3a3a3a', 0.5); for (var i = 0; i < 3; i++) sline(c, -12, -33.5 + i * 2, -2, -33.5 + i * 2);
+        rect(c, '#c83a3a', 3, -21, 11, 6); c.fillStyle = '#ece4d4'; oval(c, 8.5, -21, 5.5, 1.6);
+        nib(c, '#c89a5a', 0.8); sline(c, 6, -22, 2, -27); sline(c, 11, -22, 15, -27);
+      }] });
 })(window.GG = window.GG || {});

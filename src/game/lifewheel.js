@@ -227,16 +227,6 @@
     order: order, choicesOf: choicesOf,
     /* ---------- in the world ---------- */
     /* a round board on a stand, with coloured circles round it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 18, 4);
-        rect(c, '#8a6440', -2, -18, 4, 20); c.fillRect(-12, 0, 24, 3);
-        c.fillStyle = '#f4ead8'; ell(c, 0, -28, 15, 15);
-        nib(c, '#a07a50', 2); c.beginPath(); c.arc(0, -28, 15, 0, TAU); c.stroke();
-        var cols = ['#5aa03c', '#d8281e', '#e0703a', '#b89a80'];
-        for (var i = 0; i < 4; i++) { var a = -Math.PI / 2 + i * TAU / 4; c.fillStyle = cols[i]; ell(c, Math.cos(a) * 9, -28 + Math.sin(a) * 9, 3.6, 3.6); }
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('lw-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -313,5 +303,12 @@
     done: function (n, pay) { return 'That is all three wheels for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the life cycle wheel'
   });
-  GG.tableBase(LW, { label: ['CYCLE', 'life cycle wheel'], prompt: ['Tap to try the life cycle wheel', 'Tap to look at today\u2019s life cycle wheel'], spot: [62, -1180, -300, 4, true, 2], key: 'lifewheel', pre: 'lw', hint: 'Near here there is a life cycle wheel. Which stage of an animal\u2019s life is missing?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LW, { label: ['CYCLE', 'life cycle wheel'], prompt: ['Tap to try the life cycle wheel', 'Tap to look at today\u2019s life cycle wheel'], spot: [62, -1180, -300, 4, true, 2], key: 'lifewheel', pre: 'lw', hint: 'Near here there is a life cycle wheel. Which stage of an animal\u2019s life is missing?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 18, 4);
+        rect(c, '#8a6440', -2, -18, 4, 20); c.fillRect(-12, 0, 24, 3);
+        c.fillStyle = '#f4ead8'; ell(c, 0, -28, 15, 15);
+        nib(c, '#a07a50', 2); c.beginPath(); c.arc(0, -28, 15, 0, TAU); c.stroke();
+        var cols = ['#5aa03c', '#d8281e', '#e0703a', '#b89a80'];
+        for (var i = 0; i < 4; i++) { var a = -Math.PI / 2 + i * TAU / 4; c.fillStyle = cols[i]; ell(c, Math.cos(a) * 9, -28 + Math.sin(a) * 9, 3.6, 3.6); }
+      }] });
 })(window.GG = window.GG || {});

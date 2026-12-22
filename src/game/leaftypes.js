@@ -335,8 +335,14 @@
     /* ---------- in the world ---------- */
     /* a leaf sorting board on a stand, with a leaf, a sprig of leaflets
        and a tuft of needles pinned to it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(LK, {
+    key: 'leaftypes', pre: 'lk', per: PER_DAY, order: order, qs: QS, facts: GG.LEAF_TYPE_FACTS, next: 'nextCard',
+    intro: 'A simple leaf is one whole blade. A compound leaf is split into smaller leaflets on one stalk. Conifers have needles.', q: 'Is it a simple leaf, a compound leaf or needles?',
+    run: 'Watch the board\u2026', more: 'And a question about leaves:',
+    at: 'the leaf sorting board'
+  });
+  GG.tableBase(LK, { label: ['SORT', 'leaf sorting board'], prompt: ['Tap to sort each tree\u2019s leaves', 'Tap to look at today\u2019s leaf cards'], spot: [134, -1180, -300, 5, true, 2], key: 'leaftypes', pre: 'lk', hint: 'Near here there is a leaf sorting board. Is each tree\u2019s leaf simple, compound or needles?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#c8b48a'; c.fillRect(-16, -38, 32, 26);
         c.fillStyle = '#5aa040'; c.beginPath(); c.ellipse(-9, -25, 4, 8, 0.2, 0, Math.PI * 2); c.fill();
@@ -345,15 +351,5 @@
         for (var i = 0; i < 3; i++) { c.beginPath(); c.ellipse(-2, -19 - i * 6, 3, 1.6, -0.5, 0, Math.PI * 2); c.ellipse(4, -19 - i * 6, 3, 1.6, 0.5, 0, Math.PI * 2); c.fill(); }
         GG.dr.nib(c, '#2a6a3a', 1);
         for (i = 0; i < 5; i++) { c.beginPath(); c.moveTo(11, -16 - i * 4); c.lineTo(8, -20 - i * 4); c.moveTo(11, -16 - i * 4); c.lineTo(14, -20 - i * 4); c.stroke(); }
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'lk-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(LK, {
-    key: 'leaftypes', pre: 'lk', per: PER_DAY, order: order, qs: QS, facts: GG.LEAF_TYPE_FACTS, next: 'nextCard',
-    intro: 'A simple leaf is one whole blade. A compound leaf is split into smaller leaflets on one stalk. Conifers have needles.', q: 'Is it a simple leaf, a compound leaf or needles?',
-    run: 'Watch the board\u2026', more: 'And a question about leaves:',
-    at: 'the leaf sorting board'
-  });
-  GG.tableBase(LK, { label: ['SORT', 'leaf sorting board'], prompt: ['Tap to sort each tree\u2019s leaves', 'Tap to look at today\u2019s leaf cards'], spot: [134, -1180, -300, 5, true, 2], key: 'leaftypes', pre: 'lk', hint: 'Near here there is a leaf sorting board. Is each tree\u2019s leaf simple, compound or needles?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['lk-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

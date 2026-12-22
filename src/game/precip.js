@@ -301,8 +301,14 @@
     /* ---------- in the world ---------- */
     /* a little window on a stand: a cloud on a wire over a tiny puddle and
        a snowy patch. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(PQ, {
+    key: 'precip', pre: 'pq', per: PER_DAY, order: order, qs: QS, facts: GG.PRECIP_FACTS, next: 'nextCard',
+    intro: 'Water falls from clouds in different ways. Which one comes depends on how warm or cold the air is on the way down, and hail comes from thunderstorms.', q: 'Is it rain, snow, freezing rain or hail?',
+    run: 'Watch it fall\u2026', more: 'And a question about what falls from clouds:',
+    at: 'the weather window'
+  });
+  GG.tableBase(PQ, { label: ['WEATHER', 'weather window'], prompt: ['Tap to find out what falls from the cloud on each card', 'Tap to look at today\u2019s weather cards'], spot: [116, -1180, -300, 5, true, 2], key: 'precip', pre: 'pq', hint: 'Near here there is a little weather window. Is each card rain, snow, freezing rain or hail?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#5a4a3a'; c.fillRect(-17, -46, 34, 30);
         c.fillStyle = '#a8c4dc'; c.fillRect(-15, -44, 30, 26);
@@ -311,15 +317,5 @@
         c.fillStyle = '#5a8a46'; c.fillRect(-15, -22, 30, 4);
         c.fillStyle = 'rgba(80,140,210,0.9)'; c.fillRect(-12, -22, 10, 2);
         c.fillStyle = '#f4f8fc'; c.fillRect(2, -23, 11, 3);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'pq-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(PQ, {
-    key: 'precip', pre: 'pq', per: PER_DAY, order: order, qs: QS, facts: GG.PRECIP_FACTS, next: 'nextCard',
-    intro: 'Water falls from clouds in different ways. Which one comes depends on how warm or cold the air is on the way down, and hail comes from thunderstorms.', q: 'Is it rain, snow, freezing rain or hail?',
-    run: 'Watch it fall\u2026', more: 'And a question about what falls from clouds:',
-    at: 'the weather window'
-  });
-  GG.tableBase(PQ, { label: ['WEATHER', 'weather window'], prompt: ['Tap to find out what falls from the cloud on each card', 'Tap to look at today\u2019s weather cards'], spot: [116, -1180, -300, 5, true, 2], key: 'precip', pre: 'pq', hint: 'Near here there is a little weather window. Is each card rain, snow, freezing rain or hail?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['pq-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

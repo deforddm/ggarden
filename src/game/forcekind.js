@@ -361,16 +361,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a little board on it: a falling ball and a yellow arrow. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a6440', -15, -40, 30, 26);
-        rect(c, '#dff2fb', -13, -38, 26, 22);
-        rect(c, '#7cc05a', -13, -20, 26, 4);
-        c.fillStyle = '#d8382a'; ell(c, -4, -32, 2.5, 2.5);
-        rect(c, '#ffcf3a', 4.5, -35, 3, 9); pen(c, 2, -27); c.lineTo(10, -27); c.lineTo(6, -21); shut(c);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('fk-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -399,5 +389,12 @@
     done: function (n, pay) { return 'That is all three pictures for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the force finder'
   });
-  GG.tableBase(FK, { label: ['WHICH', 'force finder'], prompt: ['Tap to try the force finder', 'Tap to look at today\u2019s force finder'], spot: [70, -1180, 300, 4, true, 2], key: 'forcekind', pre: 'fk', hint: 'Near here there is a force finder. Which force is at work in each picture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FK, { label: ['WHICH', 'force finder'], prompt: ['Tap to try the force finder', 'Tap to look at today\u2019s force finder'], spot: [70, -1180, 300, 4, true, 2], key: 'forcekind', pre: 'fk', hint: 'Near here there is a force finder. Which force is at work in each picture?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a6440', -15, -40, 30, 26);
+        rect(c, '#dff2fb', -13, -38, 26, 22);
+        rect(c, '#7cc05a', -13, -20, 26, 4);
+        c.fillStyle = '#d8382a'; ell(c, -4, -32, 2.5, 2.5);
+        rect(c, '#ffcf3a', 4.5, -35, 3, 9); pen(c, 2, -27); c.lineTo(10, -27); c.lineTo(6, -21); shut(c);
+      }] });
 })(window.GG = window.GG || {});

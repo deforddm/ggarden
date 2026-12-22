@@ -436,8 +436,14 @@
     /* ---------- in the world ---------- */
     /* a green board on a stand with a ladybird and a striped beetle on
        it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(AC, {
+    key: 'animalcolours', pre: 'ac', per: PER_DAY, order: order, qs: QS, facts: GG.ANIMAL_COLOUR_FACTS, next: 'nextCard',
+    intro: 'Animals use their colours in different ways: some hide, some warn that they are dangerous, and some harmless ones copy dangerous animals.', q: 'Is it camouflage, warning colours or mimicry?',
+    run: 'Watch the animal\u2026', more: 'And a question about animal colours:',
+    at: 'the animal colours board'
+  });
+  GG.tableBase(AC, { label: ['SPOT IT', 'animal colours board'], prompt: ['Tap to find out what each animal\u2019s colours do', 'Tap to look at today\u2019s animal colour cards'], spot: [131, 300, -1180, 5, true, 2], key: 'animalcolours', pre: 'ac', hint: 'Near here there is a board about animal colours. Does each animal hide, warn or copy?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#7a5a3a'; c.fillRect(-17, -44, 34, 28);
         c.fillStyle = '#d8ecc8'; c.fillRect(-15, -42, 30, 24);
@@ -446,15 +452,5 @@
         c.beginPath(); c.arc(-8, -29, 1.2, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(-4, -29, 1.2, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#e8b820'; c.fillRect(3, -36, 8, 12);
         c.fillStyle = '#2a2014'; c.fillRect(3, -33, 8, 2); c.fillRect(3, -28, 8, 2);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ac-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(AC, {
-    key: 'animalcolours', pre: 'ac', per: PER_DAY, order: order, qs: QS, facts: GG.ANIMAL_COLOUR_FACTS, next: 'nextCard',
-    intro: 'Animals use their colours in different ways: some hide, some warn that they are dangerous, and some harmless ones copy dangerous animals.', q: 'Is it camouflage, warning colours or mimicry?',
-    run: 'Watch the animal\u2026', more: 'And a question about animal colours:',
-    at: 'the animal colours board'
-  });
-  GG.tableBase(AC, { label: ['SPOT IT', 'animal colours board'], prompt: ['Tap to find out what each animal\u2019s colours do', 'Tap to look at today\u2019s animal colour cards'], spot: [131, 300, -1180, 5, true, 2], key: 'animalcolours', pre: 'ac', hint: 'Near here there is a board about animal colours. Does each animal hide, warn or copy?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['ac-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

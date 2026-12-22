@@ -136,19 +136,6 @@
 
     /* ---------- in the world ---------- */
     /* two little posts with a paper cup on each and a string between, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 23, 4.5);
-        rect(c, '#7a5434', -20, -26, 3, 28); c.fillRect(17, -26, 3, 28);
-        rect(c, '#5e3f26', -20, -26, 3, 1.5); c.fillRect(17, -26, 3, 1.5);
-        /* the string, sagging a little while nobody holds it */
-        nib(c, '#f4ead2', 1);
-        pen(c, -13, -31); c.quadraticCurveTo(0, -24, 13, -31); c.stroke();
-        /* the two cups lying on their posts, open ends outwards */
-        c.save(); c.translate(-13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, -1, 1.6); c.restore();
-        c.save(); c.translate(13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, 1, 1.6); c.restore();
-      });
-    },
     drawEntry: GG.entryFn(26, 46, 52, 50, 0, 50),
     draw: function () {
       var v = this.v, cv = GG.$('tp-stage');
@@ -235,7 +222,7 @@
         if (done) { var ok = G[rr2.id] === rightGuess(rr2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 30, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(TP, {
     key: 'tele', pre: 'tp', per: 3, order: order, qs: QS, facts: GG.TELE_FACTS, next: 'nextTry',
@@ -247,7 +234,17 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(TP, { label: ['TALK', 'cup telephone'], prompt: ['Tap to try the cup telephone', 'Tap to look at today\u2019s cup telephone tries'], spot: [23, -300, 1180, false, false], key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(TP, { label: ['TALK', 'cup telephone'], prompt: ['Tap to try the cup telephone', 'Tap to look at today\u2019s cup telephone tries'], spot: [23, -300, 1180, false, false], key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 23, 4.5);
+        rect(c, '#7a5434', -20, -26, 3, 28); c.fillRect(17, -26, 3, 28);
+        rect(c, '#5e3f26', -20, -26, 3, 1.5); c.fillRect(17, -26, 3, 1.5);
+        /* the string, sagging a little while nobody holds it */
+        nib(c, '#f4ead2', 1);
+        pen(c, -13, -31); c.quadraticCurveTo(0, -24, 13, -31); c.stroke();
+        /* the two cups lying on their posts, open ends outwards */
+        c.save(); c.translate(-13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, -1, 1.6); c.restore();
+        c.save(); c.translate(13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, 1, 1.6); c.restore();
+      }] });
 
   /* a paper cup on its side: its bottom at (x, y), its open end facing
      out (-1 left, 1 right), its outline lw wide */

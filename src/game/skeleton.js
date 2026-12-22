@@ -272,16 +272,6 @@
     order: order, choicesOf: choicesOf,
     /* ---------- in the world ---------- */
     /* a table with a glowing light box and an X-ray on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#5a6a7a', -15, -36, 30, 22);
-        rect(c, '#1a2a4a', -13, -34, 26, 18);
-        nib(c, '#e8f0ff', 0.9);
-        c.beginPath(); c.arc(0, -30, 2.6, 0, TAU); c.moveTo(0, -27); c.lineTo(0, -19); c.stroke();
-        for (var i = 0; i < 3; i++) { pen(c, -0.5, -25.5 + i * 2); c.lineTo(-4, -24 + i * 2); c.moveTo(0.5, -25.5 + i * 2); c.lineTo(4, -24 + i * 2); c.stroke(); }
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('xr-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -352,5 +342,12 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the skeleton table'
   });
-  GG.tableBase(XR, { label: ['BONES', 'skeleton table'], prompt: ['Tap to try the skeleton table', 'Tap to look at today\u2019s skeleton table'], spot: [51, 300, 1180, 4, true, 2], key: 'skeleton', pre: 'xr', hint: 'Near here there is a table with a light box for looking at X-rays. Which bones protect what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(XR, { label: ['BONES', 'skeleton table'], prompt: ['Tap to try the skeleton table', 'Tap to look at today\u2019s skeleton table'], spot: [51, 300, 1180, 4, true, 2], key: 'skeleton', pre: 'xr', hint: 'Near here there is a table with a light box for looking at X-rays. Which bones protect what?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#5a6a7a', -15, -36, 30, 22);
+        rect(c, '#1a2a4a', -13, -34, 26, 18);
+        nib(c, '#e8f0ff', 0.9);
+        c.beginPath(); c.arc(0, -30, 2.6, 0, TAU); c.moveTo(0, -27); c.lineTo(0, -19); c.stroke();
+        for (var i = 0; i < 3; i++) { pen(c, -0.5, -25.5 + i * 2); c.lineTo(-4, -24 + i * 2); c.moveTo(0.5, -25.5 + i * 2); c.lineTo(4, -24 + i * 2); c.stroke(); }
+      }] });
 })(window.GG = window.GG || {});

@@ -251,14 +251,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a map of the world propped up on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#c8a070', -15, -36, 30, 21); rect(c, '#4a90c8', -13, -34, 26, 17);
-        c.fillStyle = '#7aae6a'; oval(c, -7, -28, 4, 3); oval(c, -5, -21, 2, 3); oval(c, 2, -28, 3, 2.5); oval(c, 3, -22, 2.4, 3); oval(c, 9, -21, 2.4, 1.6);
-        c.fillStyle = '#e8f4ff'; c.fillRect(-13, -34, 26, 1.6); c.fillRect(-13, -18.6, 26, 1.6);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('fv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now();
@@ -283,5 +275,10 @@
     run: 'Across the world\u2026', more: 'And a question about the oceans:',
     at: 'the ocean map'
   });
-  GG.tableBase(FV, { label: ['WAVES', 'ocean map'], prompt: ['Tap to find the five oceans', 'Tap to look at today\u2019s ocean cards'], spot: [98, -1180, -300, 5, true, 2], key: 'oceans', pre: 'fv', hint: 'Near here there is a little table with a map of the world. Which ocean is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FV, { label: ['WAVES', 'ocean map'], prompt: ['Tap to find the five oceans', 'Tap to look at today\u2019s ocean cards'], spot: [98, -1180, -300, 5, true, 2], key: 'oceans', pre: 'fv', hint: 'Near here there is a little table with a map of the world. Which ocean is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#c8a070', -15, -36, 30, 21); rect(c, '#4a90c8', -13, -34, 26, 17);
+        c.fillStyle = '#7aae6a'; oval(c, -7, -28, 4, 3); oval(c, -5, -21, 2, 3); oval(c, 2, -28, 3, 2.5); oval(c, 3, -22, 2.4, 3); oval(c, 9, -21, 2.4, 1.6);
+        c.fillStyle = '#e8f4ff'; c.fillRect(-13, -34, 26, 1.6); c.fillRect(-13, -18.6, 26, 1.6);
+      }] });
 })(window.GG = window.GG || {});

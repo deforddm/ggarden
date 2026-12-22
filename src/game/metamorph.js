@@ -293,17 +293,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a big green leaf on a stand, with a caterpillar crawling up it and an orange butterfly at the tip. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#5a8a3a'; c.beginPath(); c.moveTo(-17, -20); c.quadraticCurveTo(-16, -44, 17, -42); c.quadraticCurveTo(16, -20, -17, -20); c.fill();
-        GG.dr.nib(c, '#3a5a22', 0.9); GG.dr.sline(c, -15, -22, 14, -40);
-        c.fillStyle = '#9fd26a'; for (var i = 0; i < 4; i++) { c.beginPath(); c.arc(-11 + i * 3.2, -26 - i * 0.6, 1.9, 0, TAU); c.fill(); }
-        c.fillStyle = '#f08a2a'; c.beginPath(); c.ellipse(4, -37, 5, 3.4, -0.5, 0, TAU); c.ellipse(10, -37, 5, 3.4, 0.5, 0, TAU); c.fill();
-        c.fillStyle = '#2a2a2a'; c.fillRect(6.4, -41, 1.3, 7);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'mm-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(MM, {
     key: 'metamorph', pre: 'mm', per: PER_DAY, order: order, qs: QS, facts: GG.METAMORPH_FACTS, next: 'nextCard',
@@ -311,5 +300,12 @@
     run: 'Watch it grow up\u2026', more: 'And a question about how insects grow:',
     at: 'the insect stages board'
   });
-  GG.tableBase(MM, { label: ['STAGES', 'insect stages board'], prompt: ['Tap to find out how each insect grows up', 'Tap to look at today\u2019s insect stages cards'], spot: [109, 1180, -300, 5, true, 2], key: 'metamorph', pre: 'mm', hint: 'Near here there is a little board with pictures of an insect growing up. Which kind of metamorphosis is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MM, { label: ['STAGES', 'insect stages board'], prompt: ['Tap to find out how each insect grows up', 'Tap to look at today\u2019s insect stages cards'], spot: [109, 1180, -300, 5, true, 2], key: 'metamorph', pre: 'mm', hint: 'Near here there is a little board with pictures of an insect growing up. Which kind of metamorphosis is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#5a8a3a'; c.beginPath(); c.moveTo(-17, -20); c.quadraticCurveTo(-16, -44, 17, -42); c.quadraticCurveTo(16, -20, -17, -20); c.fill();
+        GG.dr.nib(c, '#3a5a22', 0.9); GG.dr.sline(c, -15, -22, 14, -40);
+        c.fillStyle = '#9fd26a'; for (var i = 0; i < 4; i++) { c.beginPath(); c.arc(-11 + i * 3.2, -26 - i * 0.6, 1.9, 0, TAU); c.fill(); }
+        c.fillStyle = '#f08a2a'; c.beginPath(); c.ellipse(4, -37, 5, 3.4, -0.5, 0, TAU); c.ellipse(10, -37, 5, 3.4, 0.5, 0, TAU); c.fill();
+        c.fillStyle = '#2a2a2a'; c.fillRect(6.4, -41, 1.3, 7);
+      }], draw: ['mm-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

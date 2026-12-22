@@ -134,19 +134,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with an ice cube on a saucer, a glass of water and a rusty nail, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        /* a saucer with an ice cube, a glass of water, a jar with a nail */
-        c.fillStyle = '#e8eef4'; ell(c, -13, -15, 7, 2);
-        rect(c, '#bfe4f4', -16, -21, 6, 6);
-        rect(c, 'rgba(255,255,255,0.7)', -15, -20, 2, 2);
-        rect(c, 'rgba(200,230,250,0.75)', -3, -26, 7, 12);
-        rect(c, 'rgba(90,150,210,0.55)', -3, -21, 7, 7);
-        rect(c, 'rgba(220,230,220,0.7)', 9, -24, 8, 10);
-        rect(c, '#a0522d', 12.3, -23, 1.6, 8);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('cn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -203,7 +190,7 @@
         if (done) { var ok = G[o2.id] === (o2.rev ? 'yes' : 'no'); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 56, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(CN, {
     key: 'changes', pre: 'cn', per: PER_DAY, order: order, qs: QS, facts: GG.CHANGE_FACTS, next: 'nextChange',
@@ -215,7 +202,17 @@
     done: function (n, pay) { return 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the change-back table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(CN, { label: ['TRY', 'change-back table'], prompt: ['Tap to try the change-back table', 'Tap to look at today\u2019s change-back table'], spot: [42, 300, -1180, 3, true, 2], key: 'changes', pre: 'cn', hint: 'Near here there is a table of things that change. Can they change back?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CN, { label: ['TRY', 'change-back table'], prompt: ['Tap to try the change-back table', 'Tap to look at today\u2019s change-back table'], spot: [42, 300, -1180, 3, true, 2], key: 'changes', pre: 'cn', hint: 'Near here there is a table of things that change. Can they change back?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        /* a saucer with an ice cube, a glass of water, a jar with a nail */
+        c.fillStyle = '#e8eef4'; ell(c, -13, -15, 7, 2);
+        rect(c, '#bfe4f4', -16, -21, 6, 6);
+        rect(c, 'rgba(255,255,255,0.7)', -15, -20, 2, 2);
+        rect(c, 'rgba(200,230,250,0.75)', -3, -26, 7, 12);
+        rect(c, 'rgba(90,150,210,0.55)', -3, -21, 7, 7);
+        rect(c, 'rgba(220,230,220,0.7)', 9, -24, 8, 10);
+        rect(c, '#a0522d', 12.3, -23, 1.6, 8);
+      }] });
 
   /* where the pictures stand in their panels */
   var PY = 206;

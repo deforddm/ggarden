@@ -289,15 +289,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a bulb, a spring and a small drum. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#f8e070'; circ(c, -10, -24, 5); rect(c, '#8a8a92', -12.5, -19.5, 5, 4);
-        nib(c, '#9a9aa2', 1.2); c.beginPath(); for (var i = 0; i <= 12; i++) { var y = -15 - i * 0.9; if (i) c.lineTo(i % 2 ? 1.5 : -1.5, y); else c.moveTo(0, y); } c.stroke();
-        rect(c, '#d84a4a', 6, -20, 9, 5); c.fillStyle = '#ece4d4'; oval(c, 10.5, -20, 4.5, 1.4);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'en-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(EN, {
     key: 'energy', pre: 'en', per: PER_DAY, order: order, qs: QS, facts: GG.ENERGY_FACTS, next: 'nextCard',
@@ -305,5 +296,10 @@
     run: 'Watch the energy\u2026', more: 'And a question about energy:',
     at: 'the energy table'
   });
-  GG.tableBase(EN, { label: ['SPARK', 'energy forms table'], prompt: ['Tap to sort the kinds of energy', 'Tap to look at today\u2019s energy cards'], spot: [96, -300, -1180, 5, true, 2], key: 'energy', pre: 'en', hint: 'Near here there is a little table with a bulb, a spring and a drum. Which kind of energy is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EN, { label: ['SPARK', 'energy forms table'], prompt: ['Tap to sort the kinds of energy', 'Tap to look at today\u2019s energy cards'], spot: [96, -300, -1180, 5, true, 2], key: 'energy', pre: 'en', hint: 'Near here there is a little table with a bulb, a spring and a drum. Which kind of energy is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#f8e070'; circ(c, -10, -24, 5); rect(c, '#8a8a92', -12.5, -19.5, 5, 4);
+        nib(c, '#9a9aa2', 1.2); c.beginPath(); for (var i = 0; i <= 12; i++) { var y = -15 - i * 0.9; if (i) c.lineTo(i % 2 ? 1.5 : -1.5, y); else c.moveTo(0, y); } c.stroke();
+        rect(c, '#d84a4a', 6, -20, 9, 5); c.fillStyle = '#ece4d4'; oval(c, 10.5, -20, 4.5, 1.4);
+      }], draw: ['en-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

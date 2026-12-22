@@ -184,28 +184,6 @@
     nextBeast: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
     /* a little table with a key on a stand and a magnifying glass, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the key on its stand: a ladybug in a ring on one side, lines of the key on the other */
-        rect(c, '#6e4e30', -1, -20, 2, 7);
-        rect(c, '#f6f2e4', -16, -42, 32, 23);
-        nib(c, '#7a6a50', 1.2); c.beginPath(); c.arc(-8, -31, 6, 0, TAU); c.stroke();
-        nib(c, '#2a2420', 0.5);
-        for (var i = 0; i < 3; i++) { line(c, -11, -33 + i * 2, -12.8, -34 + i * 2.6); line(c, -5, -33 + i * 2, -3.2, -34 + i * 2.6); }
-        c.fillStyle = '#d8402a'; ell(c, -8, -31, 2.8, 3.2);
-        c.fillStyle = '#2a2420'; ell(c, -8, -34.2, 1.6, 1); ell(c, -9.2, -31, 0.6, 0.6); ell(c, -6.8, -30, 0.6, 0.6);
-        c.fillStyle = '#9a8a70'; for (i = 0; i < 5; i++) c.fillRect(1, -38 + i * 3.6, 8 + (i % 2) * 4, 1.2);
-        /* the magnifying glass lying on the table */
-        nib(c, '#7a5a3a', 1.6); line(c, 10, -15.5, 17, -14.5);
-        c.fillStyle = 'rgba(200,230,250,0.8)'; ell(c, 7, -16, 4, 2);
-        nib(c, '#5a5a60', 0.8); c.beginPath(); c.ellipse(7, -16, 4, 2, 0, 0, TAU); c.stroke();
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -397,7 +375,26 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(MK, { label: ['TRY', 'minibeast key'], prompt: ['Tap to try the minibeast key', 'Tap to look at today\u2019s minibeasts'], spot: [35, -300, 1180, 2, true, true], key: 'bugkey', pre: 'mk', hint: 'Near here there is a minibeast key on a table. Can you work out which group each minibeast belongs to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MK, { label: ['TRY', 'minibeast key'], prompt: ['Tap to try the minibeast key', 'Tap to look at today\u2019s minibeasts'], spot: [35, -300, 1180, 2, true, true], key: 'bugkey', pre: 'mk', hint: 'Near here there is a minibeast key on a table. Can you work out which group each minibeast belongs to?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the key on its stand: a ladybug in a ring on one side, lines of the key on the other */
+        rect(c, '#6e4e30', -1, -20, 2, 7);
+        rect(c, '#f6f2e4', -16, -42, 32, 23);
+        nib(c, '#7a6a50', 1.2); c.beginPath(); c.arc(-8, -31, 6, 0, TAU); c.stroke();
+        nib(c, '#2a2420', 0.5);
+        for (var i = 0; i < 3; i++) { line(c, -11, -33 + i * 2, -12.8, -34 + i * 2.6); line(c, -5, -33 + i * 2, -3.2, -34 + i * 2.6); }
+        c.fillStyle = '#d8402a'; ell(c, -8, -31, 2.8, 3.2);
+        c.fillStyle = '#2a2420'; ell(c, -8, -34.2, 1.6, 1); ell(c, -9.2, -31, 0.6, 0.6); ell(c, -6.8, -30, 0.6, 0.6);
+        c.fillStyle = '#9a8a70'; for (i = 0; i < 5; i++) c.fillRect(1, -38 + i * 3.6, 8 + (i % 2) * 4, 1.2);
+        /* the magnifying glass lying on the table */
+        nib(c, '#7a5a3a', 1.6); line(c, 10, -15.5, 17, -14.5);
+        c.fillStyle = 'rgba(200,230,250,0.8)'; ell(c, 7, -16, 4, 2);
+        nib(c, '#5a5a60', 0.8); c.beginPath(); c.ellipse(7, -16, 4, 2, 0, 0, TAU); c.stroke();
+      }] });
 
   /* ---------- the drawings: seen from above, except the snail, slug and worm ---------- */
   /* a pair of jointed legs, one each side of a body at (x, y): out by dx, then bent */

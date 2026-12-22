@@ -162,26 +162,6 @@
     rightGuess: rightGuess, order: order, through: through, reachAt: reachAt, glowAt: glowAt,
     /* ---------- in the world ---------- */
     /* a little table with a torch, a sheet in a holder and a white screen, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the torch, lying on the table, pointing right */
-        rect(c, '#3a6ad0', -19, -18.5, 9, 4.5);
-        c.fillStyle = '#2a4a98'; pen(c, -10, -18.5); c.lineTo(-7, -19.5); c.lineTo(-7, -13); c.lineTo(-10, -14); shut(c);
-        rect(c, '#fff2b0', -7, -19, 1.2, 5.5);
-        /* the holder with a sheet of paper in it */
-        rect(c, '#6e4e30', -1, -15.5, 6, 1.5);
-        rect(c, '#f4f4f0', 1, -25, 2.2, 10);
-        /* the white screen on its stand */
-        rect(c, '#8a6440', 14, -16, 2, 2);
-        rect(c, '#e8ebf0', 11, -36, 8, 21);
-        rect(c, '#c8ccd4', 17.5, -36, 1.5, 21);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('lt-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -277,7 +257,7 @@
         c.fillStyle = '#4a3a28'; c.fillText(r2.name, done ? tx - 10 : tx, 17, done ? 160 : 174);
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
-    },
+    }
   };
   GG.pickTable(LT, {
     key: 'torch', pre: 'lt', per: 3, order: order, qs: QS, facts: GG.TORCH_FACTS, next: 'nextTry',
@@ -289,7 +269,24 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(LT, { label: ['TRY', 'torch test'], prompt: ['Tap to try the torch test', 'Tap to look at today\u2019s torch tests'], spot: [32, 300, 1180, true, true, true], key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LT, { label: ['TRY', 'torch test'], prompt: ['Tap to try the torch test', 'Tap to look at today\u2019s torch tests'], spot: [32, 300, 1180, true, true, true], key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the torch, lying on the table, pointing right */
+        rect(c, '#3a6ad0', -19, -18.5, 9, 4.5);
+        c.fillStyle = '#2a4a98'; pen(c, -10, -18.5); c.lineTo(-7, -19.5); c.lineTo(-7, -13); c.lineTo(-10, -14); shut(c);
+        rect(c, '#fff2b0', -7, -19, 1.2, 5.5);
+        /* the holder with a sheet of paper in it */
+        rect(c, '#6e4e30', -1, -15.5, 6, 1.5);
+        rect(c, '#f4f4f0', 1, -25, 2.2, 10);
+        /* the white screen on its stand */
+        rect(c, '#8a6440', 14, -16, 2, 2);
+        rect(c, '#e8ebf0', 11, -36, 8, 21);
+        rect(c, '#c8ccd4', 17.5, -36, 1.5, 21);
+      }] });
 
 
 

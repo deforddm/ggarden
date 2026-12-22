@@ -253,17 +253,6 @@
     /* ---------- in the world ---------- */
     /* a little stand with a glass plate leaning at the back and three
        coloured mineral pieces in front. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = 'rgba(190,225,240,0.8)'; c.fillRect(-16, -34, 30, 20);
-        GG.dr.nib(c, 'rgba(100,150,180,0.9)', 1); c.strokeRect(-16, -34, 30, 20);
-        c.fillStyle = '#9a6ad0'; c.fillRect(-15, -20, 7, 6);
-        c.fillStyle = '#f0b850'; GG.dr.poly(c, [-3, -14, -3, -22, 0, -25, 3, -22, 3, -14]);
-        c.fillStyle = '#e8a898'; c.fillRect(7, -19, 8, 5);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'mh-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(MH, {
     key: 'hardness', pre: 'mh', per: PER_DAY, order: order, qs: QS, facts: GG.HARDNESS_FACTS, next: 'nextCard',
@@ -271,5 +260,12 @@
     run: 'Watch the scratch test\u2026', more: 'And a question about how hard minerals are:',
     at: 'the mineral scratch kit'
   });
-  GG.tableBase(MH, { label: ['HARDNESS', 'mineral scratch kit'], prompt: ['Tap to find out how hard each mineral is', 'Tap to look at today\u2019s mineral cards'], spot: [112, -1180, 300, 5, true, 2], key: 'hardness', pre: 'mh', hint: 'Near here there is a little kit for scratch-testing minerals, with a glass plate. Is each mineral soft, medium or hard?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MH, { label: ['HARDNESS', 'mineral scratch kit'], prompt: ['Tap to find out how hard each mineral is', 'Tap to look at today\u2019s mineral cards'], spot: [112, -1180, 300, 5, true, 2], key: 'hardness', pre: 'mh', hint: 'Near here there is a little kit for scratch-testing minerals, with a glass plate. Is each mineral soft, medium or hard?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = 'rgba(190,225,240,0.8)'; c.fillRect(-16, -34, 30, 20);
+        GG.dr.nib(c, 'rgba(100,150,180,0.9)', 1); c.strokeRect(-16, -34, 30, 20);
+        c.fillStyle = '#9a6ad0'; c.fillRect(-15, -20, 7, 6);
+        c.fillStyle = '#f0b850'; GG.dr.poly(c, [-3, -14, -3, -22, 0, -25, 3, -22, 3, -14]);
+        c.fillStyle = '#e8a898'; c.fillRect(7, -19, 8, 5);
+      }], draw: ['mh-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

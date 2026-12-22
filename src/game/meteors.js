@@ -243,8 +243,14 @@
     /* ---------- in the world ---------- */
     /* a dark, pitted rock on a little cushion under a glass dome, on a
        stand, with a gold streak on its sign. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(ME, {
+    key: 'meteors', pre: 'me', per: PER_DAY, order: order, qs: QS, facts: GG.SPACE_ROCK_FACTS, next: 'nextCard',
+    intro: 'A space rock has a different name in each place: in space it is a meteoroid, burning up in the air it is a meteor, and on the ground it is a meteorite.', q: 'Is it a meteoroid, a meteor or a meteorite?',
+    run: 'Watch the space rock\u2026', more: 'And a question about space rocks:',
+    at: 'the space rock dome'
+  });
+  GG.tableBase(ME, { label: ['METEORS', 'space rock dome'], prompt: ['Tap to find out where each space rock is', 'Tap to look at today\u2019s space rock cards'], spot: [123, 1180, 300, 5, true, 2], key: 'meteors', pre: 'me', hint: 'Near here there is a space rock dome. Is each card a meteoroid, a meteor or a meteorite?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#8a2e3a'; c.beginPath(); c.ellipse(0, -16, 12, 3.4, 0, 0, TAU); c.fill();
         c.fillStyle = '#3a322c'; c.beginPath(); c.moveTo(-8, -18); c.lineTo(-7, -25); c.lineTo(-1, -29); c.lineTo(6, -27); c.lineTo(9, -21); c.lineTo(6, -17); c.closePath(); c.fill();
@@ -253,15 +259,5 @@
         GG.dr.nib(c, 'rgba(230,245,255,0.85)', 1.4); c.beginPath(); c.moveTo(-13, -15); c.lineTo(-13, -32); c.arc(0, -32, 13, Math.PI, 0); c.lineTo(13, -15); c.stroke();
         GG.dr.nib(c, 'rgba(255,255,255,0.9)', 1.2); c.beginPath(); c.arc(0, -32, 9, Math.PI * 1.1, Math.PI * 1.4); c.stroke();
         c.lineCap = 'round'; GG.dr.nib(c, '#f0b030', 2.2); GG.dr.sline(c, 8, -47, 18, -40); c.fillStyle = '#fff2b0'; c.beginPath(); c.arc(8, -47, 2.2, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'me-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(ME, {
-    key: 'meteors', pre: 'me', per: PER_DAY, order: order, qs: QS, facts: GG.SPACE_ROCK_FACTS, next: 'nextCard',
-    intro: 'A space rock has a different name in each place: in space it is a meteoroid, burning up in the air it is a meteor, and on the ground it is a meteorite.', q: 'Is it a meteoroid, a meteor or a meteorite?',
-    run: 'Watch the space rock\u2026', more: 'And a question about space rocks:',
-    at: 'the space rock dome'
-  });
-  GG.tableBase(ME, { label: ['METEORS', 'space rock dome'], prompt: ['Tap to find out where each space rock is', 'Tap to look at today\u2019s space rock cards'], spot: [123, 1180, 300, 5, true, 2], key: 'meteors', pre: 'me', hint: 'Near here there is a space rock dome. Is each card a meteoroid, a meteor or a meteorite?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['me-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

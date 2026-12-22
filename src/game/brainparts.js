@@ -337,17 +337,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a pink brain model on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#d88a96'; c.fillRect(1, -20, 4, 7);
-        c.fillStyle = '#c8708a'; c.beginPath(); c.ellipse(8, -19, 6, 4, 0.15, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#f0a8b4'; c.beginPath(); c.ellipse(0, -27, 15, 10, 0, 0, Math.PI * 2); c.fill();
-        GG.dr.nib(c, '#c8707e', 1.2); c.stroke();
-        c.beginPath(); c.moveTo(-9, -28); c.quadraticCurveTo(-5, -33, -1, -29); c.moveTo(2, -30); c.quadraticCurveTo(6, -24, 10, -29); c.moveTo(-6, -22); c.quadraticCurveTo(0, -25, 4, -22); c.stroke();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'bs-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(BS, {
     key: 'brainparts', pre: 'bs', per: PER_DAY, order: order, qs: QS, facts: GG.BRAIN_PART_FACTS, next: 'nextCard',
@@ -355,5 +344,12 @@
     run: 'Watch the brain\u2026', more: 'And a question about the brain:',
     at: 'the brain model'
   });
-  GG.tableBase(BS, { label: ['BRAIN', 'brain model'], prompt: ['Tap to find which part of the brain does each thing', 'Tap to look at today\u2019s brain cards'], spot: [129, 1180, 300, 5, true, 2], key: 'brainparts', pre: 'bs', hint: 'Near here there is a brain model. Which part of the brain does each thing on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BS, { label: ['BRAIN', 'brain model'], prompt: ['Tap to find which part of the brain does each thing', 'Tap to look at today\u2019s brain cards'], spot: [129, 1180, 300, 5, true, 2], key: 'brainparts', pre: 'bs', hint: 'Near here there is a brain model. Which part of the brain does each thing on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#d88a96'; c.fillRect(1, -20, 4, 7);
+        c.fillStyle = '#c8708a'; c.beginPath(); c.ellipse(8, -19, 6, 4, 0.15, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f0a8b4'; c.beginPath(); c.ellipse(0, -27, 15, 10, 0, 0, Math.PI * 2); c.fill();
+        GG.dr.nib(c, '#c8707e', 1.2); c.stroke();
+        c.beginPath(); c.moveTo(-9, -28); c.quadraticCurveTo(-5, -33, -1, -29); c.moveTo(2, -30); c.quadraticCurveTo(6, -24, 10, -29); c.moveTo(-6, -22); c.quadraticCurveTo(0, -25, 4, -22); c.stroke();
+      }], draw: ['bs-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

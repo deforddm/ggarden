@@ -146,22 +146,6 @@
 
     /* ---------- in the world ---------- */
     /* a little table with a white dish of peppery water and a pepper pot, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 42, 46, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
-        rect(c, '#a87c50', -20, -17, 40, 4);
-        rect(c, '#c49a68', -20, -17, 40, 1.5);
-        /* the dish */
-        c.fillStyle = '#d8dee4'; ell(c, -2, -18.5, 14, 4.6);
-        c.fillStyle = '#ffffff'; ell(c, -2, -20, 14, 4.6);
-        c.fillStyle = '#a8d4ec'; ell(c, -2, -20, 11.5, 3.4);
-        c.fillStyle = '#3a3430';
-        for (var k = 0; k < 14; k++) { var a = k * 2.4, d = (k % 5 + 1) * 1.9; c.fillRect(-2 + Math.cos(a) * d - 0.4, -20 + Math.sin(a) * d * 0.3 - 0.4, 0.8, 0.8); }
-        /* the pepper pot */
-        rect(c, '#3a3a40', 11, -28, 6, 10); rect(c, '#9aa0a8', 10.5, -31, 7, 3.5);
-      });
-    },
     drawEntry: GG.entryFn(26, 42, 52, 46, 0, 46),
     draw: function () {
       var v = this.v, cv = GG.$('pp-stage');
@@ -272,7 +256,7 @@
           c.beginPath(); c.ellipse(DX + 107, DY + 18, 20 + 120 * act, 6 + 40 * act, 0, 0, TAU); c.stroke();
         }
       }
-    },
+    }
   };
   GG.pickTable(PP, {
     key: 'pepper', pre: 'pp', per: 4, order: order, qs: QS, facts: GG.PEPPER_FACTS, next: 'nextTry',
@@ -284,6 +268,19 @@
     done: function (n, pay) { return 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(PP, { label: ['DIP', 'pepper dish'], prompt: ['Tap to try the pepper dish', 'Tap to look at today\u2019s pepper dish tries'], spot: [25, -1180, 300, false, false], key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PP, { label: ['DIP', 'pepper dish'], prompt: ['Tap to try the pepper dish', 'Tap to look at today\u2019s pepper dish tries'], spot: [25, -1180, 300, false, false], key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [42, 46, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
+        rect(c, '#a87c50', -20, -17, 40, 4);
+        rect(c, '#c49a68', -20, -17, 40, 1.5);
+        /* the dish */
+        c.fillStyle = '#d8dee4'; ell(c, -2, -18.5, 14, 4.6);
+        c.fillStyle = '#ffffff'; ell(c, -2, -20, 14, 4.6);
+        c.fillStyle = '#a8d4ec'; ell(c, -2, -20, 11.5, 3.4);
+        c.fillStyle = '#3a3430';
+        for (var k = 0; k < 14; k++) { var a = k * 2.4, d = (k % 5 + 1) * 1.9; c.fillRect(-2 + Math.cos(a) * d - 0.4, -20 + Math.sin(a) * d * 0.3 - 0.4, 0.8, 0.8); }
+        /* the pepper pot */
+        rect(c, '#3a3a40', 11, -28, 6, 10); rect(c, '#9aa0a8', 10.5, -31, 7, 3.5);
+      }] });
   void PP;
 })(window.GG = window.GG || {});

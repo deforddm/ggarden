@@ -233,17 +233,6 @@
     /* ---------- in the world ---------- */
     /* a little dish of blue water on a stand with a striped post in it,
        and a pale Moon on a wire above. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#3a8ac8'; c.fillRect(-16, -20, 32, 6);
-        c.fillStyle = '#f2eee4'; c.fillRect(-2, -40, 4, 26);
-        c.fillStyle = '#c84a3a'; c.fillRect(-2, -36, 4, 3); c.fillRect(-2, -29, 4, 3); c.fillRect(-2, -22, 4, 3);
-        GG.dr.nib(c, '#5a5a62', 1); GG.dr.sline(c, 10, -20, 10, -38);
-        c.fillStyle = '#e8e6da'; c.beginPath(); c.arc(10, -41, 5, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'tg-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(TG, {
     key: 'tides', pre: 'tg', per: PER_DAY, order: order, qs: QS, facts: GG.TIDE_FACTS, next: 'nextCard',
@@ -251,5 +240,12 @@
     run: 'Watch the water\u2026', more: 'And a question about tides:',
     at: 'the tide post'
   });
-  GG.tableBase(TG, { label: ['TIDES', 'tide post'], prompt: ['Tap to find out which tide each card brings', 'Tap to look at today\u2019s tide cards'], spot: [114, -300, -1180, 5, true, 2], key: 'tides', pre: 'tg', hint: 'Near here there is a little tide post in a dish of water. Does each card bring a spring tide or a neap tide?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(TG, { label: ['TIDES', 'tide post'], prompt: ['Tap to find out which tide each card brings', 'Tap to look at today\u2019s tide cards'], spot: [114, -300, -1180, 5, true, 2], key: 'tides', pre: 'tg', hint: 'Near here there is a little tide post in a dish of water. Does each card bring a spring tide or a neap tide?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#3a8ac8'; c.fillRect(-16, -20, 32, 6);
+        c.fillStyle = '#f2eee4'; c.fillRect(-2, -40, 4, 26);
+        c.fillStyle = '#c84a3a'; c.fillRect(-2, -36, 4, 3); c.fillRect(-2, -29, 4, 3); c.fillRect(-2, -22, 4, 3);
+        GG.dr.nib(c, '#5a5a62', 1); GG.dr.sline(c, 10, -20, 10, -38);
+        c.fillStyle = '#e8e6da'; c.beginPath(); c.arc(10, -41, 5, 0, TAU); c.fill();
+      }], draw: ['tg-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

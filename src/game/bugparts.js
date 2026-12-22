@@ -261,8 +261,14 @@
     /* ---------- in the world ---------- */
     /* a wooden insect on a stand, its head, thorax and abdomen painted in
        three colours. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(BP, {
+    key: 'bugparts', pre: 'bp', per: PER_DAY, order: order, qs: QS, facts: GG.INSECT_PART_FACTS, next: 'nextCard',
+    intro: 'An insect\u2019s body has three main parts: the head at the front, the thorax in the middle and the abdomen at the back.', q: 'Is it on the head, the thorax or the abdomen?',
+    run: 'Watch the insect\u2026', more: 'And a question about insects:',
+    at: 'the insect model'
+  });
+  GG.tableBase(BP, { label: ['BUG BODY', 'insect model'], prompt: ['Tap to find which part of an insect each card is on', 'Tap to look at today\u2019s insect part cards'], spot: [127, 1180, -300, 5, true, 2], key: 'bugparts', pre: 'bp', hint: 'Near here there is an insect model. Is each card on the head, the thorax or the abdomen?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         GG.dr.nib(c, '#5a4a3a', 1.6); c.lineCap = 'round';
         GG.dr.sline(c, -2, -22, -6, -16); GG.dr.sline(c, 2, -22, 3, -16); GG.dr.sline(c, 5, -22, 9, -16);
@@ -271,15 +277,5 @@
         c.fillStyle = '#5a8ac8'; c.beginPath(); c.arc(11, -29, 4.5, 0, Math.PI * 2); c.fill();
         GG.dr.nib(c, '#5a4a3a', 1.2); c.beginPath(); c.moveTo(13, -33); c.quadraticCurveTo(16, -40, 21, -41); c.stroke();
         c.beginPath(); c.moveTo(11, -33); c.quadraticCurveTo(12, -41, 16, -44); c.stroke();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'bp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(BP, {
-    key: 'bugparts', pre: 'bp', per: PER_DAY, order: order, qs: QS, facts: GG.INSECT_PART_FACTS, next: 'nextCard',
-    intro: 'An insect\u2019s body has three main parts: the head at the front, the thorax in the middle and the abdomen at the back.', q: 'Is it on the head, the thorax or the abdomen?',
-    run: 'Watch the insect\u2026', more: 'And a question about insects:',
-    at: 'the insect model'
-  });
-  GG.tableBase(BP, { label: ['BUG BODY', 'insect model'], prompt: ['Tap to find which part of an insect each card is on', 'Tap to look at today\u2019s insect part cards'], spot: [127, 1180, -300, 5, true, 2], key: 'bugparts', pre: 'bp', hint: 'Near here there is an insect model. Is each card on the head, the thorax or the abdomen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['bp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

@@ -303,16 +303,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a sand dune under a hot sun. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#ffd34a'; circ(c, 9, -33, 4.5);
-        c.fillStyle = '#e8c47a'; c.beginPath(); c.moveTo(-16, -16); c.quadraticCurveTo(-4, -34, 4, -26); c.quadraticCurveTo(10, -20, 16, -16); c.closePath(); c.fill();
-        c.fillStyle = '#d4a85a'; c.beginPath(); c.moveTo(-4, -16); c.quadraticCurveTo(2, -26, 4, -26); c.quadraticCurveTo(10, -20, 16, -16); c.closePath(); c.fill();
-        GG.dr.nib(c, '#c89848', 0.8); GG.dr.sline(c, -10, -19, -4, -20); GG.dr.sline(c, -7, -17, -1, -18);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ds-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(DS, {
     key: 'deserts', pre: 'ds', per: PER_DAY, order: order, qs: QS, facts: GG.DESERT_FACTS, next: 'nextCard',
@@ -320,5 +310,11 @@
     run: 'Watch the desert\u2026', more: 'And a question about deserts:',
     at: 'the desert model'
   });
-  GG.tableBase(DS, { label: ['DESERT', 'desert model'], prompt: ['Tap to find out which kind of desert', 'Tap to look at today\u2019s desert cards'], spot: [105, 1180, 300, 5, true, 2], key: 'deserts', pre: 'ds', hint: 'Near here there is a little model of a desert, with a sand dune under a hot sun. Which kind of desert is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(DS, { label: ['DESERT', 'desert model'], prompt: ['Tap to find out which kind of desert', 'Tap to look at today\u2019s desert cards'], spot: [105, 1180, 300, 5, true, 2], key: 'deserts', pre: 'ds', hint: 'Near here there is a little model of a desert, with a sand dune under a hot sun. Which kind of desert is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#ffd34a'; circ(c, 9, -33, 4.5);
+        c.fillStyle = '#e8c47a'; c.beginPath(); c.moveTo(-16, -16); c.quadraticCurveTo(-4, -34, 4, -26); c.quadraticCurveTo(10, -20, 16, -16); c.closePath(); c.fill();
+        c.fillStyle = '#d4a85a'; c.beginPath(); c.moveTo(-4, -16); c.quadraticCurveTo(2, -26, 4, -26); c.quadraticCurveTo(10, -20, 16, -16); c.closePath(); c.fill();
+        GG.dr.nib(c, '#c89848', 0.8); GG.dr.sline(c, -10, -19, -4, -20); GG.dr.sline(c, -7, -17, -1, -18);
+      }], draw: ['ds-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

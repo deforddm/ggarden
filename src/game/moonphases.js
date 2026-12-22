@@ -295,18 +295,6 @@
     /* ---------- in the world ---------- */
     /* a little dark blue board on a stand with a crescent, a half and a
        full Moon in a row. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#6a4a2a'; c.fillRect(-2, -18, 4, 6);
-        c.fillStyle = '#26305a'; c.fillRect(-20, -40, 40, 23);
-        c.fillStyle = '#8a6440'; c.fillRect(-20, -41, 40, 2); c.fillRect(-20, -18, 40, 2);
-        phase(c, -12, -29, 5, 0.25, 1);
-        phase(c, 0, -29, 5, 0.5, 1);
-        phase(c, 12, -29, 5, 1, 1);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'mp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(MP, {
     key: 'moonphases', pre: 'mp', per: PER_DAY, order: order, qs: QS, facts: GG.MOONPHASE_FACTS, next: 'nextCard',
@@ -314,5 +302,13 @@
     run: 'Watch from far above\u2026', more: 'And a question about the Moon\u2019s phases:',
     at: 'the moon phase board'
   });
-  GG.tableBase(MP, { label: ['PHASES', 'moon phase board'], prompt: ['Tap to find out which phase of the Moon', 'Tap to look at today\u2019s moon phase cards'], spot: [111, 1180, 300, 5, true, 2], key: 'moonphases', pre: 'mp', hint: 'Near here there is a little board with pictures of the Moon\u2019s shapes. Which phase of the Moon is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MP, { label: ['PHASES', 'moon phase board'], prompt: ['Tap to find out which phase of the Moon', 'Tap to look at today\u2019s moon phase cards'], spot: [111, 1180, 300, 5, true, 2], key: 'moonphases', pre: 'mp', hint: 'Near here there is a little board with pictures of the Moon\u2019s shapes. Which phase of the Moon is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#6a4a2a'; c.fillRect(-2, -18, 4, 6);
+        c.fillStyle = '#26305a'; c.fillRect(-20, -40, 40, 23);
+        c.fillStyle = '#8a6440'; c.fillRect(-20, -41, 40, 2); c.fillRect(-20, -18, 40, 2);
+        phase(c, -12, -29, 5, 0.25, 1);
+        phase(c, 0, -29, 5, 0.5, 1);
+        phase(c, 12, -29, 5, 1, 1);
+      }], draw: ['mp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

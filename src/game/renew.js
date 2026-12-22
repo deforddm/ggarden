@@ -306,15 +306,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a solar panel, a toy wind turbine and a lump of coal on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#2a4a8a'; poly(c, [-20, -15, -9, -15, -11, -22, -18, -22]);
-        nib(c, '#e8ecf0', 1.2); sline(c, 0, -15, 0, -27);
-        c.fillStyle = '#f8fafc'; for (var i = 0; i < 3; i++) { var b = i * TAU / 3 - 0.3; poly(c, [0, -27, Math.cos(b) * 7 - Math.sin(b) * 0.8, -27 + Math.sin(b) * 7 + Math.cos(b) * 0.8, Math.cos(b) * 7 + Math.sin(b) * 0.8, -27 + Math.sin(b) * 7 - Math.cos(b) * 0.8]); }
-        c.fillStyle = '#1e1e24'; circ(c, 14, -17.5, 3); circ(c, 17, -18.5, 2.5);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('rn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -340,5 +331,11 @@
     run: 'Watch how much is left\u2026', more: 'And a question about energy:',
     at: 'the energy sources'
   });
-  GG.tableBase(RN, { label: ['ENERGY', 'energy sources'], prompt: ['Tap to sort the energy sources', 'Tap to look at today\u2019s energy sources'], spot: [87, 1180, 300, 5, true, 2], key: 'renew', pre: 'rn', hint: 'Near here there is a table of energy sources. Which ones will nature keep making?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RN, { label: ['ENERGY', 'energy sources'], prompt: ['Tap to sort the energy sources', 'Tap to look at today\u2019s energy sources'], spot: [87, 1180, 300, 5, true, 2], key: 'renew', pre: 'rn', hint: 'Near here there is a table of energy sources. Which ones will nature keep making?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#2a4a8a'; poly(c, [-20, -15, -9, -15, -11, -22, -18, -22]);
+        nib(c, '#e8ecf0', 1.2); sline(c, 0, -15, 0, -27);
+        c.fillStyle = '#f8fafc'; for (var i = 0; i < 3; i++) { var b = i * TAU / 3 - 0.3; poly(c, [0, -27, Math.cos(b) * 7 - Math.sin(b) * 0.8, -27 + Math.sin(b) * 7 + Math.cos(b) * 0.8, Math.cos(b) * 7 + Math.sin(b) * 0.8, -27 + Math.sin(b) * 7 - Math.cos(b) * 0.8]); }
+        c.fillStyle = '#1e1e24'; circ(c, 14, -17.5, 3); circ(c, 17, -18.5, 2.5);
+      }] });
 })(window.GG = window.GG || {});

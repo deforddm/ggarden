@@ -156,21 +156,6 @@
     order: order, slotX: slotX, stripX: stripX, radius: radius,
     /* ---------- in the world ---------- */
     /* a table with a little Sun and a row of planets on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 30, 36, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#3a3a5a', -22, -14, 44, 5);
-        rect(c, '#2a2a44', -22, -10, 44, 1.5);
-        c.fillStyle = '#f0b030'; ell(c, -17, -19, 6, 6);
-        c.fillStyle = '#ffd860'; ell(c, -18, -20, 3.5, 3.5);
-        var xs = [-9, -5.5, -1.5, 2.5, 8.5, 15, 20], rs = [1, 1.4, 1.5, 1.1, 3.2, 2.8, 2], ids = [0, 1, 2, 3, 4, 5, 7];
-        for (var i = 0; i < xs.length; i++) {
-          rect(c, '#6a5a40', xs[i] - 0.4, -17, 0.8, 3);
-          c.fillStyle = PLANETS[ids[i]].col; ell(c, xs[i], -17 - rs[i], rs[i], rs[i]);
-        }
-      });
-    },
 
     draw: function () {
       var v = this.v, cv = GG.$('pl-stage');
@@ -246,7 +231,7 @@
         c.fillText(P.name + ': ' + PLACE[P.at - 1] + ' from the Sun, ' + kind + '.', 300, 360, 548);
         c.fillText(P.au < 1 ? 'Closer to the Sun than the Earth is.' : 'About ' + farOf(P) + ' as far from the Sun as the Earth.', 300, 381, 548);
       }
-    },
+    }
   };
   GG.pickTable(PL, {
     key: 'planets', pre: 'pl', per: PER_DAY, order: order, qs: QS, facts: GG.PLANET_FACTS, next: 'nextPlanet',
@@ -261,7 +246,19 @@
     done: function (n, pay) { return 'That is all four planets for today. You put ' + n + ' of 4 in the right place. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the planet line-up: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(PL, { label: ['ORDER', 'planet line-up'], prompt: ['Tap to try the planet line-up', 'Tap to look at today\u2019s planet line-up'], spot: [44, 1180, -300, 3, true, 2], key: 'planets', pre: 'pl', hint: 'Near here there is a model of the solar system. Can you put the planets in order?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PL, { label: ['ORDER', 'planet line-up'], prompt: ['Tap to try the planet line-up', 'Tap to look at today\u2019s planet line-up'], spot: [44, 1180, -300, 3, true, 2], key: 'planets', pre: 'pl', hint: 'Near here there is a model of the solar system. Can you put the planets in order?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [30, 36, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#3a3a5a', -22, -14, 44, 5);
+        rect(c, '#2a2a44', -22, -10, 44, 1.5);
+        c.fillStyle = '#f0b030'; ell(c, -17, -19, 6, 6);
+        c.fillStyle = '#ffd860'; ell(c, -18, -20, 3.5, 3.5);
+        var xs = [-9, -5.5, -1.5, 2.5, 8.5, 15, 20], rs = [1, 1.4, 1.5, 1.1, 3.2, 2.8, 2], ids = [0, 1, 2, 3, 4, 5, 7];
+        for (var i = 0; i < xs.length; i++) {
+          rect(c, '#6a5a40', xs[i] - 0.4, -17, 0.8, 3);
+          c.fillStyle = PLANETS[ids[i]].col; ell(c, xs[i], -17 - rs[i], rs[i], rs[i]);
+        }
+      }] });
 
   /* how many times as far out as the Earth, in words */
   function farOf(P) {

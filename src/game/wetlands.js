@@ -302,8 +302,14 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a tiny pond and its cattails. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(WT, {
+    key: 'wetlands', pre: 'wt', per: PER_DAY, order: order, qs: QS, facts: GG.WETLAND_FACTS, next: 'nextCard',
+    intro: 'Marshes, swamps, bogs and fens are four kinds of wetland.', q: 'Which kind of wetland is it?',
+    run: 'Watch the wetland\u2026', more: 'And a question about wetlands:',
+    at: 'the wetland model'
+  });
+  GG.tableBase(WT, { label: ['WETLAND', 'wetland model'], prompt: ['Tap to find out which kind of wetland', 'Tap to look at today\u2019s wetland cards'], spot: [102, -300, -1180, 5, true, 2], key: 'wetlands', pre: 'wt', hint: 'Near here there is a little model of a wetland, with a tiny pond and cattails. Which kind of wetland is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#4a7a9a'; oval(c, 0, -17, 15, 4);
         c.fillStyle = '#4a9a3a'; circ(c, -4, -17, 2.5); circ(c, 6, -16, 2);
@@ -312,15 +318,5 @@
           GG.dr.nib(c, '#5a8a3a', 1.3); GG.dr.sline(c, x, -16, x + (i - 1.5) * 0.6, -30 + (i % 2) * 3);
           c.fillStyle = '#7a4a2a'; oval(c, x + (i - 1.5) * 0.6, -28 + (i % 2) * 3, 1.6, 3.5);
         }
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'wt-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
-  };
-  GG.pickTable(WT, {
-    key: 'wetlands', pre: 'wt', per: PER_DAY, order: order, qs: QS, facts: GG.WETLAND_FACTS, next: 'nextCard',
-    intro: 'Marshes, swamps, bogs and fens are four kinds of wetland.', q: 'Which kind of wetland is it?',
-    run: 'Watch the wetland\u2026', more: 'And a question about wetlands:',
-    at: 'the wetland model'
-  });
-  GG.tableBase(WT, { label: ['WETLAND', 'wetland model'], prompt: ['Tap to find out which kind of wetland', 'Tap to look at today\u2019s wetland cards'], spot: [102, -300, -1180, 5, true, 2], key: 'wetlands', pre: 'wt', hint: 'Near here there is a little model of a wetland, with a tiny pond and cattails. Which kind of wetland is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['wt-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

@@ -249,18 +249,6 @@
     /* ---------- in the world ---------- */
     /* a little open wooden box on a stand with three scenes in it: snowy
        tundra, a pointy evergreen and tall grass. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#7a5434'; c.fillRect(-19, -40, 38, 26);
-        c.fillStyle = '#e6eef4'; c.fillRect(-17, -38, 11, 22); c.fillStyle = '#d8ecf6'; c.fillRect(-6, -38, 12, 22); c.fillStyle = '#dceff8'; c.fillRect(6, -38, 11, 22);
-        c.fillStyle = '#b8b48a'; c.fillRect(-17, -21, 11, 5); c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(-12, -22, 4, 1.4, 0, 0, TAU); c.fill();
-        c.fillStyle = '#5a7a44'; c.fillRect(-6, -19, 12, 3); c.fillStyle = '#2e5a34'; c.beginPath(); c.moveTo(-4, -19); c.lineTo(0, -34); c.lineTo(4, -19); c.closePath(); c.fill();
-        c.fillStyle = '#b8a858'; c.fillRect(6, -19, 11, 3); GG.dr.nib(c, '#7a9a3a', 1.2); for (var i = 0; i < 4; i++) GG.dr.sline(c, 8 + i * 2.6, -19, 9 + i * 2.6, -28 + (i % 2) * 2);
-        GG.dr.nib(c, '#5a3a22', 1.4); c.strokeRect(-19, -40, 38, 26); GG.dr.sline(c, -6, -40, -6, -14); GG.dr.sline(c, 6, -40, 6, -14);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'bi-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(BI, {
     key: 'biomes', pre: 'bi', per: PER_DAY, order: order, qs: QS, facts: GG.BIOME_FACTS, next: 'nextCard',
@@ -268,5 +256,13 @@
     run: 'Watch the biome\u2026', more: 'And a question about biomes:',
     at: 'the biome diorama'
   });
-  GG.tableBase(BI, { label: ['BIOMES', 'biome diorama'], prompt: ['Tap to find out which biome each card is', 'Tap to look at today\u2019s biome cards'], spot: [124, -1180, 300, 5, true, 2], key: 'biomes', pre: 'bi', hint: 'Near here there is a biome diorama. Is each card the tundra, the taiga or a grassland?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BI, { label: ['BIOMES', 'biome diorama'], prompt: ['Tap to find out which biome each card is', 'Tap to look at today\u2019s biome cards'], spot: [124, -1180, 300, 5, true, 2], key: 'biomes', pre: 'bi', hint: 'Near here there is a biome diorama. Is each card the tundra, the taiga or a grassland?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#7a5434'; c.fillRect(-19, -40, 38, 26);
+        c.fillStyle = '#e6eef4'; c.fillRect(-17, -38, 11, 22); c.fillStyle = '#d8ecf6'; c.fillRect(-6, -38, 12, 22); c.fillStyle = '#dceff8'; c.fillRect(6, -38, 11, 22);
+        c.fillStyle = '#b8b48a'; c.fillRect(-17, -21, 11, 5); c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(-12, -22, 4, 1.4, 0, 0, TAU); c.fill();
+        c.fillStyle = '#5a7a44'; c.fillRect(-6, -19, 12, 3); c.fillStyle = '#2e5a34'; c.beginPath(); c.moveTo(-4, -19); c.lineTo(0, -34); c.lineTo(4, -19); c.closePath(); c.fill();
+        c.fillStyle = '#b8a858'; c.fillRect(6, -19, 11, 3); GG.dr.nib(c, '#7a9a3a', 1.2); for (var i = 0; i < 4; i++) GG.dr.sline(c, 8 + i * 2.6, -19, 9 + i * 2.6, -28 + (i % 2) * 2);
+        GG.dr.nib(c, '#5a3a22', 1.4); c.strokeRect(-19, -40, 38, 26); GG.dr.sline(c, -6, -40, -6, -14); GG.dr.sline(c, 6, -40, 6, -14);
+      }], draw: ['bi-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

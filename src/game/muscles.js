@@ -257,18 +257,6 @@
     order: order, answersOf: answersOf,
     /* ---------- in the world ---------- */
     /* a table with a little model arm on it, bent at the elbow, with a red muscle. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        /* (v1.149.1) a stand, and a bigger arm: the upper arm along, the forearm up, the red biceps bulging on top */
-        rect(c, '#8a6440', -16, -18, 32, 4); c.fillRect(-15, -30, 3, 12);
-        c.lineCap = 'round';
-        nib(c, EDGE, 6); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke();
-        nib(c, BONE, 4); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke(); c.lineCap = 'butt';
-        c.fillStyle = '#d8483a'; ell(c, -3, -34, 8, 4.2, 0.05);
-        c.fillStyle = '#f0c8a0'; ell(c, 12, -49, 3.4, 3.4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('mj-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -297,5 +285,14 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the moving model'
   });
-  GG.tableBase(MJ, { label: ['BEND', 'moving model'], prompt: ['Tap to try the moving model', 'Tap to look at today\u2019s moving model'], spot: [76, -1180, 300, 4, true, 2], key: 'muscles', pre: 'mj', hint: 'Near here there is a moving model. Which joint, and which muscle pulls?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MJ, { label: ['BEND', 'moving model'], prompt: ['Tap to try the moving model', 'Tap to look at today\u2019s moving model'], spot: [76, -1180, 300, 4, true, 2], key: 'muscles', pre: 'mj', hint: 'Near here there is a moving model. Which joint, and which muscle pulls?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        /* (v1.149.1) a stand, and a bigger arm: the upper arm along, the forearm up, the red biceps bulging on top */
+        rect(c, '#8a6440', -16, -18, 32, 4); c.fillRect(-15, -30, 3, 12);
+        c.lineCap = 'round';
+        nib(c, EDGE, 6); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke();
+        nib(c, BONE, 4); pen(c, -13, -30); c.lineTo(6, -28); c.lineTo(11, -46); c.stroke(); c.lineCap = 'butt';
+        c.fillStyle = '#d8483a'; ell(c, -3, -34, 8, 4.2, 0.05);
+        c.fillStyle = '#f0c8a0'; ell(c, 12, -49, 3.4, 3.4);
+      }] });
 })(window.GG = window.GG || {});

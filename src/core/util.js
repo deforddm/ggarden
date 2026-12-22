@@ -1277,6 +1277,12 @@
     if (o.label && !T.labelOf) T.labelOf = function () { return o.label.slice(); };
     if (o.prompt && !T.promptOf) T.promptOf = function () { return o.prompt[this.canStart() ? 0 : 1]; };
     if (o.spot && !T.spot) T.spot = function () { return GG.tableSpot.apply(GG, [this].concat(o.spot)); };
+    /* v1.216.1: and, for 125 tables, the little picture of the table in
+       the garden (sprite: what GG.dr.sprite takes after the table, its
+       painting last) and, for 49, the card itself (draw: what
+       GG.dr.cardDraw takes after the table) */
+    if (o.sprite && !T.sprite) T.sprite = function () { return GG.dr.sprite.apply(GG.dr, [this].concat(o.sprite)); };
+    if (o.draw && !T.draw) T.draw = function () { GG.dr.cardDraw.apply(GG.dr, [this].concat(o.draw)); };
     return T;
   };
   /* v1.119.1: the tables where she answers one thing at a time, from a

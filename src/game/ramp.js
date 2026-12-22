@@ -134,26 +134,6 @@
     rightGuess: rightGuess, order: order, carAt: carAt,
     /* ---------- in the world ---------- */
     /* a pile of books with a wooden ramp from it down to a board on the grass, and a little red car, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the board along the grass */
-        rect(c, '#c49a68', -6, -2, 30, 3);
-        /* the books */
-        var B = ['#c0504a', '#4a7ac0', '#e0b040'];
-        for (var i = 0; i < B.length; i++) { rect(c, B[i], -23, -6 - i * 5, 14, 5); rect(c, 'rgba(255,255,255,0.6)', -22, -5 - i * 5, 12, 1); }
-        /* the ramp */
-        nib(c, '#a87c50', 3); c.lineCap = 'round';
-        sline(c, -14, -20, -2, -1);
-        /* the car, part way along the board */
-        rect(c, '#d83a3a', 6, -8, 11, 5); c.fillRect(8, -11, 6, 3);
-        rect(c, '#bfe0f0', 9, -10.5, 4, 2);
-        c.fillStyle = '#2a2a2a'; ell(c, 8.5, -2.5, 1.8, 1.8); ell(c, 14.5, -2.5, 1.8, 1.8);
-        /* the yellow flag */
-        nib(c, '#6a5a44', 0.8); sline(c, 21, -2, 21, -13);
-        c.fillStyle = '#f2c230'; pen(c, 21, -13); c.lineTo(26, -11); c.lineTo(21, -9); shut(c);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('rp-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -222,7 +202,7 @@
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(RP, {
     key: 'ramp', pre: 'rp', per: 3, order: order, qs: QS, facts: GG.RAMP_FACTS, next: 'nextTry',
@@ -234,7 +214,24 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(RP, { label: ['RACE', 'ramp race'], prompt: ['Tap to try the ramp race', 'Tap to look at today\u2019s ramp race tries'], spot: [27, 1180, -300, true, false], key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RP, { label: ['RACE', 'ramp race'], prompt: ['Tap to try the ramp race', 'Tap to look at today\u2019s ramp race tries'], spot: [27, 1180, -300, true, false], key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the board along the grass */
+        rect(c, '#c49a68', -6, -2, 30, 3);
+        /* the books */
+        var B = ['#c0504a', '#4a7ac0', '#e0b040'];
+        for (var i = 0; i < B.length; i++) { rect(c, B[i], -23, -6 - i * 5, 14, 5); rect(c, 'rgba(255,255,255,0.6)', -22, -5 - i * 5, 12, 1); }
+        /* the ramp */
+        nib(c, '#a87c50', 3); c.lineCap = 'round';
+        sline(c, -14, -20, -2, -1);
+        /* the car, part way along the board */
+        rect(c, '#d83a3a', 6, -8, 11, 5); c.fillRect(8, -11, 6, 3);
+        rect(c, '#bfe0f0', 9, -10.5, 4, 2);
+        c.fillStyle = '#2a2a2a'; ell(c, 8.5, -2.5, 1.8, 1.8); ell(c, 14.5, -2.5, 1.8, 1.8);
+        /* the yellow flag */
+        nib(c, '#6a5a44', 0.8); sline(c, 21, -2, 21, -13);
+        c.fillStyle = '#f2c230'; pen(c, 21, -13); c.lineTo(26, -11); c.lineTo(21, -9); shut(c);
+      }] });
 
   /* the little red toy car, its wheels on the ground at (x, y), tipped by a; t turns its wheels */
   function drawCar(c, x, y, a, t) {

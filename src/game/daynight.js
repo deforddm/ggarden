@@ -197,19 +197,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a lamp and a little globe on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        /* the lamp */
-        rect(c, '#6a6a6a', -16, -26, 2, 12); c.fillRect(-19, -15, 8, 2);
-        c.fillStyle = '#ffd040'; ell(c, -15, -28, 5, 4);
-        /* the globe on its stand */
-        rect(c, '#8a6440', 7, -18, 6, 4);
-        c.fillStyle = '#3a86c8'; ell(c, 10, -27, 9, 9);
-        c.fillStyle = '#5aa64a'; ell(c, 7, -30, 4, 3); ell(c, 13, -23, 3, 2.5);
-        c.fillStyle = 'rgba(10,16,50,0.4)'; c.beginPath(); c.arc(10, -27, 9, -Math.PI / 2, Math.PI / 2); c.fill();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('dn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -257,5 +244,15 @@
   });
   /* each flag's words are the ones for its time of day */
   FLAGS.forEach(function (P) { P.says = SAYS[P.ans]; P.ask = P.name.charAt(0) + P.name.slice(1).toLowerCase() + ' is stuck in the globe. Is it night, morning, midday or evening there?'; });
-  GG.tableBase(DN, { label: ['SPIN', 'spinning globe'], prompt: ['Tap to try the spinning globe', 'Tap to look at today\u2019s spinning globe'], spot: [58, -1180, 300, 4, true, 2], key: 'daynight', pre: 'dn', hint: 'Near here there is a table with a lamp for the Sun and a spinning globe. Is it day or night at the flag?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(DN, { label: ['SPIN', 'spinning globe'], prompt: ['Tap to try the spinning globe', 'Tap to look at today\u2019s spinning globe'], spot: [58, -1180, 300, 4, true, 2], key: 'daynight', pre: 'dn', hint: 'Near here there is a table with a lamp for the Sun and a spinning globe. Is it day or night at the flag?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        /* the lamp */
+        rect(c, '#6a6a6a', -16, -26, 2, 12); c.fillRect(-19, -15, 8, 2);
+        c.fillStyle = '#ffd040'; ell(c, -15, -28, 5, 4);
+        /* the globe on its stand */
+        rect(c, '#8a6440', 7, -18, 6, 4);
+        c.fillStyle = '#3a86c8'; ell(c, 10, -27, 9, 9);
+        c.fillStyle = '#5aa64a'; ell(c, 7, -30, 4, 3); ell(c, 13, -23, 3, 2.5);
+        c.fillStyle = 'rgba(10,16,50,0.4)'; c.beginPath(); c.arc(10, -27, 9, -Math.PI / 2, Math.PI / 2); c.fill();
+      }] });
 })(window.GG = window.GG || {});

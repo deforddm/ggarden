@@ -319,17 +319,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a plant calendar on a stand: three rows of little pots. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#f6f0dc'; c.fillRect(-16, -38, 32, 26);
-        for (var r = 0; r < 3; r++) for (var i = 0; i < 3; i++) {
-          c.fillStyle = '#b86a3a'; c.fillRect(-13 + i * 10, -31 + r * 8, 6, 3);
-          if (!(r === 0 && i > 0) && !(r === 1 && i === 2)) { c.fillStyle = r === 1 && i === 0 ? '#5aa040' : '#e8508a'; c.beginPath(); c.arc(-10 + i * 10, -33 + r * 8, 2, 0, Math.PI * 2); c.fill(); }
-        }
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'py-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(PV, {
     key: 'plantlives', pre: 'py', per: PER_DAY, order: order, qs: QS, facts: GG.PLANT_LIFE_FACTS, next: 'nextCard',
@@ -337,5 +326,12 @@
     run: 'Watch the calendar\u2026', more: 'And a question about plant lives:',
     at: 'the plant calendar'
   });
-  GG.tableBase(PV, { label: ['YEARS', 'plant calendar'], prompt: ['Tap to find out how long each plant lives', 'Tap to look at today\u2019s plant cards'], spot: [138, -300, -1180, 5, true, 2], key: 'plantlives', pre: 'py', hint: 'Near here there is a plant calendar. Is each plant an annual, a biennial or a perennial?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PV, { label: ['YEARS', 'plant calendar'], prompt: ['Tap to find out how long each plant lives', 'Tap to look at today\u2019s plant cards'], spot: [138, -300, -1180, 5, true, 2], key: 'plantlives', pre: 'py', hint: 'Near here there is a plant calendar. Is each plant an annual, a biennial or a perennial?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#f6f0dc'; c.fillRect(-16, -38, 32, 26);
+        for (var r = 0; r < 3; r++) for (var i = 0; i < 3; i++) {
+          c.fillStyle = '#b86a3a'; c.fillRect(-13 + i * 10, -31 + r * 8, 6, 3);
+          if (!(r === 0 && i > 0) && !(r === 1 && i === 2)) { c.fillStyle = r === 1 && i === 0 ? '#5aa040' : '#e8508a'; c.beginPath(); c.arc(-10 + i * 10, -33 + r * 8, 2, 0, Math.PI * 2); c.fill(); }
+        }
+      }], draw: ['py-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

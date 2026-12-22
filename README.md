@@ -4376,6 +4376,15 @@ checks something happens.
   With it the single-file page is just over 4.8 MB, so
   `tests19870/tidy.js` and `tests20470/joined.js` now allow 4.9 MB, as at
   1.208.0. Test: `tests21200/soundmedia.js` (outside the repo).
+* **A smaller game, part thirty-seven (v1.216.1)** - `GG.tableBase`
+  also takes `sprite` (what `GG.dr.sprite` takes after the table: its
+  painted height numbers and the painting) and `draw` (what
+  `GG.dr.cardDraw` takes after the table) and makes `sprite()` and
+  `draw()` from them when the table has none of its own. 125 table files
+  give `sprite` and 49 give `draw` (rewritten by `/tmp/xf2161.js`, which
+  takes only methods that do nothing but that one call). Every table's
+  garden picture is the same, pixel for pixel, on 1.216.0 and 1.216.1,
+  and so is every card picture of the 49. About 6 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

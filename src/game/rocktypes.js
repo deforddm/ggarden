@@ -327,15 +327,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with three rocks on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#d8b8a8'; ell(c, -12, -17.5, 6, 4);
-        rect(c, '#2a2a2a', -14, -19, 1.5, 1.5); rect(c, '#f0a8a0', -10, -18, 1.5, 1.5);
-        c.fillStyle = '#d8ae6c'; ell(c, 1, -18, 6, 4.5); rect(c, '#c89858', -4, -18, 10, 1.2); c.fillRect(-4, -20.5, 10, 1);
-        c.fillStyle = '#4a5260'; ell(c, 13, -17, 5.5, 3.5); rect(c, 'rgba(30,34,42,0.8)', 8.5, -17.5, 9, 0.8);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('rt-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -386,5 +377,11 @@
     done: function (n, pay) { return 'That is all three rocks for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the rock shelf'
   });
-  GG.tableBase(RT, { label: ['ROCKS', 'rock shelf'], prompt: ['Tap to try the rock shelf', 'Tap to look at today\u2019s rock shelf'], spot: [67, 1180, -300, 4, true, 2], key: 'rocktypes', pre: 'rt', hint: 'Near here there is a rock shelf. Is each rock igneous, sedimentary or metamorphic?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RT, { label: ['ROCKS', 'rock shelf'], prompt: ['Tap to try the rock shelf', 'Tap to look at today\u2019s rock shelf'], spot: [67, 1180, -300, 4, true, 2], key: 'rocktypes', pre: 'rt', hint: 'Near here there is a rock shelf. Is each rock igneous, sedimentary or metamorphic?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#d8b8a8'; ell(c, -12, -17.5, 6, 4);
+        rect(c, '#2a2a2a', -14, -19, 1.5, 1.5); rect(c, '#f0a8a0', -10, -18, 1.5, 1.5);
+        c.fillStyle = '#d8ae6c'; ell(c, 1, -18, 6, 4.5); rect(c, '#c89858', -4, -18, 10, 1.2); c.fillRect(-4, -20.5, 10, 1);
+        c.fillStyle = '#4a5260'; ell(c, 13, -17, 5.5, 3.5); rect(c, 'rgba(30,34,42,0.8)', 8.5, -17.5, 9, 0.8);
+      }] });
 })(window.GG = window.GG || {});

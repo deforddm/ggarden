@@ -147,15 +147,6 @@
     order: order, defOf: defOf,
     /* ---------- in the world ---------- */
     /* a table with a chart standing up on it: five coloured rows, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#f4efe2', -16, -42, 32, 28);
-        nib(c, '#a88a5a', 0.8); c.strokeRect(-16, -42, 32, 28);
-        var RC = ['#4a90c8', '#6aa84f', '#c8a040', '#e07a40', '#a8643a'];
-        for (var i = 0; i < 5; i++) { rect(c, RC[i], -13, -39 + i * 5, 6, 3); rect(c, '#9a8a70', -5, -38.5 + i * 5, 17, 1.6); }
-      });
-    },
 
     draw: function () {
       var v = this.v, cv = GG.$('ag-stage');
@@ -219,7 +210,7 @@
         if (cut > 0) { c.fillText(line.slice(0, cut + 1), 300, 360, 548); c.fillText(line.slice(cut + 2), 300, 381, 548); } else c.fillText(line, 300, 371, 548);
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(AG, {
     key: 'animalgroups', pre: 'ag', per: PER_DAY, order: order, qs: QS, facts: GG.GROUP_FACTS, next: 'nextAnimal',
@@ -234,7 +225,13 @@
     done: function (n, pay) { return 'That is all four animals for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the animal groups table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(AG, { label: ['SORT', 'animal groups'], prompt: ['Tap to try the animal groups table', 'Tap to look at today\u2019s animal groups table'], spot: [43, -300, -1180, 3, true, 2], key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AG, { label: ['SORT', 'animal groups'], prompt: ['Tap to try the animal groups table', 'Tap to look at today\u2019s animal groups table'], spot: [43, -300, -1180, 3, true, 2], key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#f4efe2', -16, -42, 32, 28);
+        nib(c, '#a88a5a', 0.8); c.strokeRect(-16, -42, 32, 28);
+        var RC = ['#4a90c8', '#6aa84f', '#c8a040', '#e07a40', '#a8643a'];
+        for (var i = 0; i < 5; i++) { rect(c, RC[i], -13, -39 + i * 5, 6, 3); rect(c, '#9a8a70', -5, -38.5 + i * 5, 17, 1.6); }
+      }] });
 
   /* a long name cut to fit its little label */
   function short(s) { return s.length > 13 ? s.split(' ').slice(-1)[0] : s; }

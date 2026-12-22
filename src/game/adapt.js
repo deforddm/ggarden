@@ -274,16 +274,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a big open album on it, a fox on one page. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#5a7a3a', -18, -34, 36, 21);
-        rect(c, '#fbf6e8', -16, -32, 15.5, 17); c.fillRect(0.5, -32, 15.5, 17);
-        c.fillStyle = '#e8c890'; ell(c, -8, -22, 5, 3); ell(c, -12, -26, 2.6, 2.4);
-        c.fillStyle = '#e8c890'; pen(c, -14, -27); c.lineTo(-15, -31); c.lineTo(-12, -28); c.fill();
-        c.fillStyle = '#9a9aa2'; ell(c, 8, -23, 5, 3.4); ell(c, 4, -26, 2.8, 2.6);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ad-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -318,5 +308,12 @@
     done: function (n, pay) { return 'That is all three pages for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the animal album'
   });
-  GG.tableBase(AD, { label: ['WHY', 'animal album'], prompt: ['Tap to try the animal album', 'Tap to look at today\u2019s animal album'], spot: [77, 300, -1180, 4, true, 2], key: 'adapt', pre: 'ad', hint: 'Near here there is an animal album. How does each feature help?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AD, { label: ['WHY', 'animal album'], prompt: ['Tap to try the animal album', 'Tap to look at today\u2019s animal album'], spot: [77, 300, -1180, 4, true, 2], key: 'adapt', pre: 'ad', hint: 'Near here there is an animal album. How does each feature help?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#5a7a3a', -18, -34, 36, 21);
+        rect(c, '#fbf6e8', -16, -32, 15.5, 17); c.fillRect(0.5, -32, 15.5, 17);
+        c.fillStyle = '#e8c890'; ell(c, -8, -22, 5, 3); ell(c, -12, -26, 2.6, 2.4);
+        c.fillStyle = '#e8c890'; pen(c, -14, -27); c.lineTo(-15, -31); c.lineTo(-12, -28); c.fill();
+        c.fillStyle = '#9a9aa2'; ell(c, 8, -23, 5, 3.4); ell(c, 4, -26, 2.8, 2.6);
+      }] });
 })(window.GG = window.GG || {});

@@ -242,15 +242,6 @@
     order: order, choicesOf: choicesOf,
     /* ---------- in the world ---------- */
     /* a workbench with a vice, a plank and a box of materials, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a929a', -20, -19, 6, 5);
-        rect(c, '#b07a48', -12, -17, 14, 3);
-        rect(c, '#d0a060', 5, -22, 15, 8);
-        rect(c, '#d84a6a', 7, -25, 4, 4); rect(c, 'rgba(190,230,250,0.9)', 12, -25, 4, 4); rect(c, '#4a7ac8', 16, -24, 3, 3);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('mt-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -299,5 +290,11 @@
     done: function (n, pay) { return 'That is all three jobs for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the material workbench'
   });
-  GG.tableBase(MT, { label: ['MAKE', 'material workbench'], prompt: ['Tap to try the material workbench', 'Tap to look at today\u2019s material workbench'], spot: [59, 300, -1180, 4, true, 2], key: 'materials', pre: 'mt', hint: 'Near here there is a workbench with a box of materials. Which one is right for each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MT, { label: ['MAKE', 'material workbench'], prompt: ['Tap to try the material workbench', 'Tap to look at today\u2019s material workbench'], spot: [59, 300, -1180, 4, true, 2], key: 'materials', pre: 'mt', hint: 'Near here there is a workbench with a box of materials. Which one is right for each job?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a929a', -20, -19, 6, 5);
+        rect(c, '#b07a48', -12, -17, 14, 3);
+        rect(c, '#d0a060', 5, -22, 15, 8);
+        rect(c, '#d84a6a', 7, -25, 4, 4); rect(c, 'rgba(190,230,250,0.9)', 12, -25, 4, 4); rect(c, '#4a7ac8', 16, -24, 3, 3);
+      }] });
 })(window.GG = window.GG || {});

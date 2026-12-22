@@ -156,23 +156,6 @@
     rightGuess: rightGuess, order: order, magnetAt: magnetAt, liftAt: liftAt, lowOf: lowOf,
     /* ---------- in the world ---------- */
     /* a little table with a stand, a magnet on a string and a tray, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the tray */
-        rect(c, '#e8eef2', -16, -17, 24, 3);
-        rect(c, '#9aa0a8', -6, -18, 8, 1.5);
-        /* the stand and the magnet on its string */
-        rect(c, '#8a6440', 13, -40, 2.5, 26); c.fillRect(-4, -40, 19, 2.5);
-        nib(c, '#6a5a44', 0.6); sline(c, -2, -38, -2, -31);
-        rect(c, '#d8402e', -8, -31, 6, 5);
-        rect(c, '#3a6ad0', -2, -31, 6, 5);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('mg-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -233,7 +216,7 @@
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(MG, {
     key: 'magnet', pre: 'mg', per: 3, order: order, qs: QS, facts: GG.MAGNET_FACTS, next: 'nextTry',
@@ -245,7 +228,21 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(MG, { label: ['TRY', 'magnet test'], prompt: ['Tap to try the magnet test', 'Tap to look at today\u2019s magnet tries'], spot: [30, 1180, -300, true, false], key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MG, { label: ['TRY', 'magnet test'], prompt: ['Tap to try the magnet test', 'Tap to look at today\u2019s magnet tries'], spot: [30, 1180, -300, true, false], key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the tray */
+        rect(c, '#e8eef2', -16, -17, 24, 3);
+        rect(c, '#9aa0a8', -6, -18, 8, 1.5);
+        /* the stand and the magnet on its string */
+        rect(c, '#8a6440', 13, -40, 2.5, 26); c.fillRect(-4, -40, 19, 2.5);
+        nib(c, '#6a5a44', 0.6); sline(c, -2, -38, -2, -31);
+        rect(c, '#d8402e', -8, -31, 6, 5);
+        rect(c, '#3a6ad0', -2, -31, 6, 5);
+      }] });
 
 
 

@@ -248,14 +248,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little board on a stand with a bone on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#3a3446'; c.fillRect(-14, -44, 28, 30);
-        longBone(c, -8, -20, 8, -38, 2.5, BONE);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'bo-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(BO, {
     key: 'boneshapes', pre: 'bo', per: PER_DAY, order: order, qs: QS, facts: GG.BONE_SHAPE_FACTS, next: 'nextCard',
@@ -264,5 +256,9 @@
     run: 'Watch the skeleton\u2026', more: 'And a question about bones:',
     at: 'the bone board'
   });
-  GG.tableBase(BO, { label: ['BONES', 'bone board'], prompt: ['Tap to sort bones by their shape', 'Tap to look at today\u2019s bone cards'], spot: [142, -1180, 300, 5, true, 2], key: 'boneshapes', pre: 'bo', hint: 'Near here there is a bone board. Is each bone long, short, flat or irregular?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BO, { label: ['BONES', 'bone board'], prompt: ['Tap to sort bones by their shape', 'Tap to look at today\u2019s bone cards'], spot: [142, -1180, 300, 5, true, 2], key: 'boneshapes', pre: 'bo', hint: 'Near here there is a bone board. Is each bone long, short, flat or irregular?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#3a3446'; c.fillRect(-14, -44, 28, 30);
+        longBone(c, -8, -20, 8, -38, 2.5, BONE);
+      }], draw: ['bo-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

@@ -282,15 +282,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a stand of cards and a red and blue magnet, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a6440', -17, -34, 2, 20);
-        rect(c, '#f4ead8', -21, -38, 22, 16);
-        rect(c, '#e05a2a', -18, -31, 11, 3); pen(c, -4, -29.5); c.lineTo(-8, -33); c.lineTo(-8, -26); shut(c);
-        rect(c, '#d8463a', 4, -18, 7, 4); rect(c, '#3a6ad8', 11, -18, 7, 4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('fp-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -324,5 +315,11 @@
     run: 'Watch the card\u2026', more: 'And a question about forces:',
     at: 'the force cards'
   });
-  GG.tableBase(PU, { label: ['FORCE', 'force cards'], prompt: ['Tap to try the force cards', 'Tap to look at today\u2019s force cards'], spot: [64, -1180, 300, 4, true, 2], key: 'pushpull', pre: 'fp', hint: 'Near here there are some force cards. Is each one a push or a pull, and are the things touching?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PU, { label: ['FORCE', 'force cards'], prompt: ['Tap to try the force cards', 'Tap to look at today\u2019s force cards'], spot: [64, -1180, 300, 4, true, 2], key: 'pushpull', pre: 'fp', hint: 'Near here there are some force cards. Is each one a push or a pull, and are the things touching?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a6440', -17, -34, 2, 20);
+        rect(c, '#f4ead8', -21, -38, 22, 16);
+        rect(c, '#e05a2a', -18, -31, 11, 3); pen(c, -4, -29.5); c.lineTo(-8, -33); c.lineTo(-8, -26); shut(c);
+        rect(c, '#d8463a', 4, -18, 7, 4); rect(c, '#3a6ad8', 11, -18, 7, 4);
+      }] });
 })(window.GG = window.GG || {});

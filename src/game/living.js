@@ -220,14 +220,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with three little sorting boxes on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        BOXES.forEach(function (b, i) { rect(c, b.col, -20 + i * 14, -21, 12, 7); rect(c, 'rgba(255,255,255,0.35)', -20 + i * 14, -21, 12, 2); });
-        c.fillStyle = '#f8d020'; ell(c, -14, -25, 3, 3);
-        c.fillStyle = '#b07840'; ell(c, 14, -25, 3, 3.4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('al-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -282,5 +274,10 @@
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the living things table'
   });
-  GG.tableBase(AL, { label: ['ALIVE?', 'living things table'], prompt: ['Tap to try the living things table', 'Tap to look at today\u2019s living things table'], spot: [55, -300, -1180, 4, true, 2], key: 'livingthings', pre: 'al', hint: 'Near here there is a table with three sorting boxes: alive, dead and never alive. Where does each thing go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AL, { label: ['ALIVE?', 'living things table'], prompt: ['Tap to try the living things table', 'Tap to look at today\u2019s living things table'], spot: [55, -300, -1180, 4, true, 2], key: 'livingthings', pre: 'al', hint: 'Near here there is a table with three sorting boxes: alive, dead and never alive. Where does each thing go?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        BOXES.forEach(function (b, i) { rect(c, b.col, -20 + i * 14, -21, 12, 7); rect(c, 'rgba(255,255,255,0.35)', -20 + i * 14, -21, 12, 2); });
+        c.fillStyle = '#f8d020'; ell(c, -14, -25, 3, 3);
+        c.fillStyle = '#b07840'; ell(c, 14, -25, 3, 3.4);
+      }] });
 })(window.GG = window.GG || {});

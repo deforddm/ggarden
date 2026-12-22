@@ -290,19 +290,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a model of a person on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#6a4a2a', -7, -15, 14, 2.5);
-        c.fillStyle = '#f4d2b4'; circ(c, 0, -34, 4.5);
-        pen(c, -5.5, -29); c.lineTo(5.5, -29); c.lineTo(4.5, -21); c.lineTo(-4.5, -21); shut(c);
-        rect(c, '#f4d2b4', -3.8, -21, 2.6, 6); rect(c, '#f4d2b4', 1.2, -21, 2.6, 6);
-        c.fillStyle = '#f08a9a'; oval(c, -2, -26, 1.6, 2.6); oval(c, 2, -26, 1.6, 2.6);
-        c.fillStyle = '#e02a3a'; circ(c, 1, -24.5, 1.3);
-        c.fillStyle = '#f4a0c0'; oval(c, 0, -35, 3, 2);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'og-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 505); }
   };
   GG.pickTable(OG, {
     key: 'organs', pre: 'og', per: PER_DAY, order: order, qs: QS, facts: GG.ORGAN_FACTS, next: 'nextCard',
@@ -312,5 +299,14 @@
     done: function (n, pay) { return 'That is all three organs for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the body model'
   });
-  GG.tableBase(OG, { label: ['BODY', 'body model'], prompt: ['Tap to find the organs', 'Tap to look at today\u2019s organs'], spot: [94, -1180, 300, 5, true, 2], key: 'organs', pre: 'og', hint: 'Near here there is a little model of a person on a table. Which organ is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(OG, { label: ['BODY', 'body model'], prompt: ['Tap to find the organs', 'Tap to look at today\u2019s organs'], spot: [94, -1180, 300, 5, true, 2], key: 'organs', pre: 'og', hint: 'Near here there is a little model of a person on a table. Which organ is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#6a4a2a', -7, -15, 14, 2.5);
+        c.fillStyle = '#f4d2b4'; circ(c, 0, -34, 4.5);
+        pen(c, -5.5, -29); c.lineTo(5.5, -29); c.lineTo(4.5, -21); c.lineTo(-4.5, -21); shut(c);
+        rect(c, '#f4d2b4', -3.8, -21, 2.6, 6); rect(c, '#f4d2b4', 1.2, -21, 2.6, 6);
+        c.fillStyle = '#f08a9a'; oval(c, -2, -26, 1.6, 2.6); oval(c, 2, -26, 1.6, 2.6);
+        c.fillStyle = '#e02a3a'; circ(c, 1, -24.5, 1.3);
+        c.fillStyle = '#f4a0c0'; oval(c, 0, -35, 3, 2);
+      }], draw: ['og-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 505] });
 })(window.GG = window.GG || {});

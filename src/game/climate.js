@@ -297,19 +297,6 @@
     /* ---------- in the world ---------- */
     /* a calendar page on a little easel, with a sun and a rain cloud on
        it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        GG.dr.nib(c, '#7a5a3a', 2); GG.dr.sline(c, -10, -14, -6, -40); GG.dr.sline(c, 10, -14, 6, -40);
-        c.fillStyle = '#fbfaf4'; c.fillRect(-13, -42, 26, 24);
-        c.fillStyle = '#c0453a'; c.fillRect(-13, -42, 26, 6);
-        GG.dr.nib(c, 'rgba(0,0,0,0.3)', 0.8); c.strokeRect(-13, -42, 26, 24);
-        c.fillStyle = '#f3a62a'; c.beginPath(); c.arc(-5, -28, 4, 0, TAU); c.fill();
-        c.fillStyle = '#8a96a6'; c.beginPath(); c.ellipse(5, -29, 5, 3, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(7, -31, 3.5, 2.5, 0, 0, TAU); c.fill();
-        GG.dr.nib(c, '#3a6eb8', 1.2); GG.dr.sline(c, 4, -26, 3, -23); GG.dr.sline(c, 7, -26, 6, -23);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'cv-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(CV, {
     key: 'climate', pre: 'cv', per: PER_DAY, order: order, qs: QS, facts: GG.CLIMATE_FACTS, next: 'nextCard',
@@ -318,5 +305,14 @@
     run: 'Watch the time line\u2026', more: 'And a question about weather and climate:',
     at: 'the climate calendar'
   });
-  GG.tableBase(CV, { label: ['CLIMATE', 'climate calendar'], prompt: ['Tap to find out what is weather and what is climate', 'Tap to look at today\u2019s weather and climate cards'], spot: [120, -300, -1180, 5, true, 2], key: 'climate', pre: 'cv', hint: 'Near here there is a little climate calendar. Is each card weather or climate?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CV, { label: ['CLIMATE', 'climate calendar'], prompt: ['Tap to find out what is weather and what is climate', 'Tap to look at today\u2019s weather and climate cards'], spot: [120, -300, -1180, 5, true, 2], key: 'climate', pre: 'cv', hint: 'Near here there is a little climate calendar. Is each card weather or climate?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        GG.dr.nib(c, '#7a5a3a', 2); GG.dr.sline(c, -10, -14, -6, -40); GG.dr.sline(c, 10, -14, 6, -40);
+        c.fillStyle = '#fbfaf4'; c.fillRect(-13, -42, 26, 24);
+        c.fillStyle = '#c0453a'; c.fillRect(-13, -42, 26, 6);
+        GG.dr.nib(c, 'rgba(0,0,0,0.3)', 0.8); c.strokeRect(-13, -42, 26, 24);
+        c.fillStyle = '#f3a62a'; c.beginPath(); c.arc(-5, -28, 4, 0, TAU); c.fill();
+        c.fillStyle = '#8a96a6'; c.beginPath(); c.ellipse(5, -29, 5, 3, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(7, -31, 3.5, 2.5, 0, 0, TAU); c.fill();
+        GG.dr.nib(c, '#3a6eb8', 1.2); GG.dr.sline(c, 4, -26, 3, -23); GG.dr.sline(c, 7, -26, 6, -23);
+      }], draw: ['cv-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

@@ -151,24 +151,6 @@
 
     /* ---------- in the world ---------- */
     /* a tall stand with a paper helicopter on top, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 66, 70, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 20, 4.5);
-        rect(c, '#7a5434', -16, -54, 3, 56); c.fillRect(13, -54, 3, 56);
-        rect(c, '#5e3f26', -14, -36, 28, 2); c.fillRect(-14, -18, 28, 2);
-        rect(c, '#a87c50', -19, -57, 38, 4);
-        rect(c, '#c49a68', -19, -57, 38, 1.5);
-        /* a paper helicopter on its peg */
-        rect(c, '#d8b070', -1, -53, 2, 4);
-        rect(c, '#ffe98a', -1.5, -49, 3, 12);
-        nib(c, '#ffe98a', 2); pen(c, 0, -49); c.lineTo(-9, -52); c.moveTo(0, -49); c.lineTo(9, -46); c.stroke();
-        rect(c, '#9aa6b0', -1.5, -38, 3, 3);
-        /* two winged seeds lying on the grass */
-        c.fillStyle = '#b8864e';
-        ell(c, -8, 0, 1.6, 1.6); ell(c, 9, -1, 1.6, 1.6);
-        c.fillStyle = 'rgba(200,160,100,0.85)'; ell(c, -4.5, -1.2, 4, 1.4, -0.3); ell(c, 12.5, -2.2, 4, 1.4, 0.4);
-      });
-    },
     drawEntry: GG.entryFn(26, 66, 52, 70, 0, 72),
 
     /* ---------- the card ---------- */
@@ -330,7 +312,22 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(HD, { label: ['DROP', 'helicopter drop'], prompt: ['Tap to drop the paper helicopters', 'Tap to look at today\u2019s helicopter drops'], spot: [22, 300, 1180, false, false], key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HD, { label: ['DROP', 'helicopter drop'], prompt: ['Tap to drop the paper helicopters', 'Tap to look at today\u2019s helicopter drops'], spot: [22, 300, 1180, false, false], key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [66, 70, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 20, 4.5);
+        rect(c, '#7a5434', -16, -54, 3, 56); c.fillRect(13, -54, 3, 56);
+        rect(c, '#5e3f26', -14, -36, 28, 2); c.fillRect(-14, -18, 28, 2);
+        rect(c, '#a87c50', -19, -57, 38, 4);
+        rect(c, '#c49a68', -19, -57, 38, 1.5);
+        /* a paper helicopter on its peg */
+        rect(c, '#d8b070', -1, -53, 2, 4);
+        rect(c, '#ffe98a', -1.5, -49, 3, 12);
+        nib(c, '#ffe98a', 2); pen(c, 0, -49); c.lineTo(-9, -52); c.moveTo(0, -49); c.lineTo(9, -46); c.stroke();
+        rect(c, '#9aa6b0', -1.5, -38, 3, 3);
+        /* two winged seeds lying on the grass */
+        c.fillStyle = '#b8864e';
+        ell(c, -8, 0, 1.6, 1.6); ell(c, 9, -1, 1.6, 1.6);
+        c.fillStyle = 'rgba(200,160,100,0.85)'; ell(c, -4.5, -1.2, 4, 1.4, -0.3); ell(c, 12.5, -2.2, 4, 1.4, 0.4);
+      }] });
 
   /* a paper helicopter seen from the side: a strip of paper, paper clips at the bottom, and two
      blades at the top that look longer and shorter as they spin round */

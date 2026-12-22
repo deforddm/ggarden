@@ -318,17 +318,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with two snowy peaks and a tongue of ice between them. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#d0dce6'; oval(c, 0, -17, 16, 4.5);
-        c.fillStyle = '#7a7a84'; poly(c, [-15, -17, -7, -37, 1, -17]); poly(c, [-1, -17, 8, -34, 16, -17]);
-        c.fillStyle = '#ffffff'; poly(c, [-10, -30, -7, -37, -4, -30]); poly(c, [5, -28, 8, -34, 11, -28]);
-        c.fillStyle = '#c4dcec'; poly(c, [-3, -31, 3, -31, 5, -16, 0, -13, -5, -16]);
-        c.fillStyle = '#eef6fb'; poly(c, [-2, -31, 2, -31, 3.5, -16, 0, -14, -3.5, -16]);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'gc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(GC, {
     key: 'glaciers', pre: 'gc', per: PER_DAY, order: order, qs: QS, facts: GG.GLACIER_FACTS, next: 'nextCard',
@@ -336,5 +325,12 @@
     run: 'Watch the glacier\u2026', more: 'And a question about glaciers:',
     at: 'the glacier model'
   });
-  GG.tableBase(GC, { label: ['GLACIER', 'glacier model'], prompt: ['Tap to find out which kind of glacier', 'Tap to look at today\u2019s glacier cards'], spot: [104, -1180, -300, 5, true, 2], key: 'glaciers', pre: 'gc', hint: 'Near here there is a little model of a glacier, with a tongue of ice between two snowy peaks. Which kind of glacier is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GC, { label: ['GLACIER', 'glacier model'], prompt: ['Tap to find out which kind of glacier', 'Tap to look at today\u2019s glacier cards'], spot: [104, -1180, -300, 5, true, 2], key: 'glaciers', pre: 'gc', hint: 'Near here there is a little model of a glacier, with a tongue of ice between two snowy peaks. Which kind of glacier is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#d0dce6'; oval(c, 0, -17, 16, 4.5);
+        c.fillStyle = '#7a7a84'; poly(c, [-15, -17, -7, -37, 1, -17]); poly(c, [-1, -17, 8, -34, 16, -17]);
+        c.fillStyle = '#ffffff'; poly(c, [-10, -30, -7, -37, -4, -30]); poly(c, [5, -28, 8, -34, 11, -28]);
+        c.fillStyle = '#c4dcec'; poly(c, [-3, -31, 3, -31, 5, -16, 0, -13, -5, -16]);
+        c.fillStyle = '#eef6fb'; poly(c, [-2, -31, 2, -31, 3.5, -16, 0, -14, -3.5, -16]);
+      }], draw: ['gc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

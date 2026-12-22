@@ -150,25 +150,6 @@
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === winner(O[i])) n++; return n; },
     /* ---------- in the world ---------- */
     /* a little table with two tall jars of water and a lump of clay, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* two tall jars of water */
-        [-9, 5].forEach(function (x) {
-          rect(c, 'rgba(200,230,245,0.55)', x - 4, -40, 8, 26);
-          rect(c, 'rgba(120,180,220,0.55)', x - 4, -34, 8, 20);
-          nib(c, 'rgba(110,140,160,0.9)', 0.7); c.strokeRect(x - 4, -40, 8, 26);
-        });
-        /* a lump on its way down in each, and a ball of clay on the table */
-        c.fillStyle = '#e06a4a'; ell(c, -9, -24, 2, 2);
-        c.fillStyle = '#e06a4a'; ell(c, 5, -30, 3, 1);
-        c.fillStyle = '#4a9ad0'; ell(c, 15, -16, 2.4, 2);
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -335,7 +316,23 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(SR, { label: ['RACE', 'shape race'], prompt: ['Tap to try the shape race', 'Tap to look at today\u2019s shape races'], spot: [36, 300, -1180, 2, true, true], key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SR, { label: ['RACE', 'shape race'], prompt: ['Tap to try the shape race', 'Tap to look at today\u2019s shape races'], spot: [36, 300, -1180, 2, true, true], key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* two tall jars of water */
+        [-9, 5].forEach(function (x) {
+          rect(c, 'rgba(200,230,245,0.55)', x - 4, -40, 8, 26);
+          rect(c, 'rgba(120,180,220,0.55)', x - 4, -34, 8, 20);
+          nib(c, 'rgba(110,140,160,0.9)', 0.7); c.strokeRect(x - 4, -40, 8, 26);
+        });
+        /* a lump on its way down in each, and a ball of clay on the table */
+        c.fillStyle = '#e06a4a'; ell(c, -9, -24, 2, 2);
+        c.fillStyle = '#e06a4a'; ell(c, 5, -30, 3, 1);
+        c.fillStyle = '#4a9ad0'; ell(c, 15, -16, 2.4, 2);
+      }] });
 
   /* a lump of orange modelling clay, its middle at (x, y), tipped by a */
   function drawLump(c, shape, x, y, a) {

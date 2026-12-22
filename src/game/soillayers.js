@@ -341,17 +341,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a block of ground cut open: grass on top, the layers in stripes below. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        var y = -38, H = [3, 5, 5, 4, 4], ids = ['o', 'a', 'b', 'c', 'r'];
-        for (var i = 0; i < 5; i++) { c.fillStyle = COL[ids[i]]; c.fillRect(-12, y, 24, H[i]); y += H[i]; }
-        c.fillStyle = '#5aa83a'; c.fillRect(-12, -40, 24, 2.5);
-        GG.dr.nib(c, '#4a8a2a', 1.2); for (i = 0; i < 6; i++) GG.dr.sline(c, -11 + i * 4.4, -40, -10 + i * 4.4, -44 - (i % 2) * 1.5);
-        GG.dr.nib(c, 'rgba(0,0,0,0.35)', 0.8); c.strokeRect(-12, -40, 24, 23);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'sz-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(SZ, {
     key: 'soillayers', pre: 'sz', per: PER_DAY, order: order, qs: QS, facts: GG.SOILLAYER_FACTS, next: 'nextCard',
@@ -359,5 +348,12 @@
     run: 'Watch the ground\u2026', more: 'And a question about soil layers:',
     at: 'the soil layers model'
   });
-  GG.tableBase(SZ, { label: ['SOIL', 'soil layers model'], prompt: ['Tap to find out which layer of soil', 'Tap to look at today\u2019s soil layer cards'], spot: [107, 300, -1180, 5, true, 2], key: 'soillayers', pre: 'sz', hint: 'Near here there is a little model of the ground cut open, with the soil\u2019s layers in stripes. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SZ, { label: ['SOIL', 'soil layers model'], prompt: ['Tap to find out which layer of soil', 'Tap to look at today\u2019s soil layer cards'], spot: [107, 300, -1180, 5, true, 2], key: 'soillayers', pre: 'sz', hint: 'Near here there is a little model of the ground cut open, with the soil\u2019s layers in stripes. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        var y = -38, H = [3, 5, 5, 4, 4], ids = ['o', 'a', 'b', 'c', 'r'];
+        for (var i = 0; i < 5; i++) { c.fillStyle = COL[ids[i]]; c.fillRect(-12, y, 24, H[i]); y += H[i]; }
+        c.fillStyle = '#5aa83a'; c.fillRect(-12, -40, 24, 2.5);
+        GG.dr.nib(c, '#4a8a2a', 1.2); for (i = 0; i < 6; i++) GG.dr.sline(c, -11 + i * 4.4, -40, -10 + i * 4.4, -44 - (i % 2) * 1.5);
+        GG.dr.nib(c, 'rgba(0,0,0,0.35)', 0.8); c.strokeRect(-12, -40, 24, 23);
+      }], draw: ['sz-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

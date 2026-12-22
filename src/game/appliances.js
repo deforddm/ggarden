@@ -271,14 +271,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a little shelf: a kettle, a torch and a candle. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#d8dce4', -16, -24, 10, 10); rect(c, '#3a3a3a', -17, -15, 12, 1.5);
-        rect(c, '#3a6ad0', -2, -18, 10, 4); rect(c, '#fff6c0', 8, -18.5, 1.5, 5);
-        rect(c, '#f4ecd8', 12, -24, 4, 10); c.fillStyle = '#ffb030'; ell(c, 14, -26.5, 1.2, 2.2);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ap-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -312,5 +304,10 @@
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the gadget shelf'
   });
-  GG.tableBase(AP, { label: ['PLUG', 'gadget shelf'], prompt: ['Tap to try the gadget shelf', 'Tap to look at today\u2019s gadget shelf'], spot: [74, -1180, -300, 4, true, 2], key: 'appliances', pre: 'ap', hint: 'Near here there is a gadget shelf. Mains, batteries, or no electricity at all?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AP, { label: ['PLUG', 'gadget shelf'], prompt: ['Tap to try the gadget shelf', 'Tap to look at today\u2019s gadget shelf'], spot: [74, -1180, -300, 4, true, 2], key: 'appliances', pre: 'ap', hint: 'Near here there is a gadget shelf. Mains, batteries, or no electricity at all?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#d8dce4', -16, -24, 10, 10); rect(c, '#3a3a3a', -17, -15, 12, 1.5);
+        rect(c, '#3a6ad0', -2, -18, 10, 4); rect(c, '#fff6c0', 8, -18.5, 1.5, 5);
+        rect(c, '#f4ecd8', 12, -24, 4, 10); c.fillStyle = '#ffb030'; ell(c, 14, -26.5, 1.2, 2.2);
+      }] });
 })(window.GG = window.GG || {});

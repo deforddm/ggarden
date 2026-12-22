@@ -321,16 +321,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a long model river on it, from a hill to the sea. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8acb5a', -21, -17, 42, 3);
-        c.fillStyle = '#8a7a5a'; poly(c, [-21, -14, -21, -26, -12, -20, -6, -14]);
-        c.fillStyle = '#a89a78'; poly(c, [-20, -24, -17, -27, -13, -21]);
-        rect(c, '#4a90c8', 14, -17, 7, 3);
-        nib(c, '#4a90c8', 1.2); pen(c, -15, -20); c.quadraticCurveTo(-8, -15, -2, -16); c.quadraticCurveTo(6, -17, 14, -15.5); c.stroke();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('rv-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -357,5 +347,12 @@
     run: 'Watch the river model\u2026', more: 'And a question about rivers:',
     at: 'the river model'
   });
-  GG.tableBase(RV, { label: ['FLOW', 'river model'], prompt: ['Tap to try the river model', 'Tap to look at today\u2019s river model'], spot: [83, 300, -1180, 5, true, 2], key: 'river', pre: 'rv', hint: 'Near here there is a river model. Which part of a river is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RV, { label: ['FLOW', 'river model'], prompt: ['Tap to try the river model', 'Tap to look at today\u2019s river model'], spot: [83, 300, -1180, 5, true, 2], key: 'river', pre: 'rv', hint: 'Near here there is a river model. Which part of a river is which?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8acb5a', -21, -17, 42, 3);
+        c.fillStyle = '#8a7a5a'; poly(c, [-21, -14, -21, -26, -12, -20, -6, -14]);
+        c.fillStyle = '#a89a78'; poly(c, [-20, -24, -17, -27, -13, -21]);
+        rect(c, '#4a90c8', 14, -17, 7, 3);
+        nib(c, '#4a90c8', 1.2); pen(c, -15, -20); c.quadraticCurveTo(-8, -15, -2, -16); c.quadraticCurveTo(6, -17, 14, -15.5); c.stroke();
+      }] });
 })(window.GG = window.GG || {});

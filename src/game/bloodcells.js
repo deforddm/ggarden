@@ -409,8 +409,14 @@
     /* ---------- in the world ---------- */
     /* a blood cell model on a stand: a big red disc, a white ball and a
        few purple specks. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(BC, {
+    key: 'bloodcells', pre: 'bc', per: PER_DAY, order: order, qs: QS, facts: GG.BLOOD_CELL_FACTS, next: 'nextCard',
+    intro: 'Your blood is a liquid called plasma, with red blood cells, white blood cells and platelets floating in it.', q: 'Is it a red cell, a white cell or a platelet?',
+    run: 'Watch the blood\u2026', more: 'And a question about blood:',
+    at: 'the blood cell model'
+  });
+  GG.tableBase(BC, { label: ['BLOOD', 'blood cell model'], prompt: ['Tap to find which part of the blood does each job', 'Tap to look at today\u2019s blood cards'], spot: [133, 1180, -300, 5, true, 2], key: 'bloodcells', pre: 'bc', hint: 'Near here there is a blood cell model. Which part of the blood does each job on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#7a6a72'; c.fillRect(-1, -14, 3, 6);
         c.fillStyle = '#d8343c'; c.beginPath(); c.ellipse(-4, -27, 14, 10, -0.2, 0, Math.PI * 2); c.fill();
@@ -419,15 +425,5 @@
         GG.dr.nib(c, '#b8a8d0', 1); c.stroke();
         c.fillStyle = '#7a56b0'; c.beginPath(); c.arc(10, -19, 2.6, 0, Math.PI * 2); c.arc(13, -16, 2.2, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#b88ad8'; c.beginPath(); c.ellipse(-14, -14, 3, 2, 0.4, 0, Math.PI * 2); c.ellipse(-9, -11, 3, 2, -0.5, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'bc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(BC, {
-    key: 'bloodcells', pre: 'bc', per: PER_DAY, order: order, qs: QS, facts: GG.BLOOD_CELL_FACTS, next: 'nextCard',
-    intro: 'Your blood is a liquid called plasma, with red blood cells, white blood cells and platelets floating in it.', q: 'Is it a red cell, a white cell or a platelet?',
-    run: 'Watch the blood\u2026', more: 'And a question about blood:',
-    at: 'the blood cell model'
-  });
-  GG.tableBase(BC, { label: ['BLOOD', 'blood cell model'], prompt: ['Tap to find which part of the blood does each job', 'Tap to look at today\u2019s blood cards'], spot: [133, 1180, -300, 5, true, 2], key: 'bloodcells', pre: 'bc', hint: 'Near here there is a blood cell model. Which part of the blood does each job on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['bc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

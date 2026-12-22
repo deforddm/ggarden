@@ -422,18 +422,6 @@
     /* ---------- in the world ---------- */
     /* a little box on a stand with a drum of paper turning under a pen,
        a zigzag line drawn on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#4a5a6e'; c.fillRect(-14, -24, 28, 9);
-        c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, -30, 13, 7, 0, 0, TAU); c.fill();
-        c.fillStyle = '#e8e4d8'; c.fillRect(-13, -30, 26, 7);
-        GG.dr.nib(c, '#2a2a3a', 1.2); c.beginPath(); c.moveTo(-11, -27); c.lineTo(-7, -27); c.lineTo(-5, -31); c.lineTo(-3, -23); c.lineTo(-1, -33); c.lineTo(1, -22); c.lineTo(3, -30); c.lineTo(5, -26); c.lineTo(11, -27); c.stroke();
-        GG.dr.nib(c, '#6a6a76', 2); GG.dr.sline(c, 12, -44, 12, -24); GG.dr.sline(c, 12, -44, 2, -36);
-        c.fillStyle = '#c8402e'; c.beginPath(); c.arc(2, -35, 2.2, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'qk-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(QW, {
     key: 'quakewaves', pre: 'qk', per: PER_DAY, order: order, qs: QS, facts: GG.QUAKE_WAVE_FACTS, next: 'nextCard',
@@ -441,5 +429,13 @@
     run: 'Watch the wave\u2026', more: 'And a question about earthquake waves:',
     at: 'the seismograph'
   });
-  GG.tableBase(QW, { label: ['QUAKES', 'seismograph'], prompt: ['Tap to find out which earthquake wave each card is', 'Tap to look at today\u2019s earthquake wave cards'], spot: [125, 300, -1180, 5, true, 2], key: 'quakewaves', pre: 'qk', hint: 'Near here there is a seismograph. Is each card a P wave, an S wave or a surface wave?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(QW, { label: ['QUAKES', 'seismograph'], prompt: ['Tap to find out which earthquake wave each card is', 'Tap to look at today\u2019s earthquake wave cards'], spot: [125, 300, -1180, 5, true, 2], key: 'quakewaves', pre: 'qk', hint: 'Near here there is a seismograph. Is each card a P wave, an S wave or a surface wave?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#4a5a6e'; c.fillRect(-14, -24, 28, 9);
+        c.fillStyle = '#fffdf4'; c.beginPath(); c.ellipse(0, -30, 13, 7, 0, 0, TAU); c.fill();
+        c.fillStyle = '#e8e4d8'; c.fillRect(-13, -30, 26, 7);
+        GG.dr.nib(c, '#2a2a3a', 1.2); c.beginPath(); c.moveTo(-11, -27); c.lineTo(-7, -27); c.lineTo(-5, -31); c.lineTo(-3, -23); c.lineTo(-1, -33); c.lineTo(1, -22); c.lineTo(3, -30); c.lineTo(5, -26); c.lineTo(11, -27); c.stroke();
+        GG.dr.nib(c, '#6a6a76', 2); GG.dr.sline(c, 12, -44, 12, -24); GG.dr.sline(c, 12, -44, 2, -36);
+        c.fillStyle = '#c8402e'; c.beginPath(); c.arc(2, -35, 2.2, 0, TAU); c.fill();
+      }], draw: ['qk-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

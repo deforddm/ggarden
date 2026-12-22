@@ -297,17 +297,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with three balls on wires in a row: a yellow Sun, a small grey Moon and a blue and green Earth. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        GG.dr.nib(c, '#5a5a62', 1); GG.dr.sline(c, -14, -18, -14, -32); GG.dr.sline(c, 1, -18, 1, -32); GG.dr.sline(c, 13, -18, 13, -32);
-        c.fillStyle = '#ffd54a'; c.beginPath(); c.arc(-14, -36, 7, 0, TAU); c.fill();
-        c.fillStyle = '#c8c8cc'; c.beginPath(); c.arc(1, -34, 3, 0, TAU); c.fill();
-        c.fillStyle = '#3a7ac8'; c.beginPath(); c.arc(13, -35, 5, 0, TAU); c.fill();
-        c.fillStyle = '#5aa84a'; c.beginPath(); c.arc(12, -36, 2, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ec-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(EC, {
     key: 'eclipses', pre: 'ec', per: PER_DAY, order: order, qs: QS, facts: GG.ECLIPSE_FACTS, next: 'nextCard',
@@ -315,5 +304,12 @@
     run: 'Watch the sky\u2026', more: 'And a question about eclipses:',
     at: 'the eclipse model'
   });
-  GG.tableBase(EC, { label: ['ECLIPSE', 'eclipse model'], prompt: ['Tap to find out which kind of eclipse', 'Tap to look at today\u2019s eclipse cards'], spot: [110, -1180, -300, 5, true, 2], key: 'eclipses', pre: 'ec', hint: 'Near here there is a little model of the Sun, the Moon and Earth on wires. Which kind of eclipse is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EC, { label: ['ECLIPSE', 'eclipse model'], prompt: ['Tap to find out which kind of eclipse', 'Tap to look at today\u2019s eclipse cards'], spot: [110, -1180, -300, 5, true, 2], key: 'eclipses', pre: 'ec', hint: 'Near here there is a little model of the Sun, the Moon and Earth on wires. Which kind of eclipse is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        GG.dr.nib(c, '#5a5a62', 1); GG.dr.sline(c, -14, -18, -14, -32); GG.dr.sline(c, 1, -18, 1, -32); GG.dr.sline(c, 13, -18, 13, -32);
+        c.fillStyle = '#ffd54a'; c.beginPath(); c.arc(-14, -36, 7, 0, TAU); c.fill();
+        c.fillStyle = '#c8c8cc'; c.beginPath(); c.arc(1, -34, 3, 0, TAU); c.fill();
+        c.fillStyle = '#3a7ac8'; c.beginPath(); c.arc(13, -35, 5, 0, TAU); c.fill();
+        c.fillStyle = '#5aa84a'; c.beginPath(); c.arc(12, -36, 2, 0, TAU); c.fill();
+      }], draw: ['ec-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

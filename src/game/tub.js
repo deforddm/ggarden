@@ -163,23 +163,6 @@
     rightGuess: rightGuess, order: order, yAt: yAt,
     /* ---------- in the world ---------- */
     /* a little table with a clear tub of water on it and an orange bobbing in it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
-        rect(c, '#a87c50', -20, -17, 40, 4);
-        rect(c, '#c49a68', -20, -17, 40, 1.5);
-        /* the tub: clear plastic, two thirds full of water */
-        rect(c, 'rgba(120,180,220,0.55)', -14, -36, 28, 19);
-        rect(c, 'rgba(200,230,245,0.5)', -14, -44, 28, 8);
-        nib(c, 'rgba(90,130,160,0.9)', 1); c.strokeRect(-14, -44, 28, 27);
-        rect(c, 'rgba(255,255,255,0.7)', -14, -36.5, 28, 1);
-        /* an orange floating, and an egg on the bottom */
-        c.fillStyle = '#f39a2a'; ell(c, -4, -37, 4.2, 4.2);
-        c.fillStyle = '#5c9a3a'; ell(c, -3, -41.3, 1.4, 0.8);
-        c.fillStyle = '#f2e2c4'; ell(c, 6, -21, 3, 3.8);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('tb-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -245,7 +228,7 @@
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(TB, {
     key: 'tub', pre: 'tb', per: 3, order: order, qs: QS, facts: GG.TUB_FACTS, next: 'nextTry',
@@ -257,7 +240,21 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(TB, { label: ['DROP', 'sink or float tub'], prompt: ['Tap to try the sink or float tub', 'Tap to look at today\u2019s sink or float tries'], spot: [24, 1180, -300, false, false], key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(TB, { label: ['DROP', 'sink or float tub'], prompt: ['Tap to try the sink or float tub', 'Tap to look at today\u2019s sink or float tries'], spot: [24, 1180, -300, false, false], key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        rect(c, '#7a5434', -17, -14, 3, 16); c.fillRect(14, -14, 3, 16);
+        rect(c, '#a87c50', -20, -17, 40, 4);
+        rect(c, '#c49a68', -20, -17, 40, 1.5);
+        /* the tub: clear plastic, two thirds full of water */
+        rect(c, 'rgba(120,180,220,0.55)', -14, -36, 28, 19);
+        rect(c, 'rgba(200,230,245,0.5)', -14, -44, 28, 8);
+        nib(c, 'rgba(90,130,160,0.9)', 1); c.strokeRect(-14, -44, 28, 27);
+        rect(c, 'rgba(255,255,255,0.7)', -14, -36.5, 28, 1);
+        /* an orange floating, and an egg on the bottom */
+        c.fillStyle = '#f39a2a'; ell(c, -4, -37, 4.2, 4.2);
+        c.fillStyle = '#5c9a3a'; ell(c, -3, -41.3, 1.4, 0.8);
+        c.fillStyle = '#f2e2c4'; ell(c, 6, -21, 3, 3.8);
+      }] });
 
   /* each thing that goes in the tub, centred on (x, y); t turns it a little as it settles */
   function drawThing(c, R, x, y, t) {

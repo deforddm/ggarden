@@ -403,18 +403,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with two pieces of crust and a red glowing crack between them, under a strip of sea. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#8a7a6a'; c.fillRect(-13, -36, 12, 19);
-        c.fillStyle = '#a8845a'; c.fillRect(1, -36, 12, 19);
-        c.fillStyle = '#ff8a2a'; c.fillRect(-1.5, -36, 3, 19);
-        c.fillStyle = '#3a7ab8'; c.fillRect(-13, -41, 26, 5);
-        GG.dr.nib(c, 'rgba(0,0,0,0.35)', 0.8); c.strokeRect(-13, -41, 26, 24);
-        GG.dr.nib(c, '#ffffff', 1.2); GG.dr.sline(c, -4, -27, -10, -27); GG.dr.sline(c, 4, -27, 10, -27);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'pe-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(PE, {
     key: 'plateedges', pre: 'pe', per: PER_DAY, order: order, qs: QS, facts: GG.PLATEEDGE_FACTS, next: 'nextCard',
@@ -422,5 +410,13 @@
     run: 'Watch the plates\u2026', more: 'And a question about plates:',
     at: 'the plate boundary model'
   });
-  GG.tableBase(PE, { label: ['PLATES', 'plate boundary model'], prompt: ['Tap to find out which kind of plate boundary', 'Tap to look at today\u2019s plate boundary cards'], spot: [108, -300, -1180, 5, true, 2], key: 'plateedges', pre: 'pe', hint: 'Near here there is a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them. Which kind of plate boundary is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PE, { label: ['PLATES', 'plate boundary model'], prompt: ['Tap to find out which kind of plate boundary', 'Tap to look at today\u2019s plate boundary cards'], spot: [108, -300, -1180, 5, true, 2], key: 'plateedges', pre: 'pe', hint: 'Near here there is a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them. Which kind of plate boundary is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#8a7a6a'; c.fillRect(-13, -36, 12, 19);
+        c.fillStyle = '#a8845a'; c.fillRect(1, -36, 12, 19);
+        c.fillStyle = '#ff8a2a'; c.fillRect(-1.5, -36, 3, 19);
+        c.fillStyle = '#3a7ab8'; c.fillRect(-13, -41, 26, 5);
+        GG.dr.nib(c, 'rgba(0,0,0,0.35)', 0.8); c.strokeRect(-13, -41, 26, 24);
+        GG.dr.nib(c, '#ffffff', 1.2); GG.dr.sline(c, -4, -27, -10, -27); GG.dr.sline(c, 4, -27, 10, -27);
+      }], draw: ['pe-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

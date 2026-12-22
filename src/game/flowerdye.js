@@ -230,15 +230,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a glass of blue water and a white flower in it: painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 56, 60, function (c) {
-        GG.dr.stand(c);
-        rect(c, 'rgba(58,110,224,0.8)', -6, -24, 12, 10);
-        nib(c, 'rgba(120,150,170,0.9)', 1); c.strokeRect(-6.5, -28, 13, 14);
-        nib(c, '#4f9a3a', 1.5); sline(c, 0, -15, 0, -44);
-        c.fillStyle = '#ffffff'; ell(c, 0, -47, 6, 4.5); c.fillStyle = 'rgba(58,110,224,0.55)'; ell(c, -4, -48, 2, 1.5); ell(c, 4, -48, 2, 1.5); ell(c, 0, -51, 2, 1.5);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('fd-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -275,5 +266,11 @@
     done: function (n, pay) { return 'That is all three set-ups for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the flower vase'
   });
-  GG.tableBase(FD, { label: ['VASE', 'flower vase'], prompt: ['Tap to try the flower vase', 'Tap to look at today\u2019s flower vase'], spot: [71, 300, -1180, 4, true, 2], key: 'flowerdye', pre: 'fd', hint: 'Near here there is a flower vase. What happens to a white flower in coloured water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FD, { label: ['VASE', 'flower vase'], prompt: ['Tap to try the flower vase', 'Tap to look at today\u2019s flower vase'], spot: [71, 300, -1180, 4, true, 2], key: 'flowerdye', pre: 'fd', hint: 'Near here there is a flower vase. What happens to a white flower in coloured water?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [56, 60, function (c) {
+        GG.dr.stand(c);
+        rect(c, 'rgba(58,110,224,0.8)', -6, -24, 12, 10);
+        nib(c, 'rgba(120,150,170,0.9)', 1); c.strokeRect(-6.5, -28, 13, 14);
+        nib(c, '#4f9a3a', 1.5); sline(c, 0, -15, 0, -44);
+        c.fillStyle = '#ffffff'; ell(c, 0, -47, 6, 4.5); c.fillStyle = 'rgba(58,110,224,0.55)'; ell(c, -4, -48, 2, 1.5); ell(c, 4, -48, 2, 1.5); ell(c, 0, -51, 2, 1.5);
+      }] });
 })(window.GG = window.GG || {});

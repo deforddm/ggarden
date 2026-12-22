@@ -143,26 +143,6 @@
 
     /* ---------- in the world ---------- */
     /* a little stand with a balloon on a string and a woolly jumper on a peg, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 56, 60, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        /* the stand: two posts and a bar */
-        rect(c, '#7a5434', -18, -40, 3, 42); c.fillRect(15, -40, 3, 42);
-        rect(c, '#a87c50', -20, -42, 40, 3);
-        /* the jumper on a peg */
-        rect(c, '#c8433a', -14, -38, 12, 13); c.fillRect(-17, -38, 3, 9); c.fillRect(-2, -38, 3, 9);
-        c.fillStyle = 'rgba(255,255,255,0.25)'; for (var k = 0; k < 3; k++) c.fillRect(-13 + k * 4, -36, 1, 10);
-        /* the balloon on its string */
-        nib(c, 'rgba(80,60,40,0.7)', 0.6);
-        sline(c, 8, -39, 8, -24);
-        c.fillStyle = '#e8508a'; ell(c, 8, -30, 6, 7);
-        c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, 6, -33, 1.6, 2.2);
-        c.fillStyle = '#c83a70'; pen(c, 8, -23.4); c.lineTo(6.6, -21.6); c.lineTo(9.4, -21.6); shut(c);
-        /* a can and some paper scraps at the foot */
-        rect(c, '#9aa6b0', -6, -6, 9, 5);
-        rect(c, '#fffaf0', 6, -3, 3, 2); c.fillRect(10, -2, 2.5, 2);
-      });
-    },
     drawEntry: GG.entryFn(26, 56, 52, 60, 0, 62),
 
     /* ---------- the card ---------- */
@@ -330,7 +310,24 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(BL, { label: ['STATIC', 'balloon'], prompt: ['Tap to try the static balloon', 'Tap to look at today\u2019s balloon tries'], spot: [20, -1180, 300, false, false], key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BL, { label: ['STATIC', 'balloon'], prompt: ['Tap to try the static balloon', 'Tap to look at today\u2019s balloon tries'], spot: [20, -1180, 300, false, false], key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [56, 60, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        /* the stand: two posts and a bar */
+        rect(c, '#7a5434', -18, -40, 3, 42); c.fillRect(15, -40, 3, 42);
+        rect(c, '#a87c50', -20, -42, 40, 3);
+        /* the jumper on a peg */
+        rect(c, '#c8433a', -14, -38, 12, 13); c.fillRect(-17, -38, 3, 9); c.fillRect(-2, -38, 3, 9);
+        c.fillStyle = 'rgba(255,255,255,0.25)'; for (var k = 0; k < 3; k++) c.fillRect(-13 + k * 4, -36, 1, 10);
+        /* the balloon on its string */
+        nib(c, 'rgba(80,60,40,0.7)', 0.6);
+        sline(c, 8, -39, 8, -24);
+        c.fillStyle = '#e8508a'; ell(c, 8, -30, 6, 7);
+        c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, 6, -33, 1.6, 2.2);
+        c.fillStyle = '#c83a70'; pen(c, 8, -23.4); c.lineTo(6.6, -21.6); c.lineTo(9.4, -21.6); shut(c);
+        /* a can and some paper scraps at the foot */
+        rect(c, '#9aa6b0', -6, -6, 9, 5);
+        rect(c, '#fffaf0', 6, -3, 3, 2); c.fillRect(10, -2, 2.5, 2);
+      }] });
 
   /* the woolly jumper on its peg; plus signs once it has given up electrons */
   function drawJumper(c, x, y, plus) {

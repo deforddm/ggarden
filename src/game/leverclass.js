@@ -440,8 +440,14 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a toy wheelbarrow on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(LC, {
+    key: 'leverclass', pre: 'fc', per: PER_DAY, order: order, qs: QS, facts: GG.LEVER_CLASS_FACTS, next: 'nextCard',
+    intro: 'Every lever has a fulcrum it turns on, an effort that pushes or pulls it, and a load it moves. The middle one tells you its class: the fulcrum in the middle is first class, the load second class and the effort third class.', q: 'Is it a first, second or third class lever?',
+    run: 'Watch the lever\u2026', more: 'And a question about levers:',
+    at: 'the lever models'
+  });
+  GG.tableBase(LC, { label: ['LEVERS', 'lever models'], prompt: ['Tap to find which class of lever each card is', 'Tap to look at today\u2019s lever cards'], spot: [128, -1180, -300, 5, true, 2], key: 'leverclass', pre: 'fc', hint: 'Near here there is a table of lever models. Is each one a first, second or third class lever?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.lineCap = 'round';
         GG.dr.nib(c, '#6a4a2a', 1.6); GG.dr.sline(c, -10, -18, -10, -14);
@@ -450,15 +456,5 @@
         c.fillStyle = '#e8a030'; c.beginPath(); c.ellipse(-3, -31, 9, 3.5, 0, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#2a2a2a'; c.beginPath(); c.arc(11, -18, 4.5, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#9a9a9a'; c.beginPath(); c.arc(11, -18, 1.5, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'fc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(LC, {
-    key: 'leverclass', pre: 'fc', per: PER_DAY, order: order, qs: QS, facts: GG.LEVER_CLASS_FACTS, next: 'nextCard',
-    intro: 'Every lever has a fulcrum it turns on, an effort that pushes or pulls it, and a load it moves. The middle one tells you its class: the fulcrum in the middle is first class, the load second class and the effort third class.', q: 'Is it a first, second or third class lever?',
-    run: 'Watch the lever\u2026', more: 'And a question about levers:',
-    at: 'the lever models'
-  });
-  GG.tableBase(LC, { label: ['LEVERS', 'lever models'], prompt: ['Tap to find which class of lever each card is', 'Tap to look at today\u2019s lever cards'], spot: [128, -1180, -300, 5, true, 2], key: 'leverclass', pre: 'fc', hint: 'Near here there is a table of lever models. Is each one a first, second or third class lever?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['fc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

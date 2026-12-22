@@ -385,15 +385,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a toy storm cloud, its lightning bolt, and a snowflake. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        GG.dr.nib(c, '#6a5a4a', 1.6); GG.dr.sline(c, -6, -14, -6, -24);
-        cloud(c, -6, -28, 0.36, '#6a7080'); bolt(c, -4, -27, 0.36);
-        flake(c, 10, -24, 6, '#8ab8e8');
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'sw-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(SW, {
     key: 'storms', pre: 'sw', per: PER_DAY, order: order, qs: QS, facts: GG.STORM_FACTS, next: 'nextCard',
@@ -401,5 +392,10 @@
     run: 'Watch the storm\u2026', more: 'And a question about storms:',
     at: 'the storm table'
   });
-  GG.tableBase(SW, { label: ['STORM', 'storm table'], prompt: ['Tap to find out which kind of storm', 'Tap to look at today\u2019s storm cards'], spot: [100, -1180, 300, 5, true, 2], key: 'storms', pre: 'sw', hint: 'Near here there is a little table with a toy storm cloud and a snowflake. Which kind of storm is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SW, { label: ['STORM', 'storm table'], prompt: ['Tap to find out which kind of storm', 'Tap to look at today\u2019s storm cards'], spot: [100, -1180, 300, 5, true, 2], key: 'storms', pre: 'sw', hint: 'Near here there is a little table with a toy storm cloud and a snowflake. Which kind of storm is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        GG.dr.nib(c, '#6a5a4a', 1.6); GG.dr.sline(c, -6, -14, -6, -24);
+        cloud(c, -6, -28, 0.36, '#6a7080'); bolt(c, -4, -27, 0.36);
+        flake(c, 10, -24, 6, '#8ab8e8');
+      }], draw: ['sw-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

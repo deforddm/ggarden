@@ -149,23 +149,6 @@
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] <= 2) n++; return n; },
     /* ---------- in the world ---------- */
     /* a low table with a plank on a pivot block and a pumpkin on one end, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* a low table */
-        rect(c, '#8a6440', -19, -6, 3, 8); c.fillRect(16, -6, 3, 8);
-        rect(c, '#c49a68', -22, -10, 44, 5);
-        rect(c, '#a87c50', -22, -6, 44, 1.5);
-        /* the pivot block and the tipped plank */
-        c.fillStyle = '#8a5a30'; pen(c, -6, -10); c.lineTo(-2, -19); c.lineTo(2, -10); shut(c);
-        c.save(); c.translate(-2, -20); c.rotate(0.28);
-        rect(c, '#d8b27a', -20, -1.5, 40, 3);
-        c.restore();
-        /* a pumpkin on the low end */
-        c.fillStyle = '#e8862a'; ell(c, -18, -15, 4.2, 3.4);
-        rect(c, '#4a7a2a', -18.5, -19.5, 1.2, 2);
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -379,7 +362,21 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(LV, { label: ['LIFT', 'lever lift'], prompt: ['Tap to try the lever lift', 'Tap to look at today\u2019s lever lift'], spot: [39, -1180, 300, 3, true, 2], key: 'lever', pre: 'lv', hint: 'Near here there is a long plank on a pivot, with something heavy on one end. Can you lift it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LV, { label: ['LIFT', 'lever lift'], prompt: ['Tap to try the lever lift', 'Tap to look at today\u2019s lever lift'], spot: [39, -1180, 300, 3, true, 2], key: 'lever', pre: 'lv', hint: 'Near here there is a long plank on a pivot, with something heavy on one end. Can you lift it?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* a low table */
+        rect(c, '#8a6440', -19, -6, 3, 8); c.fillRect(16, -6, 3, 8);
+        rect(c, '#c49a68', -22, -10, 44, 5);
+        rect(c, '#a87c50', -22, -6, 44, 1.5);
+        /* the pivot block and the tipped plank */
+        c.fillStyle = '#8a5a30'; pen(c, -6, -10); c.lineTo(-2, -19); c.lineTo(2, -10); shut(c);
+        c.save(); c.translate(-2, -20); c.rotate(0.28);
+        rect(c, '#d8b27a', -20, -1.5, 40, 3);
+        c.restore();
+        /* a pumpkin on the low end */
+        c.fillStyle = '#e8862a'; ell(c, -18, -15, 4.2, 3.4);
+        rect(c, '#4a7a2a', -18.5, -19.5, 1.2, 2);
+      }] });
 
   /* a load sitting on the plank, the middle of its bottom at (x, y) */
   function drawLoad(c, id, x, y) {

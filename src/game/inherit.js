@@ -227,17 +227,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with two little framed photos on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        [[-14, 14, '#d8b048'], [6, 11, '#3a2a1a']].forEach(function (f) {
-          rect(c, '#7a4a2a', f[0] - 1, -14 - f[1] - 1, 12, f[1] + 2);
-          rect(c, '#d8eef8', f[0], -14 - f[1], 10, f[1]);
-          c.fillStyle = '#f0c8a0'; ell(c, f[0] + 5, -14 - f[1] * 0.55, 2.6, 3);
-          c.fillStyle = f[2]; ell(c, f[0] + 5, -14 - f[1] * 0.55 - 2.4, 2.8, 1.6);
-        });
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ih-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -296,5 +285,13 @@
     done: function (n, pay) { return 'That is all three photos for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the family photos'
   });
-  GG.tableBase(IH, { label: ['PHOTO', 'family photos'], prompt: ['Tap to try the family photos', 'Tap to look at today\u2019s family photos'], spot: [65, 300, -1180, 4, true, 2], key: 'inherit', pre: 'ih', hint: 'Near here there are some family photos. Was each thing passed on from a parent, or picked up in life?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(IH, { label: ['PHOTO', 'family photos'], prompt: ['Tap to try the family photos', 'Tap to look at today\u2019s family photos'], spot: [65, 300, -1180, 4, true, 2], key: 'inherit', pre: 'ih', hint: 'Near here there are some family photos. Was each thing passed on from a parent, or picked up in life?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        [[-14, 14, '#d8b048'], [6, 11, '#3a2a1a']].forEach(function (f) {
+          rect(c, '#7a4a2a', f[0] - 1, -14 - f[1] - 1, 12, f[1] + 2);
+          rect(c, '#d8eef8', f[0], -14 - f[1], 10, f[1]);
+          c.fillStyle = '#f0c8a0'; ell(c, f[0] + 5, -14 - f[1] * 0.55, 2.6, 3);
+          c.fillStyle = f[2]; ell(c, f[0] + 5, -14 - f[1] * 0.55 - 2.4, 2.8, 1.6);
+        });
+      }] });
 })(window.GG = window.GG || {});

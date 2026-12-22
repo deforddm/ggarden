@@ -319,19 +319,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a tall tower of blue bands on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        var cols = ['#9ccbea', '#6a9ad0', '#4a6aa8', '#33427a', '#1e2246'];
-        for (var i = 0; i < 5; i++) rect(c, cols[i], -7, -20 - i * 6, 14, 6);
-        nib(c, 'rgba(255,255,255,0.7)', 1); c.strokeRect(-7, -44, 14, 30);
-        /* v1.175.1: a cloud hanging out from its side and a crescent Moon
-           over its top, so it no longer looks like the ocean tank close by */
-        c.fillStyle = '#ffffff'; oval(c, 7, -22, 5, 2.6); oval(c, 4, -24, 3.6, 2.8); oval(c, 10, -24, 3, 2.2);
-        c.fillStyle = '#fff4b0'; circ(c, -1, -46.5, 3); c.fillStyle = '#1e2246'; circ(c, 0.5, -47.5, 2.5);
-        c.fillStyle = '#fff8d0'; circ(c, 3, -40, 0.9); circ(c, -3, -36, 0.7);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ky-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now();
@@ -356,5 +343,15 @@
     run: 'Up through the sky\u2026', more: 'And a question about the sky:',
     at: 'the sky tower'
   });
-  GG.tableBase(SK, { label: ['SKY', 'sky tower'], prompt: ['Tap to find the layers of the sky', 'Tap to look at today\u2019s sky cards'], spot: [97, 1180, -300, 5, true, 2], key: 'skylayers', pre: 'ky', hint: 'Near here there is a little table with a tall blue tower. Which layer of the sky is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SK, { label: ['SKY', 'sky tower'], prompt: ['Tap to find the layers of the sky', 'Tap to look at today\u2019s sky cards'], spot: [97, 1180, -300, 5, true, 2], key: 'skylayers', pre: 'ky', hint: 'Near here there is a little table with a tall blue tower. Which layer of the sky is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        var cols = ['#9ccbea', '#6a9ad0', '#4a6aa8', '#33427a', '#1e2246'];
+        for (var i = 0; i < 5; i++) rect(c, cols[i], -7, -20 - i * 6, 14, 6);
+        nib(c, 'rgba(255,255,255,0.7)', 1); c.strokeRect(-7, -44, 14, 30);
+        /* v1.175.1: a cloud hanging out from its side and a crescent Moon
+           over its top, so it no longer looks like the ocean tank close by */
+        c.fillStyle = '#ffffff'; oval(c, 7, -22, 5, 2.6); oval(c, 4, -24, 3.6, 2.8); oval(c, 10, -24, 3, 2.2);
+        c.fillStyle = '#fff4b0'; circ(c, -1, -46.5, 3); c.fillStyle = '#1e2246'; circ(c, 0.5, -47.5, 2.5);
+        c.fillStyle = '#fff8d0'; circ(c, 3, -40, 0.9); circ(c, -3, -36, 0.7);
+      }] });
 })(window.GG = window.GG || {});

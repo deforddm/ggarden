@@ -349,8 +349,14 @@
     /* ---------- in the world ---------- */
     /* a little glass tank on a stand, blue water inside with a wave
        curling along the top. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(SM, {
+    key: 'seamoves', pre: 'wv', per: PER_DAY, order: order, qs: QS, facts: GG.SEA_MOVE_FACTS, next: 'nextCard',
+    intro: 'Seawater moves in three main ways: waves ripple across the top, tides rise and fall, and currents carry water from place to place.', q: 'Is it a wave, a tide or a current?',
+    run: 'Watch the water\u2026', more: 'And a question about the sea:',
+    at: 'the wave tank'
+  });
+  GG.tableBase(SM, { label: ['SLOSH', 'wave tank'], prompt: ['Tap to find out how the sea moves on each card', 'Tap to look at today\u2019s moving water cards'], spot: [126, -300, -1180, 5, true, 2], key: 'seamoves', pre: 'wv', hint: 'Near here there is a wave tank. Is each card a wave, a tide or a current?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#3a86c0'; c.beginPath(); c.moveTo(-15, -16); c.lineTo(-15, -26);
         for (var x = -15; x <= 15; x += 2) c.lineTo(x, -28 + 3 * Math.sin(x / 5));
@@ -359,15 +365,5 @@
         c.fillStyle = 'rgba(210,235,255,0.25)'; c.fillRect(-16, -38, 32, 22);
         GG.dr.nib(c, 'rgba(230,245,255,0.9)', 1.4); c.strokeRect(-16, -38, 32, 22);
         c.fillStyle = '#f4c430'; c.beginPath(); c.ellipse(4, -29, 4, 2.6, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(7, -32, 2.2, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'wv-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(SM, {
-    key: 'seamoves', pre: 'wv', per: PER_DAY, order: order, qs: QS, facts: GG.SEA_MOVE_FACTS, next: 'nextCard',
-    intro: 'Seawater moves in three main ways: waves ripple across the top, tides rise and fall, and currents carry water from place to place.', q: 'Is it a wave, a tide or a current?',
-    run: 'Watch the water\u2026', more: 'And a question about the sea:',
-    at: 'the wave tank'
-  });
-  GG.tableBase(SM, { label: ['SLOSH', 'wave tank'], prompt: ['Tap to find out how the sea moves on each card', 'Tap to look at today\u2019s moving water cards'], spot: [126, -300, -1180, 5, true, 2], key: 'seamoves', pre: 'wv', hint: 'Near here there is a wave tank. Is each card a wave, a tide or a current?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['wv-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

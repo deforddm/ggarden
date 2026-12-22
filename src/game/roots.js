@@ -317,18 +317,6 @@
     /* ---------- in the world ---------- */
     /* a clear box of brown soil on a stand, a green sprout on top and pale
        roots showing through the side. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#7a5434'; c.fillRect(-12, -30, 24, 16);
-        c.fillStyle = 'rgba(220,240,255,0.35)'; c.fillRect(-12, -34, 24, 4);
-        GG.dr.nib(c, '#dfe8ee', 1.4); c.strokeRect(-12, -34, 24, 20);
-        GG.dr.nib(c, '#f2e4c6', 1.6); GG.dr.sline(c, 0, -30, 0, -17); GG.dr.sline(c, 0, -26, -5, -21); GG.dr.sline(c, 0, -23, 5, -18);
-        GG.dr.nib(c, '#4e9a3a', 2); GG.dr.sline(c, 0, -30, 0, -40);
-        c.fillStyle = '#5eb044'; c.beginPath(); c.ellipse(-4, -41, 4.5, 2.2, -0.4, 0, TAU); c.fill(); c.beginPath(); c.ellipse(4, -41, 4.5, 2.2, 0.4, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'ro-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(RO, {
     key: 'roots', pre: 'ro', per: PER_DAY, order: order, qs: QS, facts: GG.ROOT_FACTS, next: 'nextCard',
@@ -336,5 +324,13 @@
     run: 'Watch the roots grow\u2026', more: 'And a question about roots:',
     at: 'the root box'
   });
-  GG.tableBase(RO, { label: ['ROOTS', 'root box'], prompt: ['Tap to find out what kind of roots each plant has', 'Tap to look at today\u2019s root cards'], spot: [119, 300, -1180, 5, true, 2], key: 'roots', pre: 'ro', hint: 'Near here there is a little root box. Does each plant have a taproot, fibrous roots or aerial roots?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RO, { label: ['ROOTS', 'root box'], prompt: ['Tap to find out what kind of roots each plant has', 'Tap to look at today\u2019s root cards'], spot: [119, 300, -1180, 5, true, 2], key: 'roots', pre: 'ro', hint: 'Near here there is a little root box. Does each plant have a taproot, fibrous roots or aerial roots?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#7a5434'; c.fillRect(-12, -30, 24, 16);
+        c.fillStyle = 'rgba(220,240,255,0.35)'; c.fillRect(-12, -34, 24, 4);
+        GG.dr.nib(c, '#dfe8ee', 1.4); c.strokeRect(-12, -34, 24, 20);
+        GG.dr.nib(c, '#f2e4c6', 1.6); GG.dr.sline(c, 0, -30, 0, -17); GG.dr.sline(c, 0, -26, -5, -21); GG.dr.sline(c, 0, -23, 5, -18);
+        GG.dr.nib(c, '#4e9a3a', 2); GG.dr.sline(c, 0, -30, 0, -40);
+        c.fillStyle = '#5eb044'; c.beginPath(); c.ellipse(-4, -41, 4.5, 2.2, -0.4, 0, TAU); c.fill(); c.beginPath(); c.ellipse(4, -41, 4.5, 2.2, 0.4, 0, TAU); c.fill();
+      }], draw: ['ro-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

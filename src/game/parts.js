@@ -168,26 +168,6 @@
     nextJob: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
     /* a little table with a picture of a flowering plant on a stand, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the picture on its stand: a plant with roots, and a big flower */
-        rect(c, '#6e4e30', -1, -20, 2, 7);
-        rect(c, '#f6f2e4', -16, -42, 32, 23);
-        rect(c, '#8a6a48', -15, -27, 14, 7);
-        nib(c, '#4a7a2a', 0.9); sline(c, -8, -27, -8, -37);
-        nib(c, '#e8d8b0', 0.6); pen(c, -8, -27); c.lineTo(-11, -22); c.moveTo(-8, -27); c.lineTo(-5, -22); c.stroke();
-        c.fillStyle = '#5aa04a'; ell(c, -10.5, -31, 2.6, 1, -0.5); ell(c, -5.5, -33, 2.6, 1, 0.5);
-        c.fillStyle = '#e8608a'; ell(c, -8, -38, 2.6, 2.4);
-        c.fillStyle = '#e8608a'; ell(c, 4, -33, 6, 3, -0.5); ell(c, 12, -33, 6, 3, 0.5);
-        c.fillStyle = '#7ab44a'; ell(c, 8, -29, 2.6, 2.2);
-        c.fillStyle = '#f0c030'; ell(c, 5, -38, 1.3, 1); ell(c, 11, -38, 1.3, 1);
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -346,7 +326,24 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(PT, { label: ['TRY', 'plant parts'], prompt: ['Tap to try the plant parts game', 'Tap to look at today\u2019s plant parts'], spot: [34, 300, 1180, 2, true, true], key: 'parts', pre: 'pt', hint: 'Near here there is a big picture of a flowering plant. Can you find the part that does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PT, { label: ['TRY', 'plant parts'], prompt: ['Tap to try the plant parts game', 'Tap to look at today\u2019s plant parts'], spot: [34, 300, 1180, 2, true, true], key: 'parts', pre: 'pt', hint: 'Near here there is a big picture of a flowering plant. Can you find the part that does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the picture on its stand: a plant with roots, and a big flower */
+        rect(c, '#6e4e30', -1, -20, 2, 7);
+        rect(c, '#f6f2e4', -16, -42, 32, 23);
+        rect(c, '#8a6a48', -15, -27, 14, 7);
+        nib(c, '#4a7a2a', 0.9); sline(c, -8, -27, -8, -37);
+        nib(c, '#e8d8b0', 0.6); pen(c, -8, -27); c.lineTo(-11, -22); c.moveTo(-8, -27); c.lineTo(-5, -22); c.stroke();
+        c.fillStyle = '#5aa04a'; ell(c, -10.5, -31, 2.6, 1, -0.5); ell(c, -5.5, -33, 2.6, 1, 0.5);
+        c.fillStyle = '#e8608a'; ell(c, -8, -38, 2.6, 2.4);
+        c.fillStyle = '#e8608a'; ell(c, 4, -33, 6, 3, -0.5); ell(c, 12, -33, 6, 3, 0.5);
+        c.fillStyle = '#7ab44a'; ell(c, 8, -29, 2.6, 2.2);
+        c.fillStyle = '#f0c030'; ell(c, 5, -38, 1.3, 1); ell(c, 11, -38, 1.3, 1);
+      }] });
 
   /* the whole plant: soil in a cut-away pot, roots, stem, leaves, a flower */
   function plant(c) {

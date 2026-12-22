@@ -169,25 +169,6 @@
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === true) n++; return n; },
     /* ---------- in the world ---------- */
     /* a little table with a circuit board on it: a battery, a glowing bulb and two wires, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* a board standing up at the back, with a loop of wire */
-        rect(c, '#e8dcc0', -16, -38, 32, 24);
-        nib(c, '#a88a5a', 0.8); c.strokeRect(-16, -38, 32, 24);
-        nib(c, '#c0392b', 1.2); pen(c, 3, -18); c.lineTo(11, -18); c.lineTo(11, -32); c.lineTo(3, -32); c.stroke();
-        c.strokeStyle = '#2c2c2c'; pen(c, -3, -18); c.lineTo(-11, -18); c.lineTo(-11, -32); c.lineTo(-3, -32); c.stroke();
-        /* the battery and a little bulb */
-        rect(c, '#3a6ab0', -5, -20, 10, 4);
-        rect(c, '#d8a030', 5, -19, 1.5, 2);
-        c.fillStyle = 'rgba(255,230,120,0.9)'; ell(c, 0, -33, 3, 3);
-        rect(c, '#9a9a9a', -3, -31, 6, 2);
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -466,6 +447,22 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(CD, { label: ['FIX', 'circuit detective'], prompt: ['Tap to be the circuit detective', 'Tap to look at today\u2019s circuits'], spot: [38, 1180, -300, 3, true, 2], key: 'circuits', pre: 'cd', hint: 'Near here there is a table with some circuits that do not work. Can you find what is wrong with each one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CD, { label: ['FIX', 'circuit detective'], prompt: ['Tap to be the circuit detective', 'Tap to look at today\u2019s circuits'], spot: [38, 1180, -300, 3, true, 2], key: 'circuits', pre: 'cd', hint: 'Near here there is a table with some circuits that do not work. Can you find what is wrong with each one?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* a board standing up at the back, with a loop of wire */
+        rect(c, '#e8dcc0', -16, -38, 32, 24);
+        nib(c, '#a88a5a', 0.8); c.strokeRect(-16, -38, 32, 24);
+        nib(c, '#c0392b', 1.2); pen(c, 3, -18); c.lineTo(11, -18); c.lineTo(11, -32); c.lineTo(3, -32); c.stroke();
+        c.strokeStyle = '#2c2c2c'; pen(c, -3, -18); c.lineTo(-11, -18); c.lineTo(-11, -32); c.lineTo(-3, -32); c.stroke();
+        /* the battery and a little bulb */
+        rect(c, '#3a6ab0', -5, -20, 10, 4);
+        rect(c, '#d8a030', 5, -19, 1.5, 2);
+        c.fillStyle = 'rgba(255,230,120,0.9)'; ell(c, 0, -33, 3, 3);
+        rect(c, '#9a9a9a', -3, -31, 6, 2);
+      }] });
   void CD;
 })(window.GG = window.GG || {});

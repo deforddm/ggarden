@@ -300,15 +300,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a tray on it: a blue ball of dough, a yellow sponge and a pink hair tie. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 34, 38, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#e8e0d0', -18, -16, 36, 3);
-        c.fillStyle = '#4a9ae0'; ell(c, -10, -19, 5, 4);
-        rect(c, '#f2d24a', -2, -23, 9, 7); rect(c, '#3a9a5a', -2, -23, 9, 2);
-        nib(c, '#d84a8a', 1.5); c.beginPath(); c.ellipse(13, -18, 3.5, 2, 0, 0, TAU); c.stroke();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('sc-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -342,5 +333,11 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the shape tray'
   });
-  GG.tableBase(SC, { label: ['SQUASH', 'shape tray'], prompt: ['Tap to try the shape tray', 'Tap to look at today\u2019s shape tray'], spot: [72, -300, -1180, 4, true, 2], key: 'shapechange', pre: 'sc', hint: 'Near here there is a shape tray. Squash, bend, twist or stretch?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SC, { label: ['SQUASH', 'shape tray'], prompt: ['Tap to try the shape tray', 'Tap to look at today\u2019s shape tray'], spot: [72, -300, -1180, 4, true, 2], key: 'shapechange', pre: 'sc', hint: 'Near here there is a shape tray. Squash, bend, twist or stretch?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [34, 38, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#e8e0d0', -18, -16, 36, 3);
+        c.fillStyle = '#4a9ae0'; ell(c, -10, -19, 5, 4);
+        rect(c, '#f2d24a', -2, -23, 9, 7); rect(c, '#3a9a5a', -2, -23, 9, 2);
+        nib(c, '#d84a8a', 1.5); c.beginPath(); c.ellipse(13, -18, 3.5, 2, 0, 0, TAU); c.stroke();
+      }] });
 })(window.GG = window.GG || {});

@@ -277,18 +277,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a blue dish, a tiny island and a pink ring of coral. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#d8e8f0'; oval(c, 0, -17, 17, 5.5);
-        c.fillStyle = SEA; oval(c, 0, -18, 15, 4.5);
-        c.fillStyle = SHALLOW; oval(c, 0, -18.5, 10, 3.2);
-        for (var i = 0; i < 14; i++) { var a = i * TAU / 14; c.fillStyle = i % 2 ? CORAL : '#f0b06a'; circ(c, Math.cos(a) * 10, -18.5 + Math.sin(a) * 3.2, 1.2); }
-        c.fillStyle = SAND; oval(c, 0, -19.5, 4, 1.6); c.fillStyle = GREEN; circ(c, 0, -21, 1.8);
-        GG.dr.nib(c, '#8a6a3a', 0.8); GG.dr.sline(c, 1, -20, 2, -26); c.fillStyle = '#3a8a3a'; oval(c, 2, -26.5, 3, 1.2, 0.2);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'rz-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(RF, {
     key: 'reefs', pre: 'rz', per: PER_DAY, order: order, qs: QS, facts: GG.REEF_FACTS, next: 'nextCard',
@@ -296,5 +284,13 @@
     run: 'Watch the reef\u2026', more: 'And a question about coral reefs:',
     at: 'the reef model'
   });
-  GG.tableBase(RF, { label: ['REEF', 'reef model'], prompt: ['Tap to find out which kind of coral reef', 'Tap to look at today\u2019s coral reef cards'], spot: [103, 1180, -300, 5, true, 2], key: 'reefs', pre: 'rz', hint: 'Near here there is a little model of a coral reef, a tiny island in a blue dish. Which kind of reef is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RF, { label: ['REEF', 'reef model'], prompt: ['Tap to find out which kind of coral reef', 'Tap to look at today\u2019s coral reef cards'], spot: [103, 1180, -300, 5, true, 2], key: 'reefs', pre: 'rz', hint: 'Near here there is a little model of a coral reef, a tiny island in a blue dish. Which kind of reef is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#d8e8f0'; oval(c, 0, -17, 17, 5.5);
+        c.fillStyle = SEA; oval(c, 0, -18, 15, 4.5);
+        c.fillStyle = SHALLOW; oval(c, 0, -18.5, 10, 3.2);
+        for (var i = 0; i < 14; i++) { var a = i * TAU / 14; c.fillStyle = i % 2 ? CORAL : '#f0b06a'; circ(c, Math.cos(a) * 10, -18.5 + Math.sin(a) * 3.2, 1.2); }
+        c.fillStyle = SAND; oval(c, 0, -19.5, 4, 1.6); c.fillStyle = GREEN; circ(c, 0, -21, 1.8);
+        GG.dr.nib(c, '#8a6a3a', 0.8); GG.dr.sline(c, 1, -20, 2, -26); c.fillStyle = '#3a8a3a'; oval(c, 2, -26.5, 3, 1.2, 0.2);
+      }], draw: ['rz-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

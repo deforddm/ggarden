@@ -268,17 +268,6 @@
     order: order, answersOf: answersOf,
     /* ---------- in the world ---------- */
     /* a table with a chart on a stand: a heart and two lungs, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#6a4a30', -1, -40, 2, 27);
-        rect(c, '#f6efe4', -14, -44, 28, 24);
-        nib(c, '#a07a50', 1); c.strokeRect(-14, -44, 28, 24);
-        c.fillStyle = '#f4a8b0'; ell(c, -5, -35, 4, 6); ell(c, 5, -35, 4, 6);
-        c.fillStyle = '#c8283a'; ell(c, -1.5, -27, 2.6, 3.2, 0.3); ell(c, 1.5, -27, 2.6, 3.2, -0.3);
-        nib(c, '#d84050', 1); pen(c, 1, -25); c.lineTo(3, -22); c.moveTo(-1, -25); c.lineTo(-3, -22); c.stroke();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('hc-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -323,5 +312,13 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the heart chart'
   });
-  GG.tableBase(BT, { label: ['PUMP', 'heart chart'], prompt: ['Tap to try the heart chart', 'Tap to look at today\u2019s heart chart'], spot: [68, -1180, -300, 4, true, 2], key: 'bloodtrip', pre: 'hc', hint: 'Near here there is a heart chart. Follow a drop of blood on its trip round the body.', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BT, { label: ['PUMP', 'heart chart'], prompt: ['Tap to try the heart chart', 'Tap to look at today\u2019s heart chart'], spot: [68, -1180, -300, 4, true, 2], key: 'bloodtrip', pre: 'hc', hint: 'Near here there is a heart chart. Follow a drop of blood on its trip round the body.', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#6a4a30', -1, -40, 2, 27);
+        rect(c, '#f6efe4', -14, -44, 28, 24);
+        nib(c, '#a07a50', 1); c.strokeRect(-14, -44, 28, 24);
+        c.fillStyle = '#f4a8b0'; ell(c, -5, -35, 4, 6); ell(c, 5, -35, 4, 6);
+        c.fillStyle = '#c8283a'; ell(c, -1.5, -27, 2.6, 3.2, 0.3); ell(c, 1.5, -27, 2.6, 3.2, -0.3);
+        nib(c, '#d84050', 1); pen(c, 1, -25); c.lineTo(3, -22); c.moveTo(-1, -25); c.lineTo(-3, -22); c.stroke();
+      }] });
 })(window.GG = window.GG || {});

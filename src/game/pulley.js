@@ -157,24 +157,6 @@
     order: order, answerOf: answerOf, pullOf: pullOf, layout: layout, liftAt: liftAt,
     /* ---------- in the world ---------- */
     /* a wooden frame with a pulley on its beam, a rope and a crate under it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 58, 62, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the two posts and the beam */
-        rect(c, '#8a6440', -20, -52, 3.5, 55); c.fillRect(16.5, -52, 3.5, 55);
-        rect(c, '#a87c50', -23, -55, 46, 5);
-        /* the pulley under the beam, the rope and the crate */
-        rect(c, '#6a6e74', -0.8, -50, 1.6, 4);
-        c.fillStyle = '#9aa0a8'; ell(c, 0, -43, 4.2, 4.2);
-        c.fillStyle = '#5a5e62'; ell(c, 0, -43, 1.3, 1.3);
-        nib(c, '#c8a46a', 1.1);
-        pen(c, -4.2, -43); c.lineTo(-4.2, -18); c.moveTo(4.2, -43); c.lineTo(4.2, -6); c.stroke();
-        rect(c, '#d04a2a', 3, -8, 2.6, 4);
-        rect(c, '#b8864e', -13, -18, 18, 16);
-        rect(c, '#9a6c3a', -13, -12, 18, 1.4); c.fillRect(-13, -7, 18, 1.4);
-        rect(c, '#c8643a', -11, -22, 5, 4); c.fillRect(-4, -22, 5, 4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('pu-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -272,7 +254,7 @@
         if (done) { var ok = G[o2.id] === o2.right; c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(PU, {
     key: 'pulley', pre: 'pu', per: 3, order: order, qs: QS, facts: GG.PULLEY_FACTS, next: 'nextPuzzle',
@@ -284,7 +266,22 @@
     done: function (n, pay) { return 'That is all three pulley puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of pulley puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(PU, { label: ['PULL', 'pulley lift'], prompt: ['Tap to try the pulley lift', 'Tap to look at today\u2019s pulley lift'], spot: [41, -300, 1180, 3, true, 2], key: 'pulley', pre: 'pu', hint: 'Near here there is a tall frame with a pulley and a crate. How hard will you have to pull?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PU, { label: ['PULL', 'pulley lift'], prompt: ['Tap to try the pulley lift', 'Tap to look at today\u2019s pulley lift'], spot: [41, -300, 1180, 3, true, 2], key: 'pulley', pre: 'pu', hint: 'Near here there is a tall frame with a pulley and a crate. How hard will you have to pull?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [58, 62, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the two posts and the beam */
+        rect(c, '#8a6440', -20, -52, 3.5, 55); c.fillRect(16.5, -52, 3.5, 55);
+        rect(c, '#a87c50', -23, -55, 46, 5);
+        /* the pulley under the beam, the rope and the crate */
+        rect(c, '#6a6e74', -0.8, -50, 1.6, 4);
+        c.fillStyle = '#9aa0a8'; ell(c, 0, -43, 4.2, 4.2);
+        c.fillStyle = '#5a5e62'; ell(c, 0, -43, 1.3, 1.3);
+        nib(c, '#c8a46a', 1.1);
+        pen(c, -4.2, -43); c.lineTo(-4.2, -18); c.moveTo(4.2, -43); c.lineTo(4.2, -6); c.stroke();
+        rect(c, '#d04a2a', 3, -8, 2.6, 4);
+        rect(c, '#b8864e', -13, -18, 18, 16);
+        rect(c, '#9a6c3a', -13, -12, 18, 1.4); c.fillRect(-13, -7, 18, 1.4);
+        rect(c, '#c8643a', -11, -22, 5, 4); c.fillRect(-4, -22, 5, 4);
+      }] });
 
   /* metres, to the nearest tenth */
   function fmtM(x) { var r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : String(r)) + ' m'; }

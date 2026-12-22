@@ -224,16 +224,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a dark chart on a stand: a star, a planet with a moon. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#6a5038', -1, -18, 2, 4);
-        rect(c, '#1a1c38', -15, -33, 30, 16);
-        c.fillStyle = '#ffd84a'; circ(c, -8, -25, 3.5);
-        c.fillStyle = '#4a7ae0'; circ(c, 4, -25, 3); c.fillStyle = '#c8c8cc'; circ(c, 9, -29, 1.4);
-        c.fillStyle = '#ffffff'; circ(c, 12, -21, 0.6); circ(c, -12, -30, 0.6);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('sb-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -258,5 +248,12 @@
     run: 'Watch where it goes\u2026', more: 'And a question about space:',
     at: 'the space chart'
   });
-  GG.tableBase(SB, { label: ['SPACE', 'space sorting chart'], prompt: ['Tap to sort the things in space', 'Tap to look at today\u2019s space cards'], spot: [89, 300, -1180, 5, true, 2], key: 'skybodies', pre: 'sb', hint: 'Near here there is a chart of things in space. Is it a star, a planet, a dwarf planet or a moon?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SB, { label: ['SPACE', 'space sorting chart'], prompt: ['Tap to sort the things in space', 'Tap to look at today\u2019s space cards'], spot: [89, 300, -1180, 5, true, 2], key: 'skybodies', pre: 'sb', hint: 'Near here there is a chart of things in space. Is it a star, a planet, a dwarf planet or a moon?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#6a5038', -1, -18, 2, 4);
+        rect(c, '#1a1c38', -15, -33, 30, 16);
+        c.fillStyle = '#ffd84a'; circ(c, -8, -25, 3.5);
+        c.fillStyle = '#4a7ae0'; circ(c, 4, -25, 3); c.fillStyle = '#c8c8cc'; circ(c, 9, -29, 1.4);
+        c.fillStyle = '#ffffff'; circ(c, 12, -21, 0.6); circ(c, -12, -30, 0.6);
+      }] });
 })(window.GG = window.GG || {});

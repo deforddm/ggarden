@@ -466,22 +466,6 @@
     order: order, choicesOf: choicesOf, steps: steps,
     /* ---------- in the world ---------- */
     /* a table with a ruler, a thermometer and a force meter on it, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        /* the ruler lying flat */
-        rect(c, '#f2d98a', -20, -17, 20, 3);
-        c.fillStyle = '#4a3a1a'; for (var i = 0; i < 6; i++) c.fillRect(-19 + i * 3.6, -17, 0.6, 1.4);
-        /* the thermometer standing up */
-        rect(c, '#ffffff', 4, -32, 5, 18);
-        rect(c, '#d8342c', 6, -24, 1.2, 9); ell(c, 6.6, -15.5, 1.6, 1.6);
-        /* the force meter on a little stand */
-        rect(c, '#7a7a7a', 13, -36, 1.4, 22); c.fillRect(13, -36, 7, 1.4);
-        rect(c, '#d0d8e0', 17.5, -34, 4, 11);
-        rect(c, '#d8342c', 17.5, -28, 4, 1);
-        rect(c, '#4aa05a', 17, -21, 5, 4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('rs-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -532,5 +516,18 @@
     done: function (n, pay) { return 'That is all three readings for today. You read ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the measuring table'
   });
-  GG.tableBase(RS, { label: ['READ', 'measuring table'], prompt: ['Tap to try the measuring table', 'Tap to look at today\u2019s measuring table'], spot: [56, -1180, -300, 4, true, 2], key: 'scales', pre: 'rs', hint: 'Near here there is a table with a ruler, a thermometer and a force meter on it. Can you read each one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RS, { label: ['READ', 'measuring table'], prompt: ['Tap to try the measuring table', 'Tap to look at today\u2019s measuring table'], spot: [56, -1180, -300, 4, true, 2], key: 'scales', pre: 'rs', hint: 'Near here there is a table with a ruler, a thermometer and a force meter on it. Can you read each one?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        /* the ruler lying flat */
+        rect(c, '#f2d98a', -20, -17, 20, 3);
+        c.fillStyle = '#4a3a1a'; for (var i = 0; i < 6; i++) c.fillRect(-19 + i * 3.6, -17, 0.6, 1.4);
+        /* the thermometer standing up */
+        rect(c, '#ffffff', 4, -32, 5, 18);
+        rect(c, '#d8342c', 6, -24, 1.2, 9); ell(c, 6.6, -15.5, 1.6, 1.6);
+        /* the force meter on a little stand */
+        rect(c, '#7a7a7a', 13, -36, 1.4, 22); c.fillRect(13, -36, 7, 1.4);
+        rect(c, '#d0d8e0', 17.5, -34, 4, 11);
+        rect(c, '#d8342c', 17.5, -28, 4, 1);
+        rect(c, '#4aa05a', 17, -21, 5, 4);
+      }] });
 })(window.GG = window.GG || {});

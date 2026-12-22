@@ -380,18 +380,6 @@
     /* ---------- in the world ---------- */
     /* a pale board on a stand with a little loop of wire and two bulbs.
        Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#6a5a4a'; c.fillRect(-17, -44, 34, 28);
-        c.fillStyle = '#f4f1e6'; c.fillRect(-15, -42, 30, 24);
-        c.strokeStyle = '#3a4458'; c.lineWidth = 1.5; c.strokeRect(-10, -38, 20, 16);
-        c.beginPath(); c.moveTo(0, -38); c.lineTo(0, -22); c.stroke();
-        c.fillStyle = '#ffd84a'; c.beginPath(); c.arc(-5, -38, 3, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(5, -38, 3, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'sp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(SP, {
     key: 'seriesparallel', pre: 'sp', per: PER_DAY, order: order, qs: QS, facts: GG.SERIES_PARALLEL_FACTS, next: 'nextCard',
@@ -399,5 +387,13 @@
     run: 'Watch the circuit\u2026', more: 'And a question about circuits:',
     at: 'the wiring board'
   });
-  GG.tableBase(SP, { label: ['WIRES', 'wiring board'], prompt: ['Tap to find out whether each circuit is series or parallel', 'Tap to look at today\u2019s circuit cards'], spot: [132, -300, -1180, 5, true, 2], key: 'seriesparallel', pre: 'sp', hint: 'Near here there is a wiring board. Is each circuit wired in series or in parallel?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SP, { label: ['WIRES', 'wiring board'], prompt: ['Tap to find out whether each circuit is series or parallel', 'Tap to look at today\u2019s circuit cards'], spot: [132, -300, -1180, 5, true, 2], key: 'seriesparallel', pre: 'sp', hint: 'Near here there is a wiring board. Is each circuit wired in series or in parallel?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#6a5a4a'; c.fillRect(-17, -44, 34, 28);
+        c.fillStyle = '#f4f1e6'; c.fillRect(-15, -42, 30, 24);
+        c.strokeStyle = '#3a4458'; c.lineWidth = 1.5; c.strokeRect(-10, -38, 20, 16);
+        c.beginPath(); c.moveTo(0, -38); c.lineTo(0, -22); c.stroke();
+        c.fillStyle = '#ffd84a'; c.beginPath(); c.arc(-5, -38, 3, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(5, -38, 3, 0, Math.PI * 2); c.fill();
+      }], draw: ['sp-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

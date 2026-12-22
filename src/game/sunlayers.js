@@ -412,8 +412,14 @@
     order: order,
     /* ---------- in the world ---------- */
     /* an orange Sun on a stand, a quarter cut away. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(SU, {
+    key: 'sunlayers', pre: 'su', per: PER_DAY, order: order, qs: QS, facts: GG.SUN_LAYER_FACTS, next: 'nextCard',
+    intro: 'The Sun has layers: the core in the middle, the photosphere we see and the corona, its outer atmosphere.', q: 'Is it the core, the photosphere or the corona?',
+    run: 'Watch the Sun\u2026', more: 'And a question about the Sun:',
+    at: 'the sun model'
+  });
+  GG.tableBase(SU, { label: ['SUN', 'sun model'], prompt: ['Tap to find which layer of the Sun each card is about', 'Tap to look at today\u2019s Sun cards'], spot: [130, -1180, 300, 5, true, 2], key: 'sunlayers', pre: 'su', hint: 'Near here there is a model of the Sun. Which layer of the Sun is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = 'rgba(255,236,170,0.45)'; c.beginPath(); c.arc(0, -27, 18, 0, Math.PI * 2); c.fill();
         c.fillStyle = '#f8a838'; c.beginPath(); c.arc(0, -27, 14, 0, Math.PI * 2); c.fill();
@@ -422,15 +428,5 @@
         c.fillStyle = '#f8b444'; c.beginPath(); c.moveTo(0, -27); c.arc(0, -27, 9, Math.PI, Math.PI * 1.5); c.closePath(); c.fill();
         c.fillStyle = '#fff6c8'; c.beginPath(); c.moveTo(0, -27); c.arc(0, -27, 4.5, Math.PI, Math.PI * 1.5); c.closePath(); c.fill();
         c.fillStyle = '#7a3a10'; c.beginPath(); c.arc(6, -21, 1.8, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'su-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(SU, {
-    key: 'sunlayers', pre: 'su', per: PER_DAY, order: order, qs: QS, facts: GG.SUN_LAYER_FACTS, next: 'nextCard',
-    intro: 'The Sun has layers: the core in the middle, the photosphere we see and the corona, its outer atmosphere.', q: 'Is it the core, the photosphere or the corona?',
-    run: 'Watch the Sun\u2026', more: 'And a question about the Sun:',
-    at: 'the sun model'
-  });
-  GG.tableBase(SU, { label: ['SUN', 'sun model'], prompt: ['Tap to find which layer of the Sun each card is about', 'Tap to look at today\u2019s Sun cards'], spot: [130, -1180, 300, 5, true, 2], key: 'sunlayers', pre: 'su', hint: 'Near here there is a model of the Sun. Which layer of the Sun is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['su-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

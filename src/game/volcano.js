@@ -339,19 +339,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a model volcano on it, cut in half. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
-        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
-        /* the model: a grey-brown cone, cut open to show the orange pipe */
-        c.fillStyle = '#7a6a5e'; poly(c, [-17, -13, -4, -33, 4, -33, 17, -13]);
-        c.fillStyle = '#5e5048'; poly(c, [-4, -33, -1.5, -31, 1.5, -31, 4, -33]);
-        rect(c, '#e8702a', -1.3, -31, 2.6, 18); ell(c, 0, -14.5, 7, 2);
-        c.fillStyle = '#ff9a30'; poly(c, [1, -32, 5, -27, 7, -20, 5, -20, 3, -26]);
-        c.fillStyle = 'rgba(110,104,104,0.85)'; ell(c, 0, -37, 3.5, 2.6); ell(c, 3, -40, 4, 3); ell(c, 6, -44, 4.6, 3.4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('vo-stage');
       if (!v || !cv) return;
@@ -381,7 +368,17 @@
     run: 'Watch the model\u2026', more: 'And a question about volcanoes:',
     at: 'the volcano model'
   });
-  GG.tableBase(VO, { label: ['ERUPT', 'volcano model'], prompt: ['Tap to try the volcano model', 'Tap to look at today\u2019s volcano model'], spot: [81, 1180, 300, 5, true, 2], key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(VO, { label: ['ERUPT', 'volcano model'], prompt: ['Tap to try the volcano model', 'Tap to look at today\u2019s volcano model'], spot: [81, 1180, 300, 5, true, 2], key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
+        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
+        /* the model: a grey-brown cone, cut open to show the orange pipe */
+        c.fillStyle = '#7a6a5e'; poly(c, [-17, -13, -4, -33, 4, -33, 17, -13]);
+        c.fillStyle = '#5e5048'; poly(c, [-4, -33, -1.5, -31, 1.5, -31, 4, -33]);
+        rect(c, '#e8702a', -1.3, -31, 2.6, 18); ell(c, 0, -14.5, 7, 2);
+        c.fillStyle = '#ff9a30'; poly(c, [1, -32, 5, -27, 7, -20, 5, -20, 3, -26]);
+        c.fillStyle = 'rgba(110,104,104,0.85)'; ell(c, 0, -37, 3.5, 2.6); ell(c, 3, -40, 4, 3); ell(c, 6, -44, 4.6, 3.4);
+      }] });
   /* v1.154.1: let go of the still layer when the card closes */
   var close0 = VO.close;
   VO.close = function () { LAYER = null; LAYER_KEY = ''; return close0.apply(this, arguments); };

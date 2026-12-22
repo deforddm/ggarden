@@ -298,15 +298,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* three little lanes of dots on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#f4f6fa'; c.fillRect(-16, -44, 32, 30);
-        var C = ['#c0803a', '#3a8ad8', '#8a9ab0'];
-        for (var j = 0; j < 3; j++) { c.fillStyle = C[j]; for (var i = 0; i < 6 - j * 2; i++) { c.beginPath(); c.arc(-12 + i * (5 + j * 3), -38 + j * 9, 2, 0, Math.PI * 2); c.fill(); } }
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'md-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(SM, {
     key: 'soundmedia', pre: 'md', per: PER_DAY, order: order, qs: QS, facts: GG.SOUND_MEDIUM_FACTS, next: 'nextCard',
@@ -315,5 +306,10 @@
     run: 'Watch the sound lanes\u2026', more: 'And a question about sound:',
     at: 'the sound lanes'
   });
-  GG.tableBase(SM, { label: ['SOUND', 'sound lanes'], prompt: ['Tap to find out what sound travels through', 'Tap to look at today\u2019s sound cards'], spot: [143, 300, -1180, 5, true, 2], key: 'soundmedia', pre: 'md', hint: 'Near here there are three sound lanes. Does each sound travel through a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SM, { label: ['SOUND', 'sound lanes'], prompt: ['Tap to find out what sound travels through', 'Tap to look at today\u2019s sound cards'], spot: [143, 300, -1180, 5, true, 2], key: 'soundmedia', pre: 'md', hint: 'Near here there are three sound lanes. Does each sound travel through a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#f4f6fa'; c.fillRect(-16, -44, 32, 30);
+        var C = ['#c0803a', '#3a8ad8', '#8a9ab0'];
+        for (var j = 0; j < 3; j++) { c.fillStyle = C[j]; for (var i = 0; i < 6 - j * 2; i++) { c.beginPath(); c.arc(-12 + i * (5 + j * 3), -38 + j * 9, 2, 0, Math.PI * 2); c.fill(); } }
+      }], draw: ['md-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

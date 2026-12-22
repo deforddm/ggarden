@@ -218,17 +218,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a little model of a mountain, a cloud and the sea, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#4a8ac8', 4, -18, 17, 4);
-        rect(c, '#8ab860', -21, -17, 26, 3);
-        c.fillStyle = '#8a8070'; pen(c, -20, -17); c.lineTo(-11, -30); c.lineTo(-2, -17); shut(c);
-        c.fillStyle = '#fff'; pen(c, -11, -30); c.lineTo(-14, -26); c.lineTo(-8, -26); shut(c);
-        cloud(c, 9, -31, 0.12, 1);
-        c.fillStyle = '#5a9ad8'; for (var i = 0; i < 3; i++) c.fillRect(4 + i * 3, -27 + i, 0.8, 2.4);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('wc-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -282,5 +271,13 @@
     done: function (n, pay) { return 'That is all three moments for today. You named ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the water cycle'
   });
-  GG.tableBase(WC, { label: ['CYCLE', 'water cycle'], prompt: ['Tap to try the water cycle', 'Tap to look at today\u2019s water cycle'], spot: [50, -300, -1180, 3, true, 2], key: 'watercycle', pre: 'wc', hint: 'Near here there is a little model of a mountain, a river and the sea. Where does the water go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(WC, { label: ['CYCLE', 'water cycle'], prompt: ['Tap to try the water cycle', 'Tap to look at today\u2019s water cycle'], spot: [50, -300, -1180, 3, true, 2], key: 'watercycle', pre: 'wc', hint: 'Near here there is a little model of a mountain, a river and the sea. Where does the water go?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#4a8ac8', 4, -18, 17, 4);
+        rect(c, '#8ab860', -21, -17, 26, 3);
+        c.fillStyle = '#8a8070'; pen(c, -20, -17); c.lineTo(-11, -30); c.lineTo(-2, -17); shut(c);
+        c.fillStyle = '#fff'; pen(c, -11, -30); c.lineTo(-14, -26); c.lineTo(-8, -26); shut(c);
+        cloud(c, 9, -31, 0.12, 1);
+        c.fillStyle = '#5a9ad8'; for (var i = 0; i < 3; i++) c.fillRect(4 + i * 3, -27 + i, 0.8, 2.4);
+      }] });
 })(window.GG = window.GG || {});

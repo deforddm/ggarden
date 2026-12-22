@@ -317,16 +317,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a model river and a red suspension bridge over it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a6a48', -16, -21, 32, 3);
-        rect(c, '#4a90c8', -10, -21, 20, 3);
-        rect(c, '#9a9ea2', -16, -25, 32, 2);
-        rect(c, '#c0402c', -9, -35, 2, 14); rect(c, '#c0402c', 7, -35, 2, 14);
-        nib(c, '#c0402c', 0.8); c.beginPath(); c.moveTo(-16, -25); c.lineTo(-8, -35); c.quadraticCurveTo(0, -26, 8, -35); c.lineTo(16, -25); c.stroke();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('br-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -353,5 +343,12 @@
     done: function (n, pay) { return 'That is all three bridges for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the bridge model'
   });
-  GG.tableBase(BR_, { label: ['BRIDGE', 'bridge model'], prompt: ['Tap to sort the bridges', 'Tap to look at today\u2019s bridges'], spot: [90, -300, -1180, 5, true, 2], key: 'bridges', pre: 'br', hint: 'Near here there is a model of a river with a bridge over it. Is it a beam, an arch, a suspension or a cable-stayed bridge?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BR_, { label: ['BRIDGE', 'bridge model'], prompt: ['Tap to sort the bridges', 'Tap to look at today\u2019s bridges'], spot: [90, -300, -1180, 5, true, 2], key: 'bridges', pre: 'br', hint: 'Near here there is a model of a river with a bridge over it. Is it a beam, an arch, a suspension or a cable-stayed bridge?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a6a48', -16, -21, 32, 3);
+        rect(c, '#4a90c8', -10, -21, 20, 3);
+        rect(c, '#9a9ea2', -16, -25, 32, 2);
+        rect(c, '#c0402c', -9, -35, 2, 14); rect(c, '#c0402c', 7, -35, 2, 14);
+        nib(c, '#c0402c', 0.8); c.beginPath(); c.moveTo(-16, -25); c.lineTo(-8, -35); c.quadraticCurveTo(0, -26, 8, -35); c.lineTo(16, -25); c.stroke();
+      }] });
 })(window.GG = window.GG || {});

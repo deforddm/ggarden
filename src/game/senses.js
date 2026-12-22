@@ -362,19 +362,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with four cards standing on it: an eye, an ear, a nose and a hand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
-        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
-        var cols = ['#d8e8f8', '#f8e0d0', '#f0dcf0', '#f8f0c8'];
-        for (var i = 0; i < 4; i++) { rect(c, cols[i], -21 + i * 10.6, -24, 9, 11); nib(c, '#8a7a6a', 0.5); c.strokeRect(-21 + i * 10.6, -24, 9, 11); }
-        c.save(); c.translate(-16.5, -18.5); eye(c, 0, 0, 0.09, 0); c.restore();
-        c.save(); c.translate(-5.4, -18.5); ear(c, 0, 0, 0.11); c.restore();
-        c.save(); c.translate(5, -18.5); nose(c, 0, 0, 0.11); c.restore();
-        c.save(); c.translate(16.2, -17.5); hand(c, 0, 0, 0.1); c.restore();
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('sn-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -403,5 +390,15 @@
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the senses table'
   });
-  GG.tableBase(SN, { label: ['SENSE', 'senses table'], prompt: ['Tap to try the senses table', 'Tap to look at today\u2019s senses table'], spot: [82, -1180, 300, 5, true, 2], key: 'senses', pre: 'sn', hint: 'Near here there is a senses table. Which sense is each animal using?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SN, { label: ['SENSE', 'senses table'], prompt: ['Tap to try the senses table', 'Tap to look at today\u2019s senses table'], spot: [82, -1180, 300, 5, true, 2], key: 'senses', pre: 'sn', hint: 'Near here there is a senses table. Which sense is each animal using?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        rect(c, '#8a6a44', -20, -10, 2.5, 12); c.fillRect(17.5, -10, 2.5, 12);
+        rect(c, '#b08a5a', -23, -13, 46, 4); rect(c, '#9a7648', -23, -9.5, 46, 1.2);
+        var cols = ['#d8e8f8', '#f8e0d0', '#f0dcf0', '#f8f0c8'];
+        for (var i = 0; i < 4; i++) { rect(c, cols[i], -21 + i * 10.6, -24, 9, 11); nib(c, '#8a7a6a', 0.5); c.strokeRect(-21 + i * 10.6, -24, 9, 11); }
+        c.save(); c.translate(-16.5, -18.5); eye(c, 0, 0, 0.09, 0); c.restore();
+        c.save(); c.translate(-5.4, -18.5); ear(c, 0, 0, 0.11); c.restore();
+        c.save(); c.translate(5, -18.5); nose(c, 0, 0, 0.11); c.restore();
+        c.save(); c.translate(16.2, -17.5); hand(c, 0, 0, 0.1); c.restore();
+      }] });
 })(window.GG = window.GG || {});

@@ -159,15 +159,6 @@
 
     /* ---------- in the world ---------- */
     /* the wooden frame, painted once; the two pendulums are drawn on it, swinging gently */
-    sprite: function () {
-      return GG.dr.sprite(this, 56, 60, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        rect(c, '#7a5434', -19, -44, 3, 46); c.fillRect(16, -44, 3, 46);
-        rect(c, '#5e3f26', -22, 0, 9, 3); c.fillRect(13, 0, 9, 3);
-        rect(c, '#a87c50', -21, -46, 42, 3);
-        rect(c, '#c49a68', -21, -46, 42, 1);
-      });
-    },
     drawEntry: function (c, d, cam) {
       var s = this.spot();
       if (!s) return;
@@ -349,7 +340,13 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(PD, { label: ['SWING', 'pendulum race'], prompt: ['Tap to race the pendulums', 'Tap to look at today\u2019s pendulum races'], spot: [21, 1180, -300, false, false], key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PD, { label: ['SWING', 'pendulum race'], prompt: ['Tap to race the pendulums', 'Tap to look at today\u2019s pendulum races'], spot: [21, 1180, -300, false, false], key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [56, 60, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        rect(c, '#7a5434', -19, -44, 3, 46); c.fillRect(16, -44, 3, 46);
+        rect(c, '#5e3f26', -22, 0, 9, 3); c.fillRect(13, 0, 9, 3);
+        rect(c, '#a87c50', -21, -46, 42, 3);
+        rect(c, '#c49a68', -21, -46, 42, 1);
+      }] });
 
   /* the weight on the end: a little wooden bead, a middling brass weight, or a heavy iron one,
      each centred where the string ends, so every pendulum is as long as its string */

@@ -135,23 +135,6 @@
     score: function (G) { var n = 0; for (var i = 0; i < BOTTLES.length; i++) if (G[BOTTLES[i].id] === BOTTLES[i].col) n++; return n; },
     /* ---------- in the world ---------- */
     /* a little table with a purple jug and a row of coloured glasses, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
-        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#a87c50', -22, -13, 44, 4);
-        rect(c, '#c49a68', -22, -14.4, 44, 2);
-        /* the jug */
-        rect(c, 'rgba(225,238,244,0.85)', -19, -27, 8, 13);
-        rect(c, 'rgb(104,66,160)', -18, -23, 6, 8.6);
-        /* five little glasses */
-        ['rgb(214,48,82)', 'rgb(214,48,82)', 'rgb(118,62,150)', 'rgb(42,140,140)', 'rgb(168,196,58)'].forEach(function (col, i) {
-          var x = -8 + i * 5.6;
-          rect(c, 'rgba(225,238,244,0.85)', x, -21, 4.2, 7);
-          rect(c, col, x + 0.5, -18.6, 3.2, 4.2);
-        });
-      });
-    },
     drawEntry: GG.entryFn(26, 40, 52, 44, 0, 34),
 
     /* ---------- the card ---------- */
@@ -307,7 +290,21 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(CB, { label: ['COLOURS', 'cabbage test'], prompt: ['Tap to test five liquids with cabbage water', 'Tap to look at today\u2019s cabbage rainbow'], spot: [18, 920, -620, false, false], key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CB, { label: ['COLOURS', 'cabbage test'], prompt: ['Tap to test five liquids with cabbage water', 'Tap to look at today\u2019s cabbage rainbow'], spot: [18, 920, -620, false, false], key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);
+        rect(c, '#7a5434', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#a87c50', -22, -13, 44, 4);
+        rect(c, '#c49a68', -22, -14.4, 44, 2);
+        /* the jug */
+        rect(c, 'rgba(225,238,244,0.85)', -19, -27, 8, 13);
+        rect(c, 'rgb(104,66,160)', -18, -23, 6, 8.6);
+        /* five little glasses */
+        ['rgb(214,48,82)', 'rgb(214,48,82)', 'rgb(118,62,150)', 'rgb(42,140,140)', 'rgb(168,196,58)'].forEach(function (col, i) {
+          var x = -8 + i * 5.6;
+          rect(c, 'rgba(225,238,244,0.85)', x, -21, 4.2, 7);
+          rect(c, col, x + 0.5, -18.6, 3.2, 4.2);
+        });
+      }] });
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {

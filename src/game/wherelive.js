@@ -297,16 +297,6 @@
     order: order, choicesOf: choicesOf,
     /* ---------- in the world ---------- */
     /* a table with a picture board on a little easel, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#fffaf0', -15, -36, 30, 22);
-        rect(c, '#f8d88a', -13, -34, 13, 9);
-        rect(c, '#d8ecf8', 0, -34, 13, 9);
-        rect(c, '#2a8ac8', -13, -25, 13, 9);
-        rect(c, '#4a9a3a', 0, -25, 13, 9);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('hw-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -364,5 +354,12 @@
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the habitat table'
   });
-  GG.tableBase(HW, { label: ['WHERE', 'habitat table'], prompt: ['Tap to try the habitat table', 'Tap to look at today\u2019s habitat table'], spot: [54, 300, -1180, 4, true, 2], key: 'wherelive', pre: 'hw', hint: 'Near here there is a table with a picture board of habitats. Where does each animal live?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HW, { label: ['WHERE', 'habitat table'], prompt: ['Tap to try the habitat table', 'Tap to look at today\u2019s habitat table'], spot: [54, 300, -1180, 4, true, 2], key: 'wherelive', pre: 'hw', hint: 'Near here there is a table with a picture board of habitats. Where does each animal live?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#fffaf0', -15, -36, 30, 22);
+        rect(c, '#f8d88a', -13, -34, 13, 9);
+        rect(c, '#d8ecf8', 0, -34, 13, 9);
+        rect(c, '#2a8ac8', -13, -25, 13, 9);
+        rect(c, '#4a9a3a', 0, -25, 13, 9);
+      }] });
 })(window.GG = window.GG || {});

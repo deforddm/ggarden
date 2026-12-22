@@ -327,21 +327,6 @@
     order: order, scene: scene,
     /* ---------- in the world ---------- */
     /* a table with a wire rack of three postcards on it. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        nib(c, '#6a6a74', 1); pen(c, -17, -14); c.lineTo(-15, -36); c.moveTo(17, -14); c.lineTo(15, -36); c.moveTo(-15, -36); c.lineTo(15, -36); c.stroke();
-        /* three cards: a sea arch, a canyon, a snowy valley */
-        var cards = [[-15, -33, '#9ad0f0', '#3a88b8', '#a88a68'], [-4.5, -31, '#8cc8ec', '#e09a60', '#7a3a2a'], [6, -33, '#9ccaee', '#7a8a9a', '#f8fbff']];
-        for (var i = 0; i < 3; i++) {
-          var q = cards[i];
-          rect(c, '#fbf6e8', q[0] - 0.8, q[1] - 0.8, 10.6, 15.6);
-          rect(c, q[2], q[0], q[1], 9, 14);
-          rect(c, q[3], q[0], q[1] + 8, 9, 6);
-          c.fillStyle = q[4]; poly(c, [q[0] + 2, q[1] + 8, q[0] + 4.5, q[1] + 3, q[0] + 7, q[1] + 8]);
-        }
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('er-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -370,5 +355,17 @@
     done: function (n, pay) { return 'That is all three postcards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the postcard rack'
   });
-  GG.tableBase(ER, { label: ['SHAPED', 'postcard rack'], prompt: ['Tap to try the postcard rack', 'Tap to look at today\u2019s postcards'], spot: [78, -300, -1180, 4, true, 2], key: 'erosion', pre: 'er', hint: 'Near here there is a postcard rack. What shaped each wild place?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(ER, { label: ['SHAPED', 'postcard rack'], prompt: ['Tap to try the postcard rack', 'Tap to look at today\u2019s postcards'], spot: [78, -300, -1180, 4, true, 2], key: 'erosion', pre: 'er', hint: 'Near here there is a postcard rack. What shaped each wild place?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        nib(c, '#6a6a74', 1); pen(c, -17, -14); c.lineTo(-15, -36); c.moveTo(17, -14); c.lineTo(15, -36); c.moveTo(-15, -36); c.lineTo(15, -36); c.stroke();
+        /* three cards: a sea arch, a canyon, a snowy valley */
+        var cards = [[-15, -33, '#9ad0f0', '#3a88b8', '#a88a68'], [-4.5, -31, '#8cc8ec', '#e09a60', '#7a3a2a'], [6, -33, '#9ccaee', '#7a8a9a', '#f8fbff']];
+        for (var i = 0; i < 3; i++) {
+          var q = cards[i];
+          rect(c, '#fbf6e8', q[0] - 0.8, q[1] - 0.8, 10.6, 15.6);
+          rect(c, q[2], q[0], q[1], 9, 14);
+          rect(c, q[3], q[0], q[1] + 8, 9, 6);
+          c.fillStyle = q[4]; poly(c, [q[0] + 2, q[1] + 8, q[0] + 4.5, q[1] + 3, q[0] + 7, q[1] + 8]);
+        }
+      }] });
 })(window.GG = window.GG || {});

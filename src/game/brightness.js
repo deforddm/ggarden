@@ -200,16 +200,6 @@
     order: order, glow: glow,
     /* ---------- in the world ---------- */
     /* a table with a little board on it, a cell and a glowing bulb, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#e8dcc0', -18, -19, 26, 5);
-        rect(c, '#4aa04a', -15, -19, 8, 3);
-        c.fillStyle = 'rgba(255,240,150,0.6)'; ell(c, 3, -24, 6, 6);
-        c.fillStyle = '#ffe680'; ell(c, 3, -23, 3, 3.5);
-        rect(c, '#2a3038', 11, -24, 8, 10); rect(c, '#c8e8c8', 12, -22, 6, 6);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('bd-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -254,5 +244,12 @@
     done: function (n, pay) { return 'That is all three changes for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the bulb board'
   });
-  GG.tableBase(BD, { label: ['GLOW', 'bulb board'], prompt: ['Tap to try the bulb board', 'Tap to look at today\u2019s bulb board'], spot: [60, -300, -1180, 4, true, 2], key: 'brightness', pre: 'bd', hint: 'Near here there is a board with cells and bulbs, and a light sensor. Will the bulb be brighter or dimmer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BD, { label: ['GLOW', 'bulb board'], prompt: ['Tap to try the bulb board', 'Tap to look at today\u2019s bulb board'], spot: [60, -300, -1180, 4, true, 2], key: 'brightness', pre: 'bd', hint: 'Near here there is a board with cells and bulbs, and a light sensor. Will the bulb be brighter or dimmer?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#e8dcc0', -18, -19, 26, 5);
+        rect(c, '#4aa04a', -15, -19, 8, 3);
+        c.fillStyle = 'rgba(255,240,150,0.6)'; ell(c, 3, -24, 6, 6);
+        c.fillStyle = '#ffe680'; ell(c, 3, -23, 3, 3.5);
+        rect(c, '#2a3038', 11, -24, 8, 10); rect(c, '#c8e8c8', 12, -22, 6, 6);
+      }] });
 })(window.GG = window.GG || {});

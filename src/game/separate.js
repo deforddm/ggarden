@@ -362,17 +362,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a jug of muddy water, a sieve and a magnet, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, 'rgba(120,90,50,0.7)', -18, -23, 11, 9);
-        nib(c, 'rgba(90,110,130,0.9)', 0.8); c.strokeRect(-18, -27, 11, 13);
-        nib(c, '#6a6a70', 1); c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
-        sline(c, 8, -21, 12, -22);
-        c.fillStyle = '#8a8a88'; ell(c, 1, -18, 1.6, 1.1); ell(c, 4, -17.6, 1.4, 1);
-        rect(c, '#c0392b', 11, -18, 5, 3); rect(c, '#2e5e9e', 16, -18, 5, 3);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('sx-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -430,5 +419,13 @@
     done: function (n, pay) { return 'That is all three mixtures for today. You picked the best way for ' + n + ' of 3. \u2726 +' + pay + '.'; },
     at: 'the separating table'
   });
-  GG.tableBase(SX, { label: ['SORT', 'separating table'], prompt: ['Tap to try the separating table', 'Tap to look at today\u2019s separating table'], spot: [49, -1180, -300, 3, true, 2], key: 'separate', pre: 'sx', hint: 'Near here there is a table with a sieve, a funnel, a dish and a magnet. Which is the best way to take each mixture apart?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SX, { label: ['SORT', 'separating table'], prompt: ['Tap to try the separating table', 'Tap to look at today\u2019s separating table'], spot: [49, -1180, -300, 3, true, 2], key: 'separate', pre: 'sx', hint: 'Near here there is a table with a sieve, a funnel, a dish and a magnet. Which is the best way to take each mixture apart?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, 'rgba(120,90,50,0.7)', -18, -23, 11, 9);
+        nib(c, 'rgba(90,110,130,0.9)', 0.8); c.strokeRect(-18, -27, 11, 13);
+        nib(c, '#6a6a70', 1); c.beginPath(); c.arc(2, -21, 6, 0, Math.PI); c.stroke();
+        sline(c, 8, -21, 12, -22);
+        c.fillStyle = '#8a8a88'; ell(c, 1, -18, 1.6, 1.1); ell(c, 4, -17.6, 1.4, 1);
+        rect(c, '#c0392b', 11, -18, 5, 3); rect(c, '#2e5e9e', 16, -18, 5, 3);
+      }] });
 })(window.GG = window.GG || {});

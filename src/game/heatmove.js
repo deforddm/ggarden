@@ -292,16 +292,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a little table with a pot and its spoon, and a little red lamp. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a8a96', -16, -24, 14, 10); rect(c, '#a8a8b4', -17, -25.5, 16, 2);
-        GG.dr.nib(c, '#c8c8d0', 1.4); GG.dr.sline(c, -6, -25, -1, -34);
-        rect(c, '#5a5a62', 6, -28, 10, 14); rect(c, '#e8503a', 7.5, -26.5, 7, 7);
-        c.fillStyle = 'rgba(255,120,60,0.35)'; circ(c, 11, -23, 7);
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'hm-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(HM, {
     key: 'heatmove', pre: 'hm', per: PER_DAY, order: order, qs: QS, facts: GG.HEATMOVE_FACTS, next: 'nextCard',
@@ -309,5 +299,11 @@
     run: 'Watch the heat\u2026', more: 'And a question about heat:',
     at: 'the heat table'
   });
-  GG.tableBase(HM, { label: ['HEAT', 'heat table'], prompt: ['Tap to find out how heat travels', 'Tap to look at today\u2019s heat cards'], spot: [99, 1180, 300, 5, true, 2], key: 'heatmove', pre: 'hm', hint: 'Near here there is a little table with a pot, a spoon and a little red lamp. How does the heat travel on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HM, { label: ['HEAT', 'heat table'], prompt: ['Tap to find out how heat travels', 'Tap to look at today\u2019s heat cards'], spot: [99, 1180, 300, 5, true, 2], key: 'heatmove', pre: 'hm', hint: 'Near here there is a little table with a pot, a spoon and a little red lamp. How does the heat travel on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a8a96', -16, -24, 14, 10); rect(c, '#a8a8b4', -17, -25.5, 16, 2);
+        GG.dr.nib(c, '#c8c8d0', 1.4); GG.dr.sline(c, -6, -25, -1, -34);
+        rect(c, '#5a5a62', 6, -28, 10, 14); rect(c, '#e8503a', 7.5, -26.5, 7, 7);
+        c.fillStyle = 'rgba(255,120,60,0.35)'; circ(c, 11, -23, 7);
+      }], draw: ['hm-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508] });
 })(window.GG = window.GG || {});

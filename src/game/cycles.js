@@ -231,16 +231,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a little dark board on it: the Sun, the Earth and the Moon. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#8a6440', -15, -38, 30, 24);
-        rect(c, '#141c3a', -13, -36, 26, 20);
-        c.fillStyle = '#ffd23a'; ell(c, -6, -26, 3.5, 3.5);
-        c.fillStyle = '#3a7ad8'; ell(c, 5, -26, 2.5, 2.5);
-        c.fillStyle = '#d8d8d0'; ell(c, 9, -31, 1.2, 1.2);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('cy-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -269,5 +259,12 @@
     done: function (n, pay) { return 'That is all three happenings for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the sky clock'
   });
-  GG.tableBase(CY, { label: ['TIME', 'sky clock'], prompt: ['Tap to try the sky clock', 'Tap to look at today\u2019s sky clock'], spot: [73, 1180, -300, 4, true, 2], key: 'cycles', pre: 'cy', hint: 'Near here there is a sky clock. Does each thing take about a day, a month or a year?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CY, { label: ['TIME', 'sky clock'], prompt: ['Tap to try the sky clock', 'Tap to look at today\u2019s sky clock'], spot: [73, 1180, -300, 4, true, 2], key: 'cycles', pre: 'cy', hint: 'Near here there is a sky clock. Does each thing take about a day, a month or a year?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#8a6440', -15, -38, 30, 24);
+        rect(c, '#141c3a', -13, -36, 26, 20);
+        c.fillStyle = '#ffd23a'; ell(c, -6, -26, 3.5, 3.5);
+        c.fillStyle = '#3a7ad8'; ell(c, 5, -26, 2.5, 2.5);
+        c.fillStyle = '#d8d8d0'; ell(c, 9, -31, 1.2, 1.2);
+      }] });
 })(window.GG = window.GG || {});

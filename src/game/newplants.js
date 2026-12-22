@@ -223,16 +223,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a table with a long box of soil with a glass side and two shoots, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 46, 50, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#7a5434', -19, -22, 38, 8);
-        rect(c, 'rgba(200,230,255,0.35)', -19, -22, 38, 8);
-        c.fillStyle = '#c8a070'; ell(c, -8, -17, 3, 2); ell(c, 9, -16, 2.6, 2);
-        nib(c, '#4a8a30', 1.2); pen(c, -8, -22); c.lineTo(-8, -30); c.moveTo(9, -22); c.lineTo(9, -33); c.stroke();
-        c.fillStyle = '#f0c020'; ell(c, 9, -34, 2.6, 2.6); c.fillStyle = '#5aa040'; ell(c, -11, -28, 2.6, 1.2, -0.5); ell(c, -5, -30, 2.6, 1.2, 0.5);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('np-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -271,5 +261,12 @@
     done: function (n, pay) { return 'That is all three plants for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the growing box'
   });
-  GG.tableBase(NP, { label: ['GROW', 'growing box'], prompt: ['Tap to try the growing box', 'Tap to look at today\u2019s growing box'], spot: [66, -300, -1180, 4, true, 2], key: 'newplants', pre: 'np', hint: 'Near here there is a growing box. Did each new plant start from a seed, a runner, a bulb or a tuber?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(NP, { label: ['GROW', 'growing box'], prompt: ['Tap to try the growing box', 'Tap to look at today\u2019s growing box'], spot: [66, -300, -1180, 4, true, 2], key: 'newplants', pre: 'np', hint: 'Near here there is a growing box. Did each new plant start from a seed, a runner, a bulb or a tuber?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#7a5434', -19, -22, 38, 8);
+        rect(c, 'rgba(200,230,255,0.35)', -19, -22, 38, 8);
+        c.fillStyle = '#c8a070'; ell(c, -8, -17, 3, 2); ell(c, 9, -16, 2.6, 2);
+        nib(c, '#4a8a30', 1.2); pen(c, -8, -22); c.lineTo(-8, -30); c.moveTo(9, -22); c.lineTo(9, -33); c.stroke();
+        c.fillStyle = '#f0c020'; ell(c, 9, -34, 2.6, 2.6); c.fillStyle = '#5aa040'; ell(c, -11, -28, 2.6, 1.2, -0.5); ell(c, -5, -30, 2.6, 1.2, 0.5);
+      }] });
 })(window.GG = window.GG || {});

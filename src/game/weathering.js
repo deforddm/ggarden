@@ -286,16 +286,6 @@
     /* ---------- in the world ---------- */
     /* a grey boulder with a dark crack, a green patch of moss and a rusty
        stain, on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#9a9a96'; poly(c, [-15, -14, -16, -26, -8, -36, 6, -37, 15, -28, 14, -14]);
-        GG.dr.nib(c, '#3a3a3a', 1.4); c.beginPath(); c.moveTo(1, -37); c.lineTo(-2, -29); c.lineTo(2, -22); c.lineTo(-1, -14); c.stroke();
-        c.fillStyle = '#5aa03a'; c.beginPath(); c.ellipse(-9, -20, 4, 2.6, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(-5, -17, 3, 2, 0, 0, TAU); c.fill();
-        c.fillStyle = '#ba5c28'; c.beginPath(); c.ellipse(8, -27, 4, 3, 0.3, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'wg-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(WG, {
     key: 'weathering', pre: 'wg', per: PER_DAY, order: order, qs: QS, facts: GG.WEATHERING_FACTS, next: 'nextCard',
@@ -303,5 +293,11 @@
     run: 'Watch the rock\u2026', more: 'And a question about weathering:',
     at: 'the weathering rock'
   });
-  GG.tableBase(WG, { label: ['CRUMBLE', 'weathering rock'], prompt: ['Tap to find out how each rock is being worn down', 'Tap to look at today\u2019s weathering cards'], spot: [121, 1180, -300, 5, true, 2], key: 'weathering', pre: 'wg', hint: 'Near here there is a weathering rock. Is each card physical, chemical or biological weathering?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(WG, { label: ['CRUMBLE', 'weathering rock'], prompt: ['Tap to find out how each rock is being worn down', 'Tap to look at today\u2019s weathering cards'], spot: [121, 1180, -300, 5, true, 2], key: 'weathering', pre: 'wg', hint: 'Near here there is a weathering rock. Is each card physical, chemical or biological weathering?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#9a9a96'; poly(c, [-15, -14, -16, -26, -8, -36, 6, -37, 15, -28, 14, -14]);
+        GG.dr.nib(c, '#3a3a3a', 1.4); c.beginPath(); c.moveTo(1, -37); c.lineTo(-2, -29); c.lineTo(2, -22); c.lineTo(-1, -14); c.stroke();
+        c.fillStyle = '#5aa03a'; c.beginPath(); c.ellipse(-9, -20, 4, 2.6, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(-5, -17, 3, 2, 0, 0, TAU); c.fill();
+        c.fillStyle = '#ba5c28'; c.beginPath(); c.ellipse(8, -27, 4, 3, 0.3, 0, TAU); c.fill();
+      }], draw: ['wg-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

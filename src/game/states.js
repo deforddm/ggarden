@@ -220,25 +220,6 @@
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].state) n++; return n; },
     /* ---------- in the world ---------- */
     /* a little table with a glass box, a pebble, a jug and a balloon, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the glass box with its lid, a little water in the bottom */
-        rect(c, 'rgba(210,235,248,0.6)', -2, -32, 20, 18);
-        rect(c, 'rgba(110,170,230,0.6)', -2, -18, 20, 4);
-        nib(c, 'rgba(110,140,160,0.95)', 0.8); c.strokeRect(-2, -32, 20, 18);
-        rect(c, '#7a8a96', -3, -34, 22, 2);
-        /* a pebble, a little jug and a balloon beside it */
-        c.fillStyle = '#9a9890'; ell(c, -16, -15.5, 3.4, 2);
-        rect(c, '#e8e4d8', -11, -22, 6, 8);
-        c.fillStyle = '#e8628e'; ell(c, -8, -30, 2.8, 3.4);
-        nib(c, '#8a7a6a', 0.5); sline(c, -8, -26.6, -8, -22);
-      });
-    },
 
     /* ---------- the card ---------- */
     open: function () {
@@ -556,7 +537,23 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(SG, { label: ['SORT', 'solid, liquid or gas table'], prompt: ['Tap to sort solids, liquids and gases', 'Tap to look at today\u2019s solids, liquids and gases'], spot: [37, -1180, -300, 2, true, true], key: 'states', pre: 'sg', hint: 'Near here there is a table with a glass box and some things to test. Is each one a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SG, { label: ['SORT', 'solid, liquid or gas table'], prompt: ['Tap to sort solids, liquids and gases', 'Tap to look at today\u2019s solids, liquids and gases'], spot: [37, -1180, -300, 2, true, true], key: 'states', pre: 'sg', hint: 'Near here there is a table with a glass box and some things to test. Is each one a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the glass box with its lid, a little water in the bottom */
+        rect(c, 'rgba(210,235,248,0.6)', -2, -32, 20, 18);
+        rect(c, 'rgba(110,170,230,0.6)', -2, -18, 20, 4);
+        nib(c, 'rgba(110,140,160,0.95)', 0.8); c.strokeRect(-2, -32, 20, 18);
+        rect(c, '#7a8a96', -3, -34, 22, 2);
+        /* a pebble, a little jug and a balloon beside it */
+        c.fillStyle = '#9a9890'; ell(c, -16, -15.5, 3.4, 2);
+        rect(c, '#e8e4d8', -11, -22, 6, 8);
+        c.fillStyle = '#e8628e'; ell(c, -8, -30, 2.8, 3.4);
+        nib(c, '#8a7a6a', 0.5); sline(c, -8, -26.6, -8, -22);
+      }] });
 
   /* a pebble, an ice cube or a sponge, the middle of its bottom at (x, y) */
   function drawLump(c, id, x, y, a) {

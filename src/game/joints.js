@@ -332,8 +332,14 @@
     /* ---------- in the world ---------- */
     /* a little wooden posing figure on a pole, one arm up, its round
        joints darker, on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(JT, {
+    key: 'joints', pre: 'jt', per: PER_DAY, order: order, qs: QS, facts: GG.JOINT_FACTS, next: 'nextCard',
+    intro: 'A joint is where two or more bones meet. Hinge joints bend one way, ball-and-socket joints move in many directions, and pivot joints turn.', q: 'Is it a hinge, ball-and-socket or pivot joint?',
+    run: 'Watch the wooden figure\u2026', more: 'And a question about joints:',
+    at: 'the posing figure'
+  });
+  GG.tableBase(JT, { label: ['JOINTS', 'posing figure'], prompt: ['Tap to find out which joint makes each move', 'Tap to look at today\u2019s joint cards'], spot: [122, -1180, -300, 5, true, 2], key: 'joints', pre: 'jt', hint: 'Near here there is a posing figure. Does each move use a hinge, ball-and-socket or pivot joint?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#6a4a2e'; c.fillRect(-7, -18, 14, 4); c.fillRect(-1, -28, 2, 10);
         c.lineCap = 'round';
@@ -345,15 +351,5 @@
         c.fillStyle = '#7a5430'; c.beginPath(); c.arc(0, -45, 4.4, 0, TAU); c.fill();
         c.fillStyle = '#e2ba84'; c.beginPath(); c.arc(0, -45, 3.4, 0, TAU); c.fill();
         c.fillStyle = '#9a6a3a'; [[-8, -34], [8, -43], [-5, -24], [5, -24]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 1.4, 0, TAU); c.fill(); });
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'jt-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(JT, {
-    key: 'joints', pre: 'jt', per: PER_DAY, order: order, qs: QS, facts: GG.JOINT_FACTS, next: 'nextCard',
-    intro: 'A joint is where two or more bones meet. Hinge joints bend one way, ball-and-socket joints move in many directions, and pivot joints turn.', q: 'Is it a hinge, ball-and-socket or pivot joint?',
-    run: 'Watch the wooden figure\u2026', more: 'And a question about joints:',
-    at: 'the posing figure'
-  });
-  GG.tableBase(JT, { label: ['JOINTS', 'posing figure'], prompt: ['Tap to find out which joint makes each move', 'Tap to look at today\u2019s joint cards'], spot: [122, -1180, -300, 5, true, 2], key: 'joints', pre: 'jt', hint: 'Near here there is a posing figure. Does each move use a hinge, ball-and-socket or pivot joint?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['jt-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

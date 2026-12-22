@@ -391,17 +391,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a moon map on a stand: a pale Moon with its dark seas. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#1a2038'; c.fillRect(-16, -38, 32, 26);
-        c.fillStyle = '#d8d4c8'; c.beginPath(); c.arc(0, -25, 11, 0, Math.PI * 2); c.fill();
-        c.fillStyle = 'rgba(80,78,72,0.85)';
-        c.beginPath(); c.ellipse(-4, -29, 4, 3, 0, 0, Math.PI * 2); c.ellipse(4, -26, 3, 3, 0, 0, Math.PI * 2); c.ellipse(-6, -23, 2.5, 4, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#f4f0e4'; c.beginPath(); c.arc(-2, -17, 1.4, 0, Math.PI * 2); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'mf-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(MF, {
     key: 'moonfeatures', pre: 'mf', per: PER_DAY, order: order, qs: QS, facts: GG.MOON_FEATURE_FACTS, next: 'nextCard',
@@ -409,5 +398,12 @@
     run: 'Watch the Moon\u2026', more: 'And a question about the Moon:',
     at: 'the moon map'
   });
-  GG.tableBase(MF, { label: ['MOON MAP', 'moon map'], prompt: ['Tap to find each place on the Moon', 'Tap to look at today\u2019s Moon cards'], spot: [135, 1180, 300, 5, true, 2], key: 'moonfeatures', pre: 'mf', hint: 'Near here there is a moon map. Is each place on the Moon a crater, a mare or a highland?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MF, { label: ['MOON MAP', 'moon map'], prompt: ['Tap to find each place on the Moon', 'Tap to look at today\u2019s Moon cards'], spot: [135, 1180, 300, 5, true, 2], key: 'moonfeatures', pre: 'mf', hint: 'Near here there is a moon map. Is each place on the Moon a crater, a mare or a highland?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#1a2038'; c.fillRect(-16, -38, 32, 26);
+        c.fillStyle = '#d8d4c8'; c.beginPath(); c.arc(0, -25, 11, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(80,78,72,0.85)';
+        c.beginPath(); c.ellipse(-4, -29, 4, 3, 0, 0, Math.PI * 2); c.ellipse(4, -26, 3, 3, 0, 0, Math.PI * 2); c.ellipse(-6, -23, 2.5, 4, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f4f0e4'; c.beginPath(); c.arc(-2, -17, 1.4, 0, Math.PI * 2); c.fill();
+      }], draw: ['mf-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

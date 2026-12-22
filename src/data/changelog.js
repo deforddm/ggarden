@@ -24,9 +24,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.216.0';
+  GG.VERSION = '1.216.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.216.1', title: 'A smaller game, part thirty-seven',
+      lines: [
+        'A hundred and twenty-five tables each wrote out the same few lines to paint their little picture in the garden, and forty-nine the same few lines to draw their card. Now each gives just its own numbers and painting, and one shared piece does the rest.',
+        'Every table looks just the same in the garden and on its card, and the one-file copy of the game is about 6 KB smaller.'
+      ]
+    },
     {
       v: '1.216.0', title: 'Through a solid, a liquid or a gas?',
       lines: [

@@ -342,16 +342,6 @@
     /* ---------- in the world ---------- */
     /* three grey-green peaks with snowy tops on a stand, and a bent band
        of rock across them. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#8c7c6c'; poly(c, [-16, -14, -9, -29, -5, -24, 1, -38, 7, -27, 10, -31, 16, -14]);
-        nib(c, '#4a4038', 1.2); c.beginPath(); c.moveTo(-16, -14); c.lineTo(-9, -29); c.lineTo(-5, -24); c.lineTo(1, -38); c.lineTo(7, -27); c.lineTo(10, -31); c.lineTo(16, -14); c.stroke();
-        c.fillStyle = '#ffffff'; poly(c, [1, -38, -2.6, -32, -0.2, -33.4, 1.6, -31.6, 4.2, -32.6]); poly(c, [-9, -29, -11, -25.6, -8.6, -26.4, -7.2, -25.8]); poly(c, [10, -31, 8.4, -28.2, 10.4, -28.8, 11.6, -27.6]);
-        nib(c, '#e0903a', 2.2); c.beginPath(); c.moveTo(-14, -18); c.quadraticCurveTo(-7, -24, 0, -18); c.quadraticCurveTo(7, -12, 14, -18); c.stroke();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'mn-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(MN, {
     key: 'mountains', pre: 'mn', per: PER_DAY, order: order, qs: QS, facts: GG.MOUNTAIN_FACTS, next: 'nextCard',
@@ -359,5 +349,11 @@
     run: 'Look inside the mountain\u2026', more: 'And a question about mountains:',
     at: 'the mountain model'
   });
-  GG.tableBase(MN, { label: ['MOUNTAINS', 'mountain model'], prompt: ['Tap to find out how each mountain was made', 'Tap to look at today\u2019s mountain cards'], spot: [118, -1180, 300, 5, true, 2], key: 'mountains', pre: 'mn', hint: 'Near here there is a little mountain model. Is each card a fold, a block or a volcanic mountain?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MN, { label: ['MOUNTAINS', 'mountain model'], prompt: ['Tap to find out how each mountain was made', 'Tap to look at today\u2019s mountain cards'], spot: [118, -1180, 300, 5, true, 2], key: 'mountains', pre: 'mn', hint: 'Near here there is a little mountain model. Is each card a fold, a block or a volcanic mountain?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#8c7c6c'; poly(c, [-16, -14, -9, -29, -5, -24, 1, -38, 7, -27, 10, -31, 16, -14]);
+        nib(c, '#4a4038', 1.2); c.beginPath(); c.moveTo(-16, -14); c.lineTo(-9, -29); c.lineTo(-5, -24); c.lineTo(1, -38); c.lineTo(7, -27); c.lineTo(10, -31); c.lineTo(16, -14); c.stroke();
+        c.fillStyle = '#ffffff'; poly(c, [1, -38, -2.6, -32, -0.2, -33.4, 1.6, -31.6, 4.2, -32.6]); poly(c, [-9, -29, -11, -25.6, -8.6, -26.4, -7.2, -25.8]); poly(c, [10, -31, 8.4, -28.2, 10.4, -28.8, 11.6, -27.6]);
+        nib(c, '#e0903a', 2.2); c.beginPath(); c.moveTo(-14, -18); c.quadraticCurveTo(-7, -24, 0, -18); c.quadraticCurveTo(7, -12, 14, -18); c.stroke();
+      }], draw: ['mn-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

@@ -169,27 +169,6 @@
     rightGuess: rightGuess, order: order, dropAt: dropAt, patchAt: patchAt, beadAt: beadAt, topOf: topOf,
     /* ---------- in the world ---------- */
     /* a little table with a saucer, a square of cloth and a dropper bottle, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
-        /* the table */
-        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
-        rect(c, '#c49a68', -22, -14, 44, 5);
-        rect(c, '#a87c50', -22, -10, 44, 1.5);
-        /* the saucer, with a square of felt on it and a wet blue patch */
-        c.fillStyle = '#f4f2ec'; ell(c, -6, -15, 12, 3);
-        rect(c, '#5aa05a', -13, -17.5, 14, 3);
-        c.fillStyle = 'rgba(40,90,190,0.45)'; ell(c, -7, -16.5, 4, 1.2);
-        /* the little bottle of blue water and its dropper */
-        rect(c, 'rgba(120,170,235,0.85)', 9, -24, 8, 10);
-        rect(c, 'rgba(255,255,255,0.45)', 10, -23, 2, 8);
-        rect(c, '#d8402e', 10.5, -30, 5, 6);
-        rect(c, '#e8eef2', 12, -36, 2, 6);
-        /* a few squares waiting their turn: foil, kitchen roll */
-        rect(c, '#d8dce2', -19, -16, 5, 2);
-        rect(c, '#fbfbf6', 2, -16, 5, 2);
-      });
-    },
     draw: function () {
       var v = this.v, cv = GG.$('ab-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
@@ -273,7 +252,7 @@
         if (done) { var ok = G[r2.id] === rightGuess(r2); c.fillStyle = ok ? '#4a9a3a' : '#b0583a'; c.fillText(ok ? '\u2713' : '\u2717', tx + 78, 17); }
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
-    },
+    }
   };
   GG.pickTable(SK, {
     key: 'soak', pre: 'ab', per: 3, order: order, qs: QS, facts: GG.SOAK_FACTS, next: 'nextTry',
@@ -285,7 +264,25 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(SK, { label: ['TRY', 'soak test'], prompt: ['Tap to try the soak test', 'Tap to look at today\u2019s soak tests'], spot: [31, -1180, 300, true, false, true], key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SK, { label: ['TRY', 'soak test'], prompt: ['Tap to try the soak test', 'Tap to look at today\u2019s soak tests'], spot: [31, -1180, 300, true, false, true], key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);
+        /* the table */
+        rect(c, '#8a6440', -19, -10, 3, 12); c.fillRect(16, -10, 3, 12);
+        rect(c, '#c49a68', -22, -14, 44, 5);
+        rect(c, '#a87c50', -22, -10, 44, 1.5);
+        /* the saucer, with a square of felt on it and a wet blue patch */
+        c.fillStyle = '#f4f2ec'; ell(c, -6, -15, 12, 3);
+        rect(c, '#5aa05a', -13, -17.5, 14, 3);
+        c.fillStyle = 'rgba(40,90,190,0.45)'; ell(c, -7, -16.5, 4, 1.2);
+        /* the little bottle of blue water and its dropper */
+        rect(c, 'rgba(120,170,235,0.85)', 9, -24, 8, 10);
+        rect(c, 'rgba(255,255,255,0.45)', 10, -23, 2, 8);
+        rect(c, '#d8402e', 10.5, -30, 5, 6);
+        rect(c, '#e8eef2', 12, -36, 2, 6);
+        /* a few squares waiting their turn: foil, kitchen roll */
+        rect(c, '#d8dce2', -19, -16, 5, 2);
+        rect(c, '#fbfbf6', 2, -16, 5, 2);
+      }] });
 
 
 

@@ -225,8 +225,14 @@
     /* ---------- in the world ---------- */
     /* a dark round globe on a brass pole, with three tiny stars in it,
        red, yellow and blue. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
+  };
+  GG.pickTable(KC, {
+    key: 'starcolours', pre: 'kc', per: PER_DAY, order: order, qs: QS, facts: GG.STARCOLOUR_FACTS, next: 'nextCard',
+    intro: 'Stars come in different colours, and the colour tells how hot a star is: blue stars are the hottest, red stars the coolest, and yellow stars like our Sun are in between.', q: 'Is it a red, a yellow or a blue star?',
+    run: 'Watch the star\u2026', more: 'And a question about stars:',
+    at: 'the star lamp'
+  });
+  GG.tableBase(KC, { label: ['STARS', 'star lamp'], prompt: ['Tap to find out what colour each star is', 'Tap to look at today\u2019s star cards'], spot: [117, 1180, 300, 5, true, 2], key: 'starcolours', pre: 'kc', hint: 'Near here there is a little star lamp. Is each card a red, a yellow or a blue star?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         GG.dr.stand(c);
         c.fillStyle = '#b08a3a'; c.fillRect(-1.5, -26, 3, 12);
         c.fillStyle = '#c8a04a'; c.beginPath(); c.ellipse(0, -14, 7, 2.5, 0, 0, TAU); c.fill();
@@ -236,15 +242,5 @@
         c.fillStyle = '#ffd65a'; c.beginPath(); c.arc(2, -43, 2.4, 0, TAU); c.fill();
         c.fillStyle = '#8cb8ff'; c.beginPath(); c.arc(6, -34, 2.4, 0, TAU); c.fill();
         c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.arc(-5, -43, 3, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'kc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
-  };
-  GG.pickTable(KC, {
-    key: 'starcolours', pre: 'kc', per: PER_DAY, order: order, qs: QS, facts: GG.STARCOLOUR_FACTS, next: 'nextCard',
-    intro: 'Stars come in different colours, and the colour tells how hot a star is: blue stars are the hottest, red stars the coolest, and yellow stars like our Sun are in between.', q: 'Is it a red, a yellow or a blue star?',
-    run: 'Watch the star\u2026', more: 'And a question about stars:',
-    at: 'the star lamp'
-  });
-  GG.tableBase(KC, { label: ['STARS', 'star lamp'], prompt: ['Tap to find out what colour each star is', 'Tap to look at today\u2019s star cards'], spot: [117, 1180, 300, 5, true, 2], key: 'starcolours', pre: 'kc', hint: 'Near here there is a little star lamp. Is each card a red, a yellow or a blue star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+      }], draw: ['kc-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

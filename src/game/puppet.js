@@ -152,18 +152,6 @@
     order: order, scaleAt: scaleAt, WX: WX,
     /* ---------- in the world ---------- */
     /* a table with a torch, a little hare on a stick and a white screen, painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 40, 44, function (c) {
-        GG.dr.stand(c);
-        rect(c, '#5a6a7a', -20, -20, 7, 5); rect(c, '#ffe9a0', -13.5, -20, 1.5, 5);
-        c.fillStyle = 'rgba(255,240,180,0.35)'; pen(c, -12, -19); c.lineTo(12, -34); c.lineTo(12, -15); shut(c);
-        rect(c, '#6a5030', -1.5, -22, 0.8, 8);
-        c.fillStyle = '#b8874e'; ell(c, -1, -25, 3, 3.6); ell(c, -0.4, -30, 0.8, 2.6);
-        rect(c, '#f4efe2', 12, -38, 8, 24);
-        nib(c, '#a88a5a', 0.6); c.strokeRect(12, -38, 8, 24);
-        c.fillStyle = 'rgba(40,40,50,0.6)'; ell(c, 16, -27, 2.6, 4.4);
-      });
-    },
 
     pose: function (T, f) {
       var e = ease(f);
@@ -243,7 +231,7 @@
         c.fillStyle = '#2a2a3a'; c.fillText(o2.name, done ? tx - 10 : tx, 18, done ? 112 : 136);
         if (done) { var ok2 = G[o2.id] === o2.ans; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', tx + 58, 18); }
       }
-    },
+    }
   };
   GG.pickTable(PZ, {
     key: 'puppet', pre: 'pz', per: PER_DAY, order: order, qs: QS, facts: GG.PUPPET_FACTS, next: 'nextTry',
@@ -255,6 +243,15 @@
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the shadow puppet'
   });
-  GG.tableBase(PZ, { label: ['TRY', 'shadow puppet'], prompt: ['Tap to try the shadow puppet', 'Tap to look at today\u2019s shadow puppet'], spot: [45, -1180, 300, 3, true, 2], key: 'puppet', pre: 'pz', hint: 'Near here there is a torch, a screen and a cut-out hare. What happens to its shadow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PZ, { label: ['TRY', 'shadow puppet'], prompt: ['Tap to try the shadow puppet', 'Tap to look at today\u2019s shadow puppet'], spot: [45, -1180, 300, 3, true, 2], key: 'puppet', pre: 'pz', hint: 'Near here there is a torch, a screen and a cut-out hare. What happens to its shadow?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
+        GG.dr.stand(c);
+        rect(c, '#5a6a7a', -20, -20, 7, 5); rect(c, '#ffe9a0', -13.5, -20, 1.5, 5);
+        c.fillStyle = 'rgba(255,240,180,0.35)'; pen(c, -12, -19); c.lineTo(12, -34); c.lineTo(12, -15); shut(c);
+        rect(c, '#6a5030', -1.5, -22, 0.8, 8);
+        c.fillStyle = '#b8874e'; ell(c, -1, -25, 3, 3.6); ell(c, -0.4, -30, 0.8, 2.6);
+        rect(c, '#f4efe2', 12, -38, 8, 24);
+        nib(c, '#a88a5a', 0.6); c.strokeRect(12, -38, 8, 24);
+        c.fillStyle = 'rgba(40,40,50,0.6)'; ell(c, 16, -27, 2.6, 4.4);
+      }] });
   void PZ; void nameOf;
 })(window.GG = window.GG || {});

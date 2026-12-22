@@ -377,17 +377,6 @@
     order: order,
     /* ---------- in the world ---------- */
     /* a round magnifier window on a stand. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#3a4058'; c.fillRect(-2, -22, 4, 10);
-        c.fillStyle = '#3a4058'; c.beginPath(); c.arc(0, -32, 12, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#f4f6fa'; c.beginPath(); c.arc(0, -32, 9, 0, Math.PI * 2); c.fill();
-        var P = [['#e0483a', -3, -34], ['#f6f6f2', -7, -30], ['#f6f6f2', 1, -30], ['#4a7ad8', 4, -36], ['#4a7ad8', 6, -31]];
-        P.forEach(function (p) { c.fillStyle = p[0]; c.beginPath(); c.arc(p[1], p[2], 2.2, 0, Math.PI * 2); c.fill(); });
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'xm-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(XM, {
     key: 'matter', pre: 'xm', per: PER_DAY, order: order, qs: QS, facts: GG.MATTER_FACTS, next: 'nextCard',
@@ -395,5 +384,12 @@
     run: 'Watch the particle viewer\u2026', more: 'And a question about what things are made of:',
     at: 'the particle viewer'
   });
-  GG.tableBase(XM, { label: ['ATOMS', 'particle viewer'], prompt: ['Tap to find out what things are made of', 'Tap to look at today\u2019s particle cards'], spot: [140, -1180, -300, 5, true, 2], key: 'matter', pre: 'xm', hint: 'Near here there is a particle viewer. Is each thing an element, a compound or a mixture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(XM, { label: ['ATOMS', 'particle viewer'], prompt: ['Tap to find out what things are made of', 'Tap to look at today\u2019s particle cards'], spot: [140, -1180, -300, 5, true, 2], key: 'matter', pre: 'xm', hint: 'Near here there is a particle viewer. Is each thing an element, a compound or a mixture?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#3a4058'; c.fillRect(-2, -22, 4, 10);
+        c.fillStyle = '#3a4058'; c.beginPath(); c.arc(0, -32, 12, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f4f6fa'; c.beginPath(); c.arc(0, -32, 9, 0, Math.PI * 2); c.fill();
+        var P = [['#e0483a', -3, -34], ['#f6f6f2', -7, -30], ['#f6f6f2', 1, -30], ['#4a7ad8', 4, -36], ['#4a7ad8', 6, -31]];
+        P.forEach(function (p) { c.fillStyle = p[0]; c.beginPath(); c.arc(p[1], p[2], 2.2, 0, Math.PI * 2); c.fill(); });
+      }], draw: ['xm-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

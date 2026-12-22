@@ -332,17 +332,6 @@
     /* ---------- in the world ---------- */
     /* a little box of earth on a stand, with a red tube flower, a yellow
        flower and a tuft of grass. Painted once */
-    sprite: function () {
-      return GG.dr.sprite(this, 50, 54, function (c) {
-        GG.dr.stand(c);
-        c.fillStyle = '#8a5a3a'; c.fillRect(-18, -22, 36, 8);
-        GG.dr.nib(c, '#4a8a3a', 2); GG.dr.sline(c, -10, -22, -10, -38); GG.dr.sline(c, 2, -22, 2, -34); GG.dr.sline(c, 12, -22, 14, -36); GG.dr.sline(c, 10, -22, 8, -34);
-        c.fillStyle = '#d82a3a'; GG.dr.poly(c, [-10, -38, -14, -46, -6, -46]);
-        c.fillStyle = '#f6d02a'; c.beginPath(); c.arc(2, -36, 4, 0, TAU); c.fill();
-        c.fillStyle = '#c88a20'; c.beginPath(); c.arc(2, -36, 1.6, 0, TAU); c.fill();
-      });
-    },
-    draw: function () { GG.dr.cardDraw(this, 'po-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true); }
   };
   GG.pickTable(PO, {
     key: 'pollinate', pre: 'po', per: PER_DAY, order: order, qs: QS, facts: GG.POLLINATE_FACTS, next: 'nextCard',
@@ -350,5 +339,12 @@
     run: 'Watch who comes\u2026', more: 'And a question about pollen:',
     at: 'the pollen flower box'
   });
-  GG.tableBase(PO, { label: ['POLLEN', 'pollen flower box'], prompt: ['Tap to find out who carries the pollen', 'Tap to look at today\u2019s pollen cards'], spot: [113, 300, -1180, 5, true, 2], key: 'pollinate', pre: 'po', hint: 'Near here there is a little box of flowers on a stand. What carries the pollen for each card\u2019s flower?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PO, { label: ['POLLEN', 'pollen flower box'], prompt: ['Tap to find out who carries the pollen', 'Tap to look at today\u2019s pollen cards'], spot: [113, 300, -1180, 5, true, 2], key: 'pollinate', pre: 'po', hint: 'Near here there is a little box of flowers on a stand. What carries the pollen for each card\u2019s flower?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
+        GG.dr.stand(c);
+        c.fillStyle = '#8a5a3a'; c.fillRect(-18, -22, 36, 8);
+        GG.dr.nib(c, '#4a8a3a', 2); GG.dr.sline(c, -10, -22, -10, -38); GG.dr.sline(c, 2, -22, 2, -34); GG.dr.sline(c, 12, -22, 14, -36); GG.dr.sline(c, 10, -22, 8, -34);
+        c.fillStyle = '#d82a3a'; GG.dr.poly(c, [-10, -38, -14, -46, -6, -46]);
+        c.fillStyle = '#f6d02a'; c.beginPath(); c.arc(2, -36, 4, 0, TAU); c.fill();
+        c.fillStyle = '#c88a20'; c.beginPath(); c.arc(2, -36, 1.6, 0, TAU); c.fill();
+      }], draw: ['po-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});
