@@ -28,9 +28,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.226.1';
+  GG.VERSION = '1.227.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.227.0', title: 'Acute, right or obtuse?',
+      lines: [
+        'A new angle board stands in the garden. A right angle is exactly 90\u00b0, like the corner of a square. An acute angle is less than that, and an obtuse angle is between 90\u00b0 and 180\u00b0.',
+        'Each day three of twelve angles come up: the hands of a clock, a corner of a yield sign, a set square, a plus sign, a quarter turn, the corners of an octagon and a hexagon, and two angles only 1\u00b0 either side of a right angle. Say which kind each is, and watch a protractor measure it.'
+      ]
+    },
     {
       v: '1.226.1', title: 'Bigger words, part ten',
       lines: [

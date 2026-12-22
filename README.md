@@ -4685,6 +4685,16 @@ checks something happens.
   very same answers. The title is done about 50 frames sooner, and
   `tests19730/earlyready`, `tests19780/edgefast` and
   `tests19840/readyfaster`, which had failed since 1.223.0, pass again.
+* **Acute, right or obtuse? (v1.227)** - an angle board
+  (`src/game/angles.js`, `GG.Angles`, slot 154): twelve angles, three a
+  day, each with its size (`a`, in degrees), and she says what kind it
+  is. Then a see-through protractor fades in over the two lines, an arc in
+  the kind's colour sweeps round from the first line to the second, a
+  dashed line marks 90° to measure against, and the size shows (with
+  a little square for a right angle). From OpenStax Contemporary
+  Mathematics (10.1, 10.2 and 10.4), with the clock's 30° steps and
+  the hexagon's 120° worked out from them. Its facts are in the
+  notebook under Forces and magnets, beside the triangle board.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
