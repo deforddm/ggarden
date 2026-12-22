@@ -19,9 +19,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.203.1';
+  GG.VERSION = '1.204.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.204.0', title: 'Camouflage, warning colours or mimicry?',
+      lines: [
+        'A new table in the garden: an animal colours board, all about what animals do with their colours.',
+        'Each day three animals come up, like a flounder on the sea floor, a poison dart frog, a skunk or a hoverfly dressed as a hornet. Say whether its colours hide it, warn others to keep away, or copy a dangerous animal. A hidden animal gets a ring round it, a warning one flashes, and a copycat\u2019s dangerous twin appears beside it.',
+        'There is a question a day after the cards, and thirteen facts in the notebook under Animals, from National Geographic, the American Museum of Natural History, the Smithsonian\u2019s National Zoo, the US National Park Service, the University of Colorado, the Wildlife Trusts and the Woodland Trust.'
+      ]
+    },
     {
       v: '1.203.1', title: 'Less memory, part six',
       lines: [

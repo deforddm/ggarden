@@ -4049,6 +4049,27 @@ checks something happens.
   model keep theirs there, about 16 MB at twice the screen sharpness
   once all five had been opened. Test: `tests20940/cardstore.js`
   (outside the repo).
+* **Camouflage, warning colours or mimicry? (v1.204.0)** -
+  `src/game/animalcolours.js` (`GG.AnimalColours`, on `GG.pickTable` with
+  its usual answers and buttons, save key and card `animalcolours`, ids
+  `ac-`): an animal colours board in the garden's 131st table slot.
+  Twelve animals, four for each use of colour: camouflage (flounder,
+  octopus, leaf insect, a countershaded shark), warning colours (poison
+  dart frog, striped skunk, seven-spot ladybird, coral snake) and mimicry
+  (hornet mimic hoverfly, wasp beetle, elephant hawk-moth caterpillar,
+  scarlet king snake); each day three, never all one answer. Once she
+  answers, a hidden animal is ringed, a warning one sends out rings and a
+  warning sign, and a copycat moves aside as its dangerous twin (a
+  hornet, a common wasp, a snake, a coral snake) appears in a frame
+  beside it. Eight questions, one a day, and thirteen facts in the
+  notebook under Animals. Facts from National Geographic Education
+  ("Camouflage"), the American Museum of Natural History ("Warning:
+  Aposematism Explained"), the Smithsonian's National Zoo ("Poison
+  frogs"), the National Park Service ("Species Spotlight: Striped
+  Skunk"), the University of Colorado Boulder (seven-spotted ladybirds),
+  the Wildlife Trusts (hornet mimic hoverfly, wasp beetle, common wasp)
+  and the Woodland Trust ("Elephant hawk-moths").
+  Test: `tests20960/animalcolours.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
