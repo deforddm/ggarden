@@ -4174,6 +4174,24 @@ checks something happens.
   said MAH-ray (OpenStax: "mah ray"), so it is not read as the horse.
   `src/data/changelog.js` keeps only the version and title of 1.200 to
   1.204; their words moved to the top of `HISTORY.md` (about 5 KB).
+* **Epidermis, dermis or fat layer? (v1.209.0)** -
+  `src/game/skinlayers.js` (`GG.SkinLayers`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `skinlayers`, ids `sd-`): a
+  skin model in the garden's 136th table slot. Twelve cards, four for
+  each layer: the epidermis (the top layer, skin colour, new skin, keeping
+  germs out), the dermis (sweat, hair roots, feeling touch, stretchy skin)
+  and the fat layer, the hypodermis (keeping warm, a soft cushion, holding
+  on to the muscles, the bottom layer); each day three, never all one
+  answer. A cut-away block of skin, with a hair, a sweat gland, a nerve,
+  blood vessels, fat cells and the muscle below, is painted once and kept
+  in `GG.cardStore('screen-skinlayers')`; a bubble at the top left shows
+  what the card is about, and once she answers the other layers dim, the
+  right one is outlined and the card's job plays (new cells rising, sweat
+  climbing to a pore, a spark up the nerve, a ball pressing on the fat).
+  Eight questions, one a day, and twelve facts in the notebook under Your
+  body. Facts from Nemours KidsHealth ("Your Skin") and the Cleveland
+  Clinic ("Skin: Layers, Structure and Function" and "Epidermis").
+  Test: `tests21060/skinlayers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -21,9 +21,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.208.1';
+  GG.VERSION = '1.209.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.209.0', title: 'Epidermis, dermis or fat layer?',
+      lines: [
+        'A new table in the garden: a skin model, a block of skin cut open to show its three layers.',
+        'Each day three cards come up, like skin colour, new skin, sweat, hair roots, feeling touch or keeping warm. Say which layer does it: the epidermis on top, the dermis in the middle or the fat layer at the bottom. Then that layer lights up and you see it at work, like a drop of sweat climbing up to a pore.',
+        'There is a question a day after the cards, and twelve facts in the notebook under Your body, from KidsHealth and the Cleveland Clinic.'
+      ]
+    },
     {
       v: '1.208.1', title: 'How to say mare',
       lines: [
