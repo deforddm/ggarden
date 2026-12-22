@@ -3912,6 +3912,18 @@ checks something happens.
   ("Seismic Wave Motions: 4 waves animated"), Natural Resources Canada
   ("Seismic Waves") and Steven Earle's Physical Geology (CC BY 4.0). Test:
   `tests20820/quakewaves.js` (outside the repo).
+* **A smaller game, part twenty-eight (v1.198.1)** - `fonts/`,
+  `tests/fontsubset.py`: Fredoka and Nunito are kept to the characters
+  the game writes: U+0020 to U+007E, every other character in `src/`,
+  `index.html` and `css/style.css` (escapes read as characters), and a
+  few common signs; 117 of 217 and 117 of 230, with outlines, widths,
+  kerning, the weight axis and the name table unchanged. The full Google
+  Fonts "latin" files stay in `fonts/source/`; run
+  `python3 tests/fontsubset.py` (fontTools and brotli) to make the fonts
+  again after adding a new character. The one-file copy goes from 4.581 to
+  4.551 MB. Test: `tests20830/fonts.js` (outside the repo), which checks
+  every kept glyph at five weights and sets every game string with
+  HarfBuzz in both fonts.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

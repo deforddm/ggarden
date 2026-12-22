@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.198.0';
+  GG.VERSION = '1.198.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.198.1', title: 'A smaller game, part twenty-eight',
+      lines: [
+        'The game’s two kinds of lettering came with over two hundred letters and signs each, like letters with accents from many languages, and the game only ever writes about a hundred and twenty of them. Now they carry just those, every one drawn exactly as before.',
+        'That makes the one-file copy of the game about 30 KB smaller, and the game loads a little less when it starts.'
+      ]
+    },
     {
       v: '1.198.0', title: 'P wave, S wave or surface wave?',
       lines: [
