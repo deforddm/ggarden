@@ -393,10 +393,7 @@
     key: 'forcekind', pre: 'fk', per: PER_DAY, order: order, qs: QS, facts: GG.FORCEKIND_FACTS, next: 'nextPic',
     right: function (P) { return P.force; },
     choices: function () { return FORCES.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Forces are pushes and pulls. Gravity pulls things down. Friction acts where two surfaces rub, and air resistance and water resistance are the kinds of friction from air and water. Pick the best name each time. ' : '') +
-        'Picture ' + n + ' of 3: ' + P.ask + ' ' + P.q;
-    },
+    intro: 'Forces are pushes and pulls. Gravity pulls things down. Friction acts where two surfaces rub, and air resistance and water resistance are the kinds of friction from air and water. Pick the best name each time.', word: 'Picture', q: 'undefined',
     run: 'Watch the force\u2026', more: 'And a question about forces:',
     rest: 'Those were today\u2019s three pictures. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three pictures for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

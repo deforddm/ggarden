@@ -1306,8 +1306,10 @@
     if (!o.right) o.right = function (X) { return X.k; };
     /* v1.214.1: and the words that ask about each card, from the table's
        own first-card words (intro) and its question (q), for the 63
-       tables that wrote them out in the same shape */
-    if (!o.ask && o.q) o.ask = function (n, X) { return (n === 1 && o.intro ? o.intro + ' ' : '') + 'Card ' + n + ' of 3: ' + X.ask + ' ' + o.q; };
+       tables that wrote them out in the same shape. (v1.215.1) And 41
+       more, which call a card their own word (word: Page, Try, Change),
+       count to their own number (of) or read another field of it (field) */
+    if (!o.ask && o.q != null) o.ask = function (n, X) { return (n === 1 && o.intro ? o.intro + ' ' : '') + (o.word || 'Card') + ' ' + n + ' of ' + (o.of || 3) + ': ' + X[o.field || 'ask'] + (o.q ? ' ' + o.q : ''); };
     if (!o.choices && T.KINDS) o.choices = function () { return T.KINDS.map(function (A) { return T.KINDS.length > 3 ? { id: A.id, label: A.name, cls: 'half' } : { id: A.id, label: A.name }; }); };
     if (o.rest == null) o.rest = 'Those were today\u2019s three cards. Come back tomorrow for three more.';
     if (!o.done) o.done = function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; };

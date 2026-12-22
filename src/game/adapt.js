@@ -312,10 +312,7 @@
     key: 'adapt', pre: 'ad', per: PER_DAY, order: order, qs: QS, facts: GG.ADAPT_FACTS, next: 'nextAnimal',
     right: function (T) { return T.use; },
     choices: function () { return USES.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'An adaptation is a feature that helps an animal survive where it lives. Each page has one circled. ' : '') +
-        'Page ' + n + ' of 3: ' + T.ask + ' How does it help?';
-    },
+    intro: 'An adaptation is a feature that helps an animal survive where it lives. Each page has one circled.', word: 'Page', q: 'How does it help?',
     run: 'Watch it help\u2026', more: 'And a question about adaptations:',
     rest: 'Those were today\u2019s three pages. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three pages for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

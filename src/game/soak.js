@@ -279,7 +279,7 @@
     key: 'soak', pre: 'ab', per: 3, order: order, qs: QS, facts: GG.SOAK_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return (n === 1 ? 'The dropper is full of water with a little blue food colouring in it, so it shows. Each try, a square of something is put on the saucer and three drops fall on it. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' Will it soak the water up, or will the drops stay on top?'; },
+    intro: 'The dropper is full of water with a little blue food colouring in it, so it shows. Each try, a square of something is put on the saucer and three drops fall on it.', word: 'Try', field: 'set', q: 'Will it soak the water up, or will the drops stay on top?',
     run: 'Drip, drip, drip\u2026', more: 'And a question about soaking up:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

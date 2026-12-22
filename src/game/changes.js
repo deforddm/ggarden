@@ -209,7 +209,7 @@
     key: 'changes', pre: 'cn', per: PER_DAY, order: order, qs: QS, facts: GG.CHANGE_FACTS, next: 'nextChange',
     right: function (C) { return C.rev ? 'yes' : 'no'; },
     choices: function () { return ['yes', 'no'].map(function (k) { return { id: k, label: SAYS[k], cls: 'half' }; }); },
-    ask: function (n, C) { return (n === 1 ? 'Some changes can be undone, so the material goes back to how it was. Others make something new, and cannot. Look at each change, and say whether it can change back. ' : '') + 'Change ' + n + ' of 4: ' + C.what + ' Can it change back?'; },
+    intro: 'Some changes can be undone, so the material goes back to how it was. Others make something new, and cannot. Look at each change, and say whether it can change back.', word: 'Change', of: 4, field: 'what', q: 'Can it change back?',
     run: function (S) { return S && S.rev ? 'Changing it back\u2026' : 'Trying to change it back\u2026'; }, more: 'And a question about changes:',
     rest: 'Those were today\u2019s four changes. Come back tomorrow for four more.',
     done: function (n, pay) { return 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },

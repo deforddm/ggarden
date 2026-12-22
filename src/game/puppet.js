@@ -249,10 +249,7 @@
     key: 'puppet', pre: 'pz', per: PER_DAY, order: order, qs: QS, facts: GG.PUPPET_FACTS, next: 'nextTry',
     right: function (T) { return T.ans; },
     choices: function () { return GUESSES.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'The torch shines on the cut-out hare, and the hare\u2019s shadow falls on the screen. ' : '') +
-        'Try ' + n + ' of 3: ' + T.ask + ' Will its shadow get bigger, smaller, or stay the same size?';
-    },
+    intro: 'The torch shines on the cut-out hare, and the hare\u2019s shadow falls on the screen.', word: 'Try', q: 'Will its shadow get bigger, smaller, or stay the same size?',
     run: 'Watch the shadow on the screen\u2026', more: 'And a question about shadows:',
     rest: 'Those were today\u2019s three tries. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

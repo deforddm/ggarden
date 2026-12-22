@@ -336,10 +336,7 @@
     key: 'shapechange', pre: 'sc', per: PER_DAY, order: order, qs: QS, facts: GG.SHAPECHANGE_FACTS, next: 'nextPuzzle',
     right: function (P) { return P.right; },
     choices: function (P) { return answersOf(P).map(function (A) { return { id: A.id, label: A.name, cls: P.kind === 'how' ? 'half' : 'wide' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'You can change the shape of some things by squashing, bending, twisting or stretching them. Some go back afterwards, and some do not. ' : '') +
-        'Puzzle ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'You can change the shape of some things by squashing, bending, twisting or stretching them. Some go back afterwards, and some do not.', word: 'Puzzle', q: '',
     run: 'Watch the shape\u2026', more: 'And a question about changing shape:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

@@ -289,10 +289,7 @@
     key: 'heartrate', pre: 'hr', per: PER_DAY, order: order, qs: QS, facts: GG.HEART_FACTS, next: 'nextRead',
     right: function (P) { return String(P.bpm); },
     choices: function (P) { return choicesOf(P); },
-    ask: function (n, P) {
-      return (n === 1 ? 'A smartwatch can measure your heart rate: how many times your heart beats each minute. ' : '') +
-        'Reading ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'A smartwatch can measure your heart rate: how many times your heart beats each minute.', word: 'Reading', q: '',
     run: 'Measuring\u2026', more: 'And a question about hearts:',
     rest: 'Those were today\u2019s three readings. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three readings for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

@@ -265,10 +265,7 @@
     key: 'newplants', pre: 'np', per: PER_DAY, order: order, qs: QS, facts: GG.NEWPLANT_FACTS, next: 'nextPlant',
     right: function (P) { return P.way; },
     choices: function () { return WAYS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Not every new plant grows from a seed. Some grow from a part of their parent plant. ' : '') +
-        'Plant ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'Not every new plant grows from a seed. Some grow from a part of their parent plant.', word: 'Plant', q: '',
     run: 'Watch it grow\u2026', more: 'And a question about new plants:',
     rest: 'Those were today\u2019s three plants. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three plants for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

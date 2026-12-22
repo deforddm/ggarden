@@ -239,7 +239,7 @@
     key: 'magnet', pre: 'mg', per: 3, order: order, qs: QS, facts: GG.MAGNET_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return (n === 1 ? 'The bar magnet hangs on a string over the tray. Each try, something is put in the tray and the magnet is lowered over it. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' Will the magnet pick it up, or not?'; },
+    intro: 'The bar magnet hangs on a string over the tray. Each try, something is put in the tray and the magnet is lowered over it.', word: 'Try', field: 'set', q: 'Will the magnet pick it up, or not?',
     run: 'Down comes the magnet\u2026', more: 'And a question about magnets:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

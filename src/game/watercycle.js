@@ -276,10 +276,7 @@
     key: 'watercycle', pre: 'wc', per: PER_DAY, order: order, qs: QS, facts: GG.WATER_FACTS, next: 'nextMoment',
     right: function (M) { return M.ans; },
     choices: function () { return NAMES.map(function (n) { return { id: n.id, label: n.name }; }); },
-    ask: function (n, M) {
-      return (n === 1 ? 'Water goes round and round, from the sea and the land up into the sky, and back down again. ' : '') +
-        'Moment ' + n + ' of 3: ' + M.ask + ' What is happening to the water?';
-    },
+    intro: 'Water goes round and round, from the sea and the land up into the sky, and back down again.', word: 'Moment', q: 'What is happening to the water?',
     run: 'Watch the water\u2026', more: 'And a question about the water cycle:',
     rest: 'Those were today\u2019s three moments. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three moments for today. You named ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

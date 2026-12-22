@@ -226,7 +226,7 @@
     key: 'dissolve', pre: 'dv', per: 3, order: order, qs: QS, facts: GG.DISSOLVE_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return (n === 1 ? 'Each try has a fresh glass of warm water and a spoonful of something from one of the jars. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' Will it dissolve, or not?'; },
+    intro: 'Each try has a fresh glass of warm water and a spoonful of something from one of the jars.', word: 'Try', field: 'set', q: 'Will it dissolve, or not?',
     run: 'In it goes, and round goes the spoon\u2026', more: 'And a question about dissolving:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to try three more.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

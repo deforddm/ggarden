@@ -1,6 +1,28 @@
 # Guin's Garden: the history
 
-What each version before 1.213 brought, as the game's What's new card said it at the time. From 1.213 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.215 brought, as the game's What's new card said it at the time. From 1.215 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.214.1: A smaller game, part thirty-five
+
+- A hundred and twenty-four tables each wrote out, in the very same few lines, the two words on their garden button, what the button says before and after your turn, and where they stand. Now each gives just its own words and numbers, and one shared piece does the rest. Sixty-three of them ask about their cards the same way too.
+- Every table says just what it said before and stands in just the same place, and the one-file copy of the game is about 15 KB smaller, room for the next new tables.
+
+## 1.214.0: Kinetic, gravitational or elastic?
+
+- A new table in the garden: three glass tanks on a stand, one for each of three energy stores.
+- Each day three cards come up, like a speeding train, a book on a high shelf, water behind a dam or a stretched rubber band. Say whether its energy is in a kinetic store (it is moving), a gravitational store (it is raised up) or an elastic store (it is stretched, squashed or bent). Then that store’s tank fills up.
+- There is a question a day after the cards, and eleven facts in the notebook under Forces and magnets, from Oak National Academy and Energy Education.
+
+## 1.213.1: A smaller game, part thirty-four
+
+- Twenty tables wrote out the very same lines for the little label that fades in under the picture once you answer, and eleven the same lines for the picture’s pale background. Now each is written once and shared, and every picture looks just the same.
+- And just as for the older versions, the What’s new card now keeps only the names of versions 1.210 to 1.212. That leaves a little more room for the next new tables.
+
+## 1.213.0: Element, compound or mixture?
+
+- A new table in the garden: a particle viewer, a round window that shows what things are made of, right down to their tiny particles.
+- Each day three cards come up, like pure gold, oxygen gas, water, rust, air or granite. Say whether it is an element (one kind of atom), a compound (different elements joined together) or a mixture (things mixed but not joined). Then the window clears and you can see its particles moving.
+- There is a question a day after the cards, and eleven facts in the notebook under Materials, from OpenStax Chemistry, Oak National Academy, the UCAR Center for Science Education, the British Geological Survey and Chemguide.
 
 ## 1.212.1: Hints only for new things
 

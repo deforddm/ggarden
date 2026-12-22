@@ -228,7 +228,7 @@
     key: 'ramp', pre: 'rp', per: 3, order: order, qs: QS, facts: GG.RAMP_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return (n === 1 ? 'The yellow flag shows where the car stopped on the first run, rolling down the ramp on three books onto the smooth board. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' Will it roll further than the flag, or not as far?'; },
+    intro: 'The yellow flag shows where the car stopped on the first run, rolling down the ramp on three books onto the smooth board.', word: 'Try', field: 'set', q: 'Will it roll further than the flag, or not as far?',
     run: 'Off it goes\u2026', more: 'And a question about friction:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to race again.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

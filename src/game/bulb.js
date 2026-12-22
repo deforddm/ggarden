@@ -283,7 +283,7 @@
     key: 'bulb', pre: 'bu', per: 3, order: order, qs: QS, facts: GG.BULB_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return (n === 1 ? 'The battery, the bulb and the wires make a circuit with a gap in it, between the two clips. Whatever goes in the gap has to carry the electricity across. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' Will the bulb light up, or stay dark?'; },
+    intro: 'The battery, the bulb and the wires make a circuit with a gap in it, between the two clips. Whatever goes in the gap has to carry the electricity across.', word: 'Try', field: 'set', q: 'Will the bulb light up, or stay dark?',
     run: 'The clips close on it\u2026', more: 'And a question about electricity:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

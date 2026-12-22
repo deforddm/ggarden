@@ -316,10 +316,7 @@
     key: 'bloodtrip', pre: 'hc', per: PER_DAY, order: order, qs: QS, facts: GG.BLOODTRIP_FACTS, next: 'nextStop',
     right: function (S) { return S.right; },
     choices: function (S) { return answersOf(S).map(function (A) { return { id: A.id, label: A.name }; }); },
-    ask: function (n, S) {
-      return (n === 1 ? 'Her heart pumps blood all round her body, through tubes called blood vessels. Follow a drop of blood on its trip. ' : '') +
-        'Puzzle ' + n + ' of 3: ' + S.ask;
-    },
+    intro: 'Her heart pumps blood all round her body, through tubes called blood vessels. Follow a drop of blood on its trip.', word: 'Puzzle', q: '',
     run: function (S) { return S.kind === 'next' ? 'Off goes the drop\u2026' : 'Along goes the drop\u2026'; },
     more: 'And a question about the heart and blood:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',

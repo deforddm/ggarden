@@ -526,10 +526,7 @@
     key: 'scales', pre: 'rs', per: PER_DAY, order: order, qs: QS, facts: GG.SCALES_FACTS, next: 'nextPuzzle',
     right: function () { return 'a'; },
     choices: function (P) { return choicesOf(P); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Before you read a scale, work out what each small mark is worth: count in steps between the numbers. ' : '') +
-        'Reading ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'Before you read a scale, work out what each small mark is worth: count in steps between the numbers.', word: 'Reading', q: '',
     run: 'Counting the marks\u2026', more: 'And a question about measuring:',
     rest: 'Those were today\u2019s three readings. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three readings for today. You read ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

@@ -320,10 +320,7 @@
     key: 'pushpull', pre: 'fp', per: PER_DAY, order: order, qs: QS, facts: GG.PUSHPULL_FACTS, next: 'nextCard',
     right: function (P) { return P.way; },
     choices: function () { return WAYS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'A force is a push or a pull. Some forces need the things to touch, and some do not. ' : '') +
-        'Card ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'A force is a push or a pull. Some forces need the things to touch, and some do not.', q: '',
     run: 'Watch the card\u2026', more: 'And a question about forces:',
     at: 'the force cards'
   });

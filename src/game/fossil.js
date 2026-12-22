@@ -475,10 +475,7 @@
     key: 'fossil', pre: 'fo', per: PER_DAY, order: order, qs: QS, facts: GG.FOSSIL_FACTS, next: 'nextPuzzle',
     right: function (P) { return P.ans; },
     choices: function (P) { return choicesOf(P); },
-    ask: function (n, P) {
-      return (n === 1 ? 'A fossil is the remains or print of a living thing from long ago, kept in rock. ' : '') +
-        'Fossil ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'A fossil is the remains or print of a living thing from long ago, kept in rock.', word: 'Fossil', q: '',
     run: 'The brush sweeps the dust away\u2026', more: 'And a question about fossils:',
     rest: 'Those were today\u2019s three fossils. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three fossils for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

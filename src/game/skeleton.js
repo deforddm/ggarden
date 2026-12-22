@@ -346,10 +346,7 @@
     key: 'skeleton', pre: 'xr', per: PER_DAY, order: order, qs: QS, facts: GG.SKELETON_FACTS, next: 'nextPuzzle',
     right: function (P) { return P.ans; },
     choices: function (P) { return choicesOf(P).map(function (b) { return { id: b.id, label: b.name }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'A skeleton supports a body, helps it move, and protects important parts, and an X-ray shows the bones. ' : '') +
-        'Puzzle ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'A skeleton supports a body, helps it move, and protects important parts, and an X-ray shows the bones.', word: 'Puzzle', q: '',
     run: 'The X-ray shows\u2026', more: 'And a question about skeletons:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

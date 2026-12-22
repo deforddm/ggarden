@@ -241,7 +241,7 @@
     key: 'tele', pre: 'tp', per: 3, order: order, qs: QS, facts: GG.TELE_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ', qkey: 'tele-',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return 'Try ' + n + ' of 3: ' + R.set + ' You will say \u201c' + R.word + '\u201d into your cup. Will your friend hear you?'; },
+    word: 'Try', field: 'set', q: 'You will say \u201cundefined\u201d into your cup. Will your friend hear you?',
     run: 'You speak into your cup\u2026', more: 'And a question about sound:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to try the cup telephone again.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

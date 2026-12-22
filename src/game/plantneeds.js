@@ -292,10 +292,7 @@
     key: 'plantneeds', pre: 'pn', per: PER_DAY, order: order, qs: QS, facts: GG.PLANTNEEDS_FACTS, next: 'nextTest',
     right: function (T) { return T.ans; },
     choices: function (T) { return choicesOf(T); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Plants need water, light and warmth to grow and stay healthy. What happens when one is missing? ' : '') +
-        'Test ' + n + ' of 3: ' + T.ask;
-    },
+    intro: 'Plants need water, light and warmth to grow and stay healthy. What happens when one is missing?', word: 'Test', q: '',
     run: 'The days go by\u2026', more: 'And a question about plants:',
     rest: 'Those were today\u2019s three tests. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three tests for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

@@ -364,10 +364,7 @@
     key: 'erosion', pre: 'er', per: PER_DAY, order: order, qs: QS, facts: GG.EROSION_FACTS, next: 'nextCard',
     right: function (T) { return T.by; },
     choices: function () { return AGENTS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Water, waves, wind and ice all wear rock away, very slowly, and each leaves its own shapes behind. ' : '') +
-        'Postcard ' + n + ' of 3: ' + T.ask + ' What shaped it?';
-    },
+    intro: 'Water, waves, wind and ice all wear rock away, very slowly, and each leaves its own shapes behind.', word: 'Postcard', q: 'What shaped it?',
     run: 'Watch it at work\u2026', more: 'And a question about rocks wearing away:',
     rest: 'Those were today\u2019s three postcards. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three postcards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

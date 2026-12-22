@@ -359,10 +359,7 @@
     key: 'seasonsigns', pre: 'ss', per: PER_DAY, order: order, qs: QS, facts: GG.SEASONSIGNS_FACTS, next: 'nextSign',
     right: function (T) { return T.season; },
     choices: function () { return SEASONS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'The year has four seasons, each about three months long. These signs are for the north of the world, where the seasons come at the times on the wheel. ' : '') +
-        'Sign ' + n + ' of 3: ' + T.ask + ' Which season is it?';
-    },
+    intro: 'The year has four seasons, each about three months long. These signs are for the north of the world, where the seasons come at the times on the wheel.', word: 'Sign', q: 'Which season is it?',
     run: 'Watch the season wheel\u2026', more: 'And a question about the seasons:',
     rest: 'Those were today\u2019s three signs. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three signs for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

@@ -283,7 +283,7 @@
     key: 'torch', pre: 'lt', per: 3, order: order, qs: QS, facts: GG.TORCH_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return (n === 1 ? 'Inside the little tent it is dark, so the light is easy to see. The torch points at a holder, with a white screen behind it. Each try, a different sheet goes in the holder and the torch is switched on. ' : '') + 'Try ' + n + ' of 3: ' + R.set + ' How much of the torch\u2019s light will get through it?'; },
+    intro: 'Inside the little tent it is dark, so the light is easy to see. The torch points at a holder, with a white screen behind it. Each try, a different sheet goes in the holder and the torch is switched on.', word: 'Try', field: 'set', q: 'How much of the torch\u2019s light will get through it?',
     run: 'Click! On goes the torch\u2026', more: 'And a question about light:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

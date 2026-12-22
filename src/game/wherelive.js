@@ -358,10 +358,7 @@
     key: 'wherelive', pre: 'hw', per: PER_DAY, order: order, qs: QS, facts: GG.WHERELIVE_FACTS, next: 'nextAnimal',
     right: function (A) { return A.ans; },
     choices: function (A) { return choicesOf(A); },
-    ask: function (n, A) {
-      return (n === 1 ? 'A habitat is the place where an animal lives, and it gives the animal what it needs to survive. ' : '') +
-        'Animal ' + n + ' of 3: ' + A.ask;
-    },
+    intro: 'A habitat is the place where an animal lives, and it gives the animal what it needs to survive.', word: 'Animal', q: '',
     run: 'The board fills in\u2026', more: 'And a question about habitats:',
     rest: 'Those were today\u2019s three animals. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

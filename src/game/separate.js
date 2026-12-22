@@ -424,10 +424,7 @@
     key: 'separate', pre: 'sx', per: PER_DAY, order: order, qs: QS, facts: GG.SEPARATE_FACTS, next: 'nextTry',
     right: function (M) { return M.ans; },
     choices: function () { return WAYS.map(function (w) { return { id: w.id, label: w.name }; }); },
-    ask: function (n, M) {
-      return (n === 1 ? 'A mixture can be taken apart again: with a sieve, with filter paper in a funnel, by leaving the water to evaporate from a dish in the sunshine, or with a magnet. ' : '') +
-        'Mixture ' + n + ' of 3: ' + M.set + ' What is the best way to separate it?';
-    },
+    intro: 'A mixture can be taken apart again: with a sieve, with filter paper in a funnel, by leaving the water to evaporate from a dish in the sunshine, or with a magnet.', word: 'Mixture', field: 'set', q: 'What is the best way to separate it?',
     run: 'Watch it separate\u2026', more: 'And a question about mixtures:',
     rest: 'Those were today\u2019s three mixtures. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three mixtures for today. You picked the best way for ' + n + ' of 3. \u2726 +' + pay + '.'; },

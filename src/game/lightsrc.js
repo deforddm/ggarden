@@ -303,10 +303,7 @@
     key: 'lightsrc', pre: 'ls', per: PER_DAY, order: order, qs: QS, facts: GG.LIGHTSRC_FACTS, next: 'nextThing',
     right: function (T) { return T.way; },
     choices: function () { return WAYS.map(function (A) { return { id: A.id, label: A.name }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Some things make their own light: they are light sources. Others only look as if they shine, because light bounces off them. ' : '') +
-        'Thing ' + n + ' of 3: ' + T.ask + ' Does it make its own light, or reflect light?';
-    },
+    intro: 'Some things make their own light: they are light sources. Others only look as if they shine, because light bounces off them.', word: 'Thing', q: 'Does it make its own light, or reflect light?',
     run: 'Follow the light\u2026', more: 'And a question about light:',
     rest: 'Those were today\u2019s three things. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

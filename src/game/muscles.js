@@ -291,10 +291,7 @@
     key: 'muscles', pre: 'mj', per: PER_DAY, order: order, qs: QS, facts: GG.MUSCLES_FACTS, next: 'nextPuzzle',
     right: function (P) { return P.right; },
     choices: function (P) { return answersOf(P).map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Bones meet at joints, and muscles pull on them to move us. Some puzzles ask which kind of joint it is, and some ask which muscle pulls. ' : '') +
-        'Puzzle ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'Bones meet at joints, and muscles pull on them to move us. Some puzzles ask which kind of joint it is, and some ask which muscle pulls.', word: 'Puzzle', q: '',
     run: 'Watch the model move\u2026', more: 'And a question about muscles and joints:',
     rest: 'Those were today\u2019s three puzzles. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

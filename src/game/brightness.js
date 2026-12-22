@@ -248,10 +248,7 @@
     key: 'brightness', pre: 'bd', per: PER_DAY, order: order, qs: QS, facts: GG.BRIGHT_FACTS, next: 'nextChange',
     right: function (P) { return P.ans; },
     choices: function () { return ANSWERS.map(function (A) { return { id: A.id, label: A.name }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'The light sensor measures how bright the bulb is. Before each change, say what you think will happen. ' : '') +
-        'Change ' + n + ' of 3: ' + P.ask + ' Brighter, dimmer, or the same?';
-    },
+    intro: 'The light sensor measures how bright the bulb is. Before each change, say what you think will happen.', word: 'Change', q: 'Brighter, dimmer, or the same?',
     run: 'Making the change\u2026', more: 'And a question about circuits:',
     rest: 'Those were today\u2019s three changes. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three changes for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

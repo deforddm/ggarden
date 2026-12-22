@@ -269,7 +269,7 @@
     key: 'chroma', pre: 'cr', per: 3, order: order, qs: QS, facts: GG.CHROMA_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function () { return GUESS.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, R) { return 'Try ' + n + ' of 3: ' + R.set + ' What will the ink do when the water climbs past it?'; },
+    word: 'Try', field: 'set', q: 'What will the ink do when the water climbs past it?',
     run: 'The water is climbing up the paper\u2026', more: 'And a question for the colour detective:',
     rest: 'Those were today\u2019s tries. Come back tomorrow for three more pens.',
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

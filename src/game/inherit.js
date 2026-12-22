@@ -290,10 +290,7 @@
     key: 'inherit', pre: 'ih', per: PER_DAY, order: order, qs: QS, facts: GG.INHERIT_FACTS, next: 'nextPhoto',
     right: function (P) { return P.way; },
     choices: function () { return WAYS.map(function (A) { return { id: A.id, label: A.name }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Some characteristics are passed on from parents to their children. Others are learned or picked up during a lifetime. ' : '') +
-        'Photo ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'Some characteristics are passed on from parents to their children. Others are learned or picked up during a lifetime.', word: 'Photo', q: '',
     run: 'Look at the photos\u2026', more: 'And a question about inheritance:',
     rest: 'Those were today\u2019s three photos. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three photos for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

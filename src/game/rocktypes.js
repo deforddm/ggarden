@@ -380,10 +380,7 @@
   GG.pickTable(RT, {
     key: 'rocktypes', pre: 'rt', per: PER_DAY, order: order, qs: QS, facts: GG.ROCKTYPE_FACTS, next: 'nextRock',
     right: function (R) { return R.kind; },
-    ask: function (n, R) {
-      return (n === 1 ? 'Rocks come in three kinds, from how they were made. Igneous rock cooled from hot, melted rock. Sedimentary rock was made of layers, pressed together. Metamorphic rock was changed by heat and pressure. ' : '') +
-        'Rock ' + n + ' of 3: ' + R.ask + ' What kind of rock is it?';
-    },
+    intro: 'Rocks come in three kinds, from how they were made. Igneous rock cooled from hot, melted rock. Sedimentary rock was made of layers, pressed together. Metamorphic rock was changed by heat and pressure.', word: 'Rock', q: 'What kind of rock is it?',
     run: 'How was it made\u2026', more: 'And a question about rocks:',
     rest: 'Those were today\u2019s three rocks. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three rocks for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

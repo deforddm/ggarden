@@ -318,10 +318,7 @@
     key: 'seedtravel', pre: 'sv', per: PER_DAY, order: order, qs: QS, facts: GG.SEEDTRAVEL_FACTS, next: 'nextSeed',
     right: function (P) { return P.way; },
     choices: function () { return WAYS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Plants spread their seeds away from them, so the new plants do not have to compete for the things they need. ' : '') +
-        'Seed ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'Plants spread their seeds away from them, so the new plants do not have to compete for the things they need.', word: 'Seed', q: '',
     run: 'Off it goes\u2026', more: 'And a question about seeds:',
     rest: 'Those were today\u2019s three seeds. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three seeds for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

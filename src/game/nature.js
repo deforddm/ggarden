@@ -286,10 +286,7 @@
     key: 'nature', pre: 'hn', per: PER_DAY, order: order, qs: QS, facts: GG.NATURE_FACTS, next: 'nextCard',
     right: function (T) { return T.ans; },
     choices: function () { return TRAYS.map(function (b) { return { id: b.id, label: b.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'People change the places where plants and animals live. Some changes help nature, and some harm it. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask;
-    },
+    intro: 'People change the places where plants and animals live. Some changes help nature, and some harm it.', q: '',
     run: 'Into the tray it goes\u2026', more: 'And a question about looking after nature:',
     at: 'the nature noticeboard'
   });

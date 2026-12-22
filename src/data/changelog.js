@@ -19,13 +19,21 @@
    v1.205.1: and for the versions before 1.200.
    v1.208.1: and for the versions before 1.205.
    v1.211.1: and for the versions before 1.210.
-   v1.213.1: and for the versions before 1.213. */
+   v1.213.1: and for the versions before 1.213.
+   v1.215.1: and for the versions before 1.215. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.215.0';
+  GG.VERSION = '1.215.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.215.1', title: 'A smaller game, part thirty-six',
+      lines: [
+        'Forty-one more tables wrote out how they ask about each card in the same few lines, only calling a card their own word, like a page, a try or a change. Now they give just those words too, and every table asks just what it asked before.',
+        'And the What\u2019s new card now keeps only the names of versions 1.213 and 1.214. That leaves a little more room for the next new tables.'
+      ]
+    },
     {
       v: '1.215.0', title: 'Long, short, flat or irregular?',
       lines: [
@@ -33,38 +41,12 @@
         'Each day three cards come up, like the thigh bone, the wrist bones, a shoulder blade or a vertebra. Look at its shape in the close-up and say whether it is a long bone, a short bone, a flat bone or an irregular bone. Then that bone glows on the skeleton.',
         'There is a question a day after the cards, and ten facts in the notebook under Your body, from OpenStax Anatomy and Physiology.'
       ]
-    },
-    {
-      v: '1.214.1', title: 'A smaller game, part thirty-five',
-      lines: [
-        'A hundred and twenty-four tables each wrote out, in the very same few lines, the two words on their garden button, what the button says before and after your turn, and where they stand. Now each gives just its own words and numbers, and one shared piece does the rest. Sixty-three of them ask about their cards the same way too.',
-        'Every table says just what it said before and stands in just the same place, and the one-file copy of the game is about 15 KB smaller, room for the next new tables.'
-      ]
-    },
-    {
-      v: '1.214.0', title: 'Kinetic, gravitational or elastic?',
-      lines: [
-        'A new table in the garden: three glass tanks on a stand, one for each of three energy stores.',
-        'Each day three cards come up, like a speeding train, a book on a high shelf, water behind a dam or a stretched rubber band. Say whether its energy is in a kinetic store (it is moving), a gravitational store (it is raised up) or an elastic store (it is stretched, squashed or bent). Then that store\u2019s tank fills up.',
-        'There is a question a day after the cards, and eleven facts in the notebook under Forces and magnets, from Oak National Academy and Energy Education.'
-      ]
-    },
-    {
-      v: '1.213.1', title: 'A smaller game, part thirty-four',
-      lines: [
-        'Twenty tables wrote out the very same lines for the little label that fades in under the picture once you answer, and eleven the same lines for the picture\u2019s pale background. Now each is written once and shared, and every picture looks just the same.',
-        'And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.210 to 1.212. That leaves a little more room for the next new tables.'
-      ]
-    },
-    {
-      v: '1.213.0', title: 'Element, compound or mixture?',
-      lines: [
-        'A new table in the garden: a particle viewer, a round window that shows what things are made of, right down to their tiny particles.',
-        'Each day three cards come up, like pure gold, oxygen gas, water, rust, air or granite. Say whether it is an element (one kind of atom), a compound (different elements joined together) or a mixture (things mixed but not joined). Then the window clears and you can see its particles moving.',
-        'There is a question a day after the cards, and eleven facts in the notebook under Materials, from OpenStax Chemistry, Oak National Academy, the UCAR Center for Science Education, the British Geological Survey and Chemguide.'
-      ]
     }
   ].concat([
+    '1.214.1 A smaller game, part thirty-five',
+    '1.214.0 Kinetic, gravitational or elastic?',
+    '1.213.1 A smaller game, part thirty-four',
+    '1.213.0 Element, compound or mixture?',
     '1.212.1 Hints only for new things',
     '1.212.0 Plant cell, animal cell or both?',
     '1.211.1 A smaller game, part thirty-three',

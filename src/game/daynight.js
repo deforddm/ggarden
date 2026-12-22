@@ -248,10 +248,7 @@
     key: 'daynight', pre: 'dn', per: PER_DAY, order: order, qs: QS, facts: GG.DAYNIGHT_FACTS, next: 'nextFlag',
     right: function (P) { return P.ans; },
     choices: function () { return TIMES.map(function (T) { return { id: T.id, label: T.name, cls: 'half' }; }); },
-    ask: function (n, P) {
-      return (n === 1 ? 'The lamp is the Sun, and the globe is the Earth, seen from above the North Pole. The arrow shows which way it spins. ' : '') +
-        'Flag ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'The lamp is the Sun, and the globe is the Earth, seen from above the North Pole. The arrow shows which way it spins.', word: 'Flag', q: '',
     run: 'The globe spins once right round, as the Earth does every 24 hours\u2026',
     more: 'And a question about day and night:',
     rest: 'Those were today\u2019s three flags. Come back tomorrow for three more.',

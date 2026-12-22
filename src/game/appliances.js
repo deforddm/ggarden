@@ -306,10 +306,7 @@
     key: 'appliances', pre: 'ap', per: PER_DAY, order: order, qs: QS, facts: GG.APPLIANCES_FACTS, next: 'nextThing',
     right: function (T) { return T.way; },
     choices: function () { return WAYS.map(function (A) { return { id: A.id, label: A.name, cls: 'wide' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Electrical appliances get their electricity from the mains, through a plug, or from batteries. Some things need none at all. ' : '') +
-        'Thing ' + n + ' of 3: ' + T.ask + ' Where does it get its electricity?';
-    },
+    intro: 'Electrical appliances get their electricity from the mains, through a plug, or from batteries. Some things need none at all.', word: 'Thing', q: 'Where does it get its electricity?',
     run: 'Watch where its electricity comes from\u2026', more: 'And a question about electricity:',
     rest: 'Those were today\u2019s three things. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

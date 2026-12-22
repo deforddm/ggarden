@@ -263,10 +263,7 @@
     key: 'cycles', pre: 'cy', per: PER_DAY, order: order, qs: QS, facts: GG.CYCLES_FACTS, next: 'nextEvent',
     right: function (T) { return T.right; },
     choices: function () { return LONG.map(function (A) { return { id: A.id, label: A.name }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'The Earth spins, the Moon goes round the Earth, and the Earth goes round the Sun. Each takes its own time. ' : '') +
-        'Happening ' + n + ' of 3: ' + T.ask + ' How long does it take?';
-    },
+    intro: 'The Earth spins, the Moon goes round the Earth, and the Earth goes round the Sun. Each takes its own time.', word: 'Happening', q: 'How long does it take?',
     run: 'Watch it go round\u2026', more: 'And a question about the Earth, the Sun and the Moon:',
     rest: 'Those were today\u2019s three happenings. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three happenings for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

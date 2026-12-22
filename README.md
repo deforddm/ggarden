@@ -4349,6 +4349,15 @@ checks something happens.
   painted once with `GG.dr.still` (about 3.7 to 1.2 ms a frame) and only
   the glowing part is drawn again over it. Test:
   `tests21180/boneshapes.js` (outside the repo).
+* **A smaller game, part thirty-six (v1.215.1)** - `GG.pickTable`'s
+  made-up `ask` also takes `word` (what a card is called, default Card),
+  `of` (the count, default 3) and `field` (the card's field it reads,
+  default `ask`), and `q` may be empty; 41 more table files give those
+  instead of writing `ask` out (found by `/tmp/xf2151.js`, which keeps
+  only the exact same results for n = 1 to 4). `src/data/changelog.js`
+  keeps only the version and title of 1.213 and 1.214; their words moved
+  to the top of `HISTORY.md`. The same dump of every table's label,
+  prompts, spot and card asks is unchanged.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

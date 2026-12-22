@@ -276,10 +276,7 @@
     key: 'livingthings', pre: 'al', per: PER_DAY, order: order, qs: QS, facts: GG.LIVING_FACTS, next: 'nextThing',
     right: function (T) { return T.ans; },
     choices: function () { return BOXES.map(function (b) { return { id: b.id, label: b.name }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Everything can be sorted into three groups: alive now, dead (once alive, but not any more), or never alive. ' : '') +
-        'Thing ' + n + ' of 3: ' + T.ask;
-    },
+    intro: 'Everything can be sorted into three groups: alive now, dead (once alive, but not any more), or never alive.', word: 'Thing', q: '',
     run: 'Into the box it goes\u2026', more: 'And a question about living things:',
     rest: 'Those were today\u2019s three things. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },

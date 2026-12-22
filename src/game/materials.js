@@ -292,10 +292,7 @@
     key: 'materials', pre: 'mt', per: PER_DAY, order: order, qs: QS, facts: GG.MATERIAL_FACTS, next: 'nextJob',
     right: function (P) { return P.opts[0]; },
     choices: function (P) { return choicesOf(P); },
-    ask: function (n, P) {
-      return (n === 1 ? 'Every material has its own properties, which make it suitable for some jobs and not others. ' : '') +
-        'Job ' + n + ' of 3: ' + P.ask;
-    },
+    intro: 'Every material has its own properties, which make it suitable for some jobs and not others.', word: 'Job', q: '',
     run: 'Making it\u2026', more: 'And a question about materials:',
     yes: 'Just right! ', no: 'Not that one. ',
     rest: 'Those were today\u2019s three jobs. Come back tomorrow for three more.',

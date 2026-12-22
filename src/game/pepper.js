@@ -278,7 +278,7 @@
     key: 'pepper', pre: 'pp', per: 4, order: order, qs: QS, facts: GG.PEPPER_FACTS, next: 'nextTry',
     right: rightGuess, yes: 'Just as you said! ', no: 'Not what you said. ',
     choices: function (R) { return optsOf(R).map(function (G) { return { id: G.id, label: G.name }; }); },
-    ask: function (n, R) { return 'Try ' + n + ' of 4: ' + R.set + ' What will happen?'; },
+    word: 'Try', of: 4, field: 'set', q: 'What will happen?',
     run: 'Watch closely\u2026', more: 'And a question about surface tension:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to try the pepper dish again.',
     done: function (n, pay) { return 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },

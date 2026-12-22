@@ -234,10 +234,7 @@
     key: 'loudness', pre: 'ld', per: PER_DAY, order: order, qs: QS, facts: GG.LOUD_FACTS, next: 'nextTry',
     right: function (T) { return T.ans; },
     choices: function () { return GUESSES.map(function (g) { return { id: g.id, label: g.name }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'The drum is hit again and again, and the sound meter shows how loud it is where the meter stands. ' : '') +
-        'Try ' + n + ' of 3: ' + T.ask + ' Will it sound louder, quieter, or just the same at the meter?';
-    },
+    intro: 'The drum is hit again and again, and the sound meter shows how loud it is where the meter stands.', word: 'Try', q: 'Will it sound louder, quieter, or just the same at the meter?',
     run: 'Listen, and watch the meter\u2026', more: 'And a question about sound:',
     rest: 'Those were today\u2019s three tries. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
