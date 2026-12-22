@@ -39,6 +39,7 @@
    right, tests (the questions done), hinted }. */
 (function (GG) {
   'use strict';
+  var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -237,20 +238,7 @@
     seedOf: function (L, R) { return (day() * 131 + (L.wet ? 1 : 0) + (L.dark ? 2 : 0) + (R.wet ? 4 : 0) + (R.dark ? 8 : 0)) * 7919 + 17; },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(60, 10, 80),
     /* a low table with a tray on it, half of it under a cover, painted once */
     sprite: function () {
       return GG.dr.sprite(this, 44, 48, function (c) {
@@ -269,18 +257,7 @@
         c.fillStyle = '#c9a574'; ell(c, -26, -3.5, 1.6, 2.5);
       });
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 44, 52, 48);
-      if (this.busy()) {
-        var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 36;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(26, 44, 52, 48, 0, 36),
 
     /* ---------- the card ---------- */
     open: function () {
@@ -300,18 +277,7 @@
     close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
     say: function (s) { var e = GG.$('pb-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'pb-stage', CW, CH); },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        self.tick();
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
-    },
+    loop: GG.loopFn(1),
 
     /* ---------- what she does ---------- */
     toggle: function (side, what) {
@@ -471,11 +437,6 @@
     init: function () { this.bind(); }
   };
 
-  function roundRect(c, x, y, w, h, r) {
-    pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
-    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
-  }
   /* one half of the tray: dry sand-coloured paper, or wet paper towel */
   function drawHalf(c, x, y, w, h, S) {
     c.fillStyle = S.wet ? '#a9bccb' : '#eadcb8';

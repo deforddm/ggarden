@@ -53,7 +53,7 @@
   /* garden frames before it works out where it stands, one slot after the plant parts game */
   var WAIT = 1095;
   var CW = 600, CH = 400;
-  var PAY_DAY = 1, PAY_NEAT = 1, PAY_Q = 1;
+  var PAY_DAY = 1, PAY_NEAT = 1;
 
   /* where the key ends: the groups (a centipede and a millipede are both myriapods) */
   var GROUPS = {
@@ -291,26 +291,7 @@
       v.stage = 'done';
       v.said = (v.said ? v.said + ' ' : '') + 'That is all three minibeasts' + (all ? ', every one with no wrong answer' : '') + '. \u2726 +' + pay + '.';
     },
-    answer: function (k) {
-      var v = this.v, Q = v && v.asked;
-      if (!v || !Q) return;
-      var D = this.data();
-      if (k !== Q.right) {
-        v.qwrong[k] = 1;
-        if (GG.Sfx.click) GG.Sfx.click();
-        this.say('Not quite. ' + Q.why);
-        this.renderButtons();
-        return;
-      }
-      D.q[Q.id] = 1;
-      GG.Save.data.sparkles += PAY_Q;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-      v.asked = null; v.qwrong = {};
-      this.render(true);
-    },
+    answer: GG.answerFn('qwrong'),
     render: function (keepSay) {
       var v = this.v;
       if (!this.open_ || !v) return;

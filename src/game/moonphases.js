@@ -40,6 +40,7 @@
    'quarter', 'gibbous' or 'full'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.olabelFn(220);
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -141,11 +142,6 @@
   function order() { return GG.dr.dayPick('moonphases', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
-  function label(c, s, x, y, col, mw) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    nib(c, 'rgba(0,0,0,0.45)', 4); c.strokeText(s, x, y, mw || 220);
-    c.fillStyle = col || '#ffffff'; c.fillText(s, x, y, mw || 220);
-  }
   function stars(c, a) {
     c.fillStyle = 'rgba(255,255,240,' + (0.8 * a).toFixed(3) + ')';
     for (var i = 0; i < 26; i++) circ(c, 16 + (i * 89) % 388, 46 + (i * 53) % 220, 1 + (i % 3) * 0.6);

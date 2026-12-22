@@ -37,6 +37,7 @@
    ways she has named), hinted }. */
 (function (GG) {
   'use strict';
+  var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -201,20 +202,7 @@
     },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(60, 10, 80),
     /* a little round table with a bowl of water, a leaf and a magnet, painted once */
     sprite: function () {
       if (this._spr) return this._spr;
@@ -242,18 +230,7 @@
       this._spr = cv;
       return cv;
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 24, y - 50, 48, 56);
-      if (this.busy()) {
-        var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x - 3, sy = y - 34;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(24, 50, 48, 56, -3, 34),
 
     /* ---------- the card ---------- */
     open: function () {
@@ -467,11 +444,6 @@
   };
 
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function roundRect(c, x, y, w, h, r) {
-    pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
-    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
-  }
   /* a sewing needle from its eye (x0, y0) to its point (x1, y1); red: the north end marked */
   function drawNeedle(c, x0, y0, x1, y1, red) {
     var L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;

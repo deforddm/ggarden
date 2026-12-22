@@ -38,6 +38,7 @@
    'birds' or 'bats'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.olabelFn(220);
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -120,11 +121,6 @@
   function order() { return GG.dr.dayPick('pollinate', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
-  function label(c, s, x, y, col, mw) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    nib(c, 'rgba(0,0,0,0.45)', 4); c.strokeText(s, x, y, mw || 220);
-    c.fillStyle = col || '#ffffff'; c.fillText(s, x, y, mw || 220);
-  }
   function sky(c, night) {
     var g = c.createLinearGradient(0, 40, 0, 336);
     g.addColorStop(0, night ? NIGHT : '#8ccaf0'); g.addColorStop(1, night ? '#2c3460' : DAY);

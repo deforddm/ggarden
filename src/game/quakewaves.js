@@ -48,6 +48,7 @@
    q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.pillFn('rgba(20,20,30,0.72)');
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -271,13 +272,6 @@
     c.fillText('liquid outer core', EX, EY + 34, 120);
     c.save(); c.globalAlpha = sh; c.fillText('no S waves here', EX, EY + ER - 16, 200); c.restore();
   }
-  function label(c, s, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = Math.min(c.measureText(s).width, 300) + 18;
-    c.fillStyle = 'rgba(20,20,30,0.72)';
-    c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 12, w, 24, 12) : c.rect(x - w / 2, y - 12, w, 24); c.fill();
-    c.fillStyle = '#ffffff'; c.fillText(s, x, y + 1, 300);
-  }
   var SAYS = { p: 'a P wave pushes and pulls', s: 'an S wave shakes across', surface: 'a surface wave rolls along the top' };
 
   /* draws a card's picture; t is the time into the run (0 before) */
@@ -425,14 +419,7 @@
     c.restore();
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How does it shake?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 428, y - 24, 160, 48);
-        icon(c, K.id, 452, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 110);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'How does it shake?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
   }
 
   /* ------------------------------------------------------------------ */

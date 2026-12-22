@@ -174,18 +174,7 @@
         c.fillStyle = 'rgba(200,160,100,0.85)'; ell(c, -4.5, -1.2, 4, 1.4, -0.3); ell(c, 12.5, -2.2, 4, 1.4, 0.4);
       });
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 66, 52, 70);
-      if (this.busy()) {
-        var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 72;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(26, 66, 52, 70, 0, 72),
 
     /* ---------- the card ---------- */
     open: function () {

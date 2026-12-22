@@ -49,6 +49,8 @@
    'past'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var arrow = GG.dr.arrowW;
+  var label = GG.dr.olabelFn(200);
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -131,19 +133,9 @@
   function order() { return GG.dr.dayPick('plateedges', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w || 4); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), s = (w || 4) * 2.2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * s, y1 + Math.sin(a) * s, x1 + Math.cos(a + 2.4) * s * 1.2, y1 + Math.sin(a + 2.4) * s * 1.2, x1 + Math.cos(a - 2.4) * s * 1.2, y1 + Math.sin(a - 2.4) * s * 1.2]);
-  }
   function shape(c, pts, col, line) {
     c.fillStyle = col; poly(c, pts);
     if (line) { nib(c, line, 1.5); c.beginPath(); c.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.stroke(); }
-  }
-  function label(c, s, x, y, col, mw) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    nib(c, 'rgba(0,0,0,0.45)', 4); c.strokeText(s, x, y, mw || 200);
-    c.fillStyle = col || '#ffffff'; c.fillText(s, x, y, mw || 200);
   }
   function volcano(c, x, y, w, h, col) {
     shape(c, [x - w / 2, y, x - 7, y - h, x + 7, y - h, x + w / 2, y], col || '#6a5a52', 'rgba(0,0,0,0.25)');

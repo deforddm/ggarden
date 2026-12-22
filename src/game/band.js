@@ -41,6 +41,7 @@
    answered), lv (the bottles' water today), lvDay, hinted }. */
 (function (GG) {
   'use strict';
+  var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -233,20 +234,7 @@
     },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(60, 10, 80),
     /* a little table with five bottles and a jug, painted once */
     sprite: function () {
       return GG.dr.sprite(this, 50, 56, function (c) {
@@ -268,18 +256,7 @@
         nib(c, '#c8b090', 1); c.beginPath(); c.arc(23.5, -22.5, 2.4, -1.4, 1.4); c.stroke();
       });
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 50, 52, 56);
-      if (this.busy()) {
-        var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x - 4, sy = y - 44;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(26, 50, 52, 56, -4, 44),
 
     /* ---------- the card ---------- */
     open: function () {
@@ -299,17 +276,7 @@
     close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
     say: function (s) { var e = GG.$('bb-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'bb-stage', CW, CH); },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
-    },
+    loop: GG.loopFn(0),
 
     /* ---------- what she does ---------- */
     sound: function (k, delay) {
@@ -539,11 +506,6 @@
     init: function () { this.bind(); }
   };
 
-  function roundRect(c, x, y, w, h, r) {
-    pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
-    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
-  }
   /* the outline of a milk bottle standing at (x, foot) */
   function bottlePath(c, x, foot) {
     var hw = BW / 2, top = foot - BH, sh = top + 46, nk = 13;

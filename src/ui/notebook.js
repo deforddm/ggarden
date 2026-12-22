@@ -8,6 +8,7 @@
    changes the game: it only reads each thing's own facts and saved notes. */
 (function (GG) {
   'use strict';
+  var nameOf = GG.placeName;
 
   /* each thing to do and the list of facts its card shows */
   var FACTS = {
@@ -47,12 +48,6 @@
   /* lines that tell her how to try it at home, not facts */
   var TRY = /^(Try it|Try this|Only use|Ask a grown-up|Ask an adult)/;
 
-  function nameOf(k) {
-    if (k === 'Compass') return 'the leaf compass';
-    var L = (GG.Compass && GG.Compass.PLACES) || [];
-    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
-    return null;
-  }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function factsOf(k) { var F = GG[FACTS[k]]; return Array.isArray(F) ? F : []; }
 

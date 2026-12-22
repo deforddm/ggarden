@@ -253,20 +253,7 @@
     },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(60, 10, 80),
     /* a low table with a half-black card, a glass bowl and a basket, painted once */
     sprite: function () {
       return GG.dr.sprite(this, 44, 48, function (c) {
@@ -319,18 +306,7 @@
     close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
     say: function (s) { var e = GG.$('spr-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'spr-stage', CW, CH); },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        self.tick();
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
-    },
+    loop: GG.loopFn(1),
     /* while she waits with the card open, the button changes when it is ready */
     tick: function () {
       var r = this.ready();

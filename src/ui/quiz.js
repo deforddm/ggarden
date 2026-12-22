@@ -15,16 +15,11 @@
    questions answered right in the end), gotDay }. */
 (function (GG) {
   'use strict';
+  var nameOf = GG.placeName;
 
   var PER_DAY = 3, PAY_DAY = 1, PAY_ALL = 1;
 
   function day() { return GG.Time ? GG.Time.day : 0; }
-  function nameOf(k) {
-    if (k === 'Compass') return 'the leaf compass';
-    var L = (GG.Compass && GG.Compass.PLACES) || [];
-    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
-    return null;
-  }
 
   GG.Quiz = {
     v: null, open_: false, _bound: false, PER_DAY: PER_DAY,

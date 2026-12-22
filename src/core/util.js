@@ -937,7 +937,56 @@
       if (clue != null) { c.fillStyle = P[4]; GG.dr.cfont(c, '800 15px Nunito, sans-serif'); c.fillText(clue, P[7], P[8], 160); }
       c.restore();
     },
-    keyLit: function (c, e, x, y, w, h) { GG.dr.rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', x, y, w, h); }
+    keyLit: function (c, e, x, y, w, h) { GG.dr.rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', x, y, w, h); },
+    /* v1.200.1: more drawing that tables wrote out for themselves, word for
+       word: the name in a dark pill over a card's picture (pillFn, given
+       the pill's colour; ten tables), a white name with a dark edge
+       (olabelFn, given how wide it may run; five), an arrow with a fixed
+       head (arrow; four) or a head that grows with the line (arrowW;
+       three), a box with rounded corners made of curves (qbox; seven), and
+       the rows of a key panel with a picture and a short name each, the lit
+       row the card's own kind (keyRows; nine) */
+    pillFn: function (bg) {
+      return function (c, s, x, y) {
+        GG.dr.cfont(c, '800 16px Nunito, sans-serif');
+        var w = Math.min(c.measureText(s).width, 300) + 18;
+        c.fillStyle = bg;
+        c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 12, w, 24, 12) : c.rect(x - w / 2, y - 12, w, 24); c.fill();
+        c.fillStyle = '#ffffff'; c.fillText(s, x, y + 1, 300);
+      };
+    },
+    olabelFn: function (wide) {
+      return function (c, s, x, y, col, mw) {
+        GG.dr.cfont(c, '800 16px Nunito, sans-serif');
+        GG.dr.nib(c, 'rgba(0,0,0,0.45)', 4); c.strokeText(s, x, y, mw || wide);
+        c.fillStyle = col || '#ffffff'; c.fillText(s, x, y, mw || wide);
+      };
+    },
+    arrow: function (c, x0, y0, x1, y1, col, w) {
+      GG.dr.nib(c, col, w || 4); GG.dr.sline(c, x0, y0, x1, y1);
+      var a = Math.atan2(y1 - y0, x1 - x0);
+      c.fillStyle = col; GG.dr.poly(c, [x1 + Math.cos(a) * 8, y1 + Math.sin(a) * 8, x1 + Math.cos(a + 2.4) * 10, y1 + Math.sin(a + 2.4) * 10, x1 + Math.cos(a - 2.4) * 10, y1 + Math.sin(a - 2.4) * 10]);
+    },
+    arrowW: function (c, x0, y0, x1, y1, col, w) {
+      GG.dr.nib(c, col, w || 4); GG.dr.sline(c, x0, y0, x1, y1);
+      var a = Math.atan2(y1 - y0, x1 - x0), s = (w || 4) * 2.2;
+      c.fillStyle = col; GG.dr.poly(c, [x1 + Math.cos(a) * s, y1 + Math.sin(a) * s, x1 + Math.cos(a + 2.4) * s * 1.2, y1 + Math.sin(a + 2.4) * s * 1.2, x1 + Math.cos(a - 2.4) * s * 1.2, y1 + Math.sin(a - 2.4) * s * 1.2]);
+    },
+    qbox: function (c, x, y, w, h, r) {
+      GG.dr.pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+    },
+    keyRows: function (c, e, KINDS, k, icon, x, w, ix, tx, mw) {
+      for (var i = 0; i < KINDS.length; i++) {
+        var K = KINDS[i], y = 150 + i * 62, on = K.id === k;
+        if (on) GG.dr.keyLit(c, e, x, y - 24, w, 48);
+        icon(c, K.id, ix, y);
+        c.fillStyle = on ? '#3a2a10' : '#6a6458';
+        GG.dr.cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif');
+        c.fillText(K.short, tx, y, mw);
+      }
+    }
   };
   var KEYP = [424, 84, 168, 266, '#2a2a2a', 508, 104, 508, 336];
   /* v1.174.1: every table's page was the same fourteen lines of markup
@@ -975,6 +1024,87 @@
      the game started, about a hundred and fifty searches of every part of
      it; every one of them sits inside its own screen, so the search is made
      there (tests20850/closers.js checks that it finds just the same ones). */
+  /* v1.200.1: the parts that the older tables each wrote out for
+     themselves, now made here from each table's own numbers: which tables
+     in sight go on the garden's drawing list (collectFn: how far past the
+     sides, the top and the bottom of the screen a table still counts),
+     the table in the garden with its glint while something waits there
+     (entryFn: the picture's place and size, then where the glint sits),
+     the card's frame loop (loopFn: 0 draws, 1 ticks and draws, 2 only
+     ticks) and the answer to the day's question (answerFn: the name of the
+     list of wrong tries). placeName is the name of a place on the leaf
+     compass, for Today, the notebook and the quiz */
+  GG.collectFn = function (mx, top, bot) {
+    return function (list, cam) {
+      var s = this.spot();
+      if (!s || !cam) return;
+      var vw = GG.view.w, vh = GG.view.h;
+      if (s.x < cam.x - mx || s.x > cam.x + vw + mx || s.y < cam.y - top || s.y > cam.y + vh + bot) return;
+      this._entry.y = s.y;
+      var U = this._under;
+      if (U && U.size) {
+        var j = 0;
+        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
+        list.length = j;
+      }
+      list.push(this._entry);
+    };
+  };
+  GG.entryFn = function (hw, top, w, h, gx, gy) {
+    return function (c, d, cam) {
+      var s = this.spot();
+      if (!s) return;
+      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
+      c.drawImage(this.sprite(), x - hw, y - top, w, h);
+      if (this.busy()) {
+        var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
+        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
+        GG.dr.glint(c, x + gx, y - gy);
+      }
+    };
+  };
+  GG.loopFn = function (mode) {
+    return function () {
+      var self = this;
+      if (!window.requestAnimationFrame || this._raf) return;
+      var step = function () {
+        self._raf = 0;
+        if (!self.open_) return;
+        if (mode) self.tick();
+        if (mode < 2 && (!GG.cardRests || !GG.cardRests(self))) self.draw();
+        self._raf = window.requestAnimationFrame(step);
+      };
+      this._raf = window.requestAnimationFrame(step);
+    };
+  };
+  GG.answerFn = function (W) {
+    return function (k) {
+      var v = this.v, Q = v && v.asked;
+      if (!v || !Q) return;
+      var D = this.data();
+      if (k !== Q.right) {
+        v[W][k] = 1;
+        if (GG.Sfx.click) GG.Sfx.click();
+        this.say('Not quite. ' + Q.why);
+        this.renderButtons();
+        return;
+      }
+      D.q[Q.id] = 1;
+      GG.Save.data.sparkles += 1;
+      if (GG.Sfx.coin) GG.Sfx.coin();
+      if (GG.UI.refreshHud) GG.UI.refreshHud();
+      GG.Save.save();
+      v.said = 'Yes! ' + Q.why + ' \u2726 +1.';
+      v.asked = null; v[W] = {};
+      this.render(true);
+    };
+  };
+  GG.placeName = function (k) {
+    if (k === 'Compass') return 'the leaf compass';
+    var L = (GG.Compass && GG.Compass.PLACES) || [];
+    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
+    return null;
+  };
   GG.closers = function (screen) {
     var el = document.getElementById(screen);
     return (el || document).querySelectorAll('[data-close="' + screen + '"]');
@@ -989,7 +1119,7 @@
   };
   GG.tableBase = function (T, o) {
     GG.tableFields(T, o.key);
-    var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
+    var REACH = 50, HINT = 380, SCREEN = 'screen-' + o.key;
     tablePage(SCREEN, o.pre);
     var def = {
       /* v1.153.1: ready to work out its place once it has waited its frames */
@@ -1033,20 +1163,7 @@
         for (var i = 0; i < o.qs.length; i++) if (!D.q[o.qs[i].id]) return o.qs[i];
         return null;
       },
-      collect: function (list, cam) {
-        var s = this.spot();
-        if (!s || !cam) return;
-        var vw = GG.view.w, vh = GG.view.h;
-        if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-        this._entry.y = s.y;
-        var U = this._under;
-        if (U && U.size) {
-          var j = 0;
-          for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-          list.length = j;
-        }
-        list.push(this._entry);
-      },
+      collect: GG.collectFn(60, 10, 80),
       close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
       say: function (s) { var e = GG.$(o.pre + '-say'); if (e) e.textContent = s; },
       fit: function () { GG.dr.fit(this, o.pre + '-stage', o.cw, o.ch); },
@@ -1068,26 +1185,7 @@
          question (eighteen tables), the close buttons (eighteen), and the
          table in the garden with its glowing star while something waits
          there (thirteen) */
-      answer: function (k) {
-        var v = this.v, Q = v && v.asked;
-        if (!v || !Q) return;
-        var D = this.data();
-        if (k !== Q.right) {
-          v.wrong[k] = 1;
-          if (GG.Sfx.click) GG.Sfx.click();
-          this.say('Not quite. ' + Q.why);
-          this.renderButtons();
-          return;
-        }
-        D.q[Q.id] = 1;
-        GG.Save.data.sparkles += PAY_Q;
-        if (GG.Sfx.coin) GG.Sfx.coin();
-        if (GG.UI.refreshHud) GG.UI.refreshHud();
-        GG.Save.save();
-        v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-        v.asked = null; v.wrong = {};
-        this.render(true);
-      },
+      answer: GG.answerFn('wrong'),
       bind: function () {
         if (this._bound) return;
         this._bound = true;
@@ -1097,29 +1195,8 @@
         });
         if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
       },
-      drawEntry: function (c, d, cam) {
-        var s = this.spot();
-        if (!s) return;
-        var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-        c.drawImage(this.sprite(), x - 26, y - 50, 52, 54);
-        if (this.busy()) {
-          var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-          c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-          var sx = x, sy = y - 54;
-          GG.dr.glint(c, sx, sy);
-        }
-      },
-      loop: function () {
-        var self = this;
-        if (!window.requestAnimationFrame || this._raf) return;
-        var step = function () {
-          self._raf = 0;
-          if (!self.open_) return;
-          if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-          self._raf = window.requestAnimationFrame(step);
-        };
-        this._raf = window.requestAnimationFrame(step);
-      }
+      drawEntry: GG.entryFn(26, 50, 52, 54, 0, 54),
+      loop: GG.loopFn(0)
     };
     for (var k in def) if (!(k in T)) T[k] = def[k];
     return T;

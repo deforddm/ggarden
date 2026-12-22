@@ -48,6 +48,7 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.pillFn('rgba(20,20,30,0.72)');
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, ell = GG.dr.ell, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -184,13 +185,6 @@
     var g = c.createLinearGradient(0, TOP, 0, BOT);
     g.addColorStop(0, '#2a6aa8'); g.addColorStop(1, '#3a86c0');
     c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
-  }
-  function label(c, s, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = Math.min(c.measureText(s).width, 300) + 18;
-    c.fillStyle = 'rgba(20,20,30,0.72)';
-    c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 12, w, 24, 12) : c.rect(x - w / 2, y - 12, w, 24); c.fill();
-    c.fillStyle = '#ffffff'; c.fillText(s, x, y + 1, 300);
   }
   function words(c, s, x, y, col) {
     c.fillStyle = col || '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText(s, x, y, 240);
@@ -354,14 +348,7 @@
     c.restore();
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How does it move?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 428, y - 24, 160, 48);
-        icon(c, K.id, 452, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 110);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'How does it move?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 428, 160, 452, 528, 110); });
   }
 
   /* ------------------------------------------------------------------ */

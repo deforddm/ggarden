@@ -154,18 +154,7 @@
         c.save(); c.translate(13, -31); c.scale(0.42, 0.42); cupSide(c, 0, 0, 1, 1.6); c.restore();
       });
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 46, 52, 50);
-      if (this.busy()) {
-        var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 50;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(26, 46, 52, 50, 0, 50),
     draw: function () {
       var v = this.v, cv = GG.$('tp-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;

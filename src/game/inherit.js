@@ -43,6 +43,7 @@
    q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var rr = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -132,7 +133,6 @@
     'A generation is all of the people born and living around the same time.'
   ];
 
-  function rr(c, x, y, w, h, r) { pen(c, x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); }
   var photoOf = GG.dr.finder(PHOTOS);
   var wayOf = GG.dr.finder(WAYS, true);
   /* today's three: at least one of each kind */

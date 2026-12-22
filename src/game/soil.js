@@ -57,7 +57,7 @@
   /* worked out after the spore print table (465 garden frames) */
   var WAIT = 495;
   var REACH = 50, HINT = 380, CW = 600, CH = 400;
-  var PAY_JAR = 1, PAY_GUESS = 1, PAY_Q = 1, SILT = 120, CLAY = 1440, SHAKES = 6, MARKS = 20;
+  var PAY_JAR = 1, PAY_GUESS = 1, SILT = 120, CLAY = 1440, SHAKES = 6, MARKS = 20;
   var OKB = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1 };
   var TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
   var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
@@ -236,20 +236,7 @@
     },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 60 || s.x > cam.x + vw + 60 || s.y < cam.y - 10 || s.y > cam.y + vh + 80) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(60, 10, 80),
     /* a potting table with a jar of settled soil and three buckets, painted once */
     sprite: function () {
       return GG.dr.sprite(this, 44, 48, function (c) {
@@ -270,18 +257,7 @@
         });
       });
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 44, 52, 48);
-      if (this.busy()) {
-        var t = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(t * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 38;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(26, 44, 52, 48, 0, 38),
 
     /* ---------- the card ---------- */
     open: function () {
@@ -304,17 +280,7 @@
     close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
     say: function (s) { var e = GG.$('sj-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'sj-stage', CW, CH); },
-    loop: function () {
-      var self = this;
-      if (!window.requestAnimationFrame || this._raf) return;
-      var step = function () {
-        self._raf = 0;
-        if (!self.open_) return;
-        if (!GG.cardRests || !GG.cardRests(self)) self.draw();
-        self._raf = window.requestAnimationFrame(step);
-      };
-      this._raf = window.requestAnimationFrame(step);
-    },
+    loop: GG.loopFn(0),
 
     /* ---------- what she does ---------- */
     spoon: function () {
@@ -378,26 +344,7 @@
         (right ? 'You said the ' + J.guess + ' would be thickest: just right! \u2726 +' + pay + '.' : 'You said the ' + J.guess + '; now you know! \u2726 +' + pay + '.');
       this.render(true);
     },
-    answer: function (k) {
-      var v = this.v, Q = v && v.asked;
-      if (!v || !Q) return;
-      var D = this.data();
-      if (k !== Q.right) {
-        v.wrong[k] = 1;
-        if (GG.Sfx.click) GG.Sfx.click();
-        this.say('Not quite. ' + Q.why);
-        this.renderButtons();
-        return;
-      }
-      D.q[Q.id] = 1;
-      GG.Save.data.sparkles += PAY_Q;
-      if (GG.Sfx.coin) GG.Sfx.coin();
-      if (GG.UI.refreshHud) GG.UI.refreshHud();
-      GG.Save.save();
-      v.said = 'Yes! ' + Q.why + ' \u2726 +' + PAY_Q + '.';
-      v.asked = null; v.wrong = {};
-      this.render(true);
-    },
+    answer: GG.answerFn('wrong'),
     /* after measuring, the next bucket can go in the same day */
     next: function () {
       var v = this.v;

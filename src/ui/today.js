@@ -10,6 +10,7 @@
    twinkle drawn over it in the garden). */
 (function (GG) {
   'use strict';
+  var nameOf = GG.placeName;
   var _dots = null;   // v1.145.1: see mapDots
 
   /* v1.123.1: where a thing to do stands, by the name on the map, for the
@@ -27,12 +28,6 @@
   var INSIDE = 'Go out into the garden first, then tap Go.';
   var NOWAY = 'I can\u2019t find the way there from here. Try walking round a different way.';
   function far(d) { return d < 80 ? 'right here' : (d < 400 ? 'close by' : (d < 1000 ? 'a short walk' : 'a long walk')); }
-  function nameOf(k) {
-    if (k === 'Compass') return 'the leaf compass';
-    var L = (GG.Compass && GG.Compass.PLACES) || [];
-    for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
-    return null;
-  }
 
   /* v1.91: badges. A thing to do counts a day once she has done it that
      day (it was waiting earlier in the day and now it is done, not just

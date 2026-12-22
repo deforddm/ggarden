@@ -38,6 +38,7 @@
    or 'pied'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var arrow = GG.dr.arrow;
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -124,11 +125,6 @@
   function peak(c, x, base, w, h, col) {
     c.fillStyle = col || ROCK; poly(c, [x - w, base, x, base - h, x + w, base]);
     c.fillStyle = '#ffffff'; poly(c, [x - w * 0.3, base - h * 0.7, x, base - h, x + w * 0.3, base - h * 0.7, x + w * 0.12, base - h * 0.62, x - w * 0.05, base - h * 0.72, x - w * 0.16, base - h * 0.63]);
-  }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w || 4); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0);
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * 8, y1 + Math.sin(a) * 8, x1 + Math.cos(a + 2.4) * 10, y1 + Math.sin(a + 2.4) * 10, x1 + Math.cos(a - 2.4) * 10, y1 + Math.sin(a - 2.4) * 10]);
   }
   function waves(c, x, y, w, h, t, col) {
     rect(c, col || SEA, x, y, w, h);

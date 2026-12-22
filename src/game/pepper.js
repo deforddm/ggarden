@@ -167,18 +167,7 @@
         rect(c, '#3a3a40', 11, -28, 6, 10); rect(c, '#9aa0a8', 10.5, -31, 7, 3.5);
       });
     },
-    drawEntry: function (c, d, cam) {
-      var s = this.spot();
-      if (!s) return;
-      var x = Math.round(s.x - cam.x), y = Math.round(s.y - cam.y);
-      c.drawImage(this.sprite(), x - 26, y - 42, 52, 46);
-      if (this.busy()) {
-        var tt = (GG.Time && GG.Time.minutes) || 0, g2 = 0.5 + 0.5 * Math.sin(tt * 0.9 + x * 0.01);
-        c.fillStyle = 'rgba(255,250,220,' + (0.35 + g2 * 0.5).toFixed(2) + ')';
-        var sx = x, sy = y - 46;
-        GG.dr.glint(c, sx, sy);
-      }
-    },
+    drawEntry: GG.entryFn(26, 42, 52, 46, 0, 46),
     draw: function () {
       var v = this.v, cv = GG.$('pp-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;

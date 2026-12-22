@@ -3962,6 +3962,18 @@ checks something happens.
   notebook under Animals. Facts from NC State University's General
   Entomology "Bug Bytes" pages (head, thorax, abdomen). Test:
   `tests20860/bugparts.js` (outside the repo).
+* **A smaller game, part twenty-nine (v1.200.1)** - `src/core/util.js`:
+  functions that 52 scripts wrote out word for word, or with only their
+  numbers different, now come from one maker each: `GG.collectFn(mx, top,
+  bot)` (19 tables' `collect`), `GG.entryFn(hw, top, w, h, gx, gy)` (17
+  `drawEntry`), `GG.loopFn(mode)` (12 `loop`; 0 draws, 1 ticks and draws,
+  2 only ticks), `GG.answerFn(list)` (6 `answer`), `GG.placeName` (Today,
+  notebook and quiz), and in `GG.dr`: `pillFn(bg)` (10 card name pills),
+  `olabelFn(wide)` (5 outlined names), `arrow` and `arrowW` (7), `qbox` (7
+  rounded boxes of curves) and `keyRows` (9 key panels). The tables keep
+  their own names for them (`var label = GG.dr.pillFn(...)` at the top of
+  the script). The one-file copy goes from 4.584 to 4.562 MB, and every
+  card picture is drawn the same as before.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

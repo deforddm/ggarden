@@ -379,20 +379,7 @@
     },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 50 || s.x > cam.x + vw + 50 || s.y < cam.y - 10 || s.y > cam.y + vh + 60) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(50, 10, 60),
     /* a wicker basket of striped woolly socks, with a magnifying glass,
        painted once */
     sprite: function () {

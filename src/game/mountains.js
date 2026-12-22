@@ -59,7 +59,8 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
-  var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
+  var label = GG.dr.pillFn('rgba(30,26,20,0.72)');
+  var rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
   var WAIT = 3585;
@@ -276,13 +277,6 @@
       }
     }
   }
-  function label(c, s, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = Math.min(c.measureText(s).width, 300) + 18;
-    c.fillStyle = 'rgba(30,26,20,0.72)';
-    c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 12, w, 24, 12) : c.rect(x - w / 2, y - 12, w, 24); c.fill();
-    c.fillStyle = '#ffffff'; c.fillText(s, x, y + 1, 300);
-  }
   var SAYS = { fold: 'rock pushed together and folded', block: 'a block lifted along a fault', volcanic: 'built up by eruptions' };
 
   /* draws a card's land; t is the time into the run (0 before) */
@@ -354,14 +348,7 @@
     c.restore();
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 432, y - 24, 152, 48);
-        icon(c, K.id, 456, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 100);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 432, 152, 456, 528, 100); });
   }
 
   /* ------------------------------------------------------------------ */

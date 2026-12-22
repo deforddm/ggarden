@@ -33,6 +33,7 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.olabelFn(220);
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -114,11 +115,6 @@
   function order() { return GG.dr.dayPick('tides', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
-  function label(c, s, x, y, col, mw) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    nib(c, 'rgba(0,0,0,0.45)', 4); c.strokeText(s, x, y, mw || 220);
-    c.fillStyle = col || '#ffffff'; c.fillText(s, x, y, mw || 220);
-  }
   function sun(c, x, y, r) {
     c.fillStyle = 'rgba(255,220,120,0.35)'; circ(c, x, y, r * 1.5);
     c.fillStyle = SUN; circ(c, x, y, r);

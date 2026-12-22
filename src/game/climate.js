@@ -37,6 +37,7 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.pillFn('rgba(30,26,20,0.72)');
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, ell = GG.dr.ell, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -165,13 +166,6 @@
     rect(c, '#ffffff', x - 9, y, 18, h); nib(c, '#7a7a7a', 2); c.strokeRect(x - 9, y, 18, h);
     c.fillStyle = '#e0402a'; circ(c, x, y + h + 10, 15); c.fillRect(x - 5, y + h * (1 - f), 10, h * f + 6);
     nib(c, '#9a9a9a', 1.5); for (var i = 1; i < 6; i++) sline(c, x + 9, y + h * i / 6, x + 15, y + h * i / 6);
-  }
-  function label(c, s, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = Math.min(c.measureText(s).width, 300) + 18;
-    c.fillStyle = 'rgba(30,26,20,0.72)';
-    c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 12, w, 24, 12) : c.rect(x - w / 2, y - 12, w, 24); c.fill();
-    c.fillStyle = '#ffffff'; c.fillText(s, x, y + 1, 300);
   }
   /* the time line along the bottom: for weather one day of a week lit up,
      for climate thirty years all lit up and a line for their average */

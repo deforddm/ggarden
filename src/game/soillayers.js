@@ -38,6 +38,7 @@
    'r'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var arrow = GG.dr.arrow;
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -128,11 +129,6 @@
   function order() { return GG.dr.dayPick('soillayers', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w || 4); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0);
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * 8, y1 + Math.sin(a) * 8, x1 + Math.cos(a + 2.4) * 10, y1 + Math.sin(a + 2.4) * 10, x1 + Math.cos(a - 2.4) * 10, y1 + Math.sin(a - 2.4) * 10]);
-  }
   /* specks of grain over a patch, from a fixed pattern */
   function grains(c, x, y, w, h, n, cols, r) {
     for (var i = 0; i < n; i++) { c.fillStyle = cols[i % cols.length]; circ(c, x + (i * 53 % 997) / 997 * w, y + (i * 31 % 991) / 991 * h, (r || 2) * (0.6 + (i % 3) * 0.3)); }

@@ -317,20 +317,7 @@
     },
 
     /* ---------- in the world ---------- */
-    collect: function (list, cam) {
-      var s = this.spot();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 70 || s.x > cam.x + vw + 70 || s.y < cam.y - 20 || s.y > cam.y + vh + 90) return;
-      this._entry.y = s.y;
-      var U = this._under;
-      if (U && U.size) {
-        var j = 0;
-        for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
-        list.length = j;
-      }
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(70, 20, 90),
     /* a small picture of a hung piece, made once (and again if the phone
        throws pictures away) */
     sprite: function (h) {

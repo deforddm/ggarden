@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.200.0';
+  GG.VERSION = '1.200.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.200.1', title: 'A smaller game, part twenty-nine',
+      lines: [
+        'Forty-eight of the garden’s tables each carried their own copy of the same few pieces, like the name tag over a card’s picture, the arrows, the rows of a key panel and how a table shows up in the garden. Now each piece is written once and every table shares it, drawn exactly as before.',
+        'That makes the one-file copy of the game about 22 KB smaller, room for another table or two.'
+      ]
+    },
     {
       v: '1.200.0', title: 'Head, thorax or abdomen?',
       lines: [

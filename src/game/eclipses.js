@@ -39,6 +39,7 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var label = GG.dr.olabelFn(200);
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, oval = GG.dr.ell0, poly = GG.dr.poly;
   var TAU = Math.PI * 2;
@@ -119,16 +120,6 @@
   function order() { return GG.dr.dayPick('eclipses', CARDS, PER_DAY, 'k'); }
 
   /* ---------- the pieces ---------- */
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w || 4); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), s = (w || 4) * 2.2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * s, y1 + Math.sin(a) * s, x1 + Math.cos(a + 2.4) * s * 1.2, y1 + Math.sin(a + 2.4) * s * 1.2, x1 + Math.cos(a - 2.4) * s * 1.2, y1 + Math.sin(a - 2.4) * s * 1.2]);
-  }
-  function label(c, s, x, y, col, mw) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    nib(c, 'rgba(0,0,0,0.45)', 4); c.strokeText(s, x, y, mw || 200);
-    c.fillStyle = col || '#ffffff'; c.fillText(s, x, y, mw || 200);
-  }
   function stars(c, a) {
     c.fillStyle = 'rgba(255,255,240,' + (0.8 * a).toFixed(3) + ')';
     for (var i = 0; i < 26; i++) circ(c, 16 + (i * 89) % 388, 46 + (i * 53) % 280, 1 + (i % 3) * 0.6);

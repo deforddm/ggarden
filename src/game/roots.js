@@ -37,7 +37,8 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
-  var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
+  var label = GG.dr.pillFn('rgba(30,26,20,0.72)');
+  var rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, poly = GG.dr.poly, circ = GG.dr.circ, ell = GG.dr.ell;
   var TAU = Math.PI * 2;
   var WAIT = 3615;
@@ -193,13 +194,6 @@
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.sin(a) * l * 0.4, y - l * 0.6, x + Math.sin(a) * l, y - l * Math.cos(a)); c.stroke();
     }
   }
-  function label(c, s, x, y) {
-    cfont(c, '800 16px Nunito, sans-serif');
-    var w = Math.min(c.measureText(s).width, 300) + 18;
-    c.fillStyle = 'rgba(30,26,20,0.72)';
-    c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 12, w, 24, 12) : c.rect(x - w / 2, y - 12, w, 24); c.fill();
-    c.fillStyle = '#ffffff'; c.fillText(s, x, y + 1, 300);
-  }
   var SAYS = { tap: 'one main root growing down', fibrous: 'a web of thin roots', aerial: 'roots growing above the ground' };
 
   /* draws a card's plant; t is the time into the run (0 before) */
@@ -320,14 +314,7 @@
     c.restore();
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which roots?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 432, y - 24, 152, 48);
-        icon(c, K.id, 458, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif'); c.fillText(K.short, 528, y, 100);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'Which roots?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, icon, 432, 152, 458, 528, 100); });
   }
 
   /* ------------------------------------------------------------------ */
