@@ -3583,6 +3583,23 @@ checks something happens.
   joins the sea"; `glaciers` card `chenega` label, now "Chenega Glacier";
   `plateedges` card about Iceland, its North American Plate label given
   166 pixels (was 150). None run off the canvas.
+* **Soft, medium or hard? (v1.185.0)** - `src/game/hardness.js`
+  (`GG.Hardness`, on `GG.pickTable`, save key and card `hardness`, ids
+  `mh-`): a mineral scratch kit in the garden's 112th table slot. Twelve
+  cards: soft, which a fingernail (about 2.5) scratches (talc,
+  soapstone, gypsum); medium, which a knife blade (about 5.5) scratches
+  (calcite, fluorite, apatite, a mystery piece); hard, which scratches
+  glass (feldspar, quartz, topaz, ruby and sapphire, diamond). Each day
+  three, never all one answer. Three buttons. Each mineral is drawn by
+  shape (`piece`: lump, block, blade, rhomb, cube, prism, a pair, an
+  octahedron); after answering, a fingertip or a knife scratches it, or
+  it scratches a glass plate, and a marker slides along Mohs scale
+  (`scale`) to its number. Eight questions, one a day, and nine facts in
+  the notebook under Earth and space. Facts from the National Park
+  Service ("Mohs Hardness Scale"), the US Geological Survey ("Natural
+  Gemstones"), the Minerals Education Coalition ("Soft as a Baby's
+  Skin") and the Open University ("Minerals and the crystalline state",
+  Hardness). Test: `tests20560/hardness.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.184.1';
+  GG.VERSION = '1.185.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.185.0', title: 'Soft, medium or hard?',
+      lines: [
+        'A new table in the garden: a little kit for scratch-testing minerals, with a glass plate and three coloured pieces.',
+        'Each day three cards come up, like talc, purple fluorite, quartz or diamond. Say whether it is soft (a fingernail scratches it), medium (a knife blade scratches it) or hard (it scratches glass), then watch the scratch test and see where it sits on Mohs scale, from 1 to 10.'
+      ]
+    },
     {
       v: '1.184.1', title: 'Words that fit, part two',
       lines: [
