@@ -3561,6 +3561,20 @@ checks something happens.
   "Dog's Paradise", still fits. `src/render/yardart.js` `sign`: a
   habitat's name starts at 12px and steps down to 8px only if it will not
   fit (was 9 to 7).
+* **Which phase of the Moon? (v1.184.0)** - `src/game/moonphases.js`
+  (`GG.MoonPhases`, on `GG.pickTable`, save key and card `moonphases`,
+  ids `mp-`): a dark blue board with three Moon shapes in the garden's
+  111th table slot. Twelve cards for five answers: new moon (2),
+  crescent (3), quarter (3), gibbous (2) and full moon (2); each day
+  three, never all one answer. Five buttons. Before answering, the sky
+  for that card (`skyScene`, the Moon drawn by `phase`: how much of its
+  face is lit and on which side, as seen from the Northern Hemisphere);
+  after, a view from far above (`above`): sunlight from the left, Earth,
+  and the Moon on its way round with its sunny half towards the Sun, the
+  exact phase's name and how it looks from Earth. Eight questions, one a
+  day, and nine facts in the notebook under Earth and space. Facts from
+  NASA Science ("Moon Phases") and NASA Space Place ("What are the Moon's
+  phases?"). Test: `tests20540/moonphases.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

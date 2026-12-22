@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.183.1';
+  GG.VERSION = '1.184.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.184.0', title: 'Which phase of the Moon?',
+      lines: [
+        'A new table in the garden: a little dark blue board with a crescent, a half and a full Moon on it.',
+        'Each day three cards come up, like a thin curve of Moon before sunrise, a Moon that rises at midday, a nearly round Moon or one that is up all night. Say whether it is a new moon, a crescent, a quarter, a gibbous or a full moon, then watch from far above to see where the Moon is on its way round Earth.'
+      ]
+    },
     {
       v: '1.183.1', title: 'Signs you can read',
       lines: [
