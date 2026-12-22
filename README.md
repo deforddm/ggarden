@@ -4508,6 +4508,24 @@ checks something happens.
   tests142, tests153 to tests166, tests174) compared by eye. Labels
   printed on things in the pictures, like the salt pot and the
   markers, are left as they are.
+* **Flat, concave or convex mirror? (v1.221.0)** -
+  `src/game/mirrorkinds.js` (`GG.MirrorKinds`, key `mirrorkinds`, prefix
+  `mz`), the garden's 148th table slot (pass 6 of `GG.tableSpot`). Twelve
+  cards, four of each: flat (the bathroom mirror, as far behind, a
+  wardrobe door, facing mirrors), concave (a make-up mirror,
+  behind a headlight, inside a spoon, in a telescope) and convex (a shop's corner mirror, a car
+  side mirror, the back of a spoon, a wider view); each day three, never
+  all one answer. On the left the card's thing (`THINGS`, painted once
+  with `GG.dr.still`); on the right a light box where three rays shine at
+  a mirror hidden behind a card; once she answers the mirror shows and
+  the rays bounce off it (`rayPath`): straight back, through the focus, or
+  spread from a point behind the mirror. Eight questions, one a day, and
+  ten facts in the notebook under Light and sound (one of them about
+  mirrors that gather sunlight). Facts from OpenStax
+  College Physics for AP Courses 25.7, Physics 16.1 and University
+  Physics Volume 3 2.1 to 2.2, and 49 CFR 571.111 (via Cornell's Legal
+  Information Institute). Test: `tests21300/mirrorkinds.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.220.1';
+  GG.VERSION = '1.221.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.221.0', title: 'Flat, concave or convex mirror?',
+      lines: [
+        'A new table in the garden: a mirror board, with a thing that has a mirror in it on one side and a dark light box on the other, where three rays of light shine at a hidden mirror.',
+        'Each day three cards come up, like a make-up mirror, the inside or the back of a spoon, a car headlight or a shop\u2019s corner mirror. Say whether it is a flat, a concave or a convex mirror. Then the hidden mirror shows, and the light bounces back straight, in to a focus or spread wide apart.',
+        'There is a question a day after the cards, and ten facts in the notebook under Light and sound, from OpenStax physics books and a US rule for car mirrors.'
+      ]
+    },
     {
       v: '1.220.1', title: 'Bigger words, part eight',
       lines: [
