@@ -19,9 +19,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.204.1';
+  GG.VERSION = '1.205.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.205.0', title: 'Series or parallel circuit?',
+      lines: [
+        'A new table in the garden: a wiring board, all about the two ways to join things up in a circuit.',
+        'Each day three cards come up, like a train on a single loop of track, a string of party lights, the lights in a home or a switch for each lamp. Say whether it is a series circuit, one single loop, or a parallel circuit, which splits into branches. Then the board draws that circuit, with the current flowing round as little dots.',
+        'There is a question a day after the cards, and eleven facts in the notebook under Electricity, from Oak National Academy, UK Power Networks and Ausgrid.'
+      ]
+    },
     {
       v: '1.204.1', title: 'Smoother animal colours cards',
       lines: [

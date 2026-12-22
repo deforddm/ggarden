@@ -4078,6 +4078,23 @@ checks something happens.
   card plays in the test browser, all 36 card pictures the same.
   `tests19710/gardenwarm.js` now compares the far tables' looks per table
   (101 such tables now, 39 in its old version), not summed.
+* **Series or parallel circuit? (v1.205.0)** -
+  `src/game/seriesparallel.js` (`GG.SeriesParallel`, on `GG.pickTable`
+  with its usual answers and buttons, save key and card
+  `seriesparallel`, ids `sp-`): a wiring board in the garden's 132nd
+  table slot. Twelve cards, six for each kind: series (a train on a
+  single loop, a row of bulbs all gone out, two dim bulbs, party lights,
+  the same current all round, more and more bulbs) and parallel (a
+  junction, bulbs still shining when one breaks, the lights at home, plug
+  sockets, a switch for each lamp, a power strip); each day three, never
+  all one answer. The card's picture is on the left; once she answers,
+  the board on the right draws the circuit, with the current as moving
+  dots, a broken bulb, open switches or meters where the card needs them.
+  Eight questions, one a day, and eleven facts in the notebook under
+  Electricity. Facts from Oak National Academy ("Comparing series and
+  parallel circuits"), UK Power Networks ("Types of circuit") and Ausgrid
+  ("Series and parallel circuits").
+  Test: `tests20980/seriesparallel.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
