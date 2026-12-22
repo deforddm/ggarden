@@ -573,7 +573,7 @@
       var self = this, $ = GG.$;
       if ($('gl-cut')) $('gl-cut').addEventListener('click', function () { self.cutOpen(); });
       if ($('gl-next')) $('gl-next').addEventListener('click', function () { self.next(); });
-      document.querySelectorAll('[data-close="screen-gall"]').forEach(function (e) {
+      GG.closers('screen-gall').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

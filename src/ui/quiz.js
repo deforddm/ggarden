@@ -170,7 +170,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-quiz"]').forEach(function (e) { e.addEventListener('click', function () { self.close(); }); });
+      GG.closers('screen-quiz').forEach(function (e) { e.addEventListener('click', function () { self.close(); }); });
     },
     init: function () { this.bind(); }
   };

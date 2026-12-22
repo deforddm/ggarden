@@ -681,7 +681,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-bed"]').forEach(function (e) {
+      GG.closers('screen-bed').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

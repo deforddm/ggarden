@@ -715,7 +715,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-rocks"]').forEach(function (e) {
+      GG.closers('screen-rocks').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

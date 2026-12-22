@@ -721,7 +721,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-nests"]').forEach(function (e) {
+      GG.closers('screen-nests').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

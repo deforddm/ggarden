@@ -710,7 +710,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-moss"]').forEach(function (e) {
+      GG.closers('screen-moss').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       var cv = GG.$('mo-stage');

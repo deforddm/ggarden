@@ -486,7 +486,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-tracks"]').forEach(function (e) {
+      GG.closers('screen-tracks').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

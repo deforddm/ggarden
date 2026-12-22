@@ -970,6 +970,15 @@
     ['data-title', 'data-fav', 'data-w', 'data-h'].forEach(function (k) { el.removeAttribute(k); });
   }
   GG.tablePage = tablePage;
+  /* v1.199.1: a screen's own close buttons (the x and Back to the garden).
+     Each table and place used to look for them through the whole page as
+     the game started, about a hundred and fifty searches of every part of
+     it; every one of them sits inside its own screen, so the search is made
+     there (tests20850/closers.js checks that it finds just the same ones). */
+  GG.closers = function (screen) {
+    var el = document.getElementById(screen);
+    return (el || document).querySelectorAll('[data-close="' + screen + '"]');
+  };
   /* v1.194.1: a hundred and two tables began with the same line of
      starting values (nothing open, no hint yet, no spot found, and the key
      that brings her in). Set here instead, for any the table leaves out. */
@@ -1083,7 +1092,7 @@
         if (this._bound) return;
         this._bound = true;
         var self = this;
-        document.querySelectorAll('[data-close="' + SCREEN + '"]').forEach(function (e) {
+        GG.closers(SCREEN).forEach(function (e) {
           e.addEventListener('click', function () { self.close(); });
         });
         if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });

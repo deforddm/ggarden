@@ -533,7 +533,7 @@
         if (b) b.addEventListener('click', function () { self.answer(pl); });
       });
       if ($('wp-next')) $('wp-next').addEventListener('click', function () { self.next(); });
-      document.querySelectorAll('[data-close="screen-winter"]').forEach(function (e) {
+      GG.closers('screen-winter').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

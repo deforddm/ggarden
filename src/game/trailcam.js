@@ -569,7 +569,7 @@
       this._bound = true;
       var self = this, $ = GG.$;
       if ($('tc-next')) $('tc-next').addEventListener('click', function () { self.next(); });
-      document.querySelectorAll('[data-close="screen-cam"]').forEach(function (e) {
+      GG.closers('screen-cam').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

@@ -738,7 +738,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-dip"]').forEach(function (e) {
+      GG.closers('screen-dip').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       var cv = $('dp-tray'), nx = $('dp-next');

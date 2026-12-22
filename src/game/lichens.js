@@ -461,7 +461,7 @@
       this._bound = true;
       var self = this, $ = GG.$;
       if ($('lc-next')) $('lc-next').addEventListener('click', function () { self.next(); });
-      document.querySelectorAll('[data-close="screen-lichen"]').forEach(function (e) {
+      GG.closers('screen-lichen').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

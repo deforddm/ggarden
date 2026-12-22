@@ -706,7 +706,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-socks"]').forEach(function (e) {
+      GG.closers('screen-socks').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });

@@ -632,7 +632,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-bean"]').forEach(function (e) {
+      GG.closers('screen-bean').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });

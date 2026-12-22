@@ -871,7 +871,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-cloud"]').forEach(function (e) {
+      GG.closers('screen-cloud').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

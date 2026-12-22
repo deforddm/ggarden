@@ -731,7 +731,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this, cv = GG.$('sq-stage');
-      document.querySelectorAll('[data-close="screen-stash"]').forEach(function (e) {
+      GG.closers('screen-stash').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });

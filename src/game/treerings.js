@@ -404,7 +404,7 @@
         if (!r.width) return;
         self.tap((e.clientX - r.left) * CW / r.width, (e.clientY - r.top) * CH / r.height);
       });
-      document.querySelectorAll('[data-close="screen-rings"]').forEach(function (e) {
+      GG.closers('screen-rings').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

@@ -532,7 +532,7 @@
         self.tap((e.clientX - r.left) * CW / r.width, (e.clientY - r.top) * CH / r.height);
       });
       if ($('op-next')) $('op-next').addEventListener('click', function () { self.next(); });
-      document.querySelectorAll('[data-close="screen-pellet"]').forEach(function (e) {
+      GG.closers('screen-pellet').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

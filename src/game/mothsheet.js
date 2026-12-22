@@ -494,7 +494,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-sheet"]').forEach(function (e) {
+      GG.closers('screen-sheet').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

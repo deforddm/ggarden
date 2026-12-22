@@ -427,7 +427,7 @@
       if (fl && !fl.children.length) FACTS.forEach(function (f) { fl.appendChild(GG.el('li', '', f)); });
       var cf = $('fw-cbcfacts');
       if (cf && !cf.children.length) CBC_FACTS.forEach(function (f) { cf.appendChild(GG.el('li', '', f)); });
-      document.querySelectorAll('[data-close="screen-feeder"]').forEach(function (e) {
+      GG.closers('screen-feeder').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

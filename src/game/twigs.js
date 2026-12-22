@@ -778,7 +778,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-twigs"]').forEach(function (e) {
+      GG.closers('screen-twigs').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

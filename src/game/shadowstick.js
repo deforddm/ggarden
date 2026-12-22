@@ -461,7 +461,7 @@
         var x = (e.clientX - r.left) * CW / r.width;
         self.setPin((x - SX) / PXM);
       });
-      document.querySelectorAll('[data-close="screen-shadow"]').forEach(function (e) {
+      GG.closers('screen-shadow').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

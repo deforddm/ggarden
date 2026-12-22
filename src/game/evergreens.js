@@ -456,7 +456,7 @@
       var cv = $('ev-stage');
       if (cv) cv.addEventListener('pointerdown', function () { self.tap(); });
       if ($('ev-roll')) $('ev-roll').addEventListener('click', function () { self.tap(); });
-      document.querySelectorAll('[data-close="screen-evergreen"]').forEach(function (e) {
+      GG.closers('screen-evergreen').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

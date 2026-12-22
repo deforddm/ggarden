@@ -757,7 +757,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-hotel"]').forEach(function (e) {
+      GG.closers('screen-hotel').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       var nx = $('bh-peeknext'), pk = $('bh-peek');

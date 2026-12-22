@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.199.0';
+  GG.VERSION = '1.199.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.199.1', title: 'Quicker to start',
+      lines: [
+        'As the game started, about a hundred and fifty tables and places each searched the whole game, every button and panel in it, for their own close buttons. Now each looks only inside its own page, where they always are.',
+        'In the test browser the game gets ready in about half the time it took. Every table still opens and closes just as before.'
+      ]
+    },
     {
       v: '1.199.0', title: 'Wave, tide or current?',
       lines: [

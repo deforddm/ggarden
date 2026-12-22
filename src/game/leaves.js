@@ -550,7 +550,7 @@
 
     init: function () {
       var self = this;
-      document.querySelectorAll('[data-close="screen-leaves"]').forEach(function (e) {
+      GG.closers('screen-leaves').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

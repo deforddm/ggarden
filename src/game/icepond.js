@@ -544,7 +544,7 @@
         var id = self.hit((e.clientX - r.left) * SW / r.width, (e.clientY - r.top) * SH / r.height);
         if (id) self.pick(id);
       });
-      document.querySelectorAll('[data-close="screen-ice"]').forEach(function (e) {
+      GG.closers('screen-ice').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     }

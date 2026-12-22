@@ -720,7 +720,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this, cv = GG.$('bx-stage');
-      document.querySelectorAll('[data-close="screen-bark"]').forEach(function (e) {
+      GG.closers('screen-bark').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; self._thumbs = null; });

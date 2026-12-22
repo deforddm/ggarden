@@ -756,7 +756,7 @@
         var b = $('sdr-q-' + k);
         if (b) b.addEventListener('click', function () { self.answer(k); });
       });
-      document.querySelectorAll('[data-close="screen-seeds"]').forEach(function (e) {
+      GG.closers('screen-seeds').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },

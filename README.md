@@ -3940,6 +3940,14 @@ checks something happens.
   between a tide and a current?", "What is a current?", "How many high
   tides are there per day?", Tides and Water Levels; JetStream: "Waves",
   "Rip Currents"). Test: `tests20840/seamoves.js` (outside the repo).
+* **Quicker to start (v1.199.1)** - `src/core/util.js` (`GG.closers`):
+  `GG.tableBase`'s `bind` and 43 other scripts found a screen's close
+  buttons with `document.querySelectorAll('[data-close="screen-..."]')`,
+  about 150 searches of the whole page at start-up (680 ms of the
+  harness's 1.2 s start). Every close button sits inside its own screen,
+  so `GG.closers(screen)` searches only there (the whole page if the
+  screen is missing); the same buttons, in the same order. Test:
+  `tests20850/closers.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

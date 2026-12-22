@@ -719,7 +719,7 @@
       if (this._bound) return;
       this._bound = true;
       var self = this;
-      document.querySelectorAll('[data-close="screen-feather"]').forEach(function (e) {
+      GG.closers('screen-feather').forEach(function (e) {
         e.addEventListener('click', function () { self.close(); });
       });
     },
