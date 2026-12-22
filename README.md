@@ -3849,6 +3849,19 @@ checks something happens.
   writes the note under the cards from the place's name (`at`) for the 77
   tables whose note said the same thing. The one-file copy goes from
   4.573 to 4.553 MB.
+* **Meteoroid, meteor or meteorite? (v1.196.0)** - `src/game/meteors.js`
+  (`GG.Meteors`, on `GG.pickTable` with its usual answers and buttons,
+  save key and card `meteors`, ids `me-`): a space rock dome in the
+  garden's 123rd table slot. Twelve cards, four each for meteoroids (a
+  rock in space, a speck of dust, a comet's trail, one heading for
+  Earth), meteors (a shooting star, a fireball, a meteor shower, a
+  Perseid) and meteorites (a rock that landed, a find on the ice, a piece
+  of Mars, an iron space rock); each day three, never all one answer. The
+  picture is a slice of space, air and ground, and once she answers the
+  space rock drifts, burns or lands. Eight questions, one a day, and
+  eleven facts in the notebook under Space. Facts from NASA Science
+  ("Meteors and Meteorites: Facts"). Test: `tests20780/meteors.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

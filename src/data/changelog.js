@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.195.1';
+  GG.VERSION = '1.196.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.196.0', title: 'Meteoroid, meteor or meteorite?',
+      lines: [
+        'A new table in the garden: a space rock dome, a dark, pitted rock under a glass dome, with a gold shooting star on it.',
+        'Each day three cards come up, like a speck of dust in space, a shooting star, a fireball, a meteor shower, a find on the ice of Antarctica or a piece of Mars. Say whether it is a meteoroid, a meteor or a meteorite, then watch where the space rock goes: out in space, burning up in the air or down on the ground. There are questions to answer and facts for the notebook too.'
+      ]
+    },
     {
       v: '1.195.1', title: 'A smaller game, part twenty-six',
       lines: [
