@@ -62,7 +62,7 @@
   /* v1.67.1: worked out a second after the ice art table (45 frames), so
      the two never land on the same frame */
   var WAIT = 75;
-  var REACH = 50, HINT = 380, CW = 600, CH = 380, HIT = 60, EXTRA = 2, PAY_ALL = 2, PAY_SOME = 1;
+  var HINT = 380, CW = 600, CH = 380, HIT = 60, EXTRA = 2, PAY_ALL = 2, PAY_SOME = 1;
   var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var TREES = { tree: 1, appleTree: 1 };
   var PILE = { x: 54, y: 262 }, RIVAL = { x: 548, y: 100 };
@@ -246,17 +246,12 @@
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
     },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 32 && x < s.x + 32 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['NUTS', 'squirrel']; },
     promptOf: function () {
       return dark() ? 'The squirrel is not out at night. Come back in the daytime.' : 'Tap to watch the squirrel bury its nuts';
@@ -729,6 +724,6 @@
         self.dig((e.clientX - r.left) * CW / r.width, (e.clientY - r.top) * CH / r.height);
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

@@ -127,10 +127,7 @@
     },
     labelOf: function () { return ['SLEDGE', 'whoosh!']; },
     promptOf: function () { return 'Tap to go sledging down the hill'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!this.on() || !GG.World) return;
       var D = this.data();

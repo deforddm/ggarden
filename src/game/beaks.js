@@ -75,7 +75,7 @@
   /* worked out after the compost heap (105 garden frames), so the two
      never land on the same frame */
   var WAIT = 135;
-  var REACH = 50, HINT = 380, CW = 600, CH = 340, ANIM = 1.3;
+  var HINT = 380, CW = 600, CH = 340, ANIM = 1.3;
   var PAY_BIRD = 1, PAY_ALL = 2, PAY_DAY = 1;
   var DISH = { x: 150, y: 206 };          // the middle of the food on the card
   var PANEL = { x: 318, y: 46, w: 268, h: 282 };
@@ -468,26 +468,18 @@
     /* v1.72.1: ready to have a spot (see GG.stationStamp) */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: GG.ringSpot(3, WAIT, 1, 0, 40, 20, 54, 80, 90, 0, 22, 520, 480),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 42 && x < s.x + 42 && y > s.y - 46 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['BEAKS', 'buffet']; },
     promptOf: function () {
       var R = this._run;
       return R && R.day === day() && R.fin ? 'Tap to try the beak buffet again' : 'Tap to try the tools at the beak buffet';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -822,6 +814,6 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

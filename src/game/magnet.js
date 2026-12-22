@@ -225,7 +225,7 @@
     intro: 'The bar magnet hangs on a string over the tray. Each try, something is put in the tray and the magnet is lowered over it.', word: 'Try', field: 'set', q: 'Will the magnet pick it up, or not?',
     run: 'Down comes the magnet\u2026', more: 'And a question about magnets:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
-    done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    done: GG.dr.doneTries,
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(MG, { label: ['TRY', 'magnet test'], prompt: ['Tap to try the magnet test', 'Tap to look at today\u2019s magnet tries'], spot: [30, 1180, -300, true, false], key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {

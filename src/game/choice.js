@@ -47,7 +47,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the bottle band (405 garden frames) */
   var WAIT = 435;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_GUESS = 1, BUGS = 10, SIM = 140, PLAY = 10;
 
   /* the tray on the card */
@@ -140,23 +140,15 @@
          as they keep from each other (at half, it stood right behind the
          seed tower; at 0.6 nothing was left) */
     spot: GG.ringSpot(13, WAIT, 0.55, 1, 26, 16, 40, 56, 80, 1, 16, -760, -300),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 50 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['PILL BUGS', 'damp or dry?']; },
     promptOf: function () { return this.doneToday() ? 'Tap to look at the choice box' : 'Tap for today\u2019s pill bug test'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -237,7 +229,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('pb-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'pb-stage', CW, CH); },
     loop: GG.loopFn(1),
@@ -397,7 +389,7 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* one half of the tray: dry sand-coloured paper, or wet paper towel */

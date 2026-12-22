@@ -140,7 +140,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextDrop: function () { var G = this.got(); for (var i = 0; i < DROPS.length; i++) if (!(DROPS[i].id in G)) return DROPS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < DROPS.length; i++) if (G[DROPS[i].id] === rightGuess(DROPS[i])) n++; return n; },
     /* ---------- where it is ---------- */
@@ -310,7 +310,7 @@
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(HD, { label: ['DROP', 'helicopter drop'], prompt: ['Tap to drop the paper helicopters', 'Tap to look at today\u2019s helicopter drops'], spot: [22, 300, 1180, false, false], key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [66, 70, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 20, 4.5);

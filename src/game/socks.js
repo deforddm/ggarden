@@ -69,7 +69,7 @@
   /* worked out after the bark rubbings (165 garden frames), so the two
      never land on the same frame */
   var WAIT = 195;
-  var REACH = 50, HINT = 380, CW = 600, CH = 340;
+  var HINT = 380, CW = 600, CH = 340;
   var FULL = 5, EVERY = 380, SPROUT_DAYS = 7;   // seeds on a full sock; px of weedy walking for each; days to sprout
   var PAY_SEED = 1, PAY_ALL = 2, PAY_WALK = 1, PAY_GARDEN = 1;
   var WEEDY = { meadow: 1, garden: 1, orchard: 1, farmyard: 1 };
@@ -264,17 +264,12 @@
     /* v1.72.1: ready to have a spot (see GG.stationStamp) */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: GG.ringSpot(5, WAIT, 1, 0, 30, 16, 44, 70, 80, 0, 18, -520, -480),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 32 && x < s.x + 32 && y > s.y - 40 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () {
       var D = this.peek();
       return D && D.walk && D.walk.seeds && D.walk.seeds.length ? ['LOOK', 'seeds'] : ['SOCKS', 'walk'];
@@ -285,10 +280,7 @@
       if (W2) return 'Tap to look at your sock';
       return 'Tap to go on a sock walk';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -658,6 +650,6 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

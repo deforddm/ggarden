@@ -274,6 +274,6 @@
       if (w) w.addEventListener('click', function (e) { if (e.target === w) self.close(); });
       if (sc) sc.addEventListener('click', function () { self.close(); });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

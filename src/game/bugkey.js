@@ -180,7 +180,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextBeast: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
     /* a little table with a key on a stand and a magnifying glass, painted once */
@@ -373,7 +373,7 @@
         if (done) { c.fillStyle = '#4a9a3a'; c.fillText('\u2713', tx + 38, 386); }
       }
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(MK, { label: ['TRY', 'minibeast key'], prompt: ['Tap to try the minibeast key', 'Tap to look at today\u2019s minibeasts'], spot: [35, -300, 1180, 2, true, true], key: 'bugkey', pre: 'mk', hint: 'Near here there is a minibeast key on a table. Can you work out which group each minibeast belongs to?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

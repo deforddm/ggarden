@@ -60,7 +60,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the soil jar (495 garden frames) */
   var WAIT = 525;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_RACE = 1, PAY_GUESS = 1;
   /* real seconds for each minute on the stopwatch */
   var SPM = 0.3;
@@ -158,26 +158,18 @@
          round the house is filling up) */
     /* the seed tower is tall, and the table would hide behind it: a little more room there */
     spot: GG.ringSpot(16, WAIT, 0.5, 1, 26, 16, 40, 56, 80, 1, 16, 880, 520, 400),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 46 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['RACE', 'melting ice']; },
     promptOf: function () {
       if (this.race()) return 'Tap to see how the ice race ended';
       return this.canStart() ? 'Tap to race four ice cubes' : 'Tap to look at the ice race';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -245,7 +237,7 @@
       this.loop();
     },
     fresh: function () { return { stage: 'place', spot: null, tops: {}, guess: null, t0: 0, said: null, asked: null, wrong: {}, shakeT: 0, shook: null }; },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('mr-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'mr-stage', CW, CH); },
     loop: GG.loopFn(1),
@@ -495,7 +487,7 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* a number from 0 to 1 that is always the same for the same n */

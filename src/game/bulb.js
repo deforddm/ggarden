@@ -260,7 +260,7 @@
     intro: 'The battery, the bulb and the wires make a circuit with a gap in it, between the two clips. Whatever goes in the gap has to carry the electricity across.', word: 'Try', field: 'set', q: 'Will the bulb light up, or stay dark?',
     run: 'The clips close on it\u2026', more: 'And a question about electricity:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
-    done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    done: GG.dr.doneTries,
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(BT, { label: ['TEST', 'bulb tester'], prompt: ['Tap to try the bulb tester', 'Tap to look at today\u2019s bulb tester tries'], spot: [28, 1180, -300, true, false], key: 'bulb', pre: 'bu', hint: 'Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {

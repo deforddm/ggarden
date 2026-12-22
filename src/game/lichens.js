@@ -119,13 +119,10 @@
       var s = this.spot();
       return s && x > s.x - s.r - 4 && x < s.x + s.r + 22 && y > s.y - s.r * 1.1 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['LOOK', 'lichens']; },
     promptOf: function () { return 'Tap to look at the lichens on the boulder through the hand lens'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       var D = this.peek();
@@ -460,6 +457,6 @@
         e.addEventListener('click', function () { self.close(); });
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

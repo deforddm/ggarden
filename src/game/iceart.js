@@ -42,7 +42,7 @@
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var TAU = Math.PI * 2;
-  var REACH = 50, HINT = 380, FREEZE = 360, KEEP = 3, FIRST_PAY = 2, PAY = 1, SLOTS_N = 6;
+  var HINT = 380, FREEZE = 360, KEEP = 3, FIRST_PAY = 2, PAY = 1, SLOTS_N = 6;
   var CW = 600, CH = 380;
   var UNDER = { flower: 1, grassTuft: 1, clover: 1 }, LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1 };
 
@@ -287,27 +287,19 @@
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
     },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 40 && x < s.x + 40 && y > s.y - 72 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { var st = this.state(); return st === 'ready' ? ['POP OUT', 'ice'] : ['ICE', 'art']; },
     promptOf: function () {
       var st = this.state();
       return st === 'ready' ? 'Tap to pop your ice suncatcher out of its tin'
         : st === 'freezing' ? 'Tap to see if the ice has frozen yet' : 'Tap to make an ice suncatcher';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World || !this.season()) return;
       if (this._ticks < 45) { this._ticks++; return; }
@@ -628,6 +620,6 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = {}; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

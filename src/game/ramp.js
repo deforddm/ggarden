@@ -211,7 +211,7 @@
     intro: 'The yellow flag shows where the car stopped on the first run, rolling down the ramp on three books onto the smooth board.', word: 'Try', field: 'set', q: 'Will it roll further than the flag, or not as far?',
     run: 'Off it goes\u2026', more: 'And a question about friction:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to race again.',
-    done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    done: GG.dr.doneTries,
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(RP, { label: ['RACE', 'ramp race'], prompt: ['Tap to try the ramp race', 'Tap to look at today\u2019s ramp race tries'], spot: [27, 1180, -300, true, false], key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {

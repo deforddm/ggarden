@@ -273,10 +273,7 @@
     promptOf: function () {
       return this.doneToday() ? 'Tap to look at your winter board' : 'Tap to sort today\u2019s animals by their winter plans';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       var D = this.peek();
@@ -525,6 +522,6 @@
         e.addEventListener('click', function () { self.close(); });
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

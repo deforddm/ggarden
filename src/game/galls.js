@@ -177,10 +177,7 @@
     front: function () { var s = this.spot(); return { x: s.x, y: s.y + 28 }; },
     labelOf: function () { return ['LOOK', 'galls']; },
     promptOf: function () { return 'Tap to look closely at the galls on the goldenrod stalks'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World || !this.season()) return;
       var D = this.peek();
@@ -572,7 +569,7 @@
         e.addEventListener('click', function () { self.close(); });
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* the clump's stalks: x offset, height, lean, which way the head arches,

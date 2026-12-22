@@ -49,7 +49,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the leaf compass (375 garden frames) */
   var WAIT = 405;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_Q = 1, N = 5, MARKS = 8;
 
   var NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C'];
@@ -124,17 +124,12 @@
          half as far from the others as they keep from each other (at 0.6,
          like the compass, nothing was left) */
     spot: GG.ringSpot(12, WAIT, 0.5, 1, 26, 16, 40, 56, 80, 1, 16, 700, 300),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['BOTTLES', 'play a tune']; },
     promptOf: function () {
       var D = this.peek();
@@ -142,10 +137,7 @@
       if (!this.doneToday()) return 'Tap for today\u2019s tune';
       return 'Tap to play the bottles';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -236,7 +228,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('bb-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'bb-stage', CW, CH); },
     loop: GG.loopFn(0),
@@ -466,7 +458,7 @@
         self.tapAt((e.clientX - r.left) * CW / r.width, (e.clientY - r.top) * CH / r.height);
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* the outline of a milk bottle standing at (x, foot) */

@@ -63,7 +63,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the water bear hunt (255 garden frames) */
   var WAIT = 285;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_STAGE = 1, PAY_GROWN = 2, PAY_DAY = 1;
   var CM = 28;                         // pixels to a centimetre on the card
   var ROOT_CM = [0, 0, 1, 2.5, 4, 5.5, 7];
@@ -238,17 +238,12 @@
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: GG.ringSpot(8, WAIT, 1, 0, 24, 16, 40, 56, 80, 0, 16, 700, 300),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 26 && x < s.x + 26 && y > s.y - 64 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['BEAN', 'jar']; },
     promptOf: function () {
       var D = this.peek(), C = D && D.cur;
@@ -257,10 +252,7 @@
       if (!this.wetToday(C)) return 'Tap to look at your bean';
       return 'Tap to look at your bean jar';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -312,7 +304,7 @@
       this.loop();
       void D;
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('bn-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'bn-stage', CW, CH); },
     loop: GG.loopFn(0),
@@ -565,6 +557,6 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

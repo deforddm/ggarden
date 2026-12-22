@@ -69,7 +69,7 @@
       return out;
     },
     doneToday: function () { var D = this.peek(); return !!(D && D.day === day()); },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     /* answered right today, at the first go or after a wrong one */
     solvedToday: function (key) { var D = this.data(); return !!(D.gotDay === day() && D.ok && D.ok[key]); },
     /* a line for the notebook: whether today's quiz is ready, done, or not open yet */
@@ -167,6 +167,6 @@
       var self = this;
       GG.closers('screen-quiz').forEach(function (e) { e.addEventListener('click', function () { self.close(); }); });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

@@ -1,6 +1,28 @@
 # Guin's Garden: the history
 
-What each version before 1.221 brought, as the game's What's new card said it at the time. From 1.221 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.223 brought, as the game's What's new card said it at the time. From 1.223 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.222.1: A smaller game, part forty
+
+- Fourteen of the first tables near the house, like the beak table, the bottles, the prism and the compass, each found their spot in the garden with the same forty lines. Now each gives just its own numbers, and one shared way finds the spot.
+- Every table stands just where it stood. And the What’s new card now keeps only the names of versions 1.217 and 1.218. The one-file copy of the game is about 27 KB smaller, room for more new tables.
+
+## 1.222.0: Light, gravity or touch?
+
+- A new table in the garden: a turning board, with a plant doing something as it grows on one side, and a dark growing box with a seedling in a pot on the other.
+- Each day three cards come up, like seedlings leaning to a window, a pot left on its side, a tendril curling round a stick or a root that meets a stone. Say whether the plant is sensing light, gravity or touch. Then the seedling in the box shows it: it bends to a lamp, tips over and turns back up, or coils round a stick.
+- There is a question a day after the cards, and eleven facts in the notebook under Plants and fungi, from OpenStax Biology, an open botany textbook and the Sainsbury Laboratory at the University of Cambridge.
+
+## 1.221.1: Clear ground at the edge of the world
+
+- The search for a new table’s spot now looks at the plants all the way to the edge of the world. Before, the volcano board would have stood on a soil crust and a clump of grass at the far western edge.
+- Now it stands on clear savanna ground to the south-west, and the fingerprint and mirror boards each move along one spot. Every other table stays just where it is.
+
+## 1.221.0: Flat, concave or convex mirror?
+
+- A new table in the garden: a mirror board, with a thing that has a mirror in it on one side and a dark light box on the other, where three rays of light shine at a hidden mirror.
+- Each day three cards come up, like a make-up mirror, the inside or the back of a spoon, a car headlight or a shop’s corner mirror. Say whether it is a flat, a concave or a convex mirror. Then the hidden mirror shows, and the light bounces back straight, in to a focus or spread wide apart.
+- There is a question a day after the cards, and ten facts in the notebook under Light and sound, from OpenStax physics books and a US rule for car mirrors.
 
 ## 1.220.1: Bigger words, part eight
 

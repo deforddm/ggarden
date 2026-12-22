@@ -65,7 +65,7 @@
   /* worked out after the beak buffet (135 garden frames), so the two
      never land on the same frame */
   var WAIT = 165;
-  var REACH = 50, HINT = 380, CW = 600, CH = 360, ENOUGH = 0.6, BRUSH = 17;
+  var HINT = 380, CW = 600, CH = 360, ENOUGH = 0.6, BRUSH = 17;
   var PX = 22, PY = 44, PW = 330, PH = 296;       // the paper on the card
   var GX = 22, GY = 20;                           // the grid that counts what has been rubbed
   var PAY_TREE = 1, PAY_ALL = 2, PAY_DAY = 1, PER_DAY = 3;
@@ -369,25 +369,17 @@
       this._under = under && under.length ? new Set(under) : null;
       return this._spot;
     },
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 32 && x < s.x + 32 && y > s.y - 46 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['RUB', 'bark']; },
     promptOf: function () {
       return this.doneToday() ? 'Tap to look at your bark book' : 'Tap to make bark rubbings';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -735,6 +727,6 @@
       cv.addEventListener('pointercancel', stop);
       cv.addEventListener('pointerleave', stop);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

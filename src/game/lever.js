@@ -143,7 +143,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextLoad: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] <= 2) n++; return n; },
     /* ---------- in the world ---------- */
@@ -359,7 +359,7 @@
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(LV, { label: ['LIFT', 'lever lift'], prompt: ['Tap to try the lever lift', 'Tap to look at today\u2019s lever lift'], spot: [39, -1180, 300, 3, true, 2], key: 'lever', pre: 'lv', hint: 'Near here there is a long plank on a pivot, with something heavy on one end. Can you lift it?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

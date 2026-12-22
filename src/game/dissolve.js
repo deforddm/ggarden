@@ -208,7 +208,7 @@
     intro: 'Each try has a fresh glass of warm water and a spoonful of something from one of the jars.', word: 'Try', field: 'set', q: 'Will it dissolve, or not?',
     run: 'In it goes, and round goes the spoon\u2026', more: 'And a question about dissolving:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to try three more.',
-    done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    done: GG.dr.doneTries,
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
   GG.tableBase(DV, { label: ['MIX', 'dissolving glass'], prompt: ['Tap to try the dissolving glass', 'Tap to look at today\u2019s dissolving tries'], spot: [29, 1180, -300, true, false], key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {

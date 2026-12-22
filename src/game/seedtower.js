@@ -202,10 +202,7 @@
     front: function () { var s = this.where(); return { x: s.x + 36, y: s.y + 14 }; },
     labelOf: function () { return ['DROP', 'seeds']; },
     promptOf: function () { return 'Tap to climb the seed tower and drop seeds in the wind'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       var D = this.peek();
@@ -753,6 +750,6 @@
         e.addEventListener('click', function () { self.close(); });
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

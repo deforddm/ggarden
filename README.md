@@ -4646,6 +4646,14 @@ checks something happens.
   Wheye's "Feet" (The Birder's Handbook, kept by Stanford), "Bird Feet" in
   Northern Woodlands' The Outside Story and the LibreTexts page "Bird
   Dactyly". Test: `tests21380/birdfeet.js` (outside the repo).
+* **A smaller game, part forty-two (v1.225.1)** - seven methods that the
+  older tables wrote out the same are now kept once on `GG.dr` and named
+  where they were (`near: GG.dr.near` and so on): `near` (within 50 of the
+  table, 18 tables, whose own `REACH` went with it), `front` (19),
+  `act` (25), `init` (44), `closeCard` (12), `doneTries` (9) and `got`
+  (12, only where `day` is already `GG.dr.day`). The What's new card keeps
+  only the names of 1.221 and 1.222, and their words are now in
+  `HISTORY.md`. About 9 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

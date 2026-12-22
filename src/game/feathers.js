@@ -438,10 +438,7 @@
     front: function () { var s = this.spot(); return { x: s.x, y: s.y + 26 }; },
     labelOf: function () { return ['LOOK', 'feather']; },
     promptOf: function () { return 'Tap to look closely at the feather'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       var D = this.peek();
@@ -723,6 +720,6 @@
         e.addEventListener('click', function () { self.close(); });
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

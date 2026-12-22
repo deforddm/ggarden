@@ -131,7 +131,7 @@
       return s;
     },
     /* the day's guesses so far, { thing id: what she said } */
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextThing: function () { var G = this.got(); for (var i = 0; i < THINGS.length; i++) if (!(THINGS[i].id in G)) return THINGS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < THINGS.length; i++) if (G[THINGS[i].id] === THINGS[i].does) n++; return n; },
     /* ---------- where it is ---------- */
@@ -307,7 +307,7 @@
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(BL, { label: ['STATIC', 'balloon'], prompt: ['Tap to try the static balloon', 'Tap to look at today\u2019s balloon tries'], spot: [20, -1180, 300, false, false], key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [56, 60, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);

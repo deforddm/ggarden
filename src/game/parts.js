@@ -164,7 +164,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextJob: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
     /* a little table with a picture of a flowering plant on a stand, painted once */
@@ -324,7 +324,7 @@
         self.tapAt((e.clientX - r.left) * CW / r.width, (e.clientY - r.top) * CH / r.height);
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(PT, { label: ['TRY', 'plant parts'], prompt: ['Tap to try the plant parts game', 'Tap to look at today\u2019s plant parts'], spot: [34, 300, 1180, 2, true, true], key: 'parts', pre: 'pt', hint: 'Near here there is a big picture of a flowering plant. Can you find the part that does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

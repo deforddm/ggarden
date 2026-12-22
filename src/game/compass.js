@@ -45,7 +45,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the rainbow maker (345 garden frames) */
   var WAIT = 375;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_MADE = 1, PAY_DAY = 1, STROKES = 5;
 
   /* the eight ways, clockwise from north */
@@ -99,27 +99,19 @@
          now: it keeps a little over half as far from the others as they do
          from each other (the cone in a bottle and the prism keep 0.72) */
     spot: GG.ringSpot(11, WAIT, 0.6, 1, 24, 16, 40, 56, 80, 1, 16, -700, 300),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 26 && x < s.x + 26 && y > s.y - 56 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['COMPASS', 'which way?']; },
     promptOf: function () {
       if (!this.made()) return 'Tap to make a compass';
       if (!this.doneToday()) return 'Tap to find today\u2019s way';
       return 'Tap to look at your compass';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -209,7 +201,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('lfc-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'lfc-stage', CW, CH); },
     loop: function () {
@@ -401,7 +393,7 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* a sewing needle from its eye (x0, y0) to its point (x1, y1); red: the north end marked */

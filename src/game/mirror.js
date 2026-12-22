@@ -166,7 +166,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextLevel: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- in the world ---------- */
     /* a little table with a board, a torch, a star card and two mirrors, painted once */
@@ -363,7 +363,7 @@
         self.tapAt((e.clientX - r.left) * CW / r.width, (e.clientY - r.top) * CH / r.height);
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(RF, { label: ['TRY', 'mirror puzzle'], prompt: ['Tap to try the mirror puzzle', 'Tap to look at today\u2019s mirror puzzles'], spot: [33, -300, -1180, true, true, true], key: 'mirror', pre: 'rf', hint: 'Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

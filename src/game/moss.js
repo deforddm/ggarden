@@ -67,7 +67,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the wind watch (225 garden frames) */
   var WAIT = 255;
-  var REACH = 50, HINT = 380, CW = 600, CH = 340;
+  var HINT = 380, CW = 600, CH = 340;
   var SOAK = 180;                 // three hours of the garden's day
   var SQUEEZES = 3;
   var PAY_NEW = 1, PAY_ALL = 2, PAY_DAY = 1;
@@ -270,17 +270,12 @@
     /* ---------- where it is ---------- */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: GG.ringSpot(7, WAIT, 1, 0, 28, 16, 44, 50, 80, 0, 18, -700, 300),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 30 && x < s.x + 30 && y > s.y - 60 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['MOSS', 'microscope']; },
     promptOf: function () {
       var st = this.stageOf(this.peek());
@@ -289,10 +284,7 @@
       if (st === 'done') return 'Tap to look at your moss notebook';
       return 'Tap to soak some moss';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -351,7 +343,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('mo-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'mo-stage', CW, CH); },
     loop: GG.loopFn(2),
@@ -649,6 +641,6 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

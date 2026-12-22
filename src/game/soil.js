@@ -57,7 +57,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the spore print table (465 garden frames) */
   var WAIT = 495;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_JAR = 1, PAY_GUESS = 1, SILT = 120, CLAY = 1440, SHAKES = 6, MARKS = 20;
 
   /* the three buckets, one jar each in turn; mix is sand, silt, clay */
@@ -154,27 +154,19 @@
     /* a small table: it keeps about half as far from the others as they
          keep from each other */
     spot: GG.ringSpot(15, WAIT, 0.55, 1, 26, 16, 40, 56, 80, 1, 16, -860, 420),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 50 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['SOIL', 'jar test']; },
     promptOf: function () {
       if (this.ready()) return 'Tap to measure the layers in your soil jar';
       if (this.jar()) return 'Tap to look at your soil jar';
       return this.canStart() ? 'Tap to test a bucket of soil' : 'Tap to look at the soil jar';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -239,7 +231,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('sj-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'sj-stage', CW, CH); },
     loop: GG.loopFn(0),
@@ -472,7 +464,7 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* speckles, the same every frame */

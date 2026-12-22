@@ -164,7 +164,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextFault: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === true) n++; return n; },
     /* ---------- in the world ---------- */
@@ -445,7 +445,7 @@
       clip(lEnd[0] + 4, lEnd[1], 0, false);
       clip(rEnd[0] - 4, rEnd[1], Math.PI + (id === 'loose' ? (1 - f) * 0.6 : 0), id === 'loose' && f < 1);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(CD, { label: ['FIX', 'circuit detective'], prompt: ['Tap to be the circuit detective', 'Tap to look at today\u2019s circuits'], spot: [38, 1180, -300, 3, true, 2], key: 'circuits', pre: 'cd', hint: 'Near here there is a table with some circuits that do not work. Can you find what is wrong with each one?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

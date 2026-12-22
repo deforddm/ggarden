@@ -908,6 +908,15 @@
     cap: function (s) { return s.charAt(0).toUpperCase() + s.slice(1); },
     lc: function (s) { return s.charAt(0).toLowerCase() + s.slice(1); },
     today: function () { return GG.Sun && GG.Sun.dayKey ? GG.Sun.dayKey() : new Date().toDateString(); },
+    /* v1.225.1: and the same few methods of the older tables: near (within
+       50 of the table), front, act, init, closeCard, doneTries and got */
+    near: function (P) { var s = this.spot(); if (!s) return null; var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2; return dx * dx + dy * dy < 2500 ? s : null; },
+    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    act: function () { GG.Input.clearTarget(); this.open(); },
+    init: function () { this.bind(); },
+    closeCard: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    doneTries: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
+    got: function () { var D = this.data(); return D.gotDay === GG.dr.day() && D.got ? D.got : {}; },
     ell: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); c.fill(); },
     ell0: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, Math.PI * 2); c.fill(); },
     clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },

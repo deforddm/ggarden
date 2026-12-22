@@ -55,7 +55,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the bean jar (285 garden frames) */
   var WAIT = 315;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_DAY = 1, PAY_FIRST = 1, PAY_BOTTLE = 2;
   var SOAK = 60;                       // an hour of the garden's day in the bowl
   var DRY_DAYS = 2;                    // fully open on the second day after
@@ -169,17 +169,12 @@
     spotReady: function () { return this._ticks >= WAIT; },
     /* a small bench: it keeps a little less far from the others than they do from each other */
     spot: GG.ringSpot(9, WAIT, 0.72, 1, 24, 16, 40, 56, 80, 1, 16, 700, 300),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 26 && x < s.x + 26 && y > s.y - 64 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['CONE', 'bottle']; },
     promptOf: function () {
       var D = this.peek(), C = D && D.cur;
@@ -188,10 +183,7 @@
       if (!this.readToday() && this.wcAnswer()) return 'Tap to look at the weather cone';
       return 'Tap to look at the pine cones';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       var T = GG.Time;
@@ -247,7 +239,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('bt-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'bt-stage', CW, CH); },
     loop: GG.loopFn(0),
@@ -464,7 +456,7 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   void BT;
 })(window.GG = window.GG || {});

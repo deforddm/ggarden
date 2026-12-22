@@ -144,7 +144,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextRace: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === winner(O[i])) n++; return n; },
     /* ---------- in the world ---------- */
@@ -313,7 +313,7 @@
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(SR, { label: ['RACE', 'shape race'], prompt: ['Tap to try the shape race', 'Tap to look at today\u2019s shape races'], spot: [36, 300, -1180, 2, true, true], key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

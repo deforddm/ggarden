@@ -42,7 +42,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the sock walk (195 garden frames) */
   var WAIT = 225;
-  var REACH = 50, HINT = 380, CW = 600, CH = 340, BLOCK = 120;   // the wind changes every 120 game minutes
+  var HINT = 380, CW = 600, CH = 340, BLOCK = 120;   // the wind changes every 120 game minutes
   var PAY_NEW = 1, PAY_ALL = 2, PAY_DAY = 1;
 
   var FORCES = [
@@ -218,23 +218,15 @@
     /* v1.72.1: ready to have a spot (see GG.stationStamp) */
     spotReady: function () { return this._ticks >= WAIT; },
     spot: GG.ringSpot(6, WAIT, 1, 0, 24, 16, 40, 60, 80, 0, 16, 520, -480),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 26 && x < s.x + 26 && y > s.y - 80 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['WIND', 'watch']; },
     promptOf: function () { return this.readNow() ? 'Tap to look at your wind log' : 'Tap to read the wind'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -304,7 +296,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('wd-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'wd-stage', CW, CH); },
     loop: GG.loopFn(2),
@@ -406,6 +398,6 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

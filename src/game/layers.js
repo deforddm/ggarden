@@ -380,7 +380,7 @@
       if (!v.shown && v.pourT0 && k >= 1) { v.shown = true; this.render(true); }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(LY, { label: ['LAYERS', 'density tower'], prompt: ['Tap to build a tower of four liquids', 'Tap to look at today\u2019s density tower'], spot: [19, 1180, -300, false, false], key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);

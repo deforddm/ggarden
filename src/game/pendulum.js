@@ -147,7 +147,7 @@
       return s;
     },
     /* the day's guesses so far, { race id: what she said } */
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextRace: function () { var G = this.got(); for (var i = 0; i < RACES.length; i++) if (!(RACES[i].id in G)) return RACES[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < RACES.length; i++) if (G[RACES[i].id] === rightGuess(RACES[i])) n++; return n; },
     /* ---------- where it is ---------- */
@@ -337,7 +337,7 @@
       }
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(PD, { label: ['SWING', 'pendulum race'], prompt: ['Tap to race the pendulums', 'Tap to look at today\u2019s pendulum races'], spot: [21, 1180, -300, false, false], key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [56, 60, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);

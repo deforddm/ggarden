@@ -214,7 +214,7 @@
       if (s.got && (typeof s.got !== 'object' || Array.isArray(s.got))) s.got = null;
       return s;
     },
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     nextThing: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].state) n++; return n; },
     /* ---------- in the world ---------- */
@@ -534,7 +534,7 @@
       }
       c.restore();
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(SG, { label: ['SORT', 'solid, liquid or gas table'], prompt: ['Tap to sort solids, liquids and gases', 'Tap to look at today\u2019s solids, liquids and gases'], spot: [37, -1180, -300, 2, true, true], key: 'states', pre: 'sg', hint: 'Near here there is a table with a glass box and some things to test. Is each one a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

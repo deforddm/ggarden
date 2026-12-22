@@ -128,7 +128,7 @@
       return s;
     },
     /* the day's results so far, { bottle id: guessed colour id } */
-    got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
+    got: GG.dr.got,
     /* the next bottle to test today, or null once all five are done */
     nextBottle: function () { var G = this.got(); for (var i = 0; i < BOTTLES.length; i++) if (!(BOTTLES[i].id in G)) return BOTTLES[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < BOTTLES.length; i++) if (G[BOTTLES[i].id] === BOTTLES[i].col) n++; return n; },
@@ -287,7 +287,7 @@
       if (night) GG.dr.dusk(c, CW, CH, 0.3, true);
       void now;
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
   GG.tableBase(CB, { label: ['COLOURS', 'cabbage test'], prompt: ['Tap to test five liquids with cabbage water', 'Tap to look at today\u2019s cabbage rainbow'], spot: [18, 920, -620, false, false], key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [40, 44, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);

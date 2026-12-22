@@ -137,10 +137,7 @@
     front: function () { var s = this.spot(); return { x: s.x, y: s.y + 22 }; },
     labelOf: function () { return ['LOOK', 'owl pellets']; },
     promptOf: function () { return 'Tap to pick apart an owl pellet and see what the owl ate'; },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       var D = this.peek();
@@ -531,6 +528,6 @@
         e.addEventListener('click', function () { self.close(); });
       });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 })(window.GG = window.GG || {});

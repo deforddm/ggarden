@@ -57,7 +57,7 @@
   var TAU = Math.PI * 2;
   /* worked out after the ice race (525 garden frames) */
   var WAIT = 555;
-  var REACH = 50, HINT = 380, CW = 600, CH = 400;
+  var HINT = 380, CW = 600, CH = 400;
   var PAY_DIP = 1, PAY_ANIMAL = 1;
   /* real seconds: the bare hand wants out after BARE, and the dip ends at LONG */
   var BARE = 3, LONG = 10;
@@ -153,25 +153,17 @@
          from each other, as the ice race does */
     /* the seed tower is tall, and the bench would hide behind it: a little more room there */
     spot: GG.ringSpot(17, WAIT, 0.5, 1, 26, 16, 40, 56, 80, 1, 16, -900, 640, 400),
-    near: function (P) {
-      var s = this.spot();
-      if (!s) return null;
-      var dx = P.x - s.x, dy = (P.y - (s.y + 14)) * 1.2;
-      return dx * dx + dy * dy < REACH * REACH ? s : null;
-    },
+    near: GG.dr.near,
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 44 && y < s.y + 10 ? s : null;
     },
-    front: function () { var s = this.spot(); return { x: s.x, y: s.y + 30 }; },
+    front: GG.dr.front,
     labelOf: function () { return ['GLOVE', 'blubber']; },
     promptOf: function () {
       return this.canStart() ? 'Tap to try the blubber glove' : 'Tap to look at the blubber glove';
     },
-    act: function () {
-      GG.Input.clearTarget();
-      this.open();
-    },
+    act: GG.dr.act,
     update: function (dt) {
       if (!GG.World) return;
       if (this._ticks < WAIT) { this._ticks++; return; }
@@ -224,7 +216,7 @@
       if (body) body.scrollTop = 0;
       this.loop();
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('bg-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'bg-stage', CW, CH); },
     loop: GG.loopFn(1),
@@ -393,7 +385,7 @@
       });
       if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
     },
-    init: function () { this.bind(); }
+    init: GG.dr.init
   };
 
   /* an arm coming down from the top, its hand in a bag (with a thick layer of fat, for the glove); bot is where the bag ends */
