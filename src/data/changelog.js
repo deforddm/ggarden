@@ -24,9 +24,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.215.1';
+  GG.VERSION = '1.216.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.216.0', title: 'Through a solid, a liquid or a gas?',
+      lines: [
+        'A new table in the garden: three sound lanes, one of packed particles (a solid), one of close, jumbled ones (a liquid) and one of spread-out ones (a gas).',
+        'Each day three cards come up, like a string telephone, a whale\u2019s song, a dolphin\u2019s clicks or a friend calling across the playground. Say what the sound travels through to reach the ear. Then that lane lights up and a pulse of sound runs along its particles.',
+        'There is a question a day after the cards, and ten facts in the notebook under Light and sound, from Oak National Academy, NOAA, Woods Hole Oceanographic Institution and the Smithsonian\u2019s Air and Space Museum.'
+      ]
+    },
     {
       v: '1.215.1', title: 'A smaller game, part thirty-six',
       lines: [

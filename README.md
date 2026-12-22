@@ -4358,6 +4358,24 @@ checks something happens.
   keeps only the version and title of 1.213 and 1.214; their words moved
   to the top of `HISTORY.md`. The same dump of every table's label,
   prompts, spot and card asks is unchanged.
+* **Through a solid, a liquid or a gas? (v1.216.0)** -
+  `src/game/soundmedia.js` (`GG.SoundMedia`, key `soundmedia`, prefix
+  `md`), the garden's 143rd table slot. Twelve cards, four for each
+  medium: solids (a string telephone, an ear on a table, an ear on a
+  wall, a spoon hung on string), liquids (a whale's song, dolphin clicks,
+  stones tapped in a pool, a busy coral reef) and gases (a friend
+  calling, a singing bird, thunder, a bell); each day three, never all
+  one answer. The scene is on the left with sound arcs spreading from it;
+  on the right three lanes of particles (packed, close and jumbled,
+  spread out), and once she answers the right lane lights and a pulse
+  pushes its particles along. Eight questions, one a day, and ten facts
+  in the notebook under Light and sound. Facts from Oak National Academy
+  (KS2 "Vibrations and solid materials", KS3 "Speed of sound"), the
+  Smithsonian National Air and Space Museum ("How does sound travel in
+  space?"), NOAA Ocean Service and Woods Hole Oceanographic Institution.
+  With it the single-file page is just over 4.8 MB, so
+  `tests19870/tidy.js` and `tests20470/joined.js` now allow 4.9 MB, as at
+  1.208.0. Test: `tests21200/soundmedia.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
