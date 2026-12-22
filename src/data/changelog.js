@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.186.1';
+  GG.VERSION = '1.187.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.187.0', title: 'Spring tide or neap tide?',
+      lines: [
+        'A new table in the garden: a little tide post standing in a dish of water, with a pale Moon on a wire above it.',
+        'Each day three cards come up, like a full moon, a half moon rising at midnight, an eclipse day or rock pools left by a very low tide. Say whether it brings a spring tide or a neap tide, then watch the sea rise and fall on the shore, far or only a little, and see from far above where the Sun and the Moon are pulling.'
+      ]
+    },
     {
       v: '1.186.1', title: 'The bee hotel rests in winter',
       lines: [

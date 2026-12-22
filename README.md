@@ -3637,6 +3637,21 @@ checks something happens.
   winter, a note says why. Test: `tests20590/hotelwinter.js` (outside
   the repo): in winter nobody moves in and ready young stay inside; with
   `GG.Snow.force = false` a mother moves in and young come out, as before.
+* **Spring tide or neap tide? (v1.187.0)** - `src/game/tides.js`
+  (`GG.Tides`, on `GG.pickTable`, save key and card `tides`, ids `tg-`):
+  a tide post in the garden's 114th table slot. Twelve cards, six each
+  for spring tides (new moon, full moon, all in a line, the highest
+  highs, extra rock pools, an eclipse day) and neap tides (first
+  quarter, third quarter, at a right angle, the smallest difference,
+  pulling against each other, a week after full moon); each day three,
+  never all one answer. Two buttons. Before answering, the sky for that
+  card (`skyScene`) over a shore with a striped post (`shore`); after,
+  the sea rises and falls far or a little, and a view from above
+  (`above`) shows the Sun, Earth with its water bulge and the Moon in a
+  line or at a right angle. Eight questions, one a day, and nine facts in
+  the notebook under Earth and space. Facts from NOAA ("Tides") and NOAA
+  NESDIS ("What Causes Tides?"). Test: `tests20600/tides.js` (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
