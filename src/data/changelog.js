@@ -15,9 +15,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.184.0';
+  GG.VERSION = '1.184.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.184.1', title: 'Words that fit, part two',
+      lines: [
+        'Every card on every table was drawn once more, before, during and after its answer, to look for words squeezed narrow to fit their space. Out of more than 1,300 pictures, three still had squashed words: the river\u2019s mouth (\u201cWhere it joins the sea\u201d), the name on the Alaska glacier card, and North American Plate on the Iceland card. All three now fit.'
+      ]
+    },
     {
       v: '1.184.0', title: 'Which phase of the Moon?',
       lines: [

@@ -3575,6 +3575,14 @@ checks something happens.
   day, and nine facts in the notebook under Earth and space. Facts from
   NASA Science ("Moon Phases") and NASA Space Place ("What are the Moon's
   phases?"). Test: `tests20540/moonphases.js` (outside the repo).
+* **Words that fit, part two (v1.184.1)** - a sweep (`/tmp/sweep.js`,
+  outside the repo) draws every card of every table that uses
+  `GG.dr.cardAt` before, half way and after its answer (1,317 pictures)
+  and lists any `fillText` squeezed past 1.06 of its `maxWidth` or running
+  off the canvas. Three were left: `river` `mouth` secret, now "Where it
+  joins the sea"; `glaciers` card `chenega` label, now "Chenega Glacier";
+  `plateedges` card about Iceland, its North American Plate label given
+  166 pixels (was 150). None run off the canvas.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -263,7 +263,7 @@
         for (i = 0; i < 8; i++) peak(c, 30 + (i % 4) * 60, 90 + Math.floor(i / 4) * 130, 26, 40, '#7a7a74');
         ribbon(c, [40, 60, 110, 120, 170, 170, 236, 190], 44, tt, play);
         for (i = 0; i < 5; i++) { u = play ? Math.sin(t * 2 + i) * 2 : 0; berg(c, 280 + (i * 37) % 110, 170 + (i * 29) % 110 + u, 0.6 + (i % 3) * 0.2); }
-        if (play) { rect(c, 'rgba(255,255,255,' + (0.9 * e).toFixed(3) + ')', 236, 290, 168, 34); c.fillStyle = 'rgba(30,50,80,' + e.toFixed(3) + ')'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Chenega Glacier, Alaska', 320, 312, 160); }
+        if (play) { rect(c, 'rgba(255,255,255,' + (0.9 * e).toFixed(3) + ')', 236, 290, 168, 34); c.fillStyle = 'rgba(30,50,80,' + e.toFixed(3) + ')'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('Chenega Glacier', 320, 312, 160); }
         break;
       case 'fan':
         rect(c, '#7aa86a', 10, 40, 400, 296);

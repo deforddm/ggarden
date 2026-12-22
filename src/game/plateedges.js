@@ -227,7 +227,7 @@
         c.save(); c.translate(-d, 0); shape(c, Lh, '#7e8c6a', 'rgba(0,0,0,0.3)'); c.fillStyle = SNOW; oval(c, 120, 140, 34, 14); oval(c, 90, 220, 22, 10); c.restore();
         c.save(); c.translate(d, 0); shape(c, Rh, '#7e8c6a', 'rgba(0,0,0,0.3)'); c.fillStyle = SNOW; oval(c, 310, 150, 40, 15); oval(c, 330, 236, 24, 10); c.restore();
         arrow(c, 150 - d, 268, 90 - d, 268, '#ffffff', 5); arrow(c, 280 + d, 268, 340 + d, 268, '#ffffff', 5);
-        if (play) { c.globalAlpha = e; label(c, 'North American Plate', 118 - d, 188, '#ffffff', 150); label(c, 'Eurasian Plate', 318 + d, 188, '#ffffff', 150); c.globalAlpha = 1; }
+        if (play) { c.globalAlpha = e; label(c, 'North American Plate', 118 - d, 188, '#ffffff', 166); label(c, 'Eurasian Plate', 318 + d, 188, '#ffffff', 150); c.globalAlpha = 1; }
         break;
       case 'rift':
         rect(c, SKY, 10, 40, 400, 120);

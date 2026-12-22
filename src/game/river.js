@@ -57,7 +57,7 @@
     { id: 'trib', name: 'Tributary', secret: 'A stream that joins it' },
     { id: 'fall', name: 'Waterfall', secret: 'High up, over hard rock' },
     { id: 'meander', name: 'Meander', secret: 'A bend, on flatter land' },
-    { id: 'mouth', name: 'Mouth', secret: 'Where it reaches the sea' }
+    { id: 'mouth', name: 'Mouth', secret: 'Where it joins the sea' }
   ];
   var CARDS = [
     { id: 'spring', p: 'source', name: 'Bubbling up', ask: 'Water bubbling quietly out of the ground, high on a hillside, where a river begins.',
