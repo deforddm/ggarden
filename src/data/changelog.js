@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.188.0';
+  GG.VERSION = '1.188.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.188.1', title: 'A tidier notebook, part two',
+      lines: [
+        'The Earth and space part of your science notebook had grown to 25 pages, far more than any other part.',
+        'Now it is three parts: Rocks and the land, Rivers and oceans, and Space. The layers of the sky have moved to Weather and ice. Every page is still there, and the quiz of the day, which takes its three questions from different parts, has more parts to choose from.'
+      ]
+    },
     {
       v: '1.188.0', title: 'Spiral, elliptical or irregular?',
       lines: [

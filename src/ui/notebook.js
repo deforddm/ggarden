@@ -26,11 +26,16 @@
     ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts', 'PlantNeeds', 'SeedTravel', 'NewPlants', 'FlowerDye', 'PlantGroups', 'RainLayers', 'Pollinate']],
     ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey', 'AnimalGroups', 'Skeleton', 'WhereLive', 'Living', 'Nature', 'HeartRate', 'LifeWheel', 'Inherit', 'BloodTrip', 'Muscles', 'Adapt', 'Senses', 'Awake', 'Organs', 'Metamorph']],
     ['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing', 'Separate', 'Materials', 'ShapeChange', 'StateChange', 'HeatMove']],
-    ['Weather and ice', ['IceArt', 'Wind', 'Melt', 'WaterCycle', 'SeasonSigns', 'Gauges', 'Storms', 'Glaciers', 'Fronts']],
+    ['Weather and ice', ['IceArt', 'Wind', 'Melt', 'WaterCycle', 'SeasonSigns', 'Gauges', 'Storms', 'Glaciers', 'Fronts', 'SkyLayers']],
     ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley', 'Scales', 'PushPull', 'ForceKind', 'Machines', 'Bridges']],
     ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet', 'Loudness', 'LightSource', 'Orchestra']],
     ['Electricity', ['Balloon', 'Bulb', 'Circuits', 'Symbols', 'Brightness', 'Appliances', 'Renew', 'Energy']],
-    ['Earth and space', ['Planets', 'Fossil', 'DayNight', 'RockTypes', 'Cycles', 'Erosion', 'Volcano', 'River', 'EarthLayers', 'SkyBodies', 'OceanZones', 'Continents', 'EarthWater', 'SkyLayers', 'Oceans', 'Wetlands', 'Reefs', 'Deserts', 'SoilLayers', 'PlateEdges', 'Eclipses', 'MoonPhases', 'Hardness', 'Tides', 'Galaxies']]
+    /* v1.188.1: Earth and space had 25 pages, far more than any other
+       topic, so it is three now, and the layers of the sky go with the
+       weather */
+    ['Rocks and the land', ['Fossil', 'RockTypes', 'Erosion', 'Volcano', 'EarthLayers', 'Continents', 'Deserts', 'SoilLayers', 'PlateEdges', 'Hardness']],
+    ['Rivers and oceans', ['River', 'OceanZones', 'EarthWater', 'Oceans', 'Wetlands', 'Reefs', 'Tides']],
+    ['Space', ['Planets', 'DayNight', 'Cycles', 'SkyBodies', 'Eclipses', 'MoonPhases', 'Galaxies']]
   ];
   var OTHER = 'More things to find out';
   function topicOf(k) {

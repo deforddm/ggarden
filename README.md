@@ -3678,6 +3678,13 @@ checks something happens.
   Hubble Messier catalogue's "Messier 87"), NASA Goddard's Imagine the
   Universe! ("Galaxies") and NASA Space Place ("What Is a Galaxy?").
   Test: `tests20620/galaxies.js` (outside the repo).
+* **A tidier notebook, part two (v1.188.1)** - `src/ui/notebook.js`: the
+  notebook's Earth and space topic (25 pages) is split into Rocks and the
+  land (10), Rivers and oceans (7) and Space (7), and the sky layers table
+  joins Weather and ice. `GG.Quiz.today` already takes its three questions
+  from different topics where it can, so it now has more to choose from.
+  Tests: `tests19221/topics.js` and each table's own test (outside the
+  repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
