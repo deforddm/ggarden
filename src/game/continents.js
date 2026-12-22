@@ -292,7 +292,11 @@
   }
 
   /* draws a card's scene; t is the time into the run */
-  function scene(c, C, t, play) {
+  /* v1.193.1: the sea, the grid and every continent never change, so
+     the map is painted once for each screen sharpness and copied each frame;
+     only the lit continent and the Caspian Sea over it are drawn again */
+  var MAP = {};
+  function paintMap(c) {
     var g = c.createLinearGradient(0, 0, 0, CH);
     g.addColorStop(0, '#2e4a5e'); g.addColorStop(1, '#1e3446');
     c.fillStyle = g; c.fillRect(0, 0, CW, CH);
@@ -303,18 +307,29 @@
     nib(c, 'rgba(255,255,255,0.12)', 1);
     for (var lo = -150; lo <= 180; lo += 30) sline(c, mx(lo), MY0, mx(lo), MY0 + MH);
     for (var la = -60; la <= 60; la += 30) sline(c, MX0, my(la), MX0 + MW, my(la));
-    var lit = play ? ease(clamp((t - 1.2) / 0.8, 0, 1)) : 0;
-    for (var k in LAND) {
-      var on = k === C.k, A = LAND[k], kd = on ? kindOf(k) : null;
-      c.fillStyle = '#7aae6a';
-      for (var i = 0; i < A.length; i++) shape(c, A[i]);
-      if (on && lit > 0) {
-        c.globalAlpha = lit; c.fillStyle = kd.col;
-        for (i = 0; i < A.length; i++) shape(c, A[i]);
-        c.globalAlpha = 1;
-      }
-    }
+    c.fillStyle = '#7aae6a';
+    for (var k in LAND) for (var i = 0; i < LAND[k].length; i++) shape(c, LAND[k][i]);
     c.fillStyle = '#4a90c8'; shape(c, WATER[0]);
+    c.restore();
+  }
+  function scene(c, C, t, play) {
+    var d = CT._dpr || 1, cv = MAP[d];
+    if (!cv) {
+      cv = MAP[d] = document.createElement('canvas');
+      cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);
+      var x = cv.getContext('2d'); x.scale(d, d); paintMap(x);
+    }
+    c.drawImage(cv, 0, 0, CW, CH);
+    c.save();
+    c.beginPath(); c.rect(MX0, MY0, MW, MH); c.clip();
+    var lit = play ? ease(clamp((t - 1.2) / 0.8, 0, 1)) : 0;
+    if (lit > 0) {
+      var A = LAND[C.k];
+      c.globalAlpha = lit; c.fillStyle = kindOf(C.k).col;
+      for (var i = 0; i < A.length; i++) shape(c, A[i]);
+      c.globalAlpha = 1;
+      c.fillStyle = '#4a90c8'; shape(c, WATER[0]);
+    }
     if (play) mark(c, C, clamp((t - 0.6) / 1.2, 0, 1), t);
     c.restore();
     if (play) pin(c, mx(C.at[0]), my(C.at[1]), clamp(t / 0.6, 0, 1));

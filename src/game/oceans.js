@@ -195,12 +195,38 @@
   }
 
   /* draws a card's scene; t is the time into the run */
-  function scene(c, C, t, play) {
+  /* v1.193.1: the sea behind and the grid and land in front never change,
+     so each is painted once for each screen sharpness and copied each
+     frame, with only the lit ocean drawn between them */
+  function paintBack(c) {
     var g = c.createLinearGradient(0, 0, 0, CH);
     g.addColorStop(0, '#1e4a6a'); g.addColorStop(1, '#123248');
     c.fillStyle = g; c.fillRect(0, 0, CW, CH);
     rect(c, '#c8a070', MX0 - 8, MY0 - 8, MW + 16, MH + 16);
     rect(c, '#4a90c8', MX0, MY0, MW, MH);
+  }
+  function paintFront(c) {
+    c.save();
+    c.beginPath(); c.rect(MX0, MY0, MW, MH); c.clip();
+    nib(c, 'rgba(255,255,255,0.12)', 1);
+    for (var lo = -150; lo <= 180; lo += 30) sline(c, mx(lo), MY0, mx(lo), MY0 + MH);
+    for (var la = -60; la <= 60; la += 30) sline(c, MX0, my(la), MX0 + MW, my(la));
+    land(c);
+    c.restore();
+  }
+  var LAYER = {};
+  function layer(name, paint) {
+    var d = FV._dpr || 1, key = name + d;
+    if (LAYER[key]) return LAYER[key];
+    var cv = document.createElement('canvas');
+    cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);
+    var x = cv.getContext('2d'); x.scale(d, d); paint(x);
+    /* the land comes from the globe table; keep it only once it is there */
+    if (name === 'back' || (GG.Continents && GG.Continents.LAND)) LAYER[key] = cv;
+    return cv;
+  }
+  function scene(c, C, t, play) {
+    c.drawImage(layer('back', paintBack), 0, 0, CW, CH);
     c.save();
     c.beginPath(); c.rect(MX0, MY0, MW, MH); c.clip();
     var lit = play ? ease(clamp((t - 0.8) / 0.8, 0, 1)) : 0;
@@ -210,10 +236,7 @@
       for (var i = 0; i < A.length; i++) shape(c, A[i]);
       c.globalAlpha = 1;
     }
-    nib(c, 'rgba(255,255,255,0.12)', 1);
-    for (var lo = -150; lo <= 180; lo += 30) sline(c, mx(lo), MY0, mx(lo), MY0 + MH);
-    for (var la = -60; la <= 60; la += 30) sline(c, MX0, my(la), MX0 + MW, my(la));
-    land(c);
+    c.drawImage(layer('front', paintFront), 0, 0, CW, CH);
     if (play) mark(c, C, clamp((t - 0.6) / 1.2, 0, 1), t);
     c.restore();
     if (play) pin(c, mx(C.at[0]), my(C.at[1]), clamp(t / 0.6, 0, 1));

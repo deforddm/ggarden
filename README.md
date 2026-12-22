@@ -3794,6 +3794,15 @@ checks something happens.
   Difference Between Weather and Climate?") and NOAA ("What's the
   difference between climate and weather?", "Understanding Climate
   Normals"). Test: `tests20720/climate.js` (outside the repo).
+* **Smoother map cards (v1.193.1)** - `src/game/continents.js` and
+  `src/game/oceans.js`: the sea, grid, continents and Caspian Sea are
+  painted once for each screen sharpness into canvases and copied with
+  `drawImage`; per frame only the lit continent (with the Caspian over
+  it) or the lit ocean (between the sea and the land layers) is drawn.
+  The ocean card keeps its land layer only once the globe table's land is
+  there. In the test browser about 2.8 to 1.1 ms a frame for the globe
+  and 2.1 to 0.7 ms for the oceans; the tests' pictures match the old
+  ones to within 0.02% of their pixels.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

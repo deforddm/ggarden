@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.193.0';
+  GG.VERSION = '1.193.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.193.1', title: 'Smoother map cards',
+      lines: [
+        'The globe table and the ocean map drew the whole world map again, every continent and every line, many times a second while a card played.',
+        'Now the map is painted once and copied, and only the part that lights up is drawn each time. The globe cards take about a third as long to draw and the ocean cards about a third too, and they look just the same.'
+      ]
+    },
     {
       v: '1.193.0', title: 'Weather or climate?',
       lines: [
