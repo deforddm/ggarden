@@ -16,13 +16,21 @@
    v1.192.1: and for the versions before 1.190, and those are written
    short, as their version, a space and their title.
    v1.201.1: and for the versions before 1.195.
-   v1.205.1: and for the versions before 1.200. */
+   v1.205.1: and for the versions before 1.200.
+   v1.208.1: and for the versions before 1.205. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.208.0';
+  GG.VERSION = '1.208.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.208.1', title: 'How to say mare',
+      lines: [
+        'On the moon map, a mare is not a horse: it is a dark lava plain on the Moon, and it is said MAH-ray. The first card and the notebook now say so.',
+        'Just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.200 to 1.204 (their words go to the history page), which makes the one-file copy of the game about 5 KB smaller.'
+      ]
+    },
     {
       v: '1.208.0', title: 'Crater, mare or highland?',
       lines: [
@@ -75,83 +83,18 @@
         'Each day three cards come up, like a train on a single loop of track, a string of party lights, the lights in a home or a switch for each lamp. Say whether it is a series circuit, one single loop, or a parallel circuit, which splits into branches. Then the board draws that circuit, with the current flowing round as little dots.',
         'There is a question a day after the cards, and eleven facts in the notebook under Electricity, from Oak National Academy, UK Power Networks and Ausgrid.'
       ]
-    },
-    {
-      v: '1.204.1', title: 'Smoother animal colours cards',
-      lines: [
-        'The new animal colours cards drew every grain of sand and every leaf behind the animal again on each frame, which made them the slowest cards in the garden.',
-        'Now each card paints its background once and copies it, so it draws about four times quicker and looks just the same. The background is let go when the card closes.'
-      ]
-    },
-    {
-      v: '1.204.0', title: 'Camouflage, warning colours or mimicry?',
-      lines: [
-        'A new table in the garden: an animal colours board, all about what animals do with their colours.',
-        'Each day three animals come up, like a flounder on the sea floor, a poison dart frog, a skunk or a hoverfly dressed as a hornet. Say whether its colours hide it, warn others to keep away, or copy a dangerous animal. A hidden animal gets a ring round it, a warning one flashes, and a copycat\u2019s dangerous twin appears beside it.',
-        'There is a question a day after the cards, and thirteen facts in the notebook under Animals, from National Geographic, the American Museum of Natural History, the Smithsonian\u2019s National Zoo, the US National Park Service, the University of Colorado, the Wildlife Trusts and the Woodland Trust.'
-      ]
-    },
-    {
-      v: '1.203.1', title: 'Less memory, part six',
-      lines: [
-        'Five cards paint their still parts once and copy them while they play: the globe, the oceans, the galaxies, the mountains and the new Sun model. Those pictures stayed in memory after the card was closed, about 16 MB between them on a phone.',
-        'Now each card lets go of them when it closes and paints them again, just the same, the next time it opens.'
-      ]
-    },
-    {
-      v: '1.203.0', title: 'Core, photosphere or corona?',
-      lines: [
-        'A new table in the garden: a model of the Sun on a stand, with a quarter cut away to show the layers inside, from the core in the middle out to the glowing corona.',
-        'Each day three cards come up, like hydrogen turning into helium, dark sunspots, a total eclipse or the solar wind. Say which layer of the Sun it is, the core, the photosphere or the corona, and that layer glows.',
-        'There is a question a day after the cards, and thirteen facts about the Sun in the notebook under Space. The facts come from NASA. And remember: never look straight at the Sun without protecting your eyes.'
-      ]
-    },
-    {
-      v: '1.202.1', title: 'A tidier notebook, part three',
-      lines: [
-        'The Animals part of your science notebook had grown to 24 pages, far more than any other part.',
-        'Now the pages about your own body have a part of their own, Your body: bones, muscles and joints, the heart and blood, the organs, the brain, and what is passed on in families. Every page is still there, and Animals keeps the other 16.'
-      ]
-    },
-    {
-      v: '1.202.0', title: 'Cerebrum, cerebellum or brain stem?',
-      lines: [
-        'A new table in the garden: a brain model, a pink brain on a stand with its big cerebrum, its little cerebellum and its brain stem.',
-        'Each day three cards come up, like reading a book, hearing a song, balancing on a beam, playing the piano, breathing in your sleep or blinking. Say which part of the brain does it, and that part lights up.',
-        'There is a question a day after the cards, and twelve facts about the brain in the notebook under Animals. The facts come from the US National Institutes of Health and KidsHealth.'
-      ]
-    },
-    {
-      v: '1.201.1', title: 'A smaller game, part thirty',
-      lines: [
-        'Six more tables now share the way their key panels are drawn, and three of the older places share how they show up in the garden.',
-        'And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.190 to 1.194. Together that makes the one-file copy of the game about 5 KB smaller, with every table drawn just as before.'
-      ]
-    },
-    {
-      v: '1.201.0', title: 'First, second or third class lever?',
-      lines: [
-        'A new table in the garden: lever models, with a toy wheelbarrow on a stand.',
-        'Each day three cards come up, like a seesaw, scissors, a claw hammer pulling a nail, a wheelbarrow, standing on tiptoe, tweezers, a fishing rod or bending your arm. Say whether it is a first, second or third class lever, and the lever moves with its fulcrum, load and effort marked.',
-        'There is a question a day after the cards, and eleven facts about levers in the notebook under Forces and magnets. The facts come from LEGO Education, Alloprof, the Science Learning Hub, Oak National Academy, Science North and Energy Education.'
-      ]
-    },
-    {
-      v: '1.200.1', title: 'A smaller game, part twenty-nine',
-      lines: [
-        'Forty-eight of the garden’s tables each carried their own copy of the same few pieces, like the name tag over a card’s picture, the arrows, the rows of a key panel and how a table shows up in the garden. Now each piece is written once and every table shares it, drawn exactly as before.',
-        'That makes the one-file copy of the game about 22 KB smaller, room for another table or two.'
-      ]
-    },
-    {
-      v: '1.200.0', title: 'Head, thorax or abdomen?',
-      lines: [
-        'A new table in the garden: an insect model, a big wooden insect on a stand with its three parts painted in three colours.',
-        'Each day three cards come up, like big compound eyes, the antennae, all six legs, the wings, a bee’s sting, an earwig’s pincers or a caterpillar’s stubby prolegs. Say whether it is on the head, the thorax or the abdomen, and that part of the insect lights up.',
-        'There is a question a day after the cards, and eleven facts about insect bodies in the notebook under Animals. The facts come from NC State University’s insect science pages.'
-      ]
     }
   ].concat([
+    '1.204.1 Smoother animal colours cards',
+    '1.204.0 Camouflage, warning colours or mimicry?',
+    '1.203.1 Less memory, part six',
+    '1.203.0 Core, photosphere or corona?',
+    '1.202.1 A tidier notebook, part three',
+    '1.202.0 Cerebrum, cerebellum or brain stem?',
+    '1.201.1 A smaller game, part thirty',
+    '1.201.0 First, second or third class lever?',
+    '1.200.1 A smaller game, part twenty-nine',
+    '1.200.0 Head, thorax or abdomen?',
     '1.199.1 Quicker to start',
     '1.199.0 Wave, tide or current?',
     '1.198.1 A smaller game, part twenty-eight',

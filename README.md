@@ -4169,6 +4169,11 @@ checks something happens.
   guide"). Each new table adds about 17 KB, so `tests19870/tidy.js` and
   `tests20470/joined.js` now allow the single-file page 4.8 MB.
   Test: `tests21040/moonfeatures.js` (outside the repo).
+* **How to say mare (v1.208.1)** - `src/game/moonfeatures.js`: the
+  first card's opening line and the first notebook fact now say a mare is
+  said MAH-ray (OpenStax: "mah ray"), so it is not read as the horse.
+  `src/data/changelog.js` keeps only the version and title of 1.200 to
+  1.204; their words moved to the top of `HISTORY.md` (about 5 KB).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

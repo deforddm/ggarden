@@ -10,7 +10,7 @@
    place lights up with a ring and lines run from it to the close-up.
    Every fact was checked (December 2026):
    - OpenStax, Astronomy 2e, "9.2 The Lunar Surface": the maria (Latin for
-     'seas', one is a mare) are mostly dark-coloured basalt, volcanic lava
+     'seas', one is a mare, pronounced 'mah ray') are mostly dark-coloured basalt, volcanic lava
      laid down billions of years ago, which partly filled the huge
      depressions called impact basins; they cover just 17% of the lunar
      surface, mostly on the side of the Moon that faces Earth; mare
@@ -112,7 +112,7 @@
       why: 'Most of the Moon\u2019s crust is a pale rock called anorthosite.' }
   ];
   GG.MOON_FEATURE_FACTS = [
-    'The dark patches on the Moon are called maria, Latin for seas. One of them is a mare.',
+    'The dark patches on the Moon are called maria, Latin for seas. One of them is a mare, said MAH-ray.',
     'There is no water in the maria. They are dark basalt, lava that flooded huge hollows made by giant hits.',
     'The maria cover only 17 per cent of the Moon\u2019s surface, mostly on the side that faces Earth.',
     'The lava that made the maria stopped flowing about 3.3 billion years ago.',
@@ -423,7 +423,7 @@
   GG.pickTable(MF, {
     key: 'moonfeatures', pre: 'mf', per: PER_DAY, order: order, qs: QS, facts: GG.MOON_FEATURE_FACTS, next: 'nextCard',
     ask: function (n, T) {
-      return (n === 1 ? 'A crater is a round hollow blasted out by a rock from space. A mare is a dark, flat plain of old lava. The highlands are the pale, old, cratered land. ' : '') +
+      return (n === 1 ? 'A crater is a round hollow blasted out by a rock from space. A mare (say MAH-ray) is a dark, flat plain of old lava. The highlands are the pale, old, cratered land. ' : '') +
         'Card ' + n + ' of 3: ' + T.ask + ' Is it a crater, a mare or a highland?';
     },
     run: 'Watch the Moon\u2026', more: 'And a question about the Moon:',

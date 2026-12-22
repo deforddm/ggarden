@@ -1,6 +1,61 @@
 # Guin's Garden: the history
 
-What each version before 1.200 brought, as the game's What's new card said it at the time. From 1.200 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.205 brought, as the game's What's new card said it at the time. From 1.205 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.204.1: Smoother animal colours cards
+
+- The new animal colours cards drew every grain of sand and every leaf behind the animal again on each frame, which made them the slowest cards in the garden.
+- Now each card paints its background once and copies it, so it draws about four times quicker and looks just the same. The background is let go when the card closes.
+
+## 1.204.0: Camouflage, warning colours or mimicry?
+
+- A new table in the garden: an animal colours board, all about what animals do with their colours.
+- Each day three animals come up, like a flounder on the sea floor, a poison dart frog, a skunk or a hoverfly dressed as a hornet. Say whether its colours hide it, warn others to keep away, or copy a dangerous animal. A hidden animal gets a ring round it, a warning one flashes, and a copycat’s dangerous twin appears beside it.
+- There is a question a day after the cards, and thirteen facts in the notebook under Animals, from National Geographic, the American Museum of Natural History, the Smithsonian’s National Zoo, the US National Park Service, the University of Colorado, the Wildlife Trusts and the Woodland Trust.
+
+## 1.203.1: Less memory, part six
+
+- Five cards paint their still parts once and copy them while they play: the globe, the oceans, the galaxies, the mountains and the new Sun model. Those pictures stayed in memory after the card was closed, about 16 MB between them on a phone.
+- Now each card lets go of them when it closes and paints them again, just the same, the next time it opens.
+
+## 1.203.0: Core, photosphere or corona?
+
+- A new table in the garden: a model of the Sun on a stand, with a quarter cut away to show the layers inside, from the core in the middle out to the glowing corona.
+- Each day three cards come up, like hydrogen turning into helium, dark sunspots, a total eclipse or the solar wind. Say which layer of the Sun it is, the core, the photosphere or the corona, and that layer glows.
+- There is a question a day after the cards, and thirteen facts about the Sun in the notebook under Space. The facts come from NASA. And remember: never look straight at the Sun without protecting your eyes.
+
+## 1.202.1: A tidier notebook, part three
+
+- The Animals part of your science notebook had grown to 24 pages, far more than any other part.
+- Now the pages about your own body have a part of their own, Your body: bones, muscles and joints, the heart and blood, the organs, the brain, and what is passed on in families. Every page is still there, and Animals keeps the other 16.
+
+## 1.202.0: Cerebrum, cerebellum or brain stem?
+
+- A new table in the garden: a brain model, a pink brain on a stand with its big cerebrum, its little cerebellum and its brain stem.
+- Each day three cards come up, like reading a book, hearing a song, balancing on a beam, playing the piano, breathing in your sleep or blinking. Say which part of the brain does it, and that part lights up.
+- There is a question a day after the cards, and twelve facts about the brain in the notebook under Animals. The facts come from the US National Institutes of Health and KidsHealth.
+
+## 1.201.1: A smaller game, part thirty
+
+- Six more tables now share the way their key panels are drawn, and three of the older places share how they show up in the garden.
+- And just as for the older versions, the What’s new card now keeps only the names of versions 1.190 to 1.194. Together that makes the one-file copy of the game about 5 KB smaller, with every table drawn just as before.
+
+## 1.201.0: First, second or third class lever?
+
+- A new table in the garden: lever models, with a toy wheelbarrow on a stand.
+- Each day three cards come up, like a seesaw, scissors, a claw hammer pulling a nail, a wheelbarrow, standing on tiptoe, tweezers, a fishing rod or bending your arm. Say whether it is a first, second or third class lever, and the lever moves with its fulcrum, load and effort marked.
+- There is a question a day after the cards, and eleven facts about levers in the notebook under Forces and magnets. The facts come from LEGO Education, Alloprof, the Science Learning Hub, Oak National Academy, Science North and Energy Education.
+
+## 1.200.1: A smaller game, part twenty-nine
+
+- Forty-eight of the garden’s tables each carried their own copy of the same few pieces, like the name tag over a card’s picture, the arrows, the rows of a key panel and how a table shows up in the garden. Now each piece is written once and every table shares it, drawn exactly as before.
+- That makes the one-file copy of the game about 22 KB smaller, room for another table or two.
+
+## 1.200.0: Head, thorax or abdomen?
+
+- A new table in the garden: an insect model, a big wooden insect on a stand with its three parts painted in three colours.
+- Each day three cards come up, like big compound eyes, the antennae, all six legs, the wings, a bee’s sting, an earwig’s pincers or a caterpillar’s stubby prolegs. Say whether it is on the head, the thorax or the abdomen, and that part of the insect lights up.
+- There is a question a day after the cards, and eleven facts about insect bodies in the notebook under Animals. The facts come from NC State University’s insect science pages.
 
 ## 1.199.1: Quicker to start
 
