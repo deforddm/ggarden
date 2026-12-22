@@ -4279,6 +4279,24 @@ checks something happens.
   down the slope (`runs`), as the tables on `GG.tableBase` already did
   with `days`. Test: `tests21130/hintsused.js` (outside the repo): a new
   save still gets each hint, a used one gets none (1.212.0 gives all four).
+* **Element, compound or mixture? (v1.213.0)** - `src/game/matter.js`
+  (`GG.Matter`, on `GG.pickTable` with its usual answers and buttons,
+  save key and card `matter`, ids `xm-`): a particle viewer in the
+  garden's 140th table slot. Twelve cards, four for each kind: elements
+  (pure gold, pure copper, pure iron, oxygen gas), compounds (water,
+  carbon dioxide, rust, salt) and mixtures (air, sea water, granite, salt
+  stirred into water); each day three, never all one answer. The thing
+  itself is on the left; the viewer's round window on the right is misty
+  until she answers, then its particles fade in and move: a packed
+  lattice of one atom, joined groups (water, carbon dioxide), alternating
+  atoms (salt, rust), drifting gas pairs (oxygen, air), water with
+  sodium and chlorine among it, or three kinds of crystal side by side
+  (granite). Eight questions, one a day, and eleven facts in the notebook
+  under Materials. Facts from OpenStax Chemistry 2e (1.2), Oak National
+  Academy (KS3 "Compounds and their formation", KS3 "Gases in the
+  atmosphere", KS2 "Rusting: an irreversible change"), Chemguide
+  ("Rusting"), UCAR ("Carbon Dioxide") and the British Geological Survey
+  ("Rocks and minerals"). Test: `tests21140/matter.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

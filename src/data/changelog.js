@@ -22,9 +22,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.212.1';
+  GG.VERSION = '1.213.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.213.0', title: 'Element, compound or mixture?',
+      lines: [
+        'A new table in the garden: a particle viewer, a round window that shows what things are made of, right down to their tiny particles.',
+        'Each day three cards come up, like pure gold, oxygen gas, water, rust, air or granite. Say whether it is an element (one kind of atom), a compound (different elements joined together) or a mixture (things mixed but not joined). Then the window clears and you can see its particles moving.',
+        'There is a question a day after the cards, and eleven facts in the notebook under Materials, from OpenStax Chemistry, Oak National Academy, the UCAR Center for Science Education, the British Geological Survey and Chemguide.'
+      ]
+    },
     {
       v: '1.212.1', title: 'Hints only for new things',
       lines: [
