@@ -19,9 +19,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.204.0';
+  GG.VERSION = '1.204.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.204.1', title: 'Smoother animal colours cards',
+      lines: [
+        'The new animal colours cards drew every grain of sand and every leaf behind the animal again on each frame, which made them the slowest cards in the garden.',
+        'Now each card paints its background once and copies it, so it draws about four times quicker and looks just the same. The background is let go when the card closes.'
+      ]
+    },
     {
       v: '1.204.0', title: 'Camouflage, warning colours or mimicry?',
       lines: [

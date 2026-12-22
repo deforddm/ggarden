@@ -207,6 +207,20 @@
       c.fillStyle = '#6aa04a'; ell(c, 120, 260, 30, 12, -0.6); ell(c, 280, 160, 30, 12, -0.6);
     }
   };
+  /* v1.204.1: a card's background is painted once and copied each frame
+     (the sand alone is 260 grains); only the one in use is kept, in the
+     card's store, so it is let go when the card closes */
+  function back(c, name) {
+    var S = GG.cardStore('screen-animalcolours'), d = AC._dpr || 1, k = name + d;
+    if (S.key !== k) {
+      if (S.cv) { S.cv.width = S.cv.height = 1; }
+      var cv = document.createElement('canvas');
+      cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);
+      var x = cv.getContext('2d'); x.scale(d, d); x.translate(-L, -TOP); BACK[name](x);
+      S.cv = cv; S.key = k;
+    }
+    c.drawImage(S.cv, L, TOP, R - L, BOT - TOP);
+  }
   var BACK_OF = { flounder: 'sand', octopus: 'reef', leaf: 'leaves', shark: 'sea', frog: 'forest', skunk: 'grass', ladybird: 'leaves', coral: 'sand', hoverfly: 'garden', beetle: 'log', caterpillar: 'stem', king: 'sand' };
 
   /* ---------- the animals, each drawn round 0, 0 ---------- */
@@ -371,7 +385,7 @@
     c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     var e = play ? ease(clamp((t - 0.3) / 1.2, 0, 1)) : 0, tt = play ? t : 0.8;
-    BACK[BACK_OF[C.look]](c);
+    back(c, BACK_OF[C.look]);
     var ax = AX, s = 1;
     if (C.k === 'copy') { ax = AX - 92 * e; s = 1 - 0.3 * e; }
     c.save(); c.translate(ax, AY); c.scale(s, s); ANIMAL[C.look](c, tt); c.restore();

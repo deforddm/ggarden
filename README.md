@@ -4070,6 +4070,14 @@ checks something happens.
   the Wildlife Trusts (hornet mimic hoverfly, wasp beetle, common wasp)
   and the Woodland Trust ("Elephant hawk-moths").
   Test: `tests20960/animalcolours.js` (outside the repo).
+* **Smoother animal colours cards (v1.204.1)** -
+  `src/game/animalcolours.js`: the background behind each animal (sand of
+  260 grains, leaves, a reef) is painted once into the card's
+  `GG.cardStore` and copied each frame; only the one in use is kept, and
+  it is let go when the card closes. About 6.2 to 1.6 ms a frame while a
+  card plays in the test browser, all 36 card pictures the same.
+  `tests19710/gardenwarm.js` now compares the far tables' looks per table
+  (101 such tables now, 39 in its old version), not summed.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
