@@ -423,6 +423,12 @@
      the newest also take the badlands, the desert, the savanna, the tundra
      and the mountain slopes, from 1900 px out again (see tableSpot, all 5) */
   var TB_OKB5 = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1, hill: 1, taiga: 1, badlands: 1, desert: 1, savanna: 1, tundra: 1, mountain: 1 };
+  /* (v1.219.1) and when those are full as well, the rainforest too, from
+     1100 px out again (see tableSpot, all 7) */
+  var TB_OKB7 = { garden: 1, meadow: 1, orchard: 1, farmyard: 1, glade: 1, forest: 1, hill: 1, taiga: 1, badlands: 1, desert: 1, savanna: 1, tundra: 1, mountain: 1, rainforest: 1 };
+  /* (v1.219.1) GG.tableBase notes the farthest pass any table may look in
+     (its spot's all), so the title works out ahead only what a table will ask */
+  GG.spotAll = 0;
   var TB_TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
   var TB_UNDER = { flower: 1, grassTuft: 1, clover: 1 }, TB_LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var TB_SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
@@ -456,7 +462,7 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing
+  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll)
   /* v1.157.1: and farW5a, the farther ring again with the badlands, the
      desert, the savanna, the tundra and the mountains allowed too, where the
      newest tables (from the weather station on) stand. Those used to work
@@ -469,6 +475,20 @@
     if (v === undefined) return undefined;
     if (v) return v;
     return TB_OKB4[W.biomeAt(x, y)] ? null : undefined;
+  }
+  /* (v1.219.1) the same for the rings of all 7: each spot's answer in the
+     list a nearer pass keeps for the same ring (base, with its kinds of
+     ground okb), where it is a place or the spot is on ground allowed there.
+     bv: the spot's ground */
+  var BASE7 = { farW7a: ['outerW', TB_OKB], farW7b: ['farW', TB_OKB], farW7c: ['farW5a', TB_OKB5], farW7d: ['farW5b', TB_OKB5], farW7e: ['farW5c', TB_OKB5], farW7f: ['farW6', TB_OKB5] };
+  function sameAs7(KN, kind, k, bv) {
+    var B = BASE7[kind], A = KN[B[0]], v = A ? A[k] : undefined;
+    if (v === undefined) return undefined;
+    if (v) return v;
+    return B[1][bv] ? null : undefined;
+  }
+  function ring7(kind) {
+    return kind === 'farW7a' ? GG.outerRing() : kind === 'farW7b' ? GG.farRing() : kind === 'farW7c' ? GG.fartherRing() : kind === 'farW7d' ? GG.farthestRing() : kind === 'farW7e' ? GG.edgeRing() : GG.rimRing();
   }
   /* v1.140.1: and the spots further out still, that the tables from the
      plant-parts table on search (to 2600 px, then the hills and snowy pine
@@ -500,14 +520,16 @@
     var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
     var gbv = function () { return bv; };
     while (st.job < WARM_JOBS.length) {
-      var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
-      var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
+      var kind = WARM_JOBS[st.job], seven = BASE7[kind] !== undefined;
+      if (seven && GG.spotAll < 7) { st.job++; st.i = -1; continue; }
+      var L = KN[kind] || (KN[kind] = []), still = null;
+      var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
          made in a moment of their own, before its first answers */
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
-      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
-      var okb = five || six ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
+      var R = seven ? ring7(kind) : kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
+      var okb = seven ? TB_OKB7 : five || six ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
       if (!hadRing) { st.ring = st.job; return true; }
       if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, okb); return true; }
       var lo = 0, hi = R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;
@@ -521,7 +543,7 @@
         /* the share used: five for a whole answer, one for a quick look */
         var w = done * 5 + quick;
         if (w >= cap) return true;
-        if (now && w >= tn) { tn = w + (five ? 40 : 160); if (w && now() - t0 > ms) return true; }
+        if (now && w >= tn) { tn = w + (five || seven ? 40 : 160); if (w && now() - t0 > ms) return true; }
         var x, y;
         if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; }
         else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; }
@@ -529,6 +551,12 @@
            time, so it does not count towards this moment's share */
         if (far && (x < edge || y < edge || x > W.W - edge || y > W.H - edge)) { L[k] = null; continue; }
         bv = undefined;
+        if (seven) {
+          /* (as sameAs7) a nearer pass's answer for the same ring, where only the kinds of ground differ */
+          bv = W.biomeAt(x, y);
+          var v7 = sameAs7(KN, kind, k, bv);
+          if (v7 !== undefined) { L[k] = v7; quick++; continue; }
+        }
         if (five && A2) {
           /* (as sameAs4) the farther ring's answer, where only the kinds of
              ground differ: a place there is a place here, and a spot ruled
@@ -760,6 +788,38 @@
         if (un7) { found = { x: vx, y: vy }; under = un7; }
       }
       AT.farW6 = found ? q6 - 1 : Math.max(q6, from('farW6'));
+    }
+    /* (v1.219.1) all 7: by the hundred and fifty-second table every spot of
+     all 6 is taken too. The ground from 1100 px out that the nearer passes
+     never allowed there is still free: the grassy hills, the snowy pine
+     woods, the badlands, the desert, the savanna, the tundra and the
+     mountains from 1100 to 1900 px, and the rainforest anywhere. So the six
+     rings again, nearest first, with all those kinds of ground (TB_OKB7).
+     A spot a nearer pass already answered for the same ring has the same
+     answer here (sameAs7), so only the spots on newly allowed ground are
+     worked out; the title works those out ahead too (GG.warmSpots). The
+     tables before this pass 6 and never look here, so they stay just where
+     they were */
+    if (!found && all >= 7 && wide) {
+      var still7 = GG.spotStillFn(W, wide, TB_OKB7), RINGS7 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];
+      for (var r7 = 0; r7 < RINGS7.length && !found; r7++) {
+        var nm7 = RINGS7[r7], RG7 = ring7(nm7), L7 = KN[nm7] || (KN[nm7] = []);
+        for (var q7 = from(nm7); q7 < RG7.n && !found; q7++) {
+          var ux = H.x + RG7.dx[q7], uy = H.y + RG7.dy[q7];
+          if (L7[q7] === null) continue;
+          if (ux < 240 || uy < 240 || ux > W.W - 240 || uy > W.H - 240) { L7[q7] = null; continue; }
+          if (!GG.clearOf(others, ux, uy)) continue;
+          var un8 = L7[q7];
+          if (un8 === undefined) {
+            var b7 = W.biomeAt(ux, uy);
+            un8 = sameAs7(KN, nm7, q7, b7);
+            if (un8 === undefined) un8 = still7(ux, uy, function () { return b7; });
+            L7[q7] = un8;
+          }
+          if (un8) { found = { x: ux, y: uy }; under = un8; }
+        }
+        AT[nm7] = found ? q7 - 1 : Math.max(q7, from(nm7));
+      }
     }
     tsMemo = { props: W.props, KN: KN, hx: H.x, hy: H.y, fixed: fixed, n: n, olds: olds.map(function (o) { return o ? { x: o.x, y: o.y } : null; }), at: AT };
     Tb._spotProps = W.props; Tb._spotOlds = keepSpots(olds);
@@ -1315,6 +1375,7 @@
     if (o.label && !T.labelOf) T.labelOf = function () { return o.label.slice(); };
     if (o.prompt && !T.promptOf) T.promptOf = function () { return o.prompt[this.canStart() ? 0 : 1]; };
     if (o.spot && !T.spot) T.spot = function () { return GG.tableSpot.apply(GG, [this].concat(o.spot)); };
+    if (o.spot && o.spot[3] > GG.spotAll) GG.spotAll = o.spot[3];   // (v1.219.1) see GG.spotAll
     /* v1.216.1: and, for 125 tables, the little picture of the table in
        the garden (sprite: what GG.dr.sprite takes after the table, its
        painting last) and, for 49, the card itself (draw: what

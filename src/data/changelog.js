@@ -25,9 +25,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.219.0';
+  GG.VERSION = '1.219.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.219.1', title: 'More places for new tables',
+      lines: [
+        'The garden was nearly full: only four more tables would have found a spot of their own. Now new tables may also stand on the grassy hills, in the snowy pine woods, on the badlands, the desert, the savanna, the tundra and the mountain slopes nearer the house, and in the rainforest. That makes room for about sixteen more.',
+        'Every table already in the garden stays just where it is, and the new spots are worked out ahead, so a new table finds its place without a pause.'
+      ]
+    },
     {
       v: '1.219.0', title: 'Shield, composite or cinder cone?',
       lines: [

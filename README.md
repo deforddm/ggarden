@@ -4455,6 +4455,25 @@ checks something happens.
   `farW6` and worked out ahead by `GG.warmSpots` like the other rings.
   The tables before it pass 5 and stand just where they did. Test:
   `tests21260/volcanotypes.js` (outside the repo).
+* **More places for new tables (v1.219.1)** - only four free spots were
+  left for new tables (passes 1 to 6 of `GG.tableSpot`; fake tables
+  added one by one, `/tmp/capacity3.js`, fell back at the 152nd). Pass
+  7 (`all` 7) looks again on the six rings from 1100 px out
+  (`GG.outerRing()` to `GG.rimRing()`, lists `farW7a` to `farW7f`),
+  nearest first, with `TB_OKB7`: the kinds of ground of pass 5 plus the
+  rainforest. The hills, snowy pine woods, badlands, desert, savanna,
+  tundra and mountains from 1100 to 1900 px and the rainforest anywhere
+  were never allowed there before; with them 16 more tables find a spot
+  (a hill, then pine woods north of the house, then the rainforest to
+  the east). A
+  spot a nearer pass answered for the same ring has the same answer
+  (`sameAs7`, as `sameAs4`), so only spots on newly allowed ground are
+  worked out, and `GG.warmSpots` works those out ahead once a table asks
+  for pass 7 (`GG.spotAll`, the largest `all` given to `GG.tableBase`):
+  each look then takes 1 to 5 ms. The places are the same with and
+  without the answers worked out ahead and with a first try that worked
+  every one out itself. No table uses pass 7 yet, so every table stands
+  where it did.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
