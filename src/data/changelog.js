@@ -16,9 +16,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.190.0';
+  GG.VERSION = '1.190.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.190.1', title: 'How to play, up to date',
+      lines: [
+        'How to play said nothing about the things to do near your house, your science notebook, the map or the list of things to do today.',
+        'Now it has two more rows: Find things out, about the things to do and the notebook, and Find your way, about the map and the list, where Go walks you straight there.'
+      ]
+    },
     {
       v: '1.190.0', title: 'Red, yellow or blue star?',
       lines: [

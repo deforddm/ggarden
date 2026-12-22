@@ -1320,6 +1320,8 @@ ul.tips li{margin-bottom:3px}
 <div class="how"><span class="hi">&#128054;</span><div><b>Make friends</b>Walk up to an animal, tap the green button, then keep very still.</div></div>
 <div class="how"><span class="hi">&#128029;</span><div><b>Mind the bees</b>Leave bees and their hive alone, or they sting.</div></div>
 <div class="how"><span class="hi">&#127968;</span><div><b>Go home</b>Read your <b>Critter Compendium</b> and build tanks for your bugs, fish and friends.</div></div>
+<div class="how"><span class="hi">&#128300;</span><div><b>Find things out</b>Things to do near your house have something new each day. Each one you try adds a page to your <b>science notebook</b>.</div></div>
+<div class="how"><span class="hi">&#128506;</span><div><b>Find your way</b>The <b>Garden Menu</b> has a map and a list of things to do today. Tap <b>Go</b> on the list to walk straight there.</div></div>
 <div class="how"><span class="hi">&#10022;</span><div><b>Sparkles</b>Catching earns sparkles. Spend them on decorations for your tanks.</div></div>
 </div>
 <p class="note howto-keys">On a computer: arrow keys or WASD to walk, shift to tiptoe, space to swing.</p>
@@ -3067,7 +3069,9 @@ if(atPond&&(phase==='evening'||phase==='night'))call.frogs=.9;else if(pondNear>.
 for(var k in want)b[k].set(want[k]);for(var n in call)c[n].set(call[n]);this._step(dt);},_step:function(dt){var d=Math.min(dt,.1);for(var k in this.beds)this.beds[k].step(d);for(var n in this.callers)this.callers[n].step(d);}};})(window.GG=window.GG||{});
 
 /* ==== src/data/changelog.js ==== */
-(function(GG){'use strict';GG.VERSION='1.190.0';GG.CHANGELOG=[{v:'1.190.0',title:'Red, yellow or blue star?',lines:['A new table in the garden: a little star lamp, a dark globe on a brass pole with a red, a yellow and a blue star in it.','Each day three cards come up, like Betelgeuse and Rigel in Orion, Proxima Centauri, the hottest stars or our own Sun. Say whether it is a red, a yellow or a blue star, then watch it glow in its own colour, and see that blue stars are the hottest and red ones the coolest.'
+(function(GG){'use strict';GG.VERSION='1.190.1';GG.CHANGELOG=[{v:'1.190.1',title:'How to play, up to date',lines:['How to play said nothing about the things to do near your house, your science notebook, the map or the list of things to do today.','Now it has two more rows: Find things out, about the things to do and the notebook, and Find your way, about the map and the list, where Go walks you straight there.'
+]
+},{v:'1.190.0',title:'Red, yellow or blue star?',lines:['A new table in the garden: a little star lamp, a dark globe on a brass pole with a red, a yellow and a blue star in it.','Each day three cards come up, like Betelgeuse and Rigel in Orion, Proxima Centauri, the hottest stars or our own Sun. Say whether it is a red, a yellow or a blue star, then watch it glow in its own colour, and see that blue stars are the hottest and red ones the coolest.'
 ]
 },{v:'1.189.1',title:'A smaller game, part twenty-three',lines:['Forty of the tables each carried their own copy of the same few lines: the buttons to pick from, and what they say at the end of the day. Now those are written once for all of them.','And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.170 to 1.179. Together that makes the one-file copy of the game about 17 KB smaller. Everything works and reads just as before.'
 ]

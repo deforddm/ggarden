@@ -3724,6 +3724,11 @@ checks something happens.
   Astrophysicist: Stars"), NASA's Astronomy Picture of the Day ("Orion's
   Star Colors") and NASA Science ("Stars: Types"). Test:
   `tests20660/starcolours.js` (outside the repo).
+* **How to play, up to date (v1.190.1)** - `index.html`: How to play
+  gains two rows, Find things out (the things to do near the house and
+  the science notebook) and Find your way (the Garden Menu's map and its
+  list of things to do today, whose Go button walks her there). Test:
+  `tests20670/howto.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
