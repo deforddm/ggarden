@@ -269,14 +269,7 @@
     else { c.fillStyle = SHALLOW; circ(c, x, y, 16); ring(c, x, y, 16, 16, 20, 0, null, 0.38); }
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which reef?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 430, y - 28, 156, 56);
-        sign(c, K.id, 458, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 530, y + 1, 104);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'Which reef?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 458, 530, 104, [150, 62, 56, 15, 'name', 1]); });
   }
 
   /* ------------------------------------------------------------------ */

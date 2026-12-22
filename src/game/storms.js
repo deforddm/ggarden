@@ -377,14 +377,7 @@
     else flake(c, x, y, 11, '#5a8ac8');
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which storm?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
-        sign(c, K.id, 452, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 526, y + 1, 110);
-      }
-    }, [424, 84, 168, 266, '#2a2a3a', 508, 104, 508, 336]);
+    GG.dr.keyPanel(c, f, 'Which storm?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 452, 526, 110, [140, 48, 44, 15, 'name', 1]); }, [424, 84, 168, 266, '#2a2a3a', 508, 104, 508, 336]);
   }
 
   /* ------------------------------------------------------------------ */

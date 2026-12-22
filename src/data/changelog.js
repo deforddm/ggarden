@@ -14,13 +14,21 @@
    v1.176.1: and for the versions before 1.170.
    v1.189.1: and for the versions before 1.180.
    v1.192.1: and for the versions before 1.190, and those are written
-   short, as their version, a space and their title. */
+   short, as their version, a space and their title.
+   v1.201.1: and for the versions before 1.195. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.201.0';
+  GG.VERSION = '1.201.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.201.1', title: 'A smaller game, part thirty',
+      lines: [
+        'Six more tables now share the way their key panels are drawn, and three of the older places share how they show up in the garden.',
+        'And just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.190 to 1.194. Together that makes the one-file copy of the game about 5 KB smaller, with every table drawn just as before.'
+      ]
+    },
     {
       v: '1.201.0', title: 'First, second or third class lever?',
       lines: [
@@ -115,78 +123,18 @@
         'A new table in the garden: a posing figure, a little wooden figure with round joints, one arm up in the air.',
         'Each day three cards come up, like bending a knee, arm circles, leg circles, shaking your head or turning your palm up and down. Say whether a hinge, ball-and-socket or pivot joint does the moving, then watch the wooden figure make the move. There are questions to answer and facts for the notebook too.'
       ]
-    },
-    {
-      v: '1.194.1', title: 'A smaller game, part twenty-five',
-      lines: [
-        'Twenty-seven tables each drew their cards with the same twenty lines, and a hundred and two began with the same list of starting values. Each is now written once and shared.',
-        'That makes the one-file copy of the game about 26 KB smaller. Every table works, reads and looks just as before.'
-      ]
-    },
-    {
-      v: '1.194.0', title: 'Physical, chemical or biological weathering?',
-      lines: [
-        'A new table in the garden: a weathering rock, a grey boulder with a crack, a patch of moss and a rusty stain.',
-        'Each day three cards come up, like ice in a crack, Half Dome, limestone caves, a giant statue in acid rain, tree roots or a mole\u2019s tunnels. Say whether it is physical, chemical or biological weathering, then watch the rock break apart, change, or get pushed apart by living things.'
-      ]
-    },
-    {
-      v: '1.193.1', title: 'Smoother map cards',
-      lines: [
-        'The globe table and the ocean map drew the whole world map again, every continent and every line, many times a second while a card played.',
-        'Now the map is painted once and copied, and only the part that lights up is drawn each time. The globe cards take about a third as long to draw and the ocean cards about a third too, and they look just the same.'
-      ]
-    },
-    {
-      v: '1.193.0', title: 'Weather or climate?',
-      lines: [
-        'A new table in the garden: a little climate calendar, a calendar page on an easel with a sun and a rain cloud on it.',
-        'Each day three cards come up, like a rainstorm this afternoon, rain on one street but not the next, snowy Januaries year after year or an average over 30 years. Say whether it is weather or climate, then watch the time line: a day or so for weather, 30 years or more for climate.'
-      ]
-    },
-    {
-      v: '1.192.1', title: 'A smaller game, part twenty-four',
-      lines: [
-        'Just as for the older versions, the What\u2019s new card now keeps only the names of versions 1.180 to 1.189, and the names of all the older versions take up less room.',
-        'The one-file copy of the game also no longer writes each part\u2019s name above it. Together that makes it about 24 KB smaller. Everything works and reads just as before.'
-      ]
-    },
-    {
-      v: '1.192.0', title: 'Taproot, fibrous or aerial roots?',
-      lines: [
-        'A new table in the garden: a little root box, a clear box of soil with a sprout in it, so you can see its roots.',
-        'Each day three cards come up, like a dandelion, lawn grass, a corn stalk or a banyan tree. Say whether it has a taproot, fibrous roots or aerial roots, then watch the roots grow, down into the soil or out into the air.'
-      ]
-    },
-    {
-      v: '1.191.1', title: 'Smoother galaxy cards',
-      lines: [
-        'The galaxy cards at the star chart were the slowest of all the cards to draw, about four times slower than most, because every frame they drew more than a thousand tiny stars one by one, nearly half of them in the three little galaxies of the key.',
-        'Now the key\u2019s galaxies and the starry sky behind each card are painted once and copied, and the stars keep their own brightness more simply. Each frame takes about half as long, and the cards look just the same.'
-      ]
-    },
-    {
-      v: '1.191.0', title: 'Fold, block or volcanic mountain?',
-      lines: [
-        'A new table in the garden: a little mountain model, three snowy peaks on a stand.',
-        'Each day three cards come up, like the Himalayas, the Teton Range, the Great Basin or Mauna Kea. Say whether it is a fold, a block or a volcanic mountain, then look inside it: rock pushed into folds, a block lifted along a fault, or layers of lava over a pipe of magma.'
-      ]
-    },
-    {
-      v: '1.190.1', title: 'How to play, up to date',
-      lines: [
-        'How to play said nothing about the things to do near your house, your science notebook, the map or the list of things to do today.',
-        'Now it has two more rows: Find things out, about the things to do and the notebook, and Find your way, about the map and the list, where Go walks you straight there.'
-      ]
-    },
-    {
-      v: '1.190.0', title: 'Red, yellow or blue star?',
-      lines: [
-        'A new table in the garden: a little star lamp, a dark globe on a brass pole with a red, a yellow and a blue star in it.',
-        'Each day three cards come up, like Betelgeuse and Rigel in Orion, Proxima Centauri, the hottest stars or our own Sun. Say whether it is a red, a yellow or a blue star, then watch it glow in its own colour, and see that blue stars are the hottest and red ones the coolest.'
-      ]
     }
   ].concat([
+    '1.194.1 A smaller game, part twenty-five',
+    '1.194.0 Physical, chemical or biological weathering?',
+    '1.193.1 Smoother map cards',
+    '1.193.0 Weather or climate?',
+    '1.192.1 A smaller game, part twenty-four',
+    '1.192.0 Taproot, fibrous or aerial roots?',
+    '1.191.1 Smoother galaxy cards',
+    '1.191.0 Fold, block or volcanic mountain?',
+    '1.190.1 How to play, up to date',
+    '1.190.0 Red, yellow or blue star?',
     '1.189.1 A smaller game, part twenty-three',
     '1.189.0 Rain, snow, freezing rain or hail?',
     '1.188.1 A tidier notebook, part two',

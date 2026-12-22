@@ -282,14 +282,7 @@
   /* the key at the side: the four kinds, each with its own symbol, the one it is lit up */
   function sign(c, id, x, y) { c.lineCap = 'round'; front(c, [x - 20, y + 6, x + 20, y + 6], id, -1, 0.55); c.lineCap = 'butt'; }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which front?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
-        sign(c, K.id, 456, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 530, y + 1, 106);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'Which front?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 530, 106, [140, 48, 44, 15, 'short', 1]); });
   }
 
   /* ------------------------------------------------------------------ */

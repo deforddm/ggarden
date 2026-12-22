@@ -1,6 +1,56 @@
 # Guin's Garden: the history
 
-What each version before 1.190 brought, as the game's What's new card said it at the time. From 1.190 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.195 brought, as the game's What's new card said it at the time. From 1.195 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.194.1: A smaller game, part twenty-five
+
+- Twenty-seven tables each drew their cards with the same twenty lines, and a hundred and two began with the same list of starting values. Each is now written once and shared.
+- That makes the one-file copy of the game about 26 KB smaller. Every table works, reads and looks just as before.
+
+## 1.194.0: Physical, chemical or biological weathering?
+
+- A new table in the garden: a weathering rock, a grey boulder with a crack, a patch of moss and a rusty stain.
+- Each day three cards come up, like ice in a crack, Half Dome, limestone caves, a giant statue in acid rain, tree roots or a mole’s tunnels. Say whether it is physical, chemical or biological weathering, then watch the rock break apart, change, or get pushed apart by living things.
+
+## 1.193.1: Smoother map cards
+
+- The globe table and the ocean map drew the whole world map again, every continent and every line, many times a second while a card played.
+- Now the map is painted once and copied, and only the part that lights up is drawn each time. The globe cards take about a third as long to draw and the ocean cards about a third too, and they look just the same.
+
+## 1.193.0: Weather or climate?
+
+- A new table in the garden: a little climate calendar, a calendar page on an easel with a sun and a rain cloud on it.
+- Each day three cards come up, like a rainstorm this afternoon, rain on one street but not the next, snowy Januaries year after year or an average over 30 years. Say whether it is weather or climate, then watch the time line: a day or so for weather, 30 years or more for climate.
+
+## 1.192.1: A smaller game, part twenty-four
+
+- Just as for the older versions, the What’s new card now keeps only the names of versions 1.180 to 1.189, and the names of all the older versions take up less room.
+- The one-file copy of the game also no longer writes each part’s name above it. Together that makes it about 24 KB smaller. Everything works and reads just as before.
+
+## 1.192.0: Taproot, fibrous or aerial roots?
+
+- A new table in the garden: a little root box, a clear box of soil with a sprout in it, so you can see its roots.
+- Each day three cards come up, like a dandelion, lawn grass, a corn stalk or a banyan tree. Say whether it has a taproot, fibrous roots or aerial roots, then watch the roots grow, down into the soil or out into the air.
+
+## 1.191.1: Smoother galaxy cards
+
+- The galaxy cards at the star chart were the slowest of all the cards to draw, about four times slower than most, because every frame they drew more than a thousand tiny stars one by one, nearly half of them in the three little galaxies of the key.
+- Now the key’s galaxies and the starry sky behind each card are painted once and copied, and the stars keep their own brightness more simply. Each frame takes about half as long, and the cards look just the same.
+
+## 1.191.0: Fold, block or volcanic mountain?
+
+- A new table in the garden: a little mountain model, three snowy peaks on a stand.
+- Each day three cards come up, like the Himalayas, the Teton Range, the Great Basin or Mauna Kea. Say whether it is a fold, a block or a volcanic mountain, then look inside it: rock pushed into folds, a block lifted along a fault, or layers of lava over a pipe of magma.
+
+## 1.190.1: How to play, up to date
+
+- How to play said nothing about the things to do near your house, your science notebook, the map or the list of things to do today.
+- Now it has two more rows: Find things out, about the things to do and the notebook, and Find your way, about the map and the list, where Go walks you straight there.
+
+## 1.190.0: Red, yellow or blue star?
+
+- A new table in the garden: a little star lamp, a dark globe on a brass pole with a red, a yellow and a blue star in it.
+- Each day three cards come up, like Betelgeuse and Rigel in Orion, Proxima Centauri, the hottest stars or our own Sun. Say whether it is a red, a yellow or a blue star, then watch it glow in its own colour, and see that blue stars are the hottest and red ones the coolest.
 
 ## 1.189.1: A smaller game, part twenty-three
 

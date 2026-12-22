@@ -295,14 +295,7 @@
     else { c.fillStyle = GREY; c.fillRect(x - 20, y + 6, 40, 8); snowflake(c, x, y - 6, 8); c.fillStyle = '#7a8a9a'; circ(c, x, y - 6, 2); }
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which desert?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
-        sign(c, K.id, 456, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.short, 528, y + 1, 110);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'Which desert?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'short', 1]); });
   }
 
   /* ------------------------------------------------------------------ */

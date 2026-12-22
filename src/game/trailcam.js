@@ -294,14 +294,7 @@
     },
 
     /* ---------- in the world, sorted in with Guin ---------- */
-    collect: function (list, cam) {
-      var s = this.where();
-      if (!s || !cam) return;
-      var vw = GG.view.w, vh = GG.view.h;
-      if (s.x < cam.x - 40 || s.x > cam.x + vw + 40 || s.y < cam.y - 20 || s.y > cam.y + vh + 70) return;
-      this._entry.y = s.y;
-      list.push(this._entry);
-    },
+    collect: GG.collectFn(40, 20, 70, true),
     drawEntry: function (c, d, cam, t) {
       var s = this.where();
       if (s) this.drawPost(c, s.x - cam.x, s.y - cam.y, t || 0);

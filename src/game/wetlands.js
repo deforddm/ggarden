@@ -294,14 +294,7 @@
     else { sedge(c, x, y + 10, 20); arrow(c, x + 14, y + 14, x + 14, y - 6, '#3a8ac8'); }
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which wetland?', kindOf(C.k).secret, function (e) {
-      for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 140 + i * 48, on = K.id === C.k;
-        if (on) GG.dr.keyLit(c, e, 430, y - 22, 156, 44);
-        sign(c, K.id, 456, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.fillText(K.name, 528, y + 1, 110);
-      }
-    });
+    GG.dr.keyPanel(c, f, 'Which wetland?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 456, 528, 110, [140, 48, 44, 15, 'name', 1]); });
   }
 
   /* ------------------------------------------------------------------ */

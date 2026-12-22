@@ -3993,6 +3993,14 @@ checks something happens.
   ("Levers"), Energy Education ("Lever"), Body Physics ("Body Levers")
   and the University of Illinois Physics Van ("Levers"). Test:
   `tests20880/leverclass.js` (outside the repo).
+* **A smaller game, part thirty (v1.201.1)** - `src/core/util.js`:
+  `GG.dr.keyRows` takes an optional last argument (first row's middle,
+  row step, lit height, letter size, which name, name offset), so the
+  storm, wetland, reef, glacier, desert and front key panels share it;
+  `GG.collectFn` takes a fourth argument, true for the older places that
+  use `where()` (seed tower, winter plans, trail camera). What's new keeps
+  only the names of versions 1.190 to 1.194; their words are in
+  `HISTORY.md`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

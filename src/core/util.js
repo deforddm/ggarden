@@ -742,6 +742,7 @@
   /* v1.153.1: the little drawing helpers that most of the scripts had a
      copy of each. ell0 never lets a radius drop to 0 or below; ell draws
      what it is given (a negative radius is an error, as it was). */
+  var KEY_ROWS = [150, 62, 48, 16, 'short', 0];
   GG.dr = {
     ell: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); c.fill(); },
     ell0: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, Math.PI * 2); c.fill(); },
@@ -977,14 +978,18 @@
       c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
       c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
     },
-    keyRows: function (c, e, KINDS, k, icon, x, w, ix, tx, mw) {
+    /* v1.201.1: o, when given, is [first row's middle, row step, lit
+       height, letter size, which name, how far below the middle the name
+       sits]; six more tables' key panels use it */
+    keyRows: function (c, e, KINDS, k, icon, x, w, ix, tx, mw, o) {
+      o = o || KEY_ROWS;
       for (var i = 0; i < KINDS.length; i++) {
-        var K = KINDS[i], y = 150 + i * 62, on = K.id === k;
-        if (on) GG.dr.keyLit(c, e, x, y - 24, w, 48);
+        var K = KINDS[i], y = o[0] + i * o[1], on = K.id === k;
+        if (on) GG.dr.keyLit(c, e, x, y - o[2] / 2, w, o[2]);
         icon(c, K.id, ix, y);
         c.fillStyle = on ? '#3a2a10' : '#6a6458';
-        GG.dr.cfont(c, (on ? '800' : '700') + ' 16px Nunito, sans-serif');
-        c.fillText(K.short, tx, y, mw);
+        GG.dr.cfont(c, (on ? '800' : '700') + ' ' + o[3] + 'px Nunito, sans-serif');
+        c.fillText(K[o[4]], tx, y + o[5], mw);
       }
     }
   };
@@ -1027,21 +1032,22 @@
   /* v1.200.1: the parts that the older tables each wrote out for
      themselves, now made here from each table's own numbers: which tables
      in sight go on the garden's drawing list (collectFn: how far past the
-     sides, the top and the bottom of the screen a table still counts),
+     sides, the top and the bottom of the screen a table still counts,
+     and, from v1.201.1, true for the older places that use where()),
      the table in the garden with its glint while something waits there
      (entryFn: the picture's place and size, then where the glint sits),
      the card's frame loop (loopFn: 0 draws, 1 ticks and draws, 2 only
      ticks) and the answer to the day's question (answerFn: the name of the
      list of wrong tries). placeName is the name of a place on the leaf
      compass, for Today, the notebook and the quiz */
-  GG.collectFn = function (mx, top, bot) {
+  GG.collectFn = function (mx, top, bot, where) {
     return function (list, cam) {
-      var s = this.spot();
+      var s = where ? this.where() : this.spot();
       if (!s || !cam) return;
       var vw = GG.view.w, vh = GG.view.h;
       if (s.x < cam.x - mx || s.x > cam.x + vw + mx || s.y < cam.y - top || s.y > cam.y + vh + bot) return;
       this._entry.y = s.y;
-      var U = this._under;
+      var U = !where && this._under;
       if (U && U.size) {
         var j = 0;
         for (var i = 0; i < list.length; i++) { var e = list[i]; if (!(e.p && U.has(e.p))) list[j++] = e; }
