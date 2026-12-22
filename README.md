@@ -4598,6 +4598,24 @@ checks something happens.
   and the Tree Book's western hemlock and subalpine fir notes (14 px
   before the seed picture's own scale, with the fir's two notes moved
   apart, `leafart.js`).
+* **Bilateral, radial or asymmetrical? (v1.224.0)** -
+  `src/game/symmetry.js` (`GG.Symmetry`, key `symmetry`, prefix `ym`),
+  table slot 151 (pass 7). Twelve cards, four of each: bilateral (a
+  butterfly, a ladybird, a frog, your own body), radial (a jellyfish, a
+  sea anemone, a sea star, a sand dollar) and asymmetrical (tube, finger,
+  encrusting and bath sponges); each day three, never all one answer.
+  Each animal is drawn round 0, 0 by its own painter in `ART` (the
+  bilateral ones draw their left side and flip it with `both`, the radial
+  ones turn one part round with `turn`); on the left it stands where it
+  lives, on the right on a dark board, both painted once with
+  `GG.dr.still`. Once she answers the board draws one dashed line down
+  the middle with a fold arrow and both halves tinted alike, every line
+  of symmetry of the radial animal one by one (`LINES`), or a line that
+  turns half a turn and a cross. Eight questions, one a day, and twelve
+  facts in the notebook under Animals. Facts from OpenStax Biology 2e
+  27.2, 28.1, 28.2 and 28.7, NOAA Ocean Service "What is a sponge?" and
+  the US EPA ReefLink page on tube, barrel and finger sponges. Test:
+  `tests21360/symmetry.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

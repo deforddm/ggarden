@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.223.1';
+  GG.VERSION = '1.224.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.224.0', title: 'Bilateral, radial or asymmetrical?',
+      lines: [
+        'A new table in the garden: a symmetry board, with an animal where it lives on one side, and the same animal on a dark board on the other.',
+        'Each day three cards come up, like a butterfly, a ladybird, your own body, a jellyfish, a sea star, a sand dollar or a sponge on a reef. Say whether its body has bilateral, radial or no symmetry. Then the board shows it: one line down the middle with two matching halves, lines all round the middle, or a line that turns all the way round and never finds two halves that match.',
+        'There is a question a day after the cards, and twelve facts in the notebook under Animals, from OpenStax Biology, NOAA and a US EPA reef guide.'
+      ]
+    },
     {
       v: '1.223.1', title: 'Bigger words, part nine',
       lines: [
