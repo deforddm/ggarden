@@ -535,16 +535,50 @@
     return null;
   };
   var tsMemo = null;   // v1.132.1: see tableSpot
+  /* v1.181.1: where the tables before one stood (rounded, as before), kept
+     as plain numbers, two to a table (a table with no place yet is NONE) */
+  var NONE = -1e15;
+  function keepSpots(olds) {
+    var K = new Float64Array(olds.length * 2);
+    for (var i = 0; i < olds.length; i++) { var o = olds[i]; K[2 * i] = o ? Math.round(o.x) : NONE; K[2 * i + 1] = o ? Math.round(o.y) : NONE; }
+    return K;
+  }
+  function sameSpots(K, olds) {
+    if (!K || K.length !== olds.length * 2) return false;
+    for (var i = 0; i < olds.length; i++) {
+      var o = olds[i];
+      if (o ? (K[2 * i] !== Math.round(o.x) || K[2 * i + 1] !== Math.round(o.y)) : K[2 * i] !== NONE) return false;
+    }
+    return true;
+  }
+  /* the same, with the places before the one before it (PK) and its own (o) */
+  function sameAfter(K, PK, o) {
+    var m = PK.length;
+    if (!K || K.length !== m + 2 || K[m] !== Math.round(o.x) || K[m + 1] !== Math.round(o.y)) return false;
+    for (var i = 0; i < m; i++) if (K[i] !== PK[i]) return false;
+    return true;
+  }
   GG.tableSpot = function (Tb, n, fbx, fby, all, underToo, wide) {
     var W = GG.World, H = W && W.HOUSE;
     if (!W || !H || !W.props || !Tb.spotReady()) return null;
     var stamp = GG.stationStamp(n);
     if (Tb._spotProps === W.props && Tb._spot !== undefined && Tb._spotStamp === stamp) return Tb._spot;
     var L = GG.STATIONS, olds = [], i;
+    /* v1.181.1: whether the tables before it still stand where they did
+       when it last looked. The one just before it has looked (or kept its
+       place) a moment ago itself, and knows where all the ones before it
+       stand; so that and its own place are all this one needs, instead of
+       asking every table before it again (with a hundred tables, each table
+       asked a hundred others whenever any became ready: five thousand
+       questions at a time). Only when that one has no list of its own (the
+       first few tables find their places their own way), or has no place
+       yet, are they all asked, as before. The same answer, just sooner */
+    var P = n > 0 ? GG[L[n - 1]] : null, ps = P && P.spot ? P.spot() : null, PK = P && P._spotOlds;
+    if (ps && PK && PK.length === 2 * (n - 1) && P._spotProps === W.props && Tb._spotProps === W.props && Tb._spot !== undefined && sameAfter(Tb._spotOlds, PK, ps)) { Tb._spotStamp = GG.stationStamp(n); return Tb._spot; }
     for (i = 0; i < n; i++) { var O = GG[L[i]]; olds.push(O && O.spot ? O.spot() : null); }
-    var at = function (o) { return o ? Math.round(o.x) + ',' + Math.round(o.y) : ''; };
-    var key = olds.map(at).join('|');
-    if (Tb._spotProps === W.props && Tb._spot !== undefined && Tb._spotKey === key) { Tb._spotStamp = GG.stationStamp(n); return Tb._spot; }
+    /* and they are compared one by one with where they stood, instead of
+       all their places being written out as one long line of text */
+    if (Tb._spotProps === W.props && Tb._spot !== undefined && sameSpots(Tb._spotOlds, olds)) { Tb._spotStamp = GG.stationStamp(n); return Tb._spot; }
     var S = (GG.Yard && GG.Yard.SLOTS) || [], others = [];
     var add = function (o, r) { if (o) others.push([o.x, o.y, r * TB_FAR]); };
     add(GG.SnowDepth && GG.SnowDepth.where ? GG.SnowDepth.where() : null, 320);
@@ -691,7 +725,7 @@
       }
     }
     tsMemo = { props: W.props, KN: KN, hx: H.x, hy: H.y, fixed: fixed, n: n, olds: olds.map(function (o) { return o ? { x: o.x, y: o.y } : null; }), at: AT };
-    Tb._spotProps = W.props; Tb._spotKey = key;
+    Tb._spotProps = W.props; Tb._spotOlds = keepSpots(olds);
     Tb._spot = found || { x: H.x + fbx, y: H.y + fby };
     GG.spotRuns++; Tb._spotStamp = GG.stationStamp(n);
     Tb._fallback = !found;

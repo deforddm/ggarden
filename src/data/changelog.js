@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.181.0';
+  GG.VERSION = '1.181.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.181.1', title: 'Quicker to check where the tables stand',
+      lines: [
+        'Each table keeps clear of all the tables before it. Whenever any of them became ready, every table used to check every table before it again, which with more than a hundred tables meant over five thousand checks in one go. Now each table only asks the table just before it, which already knows where all the earlier ones stand.',
+        'Working out where the tables go on the title takes about a third less time, and checking them all again after a change is about ten times quicker. Every table stands exactly where it did.'
+      ]
+    },
     {
       v: '1.181.0', title: 'Which kind of plate boundary?',
       lines: [

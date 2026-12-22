@@ -3503,6 +3503,19 @@ checks something happens.
   Geological Survey's "This Dynamic Earth" ("Understanding plate
   motions") and the National Park Service's "Transform Plate Boundaries".
   Test: `tests20480/plateedges.js` (outside the repo).
+* **Quicker to check where the tables stand (v1.181.1)** - `src/core/util.js`
+  `GG.tableSpot`: a table whose stamp has changed asks only the table just
+  before it for its place (`P.spot()`), and compares its own list of the
+  earlier tables' places (`_spotOlds`, two rounded numbers a table, kept by
+  `keepSpots`) with that table's list and place (`sameAfter`). Only when the
+  table before it has no such list (the first tables, with their own
+  finders) or no place yet does it ask every earlier table, as before, and
+  compare (`sameSpots`); the long joined text key is gone. Title finds
+  about 330 ms to 210 ms (test harness), all tables' places asked again
+  after a change 3.2 ms to 0.3 ms. Test: `tests20490/spotchain.js` (outside
+  the repo): the same places at every step for four seeds, with Play at
+  once or after the title, and a table that moves still moves the ones
+  after it.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
