@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.181.1';
+  GG.VERSION = '1.182.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.182.0', title: 'Which kind of metamorphosis?',
+      lines: [
+        'A new table in the garden: a little board with pictures of an insect growing up.',
+        'Each day three cards come up, like a butterfly, a ladybird, a grasshopper or a dragonfly whose young live under water. Say whether it grows up by complete metamorphosis (egg, larva, pupa, adult) or incomplete metamorphosis (egg, nymph, adult), then watch its stages come up one after another.'
+      ]
+    },
     {
       v: '1.181.1', title: 'Quicker to check where the tables stand',
       lines: [

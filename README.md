@@ -3516,6 +3516,23 @@ checks something happens.
   the repo): the same places at every step for four seeds, with Play at
   once or after the title, and a table that moves still moves the ones
   after it.
+* **Which kind of metamorphosis? (v1.182.0)** - `src/game/metamorph.js`
+  (`GG.Metamorph`, on `GG.pickTable`, save key and card `metamorph`, ids
+  `mm-`): a board of an insect growing up in the garden's 109th table
+  slot. Twelve cards, six each for complete metamorphosis (butterfly,
+  ladybird, honeybee, ant, house fly, a young insect resting in a case) and
+  incomplete metamorphosis (grasshopper, dragonfly, cricket, praying
+  mantis, earwig, a life with only three stages); each day three, never
+  all one answer. Two buttons. Before answering, the game's own picture of
+  the adult (`GG.BugArt`); after, its stages in a row (`stages`: `eggs`,
+  `larva`, `pupa`, `nymph` drawn for each kind of young), with arrows and
+  a dashed line back round to the egg. Eight questions, one a day, and
+  nine facts in the notebook under Animals. Facts from the Illinois
+  Natural History Survey ("Metamorphosis"), the University of Nebraska
+  ("Insects with complete metamorphosis"), Ask a Biologist ("Complete
+  metamorphosis", "Incomplete metamorphosis") and the Australian Museum
+  ("Metamorphosis: a remarkable change"). Test: `tests20500/metamorph.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
