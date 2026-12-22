@@ -4434,6 +4434,27 @@ checks something happens.
   an object made earlier keep their own). Every table's cards for days 1
   to 90, its garden picture, label, prompts, place and card questions
   are the same on 1.218.0 and 1.218.1. About 5 KB smaller.
+* **Shield, composite or cinder cone? (v1.219.0)** -
+  `src/game/volcanotypes.js` (`GG.VolcanoTypes`, key `volcanotypes`,
+  prefix `vt`), the garden's 146th table slot. Twelve cards, four for
+  each kind: shield volcanoes (shaped like a shield, very runny lava,
+  lava tubes, the biggest of all), composite volcanoes (Mount Fuji, many
+  eruptions, gentle or violent, lava, ash and rock) and cinder cones (the
+  simplest kind, Paricutin born on a farm, just one eruption, a bowl on
+  top); each day three, never all one answer. Three volcanoes stand side
+  by side (painted once with `GG.dr.still`); once she answers the right
+  one glows and erupts its own way: lava running far down the shield,
+  an ash cloud over the composite volcano, cinders falling round the
+  cone. Eight questions, one a day, and ten facts in the notebook under
+  Rocks and the land. Facts from the US Geological Survey ("Principal
+  Types of Volcanoes") and the US National Park Service ("Cinder Cones",
+  "Composite Volcanoes", "Shield Volcanoes"). Every spot out to 4400 px
+  already had a table, so `GG.tableSpot` has a sixth pass (`all` 6): the
+  same kinds of ground as pass 5, on `GG.rimRing()` (4400 to 5400 px,
+  which only the far west of the world reaches); its answers are kept as
+  `farW6` and worked out ahead by `GG.warmSpots` like the other rings.
+  The tables before it pass 5 and stand just where they did. Test:
+  `tests21260/volcanotypes.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

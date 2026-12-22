@@ -287,7 +287,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds', 'WhereLive', 'Living', 'Scales', 'Nature', 'DayNight', 'Materials', 'Brightness', 'HeartRate', 'LifeWheel', 'SeedTravel', 'PushPull', 'Inherit', 'NewPlants', 'RockTypes', 'BloodTrip', 'LightSource', 'ForceKind', 'FlowerDye', 'ShapeChange', 'Cycles', 'Appliances', 'SeasonSigns', 'Muscles', 'Adapt', 'Erosion', 'Gauges', 'PlantGroups', 'Volcano', 'Senses', 'River', 'Machines', 'Awake', 'StateChange', 'Renew', 'EarthLayers', 'SkyBodies', 'Bridges', 'OceanZones', 'Orchestra', 'Continents', 'Organs', 'EarthWater', 'Energy', 'SkyLayers', 'Oceans', 'HeatMove', 'Storms', 'RainLayers', 'Wetlands', 'Reefs', 'Glaciers', 'Deserts', 'Fronts', 'SoilLayers', 'PlateEdges', 'Metamorph', 'Eclipses', 'MoonPhases', 'Hardness', 'Pollinate', 'Tides', 'Galaxies', 'Precip', 'StarColours', 'Mountains', 'Roots', 'Climate', 'Weathering', 'Joints', 'Meteors', 'Biomes', 'QuakeWaves', 'SeaMoves', 'BugParts', 'LeverClass', 'BrainParts', 'SunLayers', 'AnimalColours', 'SeriesParallel', 'BloodCells', 'LeafTypes', 'MoonFeatures', 'SkinLayers', 'LightPaths', 'PlantLives', 'CellKinds', 'Matter', 'EnergyStores', 'BoneShapes', 'SoundMedia', 'EyeParts', 'EarParts'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds', 'WhereLive', 'Living', 'Scales', 'Nature', 'DayNight', 'Materials', 'Brightness', 'HeartRate', 'LifeWheel', 'SeedTravel', 'PushPull', 'Inherit', 'NewPlants', 'RockTypes', 'BloodTrip', 'LightSource', 'ForceKind', 'FlowerDye', 'ShapeChange', 'Cycles', 'Appliances', 'SeasonSigns', 'Muscles', 'Adapt', 'Erosion', 'Gauges', 'PlantGroups', 'Volcano', 'Senses', 'River', 'Machines', 'Awake', 'StateChange', 'Renew', 'EarthLayers', 'SkyBodies', 'Bridges', 'OceanZones', 'Orchestra', 'Continents', 'Organs', 'EarthWater', 'Energy', 'SkyLayers', 'Oceans', 'HeatMove', 'Storms', 'RainLayers', 'Wetlands', 'Reefs', 'Glaciers', 'Deserts', 'Fronts', 'SoilLayers', 'PlateEdges', 'Metamorph', 'Eclipses', 'MoonPhases', 'Hardness', 'Pollinate', 'Tides', 'Galaxies', 'Precip', 'StarColours', 'Mountains', 'Roots', 'Climate', 'Weathering', 'Joints', 'Meteors', 'Biomes', 'QuakeWaves', 'SeaMoves', 'BugParts', 'LeverClass', 'BrainParts', 'SunLayers', 'AnimalColours', 'SeriesParallel', 'BloodCells', 'LeafTypes', 'MoonFeatures', 'SkinLayers', 'LightPaths', 'PlantLives', 'CellKinds', 'Matter', 'EnergyStores', 'BoneShapes', 'SoundMedia', 'EyeParts', 'EarParts', 'VolcanoTypes'];
   /* v1.114.1: the first of the things to do near the house (in the order
      they came) that a tap at x, y lands on, or null */
   GG.tableTapped = function (x, y) {
@@ -456,7 +456,7 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a'];   // (v1.146.0) and farW4, see GG.edgeRing
+  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing
   /* v1.157.1: and farW5a, the farther ring again with the badlands, the
      desert, the savanna, the tundra and the mountains allowed too, where the
      newest tables (from the weather station on) stand. Those used to work
@@ -501,13 +501,13 @@
     var gbv = function () { return bv; };
     while (st.job < WARM_JOBS.length) {
       var kind = WARM_JOBS[st.job], L = KN[kind] || (KN[kind] = []), still = null;
-      var five = kind === 'farW5a', far = five || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
+      var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
          made in a moment of their own, before its first answers */
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
-      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : far ? GG.fartherRing() : GG.farRing();
-      var okb = five ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
+      var R = kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
+      var okb = five || six ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
       if (!hadRing) { st.ring = st.job; return true; }
       if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, okb); return true; }
       var lo = 0, hi = R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;
@@ -742,6 +742,24 @@
         }
         AT[nm5] = found ? q5 - 1 : Math.max(q5, from(nm5));
       }
+    }
+    /* (v1.219.0) all 6: by the hundred and forty-sixth table every spot out
+       to 4400 px is taken, so on out to 5400 px (GG.rimRing), with the same
+       kinds of ground as all 5. Only the far west of the world reaches that
+       far. The tables before this pass 5 and never look here, so they stay
+       just where they were */
+    if (!found && all >= 6 && wide) {
+      var still6 = GG.spotStillFn(W, wide, TB_OKB5), RG6 = GG.rimRing(), L6 = KN.farW6 || (KN.farW6 = []);
+      for (var q6 = from('farW6'); q6 < RG6.n && !found; q6++) {
+        var vx = H.x + RG6.dx[q6], vy = H.y + RG6.dy[q6];
+        if (L6[q6] === null) continue;
+        if (vx < 240 || vy < 240 || vx > W.W - 240 || vy > W.H - 240) { L6[q6] = null; continue; }
+        if (!GG.clearOf(others, vx, vy)) continue;
+        var un7 = L6[q6];
+        if (un7 === undefined) un7 = L6[q6] = still6(vx, vy, function () { return W.biomeAt(vx, vy); });
+        if (un7) { found = { x: vx, y: vy }; under = un7; }
+      }
+      AT.farW6 = found ? q6 - 1 : Math.max(q6, from('farW6'));
     }
     tsMemo = { props: W.props, KN: KN, hx: H.x, hy: H.y, fixed: fixed, n: n, olds: olds.map(function (o) { return o ? { x: o.x, y: o.y } : null; }), at: AT };
     Tb._spotProps = W.props; Tb._spotOlds = keepSpots(olds);
@@ -1638,6 +1656,13 @@
   GG.edgeRing = function () {
     if (!FARR4) FARR4 = gridRing(3400, 4400);
     return FARR4;
+  };
+  /* v1.219.0: and from 4400 to 5400 px, which only the far west of the
+     world reaches */
+  var FARR5 = null;
+  GG.rimRing = function () {
+    if (!FARR5) FARR5 = gridRing(4400, 5400);
+    return FARR5;
   };
   GG.spotSharedLists = function (W) {
     var Y = GG.Yard, yn = Y && Y.list ? Y.list.length : 0, c = W._spotShared;

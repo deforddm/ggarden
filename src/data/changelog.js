@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.218.1';
+  GG.VERSION = '1.219.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.219.0', title: 'Shield, composite or cinder cone?',
+      lines: [
+        'A new table in the garden: a volcano board, with three kinds of volcano side by side, a broad, low shield volcano, a tall, steep composite volcano and a small cinder cone.',
+        'Each day three cards come up, like Mount Fuji, a volcano that grew on a farm, the biggest volcanoes on Earth or a volcano that erupts just once. Say which kind it is. Then that volcano lights up and erupts in its own way.',
+        'There is a question a day after the cards, and ten facts in the notebook under Rocks and the land, from the US Geological Survey and the US National Park Service.'
+      ]
+    },
     {
       v: '1.218.1', title: 'A smaller game, part thirty-nine',
       lines: [
