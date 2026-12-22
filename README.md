@@ -4102,6 +4102,26 @@ checks something happens.
   visiting every table, the ice art moulds by design), and the garden's
   own picture caches each keep to their limits (`SPR_PX`,
   `STAMP_PX_MAX`, `CROP_PX_MAX`).
+* **Red cell, white cell or platelet? (v1.206.0)** -
+  `src/game/bloodcells.js` (`GG.BloodCells`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `bloodcells`, ids `bc-`):
+  a blood cell model in the garden's 133rd table slot. Twelve cards, four
+  for each kind: red cells (carrying oxygen, making blood red, a dented
+  disc, carbon dioxide back to the lungs), white cells (fighting germs,
+  making antibodies, more when ill, through the vessel walls) and
+  platelets (a plug at a cut, bits of cells, the smallest, about nine
+  days); each day three, never all one answer. The card's picture is on
+  the left; on the right a round magnified view of a blood vessel (its
+  still parts painted once into `GG.cardStore('screen-bloodcells')`)
+  has cells flowing along it, and once she answers that kind lights up:
+  bubbles of oxygen or carbon dioxide on the red cells, a germ fading
+  beside a white cell, or platelets clumping in a gap in the wall. Eight
+  questions, one a day, and twelve facts in the notebook under Your body.
+  Facts from Nemours KidsHealth ("Blood"), the MSD Manual ("Components
+  of Blood"), Johns Hopkins Medicine ("Facts About Blood"), the American
+  Society of Hematology ("Blood Basics") and the American Red Cross
+  ("Blood Components").
+  Test: `tests21000/bloodcells.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

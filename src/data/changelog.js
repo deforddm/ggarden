@@ -20,9 +20,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.205.1';
+  GG.VERSION = '1.206.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.206.0', title: 'Red cell, white cell or platelet?',
+      lines: [
+        'A new table in the garden: a blood cell model, with a big red disc, a white ball and a few tiny purple bits.',
+        'Each day three cards come up, like carrying oxygen, fighting germs, making antibodies or making a plug at a cut. Say whether red blood cells, white blood cells or platelets do it. Then, in a round magnified view of a blood vessel, that kind lights up and does its job.',
+        'There is a question a day after the cards, and twelve facts in the notebook under Your body, from KidsHealth, the MSD Manual, Johns Hopkins Medicine, the American Society of Hematology and the American Red Cross.'
+      ]
+    },
     {
       v: '1.205.1', title: 'A smaller game, part thirty-one',
       lines: [
