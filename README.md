@@ -3826,6 +3826,20 @@ checks something happens.
   `_ticks`, the spot fields, `_entry` with the table's key) where it
   leaves them out, so 102 tables drop that line. The one-file copy goes
   from 4.581 to 4.555 MB.
+* **Hinge, ball-and-socket or pivot joint? (v1.195.0)** -
+  `src/game/joints.js` (`GG.Joints`, on `GG.pickTable` with its usual
+  answers and buttons, save key and card `joints`, ids `jt-`): a posing
+  figure in the garden's 122nd table slot. Twelve cards, four each for
+  hinge joints (bending an elbow or a knee, straightening an arm or a
+  leg), ball-and-socket joints (arm circles, reaching up high, leg
+  circles, swinging a leg out) and pivot joints (shaking your head,
+  looking left and right, palm up and palm down, flipping a hand over);
+  each day three, never all one answer. Once she answers, a wooden
+  figure makes the move with that joint lit up. Eight questions, one a
+  day, and ten facts in the notebook under Animals. Facts from NIAMS
+  (National Institutes of Health, "Health Lesson: Learning About
+  Joints") and Lumen Learning's "Joints and Skeletal Movement" (from
+  OpenStax Biology). Test: `tests20760/joints.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

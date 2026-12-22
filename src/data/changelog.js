@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.194.1';
+  GG.VERSION = '1.195.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.195.0', title: 'Hinge, ball-and-socket or pivot joint?',
+      lines: [
+        'A new table in the garden: a posing figure, a little wooden figure with round joints, one arm up in the air.',
+        'Each day three cards come up, like bending a knee, arm circles, leg circles, shaking your head or turning your palm up and down. Say whether a hinge, ball-and-socket or pivot joint does the moving, then watch the wooden figure make the move. There are questions to answer and facts for the notebook too.'
+      ]
+    },
     {
       v: '1.194.1', title: 'A smaller game, part twenty-five',
       lines: [
