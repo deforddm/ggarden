@@ -18,9 +18,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.198.1';
+  GG.VERSION = '1.199.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.199.0', title: 'Wave, tide or current?',
+      lines: [
+        'A new table in the garden: a wave tank, a little glass box of sea with a wave curling along the top and a toy duck bobbing on it.',
+        'Each day three cards come up, like ripples made by the wind, a bobbing toy duck, a tsunami, the pull of the Moon, the tidal range, the Gulf Stream or a rip current. Say whether it is a wave, a tide or a current, and the picture shows the water moving.',
+        'There is a question a day after the cards, and twelve facts about moving water in the notebook under Rivers and oceans. The facts come from NOAA, the US ocean and weather agency.'
+      ]
+    },
     {
       v: '1.198.1', title: 'A smaller game, part twenty-eight',
       lines: [

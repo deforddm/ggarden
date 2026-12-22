@@ -3924,6 +3924,22 @@ checks something happens.
   4.551 MB. Test: `tests20830/fonts.js` (outside the repo), which checks
   every kept glyph at five weights and sets every game string with
   HarfBuzz in both fonts.
+* **Wave, tide or current? (v1.199.0)** - `src/game/seamoves.js`
+  (`GG.SeaMoves`, on `GG.pickTable` with its usual answers and buttons,
+  save key and card `seamoves`, ids `wv-`): a wave tank in the garden's
+  126th table slot. Twelve cards, four each for waves (made by the wind, a
+  bobbing toy duck, surf on the beach, a tsunami), tides (twice a day,
+  pulled by the Moon, the tidal range, always on time) and currents (the
+  Gulf Stream, a rip current, thousands of miles, cold, salty and slow);
+  each day three, never all one answer. The pictures are side views of
+  the sea and beach with a tide post, a tide chart, and views from above
+  of the Atlantic, a rip current and an ocean loop; once she answers, the
+  water moves. Eight questions, one a day, and twelve facts in the
+  notebook under Rivers and oceans. Facts from NOAA (National Ocean
+  Service: "Why does the ocean have waves?", "What's the difference
+  between a tide and a current?", "What is a current?", "How many high
+  tides are there per day?", Tides and Water Levels; JetStream: "Waves",
+  "Rip Currents"). Test: `tests20840/seamoves.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
