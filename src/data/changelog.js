@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.217.1';
+  GG.VERSION = '1.218.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.218.0', title: 'Outer, middle or inner ear?',
+      lines: [
+        'A new table in the garden: an ear model, with an ear cut open from the side, from the flap you can see to the snail-shaped cochlea deep inside.',
+        'Each day three cards come up, like earwax, three tiny bones, the smallest bone in your body or the tubes that help you balance. Say where it is: the outer ear, the middle ear or the inner ear. Then that part of the ear glows and a sound runs through it.',
+        'There is a question a day after the cards, and ten facts in the notebook under Your body, from the US National Institute on Deafness and Other Communication Disorders and KidsHealth.'
+      ]
+    },
     {
       v: '1.217.1', title: 'A smaller game, part thirty-eight',
       lines: [

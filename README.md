@@ -4408,6 +4408,23 @@ checks something happens.
   a panel of its own, keeps its own. `src/data/changelog.js` keeps only
   the version and title of 1.215 and 1.216; their words moved to the top
   of `HISTORY.md`.
+* **Outer, middle or inner ear? (v1.218.0)** -
+  `src/game/earparts.js` (`GG.EarParts`, key `earparts`, prefix `ea`),
+  the garden's 145th table slot. Twelve cards, four for each part: the
+  outer ear (the flap you see, catching sounds, the ear canal, earwax),
+  the middle ear (three tiny bones, making the vibrations bigger, the
+  stapes, the malleus) and the inner ear (the snail-shaped cochlea, hair
+  cells, the balance tubes, sloshing fluid); each day three, never all
+  one answer. An ear cut open from the side (painted once with
+  `GG.dr.still`); once she answers that part glows, the card's own part
+  most, while dots run in along the canal, over the bones, round the
+  cochlea and along the nerve (round the balance tubes for those two
+  cards). The eardrum is drawn but never lit, as the two sources place it
+  between the outer and middle ear. Eight questions, one a day, and ten
+  facts in the notebook under Your body. Facts from the National
+  Institute on Deafness and Other Communication Disorders ("How Do We
+  Hear?") and Nemours KidsHealth ("Your Ears"). Test:
+  `tests21240/earparts.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
