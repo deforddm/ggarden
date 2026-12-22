@@ -1758,8 +1758,12 @@
        and to 4500 px, for the ring at the edge of the world (GG.edgeRing,
        out to 4400 px), whose tables nearest that line could not see a
        bush or a moss mound just past it. A spot nearer in only ever asks
-       about props within 110 px of it, so it sees just what it saw before */
-    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 4500 : wide ? 2040 : 1400;
+       about props within 110 px of it, so it sees just what it saw before;
+       (v1.221.1) and to 5500 px, the whole world, for the ring past that
+       (GG.rimRing, out to 5400 px), whose table at the western edge stood
+       on a soil crust and a clump of grass just past 4500 px it could not
+       see */
+    var c = wide === 2 ? W._houseBinsW2 : wide ? W._houseBinsW : W._houseBins, far = wide === 2 ? 5500 : wide ? 2040 : 1400;
     if (c && c.props === W.props && c.n === W.props.length) return c.bins;
     var H = W.HOUSE, BS = 80, bins = new Map(), P = W.props, abs = Math.abs, floor = Math.floor;
     for (var i = 0; i < P.length; i++) {

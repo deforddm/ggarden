@@ -4526,6 +4526,17 @@ checks something happens.
   Physics Volume 3 2.1 to 2.2, and 49 CFR 571.111 (via Cornell's Legal
   Information Institute). Test: `tests21300/mirrorkinds.js` (outside the
   repo).
+* **Clear ground at the edge of the world (v1.221.1)** - the wide 2
+  bins of `GG.houseBins` (the props a table's spot is checked against in
+  passes 4 to 7 of `GG.tableSpot`) held only props within 4500 px of the
+  house, but `GG.rimRing()` (pass 6) reaches 5400 px, so the volcano
+  board's spot at -4480,-320 (world x 240) passed with a soil crust and
+  a bunchgrass clump just past the line (`tests19132/widebins.js`, in
+  the full checks on 1.220.0). They now reach 5500 px, the whole world.
+  A spot nearer in still sees just what it saw before: every older
+  tables keep their places (`/tmp/spotdump2.js`); the volcano board
+  moves to -4300,1400 (savanna), the fingerprint board to -4380,-1140
+  and the mirror board to -4360,-1380 (both badlands).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

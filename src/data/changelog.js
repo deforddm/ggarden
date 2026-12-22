@@ -25,9 +25,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.221.0';
+  GG.VERSION = '1.221.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.221.1', title: 'Clear ground at the edge of the world',
+      lines: [
+        'The search for a new table\u2019s spot now looks at the plants all the way to the edge of the world. Before, the volcano board would have stood on a soil crust and a clump of grass at the far western edge.',
+        'Now it stands on clear savanna ground to the south-west, and the fingerprint and mirror boards each move along one spot. Every other table stays just where it is.'
+      ]
+    },
     {
       v: '1.221.0', title: 'Flat, concave or convex mirror?',
       lines: [
