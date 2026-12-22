@@ -3729,6 +3729,26 @@ checks something happens.
   the science notebook) and Find your way (the Garden Menu's map and its
   list of things to do today, whose Go button walks her there). Test:
   `tests20670/howto.js` (outside the repo).
+* **Fold, block or volcanic mountain? (v1.191.0)** - `src/game/mountains.js`
+  (`GG.Mountains`, on `GG.pickTable` with its usual answers and
+  buttons, save key and card `mountains`, ids `mn-`): a mountain model in
+  the garden's 118th table slot. Twelve cards, four each for fold
+  mountains (the Himalayas, Mount Everest, the Alps, the Appalachians),
+  block mountains (the Teton Range, big earthquakes on the Teton Fault,
+  the Great Basin ranges, blocks like books on a shelf) and volcanic
+  mountains (Mauna Kea, Mauna Loa, the Hawaiian Islands, a chain over a
+  sinking plate); each day three, never all one answer. Three buttons.
+  The land is drawn plain until she answers, then opens to show its
+  inside: bent rock layers with arrows pushing in, flat layers broken
+  along a dashed fault with one side lifted, or lava layers over a pipe
+  of magma. Eight questions, one a day, and ten facts in the notebook
+  under Rocks and the land. Facts from National Geographic Education
+  ("Fold Mountain"), the USGS ("This Dynamic Earth: The Himalayas",
+  "Young mountains, old rocks", "How big are Hawaiian volcanoes?"), NOAA
+  ("What is the highest point on Earth?") and the National Park Service
+  ("Mountain Building", "Tectonic Landforms and Mountain Building",
+  "Teton Fault", Great Basin "Mountains", "Shield Volcanoes"). Test:
+  `tests20680/mountains.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -16,9 +16,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.190.1';
+  GG.VERSION = '1.191.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.191.0', title: 'Fold, block or volcanic mountain?',
+      lines: [
+        'A new table in the garden: a little mountain model, three snowy peaks on a stand.',
+        'Each day three cards come up, like the Himalayas, the Teton Range, the Great Basin or Mauna Kea. Say whether it is a fold, a block or a volcanic mountain, then look inside it: rock pushed into folds, a block lifted along a fault, or layers of lava over a pipe of magma.'
+      ]
+    },
     {
       v: '1.190.1', title: 'How to play, up to date',
       lines: [
