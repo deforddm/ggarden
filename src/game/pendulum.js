@@ -45,6 +45,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -115,8 +116,6 @@
     'Try it: tie a small weight to a piece of string, count its swings for 15 seconds, then try again with the string half as long.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   var guessOf = GG.dr.finder(GUESS);
   /* seconds for one swing there and back on the card: from the length, and a little more for a wider swing */
   function period(P) { return T60 * Math.sqrt(P.len / 60) * (1 + P.amp * P.amp / 16); }
@@ -263,6 +262,7 @@
       if (fl && !fl.children.length) GG.PENDULUM_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('pd-guess'), pick = GG.$('pd-pick'), acts = GG.$('pd-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -282,7 +282,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-pendulum'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('pd-stage');

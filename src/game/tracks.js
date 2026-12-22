@@ -12,6 +12,7 @@
      { seen: { kind: n }, read: n, day, today: { patch: kind }, done: { patch: kind } } */
 (function (GG) {
   'use strict';
+  var lc = GG.dr.lc;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
@@ -27,7 +28,6 @@
   function K(k) { return GG.TRACKS ? GG.TRACKS[k] : null; }
   function order() { return (GG.TRACK_ORDER || []).filter(function (k) { return !!K(k); }); }
   function art(name) { return (/^[aeiou]/i.test(name) ? 'an ' : 'a ') + name; }
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function showDef(k) { var T = K(k); return T && GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[T.show] : null; }
   /* v1.37: in the winter months some animals are asleep (see data/tracks.js) */
   function winter() { return !!(GG.Snow && GG.Snow.season()); }

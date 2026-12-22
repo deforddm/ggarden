@@ -4616,6 +4616,18 @@ checks something happens.
   27.2, 28.1, 28.2 and 28.7, NOAA Ocean Service "What is a sponge?" and
   the US EPA ReefLink page on tube, barrel and finger sponges. Test:
   `tests21360/symmetry.js` (outside the repo).
+* **A smaller game, part forty-one (v1.224.1)** - eleven little helpers
+  that 83 scripts each wrote out the same are now kept once on `GG.dr`
+  and named where they were used (`var add = GG.dr.btn;` and so on):
+  `btn` (a button added to a row, 18 copies), `day` (the garden's day, 35),
+  `hz` (a hash of two numbers, 14), `ellA` (an ellipse whatever the sign
+  of its radii, 17), `rng` (5), `keyNum` (5), `clamp01` (8), `cap` (7),
+  `lc` (6) and `today` (5); and eight `ell` copies that never turned
+  their ellipse now use `GG.dr.ell0`. The names stand at the top of the
+  function each copy was in, so they are there before anything runs. The
+  What's new card keeps only the names of 1.219 and 1.220, and their
+  words, with those of 1.217 and 1.218, are now in `HISTORY.md`. About
+  9 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

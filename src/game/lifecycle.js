@@ -12,14 +12,12 @@
    of these yet. The stages and their facts are in src/data/lifecycle.js. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
   var TAU = Math.PI * 2;
   var FLY = 24;          // seconds from the chrysalis opening to flying off
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
-  }
   function ease(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
 
   /* where on each plant it lives, from the middle of the bed's front edge */

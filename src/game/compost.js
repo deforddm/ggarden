@@ -46,6 +46,7 @@
 */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -91,7 +92,6 @@
   ];
 
   function nowMin() { var T = GG.Time; return T ? T.day * 1440 + T.minutes : 0; }
-  function day() { return GG.Time ? GG.Time.day : 0; }
 
   /* ---------- the pictures of the things ---------- */
   function drawItem(c, k) {

@@ -41,6 +41,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -108,7 +109,6 @@
     'Try it: cut and fold a strip of paper into a helicopter with two blades, put a paper clip on the bottom, and drop it from somewhere high. Then try longer or shorter blades.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   var guessOf = GG.dr.finder(GUESS);
   /* on the card: where the pegs hold them, and the floor */
   var BAR = 58, TOPY = 84, FLOOR = 346, LX = 200, RX = 400, HOLD = 2.2, TAUF = 0.3, K = 1.7;
@@ -234,6 +234,7 @@
       if (fl && !fl.children.length) GG.HELI_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('hl-guess'), pick = GG.$('hl-pick'), acts = GG.$('hl-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -253,7 +254,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-heli'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('hl-stage');

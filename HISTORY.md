@@ -1,6 +1,45 @@
 # Guin's Garden: the history
 
-What each version before 1.217 brought, as the game's What's new card said it at the time. From 1.217 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.221 brought, as the game's What's new card said it at the time. From 1.221 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.220.1: Bigger words, part eight
+
+- Some close-up pictures in the garden still had small words, hard to read on a phone: the shadow stick’s tape and notebook, the ruler by the bean’s roots, the footprint ruler, the ice pond’s temperatures and the Moon diary’s dates.
+- So did the names under the owl pellet’s skulls and the lichens, the gall finds, the tree ring numbers, the needles that roll, the seed tower’s distances and flags, the winter plans and the trail camera’s stamp. All of these words are bigger now, with their boxes and circles made to fit.
+- And the word inches under the footprint ruler has a dark edge, so it shows on pale mud and sand too.
+
+## 1.220.0: Arch, loop or whorl?
+
+- A new table in the garden: a fingerprint board, with one big inked fingerprint at a time and all its tiny ridges.
+- Each day three cards come up, like a tented arch, the most common pattern of all, a spiral or two loops curled round each other. Say whether the print is an arch, a loop or a whorl. Then a glowing pen follows one of its ridges, and the core and the deltas are marked.
+- There is a question a day after the cards, and ten facts in the notebook under Your body, from MedlinePlus at the US National Library of Medicine, the US National Institute of Standards and Technology and an FBI handbook on fingerprints.
+
+## 1.219.1: More places for new tables
+
+- The garden was nearly full: only four more tables would have found a spot of their own. Now new tables may also stand on the grassy hills, in the snowy pine woods, on the badlands, the desert, the savanna, the tundra and the mountain slopes nearer the house, and in the rainforest. That makes room for about sixteen more.
+- Every table already in the garden stays just where it is, and the new spots are worked out ahead, so a new table finds its place without a pause.
+
+## 1.219.0: Shield, composite or cinder cone?
+
+- A new table in the garden: a volcano board, with three kinds of volcano side by side, a broad, low shield volcano, a tall, steep composite volcano and a small cinder cone.
+- Each day three cards come up, like Mount Fuji, a volcano that grew on a farm, the biggest volcanoes on Earth or a volcano that erupts just once. Say which kind it is. Then that volcano lights up and erupts in its own way.
+- There is a question a day after the cards, and ten facts in the notebook under Rocks and the land, from the US Geological Survey and the US National Park Service.
+
+## 1.218.1: A smaller game, part thirty-nine
+
+
+
+## 1.218.0: Outer, middle or inner ear?
+
+
+
+## 1.217.1: A smaller game, part thirty-eight
+
+
+
+## 1.217.0: Cornea, iris, lens or retina?
+
+
 
 ## 1.216.1: A smaller game, part thirty-seven
 

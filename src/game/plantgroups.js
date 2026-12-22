@@ -61,6 +61,7 @@
    'fern' or 'moss'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var hz = GG.dr.hz;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, dot = GG.dr.dot, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -146,7 +147,6 @@
   function line(c, x0, y0, x1, y1) { sline(c, x0, y0, x1, y1); }
   /* v1.154.1: adds a line to the path being built, so that many can be drawn at once */
   function seg(c, x0, y0, x1, y1) { c.moveTo(x0, y0); c.lineTo(x1, y1); }
-  function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   var cardOf = GG.dr.finder(CARDS);
   var groupOf = GG.dr.finder(GROUPS, true);
   /* today's three: never all the same answer */

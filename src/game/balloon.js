@@ -46,6 +46,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -109,8 +110,6 @@
     'Try it with a balloon, a woolly jumper and some scraps of paper. Which things does the charged balloon pull, and which does it push away?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   var doesOf = GG.dr.finder(DOES);
   function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
 
@@ -226,6 +225,7 @@
       if (fl && !fl.children.length) GG.BALLOON_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('bl-guess'), pick = GG.$('bl-pick'), acts = GG.$('bl-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -247,7 +247,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-balloon'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* v1.87.1: nothing on the card is moving (no rubbing, and no thing still being shown) */
     still: function (now) {

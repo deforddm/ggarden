@@ -43,6 +43,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, cap = GG.dr.cap;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -102,8 +103,6 @@
     'Try it with a grown-up: lay a ruler across a pencil and put a small box on one end. Press down on the other end, then move the pencil nearer the box and press again. Which is easier?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   var loadOf = GG.dr.finder(LOADS);
   /* today's three, out of the five */
   function order() {

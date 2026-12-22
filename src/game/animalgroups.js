@@ -46,6 +46,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, ell = GG.dr.ell0;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, rect = GG.dr.rect, nib = GG.dr.nib;
 
@@ -123,8 +124,6 @@
     'An animal goes in the group it has the most in common with, not by where it lives or how it moves: a bat flies but is a mammal, and not every animal that lives in water is a fish.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   var anOf = GG.dr.finder(ANIMALS);
   var grOf = GG.dr.finder(GROUPS);
   function defOf(A) { return A.fish ? (GG.FISH_BY_ID || {})[A.id] : (GG.ANIMAL_BY_ID || {})[A.id]; }

@@ -14,6 +14,7 @@
    she has is touched. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
@@ -36,9 +37,6 @@
   function nipOf(id) { var K = kind(id), b = bugOf(id); return (K && K.nip) || (b && b.danger) || ''; }
   function rand(a, b) { return a + Math.random() * (b - a); }
   function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
-  }
   function ease(p) { p = Math.max(0, Math.min(1, p)); return p * p * (3 - 2 * p); }
   function order() { return (GG.DIP_ORDER || []).filter(ok); }
   function weighted(list) {

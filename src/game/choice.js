@@ -39,6 +39,7 @@
    right, tests (the questions done), hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
@@ -76,7 +77,6 @@
     'Scientists who do this test with a choice box use ten or twenty animals, and put them back where they found them afterwards.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
 
   /* ---------- the model ---------- */
   /* how much a pill bug wants to move on: low where it is damp, lower
@@ -323,6 +323,7 @@
       if (fl && !fl.children.length) GG.PILLBOX_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v, T = this.test();
       var set = GG.$('pb-set'), gs = GG.$('pb-guess'), acts = GG.$('pb-acts');
       [set, gs, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -341,7 +342,6 @@
         if (v.stage === 'guess') T.opts.forEach(function (o, k) { add(gs, o, '', function () { self.guess(k); }); });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' ? 'primary' : '', function () { GG.UI.close('screen-pillbox'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* v1.87.1: nothing on the card is moving (the pill bugs are only walking during a run) */
     still: function () { return this.v.stage !== 'run'; },

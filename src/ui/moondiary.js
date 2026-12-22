@@ -27,6 +27,7 @@
      { days, log: [{ k, e, n }], lastKey, paidKey } */
 (function (GG) {
   'use strict';
+  var lc = GG.dr.lc;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var rect = GG.dr.rect, nib = GG.dr.nib;
   var $ = GG.$;
@@ -64,7 +65,6 @@
     var n = A().phaseName(e);
     return PHASES.indexOf(n);
   }
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 
   /* The Moon at elongation e, as seen from the northern half of the world:
      a waxing Moon lit on the right, a waning one on the left. */

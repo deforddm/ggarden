@@ -15,11 +15,11 @@
    questions answered right in the end), gotDay }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   var nameOf = GG.placeName;
 
   var PER_DAY = 3, PAY_DAY = 1, PAY_ALL = 1;
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
 
   GG.Quiz = {
     v: null, open_: false, _bound: false, PER_DAY: PER_DAY,

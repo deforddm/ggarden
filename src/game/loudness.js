@@ -33,6 +33,7 @@
    'same'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ell0;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -109,7 +110,6 @@
     'Sound has to travel through something, like air, water or a solid. Sounds cannot be heard in outer space.'
   ];
 
-  function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   var tryOf = GG.dr.finder(TRIES);
   /* today's three, in the day's own order, never all three with the same answer */
   function order() {

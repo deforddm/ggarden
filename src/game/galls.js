@@ -44,6 +44,7 @@
      { k, n, fates: { fly, woodpecker, chickadee, wasp, beetle }, hinted } */
 (function (GG) {
   'use strict';
+  var today = GG.dr.today, keyNum = GG.dr.keyNum;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
@@ -84,12 +85,6 @@
   ];
   GG.GALL_LOOK = 'Look for galls on old goldenrod stalks in a field in winter. They are winter food for woodpeckers and chickadees, so leave most of them for the birds, and only cut one open with a grown-up.';
 
-  function today() { return GG.Sun && GG.Sun.dayKey ? GG.Sun.dayKey() : new Date().toDateString(); }
-  function keyNum(k) {
-    var h = 0;
-    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0;
-    return h;
-  }
 
   var GA = GG.Galls = {
     v: null, open_: false, force: null, _hintT: 0, _entry: { y: 0, galls: true }, _bound: false, _spot: undefined, _spotProps: null,

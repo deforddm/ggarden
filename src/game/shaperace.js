@@ -39,6 +39,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, cap = GG.dr.cap;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -101,7 +102,6 @@
     'Try it with a grown-up: make two lumps of modelling clay the same size, roll one into a ball and squash the other flat, and drop them together into two tall jars of water. Which reaches the bottom first?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   var raceOf = GG.dr.finder(RACES);
   /* today's three, out of the four */
   function order() {
@@ -114,7 +114,6 @@
   function guesses(R) {
     return [['L', cap(SHAPES[R.L].name) + ' first'], ['R', cap(SHAPES[R.R].name) + ' first'], ['same', 'Both at the same time']];
   }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   /* the jars on the card: their middles, the water's top and the bottom */
   var JL = 190, JR = 410, TOP = 78, BOT = 322, JW = 46;
   /* the race lasts as long as the slower one takes, and a little more; then it holds */
@@ -233,6 +232,7 @@
       if (fl && !fl.children.length) GG.SHAPE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('sr-guess'), pick = GG.$('sr-pick'), acts = GG.$('sr-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -252,7 +252,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-shaperace'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('sr-stage');

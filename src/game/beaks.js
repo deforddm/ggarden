@@ -67,6 +67,7 @@
    Saved: Save.data.beaks = { got: { bird: 1 }, rounds, day, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -217,7 +218,6 @@
   GG.BEAK_BIRDS = BIRDS;
 
   function hz(i, j, s) { return GG.hash2(i, j, s); }
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function shuffle(a, seed, salt) {
     for (var q = a.length - 1; q > 0; q--) { var z = Math.floor(hz(q, salt, seed) * (q + 1)), t = a[q]; a[q] = a[z]; a[z] = t; }
     return a;

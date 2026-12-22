@@ -14,6 +14,7 @@
        today: { spot: id }, done: { spot: id } } */
 (function (GG) {
   'use strict';
+  var lc = GG.dr.lc;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
@@ -29,7 +30,6 @@
   function kit() { return GG.ROCK_KIT || []; }
   function low(id) { return K(id).name.toLowerCase(); }
   function itIs(id) { return (COUNTED[id] ? 'a ' : '') + low(id); }
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function placesFor(id) {
     var out = [];
     for (var pl in (GG.ROCK_PLACES || {})) if (GG.ROCK_PLACES[pl].indexOf(id) >= 0) out.push(PLACE[pl] || pl);

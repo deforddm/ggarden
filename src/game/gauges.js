@@ -46,6 +46,7 @@
    'anemo' or 'vane'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var hz = GG.dr.hz;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -128,7 +129,6 @@
   ];
 
   var poly = GG.dr.poly;
-  function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   var cardOf = GG.dr.finder(CARDS);
   var toolOf = GG.dr.finder(TOOLS, true);
   /* today's three: never all the same answer */

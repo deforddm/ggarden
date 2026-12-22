@@ -39,6 +39,7 @@
    (that day's puzzles: turns used), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
@@ -102,7 +103,6 @@
     'Try it with a grown-up: in a dim room, shine a torch at a mirror and tilt the mirror a little. Where does the spot of light go?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   var levelOf = GG.dr.finder(LEVELS);
   /* today's three: one of each kind, easiest first */
   function order() {
@@ -267,6 +267,7 @@
       if (fl && !fl.children.length) GG.MIRROR_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('rf-guess'), pick = GG.$('rf-pick'), acts = GG.$('rf-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -287,7 +288,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-mirror'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('rf-stage');

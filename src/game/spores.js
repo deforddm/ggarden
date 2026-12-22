@@ -55,6 +55,7 @@
    day's print, to show again), q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, cap = GG.dr.cap;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -116,7 +117,6 @@
     'Mushrooms from the shop are best for this. With any found outdoors, a grown-up should find out first how to do it safely. Always wash your hands after touching mushrooms and spore prints.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function mins() { return GG.Time ? Math.floor(GG.Time.minutes) : 0; }
   function clock(m) {
     m = ((m % 1440) + 1440) % 1440;
@@ -402,6 +402,7 @@
       if (fl && !fl.children.length) GG.SPORE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v, S = this.waiting();
       var set = GG.$('spr-set'), gs = GG.$('spr-guess'), pick = GG.$('spr-pick'), acts = GG.$('spr-acts');
       [set, gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -436,7 +437,6 @@
         if (v.stage === 'done' && !Q) add(acts, 'Make another', '', function () { self.again(); });
         add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-spores'); self.close(); });
       }
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* v1.87.1: nothing on the card is moving (the cap is not being lifted) */
     still: function (now) {
@@ -515,7 +515,6 @@
 
   var kindOf = GG.dr.finder(KINDS);
   function colourName(c) { for (var i = 0; i < COLOURS.length; i++) if (COLOURS[i][0] === c) return COLOURS[i][1].toLowerCase(); return c || 'nothing'; }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   /* the underside: a ring of gills round the stalk, or for an oyster a
      shell of gills running from a stalk at one side */

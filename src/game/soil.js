@@ -50,6 +50,7 @@
    (the last measured), q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01, cap = GG.dr.cap;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -106,9 +107,7 @@
     'Gardeners love loam, a balance of sand, silt and clay: it holds enough water for plants but drains well enough for roots to breathe.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function mins() { return GG.Time ? Math.floor(GG.Time.minutes) : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function clock(m) {
     m = ((m % 1440) + 1440) % 1440;
     var h = Math.floor(m / 60), mm = m % 60, hh = h % 12 || 12;
@@ -340,6 +339,7 @@
       if (fl && !fl.children.length) GG.SOIL_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var mk = GG.$('sj-make'), gs = GG.$('sj-guess'), pick = GG.$('sj-pick'), acts = GG.$('sj-acts');
       [mk, gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -373,7 +373,6 @@
         if (v.stage === 'done' && !Q && this.canStart()) add(acts, 'Test the next bucket', '', function () { self.next(); });
         add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-soil'); self.close(); });
       }
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* v1.87.1: nothing on the card is moving (no shake wobbling, no sand dropping) */
     still: function (now) {
@@ -476,7 +475,6 @@
     init: function () { this.bind(); }
   };
 
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   /* speckles, the same every frame */
   function dots(c, x, y, w, h, col, n) {
     if (!(n > 0) || !(h > 0)) return;

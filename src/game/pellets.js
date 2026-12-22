@@ -39,6 +39,7 @@
      { n, k, kinds: { rodent, shrew, bird }, hinted } */
 (function (GG) {
   'use strict';
+  var today = GG.dr.today, keyNum = GG.dr.keyNum;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
@@ -67,12 +68,6 @@
   ['grassTuft', 'flower', 'bunchgrass', 'cottonGrass', 'swordFern', 'bracken', 'woodSorrel', 'mushroom', 'bush', 'wildBush', 'berryBush',
     'heather', 'labradorTea', 'sagebrush', 'rabbitbrush', 'reed', 'bulrush', 'cattail', 'devilsClub', 'pickFlower', 'pasque', 'dryas',
     'mossCampion', 'arcticWillow', 'wildBerry', 'palmGrass', 'vineMaple'].forEach(function (t) { LOW[t] = 1; });
-  function today() { return GG.Sun && GG.Sun.dayKey ? GG.Sun.dayKey() : new Date().toDateString(); }
-  function keyNum(k) {
-    var h = 0;
-    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0;
-    return h;
-  }
 
   var PL = GG.Pellets = {
     v: null, open_: false, _hintT: 0, _entry: { y: 0, pellets: true }, _bound: false, _spotKey: null, _spot: null,

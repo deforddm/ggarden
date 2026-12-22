@@ -37,6 +37,7 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var rng = GG.dr.rng;
   var label = GG.dr.pillFn('rgba(30,26,20,0.72)');
   var rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, poly = GG.dr.poly, circ = GG.dr.circ, ell = GG.dr.ell;
@@ -121,10 +122,6 @@
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 196;
-  function rng(seed) {
-    var s = seed >>> 0;
-    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  }
   var ROOT = '#f2e4c6', EDGE = 'rgba(70,46,24,0.7)';
   /* ground height at x: flat, or sloping for the bank */
   function gy(look, x) { return look === 'slope' ? 150 + (x - L) * 0.22 : GY; }

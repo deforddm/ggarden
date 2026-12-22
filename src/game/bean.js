@@ -56,6 +56,7 @@
    [days watered], turnAt, log }, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -89,7 +90,6 @@
   GG.BEAN_STAGES = STAGES;
 
   function hz(i, j, s) { return GG.hash2(i, j, s); }
-  function day() { return GG.Time ? GG.Time.day : 0; }
 
   /* ------------------------------------------------------------------
      the bean and its roots, drawn in the jar

@@ -41,6 +41,7 @@
    answered), lv (the bottles' water today), lvDay, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
@@ -94,7 +95,6 @@
     'Each of Franklin\u2019s bowls was painted a different colour for its note, as the notes are here. Mozart and Beethoven both wrote music for the armonica.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
 
   /* on the card: the tune card at the top, the bottles on a shelf below */
   var BXS = [120, 215, 310, 405, 500], SHELF = 372, BH = 150, BW = 64;
@@ -363,6 +363,7 @@
       if (fl && !fl.children.length) GG.BAND_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v, done = this.doneToday(), tap = this.mode() === 'tap';
       var wat = GG.$('bb-water'), play = GG.$('bb-play'), pick = GG.$('bb-pick'), acts = GG.$('bb-acts');
       [wat, play, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -389,7 +390,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', done && !Q ? 'primary' : '', function () { GG.UI.close('screen-band'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* a tap on the card: a bottle chooses it and plays it */
     tapAt: function (x, y) {

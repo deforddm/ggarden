@@ -12,6 +12,7 @@
    touched. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
@@ -31,9 +32,6 @@
   function seedDef(id) { return GG.BED_SEED_BY_ID && GG.BED_SEED_BY_ID[id]; }
   function plantDef(id) { return id && GG.FRUIT_BY_ID ? GG.FRUIT_BY_ID[id] : null; }
   function isVeg(def) { return !!def && def.kind === 'veg'; }
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
-  }
   function bugDef(id) { return GG.BUG_BY_ID ? GG.BUG_BY_ID[id] : null; }
   /* the little bold picture of a plant, for its seed-packet stake */
   /* v1.45.1: the parts of a bed that never move */

@@ -52,6 +52,7 @@
    end), raceDay, last, day, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   var rrect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
@@ -114,10 +115,8 @@
     'Try it at home, with a grown-up: put ice cubes in four bowls, sprinkle half a teaspoon of salt, sugar or sand on three of them and nothing on the fourth, and check every hour.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   /* no sunshine on the windowsill at night */
   function night() { var m = GG.Time ? GG.Time.minutes : 600; return m < 7 * 60 || m >= 19 * 60; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   var spotOf = GG.dr.finder(SPOTS);
   var cubeOf = GG.dr.finder(CUBES);
 
@@ -338,6 +337,7 @@
       if (fl && !fl.children.length) GG.MELT_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var mk = GG.$('mr-make'), gs = GG.$('mr-guess'), pick = GG.$('mr-pick'), acts = GG.$('mr-acts');
       [mk, gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -364,7 +364,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-melt'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* how much of each cube is left (1 whole, 0 gone) */
     left: function (id) {

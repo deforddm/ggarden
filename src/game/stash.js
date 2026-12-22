@@ -54,6 +54,7 @@
 */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -81,7 +82,6 @@
   ];
 
   function hz(i, j, s) { return GG.hash2(i, j, s); }
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function dark() { return !!(GG.Time && GG.Time.isDark && GG.Time.isDark()); }
   function squirrel() { return GG.ANIMAL_BY_ID && GG.ANIMAL_BY_ID.fox_squirrel; }
 

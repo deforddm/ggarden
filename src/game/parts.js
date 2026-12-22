@@ -46,6 +46,7 @@
    before the right one), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -115,7 +116,6 @@
     'Try it with a grown-up: look closely at a flower with a magnifying glass. Can you find its petals, and the anthers with their pollen?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   var jobOf = GG.dr.finder(JOBS);
   /* today's three, with at least one on the whole plant and one in the close-up */
   function order() {
@@ -259,6 +259,7 @@
       if (fl && !fl.children.length) GG.PARTS_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('pt-guess'), pick = GG.$('pt-pick'), acts = GG.$('pt-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -278,7 +279,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-parts'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('pt-stage');

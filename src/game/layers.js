@@ -38,6 +38,7 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
@@ -111,8 +112,6 @@
     'Make your own with a grown-up: use a tall clear glass and pour each liquid slowly into the middle, honey first, then washing-up liquid, then water with a drop of food colouring, then vegetable oil. Do it where spills do not matter, and do not drink it.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   var liq = GG.dr.finder(LIQS);
   var stopOf = GG.dr.finder(STOPS);
   function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
@@ -256,6 +255,7 @@
       if (fl && !fl.children.length) GG.LAYERS_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('ly-guess'), pick = GG.$('ly-pick'), acts = GG.$('ly-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -284,7 +284,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-layers'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* v1.87.1: nothing on the card is moving (no pouring or settling, nothing falling) */
     still: function (now) {

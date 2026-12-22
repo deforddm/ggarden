@@ -60,6 +60,7 @@
    { day, at, list, named, sq }, log: [[day, kinds]], hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -99,7 +100,6 @@
   GG.MOSS_KINDS = KINDS;
 
   function hz(i, j, s) { return GG.hash2(i, j, s); }
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function nowMin() { return GG.Time ? GG.Time.day * 1440 + GG.Time.minutes : 0; }
 
   /* the animals in the moss soaked on a day: two to four kinds, one or two

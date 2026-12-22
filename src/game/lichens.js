@@ -40,6 +40,7 @@
      { n, k, forms: { crusty, leafy, shrubby }, clean, hinted } */
 (function (GG) {
   'use strict';
+  var today = GG.dr.today, keyNum = GG.dr.keyNum;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var TAU = Math.PI * 2;
@@ -72,12 +73,6 @@
   ];
   GG.LICHEN_LOOK = 'In real life, look at lichens as closely as you like, with a hand lens if you have one, but leave them where they grow: they take years to grow back.';
 
-  function today() { return GG.Sun && GG.Sun.dayKey ? GG.Sun.dayKey() : new Date().toDateString(); }
-  function keyNum(k) {
-    var h = 0;
-    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0;
-    return h;
-  }
 
   var LI = GG.Lichens = {
     v: null, open_: false, _hintT: 0, _entry: { y: 0, lichens: true }, _bound: false, _spot: undefined, _spotProps: null,

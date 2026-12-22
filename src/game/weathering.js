@@ -35,6 +35,7 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var rng = GG.dr.rng;
   var label = GG.dr.pillFn('rgba(30,26,20,0.72)');
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ, ell = GG.dr.ell, poly = GG.dr.poly;
@@ -114,10 +115,6 @@
 
   /* ---------- the pieces ---------- */
   var L = 10, R = 410, TOP = 40, BOT = 336, GY = 268;
-  function rng(seed) {
-    var s = seed >>> 0;
-    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  }
   function sky(c, a, b) {
     var g = c.createLinearGradient(0, TOP, 0, GY);
     g.addColorStop(0, a || '#8ec8ee'); g.addColorStop(1, b || '#e0f0fa');

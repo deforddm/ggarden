@@ -44,6 +44,7 @@
      { seen: { id: n }, hinted } */
 (function (GG) {
   'use strict';
+  var lc = GG.dr.lc;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
@@ -197,7 +198,6 @@
 
   function N(id) { return GG.NESTS[id]; }
   function winter() { return !!(GG.Snow && GG.Snow.season()); }
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   /* "An American robin", "A barn swallow", "Bald-faced hornets" */
   function aName(id) {
     return { robin: 'An American robin', dove: 'A mourning dove', magpie: 'A black-billed magpie', oriole: 'A Bullock\u2019s oriole',

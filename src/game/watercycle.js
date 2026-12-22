@@ -36,6 +36,7 @@
    'condensation' or 'precipitation'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ell0;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -112,7 +113,6 @@
     'The water cycle does not only happen on hot, sunny days.'
   ];
 
-  function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   function rnd(i) { var s = Math.sin(i * 12.9898 + 7.3) * 43758.5453; return s - Math.floor(s); }
   var momentOf = GG.dr.finder(MOMENTS);
   function nameOf(id) { for (var i = 0; i < NAMES.length; i++) if (NAMES[i].id === id) return NAMES[i].name; return ''; }

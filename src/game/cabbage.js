@@ -39,6 +39,7 @@
    best, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, cfont = GG.dr.cfont;
 
@@ -106,8 +107,6 @@
     'Wear goggles, and let a grown-up handle the boiling water and any cleaning products.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   var colOf = GG.dr.finder(COLS);
   function mix(a, b, k) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')'; }
 
@@ -199,6 +198,7 @@
       if (fl && !fl.children.length) GG.CABBAGE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('cb-guess'), pick = GG.$('cb-pick'), acts = GG.$('cb-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -221,7 +221,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-cabbage'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* how far each glass has turned (0 still purple, 1 its new colour) */
     turned: function (id) {

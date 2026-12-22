@@ -53,6 +53,7 @@
    qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var rng = GG.dr.rng; /* the same stars every time: a little generator with its own seed */
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ;
   var TAU = Math.PI * 2;
@@ -131,11 +132,6 @@
   ];
 
   /* ---------- the pieces ---------- */
-  /* the same stars every time: a little generator with its own seed */
-  function rng(seed) {
-    var s = seed >>> 0;
-    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  }
   var DOTS = {};
   /* the stars of a spiral, worked out once: two arms (and a bar if b) */
   function spiralDots(b) {

@@ -51,6 +51,7 @@
      { got: { id: 1 }, k: dayKey, set: [{ id, m }], i, res: { n: 0|1 }, all, hinted } */
 (function (GG) {
   'use strict';
+  var keyNum = GG.dr.keyNum, today = GG.dr.today;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect;
   var TAU = Math.PI * 2;
@@ -95,12 +96,6 @@
     return GG.ANIMAL_BY_ID ? GG.ANIMAL_BY_ID[id] : null;
   }
   function nameOf(id) { if (id === 'nobody') return 'Nobody'; var d = defOf(id); return d ? d.name : id; }
-  function keyNum(k) {
-    var h = 0;
-    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0;
-    return h;
-  }
-  function today() { return GG.Sun && GG.Sun.dayKey ? GG.Sun.dayKey() : new Date().toDateString(); }
   function mod(a, n) { return ((a % n) + n) % n; }
   /* the day before, and its sunrise and sunset in minutes after midnight */
   function yesterday() {

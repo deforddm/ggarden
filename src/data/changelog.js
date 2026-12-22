@@ -21,13 +21,22 @@
    v1.211.1: and for the versions before 1.210.
    v1.213.1: and for the versions before 1.213.
    v1.215.1: and for the versions before 1.215.
-   v1.217.1: and for the versions before 1.217. */
+   v1.217.1: and for the versions before 1.217.
+   v1.224.1: and for the versions before 1.221 (1.217 and 1.218 were cut
+   short in v1.222.1). */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.224.0';
+  GG.VERSION = '1.224.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.224.1', title: 'A smaller game, part forty-one',
+      lines: [
+        'Many of the game\u2019s scripts each had their own copy of the same little helpers, like the one that adds a button, the one that tells the garden\u2019s day and a few for drawing ovals. Now they all share one copy of each.',
+        'Everything works and looks just as before. And the What\u2019s new card now keeps only the names of versions 1.219 and 1.220. The one-file copy of the game is about 9 KB smaller, room for more new tables.'
+      ]
+    },
     {
       v: '1.224.0', title: 'Bilateral, radial or asymmetrical?',
       lines: [
@@ -80,39 +89,12 @@
         'Each day three cards come up, like a make-up mirror, the inside or the back of a spoon, a car headlight or a shop\u2019s corner mirror. Say whether it is a flat, a concave or a convex mirror. Then the hidden mirror shows, and the light bounces back straight, in to a focus or spread wide apart.',
         'There is a question a day after the cards, and ten facts in the notebook under Light and sound, from OpenStax physics books and a US rule for car mirrors.'
       ]
-    },
-    {
-      v: '1.220.1', title: 'Bigger words, part eight',
-      lines: [
-        'Some close-up pictures in the garden still had small words, hard to read on a phone: the shadow stick\u2019s tape and notebook, the ruler by the bean\u2019s roots, the footprint ruler, the ice pond\u2019s temperatures and the Moon diary\u2019s dates.',
-        'So did the names under the owl pellet\u2019s skulls and the lichens, the gall finds, the tree ring numbers, the needles that roll, the seed tower\u2019s distances and flags, the winter plans and the trail camera\u2019s stamp. All of these words are bigger now, with their boxes and circles made to fit.',
-        'And the word inches under the footprint ruler has a dark edge, so it shows on pale mud and sand too.'
-      ]
-    },
-    {
-      v: '1.220.0', title: 'Arch, loop or whorl?',
-      lines: [
-        'A new table in the garden: a fingerprint board, with one big inked fingerprint at a time and all its tiny ridges.',
-        'Each day three cards come up, like a tented arch, the most common pattern of all, a spiral or two loops curled round each other. Say whether the print is an arch, a loop or a whorl. Then a glowing pen follows one of its ridges, and the core and the deltas are marked.',
-        'There is a question a day after the cards, and ten facts in the notebook under Your body, from MedlinePlus at the US National Library of Medicine, the US National Institute of Standards and Technology and an FBI handbook on fingerprints.'
-      ]
-    },
-    {
-      v: '1.219.1', title: 'More places for new tables',
-      lines: [
-        'The garden was nearly full: only four more tables would have found a spot of their own. Now new tables may also stand on the grassy hills, in the snowy pine woods, on the badlands, the desert, the savanna, the tundra and the mountain slopes nearer the house, and in the rainforest. That makes room for about sixteen more.',
-        'Every table already in the garden stays just where it is, and the new spots are worked out ahead, so a new table finds its place without a pause.'
-      ]
-    },
-    {
-      v: '1.219.0', title: 'Shield, composite or cinder cone?',
-      lines: [
-        'A new table in the garden: a volcano board, with three kinds of volcano side by side, a broad, low shield volcano, a tall, steep composite volcano and a small cinder cone.',
-        'Each day three cards come up, like Mount Fuji, a volcano that grew on a farm, the biggest volcanoes on Earth or a volcano that erupts just once. Say which kind it is. Then that volcano lights up and erupts in its own way.',
-        'There is a question a day after the cards, and ten facts in the notebook under Rocks and the land, from the US Geological Survey and the US National Park Service.'
-      ]
     }
   ].concat([
+    '1.220.1 Bigger words, part eight',
+    '1.220.0 Arch, loop or whorl?',
+    '1.219.1 More places for new tables',
+    '1.219.0 Shield, composite or cinder cone?',
     '1.218.1 A smaller game, part thirty-nine',
     '1.218.0 Outer, middle or inner ear?',
     '1.217.1 A smaller game, part thirty-eight',

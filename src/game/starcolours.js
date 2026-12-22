@@ -36,6 +36,7 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var rng = GG.dr.rng;
   var rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var clamp = GG.dr.clamp, ease = GG.dr.ease, circ = GG.dr.circ;
   var TAU = Math.PI * 2;
@@ -116,10 +117,6 @@
   ];
 
   /* ---------- the pieces ---------- */
-  function rng(seed) {
-    var s = seed >>> 0;
-    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-  }
   /* a star: a soft glow and a bright middle, in rgb col (white if none) */
   function star(c, x, y, r, col, a) {
     col = col || '235,240,255';

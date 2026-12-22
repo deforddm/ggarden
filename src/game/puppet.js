@@ -36,6 +36,7 @@
    'same'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
 
@@ -111,7 +112,6 @@
     'What changes a shadow\u2019s size is the distance between the object and the light source, so moving the light works just like moving the object.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot || 0, 0, TAU); c.fill(); }
   /* a cut-out turned edge-on still shows a sliver */
   function edge(x) { return x < 0 ? Math.min(x, -0.06) : Math.max(x, 0.06); }

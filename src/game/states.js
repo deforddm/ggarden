@@ -60,6 +60,7 @@
    day's answers), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, cap = GG.dr.cap;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -150,8 +151,6 @@
     'Try it with a grown-up: pour a little water, then a little sand, onto two plates. Which one spreads out flat, and which one piles up in a heap?'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   var thingOf = GG.dr.finder(THINGS);
   function stateName(s) { for (var i = 0; i < STATES.length; i++) if (STATES[i][0] === s) return 'a ' + s; return ''; }
   /* today's three: in the day's own order, and never all three the same state */
@@ -303,6 +302,7 @@
       if (fl && !fl.children.length) GG.STATE_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('sg-guess'), pick = GG.$('sg-pick'), acts = GG.$('sg-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -323,7 +323,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-states'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('sg-stage');

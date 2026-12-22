@@ -49,6 +49,7 @@
    (the day's animal and her first answer), q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
@@ -118,8 +119,6 @@
     'Make a blubber glove at home, with a grown-up: spread vegetable shortening about 2.5 centimetres thick in two zip bags, tape them together into a mitten, and dip it into a bowl of iced water beside an empty bag, one hand in each.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
   var wayOf = GG.dr.finder(WAYS);
   var animalOf = GG.dr.finder(ANIMALS);
 
@@ -311,6 +310,7 @@
       if (fl && !fl.children.length) GG.BLUBBER_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var mk = GG.$('bg-make'), gs = GG.$('bg-guess'), pick = GG.$('bg-pick'), acts = GG.$('bg-acts');
       [mk, gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -336,7 +336,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-blubber'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* v1.88.1: nothing on the card is moving (no hands in the water, and not the sea animal's card, whose sea moves) */
     still: function () { var s = this.v.stage; return s !== 'dipping' && s !== 'animal'; },

@@ -14,6 +14,7 @@
      { seen: { id: n }, read: n, where: { id: [place] }, day, done: { spot: id } } */
 (function (GG) {
   'use strict';
+  var lc = GG.dr.lc;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var $ = GG.$;
@@ -39,7 +40,6 @@
   }
   function aTree(id) { var n = low(id); return (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
   function bit(id) { return GG.LeafArt && GG.LeafArt.isSprig(id) ? 'twig' : 'leaf'; }
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function placesFor(id) {
     var out = [], TR = GG.LEAF_TREES || {};
     for (var t in TR) {

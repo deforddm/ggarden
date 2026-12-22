@@ -49,6 +49,7 @@
    false when it took more), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -123,7 +124,6 @@
     'Batteries are safe to play with, but the electricity from sockets in the wall is very dangerous. Keep your hands dry around anything electrical, and do not use electrical things in the bathroom.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   var faultOf = GG.dr.finder(FAULTS);
   /* today's three, out of the seven */
   function order() {
@@ -267,6 +267,7 @@
       if (fl && !fl.children.length) GG.CIRCUIT_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('cd-guess'), pick = GG.$('cd-pick'), acts = GG.$('cd-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -289,7 +290,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-circuits'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('cd-stage');

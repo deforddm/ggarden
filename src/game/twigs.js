@@ -29,6 +29,7 @@
      { seen: { id: n }, read: n, day, done: { spot: id } } */
 (function (GG) {
   'use strict';
+  var lc = GG.dr.lc;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
   var $ = GG.$;
@@ -178,7 +179,6 @@
     return w.join(' ');
   }
   function aTree(id) { var n = low(id); return (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function winter() { return !!(GG.Snow && GG.Snow.season()); }
 
   /* ---------- the picture of a twig ---------- */

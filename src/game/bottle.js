@@ -48,6 +48,7 @@
    went in the bottle) }, log: [[day, 'damp' | 'dry']], hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, clamp01 = GG.dr.clamp01;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -70,9 +71,7 @@
     'You can try it with a grown-up: soak a pine cone in a bowl of water for an hour, slide the closed cone into a bottle, and leave it a few days to dry. It opens up inside, too wide to come out!'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function now() { return GG.Time ? GG.Time.day * 1440 + GG.Time.minutes : 0; }
-  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
   /* ------------------------------------------------------------------
      a pine cone: its axis from the stalk (x, y) along angle ang for L,

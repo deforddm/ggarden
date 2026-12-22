@@ -37,6 +37,7 @@
    'freeze', 'evap' or 'cond'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var hz = GG.dr.hz;
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, cfont = GG.dr.cfont, nib = GG.dr.nib, sline = GG.dr.sline;
   var ell = GG.dr.ell0, clamp = GG.dr.clamp, ease = GG.dr.ease;
 
@@ -120,7 +121,6 @@
 
   var poly = GG.dr.poly;
   var circ = GG.dr.circ;
-  function hz(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   function mix(a, b, f) { var p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16), r = function (s) { return Math.round(((p >> s) & 255) + (((q >> s) & 255) - ((p >> s) & 255)) * f); }; return 'rgb(' + r(16) + ',' + r(8) + ',' + r(0) + ')'; }
   var cardOf = GG.dr.finder(CARDS);
   var kindOf = GG.dr.finder(KINDS, true);

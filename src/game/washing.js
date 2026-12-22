@@ -37,6 +37,7 @@
    or 'same'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell0, clamp = GG.dr.clamp, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -107,7 +108,6 @@
     'In a fair test, you change just one thing and keep everything else the same.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   var raceOf = GG.dr.finder(RACES);
   /* which side today's a goes on: the same all day, shuffled from day to day */
   function aLeft(R) { return GG.answerOrder ? GG.answerOrder('washing-side-' + R.id, 2)[0] === 0 : true; }

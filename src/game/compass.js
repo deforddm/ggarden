@@ -37,6 +37,7 @@
    ways she has named), hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, cap = GG.dr.cap;
   var roundRect = GG.dr.qbox;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
@@ -67,7 +68,6 @@
     'Between north, east, south and west are four more ways: north-east, south-east, south-west and north-west. North-east is halfway between north and east.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   /* the way from (x0, y0) to (x1, y1) in the garden, as degrees clockwise from north (north is up) */
   function bearing(x0, y0, x1, y1) { var b = Math.atan2(x1 - x0, -(y1 - y0)) * 180 / Math.PI; return (b + 360) % 360; }
   function wayOf(b) { return Math.round(b / 45) % 8; }
@@ -290,6 +290,7 @@
       if (fl && !fl.children.length) GG.COMPASS_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v, T = v && v.T;
       var make = GG.$('lfc-make'), pick = GG.$('lfc-pick'), acts = GG.$('lfc-acts');
       [make, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -310,7 +311,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', making || asking ? '' : 'primary', function () { GG.UI.close('screen-compass'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     /* where the needle points on the card now (radians from up, clockwise) */
     needleAngle: function (now) {
@@ -404,7 +404,6 @@
     init: function () { this.bind(); }
   };
 
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   /* a sewing needle from its eye (x0, y0) to its point (x1, y1); red: the north end marked */
   function drawNeedle(c, x0, y0, x1, y1, red) {
     var L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;

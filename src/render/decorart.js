@@ -1,11 +1,9 @@
 /* Little things to put inside a terrarium. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI * 2); c.fill();
-  }
 
   var D = {};
 

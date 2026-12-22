@@ -37,6 +37,7 @@
    days, day, q (the next question), qday, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -76,7 +77,6 @@
   ];
   GG.PRISM_QS = QS;
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function hzDay() { return GG.hash2(day(), 7, 7781); }
 
   /* ------------------------------------------------------------------

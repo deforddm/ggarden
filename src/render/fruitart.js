@@ -4,14 +4,10 @@
    tree or a bush out in the garden. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath();
-    c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI * 2);
-    c.fill();
-  }
   function stem(c, x, y, len, col, lean) {
     nib(c, col, 1.2); c.lineCap = 'round';
     pen(c, x, y);

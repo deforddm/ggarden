@@ -15,6 +15,7 @@
    touched. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var $ = GG.$;
@@ -59,9 +60,6 @@
   function lineOf(id) {
     for (var i = 0; i < VISITORS.length; i++) if (VISITORS[i][0] === id) return VISITORS[i][1];
     return '';
-  }
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
   }
   function walker(def) {
     var b = def.behavior;

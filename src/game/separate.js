@@ -46,6 +46,7 @@
    'evaporate' or 'magnet'), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ell0;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -129,7 +130,6 @@
     'Magnets are used at recycling centres and scrap yards to separate magnetic materials from non-magnetic ones.'
   ];
 
-  function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   /* f's place between a and b, 0 to 1 */
   function span(f, a, b) { return ease((f - a) / (b - a)); }
   /* a steady number from 0 to 1 for the i-th grain, so the picture is the same every frame */

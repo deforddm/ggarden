@@ -41,6 +41,7 @@
    gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day, ell = GG.dr.ell0;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -98,8 +99,6 @@
     'An open switch breaks the circuit, so it is off. A closed switch completes the circuit, so it is on.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
-  function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   var partOf = GG.dr.finder(PARTS);
   /* today's four, in the day's own order */
   function order() {

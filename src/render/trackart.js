@@ -11,6 +11,7 @@
    four, two treads for a turtle, a wavy line for a snake. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, sline = GG.dr.sline;
   var TAU = Math.PI * 2, D2R = Math.PI / 180;
@@ -20,7 +21,6 @@
   /* v1.37: fresh snow, where a print is a cold blue hollow with a bright rim */
   var SNOW = { base: '#eef3fc', wet: '#e6edf9', deep: '#8d9fc4', rim: '#ffffff', fleck: '#d6e0f1', sheen: 'rgba(255,255,255,0.55)' };
 
-  function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill(); }
   /* a toe: a little capsule from r0 to r1 along an angle from (ox, oy) */
   function toe(c, ox, oy, deg, r0, r1, w, tip) {
     var a = (deg - 90) * D2R, ca = Math.cos(a), sa = Math.sin(a);

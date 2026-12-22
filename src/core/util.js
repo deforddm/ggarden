@@ -892,6 +892,22 @@
      what it is given (a negative radius is an error, as it was). */
   var KEY_ROWS = [150, 62, 48, 16, 'short', 0];
   GG.dr = {
+    /* v1.224.1: more little helpers that many scripts each wrote out the
+       same: a button added to a row (btn), the garden's day number (day),
+       a hash of two numbers from 0 to 1 (hz), an ellipse whatever the sign
+       of its radii (ellA), a seeded random maker (rng), a number from a
+       word (keyNum), a clamp to 0..1 (clamp01), a word with its first
+       letter big or small (cap, lc) and the date's key (today) */
+    btn: function (el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; },
+    day: function () { return GG.Time ? GG.Time.day : 0; },
+    hz: function (a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); },
+    ellA: function (c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, Math.PI * 2); c.fill(); },
+    rng: function (seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; },
+    keyNum: function (k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return h; },
+    clamp01: function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); },
+    cap: function (s) { return s.charAt(0).toUpperCase() + s.slice(1); },
+    lc: function (s) { return s.charAt(0).toLowerCase() + s.slice(1); },
+    today: function () { return GG.Sun && GG.Sun.dayKey ? GG.Sun.dayKey() : new Date().toDateString(); },
     ell: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); c.fill(); },
     ell0: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a || 0, 0, Math.PI * 2); c.fill(); },
     clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },

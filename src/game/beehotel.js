@@ -16,6 +16,7 @@
    is touched. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
   var $ = GG.$;
@@ -46,9 +47,6 @@
 
   function kindOf(id) { return GG.HOTEL_KINDS ? GG.HOTEL_KINDS[id] : null; }
   function bugDef(id) { return GG.BUG_BY_ID ? GG.BUG_BY_ID[id] : null; }
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
-  }
   function now() { return GG.Time.day * 1440 + GG.Time.minutes; }
   function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 

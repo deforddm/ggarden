@@ -46,6 +46,7 @@
    minibeasts: wrong answers), gotDay, q, qDay, qId, hinted }. */
 (function (GG) {
   'use strict';
+  var day = GG.dr.day;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var ell = GG.dr.ell, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
 
@@ -139,7 +140,6 @@
     'Try it with a grown-up: look closely at minibeasts in the garden with a magnifying glass and count their legs. Look, then leave them where they live.'
   ];
 
-  function day() { return GG.Time ? GG.Time.day : 0; }
   function line(c, x1, y1, x2, y2) { sline(c, x1, y1, x2, y2); }
   function bent(c, x1, y1, x2, y2, x3, y3) { pen(c, x1, y1); c.lineTo(x2, y2); c.lineTo(x3, y3); c.stroke(); }
   var beastOf = GG.dr.finder(BEASTS);
@@ -288,6 +288,7 @@
       if (fl && !fl.children.length) GG.BUGKEY_FACTS.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
     },
     renderButtons: function () {
+      var add = GG.dr.btn;
       var self = this, v = this.v;
       var gs = GG.$('mk-guess'), pick = GG.$('mk-pick'), acts = GG.$('mk-acts');
       [gs, pick, acts].forEach(function (e) { if (e) while (e.firstChild) e.removeChild(e.firstChild); });
@@ -311,7 +312,6 @@
         });
       }
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' && !Q ? 'primary' : '', function () { GG.UI.close('screen-bugkey'); self.close(); });
-      function add(el, label, cls, fn) { var b = GG.el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.addEventListener('click', fn); el.appendChild(b); return b; }
     },
     draw: function () {
       var v = this.v, cv = GG.$('mk-stage');

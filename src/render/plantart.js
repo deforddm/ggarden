@@ -5,15 +5,13 @@
    at (x, y), growing upward, r is the size. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ellA;
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, nib = GG.dr.nib, sline = GG.dr.sline;
 
   var TAU = Math.PI * 2;
   var P = GG.Props = GG.Props || {};
 
-  function ell(c, x, y, rx, ry, rot) {
-    c.beginPath(); c.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); c.fill();
-  }
   function shadow(c, x, y, rx) {
     /* v1.20: the same soft shadow as every other prop (propart.js) */
     if (GG.softShadow) { GG.softShadow(c, x, y, rx); return; }

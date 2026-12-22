@@ -51,6 +51,7 @@
    hinted }. */
 (function (GG) {
   'use strict';
+  var ell = GG.dr.ell0;
   /* v1.153.1: drawing helpers shared from util.js (GG.dr) */
   var clamp = GG.dr.clamp, ease = GG.dr.ease, pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline, cfont = GG.dr.cfont;
 
@@ -116,7 +117,6 @@
     'Only try burning or heating things with a grown-up.'
   ];
 
-  function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU); c.fill(); }
   var chOf = GG.dr.finder(CHANGES);
   /* today's four: in the day's own order, two that can change back and two that cannot */
   function order() {
