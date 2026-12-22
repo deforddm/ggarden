@@ -4095,6 +4095,13 @@ checks something happens.
   parallel circuits"), UK Power Networks ("Types of circuit") and Ausgrid
   ("Series and parallel circuits").
   Test: `tests20980/seriesparallel.js` (outside the repo).
+* **A smaller game, part thirty-one (v1.205.1)** - What's new keeps only
+  the names of versions 1.195 to 1.199; their words are in `HISTORY.md`
+  (about 5 KB). Checked on the way: every card already lets go of its
+  pictures when it closes (0.4 MB of drawn canvases left hidden after
+  visiting every table, the ice art moulds by design), and the garden's
+  own picture caches each keep to their limits (`SPR_PX`,
+  `STAMP_PX_MAX`, `CROP_PX_MAX`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

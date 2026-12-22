@@ -1,6 +1,58 @@
 # Guin's Garden: the history
 
-What each version before 1.195 brought, as the game's What's new card said it at the time. From 1.195 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.200 brought, as the game's What's new card said it at the time. From 1.200 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.199.1: Quicker to start
+
+- As the game started, about a hundred and fifty tables and places each searched the whole game, every button and panel in it, for their own close buttons. Now each looks only inside its own page, where they always are.
+- In the test browser the game gets ready in about half the time it took. Every table still opens and closes just as before.
+
+## 1.199.0: Wave, tide or current?
+
+- A new table in the garden: a wave tank, a little glass box of sea with a wave curling along the top and a toy duck bobbing on it.
+- Each day three cards come up, like ripples made by the wind, a bobbing toy duck, a tsunami, the pull of the Moon, the tidal range, the Gulf Stream or a rip current. Say whether it is a wave, a tide or a current, and the picture shows the water moving.
+- There is a question a day after the cards, and twelve facts about moving water in the notebook under Rivers and oceans. The facts come from NOAA, the US ocean and weather agency.
+
+## 1.198.1: A smaller game, part twenty-eight
+
+- The game’s two kinds of lettering came with over two hundred letters and signs each, like letters with accents from many languages, and the game only ever writes about a hundred and twenty of them. Now they carry just those, every one drawn exactly as before.
+- That makes the one-file copy of the game about 30 KB smaller, and the game loads a little less when it starts.
+
+## 1.198.0: P wave, S wave or surface wave?
+
+- A new table in the garden: a seismograph, a little drum of paper turning under a pen that draws the shaking of the ground.
+- Each day three cards come up, like the first wave to arrive, rock squeezed and stretched, a shaken rope, a shadow on the far side of the Earth or the biggest shaking. Say whether it is a P wave, an S wave or a surface wave, and the picture shows the wave on its way.
+- There is a question a day after the cards, and twelve facts about earthquake waves in the notebook under Rocks and the land. The facts come from the US Geological Survey and the British Geological Survey.
+
+## 1.197.1: A smaller game, part twenty-seven
+
+- The part of the game that says how its buttons, cards and panels look named every table again and again in long lists: once for its buttons, again for its words, again for its picture. Each list is now written once as a short code, and the game writes it out in full as it starts, before anything is shown.
+- That makes the one-file copy of the game about 25 KB smaller. Every table looks just as before.
+
+## 1.197.0: Tundra, taiga or grassland?
+
+- A new table in the garden: a biome diorama, a little wooden box with snowy tundra, a pointy evergreen and tall grass inside.
+- Each day three cards come up, like frozen ground, the Sun at midnight, snow sliding off the trees, a white ermine, the prairie or grass growing back after a fire. Say whether it is the tundra, the taiga or a grassland, then watch the biome come to life. There are questions to answer and facts for the notebook too.
+
+## 1.196.1: Questions in the game’s own cards
+
+- Renaming a tank, digging up a plant and finishing a friend’s visit asked their question in the browser’s own plain pop-up box, which looks nothing like the game. Inside the copy of the game in Claude that box may not be allowed to open at all, so those buttons did nothing there.
+- Now each one asks in a card of the game’s own, with clear buttons like Dig it up and Keep it, and a box to type the tank’s new name in.
+
+## 1.196.0: Meteoroid, meteor or meteorite?
+
+- A new table in the garden: a space rock dome, a dark, pitted rock under a glass dome, with a gold shooting star on it.
+- Each day three cards come up, like a speck of dust in space, a shooting star, a fireball, a meteor shower, a find on the ice of Antarctica or a piece of Mars. Say whether it is a meteoroid, a meteor or a meteorite, then watch where the space rock goes: out in space, burning up in the air or down on the ground. There are questions to answer and facts for the notebook too.
+
+## 1.195.1: A smaller game, part twenty-six
+
+- Thirty-five tables each drew the frame of the key beside their cards the same way, and seventy-seven wrote the same note under their cards with only the place’s name changed. Each is now written once and shared.
+- That makes the one-file copy of the game about 20 KB smaller. Every table works, reads and looks just as before.
+
+## 1.195.0: Hinge, ball-and-socket or pivot joint?
+
+- A new table in the garden: a posing figure, a little wooden figure with round joints, one arm up in the air.
+- Each day three cards come up, like bending a knee, arm circles, leg circles, shaking your head or turning your palm up and down. Say whether a hinge, ball-and-socket or pivot joint does the moving, then watch the wooden figure make the move. There are questions to answer and facts for the notebook too.
 
 ## 1.194.1: A smaller game, part twenty-five
 
