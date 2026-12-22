@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.196.1';
+  GG.VERSION = '1.197.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.197.0', title: 'Tundra, taiga or grassland?',
+      lines: [
+        'A new table in the garden: a biome diorama, a little wooden box with snowy tundra, a pointy evergreen and tall grass inside.',
+        'Each day three cards come up, like frozen ground, the Sun at midnight, snow sliding off the trees, a white ermine, the prairie or grass growing back after a fire. Say whether it is the tundra, the taiga or a grassland, then watch the biome come to life. There are questions to answer and facts for the notebook too.'
+      ]
+    },
     {
       v: '1.196.1', title: 'Questions in the game\u2019s own cards',
       lines: [

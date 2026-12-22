@@ -3870,6 +3870,20 @@ checks something happens.
   may block, always answering no. Now a card of the game's own asks, with
   a title, the question, two buttons and, for a name, a text box (Enter
   saves). Test: `tests20790/askcard.js` (outside the repo).
+* **Tundra, taiga or grassland? (v1.197.0)** - `src/game/biomes.js`
+  (`GG.Biomes`, on `GG.pickTable` with its usual answers and buttons, save
+  key and card `biomes`, ids `bi-`): a biome diorama in the garden's 124th
+  table slot. Twelve cards, four each for the tundra (frozen ground, the
+  Sun at midnight, caribou herds, short plants), the taiga (pines, spruces
+  and firs, snow sliding off, a white ermine, the biggest biome) and
+  grasslands (the prairie, pampas and steppes, grass after a fire, bison
+  and antelope); each day three, never all one answer. Once she answers,
+  the scene shows it: the permafrost under the tundra, snow sliding off
+  the conifers, the grass growing back. Eight questions, one a day, and
+  twelve facts in the notebook under Rocks and the land. Facts from KDE
+  Santa Barbara (Kids Do Ecology, UC Santa Barbara: "Tundra", "Taiga",
+  "Grassland") and National Geographic Education ("Biomes"). Test:
+  `tests20800/biomes.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
