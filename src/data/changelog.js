@@ -25,13 +25,21 @@
    v1.224.1: and for the versions before 1.221 (1.217 and 1.218 were cut
    short in v1.222.1).
    v1.225.1: and for the versions before 1.223.
-   v1.227.1: and for the versions before 1.225. */
+   v1.227.1: and for the versions before 1.225.
+   v1.229.1: and for the versions before 1.227. */
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.229.0';
+  GG.VERSION = '1.229.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.229.1', title: 'A tidier notebook, part four',
+      lines: [
+        'The triangle, angle, shapes and lines boards had their pages in the notebook under Forces and magnets, though they are about shapes, not forces. Now they have a topic of their own: Shapes and numbers.',
+        'And the What\u2019s new card now keeps only the names of versions 1.225 and 1.226, so the game is a little smaller.'
+      ]
+    },
     {
       v: '1.229.0', title: 'Parallel, perpendicular or slanting?',
       lines: [
@@ -66,38 +74,12 @@
         'A new angle board stands in the garden. A right angle is exactly 90\u00b0, like the corner of a square. An acute angle is less than that, and an obtuse angle is between 90\u00b0 and 180\u00b0.',
         'Each day three of twelve angles come up: the hands of a clock, a corner of a yield sign, a set square, a plus sign, a quarter turn, the corners of an octagon and a hexagon, and two angles only 1\u00b0 either side of a right angle. Say which kind each is, and watch a protractor measure it.'
       ]
-    },
-    {
-      v: '1.226.1', title: 'Bigger words, part ten',
-      lines: [
-        'A few labels were still only 9 pixels tall, too small to read on a phone. Now each bottle at the Cabbage Colour Test and the Density Tower has its name on a tag under it in big letters, and the pot at Can It Change Back? has its name under it too: bicarb.',
-        'And at a garden bed, the names Egg, Caterpillar, Chrysalis and Butterfly under the life cycle pictures are a little bigger.',
-        'The tables are ready sooner after the title, too. Since the triangle board came, the title had been working out over 200,000 far-off spots for the newest tables, which only ever use the nearest of them. Now it works out just those, and every table stands exactly where it did.'
-      ]
-    },
-    {
-      v: '1.226.0', title: 'Monotreme, marsupial or placental?',
-      lines: [
-        'A new mammal board stands north of the house. Every mammal makes milk for its babies, but a baby can start in three ways: it hatches from an egg, it is born tiny and grows on in a pouch, or it grows inside its mother.',
-        'Each day three of twelve mammals come up, from a platypus and two kinds of echidna to a red kangaroo, a wombat, a bat, a blue whale and an Asian elephant. Say which group each is in, and watch an egg crack open, a newborn no bigger than a jellybean climb into the pouch, or a baby grow inside while the placenta passes it oxygen.'
-      ]
-    },
-    {
-      v: '1.225.1', title: 'A smaller game, part forty-two',
-      lines: [
-        'Many of the first tables in the garden wrote out the same few lines to tell when you are near them, where you stand to use them, how they open and close, and what they say when all three tries are done. Now they share one copy of each.',
-        'Everything works just as before. And the What\u2019s new card now keeps only the names of versions 1.221 and 1.222. The one-file copy of the game is about 9 KB smaller, room for more new tables.'
-      ]
-    },
-    {
-      v: '1.225.0', title: 'Perching, swimming or walking feet?',
-      lines: [
-        'A new table in the garden: a bird foot board, with a bird where it lives on one side, and one of its feet, big, on the other.',
-        'Each day three cards come up, like a robin on a twig, a duck on a pond, a grebe, a jacana on lily pads or a grouse in the snow. Say whether its feet are for perching, swimming or walking on soft ground. Then the foot shows it: its toes close round a twig, it paddles through the water, or it presses into the mud, sand or snow and spreads out.',
-        'There is a question a day after the cards, and twelve facts in the notebook under Animals, from a Stanford bird handbook essay, a Northern Woodlands article and an open biology textbook.'
-      ]
     }
   ].concat([
+    '1.226.1 Bigger words, part ten',
+    '1.226.0 Monotreme, marsupial or placental?',
+    '1.225.1 A smaller game, part forty-two',
+    '1.225.0 Perching, swimming or walking feet?',
     '1.224.1 A smaller game, part forty-one',
     '1.224.0 Bilateral, radial or asymmetrical?',
     '1.223.1 Bigger words, part nine',

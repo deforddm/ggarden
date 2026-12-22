@@ -4733,6 +4733,11 @@ checks something happens.
   angles in the same colour (each card's angle is its `a`). From OpenStax
   Contemporary Mathematics 10.1 and 10.2. Its facts are in the notebook
   under Forces and magnets, beside the shapes board.
+* **A tidier notebook, part four (v1.229.1)** - `src/ui/notebook.js`: the
+  triangle, angle, shapes and lines boards (`Triangles`, `Angles`,
+  `Solids`, `LinePairs`) move out of Forces and magnets into a new topic,
+  Shapes and numbers, after it. `src/data/changelog.js` keeps only the names
+  of 1.225 and 1.226; their words are in `HISTORY.md`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

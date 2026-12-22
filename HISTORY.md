@@ -1,6 +1,28 @@
 # Guin's Garden: the history
 
-What each version before 1.225 brought, as the game's What's new card said it at the time. From 1.225 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.227 brought, as the game's What's new card said it at the time. From 1.227 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.226.1: Bigger words, part ten
+
+- A few labels were still only 9 pixels tall, too small to read on a phone. Now each bottle at the Cabbage Colour Test and the Density Tower has its name on a tag under it in big letters, and the pot at Can It Change Back? has its name under it too: bicarb.
+- And at a garden bed, the names Egg, Caterpillar, Chrysalis and Butterfly under the life cycle pictures are a little bigger.
+- The tables are ready sooner after the title, too. Since the triangle board came, the title had been working out over 200,000 far-off spots for the newest tables, which only ever use the nearest of them. Now it works out just those, and every table stands exactly where it did.
+
+## 1.226.0: Monotreme, marsupial or placental?
+
+- A new mammal board stands north of the house. Every mammal makes milk for its babies, but a baby can start in three ways: it hatches from an egg, it is born tiny and grows on in a pouch, or it grows inside its mother.
+- Each day three of twelve mammals come up, from a platypus and two kinds of echidna to a red kangaroo, a wombat, a bat, a blue whale and an Asian elephant. Say which group each is in, and watch an egg crack open, a newborn no bigger than a jellybean climb into the pouch, or a baby grow inside while the placenta passes it oxygen.
+
+## 1.225.1: A smaller game, part forty-two
+
+- Many of the first tables in the garden wrote out the same few lines to tell when you are near them, where you stand to use them, how they open and close, and what they say when all three tries are done. Now they share one copy of each.
+- Everything works just as before. And the What’s new card now keeps only the names of versions 1.221 and 1.222. The one-file copy of the game is about 9 KB smaller, room for more new tables.
+
+## 1.225.0: Perching, swimming or walking feet?
+
+- A new table in the garden: a bird foot board, with a bird where it lives on one side, and one of its feet, big, on the other.
+- Each day three cards come up, like a robin on a twig, a duck on a pond, a grebe, a jacana on lily pads or a grouse in the snow. Say whether its feet are for perching, swimming or walking on soft ground. Then the foot shows it: its toes close round a twig, it paddles through the water, or it presses into the mud, sand or snow and spreads out.
+- There is a question a day after the cards, and twelve facts in the notebook under Animals, from a Stanford bird handbook essay, a Northern Woodlands article and an open biology textbook.
 
 ## 1.224.1: A smaller game, part forty-one
 

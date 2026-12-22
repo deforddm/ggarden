@@ -32,7 +32,11 @@
     ['Your body', ['Skeleton', 'HeartRate', 'Inherit', 'BloodTrip', 'Muscles', 'Organs', 'Joints', 'BrainParts', 'BloodCells', 'SkinLayers', 'BoneShapes', 'EyeParts', 'EarParts', 'Fingerprints']],
     ['Materials', ['Soil', 'Cabbage', 'Layers', 'Tub', 'Pepper', 'Chroma', 'Dissolve', 'Soak', 'States', 'Changes', 'Washing', 'Separate', 'Materials', 'ShapeChange', 'StateChange', 'HeatMove', 'Matter']],
     ['Weather and ice', ['IceArt', 'Wind', 'Melt', 'WaterCycle', 'SeasonSigns', 'Gauges', 'Storms', 'Glaciers', 'Fronts', 'SkyLayers', 'Precip', 'Climate']],
-    ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley', 'Scales', 'PushPull', 'ForceKind', 'Machines', 'Bridges', 'LeverClass', 'EnergyStores', 'Triangles', 'Angles', 'Solids', 'LinePairs']],
+    ['Forces and magnets', ['Pendulum', 'Heli', 'Ramp', 'ShapeRace', 'Magnet', 'Compass', 'Lever', 'Gears', 'Pulley', 'Scales', 'PushPull', 'ForceKind', 'Machines', 'Bridges', 'LeverClass', 'EnergyStores']],
+    /* v1.229.1: and the four boards of shapes and lines, which had been
+       put with the forces, are a topic of their own, with room for more
+       about numbers */
+    ['Shapes and numbers', ['Triangles', 'Angles', 'Solids', 'LinePairs']],
     ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet', 'Loudness', 'LightSource', 'Orchestra', 'LightPaths', 'SoundMedia', 'MirrorKinds']],
     ['Electricity', ['Balloon', 'Bulb', 'Circuits', 'Symbols', 'Brightness', 'Appliances', 'Renew', 'Energy', 'SeriesParallel']],
     /* v1.188.1: Earth and space had 25 pages, far more than any other
