@@ -50,9 +50,9 @@
   var PER_DAY = 3;
   var KINDS = [
     { id: 'thunder', name: 'Thunderstorm', secret: 'Thunder and lightning', col: '#6a5ac8' },
-    { id: 'tornado', name: 'Tornado', secret: 'A spinning column of air', col: '#7a8a6a' },
+    { id: 'tornado', name: 'Tornado', secret: 'A spinning air column', col: '#7a8a6a' },
     { id: 'hurricane', name: 'Hurricane', secret: 'Born over warm sea', col: '#2a8ac8' },
-    { id: 'blizzard', name: 'Blizzard', secret: 'Wind and blowing snow', col: '#8aa8c8' }
+    { id: 'blizzard', name: 'Blizzard', secret: 'Snow in strong wind', col: '#8aa8c8' }
   ];
   var CARDS = [
     { id: 'rumble', k: 'thunder', name: 'A rumble of thunder', ask: 'A rain shower during which you can hear a rumble of thunder.',

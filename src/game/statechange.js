@@ -47,10 +47,10 @@
   var PER_DAY = 3;
 
   var KINDS = [
-    { id: 'melt', name: 'Melting', secret: 'Solid to liquid, by heating' },
-    { id: 'freeze', name: 'Freezing', secret: 'Liquid to solid, by cooling' },
+    { id: 'melt', name: 'Melting', secret: 'Solid to liquid, heated' },
+    { id: 'freeze', name: 'Freezing', secret: 'Liquid to solid, cooled' },
     { id: 'evap', name: 'Evaporating', secret: 'Liquid to gas' },
-    { id: 'cond', name: 'Condensing', secret: 'Gas to liquid, by cooling' }
+    { id: 'cond', name: 'Condensing', secret: 'Gas to liquid, cooled' }
   ];
   var CARDS = [
     { id: 'candle', k: 'melt', name: 'The candle', ask: 'A lit candle, with the hard wax round its wick turning soft and runny.',

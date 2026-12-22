@@ -46,7 +46,7 @@
     { id: 'cold', name: 'Cold front', short: 'Cold', secret: 'Cold air pushes in' },
     { id: 'warm', name: 'Warm front', short: 'Warm', secret: 'Warm air moves in' },
     { id: 'still', name: 'Stationary front', short: 'Stationary', secret: 'It is not moving' },
-    { id: 'occl', name: 'Occluded front', short: 'Occluded', secret: 'Cold catches up with warm' }
+    { id: 'occl', name: 'Occluded front', short: 'Occluded', secret: 'Cold catches warm' }
   ];
   var CARDS = [
     { id: 'push', k: 'cold', name: 'Cold air pushes in', ask: 'The edge of a mass of cold air, pushing in and taking the place of warmer air.',

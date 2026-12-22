@@ -60,8 +60,8 @@
 
   var TIMES = [
     { id: 'day', name: 'In the day', secret: 'Diurnal: busy by day' },
-    { id: 'night', name: 'At night', secret: 'Nocturnal: busy at night' },
-    { id: 'twilight', name: 'At dawn and dusk', secret: 'Crepuscular: dawn and dusk' }
+    { id: 'night', name: 'At night', secret: 'Nocturnal: by night' },
+    { id: 'twilight', name: 'At dawn and dusk', secret: 'Crepuscular: twilight' }
   ];
   var CARDS = [
     { id: 'bat', w: 'night', name: 'The little brown bat', ask: 'A little brown bat, with its leathery wings spread wide.',

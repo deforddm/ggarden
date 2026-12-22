@@ -62,11 +62,11 @@
   var PER_DAY = 3;
 
   var PARTS = [
-    { id: 'magma', name: 'Magma', secret: 'Melted rock underground' },
-    { id: 'lava', name: 'Lava', secret: 'Melted rock on the surface' },
-    { id: 'vent', name: 'Vent', secret: 'The opening it comes out of' },
+    { id: 'magma', name: 'Magma', secret: 'Melted rock below' },
+    { id: 'lava', name: 'Lava', secret: 'Melted rock above' },
+    { id: 'vent', name: 'Vent', secret: 'Where it bursts out' },
     { id: 'crater', name: 'Crater', secret: 'The hollow at the top' },
-    { id: 'ash', name: 'Ash cloud', secret: 'Tiny bits of rock, steam and gas' }
+    { id: 'ash', name: 'Ash cloud', secret: 'Tiny rock bits and gas' }
   ];
   var CARDS = [
     { id: 'deep', p: 'magma', name: 'Deep down', ask: 'Melted rock, deep underground, in a great pool below the volcano.',

@@ -46,8 +46,8 @@
   var PER_DAY = 3;
   var SAND = '#e8c47a', SAND2 = '#d4a85a', SKY = '#bfe3f6', HOT = '#f6e2b0', SEA = '#2f6a9a', ROCK = '#7a7a84', GREY = '#9a968c';
   var KINDS = [
-    { id: 'trade', name: 'Trade wind desert', short: 'Trade wind', secret: 'Dry winds clear the clouds' },
-    { id: 'shadow', name: 'Rain shadow desert', short: 'Rain shadow', secret: 'Mountains block the rain' },
+    { id: 'trade', name: 'Trade wind desert', short: 'Trade wind', secret: 'Dry winds, few clouds' },
+    { id: 'shadow', name: 'Rain shadow desert', short: 'Rain shadow', secret: 'Mountains block rain' },
     { id: 'coast', name: 'Coastal desert', short: 'Coastal', secret: 'A cold sea beside it' },
     { id: 'polar', name: 'Polar desert', short: 'Polar', secret: 'Very cold and dry' }
   ];

@@ -58,10 +58,10 @@
   var PER_DAY = 3;
 
   var KINDS = [
-    { id: 'star', name: 'A star', secret: 'A hot, glowing ball of gas' },
-    { id: 'planet', name: 'A planet', secret: 'Round, with a clear path' },
-    { id: 'dwarf', name: 'A dwarf planet', secret: 'Round, path not cleared' },
-    { id: 'moon', name: 'A moon', secret: 'Goes round another world' }
+    { id: 'star', name: 'A star', secret: 'A glowing ball of gas' },
+    { id: 'planet', name: 'A planet', secret: 'Round, clear path' },
+    { id: 'dwarf', name: 'A dwarf planet', secret: 'Round, path not clear' },
+    { id: 'moon', name: 'A moon', secret: 'Circles another world' }
   ];
   /* look: colour, size, and what it goes round when it is a moon */
   var CARDS = [

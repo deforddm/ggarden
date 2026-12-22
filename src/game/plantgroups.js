@@ -73,7 +73,7 @@
   var GROUPS = [
     { id: 'flower', name: 'Flowering plant', secret: 'Seeds made in flowers' },
     { id: 'cone', name: 'Conifer', secret: 'Seeds made in cones' },
-    { id: 'fern', name: 'Fern', secret: 'Spores under its fronds' },
+    { id: 'fern', name: 'Fern', secret: 'Spores under fronds' },
     { id: 'moss', name: 'Moss', secret: 'Spores in tiny capsules' }
   ];
   var CARDS = [

@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.182.0';
+  GG.VERSION = '1.182.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.182.1', title: 'Words that fit',
+      lines: [
+        'On twelve of the tables, the little line under each answer in the key was too long for its space, so the letters were squashed together to fit. Thirty of those lines are now shorter, like \u201cA bar on a pivot\u201d for a lever and \u201cCold catches warm\u201d for an occluded front, so every letter is its proper width. They still say the same thing.',
+        'The Europe card on the continents table is now called \u201cDanube and Rhine\u201d, so its name fits on the card once it has its tick.'
+      ]
+    },
     {
       v: '1.182.0', title: 'Which kind of metamorphosis?',
       lines: [

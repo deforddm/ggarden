@@ -83,7 +83,7 @@
       says: 'Antarctica! It has no permanent human population. The people there are scientists and the staff who support them.' },
     { id: 'alps', k: 'europe', name: 'The Alps', at: [10, 46.5], ask: 'This continent\u2019s most famous mountains, in an arc across the south.',
       says: 'Europe! The Alps are Europe\u2019s most famous mountain range.' },
-    { id: 'rivers', k: 'europe', name: 'The Danube and Rhine', at: [19, 46], ask: 'The Volga, the Danube, the Don, the Rhine and the Po are its rivers.',
+    { id: 'rivers', k: 'europe', name: 'Danube and Rhine', at: [19, 46], ask: 'The Volga, the Danube, the Don, the Rhine and the Po are its rivers.',
       says: 'Europe! The Volga, Danube, Don, Rhine and Po are rivers of Europe.' },
     { id: 'reef', k: 'austr', name: 'A great coral reef', at: [148, -18], ask: 'The world\u2019s largest coral reef ecosystem, off the north-east coast.',
       says: 'Australia! The Great Barrier Reef, off its north-east coast, is the world\u2019s largest coral reef ecosystem.' },

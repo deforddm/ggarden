@@ -60,7 +60,7 @@
   var PER_DAY = 3;
 
   var KINDS = [
-    { id: 'renew', name: 'Renewable', secret: 'Nature keeps making more' },
+    { id: 'renew', name: 'Renewable', secret: 'Nature makes more' },
     { id: 'non', name: 'Non-renewable', secret: 'There is only so much' }
   ];
   var CARDS = [

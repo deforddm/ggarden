@@ -3533,6 +3533,14 @@ checks something happens.
   metamorphosis", "Incomplete metamorphosis") and the Australian Museum
   ("Metamorphosis: a remarkable change"). Test: `tests20500/metamorph.js`
   (outside the repo).
+* **Words that fit (v1.182.1)** - the `secret` line under each kind in
+  the key panel of twelve tables (`awake`, `deserts`, `fronts`, `machines`,
+  `plateedges`, `plantgroups`, `renew`, `skybodies`, `soillayers`,
+  `statechange`, `storms`, and `volcano`'s parts) is drawn at 15px in 160
+  pixels; thirty of them measured wider and were squeezed. Each is now
+  reworded to fit (all at or under 1.06 of the space), meaning kept. The
+  continents card `rivers` is named "Danube and Rhine" so it fits in
+  `topCards` once ticked.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

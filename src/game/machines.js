@@ -62,12 +62,12 @@
   var PER_DAY = 3;
 
   var KINDS = [
-    { id: 'lever', name: 'Lever', secret: 'A bar that tips on a pivot' },
-    { id: 'wheel', name: 'Wheel and axle', secret: 'A wheel turning on a rod' },
-    { id: 'pulley', name: 'Pulley', secret: 'A rope over a grooved wheel' },
-    { id: 'ramp', name: 'Inclined plane', secret: 'A ramp: a sloping surface' },
-    { id: 'wedge', name: 'Wedge', secret: 'A sloping edge that splits' },
-    { id: 'screw', name: 'Screw', secret: 'A ramp wrapped round a rod' }
+    { id: 'lever', name: 'Lever', secret: 'A bar on a pivot' },
+    { id: 'wheel', name: 'Wheel and axle', secret: 'A wheel on a rod' },
+    { id: 'pulley', name: 'Pulley', secret: 'A rope over a wheel' },
+    { id: 'ramp', name: 'Inclined plane', secret: 'A sloping surface' },
+    { id: 'wedge', name: 'Wedge', secret: 'An edge that splits' },
+    { id: 'screw', name: 'Screw', secret: 'A ramp round a rod' }
   ];
   var CARDS = [
     { id: 'seesaw', k: 'lever', name: 'The seesaw', ask: 'A seesaw in a playground: a long plank that tips up and down on a pivot in the middle.',

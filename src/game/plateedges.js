@@ -59,7 +59,7 @@
     MANTLE = '#c8643a', MAGMA = '#ff8a2a', GRASS = '#6aa84a', DESERT = '#d8b878', SNOW = '#f4f6fa';
   var KINDS = [
     { id: 'apart', name: 'Pulling apart', short: 'Pulling apart', secret: 'New crust is made' },
-    { id: 'together', name: 'Pushing together', short: 'Pushing together', secret: 'One sinks or both crumple' },
+    { id: 'together', name: 'Pushing together', short: 'Pushing together', secret: 'One sinks or both rise' },
     { id: 'past', name: 'Sliding past', short: 'Sliding past', secret: 'Crust grinds sideways' }
   ];
   var CARDS = [
