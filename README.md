@@ -4628,6 +4628,24 @@ checks something happens.
   What's new card keeps only the names of 1.219 and 1.220, and their
   words, with those of 1.217 and 1.218, are now in `HISTORY.md`. About
   9 KB smaller.
+* **Perching, swimming or walking feet? (v1.225.0)** -
+  `src/game/birdfeet.js` (`GG.BirdFeet`, key `birdfeet`, prefix `bf`),
+  table slot 152 (pass 7). Twelve cards, four of each: perching (a robin,
+  a songbird landing, a sparrow on a wire, a chickadee), swimming (a
+  duck, a loon, a gull, a grebe with lobed toes) and walking on soft
+  ground (a jacana on lily pads, a heron in mud, a plover on sand, a
+  grouse with its winter fringe in snow); each day three, never all one
+  answer. On the left `bird` draws the bird from its colours and shape
+  (`BIRDS`) where it lives (`SCENE`), painted once with `GG.dr.still`; on
+  the right `foot` draws its foot from above (`FOOT`: perch, web, lobe,
+  long, semi or fringe). Once she answers, a twig slides under a perching
+  foot and its toes close, a swimming foot paddles (a grebe's lobes fold
+  on the way forward), or a walking foot presses into the ground with its
+  print and arrows spreading out. Eight questions, one a day, and twelve
+  facts in the notebook under Animals. Facts from Ehrlich, Dobkin and
+  Wheye's "Feet" (The Birder's Handbook, kept by Stanford), "Bird Feet" in
+  Northern Woodlands' The Outside Story and the LibreTexts page "Bird
+  Dactyly". Test: `tests21380/birdfeet.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

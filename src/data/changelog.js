@@ -27,9 +27,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.224.1';
+  GG.VERSION = '1.225.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.225.0', title: 'Perching, swimming or walking feet?',
+      lines: [
+        'A new table in the garden: a bird foot board, with a bird where it lives on one side, and one of its feet, big, on the other.',
+        'Each day three cards come up, like a robin on a twig, a duck on a pond, a grebe, a jacana on lily pads or a grouse in the snow. Say whether its feet are for perching, swimming or walking on soft ground. Then the foot shows it: its toes close round a twig, it paddles through the water, or it presses into the mud, sand or snow and spreads out.',
+        'There is a question a day after the cards, and twelve facts in the notebook under Animals, from a Stanford bird handbook essay, a Northern Woodlands article and an open biology textbook.'
+      ]
+    },
     {
       v: '1.224.1', title: 'A smaller game, part forty-one',
       lines: [
