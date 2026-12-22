@@ -28,9 +28,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.225.1';
+  GG.VERSION = '1.226.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.226.0', title: 'Monotreme, marsupial or placental?',
+      lines: [
+        'A new mammal board stands north of the house. Every mammal makes milk for its babies, but a baby can start in three ways: it hatches from an egg, it is born tiny and grows on in a pouch, or it grows inside its mother.',
+        'Each day three of twelve mammals come up, from a platypus and two kinds of echidna to a red kangaroo, a wombat, a bat, a blue whale and an Asian elephant. Say which group each is in, and watch an egg crack open, a newborn no bigger than a jellybean climb into the pouch, or a baby grow inside while the placenta passes it oxygen.'
+      ]
+    },
     {
       v: '1.225.1', title: 'A smaller game, part forty-two',
       lines: [

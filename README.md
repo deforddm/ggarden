@@ -4654,6 +4654,17 @@ checks something happens.
   (12, only where `day` is already `GG.dr.day`). The What's new card keeps
   only the names of 1.221 and 1.222, and their words are now in
   `HISTORY.md`. About 9 KB smaller.
+* **Monotreme, marsupial or placental? (v1.226)** - a mammal board
+  (`src/game/mammalbabies.js`, `GG.MammalBabies`, slot 153): twelve
+  mammals, three a day, and she says how each one's babies start. Then
+  the board shows it: an egg rocks, cracks and opens on a tiny hatchling,
+  a jellybean-sized newborn climbs through the fur into the pouch and a
+  joey looks out, or a baby grows inside its mother while gold dots run
+  down the cord from the placenta. From OpenStax Biology 2e (29.6), the
+  Australian Museum, CSIRO, the Smithsonian's National Zoo, the US
+  National Park Service, NOAA Fisheries and the US National Institute of
+  Child Health and Human Development. Its facts are in the notebook
+  under Animals.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
