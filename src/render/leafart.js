@@ -658,8 +658,8 @@
       [[-24, 8, 0.3], [0, -6, -0.2], [22, 12, 0.6], [6, 24, -0.4]].forEach(function (q) {
         cone(c, q[0], q[1], 24, 15, q[2], '#9a7a50', '#5e4628', 'tiny');
       });
-      c.fillStyle = 'rgba(58,44,24,0.6)'; c.font = '800 9px system-ui, sans-serif'; c.textAlign = 'center';
-      c.fillText('only 2 cm!', 0, 44);
+      c.fillStyle = 'rgba(58,44,24,0.75)'; c.font = '800 14px system-ui, sans-serif'; c.textAlign = 'center';
+      c.fillText('only 2 cm!', 0, 50);
     } else if (id === 'westernRedcedar') {
       c.save(); c.translate(-6, 36); c.scale(60, 60); c.rotate(0.2);
       cedar(c, S.westernRedcedar, {});
@@ -681,8 +681,8 @@
       cone(c, -14, 0, 50, 22, 0, '#6a3f86', '#3e2052');
       c.fillStyle = '#5a3a2a';
       c.fillRect(18, -16, 3, 40);
-      c.fillStyle = 'rgba(58,44,24,0.6)'; c.font = '800 9px system-ui, sans-serif'; c.textAlign = 'center';
-      c.fillText('cone', -14, -32); c.fillText('spike', 20, -22);
+      c.fillStyle = 'rgba(58,44,24,0.75)'; c.font = '800 14px system-ui, sans-serif'; c.textAlign = 'center';
+      c.fillText('cone', -16, -34); c.fillText('spike', 34, -24);
     } else if (id === 'blackSpruce') {
       nib(c, '#6b4a2a', 3);
       pen(c, -40, 30); c.quadraticCurveTo(0, 6, 34, -28); c.stroke();

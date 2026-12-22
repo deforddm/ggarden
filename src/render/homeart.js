@@ -888,7 +888,7 @@
     } else if (kind === 'rug') {
       A.floorPattern(c, 'honey', 0, 0, w, h);
       if (id === 'none') {
-        c.fillStyle = 'rgba(255,255,255,0.6)'; c.font = 'bold 13px "Trebuchet MS", sans-serif';
+        c.fillStyle = 'rgba(255,255,255,0.75)'; c.font = 'bold 15px "Trebuchet MS", sans-serif';
         c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('bare floor', w / 2, h / 2);
       } else {
         s = Math.min(w / 190, h / 110);

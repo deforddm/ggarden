@@ -25,9 +25,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.223.0';
+  GG.VERSION = '1.223.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.223.1', title: 'Bigger words, part nine',
+      lines: [
+        'A few close-up pictures still had tiny words: the labels inside the bee hotel\u2019s tunnel, which say where the girls and the boys are, the scratch test\u2019s results on the rock table, the bare floor square in the rug picker and the notes by the hemlock and fir cones in the Tree Book.',
+        'All of these words are bigger now, and the fir\u2019s cone and spike notes stand further apart so they do not bump.'
+      ]
+    },
     {
       v: '1.223.0', title: 'Equilateral, isosceles or scalene?',
       lines: [

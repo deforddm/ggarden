@@ -511,7 +511,7 @@
           c.textAlign = 'center';
           c.fillStyle = '#3a2c18'; c.font = '800 15px system-ui, sans-serif';
           c.fillText(names[i], tx, ty + 16);
-          c.fillStyle = S[i] ? '#1f6b45' : '#8a4a12'; c.font = '800 14px system-ui, sans-serif';
+          c.fillStyle = S[i] ? '#1f6b45' : '#8a4a12'; c.font = '800 15px system-ui, sans-serif';
           c.fillText(S[i] ? 'scratches it!' : 'no mark', tx, ty + 34);
         }
       } else if (tool === 'streak') {

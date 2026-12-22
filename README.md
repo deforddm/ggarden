@@ -4590,6 +4590,14 @@ checks something happens.
   from OpenStax Contemporary Mathematics 10.3, CK-12 Geometry 4.4
   (LibreTexts K12) and the US Manual on Uniform Traffic Control Devices
   section 2B.08. Test: `tests21340/triangles.js` (outside the repo).
+* **Bigger words, part nine (v1.223.1)** - more canvas words that were
+  drawn at 9 to 14 px in close-up pictures are bigger: the bee hotel
+  peek's back and door labels (13 px in a picture drawn 300 wide and
+  shown 360, `beehotel.js`), the rock scratch test's results (15 px,
+  `rocks.js`), the rug picker's bare floor swatch (15 px, `homeart.js`)
+  and the Tree Book's western hemlock and subalpine fir notes (14 px
+  before the seed picture's own scale, with the fir's two notes moved
+  apart, `leafart.js`).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

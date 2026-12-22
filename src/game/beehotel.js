@@ -714,9 +714,10 @@
       }
       /* a label for the back and the door */
       c.fillStyle = 'rgba(70,45,20,0.75)';
-      c.font = 'bold 9px "Trebuchet MS", sans-serif';
-      c.textAlign = 'left'; c.fillText(K.plug === 'grass' ? 'back' : 'back: girls', x0 + 1, 18);
-      c.textAlign = 'right'; c.fillText(K.plug === 'grass' ? 'door' : 'door: boys', 292, 18);
+      /* (v1.223.1) 13 px here is about 15 px on a phone, as the picture is drawn 300 wide and shown 360 */
+      c.font = 'bold 13px "Trebuchet MS", sans-serif';
+      c.textAlign = 'left'; c.fillText(K.plug === 'grass' ? 'back' : 'back: girls', x0 + 1, 19);
+      c.textAlign = 'right'; c.fillText(K.plug === 'grass' ? 'door' : 'door: boys', 292, 19);
       c.textAlign = 'left';
       c.setTransform(1, 0, 0, 1, 0, 0);
     },
