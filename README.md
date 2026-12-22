@@ -3895,6 +3895,23 @@ checks something happens.
   it as it is if not. The site's own `css/style.css` is unchanged. The
   one-file copy goes from 4.586 to 4.561 MB. Test: `tests20810/packedcss.js`
   (outside the repo).
+* **P wave, S wave or surface wave? (v1.198.0)** - `src/game/quakewaves.js`
+  (`GG.QuakeWaves`, on `GG.pickTable` with its usual answers and buttons,
+  save key and card `quakewaves`, ids `qk-`): a seismograph in the
+  garden's 125th table slot. Twelve cards, four each for P waves (first to
+  arrive, push and pull, through water, sound is one), S waves (second to
+  arrive, like a shaken rope, stopped by liquid, the shadow on the far
+  side of the Earth) and surface waves (last to arrive, the biggest
+  shaking, Rayleigh rolling, Love side to side); each day three, never all
+  one answer. The pictures are a seismogram, a cut-away of the ground with
+  rows of dots moved by the wave, a rope, a whole-Earth slice and a road
+  seen from above; once she answers, the wave travels through. Eight
+  questions, one a day, and twelve facts in the notebook under Rocks and
+  the land. Facts from the USGS ("Body waves inside the earth"), the
+  British Geological Survey ("How are earthquakes detected?"), IRIS
+  ("Seismic Wave Motions: 4 waves animated"), Natural Resources Canada
+  ("Seismic Waves") and Steven Earle's Physical Geology (CC BY 4.0). Test:
+  `tests20820/quakewaves.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -18,9 +18,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.197.1';
+  GG.VERSION = '1.198.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.198.0', title: 'P wave, S wave or surface wave?',
+      lines: [
+        'A new table in the garden: a seismograph, a little drum of paper turning under a pen that draws the shaking of the ground.',
+        'Each day three cards come up, like the first wave to arrive, rock squeezed and stretched, a shaken rope, a shadow on the far side of the Earth or the biggest shaking. Say whether it is a P wave, an S wave or a surface wave, and the picture shows the wave on its way.',
+        'There is a question a day after the cards, and twelve facts about earthquake waves in the notebook under Rocks and the land. The facts come from the US Geological Survey and the British Geological Survey.'
+      ]
+    },
     {
       v: '1.197.1', title: 'A smaller game, part twenty-seven',
       lines: [
