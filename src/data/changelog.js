@@ -19,9 +19,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.201.1';
+  GG.VERSION = '1.202.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.202.0', title: 'Cerebrum, cerebellum or brain stem?',
+      lines: [
+        'A new table in the garden: a brain model, a pink brain on a stand with its big cerebrum, its little cerebellum and its brain stem.',
+        'Each day three cards come up, like reading a book, hearing a song, balancing on a beam, playing the piano, breathing in your sleep or blinking. Say which part of the brain does it, and that part lights up.',
+        'There is a question a day after the cards, and twelve facts about the brain in the notebook under Animals. The facts come from the US National Institutes of Health and KidsHealth.'
+      ]
+    },
     {
       v: '1.201.1', title: 'A smaller game, part thirty',
       lines: [

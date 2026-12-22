@@ -4001,6 +4001,23 @@ checks something happens.
   use `where()` (seed tower, winter plans, trail camera). What's new keeps
   only the names of versions 1.190 to 1.194; their words are in
   `HISTORY.md`.
+* **Cerebrum, cerebellum or brain stem? (v1.202.0)** -
+  `src/game/brainparts.js` (`GG.BrainParts`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `brainparts`, ids `bs-`):
+  a brain model in the garden's 129th table slot. Twelve cards, four for
+  each part: the cerebrum (reading, seeing a picture, hearing a song,
+  knowing a friend's face), the cerebellum (balancing on a beam, playing
+  the piano, hitting a tennis ball, catching a ball) and the brain stem
+  (breathing in your sleep, the heartbeat, blinking, messages down the
+  spinal cord); each day three, never all one answer. The picture shows
+  the card's thing moving beside a side view of the brain; once she
+  answers, the part lights up (and, for the cerebrum, the lobe that does
+  it), with sparks running between them. Eight questions, one a day, and
+  twelve facts in the notebook under Animals. Facts from the National
+  Institute of Neurological Disorders and Stroke ("Brain Basics: Know
+  Your Brain") and Nemours KidsHealth ("Your Brain & Nervous System").
+  `tests19870/tidy.js`'s budget for the single-file page is now 4.7 MB.
+  Test: `tests20900/brainparts.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
