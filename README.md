@@ -4150,6 +4150,25 @@ checks something happens.
   the clip and 23 without, in place of the same lines each wrote out
   (about 3 KB). All 1,410 card pictures of the 39 tables drawn on both
   versions: the same pixel for pixel.
+* **Crater, mare or highland? (v1.208.0)** -
+  `src/game/moonfeatures.js` (`GG.MoonFeatures`, on `GG.pickTable` with
+  its usual answers and buttons, save key and card `moonfeatures`, ids
+  `mf-`): a moon map in the garden's 135th table slot. Twelve cards, four
+  for each kind: craters (Tycho, Copernicus, Tycho's central peak, a rock
+  from space), maria (the Sea of Tranquillity, the Ocean of Storms, the
+  Sea of Crises, dark lava rock) and highlands (the pale parts, the first
+  crust, crowded with craters, anorthosite); each day three, never all one
+  answer. A close-up of the place is on the left and the near side of the
+  Moon on the right (space, the window frame and the Moon painted once,
+  kept in `GG.cardStore('screen-moonfeatures')`); once she answers, the
+  place gets a glowing ring with lines to the close-up. Eight questions,
+  one a day, and twelve facts in the notebook under Space. Facts from
+  OpenStax Astronomy ("9.2 The Lunar Surface" and "9.3 Impact Craters"),
+  NASA ("Tycho crater's central peak", "Apollo 11 Landing Site 2"), the
+  Open University ("The Moon") and BBC Sky at Night Magazine ("Lunar maria
+  guide"). Each new table adds about 17 KB, so `tests19870/tidy.js` and
+  `tests20470/joined.js` now allow the single-file page 4.8 MB.
+  Test: `tests21040/moonfeatures.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

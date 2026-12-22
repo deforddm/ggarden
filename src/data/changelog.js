@@ -20,9 +20,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.207.1';
+  GG.VERSION = '1.208.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.208.0', title: 'Crater, mare or highland?',
+      lines: [
+        'A new table in the garden: a moon map, a pale Moon with its dark seas.',
+        'Each day three cards come up, like the crater Tycho, the Sea of Tranquillity where Apollo 11 landed, the Ocean of Storms or the Moon\u2019s first crust. Say whether it is a crater, a mare (a dark plain of old lava) or a highland (the pale, old, cratered land). Then the place lights up on the Moon beside the close-up.',
+        'There is a question a day after the cards, and twelve facts in the notebook under Space, from OpenStax, NASA, the Open University and BBC Sky at Night Magazine.'
+      ]
+    },
     {
       v: '1.207.1', title: 'A smaller game, part thirty-two',
       lines: [
