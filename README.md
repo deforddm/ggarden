@@ -3803,6 +3803,20 @@ checks something happens.
   there. In the test browser about 2.8 to 1.1 ms a frame for the globe
   and 2.1 to 0.7 ms for the oceans; the tests' pictures match the old
   ones to within 0.02% of their pixels.
+* **Physical, chemical or biological weathering? (v1.194.0)** -
+  `src/game/weathering.js` (`GG.Weathering`, on `GG.pickTable` with its
+  usual answers and buttons, save key and card `weathering`, ids `wg-`):
+  a weathering rock in the garden's 121st table slot. Twelve cards, four
+  each for physical weathering (ice in a crack, salt crystals, Half Dome,
+  hot days and cold nights), chemical weathering (limestone caves, rocks
+  that rust, the Leshan Giant Buddha in acid rain, worn carved letters)
+  and biological weathering (tree roots, mosses, a mole's tunnels,
+  prairie dog burrows); each day three, never all one answer. The picture
+  shows it happening once she answers: the crack opening, the rock
+  changing colour or hollowing out, or roots, moss and tunnels growing.
+  Eight questions, one a day, and nine facts in the notebook under Rocks
+  and the land. Facts from National Geographic Education ("Weathering").
+  Test: `tests20740/weathering.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

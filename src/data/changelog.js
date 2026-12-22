@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.193.1';
+  GG.VERSION = '1.194.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.194.0', title: 'Physical, chemical or biological weathering?',
+      lines: [
+        'A new table in the garden: a weathering rock, a grey boulder with a crack, a patch of moss and a rusty stain.',
+        'Each day three cards come up, like ice in a crack, Half Dome, limestone caves, a giant statue in acid rain, tree roots or a mole\u2019s tunnels. Say whether it is physical, chemical or biological weathering, then watch the rock break apart, change, or get pushed apart by living things.'
+      ]
+    },
     {
       v: '1.193.1', title: 'Smoother map cards',
       lines: [
