@@ -4385,6 +4385,20 @@ checks something happens.
   takes only methods that do nothing but that one call). Every table's
   garden picture is the same, pixel for pixel, on 1.216.0 and 1.216.1,
   and so is every card picture of the 49. About 6 KB smaller.
+* **Cornea, iris, lens or retina? (v1.217.0)** -
+  `src/game/eyeparts.js` (`GG.EyeParts`, key `eyeparts`, prefix `ey`),
+  the garden's 144th table slot. Twelve cards, three for each part: the
+  cornea (the clear dome at the front, light's first stop, bending
+  light), the iris (the coloured part, how much light gets in, making the
+  pupil bigger or smaller), the lens (behind the iris, far and near,
+  working with the cornea) and the retina (lining the back, light into
+  signals, signals to the brain); each day three, never all one answer.
+  On the left the eye from the front, on the right a cut-away from the
+  side (painted once with `GG.dr.still`); once she answers the right part
+  glows and dots of light run through to the retina. Eight questions,
+  one a day, and ten facts in the notebook under Your body. Facts from
+  the National Eye Institute ("How the Eyes Work" and NEI for Kids
+  "Parts of the Eye"). Test: `tests21220/eyeparts.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

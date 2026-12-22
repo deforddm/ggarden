@@ -24,9 +24,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.216.1';
+  GG.VERSION = '1.217.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.217.0', title: 'Cornea, iris, lens or retina?',
+      lines: [
+        'A new table in the garden: an eye model, with the eye seen from the front beside a cut-away view from the side.',
+        'Each day three cards come up, like the clear dome at the front, the coloured ring, focusing far and near, or turning light into signals. Say which part of the eye it is: the cornea, the iris, the lens or the retina. Then that part glows and a beam of light runs through the eye to the back.',
+        'There is a question a day after the cards, and ten facts in the notebook under Your body, from the National Eye Institute.'
+      ]
+    },
     {
       v: '1.216.1', title: 'A smaller game, part thirty-seven',
       lines: [
