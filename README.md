@@ -3611,6 +3611,22 @@ checks something happens.
   closes, after its canvases are let go as before. Test harness: opening
   250 ms to about 22 ms, a purchase 259 ms to 12 ms, and all 134 pictures
   the same once drawn (`/tmp/shopsame.js`, outside the repo).
+* **Who carries the pollen? (v1.186.0)** - `src/game/pollinate.js`
+  (`GG.Pollinate`, on `GG.pickTable`, save key and card `pollinate`, ids
+  `po-`): a box of flowers in the garden's 113th table slot. Twelve
+  cards, three each for the wind (grass flowers, pines and firs, plain
+  flowers with no petals), insects (a bee's landing platform, a
+  butterfly's tube and landing pad, a moth's sweet smell at night), birds
+  (a red tube with no smell, somewhere to perch, the trumpet creeper) and
+  bats (the saguaro cactus, a big pale flower at night, banana
+  flowers); each day three, never all one answer. Four buttons. After
+  answering, a gust full of pollen blows through, or the game's own bee,
+  monarch or hawk moth (`GG.BugArt`), a hummingbird (`hummer`) or a bat
+  (`bat`) comes to the flower. Eight questions, one a day, and nine facts
+  in the notebook under Plants and fungi. Facts from the US Forest
+  Service ("Pollinator Syndromes", "Wind and Water Pollination", "Bird
+  Pollination", "Bat Pollination"). Test: `tests20580/pollinate.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

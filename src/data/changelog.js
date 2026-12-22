@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.185.1';
+  GG.VERSION = '1.186.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.186.0', title: 'Who carries the pollen?',
+      lines: [
+        'A new table in the garden: a little box of flowers on a stand, with a red flower, a yellow one and a tuft of grass.',
+        'Each day three cards come up, like grass flowers, a pale flower with a sweet smell at night, a red tube with no smell or the giant saguaro cactus. Say whether the wind, insects, birds or bats carry its pollen, then watch a gust of pollen blow by, or a bee, a butterfly, a moth, a hummingbird or a bat come to the flower.'
+      ]
+    },
     {
       v: '1.185.1', title: 'The Decoration Box opens sooner',
       lines: [
