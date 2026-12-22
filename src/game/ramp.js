@@ -212,7 +212,7 @@
     run: 'Off it goes\u2026', more: 'And a question about friction:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to race again.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(RP, { label: ['RACE', 'ramp race'], prompt: ['Tap to try the ramp race', 'Tap to look at today\u2019s ramp race tries'], spot: [27, 1180, -300, true, false], key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

@@ -188,7 +188,7 @@
       var body = document.querySelector('#screen-evergreen .body');
       if (body) body.scrollTop = 0;
     },
-    close: function () { this.open_ = false; this.v = null; if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; } },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('ev-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'ev-stage', CW, CH); },
     /* step 1 of the key */

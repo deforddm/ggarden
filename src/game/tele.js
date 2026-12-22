@@ -232,7 +232,7 @@
     run: 'You speak into your cup\u2026', more: 'And a question about sound:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to try the cup telephone again.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(TP, { label: ['TALK', 'cup telephone'], prompt: ['Tap to try the cup telephone', 'Tap to look at today\u2019s cup telephone tries'], spot: [23, -300, 1180, false, false], key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [46, 50, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 23, 4.5);

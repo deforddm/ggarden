@@ -226,7 +226,7 @@
     run: 'Down comes the magnet\u2026', more: 'And a question about magnets:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(MG, { label: ['TRY', 'magnet test'], prompt: ['Tap to try the magnet test', 'Tap to look at today\u2019s magnet tries'], spot: [30, 1180, -300, true, false], key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

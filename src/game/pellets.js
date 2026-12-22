@@ -244,7 +244,7 @@
       var body = document.querySelector('#screen-pellet .body');
       if (body) body.scrollTop = 0;
     },
-    close: function () { this.open_ = false; this.v = null; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('op-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'op-stage', CW, CH); },
     furLeft: function () {

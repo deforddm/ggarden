@@ -401,7 +401,7 @@
       var body = document.querySelector('#screen-socks .body');
       if (body) body.scrollTop = 0;
     },
-    close: function () { this.open_ = false; this.v = null; },
+    close: GG.dr.closeCard,
     /* take the sock off and look at what is on it */
     look: function () {
       var W2 = this.data().walk;

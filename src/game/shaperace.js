@@ -163,7 +163,7 @@
       this.loop();
     },
     /* nothing on the card is moving: no race on (when one ends, the picture holds how it ended) */
-    still: function () { return this.v.stage !== 'run'; },
+    still: GG.dr.notRun,
 
     /* ---------- what she does ---------- */
     guess: function (id) {

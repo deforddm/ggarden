@@ -4695,6 +4695,13 @@ checks something happens.
   Mathematics (10.1, 10.2 and 10.4), with the clock's 30° steps and
   the hexagon's 120° worked out from them. Its facts are in the
   notebook under Forces and magnets, beside the triangle board.
+* **A smaller game, part forty-three (v1.227.1)** - three more methods
+  kept once on `GG.dr`: `noteTries` (the note of days of tries, best and
+  questions answered, in GG.pickTable's options for nine of the first
+  tables, reading `this.qs`), `closeCard` again (ten more copies of
+  `close`) and `notRun` (five copies of `still`). The What's new card
+  keeps only the names of 1.223 and 1.224, and their words are now in
+  `HISTORY.md`. About 3 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

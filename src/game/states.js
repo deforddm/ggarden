@@ -233,7 +233,7 @@
       this.loop();
     },
     /* nothing on the card is moving: no test on (once one ends, the picture holds how it ended) */
-    still: function () { return this.v.stage !== 'run'; },
+    still: GG.dr.notRun,
 
     /* ---------- what she does ---------- */
     test: function () {

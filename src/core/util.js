@@ -922,6 +922,11 @@
     act: function () { GG.Input.clearTarget(); this.open(); },
     init: function () { this.bind(); },
     closeCard: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+    /* v1.227.1: what ten of the first tables' notes say (days of tries,
+       best, questions answered); this is GG.pickTable's options, with qs */
+    noteTries: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + this.qs.length + '.'; },
+    /* and whether a card is still (not running its picture) */
+    notRun: function () { return this.v.stage !== 'run'; },
     doneTries: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     got: function () { var D = this.data(); return D.gotDay === GG.dr.day() && D.got ? D.got : {}; },
     ell: function (c, x, y, rx, ry, a) { c.beginPath(); c.ellipse(x, y, rx, ry, a || 0, 0, Math.PI * 2); c.fill(); },

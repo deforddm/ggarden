@@ -238,7 +238,7 @@
     run: 'In it goes\u2026', more: 'And a question about floating:',
     rest: 'Those were today\u2019s tries. Come back tomorrow for three more.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(TB, { label: ['DROP', 'sink or float tub'], prompt: ['Tap to try the sink or float tub', 'Tap to look at today\u2019s sink or float tries'], spot: [24, 1180, -300, false, false], key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);

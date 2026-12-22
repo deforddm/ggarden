@@ -248,7 +248,7 @@
     run: 'The water is climbing up the paper\u2026', more: 'And a question for the colour detective:',
     rest: 'Those were today\u2019s tries. Come back tomorrow for three more pens.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(CR, { label: ['TEST', 'colour detective'], prompt: ['Tap to be the colour detective', 'Tap to look at today\u2019s colour detective tries'], spot: [26, 1180, -300, false, false], key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 22, 4.5);

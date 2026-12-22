@@ -261,7 +261,7 @@
     run: 'The clips close on it\u2026', more: 'And a question about electricity:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(BT, { label: ['TEST', 'bulb tester'], prompt: ['Tap to try the bulb tester', 'Tap to look at today\u2019s bulb tester tries'], spot: [28, 1180, -300, true, false], key: 'bulb', pre: 'bu', hint: 'Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

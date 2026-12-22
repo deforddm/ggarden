@@ -169,7 +169,7 @@
       this.loop();
     },
     /* nothing on the card is moving: no push happening */
-    still: function () { return this.v.stage !== 'run'; },
+    still: GG.dr.notRun,
 
     /* ---------- what she does ---------- */
     move: function (dir) {

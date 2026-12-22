@@ -183,7 +183,7 @@
       var body = document.querySelector('#screen-rings .body');
       if (body) body.scrollTop = 0;
     },
-    close: function () { this.open_ = false; this.v = null; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('tr-say'); if (e) e.textContent = s; },
     fit: function () {
       var cv = GG.$('tr-stage');

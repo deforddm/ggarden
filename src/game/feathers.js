@@ -530,7 +530,7 @@
       var nm = BIRDS[F.bird].name;
       return (/^[AEIOU]/.test(nm) ? 'an ' : 'a ') + nm + '\u2019s ' + (F.type === 'body' ? F.small : F.type) + ' feather';
     },
-    close: function () { this.open_ = false; this.v = null; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('fe-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'fe-stage', CW, CH); },
     pickType: function (ty) {

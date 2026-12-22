@@ -184,7 +184,7 @@
       this.loop();
     },
     /* nothing on the card is moving: no fix happening */
-    still: function () { return this.v.stage !== 'run'; },
+    still: GG.dr.notRun,
 
     /* the fixes already tried on the circuit she is part way through today */
     restoreTried: function () {

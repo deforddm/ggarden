@@ -1,6 +1,28 @@
 # Guin's Garden: the history
 
-What each version before 1.223 brought, as the game's What's new card said it at the time. From 1.223 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.225 brought, as the game's What's new card said it at the time. From 1.225 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.224.1: A smaller game, part forty-one
+
+- Many of the game’s scripts each had their own copy of the same little helpers, like the one that adds a button, the one that tells the garden’s day and a few for drawing ovals. Now they all share one copy of each.
+- Everything works and looks just as before. And the What’s new card now keeps only the names of versions 1.219 and 1.220. The one-file copy of the game is about 9 KB smaller, room for more new tables.
+
+## 1.224.0: Bilateral, radial or asymmetrical?
+
+- A new table in the garden: a symmetry board, with an animal where it lives on one side, and the same animal on a dark board on the other.
+- Each day three cards come up, like a butterfly, a ladybird, your own body, a jellyfish, a sea star, a sand dollar or a sponge on a reef. Say whether its body has bilateral, radial or no symmetry. Then the board shows it: one line down the middle with two matching halves, lines all round the middle, or a line that turns all the way round and never finds two halves that match.
+- There is a question a day after the cards, and twelve facts in the notebook under Animals, from OpenStax Biology, NOAA and a US EPA reef guide.
+
+## 1.223.1: Bigger words, part nine
+
+- A few close-up pictures still had tiny words: the labels inside the bee hotel’s tunnel, which say where the girls and the boys are, the scratch test’s results on the rock table, the bare floor square in the rug picker and the notes by the hemlock and fir cones in the Tree Book.
+- All of these words are bigger now, and the fir’s cone and spike notes stand further apart so they do not bump.
+
+## 1.223.0: Equilateral, isosceles or scalene?
+
+- A new table in the garden: a triangle board, with a triangle on one side, drawn on squared paper or shaped like a thing, and the same triangle drawn big on a dark board on the other.
+- Each day three cards come up, like three 4 cm sides, angles of 70°, 70° and 40°, a yield sign, a set square or a boat’s sail. Say whether it is an equilateral, an isosceles or a scalene triangle. Then the board marks its equal sides and angles in matching colours, and shows how big each angle is.
+- There is a question a day after the cards, and ten facts in the notebook under Forces and magnets, beside the bridges, from OpenStax Contemporary Mathematics, a CK-12 geometry book and the US manual for road signs.
 
 ## 1.222.1: A smaller game, part forty
 

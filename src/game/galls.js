@@ -260,7 +260,7 @@
       var body = document.querySelector('#screen-gall .body');
       if (body) body.scrollTop = 0;
     },
-    close: function () { this.open_ = false; this.v = null; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('gl-say'); if (e) e.textContent = s; },
     fit: function () { GG.dr.fit(this, 'gl-stage', CW, CH); },
     guess: function (g) {

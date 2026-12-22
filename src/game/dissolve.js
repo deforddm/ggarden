@@ -209,7 +209,7 @@
     run: 'In it goes, and round goes the spoon\u2026', more: 'And a question about dissolving:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to try three more.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(DV, { label: ['MIX', 'dissolving glass'], prompt: ['Tap to try the dissolving glass', 'Tap to look at today\u2019s dissolving tries'], spot: [29, 1180, -300, true, false], key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

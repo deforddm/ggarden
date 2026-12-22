@@ -267,7 +267,7 @@
     run: 'Click! On goes the torch\u2026', more: 'And a question about light:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(LT, { label: ['TRY', 'torch test'], prompt: ['Tap to try the torch test', 'Tap to look at today\u2019s torch tests'], spot: [32, 300, 1180, true, true, true], key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

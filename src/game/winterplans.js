@@ -335,7 +335,7 @@
       var body = document.querySelector('#screen-winter .body');
       if (body) body.scrollTop = 0;
     },
-    close: function () { this.open_ = false; this.v = null; },
+    close: GG.dr.closeCard,
     say: function (s) { var e = GG.$('wp-say'); if (e) e.textContent = s; },
     fit: function () {
       var cv = GG.$('wp-stage');

@@ -262,7 +262,7 @@
     run: 'Drip, drip, drip\u2026', more: 'And a question about soaking up:',
     rest: 'Those were today\u2019s tries. Come back tomorrow to test three more things.',
     done: GG.dr.doneTries,
-    note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
+    note: GG.dr.noteTries
   });
   GG.tableBase(SK, { label: ['TRY', 'soak test'], prompt: ['Tap to try the soak test', 'Tap to look at today\u2019s soak tests'], spot: [31, -1180, 300, true, false, true], key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH, sprite: [50, 54, function (c) {
         c.fillStyle = 'rgba(30,40,20,0.2)'; ell(c, 0, 3, 24, 4.5);

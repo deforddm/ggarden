@@ -336,7 +336,7 @@
       if (acts) add(acts, 'Back to the garden', v.stage === 'done' ? 'primary' : '', function () { GG.UI.close('screen-pillbox'); self.close(); });
     },
     /* v1.87.1: nothing on the card is moving (the pill bugs are only walking during a run) */
-    still: function () { return this.v.stage !== 'run'; },
+    still: GG.dr.notRun,
     draw: function () {
       var v = this.v, cv = GG.$('pb-stage');
       var c = GG.dr.ctx(this, v, cv), now = Date.now(), i;
