@@ -23,9 +23,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.213.1';
+  GG.VERSION = '1.214.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.214.0', title: 'Kinetic, gravitational or elastic?',
+      lines: [
+        'A new table in the garden: three glass tanks on a stand, one for each of three energy stores.',
+        'Each day three cards come up, like a speeding train, a book on a high shelf, water behind a dam or a stretched rubber band. Say whether its energy is in a kinetic store (it is moving), a gravitational store (it is raised up) or an elastic store (it is stretched, squashed or bent). Then that store\u2019s tank fills up.',
+        'There is a question a day after the cards, and eleven facts in the notebook under Forces and magnets, from Oak National Academy and Energy Education.'
+      ]
+    },
     {
       v: '1.213.1', title: 'A smaller game, part thirty-four',
       lines: [

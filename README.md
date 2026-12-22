@@ -4304,6 +4304,23 @@ checks something happens.
   faded in from 1.4 s into the run, as 20 tables wrote it inside
   `if (play)`. `src/data/changelog.js` keeps only the version and title
   of 1.210 to 1.212; their words moved to the top of `HISTORY.md`.
+* **Kinetic, gravitational or elastic? (v1.214.0)** -
+  `src/game/energystores.js` (`GG.EnergyStores`, key `energystores`,
+  prefix `es`), the garden's 141st table slot. Twelve cards, four for
+  each store: kinetic (a rolling skateboard, a speeding train, a zooming
+  toy car, a sliding ice puck), gravitational (a book on a high shelf,
+  water behind a dam, a basketball stuck on top of the hoop, a sledge at
+  the top of a snowy hill) and elastic (a stretched rubber band, a
+  squashed spring, a trampoline bed at the bottom of a bounce, a ruler
+  bent over a table's edge); each day three, never all one answer. The
+  thing is on the left; on the right three glass tanks, one per store,
+  and once she answers the right tank fills with bubbles rising. Eight
+  questions, one a day, and eleven facts in the notebook under Forces
+  and magnets. Facts from Oak National Academy (KS3 "Energy"; KS4 "The
+  energy of objects in a gravitational field", "Calculating the energy
+  of moving objects", "Calculating the energy of springs") and Energy
+  Education ("Gravitational potential energy"). Test:
+  `tests21160/energystores.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
