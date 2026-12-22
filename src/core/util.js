@@ -895,6 +895,28 @@
         c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - pad : ox, 19, dn ? wd : 174);
         if (dn) { var ok2 = G[o2.id] === o2[field]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
       }
+    },
+    /* v1.194.1: twenty-seven tables drew their card with the very same
+       twenty lines, with only their own picture (scene), what happens on it
+       (effect), and where the question mark sits changed. Written once here:
+       the picture, then the happening or a big '?', then the answer bar, the
+       card's name and today's three cards along the top. align sets the words
+       centred first, for the tables that did. */
+    cardDraw: function (T, stage, scene, effect, cardOf, order, kindOf, run, hold, qx, align) {
+      var v = T.v, cv = GG.$(stage), c = GG.dr.ctx(T, v, cv), now = Date.now();
+      if (!c) return;
+      var t = GG.dr.cardAt(T, v, now, run, hold, cardOf, order), C = v._C;
+      if (t === null) return;
+      var f = t < 0 ? 0 : t / run, G = T.got(), play = t >= 0;
+      c.save();
+      scene(c, C, play ? t : 0, play, v);
+      if (align) { c.textAlign = 'center'; c.textBaseline = 'middle'; }
+      if (play) effect(c, C, f);
+      else { c.fillStyle = '#f0b030'; GG.dr.cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', qx, 180); }
+      c.restore();
+      if (t >= run) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
+      GG.dr.cardLabel(c, C.name, 210, 376);
+      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
     }
   };
   /* v1.174.1: every table's page was the same fourteen lines of markup
@@ -927,7 +949,16 @@
     ['data-title', 'data-fav', 'data-w', 'data-h'].forEach(function (k) { el.removeAttribute(k); });
   }
   GG.tablePage = tablePage;
+  /* v1.194.1: a hundred and two tables began with the same line of
+     starting values (nothing open, no hint yet, no spot found, and the key
+     that brings her in). Set here instead, for any the table leaves out. */
+  GG.tableFields = function (T, key) {
+    var F = { v: null, open_: false, _ticks: 0, _hintT: 0, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0 };
+    for (var k in F) if (!(k in T)) T[k] = F[k];
+    if (!T._entry) { T._entry = { y: 0 }; T._entry[key] = true; }
+  };
   GG.tableBase = function (T, o) {
+    GG.tableFields(T, o.key);
     var REACH = 50, HINT = 380, PAY_Q = 1, SCREEN = 'screen-' + o.key;
     tablePage(SCREEN, o.pre);
     var def = {
@@ -1082,6 +1113,7 @@
      class (cls, such as 'half' for a pair side by side), and run may be a
      function of the thing being tried, for words that depend on it. */
   GG.pickTable = function (T, o) {
+    GG.tableFields(T, o.key);
     /* v1.189.1: what most tables say and do the same way is written once,
        here, and a table gives its own only where it differs: the answer is
        the card's k, the buttons are its KINDS (two to a row from four

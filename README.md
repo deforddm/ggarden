@@ -3817,6 +3817,15 @@ checks something happens.
   Eight questions, one a day, and nine facts in the notebook under Rocks
   and the land. Facts from National Geographic Education ("Weathering").
   Test: `tests20740/weathering.js` (outside the repo).
+* **A smaller game, part twenty-five (v1.194.1)** - `src/core/util.js`:
+  `GG.dr.cardDraw` draws a card (picture, happening or '?', answer bar,
+  card name, today's three cards) for the 27 tables whose `draw` was the
+  same twenty lines, each now one call with its own scene, effect and
+  question-mark spot; `GG.tableFields`, run first in `GG.tableBase` and
+  `GG.pickTable`, gives a table its starting values (`v`, `open_`,
+  `_ticks`, the spot fields, `_entry` with the table's key) where it
+  leaves them out, so 102 tables drop that line. The one-file copy goes
+  from 4.581 to 4.555 MB.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

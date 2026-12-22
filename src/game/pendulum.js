@@ -134,7 +134,6 @@
 
   /* ------------------------------------------------------------------ */
   var PD = GG.Pendulum = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, pendulum: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     RACES: RACES, GUESS: GUESS, QS: QS,
     period: period, rightGuess: rightGuess, aLeft: aLeft, raceTime: raceTime,
     data: function () {

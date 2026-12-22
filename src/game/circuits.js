@@ -150,7 +150,6 @@
 
   /* ------------------------------------------------------------------ */
   var CD = GG.Circuits = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, circuits: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     FAULTS: FAULTS, FIXES: FIXES, QS: QS, FIXT: FIXT, GLOW: GLOW, HOLD: HOLD,
     order: order, choices: choices,
     data: function () {

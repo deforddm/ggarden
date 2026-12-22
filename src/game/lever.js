@@ -131,7 +131,6 @@
 
   /* ------------------------------------------------------------------ */
   var LV = GG.Lever = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, lever: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     LOADS: LOADS, QS: QS, PMIN: PMIN, PMAX: PMAX, PSTART: PSTART, RUNT: RUNT,
     order: order, lifts: lifts, best: best, rise: rise, tiltAt: tiltAt, restTilt: restTilt, downTilt: downTilt,
     data: function () {

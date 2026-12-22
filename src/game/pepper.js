@@ -136,7 +136,6 @@
 
   /* ------------------------------------------------------------------ */
   var PP = GG.Pepper = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, pepper: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     TRIES: TRIES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, optsOf: optsOf,
     /* ---------- where it is ---------- */

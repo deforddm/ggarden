@@ -154,7 +154,6 @@
 
   /* ------------------------------------------------------------------ */
   var RF = GG.Mirror = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, mirror: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     LEVELS: LEVELS, QS: QS, COLS: COLS, ROWS: ROWS, SQ: SQ, BX: BX, BY: BY,
     order: order, trace: trace, fewest: fewest, startOf: startOf, levelOf: levelOf,
     data: function () {

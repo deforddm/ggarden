@@ -18,9 +18,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.194.0';
+  GG.VERSION = '1.194.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.194.1', title: 'A smaller game, part twenty-five',
+      lines: [
+        'Twenty-seven tables each drew their cards with the same twenty lines, and a hundred and two began with the same list of starting values. Each is now written once and shared.',
+        'That makes the one-file copy of the game about 26 KB smaller. Every table works, reads and looks just as before.'
+      ]
+    },
     {
       v: '1.194.0', title: 'Physical, chemical or biological weathering?',
       lines: [

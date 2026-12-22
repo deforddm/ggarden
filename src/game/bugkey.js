@@ -168,7 +168,6 @@
 
   /* ------------------------------------------------------------------ */
   var MK = GG.BugKey = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, bugkey: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     GROUPS: GROUPS, STEPS: STEPS, BEASTS: BEASTS, QS: QS, LINES: LINES,
     order: order, path: path, beastOf: beastOf, lookAgain: lookAgain,
     data: function () {

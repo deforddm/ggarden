@@ -296,7 +296,6 @@
 
   /* ------------------------------------------------------------------ */
   var SC = GG.ShapeChange = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, shapechange: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     PUZZLES: PUZZLES, HOW: HOW, LETGO: LETGO, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */

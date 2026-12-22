@@ -125,7 +125,6 @@
 
   /* ------------------------------------------------------------------ */
   var LY = GG.Layers = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, layers: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     LIQS: LIQS, OBJS: OBJS, STOPS: STOPS, QS: QS,
     data: function () {
       var d = GG.Save.data;

@@ -152,7 +152,6 @@
 
   /* ------------------------------------------------------------------ */
   var MG = GG.Magnet = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, magnet: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, DOWN: DOWN, WAITB: WAITB, MTOP: MTOP,
     rightGuess: rightGuess, order: order, magnetAt: magnetAt, liftAt: liftAt, lowOf: lowOf,
     /* ---------- where it is ---------- */

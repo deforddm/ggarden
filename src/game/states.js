@@ -201,7 +201,6 @@
 
   /* ------------------------------------------------------------------ */
   var SG = GG.States = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, states: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     THINGS: THINGS, STATES: STATES, QS: QS, HOLD: HOLD, DEPTH: DEPTH, HEAP: HEAP, BOX: [BX0, BY0, BX1, BY1],
     order: order, runTime: runTime, lumpAt: lumpAt, heapAt: heapAt, poured: poured, moundAt: moundAt, spreadAt: spreadAt,
     data: function () {

@@ -229,7 +229,6 @@
 
   /* ------------------------------------------------------------------ */
   var EW = GG.EarthWater = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, earthwater: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */
@@ -252,23 +251,7 @@
         c.fillStyle = '#5a9ad8'; oval(c, 0, -21.5, 3.5, 1);
       });
     },
-    draw: function () {
-      var v = this.v, cv = GG.$('ew-stage');
-      var c = GG.dr.ctx(this, v, cv), now = Date.now();
-      if (!c) return;
-      var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
-      if (t === null) return;
-      var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;
-      c.save();
-      scene(c, C, play ? t : 0, play);
-      if (play) effect(c, C, f);
-      else { c.fillStyle = '#f0b030'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 508, 180); }
-      c.restore();
-      if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
-      label(c, C.name, 210, CH - 24);
-      /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
-    }
+    draw: function () { GG.dr.cardDraw(this, 'ew-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(EW, {
     key: 'earthwater', pre: 'ew', per: PER_DAY, order: order, qs: QS, facts: GG.EARTHWATER_FACTS, next: 'nextCard',

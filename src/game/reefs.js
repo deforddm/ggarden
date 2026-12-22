@@ -287,7 +287,6 @@
 
   /* ------------------------------------------------------------------ */
   var RF = GG.Reefs = {
-    v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, reefs: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
     /* ---------- where it is ---------- */
@@ -310,23 +309,7 @@
         GG.dr.nib(c, '#8a6a3a', 0.8); GG.dr.sline(c, 1, -20, 2, -26); c.fillStyle = '#3a8a3a'; oval(c, 2, -26.5, 3, 1.2, 0.2);
       });
     },
-    draw: function () {
-      var v = this.v, cv = GG.$('rz-stage');
-      var c = GG.dr.ctx(this, v, cv), now = Date.now();
-      if (!c) return;
-      var t = GG.dr.cardAt(this, v, now, RUN, HOLD, cardOf, order), C = v._C;
-      if (t === null) return;
-      var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;
-      c.save();
-      scene(c, C, play ? t : 0, play);
-      if (play) effect(c, C, f);
-      else { c.fillStyle = '#f0b030'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 508, 180); }
-      c.restore();
-      if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
-      GG.dr.cardLabel(c, C.name, 210, CH - 24);
-      /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
-    }
+    draw: function () { GG.dr.cardDraw(this, 'rz-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508); }
   };
   GG.pickTable(RF, {
     key: 'reefs', pre: 'rz', per: PER_DAY, order: order, qs: QS, facts: GG.REEF_FACTS, next: 'nextCard',
