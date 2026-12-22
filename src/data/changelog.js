@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.187.0';
+  GG.VERSION = '1.187.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.187.1', title: 'The notebook opens sooner',
+      lines: [
+        'Your science notebook has 115 pages now, with over 900 facts, and it wrote every one of them out each time it opened, even with every page shut.',
+        'Now a page\u2019s facts are written out the first time you open that page, and the notebook keeps its pages between visits until a new one is added. It opens about twice as fast the first time and much faster after that. Every page reads just as before.'
+      ]
+    },
     {
       v: '1.187.0', title: 'Spring tide or neap tide?',
       lines: [

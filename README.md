@@ -3652,6 +3652,15 @@ checks something happens.
   the notebook under Earth and space. Facts from NOAA ("Tides") and NOAA
   NESDIS ("What Causes Tides?"). Test: `tests20600/tides.js` (outside the
   repo).
+* **The notebook opens sooner (v1.187.1)** - `src/ui/notebook.js`: each
+  page's `ul.facts` is left empty and filled by `fill()` on the first
+  click of its `summary` (or a `toggle` of its `details`). `open` keeps
+  the list while the pages' ids (`_key`) are the same, and only shuts any
+  open page (`_dets`); a new page makes it again. The scroll box is found
+  inside `#screen-notebook`. Test harness: with 115 pages, the first
+  opening about 50 to 27 ms and later ones about 2 ms, and with every page
+  open the words are the same as 1.187.0 (`tests20610/notebookfast.js`,
+  outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

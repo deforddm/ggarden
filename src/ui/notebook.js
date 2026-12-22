@@ -121,7 +121,16 @@
           tf.appendChild(GG.el('span', 'from', 'From your page on ' + T.name.charAt(0).toLowerCase() + T.name.slice(1) + '.'));
         }
       }
-      if (ul) {
+      /* v1.187.1: the list is made again only when she has a new page (or
+         a page has moved topic); otherwise the one already made is kept,
+         with every page shut */
+      var key = P.map(function (p) { return p.k + ':' + topicOf(p.k); }).join(' ');
+      if (ul && key === this._key && ul.firstChild) {
+        var D = this._dets || [];
+        for (var i = 0; i < D.length; i++) if (D[i].open) D[i].open = false;
+      } else if (ul) {
+        var dets = this._dets = [];
+        this._key = key;
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         this.groups(P).forEach(function (g) {
          var gl = GG.el('li', 'topic'), hd = GG.el('div', 'topic-head'), pl = GG.el('ul', 'pages');
@@ -132,12 +141,21 @@
          ul.appendChild(gl);
          g.pages.forEach(function (p) {
           var li = GG.el('li', 'page'), det = GG.el('details'), sm = GG.el('summary');
+          dets.push(det);
           sm.appendChild(GG.el('b', '', p.name));
           var nf = p.facts.filter(function (f) { return !TRY.test(f); }).length;
           sm.appendChild(GG.el('span', 'count', nf + (nf === 1 ? ' fact' : ' facts')));
           det.appendChild(sm);
-          var ol = GG.el('ul', 'facts');
-          p.facts.forEach(function (f) { ol.appendChild(GG.el('li', TRY.test(f) ? 'try' : '', f)); });
+          /* v1.187.1: a page's facts are written out the first time she
+             opens it, not every time the notebook opens (115 pages hold
+             about a thousand facts) */
+          var ol = GG.el('ul', 'facts'), F = p.facts;
+          function fill() {
+            if (ol.firstChild) return;
+            F.forEach(function (f) { ol.appendChild(GG.el('li', TRY.test(f) ? 'try' : '', f)); });
+          }
+          sm.addEventListener('click', fill);
+          det.addEventListener('toggle', fill);
           det.appendChild(ol);
           li.appendChild(det);
           pl.appendChild(li);
@@ -145,7 +163,7 @@
         });
       }
       GG.UI.open('screen-notebook');
-      var body = document.querySelector('#screen-notebook .body');
+      var scr = GG.$('screen-notebook'), body = scr && scr.querySelector('.body');
       if (body) body.scrollTop = 0;
     },
     /* v1.97.1: a little note when a new page is added, and once when the
