@@ -407,8 +407,12 @@
     rect(c, b.bottle, x - 13, y - 34, 26, 34);
     rect(c, '#6c7a86', x - 7, y - 70, 14, 8);
     rect(c, '#fffaf0', x - 14, y - 28, 28, 15);
-    c.fillStyle = '#4a3420'; cfont(c, '800 9px Nunito, sans-serif');
-    c.fillText(b.id === 'soap' ? 'Washing' : b.name.split(' ')[0], x, y - 20.5);
+    /* v1.226.1: its name on a tag under it, big enough to read (it was 9 px on the bottle) */
+    var t = b.id === 'soap' ? 'Washing-up' : b.id === 'oil' ? 'Oil' : b.name.split(' ')[0];
+    cfont(c, '800 15px Nunito, sans-serif');
+    var tw = c.measureText(t).width + 10;
+    rect(c, 'rgba(255,250,240,0.92)', x - tw / 2, y + 6, tw, 21);
+    c.fillStyle = '#4a3420'; c.fillText(t, x, y + 17);
   }
   /* a coin, a bead or a bit of polystyrene */
   function drawThing(c, id, x, y) {

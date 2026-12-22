@@ -4665,6 +4665,26 @@ checks something happens.
   National Park Service, NOAA Fisheries and the US National Institute of
   Child Health and Human Development. Its facts are in the notebook
   under Animals.
+* **Bigger words, part ten (v1.226.1)** - the last 9 px words that carry
+  information: the bottles at the Cabbage Colour Test (`cabbage.js`, the
+  bottles now stand 12 px higher so their two-line tags clear the tick or
+  cross over each glass) and the Density Tower (`layers.js`: Honey,
+  Washing-up, Water, Oil) get 15 px name tags under them, and the bicarb
+  pot at Can It Change Back? (`changes.js`) gets a label like the vinegar
+  beside it. The life cycle strip at a garden bed (`lifecycle.js`) writes
+  its four names at 12 px instead of 11 (the strip is drawn at half size
+  and shown about 1.2 times bigger). Words printed on things, like SALT on
+  the salt shaker or PERMANENT on the marker, stay as they were: the
+  words under each picture already say what they are. And a start-up fix:
+  the four tables that look in pass 7 (`GG.tableSpot`, `all` 7, from the
+  triangle board on) made the title warm all six of that pass's rings
+  (`GG.warmSpots`, over 200,000 spots, about 57 moments of the title), and
+  in the garden every table from the soak test on waited for that. They
+  all stand in the nearest ring or the next, so now only `farW7a` is
+  warmed; their own looks answer the rest in about a millisecond, with the
+  very same answers. The title is done about 50 frames sooner, and
+  `tests19730/earlyready`, `tests19780/edgefast` and
+  `tests19840/readyfaster`, which had failed since 1.223.0, pass again.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

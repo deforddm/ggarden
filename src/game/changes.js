@@ -303,7 +303,8 @@
       } else {
         /* a pot of bicarbonate of soda beside the vinegar */
         rect(c, '#e8e4dc', x - 86, y - 40, 44, 40); rect(c, '#4a90c8', x - 86, y - 30, 44, 14);
-        c.fillStyle = '#ffffff'; c.font = '800 9px Nunito, sans-serif'; c.textAlign = 'center'; c.fillText('BICARB', x - 64, y - 23);
+        /* v1.226.1: its name under it, big enough to read (it was 9 px on the pot) */
+        c.textAlign = 'center'; label(c, 'bicarb', x - 64, y + 22);
         label(c, 'vinegar', x + 30, y + 22);
       }
     }

@@ -251,7 +251,7 @@
       for (i = 0; i < BOTTLES.length; i++) {
         var b = BOTTLES[i], x = GX0 + i * GDX, k = this.turned(b.id), up = v.stage === 'test' && b === B;
         /* the bottle above its glass, lifted when it is next */
-        drawBottle(c, x, up ? 150 : 166, b);
+        drawBottle(c, x, up ? 138 : 154, b);
         /* the glass */
         var gl = mix(START, colOf(b.col).rgb, k);
         c.fillStyle = 'rgba(60,40,20,0.2)'; ell(c, x + 3, GY + 6, 36, 6);
@@ -312,9 +312,12 @@
     rect(c, b.bottle, x - 12, y - 30, 24, 30);
     rect(c, '#6c7a86', x - 7, y - 66, 14, 8);
     rect(c, '#fffaf0', x - 13, y - 26, 26, 14);
-    c.fillStyle = '#4a3420'; cfont(c, '800 9px Nunito, sans-serif');
-    var w = b.name.split(' ');
-    c.fillText(w[0], x, y - 19);
+    /* v1.226.1: its name on a tag under it, big enough to read (it was 9 px on the bottle) */
+    var w = b.name.split(' '), l2 = w.slice(1, 2).join(' ');
+    cfont(c, '800 15px Nunito, sans-serif');
+    var tw = Math.max(c.measureText(w[0]).width, l2 ? c.measureText(l2).width : 0) + 12;
+    rect(c, 'rgba(255,250,240,0.92)', x - tw / 2, y + 6, tw, l2 ? 38 : 21);
+    c.fillStyle = '#4a3420'; c.fillText(w[0], x, y + 17); if (l2) c.fillText(l2, x, y + 34);
   }
   void CB;
 })(window.GG = window.GG || {});

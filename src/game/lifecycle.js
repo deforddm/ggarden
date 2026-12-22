@@ -527,7 +527,7 @@
         }
         c.restore();
         c.fillStyle = k === cur ? '#b3570a' : '#8a7458';
-        c.font = (k === cur ? '700 ' : '600 ') + '11px Nunito, sans-serif';
+        c.font = (k === cur ? '700 ' : '600 ') + '12px Nunito, sans-serif';
         c.textAlign = 'center'; c.textBaseline = 'alphabetic';
         c.fillText(GG.LIFE_STEPS[k], cx, 60);
         if (k < cur) {

@@ -521,7 +521,14 @@
     var gbv = function () { return bv; };
     while (st.job < WARM_JOBS.length) {
       var kind = WARM_JOBS[st.job], seven = BASE7[kind] !== undefined;
-      if (seven && GG.spotAll < 7) { st.job++; st.i = -1; continue; }
+      /* (v1.226.1) of the six rings of pass 7, only the nearest is worked out
+         ahead: the four tables that look there so far all stand in it or
+         the next, and their own looks answer the few spots they need beyond
+         it in about a millisecond. Working out all six (over 200,000 spots)
+         took about a second of the title, and in the garden every table
+         from the soak test on waited for it. Every answer, and so every
+         place, is the very one it was */
+      if (seven && (GG.spotAll < 7 || kind !== 'farW7a')) { st.job++; st.i = -1; continue; }
       var L = KN[kind] || (KN[kind] = []), still = null;
       var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are

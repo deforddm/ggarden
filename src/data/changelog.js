@@ -28,9 +28,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.226.0';
+  GG.VERSION = '1.226.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.226.1', title: 'Bigger words, part ten',
+      lines: [
+        'A few labels were still only 9 pixels tall, too small to read on a phone. Now each bottle at the Cabbage Colour Test and the Density Tower has its name on a tag under it in big letters, and the pot at Can It Change Back? has its name under it too: bicarb.',
+        'And at a garden bed, the names Egg, Caterpillar, Chrysalis and Butterfly under the life cycle pictures are a little bigger.',
+        'The tables are ready sooner after the title, too. Since the triangle board came, the title had been working out over 200,000 far-off spots for the newest tables, which only ever use the nearest of them. Now it works out just those, and every table stands exactly where it did.'
+      ]
+    },
     {
       v: '1.226.0', title: 'Monotreme, marsupial or placental?',
       lines: [
