@@ -3758,6 +3758,20 @@ checks something happens.
   `globalAlpha` and change `fillStyle` only when their colour changes.
   About 6 to 3.4 ms a frame; the test's 112 pictures match the old ones
   as closely as two runs of the old code match each other.
+* **Taproot, fibrous or aerial roots? (v1.192.0)** - `src/game/roots.js`
+  (`GG.Roots`, on `GG.pickTable` with its usual answers and buttons, save
+  key and card `roots`, ids `ro-`): a root box in the garden's 119th
+  table slot. Twelve cards, four each for taproots (a dandelion, kept for
+  life, the seed's first root, two seed leaves), fibrous roots (lawn
+  grass, holding the soil on a bank, one seed leaf, near the surface) and
+  aerial roots (corn's prop roots, an orchid on a branch, a banyan tree, a
+  screwpine on stilts); each day three, never all one answer. Three
+  buttons. The plant is drawn without its roots until she answers, then
+  they grow in: down into the soil, seen as if through glass, or out into
+  the air. Eight questions, one a day, and nine facts in the notebook
+  under Plants and fungi. Facts from OpenStax Biology ("Roots",
+  "Angiosperms") and the University of Minnesota's horticulture textbook
+  ("Roots"). Test: `tests20700/roots.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

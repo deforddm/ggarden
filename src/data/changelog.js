@@ -16,9 +16,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.191.1';
+  GG.VERSION = '1.192.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.192.0', title: 'Taproot, fibrous or aerial roots?',
+      lines: [
+        'A new table in the garden: a little root box, a clear box of soil with a sprout in it, so you can see its roots.',
+        'Each day three cards come up, like a dandelion, lawn grass, a corn stalk or a banyan tree. Say whether it has a taproot, fibrous roots or aerial roots, then watch the roots grow, down into the soil or out into the air.'
+      ]
+    },
     {
       v: '1.191.1', title: 'Smoother galaxy cards',
       lines: [
