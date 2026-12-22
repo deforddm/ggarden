@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.188.1';
+  GG.VERSION = '1.189.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.189.0', title: 'Rain, snow, freezing rain or hail?',
+      lines: [
+        'A new table in the garden: a little weather window on a stand, with a cloud over a tiny puddle and a patch of snow.',
+        'Each day three cards come up, like air that is cold all the way down, frosty graupel, icy roads or a ball of ice as big as a golf ball. Say whether it is rain, snow, freezing rain or hail, then watch it fall, and see where the air is above or below freezing on the way down.'
+      ]
+    },
     {
       v: '1.188.1', title: 'A tidier notebook, part two',
       lines: [

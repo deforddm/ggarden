@@ -3685,6 +3685,21 @@ checks something happens.
   from different topics where it can, so it now has more to choose from.
   Tests: `tests19221/topics.js` and each table's own test (outside the
   repo).
+* **Rain, snow, freezing rain or hail? (v1.189.0)** - `src/game/precip.js`
+  (`GG.Precip`, on `GG.pickTable`, save key and card `precip`, ids `pq-`):
+  a weather window in the garden's 116th table slot. Twelve cards, three
+  each for rain (warm all the way, melted on the way, too heavy to
+  float), snow (cold all the way, beautiful shapes, frosty graupel),
+  freezing rain (freezes as it lands, a thin cold layer, icy roads) and
+  hail (carried upwards, big as a golf ball, layers of ice); each day
+  three, never all one answer. Four buttons. Before answering, the card's
+  own picture; after, it falls from the cloud (`falling`) and a strip at
+  the side (`strip`, from `AIR`) shows where the air is above or below
+  freezing on the way down. Eight questions, one a day, and nine facts in
+  the notebook under Weather and ice. Facts from NOAA NESDIS SciJinks
+  ("What Is Precipitation?", "What Makes It Rain?"), the National Weather
+  Service ("Winter Precipitation Types") and NOAA NSSL ("Severe Weather
+  101: Hail Basics"). Test: `tests20640/precip.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
