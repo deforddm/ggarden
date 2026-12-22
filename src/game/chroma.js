@@ -160,13 +160,6 @@
   var CR = GG.Chroma = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, frontAt: frontAt, dyeY: dyeY, DOTY: DOTY,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 26, 1180, -300, false, false); },
-    labelOf: function () { return ['TEST', 'colour detective']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to be the colour detective' : 'Tap to look at today\u2019s colour detective tries';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a glass of water, a paper strip with bands of colour in it, and two pens, painted once */
     sprite: function () {
@@ -282,7 +275,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(CR, { key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CR, { label: ['TEST', 'colour detective'], prompt: ['Tap to be the colour detective', 'Tap to look at today\u2019s colour detective tries'], spot: [26, 1180, -300, false, false], key: 'chroma', pre: 'cr', hint: 'Near here there is a glass of water with a strip of paper hanging in it. What colours are hiding in a black felt-tip pen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the pen lying on the table, its body in its colour and its kind written on a white band */
   function drawPen(c, R, x, y) {

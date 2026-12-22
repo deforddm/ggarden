@@ -433,13 +433,6 @@
   var AC = GG.AnimalColours = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 131, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['SPOT IT', 'animal colours board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what each animal\u2019s colours do' : 'Tap to look at today\u2019s animal colour cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a green board on a stand with a ladybird and a striped beetle on
        it. Painted once */
@@ -459,12 +452,9 @@
   };
   GG.pickTable(AC, {
     key: 'animalcolours', pre: 'ac', per: PER_DAY, order: order, qs: QS, facts: GG.ANIMAL_COLOUR_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Animals use their colours in different ways: some hide, some warn that they are dangerous, and some harmless ones copy dangerous animals. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it camouflage, warning colours or mimicry?';
-    },
+    intro: 'Animals use their colours in different ways: some hide, some warn that they are dangerous, and some harmless ones copy dangerous animals.', q: 'Is it camouflage, warning colours or mimicry?',
     run: 'Watch the animal\u2026', more: 'And a question about animal colours:',
     at: 'the animal colours board'
   });
-  GG.tableBase(AC, { key: 'animalcolours', pre: 'ac', hint: 'Near here there is a board about animal colours. Does each animal hide, warn or copy?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AC, { label: ['SPOT IT', 'animal colours board'], prompt: ['Tap to find out what each animal\u2019s colours do', 'Tap to look at today\u2019s animal colour cards'], spot: [131, 300, -1180, 5, true, 2], key: 'animalcolours', pre: 'ac', hint: 'Near here there is a board about animal colours. Does each animal hide, warn or copy?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

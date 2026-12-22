@@ -406,13 +406,6 @@
   var BC = GG.BloodCells = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 133, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['BLOOD', 'blood cell model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find which part of the blood does each job' : 'Tap to look at today\u2019s blood cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a blood cell model on a stand: a big red disc, a white ball and a
        few purple specks. Painted once */
@@ -432,12 +425,9 @@
   };
   GG.pickTable(BC, {
     key: 'bloodcells', pre: 'bc', per: PER_DAY, order: order, qs: QS, facts: GG.BLOOD_CELL_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Your blood is a liquid called plasma, with red blood cells, white blood cells and platelets floating in it. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a red cell, a white cell or a platelet?';
-    },
+    intro: 'Your blood is a liquid called plasma, with red blood cells, white blood cells and platelets floating in it.', q: 'Is it a red cell, a white cell or a platelet?',
     run: 'Watch the blood\u2026', more: 'And a question about blood:',
     at: 'the blood cell model'
   });
-  GG.tableBase(BC, { key: 'bloodcells', pre: 'bc', hint: 'Near here there is a blood cell model. Which part of the blood does each job on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BC, { label: ['BLOOD', 'blood cell model'], prompt: ['Tap to find which part of the blood does each job', 'Tap to look at today\u2019s blood cards'], spot: [133, 1180, -300, 5, true, 2], key: 'bloodcells', pre: 'bc', hint: 'Near here there is a blood cell model. Which part of the blood does each job on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

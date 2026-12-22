@@ -241,13 +241,6 @@
   var SV = GG.SeedTravel = {
     SEEDS: SEEDS, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 63, 1180, 300, 4, true, 2); },
-    labelOf: function () { return ['SORT', 'seed tray']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the seed tray' : 'Tap to look at today\u2019s seed tray';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a wooden tray of seeds on it, painted once */
     sprite: function () {
@@ -334,5 +327,5 @@
     done: function (n, pay) { return 'That is all three seeds for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the seed tray'
   });
-  GG.tableBase(SV, { key: 'seedtravel', pre: 'sv', hint: 'Near here there is a tray of seeds. How does each one travel away from its parent plant?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SV, { label: ['SORT', 'seed tray'], prompt: ['Tap to try the seed tray', 'Tap to look at today\u2019s seed tray'], spot: [63, 1180, 300, 4, true, 2], key: 'seedtravel', pre: 'sv', hint: 'Near here there is a tray of seeds. How does each one travel away from its parent plant?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

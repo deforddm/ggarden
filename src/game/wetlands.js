@@ -300,13 +300,6 @@
   var WT = GG.Wetlands = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 102, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['WETLAND', 'wetland model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of wetland' : 'Tap to look at today\u2019s wetland cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a tiny pond and its cattails. Painted once */
     sprite: function () {
@@ -325,12 +318,9 @@
   };
   GG.pickTable(WT, {
     key: 'wetlands', pre: 'wt', per: PER_DAY, order: order, qs: QS, facts: GG.WETLAND_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Marshes, swamps, bogs and fens are four kinds of wetland. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of wetland is it?';
-    },
+    intro: 'Marshes, swamps, bogs and fens are four kinds of wetland.', q: 'Which kind of wetland is it?',
     run: 'Watch the wetland\u2026', more: 'And a question about wetlands:',
     at: 'the wetland model'
   });
-  GG.tableBase(WT, { key: 'wetlands', pre: 'wt', hint: 'Near here there is a little model of a wetland, with a tiny pond and cattails. Which kind of wetland is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(WT, { label: ['WETLAND', 'wetland model'], prompt: ['Tap to find out which kind of wetland', 'Tap to look at today\u2019s wetland cards'], spot: [102, -300, -1180, 5, true, 2], key: 'wetlands', pre: 'wt', hint: 'Near here there is a little model of a wetland, with a tiny pond and cattails. Which kind of wetland is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

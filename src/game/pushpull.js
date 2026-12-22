@@ -280,13 +280,6 @@
   var PU = GG.PushPull = {
     CARDS: CARDS, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 64, -1180, 300, 4, true, 2); },
-    labelOf: function () { return ['FORCE', 'force cards']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the force cards' : 'Tap to look at today\u2019s force cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a stand of cards and a red and blue magnet, painted once */
     sprite: function () {
@@ -334,5 +327,5 @@
     run: 'Watch the card\u2026', more: 'And a question about forces:',
     at: 'the force cards'
   });
-  GG.tableBase(PU, { key: 'pushpull', pre: 'fp', hint: 'Near here there are some force cards. Is each one a push or a pull, and are the things touching?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PU, { label: ['FORCE', 'force cards'], prompt: ['Tap to try the force cards', 'Tap to look at today\u2019s force cards'], spot: [64, -1180, 300, 4, true, 2], key: 'pushpull', pre: 'fp', hint: 'Near here there are some force cards. Is each one a push or a pull, and are the things touching?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

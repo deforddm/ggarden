@@ -183,11 +183,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextBeast: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 35, -300, 1180, 2, true, true); },
-    labelOf: function () { return ['TRY', 'minibeast key']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the minibeast key' : 'Tap to look at today\u2019s minibeasts';
-    },
     /* a little table with a key on a stand and a magnifying glass, painted once */
     sprite: function () {
       return GG.dr.sprite(this, 50, 54, function (c) {
@@ -402,7 +397,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(MK, { key: 'bugkey', pre: 'mk', hint: 'Near here there is a minibeast key on a table. Can you work out which group each minibeast belongs to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MK, { label: ['TRY', 'minibeast key'], prompt: ['Tap to try the minibeast key', 'Tap to look at today\u2019s minibeasts'], spot: [35, -300, 1180, 2, true, true], key: 'bugkey', pre: 'mk', hint: 'Near here there is a minibeast key on a table. Can you work out which group each minibeast belongs to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* ---------- the drawings: seen from above, except the snail, slug and worm ---------- */
   /* a pair of jointed legs, one each side of a body at (x, y): out by dx, then bent */

@@ -360,13 +360,6 @@
   var SN = GG.Senses = {
     CARDS: CARDS, SENSES: SENSES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 82, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['SENSE', 'senses table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the senses table' : 'Tap to look at today\u2019s senses table';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with four cards standing on it: an eye, an ear, a nose and a hand. Painted once */
     sprite: function () {
@@ -404,14 +397,11 @@
     key: 'senses', pre: 'sn', per: PER_DAY, order: order, qs: QS, facts: GG.SENSES_FACTS, next: 'nextCard',
     right: function (T) { return T.s; },
     choices: function () { return SENSES.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Animals find out about the world with their senses, and some of their senses are far sharper than ours. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which sense is it using?';
-    },
+    intro: 'Animals find out about the world with their senses, and some of their senses are far sharper than ours.', q: 'Which sense is it using?',
     run: 'Watch it work\u2026', more: 'And a question about senses:',
     rest: 'Those were today\u2019s three animals. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the senses table'
   });
-  GG.tableBase(SN, { key: 'senses', pre: 'sn', hint: 'Near here there is a senses table. Which sense is each animal using?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SN, { label: ['SENSE', 'senses table'], prompt: ['Tap to try the senses table', 'Tap to look at today\u2019s senses table'], spot: [82, -1180, 300, 5, true, 2], key: 'senses', pre: 'sn', hint: 'Near here there is a senses table. Which sense is each animal using?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -268,13 +268,6 @@
   var AW = GG.Awake = {
     CARDS: CARDS, TIMES: TIMES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 85, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['AWAKE', 'day and night board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the day and night board' : 'Tap to look at today\u2019s day and night board';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a round board on it, half day and half night. Painted once */
     sprite: function () {
@@ -309,12 +302,9 @@
     key: 'awake', pre: 'aw', per: PER_DAY, order: order, qs: QS, facts: GG.AWAKE_FACTS, next: 'nextCard',
     right: function (T) { return T.w; },
     choices: function () { return TIMES.map(function (A) { return { id: A.id, label: A.name }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Some animals are busiest in the day, some at night, and some at dawn and dusk, when the light is low. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' When is it busiest?';
-    },
+    intro: 'Some animals are busiest in the day, some at night, and some at dawn and dusk, when the light is low.', q: 'When is it busiest?',
     run: 'Watch the sky\u2026', more: 'And a question about day and night animals:',
     at: 'the day and night board'
   });
-  GG.tableBase(AW, { key: 'awake', pre: 'aw', hint: 'Near here there is a day and night board. When is each animal busiest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AW, { label: ['AWAKE', 'day and night board'], prompt: ['Tap to try the day and night board', 'Tap to look at today\u2019s day and night board'], spot: [85, 1180, -300, 5, true, 2], key: 'awake', pre: 'aw', hint: 'Near here there is a day and night board. When is each animal busiest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

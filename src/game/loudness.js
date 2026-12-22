@@ -135,13 +135,6 @@
   var LD = GG.Loudness = {
     TRIES: TRIES, GUESSES: GUESSES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, level: level, pose: pose,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 48, 300, -1180, 3, true, 2); },
-    labelOf: function () { return ['LISTEN', 'sound meter']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the sound meter' : 'Tap to look at today\u2019s sound meter';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a drum and a little meter on a tripod, painted once */
     sprite: function () {
@@ -250,5 +243,5 @@
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the sound meter'
   });
-  GG.tableBase(LD, { key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LD, { label: ['LISTEN', 'sound meter'], prompt: ['Tap to try the sound meter', 'Tap to look at today\u2019s sound meter'], spot: [48, 300, -1180, 3, true, 2], key: 'loudness', pre: 'ld', hint: 'Near here there is a drum and a sound meter. Will the drum sound louder or quieter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

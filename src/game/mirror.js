@@ -168,13 +168,6 @@
     },
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextLevel: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 33, -300, -1180, true, true, true); },
-    labelOf: function () { return ['TRY', 'mirror puzzle']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the mirror puzzle' : 'Tap to look at today\u2019s mirror puzzles';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a board, a torch, a star card and two mirrors, painted once */
     sprite: function () {
@@ -390,7 +383,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(RF, { key: 'mirror', pre: 'rf', hint: 'Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RF, { label: ['TRY', 'mirror puzzle'], prompt: ['Tap to try the mirror puzzle', 'Tap to look at today\u2019s mirror puzzles'], spot: [33, -300, -1180, true, true, true], key: 'mirror', pre: 'rf', hint: 'Near here there is a board with a torch, a gold star and some little mirrors. Can you bounce the light on to the star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a way to set the mirrors that lights the star, with the fewest turns from the start */
   function solvedSlants(L) {

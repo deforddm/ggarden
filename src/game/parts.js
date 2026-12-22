@@ -167,11 +167,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextJob: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 34, 300, 1180, 2, true, true); },
-    labelOf: function () { return ['TRY', 'plant parts']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the plant parts game' : 'Tap to look at today\u2019s plant parts';
-    },
     /* a little table with a picture of a flowering plant on a stand, painted once */
     sprite: function () {
       return GG.dr.sprite(this, 50, 54, function (c) {
@@ -351,7 +346,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(PT, { key: 'parts', pre: 'pt', hint: 'Near here there is a big picture of a flowering plant. Can you find the part that does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PT, { label: ['TRY', 'plant parts'], prompt: ['Tap to try the plant parts game', 'Tap to look at today\u2019s plant parts'], spot: [34, 300, 1180, 2, true, true], key: 'parts', pre: 'pt', hint: 'Near here there is a big picture of a flowering plant. Can you find the part that does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the whole plant: soil in a cut-away pot, roots, stem, leaves, a flower */
   function plant(c) {

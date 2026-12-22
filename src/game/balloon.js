@@ -136,14 +136,9 @@
     nextThing: function () { var G = this.got(); for (var i = 0; i < THINGS.length; i++) if (!(THINGS[i].id in G)) return THINGS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < THINGS.length; i++) if (G[THINGS[i].id] === THINGS[i].does) n++; return n; },
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 20, -1180, 300, false, false); },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
-    },
-    labelOf: function () { return ['STATIC', 'balloon']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the static balloon' : 'Tap to look at today\u2019s balloon tries';
     },
 
     /* ---------- in the world ---------- */
@@ -335,7 +330,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(BL, { key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BL, { label: ['STATIC', 'balloon'], prompt: ['Tap to try the static balloon', 'Tap to look at today\u2019s balloon tries'], spot: [20, -1180, 300, false, false], key: 'balloon', pre: 'bl', hint: 'Near here there is a balloon and a woolly jumper. Rub the balloon on the jumper, and see what it can pull and push!', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the woolly jumper on its peg; plus signs once it has given up electrons */
   function drawJumper(c, x, y, plus) {

@@ -419,13 +419,6 @@
   var QW = GG.QuakeWaves = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 125, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['QUAKES', 'seismograph']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which earthquake wave each card is' : 'Tap to look at today\u2019s earthquake wave cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little box on a stand with a drum of paper turning under a pen,
        a zigzag line drawn on it. Painted once */
@@ -444,12 +437,9 @@
   };
   GG.pickTable(QW, {
     key: 'quakewaves', pre: 'qk', per: PER_DAY, order: order, qs: QS, facts: GG.QUAKE_WAVE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'An earthquake sends out three kinds of wave: P waves push and pull, S waves shake across, and surface waves roll along the top of the ground. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a P wave, an S wave or a surface wave?';
-    },
+    intro: 'An earthquake sends out three kinds of wave: P waves push and pull, S waves shake across, and surface waves roll along the top of the ground.', q: 'Is it a P wave, an S wave or a surface wave?',
     run: 'Watch the wave\u2026', more: 'And a question about earthquake waves:',
     at: 'the seismograph'
   });
-  GG.tableBase(QW, { key: 'quakewaves', pre: 'qk', hint: 'Near here there is a seismograph. Is each card a P wave, an S wave or a surface wave?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(QW, { label: ['QUAKES', 'seismograph'], prompt: ['Tap to find out which earthquake wave each card is', 'Tap to look at today\u2019s earthquake wave cards'], spot: [125, 300, -1180, 5, true, 2], key: 'quakewaves', pre: 'qk', hint: 'Near here there is a seismograph. Is each card a P wave, an S wave or a surface wave?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

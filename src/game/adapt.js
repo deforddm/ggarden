@@ -272,13 +272,6 @@
   var AD = GG.Adapt = {
     ANIMALS: ANIMALS, USES: USES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 77, 300, -1180, 4, true, 2); },
-    labelOf: function () { return ['WHY', 'animal album']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the animal album' : 'Tap to look at today\u2019s animal album';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a big open album on it, a fox on one page. Painted once */
     sprite: function () {
@@ -328,5 +321,5 @@
     done: function (n, pay) { return 'That is all three pages for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the animal album'
   });
-  GG.tableBase(AD, { key: 'adapt', pre: 'ad', hint: 'Near here there is an animal album. How does each feature help?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AD, { label: ['WHY', 'animal album'], prompt: ['Tap to try the animal album', 'Tap to look at today\u2019s animal album'], spot: [77, 300, -1180, 4, true, 2], key: 'adapt', pre: 'ad', hint: 'Near here there is an animal album. How does each feature help?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

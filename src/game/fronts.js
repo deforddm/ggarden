@@ -288,13 +288,6 @@
   var FR = GG.Fronts = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 106, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['FRONTS', 'weather map board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of front' : 'Tap to look at today\u2019s weather front cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a weather map board: a blue line of triangles and a red line of half circles. Painted once */
     sprite: function () {
@@ -313,12 +306,9 @@
   };
   GG.pickTable(FR, {
     key: 'fronts', pre: 'fr', per: PER_DAY, order: order, qs: QS, facts: GG.FRONT_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Cold fronts, warm fronts, stationary fronts and occluded fronts are four kinds of weather front. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of front is it?';
-    },
+    intro: 'Cold fronts, warm fronts, stationary fronts and occluded fronts are four kinds of weather front.', q: 'Which kind of front is it?',
     run: 'Watch the weather\u2026', more: 'And a question about weather fronts:',
     at: 'the weather map board'
   });
-  GG.tableBase(FR, { key: 'fronts', pre: 'fr', hint: 'Near here there is a little weather map board, with a blue line of triangles and a red line of half circles. Which kind of front is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FR, { label: ['FRONTS', 'weather map board'], prompt: ['Tap to find out which kind of front', 'Tap to look at today\u2019s weather front cards'], spot: [106, -1180, 300, 5, true, 2], key: 'fronts', pre: 'fr', hint: 'Near here there is a little weather map board, with a blue line of triangles and a red line of half circles. Which kind of front is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -222,13 +222,6 @@
   var KC = GG.StarColours = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 117, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['STARS', 'star lamp']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what colour each star is' : 'Tap to look at today\u2019s star cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a dark round globe on a brass pole, with three tiny stars in it,
        red, yellow and blue. Painted once */
@@ -249,12 +242,9 @@
   };
   GG.pickTable(KC, {
     key: 'starcolours', pre: 'kc', per: PER_DAY, order: order, qs: QS, facts: GG.STARCOLOUR_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Stars come in different colours, and the colour tells how hot a star is: blue stars are the hottest, red stars the coolest, and yellow stars like our Sun are in between. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a red, a yellow or a blue star?';
-    },
+    intro: 'Stars come in different colours, and the colour tells how hot a star is: blue stars are the hottest, red stars the coolest, and yellow stars like our Sun are in between.', q: 'Is it a red, a yellow or a blue star?',
     run: 'Watch the star\u2026', more: 'And a question about stars:',
     at: 'the star lamp'
   });
-  GG.tableBase(KC, { key: 'starcolours', pre: 'kc', hint: 'Near here there is a little star lamp. Is each card a red, a yellow or a blue star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(KC, { label: ['STARS', 'star lamp'], prompt: ['Tap to find out what colour each star is', 'Tap to look at today\u2019s star cards'], spot: [117, 1180, 300, 5, true, 2], key: 'starcolours', pre: 'kc', hint: 'Near here there is a little star lamp. Is each card a red, a yellow or a blue star?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

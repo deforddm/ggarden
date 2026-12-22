@@ -325,13 +325,6 @@
   var ER = GG.Erosion = {
     CARDS: CARDS, AGENTS: AGENTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, scene: scene,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 78, -300, -1180, 4, true, 2); },
-    labelOf: function () { return ['SHAPED', 'postcard rack']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the postcard rack' : 'Tap to look at today\u2019s postcards';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a wire rack of three postcards on it. Painted once */
     sprite: function () {
@@ -380,5 +373,5 @@
     done: function (n, pay) { return 'That is all three postcards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the postcard rack'
   });
-  GG.tableBase(ER, { key: 'erosion', pre: 'er', hint: 'Near here there is a postcard rack. What shaped each wild place?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(ER, { label: ['SHAPED', 'postcard rack'], prompt: ['Tap to try the postcard rack', 'Tap to look at today\u2019s postcards'], spot: [78, -300, -1180, 4, true, 2], key: 'erosion', pre: 'er', hint: 'Near here there is a postcard rack. What shaped each wild place?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

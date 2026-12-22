@@ -167,13 +167,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextFault: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === true) n++; return n; },
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 38, 1180, -300, 3, true, 2); },
-    labelOf: function () { return ['FIX', 'circuit detective']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to be the circuit detective' : 'Tap to look at today\u2019s circuits';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a circuit board on it: a battery, a glowing bulb and two wires, painted once */
     sprite: function () {
@@ -473,6 +466,6 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(CD, { key: 'circuits', pre: 'cd', hint: 'Near here there is a table with some circuits that do not work. Can you find what is wrong with each one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CD, { label: ['FIX', 'circuit detective'], prompt: ['Tap to be the circuit detective', 'Tap to look at today\u2019s circuits'], spot: [38, 1180, -300, 3, true, 2], key: 'circuits', pre: 'cd', hint: 'Near here there is a table with some circuits that do not work. Can you find what is wrong with each one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void CD;
 })(window.GG = window.GG || {});

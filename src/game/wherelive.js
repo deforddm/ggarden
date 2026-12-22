@@ -295,13 +295,6 @@
   var HW = GG.WhereLive = {
     ANIMALS: ANIMALS, HOMES: HOMES, SAFE: SAFE, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 54, 300, -1180, 4, true, 2); },
-    labelOf: function () { return ['WHERE', 'habitat table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the habitat table' : 'Tap to look at today\u2019s habitat table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a picture board on a little easel, painted once */
     sprite: function () {
@@ -374,5 +367,5 @@
     done: function (n, pay) { return 'That is all three animals for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the habitat table'
   });
-  GG.tableBase(HW, { key: 'wherelive', pre: 'hw', hint: 'Near here there is a table with a picture board of habitats. Where does each animal live?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HW, { label: ['WHERE', 'habitat table'], prompt: ['Tap to try the habitat table', 'Tap to look at today\u2019s habitat table'], spot: [54, 300, -1180, 4, true, 2], key: 'wherelive', pre: 'hw', hint: 'Near here there is a table with a picture board of habitats. Where does each animal live?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

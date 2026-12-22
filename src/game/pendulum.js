@@ -152,14 +152,9 @@
     nextRace: function () { var G = this.got(); for (var i = 0; i < RACES.length; i++) if (!(RACES[i].id in G)) return RACES[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < RACES.length; i++) if (G[RACES[i].id] === rightGuess(RACES[i])) n++; return n; },
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 21, 1180, -300, false, false); },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
-    },
-    labelOf: function () { return ['SWING', 'pendulum race']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to race the pendulums' : 'Tap to look at today\u2019s pendulum races';
     },
 
     /* ---------- in the world ---------- */
@@ -354,7 +349,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(PD, { key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PD, { label: ['SWING', 'pendulum race'], prompt: ['Tap to race the pendulums', 'Tap to look at today\u2019s pendulum races'], spot: [21, 1180, -300, false, false], key: 'pendulum', pre: 'pd', hint: 'Near here there is a wooden frame with two pendulums. Which one will finish ten swings first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the weight on the end: a little wooden bead, a middling brass weight, or a heavy iron one,
      each centred where the string ends, so every pendulum is as long as its string */

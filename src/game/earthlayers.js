@@ -212,13 +212,6 @@
   var EL = GG.EarthLayers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 88, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['EARTH', 'Earth layers model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to look inside the Earth' : 'Tap to look at today\u2019s Earth layers';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a model Earth on it, a quarter cut out. Painted once */
     sprite: function () {
@@ -252,12 +245,9 @@
   };
   GG.pickTable(EL, {
     key: 'earthlayers', pre: 'el', per: PER_DAY, order: order, qs: QS, facts: GG.EARTHLAYERS_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The Earth has four layers: the crust, the mantle, the outer core and the inner core. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it?';
-    },
+    intro: 'The Earth has four layers: the crust, the mantle, the outer core and the inner core.', q: 'Which layer is it?',
     run: 'Watch the drill go down\u2026', more: 'And a question about the inside of the Earth:',
     at: 'the Earth model'
   });
-  GG.tableBase(EL, { key: 'earthlayers', pre: 'el', hint: 'Near here there is a model of the Earth, cut open. Which layer is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EL, { label: ['EARTH', 'Earth layers model'], prompt: ['Tap to look inside the Earth', 'Tap to look at today\u2019s Earth layers'], spot: [88, -1180, 300, 5, true, 2], key: 'earthlayers', pre: 'el', hint: 'Near here there is a model of the Earth, cut open. Which layer is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

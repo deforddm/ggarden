@@ -234,13 +234,6 @@
   var HR = GG.HeartRate = {
     READS: READS, SETS: SETS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf, beat: beat,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 61, 1180, -300, 4, true, 2); },
-    labelOf: function () { return ['BEAT', 'heart rate watch']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the heart rate watch' : 'Tap to look at today\u2019s heart rate watch';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a red model heart and a watch, painted once */
     sprite: function () {
@@ -305,5 +298,5 @@
     done: function (n, pay) { return 'That is all three readings for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the heart rate watch'
   });
-  GG.tableBase(HR, { key: 'heartrate', pre: 'hr', hint: 'Near here there is a model heart and a smartwatch. How fast does a heart beat?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HR, { label: ['BEAT', 'heart rate watch'], prompt: ['Tap to try the heart rate watch', 'Tap to look at today\u2019s heart rate watch'], spot: [61, 1180, -300, 4, true, 2], key: 'heartrate', pre: 'hr', hint: 'Near here there is a model heart and a smartwatch. How fast does a heart beat?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

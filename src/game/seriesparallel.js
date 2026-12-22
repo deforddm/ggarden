@@ -377,13 +377,6 @@
   var SP = GG.SeriesParallel = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 132, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['WIRES', 'wiring board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out whether each circuit is series or parallel' : 'Tap to look at today\u2019s circuit cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a pale board on a stand with a little loop of wire and two bulbs.
        Painted once */
@@ -402,12 +395,9 @@
   };
   GG.pickTable(SP, {
     key: 'seriesparallel', pre: 'sp', per: PER_DAY, order: order, qs: QS, facts: GG.SERIES_PARALLEL_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'In a series circuit everything is in one single loop. In a parallel circuit the wires split into branches. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it series or parallel?';
-    },
+    intro: 'In a series circuit everything is in one single loop. In a parallel circuit the wires split into branches.', q: 'Is it series or parallel?',
     run: 'Watch the circuit\u2026', more: 'And a question about circuits:',
     at: 'the wiring board'
   });
-  GG.tableBase(SP, { key: 'seriesparallel', pre: 'sp', hint: 'Near here there is a wiring board. Is each circuit wired in series or in parallel?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SP, { label: ['WIRES', 'wiring board'], prompt: ['Tap to find out whether each circuit is series or parallel', 'Tap to look at today\u2019s circuit cards'], spot: [132, -300, -1180, 5, true, 2], key: 'seriesparallel', pre: 'sp', hint: 'Near here there is a wiring board. Is each circuit wired in series or in parallel?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

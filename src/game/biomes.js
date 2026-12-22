@@ -246,13 +246,6 @@
   var BI = GG.Biomes = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 124, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['BIOMES', 'biome diorama']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which biome each card is' : 'Tap to look at today\u2019s biome cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little open wooden box on a stand with three scenes in it: snowy
        tundra, a pointy evergreen and tall grass. Painted once */
@@ -271,12 +264,9 @@
   };
   GG.pickTable(BI, {
     key: 'biomes', pre: 'bi', per: PER_DAY, order: order, qs: QS, facts: GG.BIOME_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A biome is a big area of the world with its own kind of weather, plants and animals. The tundra is cold and treeless, the taiga is an evergreen forest, and grasslands are covered in grass. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it the tundra, the taiga or a grassland?';
-    },
+    intro: 'A biome is a big area of the world with its own kind of weather, plants and animals. The tundra is cold and treeless, the taiga is an evergreen forest, and grasslands are covered in grass.', q: 'Is it the tundra, the taiga or a grassland?',
     run: 'Watch the biome\u2026', more: 'And a question about biomes:',
     at: 'the biome diorama'
   });
-  GG.tableBase(BI, { key: 'biomes', pre: 'bi', hint: 'Near here there is a biome diorama. Is each card the tundra, the taiga or a grassland?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BI, { label: ['BIOMES', 'biome diorama'], prompt: ['Tap to find out which biome each card is', 'Tap to look at today\u2019s biome cards'], spot: [124, -1180, 300, 5, true, 2], key: 'biomes', pre: 'bi', hint: 'Near here there is a biome diorama. Is each card the tundra, the taiga or a grassland?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

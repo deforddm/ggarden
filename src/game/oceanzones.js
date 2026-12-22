@@ -219,13 +219,6 @@
   var OZ = GG.OceanZones = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 91, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['OCEAN', 'ocean zones model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort the ocean zones' : 'Tap to look at today\u2019s ocean zones';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a tall glass tank, blue at the top and nearly black at the bottom. Painted once */
     sprite: function () {
@@ -268,14 +261,11 @@
   };
   GG.pickTable(OZ, {
     key: 'oceanzones', pre: 'oz', per: PER_DAY, order: order, qs: QS, facts: GG.OCEANZONES_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The ocean has layers called zones: the sunlight zone, the twilight zone, the midnight zone and the abyss. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which zone is it?';
-    },
+    intro: 'The ocean has layers called zones: the sunlight zone, the twilight zone, the midnight zone and the abyss.', q: 'Which zone is it?',
     run: 'Watch the submersible dive\u2026', more: 'And a question about the ocean:',
     rest: 'Those were today\u2019s three ocean cards. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three ocean cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the ocean model'
   });
-  GG.tableBase(OZ, { key: 'oceanzones', pre: 'oz', hint: 'Near here there is a tall model of the ocean, from the bright top to the dark deep. Which zone is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(OZ, { label: ['OCEAN', 'ocean zones model'], prompt: ['Tap to sort the ocean zones', 'Tap to look at today\u2019s ocean zones'], spot: [91, 1180, -300, 5, true, 2], key: 'oceanzones', pre: 'oz', hint: 'Near here there is a tall model of the ocean, from the bright top to the dark deep. Which zone is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

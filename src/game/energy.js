@@ -287,13 +287,6 @@
   var EN = GG.Energy = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 96, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['SPARK', 'energy forms table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort the kinds of energy' : 'Tap to look at today\u2019s energy cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a bulb, a spring and a small drum. Painted once */
     sprite: function () {
@@ -308,12 +301,9 @@
   };
   GG.pickTable(EN, {
     key: 'energy', pre: 'en', per: PER_DAY, order: order, qs: QS, facts: GG.ENERGY_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Energy comes in many kinds. Here are six: light, heat, motion, sound, electrical and chemical. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of energy is it?';
-    },
+    intro: 'Energy comes in many kinds. Here are six: light, heat, motion, sound, electrical and chemical.', q: 'Which kind of energy is it?',
     run: 'Watch the energy\u2026', more: 'And a question about energy:',
     at: 'the energy table'
   });
-  GG.tableBase(EN, { key: 'energy', pre: 'en', hint: 'Near here there is a little table with a bulb, a spring and a drum. Which kind of energy is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EN, { label: ['SPARK', 'energy forms table'], prompt: ['Tap to sort the kinds of energy', 'Tap to look at today\u2019s energy cards'], spot: [96, -300, -1180, 5, true, 2], key: 'energy', pre: 'en', hint: 'Near here there is a little table with a bulb, a spring and a drum. Which kind of energy is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

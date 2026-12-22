@@ -143,13 +143,6 @@
   var DV = GG.Dissolve = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, POUR: POUR, STIR: STIR,
     rightGuess: rightGuess, order: order, left: left, settle: settle,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 29, 1180, -300, true, false); },
-    labelOf: function () { return ['MIX', 'dissolving glass']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the dissolving glass' : 'Tap to look at today\u2019s dissolving tries';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a glass of water, a spoon and jars, painted once */
     sprite: function () {
@@ -239,7 +232,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(DV, { key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(DV, { label: ['MIX', 'dissolving glass'], prompt: ['Tap to try the dissolving glass', 'Tap to look at today\u2019s dissolving tries'], spot: [29, 1180, -300, true, false], key: 'dissolve', pre: 'dv', hint: 'Near here there is a little table with a glass of warm water and six jars. Which of them will dissolve?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 

@@ -255,13 +255,6 @@
   var MJ = GG.Muscles = {
     PUZZLES: PUZZLES, JOINTS: JOINTS, PULLS: PULLS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, answersOf: answersOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 76, -1180, 300, 4, true, 2); },
-    labelOf: function () { return ['BEND', 'moving model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the moving model' : 'Tap to look at today\u2019s moving model';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little model arm on it, bent at the elbow, with a red muscle. Painted once */
     sprite: function () {
@@ -307,5 +300,5 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the moving model'
   });
-  GG.tableBase(MJ, { key: 'muscles', pre: 'mj', hint: 'Near here there is a moving model. Which joint, and which muscle pulls?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MJ, { label: ['BEND', 'moving model'], prompt: ['Tap to try the moving model', 'Tap to look at today\u2019s moving model'], spot: [76, -1180, 300, 4, true, 2], key: 'muscles', pre: 'mj', hint: 'Near here there is a moving model. Which joint, and which muscle pulls?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -275,13 +275,6 @@
   var RF = GG.Reefs = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 103, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['REEF', 'reef model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of coral reef' : 'Tap to look at today\u2019s coral reef cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a blue dish, a tiny island and a pink ring of coral. Painted once */
     sprite: function () {
@@ -299,12 +292,9 @@
   };
   GG.pickTable(RF, {
     key: 'reefs', pre: 'rz', per: PER_DAY, order: order, qs: QS, facts: GG.REEF_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The three main kinds of coral reef are fringing reefs, barrier reefs and atolls. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of reef is it?';
-    },
+    intro: 'The three main kinds of coral reef are fringing reefs, barrier reefs and atolls.', q: 'Which kind of reef is it?',
     run: 'Watch the reef\u2026', more: 'And a question about coral reefs:',
     at: 'the reef model'
   });
-  GG.tableBase(RF, { key: 'reefs', pre: 'rz', hint: 'Near here there is a little model of a coral reef, a tiny island in a blue dish. Which kind of reef is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RF, { label: ['REEF', 'reef model'], prompt: ['Tap to find out which kind of coral reef', 'Tap to look at today\u2019s coral reef cards'], spot: [103, 1180, -300, 5, true, 2], key: 'reefs', pre: 'rz', hint: 'Near here there is a little model of a coral reef, a tiny island in a blue dish. Which kind of reef is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

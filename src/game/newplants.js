@@ -221,13 +221,6 @@
   var NP = GG.NewPlants = {
     PLANTS: PLANTS, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 66, -300, -1180, 4, true, 2); },
-    labelOf: function () { return ['GROW', 'growing box']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the growing box' : 'Tap to look at today\u2019s growing box';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a long box of soil with a glass side and two shoots, painted once */
     sprite: function () {
@@ -281,5 +274,5 @@
     done: function (n, pay) { return 'That is all three plants for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the growing box'
   });
-  GG.tableBase(NP, { key: 'newplants', pre: 'np', hint: 'Near here there is a growing box. Did each new plant start from a seed, a runner, a bulb or a tuber?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(NP, { label: ['GROW', 'growing box'], prompt: ['Tap to try the growing box', 'Tap to look at today\u2019s growing box'], spot: [66, -300, -1180, 4, true, 2], key: 'newplants', pre: 'np', hint: 'Near here there is a growing box. Did each new plant start from a seed, a runner, a bulb or a tuber?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -359,13 +359,6 @@
   var FK = GG.ForceKind = {
     PICS: PICS, FORCES: FORCES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 70, -1180, 300, 4, true, 2); },
-    labelOf: function () { return ['WHICH', 'force finder']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the force finder' : 'Tap to look at today\u2019s force finder';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little board on it: a falling ball and a yellow arrow. Painted once */
     sprite: function () {
@@ -409,5 +402,5 @@
     done: function (n, pay) { return 'That is all three pictures for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the force finder'
   });
-  GG.tableBase(FK, { key: 'forcekind', pre: 'fk', hint: 'Near here there is a force finder. Which force is at work in each picture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FK, { label: ['WHICH', 'force finder'], prompt: ['Tap to try the force finder', 'Tap to look at today\u2019s force finder'], spot: [70, -1180, 300, 4, true, 2], key: 'forcekind', pre: 'fk', hint: 'Near here there is a force finder. Which force is at work in each picture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

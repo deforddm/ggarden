@@ -133,13 +133,6 @@
     /* the next bottle to test today, or null once all five are done */
     nextBottle: function () { var G = this.got(); for (var i = 0; i < BOTTLES.length; i++) if (!(BOTTLES[i].id in G)) return BOTTLES[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < BOTTLES.length; i++) if (G[BOTTLES[i].id] === BOTTLES[i].col) n++; return n; },
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 18, 920, -620, false, false); },
-    labelOf: function () { return ['COLOURS', 'cabbage test']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to test five liquids with cabbage water' : 'Tap to look at today\u2019s cabbage rainbow';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a purple jug and a row of coloured glasses, painted once */
     sprite: function () {
@@ -314,7 +307,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(CB, { key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CB, { label: ['COLOURS', 'cabbage test'], prompt: ['Tap to test five liquids with cabbage water', 'Tap to look at today\u2019s cabbage rainbow'], spot: [18, 920, -620, false, false], key: 'cabbage', pre: 'cb', hint: 'Near the house there is a jug of purple cabbage water and five bottles. What colour will each one turn it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {

@@ -160,13 +160,6 @@
   var LT = GG.Torch = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, ON: ON, TX: TX, SX: SX, SCX: SCX,
     rightGuess: rightGuess, order: order, through: through, reachAt: reachAt, glowAt: glowAt,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 32, 300, 1180, true, true, true); },
-    labelOf: function () { return ['TRY', 'torch test']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the torch test' : 'Tap to look at today\u2019s torch tests';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a torch, a sheet in a holder and a white screen, painted once */
     sprite: function () {
@@ -296,7 +289,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(LT, { key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LT, { label: ['TRY', 'torch test'], prompt: ['Tap to try the torch test', 'Tap to look at today\u2019s torch tests'], spot: [32, 300, 1180, true, true, true], key: 'torch', pre: 'lt', hint: 'Near here there is a little dark tent with a torch inside. Which things will let its light through?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 

@@ -145,13 +145,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, animalGroups: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     GROUPS: GROUPS, ANIMALS: ANIMALS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, defOf: defOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 43, -300, -1180, 3, true, 2); },
-    labelOf: function () { return ['SORT', 'animal groups']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the animal groups table' : 'Tap to look at today\u2019s animal groups table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a chart standing up on it: five coloured rows, painted once */
     sprite: function () {
@@ -241,7 +234,7 @@
     done: function (n, pay) { return 'That is all four animals for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the animal groups table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(AG, { key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AG, { label: ['SORT', 'animal groups'], prompt: ['Tap to try the animal groups table', 'Tap to look at today\u2019s animal groups table'], spot: [43, -300, -1180, 3, true, 2], key: 'animalgroups', pre: 'ag', hint: 'Near here there is a chart of animal groups. Which group does each animal belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a long name cut to fit its little label */
   function short(s) { return s.length > 13 ? s.split(' ').slice(-1)[0] : s; }

@@ -435,13 +435,6 @@
   var PG = GG.PlantGroups = {
     CARDS: CARDS, GROUPS: GROUPS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 80, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['SORT', 'plant groups']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the plant sorting table' : 'Tap to look at today\u2019s plant sorting table';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a potted fern, a cone, a cushion of moss and a flower. Painted once */
     sprite: function () {
@@ -487,14 +480,11 @@
     key: 'plantgroups', pre: 'pg', per: PER_DAY, order: order, qs: QS, facts: GG.PLANTGROUPS_FACTS, next: 'nextCard',
     right: function (T) { return T.g; },
     choices: function () { return GROUPS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Flowering plants make their seeds in flowers, conifers make theirs in cones, and ferns and mosses make spores instead. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which group is it in?';
-    },
+    intro: 'Flowering plants make their seeds in flowers, conifers make theirs in cones, and ferns and mosses make spores instead.', q: 'Which group is it in?',
     run: 'Watch for its secret\u2026', more: 'And a question about plant groups:',
     at: 'the plant sorting table'
   });
-  GG.tableBase(PG, { key: 'plantgroups', pre: 'pg', hint: 'Near here there is a plant sorting table. Which group is each plant in?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PG, { label: ['SORT', 'plant groups'], prompt: ['Tap to try the plant sorting table', 'Tap to look at today\u2019s plant sorting table'], spot: [80, -1180, -300, 5, true, 2], key: 'plantgroups', pre: 'pg', hint: 'Near here there is a plant sorting table. Which group is each plant in?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   /* v1.154.1: let go of the still layer when the card closes */
   var close0 = PG.close;
   PG.close = function () { LAYER = null; LAYER_KEY = ''; return close0.apply(this, arguments); };

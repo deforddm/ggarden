@@ -304,13 +304,6 @@
   var RN = GG.Renew = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 87, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['ENERGY', 'energy sources']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort the energy sources' : 'Tap to look at today\u2019s energy sources';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a solar panel, a toy wind turbine and a lump of coal on it. Painted once */
     sprite: function () {
@@ -343,12 +336,9 @@
   GG.pickTable(RN, {
     key: 'renew', pre: 'rn', per: PER_DAY, order: order, qs: QS, facts: GG.RENEW_FACTS, next: 'nextCard',
     choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Some energy sources are renewable: nature keeps making more of them. Others are non-renewable: there is only so much, and it takes far too long to make more. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it renewable or non-renewable?';
-    },
+    intro: 'Some energy sources are renewable: nature keeps making more of them. Others are non-renewable: there is only so much, and it takes far too long to make more.', q: 'Is it renewable or non-renewable?',
     run: 'Watch how much is left\u2026', more: 'And a question about energy:',
     at: 'the energy sources'
   });
-  GG.tableBase(RN, { key: 'renew', pre: 'rn', hint: 'Near here there is a table of energy sources. Which ones will nature keep making?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RN, { label: ['ENERGY', 'energy sources'], prompt: ['Tap to sort the energy sources', 'Tap to look at today\u2019s energy sources'], spot: [87, 1180, 300, 5, true, 2], key: 'renew', pre: 'rn', hint: 'Near here there is a table of energy sources. Which ones will nature keep making?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

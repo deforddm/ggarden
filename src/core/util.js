@@ -1269,6 +1269,14 @@
       loop: GG.loopFn(0)
     };
     for (var k in def) if (!(k in T)) T[k] = def[k];
+    /* v1.214.1: 124 tables wrote out their garden label, their two
+       prompts and their place in the very same few lines. Now each gives
+       just its own words and numbers: label (the two words on its
+       button), prompt (what the button says before and after today's
+       turn) and spot (what it asks GG.tableSpot for, after itself) */
+    if (o.label && !T.labelOf) T.labelOf = function () { return o.label.slice(); };
+    if (o.prompt && !T.promptOf) T.promptOf = function () { return o.prompt[this.canStart() ? 0 : 1]; };
+    if (o.spot && !T.spot) T.spot = function () { return GG.tableSpot.apply(GG, [this].concat(o.spot)); };
     return T;
   };
   /* v1.119.1: the tables where she answers one thing at a time, from a
@@ -1296,6 +1304,10 @@
        the card's k, the buttons are its KINDS (two to a row from four
        kinds up), and the words at the end of the day */
     if (!o.right) o.right = function (X) { return X.k; };
+    /* v1.214.1: and the words that ask about each card, from the table's
+       own first-card words (intro) and its question (q), for the 63
+       tables that wrote them out in the same shape */
+    if (!o.ask && o.q) o.ask = function (n, X) { return (n === 1 && o.intro ? o.intro + ' ' : '') + 'Card ' + n + ' of 3: ' + X.ask + ' ' + o.q; };
     if (!o.choices && T.KINDS) o.choices = function () { return T.KINDS.map(function (A) { return T.KINDS.length > 3 ? { id: A.id, label: A.name, cls: 'half' } : { id: A.id, label: A.name }; }); };
     if (o.rest == null) o.rest = 'Those were today\u2019s three cards. Come back tomorrow for three more.';
     if (!o.done) o.done = function (n, pay) { return 'That is all three cards for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; };

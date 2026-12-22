@@ -312,13 +312,6 @@
   var ES = GG.EnergyStores = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 141, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['STORES', 'store tanks']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out where things keep their energy' : 'Tap to look at today\u2019s energy cards';
-    },
-
     /* ---------- in the world ---------- */
     /* three little tanks on a stand, each a different colour. Painted once */
     sprite: function () {
@@ -337,12 +330,9 @@
   };
   GG.pickTable(ES, {
     key: 'energystores', pre: 'es', per: PER_DAY, order: order, qs: QS, facts: GG.ENERGY_STORE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Moving things have energy in a kinetic store. Raised-up things have it in a gravitational store. Stretched or squashed things have it in an elastic store. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which store is its energy in: kinetic, gravitational or elastic?';
-    },
+    intro: 'Moving things have energy in a kinetic store. Raised-up things have it in a gravitational store. Stretched or squashed things have it in an elastic store.', q: 'Which store is its energy in: kinetic, gravitational or elastic?',
     run: 'Watch the store tanks\u2026', more: 'And a question about energy stores:',
     at: 'the store tanks'
   });
-  GG.tableBase(ES, { key: 'energystores', pre: 'es', hint: 'Near here there are three energy store tanks. Is each thing\u2019s energy kinetic, gravitational or elastic?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(ES, { label: ['STORES', 'store tanks'], prompt: ['Tap to find out where things keep their energy', 'Tap to look at today\u2019s energy cards'], spot: [141, 1180, 300, 5, true, 2], key: 'energystores', pre: 'es', hint: 'Near here there are three energy store tanks. Is each thing\u2019s energy kinetic, gravitational or elastic?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

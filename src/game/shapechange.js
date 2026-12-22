@@ -298,13 +298,6 @@
   var SC = GG.ShapeChange = {
     PUZZLES: PUZZLES, HOW: HOW, LETGO: LETGO, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 72, -300, -1180, 4, true, 2); },
-    labelOf: function () { return ['SQUASH', 'shape tray']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the shape tray' : 'Tap to look at today\u2019s shape tray';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a tray on it: a blue ball of dough, a yellow sponge and a pink hair tie. Painted once */
     sprite: function () {
@@ -352,5 +345,5 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the shape tray'
   });
-  GG.tableBase(SC, { key: 'shapechange', pre: 'sc', hint: 'Near here there is a shape tray. Squash, bend, twist or stretch?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SC, { label: ['SQUASH', 'shape tray'], prompt: ['Tap to try the shape tray', 'Tap to look at today\u2019s shape tray'], spot: [72, -300, -1180, 4, true, 2], key: 'shapechange', pre: 'sc', hint: 'Near here there is a shape tray. Squash, bend, twist or stretch?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

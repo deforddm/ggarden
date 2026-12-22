@@ -314,13 +314,6 @@
   var SS = GG.SeasonSigns = {
     SIGNS: SIGNS, SEASONS: SEASONS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 75, 1180, 300, 4, true, 2); },
-    labelOf: function () { return ['SEASON', 'season window']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the season window' : 'Tap to look at today\u2019s season window';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a round window on a stand, half blossom and half snow. Painted once */
     sprite: function () {
@@ -375,5 +368,5 @@
     done: function (n, pay) { return 'That is all three signs for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the season window'
   });
-  GG.tableBase(SS, { key: 'seasonsigns', pre: 'ss', hint: 'Near here there is a season window. Spring, summer, autumn or winter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SS, { label: ['SEASON', 'season window'], prompt: ['Tap to try the season window', 'Tap to look at today\u2019s season window'], spot: [75, 1180, 300, 4, true, 2], key: 'seasonsigns', pre: 'ss', hint: 'Near here there is a season window. Spring, summer, autumn or winter?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -198,13 +198,6 @@
   var BD = GG.Brightness = {
     CHANGES: CHANGES, ANSWERS: ANSWERS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, glow: glow,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 60, -300, -1180, 4, true, 2); },
-    labelOf: function () { return ['GLOW', 'bulb board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the bulb board' : 'Tap to look at today\u2019s bulb board';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little board on it, a cell and a glowing bulb, painted once */
     sprite: function () {
@@ -264,5 +257,5 @@
     done: function (n, pay) { return 'That is all three changes for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the bulb board'
   });
-  GG.tableBase(BD, { key: 'brightness', pre: 'bd', hint: 'Near here there is a board with cells and bulbs, and a light sensor. Will the bulb be brighter or dimmer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BD, { label: ['GLOW', 'bulb board'], prompt: ['Tap to try the bulb board', 'Tap to look at today\u2019s bulb board'], spot: [60, -300, -1180, 4, true, 2], key: 'brightness', pre: 'bd', hint: 'Near here there is a board with cells and bulbs, and a light sensor. Will the bulb be brighter or dimmer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

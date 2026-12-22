@@ -344,13 +344,6 @@
   var CT = GG.Continents = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, LAND: LAND, WATER: WATER,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 93, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['GLOBE', 'globe table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find the continents' : 'Tap to look at today\u2019s places';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a globe on a stand. Painted once */
     sprite: function () {
@@ -368,14 +361,11 @@
   };
   GG.pickTable(CT, {
     key: 'continents', pre: 'ct', per: PER_DAY, order: order, qs: QS, facts: GG.CONTINENT_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'There are seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which continent is it on?';
-    },
+    intro: 'There are seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia.', q: 'Which continent is it on?',
     run: 'Watch the map\u2026', more: 'And a question about the world:',
     rest: 'Those were today\u2019s three places. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three places for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the globe'
   });
-  GG.tableBase(CT, { key: 'continents', pre: 'ct', hint: 'Near here there is a little globe on a table. Which continent is each famous place on?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CT, { label: ['GLOBE', 'globe table'], prompt: ['Tap to find the continents', 'Tap to look at today\u2019s places'], spot: [93, 1180, 300, 5, true, 2], key: 'continents', pre: 'ct', hint: 'Near here there is a little globe on a table. Which continent is each famous place on?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

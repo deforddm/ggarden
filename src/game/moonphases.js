@@ -292,13 +292,6 @@
   var MP = GG.MoonPhases = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 111, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['PHASES', 'moon phase board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which phase of the Moon' : 'Tap to look at today\u2019s moon phase cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little dark blue board on a stand with a crescent, a half and a
        full Moon in a row. Painted once */
@@ -317,12 +310,9 @@
   };
   GG.pickTable(MP, {
     key: 'moonphases', pre: 'mp', per: PER_DAY, order: order, qs: QS, facts: GG.MOONPHASE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The Sun always lights half of the Moon. As the Moon goes round Earth, we see more or less of that sunny half. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which phase of the Moon is it?';
-    },
+    intro: 'The Sun always lights half of the Moon. As the Moon goes round Earth, we see more or less of that sunny half.', q: 'Which phase of the Moon is it?',
     run: 'Watch from far above\u2026', more: 'And a question about the Moon\u2019s phases:',
     at: 'the moon phase board'
   });
-  GG.tableBase(MP, { key: 'moonphases', pre: 'mp', hint: 'Near here there is a little board with pictures of the Moon\u2019s shapes. Which phase of the Moon is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MP, { label: ['PHASES', 'moon phase board'], prompt: ['Tap to find out which phase of the Moon', 'Tap to look at today\u2019s moon phase cards'], spot: [111, 1180, 300, 5, true, 2], key: 'moonphases', pre: 'mp', hint: 'Near here there is a little board with pictures of the Moon\u2019s shapes. Which phase of the Moon is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

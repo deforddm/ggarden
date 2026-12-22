@@ -266,13 +266,6 @@
   var BT = GG.BloodTrip = {
     STOPS: STOPS, GOES: GOES, TUBES: TUBES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, answersOf: answersOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 68, -1180, -300, 4, true, 2); },
-    labelOf: function () { return ['PUMP', 'heart chart']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the heart chart' : 'Tap to look at today\u2019s heart chart';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a chart on a stand: a heart and two lungs, painted once */
     sprite: function () {
@@ -333,5 +326,5 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the heart chart'
   });
-  GG.tableBase(BT, { key: 'bloodtrip', pre: 'hc', hint: 'Near here there is a heart chart. Follow a drop of blood on its trip round the body.', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BT, { label: ['PUMP', 'heart chart'], prompt: ['Tap to try the heart chart', 'Tap to look at today\u2019s heart chart'], spot: [68, -1180, -300, 4, true, 2], key: 'bloodtrip', pre: 'hc', hint: 'Near here there is a heart chart. Follow a drop of blood on its trip round the body.', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

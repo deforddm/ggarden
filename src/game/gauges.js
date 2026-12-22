@@ -289,13 +289,6 @@
   var GS = GG.Gauges = {
     CARDS: CARDS, TOOLS: TOOLS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 79, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['MEASURE', 'weather station']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the weather station' : 'Tap to look at today\u2019s weather station';
-    },
-
     /* ---------- in the world ---------- */
     /* a little white box on legs, a rain gauge and a mast with cups. Painted once */
     sprite: function () {
@@ -336,12 +329,9 @@
     key: 'gauges', pre: 'wx', per: PER_DAY, order: order, qs: QS, facts: GG.GAUGES_FACTS, next: 'nextCard',
     right: function (T) { return T.tool; },
     choices: function () { return TOOLS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'A weather station measures the weather with a different instrument for each thing. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which instrument?';
-    },
+    intro: 'A weather station measures the weather with a different instrument for each thing.', q: 'Which instrument?',
     run: 'Watch it measure\u2026', more: 'And a question about measuring the weather:',
     at: 'the weather station'
   });
-  GG.tableBase(GS, { key: 'gauges', pre: 'wx', hint: 'Near here there is a weather station. Which instrument measures what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GS, { label: ['MEASURE', 'weather station'], prompt: ['Tap to try the weather station', 'Tap to look at today\u2019s weather station'], spot: [79, 1180, -300, 5, true, 2], key: 'gauges', pre: 'wx', hint: 'Near here there is a weather station. Which instrument measures what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

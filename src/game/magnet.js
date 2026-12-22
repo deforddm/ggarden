@@ -154,13 +154,6 @@
   var MG = GG.Magnet = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, DOWN: DOWN, WAITB: WAITB, MTOP: MTOP,
     rightGuess: rightGuess, order: order, magnetAt: magnetAt, liftAt: liftAt, lowOf: lowOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 30, 1180, -300, true, false); },
-    labelOf: function () { return ['TRY', 'magnet test']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the magnet test' : 'Tap to look at today\u2019s magnet tries';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a stand, a magnet on a string and a tray, painted once */
     sprite: function () {
@@ -252,7 +245,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(MG, { key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MG, { label: ['TRY', 'magnet test'], prompt: ['Tap to try the magnet test', 'Tap to look at today\u2019s magnet tries'], spot: [30, 1180, -300, true, false], key: 'magnet', pre: 'mg', hint: 'Near here there is a magnet hanging on a string over a tray. Which things will it pick up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 

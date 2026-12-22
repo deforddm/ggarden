@@ -132,13 +132,6 @@
   var RP = GG.Ramp = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, FLAG: FLAG, FOOT: FOOT,
     rightGuess: rightGuess, order: order, carAt: carAt,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 27, 1180, -300, true, false); },
-    labelOf: function () { return ['RACE', 'ramp race']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the ramp race' : 'Tap to look at today\u2019s ramp race tries';
-    },
-
     /* ---------- in the world ---------- */
     /* a pile of books with a wooden ramp from it down to a board on the grass, and a little red car, painted once */
     sprite: function () {
@@ -241,7 +234,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(RP, { key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RP, { label: ['RACE', 'ramp race'], prompt: ['Tap to try the ramp race', 'Tap to look at today\u2019s ramp race tries'], spot: [27, 1180, -300, true, false], key: 'ramp', pre: 'rp', hint: 'Near here there is a wooden ramp on a pile of books, with a toy car at the top. How far will it roll?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* the little red toy car, its wheels on the ground at (x, y), tipped by a; t turns its wheels */
   function drawCar(c, x, y, a, t) {

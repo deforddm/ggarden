@@ -348,13 +348,6 @@
   var GX = GG.Galaxies = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 115, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['GALAXIES', 'star chart']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what kind of galaxy each card shows' : 'Tap to look at today\u2019s galaxy cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a dark blue board on a stand with a tiny spiral of stars on it.
        Painted once */
@@ -373,12 +366,9 @@
   };
   GG.pickTable(GX, {
     key: 'galaxies', pre: 'gx', per: PER_DAY, order: order, qs: QS, facts: GG.GALAXY_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Galaxies are sorted by their shape. A spiral has arms that curl out like a pinwheel, an elliptical is a smooth round or oval glow, and an irregular has no clear shape. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of galaxy is it?';
-    },
+    intro: 'Galaxies are sorted by their shape. A spiral has arms that curl out like a pinwheel, an elliptical is a smooth round or oval glow, and an irregular has no clear shape.', q: 'Which kind of galaxy is it?',
     run: 'Watch the galaxy\u2026', more: 'And a question about galaxies:',
     at: 'the star chart'
   });
-  GG.tableBase(GX, { key: 'galaxies', pre: 'gx', hint: 'Near here there is a little star chart. Is each galaxy a spiral, an elliptical or an irregular one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GX, { label: ['GALAXIES', 'star chart'], prompt: ['Tap to find out what kind of galaxy each card shows', 'Tap to look at today\u2019s galaxy cards'], spot: [115, 1180, -300, 5, true, 2], key: 'galaxies', pre: 'gx', hint: 'Near here there is a little star chart. Is each galaxy a spiral, an elliptical or an irregular one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

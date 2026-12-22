@@ -161,13 +161,6 @@
   var TB = GG.Tub = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, yAt: yAt,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 24, 1180, -300, false, false); },
-    labelOf: function () { return ['DROP', 'sink or float tub']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the sink or float tub' : 'Tap to look at today\u2019s sink or float tries';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a clear tub of water on it and an orange bobbing in it, painted once */
     sprite: function () {
@@ -264,7 +257,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(TB, { key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(TB, { label: ['DROP', 'sink or float tub'], prompt: ['Tap to try the sink or float tub', 'Tap to look at today\u2019s sink or float tries'], spot: [24, 1180, -300, false, false], key: 'tub', pre: 'tb', hint: 'Near here there is a tub of water on a little table. Will an orange float? What about an egg, or a ball of kitchen foil?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* each thing that goes in the tub, centred on (x, y); t turns it a little as it settles */
   function drawThing(c, R, x, y, t) {

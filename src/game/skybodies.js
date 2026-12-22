@@ -222,13 +222,6 @@
   var SB = GG.SkyBodies = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 89, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['SPACE', 'space sorting chart']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort the things in space' : 'Tap to look at today\u2019s space cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a dark chart on a stand: a star, a planet with a moon. Painted once */
     sprite: function () {
@@ -261,12 +254,9 @@
   };
   GG.pickTable(SB, {
     key: 'skybodies', pre: 'sb', per: PER_DAY, order: order, qs: QS, facts: GG.SKYBODIES_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Out in space there are stars, planets, dwarf planets and moons. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' What is it?';
-    },
+    intro: 'Out in space there are stars, planets, dwarf planets and moons.', q: 'What is it?',
     run: 'Watch where it goes\u2026', more: 'And a question about space:',
     at: 'the space chart'
   });
-  GG.tableBase(SB, { key: 'skybodies', pre: 'sb', hint: 'Near here there is a chart of things in space. Is it a star, a planet, a dwarf planet or a moon?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SB, { label: ['SPACE', 'space sorting chart'], prompt: ['Tap to sort the things in space', 'Tap to look at today\u2019s space cards'], spot: [89, 300, -1180, 5, true, 2], key: 'skybodies', pre: 'sb', hint: 'Near here there is a chart of things in space. Is it a star, a planet, a dwarf planet or a moon?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

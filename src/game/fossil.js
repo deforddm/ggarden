@@ -414,13 +414,6 @@
   var FO = GG.Fossil = {
     PUZZLES: PUZZLES, LIVING: LIVING, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 52, 1180, 300, 4, true, 2); },
-    labelOf: function () { return ['DIG', 'fossil table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the fossil table' : 'Tap to look at today\u2019s fossil table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a slab of stone, an ammonite in it and a brush, painted once */
     sprite: function () {
@@ -491,5 +484,5 @@
     done: function (n, pay) { return 'That is all three fossils for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the fossil table'
   });
-  GG.tableBase(FO, { key: 'fossil', pre: 'fo', hint: 'Near here there is a table with a slab of stone and a brush. What do the fossils in it tell you?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FO, { label: ['DIG', 'fossil table'], prompt: ['Tap to try the fossil table', 'Tap to look at today\u2019s fossil table'], spot: [52, 1180, 300, 4, true, 2], key: 'fossil', pre: 'fo', hint: 'Near here there is a table with a slab of stone and a brush. What do the fossils in it tell you?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

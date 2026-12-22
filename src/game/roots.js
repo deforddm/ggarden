@@ -314,13 +314,6 @@
   var RO = GG.Roots = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 119, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['ROOTS', 'root box']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what kind of roots each plant has' : 'Tap to look at today\u2019s root cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a clear box of brown soil on a stand, a green sprout on top and pale
        roots showing through the side. Painted once */
@@ -339,12 +332,9 @@
   };
   GG.pickTable(RO, {
     key: 'roots', pre: 'ro', per: PER_DAY, order: order, qs: QS, facts: GG.ROOT_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Roots come in different shapes: a taproot is one main root growing down, fibrous roots are a web of thin roots, and aerial roots grow above the ground. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a taproot, fibrous roots or aerial roots?';
-    },
+    intro: 'Roots come in different shapes: a taproot is one main root growing down, fibrous roots are a web of thin roots, and aerial roots grow above the ground.', q: 'Is it a taproot, fibrous roots or aerial roots?',
     run: 'Watch the roots grow\u2026', more: 'And a question about roots:',
     at: 'the root box'
   });
-  GG.tableBase(RO, { key: 'roots', pre: 'ro', hint: 'Near here there is a little root box. Does each plant have a taproot, fibrous roots or aerial roots?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RO, { label: ['ROOTS', 'root box'], prompt: ['Tap to find out what kind of roots each plant has', 'Tap to look at today\u2019s root cards'], spot: [119, 300, -1180, 5, true, 2], key: 'roots', pre: 'ro', hint: 'Near here there is a little root box. Does each plant have a taproot, fibrous roots or aerial roots?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

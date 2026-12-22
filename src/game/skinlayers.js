@@ -287,13 +287,6 @@
   SD = GG.SkinLayers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 136, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['SKIN', 'skin model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find each job\u2019s layer of skin' : 'Tap to look at today\u2019s skin cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a skin model on a stand: a block of skin cut open to show its
        three layers, with a hair. Painted once */
@@ -311,12 +304,9 @@
   };
   GG.pickTable(SD, {
     key: 'skinlayers', pre: 'sd', per: PER_DAY, order: order, qs: QS, facts: GG.SKIN_LAYER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Your skin has three layers: the epidermis on top, the dermis in the middle and the fat layer, called the hypodermis, at the bottom. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it: the epidermis, the dermis or the fat layer?';
-    },
+    intro: 'Your skin has three layers: the epidermis on top, the dermis in the middle and the fat layer, called the hypodermis, at the bottom.', q: 'Which layer is it: the epidermis, the dermis or the fat layer?',
     run: 'Watch the skin\u2026', more: 'And a question about skin:',
     at: 'the skin model'
   });
-  GG.tableBase(SD, { key: 'skinlayers', pre: 'sd', hint: 'Near here there is a skin model. Which layer of skin does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SD, { label: ['SKIN', 'skin model'], prompt: ['Tap to find each job\u2019s layer of skin', 'Tap to look at today\u2019s skin cards'], spot: [136, -1180, 300, 5, true, 2], key: 'skinlayers', pre: 'sd', hint: 'Near here there is a skin model. Which layer of skin does each job?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

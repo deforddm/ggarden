@@ -258,13 +258,6 @@
   var BP = GG.BugParts = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 127, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['BUG BODY', 'insect model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find which part of an insect each card is on' : 'Tap to look at today\u2019s insect part cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a wooden insect on a stand, its head, thorax and abdomen painted in
        three colours. Painted once */
@@ -284,12 +277,9 @@
   };
   GG.pickTable(BP, {
     key: 'bugparts', pre: 'bp', per: PER_DAY, order: order, qs: QS, facts: GG.INSECT_PART_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'An insect\u2019s body has three main parts: the head at the front, the thorax in the middle and the abdomen at the back. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it on the head, the thorax or the abdomen?';
-    },
+    intro: 'An insect\u2019s body has three main parts: the head at the front, the thorax in the middle and the abdomen at the back.', q: 'Is it on the head, the thorax or the abdomen?',
     run: 'Watch the insect\u2026', more: 'And a question about insects:',
     at: 'the insect model'
   });
-  GG.tableBase(BP, { key: 'bugparts', pre: 'bp', hint: 'Near here there is an insect model. Is each card on the head, the thorax or the abdomen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BP, { label: ['BUG BODY', 'insect model'], prompt: ['Tap to find which part of an insect each card is on', 'Tap to look at today\u2019s insect part cards'], spot: [127, 1180, -300, 5, true, 2], key: 'bugparts', pre: 'bp', hint: 'Near here there is an insect model. Is each card on the head, the thorax or the abdomen?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

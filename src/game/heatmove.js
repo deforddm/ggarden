@@ -290,13 +290,6 @@
   var HM = GG.HeatMove = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 99, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['HEAT', 'heat table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how heat travels' : 'Tap to look at today\u2019s heat cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a pot and its spoon, and a little red lamp. Painted once */
     sprite: function () {
@@ -312,12 +305,9 @@
   };
   GG.pickTable(HM, {
     key: 'heatmove', pre: 'hm', per: PER_DAY, order: order, qs: QS, facts: GG.HEATMOVE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Heat moves in three main ways: conduction, convection and radiation. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' How does the heat travel?';
-    },
+    intro: 'Heat moves in three main ways: conduction, convection and radiation.', q: 'How does the heat travel?',
     run: 'Watch the heat\u2026', more: 'And a question about heat:',
     at: 'the heat table'
   });
-  GG.tableBase(HM, { key: 'heatmove', pre: 'hm', hint: 'Near here there is a little table with a pot, a spoon and a little red lamp. How does the heat travel on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HM, { label: ['HEAT', 'heat table'], prompt: ['Tap to find out how heat travels', 'Tap to look at today\u2019s heat cards'], spot: [99, 1180, 300, 5, true, 2], key: 'heatmove', pre: 'hm', hint: 'Near here there is a little table with a pot, a spoon and a little red lamp. How does the heat travel on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

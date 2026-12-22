@@ -225,13 +225,6 @@
   var IH = GG.Inherit = {
     PHOTOS: PHOTOS, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 65, 300, -1180, 4, true, 2); },
-    labelOf: function () { return ['PHOTO', 'family photos']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the family photos' : 'Tap to look at today\u2019s family photos';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with two little framed photos on it, painted once */
     sprite: function () {
@@ -306,5 +299,5 @@
     done: function (n, pay) { return 'That is all three photos for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the family photos'
   });
-  GG.tableBase(IH, { key: 'inherit', pre: 'ih', hint: 'Near here there are some family photos. Was each thing passed on from a parent, or picked up in life?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(IH, { label: ['PHOTO', 'family photos'], prompt: ['Tap to try the family photos', 'Tap to look at today\u2019s family photos'], spot: [65, 300, -1180, 4, true, 2], key: 'inherit', pre: 'ih', hint: 'Near here there are some family photos. Was each thing passed on from a parent, or picked up in life?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

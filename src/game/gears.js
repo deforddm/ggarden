@@ -151,13 +151,6 @@
   var GR = GG.Gears = {
     PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, TURN: TURN, HOLD: HOLD,
     order: order, answerOf: answerOf, angles: angles, layout: layout, turnAt: turnAt,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 40, 300, 1180, 3, true, 2); },
-    labelOf: function () { return ['TURN', 'gear train']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the gear train' : 'Tap to look at today\u2019s gear train';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a board standing up on it and three gears, painted once */
     sprite: function () {
@@ -236,7 +229,7 @@
     done: function (n, pay) { return 'That is all three gear puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of gear puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(GR, { key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GR, { label: ['TURN', 'gear train'], prompt: ['Tap to try the gear train', 'Tap to look at today\u2019s gear train'], spot: [40, 300, 1180, 3, true, 2], key: 'gears', pre: 'gr', hint: 'Near here there is a board of gears with a handle. Which way will they turn?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* how far a gear has gone round, in words: whole turns and quarters */
   function fmtTurns(x) {

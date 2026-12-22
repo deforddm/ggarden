@@ -188,13 +188,6 @@
   var WL = GG.Washing = {
     RACES: RACES, GUESS: GUESS, QS: QS, PER_DAY: PER_DAY, DRY: DRY,
     order: order, rightGuess: rightGuess, aLeft: aLeft, runTime: runTime, wet: wet, sides: sides,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 46, 1180, 300, 3, true, 2); },
-    labelOf: function () { return ['DRY', 'washing line']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the washing line' : 'Tap to look at today\u2019s washing line';
-    },
-
     /* ---------- in the world ---------- */
     /* two posts, a line and two cloths, painted once */
     sprite: function () {
@@ -277,6 +270,6 @@
     done: function (n, pay) { return 'That is all three races for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the washing line'
   });
-  GG.tableBase(WL, { key: 'washing', pre: 'wl', hint: 'Near here there is a washing line with two wet cloths on it. Which will dry first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(WL, { label: ['DRY', 'washing line'], prompt: ['Tap to try the washing line', 'Tap to look at today\u2019s washing line'], spot: [46, 1180, 300, 3, true, 2], key: 'washing', pre: 'wl', hint: 'Near here there is a washing line with two wet cloths on it. Which will dry first?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void WL;
 })(window.GG = window.GG || {});

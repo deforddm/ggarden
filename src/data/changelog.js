@@ -23,9 +23,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.214.0';
+  GG.VERSION = '1.214.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.214.1', title: 'A smaller game, part thirty-five',
+      lines: [
+        'A hundred and twenty-four tables each wrote out, in the very same few lines, the two words on their garden button, what the button says before and after your turn, and where they stand. Now each gives just its own words and numbers, and one shared piece does the rest. Sixty-three of them ask about their cards the same way too.',
+        'Every table says just what it said before and stands in just the same place, and the one-file copy of the game is about 15 KB smaller, room for the next new tables.'
+      ]
+    },
     {
       v: '1.214.0', title: 'Kinetic, gravitational or elastic?',
       lines: [

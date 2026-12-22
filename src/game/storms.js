@@ -383,13 +383,6 @@
   var SW = GG.Storms = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 100, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['STORM', 'storm table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of storm' : 'Tap to look at today\u2019s storm cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a toy storm cloud, its lightning bolt, and a snowflake. Painted once */
     sprite: function () {
@@ -404,12 +397,9 @@
   };
   GG.pickTable(SW, {
     key: 'storms', pre: 'sw', per: PER_DAY, order: order, qs: QS, facts: GG.STORM_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Four big kinds of storm: thunderstorms, tornadoes, hurricanes and blizzards. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of storm is it?';
-    },
+    intro: 'Four big kinds of storm: thunderstorms, tornadoes, hurricanes and blizzards.', q: 'Which kind of storm is it?',
     run: 'Watch the storm\u2026', more: 'And a question about storms:',
     at: 'the storm table'
   });
-  GG.tableBase(SW, { key: 'storms', pre: 'sw', hint: 'Near here there is a little table with a toy storm cloud and a snowflake. Which kind of storm is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SW, { label: ['STORM', 'storm table'], prompt: ['Tap to find out which kind of storm', 'Tap to look at today\u2019s storm cards'], spot: [100, -1180, 300, 5, true, 2], key: 'storms', pre: 'sw', hint: 'Near here there is a little table with a toy storm cloud and a snowflake. Which kind of storm is on each card?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

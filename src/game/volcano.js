@@ -337,13 +337,6 @@
   var VO = GG.Volcano = {
     CARDS: CARDS, PARTS: PARTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 81, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['ERUPT', 'volcano model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the volcano model' : 'Tap to look at today\u2019s volcano model';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a model volcano on it, cut in half. Painted once */
     sprite: function () {
@@ -384,14 +377,11 @@
     key: 'volcano', pre: 'vo', per: PER_DAY, order: order, qs: QS, facts: GG.VOLCANO_FACTS, next: 'nextCard',
     right: function (T) { return T.p; },
     choices: function () { return PARTS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Melted rock is called magma while it is underground, and lava once it is out on the surface. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which part is it?';
-    },
+    intro: 'Melted rock is called magma while it is underground, and lava once it is out on the surface.', q: 'Which part is it?',
     run: 'Watch the model\u2026', more: 'And a question about volcanoes:',
     at: 'the volcano model'
   });
-  GG.tableBase(VO, { key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(VO, { label: ['ERUPT', 'volcano model'], prompt: ['Tap to try the volcano model', 'Tap to look at today\u2019s volcano model'], spot: [81, 1180, 300, 5, true, 2], key: 'volcano', pre: 'vo', hint: 'Near here there is a model volcano. Which part of a volcano is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   /* v1.154.1: let go of the still layer when the card closes */
   var close0 = VO.close;
   VO.close = function () { LAYER = null; LAYER_KEY = ''; return close0.apply(this, arguments); };

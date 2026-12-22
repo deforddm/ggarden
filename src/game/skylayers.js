@@ -317,13 +317,6 @@
   var SK = GG.SkyLayers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 97, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['SKY', 'sky tower']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find the layers of the sky' : 'Tap to look at today\u2019s sky cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a tall tower of blue bands on it. Painted once */
     sprite: function () {
@@ -359,12 +352,9 @@
   };
   GG.pickTable(SK, {
     key: 'skylayers', pre: 'ky', per: PER_DAY, order: order, qs: QS, facts: GG.SKYLAYER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The air around the Earth comes in layers. Going up, they are the troposphere, stratosphere, mesosphere, thermosphere and exosphere. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it in?';
-    },
+    intro: 'The air around the Earth comes in layers. Going up, they are the troposphere, stratosphere, mesosphere, thermosphere and exosphere.', q: 'Which layer is it in?',
     run: 'Up through the sky\u2026', more: 'And a question about the sky:',
     at: 'the sky tower'
   });
-  GG.tableBase(SK, { key: 'skylayers', pre: 'ky', hint: 'Near here there is a little table with a tall blue tower. Which layer of the sky is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SK, { label: ['SKY', 'sky tower'], prompt: ['Tap to find the layers of the sky', 'Tap to look at today\u2019s sky cards'], spot: [97, 1180, -300, 5, true, 2], key: 'skylayers', pre: 'ky', hint: 'Near here there is a little table with a tall blue tower. Which layer of the sky is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -218,13 +218,6 @@
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, living: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0,
     THINGS: THINGS, BOXES: BOXES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 55, -300, -1180, 4, true, 2); },
-    labelOf: function () { return ['ALIVE?', 'living things table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the living things table' : 'Tap to look at today\u2019s living things table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with three little sorting boxes on it, painted once */
     sprite: function () {
@@ -292,5 +285,5 @@
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the living things table'
   });
-  GG.tableBase(AL, { key: 'livingthings', pre: 'al', hint: 'Near here there is a table with three sorting boxes: alive, dead and never alive. Where does each thing go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AL, { label: ['ALIVE?', 'living things table'], prompt: ['Tap to try the living things table', 'Tap to look at today\u2019s living things table'], spot: [55, -300, -1180, 4, true, 2], key: 'livingthings', pre: 'al', hint: 'Near here there is a table with three sorting boxes: alive, dead and never alive. Where does each thing go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

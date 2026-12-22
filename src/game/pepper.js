@@ -139,14 +139,9 @@
     TRIES: TRIES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order, optsOf: optsOf,
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 25, -1180, 300, false, false); },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 40 && y < s.y + 10 ? s : null;
-    },
-    labelOf: function () { return ['DIP', 'pepper dish']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the pepper dish' : 'Tap to look at today\u2019s pepper dish tries';
     },
 
     /* ---------- in the world ---------- */
@@ -289,6 +284,6 @@
     done: function (n, pay) { return 'That is all four tries. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(PP, { key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PP, { label: ['DIP', 'pepper dish'], prompt: ['Tap to try the pepper dish', 'Tap to look at today\u2019s pepper dish tries'], spot: [25, -1180, 300, false, false], key: 'pepper', pre: 'pp', hint: 'Near here there is a dish of water with pepper sprinkled on top. What will a soapy toothpick do to it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void PP;
 })(window.GG = window.GG || {});

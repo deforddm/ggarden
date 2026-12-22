@@ -269,13 +269,6 @@
   var AP = GG.Appliances = {
     THINGS: THINGS, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 74, -1180, -300, 4, true, 2); },
-    labelOf: function () { return ['PLUG', 'gadget shelf']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the gadget shelf' : 'Tap to look at today\u2019s gadget shelf';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little shelf: a kettle, a torch and a candle. Painted once */
     sprite: function () {
@@ -322,5 +315,5 @@
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the gadget shelf'
   });
-  GG.tableBase(AP, { key: 'appliances', pre: 'ap', hint: 'Near here there is a gadget shelf. Mains, batteries, or no electricity at all?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(AP, { label: ['PLUG', 'gadget shelf'], prompt: ['Tap to try the gadget shelf', 'Tap to look at today\u2019s gadget shelf'], spot: [74, -1180, -300, 4, true, 2], key: 'appliances', pre: 'ap', hint: 'Near here there is a gadget shelf. Mains, batteries, or no electricity at all?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

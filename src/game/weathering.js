@@ -283,13 +283,6 @@
   var WG = GG.Weathering = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 121, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['CRUMBLE', 'weathering rock']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how each rock is being worn down' : 'Tap to look at today\u2019s weathering cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a grey boulder with a dark crack, a green patch of moss and a rusty
        stain, on a stand. Painted once */
@@ -306,12 +299,9 @@
   };
   GG.pickTable(WG, {
     key: 'weathering', pre: 'wg', per: PER_DAY, order: order, qs: QS, facts: GG.WEATHERING_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Weathering wears rock down in three ways: physical weathering breaks it apart, chemical weathering changes what it is made of, and in biological weathering living things do the work. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it physical, chemical or biological weathering?';
-    },
+    intro: 'Weathering wears rock down in three ways: physical weathering breaks it apart, chemical weathering changes what it is made of, and in biological weathering living things do the work.', q: 'Is it physical, chemical or biological weathering?',
     run: 'Watch the rock\u2026', more: 'And a question about weathering:',
     at: 'the weathering rock'
   });
-  GG.tableBase(WG, { key: 'weathering', pre: 'wg', hint: 'Near here there is a weathering rock. Is each card physical, chemical or biological weathering?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(WG, { label: ['CRUMBLE', 'weathering rock'], prompt: ['Tap to find out how each rock is being worn down', 'Tap to look at today\u2019s weathering cards'], spot: [121, 1180, -300, 5, true, 2], key: 'weathering', pre: 'wg', hint: 'Near here there is a weathering rock. Is each card physical, chemical or biological weathering?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

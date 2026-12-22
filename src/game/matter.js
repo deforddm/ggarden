@@ -375,13 +375,6 @@
   var XM = GG.Matter = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 140, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['ATOMS', 'particle viewer']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what things are made of' : 'Tap to look at today\u2019s particle cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a round magnifier window on a stand. Painted once */
     sprite: function () {
@@ -398,12 +391,9 @@
   };
   GG.pickTable(XM, {
     key: 'matter', pre: 'xm', per: PER_DAY, order: order, qs: QS, facts: GG.MATTER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'An element is made of only one kind of atom. A compound is different elements joined together. A mixture is things mixed together but not joined. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it an element, a compound or a mixture?';
-    },
+    intro: 'An element is made of only one kind of atom. A compound is different elements joined together. A mixture is things mixed together but not joined.', q: 'Is it an element, a compound or a mixture?',
     run: 'Watch the particle viewer\u2026', more: 'And a question about what things are made of:',
     at: 'the particle viewer'
   });
-  GG.tableBase(XM, { key: 'matter', pre: 'xm', hint: 'Near here there is a particle viewer. Is each thing an element, a compound or a mixture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(XM, { label: ['ATOMS', 'particle viewer'], prompt: ['Tap to find out what things are made of', 'Tap to look at today\u2019s particle cards'], spot: [140, -1180, -300, 5, true, 2], key: 'matter', pre: 'xm', hint: 'Near here there is a particle viewer. Is each thing an element, a compound or a mixture?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

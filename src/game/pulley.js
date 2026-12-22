@@ -155,13 +155,6 @@
   var PU = GG.Pulley = {
     PUZZLES: PUZZLES, SAYS: SAYS, QS: QS, PULL: PULL, HOLD: HOLD, LOAD: LOAD,
     order: order, answerOf: answerOf, pullOf: pullOf, layout: layout, liftAt: liftAt,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 41, -300, 1180, 3, true, 2); },
-    labelOf: function () { return ['PULL', 'pulley lift']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the pulley lift' : 'Tap to look at today\u2019s pulley lift';
-    },
-
     /* ---------- in the world ---------- */
     /* a wooden frame with a pulley on its beam, a rope and a crate under it, painted once */
     sprite: function () {
@@ -291,7 +284,7 @@
     done: function (n, pay) { return 'That is all three pulley puzzles. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of pulley puzzles: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(PU, { key: 'pulley', pre: 'pu', hint: 'Near here there is a tall frame with a pulley and a crate. How hard will you have to pull?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PU, { label: ['PULL', 'pulley lift'], prompt: ['Tap to try the pulley lift', 'Tap to look at today\u2019s pulley lift'], spot: [41, -300, 1180, 3, true, 2], key: 'pulley', pre: 'pu', hint: 'Near here there is a tall frame with a pulley and a crate. How hard will you have to pull?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* metres, to the nearest tenth */
   function fmtM(x) { var r = Math.round(x * 10) / 10; return (r % 1 ? r.toFixed(1) : String(r)) + ' m'; }

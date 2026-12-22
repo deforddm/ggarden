@@ -147,13 +147,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextLoad: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] <= 2) n++; return n; },
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 39, -1180, 300, 3, true, 2); },
-    labelOf: function () { return ['LIFT', 'lever lift']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the lever lift' : 'Tap to look at today\u2019s lever lift';
-    },
-
     /* ---------- in the world ---------- */
     /* a low table with a plank on a pivot block and a pumpkin on one end, painted once */
     sprite: function () {
@@ -386,7 +379,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(LV, { key: 'lever', pre: 'lv', hint: 'Near here there is a long plank on a pivot, with something heavy on one end. Can you lift it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LV, { label: ['LIFT', 'lever lift'], prompt: ['Tap to try the lever lift', 'Tap to look at today\u2019s lever lift'], spot: [39, -1180, 300, 3, true, 2], key: 'lever', pre: 'lv', hint: 'Near here there is a long plank on a pivot, with something heavy on one end. Can you lift it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a load sitting on the plank, the middle of its bottom at (x, y) */
   function drawLoad(c, id, x, y) {

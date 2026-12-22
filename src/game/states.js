@@ -218,13 +218,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextThing: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === O[i].state) n++; return n; },
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 37, -1180, -300, 2, true, true); },
-    labelOf: function () { return ['SORT', 'solid, liquid or gas table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort solids, liquids and gases' : 'Tap to look at today\u2019s solids, liquids and gases';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a glass box, a pebble, a jug and a balloon, painted once */
     sprite: function () {
@@ -563,7 +556,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(SG, { key: 'states', pre: 'sg', hint: 'Near here there is a table with a glass box and some things to test. Is each one a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SG, { label: ['SORT', 'solid, liquid or gas table'], prompt: ['Tap to sort solids, liquids and gases', 'Tap to look at today\u2019s solids, liquids and gases'], spot: [37, -1180, -300, 2, true, true], key: 'states', pre: 'sg', hint: 'Near here there is a table with a glass box and some things to test. Is each one a solid, a liquid or a gas?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a pebble, an ice cube or a sponge, the middle of its bottom at (x, y) */
   function drawLump(c, id, x, y, a) {

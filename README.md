@@ -4321,6 +4321,18 @@ checks something happens.
   of moving objects", "Calculating the energy of springs") and Energy
   Education ("Gravitational potential energy"). Test:
   `tests21160/energystores.js` (outside the repo).
+* **A smaller game, part thirty-five (v1.214.1)** - `src/core/util.js`:
+  `GG.tableBase` takes `label` (the button's two words), `prompt` (its
+  words before and after today's turn) and `spot` (the arguments for
+  `GG.tableSpot` after the table itself) and makes `labelOf`,
+  `promptOf` and `spot` from them when the table has none of its own;
+  `GG.pickTable` takes `intro` and `q` and makes `ask(n, card)` from
+  them ("Card n of 3: " and the card's ask). 124 table files now give
+  just those values (63 of them `intro` and `q` too), found and
+  rewritten by a script that kept only the exact same shapes. A dump of
+  every table's label, both prompts, its spot and every card's ask for
+  n = 1 to 3 is the same, line for line, on 1.214.0 and 1.214.1. About
+  15 KB smaller.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

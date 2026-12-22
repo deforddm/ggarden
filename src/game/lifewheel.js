@@ -225,13 +225,6 @@
   var LW = GG.LifeWheel = {
     WHEELS: WHEELS, ANIMALS: ANIMALS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 62, -1180, -300, 4, true, 2); },
-    labelOf: function () { return ['CYCLE', 'life cycle wheel']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the life cycle wheel' : 'Tap to look at today\u2019s life cycle wheel';
-    },
-
     /* ---------- in the world ---------- */
     /* a round board on a stand, with coloured circles round it, painted once */
     sprite: function () {
@@ -320,5 +313,5 @@
     done: function (n, pay) { return 'That is all three wheels for today. You chose ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the life cycle wheel'
   });
-  GG.tableBase(LW, { key: 'lifewheel', pre: 'lw', hint: 'Near here there is a life cycle wheel. Which stage of an animal\u2019s life is missing?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LW, { label: ['CYCLE', 'life cycle wheel'], prompt: ['Tap to try the life cycle wheel', 'Tap to look at today\u2019s life cycle wheel'], spot: [62, -1180, -300, 4, true, 2], key: 'lifewheel', pre: 'lw', hint: 'Near here there is a life cycle wheel. Which stage of an animal\u2019s life is missing?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

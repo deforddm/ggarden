@@ -156,13 +156,6 @@
   var BT = GG.Bulb = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, CLOSE: CLOSE,
     rightGuess: rightGuess, order: order, clipAt: clipAt, glow: glow,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 28, 1180, -300, true, false); },
-    labelOf: function () { return ['TEST', 'bulb tester']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the bulb tester' : 'Tap to look at today\u2019s bulb tester tries';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a battery, a bulb in its holder and wires, painted once */
     sprite: function () {
@@ -296,7 +289,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(BT, { key: 'bulb', pre: 'bu', hint: 'Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BT, { label: ['TEST', 'bulb tester'], prompt: ['Tap to try the bulb tester', 'Tap to look at today\u2019s bulb tester tries'], spot: [28, 1180, -300, true, false], key: 'bulb', pre: 'bu', hint: 'Near here there is a little table with a battery, a bulb and some wires. Which things will make the bulb light up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
   /* the loop of wire with the clips d px either side of the middle of the

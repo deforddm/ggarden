@@ -332,13 +332,6 @@
   var LP = GG.LightPaths = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 137, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['LIGHT', 'light bench']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to see what the light does' : 'Tap to look at today\u2019s light cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a light bench on a stand: a little torch shining at a mirror, a
        glass block and a black block. Painted once */
@@ -357,12 +350,9 @@
   };
   GG.pickTable(LP, {
     key: 'lightpaths', pre: 'lp', per: PER_DAY, order: order, qs: QS, facts: GG.LIGHT_PATH_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'When light meets something, it can reflect (bounce off), refract (bend as it goes through) or be absorbed (soak in). ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Does the light mostly reflect, refract or get absorbed?';
-    },
+    intro: 'When light meets something, it can reflect (bounce off), refract (bend as it goes through) or be absorbed (soak in).', q: 'Does the light mostly reflect, refract or get absorbed?',
     run: 'Watch the light\u2026', more: 'And a question about light:',
     at: 'the light bench'
   });
-  GG.tableBase(LP, { key: 'lightpaths', pre: 'lp', hint: 'Near here there is a light bench. Does the light reflect, refract or get absorbed?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LP, { label: ['LIGHT', 'light bench'], prompt: ['Tap to see what the light does', 'Tap to look at today\u2019s light cards'], spot: [137, 300, -1180, 5, true, 2], key: 'lightpaths', pre: 'lp', hint: 'Near here there is a light bench. Does the light reflect, refract or get absorbed?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

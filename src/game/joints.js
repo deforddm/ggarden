@@ -329,13 +329,6 @@
   var JT = GG.Joints = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 122, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['JOINTS', 'posing figure']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which joint makes each move' : 'Tap to look at today\u2019s joint cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little wooden posing figure on a pole, one arm up, its round
        joints darker, on a stand. Painted once */
@@ -358,12 +351,9 @@
   };
   GG.pickTable(JT, {
     key: 'joints', pre: 'jt', per: PER_DAY, order: order, qs: QS, facts: GG.JOINT_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A joint is where two or more bones meet. Hinge joints bend one way, ball-and-socket joints move in many directions, and pivot joints turn. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a hinge, ball-and-socket or pivot joint?';
-    },
+    intro: 'A joint is where two or more bones meet. Hinge joints bend one way, ball-and-socket joints move in many directions, and pivot joints turn.', q: 'Is it a hinge, ball-and-socket or pivot joint?',
     run: 'Watch the wooden figure\u2026', more: 'And a question about joints:',
     at: 'the posing figure'
   });
-  GG.tableBase(JT, { key: 'joints', pre: 'jt', hint: 'Near here there is a posing figure. Does each move use a hinge, ball-and-socket or pivot joint?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(JT, { label: ['JOINTS', 'posing figure'], prompt: ['Tap to find out which joint makes each move', 'Tap to look at today\u2019s joint cards'], spot: [122, -1180, -300, 5, true, 2], key: 'joints', pre: 'jt', hint: 'Near here there is a posing figure. Does each move use a hinge, ball-and-socket or pivot joint?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

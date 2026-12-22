@@ -329,13 +329,6 @@
   var PO = GG.Pollinate = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 113, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['POLLEN', 'pollen flower box']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out who carries the pollen' : 'Tap to look at today\u2019s pollen cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little box of earth on a stand, with a red tube flower, a yellow
        flower and a tuft of grass. Painted once */
@@ -353,12 +346,9 @@
   };
   GG.pickTable(PO, {
     key: 'pollinate', pre: 'po', per: PER_DAY, order: order, qs: QS, facts: GG.POLLINATE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Pollen is carried from flower to flower. The shape, colour and smell of a flower give clues to what carries it. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' What carries its pollen?';
-    },
+    intro: 'Pollen is carried from flower to flower. The shape, colour and smell of a flower give clues to what carries it.', q: 'What carries its pollen?',
     run: 'Watch who comes\u2026', more: 'And a question about pollen:',
     at: 'the pollen flower box'
   });
-  GG.tableBase(PO, { key: 'pollinate', pre: 'po', hint: 'Near here there is a little box of flowers on a stand. What carries the pollen for each card\u2019s flower?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PO, { label: ['POLLEN', 'pollen flower box'], prompt: ['Tap to find out who carries the pollen', 'Tap to look at today\u2019s pollen cards'], spot: [113, 300, -1180, 5, true, 2], key: 'pollinate', pre: 'po', hint: 'Near here there is a little box of flowers on a stand. What carries the pollen for each card\u2019s flower?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

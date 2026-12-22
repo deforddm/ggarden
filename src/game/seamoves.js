@@ -346,13 +346,6 @@
   var SM = GG.SeaMoves = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 126, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['SLOSH', 'wave tank']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how the sea moves on each card' : 'Tap to look at today\u2019s moving water cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little glass tank on a stand, blue water inside with a wave
        curling along the top. Painted once */
@@ -372,12 +365,9 @@
   };
   GG.pickTable(SM, {
     key: 'seamoves', pre: 'wv', per: PER_DAY, order: order, qs: QS, facts: GG.SEA_MOVE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Seawater moves in three main ways: waves ripple across the top, tides rise and fall, and currents carry water from place to place. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a wave, a tide or a current?';
-    },
+    intro: 'Seawater moves in three main ways: waves ripple across the top, tides rise and fall, and currents carry water from place to place.', q: 'Is it a wave, a tide or a current?',
     run: 'Watch the water\u2026', more: 'And a question about the sea:',
     at: 'the wave tank'
   });
-  GG.tableBase(SM, { key: 'seamoves', pre: 'wv', hint: 'Near here there is a wave tank. Is each card a wave, a tide or a current?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SM, { label: ['SLOSH', 'wave tank'], prompt: ['Tap to find out how the sea moves on each card', 'Tap to look at today\u2019s moving water cards'], spot: [126, -300, -1180, 5, true, 2], key: 'seamoves', pre: 'wv', hint: 'Near here there is a wave tank. Is each card a wave, a tide or a current?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

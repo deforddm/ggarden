@@ -358,13 +358,6 @@
   var RL = GG.RainLayers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 101, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['FOREST', 'rainforest model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out about the rainforest\u2019s layers' : 'Tap to look at today\u2019s rainforest cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a model rainforest: low treetops and one tall tree. Painted once */
     sprite: function () {
@@ -379,12 +372,9 @@
   };
   GG.pickTable(RL, {
     key: 'rainlayers', pre: 'rl', per: PER_DAY, order: order, qs: QS, facts: GG.RAINLAYER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A rainforest has four layers: the emergent layer, the canopy, the understorey and the forest floor. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it?';
-    },
+    intro: 'A rainforest has four layers: the emergent layer, the canopy, the understorey and the forest floor.', q: 'Which layer is it?',
     run: 'Watch the rainforest\u2026', more: 'And a question about the rainforest:',
     at: 'the rainforest model'
   });
-  GG.tableBase(RL, { key: 'rainlayers', pre: 'rl', hint: 'Near here there is a little model of a rainforest, with one tall tree. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RL, { label: ['FOREST', 'rainforest model'], prompt: ['Tap to find out about the rainforest\u2019s layers', 'Tap to look at today\u2019s rainforest cards'], spot: [101, 300, -1180, 5, true, 2], key: 'rainlayers', pre: 'rl', hint: 'Near here there is a little model of a rainforest, with one tall tree. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

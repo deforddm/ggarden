@@ -148,13 +148,6 @@
     got: function () { var D = this.data(); return D.gotDay === day() && D.got ? D.got : {}; },
     nextRace: function () { var G = this.got(), O = order(); for (var i = 0; i < O.length; i++) if (!(O[i].id in G)) return O[i]; return null; },
     score: function (G) { var n = 0, O = order(); for (var i = 0; i < O.length; i++) if (G[O[i].id] === winner(O[i])) n++; return n; },
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 36, 300, -1180, 2, true, true); },
-    labelOf: function () { return ['RACE', 'shape race']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the shape race' : 'Tap to look at today\u2019s shape races';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with two tall jars of water and a lump of clay, painted once */
     sprite: function () {
@@ -342,7 +335,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(SR, { key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SR, { label: ['RACE', 'shape race'], prompt: ['Tap to try the shape race', 'Tap to look at today\u2019s shape races'], spot: [36, 300, -1180, 2, true, true], key: 'shaperace', pre: 'sr', hint: 'Near here there are two tall jars of water and some lumps of modelling clay. Which shape will sink fastest?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a lump of orange modelling clay, its middle at (x, y), tipped by a */
   function drawLump(c, shape, x, y, a) {

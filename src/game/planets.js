@@ -154,13 +154,6 @@
   var PL = GG.Planets = {
     PLANETS: PLANETS, POOL: POOL, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, EARTH: EARTH,
     order: order, slotX: slotX, stripX: stripX, radius: radius,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 44, 1180, -300, 3, true, 2); },
-    labelOf: function () { return ['ORDER', 'planet line-up']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the planet line-up' : 'Tap to look at today\u2019s planet line-up';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little Sun and a row of planets on it, painted once */
     sprite: function () {
@@ -268,7 +261,7 @@
     done: function (n, pay) { return 'That is all four planets for today. You put ' + n + ' of 4 in the right place. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the planet line-up: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(PL, { key: 'planets', pre: 'pl', hint: 'Near here there is a model of the solar system. Can you put the planets in order?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PL, { label: ['ORDER', 'planet line-up'], prompt: ['Tap to try the planet line-up', 'Tap to look at today\u2019s planet line-up'], spot: [44, 1180, -300, 3, true, 2], key: 'planets', pre: 'pl', hint: 'Near here there is a model of the solar system. Can you put the planets in order?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* how many times as far out as the Earth, in words */
   function farOf(P) {

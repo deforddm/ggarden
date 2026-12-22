@@ -401,13 +401,6 @@
   var PE = GG.PlateEdges = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 108, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['PLATES', 'plate boundary model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of plate boundary' : 'Tap to look at today\u2019s plate boundary cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with two pieces of crust and a red glowing crack between them, under a strip of sea. Painted once */
     sprite: function () {
@@ -425,12 +418,9 @@
   };
   GG.pickTable(PE, {
     key: 'plateedges', pre: 'pe', per: PER_DAY, order: order, qs: QS, facts: GG.PLATEEDGE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Earth\u2019s outer shell is broken into huge plates. Where two plates meet, they pull apart, push together or slide past each other. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of plate boundary is it?';
-    },
+    intro: 'Earth\u2019s outer shell is broken into huge plates. Where two plates meet, they pull apart, push together or slide past each other.', q: 'Which kind of plate boundary is it?',
     run: 'Watch the plates\u2026', more: 'And a question about plates:',
     at: 'the plate boundary model'
   });
-  GG.tableBase(PE, { key: 'plateedges', pre: 'pe', hint: 'Near here there is a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them. Which kind of plate boundary is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PE, { label: ['PLATES', 'plate boundary model'], prompt: ['Tap to find out which kind of plate boundary', 'Tap to look at today\u2019s plate boundary cards'], spot: [108, -300, -1180, 5, true, 2], key: 'plateedges', pre: 'pe', hint: 'Near here there is a little model of two pieces of Earth\u2019s crust, with a red glowing crack between them. Which kind of plate boundary is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

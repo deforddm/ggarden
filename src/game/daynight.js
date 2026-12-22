@@ -195,13 +195,6 @@
   var DN = GG.DayNight = {
     FLAGS: FLAGS, TIMES: TIMES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 58, -1180, 300, 4, true, 2); },
-    labelOf: function () { return ['SPIN', 'spinning globe']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the spinning globe' : 'Tap to look at today\u2019s spinning globe';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a lamp and a little globe on it, painted once */
     sprite: function () {
@@ -267,5 +260,5 @@
   });
   /* each flag's words are the ones for its time of day */
   FLAGS.forEach(function (P) { P.says = SAYS[P.ans]; P.ask = P.name.charAt(0) + P.name.slice(1).toLowerCase() + ' is stuck in the globe. Is it night, morning, midday or evening there?'; });
-  GG.tableBase(DN, { key: 'daynight', pre: 'dn', hint: 'Near here there is a table with a lamp for the Sun and a spinning globe. Is it day or night at the flag?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(DN, { label: ['SPIN', 'spinning globe'], prompt: ['Tap to try the spinning globe', 'Tap to look at today\u2019s spinning globe'], spot: [58, -1180, 300, 4, true, 2], key: 'daynight', pre: 'dn', hint: 'Near here there is a table with a lamp for the Sun and a spinning globe. Is it day or night at the flag?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

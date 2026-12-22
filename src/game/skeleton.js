@@ -270,13 +270,6 @@
   var XR = GG.Skeleton = {
     PUZZLES: PUZZLES, BONES: BONES, BODIES: BODIES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 51, 300, 1180, 4, true, 2); },
-    labelOf: function () { return ['BONES', 'skeleton table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the skeleton table' : 'Tap to look at today\u2019s skeleton table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a glowing light box and an X-ray on it, painted once */
     sprite: function () {
@@ -362,5 +355,5 @@
     done: function (n, pay) { return 'That is all three puzzles for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the skeleton table'
   });
-  GG.tableBase(XR, { key: 'skeleton', pre: 'xr', hint: 'Near here there is a table with a light box for looking at X-rays. Which bones protect what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(XR, { label: ['BONES', 'skeleton table'], prompt: ['Tap to try the skeleton table', 'Tap to look at today\u2019s skeleton table'], spot: [51, 300, 1180, 4, true, 2], key: 'skeleton', pre: 'xr', hint: 'Near here there is a table with a light box for looking at X-rays. Which bones protect what?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

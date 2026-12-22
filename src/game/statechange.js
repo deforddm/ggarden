@@ -322,13 +322,6 @@
   var SC = GG.StateChange = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 86, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['CHANGE', 'state changes']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the changes of state' : 'Tap to look at today\u2019s changes of state';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with an ice cube, a drop and a puff of steam on it. Painted once */
     sprite: function () {
@@ -359,12 +352,9 @@
   };
   GG.pickTable(SC, {
     key: 'statechange', pre: 'st', per: PER_DAY, order: order, qs: QS, facts: GG.STATECHANGE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Heating and cooling can change a material from one state to another: solid, liquid or gas. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which change of state is it?';
-    },
+    intro: 'Heating and cooling can change a material from one state to another: solid, liquid or gas.', q: 'Which change of state is it?',
     run: 'Watch the change\u2026', more: 'And a question about changing state:',
     at: 'the changes of state'
   });
-  GG.tableBase(SC, { key: 'statechange', pre: 'st', hint: 'Near here there is a chart of the states of matter. Which change of state is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SC, { label: ['CHANGE', 'state changes'], prompt: ['Tap to try the changes of state', 'Tap to look at today\u2019s changes of state'], spot: [86, -1180, -300, 5, true, 2], key: 'statechange', pre: 'st', hint: 'Near here there is a chart of the states of matter. Which change of state is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

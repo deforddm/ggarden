@@ -410,13 +410,6 @@
   var SU = GG.SunLayers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 130, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['SUN', 'sun model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find which layer of the Sun each card is about' : 'Tap to look at today\u2019s Sun cards';
-    },
-
     /* ---------- in the world ---------- */
     /* an orange Sun on a stand, a quarter cut away. Painted once */
     sprite: function () {
@@ -435,12 +428,9 @@
   };
   GG.pickTable(SU, {
     key: 'sunlayers', pre: 'su', per: PER_DAY, order: order, qs: QS, facts: GG.SUN_LAYER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The Sun has layers: the core in the middle, the photosphere we see and the corona, its outer atmosphere. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it the core, the photosphere or the corona?';
-    },
+    intro: 'The Sun has layers: the core in the middle, the photosphere we see and the corona, its outer atmosphere.', q: 'Is it the core, the photosphere or the corona?',
     run: 'Watch the Sun\u2026', more: 'And a question about the Sun:',
     at: 'the sun model'
   });
-  GG.tableBase(SU, { key: 'sunlayers', pre: 'su', hint: 'Near here there is a model of the Sun. Which layer of the Sun is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SU, { label: ['SUN', 'sun model'], prompt: ['Tap to find which layer of the Sun each card is about', 'Tap to look at today\u2019s Sun cards'], spot: [130, -1180, 300, 5, true, 2], key: 'sunlayers', pre: 'su', hint: 'Near here there is a model of the Sun. Which layer of the Sun is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

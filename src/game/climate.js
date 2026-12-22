@@ -294,13 +294,6 @@
   var CV = GG.Climate = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 120, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['CLIMATE', 'climate calendar']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what is weather and what is climate' : 'Tap to look at today\u2019s weather and climate cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a calendar page on a little easel, with a sun and a rain cloud on
        it. Painted once */
@@ -321,12 +314,9 @@
   GG.pickTable(CV, {
     key: 'climate', pre: 'cv', per: PER_DAY, order: order, qs: QS, facts: GG.CLIMATE_FACTS, next: 'nextCard',
     choices: function () { return KINDS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'Weather is what the air is doing over a short time, like today\u2019s rain. Climate is what a place is usually like, averaged over 30 years or more. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it weather or climate?';
-    },
+    intro: 'Weather is what the air is doing over a short time, like today\u2019s rain. Climate is what a place is usually like, averaged over 30 years or more.', q: 'Is it weather or climate?',
     run: 'Watch the time line\u2026', more: 'And a question about weather and climate:',
     at: 'the climate calendar'
   });
-  GG.tableBase(CV, { key: 'climate', pre: 'cv', hint: 'Near here there is a little climate calendar. Is each card weather or climate?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CV, { label: ['CLIMATE', 'climate calendar'], prompt: ['Tap to find out what is weather and what is climate', 'Tap to look at today\u2019s weather and climate cards'], spot: [120, -300, -1180, 5, true, 2], key: 'climate', pre: 'cv', hint: 'Near here there is a little climate calendar. Is each card weather or climate?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

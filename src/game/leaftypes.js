@@ -332,13 +332,6 @@
   var LK = GG.LeafTypes = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 134, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['SORT', 'leaf sorting board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort each tree\u2019s leaves' : 'Tap to look at today\u2019s leaf cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a leaf sorting board on a stand, with a leaf, a sprig of leaflets
        and a tuft of needles pinned to it. Painted once */
@@ -358,12 +351,9 @@
   };
   GG.pickTable(LK, {
     key: 'leaftypes', pre: 'lk', per: PER_DAY, order: order, qs: QS, facts: GG.LEAF_TYPE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A simple leaf is one whole blade. A compound leaf is split into smaller leaflets on one stalk. Conifers have needles. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a simple leaf, a compound leaf or needles?';
-    },
+    intro: 'A simple leaf is one whole blade. A compound leaf is split into smaller leaflets on one stalk. Conifers have needles.', q: 'Is it a simple leaf, a compound leaf or needles?',
     run: 'Watch the board\u2026', more: 'And a question about leaves:',
     at: 'the leaf sorting board'
   });
-  GG.tableBase(LK, { key: 'leaftypes', pre: 'lk', hint: 'Near here there is a leaf sorting board. Is each tree\u2019s leaf simple, compound or needles?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LK, { label: ['SORT', 'leaf sorting board'], prompt: ['Tap to sort each tree\u2019s leaves', 'Tap to look at today\u2019s leaf cards'], spot: [134, -1180, -300, 5, true, 2], key: 'leaftypes', pre: 'lk', hint: 'Near here there is a leaf sorting board. Is each tree\u2019s leaf simple, compound or needles?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

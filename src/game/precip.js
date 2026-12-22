@@ -298,13 +298,6 @@
   var PQ = GG.Precip = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 116, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['WEATHER', 'weather window']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what falls from the cloud on each card' : 'Tap to look at today\u2019s weather cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little window on a stand: a cloud on a wire over a tiny puddle and
        a snowy patch. Painted once */
@@ -324,12 +317,9 @@
   };
   GG.pickTable(PQ, {
     key: 'precip', pre: 'pq', per: PER_DAY, order: order, qs: QS, facts: GG.PRECIP_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Water falls from clouds in different ways. Which one comes depends on how warm or cold the air is on the way down, and hail comes from thunderstorms. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it rain, snow, freezing rain or hail?';
-    },
+    intro: 'Water falls from clouds in different ways. Which one comes depends on how warm or cold the air is on the way down, and hail comes from thunderstorms.', q: 'Is it rain, snow, freezing rain or hail?',
     run: 'Watch it fall\u2026', more: 'And a question about what falls from clouds:',
     at: 'the weather window'
   });
-  GG.tableBase(PQ, { key: 'precip', pre: 'pq', hint: 'Near here there is a little weather window. Is each card rain, snow, freezing rain or hail?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PQ, { label: ['WEATHER', 'weather window'], prompt: ['Tap to find out what falls from the cloud on each card', 'Tap to look at today\u2019s weather cards'], spot: [116, -1180, -300, 5, true, 2], key: 'precip', pre: 'pq', hint: 'Near here there is a little weather window. Is each card rain, snow, freezing rain or hail?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

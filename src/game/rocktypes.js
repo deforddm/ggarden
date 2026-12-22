@@ -325,13 +325,6 @@
   var RT = GG.RockTypes = {
     ROCKS: ROCKS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 67, 1180, -300, 4, true, 2); },
-    labelOf: function () { return ['ROCKS', 'rock shelf']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the rock shelf' : 'Tap to look at today\u2019s rock shelf';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with three rocks on it, painted once */
     sprite: function () {
@@ -396,5 +389,5 @@
     done: function (n, pay) { return 'That is all three rocks for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the rock shelf'
   });
-  GG.tableBase(RT, { key: 'rocktypes', pre: 'rt', hint: 'Near here there is a rock shelf. Is each rock igneous, sedimentary or metamorphic?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RT, { label: ['ROCKS', 'rock shelf'], prompt: ['Tap to try the rock shelf', 'Tap to look at today\u2019s rock shelf'], spot: [67, 1180, -300, 4, true, 2], key: 'rocktypes', pre: 'rt', hint: 'Near here there is a rock shelf. Is each rock igneous, sedimentary or metamorphic?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

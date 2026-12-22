@@ -249,13 +249,6 @@
   var FV = GG.Oceans = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY, SEA: SEA,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 98, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['WAVES', 'ocean map']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find the five oceans' : 'Tap to look at today\u2019s ocean cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a map of the world propped up on it. Painted once */
     sprite: function () {
@@ -286,12 +279,9 @@
   };
   GG.pickTable(FV, {
     key: 'oceans', pre: 'fv', per: PER_DAY, order: order, qs: QS, facts: GG.OCEAN_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The world\u2019s ocean is divided into five named oceans: the Pacific, Atlantic, Indian, Southern and Arctic. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which ocean is it?';
-    },
+    intro: 'The world\u2019s ocean is divided into five named oceans: the Pacific, Atlantic, Indian, Southern and Arctic.', q: 'Which ocean is it?',
     run: 'Across the world\u2026', more: 'And a question about the oceans:',
     at: 'the ocean map'
   });
-  GG.tableBase(FV, { key: 'oceans', pre: 'fv', hint: 'Near here there is a little table with a map of the world. Which ocean is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FV, { label: ['WAVES', 'ocean map'], prompt: ['Tap to find the five oceans', 'Tap to look at today\u2019s ocean cards'], spot: [98, -1180, -300, 5, true, 2], key: 'oceans', pre: 'fv', hint: 'Near here there is a little table with a map of the world. Which ocean is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

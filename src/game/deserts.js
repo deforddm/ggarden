@@ -301,13 +301,6 @@
   var DS = GG.Deserts = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 105, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['DESERT', 'desert model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of desert' : 'Tap to look at today\u2019s desert cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a sand dune under a hot sun. Painted once */
     sprite: function () {
@@ -323,12 +316,9 @@
   };
   GG.pickTable(DS, {
     key: 'deserts', pre: 'ds', per: PER_DAY, order: order, qs: QS, facts: GG.DESERT_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Trade wind deserts, rain shadow deserts, coastal deserts and polar deserts are four kinds of desert. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of desert is it?';
-    },
+    intro: 'Trade wind deserts, rain shadow deserts, coastal deserts and polar deserts are four kinds of desert.', q: 'Which kind of desert is it?',
     run: 'Watch the desert\u2026', more: 'And a question about deserts:',
     at: 'the desert model'
   });
-  GG.tableBase(DS, { key: 'deserts', pre: 'ds', hint: 'Near here there is a little model of a desert, with a sand dune under a hot sun. Which kind of desert is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(DS, { label: ['DESERT', 'desert model'], prompt: ['Tap to find out which kind of desert', 'Tap to look at today\u2019s desert cards'], spot: [105, 1180, 300, 5, true, 2], key: 'deserts', pre: 'ds', hint: 'Near here there is a little model of a desert, with a sand dune under a hot sun. Which kind of desert is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

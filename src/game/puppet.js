@@ -150,13 +150,6 @@
   var PZ = GG.Puppet = {
     TRIES: TRIES, GUESSES: GUESSES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, scaleAt: scaleAt, WX: WX,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 45, -1180, 300, 3, true, 2); },
-    labelOf: function () { return ['TRY', 'shadow puppet']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the shadow puppet' : 'Tap to look at today\u2019s shadow puppet';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a torch, a little hare on a stick and a white screen, painted once */
     sprite: function () {
@@ -265,6 +258,6 @@
     done: function (n, pay) { return 'That is all three for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the shadow puppet'
   });
-  GG.tableBase(PZ, { key: 'puppet', pre: 'pz', hint: 'Near here there is a torch, a screen and a cut-out hare. What happens to its shadow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PZ, { label: ['TRY', 'shadow puppet'], prompt: ['Tap to try the shadow puppet', 'Tap to look at today\u2019s shadow puppet'], spot: [45, -1180, 300, 3, true, 2], key: 'puppet', pre: 'pz', hint: 'Near here there is a torch, a screen and a cut-out hare. What happens to its shadow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void PZ; void nameOf;
 })(window.GG = window.GG || {});

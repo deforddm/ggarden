@@ -317,13 +317,6 @@
   var PV = GG.PlantLives = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 138, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['YEARS', 'plant calendar']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how long each plant lives' : 'Tap to look at today\u2019s plant cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a plant calendar on a stand: three rows of little pots. Painted once */
     sprite: function () {
@@ -340,12 +333,9 @@
   };
   GG.pickTable(PV, {
     key: 'plantlives', pre: 'py', per: PER_DAY, order: order, qs: QS, facts: GG.PLANT_LIFE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'An annual lives for one year. A biennial lives for two years and flowers in the second. A perennial lives for many years. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it an annual, a biennial or a perennial?';
-    },
+    intro: 'An annual lives for one year. A biennial lives for two years and flowers in the second. A perennial lives for many years.', q: 'Is it an annual, a biennial or a perennial?',
     run: 'Watch the calendar\u2026', more: 'And a question about plant lives:',
     at: 'the plant calendar'
   });
-  GG.tableBase(PV, { key: 'plantlives', pre: 'py', hint: 'Near here there is a plant calendar. Is each plant an annual, a biennial or a perennial?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PV, { label: ['YEARS', 'plant calendar'], prompt: ['Tap to find out how long each plant lives', 'Tap to look at today\u2019s plant cards'], spot: [138, -300, -1180, 5, true, 2], key: 'plantlives', pre: 'py', hint: 'Near here there is a plant calendar. Is each plant an annual, a biennial or a perennial?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

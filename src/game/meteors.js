@@ -240,13 +240,6 @@
   var ME = GG.Meteors = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 123, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['METEORS', 'space rock dome']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out where each space rock is' : 'Tap to look at today\u2019s space rock cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a dark, pitted rock on a little cushion under a glass dome, on a
        stand, with a gold streak on its sign. Painted once */
@@ -266,12 +259,9 @@
   };
   GG.pickTable(ME, {
     key: 'meteors', pre: 'me', per: PER_DAY, order: order, qs: QS, facts: GG.SPACE_ROCK_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A space rock has a different name in each place: in space it is a meteoroid, burning up in the air it is a meteor, and on the ground it is a meteorite. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a meteoroid, a meteor or a meteorite?';
-    },
+    intro: 'A space rock has a different name in each place: in space it is a meteoroid, burning up in the air it is a meteor, and on the ground it is a meteorite.', q: 'Is it a meteoroid, a meteor or a meteorite?',
     run: 'Watch the space rock\u2026', more: 'And a question about space rocks:',
     at: 'the space rock dome'
   });
-  GG.tableBase(ME, { key: 'meteors', pre: 'me', hint: 'Near here there is a space rock dome. Is each card a meteoroid, a meteor or a meteorite?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(ME, { label: ['METEORS', 'space rock dome'], prompt: ['Tap to find out where each space rock is', 'Tap to look at today\u2019s space rock cards'], spot: [123, 1180, 300, 5, true, 2], key: 'meteors', pre: 'me', hint: 'Near here there is a space rock dome. Is each card a meteoroid, a meteor or a meteorite?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

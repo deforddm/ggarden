@@ -319,13 +319,6 @@
   var RV = GG.River = {
     CARDS: CARDS, PARTS: PARTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 83, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['FLOW', 'river model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the river model' : 'Tap to look at today\u2019s river model';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a long model river on it, from a hill to the sea. Painted once */
     sprite: function () {
@@ -360,12 +353,9 @@
     key: 'river', pre: 'rv', per: PER_DAY, order: order, qs: QS, facts: GG.RIVER_FACTS, next: 'nextCard',
     right: function (T) { return T.p; },
     choices: function () { return PARTS.map(function (A) { return { id: A.id, label: A.name, cls: 'half' }; }); },
-    ask: function (n, T) {
-      return (n === 1 ? 'A river flows from its source, high on the land, all the way down to its mouth at the sea. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which part of the river is it?';
-    },
+    intro: 'A river flows from its source, high on the land, all the way down to its mouth at the sea.', q: 'Which part of the river is it?',
     run: 'Watch the river model\u2026', more: 'And a question about rivers:',
     at: 'the river model'
   });
-  GG.tableBase(RV, { key: 'river', pre: 'rv', hint: 'Near here there is a river model. Which part of a river is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RV, { label: ['FLOW', 'river model'], prompt: ['Tap to try the river model', 'Tap to look at today\u2019s river model'], spot: [83, 300, -1180, 5, true, 2], key: 'river', pre: 'rv', hint: 'Near here there is a river model. Which part of a river is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

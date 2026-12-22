@@ -483,13 +483,6 @@
   var MC = GG.Machines = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 84, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['MACHINE', 'simple machines']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the simple machines' : 'Tap to look at today\u2019s simple machines';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a tiny seesaw and a tiny ramp on it. Painted once */
     sprite: function () {
@@ -521,12 +514,9 @@
   };
   GG.pickTable(MC, {
     key: 'machines', pre: 'mx', per: PER_DAY, order: order, qs: QS, facts: GG.MACHINES_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'There are six simple machines, and they are all around us, making jobs take less effort. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which simple machine is it?';
-    },
+    intro: 'There are six simple machines, and they are all around us, making jobs take less effort.', q: 'Which simple machine is it?',
     run: 'Watch the machine shelf\u2026', more: 'And a question about simple machines:',
     at: 'the simple machines'
   });
-  GG.tableBase(MC, { key: 'machines', pre: 'mx', hint: 'Near here there is a shelf of simple machines. Which machine is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MC, { label: ['MACHINE', 'simple machines'], prompt: ['Tap to try the simple machines', 'Tap to look at today\u2019s simple machines'], spot: [84, -300, -1180, 5, true, 2], key: 'machines', pre: 'mx', hint: 'Near here there is a shelf of simple machines. Which machine is which?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

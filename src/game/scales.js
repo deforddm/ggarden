@@ -464,13 +464,6 @@
   var RS = GG.Scales = {
     PUZZLES: PUZZLES, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf, steps: steps,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 56, -1180, -300, 4, true, 2); },
-    labelOf: function () { return ['READ', 'measuring table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the measuring table' : 'Tap to look at today\u2019s measuring table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a ruler, a thermometer and a force meter on it, painted once */
     sprite: function () {
@@ -542,5 +535,5 @@
     done: function (n, pay) { return 'That is all three readings for today. You read ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the measuring table'
   });
-  GG.tableBase(RS, { key: 'scales', pre: 'rs', hint: 'Near here there is a table with a ruler, a thermometer and a force meter on it. Can you read each one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(RS, { label: ['READ', 'measuring table'], prompt: ['Tap to try the measuring table', 'Tap to look at today\u2019s measuring table'], spot: [56, -1180, -300, 4, true, 2], key: 'scales', pre: 'rs', hint: 'Near here there is a table with a ruler, a thermometer and a force meter on it. Can you read each one?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

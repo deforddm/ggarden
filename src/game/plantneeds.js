@@ -205,13 +205,6 @@
   var PN = GG.PlantNeeds = {
     TESTS: TESTS, LOOKS: LOOKS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, choicesOf: choicesOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 53, -1180, 300, 4, true, 2); },
-    labelOf: function () { return ['GROW', 'plant test']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the plant test' : 'Tap to look at today\u2019s plant test';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with three little pots on it, painted once */
     sprite: function () {
@@ -308,5 +301,5 @@
     done: function (n, pay) { return 'That is all three tests for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the plant test'
   });
-  GG.tableBase(PN, { key: 'plantneeds', pre: 'pn', hint: 'Near here there is a table with little pots of plants. What do plants need to grow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(PN, { label: ['GROW', 'plant test'], prompt: ['Tap to try the plant test', 'Tap to look at today\u2019s plant test'], spot: [53, -1180, 300, 4, true, 2], key: 'plantneeds', pre: 'pn', hint: 'Near here there is a table with little pots of plants. What do plants need to grow?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -335,13 +335,6 @@
   var BS = GG.BrainParts = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 129, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['BRAIN', 'brain model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find which part of the brain does each thing' : 'Tap to look at today\u2019s brain cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a pink brain model on a stand. Painted once */
     sprite: function () {
@@ -358,12 +351,9 @@
   };
   GG.pickTable(BS, {
     key: 'brainparts', pre: 'bs', per: PER_DAY, order: order, qs: QS, facts: GG.BRAIN_PART_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Three big parts of your brain are the cerebrum on top, the cerebellum at the back and the brain stem below. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it the cerebrum, the cerebellum or the brain stem?';
-    },
+    intro: 'Three big parts of your brain are the cerebrum on top, the cerebellum at the back and the brain stem below.', q: 'Is it the cerebrum, the cerebellum or the brain stem?',
     run: 'Watch the brain\u2026', more: 'And a question about the brain:',
     at: 'the brain model'
   });
-  GG.tableBase(BS, { key: 'brainparts', pre: 'bs', hint: 'Near here there is a brain model. Which part of the brain does each thing on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BS, { label: ['BRAIN', 'brain model'], prompt: ['Tap to find which part of the brain does each thing', 'Tap to look at today\u2019s brain cards'], spot: [129, 1180, 300, 5, true, 2], key: 'brainparts', pre: 'bs', hint: 'Near here there is a brain model. Which part of the brain does each thing on the cards?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

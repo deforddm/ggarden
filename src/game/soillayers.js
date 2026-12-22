@@ -339,13 +339,6 @@
   var SZ = GG.SoilLayers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 107, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['SOIL', 'soil layers model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which layer of soil' : 'Tap to look at today\u2019s soil layer cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a block of ground cut open: grass on top, the layers in stripes below. Painted once */
     sprite: function () {
@@ -362,12 +355,9 @@
   };
   GG.pickTable(SZ, {
     key: 'soillayers', pre: 'sz', per: PER_DAY, order: order, qs: QS, facts: GG.SOILLAYER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Soil comes in layers. From the top down: the organic layer, topsoil, subsoil, parent material and bedrock. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which layer is it?';
-    },
+    intro: 'Soil comes in layers. From the top down: the organic layer, topsoil, subsoil, parent material and bedrock.', q: 'Which layer is it?',
     run: 'Watch the ground\u2026', more: 'And a question about soil layers:',
     at: 'the soil layers model'
   });
-  GG.tableBase(SZ, { key: 'soillayers', pre: 'sz', hint: 'Near here there is a little model of the ground cut open, with the soil\u2019s layers in stripes. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SZ, { label: ['SOIL', 'soil layers model'], prompt: ['Tap to find out which layer of soil', 'Tap to look at today\u2019s soil layer cards'], spot: [107, 300, -1180, 5, true, 2], key: 'soillayers', pre: 'sz', hint: 'Near here there is a little model of the ground cut open, with the soil\u2019s layers in stripes. Which layer is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

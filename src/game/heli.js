@@ -144,14 +144,9 @@
     nextDrop: function () { var G = this.got(); for (var i = 0; i < DROPS.length; i++) if (!(DROPS[i].id in G)) return DROPS[i]; return null; },
     score: function (G) { var n = 0; for (var i = 0; i < DROPS.length; i++) if (G[DROPS[i].id] === rightGuess(DROPS[i])) n++; return n; },
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 22, 300, 1180, false, false); },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 56 && y < s.y + 10 ? s : null;
-    },
-    labelOf: function () { return ['DROP', 'helicopter drop']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to drop the paper helicopters' : 'Tap to look at today\u2019s helicopter drops';
     },
 
     /* ---------- in the world ---------- */
@@ -335,7 +330,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(HD, { key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HD, { label: ['DROP', 'helicopter drop'], prompt: ['Tap to drop the paper helicopters', 'Tap to look at today\u2019s helicopter drops'], spot: [22, 300, 1180, false, false], key: 'heli', pre: 'hl', hint: 'Near here there is a tall stand with two paper helicopters, made to spin like the winged seeds of a maple tree. Which one will stay in the air longer?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a paper helicopter seen from the side: a strip of paper, paper clips at the bottom, and two
      blades at the top that look longer and shorter as they spin round */

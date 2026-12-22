@@ -291,13 +291,6 @@
   var MM = GG.Metamorph = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 109, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['STAGES', 'insect stages board']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how each insect grows up' : 'Tap to look at today\u2019s insect stages cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a big green leaf on a stand, with a caterpillar crawling up it and an orange butterfly at the tip. Painted once */
     sprite: function () {
@@ -314,12 +307,9 @@
   };
   GG.pickTable(MM, {
     key: 'metamorph', pre: 'mm', per: PER_DAY, order: order, qs: QS, facts: GG.METAMORPH_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Insects change as they grow up. Complete metamorphosis has four stages: egg, larva, pupa and adult. Incomplete metamorphosis has three: egg, nymph and adult. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of metamorphosis is it?';
-    },
+    intro: 'Insects change as they grow up. Complete metamorphosis has four stages: egg, larva, pupa and adult. Incomplete metamorphosis has three: egg, nymph and adult.', q: 'Which kind of metamorphosis is it?',
     run: 'Watch it grow up\u2026', more: 'And a question about how insects grow:',
     at: 'the insect stages board'
   });
-  GG.tableBase(MM, { key: 'metamorph', pre: 'mm', hint: 'Near here there is a little board with pictures of an insect growing up. Which kind of metamorphosis is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MM, { label: ['STAGES', 'insect stages board'], prompt: ['Tap to find out how each insect grows up', 'Tap to look at today\u2019s insect stages cards'], spot: [109, 1180, -300, 5, true, 2], key: 'metamorph', pre: 'mm', hint: 'Near here there is a little board with pictures of an insect growing up. Which kind of metamorphosis is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

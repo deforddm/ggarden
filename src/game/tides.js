@@ -230,13 +230,6 @@
   var TG = GG.Tides = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 114, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['TIDES', 'tide post']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which tide each card brings' : 'Tap to look at today\u2019s tide cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little dish of blue water on a stand with a striped post in it,
        and a pale Moon on a wire above. Painted once */
@@ -254,12 +247,9 @@
   };
   GG.pickTable(TG, {
     key: 'tides', pre: 'tg', per: PER_DAY, order: order, qs: QS, facts: GG.TIDE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'The Moon and the Sun pull on the ocean. When their pulls add together the tides are big: a spring tide. When they work against each other the tides are small: a neap tide. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which tide does it bring?';
-    },
+    intro: 'The Moon and the Sun pull on the ocean. When their pulls add together the tides are big: a spring tide. When they work against each other the tides are small: a neap tide.', q: 'Which tide does it bring?',
     run: 'Watch the water\u2026', more: 'And a question about tides:',
     at: 'the tide post'
   });
-  GG.tableBase(TG, { key: 'tides', pre: 'tg', hint: 'Near here there is a little tide post in a dish of water. Does each card bring a spring tide or a neap tide?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(TG, { label: ['TIDES', 'tide post'], prompt: ['Tap to find out which tide each card brings', 'Tap to look at today\u2019s tide cards'], spot: [114, -300, -1180, 5, true, 2], key: 'tides', pre: 'tg', hint: 'Near here there is a little tide post in a dish of water. Does each card bring a spring tide or a neap tide?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

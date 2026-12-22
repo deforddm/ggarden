@@ -316,13 +316,6 @@
   var GC = GG.Glaciers = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 104, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['GLACIER', 'glacier model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of glacier' : 'Tap to look at today\u2019s glacier cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with two snowy peaks and a tongue of ice between them. Painted once */
     sprite: function () {
@@ -339,12 +332,9 @@
   };
   GG.pickTable(GC, {
     key: 'glaciers', pre: 'gc', per: PER_DAY, order: order, qs: QS, facts: GG.GLACIER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Ice sheets, valley glaciers, tidewater glaciers and piedmont glaciers are four kinds of glacier. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of glacier is it?';
-    },
+    intro: 'Ice sheets, valley glaciers, tidewater glaciers and piedmont glaciers are four kinds of glacier.', q: 'Which kind of glacier is it?',
     run: 'Watch the glacier\u2026', more: 'And a question about glaciers:',
     at: 'the glacier model'
   });
-  GG.tableBase(GC, { key: 'glaciers', pre: 'gc', hint: 'Near here there is a little model of a glacier, with a tongue of ice between two snowy peaks. Which kind of glacier is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(GC, { label: ['GLACIER', 'glacier model'], prompt: ['Tap to find out which kind of glacier', 'Tap to look at today\u2019s glacier cards'], spot: [104, -1180, -300, 5, true, 2], key: 'glaciers', pre: 'gc', hint: 'Near here there is a little model of a glacier, with a tongue of ice between two snowy peaks. Which kind of glacier is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

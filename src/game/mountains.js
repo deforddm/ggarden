@@ -339,13 +339,6 @@
   var MN = GG.Mountains = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 118, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['MOUNTAINS', 'mountain model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how each mountain was made' : 'Tap to look at today\u2019s mountain cards';
-    },
-
     /* ---------- in the world ---------- */
     /* three grey-green peaks with snowy tops on a stand, and a bent band
        of rock across them. Painted once */
@@ -362,12 +355,9 @@
   };
   GG.pickTable(MN, {
     key: 'mountains', pre: 'mn', per: PER_DAY, order: order, qs: QS, facts: GG.MOUNTAIN_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Mountains are made in different ways: plates push together and fold the rock, a block of crust is lifted along a fault, or eruptions build a volcano. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a fold, a block or a volcanic mountain?';
-    },
+    intro: 'Mountains are made in different ways: plates push together and fold the rock, a block of crust is lifted along a fault, or eruptions build a volcano.', q: 'Is it a fold, a block or a volcanic mountain?',
     run: 'Look inside the mountain\u2026', more: 'And a question about mountains:',
     at: 'the mountain model'
   });
-  GG.tableBase(MN, { key: 'mountains', pre: 'mn', hint: 'Near here there is a little mountain model. Is each card a fold, a block or a volcanic mountain?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MN, { label: ['MOUNTAINS', 'mountain model'], prompt: ['Tap to find out how each mountain was made', 'Tap to look at today\u2019s mountain cards'], spot: [118, -1180, 300, 5, true, 2], key: 'mountains', pre: 'mn', hint: 'Near here there is a little mountain model. Is each card a fold, a block or a volcanic mountain?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

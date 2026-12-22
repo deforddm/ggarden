@@ -227,13 +227,6 @@
   var HN = GG.Nature = {
     CARDS: CARDS, TRAYS: TRAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 57, 1180, -300, 4, true, 2); },
-    labelOf: function () { return ['HELP?', 'nature noticeboard']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the nature noticeboard' : 'Tap to look at today\u2019s nature noticeboard';
-    },
-
     /* ---------- in the world ---------- */
     /* a noticeboard on two posts, with a green tray and a red tray under it, painted once */
     sprite: function () {
@@ -300,5 +293,5 @@
     run: 'Into the tray it goes\u2026', more: 'And a question about looking after nature:',
     at: 'the nature noticeboard'
   });
-  GG.tableBase(HN, { key: 'nature', pre: 'hn', hint: 'Near here there is a noticeboard with two trays: helps nature and harms nature. Where does each card go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(HN, { label: ['HELP?', 'nature noticeboard'], prompt: ['Tap to try the nature noticeboard', 'Tap to look at today\u2019s nature noticeboard'], spot: [57, 1180, -300, 4, true, 2], key: 'nature', pre: 'hn', hint: 'Near here there is a noticeboard with two trays: helps nature and harms nature. Where does each card go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

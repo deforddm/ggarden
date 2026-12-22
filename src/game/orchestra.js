@@ -294,13 +294,6 @@
   var OC = GG.Orchestra = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 92, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['MUSIC', 'orchestra music stand']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort the instruments' : 'Tap to look at today\u2019s instruments';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a music stand and a small red drum. Painted once */
     sprite: function () {
@@ -334,14 +327,11 @@
   };
   GG.pickTable(OC, {
     key: 'orchestra', pre: 'oc', per: PER_DAY, order: order, qs: QS, facts: GG.ORCHESTRA_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'An orchestra has four families of instruments: strings, woodwind, brass and percussion. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which family is it in?';
-    },
+    intro: 'An orchestra has four families of instruments: strings, woodwind, brass and percussion.', q: 'Which family is it in?',
     run: 'Listen to it play\u2026', more: 'And a question about music:',
     rest: 'Those were today\u2019s three instruments. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three instruments for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the music stand'
   });
-  GG.tableBase(OC, { key: 'orchestra', pre: 'oc', hint: 'Near here there is a music stand with a little drum. Which family of the orchestra does each instrument belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(OC, { label: ['MUSIC', 'orchestra music stand'], prompt: ['Tap to sort the instruments', 'Tap to look at today\u2019s instruments'], spot: [92, -1180, -300, 5, true, 2], key: 'orchestra', pre: 'oc', hint: 'Near here there is a music stand with a little drum. Which family of the orchestra does each instrument belong to?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

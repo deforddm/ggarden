@@ -315,13 +315,6 @@
   var BR_ = GG.Bridges = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 90, -300, -1180, 5, true, 2); },
-    labelOf: function () { return ['BRIDGE', 'bridge model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to sort the bridges' : 'Tap to look at today\u2019s bridges';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a model river and a red suspension bridge over it. Painted once */
     sprite: function () {
@@ -354,14 +347,11 @@
   };
   GG.pickTable(BR_, {
     key: 'bridges', pre: 'br', per: PER_DAY, order: order, qs: QS, facts: GG.BRIDGES_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Here are four kinds of bridge: beam, arch, suspension and cable-stayed. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of bridge is it?';
-    },
+    intro: 'Here are four kinds of bridge: beam, arch, suspension and cable-stayed.', q: 'Which kind of bridge is it?',
     run: 'Watch it being built\u2026', more: 'And a question about bridges:',
     rest: 'Those were today\u2019s three bridges. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three bridges for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the bridge model'
   });
-  GG.tableBase(BR_, { key: 'bridges', pre: 'br', hint: 'Near here there is a model of a river with a bridge over it. Is it a beam, an arch, a suspension or a cable-stayed bridge?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(BR_, { label: ['BRIDGE', 'bridge model'], prompt: ['Tap to sort the bridges', 'Tap to look at today\u2019s bridges'], spot: [90, -300, -1180, 5, true, 2], key: 'bridges', pre: 'br', hint: 'Near here there is a model of a river with a bridge over it. Is it a beam, an arch, a suspension or a cable-stayed bridge?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

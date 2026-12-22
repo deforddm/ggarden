@@ -129,14 +129,9 @@
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD,
     rightGuess: rightGuess, order: order,
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 23, -300, 1180, false, false); },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 40 && y < s.y + 10 ? s : null;
-    },
-    labelOf: function () { return ['TALK', 'cup telephone']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the cup telephone' : 'Tap to look at today\u2019s cup telephone tries';
     },
 
     /* ---------- in the world ---------- */
@@ -252,7 +247,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(TP, { key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(TP, { label: ['TALK', 'cup telephone'], prompt: ['Tap to try the cup telephone', 'Tap to look at today\u2019s cup telephone tries'], spot: [23, -300, 1180, false, false], key: 'tele', pre: 'tp', hint: 'Near here there are two paper cups joined by a long string. Can your voice travel along a piece of string?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a paper cup on its side: its bottom at (x, y), its open end facing
      out (-1 left, 1 right), its outline lw wide */

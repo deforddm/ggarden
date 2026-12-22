@@ -186,13 +186,6 @@
   var SY = GG.Symbols = {
     PARTS: PARTS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order, drawSymbol: drawSymbol, drawReal: drawReal,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 47, -300, 1180, 3, true, 2); },
-    labelOf: function () { return ['MATCH', 'circuit symbols']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the circuit symbols' : 'Tap to look at today\u2019s circuit symbols';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a sheet of squared paper and a little tray, painted once */
     sprite: function () {
@@ -274,6 +267,6 @@
     done: function (n, pay) { return 'That is all four symbols for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the circuit symbols: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(SY, { key: 'symbols', pre: 'sy', hint: 'Near here there is a table of circuit symbols. Which part does each one stand for?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SY, { label: ['MATCH', 'circuit symbols'], prompt: ['Tap to try the circuit symbols', 'Tap to look at today\u2019s circuit symbols'], spot: [47, -300, 1180, 3, true, 2], key: 'symbols', pre: 'sy', hint: 'Near here there is a table of circuit symbols. Which part does each one stand for?', wait: WAIT, qs: QS, cw: CW, ch: CH });
   void SY;
 })(window.GG = window.GG || {});

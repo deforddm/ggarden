@@ -167,13 +167,6 @@
   var SK = GG.Soak = {
     TRIES: TRIES, GUESS: GUESS, QS: QS, RUN: RUN, HOLD: HOLD, DROPT: DROPT, FALL: FALL, LAND: LAND,
     rightGuess: rightGuess, order: order, dropAt: dropAt, patchAt: patchAt, beadAt: beadAt, topOf: topOf,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 31, -1180, 300, true, false, true); },
-    labelOf: function () { return ['TRY', 'soak test']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the soak test' : 'Tap to look at today\u2019s soak tests';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a saucer, a square of cloth and a dropper bottle, painted once */
     sprite: function () {
@@ -292,7 +285,7 @@
     done: function (n, pay) { return 'That is all three tries. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days of tries: ' + D.days + '. Days with all three right: ' + D.right + '. Best: ' + D.best + ' of 3. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(SK, { key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SK, { label: ['TRY', 'soak test'], prompt: ['Tap to try the soak test', 'Tap to look at today\u2019s soak tests'], spot: [31, -1180, 300, true, false, true], key: 'soak', pre: 'ab', hint: 'Near here there is a dropper of water and some squares of paper, cloth and foil. Which will soak the water up?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
 
 

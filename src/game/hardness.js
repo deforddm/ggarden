@@ -250,13 +250,6 @@
   var MH = GG.Hardness = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 112, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['HARDNESS', 'mineral scratch kit']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out how hard each mineral is' : 'Tap to look at today\u2019s mineral cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little stand with a glass plate leaning at the back and three
        coloured mineral pieces in front. Painted once */
@@ -274,12 +267,9 @@
   };
   GG.pickTable(MH, {
     key: 'hardness', pre: 'mh', per: PER_DAY, order: order, qs: QS, facts: GG.HARDNESS_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A harder mineral scratches a softer one. A fingernail scratches soft ones, a knife blade scratches medium ones, and hard ones scratch glass. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it soft, medium or hard?';
-    },
+    intro: 'A harder mineral scratches a softer one. A fingernail scratches soft ones, a knife blade scratches medium ones, and hard ones scratch glass.', q: 'Is it soft, medium or hard?',
     run: 'Watch the scratch test\u2026', more: 'And a question about how hard minerals are:',
     at: 'the mineral scratch kit'
   });
-  GG.tableBase(MH, { key: 'hardness', pre: 'mh', hint: 'Near here there is a little kit for scratch-testing minerals, with a glass plate. Is each mineral soft, medium or hard?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MH, { label: ['HARDNESS', 'mineral scratch kit'], prompt: ['Tap to find out how hard each mineral is', 'Tap to look at today\u2019s mineral cards'], spot: [112, -1180, 300, 5, true, 2], key: 'hardness', pre: 'mh', hint: 'Near here there is a little kit for scratch-testing minerals, with a glass plate. Is each mineral soft, medium or hard?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

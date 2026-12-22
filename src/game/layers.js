@@ -145,14 +145,9 @@
     /* how many of her four were in the right place */
     score: function (pick) { var n = 0; for (var i = 0; i < pick.length; i++) if (liq(pick[i]).rank === i) n++; return n; },
     /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 19, 1180, -300, false, false); },
     at: function (x, y) {
       var s = this.spot();
       return s && x > s.x - 28 && x < s.x + 28 && y > s.y - 50 && y < s.y + 10 ? s : null;
-    },
-    labelOf: function () { return ['LAYERS', 'density tower']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to build a tower of four liquids' : 'Tap to look at today\u2019s density tower';
     },
 
     /* ---------- in the world ---------- */
@@ -407,7 +402,7 @@
     },
     init: function () { this.bind(); }
   };
-  GG.tableBase(LY, { key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LY, { label: ['LAYERS', 'density tower'], prompt: ['Tap to build a tower of four liquids', 'Tap to look at today\u2019s density tower'], spot: [19, 1180, -300, false, false], key: 'layers', pre: 'ly', hint: 'Near here there is a tall jar and four liquids: honey, washing-up liquid, water and oil. Which one will end up at the bottom?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* a little bottle with its label */
   function drawBottle(c, x, y, b) {

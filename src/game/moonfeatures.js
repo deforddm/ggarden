@@ -389,13 +389,6 @@
   MF = GG.MoonFeatures = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 135, 1180, 300, 5, true, 2); },
-    labelOf: function () { return ['MOON MAP', 'moon map']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find each place on the Moon' : 'Tap to look at today\u2019s Moon cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a moon map on a stand: a pale Moon with its dark seas. Painted once */
     sprite: function () {
@@ -412,12 +405,9 @@
   };
   GG.pickTable(MF, {
     key: 'moonfeatures', pre: 'mf', per: PER_DAY, order: order, qs: QS, facts: GG.MOON_FEATURE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'A crater is a round hollow blasted out by a rock from space. A mare (say MAH-ray) is a dark, flat plain of old lava. The highlands are the pale, old, cratered land. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a crater, a mare or a highland?';
-    },
+    intro: 'A crater is a round hollow blasted out by a rock from space. A mare (say MAH-ray) is a dark, flat plain of old lava. The highlands are the pale, old, cratered land.', q: 'Is it a crater, a mare or a highland?',
     run: 'Watch the Moon\u2026', more: 'And a question about the Moon:',
     at: 'the moon map'
   });
-  GG.tableBase(MF, { key: 'moonfeatures', pre: 'mf', hint: 'Near here there is a moon map. Is each place on the Moon a crater, a mare or a highland?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(MF, { label: ['MOON MAP', 'moon map'], prompt: ['Tap to find each place on the Moon', 'Tap to look at today\u2019s Moon cards'], spot: [135, 1180, 300, 5, true, 2], key: 'moonfeatures', pre: 'mf', hint: 'Near here there is a moon map. Is each place on the Moon a crater, a mare or a highland?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

@@ -288,13 +288,6 @@
   var OG = GG.Organs = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 94, -1180, 300, 5, true, 2); },
-    labelOf: function () { return ['BODY', 'body model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find the organs' : 'Tap to look at today\u2019s organs';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a model of a person on a stand. Painted once */
     sprite: function () {
@@ -313,14 +306,11 @@
   };
   GG.pickTable(OG, {
     key: 'organs', pre: 'og', per: PER_DAY, order: order, qs: QS, facts: GG.ORGAN_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Organs are parts of the body that each do a job. Here are four: the heart, the lungs, the brain and the skin. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which organ is it?';
-    },
+    intro: 'Organs are parts of the body that each do a job. Here are four: the heart, the lungs, the brain and the skin.', q: 'Which organ is it?',
     run: 'Watch it work\u2026', more: 'And a question about the body:',
     rest: 'Those were today\u2019s three organs. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three organs for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the body model'
   });
-  GG.tableBase(OG, { key: 'organs', pre: 'og', hint: 'Near here there is a little model of a person on a table. Which organ is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(OG, { label: ['BODY', 'body model'], prompt: ['Tap to find the organs', 'Tap to look at today\u2019s organs'], spot: [94, -1180, 300, 5, true, 2], key: 'organs', pre: 'og', hint: 'Near here there is a little model of a person on a table. Which organ is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

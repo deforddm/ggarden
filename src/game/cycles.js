@@ -229,13 +229,6 @@
   var CY = GG.Cycles = {
     EVENTS: EVENTS, LONG: LONG, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 73, 1180, -300, 4, true, 2); },
-    labelOf: function () { return ['TIME', 'sky clock']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the sky clock' : 'Tap to look at today\u2019s sky clock';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little dark board on it: the Sun, the Earth and the Moon. Painted once */
     sprite: function () {
@@ -279,5 +272,5 @@
     done: function (n, pay) { return 'That is all three happenings for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the sky clock'
   });
-  GG.tableBase(CY, { key: 'cycles', pre: 'cy', hint: 'Near here there is a sky clock. Does each thing take about a day, a month or a year?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CY, { label: ['TIME', 'sky clock'], prompt: ['Tap to try the sky clock', 'Tap to look at today\u2019s sky clock'], spot: [73, 1180, -300, 4, true, 2], key: 'cycles', pre: 'cy', hint: 'Near here there is a sky clock. Does each thing take about a day, a month or a year?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

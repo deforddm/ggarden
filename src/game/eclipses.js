@@ -295,13 +295,6 @@
   var EC = GG.Eclipses = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 110, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['ECLIPSE', 'eclipse model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out which kind of eclipse' : 'Tap to look at today\u2019s eclipse cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with three balls on wires in a row: a yellow Sun, a small grey Moon and a blue and green Earth. Painted once */
     sprite: function () {
@@ -318,12 +311,9 @@
   };
   GG.pickTable(EC, {
     key: 'eclipses', pre: 'ec', per: PER_DAY, order: order, qs: QS, facts: GG.ECLIPSE_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'In a solar eclipse the Moon gets in the way of the Sun. In a lunar eclipse Earth gets in the way of the sunlight on the Moon. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Which kind of eclipse is it?';
-    },
+    intro: 'In a solar eclipse the Moon gets in the way of the Sun. In a lunar eclipse Earth gets in the way of the sunlight on the Moon.', q: 'Which kind of eclipse is it?',
     run: 'Watch the sky\u2026', more: 'And a question about eclipses:',
     at: 'the eclipse model'
   });
-  GG.tableBase(EC, { key: 'eclipses', pre: 'ec', hint: 'Near here there is a little model of the Sun, the Moon and Earth on wires. Which kind of eclipse is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EC, { label: ['ECLIPSE', 'eclipse model'], prompt: ['Tap to find out which kind of eclipse', 'Tap to look at today\u2019s eclipse cards'], spot: [110, -1180, -300, 5, true, 2], key: 'eclipses', pre: 'ec', hint: 'Near here there is a little model of the Sun, the Moon and Earth on wires. Which kind of eclipse is each card about?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

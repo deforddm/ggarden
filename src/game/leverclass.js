@@ -438,13 +438,6 @@
   var LC = GG.LeverClass = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 128, -1180, -300, 5, true, 2); },
-    labelOf: function () { return ['LEVERS', 'lever models']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find which class of lever each card is' : 'Tap to look at today\u2019s lever cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a toy wheelbarrow on a stand. Painted once */
     sprite: function () {
@@ -463,12 +456,9 @@
   };
   GG.pickTable(LC, {
     key: 'leverclass', pre: 'fc', per: PER_DAY, order: order, qs: QS, facts: GG.LEVER_CLASS_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Every lever has a fulcrum it turns on, an effort that pushes or pulls it, and a load it moves. The middle one tells you its class: the fulcrum in the middle is first class, the load second class and the effort third class. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it a first, second or third class lever?';
-    },
+    intro: 'Every lever has a fulcrum it turns on, an effort that pushes or pulls it, and a load it moves. The middle one tells you its class: the fulcrum in the middle is first class, the load second class and the effort third class.', q: 'Is it a first, second or third class lever?',
     run: 'Watch the lever\u2026', more: 'And a question about levers:',
     at: 'the lever models'
   });
-  GG.tableBase(LC, { key: 'leverclass', pre: 'fc', hint: 'Near here there is a table of lever models. Is each one a first, second or third class lever?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LC, { label: ['LEVERS', 'lever models'], prompt: ['Tap to find which class of lever each card is', 'Tap to look at today\u2019s lever cards'], spot: [128, -1180, -300, 5, true, 2], key: 'leverclass', pre: 'fc', hint: 'Near here there is a table of lever models. Is each one a first, second or third class lever?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

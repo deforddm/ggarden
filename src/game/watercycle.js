@@ -216,13 +216,6 @@
   var WC = GG.WaterCycle = {
     MOMENTS: MOMENTS, NAMES: NAMES, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 50, -300, -1180, 3, true, 2); },
-    labelOf: function () { return ['CYCLE', 'water cycle']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the water cycle' : 'Tap to look at today\u2019s water cycle';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a little model of a mountain, a cloud and the sea, painted once */
     sprite: function () {
@@ -292,5 +285,5 @@
     done: function (n, pay) { return 'That is all three moments for today. You named ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the water cycle'
   });
-  GG.tableBase(WC, { key: 'watercycle', pre: 'wc', hint: 'Near here there is a little model of a mountain, a river and the sea. Where does the water go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(WC, { label: ['CYCLE', 'water cycle'], prompt: ['Tap to try the water cycle', 'Tap to look at today\u2019s water cycle'], spot: [50, -300, -1180, 3, true, 2], key: 'watercycle', pre: 'wc', hint: 'Near here there is a little model of a mountain, a river and the sea. Where does the water go?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

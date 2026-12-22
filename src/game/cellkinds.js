@@ -390,13 +390,6 @@
   var CK = GG.CellKinds = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 139, 1180, -300, 5, true, 2); },
-    labelOf: function () { return ['CELLS', 'cell model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find out what is in plant and animal cells' : 'Tap to look at today\u2019s cell cards';
-    },
-
     /* ---------- in the world ---------- */
     /* a little microscope on a stand. Painted once */
     sprite: function () {
@@ -417,12 +410,9 @@
   };
   GG.pickTable(CK, {
     key: 'cellkinds', pre: 'ck', per: PER_DAY, order: order, qs: QS, facts: GG.CELL_KIND_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Every living thing is made of cells. Plant cells and animal cells share some parts, and each has parts of its own. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Is it in plant cells, animal cells or both kinds?';
-    },
+    intro: 'Every living thing is made of cells. Plant cells and animal cells share some parts, and each has parts of its own.', q: 'Is it in plant cells, animal cells or both kinds?',
     run: 'Watch the cell model\u2026', more: 'And a question about cells:',
     at: 'the cell model'
   });
-  GG.tableBase(CK, { key: 'cellkinds', pre: 'ck', hint: 'Near here there is a cell model. Is each part in plant cells, animal cells or both?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CK, { label: ['CELLS', 'cell model'], prompt: ['Tap to find out what is in plant and animal cells', 'Tap to look at today\u2019s cell cards'], spot: [139, 1180, -300, 5, true, 2], key: 'cellkinds', pre: 'ck', hint: 'Near here there is a cell model. Is each part in plant cells, animal cells or both?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

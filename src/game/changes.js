@@ -132,13 +132,6 @@
   var CN = GG.Changes = {
     CHANGES: CHANGES, SAYS: SAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 42, 300, -1180, 3, true, 2); },
-    labelOf: function () { return ['TRY', 'change-back table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the change-back table' : 'Tap to look at today\u2019s change-back table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with an ice cube on a saucer, a glass of water and a rusty nail, painted once */
     sprite: function () {
@@ -222,7 +215,7 @@
     done: function (n, pay) { return 'That is all four changes for today. You said ' + n + ' of 4 right. \u2726 +' + pay + '.'; },
     note: function (D, qn) { return 'Days at the change-back table: ' + D.days + '. Days with all four right: ' + D.right + '. Best: ' + D.best + ' of 4. Questions answered: ' + qn + ' of ' + QS.length + '.'; }
   });
-  GG.tableBase(CN, { key: 'changes', pre: 'cn', hint: 'Near here there is a table of things that change. Can they change back?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(CN, { label: ['TRY', 'change-back table'], prompt: ['Tap to try the change-back table', 'Tap to look at today\u2019s change-back table'], spot: [42, 300, -1180, 3, true, 2], key: 'changes', pre: 'cn', hint: 'Near here there is a table of things that change. Can they change back?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 
   /* where the pictures stand in their panels */
   var PY = 206;

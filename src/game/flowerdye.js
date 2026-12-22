@@ -228,13 +228,6 @@
   var FD = GG.FlowerDye = {
     SETS: SETS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 71, 300, -1180, 4, true, 2); },
-    labelOf: function () { return ['VASE', 'flower vase']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the flower vase' : 'Tap to look at today\u2019s flower vase';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a glass of blue water and a white flower in it: painted once */
     sprite: function () {
@@ -282,5 +275,5 @@
     done: function (n, pay) { return 'That is all three set-ups for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the flower vase'
   });
-  GG.tableBase(FD, { key: 'flowerdye', pre: 'fd', hint: 'Near here there is a flower vase. What happens to a white flower in coloured water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(FD, { label: ['VASE', 'flower vase'], prompt: ['Tap to try the flower vase', 'Tap to look at today\u2019s flower vase'], spot: [71, 300, -1180, 4, true, 2], key: 'flowerdye', pre: 'fd', hint: 'Near here there is a flower vase. What happens to a white flower in coloured water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

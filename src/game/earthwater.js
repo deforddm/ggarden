@@ -224,13 +224,6 @@
   var EW = GG.EarthWater = {
     CARDS: CARDS, KINDS: KINDS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 95, 300, -1180, 5, true, 2); },
-    labelOf: function () { return ['DRIP', 'water model']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to find where the water is' : 'Tap to look at today\u2019s water clues';
-    },
-
     /* ---------- in the world ---------- */
     /* a little table with a model of a mountain, the ground and the sea. Painted once */
     sprite: function () {
@@ -248,14 +241,11 @@
   };
   GG.pickTable(EW, {
     key: 'earthwater', pre: 'ew', per: PER_DAY, order: order, qs: QS, facts: GG.EARTHWATER_FACTS, next: 'nextCard',
-    ask: function (n, T) {
-      return (n === 1 ? 'Earth\u2019s water is in the oceans, in ice and glaciers, under the ground, and in lakes and rivers. ' : '') +
-        'Card ' + n + ' of 3: ' + T.ask + ' Where is this water?';
-    },
+    intro: 'Earth\u2019s water is in the oceans, in ice and glaciers, under the ground, and in lakes and rivers.', q: 'Where is this water?',
     run: 'Watch the model\u2026', more: 'And a question about Earth\u2019s water:',
     rest: 'Those were today\u2019s three clues. Come back tomorrow for three more.',
     done: function (n, pay) { return 'That is all three clues for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the water model'
   });
-  GG.tableBase(EW, { key: 'earthwater', pre: 'ew', hint: 'Near here there is a little model of a mountain, the ground and the sea. Where is Earth\u2019s water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(EW, { label: ['DRIP', 'water model'], prompt: ['Tap to find where the water is', 'Tap to look at today\u2019s water clues'], spot: [95, 300, -1180, 5, true, 2], key: 'earthwater', pre: 'ew', hint: 'Near here there is a little model of a mountain, the ground and the sea. Where is Earth\u2019s water?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

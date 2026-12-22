@@ -360,13 +360,6 @@
   var SX = GG.Separate = {
     MIXES: MIXES, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 49, -1180, -300, 3, true, 2); },
-    labelOf: function () { return ['SORT', 'separating table']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the separating table' : 'Tap to look at today\u2019s separating table';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a jug of muddy water, a sieve and a magnet, painted once */
     sprite: function () {
@@ -440,5 +433,5 @@
     done: function (n, pay) { return 'That is all three mixtures for today. You picked the best way for ' + n + ' of 3. \u2726 +' + pay + '.'; },
     at: 'the separating table'
   });
-  GG.tableBase(SX, { key: 'separate', pre: 'sx', hint: 'Near here there is a table with a sieve, a funnel, a dish and a magnet. Which is the best way to take each mixture apart?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(SX, { label: ['SORT', 'separating table'], prompt: ['Tap to try the separating table', 'Tap to look at today\u2019s separating table'], spot: [49, -1180, -300, 3, true, 2], key: 'separate', pre: 'sx', hint: 'Near here there is a table with a sieve, a funnel, a dish and a magnet. Which is the best way to take each mixture apart?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});

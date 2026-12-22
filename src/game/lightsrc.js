@@ -264,13 +264,6 @@
   var LS = GG.LightSource = {
     THINGS: THINGS, WAYS: WAYS, QS: QS, RUN: RUN, HOLD: HOLD, PER_DAY: PER_DAY,
     order: order,
-    /* ---------- where it is ---------- */
-    spot: function () { return GG.tableSpot(this, 69, 1180, 300, 4, true, 2); },
-    labelOf: function () { return ['SHINE', 'light box']; },
-    promptOf: function () {
-      return this.canStart() ? 'Tap to try the light box' : 'Tap to look at today\u2019s light box';
-    },
-
     /* ---------- in the world ---------- */
     /* a table with a dark box on it, a little window in front, a glow inside: painted once */
     sprite: function () {
@@ -319,5 +312,5 @@
     done: function (n, pay) { return 'That is all three things for today. You said ' + n + ' of 3 right. \u2726 +' + pay + '.'; },
     at: 'the light box'
   });
-  GG.tableBase(LS, { key: 'lightsrc', pre: 'ls', hint: 'Near here there is a light box. Does each thing make its own light, or reflect it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
+  GG.tableBase(LS, { label: ['SHINE', 'light box'], prompt: ['Tap to try the light box', 'Tap to look at today\u2019s light box'], spot: [69, 1180, 300, 4, true, 2], key: 'lightsrc', pre: 'ls', hint: 'Near here there is a light box. Does each thing make its own light, or reflect it?', wait: WAIT, qs: QS, cw: CW, ch: CH });
 })(window.GG = window.GG || {});
