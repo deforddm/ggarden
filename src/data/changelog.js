@@ -18,9 +18,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.199.1';
+  GG.VERSION = '1.200.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.200.0', title: 'Head, thorax or abdomen?',
+      lines: [
+        'A new table in the garden: an insect model, a big wooden insect on a stand with its three parts painted in three colours.',
+        'Each day three cards come up, like big compound eyes, the antennae, all six legs, the wings, a bee’s sting, an earwig’s pincers or a caterpillar’s stubby prolegs. Say whether it is on the head, the thorax or the abdomen, and that part of the insect lights up.',
+        'There is a question a day after the cards, and eleven facts about insect bodies in the notebook under Animals. The facts come from NC State University’s insect science pages.'
+      ]
+    },
     {
       v: '1.199.1', title: 'Quicker to start',
       lines: [

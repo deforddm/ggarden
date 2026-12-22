@@ -3948,6 +3948,20 @@ checks something happens.
   so `GG.closers(screen)` searches only there (the whole page if the
   screen is missing); the same buttons, in the same order. Test:
   `tests20850/closers.js` (outside the repo).
+* **Head, thorax or abdomen? (v1.200.0)** - `src/game/bugparts.js`
+  (`GG.BugParts`, on `GG.pickTable` with its usual answers and buttons,
+  save key and card `bugparts`, ids `bp-`): an insect model in the
+  garden's 127th table slot. Twelve cards, four each for the head (big
+  compound eyes, little simple eyes, the antennae, the brain), the thorax
+  (all six legs, the wings, three segments, a box of muscles) and the
+  abdomen (a bee's sting, the egg-laying tube, an earwig's pincers, a
+  caterpillar's prolegs); each day three, never all one answer. The
+  picture is a big side-on insect (or a caterpillar) with a ring round the
+  card's part; once she answers, the right part lights up and the three
+  parts are named. Eight questions, one a day, and eleven facts in the
+  notebook under Animals. Facts from NC State University's General
+  Entomology "Bug Bytes" pages (head, thorax, abdomen). Test:
+  `tests20860/bugparts.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
