@@ -226,11 +226,7 @@
         }
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 318);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 318);
     c.restore();
   }
 

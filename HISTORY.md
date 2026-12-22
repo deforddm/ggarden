@@ -1,6 +1,40 @@
 # Guin's Garden: the history
 
-What each version before 1.210 brought, as the game's What's new card said it at the time. From 1.210 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.213 brought, as the game's What's new card said it at the time. From 1.213 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.212.1: Hints only for new things
+
+- When you first come near some places, a little note tells you what they are for. Four of them could still tell you, even when you had already used them: the pond-dipping platform, the tags on the evergreen trees, the old nests and the sledge.
+- That could happen if another note was showing the first time you walked by, so the hint had to wait. Now each one stays quiet once you have dipped, named a tree, worked out a nest or been down the slope.
+
+## 1.212.0: Plant cell, animal cell or both?
+
+- A new table in the garden: a cell model beside a little microscope, with a plant cell and an animal cell side by side.
+- Each day three cards come up, like a cell wall, chloroplasts, a root cell, a centrosome, a cell from your own body or a nucleus. Say whether plant cells have it, animal cells have it, or both kinds do. Then lines run from the close-up to that part in each cell, and it glows.
+- There is a question a day after the cards, and thirteen facts in the notebook under Animals, from OpenStax Biology and Oak National Academy.
+
+## 1.211.1: A smaller game, part thirty-three
+
+- Nine cards paint their still backgrounds once and copy them while they play, like the Moon, the skin model and the starry sky behind the galaxies. Each did it in its own way; now they all share one, and every picture looks just the same.
+- And just as for the older versions, the What’s new card now keeps only the names of versions 1.205 to 1.209. Between them the one-file copy of the game is about 6 KB smaller, a little more room for the next new tables.
+- And the questions over the keys on the moon map and the light bench were squeezed a little narrow to fit, so they are shorter now: “Which part?” and “What does light do?”
+
+## 1.211.0: Annual, biennial or perennial?
+
+- A new table in the garden: a plant calendar, with three rows of little pots across three years.
+- Each day three plants come up, like a sweet pea, a marigold, a foxglove, a sweet William, a peony or a spruce tree. Say whether it is an annual (one year), a biennial (two years) or a perennial (many years). Then its row on the calendar plays out, year by year.
+- There is a question a day after the cards, and eleven facts in the notebook under Plants and fungi, from Oregon State University, Penn State and a Kwantlen Polytechnic University textbook.
+
+## 1.210.1: No question asked twice
+
+- All of the tables’ nine hundred and fifty or so questions were checked for ones that come up at more than one table. Four did, like “How does light travel?”, which was asked at three.
+- Now each is asked at just one table, and the others ask something new from their own facts instead, like which way light goes out from a light source, how a coconut travels and which joint is at the base of your thumb.
+
+## 1.210.0: Reflect, refract or absorb?
+
+- A new table in the garden: a light bench, with a little torch shining at a mirror, a glass block and a black block.
+- Each day three cards come up, like a still lake, sea ice, a straw in water, a magnifying glass, a dark shirt or dark rocks in the sun. Say whether the light mostly reflects (bounces off), refracts (bends as it goes through) or is absorbed (soaks in). Then a spot of light runs along that path on the bench.
+- There is a question a day after the cards, and twelve facts in the notebook under Light and sound, from the Science Learning Hub, the American Museum of Natural History and the UCAR Center for Science Education.
 
 ## 1.209.1: Every word checked
 

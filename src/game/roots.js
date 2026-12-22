@@ -286,11 +286,7 @@
         if (e < 0.4) { nib(c, '#7a6040', 10); sline(c, 210, GY, 210, GY - 72); }
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, C.k === 'aerial' ? 316 : 58);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, C.k === 'aerial' ? 316 : 58);
     c.restore();
   }
 

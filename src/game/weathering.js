@@ -263,11 +263,7 @@
         if (play && look === 'mole') { var mi = Math.min(pts.length - 1, Math.floor(upto)), mf = Math.min(1, upto - mi), nx = mi < pts.length - 1 ? pts[mi][0] + (pts[mi + 1][0] - pts[mi][0]) * mf : pts[mi][0], ny = mi < pts.length - 1 ? pts[mi][1] + (pts[mi + 1][1] - pts[mi][1]) * mf : pts[mi][1]; c.fillStyle = '#3a3a40'; ell(c, nx, ny, 14, 9); c.fillStyle = '#e8a0a0'; circ(c, nx + 13, ny, 3); }
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 316);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 316);
     c.restore();
   }
 

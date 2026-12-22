@@ -311,11 +311,7 @@
     PICS[C.id](c, play ? t : 0.8);
     c.restore();
     bench(c, C, play ? t : 0.8, play, e);
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, kindOf(C.k).name.toLowerCase(), 300, 318);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, kindOf(C.k).name.toLowerCase(), 300, 318);
     c.restore();
   }
 

@@ -319,11 +319,7 @@
         irregular(c, 320, 250, 40, 0, t);
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, C.k === 'spiral' ? 'arms that curl out from the middle' : C.k === 'elliptical' ? 'smooth, with no arms and no flat disc' : 'no clear shape at all', 210, 318, 380);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, C.k === 'spiral' ? 'arms that curl out from the middle' : C.k === 'elliptical' ? 'smooth, with no arms and no flat disc' : 'no clear shape at all', 210, 318, 380);
     c.restore();
   }
 

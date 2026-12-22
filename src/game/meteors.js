@@ -220,11 +220,7 @@
         if (look === 'ice') { c.fillStyle = '#c8dcec'; for (i = 0; i < 5; i++) poly(c, [40 + i * 80, GY, 60 + i * 80, GY - 10, 80 + i * 80, GY]); }
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 314);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 314);
     c.restore();
   }
 

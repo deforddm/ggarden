@@ -891,6 +891,22 @@
       c.fillStyle = rim; c.fillRect(2, 32, 416, 312);
       if (clip) { c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip(); c.textAlign = 'center'; c.textBaseline = 'middle'; }
     },
+    /* v1.213.1: two more pieces many tables wrote out the same: the
+       picture's pale background, light at the top and darker at the
+       bottom (eleven tables), and a label under the picture that fades in
+       once the answer has run for 1.4 seconds (twenty). lab is the table's
+       own label maker, given the words, x, y and (where it takes one) a
+       width */
+    backdrop: function (c, top, bottom) {
+      var g = c.createLinearGradient(0, 40, 0, 336);
+      g.addColorStop(0, top); g.addColorStop(1, bottom);
+      c.fillStyle = g; c.fillRect(10, 40, 400, 296);
+    },
+    lateLabel: function (c, lab, t, a, x, y, w) {
+      c.save(); c.globalAlpha = GG.dr.clamp((t - 1.4) / 0.6, 0, 1);
+      if (w === undefined) lab(c, a, x, y); else lab(c, a, x, y, w);
+      c.restore();
+    },
     /* v1.211.1: a still picture painted once and copied each frame. Nine
        cards did this each in their own way. id is the card's store (let go
        when the card closes), slot names the picture, key says which one it

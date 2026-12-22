@@ -182,9 +182,7 @@
   }
   /* the top view: sea, with land drawn by the picture itself */
   function above(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#2a6aa8'); g.addColorStop(1, '#3a86c0');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#2a6aa8', '#3a86c0');
   }
   function words(c, s, x, y, col) {
     c.fillStyle = col || '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText(s, x, y, 240);
@@ -326,11 +324,7 @@
         words(c, 'cold and salty', 170, 120); words(c, 'slow', 250, 266);
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 314);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 314);
     c.restore();
   }
 

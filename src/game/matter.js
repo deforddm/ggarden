@@ -329,9 +329,7 @@
   function scene(c, C, t, play) {
     GG.dr.frame(c, '#1e2234', '#d6d8e2', true);
     var e = play ? ease(clamp((t - 0.4) / 1.1, 0, 1)) : 0;
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#eef0f6'); g.addColorStop(1, '#e0e4ee');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#eef0f6', '#e0e4ee');
     /* the picture, in its frame */
     rect(c, '#f8f8fa', PX0, PY0, PX1 - PX0, PY1 - PY0);
     c.save(); c.beginPath(); c.rect(PX0, PY0, PX1 - PX0, PY1 - PY0); c.clip();
@@ -349,11 +347,7 @@
     c.restore();
     nib(c, '#3a4058', 7); c.beginPath(); c.arc(VX, VY, VR + 3, 0, TAU); c.stroke();
     nib(c, '#7a82a0', 2); c.beginPath(); c.arc(VX, VY, VR + 7, 0, TAU); c.stroke();
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, kindOf(C.k).name.toLowerCase(), VX, 312);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, kindOf(C.k).name.toLowerCase(), VX, 312);
     c.restore();
   }
 

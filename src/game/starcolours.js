@@ -196,11 +196,7 @@
         }
         break;
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, C.k === 'red' ? 'a cool star' : C.k === 'yellow' ? 'in between, like our Sun' : 'a very hot star', 210, 318, 300);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, C.k === 'red' ? 'a cool star' : C.k === 'yellow' ? 'in between, like our Sun' : 'a very hot star', 210, 318, 300);
     c.restore();
   }
 

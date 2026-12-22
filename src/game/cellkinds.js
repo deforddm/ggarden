@@ -181,9 +181,7 @@
   /* the two cells; root: the plant cell has no chloroplasts */
   function paintCells(c, root) {
     var i;
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#eef4f6'); g.addColorStop(1, '#dfe9ee');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#eef4f6', '#dfe9ee');
     /* the plant cell: wall, membrane, cytoplasm, vacuole */
     c.fillStyle = '#5a9a3a'; GG.dr.qbox(c, P0, PT, P1 - P0, PB - PT, 10); c.fill();
     c.fillStyle = '#e6f2d6'; GG.dr.qbox(c, P0 + 6, PT + 6, P1 - P0 - 12, PB - PT - 12, 6); c.fill();

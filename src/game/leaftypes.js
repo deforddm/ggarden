@@ -306,18 +306,12 @@
   function scene(c, C, t, play) {
     GG.dr.frame(c, '#2e3a24', '#c8d4b8', true);
     var e = play ? ease(clamp((t - 0.3) / 1.2, 0, 1)) : 0;
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#f4f2e4'); g.addColorStop(1, '#e6e2cc');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#f4f2e4', '#e6e2cc');
     /* the paper the leaf lies on, and the board */
     rect(c, '#fffdf4', 24, 54, 164, 266); rect(c, '#dcd6bc', 204, 62, 178, 244);
     PICS[C.id](c, play ? t : 0.8);
     board(c, C, play ? t : 0.8, play, e);
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, kindOf(C.k).name.toLowerCase(), 210, 314);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, kindOf(C.k).name.toLowerCase(), 210, 314);
     c.restore();
   }
 

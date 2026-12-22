@@ -136,9 +136,7 @@
   /* and, for the cerebrum, the lobe that does it */
   var LOBE = { read: [322, 88, 'parietal lobe', 322, 62], see: [374, 140, 'occipital lobe', 344, 168], hear: [292, 170, 'temporal lobe', 270, 196], face: [292, 170, 'temporal lobe', 270, 196] };
   function back(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#f2eef8'); g.addColorStop(1, '#e2dcf0');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#f2eef8', '#e2dcf0');
   }
   function cerebrumPath(c) {
     c.beginPath();
@@ -315,11 +313,7 @@
       sparks(c, fr, [PX + 60, PY], t, clamp((t - 0.8) / 0.5, 0, 1));
     }
     c.restore();
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 314);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 314);
     c.restore();
   }
 

@@ -149,9 +149,7 @@
   function line(c, col, w, x0, y0, x1, y1) { nib(c, col, w); c.lineCap = 'round'; sline(c, x0, y0, x1, y1); }
   function ground(c, y, col) { rect(c, col || '#a8c48a', L, y, R - L, BOT - y); }
   function back(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#eef2f6'); g.addColorStop(1, '#dce6ee');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#eef2f6', '#dce6ee');
   }
   /* the three marks: the fulcrum a triangle with its tip at (x, y), the
      load a square, the effort an arrow */

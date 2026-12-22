@@ -152,9 +152,7 @@
   /* the still parts, painted once (for each screen sharpness): the
      background, the lens and the vessel in it */
   function paintBack(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#fbeef0'); g.addColorStop(1, '#f0dce2');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#fbeef0', '#f0dce2');
     /* the lens's ring and handle */
     c.fillStyle = '#7a6a72'; poly(c, [LX + 58, LY + 74, LX + 74, LY + 58, LX + 106, LY + 90, LX + 90, LY + 106]);
     c.fillStyle = '#9a8a92'; circ(c, LX, LY, LR + 10);

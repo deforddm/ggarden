@@ -4297,6 +4297,13 @@ checks something happens.
   atmosphere", KS2 "Rusting: an irreversible change"), Chemguide
   ("Rusting"), UCAR ("Carbon Dioxide") and the British Geological Survey
   ("Rocks and minerals"). Test: `tests21140/matter.js` (outside the repo).
+* **A smaller game, part thirty-four (v1.213.1)** - `src/core/util.js`:
+  `GG.dr.backdrop(c, top, bottom)` fills the picture area (10, 40, 400
+  by 296) with a pale top-to-bottom gradient, as 11 tables wrote it, and
+  `GG.dr.lateLabel(c, lab, t, words, x, y, w)` draws a table's own label
+  faded in from 1.4 s into the run, as 20 tables wrote it inside
+  `if (play)`. `src/data/changelog.js` keeps only the version and title
+  of 1.210 to 1.212; their words moved to the top of `HISTORY.md`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

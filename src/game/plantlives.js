@@ -289,9 +289,7 @@
   function scene(c, C, t, play) {
     GG.dr.frame(c, '#24361e', '#d8dcc4', true);
     var e = play ? ease(clamp((t - 0.3) / 1.2, 0, 1)) : 0;
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#eef4e4'); g.addColorStop(1, '#e2e8d4');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#eef4e4', '#e2e8d4');
     rect(c, '#dceaf2', 24, 54, 164, 246); rect(c, SOIL, 24, GROUND, 164, 20);
     rect(c, '#f6f0dc', 204, 70, 192, 252);
     nib(c, '#c8b890', 1.5); for (var i = 0; i < 2; i++) sline(c, 268 + i * 64, 76, 268 + i * 64, 316);
@@ -299,11 +297,7 @@
     PICS[C.id](c, play ? t : 0.8);
     c.restore();
     calendar(c, C, play ? t : 0.8, play, e);
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, kindOf(C.k).name.toLowerCase(), 106, 318);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, kindOf(C.k).name.toLowerCase(), 106, 318);
     c.restore();
   }
 

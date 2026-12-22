@@ -126,9 +126,7 @@
   var PX = 110, PY = 182;
   var WIRE = '#3a4458', GLOW = '#ffd84a';
   function back(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#e8eef6'); g.addColorStop(1, '#d4dce8');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#e8eef6', '#d4dce8');
   }
   /* a bulb: its glass, the glow (0 to 1) and, if broken, a crack */
   function bulb(c, x, y, r, lit, broken) {
@@ -358,11 +356,7 @@
     back(c);
     PICS[C.look](c, play ? t : 0.8);
     board(c, C, e, t);
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 318);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 318);
     c.restore();
   }
 

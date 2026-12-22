@@ -120,9 +120,7 @@
   /* where the three parts of the big side-on insect are */
   var HX = 300, HY = 160, TX = 236, TY = 170, AX = 134, AY = 178, TW = 260;
   function back(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#eef6e4'); g.addColorStop(1, '#d6e8c4');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#eef6e4', '#d6e8c4');
     /* the twig it stands on */
     rect(c, '#9a7a52', L, TW, R - L, 12);
   }
@@ -237,11 +235,7 @@
       insect(c, LK.o, play ? C.k : null, e);
       ring(c, LK.ring[0], LK.ring[1], LK.ring[2], LK.ring[3], play ? t : 0);
     }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 314);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 314);
     c.restore();
   }
 

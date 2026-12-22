@@ -147,9 +147,7 @@
   var FROM = { core: [SX - 12, SY - 12], photo: [SX - 55, SY + 53], corona: [SX - 76, SY + 72] };
   var STARS = [24, 52, 62, 300, 150, 58, 180, 306, 392, 52, 214, 60, 396, 288, 248, 318, 30, 196, 374, 262, 196, 44];
   function back(c) {
-    var g = c.createLinearGradient(0, TOP, 0, BOT);
-    g.addColorStop(0, '#121830'); g.addColorStop(1, '#222a4a');
-    c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);
+    GG.dr.backdrop(c, '#121830', '#222a4a');
     c.fillStyle = 'rgba(255,255,255,0.7)';
     for (var i = 0; i < STARS.length; i += 2) circ(c, STARS[i], STARS[i + 1], 1.4);
   }
@@ -388,11 +386,7 @@
     PICS[C.look](c, play ? t : 0.8);
     sun(c, play ? C.k : null, e, t);
     if (play) sparks(c, FROM[C.k], [PX + 60, PY], t, clamp((t - 0.8) / 0.5, 0, 1));
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, SAYS[C.k], 210, 318);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, SAYS[C.k], 210, 318);
     c.restore();
   }
 

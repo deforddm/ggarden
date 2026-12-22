@@ -267,11 +267,7 @@
         break;
     }
     if (play && e > 0) { c.save(); c.globalAlpha = e; timeline(c, C.k, e); c.restore(); }
-    if (play) {
-      c.save(); c.globalAlpha = clamp((t - 1.4) / 0.6, 0, 1);
-      label(c, C.k === 'weather' ? 'what the air is doing now' : 'what it is usually like', 210, 252);
-      c.restore();
-    }
+    if (play) GG.dr.lateLabel(c, label, t, C.k === 'weather' ? 'what the air is doing now' : 'what it is usually like', 210, 252);
     c.restore();
   }
 
