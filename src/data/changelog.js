@@ -22,9 +22,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.212.0';
+  GG.VERSION = '1.212.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.212.1', title: 'Hints only for new things',
+      lines: [
+        'When you first come near some places, a little note tells you what they are for. Four of them could still tell you, even when you had already used them: the pond-dipping platform, the tags on the evergreen trees, the old nests and the sledge.',
+        'That could happen if another note was showing the first time you walked by, so the hint had to wait. Now each one stays quiet once you have dipped, named a tree, worked out a nest or been down the slope.'
+      ]
+    },
     {
       v: '1.212.0', title: 'Plant cell, animal cell or both?',
       lines: [

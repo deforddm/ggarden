@@ -143,7 +143,9 @@
       if (!this.hinted && !GG.UI.anyOpen() && !GG.UI.toastBusy() && GG.dist(P.x, P.y, S.cx, S.cy) < 200) {
         var D = this.peek();
         this.hinted = true;
-        if (!(D && D.hint)) {
+        /* v1.212.1: not if she has already dipped (the hint can wait behind
+           another notice until after her first dip) */
+        if (!(D && (D.hint || D.dips > 0))) {
           this.data().hint = 1;
           GG.Save.save();
           GG.UI.toast('This is the pond-dipping platform! Walk out onto it and dip your net to see the tiny animals that live in the pond.', 5200);

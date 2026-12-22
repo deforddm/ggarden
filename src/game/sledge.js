@@ -134,7 +134,8 @@
     update: function (dt) {
       if (!this.on() || !GG.World) return;
       var D = this.data();
-      if (D.hinted) return;
+      /* v1.212.1: and not once she has been down the slope */
+      if (D.hinted || D.runs > 0) return;
       this._hintT -= dt;
       if (this._hintT > 0) return;
       this._hintT = 1;

@@ -121,7 +121,8 @@
     update: function (dt) {
       if (!GG.World) return;
       var D = this.peek();
-      if (D && D.hinted) return;
+      /* v1.212.1: and not once she has named a tree */
+      if (D && (D.hinted || (D.found && Object.keys(D.found).length))) return;
       this._hintT -= dt;
       if (this._hintT > 0) return;
       this._hintT = 1;

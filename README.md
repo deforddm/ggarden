@@ -4270,6 +4270,15 @@ checks something happens.
   OpenStax Biology 2e (4.1 "Studying Cells", 4.3 "Eukaryotic Cells") and
   Oak National Academy (KS3 "Plant cell structures and their
   functions"). Test: `tests21120/cellkinds.js` (outside the repo).
+* **Hints only for new things (v1.212.1)** - the first-visit hints of
+  `src/game/dipping.js`, `evergreens.js`, `nests.js` and `sledge.js` wait
+  while another note shows, so one could come after she had already used
+  the place (in late December the Christmas Bird Count note was often
+  first). Each now also stays quiet once its own save shows use: a dip
+  (`dips`), a tree named (`found`), a nest worked out (`seen`) or a run
+  down the slope (`runs`), as the tables on `GG.tableBase` already did
+  with `days`. Test: `tests21130/hintsused.js` (outside the repo): a new
+  save still gets each hint, a used one gets none (1.212.0 gives all four).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

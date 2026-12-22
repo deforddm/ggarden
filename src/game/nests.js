@@ -382,7 +382,8 @@
     update: function (dt) {
       if (!winter() || !GG.World) return;
       var D = this.peek();
-      if (D && D.hinted) return;
+      /* v1.212.1: and not once she has worked out a nest */
+      if (D && (D.hinted || (D.seen && Object.keys(D.seen).length))) return;
       this._hintT = (this._hintT || 0) - dt;
       if (this._hintT > 0) return;
       this._hintT = 1;
