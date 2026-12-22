@@ -4474,6 +4474,23 @@ checks something happens.
   without the answers worked out ahead and with a first try that worked
   every one out itself. No table uses pass 7 yet, so every table stands
   where it did.
+* **Arch, loop or whorl? (v1.220.0)** - `src/game/fingerprints.js`
+  (`GG.Fingerprints`, key `fingerprints`, prefix `fz`), the garden's
+  147th table slot (pass 6 of `GG.tableSpot`, like the volcano board).
+  Twelve cards, four for each pattern, each with its own print: arches
+  (plain, tented, waving, the fewest), loops (in and back out, the most
+  common, a delta to one side, leaning) and whorls (circles, a spiral,
+  two deltas, a double loop); each day three, never all one answer. The
+  print's ridges are worked out once (`makePrint`: flowing ridges across
+  the fingertip, with the loop's hairpins or the whorl's rings in the
+  middle) and painted once per card with `GG.dr.still`; once she answers
+  a glowing pen follows one ridge from end to end, and the core and the
+  deltas are marked. Eight questions, one a day, and ten facts in the
+  notebook under Your body. Facts from MedlinePlus Genetics (US National
+  Library of Medicine), NIST's "Fundamentals of AFIS Searching: Pattern
+  Classification" and the FBI's "The Science of Fingerprints:
+  Classification and Uses". Test: `tests21280/fingerprints.js` (outside
+  the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

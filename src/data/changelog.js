@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.219.1';
+  GG.VERSION = '1.220.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.220.0', title: 'Arch, loop or whorl?',
+      lines: [
+        'A new table in the garden: a fingerprint board, with one big inked fingerprint at a time and all its tiny ridges.',
+        'Each day three cards come up, like a tented arch, the most common pattern of all, a spiral or two loops curled round each other. Say whether the print is an arch, a loop or a whorl. Then a glowing pen follows one of its ridges, and the core and the deltas are marked.',
+        'There is a question a day after the cards, and ten facts in the notebook under Your body, from MedlinePlus at the US National Library of Medicine, the US National Institute of Standards and Technology and an FBI handbook on fingerprints.'
+      ]
+    },
     {
       v: '1.219.1', title: 'More places for new tables',
       lines: [
