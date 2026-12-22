@@ -16,9 +16,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.189.1';
+  GG.VERSION = '1.190.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.190.0', title: 'Red, yellow or blue star?',
+      lines: [
+        'A new table in the garden: a little star lamp, a dark globe on a brass pole with a red, a yellow and a blue star in it.',
+        'Each day three cards come up, like Betelgeuse and Rigel in Orion, Proxima Centauri, the hottest stars or our own Sun. Say whether it is a red, a yellow or a blue star, then watch it glow in its own colour, and see that blue stars are the hottest and red ones the coolest.'
+      ]
+    },
     {
       v: '1.189.1', title: 'A smaller game, part twenty-three',
       lines: [

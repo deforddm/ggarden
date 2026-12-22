@@ -3708,6 +3708,22 @@ checks something happens.
   they said is in HISTORY.md. The one-file copy goes from 4.53 to 4.52 MB.
   Every table's answers, buttons and words compared before and after
   (`/tmp/picksame.js`, outside the repo).
+* **Red, yellow or blue star? (v1.190.0)** - `src/game/starcolours.js`
+  (`GG.StarColours`, on `GG.pickTable` with its usual answers and
+  buttons, save key and card `starcolours`, ids `kc-`): a star lamp in the
+  garden's 117th table slot. Twelve cards, four each for red stars
+  (Betelgeuse, Proxima Centauri, the coolest stars, most stars of all),
+  yellow stars (our Sun, in between, halfway through, a future red giant)
+  and blue stars (Rigel, the hottest stars, Orion's other stars, hotter
+  than the Sun); each day three, never all one answer. Three buttons.
+  Stars are drawn white until she answers, then in their own colour;
+  Orion is drawn as he stands, Betelgeuse at his shoulder and Rigel at
+  his knee. The key is a bar from hot (blue) to cool (red). Eight
+  questions, one a day, and eight facts in the notebook under Space.
+  Facts from NASA Goddard's Imagine the Universe! ("Ask an
+  Astrophysicist: Stars"), NASA's Astronomy Picture of the Day ("Orion's
+  Star Colors") and NASA Science ("Stars: Types"). Test:
+  `tests20660/starcolours.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
