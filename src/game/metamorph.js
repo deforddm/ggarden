@@ -267,8 +267,7 @@
 
   /* draws a card's scene; t is the time into the run */
   function scene(c, C, t, play) {
-    c.fillStyle = '#4a5a3a'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c4d4b0', 2, 32, 416, 312);
+    GG.dr.frame(c, '#4a5a3a', '#c4d4b0');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     var e = play ? clamp((t - 0.2) / 0.5, 0, 1) : 0;
     c.lineCap = 'round'; c.lineJoin = 'round';

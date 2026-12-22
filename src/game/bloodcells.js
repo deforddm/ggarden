@@ -385,10 +385,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#40202a'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#d8c4ca', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#40202a', '#d8c4ca', true);
     var e = play ? ease(clamp((t - 0.3) / 1.2, 0, 1)) : 0;
     back(c);
     PICS[C.id](c, play ? t : 0.8);

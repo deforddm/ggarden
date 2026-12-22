@@ -282,10 +282,7 @@
 
   /* draws a card's land; t is the time into the run (0 before) */
   function scene(c, C, t, play, v) {
-    c.fillStyle = '#3a4a5c'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8ccd4', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#3a4a5c', '#c8ccd4', true);
     var g = c.createLinearGradient(0, TOP, 0, BOT);
     g.addColorStop(0, '#8ec5e8'); g.addColorStop(1, '#e0f0f8');
     c.fillStyle = g; c.fillRect(L, TOP, R - L, BOT - TOP);

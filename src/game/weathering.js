@@ -158,10 +158,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#3a3a34'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8c4b8', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#3a3a34', '#c8c4b8', true);
     var look = C.look, e = play ? ease(clamp((t - 0.3) / 1.6, 0, 1)) : 0, R0 = rng(13), i, CR;
     switch (look) {
       case 'frost':

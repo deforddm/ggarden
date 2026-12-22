@@ -314,8 +314,7 @@
 
   /* draws a card's scene; t is the time into the run */
   function scene(c, C, t, play) {
-    c.fillStyle = '#5a3f28'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8b090', 2, 32, 416, 312);
+    GG.dr.frame(c, '#5a3f28', '#c8b090');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     var e = play ? clamp((t - 0.3) / 0.6, 0, 1) : 0;
     picture(c, C, play ? t : 0, e);

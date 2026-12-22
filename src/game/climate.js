@@ -191,10 +191,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#2e3a48'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c4ccd4', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#2e3a48', '#c4ccd4', true);
     var look = C.look, R0 = rng(23), tt = play ? t : 0, e = play ? ease(clamp((t - 0.4) / 1.2, 0, 1)) : 0, i;
     var grey = look === 'rain' || look === 'snow' || look === 'mix' || look === 'street';
     var sky = c.createLinearGradient(0, TOP, 0, GY);

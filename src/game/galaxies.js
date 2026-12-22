@@ -256,8 +256,7 @@
 
   /* draws a card's galaxy; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#0e1028'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#b0b8d4', 2, 32, 416, 312);
+    GG.dr.frame(c, '#0e1028', '#b0b8d4');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineCap = 'round';
     space(c);

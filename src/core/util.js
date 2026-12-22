@@ -882,6 +882,15 @@
     pen: function (c, x, y) { c.beginPath(); c.moveTo(x, y); },
     shut: function (c) { c.closePath(); c.fill(); },
     rect: function (c, f, x, y, w, h) { c.fillStyle = f; c.fillRect(x, y, w, h); },
+    /* v1.207.1: the frame of a table's card: its dark ground, the pale
+       picture panel and, with clip true, the picture's own area clipped
+       (left saved, so the card's own c.restore() ends it) with words set
+       centred. Thirty-nine tables began their cards with these same lines */
+    frame: function (c, bg, rim, clip) {
+      c.fillStyle = bg; c.fillRect(0, 0, 600, 400);
+      c.fillStyle = rim; c.fillRect(2, 32, 416, 312);
+      if (clip) { c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip(); c.textAlign = 'center'; c.textBaseline = 'middle'; }
+    },
     /* v1.157.1: and three more: set the pen's colour and width; draw one
        straight line; set a font, with the words centred on the point */
     nib: function (c, s, w) { c.strokeStyle = s; c.lineWidth = w; },

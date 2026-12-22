@@ -276,10 +276,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#2e2a24'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8ccd8', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#2e2a24', '#c8ccd8', true);
     var look = C.look, i, x, y, f, a, ph;
     switch (look) {
       case 'first': case 'second': case 'last':

@@ -198,10 +198,7 @@
 
   /* draws a card's plant; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#2e3a26'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8c4b4', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#2e3a26', '#c8c4b4', true);
     var look = C.look, e = play ? ease(clamp((t - 0.3) / 1.4, 0, 1)) : 0, R0 = rng(41), i, x;
     var sky = c.createLinearGradient(0, TOP, 0, GY);
     sky.addColorStop(0, '#9fd0ee'); sky.addColorStop(1, '#e4f4fa');

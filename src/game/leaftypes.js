@@ -304,10 +304,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#2e3a24'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8d4b8', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#2e3a24', '#c8d4b8', true);
     var e = play ? ease(clamp((t - 0.3) / 1.2, 0, 1)) : 0;
     var g = c.createLinearGradient(0, TOP, 0, BOT);
     g.addColorStop(0, '#f4f2e4'); g.addColorStop(1, '#e6e2cc');

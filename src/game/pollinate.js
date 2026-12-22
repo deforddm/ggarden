@@ -304,8 +304,7 @@
 
   /* draws a card's scene; t is the time into the run */
   function scene(c, C, t, play) {
-    c.fillStyle = '#2a3a2a'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#b8c8a8', 2, 32, 416, 312);
+    GG.dr.frame(c, '#2a3a2a', '#b8c8a8');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     var e = play ? clamp((t - 0.3) / 0.6, 0, 1) : 0;

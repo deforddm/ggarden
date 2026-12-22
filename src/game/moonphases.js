@@ -265,8 +265,7 @@
 
   /* draws a card's scene; t is the time into the run */
   function scene(c, C, t, play) {
-    c.fillStyle = '#1e2240'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#b8bcd0', 2, 32, 416, 312);
+    GG.dr.frame(c, '#1e2240', '#b8bcd0');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineCap = 'round'; c.lineJoin = 'round';
     skyScene(c, C);

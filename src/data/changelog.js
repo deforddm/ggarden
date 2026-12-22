@@ -20,9 +20,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.207.0';
+  GG.VERSION = '1.207.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.207.1', title: 'A smaller game, part thirty-two',
+      lines: [
+        'Thirty-nine tables began every card by drawing the same few things: its dark ground, the pale panel for the picture and the picture\u2019s own space. Now they all share one way of drawing them.',
+        'That makes the one-file copy of the game about 3 KB smaller, and all 1,410 of their card pictures look exactly as before.'
+      ]
+    },
     {
       v: '1.207.0', title: 'Simple, compound or needles?',
       lines: [

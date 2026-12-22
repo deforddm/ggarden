@@ -238,10 +238,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#3e3046'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#d4ccbe', 2, 32, 416, 312);
-    c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
-    c.textAlign = 'center'; c.textBaseline = 'middle';
+    GG.dr.frame(c, '#3e3046', '#d4ccbe', true);
     sky(c);
     var look = C.look, e = play ? ease(clamp((t - 0.3) / 1.6, 0, 1)) : 0, g = play ? clamp(t / 0.5, 0, 1) : 0;
     var w = play ? Math.sin(Math.max(0, t - 0.3) * 2.6) : 0, P;

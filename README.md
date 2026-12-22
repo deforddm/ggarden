@@ -4143,6 +4143,13 @@ checks something happens.
   Herbarium ("Simple and compound leaves") and Cornell Small Farms
   ("Features of Trees Useful for Identification").
   Test: `tests21020/leaftypes.js` (outside the repo).
+* **A smaller game, part thirty-two (v1.207.1)** - `src/core/util.js`:
+  `GG.dr.frame(c, ground, panel, clip)` fills a table card's dark ground
+  and pale picture panel and, with `clip`, saves, clips to the picture's
+  own space (10, 40, 400 by 296) and centres words; 16 tables use it with
+  the clip and 23 without, in place of the same lines each wrote out
+  (about 3 KB). All 1,410 card pictures of the 39 tables drawn on both
+  versions: the same pixel for pixel.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

@@ -351,8 +351,7 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   function scene(c, C, t, play) {
-    c.fillStyle = '#2a2e40'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8ccd8', 2, 32, 416, 312);
+    GG.dr.frame(c, '#2a2e40', '#c8ccd8');
     c.save(); c.beginPath(); c.rect(L, TOP, R - L, BOT - TOP); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineCap = 'round';
     var e = play ? ease(clamp((t - 0.3) / 1.2, 0, 1)) : 0;

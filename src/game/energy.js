@@ -265,8 +265,7 @@
 
   /* draws a card's scene; t is the time into the run */
   function scene(c, C, t, play) {
-    c.fillStyle = '#4a3a5a'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#c8a070', 2, 32, 416, 312);
+    GG.dr.frame(c, '#4a3a5a', '#c8a070');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     picture(c, C, play ? t : 0, play ? clamp((t - 0.3) / 0.6, 0, 1) : 0);
     c.restore();

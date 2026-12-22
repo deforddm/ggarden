@@ -200,8 +200,7 @@
 
   /* draws a card's scene; t is the time into the run */
   function scene(c, C, t, play) {
-    c.fillStyle = '#4a3a2a'; c.fillRect(0, 0, CW, CH);
-    rect(c, '#b8a888', 2, 32, 416, 312);
+    GG.dr.frame(c, '#4a3a2a', '#b8a888');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     c.lineCap = 'round'; c.lineJoin = 'round';
     /* a wooden table top under a lamp */
