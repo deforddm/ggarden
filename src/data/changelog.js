@@ -29,9 +29,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.228.1';
+  GG.VERSION = '1.229.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.229.0', title: 'Parallel, perpendicular or slanting?',
+      lines: [
+        'A new lines board stands north of the house. Parallel lines never meet. Perpendicular lines cross at a right angle, 90\u00b0. Slanting lines cross too, but not at a right angle.',
+        'Each day three of twelve things come up, from railway rails and lined paper to a window, the letter T, open scissors and two streets that cross at a slant. Say which kind of pair each is, and watch its lines drawn on the board: a gap that stays the same, a little square for a right angle, or the sizes of the angles where they cross.'
+      ]
+    },
     {
       v: '1.228.1', title: 'Smoother picture cards',
       lines: [

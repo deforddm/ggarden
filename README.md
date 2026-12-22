@@ -4724,6 +4724,15 @@ checks something happens.
   a still picture (`paintBand`): about 3.5 to 2.2 ms. Five plant group
   cards (`plantgroups.js`: oak, pine, larch, fiddle, dry) paint what never
   moves into the one `layer`: about half the time.
+* **Parallel, perpendicular or slanting? (v1.229)** - a lines board
+  (`src/game/linepairs.js`, `GG.LinePairs`, slot 156): twelve everyday
+  pairs of lines, three a day, and she says how each pair goes together.
+  Then the board draws the two lines (`board`): parallel ones with a gold
+  gap sliding along them, perpendicular ones with the little square and
+  90 degrees, slanting ones with their two angle sizes, the opposite
+  angles in the same colour (each card's angle is its `a`). From OpenStax
+  Contemporary Mathematics 10.1 and 10.2. Its facts are in the notebook
+  under Forces and magnets, beside the shapes board.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
