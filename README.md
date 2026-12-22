@@ -4040,6 +4040,15 @@ checks something happens.
   Facts" and "Layers of the Sun") and NASA Space Place ("What Is the
   Sun's Corona?").
   Test: `tests20920/sunlayers.js` (outside the repo).
+* **Less memory, part six (v1.203.1)** - `src/core/util.js`:
+  `GG.cardStore(id)` gives a card a store for pictures it paints once;
+  the first call after `GG.UI` exists hooks `GG.UI.whenFreed[id]`, so
+  when the card's drawing is freed the store's canvases shrink to 1 x 1
+  and are dropped. The globe (`continents.js`), oceans, galaxies,
+  mountains (the inside picture, which was kept on the view) and Sun
+  model keep theirs there, about 16 MB at twice the screen sharpness
+  once all five had been opened. Test: `tests20940/cardstore.js`
+  (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

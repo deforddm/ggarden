@@ -19,9 +19,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.203.0';
+  GG.VERSION = '1.203.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.203.1', title: 'Less memory, part six',
+      lines: [
+        'Five cards paint their still parts once and copy them while they play: the globe, the oceans, the galaxies, the mountains and the new Sun model. Those pictures stayed in memory after the card was closed, about 16 MB between them on a phone.',
+        'Now each card lets go of them when it closes and paints them again, just the same, the next time it opens.'
+      ]
+    },
     {
       v: '1.203.0', title: 'Core, photosphere or corona?',
       lines: [

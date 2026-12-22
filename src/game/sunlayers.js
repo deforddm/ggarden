@@ -156,10 +156,10 @@
   /* a quarter wedge from the middle, facing up and to the left */
   function wedge(c, r) { c.beginPath(); c.moveTo(SX, SY); c.arc(SX, SY, r, Math.PI, Math.PI * 1.5); c.closePath(); }
   /* the starry sky and the still parts of the Sun. v1.203: painted once
-     (for each screen sharpness) and then copied, not drawn afresh each frame */
-  var STILL = {};
+     (for each screen sharpness) and then copied, not drawn afresh each frame;
+     kept in the card's store, so it is let go when the card closes */
   function still(c) {
-    var d = SU._dpr || 1, cv = STILL[d];
+    var d = SU._dpr || 1, STILL = GG.cardStore('screen-sunlayers'), cv = STILL[d];
     if (!cv) {
       cv = STILL[d] = document.createElement('canvas');
       cv.width = Math.round((R - L) * d); cv.height = Math.round((BOT - TOP) * d);

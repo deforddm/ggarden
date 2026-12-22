@@ -319,6 +319,25 @@
     for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) letGo(s[k]);
     T._spr = {};
   };
+  /* v1.203.1: a few cards paint their still parts once and copy them each
+     frame (the globe's map, the ocean layers, the galaxy sky, a mountain's
+     inside and the Sun model). Those pictures stayed in memory after the
+     card closed, about 16 MB between them on a phone. Now each is kept in
+     its card's store, which lets go of them when the card's drawing is
+     freed; they are painted again, just the same, the next time it opens */
+  var HELD = {}, HOOKED = {};
+  GG.cardStore = function (id) {
+    var s = HELD[id] || (HELD[id] = {});
+    if (!HOOKED[id] && GG.UI && GG.UI.whenFreed) {
+      HOOKED[id] = true;
+      var was = GG.UI.whenFreed[id];
+      GG.UI.whenFreed[id] = function () {
+        if (was) was();
+        for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) { letGo(s[k]); delete s[k]; }
+      };
+    }
+    return s;
+  };
   function hasSprite(s) {
     if (!s) return false;
     if (s.getContext) return true;

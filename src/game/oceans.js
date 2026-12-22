@@ -214,9 +214,8 @@
     land(c);
     c.restore();
   }
-  var LAYER = {};
   function layer(name, paint) {
-    var d = FV._dpr || 1, key = name + d;
+    var d = FV._dpr || 1, key = name + d, LAYER = GG.cardStore('screen-oceans');
     if (LAYER[key]) return LAYER[key];
     var cv = document.createElement('canvas');
     cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);

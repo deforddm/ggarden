@@ -253,13 +253,14 @@
   /* the inside is drawn once for each card, at twice the size, and then
      only faded in: about 20 times quicker on every frame of the run */
   function insideImg(v, C, P) {
-    var K = v && v._mnIn;
-    if (K && K.id === C.id) return K.cv;
+    var K = GG.cardStore('screen-mountains');
+    if (K.cv && K.id === C.id) return K.cv;
+    if (K.cv) { K.cv.width = K.cv.height = 1; }
     var cv = document.createElement('canvas'), x;
     cv.width = (R - L) * 2; cv.height = (BOT - TOP) * 2;
     x = cv.getContext('2d'); x.scale(2, 2); x.translate(-L, -TOP);
     inside(x, C, P, 1);
-    if (v) v._mnIn = { id: C.id, cv: cv };
+    K.id = C.id; K.cv = cv;
     return cv;
   }
   function yAt(P, x) {

@@ -295,7 +295,6 @@
   /* v1.193.1: the sea, the grid and every continent never change, so
      the map is painted once for each screen sharpness and copied each frame;
      only the lit continent and the Caspian Sea over it are drawn again */
-  var MAP = {};
   function paintMap(c) {
     var g = c.createLinearGradient(0, 0, 0, CH);
     g.addColorStop(0, '#2e4a5e'); g.addColorStop(1, '#1e3446');
@@ -313,7 +312,7 @@
     c.restore();
   }
   function scene(c, C, t, play) {
-    var d = CT._dpr || 1, cv = MAP[d];
+    var d = CT._dpr || 1, MAP = GG.cardStore('screen-continents'), cv = MAP[d];
     if (!cv) {
       cv = MAP[d] = document.createElement('canvas');
       cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);

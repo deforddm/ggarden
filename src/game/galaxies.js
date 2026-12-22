@@ -222,11 +222,10 @@
   }
   /* space: a dark sky with faint stars. v1.191.1: painted once (for each
      screen sharpness) and then copied, not drawn star by star each frame */
-  var SPACE = {};
   function space(c) {
-    var d = GX._dpr || 1, cv = SPACE[d];
+    var d = GX._dpr || 1, SPACE = GG.cardStore('screen-galaxies'), cv = SPACE['sky' + d];
     if (!cv) {
-      cv = SPACE[d] = document.createElement('canvas');
+      cv = SPACE['sky' + d] = document.createElement('canvas');
       cv.width = Math.round(400 * d); cv.height = Math.round(296 * d);
       var x = cv.getContext('2d'); x.scale(d, d); x.translate(-10, -40); paintSpace(x);
     }
@@ -345,9 +344,8 @@
   }
   /* v1.191.1: the key's three little galaxies never move, so each is
      painted once and copied: a spiral is about 460 stars */
-  var ICON = {};
   function iconImg(id) {
-    var d = GX._dpr || 1, k = id + d;
+    var d = GX._dpr || 1, k = id + d, ICON = GG.cardStore('screen-galaxies');
     if (ICON[k]) return ICON[k];
     var cv = document.createElement('canvas');
     cv.width = cv.height = Math.round(44 * d);
