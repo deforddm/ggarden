@@ -3541,6 +3541,19 @@ checks something happens.
   reworded to fit (all at or under 1.06 of the space), meaning kept. The
   continents card `rivers` is named "Danube and Rhine" so it fits in
   `topCards` once ticked.
+* **Solar or lunar eclipse? (v1.183.0)** - `src/game/eclipses.js`
+  (`GG.Eclipses`, on `GG.pickTable`, save key and card `eclipses`, ids
+  `ec-`): a model of the Sun, the Moon and Earth on wires in the garden's
+  110th table slot. Twelve cards, six each for a solar eclipse (the Moon
+  in the way, dark in the day, the corona, an annular ring, a crescent
+  Sun, eclipse glasses) and a lunar eclipse (Earth in the way, a red Moon,
+  only at full moon, seen from the night side, safe to watch, a few hours);
+  each day three, never all one answer. Two buttons. After answering, the
+  model shows that card's eclipse. Eight questions, one a day, and nine
+  facts in the notebook under Earth and space. Facts from NASA Space Place
+  ("Lunar eclipses and solar eclipses"), NASA Science ("Types of
+  eclipses") and NASA's March 2025 total lunar eclipse page (its general
+  parts). Test: `tests20520/eclipses.js` (outside the repo).
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

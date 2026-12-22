@@ -15,9 +15,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.182.1';
+  GG.VERSION = '1.183.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.183.0', title: 'Solar or lunar eclipse?',
+      lines: [
+        'A new table in the garden: a little model of the Sun, the Moon and Earth on wires.',
+        'Each day three cards come up, like the sky going dark in the middle of the day, a ring of Sun round the Moon, a coppery red Moon or special glasses. Say whether it is about a solar eclipse or a lunar eclipse, then watch the picture come alive and see why.'
+      ]
+    },
     {
       v: '1.182.1', title: 'Words that fit',
       lines: [
