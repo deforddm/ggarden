@@ -250,14 +250,14 @@
       var D = this.peek() || this.data(), L = D.log.slice(-10);
       c.setTransform(1, 0, 0, 1, 0, 0);
       rect(c, '#0d1440', 0, 0, W, H);
-      c.fillStyle = '#fff6cf'; c.font = '800 14px system-ui, sans-serif'; c.textAlign = 'left';
+      c.fillStyle = '#fff6cf'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'left';
       c.fillText('My Moon diary', 12, 20);
       var step = (W - 20) / 10;
       L.forEach(function (r, i) {
         var x = 10 + step * (i + 0.5), y = H / 2 + 6;
         drawMoon(c, x, y, Math.min(22, step * 0.38), r.e, true);
         var p = String(r.k).split('-');
-        c.fillStyle = '#b9c8f5'; c.font = '700 11px system-ui, sans-serif'; c.textAlign = 'center';
+        c.fillStyle = '#b9c8f5'; c.font = '700 15px system-ui, sans-serif'; c.textAlign = 'center';
         c.fillText((+p[2]) + '/' + (+p[1]), x, H - 8);
       });
       c.textAlign = 'left';

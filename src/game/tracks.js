@@ -375,7 +375,7 @@
       c.fillStyle = '#f6edcf'; nib(c, '#7b6440', 1.5);
       c.beginPath(); c.rect(x0 - 6, y0, len + 12, h); c.fill(); c.stroke();
       c.strokeStyle = '#3a2c18'; c.fillStyle = '#3a2c18';
-      c.font = '700 12px system-ui, sans-serif'; c.textAlign = 'center';
+      c.font = '700 15px system-ui, sans-serif'; c.textAlign = 'center';
       var step = ppi > 40 ? 0.25 : (ppi > 18 ? 0.5 : 1);
       for (var i = 0; i <= inches / step + 0.001; i++) {
         var v = i * step, x = x0 + v * ppi, whole = Math.abs(v - Math.round(v)) < 1e-6;
@@ -384,7 +384,10 @@
         sline(c, x, y0, x, y0 + tl);
         if (whole && (inches <= 6 || v % 2 === 0)) c.fillText(String(Math.round(v)), x, y0 + 23);
       }
-      c.font = '700 11px system-ui, sans-serif';
+      c.font = '700 15px system-ui, sans-serif';
+      /* (v1.220.1) a dark edge, so the word shows on pale mud and sand too */
+      c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(40,30,18,0.75)';
+      c.strokeText('inches', W / 2, y0 + h + 15);
       c.fillStyle = '#fff';
       c.fillText('inches', W / 2, y0 + h + 15);
       c.restore();

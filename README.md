@@ -4491,6 +4491,23 @@ checks something happens.
   Classification" and the FBI's "The Science of Fingerprints:
   Classification and Uses". Test: `tests21280/fingerprints.js` (outside
   the repo).
+* **Bigger words, part eight (v1.220.1)** - canvas words that carry
+  information and were drawn at 9 to 14 px are now 15 px (13 px for the
+  two-letter finds in the gall circles): the shadow stick's tape, angle,
+  stick and notebook (`shadowstick.js`), the bean jar's ruler
+  (`bean.js`), the footprint ruler and its word inches, now with a dark
+  edge (`tracks.js`), the ice pond's temperatures (`icepond.js`), the
+  owl pellet, lichen and gall close-ups (numbers, name pills grown to 22
+  px, circles grown to fit), the tree ring numbers (circles 10 px,
+  rows 14 px apart) and labels (`treerings.js`), the needles' roll
+  result and made big (`evergreens.js`), the seed tower's tape, flags
+  (rows 22 px apart), clock and height (`seedtower.js`), the Moon
+  diary's title and dates (`moondiary.js`), the winter plans' tags
+  (`winterplans.js`) and the trail camera's stamp (`trailcam.js`).
+  Before and after pictures from the old picture checks (tests132,
+  tests142, tests153 to tests166, tests174) compared by eye. Labels
+  printed on things in the pictures, like the salt pot and the
+  markers, are left as they are.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

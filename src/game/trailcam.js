@@ -549,7 +549,7 @@
       }
       /* the stamp along the bottom */
       rect(c, 'rgba(0,0,0,0.78)', 0, CH - BAR, CW, BAR);
-      c.fillStyle = '#fff'; c.font = '800 14px ui-monospace, Menlo, Consolas, monospace'; c.textBaseline = 'middle';
+      c.fillStyle = '#fff'; c.font = '800 15px ui-monospace, Menlo, Consolas, monospace'; c.textBaseline = 'middle';
       var dt = D.y ? D.y[2] + ' ' + MON[D.y[1] - 1] + ' ' + D.y[0] : '';
       c.textAlign = 'left'; c.fillText('TRAIL CAM 1', 12, CH - BAR / 2);
       c.textAlign = 'center'; c.fillText(dt, CW / 2, CH - BAR / 2);

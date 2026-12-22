@@ -392,7 +392,7 @@
       }
       /* rolling a needle between finger and thumb */
       if (v.rolled && k !== 'pine') this.rolling(c, k, v.roll);
-      c.fillStyle = 'rgba(40,50,40,0.55)'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'right';
+      c.fillStyle = 'rgba(40,50,40,0.55)'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'right';
       c.fillText('made big', CW - 14, CH - 14);
       c.textAlign = 'left';
     },
@@ -446,7 +446,7 @@
         nib(c, '#2b5a37', 2); c.strokeRect(-22, -5, 44, 10);
       }
       c.restore();
-      c.fillStyle = '#334'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'center';
+      c.fillStyle = '#334'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'center';
       c.fillText(k === 'spruce' ? 'It rolls!' : 'It won\u2019t roll', cx, cy + R + 16);
       c.textAlign = 'left';
     },

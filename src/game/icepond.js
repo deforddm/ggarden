@@ -527,7 +527,7 @@
       var th = g.createLinearGradient(0, ICE_Y1 + 18, 0, MUD_Y - 24);
       th.addColorStop(0, '#7fb3e0'); th.addColorStop(1, '#3a76b8');
       g.fillStyle = th; GG.roundRect(g, tx - 5, ICE_Y1 + 18, 10, MUD_Y - ICE_Y1 - 42, 5); g.fill();
-      g.fillStyle = '#ffffff'; g.font = '800 13px Nunito, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+      g.fillStyle = '#ffffff'; g.font = '800 15px Nunito, sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
       g.fillText('0\u00b0C', tx - 24, ICE_Y1 + 22);
       g.fillText('4\u00b0C', tx - 24, MUD_Y - 28);
     },

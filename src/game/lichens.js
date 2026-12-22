@@ -429,7 +429,7 @@
       c.stroke();
       for (i = 0; i < P.list.length; i++) this.lichen(c, P.list[i]);
       /* the numbers, and a ring round the one she is on */
-      cfont(c, '900 13px system-ui, sans-serif');
+      cfont(c, '900 15px system-ui, sans-serif');
       for (i = 0; i < P.list.length; i++) {
         var l = P.list[i];
         if ((v.stage === 'sort' || v.stage === 'told') && i === v.cur) {
@@ -439,20 +439,20 @@
         var nx = l.x - l.r - 6, ny = l.y - l.r * 0.7 - 6;
         if (nx < 14) nx = 14;
         if (ny < 14) ny = 14;
-        c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(nx, ny, 11, 0, TAU); c.fill();
+        c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(nx, ny, 12, 0, TAU); c.fill();
         c.fillStyle = '#fff'; c.fillText(String(i + 1), nx, ny + 0.5);
         var ans = v.answers[i];
         if (ans && (i < v.cur || v.stage === 'told' || v.stage === 'done')) {
           var lab = FORMS[ans].name;
-          c.font = '800 12px system-ui, sans-serif';
+          c.font = '800 15px system-ui, sans-serif';
           var tw = c.measureText(lab).width + 14, ly = Math.min(CH - 14, l.y + l.r * 0.75 + 14);
-          c.fillStyle = 'rgba(30,40,60,0.82)'; GG.roundRect(c, l.x - tw / 2, ly - 10, tw, 20, 9); c.fill();
+          c.fillStyle = 'rgba(30,40,60,0.82)'; GG.roundRect(c, l.x - tw / 2, ly - 11, tw, 22, 10); c.fill();
           c.fillStyle = '#fff'; c.fillText(lab, l.x, ly + 0.5);
-          c.font = '900 13px system-ui, sans-serif';
+          c.font = '900 15px system-ui, sans-serif';
         }
       }
       c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-      c.fillStyle = 'rgba(255,255,255,0.75)'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'right';
+      c.fillStyle = 'rgba(255,255,255,0.75)'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'right';
       c.fillText('made big', CW - 14, 22);
       c.textAlign = 'left';
     },

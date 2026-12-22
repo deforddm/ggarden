@@ -385,7 +385,7 @@
       var tY = GY + 14;
       rect(c, '#f4d64a', SX - 6, tY, TAPE * PXM + 12, 26);
       nib(c, '#c9a830', 1); c.strokeRect(SX - 6, tY, TAPE * PXM + 12, 26);
-      c.fillStyle = '#3a2e14'; c.font = '800 13px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.fillStyle = '#3a2e14'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       for (var i = 0; i <= TAPE * 10; i++) {
         var x = this.xOf(i / 10);
         c.fillRect(x - 0.6, tY, 1.2, i % 10 === 0 ? 14 : (i % 5 === 0 ? 10 : 6));
@@ -396,10 +396,10 @@
       rect(c, '#8a5a32', SX - 4, top, 8, PXM);
       rect(c, '#b07a46', SX - 4, top, 3, PXM);
       c.fillStyle = '#d23a32'; c.beginPath(); c.arc(SX, top, 6, 0, TAU); c.fill();
-      c.fillStyle = '#3a2e14'; c.textAlign = 'left'; c.font = '800 13px system-ui, sans-serif';
+      c.fillStyle = '#3a2e14'; c.textAlign = 'left'; c.font = '800 15px system-ui, sans-serif';
       c.fillText('1 m', SX + 10, top + PXM / 2);
       /* south and north */
-      c.font = '900 14px system-ui, sans-serif'; c.fillStyle = 'rgba(40,40,40,0.7)';
+      c.font = '900 15px system-ui, sans-serif'; c.fillStyle = 'rgba(40,40,40,0.7)';
       c.textAlign = 'left'; c.fillText('\u2190 south', 8, GY - 8);
       c.textAlign = 'right'; c.fillText(v.stage === 'mark' || v.stage === 'dir' ? '? \u2192' : 'north \u2192', CW - 8, GY - 8);
       /* her pin */
@@ -414,7 +414,7 @@
         /* the Sun's height, where its light meets the ground */
         nib(c, 'rgba(200,120,20,0.9)', 2);
         c.beginPath(); c.arc(tipX, GY, 64, Math.PI + 0.02, Math.PI + alt, false); c.stroke();
-        c.fillStyle = '#a0560e'; c.font = '800 13px system-ui, sans-serif'; c.textAlign = 'right';
+        c.fillStyle = '#a0560e'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'right';
         c.fillText(Math.round(T.alt) + "\u00b0", tipX - 68, GY - 8);
       }
       c.textAlign = 'left'; c.textBaseline = 'alphabetic';
@@ -431,13 +431,13 @@
       for (var m = 0; m <= mx; m++) {
         var gy = base - (base - top) * m / mx;
         sline(c, 40, gy, W - 10, gy);
-        c.fillStyle = 'rgba(60,50,30,0.7)'; c.font = '700 12px system-ui, sans-serif'; c.textAlign = 'right';
+        c.fillStyle = 'rgba(60,50,30,0.7)'; c.font = '700 15px system-ui, sans-serif'; c.textAlign = 'right';
         c.fillText(m + ' m', 34, gy + 4);
       }
       L.forEach(function (r, i) {
         var x = 52 + i * (bw + 8), h = (base - top) * Math.min(mx, r.cm / 100) / mx;
         rect(c, '#6b7d8c', x, base - h, bw, h);
-        c.fillStyle = '#3a2e14'; c.font = '700 11px system-ui, sans-serif'; c.textAlign = 'center';
+        c.fillStyle = '#3a2e14'; c.font = '700 15px system-ui, sans-serif'; c.textAlign = 'center';
         var p = String(r.k).split('-');
         c.fillText((+p[2]) + '/' + (+p[1]), x + bw / 2, base + 14);
         c.fillText(metres(r.cm / 100), x + bw / 2, base - h - 4);

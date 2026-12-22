@@ -539,7 +539,7 @@
       var step = [1, 2, 5, 10, 20, 50, 100].filter(function (n) { return n * s >= 46; })[0] || 100;
       var tY = GY + 12;
       rect(c, '#f4d64a', TX, tY, CW - TX, 22);
-      c.fillStyle = '#3a2e14'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.fillStyle = '#3a2e14'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       for (var m = 0; TX + m * s <= CW + 1; m += step) {
         var x = TX + m * s;
         c.fillRect(x - 0.6, tY, 1.2, 9);
@@ -550,20 +550,20 @@
       /* the flags where seeds landed in this wind, nearest first, each
          label on the lowest row where it does not touch the one before */
       var ms = v.marks[v.wind].slice().sort(function (a, b) { return a.d - b.d; }), rows = [];
-      c.font = '800 11px system-ui, sans-serif'; c.textAlign = 'center';
+      c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'center';
       for (i = 0; i < ms.length; i++) {
         var mk = ms[i], mS = BY_ID[mk.id], fx = TX + mk.d * s;
         if (v.stage === 'fly' && mk.id === v.seed) continue;
         var lw = c.measureText(mS.name).width + 8, row = 0;
         while (rows[row] != null && rows[row] > fx - lw / 2 - 2) row++;
         rows[row] = fx + lw / 2;
-        var fh = 26 + row * 18;
+        var fh = 26 + row * 22;
         nib(c, '#4a3a20', 1.5);
         sline(c, fx, GY + 2, fx, GY - fh);
         c.fillStyle = mS.col;
         pen(c, fx, GY - fh); c.lineTo(fx + 12, GY - fh + 4); c.lineTo(fx, GY - fh + 8); shut(c);
         c.fillStyle = 'rgba(255,255,255,0.88)';
-        c.fillRect(fx - lw / 2, GY - fh - 17, lw, 14);
+        c.fillRect(fx - lw / 2, GY - fh - 20, lw, 18);
         c.fillStyle = '#3a2e14'; c.fillText(mS.name, fx, GY - fh - 6);
       }
       /* the seed in the air, and its path */
@@ -579,10 +579,10 @@
       if (v.stage === 'animal' && an) showSeed = this.drawAnimal(c, S, px, GY, an.t);
       if (showSeed) this.drawSeed(c, S.id, px, py, tt, v.stage === 'fly');
       /* the clock while it falls */
-      c.textAlign = 'left'; c.fillStyle = 'rgba(30,40,50,0.8)'; c.font = '900 14px system-ui, sans-serif';
+      c.textAlign = 'left'; c.fillStyle = 'rgba(30,40,50,0.8)'; c.font = '900 15px system-ui, sans-serif';
       c.fillText(w.name + ' \u2192', 10, 20);
       if (v.stage === 'fly' && S.vt) {
-        c.font = '800 13px system-ui, sans-serif';
+        c.font = '800 15px system-ui, sans-serif';
         c.fillText('In the air: ' + Math.floor(v.sim) + ' s' + (v.k > 1.4 ? '   (shown ' + Math.round(v.k) + '\u00d7 faster)' : ''), 10, 38);
       }
       c.textAlign = 'left';
@@ -626,9 +626,9 @@
       }
       /* the height, beside it */
       if (h > 60) {
-        c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'left';
+        c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'left';
         var lx = x + wb / 2 + 6, ly = gy - h * 0.45;
-        rect(c, 'rgba(255,255,255,0.8)', lx - 3, ly - 12, 38, 16);
+        rect(c, 'rgba(255,255,255,0.8)', lx - 3, ly - 15, 44, 20);
         c.fillStyle = 'rgba(40,30,15,0.85)'; c.fillText('10 m', lx, ly);
       }
     },

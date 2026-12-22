@@ -367,7 +367,7 @@
       }
       rect(c, BARK_C, SX1, SY - 3, BARK, SH + 6);
       rect(c, '#7a4a24', SX0 - 2, SY, 3, SH);
-      c.font = '800 12px system-ui, sans-serif'; c.textBaseline = 'alphabetic';
+      c.font = '800 15px system-ui, sans-serif'; c.textBaseline = 'alphabetic';
       c.fillStyle = 'rgba(255,255,255,0.92)'; c.textAlign = 'left'; c.fillText('middle', SX0 - 4, SY + SH + 18);
       c.textAlign = 'right'; c.fillText('bark', SX1 + BARK, SY + SH + 18);
       /* her numbers on the dark lines, counting from the middle */
@@ -376,15 +376,15 @@
       for (k = 0; k < R.n; k++) {
         if (!v.marks[k]) continue;
         num++;
-        var mx = this.lineX(R, k) - 2, my = SY - 14 - (num % 2) * 12;
+        var mx = this.lineX(R, k) - 2, my = SY - 15 - (num % 2) * 14;
         nib(c, '#fff', 1.5);
-        sline(c, mx, my + 7, mx, SY);
-        c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(mx, my, 8.5, 0, TAU); c.fill();
-        c.fillStyle = '#fff'; c.font = '900 10px system-ui, sans-serif'; c.fillText(String(num), mx, my + 3.5);
+        sline(c, mx, my + 8, mx, SY);
+        c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(mx, my, 10, 0, TAU); c.fill();
+        c.fillStyle = '#fff'; c.font = '900 13px system-ui, sans-serif'; c.fillText(String(num), mx, my + 4.5);
       }
       if (v.hardPick >= 0 && v.stage === 'done') {
         var hx = (this.lineX(R, v.hardPick) + (v.hardPick ? this.lineX(R, v.hardPick - 1) : SX0)) / 2;
-        c.fillStyle = '#d23a32'; c.font = '900 13px system-ui, sans-serif';
+        c.fillStyle = '#d23a32'; c.font = '900 15px system-ui, sans-serif';
         c.fillText('hard year', Math.max(SX0 + 30, Math.min(SX1 - 20, hx)), SY + SH + 18);
       }
       c.textAlign = 'left';

@@ -25,9 +25,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.220.0';
+  GG.VERSION = '1.220.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.220.1', title: 'Bigger words, part eight',
+      lines: [
+        'Some close-up pictures in the garden still had small words, hard to read on a phone: the shadow stick\u2019s tape and notebook, the ruler by the bean\u2019s roots, the footprint ruler, the ice pond\u2019s temperatures and the Moon diary\u2019s dates.',
+        'So did the names under the owl pellet\u2019s skulls and the lichens, the gall finds, the tree ring numbers, the needles that roll, the seed tower\u2019s distances and flags, the winter plans and the trail camera\u2019s stamp. All of these words are bigger now, with their boxes and circles made to fit.',
+        'And the word inches under the footprint ruler has a dark edge, so it shows on pale mud and sand too.'
+      ]
+    },
     {
       v: '1.220.0', title: 'Arch, loop or whorl?',
       lines: [

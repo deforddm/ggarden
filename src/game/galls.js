@@ -549,21 +549,21 @@
         c.save(); c.globalAlpha = k; this.gall(c, G0, 300, 205, R, true); c.restore();
       } else this.gall(c, G0, 300, 205, R, showOpen);
       /* the five galls along the top: done ones show what was found */
-      cfont(c, '900 12px system-ui, sans-serif');
+      cfont(c, '900 15px system-ui, sans-serif');
       for (i = 0; i < COUNT; i++) {
         var gx = 44 + i * 46, gy = 30, on = i === cur && v.stage !== 'done';
         c.fillStyle = on ? '#f2b72e' : 'rgba(255,255,255,0.75)';
-        c.beginPath(); c.arc(gx, gy, 17, 0, TAU); c.fill();
+        c.beginPath(); c.arc(gx, gy, 19, 0, TAU); c.fill();
         c.fillStyle = '#8c6a42';
-        c.beginPath(); c.arc(gx, gy, 11, 0, TAU); c.fill();
+        c.beginPath(); c.arc(gx, gy, 14, 0, TAU); c.fill();
         var f = v.seen[i];
         c.fillStyle = '#fff';
-        if (f && f !== 'fly') c.font = '900 10px system-ui, sans-serif';
+        if (f && f !== 'fly') c.font = '900 13px system-ui, sans-serif';
         c.fillText(f ? { fly: '\u2713', woodpecker: 'Wp', chickadee: 'Ch', wasp: 'Wa', beetle: 'Be' }[f] : String(i + 1), gx, gy + 0.5);
-        c.font = '900 12px system-ui, sans-serif';
+        c.font = '900 15px system-ui, sans-serif';
       }
       c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-      c.fillStyle = 'rgba(60,50,30,0.6)'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'right';
+      c.fillStyle = 'rgba(60,50,30,0.6)'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'right';
       c.fillText('made big', CW - 14, 22);
       c.textAlign = 'left';
     },

@@ -481,7 +481,7 @@
           c.fillStyle = PLANS[pl].col;
           GG.roundRect(c, cx - 88, 12, 176, 34, 10); c.fill();
           icon(c, pl, cx - 64, 29, 22);
-          c.fillStyle = '#fff'; c.font = '900 14px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+          c.fillStyle = '#fff'; c.font = '900 15px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
           c.fillText(PLANS[pl].tag, cx - 44, 29);
           c.textBaseline = 'alphabetic';
           var j = 0;

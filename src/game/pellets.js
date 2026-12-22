@@ -496,28 +496,28 @@
       }
       /* the skulls' numbers, once she has counted, and the one she is on */
       if (v.stage !== 'tease' && v.stage !== 'count') {
-        cfont(c, '900 13px system-ui, sans-serif');
+        cfont(c, '900 15px system-ui, sans-serif');
         for (i = 0; i < P.skulls.length; i++) {
           var s = P.skulls[i];
           if ((v.stage === 'who' || v.stage === 'told') && i === v.cur) {
             nib(c, '#f2b72e', 4);
             c.beginPath(); c.ellipse(s.x, s.y, 54, 40, 0, 0, TAU); c.stroke();
           }
-          c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(s.x - 42, s.y - 30, 11, 0, TAU); c.fill();
+          c.fillStyle = '#2e6bd1'; c.beginPath(); c.arc(s.x - 42, s.y - 30, 12, 0, TAU); c.fill();
           c.fillStyle = '#fff'; c.fillText(String(i + 1), s.x - 42, s.y - 29.5);
           var ans = v.answers[i];
           if (ans && (i < v.cur || v.stage === 'told' || v.stage === 'done')) {
             var lab = KINDS[ans].name;
-            c.font = '800 12px system-ui, sans-serif';
+            c.font = '800 15px system-ui, sans-serif';
             var tw = c.measureText(lab).width + 14;
-            c.fillStyle = 'rgba(30,40,60,0.82)'; GG.roundRect(c, s.x - tw / 2, s.y + 30, tw, 20, 9); c.fill();
-            c.fillStyle = '#fff'; c.fillText(lab, s.x, s.y + 40.5);
-            c.font = '900 13px system-ui, sans-serif';
+            c.fillStyle = 'rgba(30,40,60,0.82)'; GG.roundRect(c, s.x - tw / 2, s.y + 30, tw, 22, 10); c.fill();
+            c.fillStyle = '#fff'; c.fillText(lab, s.x, s.y + 41.5);
+            c.font = '900 15px system-ui, sans-serif';
           }
         }
         c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       }
-      c.fillStyle = 'rgba(60,50,30,0.6)'; c.font = '800 12px system-ui, sans-serif'; c.textAlign = 'right';
+      c.fillStyle = 'rgba(60,50,30,0.6)'; c.font = '800 15px system-ui, sans-serif'; c.textAlign = 'right';
       c.fillText('made big', CW - 34, CH - 34);
       c.textAlign = 'left';
     },

@@ -575,7 +575,7 @@
       if (!turned && s >= 2) {
         var rx = Hx + 46, ry = Hy;
         rect(c, 'rgba(250,236,170,0.95)', rx, ry - 6, 26, 7 * CM + 12);
-        nib(c, '#6a5a30', 1); c.fillStyle = '#4a4024'; c.font = 'bold 13px Nunito, sans-serif'; c.textAlign = 'left';
+        nib(c, '#6a5a30', 1); c.fillStyle = '#4a4024'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'left';
         for (var m = 0; m <= 14; m++) {
           var yy = ry + m * CM / 2, L = m % 2 ? 6 : 12;
           sline(c, rx, yy, rx + L, yy);
