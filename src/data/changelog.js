@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.232.1';
+  GG.VERSION = '1.233.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.233.0', title: 'Pentagon, hexagon or octagon?',
+      lines: [
+        'A new polygon board stands east of the house. A polygon is a flat shape with straight sides, named by how many it has: a pentagon has five, a hexagon six and an octagon eight.',
+        'Each day three of twelve shapes come up, from home plate and a school sign to a honeycomb cell, a pencil, a stop sign and an umbrella seen from above. Say which polygon each is, and watch its sides counted one by one on the board.'
+      ]
+    },
     {
       v: '1.232.1', title: 'A smaller game, part forty-five',
       lines: [

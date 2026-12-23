@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Pentagon, hexagon or octagon? (v1.233)** - a polygon board
+  (`src/game/polygons.js`, `GG.Polygons`, slot 160): twelve everyday
+  shapes, three a day, and she says which polygon each is. Then the board
+  draws it (`ngon`) and counts its sides, lighting each in gold with its
+  number. From OpenStax Contemporary Mathematics, 10.4 Polygons, and the
+  US sign shapes (the octagon only for stop signs, the pentagon for school
+  signs). Its facts are in the notebook under Shapes and numbers.
 * **A smaller game, part forty-five (v1.232.1)** - `GG.dr.scene` (util.js)
   makes the whole card picture of nine of the newest boards (symmetry,
   bird feet, mammal babies, angles, solids, line pairs, fractions,
