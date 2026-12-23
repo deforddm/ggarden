@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.234.1';
+  GG.VERSION = '1.235.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.235.0', title: 'Bar chart, line graph or pie chart?',
+      lines: [
+        'A new charts board stands east of the house. A chart shows numbers as a picture. A bar chart compares groups, a line graph shows a change over time, and a pie chart shows the parts of a whole.',
+        'Each day three of twelve cards come up, from four friends\u2019 heights and a bookcase to a warm day, a growing sunflower, a whole day and a bag of marbles. Say which chart suits each, and watch the board draw it.'
+      ]
+    },
     {
       v: '1.234.1', title: 'A smoother title',
       lines: [

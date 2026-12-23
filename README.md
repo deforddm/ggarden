@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Bar chart, line graph or pie chart? (v1.235)** - a charts board
+  (`src/game/charts.js`, `GG.Charts`, slot 162): twelve things to show
+  with numbers, three a day, and she says which chart suits each. Then
+  the board draws it: four bars growing side by side, a gold line running
+  left to right, or a circle filling with slices that make 100%. From
+  OpenStax Contemporary Mathematics, 8.2 Visualizing Data, and the NCES
+  Kids' Zone guide to when to use each graph. Its facts are in the
+  notebook under Shapes and numbers.
 * **A smoother title (v1.234.1)** - `gridRing` (util.js), which lays out
   each ring of spots round the house that the far tables look in, was
   the slowest part of the title's warming moments (up to 11 ms for the
