@@ -243,14 +243,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { len: 'how long it is', mass: 'how heavy it is', vol: 'how much it holds' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#e0e8e4', true);
-    GG.dr.backdrop(c, '#f2f6f4', '#e2ebe6');
-    GG.dr.still(c, 'screen-measures', 'thing', C.id, MS._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: the three tools */
   function icon(c, id, x, y) {
@@ -276,5 +268,5 @@
       c.fillStyle = '#e8c070'; c.fillRect(-15, -42, 30, 7);
       c.fillStyle = 'rgba(110,180,240,0.9)'; c.fillRect(-6, -30, 12, 10);
       c.strokeStyle = '#e8f0f4'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-8, -33); c.lineTo(-7, -20); c.lineTo(7, -20); c.lineTo(8, -33); c.stroke();
-    }], draw: ['ms-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['ms-stage', GG.dr.scene(MS, 'screen-measures', BG, '#e0e8e4', '#f2f6f4', '#e2ebe6', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

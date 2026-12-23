@@ -359,14 +359,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { bilat: 'one line of symmetry', radial: 'lines all round the middle', none: 'no line of symmetry' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, '#1e3040', '#e0e8f0', true);
-    GG.dr.backdrop(c, '#eef2f6', '#e0e6ee');
-    GG.dr.still(c, 'screen-symmetry', 'thing', C.id, SY._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: a butterfly with one line, a sea star with five, a lumpy sponge */
   function icon(c, id, x, y) {
@@ -402,5 +394,5 @@
       c.beginPath(); c.ellipse(-5, -26, 5, 4, 0.5, 0, Math.PI * 2); c.ellipse(5, -26, 5, 4, -0.5, 0, Math.PI * 2); c.fill();
       c.strokeStyle = '#ffd84a'; c.lineWidth = 1.5; c.setLineDash([3, 2]);
       c.beginPath(); c.moveTo(0, -45); c.lineTo(0, -17); c.stroke(); c.setLineDash([]);
-    }], draw: ['ym-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['ym-stage', GG.dr.scene(SY, 'screen-symmetry', '#1e3040', '#e0e8f0', '#eef2f6', '#e0e6ee', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

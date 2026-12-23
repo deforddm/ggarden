@@ -238,14 +238,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { acute: 'less than 90\u00b0', right: 'exactly 90\u00b0', obtuse: 'between 90\u00b0 and 180\u00b0' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#e2e8f0', true);
-    GG.dr.backdrop(c, '#eef2f6', '#dfe6ee');
-    GG.dr.still(c, 'screen-angles', 'thing', C.id, AN._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: a small acute, right and obtuse angle */
   function icon(c, id, x, y) {
@@ -274,5 +266,5 @@
       c.lineCap = 'round';
       c.strokeStyle = '#ffd84a'; c.lineWidth = 2; c.beginPath(); c.arc(-10, -22, 9, 0, -Math.PI / 3, true); c.stroke();
       c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-10, -22); c.lineTo(12, -22); c.moveTo(-10, -22); c.lineTo(2, -42); c.stroke();
-    }], draw: ['an-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['an-stage', GG.dr.scene(AN, 'screen-angles', BG, '#e2e8f0', '#eef2f6', '#dfe6ee', paintThing, board, label, SAY, true), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

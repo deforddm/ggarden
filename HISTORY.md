@@ -1,6 +1,26 @@
 # Guin's Garden: the history
 
-What each version before 1.229 brought, as the game's What's new card said it at the time. From 1.229 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.231 brought, as the game's What's new card said it at the time. From 1.231 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.230.1: A smaller game, part forty-four
+
+- Inside the game’s words, about 1,700 letters like the curly apostrophe and the degree sign were written out as six-character codes. The one-file copy of the game now writes each one as the letter itself.
+- Every word reads exactly as before, and the one-file copy is about 8,600 characters shorter, room for more new tables.
+
+## 1.230.0: Half, third or quarter?
+
+- A new fractions board stands north of the house. A fraction shows part of a whole cut into equal parts: cut into two, each part is a half; into three, a third; into four, a quarter.
+- Each day three of twelve things come up, from a folded sheet of paper and a domino to a traffic light, a window and three clocks. Say what fraction the lit part is, and watch a circle cut into that many equal slices, with its fraction written beside it.
+
+## 1.229.1: A tidier notebook, part four
+
+- The triangle, angle, shapes and lines boards had their pages in the notebook under Forces and magnets, though they are about shapes, not forces. Now they have a topic of their own: Shapes and numbers.
+- And the What’s new card now keeps only the names of versions 1.225 and 1.226, so the game is a little smaller.
+
+## 1.229.0: Parallel, perpendicular or slanting?
+
+- A new lines board stands north of the house. Parallel lines never meet. Perpendicular lines cross at a right angle, 90°. Slanting lines cross too, but not at a right angle.
+- Each day three of twelve things come up, from railway rails and lined paper to a window, the letter T, open scissors and two streets that cross at a slant. Say which kind of pair each is, and watch its lines drawn on the board: a gap that stays the same, a little square for a right angle, or the sizes of the angles where they cross.
 
 ## 1.228.1: Smoother picture cards
 

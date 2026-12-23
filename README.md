@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smaller game, part forty-five (v1.232.1)** - `GG.dr.scene` (util.js)
+  makes the whole card picture of nine of the newest boards (symmetry,
+  bird feet, mammal babies, angles, solids, line pairs, fractions,
+  measures, moves), which each wrote out the same seven lines: frame,
+  backdrop, the thing on the left painted once, the board, the late label.
+  What's new keeps only the names of 1.229 and 1.230; their words are in
+  `HISTORY.md`.
 * **Slide, turn or flip? (v1.232)** - a moves board
   (`src/game/transforms.js`, `GG.Transforms`, slot 159): twelve everyday
   moves, three a day, and she says which: a translation, a rotation or a

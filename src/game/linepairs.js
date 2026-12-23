@@ -266,14 +266,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { par: 'they never meet', perp: 'they cross at 90\u00b0', slant: 'they cross at a slant' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#e0eaee', true);
-    GG.dr.backdrop(c, '#f0f6f8', '#dfe9ee');
-    GG.dr.still(c, 'screen-linepairs', 'thing', C.id, LP._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: the three pairs */
   function icon(c, id, x, y) {
@@ -299,5 +291,5 @@
       c.strokeStyle = '#e8f2f8'; c.lineWidth = 2;
       c.beginPath(); c.moveTo(-14, -40); c.lineTo(-2, -40); c.moveTo(-14, -33); c.lineTo(-2, -33);
       c.moveTo(2, -26); c.lineTo(14, -26); c.moveTo(8, -42); c.lineTo(8, -20); c.stroke();
-    }], draw: ['ln-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['ln-stage', GG.dr.scene(LP, 'screen-linepairs', BG, '#e0eaee', '#f0f6f8', '#dfe9ee', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

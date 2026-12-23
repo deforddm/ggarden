@@ -386,14 +386,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { egg: 'hatches from an egg', pouch: 'grows in a pouch', womb: 'grows inside its mother' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#ece2ee', true);
-    GG.dr.backdrop(c, '#f4eef4', '#e6dce8');
-    GG.dr.still(c, 'screen-mammalbabies', 'thing', C.id, MB._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: an egg, a pouch, a baby inside */
   function icon(c, id, x, y) {
@@ -419,5 +411,5 @@
       c.fillStyle = '#f0e2c0'; c.beginPath(); c.ellipse(-7, -31, 6, 8, 0, 0, TAU); c.fill();
       c.fillStyle = '#9a6a48'; c.beginPath(); c.ellipse(8, -29, 7, 6, 0, 0, TAU); c.fill();
       c.fillStyle = '#4a3020'; c.beginPath(); c.ellipse(8, -31, 4.5, 2, 0, 0, TAU); c.fill();
-    }], draw: ['mb-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['mb-stage', GG.dr.scene(MB, 'screen-mammalbabies', BG, '#ece2ee', '#f4eef4', '#e6dce8', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

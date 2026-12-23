@@ -1092,6 +1092,23 @@
       if (w === undefined) lab(c, a, x, y); else lab(c, a, x, y, w);
       c.restore();
     },
+    /* v1.232.1: the whole picture of a card at the newer boards, which
+       nine of them wrote out line for line: the frame and its backdrop
+       (bg, rim, top, bot), the thing on the left painted once (paint is
+       given the card's id, or the card itself with whole true), the board
+       on the right from 0.4 s into the answer (board gets how far along it
+       is, 0 to 1, and the time), and the label under the picture (lab, its
+       words in say, by kind). T is the table, key its screen */
+    scene: function (T, key, bg, rim, top, bot, paint, board, lab, say, whole) {
+      return function (c, C, t, play) {
+        GG.dr.frame(c, bg, rim, true);
+        GG.dr.backdrop(c, top, bot);
+        GG.dr.still(c, key, 'thing', C.id, T._dpr || 1, 18, 54, 184, 248, function (e2) { paint(e2, whole ? C : C.id); });
+        board(c, C, play ? GG.dr.clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
+        if (play) GG.dr.lateLabel(c, lab, t, say[C.k], 110, 318);
+        c.restore();
+      };
+    },
     /* v1.211.1: a still picture painted once and copied each frame. Nine
        cards did this each in their own way. id is the card's store (let go
        when the card closes), slot names the picture, key says which one it

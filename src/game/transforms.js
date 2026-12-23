@@ -292,14 +292,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SHORT = { slide: 'a slide', turn: 'a turn', flip: 'a flip' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#e0e4ec', true);
-    GG.dr.backdrop(c, '#f2f4f8', '#e2e6ee');
-    GG.dr.still(c, 'screen-transforms', 'thing', C.id, TF._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SHORT[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {
@@ -325,5 +317,5 @@
       c.strokeStyle = GOLD; c.lineWidth = 1; c.beginPath(); c.moveTo(0, -44); c.lineTo(0, -18); c.stroke();
       c.fillStyle = '#a0e070'; c.fillRect(-12, -40, 4, 18); c.fillRect(-12, -40, 9, 4); c.fillRect(-12, -33, 7, 3);
       c.fillRect(8, -40, 4, 18); c.fillRect(3, -40, 9, 4); c.fillRect(5, -33, 7, 3);
-    }], draw: ['tf-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['tf-stage', GG.dr.scene(TF, 'screen-transforms', BG, '#e0e4ec', '#f2f4f8', '#e2e6ee', paintThing, board, label, SHORT), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

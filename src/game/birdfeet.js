@@ -337,14 +337,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { perch: 'toes that grip and lock', swim: 'feet that paddle', walk: 'spreads its weight' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, '#26301f', '#e4ecdc', true);
-    GG.dr.backdrop(c, '#eef4e8', '#e0e8d8');
-    GG.dr.still(c, 'screen-birdfeet', 'thing', C.id, BF._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: a perching foot on a twig, a webbed foot, a long-toed foot */
   function icon(c, id, x, y) {
@@ -376,5 +368,5 @@
       c.beginPath(); c.moveTo(-14, -26); c.lineTo(14, -26); c.stroke();
       c.strokeStyle = '#e8963a'; c.lineWidth = 2;
       c.beginPath(); c.moveTo(0, -33); c.lineTo(-7, -42); c.moveTo(0, -33); c.lineTo(0, -44); c.moveTo(0, -33); c.lineTo(7, -42); c.moveTo(0, -33); c.lineTo(0, -24); c.stroke();
-    }], draw: ['bf-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['bf-stage', GG.dr.scene(BF, 'screen-birdfeet', '#26301f', '#e4ecdc', '#eef4e8', '#e0e8d8', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

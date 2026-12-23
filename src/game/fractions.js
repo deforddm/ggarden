@@ -217,14 +217,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { half: 'one of two equal parts', third: 'one of three equal parts', quarter: 'one of four equal parts' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#e4e0ee', true);
-    GG.dr.backdrop(c, '#f4f2f8', '#e6e2ee');
-    GG.dr.still(c, 'screen-fractions', 'thing', C.id, FN._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: the three pies */
   function icon(c, id, x, y) {
@@ -250,5 +242,5 @@
       c.fillStyle = 'rgba(210,200,240,0.6)'; c.beginPath(); c.arc(0, -31, 11, 0, TAU); c.fill();
       c.fillStyle = GOLD; c.beginPath(); c.moveTo(0, -31); c.arc(0, -31, 11, -Math.PI / 2, 0); c.closePath(); c.fill();
       c.strokeStyle = '#f4f0fa'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-11, -31); c.lineTo(11, -31); c.moveTo(0, -42); c.lineTo(0, -20); c.stroke();
-    }], draw: ['fn-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['fn-stage', GG.dr.scene(FN, 'screen-fractions', BG, '#e4e0ee', '#f4f2f8', '#e6e2ee', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});

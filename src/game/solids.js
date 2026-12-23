@@ -257,14 +257,6 @@
 
   /* draws a card's picture; t is the time into the run (0 before) */
   var SAY = { sphere: 'curved all over', cyl: 'two circle ends', cone: 'a circle and a point' };
-  function scene(c, C, t, play) {
-    GG.dr.frame(c, BG, '#e4e4f0', true);
-    GG.dr.backdrop(c, '#f0f0f8', '#e2e2ee');
-    GG.dr.still(c, 'screen-solids', 'thing', C.id, SO._dpr || 1, 18, 54, 184, 248, function (e2) { paintThing(e2, C.id); });
-    board(c, C, play ? clamp((t - 0.4) / 2.2, 0, 1) : 0, t);
-    if (play) GG.dr.lateLabel(c, label, t, SAY[C.k], 110, 318);
-    c.restore();
-  }
 
   /* the key at the side: the three shapes */
   function icon(c, id, x, y) {
@@ -290,5 +282,5 @@
       c.fillStyle = '#e8803a'; c.beginPath(); c.arc(-10, -26, 5, 0, TAU); c.fill();
       c.fillStyle = '#6aa8f0'; c.fillRect(-3, -34, 7, 12);
       c.fillStyle = '#ffd84a'; c.beginPath(); c.moveTo(11, -38); c.lineTo(16, -22); c.lineTo(6, -22); c.closePath(); c.fill();
-    }], draw: ['so-stage', scene, effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+    }], draw: ['so-stage', GG.dr.scene(SO, 'screen-solids', BG, '#e4e4f0', '#f0f0f8', '#e2e2ee', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
 })(window.GG = window.GG || {});
