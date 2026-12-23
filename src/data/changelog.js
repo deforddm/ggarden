@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.231.0';
+  GG.VERSION = '1.231.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.231.1', title: 'A smoother start',
+      lines: [
+        'When you go into the garden, the tables work out where they stand, one each moment. The cabbage colour test was the slowest of all: it is the first to look round the house the tables\u2019 way, so it checked about 2,400 spots there in one go, and the garden could stop for a moment. Now those spots are worked out a little at a time while the 18 tables before it find their places, so its own look takes about a quarter of the time.',
+        'Every table stands exactly where it did. And the What\u2019s new card now keeps only the names of versions 1.227 and 1.228, so the game is a little smaller.'
+      ]
+    },
     {
       v: '1.231.0', title: 'Length, mass or volume?',
       lines: [
@@ -68,36 +75,12 @@
         'A new lines board stands north of the house. Parallel lines never meet. Perpendicular lines cross at a right angle, 90\u00b0. Slanting lines cross too, but not at a right angle.',
         'Each day three of twelve things come up, from railway rails and lined paper to a window, the letter T, open scissors and two streets that cross at a slant. Say which kind of pair each is, and watch its lines drawn on the board: a gap that stays the same, a little square for a right angle, or the sizes of the angles where they cross.'
       ]
-    },
-    {
-      v: '1.228.1', title: 'Smoother picture cards',
-      lines: [
-        'The cards at the root box, the star chart and the plant groups table drew more slowly than any others. The lawn cards at the root box were slowest of all, so their soil is now painted once, each tuft\u2019s roots are drawn together, and once the roots have grown the whole picture is kept still. Their roots look a little paler where they cross.',
-        'The galaxy stars are now drawn in a few steps of brightness instead of one by one, and the Milky Way band is painted once. Five plant group cards paint their sky, ground and anything that never moves just once. Everything else looks just as before.'
-      ]
-    },
-    {
-      v: '1.228.0', title: 'Sphere, cylinder or cone?',
-      lines: [
-        'A new shapes board stands north-east of the house. A sphere is curved all over, like a ball. A cylinder has a circle at each end, like a drum. A cone has one circle and a point, like a party hat.',
-        'Each day three of twelve things come up, from a basketball, a globe and a marble to a candle, an AA battery, a wizard\u2019s hat and a sharpened pencil. Say which shape each is, and watch the shape itself grow on the board and tip, so its flat circles and its point light up.'
-      ]
-    },
-    {
-      v: '1.227.1', title: 'A smaller game, part forty-three',
-      lines: [
-        'Ten of the first tables wrote out the same note about your days of tries, and several the same lines to close a card or to tell when its picture is still. Now they share one copy of each.',
-        'Everything works just as before, and the What\u2019s new card now keeps only the names of versions 1.223 and 1.224. The one-file copy of the game is about 3 KB smaller.'
-      ]
-    },
-    {
-      v: '1.227.0', title: 'Acute, right or obtuse?',
-      lines: [
-        'A new angle board stands in the garden. A right angle is exactly 90\u00b0, like the corner of a square. An acute angle is less than that, and an obtuse angle is between 90\u00b0 and 180\u00b0.',
-        'Each day three of twelve angles come up: the hands of a clock, a corner of a yield sign, a set square, a plus sign, a quarter turn, the corners of an octagon and a hexagon, and two angles only 1\u00b0 either side of a right angle. Say which kind each is, and watch a protractor measure it.'
-      ]
     }
   ].concat([
+    '1.228.1 Smoother picture cards',
+    '1.228.0 Sphere, cylinder or cone?',
+    '1.227.1 A smaller game, part forty-three',
+    '1.227.0 Acute, right or obtuse?',
     '1.226.1 Bigger words, part ten',
     '1.226.0 Monotreme, marsupial or placental?',
     '1.225.1 A smaller game, part forty-two',

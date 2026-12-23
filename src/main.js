@@ -1876,10 +1876,10 @@
        if she goes into the garden after only a moment or two, these are
        there at once instead of none. The rest are still worked out after
        the far spots, in order, so each stands exactly where it would have. */
-    function () {
+    function (W) {
       var E = GG.prefindEarly ? GG.prefindEarly() : 0;
       if (!GG.prefindStations || (GG._prefound | 0) >= E) return false;
-      GG.prefindStations();
+      findThenLate(W, 2);
       return (GG._prefound | 0) < E;
     },
     /* v1.140.1: and now the furthest spots too, a few ms a moment */
@@ -1897,10 +1897,12 @@
 
   /* v1.231.0: one place worked out, and then, if that took under 4 ms, a
      few ms of the far spots only the newest tables look through (util.js,
-     GG.warmLate) */
-  function findThenLate(W) {
+     GG.warmLate); (v1.231.1) or, while the older tables (up to the soak
+     test) look, which = 2, the spots round the house the cabbage test is
+     the first to look through */
+  function findThenLate(W, which) {
     var t0 = performance.now(), more = GG.prefindStations();
-    if (more && GG.warmLate && performance.now() - t0 < 4) GG.warmLate(W, 3);
+    if (more && GG.warmLate && performance.now() - t0 < 4) GG.warmLate(W, 3, which);
     return more;
   }
 
@@ -2017,7 +2019,7 @@
       var warming = !_warmedHere && GG.warmSpots && GG.World;
       if (early || !warming || (++_farWait > 600 && ++_findT >= 4)) {
         _findT = 0;
-        if (early || warming) GG.prefindStations(); else findThenLate(GG.World);
+        if (warming && !early) GG.prefindStations(); else findThenLate(GG.World, early ? 2 : 1);
         if (GG.readyPrefound) GG.readyPrefound();
       } else if (!GG.warmSpots(GG.World, 400, 4)) _warmedHere = true;
     } else if (!paused && scene === 'world' && _spare && !_mapReady && GG.World) {

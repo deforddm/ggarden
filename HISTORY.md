@@ -1,6 +1,26 @@
 # Guin's Garden: the history
 
-What each version before 1.227 brought, as the game's What's new card said it at the time. From 1.227 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.229 brought, as the game's What's new card said it at the time. From 1.229 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.228.1: Smoother picture cards
+
+- The cards at the root box, the star chart and the plant groups table drew more slowly than any others. The lawn cards at the root box were slowest of all, so their soil is now painted once, each tuft’s roots are drawn together, and once the roots have grown the whole picture is kept still. Their roots look a little paler where they cross.
+- The galaxy stars are now drawn in a few steps of brightness instead of one by one, and the Milky Way band is painted once. Five plant group cards paint their sky, ground and anything that never moves just once. Everything else looks just as before.
+
+## 1.228.0: Sphere, cylinder or cone?
+
+- A new shapes board stands north-east of the house. A sphere is curved all over, like a ball. A cylinder has a circle at each end, like a drum. A cone has one circle and a point, like a party hat.
+- Each day three of twelve things come up, from a basketball, a globe and a marble to a candle, an AA battery, a wizard’s hat and a sharpened pencil. Say which shape each is, and watch the shape itself grow on the board and tip, so its flat circles and its point light up.
+
+## 1.227.1: A smaller game, part forty-three
+
+- Ten of the first tables wrote out the same note about your days of tries, and several the same lines to close a card or to tell when its picture is still. Now they share one copy of each.
+- Everything works just as before, and the What’s new card now keeps only the names of versions 1.223 and 1.224. The one-file copy of the game is about 3 KB smaller.
+
+## 1.227.0: Acute, right or obtuse?
+
+- A new angle board stands in the garden. A right angle is exactly 90°, like the corner of a square. An acute angle is less than that, and an obtuse angle is between 90° and 180°.
+- Each day three of twelve angles come up: the hands of a clock, a corner of a yield sign, a set square, a plus sign, a quarter turn, the corners of an octagon and a hexagon, and two angles only 1° either side of a right angle. Say which kind each is, and watch a protractor measure it.
 
 ## 1.226.1: Bigger words, part ten
 

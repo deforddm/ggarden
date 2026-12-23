@@ -462,7 +462,7 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll)
+  var WARM_JOBS = ['ring', 'outer', 'ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll); (v1.231.1) and ring and outer first, only for GG.warmLate (LATE[2])
   /* v1.157.1: and farW5a, the farther ring again with the badlands, the
      desert, the savanna, the tundra and the mountains allowed too, where the
      newest tables (from the weather station on) stand. Those used to work
@@ -521,13 +521,20 @@
      after each quick look of the tables before it (GG.warmLate, main.js),
      in frames that had time to spare: by its turn they are all answered.
      Every answer, and so every place, is the very one it was */
-  var LATE7 = { farW7b: 1, farW7c: 1 };
-  GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, false); };
-  GG.warmLate = function (W, ms) { return warmRun(W, 400, ms, true); };
+  /* v1.231.1: and the same for the cabbage colour test, the first table to
+     look for its place round the house the tables' way (it and the twelve
+     after it, which all look before the far spots are worked out): its
+     look answered about 2,400 spots of the ring round the house and laid
+     out the ring beyond, about 22 ms in all. Those spots (ring) and that
+     ring (outer, made in a moment of its own) are now worked out a few ms
+     at a time after the quick looks of the 18 tables before it (LATE[2]) */
+  var LATE = { 1: { farW7b: 1, farW7c: 1 }, 2: { ring: 1, outer: 1 } };
+  GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, 0); };
+  GG.warmLate = function (W, ms, which) { return warmRun(W, 400, ms, which || 1); };
   function warmRun(W, n, ms, late) {
     var H = W && W.HOUSE;
     if (!H || !W.props) return false;
-    var KN = GG.spotSharedLists(W), st = late ? KN._warmL || (KN._warmL = { job: 0, i: -1 }) : KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0, quick = 0, tn = 0, bv;
+    var KN = GG.spotSharedLists(W), sk = late ? '_warmL' + late : '_warm', st = KN[sk] || (KN[sk] = { job: 0, i: -1 }), done = 0, quick = 0, tn = 0, bv;
     var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
     var gbv = function () { return bv; };
     while (st.job < WARM_JOBS.length) {
@@ -539,21 +546,22 @@
          took about a second of the title, and in the garden every table
          from the soak test on waited for it. Every answer, and so every
          place, is the very one it was */
-      if (late ? !LATE7[kind] || GG.spotAll < 7 : seven && (GG.spotAll < 7 || kind !== 'farW7a')) { st.job++; st.i = -1; continue; }
+      var near = kind === 'ring' || kind === 'outer', ringy = kind === 'ring' || kind === 'ringW';
+      if (late ? !LATE[late][kind] || (seven && GG.spotAll < 7) : near || (seven && (GG.spotAll < 7 || kind !== 'farW7a'))) { st.job++; st.i = -1; continue; }
       var L = KN[kind] || (KN[kind] = []), still = null;
       var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
          made in a moment of their own, before its first answers */
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
-      var R = seven ? ring7(kind) : kind === 'ringW' ? GG.houseRing() : kind === 'outerW' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
+      var R = seven ? ring7(kind) : ringy ? GG.houseRing() : kind === 'outerW' || kind === 'outer' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
       var okb = seven ? TB_OKB7 : five || six ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
       if (!hadRing) { st.ring = st.job; return true; }
-      if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, kind === 'farW2' || far ? 2 : true, okb); return true; }
-      var lo = 0, hi = R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;
-      if (kind === 'ringW') { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
+      if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, near ? undefined : kind === 'farW2' || far ? 2 : true, okb); return true; }
+      var lo = 0, hi = kind === 'outer' ? 0 : R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;   // (outer: only its ring, laid out ahead)
+      if (ringy) { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
       if (st.i < lo) st.i = lo;
-      var RB = kind === 'ringW' ? GG.ringBioKnown(W) : null;
+      var RB = ringy ? GG.ringBioKnown(W) : null;
       for (; st.i < hi; st.i++) {
         var k = st.i;
         if (L[k] !== undefined) continue;
@@ -563,7 +571,7 @@
         if (w >= cap) return true;
         if (now && w >= tn) { tn = w + (five || seven ? 40 : 160); if (w && now() - t0 > ms) return true; }
         var x, y;
-        if (kind === 'ringW') { x = H.x + R[k][1]; y = H.y + R[k][2]; }
+        if (ringy) { x = H.x + R[k][1]; y = H.y + R[k][2]; }
         else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; }
         /* (v1.146.1) a spot past the edge of the world is ruled out in no
            time, so it does not count towards this moment's share */
@@ -583,10 +591,10 @@
           if (v) { L[k] = v; quick++; continue; }
           if (v === null) { bv = W.biomeAt(x, y); if (TB_OKB4[bv]) { L[k] = null; quick++; continue; } }
         }
-        if (bv === undefined) bv = kind === 'ringW' ? GG.ringBiome(W, k) : W.biomeAt(x, y);
+        if (bv === undefined) bv = ringy ? GG.ringBiome(W, k) : W.biomeAt(x, y);
         if (!OKB[bv]) { L[k] = null; quick++; continue; }
         done++;
-        if (!still) still = kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, okb) : GG.spotStillFn(W, true);
+        if (!still) still = near ? GG.spotStillFn(W) : kind === 'farW2' ? GG.spotStillFn(W, 2) : far ? GG.spotStillFn(W, 2, okb) : GG.spotStillFn(W, true);
         L[k] = still(x, y, gbv);
       }
       st.job++; st.i = -1;

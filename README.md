@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smoother start (v1.231.1)** - the cabbage colour test is the first
+  table to look for its place with `GG.tableSpot` (it and the twelve after
+  it, to the magnet table, use the plain lists `ring` and `outer`, before
+  the far spots are worked out). Its look answered about 2,400 spots of
+  `ring` and laid out `GG.outerRing()`, 22 to 25 ms with a real clock.
+  `GG.warmLate(W, ms, 2)` (util.js, `LATE[2]`) now answers `ring` and lays
+  out that ring in a moment of its own, a few ms after each quick look of
+  the 18 tables before it (`findThenLate(W, 2)`, main.js, on the title and
+  in the garden); its look is about 5 ms. What's new keeps only the names
+  of 1.227 and 1.228; their words are in `HISTORY.md`.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a
