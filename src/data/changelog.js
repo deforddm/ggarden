@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.236.1';
+  GG.VERSION = '1.237.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.237.0', title: 'Prime, square or neither?',
+      lines: [
+        'A new numbers board stands near the house. A prime number has only two factors, 1 and itself. A square number is a whole number times itself. Other numbers, like 6 or 12, are neither.',
+        'Each day three of twelve cards come up, from a pair of socks and the days of a week to a chessboard, a century, a spider\u2019s legs and a year\u2019s months. Say which kind each number is, and watch its tiles laid out: in one long row, in a square, or in a rectangle.'
+      ]
+    },
     {
       v: '1.236.1', title: 'Room for more tables',
       lines: [

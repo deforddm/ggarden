@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Prime, square or neither? (v1.237)** - a numbers board
+  (`src/game/primes.js`, `GG.Primes`, slot 164, all 8): twelve numbers of
+  everyday things, three a day, and she says whether each is prime, square
+  or neither. Then that many gold tiles are laid out in rows (each card's
+  `r` and `c`): one long row for a prime, a square for a square number, a
+  rectangle for the rest. From OpenStax Prealgebra, 2.4 Find Multiples and
+  Factors, and Lumen Learning's page on modelling squares. Its facts are in
+  the notebook under Shapes and numbers.
 * **Room for more tables (v1.236.1)** - `GG.tableSpot` (util.js) has an
   all 8: by the hundred and sixty-sixth table every spot of all 7 was
   taken but a few at the edges of the world, so a table with all 8 keeps
