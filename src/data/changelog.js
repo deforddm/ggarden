@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.235.0';
+  GG.VERSION = '1.235.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.235.1', title: 'A smoother title, part two',
+      lines: [
+        'While the title shows, the game works out far spots for the tables a few milliseconds at a time, and looks at the clock now and then to know when to stop. Out in the widest rings it used to look only after every 32 spots, and a run of slow ones could carry a moment on to about 7 milliseconds.',
+        'Now it looks after every 8 spots everywhere, so each moment stops close to its time, and every answer, and every table’s place, is just as before. And the What’s new card now keeps only the names of versions 1.233.0 and 1.233.1.'
+      ]
+    },
     {
       v: '1.235.0', title: 'Bar chart, line graph or pie chart?',
       lines: [
@@ -53,22 +60,10 @@
         'A new measuring jobs board stands east of the house. Different jobs need different measures. The perimeter is the distance all the way round, the area is the surface something covers, and the volume is the space inside it.',
         'Each day three of twelve jobs come up, from a garden fence and a picture frame to a new carpet, a lawn, a sandpit and a removal van. Say what each job needs, and watch the board trace round a rectangle, cover it in squares or fill a box with cubes.'
       ]
-    },
-    {
-      v: '1.233.1', title: 'A smaller game, part forty-six',
-      lines: [
-        'Seven of the newest boards painted the dark board on the right of their cards with the same few lines. Now they share one copy, and every card looks just as before.',
-        'And the What\u2019s new card now keeps only the names of versions 1.231.0 and 1.231.1, and lists the versions from 1.200 on, which is all that a garden from the last few weeks needs. The game is about 16 KB smaller, with room for more new tables.'
-      ]
-    },
-    {
-      v: '1.233.0', title: 'Pentagon, hexagon or octagon?',
-      lines: [
-        'A new polygon board stands east of the house. A polygon is a flat shape with straight sides, named by how many it has: a pentagon has five, a hexagon six and an octagon eight.',
-        'Each day three of twelve shapes come up, from home plate and a school sign to a honeycomb cell, a pencil, a stop sign and an umbrella seen from above. Say which polygon each is, and watch its sides counted one by one on the board.'
-      ]
     }
   ].concat([
+    '1.233.1 A smaller game, part forty-six',
+    '1.233.0 Pentagon, hexagon or octagon?',
     '1.232.1 A smaller game, part forty-five',
     '1.232.0 Slide, turn or flip?',
     '1.231.1 A smoother start',

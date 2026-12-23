@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.233 brought, as the game's What's new card said it at the time. From 1.233 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.234 brought, as the game's What's new card said it at the time. From 1.234 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.233.1: A smaller game, part forty-six
+
+- Seven of the newest boards painted the dark board on the right of their cards with the same few lines. Now they share one copy, and every card looks just as before.
+- And the What’s new card now keeps only the names of versions 1.231.0 and 1.231.1, and lists the versions from 1.200 on, which is all that a garden from the last few weeks needs. The game is about 16 KB smaller, with room for more new tables.
+
+## 1.233.0: Pentagon, hexagon or octagon?
+
+- A new polygon board stands east of the house. A polygon is a flat shape with straight sides, named by how many it has: a pentagon has five, a hexagon six and an octagon eight.
+- Each day three of twelve shapes come up, from home plate and a school sign to a honeycomb cell, a pencil, a stop sign and an umbrella seen from above. Say which polygon each is, and watch its sides counted one by one on the board.
 
 ## 1.232.1: A smaller game, part forty-five
 

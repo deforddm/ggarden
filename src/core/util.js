@@ -569,7 +569,7 @@
         /* the share used: five for a whole answer, one for a quick look */
         var w = done * 5 + quick;
         if (w >= cap) return true;
-        if (now && w >= tn) { tn = w + (five || seven ? 40 : 160); if (w && now() - t0 > ms) return true; }
+        if (now && w >= tn) { tn = w + 40; if (w && now() - t0 > ms) return true; }   // (v1.235.1) every 8 whole answers, as the farthest rings were: a whole answer far out can take a tenth of a millisecond or more, and 32 of them ran a moment well past its time
         var x, y;
         if (ringy) { x = H.x + R[k][1]; y = H.y + R[k][2]; }
         else { x = H.x + R.dx[k]; y = H.y + R.dy[k]; }

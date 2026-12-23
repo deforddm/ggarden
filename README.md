@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smoother title, part two (v1.235.1)** - `warmRun` (util.js) looks
+  at the clock every 40 shares of its moment (8 whole answers or 40 quick
+  looks) for every list, as it already did for pass 5 and pass 7; the
+  nearer far lists (to `farW4`) looked only every 160, so a run of slow
+  whole answers out there could carry a moment on to about 7 ms. Every
+  answer is the same. What's new keeps only the names of 1.233.0 and
+  1.233.1; their words are in `HISTORY.md`.
 * **Bar chart, line graph or pie chart? (v1.235)** - a charts board
   (`src/game/charts.js`, `GG.Charts`, slot 162): twelve things to show
   with numbers, three a day, and she says which chart suits each. Then
