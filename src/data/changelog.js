@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.231.1';
+  GG.VERSION = '1.232.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.232.0', title: 'Slide, turn or flip?',
+      lines: [
+        'A new moves board stands east of the house. A shape can move in three ways and keep its size and shape. A translation slides it along, a rotation turns it about a point, and a reflection flips it over a line, like a mirror.',
+        'Each day three of twelve moves come up, from a sliding door, a lift and a chess rook to a clock hand, a windmill, a still lake and a pair of boots. Say which move each is, and watch a letter F make that move on the board.'
+      ]
+    },
     {
       v: '1.231.1', title: 'A smoother start',
       lines: [

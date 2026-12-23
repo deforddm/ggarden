@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Slide, turn or flip? (v1.232)** - a moves board
+  (`src/game/transforms.js`, `GG.Transforms`, slot 159): twelve everyday
+  moves, three a day, and she says which: a translation, a rotation or a
+  reflection. Then the board makes that move with a letter F (`letterF`),
+  which looks different every way round: it slides along a dashed line,
+  turns a quarter turn about a gold point, or flips over a dashed mirror
+  line. From OpenStax Contemporary Mathematics, 10.5 Tessellations. Its
+  facts are in the notebook under Shapes and numbers.
 * **A smoother start (v1.231.1)** - the cabbage colour test is the first
   table to look for its place with `GG.tableSpot` (it and the twelve after
   it, to the magnet table, use the plain lists `ring` and `outer`, before
