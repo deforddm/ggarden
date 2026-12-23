@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smoother title (v1.234.1)** - `gridRing` (util.js), which lays out
+  each ring of spots round the house that the far tables look in, was
+  the slowest part of the title's warming moments (up to 11 ms for the
+  4400 to 5400 px ring). Each column of the grid now runs only between
+  the ring's inner and outer edge, puts -dy before +dy (so each handful
+  the same distance squared out starts nearly in order), and `Math.hypot`,
+  which looks only at the size of each offset, is worked out once for the
+  four spots (+-dx, +-dy) that share it: the widest rings in about half
+  the time, every spot in the very same order. What's new keeps only the names of 1.232.0 and
+  1.232.1; their words are in `HISTORY.md`.
 * **Perimeter, area or volume? (v1.234)** - a measuring jobs board
   (`src/game/areas.js`, `GG.Areas`, slot 161): twelve everyday jobs,
   three a day, and she says what each needs to know: the perimeter, the

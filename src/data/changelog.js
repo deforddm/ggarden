@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.234.0';
+  GG.VERSION = '1.234.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.234.1', title: 'A smoother title',
+      lines: [
+        'While the title shows, the game works out ahead where the far tables can stand, a few milliseconds at a time. The slowest of those moments were the ones that lay out each wide ring of spots round the house, up to 11 milliseconds, long enough for the picture to skip.',
+        'Now the widest rings are laid out in about half the time, with every spot in the very same order, so every table stands exactly where it did. And the What\u2019s new card now keeps only the names of versions 1.232.0 and 1.232.1.'
+      ]
+    },
     {
       v: '1.234.0', title: 'Perimeter, area or volume?',
       lines: [
@@ -53,22 +60,10 @@
         'A new polygon board stands east of the house. A polygon is a flat shape with straight sides, named by how many it has: a pentagon has five, a hexagon six and an octagon eight.',
         'Each day three of twelve shapes come up, from home plate and a school sign to a honeycomb cell, a pencil, a stop sign and an umbrella seen from above. Say which polygon each is, and watch its sides counted one by one on the board.'
       ]
-    },
-    {
-      v: '1.232.1', title: 'A smaller game, part forty-five',
-      lines: [
-        'Nine of the newest boards drew their cards with the same seven lines: the frame, the thing on the left, the board on the right and the label under the picture. Now they share one copy, and every card looks just as before.',
-        'And the What\u2019s new card now keeps only the names of versions 1.229 and 1.230, so the game is a little smaller, with room for more new tables.'
-      ]
-    },
-    {
-      v: '1.232.0', title: 'Slide, turn or flip?',
-      lines: [
-        'A new moves board stands east of the house. A shape can move in three ways and keep its size and shape. A translation slides it along, a rotation turns it about a point, and a reflection flips it over a line, like a mirror.',
-        'Each day three of twelve moves come up, from a sliding door, a lift and a chess rook to a clock hand, a windmill, a still lake and a pair of boots. Say which move each is, and watch a letter F make that move on the board.'
-      ]
     }
   ].concat([
+    '1.232.1 A smaller game, part forty-five',
+    '1.232.0 Slide, turn or flip?',
     '1.231.1 A smoother start',
     '1.231.0 Length, mass or volume?',
     '1.230.1 A smaller game, part forty-four',

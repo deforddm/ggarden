@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.232 brought, as the game's What's new card said it at the time. From 1.232 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.233 brought, as the game's What's new card said it at the time. From 1.233 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.232.1: A smaller game, part forty-five
+
+- Nine of the newest boards drew their cards with the same seven lines: the frame, the thing on the left, the board on the right and the label under the picture. Now they share one copy, and every card looks just as before.
+- And the What’s new card now keeps only the names of versions 1.229 and 1.230, so the game is a little smaller, with room for more new tables.
+
+## 1.232.0: Slide, turn or flip?
+
+- A new moves board stands east of the house. A shape can move in three ways and keep its size and shape. A translation slides it along, a rotation turns it about a point, and a reflection flips it over a line, like a mirror.
+- Each day three of twelve moves come up, from a sliding door, a lift and a chess rook to a clock hand, a windmill, a still lake and a pair of boots. Say which move each is, and watch a letter F make that move on the board.
 
 ## 1.231.1: A smoother start
 

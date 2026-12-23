@@ -1787,29 +1787,40 @@
      being made, one after another */
   function gridRing(r0, r1) {
     var a0 = r0 / 20, a1 = r1 / 20, s0 = Math.floor(a0 * a0), s1 = Math.floor(a1 * a1), top = Math.floor(a1), cnt = new Int32Array(s1 - s0 + 2), a, b, i, k, n = 0;
+    /* (v1.234.1) each column only between the ring's inner and outer edge */
+    var B0 = new Int32Array(2 * top + 1), B1 = new Int32Array(2 * top + 1);
     for (a = -top; a <= top; a++) {
-      for (b = -top; b <= top; b++) {
-        var q = a * a + b * b;
-        if (q > s0 && q <= s1) { cnt[q - s0]++; n++; }
-      }
+      var o = s1 - a * a, hi = Math.floor(Math.sqrt(o)), lo = 0, u = s0 - a * a;
+      while ((hi + 1) * (hi + 1) <= o) hi++;
+      while (hi * hi > o) hi--;
+      if (u >= 0) { lo = Math.floor(Math.sqrt(u)); while (lo * lo <= u) lo++; while (lo > 0 && (lo - 1) * (lo - 1) > u) lo--; }
+      B0[a + top] = lo; B1[a + top] = hi;
+      for (b = lo; b <= hi; b++) { var q = a * a + b * b; cnt[q - s0] += b ? 2 : 1; n += b ? 2 : 1; }
     }
     for (i = 0, k = 0; i < cnt.length; i++) { var c = cnt[i]; cnt[i] = k; k += c; }
-    var X = new Int16Array(n), Y = new Int16Array(n), S = new Int32Array(n), Hy = new Float64Array(16);
+    var X = new Int16Array(n), Y = new Int16Array(n), S = new Int32Array(n), Hy = new Float64Array(16), T1 = top + 1, M = new Float64Array(T1 * T1), E = new Int32Array(n);
     for (a = -top; a <= top; a++) {
-      for (b = -top; b <= top; b++) {
+      var l2 = B0[a + top], h2 = B1[a + top];
+      for (b = l2; b <= h2; b++) {
         var q2 = a * a + b * b;
-        if (q2 > s0 && q2 <= s1) { k = cnt[q2 - s0]++; X[k] = a * 20; Y[k] = b * 20; S[k] = q2; }
+        var e = (a < 0 ? -a : a) * T1 + b;
+        if (b) { k = cnt[q2 - s0]++; X[k] = a * 20; Y[k] = -b * 20; S[k] = q2; E[k] = e; }
+        k = cnt[q2 - s0]++; X[k] = a * 20; Y[k] = b * 20; S[k] = q2; E[k] = e;
       }
     }
     /* spots the same distance squared apart are put in just the order the
        old sort gave them, by Math.hypot (which can differ in its last
-       place between them), then dx, then dy */
+       place between them), then dx, then dy; each column puts -dy before
+       +dy, so a handful starts nearly in order */
     for (i = 0; i < n;) {
       var j = i + 1;
       while (j < n && S[j] === S[i]) j++;
       if (j - i > 1) {
         if (j - i > Hy.length) Hy = new Float64Array(j - i);
-        for (k = i; k < j; k++) Hy[k - i] = Math.hypot(X[k], Y[k]);
+        /* (v1.234.1) Math.hypot looks only at each offset's size, so the
+           four spots (+-dx, +-dy) share one answer, worked out once (E is
+           each spot's place in M) */
+        for (k = i; k < j; k++) { var f = E[k]; Hy[k - i] = M[f] || (M[f] = Math.hypot(X[k], Y[k])); }
         for (k = i + 1; k < j; k++) {
           var h = Hy[k - i], x = X[k], y = Y[k], m = k - 1;
           while (m >= i && (Hy[m - i] > h || (Hy[m - i] === h && (X[m] > x || (X[m] === x && Y[m] > y))))) { Hy[m + 1 - i] = Hy[m - i]; X[m + 1] = X[m]; Y[m + 1] = Y[m]; m--; }
