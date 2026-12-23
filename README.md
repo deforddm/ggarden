@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Perimeter, area or volume? (v1.234)** - a measuring jobs board
+  (`src/game/areas.js`, `GG.Areas`, slot 161): twelve everyday jobs,
+  three a day, and she says what each needs to know: the perimeter, the
+  area or the volume. Then the board shows it on a 5 by 3 rectangle: a
+  gold line traces round it (16 units), squares cover it (15 square
+  units), or cubes fill a 2 by 2 by 2 box (8 cubic units). From OpenStax
+  Prealgebra, 9.4 and 9.6, and Lumen Learning's page on linear, square
+  and cubic measure. Its facts are in the notebook under Shapes and
+  numbers.
 * **A smaller game, part forty-six (v1.233.1)** - `GG.dr.signs` (util.js)
   paints the dark board on the right of seven of the newest boards
   (mammal babies, solids, line pairs, fractions, measures, moves,

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.233.1';
+  GG.VERSION = '1.234.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.234.0', title: 'Perimeter, area or volume?',
+      lines: [
+        'A new measuring jobs board stands east of the house. Different jobs need different measures. The perimeter is the distance all the way round, the area is the surface something covers, and the volume is the space inside it.',
+        'Each day three of twelve jobs come up, from a garden fence and a picture frame to a new carpet, a lawn, a sandpit and a removal van. Say what each job needs, and watch the board trace round a rectangle, cover it in squares or fill a box with cubes.'
+      ]
+    },
     {
       v: '1.233.1', title: 'A smaller game, part forty-six',
       lines: [
