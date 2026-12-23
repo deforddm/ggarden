@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.236.0';
+  GG.VERSION = '1.236.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.236.1', title: 'Room for more tables',
+      lines: [
+        'Every new table finds its own place, clear of the tables before it. After the chances board, only two more places were left, far out at the edges of the world.',
+        'Now the newest tables may stand a little closer to the others, and look first in the rings nearest the house: there is room for about 26 more, the first of them only a short walk away. The chances board takes the first of these places, just west of the house. Every other table stands exactly where it did, and the What’s new card now keeps only the names of versions 1.234.0 and 1.234.1.'
+      ]
+    },
     {
       v: '1.236.0', title: 'Certain, possible or impossible?',
       lines: [
@@ -53,22 +60,10 @@
         'A new charts board stands east of the house. A chart shows numbers as a picture. A bar chart compares groups, a line graph shows a change over time, and a pie chart shows the parts of a whole.',
         'Each day three of twelve cards come up, from four friends\u2019 heights and a bookcase to a warm day, a growing sunflower, a whole day and a bag of marbles. Say which chart suits each, and watch the board draw it.'
       ]
-    },
-    {
-      v: '1.234.1', title: 'A smoother title',
-      lines: [
-        'While the title shows, the game works out ahead where the far tables can stand, a few milliseconds at a time. The slowest of those moments were the ones that lay out each wide ring of spots round the house, up to 11 milliseconds, long enough for the picture to skip.',
-        'Now the widest rings are laid out in about half the time, with every spot in the very same order, so every table stands exactly where it did. And the What\u2019s new card now keeps only the names of versions 1.232.0 and 1.232.1.'
-      ]
-    },
-    {
-      v: '1.234.0', title: 'Perimeter, area or volume?',
-      lines: [
-        'A new measuring jobs board stands east of the house. Different jobs need different measures. The perimeter is the distance all the way round, the area is the surface something covers, and the volume is the space inside it.',
-        'Each day three of twelve jobs come up, from a garden fence and a picture frame to a new carpet, a lawn, a sandpit and a removal van. Say what each job needs, and watch the board trace round a rectangle, cover it in squares or fill a box with cubes.'
-      ]
     }
   ].concat([
+    '1.234.1 A smoother title',
+    '1.234.0 Perimeter, area or volume?',
     '1.233.1 A smaller game, part forty-six',
     '1.233.0 Pentagon, hexagon or octagon?',
     '1.232.1 A smaller game, part forty-five',

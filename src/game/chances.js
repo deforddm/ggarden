@@ -206,7 +206,7 @@
     run: 'Watch its chance shown\u2026', more: 'And a question about probability:',
     at: 'the chances board'
   });
-  GG.tableBase(PR, { label: ['CHANCES', 'chances board'], prompt: ['Tap to find out about certain, possible and impossible', 'Tap to look at today\u2019s chances cards'], spot: [163, 1180, -300, 7, true, 2], key: 'chances', pre: 'pv', hint: 'Near here there is a chances board. Is each one certain, possible or impossible?', wait: WAIT, qs: QS, cw: CW, ch: CH,
+  GG.tableBase(PR, { label: ['CHANCES', 'chances board'], prompt: ['Tap to find out about certain, possible and impossible', 'Tap to look at today\u2019s chances cards'], spot: [163, 1180, -300, 8, true, 2], key: 'chances', pre: 'pv', hint: 'Near here there is a chances board. Is each one certain, possible or impossible?', wait: WAIT, qs: QS, cw: CW, ch: CH,
     /* a board with a gold dice face, on a stand. Painted once */
     sprite: [50, 54, function (c) {
       GG.dr.stand(c);

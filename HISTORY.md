@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.234 brought, as the game's What's new card said it at the time. From 1.234 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.235 brought, as the game's What's new card said it at the time. From 1.235 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.234.1: A smoother title
+
+- While the title shows, the game works out ahead where the far tables can stand, a few milliseconds at a time. The slowest of those moments were the ones that lay out each wide ring of spots round the house, up to 11 milliseconds, long enough for the picture to skip.
+- Now the widest rings are laid out in about half the time, with every spot in the very same order, so every table stands exactly where it did. And the What’s new card now keeps only the names of versions 1.232.0 and 1.232.1.
+
+## 1.234.0: Perimeter, area or volume?
+
+- A new measuring jobs board stands east of the house. Different jobs need different measures. The perimeter is the distance all the way round, the area is the surface something covers, and the volume is the space inside it.
+- Each day three of twelve jobs come up, from a garden fence and a picture frame to a new carpet, a lawn, a sandpit and a removal van. Say what each job needs, and watch the board trace round a rectangle, cover it in squares or fill a box with cubes.
 
 ## 1.233.1: A smaller game, part forty-six
 

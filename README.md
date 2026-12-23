@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Room for more tables (v1.236.1)** - `GG.tableSpot` (util.js) has an
+  all 8: by the hundred and sixty-sixth table every spot of all 7 was
+  taken but a few at the edges of the world, so a table with all 8 keeps
+  only three quarters of the usual room from the tables before it
+  (`near8`) and looks again at the six rings from 1100 px out (the same
+  `farW7a` to `farW7f` answers), nearest first, straight after the ring
+  round the house and before passes 2 to 7. About 26 more tables fit, the
+  first at 1,100 to 1,500 px; each look about 1 ms. The tables before it
+  pass 7 and never look here, so every place is the same. The chances
+  board (v1.236) uses it and moves from 3000,-280 to -1140,-60. What's new
+  keeps only the names of 1.234.0 and 1.234.1; their words are in
+  `HISTORY.md`.
 * **Certain, possible or impossible? (v1.236)** - a chances board
   (`src/game/chances.js`, `GG.Chances`, slot 163): twelve things that
   might or might not happen, three a day, and she says whether each is

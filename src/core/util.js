@@ -715,6 +715,38 @@
       if (un) { found = { x: H.x + cand[k][1], y: H.y + cand[k][2] }; under = un; }
     }
     AT[RK] = found ? k - 1 : Math.max(k, from(RK));
+    /* (v1.236.1) all 8: by the hundred and sixty-sixth table every spot of
+       all 7 is taken but a few far out at the edges of the world. So the
+       newest tables may stand a little closer to the tables before them
+       (three quarters of the room the others keep), and look again at the
+       six rings from 1100 px out, nearest first, on the ground all 7
+       allows, before any of the farther passes: most find room nearer the
+       house again. Every spot keeps the answer all 7 gave it (the same
+       lists), only the room kept from the other tables is less. The tables
+       before this pass 7 and never look here, so they stay just where they
+       were */
+    if (!found && all >= 8 && wide) {
+      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'], near8 = others.slice();
+      for (var j8 = o0; j8 < o1; j8++) near8[j8] = [others[j8][0], others[j8][1], others[j8][2] * 0.75];
+      for (var r8 = 0; r8 < R8.length && !found; r8++) {
+        var nm8 = R8[r8], RG8 = ring7(nm8), L8 = KN[nm8] || (KN[nm8] = []), at8 = 'near8' + r8;
+        for (var q8 = from(at8); q8 < RG8.n && !found; q8++) {
+          var tx = H.x + RG8.dx[q8], ty = H.y + RG8.dy[q8];
+          if (L8[q8] === null) continue;
+          if (tx < 240 || ty < 240 || tx > W.W - 240 || ty > W.H - 240) { L8[q8] = null; continue; }
+          if (!GG.clearOf(near8, tx, ty)) continue;
+          var un9 = L8[q8];
+          if (un9 === undefined) {
+            var b8 = W.biomeAt(tx, ty);
+            un9 = sameAs7(KN, nm8, q8, b8);
+            if (un9 === undefined) un9 = still8(tx, ty, function () { return b8; });
+            L8[q8] = un9;
+          }
+          if (un9) { found = { x: tx, y: ty }; under = un9; }
+        }
+        AT[at8] = found ? q8 - 1 : Math.max(q8, from(at8));
+      }
+    }
     /* the ring round the house is full, so the table looks further out,
        from 1100 px, in the same order as the others */
     if (!found) {
