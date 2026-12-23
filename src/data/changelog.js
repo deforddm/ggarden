@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.235.1';
+  GG.VERSION = '1.236.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.236.0', title: 'Certain, possible or impossible?',
+      lines: [
+        'A new chances board stands east of the house. Probability is how likely something is to happen, from 0 to 1. Something impossible is 0, something certain is 1, and anything that might happen is in between.',
+        'Each day three of twelve cards come up, from rolling a dice and tossing a coin to picking a marble from a bag or a heart from a pack of cards. Say whether each is certain, possible or impossible, and watch a gold marker slide to its place on the line.'
+      ]
+    },
     {
       v: '1.235.1', title: 'A smoother title, part two',
       lines: [

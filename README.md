@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Certain, possible or impossible? (v1.236)** - a chances board
+  (`src/game/chances.js`, `GG.Chances`, slot 163): twelve things that
+  might or might not happen, three a day, and she says whether each is
+  certain, possible or impossible. Then a gold marker slides along a
+  probability line from 0 to 1 to that card's probability (each card's
+  `p`), with how likely it is written under it (`pt`). From OpenStax
+  Contemporary Mathematics, 7.5 Basic Concepts of Probability. Its facts
+  are in the notebook under Shapes and numbers.
 * **A smoother title, part two (v1.235.1)** - `warmRun` (util.js) looks
   at the clock every 40 shares of its moment (8 whole answers or 40 quick
   looks) for every list, as it already did for pass 5 and pass 7; the
