@@ -4752,6 +4752,18 @@ checks something happens.
   surrogate halves as they are; templates and regular expressions are not
   touched). About 1,700 codes, 8,600 characters. The trees match
   (tests20470/joined.js); test: `tests21490/plainu.js` (outside the repo).
+* **Length, mass or volume? (v1.231)** - a measuring board
+  (`src/game/measures.js`, `GG.Measures`, slot 158): twelve measuring
+  jobs, three a day, and she says what is being measured. Then the board
+  draws the tool for it (`board`: a ruler with a gold bar growing along
+  it, scales whose needle turns, or a jug filling up) and names the unit
+  (each card's `u`). From NIST's SI units pages for length, mass and
+  volume. Its facts are in the notebook under Shapes and numbers. It is
+  the first table to stand in the third ring of pass 7 (`farW7c`), so
+  `GG.warmLate` (util.js) works out that ring and the second (`LATE7`) a
+  few ms at a time after each quick look of the tables before it
+  (`findThenLate`, main.js); its own look would otherwise answer about
+  ten thousand spots at once (about 17 ms). Every place is the same.
 * **Survey tools (v1.34)** - `tests/perfsurvey.js` (JS time per frame in each
   place, CPU slowed), `tests/overdraw.js` (screens painted per frame),
   `tests/startup.js` (load and Play-to-garden time) and `tests/fuzz.js` (a

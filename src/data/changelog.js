@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.230.1';
+  GG.VERSION = '1.231.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.231.0', title: 'Length, mass or volume?',
+      lines: [
+        'A new measuring board stands east of the house. Length is how long something is, in metres. Mass is how heavy it is, in kilograms. Volume is how much space it takes up or holds, in litres.',
+        'Each day three of twelve measuring jobs come up, from a skipping rope and a doorway to a brick, a puppy at the vet, a bucket and a little bottle of eye drops. Say what is being measured, and watch a ruler, a set of scales or a measuring jug do it.',
+        'It stands farther out than any table before it, so the spots out there are now worked out a little at a time while the other tables find their places, and its own place is ready without a pause.'
+      ]
+    },
     {
       v: '1.230.1', title: 'A smaller game, part forty-four',
       lines: [

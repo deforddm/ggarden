@@ -1889,11 +1889,20 @@
        only after its own few seconds in the garden, as before; it is just
        already worked out by then, from the very same things, so it stands
        exactly where it would have. */
-    function () { return !!(GG.prefindStations && GG.prefindStations()); },
+    function (W) { return !!(GG.prefindStations && findThenLate(W)); },
     /* v1.179.1: and then the colours of the map's land and water, two rows
        a frame, so the map opens at once the first time too */
     function (W) { return mapRows(W, 2); }
   ];
+
+  /* v1.231.0: one place worked out, and then, if that took under 4 ms, a
+     few ms of the far spots only the newest tables look through (util.js,
+     GG.warmLate) */
+  function findThenLate(W) {
+    var t0 = performance.now(), more = GG.prefindStations();
+    if (more && GG.warmLate && performance.now() - t0 < 4) GG.warmLate(W, 3);
+    return more;
+  }
 
   /* ---------- loop ---------- */
   var _workAvg = 8;   // v1.67.1: a running average of a frame's work, in ms
@@ -2008,7 +2017,7 @@
       var warming = !_warmedHere && GG.warmSpots && GG.World;
       if (early || !warming || (++_farWait > 600 && ++_findT >= 4)) {
         _findT = 0;
-        GG.prefindStations();
+        if (early || warming) GG.prefindStations(); else findThenLate(GG.World);
         if (GG.readyPrefound) GG.readyPrefound();
       } else if (!GG.warmSpots(GG.World, 400, 4)) _warmedHere = true;
     } else if (!paused && scene === 'world' && _spare && !_mapReady && GG.World) {

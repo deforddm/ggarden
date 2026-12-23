@@ -287,7 +287,7 @@
     }
     return true;
   };
-  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds', 'WhereLive', 'Living', 'Scales', 'Nature', 'DayNight', 'Materials', 'Brightness', 'HeartRate', 'LifeWheel', 'SeedTravel', 'PushPull', 'Inherit', 'NewPlants', 'RockTypes', 'BloodTrip', 'LightSource', 'ForceKind', 'FlowerDye', 'ShapeChange', 'Cycles', 'Appliances', 'SeasonSigns', 'Muscles', 'Adapt', 'Erosion', 'Gauges', 'PlantGroups', 'Volcano', 'Senses', 'River', 'Machines', 'Awake', 'StateChange', 'Renew', 'EarthLayers', 'SkyBodies', 'Bridges', 'OceanZones', 'Orchestra', 'Continents', 'Organs', 'EarthWater', 'Energy', 'SkyLayers', 'Oceans', 'HeatMove', 'Storms', 'RainLayers', 'Wetlands', 'Reefs', 'Glaciers', 'Deserts', 'Fronts', 'SoilLayers', 'PlateEdges', 'Metamorph', 'Eclipses', 'MoonPhases', 'Hardness', 'Pollinate', 'Tides', 'Galaxies', 'Precip', 'StarColours', 'Mountains', 'Roots', 'Climate', 'Weathering', 'Joints', 'Meteors', 'Biomes', 'QuakeWaves', 'SeaMoves', 'BugParts', 'LeverClass', 'BrainParts', 'SunLayers', 'AnimalColours', 'SeriesParallel', 'BloodCells', 'LeafTypes', 'MoonFeatures', 'SkinLayers', 'LightPaths', 'PlantLives', 'CellKinds', 'Matter', 'EnergyStores', 'BoneShapes', 'SoundMedia', 'EyeParts', 'EarParts', 'VolcanoTypes', 'Fingerprints', 'MirrorKinds', 'Tropisms', 'Triangles', 'Symmetry', 'BirdFeet', 'MammalBabies', 'Angles', 'Solids', 'LinePairs', 'Fractions'];
+  GG.STATIONS = ['IceArt', 'Stash', 'Compost', 'Beaks', 'Bark', 'Socks', 'Wind', 'Moss', 'Bean', 'Bottle', 'Prism', 'Compass', 'Band', 'Choice', 'Spores', 'Soil', 'Melt', 'Blubber', 'Cabbage', 'Layers', 'Balloon', 'Pendulum', 'Heli', 'Tele', 'Tub', 'Pepper', 'Chroma', 'Ramp', 'Bulb', 'Dissolve', 'Magnet', 'Soak', 'Torch', 'Mirror', 'Parts', 'BugKey', 'ShapeRace', 'States', 'Circuits', 'Lever', 'Gears', 'Pulley', 'Changes', 'AnimalGroups', 'Planets', 'Puppet', 'Washing', 'Symbols', 'Loudness', 'Separate', 'WaterCycle', 'Skeleton', 'Fossil', 'PlantNeeds', 'WhereLive', 'Living', 'Scales', 'Nature', 'DayNight', 'Materials', 'Brightness', 'HeartRate', 'LifeWheel', 'SeedTravel', 'PushPull', 'Inherit', 'NewPlants', 'RockTypes', 'BloodTrip', 'LightSource', 'ForceKind', 'FlowerDye', 'ShapeChange', 'Cycles', 'Appliances', 'SeasonSigns', 'Muscles', 'Adapt', 'Erosion', 'Gauges', 'PlantGroups', 'Volcano', 'Senses', 'River', 'Machines', 'Awake', 'StateChange', 'Renew', 'EarthLayers', 'SkyBodies', 'Bridges', 'OceanZones', 'Orchestra', 'Continents', 'Organs', 'EarthWater', 'Energy', 'SkyLayers', 'Oceans', 'HeatMove', 'Storms', 'RainLayers', 'Wetlands', 'Reefs', 'Glaciers', 'Deserts', 'Fronts', 'SoilLayers', 'PlateEdges', 'Metamorph', 'Eclipses', 'MoonPhases', 'Hardness', 'Pollinate', 'Tides', 'Galaxies', 'Precip', 'StarColours', 'Mountains', 'Roots', 'Climate', 'Weathering', 'Joints', 'Meteors', 'Biomes', 'QuakeWaves', 'SeaMoves', 'BugParts', 'LeverClass', 'BrainParts', 'SunLayers', 'AnimalColours', 'SeriesParallel', 'BloodCells', 'LeafTypes', 'MoonFeatures', 'SkinLayers', 'LightPaths', 'PlantLives', 'CellKinds', 'Matter', 'EnergyStores', 'BoneShapes', 'SoundMedia', 'EyeParts', 'EarParts', 'VolcanoTypes', 'Fingerprints', 'MirrorKinds', 'Tropisms', 'Triangles', 'Symmetry', 'BirdFeet', 'MammalBabies', 'Angles', 'Solids', 'LinePairs', 'Fractions', 'Measures'];
   /* v1.114.1: the first of the things to do near the house (in the order
      they came) that a tap at x, y lands on, or null */
   GG.tableTapped = function (x, y) {
@@ -513,10 +513,21 @@
      once its time is up, now checked by the share used, so a run of quick
      looks checks the clock as often as a run of whole answers. Every answer
      is the very one it was. */
-  GG.warmSpots = function (W, n, ms) {
+  /* v1.231.0: and the next two rings of pass 7 (LATE7), which the measuring
+     board, the first table to stand past the nearest, looks through: its
+     own look worked out about ten thousand of their spots at once, about
+     17 ms. Working them out with the rest on the title would keep every
+     table waiting longer again, so they are worked out a few ms at a time
+     after each quick look of the tables before it (GG.warmLate, main.js),
+     in frames that had time to spare: by its turn they are all answered.
+     Every answer, and so every place, is the very one it was */
+  var LATE7 = { farW7b: 1, farW7c: 1 };
+  GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, false); };
+  GG.warmLate = function (W, ms) { return warmRun(W, 400, ms, true); };
+  function warmRun(W, n, ms, late) {
     var H = W && W.HOUSE;
     if (!H || !W.props) return false;
-    var KN = GG.spotSharedLists(W), st = KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0, quick = 0, tn = 0, bv;
+    var KN = GG.spotSharedLists(W), st = late ? KN._warmL || (KN._warmL = { job: 0, i: -1 }) : KN._warm || (KN._warm = { job: 0, i: -1 }), done = 0, quick = 0, tn = 0, bv;
     var now = ms && typeof performance !== 'undefined' && performance.now ? function () { return performance.now(); } : null, t0 = now ? now() : 0;
     var gbv = function () { return bv; };
     while (st.job < WARM_JOBS.length) {
@@ -528,7 +539,7 @@
          took about a second of the title, and in the garden every table
          from the soak test on waited for it. Every answer, and so every
          place, is the very one it was */
-      if (seven && (GG.spotAll < 7 || kind !== 'farW7a')) { st.job++; st.i = -1; continue; }
+      if (late ? !LATE7[kind] || GG.spotAll < 7 : seven && (GG.spotAll < 7 || kind !== 'farW7a')) { st.job++; st.i = -1; continue; }
       var L = KN[kind] || (KN[kind] = []), still = null;
       var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
@@ -581,7 +592,7 @@
       st.job++; st.i = -1;
     }
     return false;
-  };
+  }
   /* v1.124.2: the first table of things to do she is standing at, if any */
   GG.tableNear = function (P) {
     var L = GG.STATIONS;
