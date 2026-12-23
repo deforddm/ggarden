@@ -202,11 +202,7 @@
     }
   }
   function board(c, C, e, t) {
-    GG.dr.still(c, 'screen-measures', 'board', 'signs', MS._dpr || 1, BX0, BY0, BX1 - BX0, BY1 - BY0, function (e2) {
-      rect(e2, BG, BX0, BY0, BX1 - BX0, BY1 - BY0);
-      e2.fillStyle = 'rgba(255,255,255,0.07)'; e2.fillRect(BX0 + 10, IY - 24, BX1 - BX0 - 20, 48);
-      e2.globalAlpha = 0.6; KINDS.forEach(function (K) { tool(e2, K.id, IX[K.id], IY, 14); });
-    });
+    GG.dr.signs(c, MS, 'screen-measures', BG, 0.6, function (e2) { KINDS.forEach(function (K) { tool(e2, K.id, IX[K.id], IY, 14); }); });
     if (e <= 0) return;
     var k = C.k, g = ease(clamp((e - 0.1) / 0.6, 0, 1)), d = clamp((e - 0.45) / 0.3, 0, 1);
     c.globalAlpha = clamp(e * 3, 0, 1); nib(c, GOLD, 3); c.beginPath(); c.arc(IX[k], IY, 21, 0, TAU); c.stroke();

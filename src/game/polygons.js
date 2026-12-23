@@ -213,11 +213,7 @@
   var BX0 = 214, BX1 = 402, BY0 = 56, BY1 = 300, MX = 308, MY = 200, BG = '#1e1a26';
   var IX = { pent: 252, hex: 308, oct: 364 }, IY = 86;
   function board(c, C, e) {
-    GG.dr.still(c, 'screen-polygons', 'board', 'signs', PG._dpr || 1, BX0, BY0, BX1 - BX0, BY1 - BY0, function (e2) {
-      rect(e2, BG, BX0, BY0, BX1 - BX0, BY1 - BY0);
-      e2.fillStyle = 'rgba(255,255,255,0.07)'; e2.fillRect(BX0 + 10, IY - 24, BX1 - BX0 - 20, 48);
-      e2.globalAlpha = 0.6; KINDS.forEach(function (K) { lineN(e2, '#dcd6e8', 2.5, IX[K.id], IY, 13, K.n, rot(K.n)); });
-    });
+    GG.dr.signs(c, PG, 'screen-polygons', BG, 0.6, function (e2) { KINDS.forEach(function (K) { lineN(e2, '#dcd6e8', 2.5, IX[K.id], IY, 13, K.n, rot(K.n)); }); });
     if (e <= 0) return;
     var K = kindOf(C.k), n = K.n, r = 62, g = clamp((e - 0.15) / 0.6, 0, 1), d = clamp((e - 0.5) / 0.3, 0, 1);
     c.globalAlpha = clamp(e * 3, 0, 1); nib(c, GOLD, 3); c.beginPath(); c.arc(IX[C.k], IY, 21, 0, TAU); c.stroke();

@@ -1099,6 +1099,17 @@
        on the right from 0.4 s into the answer (board gets how far along it
        is, 0 to 1, and the time), and the label under the picture (lab, its
        words in say, by kind). T is the table, key its screen */
+    /* v1.233.1: and the dark board on the right of seven of them, with its
+       pale strip along the top: painted once (draw adds the three little
+       signs on the strip, at alpha a). The board is 214 to 402 across and
+       56 to 300 down, the strip 62 to 110, as all seven had it */
+    signs: function (c, T, key, bg, a, draw) {
+      GG.dr.still(c, key, 'board', 'signs', T._dpr || 1, 214, 56, 188, 244, function (e2) {
+        GG.dr.rect(e2, bg, 214, 56, 188, 244);
+        e2.fillStyle = 'rgba(255,255,255,0.07)'; e2.fillRect(224, 62, 168, 48);
+        e2.globalAlpha = a; draw(e2);
+      });
+    },
     scene: function (T, key, bg, rim, top, bot, paint, board, lab, say, whole) {
       return function (c, C, t, play) {
         GG.dr.frame(c, bg, rim, true);

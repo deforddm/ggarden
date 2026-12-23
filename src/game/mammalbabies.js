@@ -366,11 +366,7 @@
   }
   function board(c, C, e, t) {
     /* the board and its three signs, painted once */
-    GG.dr.still(c, 'screen-mammalbabies', 'board', 'signs', MB._dpr || 1, BX0, BY0, BX1 - BX0, BY1 - BY0, function (e2) {
-      rect(e2, BG, BX0, BY0, BX1 - BX0, BY1 - BY0);
-      e2.fillStyle = 'rgba(255,255,255,0.07)'; e2.fillRect(BX0 + 10, IY - 24, BX1 - BX0 - 20, 48);
-      e2.globalAlpha = 0.55; KINDS.forEach(function (K) { sign(e2, K.id, IX[K.id], IY, 1.2); });
-    });
+    GG.dr.signs(c, MB, 'screen-mammalbabies', BG, 0.55, function (e2) { KINDS.forEach(function (K) { sign(e2, K.id, IX[K.id], IY, 1.2); }); });
     if (e <= 0) return;
     var k = C.k;
     c.save();

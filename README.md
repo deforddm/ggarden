@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smaller game, part forty-six (v1.233.1)** - `GG.dr.signs` (util.js)
+  paints the dark board on the right of seven of the newest boards
+  (mammal babies, solids, line pairs, fractions, measures, moves,
+  polygons), with its pale strip and three little signs, as each did with
+  the same lines. What's new keeps only the names of 1.231.0 and 1.231.1,
+  and drops the names of the 382 versions before 1.200 (only a save from
+  before then would list them in the card on opening a newer version);
+  every version's words are in `HISTORY.md`.
 * **Pentagon, hexagon or octagon? (v1.233)** - a polygon board
   (`src/game/polygons.js`, `GG.Polygons`, slot 160): twelve everyday
   shapes, three a day, and she says which polygon each is. Then the board

@@ -231,11 +231,7 @@
   }
   function board(c, C, e, t) {
     /* the board and its three little shapes, painted once */
-    GG.dr.still(c, 'screen-solids', 'board', 'signs', SO._dpr || 1, BX0, BY0, BX1 - BX0, BY1 - BY0, function (e2) {
-      rect(e2, BG, BX0, BY0, BX1 - BX0, BY1 - BY0);
-      e2.fillStyle = 'rgba(255,255,255,0.07)'; e2.fillRect(BX0 + 10, IY - 24, BX1 - BX0 - 20, 48);
-      e2.globalAlpha = 0.6; KINDS.forEach(function (K) { e2.save(); e2.translate(IX[K.id], IY); solid(e2, K.id, 12, 22, 0.3, 0, false); e2.restore(); });
-    });
+    GG.dr.signs(c, SO, 'screen-solids', BG, 0.6, function (e2) { KINDS.forEach(function (K) { e2.save(); e2.translate(IX[K.id], IY); solid(e2, K.id, 12, 22, 0.3, 0, false); e2.restore(); }); });
     if (e <= 0) return;
     var k = C.k, a = clamp(e * 3, 0, 1), g = ease(clamp(e * 2.2, 0, 1)), hot = 0.5 + 0.5 * Math.sin(t * 4);
     /* its little shape lights up */

@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.231 brought, as the game's What's new card said it at the time. From 1.231 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.232 brought, as the game's What's new card said it at the time. From 1.232 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.231.1: A smoother start
+
+- When you go into the garden, the tables work out where they stand, one each moment. The cabbage colour test was the slowest of all: it is the first to look round the house the tables’ way, so it checked about 2,400 spots there in one go, and the garden could stop for a moment. Now those spots are worked out a little at a time while the 18 tables before it find their places, so its own look takes about a quarter of the time.
+- Every table stands exactly where it did. And the What’s new card now keeps only the names of versions 1.227 and 1.228, so the game is a little smaller.
+
+## 1.231.0: Length, mass or volume?
+
+- A new measuring board stands east of the house. Length is how long something is, in metres. Mass is how heavy it is, in kilograms. Volume is how much space it takes up or holds, in litres.
+- Each day three of twelve measuring jobs come up, from a skipping rope and a doorway to a brick, a puppy at the vet, a bucket and a little bottle of eye drops. Say what is being measured, and watch a ruler, a set of scales or a measuring jug do it.
+- It stands farther out than any table before it, so the spots out there are now worked out a little at a time while the other tables find their places, and its own place is ready without a pause.
 
 ## 1.230.1: A smaller game, part forty-four
 
