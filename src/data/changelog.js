@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.237.1';
+  GG.VERSION = '1.238.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.238.0', title: 'Positive, negative or zero?',
+      lines: [
+        'A new number line board stands near the house. Positive numbers are greater than zero. Negative numbers are less than zero, and have a minus sign in front, like -5. Zero is neither.',
+        'Each day three of twelve cards come up, from the top of Mount Everest and a kite in the sky to a frosty night, a diver under the sea, a car park under the ground and the ground floor button in a lift. Say which kind each number is, and watch a gold marker slide up the number line, down it, or stay on zero.'
+      ]
+    },
     {
       v: '1.237.1', title: 'A smoother mountain model',
       lines: [

@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Positive, negative or zero? (v1.238)** - a number line board
+  (`src/game/integers.js`, `GG.Integers`, slot 165, all 8): twelve numbers
+  from everyday places, three a day (each card's `n` and how it is written,
+  `show`), and she says whether each is positive, negative or zero. Then a
+  gold marker slides along an upright number line, up for a positive
+  number, down for a negative one, or stays on zero (`off`: grows with the
+  number, not to scale). From OpenStax Prealgebra, 3.1 Introduction to
+  Integers, with Everest's height from NOAA. Its facts are in the notebook
+  under Shapes and numbers.
 * **A smoother mountain model (v1.237.1)** - the mountain model
   (`src/game/mountains.js`) paints the inside of its mountain once per
   card, at twice the size (`insideImg`), the moment it opens up: about 9
