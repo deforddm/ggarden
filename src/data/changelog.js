@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.256.1';
+  GG.VERSION = '1.257.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.257.0', title: 'Proton, neutron or electron?',
+      lines: [
+        'A new atom board stands in the desert, west of the house. Every atom is made of three kinds of particle: protons with a positive charge and neutrons with none, packed into the tiny nucleus, and electrons with a negative charge moving round it.',
+        'Each day it has three cards out of twelve, like the six that make an atom carbon, the 1,800 it takes to match a proton, and electricity moving from atom to atom. Say which particle each one is about.',
+        'Then watch: the gold protons in a nucleus glow and show their plus signs, the plain gold neutrons beside them glow, or a gold electron runs round and round the nucleus. There is a question about atoms each day too.'
+      ]
+    },
     {
       v: '1.256.1', title: 'Quicker plant, rock, sock and bottle band tables',
       lines: [

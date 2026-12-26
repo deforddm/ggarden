@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Proton, neutron or electron? (v1.257)** - an atom board
+  (`src/game/atomparts.js`, `GG.AtomParts`, key `atomparts`, letters
+  `ao`), in the Materials topic of the notebook; it stands at -2960,-600,
+  in the desert west of the house. Twelve cards, four of each kind: a plus
+  charge, the atomic number, six in carbon and named by Rutherford for
+  protons; a charge of zero, found in 1932, makes an isotope and a hair
+  heavier for neutrons; a minus charge, about 1,800 to one, atom to atom
+  and makes an ion for electrons. The board: the gold protons in a nucleus
+  glow with their plus signs, the plain gold neutrons glow, or a gold
+  electron runs round the nucleus. Facts from OpenStax Chemistry 2e
+  (atomic structure and symbolism), OpenStax Chemistry: Atoms First 2e
+  (the evolution of atomic theory), the US Energy Information
+  Administration (the science of electricity) and the US Nuclear
+  Regulatory Commission (what is an atom).
 * **Quicker plant, rock, sock and bottle band tables (v1.256.1)** - four
   older stations drew parts every frame that never change. The plant
   test's frosty lawn (`drawLawn` in `src/game/plantneeds.js`) is painted
