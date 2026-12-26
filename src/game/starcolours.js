@@ -126,12 +126,24 @@
     c.fillStyle = 'rgba(255,255,255,0.95)'; circ(c, x, y, r * 0.5);
     c.fillStyle = 'rgba(' + col + ',0.95)'; circ(c, x, y, r * 0.35);
   }
-  function night(c) {
+  /* v1.254.1: the night sky never changes, so it is painted once (for each
+     screen sharpness) and copied, not drawn star by star each frame */
+  function night(c) { GG.dr.still(c, 'screen-starcolours', 'sky', '', KC._dpr || 1, 10, 40, 400, 296, paintNight); }
+  function paintNight(c) {
     var g = c.createLinearGradient(0, 40, 0, 336);
     g.addColorStop(0, '#05071a'); g.addColorStop(1, '#141a3c');
     c.fillStyle = g; c.fillRect(10, 40, 400, 296);
     var R = rng(17);
     for (var i = 0; i < 80; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.2 + R() * 0.5) + ')'; c.fillRect(12 + R() * 396, 42 + R() * 292, 1.4, 1.4); }
+  }
+  /* many stars, mostly red dwarfs: ms 0 all white before she answers, 1 the
+     few yellow and blue ones coloured, 2 the red ones too */
+  function many(c, ms) {
+    var R = rng(29);
+    for (var i = 0; i < 40; i++) {
+      var x = 40 + R() * 340, y = 70 + R() * 230, r = 2.5 + R() * 2.5;
+      star(c, x, y, r, i % 4 === 3 ? (ms ? (i % 8 === 3 ? COL.yellow : COL.blue) : null) : (ms === 2 ? COL.red : null), 0.85);
+    }
   }
   /* Orion, roughly as he stands in the sky: Betelgeuse at his shoulder
      (top left as we look), Bellatrix, the belt, Saiph and Rigel at his
@@ -164,18 +176,20 @@
     var e = play ? clamp((t - 0.3) / 0.9, 0, 1) : 0, col = COL[C.k], pulse = 1 + 0.08 * Math.sin(t * 5);
     switch (C.look) {
       case 'orion':
-        orion(c, C.at, play && e > 0.5);
+        /* v1.254.1: Orion only changes when his stars take their colours,
+           so each way he looks is painted once and copied */
+        var co = play && e > 0.5;
+        GG.dr.still(c, 'screen-starcolours', 'orion', C.at + (co ? 'c' : ''), KC._dpr || 1, 10, 40, 400, 296, function (x) { orion(x, C.at, co); });
         break;
       case 'one':
         star(c, 210, 180, 16 * (play ? pulse : 1), e > 0 ? col : null, 0.9);
         if (e > 0 && e < 1) star(c, 210, 180, 16, null, 0.9 * (1 - e));
         break;
       case 'many':
-        var R = rng(29);
-        for (var i = 0; i < 40; i++) {
-          var x = 40 + R() * 340, y = 70 + R() * 230, r = 2.5 + R() * 2.5;
-          star(c, x, y, r, i % 4 === 3 ? (play ? (i % 8 === 3 ? COL.yellow : COL.blue) : null) : (e > 0 ? COL.red : null), 0.85);
-        }
+        /* v1.254.1: the 40 stars look one of three ways (all white; a few
+           coloured; the rest red too), so each is painted once and copied */
+        var ms = !play ? 0 : e > 0 ? 2 : 1;
+        GG.dr.still(c, 'screen-starcolours', 'many', String(ms), KC._dpr || 1, 10, 40, 400, 296, function (x) { many(x, ms); });
         break;
       case 'sun':
         /* close up: a big round star, white before she answers */

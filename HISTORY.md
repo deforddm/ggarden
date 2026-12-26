@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.252 brought, as the game's What's new card said it at the time. From 1.252 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.253 brought, as the game's What's new card said it at the time. From 1.253 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.252.1: Quicker keys for older tables
+
+- In 1.251.1 the key beside a card, once it had faded in, was painted once and copied on 65 of the tables. Now the same goes for 26 more of the older tables that draw their keys their own way, like the storm, ocean, bridge and moon phase boards.
+- Those cards take less work to show while they stay open, and everything looks just the same.
+- The What’s new card keeps only the names of versions 1.250.0 and 1.250.1.
+
+## 1.252.0: Frog, salamander or caecilian?
+
+- A new pond board stands in the rainforest, east of the house. There are three groups of amphibians: frogs, which lose their tails as they grow up; salamanders, with four legs and a tail; and caecilians, which have no legs at all and look like big earthworms.
+- Each day it has three cards out of twelve, like a tadpole turning into a frog, the Mexican axolotl that never leaves its young form, and a caecilian that is nearly blind. Say which group each one belongs to.
+- Then watch: a gold frog leaps, a gold salamander walks with its tail swinging from side to side, or a gold caecilian wriggles through the soil. There is a question about amphibians each day too.
 
 ## 1.251.1: Quicker keys, ponds and quakes
 

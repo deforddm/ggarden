@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker star colour cards (v1.254.1)** - the star colour board
+  (`src/game/starcolours.js`) paints its night sky once with
+  `GG.dr.still` (slot `sky`), Orion once for each way he looks (slot
+  `orion`, keyed by the star ringed and whether the colours show), and
+  its forty stars once for each of their three looks (slot `many`: all
+  white, a few coloured, the red ones too). The many-stars card 1.51 down
+  to 0.22 ms a frame, every other card of the board about 0.25 ms
+  quicker; no pixel moved by more than a shade. What's new keeps only the
+  names of 1.252.0 and 1.252.1; their words are in `HISTORY.md`.
 * **Metal, non-metal or metalloid? (v1.254)** - an element board
   (`src/game/metalkinds.js`, `GG.MetalKinds`, key `metalkinds`, letters
   `nm`), in the Materials topic of the notebook; it stands at

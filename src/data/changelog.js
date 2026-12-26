@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.254.0';
+  GG.VERSION = '1.254.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.254.1', title: 'Quicker star colour cards',
+      lines: [
+        'The star colour board drew its night sky, star by star, every moment a card was open, and its cards of Orion and of many stars drew every glowing star again too, though they only change when the colours show. Now each is painted once and copied.',
+        'The card with forty stars on it takes about a seventh of the work it did, and every other star colour card about a third of it, or less.',
+        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.252.0 and 1.252.1.'
+      ]
+    },
     {
       v: '1.254.0', title: 'Metal, non-metal or metalloid?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a turtle laying eggs on the beach, a snake tasting the air with its tongue, and a crocodile galloping. Say which group each one belongs to.',
         'Then watch: a gold turtle shows the backbone and ribs inside its shell, a gold snake slides along flicking its tongue, or a gold crocodile gallops. There is a question about reptiles each day too.'
       ]
-    },
-    {
-      v: '1.252.1', title: 'Quicker keys for older tables',
-      lines: [
-        'In 1.251.1 the key beside a card, once it had faded in, was painted once and copied on 65 of the tables. Now the same goes for 26 more of the older tables that draw their keys their own way, like the storm, ocean, bridge and moon phase boards.',
-        'Those cards take less work to show while they stay open, and everything looks just the same.',
-        'The What’s new card keeps only the names of versions 1.250.0 and 1.250.1.'
-      ]
-    },
-    {
-      v: '1.252.0', title: 'Frog, salamander or caecilian?',
-      lines: [
-        'A new pond board stands in the rainforest, east of the house. There are three groups of amphibians: frogs, which lose their tails as they grow up; salamanders, with four legs and a tail; and caecilians, which have no legs at all and look like big earthworms.',
-        'Each day it has three cards out of twelve, like a tadpole turning into a frog, the Mexican axolotl that never leaves its young form, and a caecilian that is nearly blind. Say which group each one belongs to.',
-        'Then watch: a gold frog leaps, a gold salamander walks with its tail swinging from side to side, or a gold caecilian wriggles through the soil. There is a question about amphibians each day too.'
-      ]
     }
   ].concat([
+    '1.252.1 Quicker keys for older tables',
+    '1.252.0 Frog, salamander or caecilian?',
     '1.251.1 Quicker keys, ponds and quakes',
     '1.251.0 Jawless, cartilaginous or bony fish?',
     '1.250.1 Room nearer the house',
