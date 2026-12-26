@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.238 brought, as the game's What's new card said it at the time. From 1.238 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.239 brought, as the game's What's new card said it at the time. From 1.239 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.238.1: Smoother mountains and galaxies
+
+- The mountain model draws the inside of its mountain ahead, while the card waits for your answer. But if you closed the card and opened it again, it drew it all at once as the card opened. Now it waits for a moment when nothing moves, every time.
+- The star chart now draws its three little galaxies for the key ahead too, so the key slides in smoothly when you answer. Everything looks exactly the same. And the What’s new card now keeps only the names of versions 1.236.0 and 1.236.1.
+
+## 1.238.0: Positive, negative or zero?
+
+- A new number line board stands near the house. Positive numbers are greater than zero. Negative numbers are less than zero, and have a minus sign in front, like -5. Zero is neither.
+- Each day three of twelve cards come up, from the top of Mount Everest and a kite in the sky to a frosty night, a diver under the sea, a car park under the ground and the ground floor button in a lift. Say which kind each number is, and watch a gold marker slide up the number line, down it, or stay on zero.
 
 ## 1.237.1: A smoother mountain model
 

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.240.0';
+  GG.VERSION = '1.240.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.240.1', title: 'Quicker looks for far tables',
+      lines: [
+        'When you go into the garden, every table works out where it stands, one a moment. About thirty tables far from the house each worked out hundreds of far spots in their own moment, the slowest about 10 to 14 ms, long enough to make a picture late. Those spots are now worked out a little at a time in moments with time to spare, so every look is quick. Every table stands just where it did.',
+        'And the What’s new card now keeps only the names of versions 1.238.0 and 1.238.1.'
+      ]
+    },
     {
       v: '1.240.0', title: 'Orbiter, lander or rover?',
       lines: [
@@ -53,22 +60,10 @@
         'A new place value board stands near the house. What a digit is worth depends on its place in the number: ones on the right, then tens, then hundreds, each worth ten times the one before.',
         'Each day three of twelve cards come up, from a spider’s 8 legs and 60 minutes in an hour to 365 days in a year and a jigsaw of 500 pieces, each with one digit in gold. Say which place it is in, and watch the number drop into the chart and its blocks appear: hundred squares, ten rods or single blocks.'
       ]
-    },
-    {
-      v: '1.238.1', title: 'Smoother mountains and galaxies',
-      lines: [
-        'The mountain model draws the inside of its mountain ahead, while the card waits for your answer. But if you closed the card and opened it again, it drew it all at once as the card opened. Now it waits for a moment when nothing moves, every time.',
-        'The star chart now draws its three little galaxies for the key ahead too, so the key slides in smoothly when you answer. Everything looks exactly the same. And the What’s new card now keeps only the names of versions 1.236.0 and 1.236.1.'
-      ]
-    },
-    {
-      v: '1.238.0', title: 'Positive, negative or zero?',
-      lines: [
-        'A new number line board stands near the house. Positive numbers are greater than zero. Negative numbers are less than zero, and have a minus sign in front, like -5. Zero is neither.',
-        'Each day three of twelve cards come up, from the top of Mount Everest and a kite in the sky to a frosty night, a diver under the sea, a car park under the ground and the ground floor button in a lift. Say which kind each number is, and watch a gold marker slide up the number line, down it, or stay on zero.'
-      ]
     }
   ].concat([
+    '1.238.1 Smoother mountains and galaxies',
+    '1.238.0 Positive, negative or zero?',
     '1.237.1 A smoother mountain model',
     '1.237.0 Prime, square or neither?',
     '1.236.1 Room for more tables',

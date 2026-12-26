@@ -462,7 +462,7 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ring', 'outer', 'ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll); (v1.231.1) and ring and outer first, only for GG.warmLate (LATE[2])
+  var WARM_JOBS = ['ring', 'outer', 'ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW5b', 'farW5c', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll); (v1.231.1) and ring and outer first, only for GG.warmLate (LATE[2]); (v1.240.1) and farW5b and farW5c, only for GG.warmLate (LATE[1])
   /* v1.157.1: and farW5a, the farther ring again with the badlands, the
      desert, the savanna, the tundra and the mountains allowed too, where the
      newest tables (from the weather station on) stand. Those used to work
@@ -528,7 +528,18 @@
      out the ring beyond, about 22 ms in all. Those spots (ring) and that
      ring (outer, made in a moment of its own) are now worked out a few ms
      at a time after the quick looks of the 18 tables before it (LATE[2]) */
-  var LATE = { 1: { farW7b: 1, farW7c: 1 }, 2: { ring: 1, outer: 1 } };
+  /* v1.240.1: and the ring after those (farW7d, 2600 to 3400 px out), where
+     the jobs board and the charts board are the first to stand: the jobs
+     board's own look worked out about 1,300 of its spots and checked about
+     3,000 more, about 10 ms. They are now worked out the same way, a few
+     ms at a time after the quick looks before them. Every answer, and so
+     every place, is the very one it was */
+  /* and, before those, the two farther rings of pass 5 (farW5b, farW5c),
+     which about thirty tables from the sky layers board on each worked out
+     a few hundred to 1,600 spots of in their own looks (3 to 10 ms a look).
+     Only after the quick looks too, never on the title, so no table waits
+     longer for its place */
+  var LATE = { 1: { farW5b: 1, farW5c: 1, farW7b: 1, farW7c: 1, farW7d: 1 }, 2: { ring: 1, outer: 1 } }, LATE_ONLY = { farW5b: 1, farW5c: 1 };
   GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, 0); };
   GG.warmLate = function (W, ms, which) { return warmRun(W, 400, ms, which || 1); };
   function warmRun(W, n, ms, late) {
@@ -546,16 +557,16 @@
          took about a second of the title, and in the garden every table
          from the soak test on waited for it. Every answer, and so every
          place, is the very one it was */
-      var near = kind === 'ring' || kind === 'outer', ringy = kind === 'ring' || kind === 'ringW';
-      if (late ? !LATE[late][kind] || (seven && GG.spotAll < 7) : near || (seven && (GG.spotAll < 7 || kind !== 'farW7a'))) { st.job++; st.i = -1; continue; }
+      var near = kind === 'ring' || kind === 'outer', ringy = kind === 'ring' || kind === 'ringW', five2 = kind === 'farW5b' || kind === 'farW5c';
+      if (late ? !LATE[late][kind] || (seven && GG.spotAll < 7) || (five2 && GG.spotAll < 5) : near || LATE_ONLY[kind] || (seven && (GG.spotAll < 7 || kind !== 'farW7a'))) { st.job++; st.i = -1; continue; }
       var L = KN[kind] || (KN[kind] = []), still = null;
-      var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
+      var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || five2 || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
          made in a moment of their own, before its first answers */
       if (st.ready !== st.job && done > 0) return true;
       var hadRing = st.ring === st.job;
-      var R = seven ? ring7(kind) : ringy ? GG.houseRing() : kind === 'outerW' || kind === 'outer' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' ? GG.farthestRing() : kind === 'farW4' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
-      var okb = seven ? TB_OKB7 : five || six ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
+      var R = seven ? ring7(kind) : ringy ? GG.houseRing() : kind === 'outerW' || kind === 'outer' ? GG.outerRing() : kind === 'farW' ? GG.farRing() : kind === 'farW3' || kind === 'farW5b' ? GG.farthestRing() : kind === 'farW4' || kind === 'farW5c' ? GG.edgeRing() : six ? GG.rimRing() : far ? GG.fartherRing() : GG.farRing();
+      var okb = seven ? TB_OKB7 : five || six || five2 ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
       if (!hadRing) { st.ring = st.job; return true; }
       if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, near ? undefined : kind === 'farW2' || far ? 2 : true, okb); return true; }
       var lo = 0, hi = kind === 'outer' ? 0 : R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;   // (outer: only its ring, laid out ahead)

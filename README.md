@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker looks for far tables (v1.240.1)** - after each quick look
+  for a place, `GG.warmLate` (`src/core/util.js`, `LATE[1]`) now also
+  works out the two farther rings of pass 5 (`farW5b`, `farW5c`, only
+  there, never on the title: `LATE_ONLY`) and the ring of pass 7 after the
+  first two (`farW7d`). About thirty tables from the sky layers board on,
+  and the jobs and charts boards, worked those spots out in their own
+  looks (up to about 14 ms). Every answer, and so every place, is the same.
+  What's new keeps only the names of 1.238.0 and 1.238.1; their words are
+  in `HISTORY.md`.
 * **Orbiter, lander or rover? (v1.240)** - a space mission board
   (`src/game/spacecraft.js`, `GG.Spacecraft`, slot 167, all 8): twelve
   real spacecraft, three a day (each card's `body`, the planet or moon in
