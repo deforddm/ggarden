@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Card names that fit (v1.247.1)** - after the key's headings and
+  clues (1.244.1, 1.246.1), the names along the top of a card
+  (`GG.dr.topCards`): once a card was done its name moved left to make
+  room for the tick and was written in at most 152 px (160 on some
+  boards), so 70 names on 45 boards were squeezed narrow (`The most
+  common kind`, 180 px, the most). The tick now sits at 82 px from the
+  middle of its box instead of 78 and a done name is written 8 px left of
+  the middle in at most 160 px, the same on every board (`topCards` no
+  longer takes its own numbers), and the 20 names still over 160 px are
+  shorter (`Most common kind`, `The Rockies`, `Hubble telescope`,
+  `6,000 metres down`, `New Guinea echidna` and so on). What's new keeps
+  only the names of 1.245.0 and 1.245.1; their words are in
+  `HISTORY.md`.
 * **Gastropod, bivalve or cephalopod? (v1.247)** - a shell board
   (`src/game/molluscs.js`, `GG.Molluscs`, slot 174, all 8): twelve
   molluscs, three a day (a garden snail, a slug, a snail's eye stalks, a

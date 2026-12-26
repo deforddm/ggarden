@@ -306,7 +306,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.tool, toolOf(C.tool).name);
       if (play && f > 0.3) label(c, C.name, 220, CH - 24);
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'tool', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 'tool');
     }
   };
   GG.pickTable(GS, {

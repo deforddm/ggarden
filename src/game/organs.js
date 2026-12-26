@@ -72,7 +72,7 @@
       says: 'Lungs! The diaphragm is a muscle between the chest and the abdomen that moves air in and out of the lungs.' },
     { id: 'boss', k: 'brain', name: 'The boss', ask: 'It is the boss of your body, and runs the whole show.',
       says: 'Brain! Your brain is the boss of your body. The skull protects it.' },
-    { id: 'balance', k: 'brain', name: 'Keeping your balance', ask: 'One part of it, the cerebellum, looks after balance and movement.',
+    { id: 'balance', k: 'brain', name: 'Keeping balance', ask: 'One part of it, the cerebellum, looks after balance and movement.',
       says: 'Brain! The cerebellum is the part of the brain in charge of balance, movement and coordination.' },
     { id: 'nerves', k: 'brain', name: 'Messages on nerves', ask: 'Messages travel to and from it along the spinal cord and the nerves.',
       says: 'Brain! The spinal cord and the nerves carry messages back and forth between the brain and the body.' },

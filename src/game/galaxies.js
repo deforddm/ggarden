@@ -87,7 +87,7 @@
       says: 'Irregular! The Large and Small Magellanic Clouds are small irregular galaxies near our own.' },
     { id: 'blob', k: 'irregular', name: 'Like a blob', look: 'blob', ask: 'No clear shape at all: no arms, no bulge in the middle and no smooth oval.',
       says: 'Irregular! Irregular galaxies have no clear shape. Some look like blobs.' },
-    { id: 'odd', k: 'irregular', name: 'Toothpicks and rings', look: 'odd', ask: 'An odd shape, like a long, thin toothpick, a ring or a little bunch of stars.',
+    { id: 'odd', k: 'irregular', name: 'Toothpick or ring', look: 'odd', ask: 'An odd shape, like a long, thin toothpick, a ring or a little bunch of stars.',
       says: 'Irregular! Irregular galaxies come in unusual shapes, like toothpicks, rings or little groups of stars.' },
     { id: 'pulled', k: 'irregular', name: 'Pulled out of shape', look: 'pulled', ask: 'It passed close to a bigger galaxy, whose stronger pull dragged some of its gas and stars away.',
       says: 'Irregular! A galaxy that passes a bigger one can lose some of its gas and stars, and be left an odd shape.' }

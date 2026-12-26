@@ -227,7 +227,7 @@
         }
       }
       /* the three flags along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), P, G, v, 'ans', 10, 160);
+      GG.dr.topCards(c, order(), P, G, v, 'ans');
       if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };

@@ -342,7 +342,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.by, agentOf(C.by).name);
       if (play && f > 0.3) label(c, C.name, 300, CH - 24);
       /* the three postcards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'by', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 'by');
     }
   };
   GG.pickTable(ER, {

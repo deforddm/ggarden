@@ -377,7 +377,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.s, senseOf(C.s).name);
       if (play && f > 0.3) label(c, C.name, 210, CH - 24);
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 's', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 's');
     }
   };
   GG.pickTable(SN, {

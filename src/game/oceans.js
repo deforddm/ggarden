@@ -266,7 +266,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       GG.dr.cardLabel(c, C.name, 210, CH - 24);
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 'k');
     }
   };
   GG.pickTable(FV, {

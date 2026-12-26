@@ -69,7 +69,7 @@
       says: 'Africa! The Sahara covers much of North Africa. It is the world\u2019s largest hot desert.' },
     { id: 'nile', k: 'africa', name: 'The River Nile', at: [32, 24], ask: 'The longest river in the world flows here.',
       says: 'Africa! The Nile, the world\u2019s longest river, is in Africa.' },
-    { id: 'rockies', k: 'namer', name: 'The Rocky Mountains', at: [-112, 45], ask: 'Young mountains in the west: the largest mountain chain on this continent.',
+    { id: 'rockies', k: 'namer', name: 'The Rockies', at: [-112, 45], ask: 'Young mountains in the west: the largest mountain chain on this continent.',
       says: 'North America! The Rockies are North America\u2019s largest mountain chain.' },
     { id: 'lakes', k: 'namer', name: 'The Great Lakes', at: [-84, 45], ask: 'Big lakes that together form the largest area of fresh water on the planet.',
       says: 'North America! The Great Lakes form the planet\u2019s largest area of fresh water.' },

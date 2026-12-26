@@ -272,7 +272,7 @@
       c.save(); scene(c, P, f, t >= 0, now / 1000); c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[P.id] === P.right, nameOf(P, P.right));
       /* the three puzzles along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), P, G, v, 'right', 12, 152);
+      GG.dr.topCards(c, order(), P, G, v, 'right');
     }
   };
   GG.pickTable(MJ, {

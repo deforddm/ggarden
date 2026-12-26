@@ -68,13 +68,13 @@
       says: 'Twilight zone! Sunlight this deep is very faint.' },
     { id: 'glow', k: 'twi', name: 'Glowing begins', ask: 'The layer where living things first start to glow, and fish have big eyes that look upward.',
       says: 'Twilight zone! This is where bioluminescence, living things making their own light, begins to appear.' },
-    { id: 'mid4000', k: 'mid', name: 'Down to 4,000 metres', ask: 'The layer from 1,000 metres down to 4,000 metres deep.',
+    { id: 'mid4000', k: 'mid', name: '4,000 metres down', ask: 'The layer from 1,000 metres down to 4,000 metres deep.',
       says: 'Midnight zone! It reaches from 1,000 metres down to 4,000 metres.' },
     { id: 'only', k: 'mid', name: 'Light from animals', ask: 'No sunlight at all: the only light comes from the animals themselves.',
       says: 'Midnight zone! The only light here is the glow of the animals themselves.' },
     { id: 'whale', k: 'mid', name: 'A sperm whale dives', ask: 'Cold water, always close to 4\u00b0C, where sperm whales can dive down from the surface.',
       says: 'Midnight zone! It stays close to 4\u00b0C, and sperm whales can dive down this deep.' },
-    { id: 'ab6000', k: 'abyss', name: 'Down to 6,000 metres', ask: 'The layer from 4,000 metres down to 6,000 metres deep.',
+    { id: 'ab6000', k: 'abyss', name: '6,000 metres down', ask: 'The layer from 4,000 metres down to 6,000 metres deep.',
       says: 'The abyss! It reaches from 4,000 metres down to 6,000 metres.' },
     { id: 'nobottom', k: 'abyss', name: 'Means no bottom', ask: 'A layer whose name comes from the Greek for no bottom.',
       says: 'The abyss! Its name comes from Greek, and means no bottom.' },
@@ -236,7 +236,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       if (play && f > 0.3) label(c, C.name, 240, CH - 18);
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 'k');
     }
   };
   GG.pickTable(OZ, {

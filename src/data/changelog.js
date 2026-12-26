@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.247.0';
+  GG.VERSION = '1.247.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.247.1', title: 'Card names that fit',
+      lines: [
+        'Along the top of a card are the names of the day’s three cards, with a tick or a cross by each one you have done. On 45 boards some of those names were too long to fit beside the tick and were squeezed narrow, like the reef board’s The most common kind.',
+        'The tick now sits a little further to the right, which gives every name more room, and the 20 names still too long are a little shorter, like The Rockies and Hubble telescope. Every name now fits at its full width.',
+        'And the What’s new card now keeps only the names of versions 1.245.0 and 1.245.1.'
+      ]
+    },
     {
       v: '1.247.0', title: 'Gastropod, bivalve or cephalopod?',
       lines: [
@@ -54,23 +62,10 @@
         'A new microscope board stands near the house. Microbes are living things too small to see without a microscope: fungi are the biggest of the three kinds, bacteria are smaller, and viruses are smallest of all. Some help us, and some make us ill.',
         'Each day three of twelve cards come up, from spots on the skin and chickenpox to the bumps on pea roots, athlete’s foot and a mushroom on the lawn. Say which kind of microbe each one is, and look down the microscope at bacteria drifting by, viruses gathering on a cell, or fungus threads branching out.'
       ]
-    },
-    {
-      v: '1.245.1', title: 'Smoother soil and bracken',
-      lines: [
-        'The soil layers model drew up to 160 little specks of soil, one at a time, in every moment of its picture, and the leaves on the ground one by one too. They are now painted once for each card and copied, so its pictures take about a quarter of the time they did, and look just the same.',
-        'On the plant sorting table, each leaflet of the swaying bracken is now placed straight where it goes, so that card is about a third quicker too.',
-        'And the What’s new card now keeps only the names of versions 1.243.0 and 1.243.1.'
-      ]
-    },
-    {
-      v: '1.245.0', title: 'Tenths, hundredths or thousandths?',
-      lines: [
-        'A new decimal board stands near the house. After the decimal point come the tenths, then the hundredths, then the thousandths, and each place is a tenth the size of the one before it.',
-        'Each day three of twelve cards come up, from a decimetre on a metre stick and a penny written in dollars to a millimetre on a ruler and a fuel price. Say which place each gold digit is in, and watch it drop into the chart and show what it is worth: tenths of a bar, hundredths of a square, or thousandths, slivers of one little square.'
-      ]
     }
   ].concat([
+    '1.245.1 Smoother soil and bracken',
+    '1.245.0 Tenths, hundredths or thousandths?',
     '1.244.1 Key headings that fit',
     '1.244.0 Infrared, visible light or ultraviolet?',
     '1.243.1 Words that fit the picture',

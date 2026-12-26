@@ -70,7 +70,7 @@
       says: 'Understorey! Tree frogs do well in the understorey\u2019s damp air, which keeps their skin moist.' },
     { id: 'dark', k: 'floor', name: 'The darkest layer', ask: 'The darkest layer of all, at the very bottom, where it is very hard for plants to grow.',
       says: 'Forest floor! The forest floor is the darkest layer of all, so it is very hard for plants to grow there.' },
-    { id: 'decay', k: 'floor', name: 'Leaves breaking down', ask: 'Fallen leaves breaking down quickly, helped by termites, slugs, worms and fungi.',
+    { id: 'decay', k: 'floor', name: 'Rotting leaves', ask: 'Fallen leaves breaking down quickly, helped by termites, slugs, worms and fungi.',
       says: 'Forest floor! Fallen leaves decay quickly here, broken down by termites, slugs, worms and fungi.' },
     { id: 'roots', k: 'floor', name: 'Shallow roots', ask: 'Nutrients from rotting leaves soaking into the trees\u2019 shallow roots, down at ground level.',
       says: 'Forest floor! Fallen leaves are broken down into nutrients, and the trees\u2019 shallow roots soak them up.' }

@@ -86,7 +86,7 @@
       says: 'Monotreme! A mother platypus lays eggs, usually two, in a nest at the end of a long burrow.' },
     { id: 'echidna', k: 'egg', name: 'An echidna', ask: 'A short-beaked echidna with sharp spines, short legs and a long snout.',
       says: 'Monotreme! A mother echidna lays one egg at a time, straight into a pouch on her belly.' },
-    { id: 'longbeak', k: 'egg', name: 'Long-beaked echidna', ask: 'A long-beaked echidna in a forest in New Guinea.',
+    { id: 'longbeak', k: 'egg', name: 'New Guinea echidna', ask: 'A long-beaked echidna in a forest in New Guinea.',
       says: 'Monotreme! There are three kinds of long-beaked echidna, all in New Guinea, and like every echidna they lay eggs.' },
     { id: 'hatch', k: 'egg', name: 'A baby echidna', ask: 'A blind, hairless baby holding on inside its mother\u2019s pouch, ten days after she laid an egg.',
       says: 'Monotreme! It hatched from that egg after about 10 days. When its spines grow and it gets too prickly, its mother moves it to a burrow.' },

@@ -342,7 +342,7 @@
         c.fillText(seasonOf(S.season).name + (ok ? '  \u2713' : '  \u2717'), 470, 376, 176);
       }
       /* the three signs along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), S, G, v, 'season', 12, 152);
+      GG.dr.topCards(c, order(), S, G, v, 'season');
     }
   };
   GG.pickTable(SS, {

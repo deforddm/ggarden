@@ -59,7 +59,7 @@
       says: 'Trade wind desert! The Sahara, in North Africa, is a trade wind desert. It has been as hot as 57 \u00b0C.' },
     { id: 'sun', k: 'trade', name: 'Sunshine on sand', ask: 'With the clouds blown away, more sunshine reaches the ground and heats the land.',
       says: 'Trade wind desert! With the clouds cleared away by the trade winds, more sunshine reaches the ground and heats it.' },
-    { id: 'block', k: 'shadow', name: 'Behind the mountains', ask: 'Tall mountains stop the clouds full of rain from reaching the land on their far side.',
+    { id: 'block', k: 'shadow', name: 'Past the mountains', ask: 'Tall mountains stop the clouds full of rain from reaching the land on their far side.',
       says: 'Rain shadow desert! Tall mountains stop clouds full of rain from reaching the land behind them.' },
     { id: 'drop', k: 'shadow', name: 'Rain on one side', ask: 'Air rising over a mountain range drops its rain on one side, and the other side stays dry.',
       says: 'Rain shadow desert! Air rising over the mountains loses its water on the way up, so the far side stays dry.' },

@@ -295,7 +295,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[A.id] === A.use, useOf(A.use).name);
       if (play && f > 0.3) label(c, A.name, 300, CH - 24);
       /* the three animals along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), A, G, v, 'use', 12, 152);
+      GG.dr.topCards(c, order(), A, G, v, 'use');
     }
   };
   GG.pickTable(AD, {

@@ -291,7 +291,7 @@
         c.fillText(wayOf(T.way).name + (ok ? '  \u2713' : '  \u2717'), 470, 59, 230);
       }
       /* the three things along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), T, G, v, 'way', 12, 152);
+      GG.dr.topCards(c, order(), T, G, v, 'way');
     }
   };
   GG.pickTable(AP, {

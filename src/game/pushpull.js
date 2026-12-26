@@ -303,7 +303,7 @@
         c.fillText(wayOf(P.way).name + (ok ? '  \u2713' : '  \u2717'), 300, 377, 250);
       }
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), P, G, v, 'way', 10, 160);
+      GG.dr.topCards(c, order(), P, G, v, 'way');
       if (night) GG.dr.dusk(c, CW, CH, 0.15);
     }
   };

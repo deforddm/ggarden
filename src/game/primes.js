@@ -54,7 +54,7 @@
       says: 'Prime! 11 players can only stand in one row if every row is the same.' },
     { id: 'table', k: 'square', n: 4, r: 2, c: 2, name: 'A table', ask: 'A table with 4 legs.',
       says: 'Square! 4 is 2 times 2, so 4 tiles make a little square.' },
-    { id: 'grid', k: 'square', n: 9, r: 3, c: 3, name: 'Noughts and crosses', ask: 'A noughts and crosses grid: 9 squares.',
+    { id: 'grid', k: 'square', n: 9, r: 3, c: 3, name: 'Noughts & crosses', ask: 'A noughts and crosses grid: 9 squares.',
       says: 'Square! 9 is 3 times 3: three tiles on each side.' },
     { id: 'chess', k: 'square', n: 64, r: 8, c: 8, name: 'A chessboard', ask: 'A chessboard: 8 rows of 8 squares, 64 in all.',
       says: 'Square! 64 is 8 times 8, a square number.' },

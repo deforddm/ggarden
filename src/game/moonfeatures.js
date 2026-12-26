@@ -79,7 +79,7 @@
       says: 'Highland! The pale highlands cover most of the Moon. The dark maria cover only 17 per cent.' },
     { id: 'crust', k: 'highland', name: 'The first crust', ask: 'The Moon\u2019s first crust, which set hard on top of the cooling Moon 4.1 to 4.4 billion years ago.',
       says: 'Highland! The highlands are the Moon\u2019s first crust, made 4.1 to 4.4 billion years ago.' },
-    { id: 'crowded', k: 'highland', name: 'Crowded with craters', ask: 'Rough land with about ten times as many craters as the same area of dark plain.',
+    { id: 'crowded', k: 'highland', name: 'Full of craters', ask: 'Rough land with about ten times as many craters as the same area of dark plain.',
       says: 'Highland! The highlands have about ten times as many craters as the same area of maria.' },
     { id: 'anorth', k: 'highland', name: 'A pale rock', ask: 'A light-coloured rock called anorthosite makes up most of this old, rough land.',
       says: 'Highland! Most of the Moon\u2019s crust is a pale rock called anorthosite.' }

@@ -376,7 +376,7 @@
       c.save(); scene(c, P, f, t >= 0, now / 1000); c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[P.id] === P.force, forceOf(P.force).name);
       /* the three pictures along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), P, G, v, 'force', 10, 160);
+      GG.dr.topCards(c, order(), P, G, v, 'force');
     }
   };
   GG.pickTable(FK, {

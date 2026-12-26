@@ -51,7 +51,7 @@
   var CARDS = [
     { id: 'shore', k: 'fringing', name: 'Right by the shore', ask: 'A reef growing out to sea straight from the shore.',
       says: 'Fringing reef! Fringing reefs grow out to sea straight from the shore, along coasts and around islands.' },
-    { id: 'common', k: 'fringing', name: 'The most common kind', ask: 'The most common kind of coral reef of all.',
+    { id: 'common', k: 'fringing', name: 'Most common kind', ask: 'The most common kind of coral reef of all.',
       says: 'Fringing reef! Fringing reefs are the most common kind of coral reef.' },
     { id: 'volcano', k: 'fringing', name: 'Round a volcano', ask: 'A reef hugging the shore of a volcanic island, before the island begins to sink.',
       says: 'Fringing reef! A fringing reef can grow round a volcanic island. If the island sinks, the reef can become a barrier reef, then an atoll.' },

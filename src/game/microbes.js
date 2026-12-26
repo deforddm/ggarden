@@ -69,7 +69,7 @@
       says: 'Virus! The flu is caused by viruses.' },
     { id: 'host', k: 'virus', name: 'Needs a host cell', ask: 'A germ that cannot survive by itself and needs a host cell to live in.',
       says: 'Virus! Viruses cannot survive by themselves. They need a host cell.' },
-    { id: 'inside', k: 'virus', name: 'The smallest microbe', ask: 'The smallest kind of microbe, so small that it can live inside bacteria.',
+    { id: 'inside', k: 'virus', name: 'The tiniest microbe', ask: 'The smallest kind of microbe, so small that it can live inside bacteria.',
       says: 'Virus! Viruses are even smaller than bacteria, and some can live inside them.' },
     { id: 'foot', k: 'fungus', name: 'Athlete\u2019s foot', ask: 'An infection of the feet called athlete\u2019s foot.',
       says: 'Fungus! Athlete\u2019s foot is a common fungal infection that affects the feet.' },

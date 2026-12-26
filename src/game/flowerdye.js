@@ -250,7 +250,7 @@
         c.fillText(optOf(S, S.right).name + (ok ? '  \u2713' : '  \u2717'), 460, 59, 250);
       }
       /* the three set-ups along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), S, G, v, 'right', 10, 160);
+      GG.dr.topCards(c, order(), S, G, v, 'right');
     }
   };
   GG.pickTable(FD, {

@@ -61,7 +61,7 @@
       says: 'The wind! Wind flowers are often small and plain, with lots of light pollen and feathery stigmas to catch it.' },
     { id: 'landing', k: 'insects', name: 'A landing platform', ask: 'A bright yellow or blue flower with a mild, fresh smell and a flat place to land.',
       says: 'Insects! Bee flowers are often bright white, yellow or blue, with a mild smell and a landing platform.' },
-    { id: 'tube', k: 'insects', name: 'Tube and landing pad', ask: 'A bright purple flower with nectar in a narrow tube and a wide pad to stand on.',
+    { id: 'tube', k: 'insects', name: 'A tube and a pad', ask: 'A bright purple flower with nectar in a narrow tube and a wide pad to stand on.',
       says: 'Insects! Butterfly flowers are bright, with a narrow tube and a wide landing pad.' },
     { id: 'sweet', k: 'insects', name: 'Sweet smell at night', ask: 'A pale flower shaped like a tube that smells strongly sweet at night.',
       says: 'Insects! Moth flowers are pale and tube shaped, and give off a strong sweet smell at night.' },

@@ -320,7 +320,7 @@
         c.fillText(nameOf(P, P.right) + (ok ? '  \u2713' : '  \u2717'), 445, 59, 280);
       }
       /* the three puzzles along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), P, G, v, 'right', 10, 160);
+      GG.dr.topCards(c, order(), P, G, v, 'right');
     }
   };
   GG.pickTable(SC, {

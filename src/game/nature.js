@@ -266,7 +266,7 @@
         c.fillText(B.name + (ok ? '  \u2713' : '  \u2717'), 300, 256, 260);
       }
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), T, G, v, 'ans', 10, 160);
+      GG.dr.topCards(c, order(), T, G, v, 'ans');
       if (night) GG.dr.dusk(c, CW, CH, 0.2);
     }
   };

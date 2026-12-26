@@ -246,7 +246,7 @@
       c.save(); scene(c, T, f, t >= 0); c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[T.id] === T.right, longOf(T.right).name);
       /* the three happenings along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), T, G, v, 'right', 10, 160);
+      GG.dr.topCards(c, order(), T, G, v, 'right');
     }
   };
   GG.pickTable(CY, {

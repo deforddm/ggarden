@@ -1216,15 +1216,15 @@
       c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; GG.dr.cfont(c, '800 17px Nunito, sans-serif');
       c.fillText(name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
     },
-    topCards: function (c, O, cur, G, v, field, pad, wd) {
+    topCards: function (c, O, cur, G, v, field) {
       var running = v.stage === 'run', i;
       GG.dr.cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);
         c.fillStyle = o2 === cur ? 'rgba(240,176,48,0.9)' : 'rgba(255,255,255,0.88)';
         c.fillRect(ox - 92, 6, 184, 26);
-        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - pad : ox, 19, dn ? wd : 174);
-        if (dn) { var ok2 = G[o2.id] === o2[field]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 78, 19); }
+        c.fillStyle = '#3a3a28'; c.fillText(o2.name, dn ? ox - 8 : ox, 19, dn ? 160 : 174);
+        if (dn) { var ok2 = G[o2.id] === o2[field]; c.fillStyle = ok2 ? '#3a8a2a' : '#b0482a'; c.fillText(ok2 ? '\u2713' : '\u2717', ox + 82, 19); }
       }
     },
     /* v1.194.1: twenty-seven tables drew their card with the very same
@@ -1247,7 +1247,7 @@
       c.restore();
       if (t >= run) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       GG.dr.cardLabel(c, C.name, 210, 376);
-      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 'k');
     },
     /* v1.195.1: the key beside a card's picture, which fades in once she
        answers: a white panel, its heading at the top and the answer's clue

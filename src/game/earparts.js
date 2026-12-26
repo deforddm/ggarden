@@ -80,7 +80,7 @@
       says: 'Inner ear! The cochlea, said KOH-klee-uh, is shaped like a snail and filled with fluid.' },
     { id: 'hairs', k: 'inner', name: 'Hair cells', ask: 'Where tiny hair cells ride a wave in the fluid and make electrical signals.',
       says: 'Inner ear! The hair cells in the cochlea make electrical signals, and the auditory nerve carries them to the brain.' },
-    { id: 'balance', k: 'inner', name: 'Keeping your balance', ask: 'Three tiny connected tubes that help you keep your balance.',
+    { id: 'balance', k: 'inner', name: 'Keeping balance', ask: 'Three tiny connected tubes that help you keep your balance.',
       says: 'Inner ear! The semicircular canals help you keep your balance.' },
     { id: 'slosh', k: 'inner', name: 'Sloshing fluid', ask: 'Tubes filled with fluid that sloshes around when your head moves.',
       says: 'Inner ear! When your head moves, the fluid in the semicircular canals sloshes around and moves tiny hairs, which send signals to your brain.' }

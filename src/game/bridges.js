@@ -80,7 +80,7 @@
       says: 'Arch! The Sydney Harbour Bridge is a steel arch bridge. It was built as two halves that met in the middle.' },
     { id: 'pont', k: 'arch', name: 'Pont du Gard', look: 'roman', ask: 'The Pont du Gard in France: built by the Romans to carry water, with three rows of round stone curves, one above the other.',
       says: 'Arch! The Pont du Gard is a bridge-aqueduct built by the Romans, with three rows of arches one above the other.' },
-    { id: 'curve', k: 'arch', name: 'Weight goes outward', look: 'stone', ask: 'A bridge whose weight is carried along a curve, out to strong supports at each end.',
+    { id: 'curve', k: 'arch', name: 'Weight pushes out', look: 'stone', ask: 'A bridge whose weight is carried along a curve, out to strong supports at each end.',
       says: 'Arch! In an arch bridge the weight is carried outward along the curve to the supports at each end, and every part of the arch is squeezed.' },
     { id: 'golden', k: 'susp', name: 'Golden Gate Bridge', look: 'susp', col: '#c0402c', ask: 'The Golden Gate Bridge in San Francisco: a road held up by huge cables that run over two tall towers.',
       says: 'Suspension! The Golden Gate Bridge is a suspension bridge. Each of its main cables is made of 27,572 wires.' },
@@ -88,7 +88,7 @@
       says: 'Suspension! The cables of a suspension bridge ride over the towers and carry the weight to anchorages at each end.' },
     { id: 'far', k: 'susp', name: 'Spans the farthest', look: 'susp', col: '#5a7a9a', wide: 1, ask: 'The kind of bridge that can reach the farthest between its towers: 2,000 to 7,000 feet.',
       says: 'Suspension! Suspension bridges can span 2,000 to 7,000 feet, farther than any other kind of bridge.' },
-    { id: 'queensferry', k: 'stayed', name: 'Queensferry Crossing', look: 'three', ask: 'The Queensferry Crossing in Scotland: three tall towers, with straight cables that cross over each other between them.',
+    { id: 'queensferry', k: 'stayed', name: 'Queensferry bridge', look: 'three', ask: 'The Queensferry Crossing in Scotland: three tall towers, with straight cables that cross over each other between them.',
       says: 'Cable-stayed! The Queensferry Crossing is a cable-stayed bridge with three towers, and some of its cables cross over each other halfway between the towers.' },
     { id: 'millau', k: 'stayed', name: 'Millau Viaduct', look: 'millau', ask: 'The Millau Viaduct in France: a road high over the valley of the river Tarn, held by straight cables from seven tall masts.',
       says: 'Cable-stayed! The road of the Millau Viaduct hangs from straight cables on seven steel pylons, 11 on each side of each one.' },
@@ -332,7 +332,7 @@
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       if (play && f > 0.3) label(c, C.name, MID, CH - 24);
       /* the three cards along the top, with a tick or a cross once done */
-      GG.dr.topCards(c, order(), C, G, v, 'k', 12, 152);
+      GG.dr.topCards(c, order(), C, G, v, 'k');
     }
   };
   GG.pickTable(BR_, {

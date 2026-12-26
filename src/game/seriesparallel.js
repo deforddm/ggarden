@@ -62,7 +62,7 @@
       says: 'Series! Strings of party lights are often partly series, so one blown bulb can turn off part of the string.' },
     { id: 'same', k: 'series', name: 'The same all round', look: 'meters', mode: 'meters', ask: 'A circuit where the current is the same in every part.',
       says: 'Series! The current is the same in all parts of a series circuit.' },
-    { id: 'more', k: 'series', name: 'More and more bulbs', look: 'more', mode: 'more', ask: 'Adding more bulbs one after another, so the current through all of them gets smaller.',
+    { id: 'more', k: 'series', name: 'Adding more bulbs', look: 'more', mode: 'more', ask: 'Adding more bulbs one after another, so the current through all of them gets smaller.',
       says: 'Series! Adding bulbs in series makes the current through all of them smaller, so they get dimmer.' },
     { id: 'split', k: 'parallel', name: 'A junction', look: 'split', mode: '', ask: 'A circuit that splits at a junction, so the current can flow along two or more paths.',
       says: 'Parallel! In a parallel circuit, the current splits at a junction and flows along each branch.' },
