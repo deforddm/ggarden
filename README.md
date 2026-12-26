@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Hundreds, tens or ones? (v1.239)** - a place value board
+  (`src/game/placevalue.js`, `GG.PlaceValue`, slot 166, all 8): twelve
+  numbers from everyday things, three a day, each with one digit in gold
+  (each card's `n`, written as a string, and `d`, the gold digit), and she
+  says which place it is in. Then the digits drop into a three-column chart
+  and the gold digit's base ten blocks are laid out (`block`: a hundreds
+  square, a tens rod or a single block). The picture on the left is painted
+  with the whole card (`scene`'s last argument), so its number box shows
+  the gold digit. From OpenStax Prealgebra, 1.1 Introduction to Whole
+  Numbers. Its facts are in the notebook under Shapes and numbers.
 * **Smoother mountains and galaxies (v1.238.1)** - the mountain model
   (`src/game/mountains.js`) kept the card whose first frame had been drawn
   in a variable of its own, so a card opened again the same day painted its

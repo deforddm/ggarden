@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.238.1';
+  GG.VERSION = '1.239.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.239.0', title: 'Hundreds, tens or ones?',
+      lines: [
+        'A new place value board stands near the house. What a digit is worth depends on its place in the number: ones on the right, then tens, then hundreds, each worth ten times the one before.',
+        'Each day three of twelve cards come up, from a spider’s 8 legs and 60 minutes in an hour to 365 days in a year and a jigsaw of 500 pieces, each with one digit in gold. Say which place it is in, and watch the number drop into the chart and its blocks appear: hundred squares, ten rods or single blocks.'
+      ]
+    },
     {
       v: '1.238.1', title: 'Smoother mountains and galaxies',
       lines: [
