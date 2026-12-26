@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.244.1';
+  GG.VERSION = '1.245.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.245.0', title: 'Tenths, hundredths or thousandths?',
+      lines: [
+        'A new decimal board stands near the house. After the decimal point come the tenths, then the hundredths, then the thousandths, and each place is a tenth the size of the one before it.',
+        'Each day three of twelve cards come up, from a decimetre on a metre stick and a penny written in dollars to a millimetre on a ruler and a fuel price. Say which place each gold digit is in, and watch it drop into the chart and show what it is worth: tenths of a bar, hundredths of a square, or thousandths, slivers of one little square.'
+      ]
+    },
     {
       v: '1.244.1', title: 'Key headings that fit',
       lines: [

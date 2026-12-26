@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Tenths, hundredths or thousandths? (v1.245)** - a decimal board
+  (`src/game/decimals.js`, `GG.Decimals`, slot 172, all 8): twelve
+  decimals in pictures (each card's `n`, with its gold digit `d`), three a
+  day, and she says which place the gold digit is in. Then the number
+  drops into a decimal place value chart (1, 0.1, 0.01, 0.001) and the
+  digit's worth is shown: tenths of a bar, hundredths of a 10 by 10
+  square, or thousandths, slivers of one of its little squares. From
+  OpenStax Prealgebra (5.1 Decimals) and Prealgebra 2e (7.5 Systems of
+  Measurement). Its facts are in the notebook under Shapes and numbers.
 * **Key headings that fit (v1.244.1)** - the key's heading
   (`GG.dr.keyFx`'s title) and its clue are written at 15 px in at most
   160 px, so a longer one was squeezed narrow. Seven boards' headings were
