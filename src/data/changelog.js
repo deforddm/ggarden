@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.264.1';
+  GG.VERSION = '1.265.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.265.0', title: 'Petal, stamen or pistil?',
+      lines: [
+        'A new flower board stands in the meadow, north of the house, not far away. A flower has parts with different jobs: the petals draw in pollinators, the stamens make the pollen, and the pistil in the middle is where the seeds develop.',
+        'Each day it has three cards out of twelve, like a landing pad for a bee, the anther that makes the pollen, or the sticky stigma that catches it. Say which part of the flower each card is about.',
+        'Then watch: that part of the cut-open flower glows gold, while specks of pollen float off the stamens, or a seed swells in the ovary. There is a question about flowers each day too.'
+      ]
+    },
     {
       v: '1.264.1', title: 'Facts that stay true, part four',
       lines: [

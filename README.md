@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Petal, stamen or pistil? (v1.265)** - a flower board
+  (`src/game/flowerparts.js`, `GG.FlowerParts`, key `flowerparts`,
+  letters `fq`), in the Plants and fungi topic of the notebook; it stands
+  at -220,-1380, in the meadow north of the house. Twelve cards, four of each
+  kind: colours, a landing pad, ultraviolet markings and red tubes for
+  hummingbirds for the petals; the anther, the filament, more than one and
+  the male part for the stamen; the stigma, the style, the ovary and only
+  one for the pistil. The Parts table has her tap a petal, an anther, the
+  stigma and the ovary in a close-up; this one puts the anther and its
+  filament together as a stamen, and the stigma, style and ovary as the
+  pistil. The board: a flower cut in half,
+  and the part glows gold, with pollen floating off the stamens or a seed
+  swelling in the ovary. Facts from the University of Florida IFAS
+  Extension (Parts of a flower) and the US National Park Service (Rocky
+  Mountain National Park, Wildflower anatomy). Nectar is left out, as
+  nothing in the game is eaten or drunk.
 * **Facts that stay true, part four (v1.264.1)** - the Curiosity card
   on the spacecraft board (`spacecraft.js`) said the rover drives across
   Mars, true while it works; it now says it touched down in 2012 to drive
