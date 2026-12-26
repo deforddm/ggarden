@@ -339,7 +339,7 @@
 
   /* the key at the side: the forest cut through, its four layers, the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e, _k, c) {
       var y0 = 118, bh = 48;
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = y0 + i * bh, on = K.id === C.k;

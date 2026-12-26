@@ -343,7 +343,7 @@
      painted once and copied: a spiral is about 460 stars */
   function iconImg(id) { return GG.dr.stillImg('screen-galaxies', id, '', GX._dpr || 1, 44, 44, function (x) { icon(x, id, 22, 22); }); }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var Kd = KINDS[i], y = 150 + i * 62, on = Kd.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 26, 156, 52);

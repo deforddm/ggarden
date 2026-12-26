@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.250 brought, as the game's What's new card said it at the time. From 1.250 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.251 brought, as the game's What's new card said it at the time. From 1.251 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.250.1: Room nearer the house
+
+- The places near the house are filling up with tables. The next new table would have had to stand right out in the far tundra, a very long walk from the house.
+- Now a new table may stand a little closer to the tables already there, so the next one will find a place much nearer the house, and there is room for five more tables than before. Every table already in the garden stays just where it is.
+- The averages board’s colour cards keep their names inside the picture now, and the What’s new card keeps only the names of versions 1.248.0 and 1.248.1.
+
+## 1.250.0: Island, peninsula or isthmus?
+
+- A new map board stands near the house. An island has water all the way round it. A peninsula has water almost all round, but is joined to the mainland on one side. An isthmus is a narrow strip of land joining two bigger lands, with water on either side.
+- Each day it has three cards out of twelve, like Greenland, the biggest island, the land of Spain and Portugal, and the strip of land that joins North and South America. Say whether each is an island, a peninsula or an isthmus.
+- Then watch: a gold wave runs all the way round an island, gold water lines a peninsula on every side but one, or a gold strip of land joins two lands. There is a question about islands and land each day too.
 
 ## 1.249.1: Quicker atoms, coral and calendars
 

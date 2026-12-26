@@ -197,7 +197,7 @@
   /* the key at the side: hottest at the top, coolest at the bottom */
   var KEY = ['blue', 'yellow', 'red'];
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which colour?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which colour?', kindOf(C.k).secret, function (e, _k, c) {
       /* a bar from hot to cool */
       var g = c.createLinearGradient(0, 130, 0, 290);
       g.addColorStop(0, 'rgb(' + COL.blue + ')'); g.addColorStop(0.5, 'rgb(' + COL.yellow + ')'); g.addColorStop(1, 'rgb(' + COL.red + ')');

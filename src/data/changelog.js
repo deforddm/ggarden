@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.252.0';
+  GG.VERSION = '1.252.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.252.1', title: 'Quicker keys for older tables',
+      lines: [
+        'In 1.251.1 the key beside a card, once it had faded in, was painted once and copied on 65 of the tables. Now the same goes for 26 more of the older tables that draw their keys their own way, like the storm, ocean, bridge and moon phase boards.',
+        'Those cards take less work to show while they stay open, and everything looks just the same.',
+        'The What’s new card keeps only the names of versions 1.250.0 and 1.250.1.'
+      ]
+    },
     {
       v: '1.252.0', title: 'Frog, salamander or caecilian?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a hagfish slipping away in its slime, a ray seen from above, and the coelacanth, once thought to have died out 100 million years ago. Say which group each one belongs to.',
         'Then watch: a gold jawless fish wriggles along, a gold shark swims with its bendy skeleton, or a gold fish shows its bones and its swim bladder. It is the first table to find its place nearer the house, thanks to 1.250.1. There is a question about fish each day too.'
       ]
-    },
-    {
-      v: '1.250.1', title: 'Room nearer the house',
-      lines: [
-        'The places near the house are filling up with tables. The next new table would have had to stand right out in the far tundra, a very long walk from the house.',
-        'Now a new table may stand a little closer to the tables already there, so the next one will find a place much nearer the house, and there is room for five more tables than before. Every table already in the garden stays just where it is.',
-        'The averages board’s colour cards keep their names inside the picture now, and the What’s new card keeps only the names of versions 1.248.0 and 1.248.1.'
-      ]
-    },
-    {
-      v: '1.250.0', title: 'Island, peninsula or isthmus?',
-      lines: [
-        'A new map board stands near the house. An island has water all the way round it. A peninsula has water almost all round, but is joined to the mainland on one side. An isthmus is a narrow strip of land joining two bigger lands, with water on either side.',
-        'Each day it has three cards out of twelve, like Greenland, the biggest island, the land of Spain and Portugal, and the strip of land that joins North and South America. Say whether each is an island, a peninsula or an isthmus.',
-        'Then watch: a gold wave runs all the way round an island, gold water lines a peninsula on every side but one, or a gold strip of land joins two lands. There is a question about islands and land each day too.'
-      ]
     }
   ].concat([
+    '1.250.1 Room nearer the house',
+    '1.250.0 Island, peninsula or isthmus?',
     '1.249.1 Quicker atoms, coral and calendars',
     '1.249.0 Nebula, red giant or white dwarf?',
     '1.248.1 Quicker snow, moss and grass',

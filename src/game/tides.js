@@ -210,7 +210,7 @@
 
   /* the key at the side */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which tide?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which tide?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 160 + i * 90, on = K.id === C.k, x0 = 446;
         if (on) GG.dr.keyLit(c, e, 430, y - 40, 156, 80);

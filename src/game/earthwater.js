@@ -210,7 +210,7 @@
     else { c.fillStyle = '#5a9ad8'; oval(c, x, y + 2, 11, 5); rect(c, '#6aa84a', x - 11, y - 5, 22, 3); }
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Where is it?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Where is it?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 16, 156, 32);

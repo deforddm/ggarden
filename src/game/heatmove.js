@@ -273,7 +273,7 @@
     else { nib(c, '#e8a020', 2.5); c.beginPath(); for (i = 0; i <= 12; i++) { var xx = x - 22 + i * 4, yy = y + Math.sin(i * 1.4) * 5; if (i) c.lineTo(xx, yy); else c.moveTo(xx, yy); } c.stroke(); }
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'How does it travel?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'How does it travel?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 150 + i * 62, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 26, 156, 54);

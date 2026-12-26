@@ -333,7 +333,7 @@
 
   /* the key at the side: the five layers, each with its colour, the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 132 + i * 40, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 18, 156, 36);

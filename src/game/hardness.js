@@ -231,7 +231,7 @@
 
   /* the key at the side: the three tests, the right one lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which one?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which one?', kindOf(C.k).secret, function (e, _k, c) {
       var rng = ['up to 2.5', '2.5 to 5.5', 'over 5.5'];
       for (var i = 0; i < KINDS.length; i++) {
         var Kd = KINDS[i], y = 150 + i * 62, on = Kd.id === C.k;

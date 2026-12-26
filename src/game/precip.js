@@ -284,7 +284,7 @@
     else stone(c, x, y, 8, '#c4d6ea');
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which is it?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which is it?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 140 + i * 46, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 20, 156, 40);

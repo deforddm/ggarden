@@ -330,7 +330,7 @@
 
   /* the key at the side: the seven continents, the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which continent?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which continent?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 128 + i * 31, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 426, y - 14, 158, 28);

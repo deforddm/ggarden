@@ -274,7 +274,7 @@
   /* the key at the side: the five shapes, the right one lit up */
   var KEYK = { 'new': 0, crescent: 0.18, quarter: 0.5, gibbous: 0.8, full: 1 };
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which phase?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which phase?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 132 + i * 40, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 18, 156, 36);

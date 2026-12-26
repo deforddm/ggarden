@@ -1271,8 +1271,7 @@
       if (align) { c.textAlign = 'center'; c.textBaseline = 'middle'; }
       if (play) {
         /* v1.251.1: where the key may keep its finished picture (see keyFx) */
-        if (T._scr === undefined) T._scr = ((cv.closest && cv.closest('.panel')) || {}).id || null;
-        GG.dr._keyAt = T._scr ? { id: T._scr, d: T._dpr || 1 } : null;
+        GG.dr._keyAt = GG.dr.keyAt(T, cv, C);
         effect(c, C, f);
         GG.dr._keyAt = null;
       } else { c.fillStyle = '#f0b030'; GG.dr.cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', qx, 180); }
@@ -1290,15 +1289,31 @@
        and the clue's place; most use the usual ones. keyLit: the
        highlight behind the right answer's row. */
     keyPanel: function (c, f, title, clue, rows, P) {
-      var k = GG.dr.ease(f / 0.4), e = GG.dr.ease((f - 0.3) / 0.5);
+      var k = GG.dr.ease(f / 0.4), e = GG.dr.ease((f - 0.3) / 0.5), K = GG.dr._keyAt;
       if (k <= 0) return;
       P = P || KEYP;
+      /* v1.252.1: a table whose rows draw on the context they are handed
+         (a third argument) gets its finished key painted once for the
+         card and copied, as keyFx's are (v1.251.1) */
+      if (f >= 0.8 && K && rows.length >= 3) {
+        GG.dr.still(c, K.id, 'key', K.card, K.d, P[0] - 10, P[1] - 10, P[2] + 20, P[3] + 20, function (x) {
+          GG.dr._keyAt = null; GG.dr.keyPanel(x, 1, title, clue, rows, P); GG.dr._keyAt = K;
+        });
+        return;
+      }
       c.save(); c.globalAlpha = k;
       GG.dr.rect(c, 'rgba(255,255,255,0.92)', P[0], P[1], P[2], P[3]);
       c.fillStyle = P[4]; GG.dr.cfont(c, '800 15px Nunito, sans-serif'); c.fillText(title, P[5], P[6], 160);
-      rows(e, k);
+      rows(e, k, c);
       if (clue != null) { c.fillStyle = P[4]; GG.dr.cfont(c, '800 15px Nunito, sans-serif'); c.fillText(clue, P[7], P[8], 160); }
       c.restore();
+    },
+    /* v1.252.1: where a table's key may keep its finished picture while
+       its card's effect draws: the table's page (found once from its
+       canvas), its pixel ratio and the card */
+    keyAt: function (T, cv, C) {
+      if (T._scr === undefined) T._scr = ((cv && cv.closest && cv.closest('.panel')) || {}).id || null;
+      return T._scr ? { id: T._scr, d: T._dpr || 1, card: C.id } : null;
     },
     keyLit: function (c, e, x, y, w, h) { GG.dr.rect(c, 'rgba(240,176,48,' + (0.35 + 0.3 * e) + ')', x, y, w, h); },
     /* v1.200.1: more drawing that tables wrote out for themselves, word for

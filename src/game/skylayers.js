@@ -298,7 +298,7 @@
   /* the tower at the side: the five layers, the lowest at the bottom, the
      one it is in lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which layer?', kindOf(C.k).secret, function (e, _k, c) {
       var y0 = 116, bh = 40, on;
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[KINDS.length - 1 - i], y = y0 + i * bh;
@@ -328,7 +328,7 @@
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;
       c.save();
       scene(c, C, play ? t : 0, play);
-      if (play) effect(c, C, f);
+      if (play) { GG.dr._keyAt = GG.dr.keyAt(this, cv, C); effect(c, C, f); GG.dr._keyAt = null; }
       else { c.fillStyle = '#f0c040'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 508, 180); }
       c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);

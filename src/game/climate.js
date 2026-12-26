@@ -272,7 +272,7 @@
     c.restore();
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which one?', null, function (e) {
+    GG.dr.keyPanel(c, f, 'Which one?', null, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 160 + i * 80, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 432, y - 30, 152, 60);

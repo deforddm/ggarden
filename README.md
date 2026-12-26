@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker keys for older tables (v1.252.1)** - `GG.dr.keyPanel` now
+  hands its rows the context to draw on, as a third argument, and when a
+  table's rows take it (`function (e, _k, c)`, the inner `c` standing in
+  for the card's own), the finished key (four fifths of the way through
+  the run) is painted once for the card with `GG.dr.still` (slot `key`,
+  keyed by the card's id, 10 px to spare all round) and copied. The 26
+  tables that call `keyPanel` themselves were given that argument.
+  `GG.dr.keyAt(T, cv, C)` gives where the key may keep it (the page, the
+  pixel ratio and the card); `cardDraw` uses it, and so do the seven of
+  those tables that draw their cards themselves (bridges, earth layers,
+  ocean zones, oceans, orchestra, sky bodies, sky layers). Pixels checked
+  against 1.252.0 for every finished card of those 26 tables. What's new
+  keeps only the names of 1.250.0 and 1.250.1; their words are in
+  `HISTORY.md`.
 * **Frog, salamander or caecilian? (v1.252)** - a pond board
   (`src/game/amphibians.js`, `GG.Amphibians`, key `amphibians`, letters
   `fs`), in the Animals topic of the notebook; it stands at 2460,300, in the

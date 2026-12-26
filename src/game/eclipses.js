@@ -275,7 +275,7 @@
 
   /* the key at the side: which body is in the middle, for each kind; the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which one?', null, function (e) {
+    GG.dr.keyPanel(c, f, 'Which one?', null, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 166 + i * 100, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 44, 156, 88);

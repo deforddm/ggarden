@@ -273,7 +273,7 @@
 
   /* the key at the side: the six kinds, the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which energy?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which energy?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 132 + i * 34, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 15, 156, 30);

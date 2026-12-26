@@ -235,7 +235,7 @@
 
   /* the key at the side: the five oceans, the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which ocean?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which ocean?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 134 + i * 38, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 426, y - 15, 158, 30);
@@ -260,7 +260,7 @@
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;
       c.save();
       scene(c, C, play ? t : 0, play);
-      if (play) effect(c, C, f);
+      if (play) { GG.dr._keyAt = GG.dr.keyAt(this, cv, C); effect(c, C, f); GG.dr._keyAt = null; }
       else { c.fillStyle = '#f0c040'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 505, 200); }
       c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);

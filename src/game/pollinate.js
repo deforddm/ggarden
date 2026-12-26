@@ -312,7 +312,7 @@
   /* the key at the side: the four carriers, the right one lit up */
   var KEYCOL = { wind: '#c8e4f0', insects: '#f6d02a', birds: '#d82a3a', bats: '#5a4050' };
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Who carries it?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Who carries it?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 140 + i * 46, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 20, 156, 40);

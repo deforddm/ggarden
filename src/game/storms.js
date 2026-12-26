@@ -373,7 +373,7 @@
     else flake(c, x, y, 11, '#5a8ac8');
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which storm?', kindOf(C.k).secret, function (e) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 452, 526, 110, [140, 48, 44, 15, 'name', 1]); }, [424, 84, 168, 266, '#2a2a3a', 508, 104, 508, 336]);
+    GG.dr.keyPanel(c, f, 'Which storm?', kindOf(C.k).secret, function (e, _k, c) { GG.dr.keyRows(c, e, KINDS, C.k, sign, 430, 156, 452, 526, 110, [140, 48, 44, 15, 'name', 1]); }, [424, 84, 168, 266, '#2a2a3a', 508, 104, 508, 336]);
   }
 
   /* ------------------------------------------------------------------ */

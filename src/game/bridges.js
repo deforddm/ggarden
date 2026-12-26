@@ -301,7 +301,7 @@
     else { sline(c, x, y - 10, x, y + 8); sline(c, x, y - 8, x - 10, y + 3); sline(c, x, y - 8, x + 10, y + 3); sline(c, x, y - 4, x - 5, y + 3); sline(c, x, y - 4, x + 5, y + 3); sline(c, x - 11, y + 3, x + 11, y + 3); }
   }
   function effect(c, C, f, t) {
-    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which kind?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
         if (on) GG.dr.keyLit(c, e, 428, y - 16, 154, 32);
@@ -326,7 +326,7 @@
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;
       c.save();
       scene(c, C, play ? t : 0, play ? clamp(t / 1.6, 0, 1) : 0, play);
-      if (play) effect(c, C, f, t);
+      if (play) { GG.dr._keyAt = GG.dr.keyAt(this, cv, C); effect(c, C, f, t); GG.dr._keyAt = null; }
       else { c.fillStyle = '#e09a10'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', MID, 170); }
       c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);

@@ -274,7 +274,7 @@
     else { c.fillStyle = '#f4d2b4'; circ(c, x, y - 5, 4.5); rect(c, '#f4d2b4', x - 5, y, 10, 10); }
   }
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which organ?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which organ?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
         if (on) GG.dr.keyLit(c, e, 428, y - 16, 154, 32);

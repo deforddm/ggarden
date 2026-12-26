@@ -280,7 +280,7 @@
     else { c.fillStyle = '#c83a3a'; rect(c, '#c83a3a', x - 9, y - 3, 18, 10); c.fillStyle = '#ece4d4'; oval(c, x, y - 3, 9, 3); }
   }
   function effect(c, C, f, t) {
-    GG.dr.keyPanel(c, f, 'Which family?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which family?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
         if (on) GG.dr.keyLit(c, e, 428, y - 16, 154, 32);
@@ -305,7 +305,7 @@
       var f = t < 0 ? 0 : t / RUN, G = this.got(), play = t >= 0;
       c.save();
       scene(c, C, play ? t : 0, 0, play);
-      if (play) effect(c, C, f, t);
+      if (play) { GG.dr._keyAt = GG.dr.keyAt(this, cv, C); effect(c, C, f, t); GG.dr._keyAt = null; }
       else { c.fillStyle = '#f0b030'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 500, 120); }
       c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);

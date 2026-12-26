@@ -384,7 +384,7 @@
 
   /* the key at the side: the three kinds, each with its little sign, the one it is lit up */
   function effect(c, C, f) {
-    GG.dr.keyPanel(c, f, 'Which way?', kindOf(C.k).secret, function (e) {
+    GG.dr.keyPanel(c, f, 'Which way?', kindOf(C.k).secret, function (e, _k, c) {
       for (var i = 0; i < KINDS.length; i++) {
         var K = KINDS[i], y = 146 + i * 66, on = K.id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 30, 156, 60);
