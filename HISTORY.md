@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.258 brought, as the game's What's new card said it at the time. From 1.258 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.259 brought, as the game's What's new card said it at the time. From 1.259 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.258.1: Words that stand out
+
+- Every word written inside a card’s picture was checked against what is under it, to make sure it stands out well enough to read on a small screen.
+- Three did not, and now do: ‘fresh water’ over the green bank on the fish board, ‘jump!’ on the grass on the frog board, and the 1 on the penny on the decimals board.
+- The What’s new card keeps only the names of versions 1.256.0 and 1.256.1.
+
+## 1.258.0: Lake, bay or strait?
+
+- A new water map board stands in the rainforest, east of the house. It is the water side of the island board: a lake has land all the way round it, a bay is partly ringed by land, and a strait is a narrow water joining two bigger ones.
+- Each day it has three cards out of twelve, like the deepest lake in the world, the drowned mouth of a river, and the only way into the Mediterranean. Say which kind of water each one is.
+- Then watch: gold ripples spread across a lake, gold waves roll into a bay from its open side, or a gold boat sails through a strait from one sea to the other. There is a question about lakes, bays and straits each day too.
 
 ## 1.257.1: Quicker card names
 

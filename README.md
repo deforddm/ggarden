@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Facts that stay true, part three (v1.260.1)** - four more older
+  facts gave a number that changes, or a record that keeps being broken:
+  the heaviest pumpkin ever (2,819 lb; Guinness World Records saw it broken
+  twice in October 2026, by 2,856 lb and then 3,156 lb), and counts of
+  Washington's western pond turtles and moose and of wild giant pandas with
+  no year. The pumpkin card now says giant contest pumpkins can weigh more
+  than 3,000 pounds, the turtle card says when fewer than two hundred were
+  left (the 1990s, WDFW), the moose card gives its count's year (about
+  5,000 as of 2015, WDFW) and the panda card its count's (1,864 in the count
+  released in 2015, WWF) (`src/data/pickables.js`, `src/data/animals.js`;
+  sources in a note beside each). What's new keeps only the names of
+  1.258.0 and 1.258.1; their words are in `HISTORY.md`.
 * **Equator, tropic or polar circle? (v1.260)** - a globe board
   (`src/game/latlines.js`, `GG.LatLines`, key `latlines`, letters `lq`), in
   the Space topic of the notebook; it stands at -2340,-1140, in the desert

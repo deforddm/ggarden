@@ -718,7 +718,11 @@
         'The red is on the edge of its shell and on its belly, not on its ears. The stripes down its head and legs are yellow. The turtle with red ears is a different one, from far away.',
         'It starts every single day by climbing out onto a log to sit in the sun, because it cannot make any heat of its own.',
         'A turtle cannot climb out of its shell. The shell is its backbone and its ribs, grown flat and joined together.',
-        'Washington has a turtle that nearly vanished: the western pond turtle, down to fewer than two hundred in the Columbia Gorge. Zoos now raise the hatchlings through their first year, and there are about eight hundred.'
+        /* v1.260.1: when it was down to so few, and no count of today's, which
+           changes; WDFW: about 150 left at two sites in the Columbia River
+           Gorge in 1990, fewer than 200 in the 1990s; Woodland Park Zoo, and
+           later the Oregon Zoo, raise them for 9 to 10 months */
+        'Washington has a turtle that nearly vanished: in the 1990s there were fewer than two hundred western pond turtles left, in the Columbia Gorge. Zoos raise the hatchlings through their first year, and there are more of them again.'
       ],
       manners: 'If a turtle is crossing a path, help it the way it was already going and never turn it round. Never carry one to nicer water — it will spend the rest of its life walking home. Wash your hands afterwards.'
     },
@@ -810,7 +814,9 @@
         nose: '#241b15', calf: false },
       facts: [
         'There are no moose anywhere near the Tri-Cities. Washington’s moose live up in the far north-east corner, in the Selkirk Mountains — about a hundred and seventy miles away, which is a four-hour drive.',
-        'Washington had about sixty moose in the 1970s. It has about five thousand now, and they walked in by themselves.',
+        /* v1.260.1: with the year of the count (WDFW: about 60 in a 1970s
+           study, about 5,000 as of 2015) */
+        'Washington had about sixty moose in the 1970s. By 2015 it had about five thousand, and they walked in by themselves.',
         'It is not a big deer to look at. Its shoulders are humped and far higher than its rump, its legs are much too long, its muzzle hangs out over its mouth, and a flap of skin called a bell swings under its throat. Its antlers are flat plates, like two open hands.',
         'In Alaska more people are hurt by moose every year than by bears. It is not that a moose is bad-tempered — it is that a moose is enormous, will not back down, and is fierce about its calf.',
         'You can tell an angry moose: the long hairs on its hump stand up, its ears go flat back like a cross cat’s, and it licks its lips.',
@@ -970,7 +976,9 @@
         'It has a sixth finger. A wrist bone grew into a sort of thumb for holding bamboo, and pandas have had it for six or seven million years. It never got any longer, because the panda has to walk on that hand as well.',
         'A panda is a bear with a meat-eater’s insides, eating nothing but salad. More than ninety-eight parts in a hundred of what it eats is bamboo, and it digests it so badly that it has to eat for most of the day.',
         'A newborn panda weighs about a hundred and twelve grams — less than a small apple — while its mother weighs ninety kilograms.',
-        'People say pandas are hopeless at having babies. They are not. A mother panda can only start a baby in a window of one to three days a year, which is narrow, not broken: there are about one thousand eight hundred and sixty-four wild pandas now, nearly a sixth more than twenty years ago, and two thirds of them live inside nature reserves.',
+        /* v1.260.1: the count with its year (WWF: 1,864 wild giant pandas,
+           16.8% more than the survey released in 2003; 66.8% in reserves) */
+        'People say pandas are hopeless at having babies. They are not. A mother panda can only start a baby in a window of one to three days a year, which is narrow, not broken: a count released in 2015 found one thousand eight hundred and sixty-four wild pandas, about a sixth more than the count before it, and two thirds of them lived inside nature reserves.',
         'Unlike every other bear it does not sleep the winter away. It walks down the mountain instead, and walks back up in the summer.'
       ],
       manners: 'You will never meet a giant panda in a garden. You meet one at a zoo that helps look after them, and there you keep your voice quiet, never tap the glass, never feed it, and stay behind the rail. The rail is there for the panda as much as it is for you.'

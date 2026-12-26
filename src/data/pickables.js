@@ -194,7 +194,11 @@
       facts: [
         'Each pumpkin flower opens at dawn and closes by lunchtime. It gets one single morning for a bee to visit.',
         'Squash bees only visit squash and pumpkin flowers. Scientists first found them in the Pacific Northwest in 2016.',
-        'The heaviest pumpkin ever weighed 2,819 pounds. That is heavier than a small car!'
+        /* v1.260.1: was "the heaviest pumpkin ever weighed 2,819 pounds", a
+           record broken twice in October 2026 (Guinness World Records:
+           2,856 lb in Berkshire on 3 October, then 3,156 lb in Rhode Island
+           on 10 October); records only go up, so this stays true */
+        'Giant pumpkins grown for contests can weigh more than 3,000 pounds. That is heavier than a small car!'
       ]
     }),
     D({

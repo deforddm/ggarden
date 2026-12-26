@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.260.0';
+  GG.VERSION = '1.260.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.260.1', title: 'Facts that stay true, part three',
+      lines: [
+        'Four more older facts gave a number that changes, or a record that keeps being broken, and now say what stays true.',
+        'The pumpkin card no longer names the heaviest pumpkin ever: the record was broken twice in October 2026. The western pond turtle card says when there were fewer than two hundred left, the moose card gives the year of its count, and the panda card the year of its count of wild pandas.',
+        'The What’s new card keeps only the names of versions 1.258.0 and 1.258.1.'
+      ]
+    },
     {
       v: '1.260.0', title: 'Equator, tropic or polar circle?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a core usually less than 16 kilometres across, a cloud that can grow bigger than planets, and two tails, one white and one blue. Say which part each one is about.',
         'Then watch: a gold frozen core turns slowly, a gold fuzzy cloud swells round the core, or a gold comet’s tail streams away from a little Sun. There is a question about comets each day too.'
       ]
-    },
-    {
-      v: '1.258.1', title: 'Words that stand out',
-      lines: [
-        'Every word written inside a card’s picture was checked against what is under it, to make sure it stands out well enough to read on a small screen.',
-        'Three did not, and now do: ‘fresh water’ over the green bank on the fish board, ‘jump!’ on the grass on the frog board, and the 1 on the penny on the decimals board.',
-        'The What’s new card keeps only the names of versions 1.256.0 and 1.256.1.'
-      ]
-    },
-    {
-      v: '1.258.0', title: 'Lake, bay or strait?',
-      lines: [
-        'A new water map board stands in the rainforest, east of the house. It is the water side of the island board: a lake has land all the way round it, a bay is partly ringed by land, and a strait is a narrow water joining two bigger ones.',
-        'Each day it has three cards out of twelve, like the deepest lake in the world, the drowned mouth of a river, and the only way into the Mediterranean. Say which kind of water each one is.',
-        'Then watch: gold ripples spread across a lake, gold waves roll into a bay from its open side, or a gold boat sails through a strait from one sea to the other. There is a question about lakes, bays and straits each day too.'
-      ]
     }
   ].concat([
+    '1.258.1 Words that stand out',
+    '1.258.0 Lake, bay or strait?',
     '1.257.1 Quicker card names',
     '1.257.0 Proton, neutron or electron?',
     '1.256.1 Quicker plant, rock, sock and bottle band tables',
