@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Gastropod, bivalve or cephalopod? (v1.247)** - a shell board
+  (`src/game/molluscs.js`, `GG.Molluscs`, slot 174, all 8): twelve
+  molluscs, three a day (a garden snail, a slug, a snail's eye stalks, a
+  leaping conch, a clam's hinge, an oyster's pearl, a bay scallop, rock
+  borers, an octopus, the giant squid, a nautilus and a squid's jet), and
+  she says whether each is a gastropod, a bivalve or a cephalopod. Then a
+  gold snail crawls along on its foot leaving a trail, a gold clam opens
+  and shuts on its hinge, or a gold squid jets away tail first. From
+  OpenStax Concepts of Biology (15.4), the Natural History Museum
+  (molluscs, and how oysters make pearls) and the Florida Fish and
+  Wildlife Conservation Commission (bay scallop). Its facts are in the
+  notebook under Animals.
 * **Key clues that fit (v1.246.1)** - after the headings (1.244.1),
   the clues under each key (`secret`, written by `GG.dr.keyPanel` at
   15 px in at most 160 px): sixteen were 161 to 168 px and so squeezed a

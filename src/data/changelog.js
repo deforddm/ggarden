@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.246.1';
+  GG.VERSION = '1.247.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.247.0', title: 'Gastropod, bivalve or cephalopod?',
+      lines: [
+        'There is a new table to find: a shell board, out in the Spruce Taiga north-east of the house. Each day it shows three molluscs out of twelve, like a garden snail, an oyster with its pearl, a bay scallop with rows of tiny blue eyes and an octopus with three hearts, and you say whether each one is a gastropod, a bivalve or a cephalopod.',
+        'Then the board shows it moving: a gold snail crawls along on its one big foot, a gold clam opens and shuts on its hinge, or a gold squid shoots away by jet propulsion. And there is a question about molluscs each day after the three.',
+        'Its facts go into a new page of your notebook, under Animals.'
+      ]
+    },
     {
       v: '1.246.1', title: 'Key clues that fit',
       lines: [
