@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.264.0';
+  GG.VERSION = '1.264.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.264.1', title: 'Facts that stay true, part four',
+      lines: [
+        'The Curiosity card on the spacecraft board said that Curiosity drives across Mars, which will stop being true one day. Now it says that Curiosity touched down on Mars in 2012 to drive across it.',
+        'Every card was checked to make sure the answer it gives is its own kind, and every daily question to make sure its answer matches what it explains, and all were right.',
+        'The What’s new card keeps only the names of versions 1.262.0 and 1.262.1.'
+      ]
+    },
     {
       v: '1.264.0', title: 'Jupiter, Saturn or Uranus?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a jellyfish, a penguin or a grown-up crab. Say whether each is plankton, nekton or benthos.',
         'Then watch: gold specks and a little gold jellyfish drift along with the current, a gold fish swims against it, or a gold sea star on the sea floor glows. There is a question about sea life each day too.'
       ]
-    },
-    {
-      v: '1.262.1', title: 'A look round by night',
-      lines: [
-        'Every part of the garden was looked at by night, in the rain, in the snow and at sunset, to make sure nothing is drawn wrong, and nothing was.',
-        'The words written inside the card pictures were checked too. The part of the game that finds a place for each new table now does its three closest looks in one go, so the game is a little smaller, and every table stays just where it is.',
-        'The What’s new card keeps only the names of versions 1.260.0 and 1.260.1.'
-      ]
-    },
-    {
-      v: '1.262.0', title: 'Bark, sapwood or heartwood?',
-      lines: [
-        'A new trunk board stands in the meadow, south-east of the house, not far away. A tree trunk grows in layers: the bark on the outside, the sapwood that carries water up to the leaves, and the strong, dead heartwood in the middle.',
-        'Each day it has three cards out of twelve, like the layer that turns to cork, the tree’s pipeline for water, or the wood that is in many ways as strong as steel. Say whether each is about the bark, the sapwood or the heartwood.',
-        'Then watch: the bark round a slice of trunk glows gold, the sapwood glows gold while drops of water rise beside it, or the heartwood glows gold, ring by ring. There is a question about tree trunks each day too.'
-      ]
     }
   ].concat([
+    '1.262.1 A look round by night',
+    '1.262.0 Bark, sapwood or heartwood?',
     '1.261.1 Room for more tables',
     '1.261.0 Seconds, minutes or hours?',
     '1.260.1 Facts that stay true, part three',

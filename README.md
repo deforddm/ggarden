@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Facts that stay true, part four (v1.264.1)** - the Curiosity card
+  on the spacecraft board (`spacecraft.js`) said the rover drives across
+  Mars, true while it works; it now says it touched down in 2012 to drive
+  across it. Two checks over every table built with `GG.dr.kit`: each
+  card's words open with its own kind's name (1,300 or so cards), and each
+  daily question's explanation names its right answer rather than a wrong
+  one (about 1,400 questions, the 31 the check flagged read by hand): all
+  right. What's new keeps only the names of 1.262.0 and 1.262.1; their
+  words are in `HISTORY.md`.
 * **Jupiter, Saturn or Uranus? (v1.264)** - a moon board
   (`src/game/giantmoons.js`, `GG.GiantMoons`, key `giantmoons`, letters
   `gm`), in the Space topic of the notebook; it stands at -440,-1320, in

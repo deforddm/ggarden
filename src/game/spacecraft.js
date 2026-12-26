@@ -71,7 +71,7 @@
     { id: 'opportunity', k: 'rover', body: 'mars', name: 'Opportunity', ask: 'Opportunity: it landed on Mars in 2004 and kept driving far longer than its 90 day plan.',
       says: 'Rover! Opportunity lasted far longer than the 90 Martian days it was planned for.' },
     { id: 'curiosity', k: 'rover', body: 'mars', name: 'Curiosity', ask: 'Curiosity: a whole geology laboratory on six wheels, which touched down on Mars in 2012.',
-      says: 'Rover! Curiosity is a geology laboratory that drives across Mars. It touched down in 2012.' }
+      says: 'Rover! Curiosity, a geology laboratory on six wheels, touched down on Mars in 2012 to drive across it.' }
   ];
   var RUN = 3.6, HOLD = 2.4;
   var QS = [
