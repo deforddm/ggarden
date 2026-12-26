@@ -116,12 +116,8 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', WHITE = '#ffffff', INK = '#2a1e2e';
   var SKY = '#cfe6f2', PINK = '#f07aa8', PINK2 = '#d85a8a', LEAF = '#5aa04a', ANTH = '#f0c030', PIS = '#7ac05a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
-  }
+  var words = GG.dr.words;
+  var arrow = GG.dr.arrowP;
   /* a flower seen from the front: five petals round a middle */
   function face(c, x, y, r, col, mid) {
     c.fillStyle = col;

@@ -125,7 +125,7 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', SKY = '#0c1a30', WHITE = '#ffffff', SEA = '#2f74b8', LAND = '#5fa86a';
   var LAT = { equator: 0, cancer: 23.44, capricorn: -23.44, arctic: 66.56, antarctic: -66.56 };
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function stars(c, n, seed) {
     var s = seed || 1;
     function R() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
@@ -158,11 +158,7 @@
     (hl || []).forEach(function (h) { line(c, x, y, r, LAT[h], GOLD, 4); });
   }
   function sun(c, x, y, r) { c.fillStyle = 'rgba(255,208,74,0.3)'; circ(c, x, y, r * 1.35); c.fillStyle = '#ffd04a'; circ(c, x, y, r); }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
-  }
+  var arrow = GG.dr.arrowP;
   /* an angle from the centre of the globe up to a line, with its arc */
   function angle(c, x, y, r, lat, txt) {
     var a = lat * Math.PI / 180;

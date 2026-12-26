@@ -120,7 +120,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', SAND = '#e0c890', GRASS = '#7aa84a', WATER = '#3a7a9a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* a turtle side on, facing right: s its shell's half-width */
   function turtle(c, x, y, s, col, shell) {
     c.fillStyle = col;

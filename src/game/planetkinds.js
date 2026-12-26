@@ -123,7 +123,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', SPACE = '#0e1226', WHITE = '#ffffff';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function stars(c, n, seed) {
     var s = seed || 1;
     function R() { s = (s * 9301 + 49297) % 233280; return s / 233280; }

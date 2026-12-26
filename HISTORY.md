@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.265 brought, as the game's What's new card said it at the time. From 1.265 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.266 brought, as the game's What's new card said it at the time. From 1.266 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.265.1: Answers left for you to find
+
+- A few cards said their own answer in their words, like a violin ‘played by drawing a bow across its strings’ at the orchestra board, or a card called ‘A meteor shower’ at the meteor board.
+- Now 21 of those cards leave the answer for you to work out. Five stay as they were, because the name is what the card teaches, like half past on the fractions clock.
+- The What’s new card keeps only the names of versions 1.263.0 and 1.263.1.
+
+## 1.265.0: Petal, stamen or pistil?
+
+- A new flower board stands in the meadow, north of the house, not far away. A flower has parts with different jobs: the petals draw in pollinators, the stamens make the pollen, and the pistil in the middle is where the seeds develop.
+- Each day it has three cards out of twelve, like a landing pad for a bee, the anther that makes the pollen, or the sticky stigma that catches it. Say which part of the flower each card is about.
+- Then watch: that part of the cut-open flower glows gold, while specks of pollen float off the stamens, or a seed swells in the ovary. There is a question about flowers each day too.
 
 ## 1.264.1: Facts that stay true, part four
 

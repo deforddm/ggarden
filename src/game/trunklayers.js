@@ -118,7 +118,7 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', WHITE = '#ffffff', INK = '#2a1e12';
   var BARK = '#5a3e26', BARK2 = '#7a5838', INNER = '#c09060', SAP = '#f0dca8', HEART = '#a8643a', SKY = '#bcdcf0';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* a slice of trunk: bark, inner bark, sapwood with its rings, heartwood with its rings; hl lights one layer gold */
   function slice(c, x, y, r, hl) {
     c.fillStyle = hl === 'bark' ? GOLD : BARK; circ(c, x, y, r);
@@ -140,11 +140,7 @@
     nib(c, BARK2, 2);
     for (var i = 0; i < 6; i++) { var bx = x - w / 2 + 6 + i * (w - 12) / 5; c.beginPath(); c.moveTo(bx, top); c.quadraticCurveTo(bx + (i % 2 ? 5 : -5), (top + bot) / 2, bx, bot); c.stroke(); }
   }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
-  }
+  var arrow = GG.dr.arrowP;
   function paintThing(c, id) {
     c.lineCap = 'round'; c.lineJoin = 'round';
     rect(c, SKY, 18, 54, 184, 248);

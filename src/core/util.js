@@ -1225,6 +1225,16 @@
        straight line; set a font, with the words centred on the point */
     nib: function (c, s, w) { c.strokeStyle = s; c.lineWidth = w; },
     sline: function (c, x0, y0, x1, y1) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); },
+    /* v1.267.1: words centred on a point in the game's bold letters, and a
+       straight arrow whose pointed head grows with its width (arrowP; the
+       older arrow, further on, keeps its own head); 28 and 6 of the newer
+       tables each had a copy, letter for letter the same */
+    words: function (c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); },
+    arrowP: function (c, x0, y0, x1, y1, col, w) {
+      GG.dr.nib(c, col, w); GG.dr.sline(c, x0, y0, x1, y1);
+      var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
+      c.fillStyle = col; GG.dr.poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
+    },
     cfont: function (c, f) { c.font = f; c.textAlign = 'center'; c.textBaseline = 'middle'; },
     /* v1.164.1: three pieces of a card that thirty-two of the tables each
        wrote out word for word, shared. cardLabel: a name in a white box.

@@ -110,7 +110,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* the pattern's four numbers on a strip along the bottom */
   function strip(c, C) {
     rect(c, '#ffffff', 26, 252, 168, 40); nib(c, '#8a8e98', 2); c.strokeRect(26, 252, 168, 40);

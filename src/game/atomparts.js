@@ -126,7 +126,7 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', DARK = '#161a2e', WHITE = '#ffffff';
   var RED = '#e0604a', GREY = '#b8bcc8', BLUE = '#5aa8f0';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* one particle: a shaded ball, with a plus or minus on it if it has one */
   function bead(c, x, y, r, col, mark) {
     c.fillStyle = col; circ(c, x, y, r);

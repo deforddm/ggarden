@@ -120,7 +120,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', STEEL = '#aab4c0', COPPER = '#c87a4a', BENCH = '#d8ccb4';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* a little light bulb: lit 0 to 1 */
   function bulb(c, x, y, lit) {
     if (lit > 0) { c.fillStyle = 'rgba(255,230,120,' + (0.35 * lit).toFixed(3) + ')'; circ(c, x, y, 26); }

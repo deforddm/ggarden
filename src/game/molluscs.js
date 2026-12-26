@@ -185,7 +185,7 @@
     c.fillStyle = '#1a1a1a'; circ(c, l * 0.35, -l * 0.02, l * 0.022);
     c.restore();
   }
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
 
   /* ---------- the pictures on the left, painted once ---------- */
   function sea(c, deep) {

@@ -122,7 +122,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* the microbes, drawn the same in the pictures and on the board */
   function rod(c, x, y, l, w, a, col) { c.save(); c.translate(x, y); c.rotate(a || 0); c.fillStyle = col; c.beginPath(); c.arc(-l / 2 + w / 2, 0, w / 2, Math.PI / 2, Math.PI * 1.5); c.arc(l / 2 - w / 2, 0, w / 2, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill(); c.restore(); }
   function balls(c, x, y, r, col) { c.fillStyle = col; [[0, 0], [2, 0], [1, 1.7], [-1, 1.7], [1, -1.7], [3, 1.7]].forEach(function (p) { circ(c, x + p[0] * r, y + p[1] * r, r * 0.95); }); }

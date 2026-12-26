@@ -124,7 +124,7 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', WHITE = '#ffffff';
   var SEA = '#3a7ab8', LAND = '#a8c878', SAND = '#d8c890', INK = '#2a3a2a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* a smooth closed blob through the points */
   function blob(c, pts, col) {
     var n = pts.length / 2, i;

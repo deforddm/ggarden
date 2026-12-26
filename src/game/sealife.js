@@ -121,12 +121,8 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', WHITE = '#ffffff', INK = '#0e2a3e';
   var SEA = '#3a86b8', SEA2 = '#2a6c9c', SAND = '#d8c08a', SAND2 = '#c2a66e';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
-  }
+  var words = GG.dr.words;
+  var arrow = GG.dr.arrowP;
   /* the current: pale arrows flowing left to right */
   function current(c, ys) { ys.forEach(function (y, i) { arrow(c, 28 + (i % 2) * 16, y, 76 + (i % 2) * 16, y, 'rgba(255,255,255,0.55)', 2); }); }
   function floor(c) { rect(c, SAND, 18, 252, 184, 50); c.fillStyle = SAND2; for (var i = 0; i < 9; i++) circ(c, 28 + i * 21, 270 + (i % 3) * 8, 2.5); }

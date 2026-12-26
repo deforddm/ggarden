@@ -110,7 +110,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', DGOLD = '#c89a10';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* the card's number in a white box at the foot of the picture, its gold digit gold */
   function numberBox(c, C) {
     var n = C.n, w = 26 * n.length + 24, x0 = 110 - w / 2;

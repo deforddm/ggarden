@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Sharing helpers (v1.267.1)** - `GG.dr.words` (words centred on a
+  point in the game's bold letters) and `GG.dr.arrowP` (a straight arrow
+  whose pointed head grows with its width `w`; `GG.dr.arrow`, the older
+  one, keeps its own fixed head), in `util.js`: 28 of the newer table
+  scripts each had a letter-for-letter copy of `words`, and 6 of `arrow`;
+  each now says `var words = GG.dr.words;` (and `var arrow =
+  GG.dr.arrowP;`). The first try named it `arrow` too, and the older one,
+  later in the same list, took its place; the pixel check caught it. The
+  one-file copy is about 4.6 KB smaller, and every card of those 28 tables
+  draws pixel for pixel as before (each card's last frame compared, before
+  and after). A check for two cards in one table whose pictures came out
+  the same by mistake found none: the close pairs are meant to look alike
+  (89 and 91 degree angles; the twin rovers Spirit and Opportunity; the
+  three marble bags, which differ in their marbles). What's new keeps only
+  the names of 1.265.0 and 1.265.1; their words are in `HISTORY.md`.
 * **Crescent, linear or star dune? (v1.267)** - a dune board
   (`src/game/duneshapes.js`, `GG.DuneShapes`, key `duneshapes`, letters
   `dq`), in the Rocks and the land topic of the notebook; it stands at

@@ -119,7 +119,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', SEA = '#2a6a9a', DEEP = '#1a4a74';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function bubbles(c, n, seed, h) {
     nib(c, 'rgba(255,255,255,0.45)', 1.5);
     for (var i = 0; i < n; i++) { var x = 28 + ((i * 53 + seed * 29) % 164), y = 64 + ((i * 41 + seed * 13) % (h || 220)); c.beginPath(); c.arc(x, y, 2 + (i % 3), 0, TAU); c.stroke(); }

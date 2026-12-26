@@ -118,7 +118,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', WHITE = '#ffffff', SKY = '#141230';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function stars(c) { c.fillStyle = 'rgba(255,255,255,0.7)'; for (var i = 0; i < 22; i++) circ(c, 24 + (i * 67) % 172, 60 + (i * 41) % 236, i % 3 ? 1 : 1.6); }
   /* a moon's disc, clipped so its marks stay on it */
   function disc(c, x, y, r, col, marks) {

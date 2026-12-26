@@ -113,7 +113,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function thermo(c, x, top, bot, lvl, col) {
     rect(c, '#ffffff', x - 9, top, 18, bot - top); nib(c, '#7a8494', 2); c.strokeRect(x - 9, top, 18, bot - top);
     c.fillStyle = '#ffffff'; circ(c, x, bot + 10, 15); c.beginPath(); c.arc(x, bot + 10, 15, 0, TAU); c.stroke();

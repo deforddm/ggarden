@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.267.0';
+  GG.VERSION = '1.267.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.267.1', title: 'Sharing helpers',
+      lines: [
+        'Every table was checked for two cards whose pictures came out the same by mistake, and none did.',
+        'Many of the newer tables each had their own copy of the same two little drawing helpers. Now they share them, so the game is a little smaller, and every card draws exactly as before.',
+        'The What’s new card keeps only the names of versions 1.265.0 and 1.265.1.'
+      ]
+    },
     {
       v: '1.267.0', title: 'Crescent, linear or star dune?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a hollow soda straw, a mound where the drops land, or a stone post from floor to ceiling. Say which shape each one is.',
         'Then watch: the one that hangs from the ceiling glows gold while drops fall from its tip, the one on the floor glows gold while drops land on it, or the column glows gold from top to bottom. There is a question about caves each day too.'
       ]
-    },
-    {
-      v: '1.265.1', title: 'Answers left for you to find',
-      lines: [
-        'A few cards said their own answer in their words, like a violin ‘played by drawing a bow across its strings’ at the orchestra board, or a card called ‘A meteor shower’ at the meteor board.',
-        'Now 21 of those cards leave the answer for you to work out. Five stay as they were, because the name is what the card teaches, like half past on the fractions clock.',
-        'The What’s new card keeps only the names of versions 1.263.0 and 1.263.1.'
-      ]
-    },
-    {
-      v: '1.265.0', title: 'Petal, stamen or pistil?',
-      lines: [
-        'A new flower board stands in the meadow, north of the house, not far away. A flower has parts with different jobs: the petals draw in pollinators, the stamens make the pollen, and the pistil in the middle is where the seeds develop.',
-        'Each day it has three cards out of twelve, like a landing pad for a bee, the anther that makes the pollen, or the sticky stigma that catches it. Say which part of the flower each card is about.',
-        'Then watch: that part of the cut-open flower glows gold, while specks of pollen float off the stamens, or a seed swells in the ovary. There is a question about flowers each day too.'
-      ]
     }
   ].concat([
+    '1.265.1 Answers left for you to find',
+    '1.265.0 Petal, stamen or pistil?',
     '1.264.1 Facts that stay true, part four',
     '1.264.0 Jupiter, Saturn or Uranus?',
     '1.263.1 Fairer questions',

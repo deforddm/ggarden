@@ -120,7 +120,7 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', SPACE = '#0e1426', WHITE = '#ffffff', INK = '#1a2232';
   var NUM = { moon: '1.3', thunder: '5', cheetah: '2.5', station: '1', sunearth: '8', mars: '13', jupiter: '43', geyser: '1.5 to 5', spin: '23.9', jupday: '9.9', neptune: '4', tides: '12\u00bd' };
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function stars(c, n, seed) {
     var s = seed || 1;
     function R() { s = (s * 9301 + 49297) % 233280; return s / 233280; }

@@ -134,7 +134,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function ring(c, x, y, r, col, w) { nib(c, col, w); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); }
   /* a little scatter of faint stars in the dark */
   function speckle(c, n, seed) {

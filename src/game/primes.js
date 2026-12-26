@@ -111,7 +111,7 @@
 
   /* ---------- the things on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function paintThing(c, id) {
     c.lineCap = 'round'; c.lineJoin = 'round';
     var i, j;

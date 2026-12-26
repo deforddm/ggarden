@@ -121,7 +121,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', POND = '#3a7a8a', SOIL = '#6a4a32', LEAF = '#5a8a3a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* a frog sitting, side on, facing right: s is its size */
   function frog(c, x, y, s, col, belly) {
     c.fillStyle = col;

@@ -112,7 +112,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', BENCH = '#d8ccb4', PICK = '#e8503a', INK = '#3a2a1a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* a box seen from the front and a little above and to the right: its
      front w by h with its top left corner at x, y, going back by dp. The
      eight corners, front then back (top left, top right, bottom right,

@@ -108,7 +108,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function strip(c, C) {
     rect(c, '#ffffff', 22, 252, 176, 40); nib(c, '#8a8e98', 2); c.strokeRect(22, 252, 176, 40);
     /* as big as fits, but never under 15 px */

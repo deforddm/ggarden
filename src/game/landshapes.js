@@ -127,7 +127,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', SEA = '#3a7ab8', LAND = '#7ab05a', SAND = '#e8d49a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   /* little white wave marks on the sea */
   function waves(c, n, seed) {
     nib(c, 'rgba(255,255,255,0.5)', 2); c.beginPath();

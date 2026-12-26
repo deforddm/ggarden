@@ -119,12 +119,8 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', INK = '#4a3018';
   var SAND = '#f0d6a0', SAND2 = '#d8b070', SHADE = '#b88a4a', SKY = '#bfe2f4', MARS = '#d07a4a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
-  }
+  var words = GG.dr.words;
+  var arrow = GG.dr.arrowP;
   /* seen from above: a crescent, horns pointing to +x (downwind) */
   function crescent(c, x, y, s, col, shade) {
     c.fillStyle = col; c.beginPath();

@@ -121,12 +121,8 @@
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a', WHITE = '#ffffff';
   var CAVE = '#3a302a', ROCK = '#5a4c42', STONE = '#d8c8a8', STONE2 = '#b8a684', DROP = '#9ad0f0';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
-  function arrow(c, x0, y0, x1, y1, col, w) {
-    nib(c, col, w); sline(c, x0, y0, x1, y1);
-    var a = Math.atan2(y1 - y0, x1 - x0), h = 4 + w * 2;
-    c.fillStyle = col; poly(c, [x1 + Math.cos(a) * h, y1 + Math.sin(a) * h, x1 + Math.cos(a + 2.3) * h, y1 + Math.sin(a + 2.3) * h, x1 + Math.cos(a - 2.3) * h, y1 + Math.sin(a - 2.3) * h]);
-  }
+  var words = GG.dr.words;
+  var arrow = GG.dr.arrowP;
   /* a hanging cone from y0 down to its tip at y1 */
   function down(c, x, y0, y1, w, col) { c.fillStyle = col; c.beginPath(); c.moveTo(x - w, y0); c.quadraticCurveTo(x - w * 0.3, y0 + (y1 - y0) * 0.6, x, y1); c.quadraticCurveTo(x + w * 0.3, y0 + (y1 - y0) * 0.6, x + w, y0); c.closePath(); c.fill(); }
   /* a mound from the floor at y0 up to its top at y1 */

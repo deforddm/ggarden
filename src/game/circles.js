@@ -113,7 +113,7 @@
 
   /* ---------- the pictures on the left, painted once ---------- */
   var TAU = Math.PI * 2, GOLD = '#ffd84a';
-  function words(c, t, x, y, px, col) { c.font = '800 ' + px + 'px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  var words = GG.dr.words;
   function ring(c, x, y, r, col, w) { nib(c, col, w); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); }
   function dashed(c, x0, y0, x1, y1, col, w) { nib(c, col, w || 3); c.setLineDash([7, 6]); sline(c, x0, y0, x1, y1); c.setLineDash([]); }
   function paintThing(c, id) {
