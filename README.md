@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Crescent, linear or star dune? (v1.267)** - a dune board
+  (`src/game/duneshapes.js`, `GG.DuneShapes`, key `duneshapes`, letters
+  `dq`), in the Rocks and the land topic of the notebook; it stands at
+  20,-1800, in the snowy pine woods north of the house. Twelve cards, four of each kind: Earth and Mars, two horns, 100
+  metres a year and wider than long for the crescent (barchan); a long
+  ridge, over 160 km, side by side and a Y shape for the linear dune;
+  three or more arms, up to 500 metres (Badain Jaran), growing upwards and
+  the Grand Erg Oriental for the star dune. The board, seen from above:
+  gold arrows of wind blow from one side over a crescent, from two sides
+  along a ridge, or from all round a star. Facts from the US Geological
+  Survey ("Types of dunes") and the US National Park Service (Great Sand
+  Dunes, "Dune types"). The erosion board's sand dune card says only that
+  wind makes dunes; this board is about their shapes.
 * **Facts that agree (v1.266.1)** - a check over every table's cards,
   daily questions and notebook facts for a named thing (a capitalised
   name) given a number with a unit in two or more tables: 29 such names

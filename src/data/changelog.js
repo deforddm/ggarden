@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.266.1';
+  GG.VERSION = '1.267.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.267.0', title: 'Crescent, linear or star dune?',
+      lines: [
+        'A new dune board stands in the snowy pine woods, north of the house. The wind shapes sand into dunes, and which way it blows gives each dune its shape.',
+        'Each day it has three cards out of twelve, like a curve of sand with two horns, ridges lying side by side, or star dunes that may be the tallest on Earth. Say which kind of dune each one is.',
+        'Then watch the wind: gold arrows blow from one side over a crescent, from two sides along a ridge, or from all round a star. There is a question about dunes each day too.'
+      ]
+    },
     {
       v: '1.266.1', title: 'Facts that agree',
       lines: [
