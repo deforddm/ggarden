@@ -168,7 +168,7 @@
     } else if (id === 'yerkes') {
       stars(c, 30, 3.1, 150);
       c.fillStyle = '#5a6070'; c.beginPath(); c.arc(110, 230, 92, Math.PI, 0); c.fill(); rect(c, '#4a5060', 18, 230, 184, 72);
-      c.save(); c.translate(110, 220); c.rotate(-0.6); rect(c, '#e8eaee', -20, -9, 150, 18); lens(c, 130, 0, 20); c.restore();
+      c.save(); c.translate(110, 220); c.rotate(-0.6); rect(c, '#e8eaee', -20, -9, 112, 18); lens(c, 94, 0, 30); c.restore();
       rect(c, '#2a2e3a', 100, 220, 20, 60);
     } else if (id === 'newton') {
       rect(c, '#efe2c2', 18, 54, 184, 248);

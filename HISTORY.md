@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.241 brought, as the game's What's new card said it at the time. From 1.241 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.242 brought, as the game's What's new card said it at the time. From 1.242 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.241.1: Quicker looks near the house
+
+- Thirteen tables near the house, from the density tower to the soak test, each worked out hundreds of spots a little way from the house in their own moment as you came into the garden. Those spots are now worked out a little at a time beforehand, so their looks are quick too. Every table stands just where it did.
+- On the space mission board, Saturn’s rings now stay whole when the little spacecraft goes behind the planet.
+- And the What’s new card now keeps only the names of versions 1.239.0 and 1.239.1.
+
+## 1.241.0: Add, take away or double?
+
+- A new number pattern board stands near the house. Every number pattern follows a rule: some add the same number each time, some take away the same number each time, and some double.
+- Each day three of twelve cards come up, from rows of tulips and the Mondays in a month to a rocket’s countdown, a folded sheet of paper and dividing cells. Say which rule each pattern follows, and watch its numbers rise as gold bars, with the next number at the end.
 
 ## 1.240.1: Quicker looks for far tables
 

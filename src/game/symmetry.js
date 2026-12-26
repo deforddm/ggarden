@@ -358,7 +358,7 @@
   }
 
   /* draws a card's picture; t is the time into the run (0 before) */
-  var SAY = { bilat: 'one line of symmetry', radial: 'lines all round the middle', none: 'no line of symmetry' };
+  var SAY = { bilat: 'one line of symmetry', radial: 'lines round a middle', none: 'no line of symmetry' };
 
   /* the key at the side: a butterfly with one line, a sea star with five, a lumpy sponge */
   function icon(c, id, x, y) {

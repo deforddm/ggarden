@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Words that fit the picture (v1.243.1)** - the symmetry board's word
+  for radial symmetry under the picture (`SAY.radial`,
+  `src/game/symmetry.js`) is now `lines round a middle`, which fits inside
+  the picture; every table's words there now fit (a pill under 200 px).
+  The Yerkes telescope's tube on the observatory board is shorter, so its
+  lens shows. What's new keeps only the names of 1.241.0 and 1.241.1;
+  their words are in `HISTORY.md`.
 * **Mean, median or mode? (v1.243)** - a tally board
   (`src/game/averages.js`, `GG.Averages`, slot 170, all 8): twelve small
   sets of numbers (each card's `d`; with `cats`, which of a few named

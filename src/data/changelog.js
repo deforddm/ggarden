@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.243.0';
+  GG.VERSION = '1.243.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.243.1', title: 'Words that fit the picture',
+      lines: [
+        'On the symmetry board, the words under a picture with radial symmetry were so long that they ran past the edge of the picture. They now say lines round a middle, which fits.',
+        'On the observatory board, the great lens of the Yerkes telescope now shows at the end of its tube.',
+        'And the What’s new card now keeps only the names of versions 1.241.0 and 1.241.1.'
+      ]
+    },
     {
       v: '1.243.0', title: 'Mean, median or mode?',
       lines: [
@@ -53,23 +61,10 @@
         'A new observatory board stands near the house. Telescopes gather light from far away in different ways: a refracting telescope bends it with lenses, a reflecting telescope bounces it off curved mirrors, and a radio telescope gathers radio waves with a dish.',
         'Each day three of twelve cards come up, from Galileo’s telescope and the great Yerkes lens to the Hubble and James Webb space telescopes and the radio dishes of the Very Large Array. Say which kind each one is, and watch gold lines show how it gathers.'
       ]
-    },
-    {
-      v: '1.241.1', title: 'Quicker looks near the house',
-      lines: [
-        'Thirteen tables near the house, from the density tower to the soak test, each worked out hundreds of spots a little way from the house in their own moment as you came into the garden. Those spots are now worked out a little at a time beforehand, so their looks are quick too. Every table stands just where it did.',
-        'On the space mission board, Saturn’s rings now stay whole when the little spacecraft goes behind the planet.',
-        'And the What’s new card now keeps only the names of versions 1.239.0 and 1.239.1.'
-      ]
-    },
-    {
-      v: '1.241.0', title: 'Add, take away or double?',
-      lines: [
-        'A new number pattern board stands near the house. Every number pattern follows a rule: some add the same number each time, some take away the same number each time, and some double.',
-        'Each day three of twelve cards come up, from rows of tulips and the Mondays in a month to a rocket’s countdown, a folded sheet of paper and dividing cells. Say which rule each pattern follows, and watch its numbers rise as gold bars, with the next number at the end.'
-      ]
     }
   ].concat([
+    '1.241.1 Quicker looks near the house',
+    '1.241.0 Add, take away or double?',
     '1.240.1 Quicker looks for far tables',
     '1.240.0 Orbiter, lander or rover?',
     '1.239.1 Bigger single blocks',
