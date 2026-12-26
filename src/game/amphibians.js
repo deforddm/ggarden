@@ -192,7 +192,7 @@
       rect(c, '#bfe0f0', 18, 54, 184, 248); rect(c, '#7ab04a', 18, 250, 184, 52); grass(c, 252);
       nib(c, 'rgba(255,255,255,0.9)', 2); c.setLineDash([5, 6]); c.beginPath(); c.moveTo(40, 248); c.quadraticCurveTo(110, 40, 186, 240); c.stroke(); c.setLineDash([]);
       leaper(c, 112, 138, 26, '#5a9a3a');
-      words(c, 'jump!', 110, 280, 16, '#ffffff');
+      words(c, 'jump!', 110, 280, 16, '#1e3a12');
     } else if (id === 'call') {
       rect(c, '#2a3a5a', 18, 54, 184, 248); rect(c, '#3a5a3a', 18, 240, 184, 62);
       c.fillStyle = '#f4f0c8'; circ(c, 168, 88, 16);

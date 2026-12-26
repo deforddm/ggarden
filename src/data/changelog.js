@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.258.0';
+  GG.VERSION = '1.258.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.258.1', title: 'Words that stand out',
+      lines: [
+        'Every word written inside a card’s picture was checked against what is under it, to make sure it stands out well enough to read on a small screen.',
+        'Three did not, and now do: ‘fresh water’ over the green bank on the fish board, ‘jump!’ on the grass on the frog board, and the 1 on the penny on the decimals board.',
+        'The What’s new card keeps only the names of versions 1.256.0 and 1.256.1.'
+      ]
+    },
     {
       v: '1.258.0', title: 'Lake, bay or strait?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the six that make an atom carbon, the 1,800 it takes to match a proton, and electricity moving from atom to atom. Say which particle each one is about.',
         'Then watch: the gold protons in a nucleus glow and show their plus signs, the plain gold neutrons beside them glow, or a gold electron runs round and round the nucleus. There is a question about atoms each day too.'
       ]
-    },
-    {
-      v: '1.256.1', title: 'Quicker plant, rock, sock and bottle band tables',
-      lines: [
-        'Four of the older tables drew parts of their picture afresh every moment, though those parts never change: the frosty lawn behind the plant test with its 110 blades of grass, the rock on the rock shelf speck by speck, the striped sock on the sock walk, and the glass of each bottle in the bottle band.',
-        'Now each of those parts is painted once and copied, so the plant test takes about a third of the work to show, the rock shelf and the sock walk a tenth or less, and the bottle band a little over half.',
-        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.254.0 and 1.254.1.'
-      ]
-    },
-    {
-      v: '1.256.0', title: 'Rocky planet, gas giant or ice giant?',
-      lines: [
-        'A new planet board stands in the rainforest, east of the house, near the solid shape board. The eight planets are three kinds: rocky planets with solid surfaces, gas giants made mostly of hydrogen and helium, and ice giants made mostly of water, methane and ammonia.',
-        'Each day it has three cards out of twelve, like Venus, the hottest planet, the rings of Saturn, and Uranus spinning on its side. Say which kind each one is.',
-        'Then watch: a gold spacecraft lands on a rocky planet, a giant’s bands of cloud stream round it, or an ice giant, cut open, shows its small core while its rings turn on their side. There is a question about the planets each day too.'
-      ]
     }
   ].concat([
+    '1.256.1 Quicker plant, rock, sock and bottle band tables',
+    '1.256.0 Rocky planet, gas giant or ice giant?',
     '1.255.1 Quicker squirrel, beak and bottle games',
     '1.255.0 Face, edge or vertex?',
     '1.254.1 Quicker star colour cards',

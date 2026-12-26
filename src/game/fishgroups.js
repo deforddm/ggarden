@@ -161,7 +161,7 @@
       rect(c, DEEP, 18, 230, 184, 72);
       eel(c, 96, 150, 70, '#8a7a6a', 6);
       nib(c, '#ffffff', 3); sline(c, 150, 260, 104, 120); c.fillStyle = '#ffffff'; poly(c, [104, 112, 96, 128, 112, 128]);
-      words(c, 'fresh water', 110, 76, 15, '#ffffff'); words(c, 'sea', 60, 270, 16, '#cfe0f4');
+      words(c, 'fresh water', 110, 76, 15, '#1a2e1a'); words(c, 'sea', 60, 270, 16, '#cfe0f4');
     } else if (id === 'nofins') {
       bubbles(c, 10, 2, 140);
       eel(c, 46, 160, 140, '#9a8a7a', 9);

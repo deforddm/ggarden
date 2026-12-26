@@ -165,7 +165,7 @@
     } else if (id === 'penny') {
       c.fillStyle = '#a8602a'; circ(c, 110, 150, 66); c.fillStyle = '#c87a3a'; circ(c, 110, 150, 58);
       nib(c, '#9a5422', 2); c.beginPath(); c.arc(110, 150, 50, 0, TAU); c.stroke();
-      words(c, '1', 110, 150, 48, '#8a4a1a');
+      words(c, '1', 110, 150, 48, '#4a2208');
     } else if (id === 'cm') {
       /* a ruler of 10 centimetres, the first 7 marked in gold */
       rect(c, '#f4f0e4', 26, 130, 168, 50); nib(c, '#5a4a20', 1.5); c.strokeRect(26, 130, 168, 50);

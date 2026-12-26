@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Words that stand out (v1.258.1)** - every word written inside the
+  110 tables' painted card pictures was checked for how well it stands out
+  from the pixels under it (the contrast between the two, as for text on a
+  screen); three stood out too little and were given darker letters:
+  "fresh water" on the fish board's lamprey card
+  (`src/game/fishgroups.js`), "jump!" on the frog board
+  (`src/game/amphibians.js`) and the 1 on the decimals board's penny
+  (`src/game/decimals.js`). What's new keeps only the names of 1.256.0 and
+  1.256.1; their words are in `HISTORY.md`.
 * **Lake, bay or strait? (v1.258)** - a water map board
   (`src/game/watershapes.js`, `GG.WaterShapes`, key `watershapes`,
   letters `ws`), in the Rivers and oceans topic of the notebook; it stands
