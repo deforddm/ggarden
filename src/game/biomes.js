@@ -200,7 +200,7 @@
           ell(c, 210, GY + 22, 26, 9); ell(c, 236, GY + 15, 9, 8); c.fillStyle = '#2a2a2a'; ell(c, 186, GY + 22, 6, 4.5); circ(c, 240, GY + 13, 1.8);
           if (play) { cfont(c, '800 16px Nunito, sans-serif'); c.fillStyle = '#2a3a4a'; c.fillText(e < 0.5 ? 'summer: brown' : 'winter: white', 210, GY + 48, 260); }
         }
-        if (look === 'biggest' && play) { c.fillStyle = '#ffffff'; cfont(c, '800 16px Nunito, sans-serif'); c.globalAlpha = e; c.fillText('North America, Europe, Asia', 210, 70, 360); c.globalAlpha = 1; }
+        if (look === 'biggest' && play) { c.fillStyle = '#123a5a'; cfont(c, '800 16px Nunito, sans-serif'); c.globalAlpha = e; c.fillText('North America, Europe, Asia', 210, 70, 360); c.globalAlpha = 1; }
         break;
       case 'prairie': case 'steppe': case 'fire': case 'bison':
         sky(c, '#88c0e8', '#e4f2fa'); rect(c, '#b8a858', L, GY, R - L, BOT - GY);

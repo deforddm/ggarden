@@ -203,9 +203,9 @@
       c.fillStyle = '#c4c0b2'; poly(c, [WX - 22, 244, WX - 4, 196, WX + 6, 204, WX + 24, 244]);
       c.fillStyle = 'rgba(0,0,0,0.25)'; poly(c, [WX + 6, 204, WX + 24, 244, WX + 4, 244]);
       var e = (Math.sin(t * 2) + 1) / 2;
-      nib(c, '#ffe08a', 2.5); c.lineCap = 'round';
+      nib(c, '#3a3020', 2.5); c.lineCap = 'round'; /* (v1.271.1) dark, to stand out from the grey crater */
       sline(c, WX + 40, 244, WX + 40, 198); sline(c, WX + 34, 204 + e, WX + 40, 198); sline(c, WX + 46, 204 + e, WX + 40, 198);
-      cfont(c, '900 15px Nunito, sans-serif'); c.fillStyle = '#ffe08a'; c.fillText('2 km', WX + 40, 184, 60);
+      cfont(c, '900 15px Nunito, sans-serif'); c.fillStyle = '#3a3020'; c.fillText('2 km', WX + 40, 184, 60);
     },
     crash: function (c, t, play) {
       var hz = 120, f = play ? clamp(t / 0.9, 0, 1) : 0.45, hit = play && t > 0.9, k = play ? ease(clamp((t - 0.9) / 0.8, 0, 1)) : 0, i;

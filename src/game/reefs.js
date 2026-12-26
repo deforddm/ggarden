@@ -223,7 +223,7 @@
         sea(c); waves(c, tt, 0.4);
         c.fillStyle = SHALLOW; oval(c, 200, 190, 140, 104);
         ring(c, 200, 190, 140, 104, 50, tt);
-        if (play) { c.fillStyle = 'rgba(255,255,255,' + (0.9 * e).toFixed(3) + ')'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText('a lagoon', 200, 194); }
+        if (play) { c.fillStyle = 'rgba(14,50,80,' + (0.9 * e).toFixed(3) + ')'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText('a lagoon', 200, 194); }
         break;
       case 'sunk':
         side(c);
@@ -231,7 +231,7 @@
         cone(c, 210, 30 - 90 * u, 170);
         c.fillStyle = 'rgba(90,192,216,0.6)'; rect(c, 'rgba(90,192,216,0.6)', 70, 170, 280, 30 + 40 * u);
         coralSide(c, 90, 124, 174, 104 + 60 * u); coralSide(c, 296, 330, 174, 104 + 60 * u);
-        if (play) { c.fillStyle = 'rgba(255,255,255,' + e.toFixed(3) + ')'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText('the coral keeps growing up', 210, 110); }
+        if (play) { c.fillStyle = 'rgba(14,50,80,' + e.toFixed(3) + ')'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText('the coral keeps growing up', 210, 110); }
         break;
       case 'islets':
         sea(c); waves(c, tt, 0.4);

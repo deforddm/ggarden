@@ -274,7 +274,7 @@
         nib(c, 'rgba(255,255,255,0.6)', 2); c.setLineDash([8, 6]); sline(c, L, 294, R, 294); c.setLineDash([]);
         words(c, 'Equator', 350, 280);
         c.fillStyle = '#2a2a2a'; circ(c, 104, 150, 4); circ(c, 302, 76, 4);
-        words(c, 'New York', 58, 132); words(c, 'Bergen', 250, 62);
+        words(c, 'New York', 58, 132, '#16301a'); words(c, 'Bergen', 250, 62);
         nib(c, 'rgba(240,110,60,0.9)', 12); c.lineCap = 'round'; c.beginPath(); c.moveTo(130, 290); c.bezierCurveTo(110, 220, 170, 150, 286, 98); c.stroke();
         arrowHead(c, 292, 95, -0.45, 14, 'rgba(240,110,60,0.95)');
         if (play) { c.fillStyle = '#fff0c0'; for (i = 0; i < 6; i++) { var p = ((t * 0.35 + i / 6) % 1), q = 1 - p; circ(c, q * q * q * 130 + 3 * q * q * p * 110 + 3 * q * p * p * 170 + p * p * p * 286, q * q * q * 290 + 3 * q * q * p * 220 + 3 * q * p * p * 150 + p * p * p * 98, 4); } }

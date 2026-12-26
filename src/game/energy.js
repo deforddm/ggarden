@@ -249,7 +249,7 @@
       case 'battery':
         rect(c, '#f4ece0', 10, 40, 400, 296);
         rect(c, '#2a2a30', 120, 150, 200, 80); rect(c, '#e0b020', 120, 150, 70, 80); rect(c, '#9a9aa2', 320, 172, 14, 36);
-        c.fillStyle = '#ffffff'; cfont(c, '800 28px Nunito, sans-serif'); c.fillText('+', 300, 192); c.fillText('\u2212', 145, 192);
+        c.fillStyle = '#ffffff'; cfont(c, '800 28px Nunito, sans-serif'); c.fillText('+', 300, 192); c.fillStyle = '#3a2a08'; c.fillText('\u2212', 145, 192); /* (v1.271.1) a dark minus on the gold end */
         if (e > 0) { c.fillStyle = 'rgba(90,200,90,' + (0.8 * e).toFixed(3) + ')'; for (i = 0; i < 8; i++) { var gl = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.3); circ(c, 140 + (i * 23) % 160, 165 + (i * 17) % 50, 3 + 3 * gl); } }
         break;
       default:

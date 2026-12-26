@@ -185,7 +185,7 @@
       rect(c, '#a89a8a', 18, 54, 184, 248);
       c.fillStyle = '#8a7c6c'; for (var g = 0; g < 30; g++) circ(c, 26 + (g * 47) % 170, 62 + (g * 31) % 200, 2);
       [60, 100, 140, 180].forEach(function (x) { ridge(c, x - 20, 262, x + 10, 66, 12, SAND, SHADE); });
-      words(c, 'side by side', 110, 282, 16, '#ffffff');
+      words(c, 'side by side', 110, 282, 16, INK);
     } else if (id === 'yshape') {
       sand(c); ridge(c, 40, 76, 112, 170, 14, SAND, SHADE); ridge(c, 180, 76, 108, 170, 14, SAND, SHADE); ridge(c, 110, 160, 110, 262, 16, SAND, SHADE);
       words(c, 'two become one', 110, 282, 16, INK);

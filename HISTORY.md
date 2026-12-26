@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.269 brought, as the game's What's new card said it at the time. From 1.269 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.270 brought, as the game's What's new card said it at the time. From 1.270 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.269.1: Room near the house
+
+- The garden was running out of room for new tables near the house. Soon the next ones would have stood far out to the west, a long walk away.
+- Now new tables may stand a little closer to the ones already there, so the next ones will be much nearer the house.
+- Every table already in the garden stays just where it is.
+- The What’s new card keeps only the names of versions 1.267.0 and 1.267.1.
+
+## 1.269.0: Shelf, slope or abyssal plain?
+
+- A new sea floor board stands in the meadow, east of the house. Out from the coast, the sea floor has three main parts: the shelf, the shallow edge of the land, the slope, which drops steeply down, and the abyssal plain, the deep, flat floor of the ocean.
+- Each day it has three cards out of twelve, like land that was dry in the ice ages, canyons as big as the Grand Canyon, or the flattest places on Earth. Say which part of the sea floor each card is about.
+- Then watch: that part of the sea floor glows gold while a little gold submarine glides along it. There is a question about the sea floor each day too.
 
 ## 1.268.1: Marbles you can see
 

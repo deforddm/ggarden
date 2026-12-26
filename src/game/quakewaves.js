@@ -185,7 +185,7 @@
   function arrow(c, x1, y, x2, s) {
     nib(c, '#ffffff', 3); sline(c, x1, y, x2, y);
     c.fillStyle = '#ffffff'; poly(c, [x2 + 10, y, x2 - 2, y - 7, x2 - 2, y + 7]);
-    if (s) { cfont(c, '800 15px Nunito, sans-serif'); c.fillText(s, (x1 + x2) / 2, y - 14, 240); }
+    if (s) { c.fillStyle = '#1e3a5a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText(s, (x1 + x2) / 2, y - 14, 240); }
   }
   /* a little house; tilt in radians */
   function house(c, x, y, tilt, sc) {
@@ -277,9 +277,9 @@
       if (k > 100 && e >= 1) { nib(c, '#ffffff', 2.5); sline(c, ex - 4, ey - 4, ex + 4, ey + 4); sline(c, ex - 4, ey + 4, ex + 4, ey - 4); nib(c, 'rgba(255,255,255,0.9)', 2); }
     }
     quake(c, qx, qy, 0.5 + 0.5 * Math.sin(t * 5));
-    c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif');
+    c.fillStyle = '#4a2000'; cfont(c, '800 15px Nunito, sans-serif');
     c.fillText('liquid outer core', EX, EY + 34, 120);
-    c.save(); c.globalAlpha = sh; c.fillText('no S waves here', EX, EY + ER - 16, 200); c.restore();
+    c.fillStyle = '#ffffff'; c.save(); c.globalAlpha = sh; c.fillText('no S waves here', EX, EY + ER - 16, 200); c.restore();
   }
   var SAYS = { p: 'a P wave pushes and pulls', s: 'an S wave shakes across', surface: 'a surface wave rolls along the top' };
 
@@ -303,7 +303,7 @@
         c.fillStyle = 'rgba(255,255,255,0.3)'; for (i = 0; i < 6; i++) c.fillRect(204, 140 + i * 32, 48, 2);
         dots(c, 'p', t, play, { band: [196, 260] });
         quake(c, 22, 300, play ? 0.5 + 0.5 * Math.sin(t * 6) : 0);
-        c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('water', 228, 96, 80);
+        c.fillStyle = '#1e3a5a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('water', 228, 96, 80);
         tree(c, 80, GY); house(c, 340, GY);
         break;
       case 'stopped':
@@ -312,7 +312,7 @@
         c.fillStyle = 'rgba(255,220,120,0.5)'; for (i = 0; i < 6; i++) circ(c, 212 + (i % 2) * 28, 150 + i * 30, 6);
         dots(c, 's', t, play, { band: [196, 260], stop: 196 });
         quake(c, 22, 300, play ? 0.5 + 0.5 * Math.sin(t * 6) : 0);
-        c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('molten rock', 228, 96, 110);
+        c.fillStyle = '#1e3a5a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('molten rock', 228, 96, 110);
         tree(c, 80, GY); house(c, 340, GY);
         break;
       case 'sound':
@@ -350,7 +350,7 @@
         y = 210 + (play ? 30 * Math.sin(TAU * (40 / 140 - t * 1.2)) : 0);
         rect(c, '#4a6ab8', L, y - 9, 22, 18);
         c.fillStyle = '#f0c8a0'; circ(c, 38, y, 11); circ(c, 44, y - 8, 5);
-        c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('a rope tied to a post', 210, 96, 260);
+        c.fillStyle = '#1e3a5a'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('a rope tied to a post', 210, 96, 260);
         break;
       case 'shadow':
         globe(c, t, play);
@@ -405,7 +405,7 @@
         c.stroke(); c.setLineDash([]);
         nib(c, '#8a6a42', 3); [150, 242].forEach(function (fy) { c.beginPath(); for (x = L; x <= R; x += 4) { if (x === L) c.moveTo(x, fy + off(x)); else c.lineTo(x, fy + off(x)); } c.stroke(); });
         c.fillStyle = '#5a3a1e'; c.beginPath(); for (i = 0; i < 20; i++) { x = 20 + i * 20; y = off(x); c.rect(x - 4, 146 + y, 8, 8); c.rect(x - 4, 238 + y, 8, 8); } c.fill();
-        c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('seen from above', 210, 96, 200);
+        c.fillStyle = '#1a3a14'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('seen from above', 210, 96, 200);
         if (play) arrow(c, 130, 286, 290, '');
         break;
     }

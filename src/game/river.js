@@ -250,7 +250,8 @@
       c.fillStyle = 'rgba(255,255,255,0.8)'; for (i = 0; i < 8; i++) { var sp2 = (t * 0.8 + i / 8) % 1; ell(c, 200 + sp2 * 30 - i * 4, 240 + Math.sin(i * 2 + t * 3) * 20, 4, 4); }
       nib(c, '#ffffff', 3); c.setLineDash([6, 5]); sline(c, 200, 230, 232, 170); c.setLineDash([]);
       c.fillStyle = '#3a3a28'; c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillText('hard rock', 20, 145); c.fillText('soft rock', 20, 290);
+      /* (v1.271.1) light words on the dark hard rock, dark words on the soft rock */
+      c.fillStyle = '#ffffff'; c.fillText('hard rock', 20, 145); c.fillStyle = '#3a3a28'; c.fillText('soft rock', 20, 290);
     } else if (C.id === 'loop') {
       rect(c, '#8ac45a', 0, 0, CW, CH);
       nib(c, 'rgba(110,160,70,0.5)', 2); c.beginPath(); for (i = 0; i < 8; i++) { c.moveTo(0, i * 60); c.lineTo(600, i * 60 + 40); } c.stroke();

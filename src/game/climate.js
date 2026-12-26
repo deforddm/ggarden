@@ -216,7 +216,7 @@
       case 'record':
         ground(c, '#b8b06a'); sun(c, 110, 100, 34);
         thermo(c, 300, 66, 140, play ? 0.75 + 0.2 * e : 0.92);
-        if (play) { c.fillStyle = '#c0453a'; cfont(c, '900 16px Nunito, sans-serif'); c.fillText('record!', 300, 54, 120); }
+        if (play) { c.fillStyle = '#9a2a20'; cfont(c, '900 16px Nunito, sans-serif'); c.fillText('record!', 300, 54, 120); }
         break;
       case 'hot':
         ground(c, '#9ab85a'); sun(c, 210, 104, 42);

@@ -169,7 +169,7 @@
         c.fillStyle = '#8a7a5a'; poly(c, [10, 336, 10, 236, 160, 240, 260, 250, 410, 262, 410, 336]);
         rect(c, 'rgba(60,110,150,0.85)', 10, 300 - u * 70, 400, 40 + u * 70);
         for (i = 0; i < 26; i++) { x = 20 + i * 15; reed(c, x, 244 + i * 0.6, 40 + (i % 3) * 10, tt); }
-        if (play) { c.fillStyle = '#ffffff'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText(u > 0.5 ? 'the tide comes in' : 'the tide goes out', 210, 80); }
+        if (play) { c.fillStyle = '#1e3a5a'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText(u > 0.5 ? 'the tide comes in' : 'the tide goes out', 210, 80); }
         break;
       case 'heron':
         rect(c, '#bfe0f0', 10, 40, 400, 180);
@@ -185,7 +185,7 @@
         x = 300; y = 112 - (play ? Math.abs(Math.sin(t * 3)) * 2 : 0);
         c.fillStyle = '#1a1a1a'; oval(c, x, y, 13, 8); circ(c, x + 10, y - 6, 6); poly(c, [x + 15, y - 8, x + 23, y - 6, x + 15, y - 4]);
         c.fillStyle = '#e83a2a'; oval(c, x - 2, y - 3, 6, 3); c.fillStyle = '#f0c030'; oval(c, x - 2, y + 0.5, 6, 1.4);
-        if (play) { c.fillStyle = 'rgba(255,255,255,' + e.toFixed(3) + ')'; cfont(c, '800 22px Nunito, sans-serif'); for (i = 0; i < 3; i++) { u = (t * 0.7 + i / 3) % 1; c.fillText('\u266a', x + 24 + u * 16, y - 18 - u * 40); } }
+        if (play) { c.fillStyle = 'rgba(30,58,90,' + e.toFixed(3) + ')'; cfont(c, '800 22px Nunito, sans-serif'); for (i = 0; i < 3; i++) { u = (t * 0.7 + i / 3) % 1; c.fillText('\u266a', x + 24 + u * 16, y - 18 - u * 40); } }
         break;
       case 'trees':
         rect(c, '#a8c8b0', 10, 40, 400, 180);
@@ -262,7 +262,7 @@
         if (play) {
           for (i = 0; i < 3; i++) { u = (t * 0.6 + i / 3) % 1; arrow(c, 250 + i * 50, 320 - u * 50, 250 + i * 50, 300 - u * 50 - 20, 'rgba(90,170,230,' + (0.9 * e).toFixed(3) + ')'); }
           u = (t * 0.5) % 1; arrow(c, 40 + u * 60, 170 + u * 14, 70 + u * 60, 178 + u * 14, 'rgba(90,170,230,' + (0.9 * e).toFixed(3) + ')');
-          c.fillStyle = 'rgba(30,60,90,' + e.toFixed(3) + ')'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText('groundwater', 120, 300);
+          c.fillStyle = 'rgba(255,255,255,' + e.toFixed(3) + ')'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText('groundwater', 120, 300);
         }
         break;
       case 'less':

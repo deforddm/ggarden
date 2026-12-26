@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Words that stand out, part two (v1.271.1)** - the contrast check of
+  1.258.1 looked only at words inside card pictures (184 x 248); it now
+  also looks at every word drawn on the stage left of x 416 (the boards
+  and the older tables' whole scenes), and at each table's opening
+  screen. A word fails when its contrast with what is under it is below
+  3 on average, or below 3 for more than half its pixels. 27 did, at 16
+  tables: the dune board's "side by side" card (white on pale sand;
+  every other card there has dark words), and on the boards "hard rock"
+  (river), the minus sign (energy), "rumble...", "equator" and "a
+  hurricane now" (storms), "the tide goes out", the bird notes and
+  "groundwater" (wetlands), "a lagoon" and "the coral keeps growing up"
+  (reefs), "cold air" (fronts), "North America, Europe, Asia" (biomes),
+  five labels and "liquid outer core" (earthquake waves), "New York" (sea
+  moves), "2 km" (Moon features), "left" and "right" (joints),
+  "record!" (climate), the rain layer bird notes, and the "?" before a
+  card on the ocean zone and bridge boards. Each is now dark on pale or
+  white on dark; the rain layer notes, which float over pale sky and dark
+  leaves, are white with a dark edge. The check is
+  `tests22420/contrast.js` (ONLY=Key,... for some tables, SHOW=1 for the
+  near misses too). What's new keeps only the names of 1.269.0 and
+  1.269.1; their words are in `HISTORY.md`.
 * **Cirque, horn or arête? (v1.271)** - a mountain board
   (`src/game/icecarved.js`, `GG.IceCarved`, key `icecarved`, letters
   `gq`), in the Rocks and the land topic of the notebook; it stands at

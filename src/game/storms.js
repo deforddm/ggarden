@@ -212,7 +212,7 @@
             c.beginPath(); c.arc(210, 112, 60 + u * 130, -0.5, 0.5); c.stroke();
             c.beginPath(); c.arc(210, 112, 60 + u * 130, Math.PI - 0.5, Math.PI + 0.5); c.stroke();
           }
-          c.fillStyle = 'rgba(255,240,200,' + (0.9 * e).toFixed(3) + ')'; cfont(c, '800 24px Nunito, sans-serif');
+          c.fillStyle = 'rgba(24,30,48,' + (0.9 * e).toFixed(3) + ')'; cfont(c, '800 24px Nunito, sans-serif'); /* (v1.271.1) dark, to stand out from the grey sky */
           c.fillText('rumble\u2026', 210 + Math.sin(t * 30) * 1.5, 220);
         }
         break;
@@ -278,7 +278,7 @@
         rect(c, '#2a7ab0', 10, 40, 400, 296);
         rect(c, '#48b4b0', 10, 150, 400, 80);
         nib(c, 'rgba(255,255,255,0.7)', 2); c.setLineDash([8, 8]); sline(c, 10, 190, 410, 190); c.setLineDash([]);
-        c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('equator', 50, 180);
+        c.fillStyle = '#0e3a40'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('equator', 50, 180);
         spiral(c, 190, 150, 24 + 76 * u, t * 0.8, 6 + 6 * u);
         /* a thermometer in the warm water */
         rect(c, '#f4f4f4', 340, 150, 16, 120); c.fillStyle = '#f4f4f4'; circ(c, 348, 276, 14);
@@ -311,7 +311,7 @@
         a = Math.PI + Math.PI * v / 100;
         nib(c, '#2a2a3a', 5); sline(c, X, Y, X + Math.cos(a) * (R - 28), Y + Math.sin(a) * (R - 28)); c.fillStyle = '#2a2a3a'; circ(c, X, Y, 8);
         c.fillStyle = '#2a2a3a'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText(Math.round(v) + ' mph', X, Y + 30);
-        if (v >= 74) { c.fillStyle = '#e8503a'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText('a hurricane now', X, 112); }
+        if (v >= 74) { c.fillStyle = '#8a1a0e'; cfont(c, '800 18px Nunito, sans-serif'); c.fillText('a hurricane now', X, 112); }
         break;
       case 'white':
         rect(c, '#c8d4e0', 10, 40, 400, 220); rect(c, '#f4f8fc', 10, 260, 400, 76);

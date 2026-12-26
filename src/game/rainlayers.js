@@ -258,8 +258,9 @@
           c.fillStyle = '#2a2a2a'; poly(c, [b[0] + 17, b[1] - 10 - hop, b[0] + 26, b[1] - 7 - hop, b[0] + 17, b[1] - 5 - hop]); circ(c, b[0] + 12, b[1] - 10 - hop, 1.6);
         }
         if (play) {
-          c.fillStyle = 'rgba(255,255,255,' + e.toFixed(3) + ')'; cfont(c, '800 22px Nunito, sans-serif');
-          for (i = 0; i < 5; i++) { u = (t * 0.7 + i / 5) % 1; c.fillText('\u266a', birds[i][0] + 18 + u * 10, birds[i][1] - 24 - u * 40); }
+          /* (v1.271.1) white notes with a dark edge, to stand out from both the pale sky and the dark leaves they float over */
+          c.fillStyle = 'rgba(255,255,255,' + e.toFixed(3) + ')'; c.strokeStyle = 'rgba(24,36,52,' + e.toFixed(3) + ')'; c.lineWidth = 4; c.lineJoin = 'round'; cfont(c, '800 22px Nunito, sans-serif');
+          for (i = 0; i < 5; i++) { u = (t * 0.7 + i / 5) % 1; c.strokeText('\u266a', birds[i][0] + 18 + u * 10, birds[i][1] - 24 - u * 40); c.fillText('\u266a', birds[i][0] + 18 + u * 10, birds[i][1] - 24 - u * 40); }
         }
         break;
       case 'big':

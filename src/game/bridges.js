@@ -327,7 +327,7 @@
       c.save();
       scene(c, C, play ? t : 0, play ? clamp(t / 1.6, 0, 1) : 0, play);
       if (play) { GG.dr._keyAt = GG.dr.keyAt(this, cv, C); effect(c, C, f, t); GG.dr._keyAt = null; }
-      else { c.fillStyle = '#e09a10'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', MID, 170); }
+      else { c.fillStyle = '#8a4a08'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', MID, 170); } /* (v1.271.1) darker, to stand out from the pale sky */
       c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       if (play && f > 0.3) label(c, C.name, MID, CH - 24);

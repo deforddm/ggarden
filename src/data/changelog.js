@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.271.0';
+  GG.VERSION = '1.271.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.271.1', title: 'Words that stand out, part two',
+      lines: [
+        'Some words on the boards were hard to read, like white words on a pale sky: ‘cold air’ on the weather front board, ‘right’ and ‘left’ on the joint board, ‘the tide goes out’ on the wetland board, and the question mark before a card on the ocean zone and bridge boards.',
+        'Twenty-seven words and signs at sixteen tables are now dark on pale or white on dark, so each one stands out from what is under it. The bird song notes on the rain layer board are white with a dark edge, as they float over both sky and leaves.',
+        'The What’s new card keeps only the names of versions 1.269.0 and 1.269.1.'
+      ]
+    },
     {
       v: '1.271.0', title: 'Cirque, horn or arête?',
       lines: [
@@ -57,25 +65,10 @@
         'Each day it has three cards out of twelve, like a pool of deep blue water, Old Faithful, or mud that smells of rotten eggs. Say which one each card is about.',
         'Then watch: that one is drawn in gold, its water circling, bursting up through the narrow place in its pipe, or bubbling. There is a question about hot water each day too.'
       ]
-    },
-    {
-      v: '1.269.1', title: 'Room near the house',
-      lines: [
-        'The garden was running out of room for new tables near the house. Soon the next ones would have stood far out to the west, a long walk away.',
-        'Now new tables may stand a little closer to the ones already there, so the next ones will be much nearer the house.',
-        'Every table already in the garden stays just where it is.',
-        'The What’s new card keeps only the names of versions 1.267.0 and 1.267.1.'
-      ]
-    },
-    {
-      v: '1.269.0', title: 'Shelf, slope or abyssal plain?',
-      lines: [
-        'A new sea floor board stands in the meadow, east of the house. Out from the coast, the sea floor has three main parts: the shelf, the shallow edge of the land, the slope, which drops steeply down, and the abyssal plain, the deep, flat floor of the ocean.',
-        'Each day it has three cards out of twelve, like land that was dry in the ice ages, canyons as big as the Grand Canyon, or the flattest places on Earth. Say which part of the sea floor each card is about.',
-        'Then watch: that part of the sea floor glows gold while a little gold submarine glides along it. There is a question about the sea floor each day too.'
-      ]
     }
   ].concat([
+    '1.269.1 Room near the house',
+    '1.269.0 Shelf, slope or abyssal plain?',
     '1.268.1 Marbles you can see',
     '1.268.0 Mercury, Venus or Mars?',
     '1.267.1 Sharing helpers',

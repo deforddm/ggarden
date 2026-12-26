@@ -231,7 +231,7 @@
       c.save();
       scene(c, C, play ? t : 0, play ? clamp(t / 2, 0, 1) : 0, play);
       if (play) { GG.dr._keyAt = GG.dr.keyAt(this, cv, C); effect(c, C, f, t); GG.dr._keyAt = null; }
-      else { c.fillStyle = '#e09a10'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 240, 96); }
+      else { c.fillStyle = '#123050'; cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', 240, 96); } /* (v1.271.1) dark, to stand out from the sunlit water */
       c.restore();
       if (t >= RUN) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       if (play && f > 0.3) label(c, C.name, 240, CH - 18);

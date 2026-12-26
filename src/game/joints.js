@@ -291,7 +291,7 @@
         c.fillStyle = '#f2f2ee'; for (var i = 0; i < 6; i++) c.fillRect(30 + i * 66, 276, 36, 6);
         var lt = play ? Math.max(0, t - 0.3) : 0, turn = lt < 0.9 ? -lt / 0.9 : lt < 1.6 ? -1 : lt < 2.4 ? -1 + 2 * (lt - 1.6) / 0.8 : 1;
         front(c, { turn: 0.95 * turn }, ['neck', g]);
-        if (play) { c.fillStyle = '#ffffff'; cfont(c, '800 16px Nunito, sans-serif'); c.globalAlpha = clamp(-turn, 0, 1); c.fillText('left', 70, 92, 80); c.globalAlpha = clamp(turn, 0, 1); c.fillText('right', 350, 92, 80); c.globalAlpha = 1; }
+        if (play) { c.fillStyle = '#1e3a5a'; cfont(c, '800 16px Nunito, sans-serif'); c.globalAlpha = clamp(-turn, 0, 1); c.fillText('left', 70, 92, 80); c.globalAlpha = clamp(turn, 0, 1); c.fillText('right', 350, 92, 80); c.globalAlpha = 1; }
         break;
       case 'palm':
         var u = Math.cos(4 * Math.PI * e);
