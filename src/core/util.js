@@ -1269,8 +1269,13 @@
       c.save();
       scene(c, C, play ? t : 0, play, v);
       if (align) { c.textAlign = 'center'; c.textBaseline = 'middle'; }
-      if (play) effect(c, C, f);
-      else { c.fillStyle = '#f0b030'; GG.dr.cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', qx, 180); }
+      if (play) {
+        /* v1.251.1: where the key may keep its finished picture (see keyFx) */
+        if (T._scr === undefined) T._scr = ((cv.closest && cv.closest('.panel')) || {}).id || null;
+        GG.dr._keyAt = T._scr ? { id: T._scr, d: T._dpr || 1 } : null;
+        effect(c, C, f);
+        GG.dr._keyAt = null;
+      } else { c.fillStyle = '#f0b030'; GG.dr.cfont(c, '800 48px Nunito, sans-serif'); c.fillText('?', qx, 180); }
       c.restore();
       if (t >= run) GG.dr.resultBar(c, G[C.id] === C.k, kindOf(C.k).name);
       GG.dr.cardLabel(c, C.name, 210, 376);
@@ -1365,8 +1370,19 @@
     keyFx: function (title, KINDS, icon, a) {
       var kindOf = GG.dr.finder(KINDS, true);
       a = a || [428, 160, 452, 528, 110];
-      return function (c, C, f) {
+      function whole(c, C, f) {
         GG.dr.keyPanel(c, f, title, kindOf(C.k).secret, function (e) { GG.dr.keyRows.apply(GG.dr, [c, e, KINDS, C.k, icon].concat(a)); });
+      }
+      /* v1.251.1: once it has faded in (four fifths of the way through the
+         run), the key is the very same every frame: its panel, heading,
+         rows, little signs and clue painted once for that answer and
+         copied, in place of all of it drawn afresh 60 times a second
+         while the card stays open (with 10 px to spare all round, for a
+         little sign that reaches past the panel's edge) */
+      return function (c, C, f) {
+        var K = GG.dr._keyAt;
+        if (f >= 0.8 && K) GG.dr.still(c, K.id, 'key', C.k, K.d, KEYP[0] - 10, KEYP[1] - 10, KEYP[2] + 20, KEYP[3] + 20, function (x) { whole(x, C, 1); });
+        else whole(c, C, f);
       };
     }
   };

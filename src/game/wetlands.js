@@ -238,7 +238,20 @@
         var R = 150 - 120 * u;
         c.fillStyle = '#8aaa5a'; oval(c, 210, 190, 170, 120);
         c.fillStyle = '#3a6a8a'; oval(c, 210, 190, R, R * 0.7);
-        for (i = 0; i < 36; i++) { var a = i * TAU / 36, rr = R + 8 + (i % 3) * 6; moss(c, 210 + Math.cos(a) * rr, 190 + Math.sin(a) * rr * 0.7, 1.4, i % 4 ? '#a8c85a' : '#c8604a'); }
+        /* v1.251.1: the ring of 36 moss stars drawn in runs of one colour
+           (three green, then one red, in the same order as before), one
+           stroke and one fill for each run, in place of 72 strokes and
+           fills each frame */
+        for (i = 0; i < 36; ) {
+          var red = !(i % 4), col = red ? '#c8604a' : '#a8c85a', n = red ? 1 : Math.min(3, 36 - i), mx = [], my = [], j, k;
+          for (j = 0; j < n; j++, i++) { var a = i * TAU / 36, rr = R + 8 + (i % 3) * 6; mx.push(210 + Math.cos(a) * rr); my.push(190 + Math.sin(a) * rr * 0.7); }
+          nib(c, col, 2.2 * 1.4); c.beginPath();
+          for (j = 0; j < n; j++) for (k = 0; k < 6; k++) { c.moveTo(mx[j], my[j]); c.lineTo(mx[j] + Math.cos(k * TAU / 6) * 7 * 1.4, my[j] + Math.sin(k * TAU / 6) * 4 * 1.4); }
+          c.stroke();
+          c.fillStyle = col; c.beginPath();
+          for (j = 0; j < n; j++) { c.moveTo(mx[j] + 2.4 * 1.4, my[j]); c.arc(mx[j], my[j], 2.4 * 1.4, 0, TAU); }
+          c.fill();
+        }
         break;
       case 'ground':
         rect(c, '#bfe0f0', 10, 40, 400, 120);

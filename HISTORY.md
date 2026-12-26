@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.249 brought, as the game's What's new card said it at the time. From 1.249 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.250 brought, as the game's What's new card said it at the time. From 1.250 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.249.1: Quicker atoms, coral and calendars
+
+- After the snow, moss and grass in 1.248.1, the slowest cards to draw were the states of matter board’s packed solids, like gold and salt, with up to 130 atoms each drawn as three circles every moment.
+- Now each kind of atom is drawn once and copied wherever one goes, so those cards take about a third of the time. The coral reef board’s rings and the weather or climate board’s calendar pages are a little quicker too, and they all look the same.
+- And the What’s new card now keeps only the names of versions 1.247.0 and 1.247.1.
+
+## 1.249.0: Nebula, red giant or white dwarf?
+
+- A new star board stands near the house. Stars are born in huge, cold clouds of gas and dust called nebulae. Billions of years later a star like the Sun swells into a red giant, then blows its outer layers away, leaving only its hot core: a white dwarf, roughly the size of Earth.
+- Each day it has three cards out of twelve, like the Pillars of Creation, the Sun one day, and a teaspoon that would weigh more than a pickup truck. Say whether each is a nebula, a red giant or a white dwarf.
+- Then watch: gold knots in a cloud light up as new stars, a little yellow star swells into a big red one, or a red giant’s outer layers drift away as a gold ring, leaving a tiny white core. There is a question about the lives of stars each day too.
 
 ## 1.248.1: Quicker snow, moss and grass
 

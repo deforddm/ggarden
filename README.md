@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker keys, ponds and quakes (v1.251.1)** - `GG.dr.keyFx`, the
+  key beside a card shared by 65 tables, keeps its finished picture: once
+  the run is four fifths done (the panel fully faded in and the answer's
+  row fully lit, so nothing on it changes), it is painted once for that
+  answer with `GG.dr.still` into the table's card store (slot `key`, freed
+  with the rest when the page is let go) and copied each frame. `cardDraw`
+  tells it where, through `GG.dr._keyAt` (the table's page id, found once
+  from its canvas, and its pixel ratio), only while the card's effect
+  draws. Those cards take about 0.4 to 0.5 ms less a frame. The wetland
+  board's shrinking pond draws its 36 moss stars in runs of one colour,
+  in the same order (three green, one red: 18 strokes and fills in place
+  of 72), and the earthquake board fills its 96 dots in
+  one or two paths (the top row still under the lines on the squeeze
+  card), its fence posts and grass flecks in one each, and strokes its
+  seismogram grid in one path. Pixels checked against 1.251.0 for every
+  finished card of those tables. What's new keeps only the names of
+  1.249.0 and 1.249.1; their words are in `HISTORY.md`.
 * **Jawless, cartilaginous or bony fish? (v1.251)** - a fish board
   (`src/game/fishgroups.js`, `GG.FishGroups`, key `fishgroups`, letters
   `fg`), in the Animals topic of the notebook, the first table whose spot

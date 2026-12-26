@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.251.0';
+  GG.VERSION = '1.251.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.251.1', title: 'Quicker keys, ponds and quakes',
+      lines: [
+        'Beside each card, once you answer, a key fades in with the kinds to choose from. On 65 of the tables that key used to be drawn all over again 60 times a second while the card stayed open, though it never changed. Now it is painted once and copied, so those cards take less work to show.',
+        'The wetland board’s shrinking pond draws its ring of moss a few stars at a time, and the earthquake board draws its moving dots and its seismogram grid all at once, in place of one by one.',
+        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.249.0 and 1.249.1.'
+      ]
+    },
     {
       v: '1.251.0', title: 'Jawless, cartilaginous or bony fish?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like Greenland, the biggest island, the land of Spain and Portugal, and the strip of land that joins North and South America. Say whether each is an island, a peninsula or an isthmus.',
         'Then watch: a gold wave runs all the way round an island, gold water lines a peninsula on every side but one, or a gold strip of land joins two lands. There is a question about islands and land each day too.'
       ]
-    },
-    {
-      v: '1.249.1', title: 'Quicker atoms, coral and calendars',
-      lines: [
-        'After the snow, moss and grass in 1.248.1, the slowest cards to draw were the states of matter board’s packed solids, like gold and salt, with up to 130 atoms each drawn as three circles every moment.',
-        'Now each kind of atom is drawn once and copied wherever one goes, so those cards take about a third of the time. The coral reef board’s rings and the weather or climate board’s calendar pages are a little quicker too, and they all look the same.',
-        'And the What’s new card now keeps only the names of versions 1.247.0 and 1.247.1.'
-      ]
-    },
-    {
-      v: '1.249.0', title: 'Nebula, red giant or white dwarf?',
-      lines: [
-        'A new star board stands near the house. Stars are born in huge, cold clouds of gas and dust called nebulae. Billions of years later a star like the Sun swells into a red giant, then blows its outer layers away, leaving only its hot core: a white dwarf, roughly the size of Earth.',
-        'Each day it has three cards out of twelve, like the Pillars of Creation, the Sun one day, and a teaspoon that would weigh more than a pickup truck. Say whether each is a nebula, a red giant or a white dwarf.',
-        'Then watch: gold knots in a cloud light up as new stars, a little yellow star swells into a big red one, or a red giant’s outer layers drift away as a gold ring, leaving a tiny white core. There is a question about the lives of stars each day too.'
-      ]
     }
   ].concat([
+    '1.249.1 Quicker atoms, coral and calendars',
+    '1.249.0 Nebula, red giant or white dwarf?',
     '1.248.1 Quicker snow, moss and grass',
     '1.248.0 Radius, diameter or circumference?',
     '1.247.1 Card names that fit',

@@ -152,24 +152,34 @@
   function front(t, sp) { return 20 + sp * t; }
   function amp(x, f) { return clamp((f - x) / 30, 0, 1); }
   /* rows of little dots in the rock, each moved by the wave */
+  /* v1.251.1: the 96 dots worked out first, then filled in two paths (the
+     ground's and the water's) and the lines stroked in one, in place of
+     96 fills and 16 strokes each frame */
   function dots(c, kind, t, play, opts) {
     opts = opts || {};
-    var f = play ? front(t, 150) : -99, x, y, dx, dy, a, ph;
-    for (var r = 0; r < 6; r++) {
+    var f = play ? front(t, 150) : -99, x, y, dx, dy, a, ph, X = [], Y = [], W = [], i, r, n, wet;
+    for (r = 0; r < 6; r++) {
       y = 150 + r * 30;
-      for (var i = 0; i < 16; i++) {
+      for (i = 0; i < 16; i++) {
         x = 34 + i * 24;
         a = amp(x, f); ph = TAU * (x / 96 - t * 1.4);
         if (opts.stop && x > opts.stop) a = 0;
         dx = 0; dy = 0;
         if (kind === 'p') dx = 9 * a * Math.sin(ph);
         else if (kind === 's') dy = 9 * a * Math.sin(ph);
-        var liquid = opts.band && x > opts.band[0] && x < opts.band[1];
-        c.fillStyle = liquid ? 'rgba(255,255,255,0.85)' : '#4a3424';
-        circ(c, x + dx, y + dy, 3.4);
-        if (opts.lines && r === 0) { nib(c, 'rgba(74,52,36,0.5)', 2); sline(c, x + dx, 140, x + dx, 310); }
+        X.push(x + dx); Y.push(y + dy); W.push(!!(opts.band && x > opts.band[0] && x < opts.band[1]));
       }
     }
+    /* the top row's dots go under the lines, the rest over them, as before */
+    function fill(i0, i1) {
+      for (wet = 0; wet < 2; wet++) {
+        c.fillStyle = wet ? 'rgba(255,255,255,0.85)' : '#4a3424'; c.beginPath(); n = 0;
+        for (i = i0; i < i1; i++) if (W[i] === !!wet) { c.moveTo(X[i] + 3.4, Y[i]); c.arc(X[i], Y[i], 3.4, 0, TAU); n++; }
+        if (n) c.fill();
+      }
+    }
+    if (opts.lines) { fill(0, 16); nib(c, 'rgba(74,52,36,0.5)', 2); c.beginPath(); for (i = 0; i < 16; i++) { c.moveTo(X[i], 140); c.lineTo(X[i], 310); } c.stroke(); fill(16, X.length); }
+    else fill(0, X.length);
   }
   /* an arrow along the ground and the words for it */
   function arrow(c, x1, y, x2, s) {
@@ -207,9 +217,11 @@
   function seismogram(c, which, t, play) {
     rect(c, '#e8e4d8', L, TOP, R - L, BOT - TOP);
     rect(c, '#fffdf4', 24, 64, 372, 200);
-    nib(c, 'rgba(120,150,190,0.35)', 1);
-    for (var gx = 24; gx <= 396; gx += 31) sline(c, gx, 64, gx, 264);
-    for (var gy = 64; gy <= 264; gy += 25) sline(c, 24, gy, 396, gy);
+    /* v1.251.1: the grid in one path */
+    nib(c, 'rgba(120,150,190,0.35)', 1); c.beginPath();
+    for (var gx = 24; gx <= 396; gx += 31) { c.moveTo(gx, 64); c.lineTo(gx, 264); }
+    for (var gy = 64; gy <= 264; gy += 25) { c.moveTo(24, gy); c.lineTo(396, gy); }
+    c.stroke();
     var hl = which === 'first' ? [PA - 4, SA] : which === 'second' ? [SA - 4, UA] : [UA - 4, 394];
     c.fillStyle = 'rgba(255,214,80,0.45)'; c.fillRect(hl[0], 70, hl[1] - hl[0], 188);
     var upto = play ? 30 + (R - 40) * clamp(t / 2.2, 0, 1) : R - 20;
@@ -355,15 +367,18 @@
         nib(c, '#6a9a4a', 8); c.beginPath();
         for (x = L; x <= R; x += 4) { if (x === L) c.moveTo(x, GY + 4 + surf(x)); else c.lineTo(x, GY + 4 + surf(x)); }
         c.stroke();
-        /* dots near the top go round in loops; deeper ones hardly move */
+        /* dots near the top go round in loops; deeper ones hardly move (v1.251.1: in one path) */
+        c.fillStyle = '#4a3424'; c.beginPath();
         for (var r = 0; r < 6; r++) {
           y = 150 + r * 30;
           var deep = Math.exp(-(y - GY) / 60);
           for (i = 0; i < 16; i++) {
             x = 34 + i * 24; a = clamp((f - x) / 40, 0, 1) * deep; ph = TAU * (x / 130 - t * 0.9);
-            c.fillStyle = '#4a3424'; circ(c, x + 7 * a * Math.cos(ph), y + big * 0.8 * a * Math.sin(ph), 3.4);
+            var dx2 = x + 7 * a * Math.cos(ph), dy2 = y + big * 0.8 * a * Math.sin(ph);
+            c.moveTo(dx2 + 3.4, dy2); c.arc(dx2, dy2, 3.4, 0, TAU);
           }
         }
+        c.fill();
         var tilt = function (xx) { return (surf(xx + 6) - surf(xx - 6)) / 12; };
         if (look === 'biggest') {
           house(c, 150, GY + surf(150), Math.atan(tilt(150)) * 1.1, 1.1);
@@ -378,7 +393,7 @@
       case 'side':
         /* the ground seen from above: a road with fence posts along it */
         rect(c, '#7aae5a', L, TOP, R - L, BOT - TOP);
-        c.fillStyle = 'rgba(255,255,255,0.14)'; for (i = 0; i < 30; i++) circ(c, 20 + ((i * 97 + 13) % 31) * 12.4, 50 + ((i * 61 + 7) % 23) * 11.6, 3);
+        c.fillStyle = 'rgba(255,255,255,0.14)'; c.beginPath(); for (i = 0; i < 30; i++) { x = 20 + ((i * 97 + 13) % 31) * 12.4; y = 50 + ((i * 61 + 7) % 23) * 11.6; c.moveTo(x + 3, y); c.arc(x, y, 3, 0, TAU); } c.fill();
         f = play ? front(t, 150) : -99;
         var off = function (xx) { var aa = clamp((f - xx) / 40, 0, 1); return aa * 16 * Math.sin(TAU * (xx / 130 - t * 0.9)); };
         c.fillStyle = '#8a8a86'; c.beginPath();
@@ -389,7 +404,7 @@
         for (x = L; x <= R; x += 4) { if (x === L) c.moveTo(x, 196 + off(x)); else c.lineTo(x, 196 + off(x)); }
         c.stroke(); c.setLineDash([]);
         nib(c, '#8a6a42', 3); [150, 242].forEach(function (fy) { c.beginPath(); for (x = L; x <= R; x += 4) { if (x === L) c.moveTo(x, fy + off(x)); else c.lineTo(x, fy + off(x)); } c.stroke(); });
-        for (i = 0; i < 20; i++) { x = 20 + i * 20; rect(c, '#5a3a1e', x - 4, 146 + off(x), 8, 8); rect(c, '#5a3a1e', x - 4, 238 + off(x), 8, 8); }
+        c.fillStyle = '#5a3a1e'; c.beginPath(); for (i = 0; i < 20; i++) { x = 20 + i * 20; y = off(x); c.rect(x - 4, 146 + y, 8, 8); c.rect(x - 4, 238 + y, 8, 8); } c.fill();
         c.fillStyle = '#ffffff'; cfont(c, '800 15px Nunito, sans-serif'); c.fillText('seen from above', 210, 96, 200);
         if (play) arrow(c, 130, 286, 290, '');
         break;
