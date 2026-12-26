@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Hot spring, geyser or mudpot? (v1.270)** - a hot water board
+  (`src/game/hotwater.js`, `GG.HotWater`, key `hotwater`, letters `hy`),
+  in the Rocks and the land topic of the notebook; it stands at 360,1040,
+  in the meadow south of the house by the beach, the first table placed
+  by pass 11 (`all` 11). Twelve cards, four of each: the most common,
+  deep blue water, water circling round and wide-open pipes for the hot
+  spring; the narrow place in the pipes, more than 500 in Yellowstone,
+  Old Faithful (about 130 feet) and Steamboat (300 to 400 feet) for the
+  geyser; acid that dissolves the rock, hardly any water, the smell of
+  rotten eggs and paint pots for the mudpot. A daily question asks what a
+  fumarole is, as steam vents are the fourth kind. The board: the ground
+  from the side, and in gold a hot spring's water circling, a geyser
+  bursting up through the narrow place in its pipe, or a mudpot
+  bubbling. The time board (v1.261) gives how long Old Faithful erupts;
+  this one gives how high. Facts from the National Park Service,
+  Yellowstone, "Hydrothermal features".
 * **Room near the house (v1.269.1)** - pass 10 of `GG.tableSpot` (the
   six rings from 1100 px out, 55 hundredths of the room the others keep)
   would soon have found room only far out: after about six more tables,

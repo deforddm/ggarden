@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.269.1';
+  GG.VERSION = '1.270.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.270.0', title: 'Hot spring, geyser or mudpot?',
+      lines: [
+        'A new hot water board stands near the house. Deep under Yellowstone, hot rock heats water, and it comes up in different ways: a hot spring is a calm pool, a geyser bursts up high, and a mudpot bubbles with acid mud.',
+        'Each day it has three cards out of twelve, like a pool of deep blue water, Old Faithful, or mud that smells of rotten eggs. Say which one each card is about.',
+        'Then watch: that one is drawn in gold, its water circling, bursting up through the narrow place in its pipe, or bubbling. There is a question about hot water each day too.'
+      ]
+    },
     {
       v: '1.269.1', title: 'Room near the house',
       lines: [
