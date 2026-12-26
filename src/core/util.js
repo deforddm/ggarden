@@ -747,78 +747,52 @@
        before this pass 7 and never look here, so they stay just where they
        were */
     if (!found && all >= 8 && wide) {
-      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'], near8 = others.slice(), near9 = null, near10 = null;
-      for (var j8 = o0; j8 < o1; j8++) near8[j8] = [others[j8][0], others[j8][1], others[j8][2] * 0.75];
+      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];
+      /* (v1.250.1) all 9: by the hundred and seventy-ninth table this pass
+         finds room only far out (the 180th would stand about 3,000 px from
+         the house, in the far tundra). So the newest tables, before moving
+         on to a farther ring, look at this one again, standing a little
+         closer still to the ones before them: 65 hundredths of the room
+         the others keep, 104 px, still more than two tables' fronts need
+         not to overlap. The tables before this pass 8 and never look here,
+         so they stay just where they were */
+      /* (v1.261.1) all 10: by the hundred and ninety-sixth table pass 9
+         has no room left at all, as the world runs out about 3,900 px
+         west of the house. So the newest tables, before moving on to a
+         farther ring, look at this one once more, standing a little closer
+         still to the ones before them: 55 hundredths of the room the
+         others keep, 88 px, which still leaves a gap of more than 30 px
+         between two tables' fronts. The tables before this pass 9 and
+         never look here, so they stay just where they were */
+      /* (v1.262.1) the three looks (all 8, 9 and 10) are one loop: the same
+         spots in the same order, only the room kept from the other tables
+         differs (75, 65 and 55 hundredths), each list of rooms made when it
+         is first needed */
+      var NEAR8 = [[8, 0.75], [9, 0.65], [10, 0.55]], nears8 = {};
+      var nearOf = function (f) {
+        var a = nears8[f];
+        if (!a) { a = nears8[f] = others.slice(); for (var j8 = o0; j8 < o1; j8++) a[j8] = [others[j8][0], others[j8][1], others[j8][2] * f]; }
+        return a;
+      };
       for (var r8 = 0; r8 < R8.length && !found; r8++) {
-        var nm8 = R8[r8], RG8 = ring7(nm8), L8 = KN[nm8] || (KN[nm8] = []), at8 = 'near8' + r8;
-        for (var q8 = from(at8); q8 < RG8.n && !found; q8++) {
-          var tx = H.x + RG8.dx[q8], ty = H.y + RG8.dy[q8];
-          if (L8[q8] === null) continue;
-          if (tx < 240 || ty < 240 || tx > W.W - 240 || ty > W.H - 240) { L8[q8] = null; continue; }
-          if (!GG.clearOf(near8, tx, ty)) continue;
-          var un9 = L8[q8];
-          if (un9 === undefined) {
-            var b8 = W.biomeAt(tx, ty);
-            un9 = sameAs7(KN, nm8, q8, b8);
-            if (un9 === undefined) un9 = still8(tx, ty, function () { return b8; });
-            L8[q8] = un9;
-          }
-          if (un9) { found = { x: tx, y: ty }; under = un9; }
-        }
-        AT[at8] = found ? q8 - 1 : Math.max(q8, from(at8));
-        /* (v1.250.1) all 9: by the hundred and seventy-ninth table this pass
-           finds room only far out (the 180th would stand about 3,000 px from
-           the house, in the far tundra). So the newest tables, before moving
-           on to a farther ring, look at this one again, standing a little
-           closer still to the ones before them: 65 hundredths of the room
-           the others keep, 104 px, still more than two tables' fronts need
-           not to overlap. The tables before this pass 8 and never look here,
-           so they stay just where they were */
-        if (!found && all >= 9) {
-          if (!near9) { near9 = others.slice(); for (var j9 = o0; j9 < o1; j9++) near9[j9] = [others[j9][0], others[j9][1], others[j9][2] * 0.65]; }
-          var at9 = 'near9' + r8;
-          for (var q9 = from(at9); q9 < RG8.n && !found; q9++) {
-            var ux = H.x + RG8.dx[q9], uy = H.y + RG8.dy[q9];
-            if (L8[q9] === null) continue;
-            if (ux < 240 || uy < 240 || ux > W.W - 240 || uy > W.H - 240) { L8[q9] = null; continue; }
-            if (!GG.clearOf(near9, ux, uy)) continue;
-            var u9 = L8[q9];
-            if (u9 === undefined) {
-              var b9 = W.biomeAt(ux, uy);
-              u9 = sameAs7(KN, nm8, q9, b9);
-              if (u9 === undefined) u9 = still8(ux, uy, function () { return b9; });
-              L8[q9] = u9;
+        var nm8 = R8[r8], RG8 = ring7(nm8), L8 = KN[nm8] || (KN[nm8] = []);
+        for (var p8 = 0; p8 < NEAR8.length && !found && all >= NEAR8[p8][0]; p8++) {
+          var nr8 = nearOf(NEAR8[p8][1]), at8 = 'near' + NEAR8[p8][0] + r8, q8;
+          for (q8 = from(at8); q8 < RG8.n && !found; q8++) {
+            var tx = H.x + RG8.dx[q8], ty = H.y + RG8.dy[q8];
+            if (L8[q8] === null) continue;
+            if (tx < 240 || ty < 240 || tx > W.W - 240 || ty > W.H - 240) { L8[q8] = null; continue; }
+            if (!GG.clearOf(nr8, tx, ty)) continue;
+            var un8 = L8[q8];
+            if (un8 === undefined) {
+              var b8 = W.biomeAt(tx, ty);
+              un8 = sameAs7(KN, nm8, q8, b8);
+              if (un8 === undefined) un8 = still8(tx, ty, function () { return b8; });
+              L8[q8] = un8;
             }
-            if (u9) { found = { x: ux, y: uy }; under = u9; }
+            if (un8) { found = { x: tx, y: ty }; under = un8; }
           }
-          AT[at9] = found ? q9 - 1 : Math.max(q9, from(at9));
-        }
-        /* (v1.261.1) all 10: by the hundred and ninety-sixth table pass 9
-           has no room left at all, as the world runs out about 3,900 px
-           west of the house. So the newest tables, before moving on to a
-           farther ring, look at this one once more, standing a little closer
-           still to the ones before them: 55 hundredths of the room the
-           others keep, 88 px, which still leaves a gap of more than 30 px
-           between two tables' fronts. The tables before this pass 9 and
-           never look here, so they stay just where they were */
-        if (!found && all >= 10) {
-          if (!near10) { near10 = others.slice(); for (var j10 = o0; j10 < o1; j10++) near10[j10] = [others[j10][0], others[j10][1], others[j10][2] * 0.55]; }
-          var at10 = 'near10' + r8;
-          for (var q10 = from(at10); q10 < RG8.n && !found; q10++) {
-            var vx10 = H.x + RG8.dx[q10], vy10 = H.y + RG8.dy[q10];
-            if (L8[q10] === null) continue;
-            if (vx10 < 240 || vy10 < 240 || vx10 > W.W - 240 || vy10 > W.H - 240) { L8[q10] = null; continue; }
-            if (!GG.clearOf(near10, vx10, vy10)) continue;
-            var u10 = L8[q10];
-            if (u10 === undefined) {
-              var b10 = W.biomeAt(vx10, vy10);
-              u10 = sameAs7(KN, nm8, q10, b10);
-              if (u10 === undefined) u10 = still8(vx10, vy10, function () { return b10; });
-              L8[q10] = u10;
-            }
-            if (u10) { found = { x: vx10, y: vy10 }; under = u10; }
-          }
-          AT[at10] = found ? q10 - 1 : Math.max(q10, from(at10));
+          AT[at8] = found ? q8 - 1 : Math.max(q8, from(at8));
         }
       }
     }

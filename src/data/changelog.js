@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.262.0';
+  GG.VERSION = '1.262.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.262.1', title: 'A look round by night',
+      lines: [
+        'Every part of the garden was looked at by night, in the rain, in the snow and at sunset, to make sure nothing is drawn wrong, and nothing was.',
+        'The words written inside the card pictures were checked too. The part of the game that finds a place for each new table now does its three closest looks in one go, so the game is a little smaller, and every table stays just where it is.',
+        'The What’s new card keeps only the names of versions 1.260.0 and 1.260.1.'
+      ]
+    },
     {
       v: '1.262.0', title: 'Bark, sapwood or heartwood?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like light from the Moon, which takes about 1.3 to reach the Earth, sunlight, which takes 43 to reach Jupiter, and the Earth, which spins once in 23.9. Say whether the number counts seconds, minutes or hours.',
         'Then watch: a gold second hand races round the clock, a gold minute hand sweeps round it, or a gold hour hand turns slowly while a gold hourglass runs. There is a question about how long things take each day too.'
       ]
-    },
-    {
-      v: '1.260.1', title: 'Facts that stay true, part three',
-      lines: [
-        'Four more older facts gave a number that changes, or a record that keeps being broken, and now say what stays true.',
-        'The pumpkin card no longer names the heaviest pumpkin ever: the record was broken twice in October 2026. The western pond turtle card says when there were fewer than two hundred left, the moose card gives the year of its count, and the panda card the year of its count of wild pandas.',
-        'The What’s new card keeps only the names of versions 1.258.0 and 1.258.1.'
-      ]
-    },
-    {
-      v: '1.260.0', title: 'Equator, tropic or polar circle?',
-      lines: [
-        'A new globe board stands in the desert, north-west of the house. Three kinds of line go round the Earth: the Equator, the middle line at 0 degrees; the two tropics, as far north and south as the Sun is ever right overhead; and the two polar circles, inside which the Sun can stay up all day, or down all day.',
-        'Each day it has three cards out of twelve, like the quickest sunsets on Earth, the Sun right overhead at the June solstice, and a line that moves about 15 metres further north every year. Say which line each one is about.',
-        'Then watch: a gold Equator runs right round the turning globe, a gold sunbeam lands right overhead on one tropic and then the other, or a little gold Sun circles above the polar circle without setting. There is a question about the lines round the Earth each day too.'
-      ]
     }
   ].concat([
+    '1.260.1 Facts that stay true, part three',
+    '1.260.0 Equator, tropic or polar circle?',
     '1.259.1 Facts that stay true, part two',
     '1.259.0 Nucleus, coma or tail?',
     '1.258.1 Words that stand out',

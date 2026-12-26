@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A look round by night (v1.262.1)** - every kind of ground
+  (`W.biomeRaw`, 24 of them) drawn by night in clear weather, rain and snow,
+  and at sunset: nothing drawn wrong. The words painted into card pictures
+  were checked against each kind's name and key clue: none says more than
+  the card's own words. In `GG.tableSpot` the closer looks of all 8, 9 and
+  10 at each of the six rings (75, 65 and 55 hundredths of the room) were
+  three copies of one loop; they are now one loop over `NEAR8`, with each
+  list of rooms made when first needed. The same spots in the same order:
+  50 more fake tables find exactly the same places for all 8, 9 and 10,
+  and every table stays where it was. What's new keeps only the names of
+  1.260.0 and 1.260.1; their words are in `HISTORY.md`.
 * **Bark, sapwood or heartwood? (v1.262)** - a trunk board
   (`src/game/trunklayers.js`, `GG.TrunkLayers`, key `trunklayers`, letters
   `tn`), in the Plants and fungi topic of the notebook; it stands at

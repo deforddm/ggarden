@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.260 brought, as the game's What's new card said it at the time. From 1.260 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.261 brought, as the game's What's new card said it at the time. From 1.261 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.260.1: Facts that stay true, part three
+
+- Four more older facts gave a number that changes, or a record that keeps being broken, and now say what stays true.
+- The pumpkin card no longer names the heaviest pumpkin ever: the record was broken twice in October 2026. The western pond turtle card says when there were fewer than two hundred left, the moose card gives the year of its count, and the panda card the year of its count of wild pandas.
+- The What’s new card keeps only the names of versions 1.258.0 and 1.258.1.
+
+## 1.260.0: Equator, tropic or polar circle?
+
+- A new globe board stands in the desert, north-west of the house. Three kinds of line go round the Earth: the Equator, the middle line at 0 degrees; the two tropics, as far north and south as the Sun is ever right overhead; and the two polar circles, inside which the Sun can stay up all day, or down all day.
+- Each day it has three cards out of twelve, like the quickest sunsets on Earth, the Sun right overhead at the June solstice, and a line that moves about 15 metres further north every year. Say which line each one is about.
+- Then watch: a gold Equator runs right round the turning globe, a gold sunbeam lands right overhead on one tropic and then the other, or a little gold Sun circles above the polar circle without setting. There is a question about the lines round the Earth each day too.
 
 ## 1.259.1: Facts that stay true, part two
 
