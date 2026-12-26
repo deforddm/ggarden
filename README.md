@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Add, take away or double? (v1.241)** - a number pattern board
+  (`src/game/patterns.js`, `GG.Patterns`, slot 168, all 8): twelve number
+  patterns from everyday things, three a day (each card's `s`, its four
+  numbers and the next one), and she says whether each adds the same
+  number, takes away the same number or doubles. Then the four numbers
+  rise as gold bars and a fifth, outlined, shows what comes next. From
+  OpenStax Intermediate Algebra 2e (arithmetic and geometric sequences)
+  and OpenStax Biology 2e (the cell cycle). Its facts are in the notebook
+  under Shapes and numbers.
 * **Quicker looks for far tables (v1.240.1)** - after each quick look
   for a place, `GG.warmLate` (`src/core/util.js`, `LATE[1]`) now also
   works out the two farther rings of pass 5 (`farW5b`, `farW5c`, only

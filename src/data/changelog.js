@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.240.1';
+  GG.VERSION = '1.241.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.241.0', title: 'Add, take away or double?',
+      lines: [
+        'A new number pattern board stands near the house. Every number pattern follows a rule: some add the same number each time, some take away the same number each time, and some double.',
+        'Each day three of twelve cards come up, from rows of tulips and the Mondays in a month to a rocket’s countdown, a folded sheet of paper and dividing cells. Say which rule each pattern follows, and watch its numbers rise as gold bars, with the next number at the end.'
+      ]
+    },
     {
       v: '1.240.1', title: 'Quicker looks for far tables',
       lines: [
