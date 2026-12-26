@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.260.1';
+  GG.VERSION = '1.261.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.261.0', title: 'Seconds, minutes or hours?',
+      lines: [
+        'A new clock board stands in the snowy pine woods, north-east of the house. Each card shows something that takes a certain time, with a stopwatch showing the number but not what it counts. Sixty seconds make a minute, and sixty minutes make an hour.',
+        'Each day it has three cards out of twelve, like light from the Moon, which takes about 1.3 to reach the Earth, sunlight, which takes 43 to reach Jupiter, and the Earth, which spins once in 23.9. Say whether the number counts seconds, minutes or hours.',
+        'Then watch: a gold second hand races round the clock, a gold minute hand sweeps round it, or a gold hour hand turns slowly while a gold hourglass runs. There is a question about how long things take each day too.'
+      ]
+    },
     {
       v: '1.260.1', title: 'Facts that stay true, part three',
       lines: [

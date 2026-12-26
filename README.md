@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Seconds, minutes or hours? (v1.261)** - a clock board
+  (`src/game/timeunits.js`, `GG.TimeUnits`, key `timeunits`, letters
+  `tu`), in the Shapes and numbers topic of the notebook; it stands at
+  3020,-1700, in the snowy pine woods north-east of the house. Twelve
+  cards, four of each kind, each with a stopwatch showing only the number:
+  light from the Moon, a mile of thunder, a cheetah's start and five miles
+  in one for seconds; sunlight to Earth, to Mars and to Jupiter and Old
+  Faithful for minutes; one spin of Earth, a day on Jupiter, sunlight to
+  Neptune and tide to tide for hours. The board: a gold second hand races
+  round the clock, a gold minute hand sweeps round it, or a gold hour hand
+  turns slowly while a gold hourglass runs. Facts from NASA (sunlight's
+  times, the planets' days, the space station), Royal Museums Greenwich
+  (moonlight), the US National Weather Service (thunder), Smithsonian's
+  National Zoo (the cheetah), the National Park Service (Old Faithful) and
+  NOAA (the tides).
 * **Facts that stay true, part three (v1.260.1)** - four more older
   facts gave a number that changes, or a record that keeps being broken:
   the heaviest pumpkin ever (2,819 lb; Guinness World Records saw it broken
