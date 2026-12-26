@@ -61,7 +61,7 @@
       says: 'Ice sheet! Ice sheets cover more than 50,000 square kilometres. Smaller ones are called ice caps.' },
     { id: 'tongue', k: 'valley', name: 'A giant tongue', ask: 'A long river of ice spilling down between two mountains, looking like a giant tongue.',
       says: 'Valley glacier! Valley glaciers spill down mountain valleys, looking like giant tongues.' },
-    { id: 'walls', k: 'valley', name: 'Between the walls', ask: 'Ice that flows for all or most of its length between the rocky walls of a mountain valley.',
+    { id: 'walls', k: 'valley', name: 'Between the walls', ask: 'Ice that flows for all or most of its length between high, rocky mountain walls.',
       says: 'Valley glacier! A valley glacier flows for all or most of its length inside a mountain valley.' },
     { id: 'alpine', k: 'valley', name: 'Up in the mountains', ask: 'A glacier high up among the peaks. People also call this kind an alpine glacier or a mountain glacier.',
       says: 'Valley glacier! Valley glaciers are also called alpine or mountain glaciers. They form high in the mountains.' },

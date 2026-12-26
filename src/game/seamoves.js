@@ -79,7 +79,7 @@
       says: 'Tide! Tides are one of the most reliable things in the whole world.' },
     { id: 'gulf', k: 'current', name: 'The Gulf Stream', look: 'gulf', ask: 'A flow of warm seawater that gives Bergen in Norway milder winters than New York, much further south.',
       says: 'Current! Currents carry warm water away from the Equator. The warm Gulf Stream gives Bergen milder winters.' },
-    { id: 'rip', k: 'current', name: 'A rip current', look: 'rip', ask: 'A strong, narrow flow of water rushing away from the beach, out to sea.',
+    { id: 'rip', k: 'current', name: 'Rushing out to sea', look: 'rip', ask: 'A strong, narrow flow of water rushing away from the beach, out to sea.',
       says: 'Current! A rip current flows away from the shore. It carries swimmers out, but it does not pull them under.' },
     { id: 'far', k: 'current', name: 'Thousands of miles', look: 'far', ask: 'Seawater pushed along by the wind, travelling for thousands of miles round the ocean.',
       says: 'Current! Winds drive currents near the surface that carry water for thousands of miles.' },

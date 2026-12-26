@@ -76,7 +76,7 @@
       says: 'Walking! Its toes are partly webbed, which helps it keep from sinking in the mud.' },
     { id: 'plover', k: 'walk', name: 'A plover', ask: 'A plover running along a sandy beach.',
       says: 'Walking! Like a heron, it has partly webbed toes that help it keep from sinking in the sand.' },
-    { id: 'grouse', k: 'walk', name: 'A grouse in snow', ask: 'A ruffed grouse walking over deep winter snow.',
+    { id: 'grouse', k: 'walk', name: 'A grouse in snow', ask: 'A ruffed grouse crossing deep winter snow.',
       says: 'Walking! In winter it grows a fringe along its toes, like a snowshoe for walking on snow.' }
   ];
   var RUN = 3.6, HOLD = 2.4;

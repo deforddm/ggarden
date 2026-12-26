@@ -104,7 +104,7 @@
       says: 'Screw! The base of this light bulb is a screw.' },
     { id: 'bolt', k: 'screw', name: 'The nut and bolt', ask: 'A nut turning round and round, moving along the spiral ridge of a bolt to hold two metal plates together.',
       says: 'Screw! A bolt is a screw, and screws hold things together.' },
-    { id: 'woodscrew', k: 'screw', name: 'The screwdriver', ask: 'A screwdriver turning a screw, which goes down into two pieces of wood and joins them together.',
+    { id: 'woodscrew', k: 'screw', name: 'The screwdriver', ask: 'A screwdriver turning round and round, to join two pieces of wood together.',
       says: 'Screw! A screw is like a ramp wrapped round a rod. Screws join materials together.' }
   ];
   var RUN = 3.2, HOLD = 2.4;

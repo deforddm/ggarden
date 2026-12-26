@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Answers left for you to find (v1.265.1)** - a check over every table
+  built with `GG.dr.kit` for a card whose name or ask names one of its own
+  table's kinds as a whole word: 26 of about 1,300 cards named their own
+  answer. 21 reworded: the woodscrew (machines), icicles (state changes),
+  violin, cello and double bass (orchestra), radio waves and geothermal
+  (energy stores), the valley glacier, the meteor shower, the rip current,
+  the leaning loop (fingerprints), the grouse (bird feet), noughts and
+  crosses and the chessboard (prime and square numbers), the sticker
+  collection (number patterns), the Green Bank dish and ALMA (telescopes),
+  the Pillars of Creation and the Spirograph (lives of stars), Greenland
+  (islands and land) and krill (sea life). Five kept, where the name is
+  the lesson: half past and quarter past (fractions), the cold and warm
+  fronts, and the shield volcano. What's new keeps only the names of
+  1.263.0 and 1.263.1; their words are in `HISTORY.md`.
 * **Petal, stamen or pistil? (v1.265)** - a flower board
   (`src/game/flowerparts.js`, `GG.FlowerParts`, key `flowerparts`,
   letters `fq`), in the Plants and fungi topic of the notebook; it stands

@@ -72,11 +72,11 @@
       says: 'Reflecting! Each of Webb\u2019s 18 mirror pieces has a thin coat of gold.' },
     { id: 'giant', k: 'reflect', name: 'A giant telescope', ask: 'A giant telescope for starlight on a mountain top: like all large ones, it uses a huge curved mirror.',
       says: 'Reflecting! A big mirror can be thin and light, but a big lens is thick and heavy.' },
-    { id: 'gbt', k: 'radio', name: 'The Green Bank dish', ask: 'The Green Bank Telescope: one giant dish about 100 metres across that collects radio waves.',
+    { id: 'gbt', k: 'radio', name: 'The Green Bank dish', ask: 'The Green Bank Telescope: one giant dish about 100 metres across.',
       says: 'Radio! Its huge dish reflects radio waves from space to a receiver.' },
     { id: 'vla', k: 'radio', name: 'Very Large Array', ask: 'The Very Large Array: 27 dishes, each 25 metres across, working together.',
       says: 'Radio! The 27 dishes of the Very Large Array gather radio waves together.' },
-    { id: 'alma', k: 'radio', name: 'ALMA', ask: 'ALMA: over 50 dishes, each 12 metres across, gathering radio waves.',
+    { id: 'alma', k: 'radio', name: 'ALMA', ask: 'ALMA: over 50 dishes, each 12 metres across.',
       says: 'Radio! ALMA\u2019s dishes work together as one great radio telescope.' },
     { id: 'linked', k: 'radio', name: 'Linked dishes', ask: 'Dishes linked together far apart, sometimes on different continents.',
       says: 'Radio! Radio dishes can be linked together over many miles, and even across continents.' }

@@ -62,7 +62,7 @@
       says: 'Meteor! A meteor is a space rock burning up as it rushes through the air. People call them shooting stars.' },
     { id: 'fireball', k: 'meteor', name: 'A fireball', look: 'fireball', ask: 'A streak across the sky that shines even brighter than the planet Venus.',
       says: 'Meteor! A meteor brighter than Venus is called a fireball.' },
-    { id: 'shower', k: 'meteor', name: 'A meteor shower', look: 'shower', ask: 'Lots and lots of streaks of light in one night, as Earth passes through a comet\u2019s dusty trail.',
+    { id: 'shower', k: 'meteor', name: 'A shower of streaks', look: 'shower', ask: 'Lots and lots of streaks of light in one night, as Earth passes through a comet\u2019s dusty trail.',
       says: 'Meteor! When there are lots more meteors than usual, it is a meteor shower.' },
     { id: 'perseid', k: 'meteor', name: 'A Perseid', look: 'perseid', ask: 'A streak of light made by a tiny piece of the comet Swift-Tuttle, burning up in the air.',
       says: 'Meteor! Every Perseid meteor is a tiny piece of the comet Swift-Tuttle.' },

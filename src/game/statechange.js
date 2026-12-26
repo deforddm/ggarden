@@ -64,7 +64,7 @@
       says: 'Freezing! Freezing is a liquid turning into a solid as it cools, and lava cooling into rock is one.' },
     { id: 'pond', k: 'freeze', name: 'The pond', ask: 'A pond on a very cold night, its water turning into a sheet of ice.',
       says: 'Freezing! Below 0\u00b0C, liquid water cools and freezes into solid ice.' },
-    { id: 'icicles', k: 'freeze', name: 'Icicles growing', ask: 'Water dripping off a roof on a freezing night, the icicles getting longer drop by drop.',
+    { id: 'icicles', k: 'freeze', name: 'Icicles growing', ask: 'Water dripping off a roof on a frosty night, the icicles getting longer drop by drop.',
       says: 'Freezing! Each drop of liquid water cools and freezes onto the icicle as solid ice.' },
     { id: 'washing', k: 'evap', name: 'The washing line', ask: 'Wet washing hanging on a line in the sunshine and breeze, slowly drying.',
       says: 'Evaporating! The liquid water in the clothes turns into water vapour, a gas, and goes into the air.' },

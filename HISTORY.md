@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.263 brought, as the game's What's new card said it at the time. From 1.263 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.264 brought, as the game's What's new card said it at the time. From 1.264 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.263.1: Fairer questions
+
+- At eight of the older tables, the right answer to more than half of the daily questions was also the longest one, so it could be guessed just by its length.
+- One wrong answer at each of them is now a little longer, so at every table the right answer is the longest one in no more than half of the questions.
+- The What’s new card keeps only the names of versions 1.261.0 and 1.261.1.
+
+## 1.263.0: Plankton, nekton or benthos?
+
+- A new sea board stands in the meadow, north-west of the house, not far away. Sea life can be sorted by how it lives: plankton drift with the tides and currents, nekton swim where they want, and benthos live on or in the sea floor.
+- Each day it has three cards out of twelve, like a jellyfish, a penguin or a grown-up crab. Say whether each is plankton, nekton or benthos.
+- Then watch: gold specks and a little gold jellyfish drift along with the current, a gold fish swims against it, or a gold sea star on the sea floor glows. There is a question about sea life each day too.
 
 ## 1.262.1: A look round by night
 

@@ -53,11 +53,11 @@
     { id: 'perc', name: 'Percussion', secret: 'Hit, shaken, scraped' }
   ];
   var CARDS = [
-    { id: 'violin', k: 'strings', name: 'The violin', ask: 'A small wooden instrument, played by drawing a bow across its strings.',
+    { id: 'violin', k: 'strings', name: 'The violin', ask: 'A small wooden instrument, played by drawing a bow across it.',
       says: 'Strings! The violin makes its sound when a bow is drawn across its strings.' },
-    { id: 'cello', k: 'strings', name: 'The cello', ask: 'A big wooden instrument that stands on the floor, played with a bow drawn across its strings.',
+    { id: 'cello', k: 'strings', name: 'The cello', ask: 'A big wooden instrument that stands on the floor, played with a bow.',
       says: 'Strings! The violin, viola, cello and double bass are all made of wood, in different sizes.' },
-    { id: 'bass', k: 'strings', name: 'The double bass', ask: 'A very big wooden instrument whose strings can be pulled with the fingers.',
+    { id: 'bass', k: 'strings', name: 'The double bass', ask: 'A very big wooden instrument, played with a bow or with the fingers.',
       says: 'Strings! The double bass can be played with a bow, or by pulling its strings with the fingers.' },
     { id: 'flute', k: 'wood', name: 'The flute', ask: 'A shiny metal tube, held out to the side and blown across to play.',
       says: 'Woodwind! The modern flute is made of metal, but it is a woodwind: all woodwinds were once made of wood.' },

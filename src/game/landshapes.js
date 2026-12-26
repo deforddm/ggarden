@@ -59,7 +59,7 @@
     { id: 'isth', name: 'Isthmus', short: 'Isthmus', secret: 'A strip joining two' }
   ];
   var CARDS = [
-    { id: 'greenland', k: 'isl', name: 'The biggest island', ask: 'Greenland: about 2,166,000 square kilometres of land, with the sea all the way round it.',
+    { id: 'greenland', k: 'isl', name: 'Greenland', ask: 'Greenland: about 2,166,000 square kilometres of land, with the sea all the way round it.',
       says: 'Island! Greenland is the largest island on Earth: land with water all the way round it.' },
     { id: 'surtsey', k: 'isl', name: 'Born in 1963', ask: 'Surtsey: land that rose out of the Atlantic Ocean near Iceland in 1963, when a volcano erupted under the sea.',
       says: 'Island! Surtsey was made by a volcano on the ocean floor, and the sea surrounds it on every side.' },

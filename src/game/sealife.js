@@ -59,7 +59,7 @@
       says: 'Plankton! Plant plankton, called phytoplankton, take in carbon dioxide and give out oxygen.' },
     { id: 'baby', k: 'plank', name: 'A baby crab', ask: 'A baby crab, too young and small to swim against the currents. It will not stay this way when it grows up.',
       says: 'Plankton! Some animals are plankton only while they are young, like baby crabs and baby fish.' },
-    { id: 'krill', k: 'plank', name: 'Krill', ask: 'Krill: tiny animals that may be the best-known animal plankton of all.',
+    { id: 'krill', k: 'plank', name: 'Krill', ask: 'Krill: tiny sea animals that cannot swim well enough to go against the currents.',
       says: 'Plankton! Krill may be the best-known animal plankton.' },
     { id: 'school', k: 'nek', name: 'A school of fish', ask: 'A school of fish, swimming strongly enough to go their own way, whatever the currents do.',
       says: 'Nekton! Fish swim strongly enough to move about on their own, whatever the currents do.' },

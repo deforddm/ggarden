@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.265.0';
+  GG.VERSION = '1.265.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.265.1', title: 'Answers left for you to find',
+      lines: [
+        'A few cards said their own answer in their words, like a violin ‘played by drawing a bow across its strings’ at the orchestra board, or a card called ‘A meteor shower’ at the meteor board.',
+        'Now 21 of those cards leave the answer for you to work out. Five stay as they were, because the name is what the card teaches, like half past on the fractions clock.',
+        'The What’s new card keeps only the names of versions 1.263.0 and 1.263.1.'
+      ]
+    },
     {
       v: '1.265.0', title: 'Petal, stamen or pistil?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like Io, the most volcanic world in the solar system, Titan, with its lakes of liquid methane, or Umbriel, the darkest of Uranus’s big moons. Say whose moon each one is.',
         'Then watch: a gold planet comes out in the middle of the board, banded Jupiter, ringed Saturn or Uranus on its side, with the little moon going round it. There is a question about moons each day too.'
       ]
-    },
-    {
-      v: '1.263.1', title: 'Fairer questions',
-      lines: [
-        'At eight of the older tables, the right answer to more than half of the daily questions was also the longest one, so it could be guessed just by its length.',
-        'One wrong answer at each of them is now a little longer, so at every table the right answer is the longest one in no more than half of the questions.',
-        'The What’s new card keeps only the names of versions 1.261.0 and 1.261.1.'
-      ]
-    },
-    {
-      v: '1.263.0', title: 'Plankton, nekton or benthos?',
-      lines: [
-        'A new sea board stands in the meadow, north-west of the house, not far away. Sea life can be sorted by how it lives: plankton drift with the tides and currents, nekton swim where they want, and benthos live on or in the sea floor.',
-        'Each day it has three cards out of twelve, like a jellyfish, a penguin or a grown-up crab. Say whether each is plankton, nekton or benthos.',
-        'Then watch: gold specks and a little gold jellyfish drift along with the current, a gold fish swims against it, or a gold sea star on the sea floor glows. There is a question about sea life each day too.'
-      ]
     }
   ].concat([
+    '1.263.1 Fairer questions',
+    '1.263.0 Plankton, nekton or benthos?',
     '1.262.1 A look round by night',
     '1.262.0 Bark, sapwood or heartwood?',
     '1.261.1 Room for more tables',

@@ -59,9 +59,9 @@
   var CARDS = [
     { id: 'sun', k: 'light', name: 'Sunshine', ask: 'Sunshine, travelling to Earth in waves.',
       says: 'Light! Sunshine is radiant energy. It travels in waves, and gives the fuel and warmth for life on Earth.' },
-    { id: 'radio', k: 'light', name: 'Radio waves', ask: 'Radio waves and x-rays, which travel in waves just like the light we see.',
+    { id: 'radio', k: 'light', name: 'Radio waves', ask: 'Radio waves and x-rays, which travel in waves, just as sunshine does.',
       says: 'Light! Radio waves, x-rays and the light we see are all radiant energy, travelling in waves.' },
-    { id: 'geo', k: 'heat', name: 'Deep in the Earth', ask: 'The heat deep inside the Earth, called geothermal energy.',
+    { id: 'geo', k: 'heat', name: 'Deep in the Earth', ask: 'The warmth deep inside the Earth, called geothermal energy.',
       says: 'Heat! Geothermal energy is the thermal energy, or heat, in the Earth.' },
     { id: 'jiggle', k: 'heat', name: 'Faster particles', ask: 'The atoms and molecules in something moving faster and faster.',
       says: 'Heat! Thermal energy comes from atoms and molecules moving. When they move faster, there is more heat.' },

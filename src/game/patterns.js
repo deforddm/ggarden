@@ -65,7 +65,7 @@
       says: 'Double! Each cell divides into two new cells, so the number doubles. Next: 16.' },
     { id: 'family', k: 'double', s: [2, 4, 8, 16, 32], step: 'doubles each time', name: 'A family tree', ask: 'Parents, grandparents, great-grandparents and great-great-grandparents: 2, 4, 8, 16.',
       says: 'Double! Everyone has two parents, so each step back there are twice as many. Next: 32.' },
-    { id: 'stickers', k: 'double', s: [3, 6, 12, 24, 48], step: 'doubles each time', name: 'A sticker collection', ask: 'A sticker collection that doubles every week: 3, 6, 12, 24 stickers.',
+    { id: 'stickers', k: 'double', s: [3, 6, 12, 24, 48], step: 'doubles each time', name: 'A sticker collection', ask: 'A sticker collection that grows every week: 3, 6, 12, 24 stickers.',
       says: 'Double! Each week there are two times as many stickers. Next week: 48.' }
   ];
   var RUN = 3.6, HOLD = 2.4;

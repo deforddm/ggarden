@@ -69,7 +69,7 @@
       says: 'Loop! Loops are the most common pattern: about 65 of every 100 fingerprints are loops.' },
     { id: 'delta', k: 'loop', p: 'loopL2', lab: 'a loop', name: 'A delta to one side', ask: 'A pattern with a core in the middle and a delta off to one side, where the ridges split apart.',
       says: 'Loop! A loop has a core, and a delta to one side: the spot where the ridges split apart and go round the loop.' },
-    { id: 'slant', k: 'loop', p: 'loopR2', lab: 'a loop', name: 'A leaning loop', ask: 'Curved ridges like hairpins that point downwards, to the left or to the right of the core.',
+    { id: 'slant', k: 'loop', p: 'loopR2', lab: 'a loop', name: 'Leaning to one side', ask: 'Curved ridges like hairpins that point downwards, to the left or to the right of the core.',
       says: 'Loop! The hairpin ridges of a loop point down to the left or down to the right of the core.' },
     { id: 'circles', k: 'whorl', p: 'rings', lab: 'a plain whorl', name: 'Round and round', ask: 'Ridges that go round and round in circles in the middle of the print, like a target.',
       says: 'Whorl! A plain whorl has ridges going right round in circles, with one core in the middle.' },

@@ -65,13 +65,13 @@
     { id: 'white', name: 'White dwarf', short: 'White dwarf', secret: 'The hot core left' }
   ];
   var CARDS = [
-    { id: 'pillars', k: 'neb', name: 'Pillars of Creation', ask: 'Tall columns of dust and gas in the Eagle Nebula, with newborn stars hidden inside them.',
+    { id: 'pillars', k: 'neb', name: 'Pillars of Creation', ask: 'Tall columns of dust and gas, with newborn stars hidden inside them.',
       says: 'Nebula! The Pillars of Creation are part of a place in the Eagle Nebula where new stars are forming.' },
     { id: 'nursery', k: 'neb', name: 'A star nursery', ask: 'A huge cloud where many stars form, each one from its own knot of gas and dust.',
       says: 'Nebula! Knots in the cloud collapse under their own gravity, and each one can become a star.' },
     { id: 'cold', k: 'neb', name: 'Huge and cold', ask: 'A huge, cold cloud of gas and dust: the kind of place where stars are born.',
       says: 'Nebula! Stars are born in huge, cold clouds of gas and dust called nebulae.' },
-    { id: 'spiro', k: 'neb', name: 'Spirograph Nebula', ask: 'IC 418, a glowing cloud of gas that an old star has puffed away.',
+    { id: 'spiro', k: 'neb', name: 'The Spirograph', ask: 'IC 418, a glowing cloud of gas that an old star has puffed away.',
       says: 'Nebula! It is a planetary nebula, the gas an old star sheds. Its name is misleading: there are no planets in it.' },
     { id: 'sun', k: 'red', name: 'Our Sun one day', ask: 'What our Sun will swell into in about 5 billion years.',
       says: 'Red giant! In about 5 billion years the Sun will swell into a red giant, big enough to reach Mercury and Venus.' },
