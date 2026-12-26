@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.244 brought, as the game's What's new card said it at the time. From 1.244 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.245 brought, as the game's What's new card said it at the time. From 1.245 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.244.1: Key headings that fit
+
+- The key at the side of a card has a heading over its three answers. On seven boards it was so long that it had to be squeezed narrow to fit, most of all on the observatory board. Those headings are now short, like Which telescope and Which average, so they are written at their full width.
+- And the What’s new card now keeps only the names of versions 1.242.0 and 1.242.1.
+
+## 1.244.0: Infrared, visible light or ultraviolet?
+
+- A new light wave board stands near the house. Our eyes see only some of the light there is: visible light, the colours of the rainbow. Infrared, just past red, has longer waves, and we feel some of it as heat. Ultraviolet, just past violet, has shorter waves.
+- Each day three of twelve cards come up, from a TV remote and night-vision goggles to a rainbow, a red ladybird, sunburn and a bumblebee looking at a flower. Say which kind of light each one is, and watch a gold marker find it on the band of light and its wave run across the board.
 
 ## 1.243.1: Words that fit the picture
 

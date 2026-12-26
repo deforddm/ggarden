@@ -50,7 +50,7 @@
     { id: 'sheet', name: 'Ice sheet', short: 'Ice sheet', secret: 'Covers a continent', col: '#e8f4fb' },
     { id: 'valley', name: 'Valley glacier', short: 'Valley', secret: 'Fills a mountain valley', col: '#9ab8d0' },
     { id: 'tide', name: 'Tidewater glacier', short: 'Tidewater', secret: 'Reaches the sea', col: '#3a7aaa' },
-    { id: 'pied', name: 'Piedmont glacier', short: 'Piedmont', secret: 'Spreads out on a plain', col: '#7aa86a' }
+    { id: 'pied', name: 'Piedmont glacier', short: 'Piedmont', secret: 'Spreads on a plain', col: '#7aa86a' }
   ];
   var CARDS = [
     { id: 'antarc', k: 'sheet', name: 'Covering Antarctica', ask: 'Ice so huge that it covers the land of Antarctica.',

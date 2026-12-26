@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Key clues that fit (v1.246.1)** - after the headings (1.244.1),
+  the clues under each key (`secret`, written by `GG.dr.keyPanel` at
+  15 px in at most 160 px): sixteen were 161 to 168 px and so squeezed a
+  little narrow. Each is now a shorter clue that says the same, such as
+  `Most roots grow here` (topsoil), `Meteors burn up here` (mesosphere),
+  `Pumps blood round` (heart) and `Keeps going round` (orbiter); no clue
+  in use is over 160 px now (the eclipse board's long `secret`s are not
+  drawn: it has a key of its own). What's new keeps only the names of
+  1.244.0 and 1.244.1; their words are in `HISTORY.md`.
 * **Bacteria, virus or fungus? (v1.246)** - a microscope board
   (`src/game/microbes.js`, `GG.Microbes`, slot 173, all 8): twelve things
   that microbes do, three a day, and she says whether each is bacteria, a

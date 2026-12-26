@@ -41,7 +41,7 @@
   var CW = 600, CH = 400;
   var PER_DAY = 3;
   var KINDS = [
-    { id: 'cornea', name: 'Cornea', short: 'Cornea', secret: 'Clear dome at the front' },
+    { id: 'cornea', name: 'Cornea', short: 'Cornea', secret: 'The clear front dome' },
     { id: 'iris', name: 'Iris', short: 'Iris', secret: 'The coloured part' },
     { id: 'lens', name: 'Lens', short: 'Lens', secret: 'Focuses far and near' },
     { id: 'retina', name: 'Retina', short: 'Retina', secret: 'Lines the back' }

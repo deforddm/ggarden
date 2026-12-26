@@ -53,7 +53,7 @@
 
   var KINDS = [
     { id: 'ocean', name: 'Oceans', secret: 'Salt water: most of all' },
-    { id: 'ice', name: 'Ice and glaciers', secret: 'Most of the fresh water' },
+    { id: 'ice', name: 'Ice and glaciers', secret: 'Most fresh water' },
     { id: 'ground', name: 'Groundwater', secret: 'Under our feet' },
     { id: 'lakes', name: 'Lakes and rivers', secret: 'Fresh water on land' }
   ];

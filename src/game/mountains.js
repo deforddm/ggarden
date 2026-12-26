@@ -67,7 +67,7 @@
   var CW = 600, CH = 400;
   var PER_DAY = 3;
   var KINDS = [
-    { id: 'fold', name: 'Fold mountain', short: 'Fold', secret: 'Rock pushed into folds' },
+    { id: 'fold', name: 'Fold mountain', short: 'Fold', secret: 'Rock bent into folds' },
     { id: 'block', name: 'Block mountain', short: 'Block', secret: 'Lifted on a fault' },
     { id: 'volcanic', name: 'Volcanic mountain', short: 'Volcanic', secret: 'Built by eruptions' }
   ];

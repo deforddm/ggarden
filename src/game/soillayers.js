@@ -49,8 +49,8 @@
   var COL = { o: '#3a2a1a', a: '#5e4230', b: '#a06c42', c: '#bca27a', r: '#7a7a84' };
   var KINDS = [
     { id: 'o', name: 'Organic layer', short: 'O: organic', secret: 'Leaves and humus' },
-    { id: 'a', name: 'Topsoil', short: 'A: topsoil', secret: 'Where most roots grow' },
-    { id: 'b', name: 'Subsoil', short: 'B: subsoil', secret: 'Washed-down minerals' },
+    { id: 'a', name: 'Topsoil', short: 'A: topsoil', secret: 'Most roots grow here' },
+    { id: 'b', name: 'Subsoil', short: 'B: subsoil', secret: 'Minerals wash in here' },
     { id: 'c', name: 'Parent material', short: 'C: parent', secret: 'What soil came from' },
     { id: 'r', name: 'Bedrock', short: 'R: bedrock', secret: 'Solid rock, not soil' }
   ];

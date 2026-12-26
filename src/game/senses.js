@@ -72,7 +72,7 @@
     { id: 'sight', name: 'Sight', secret: 'Seeing, with eyes' },
     { id: 'hearing', name: 'Hearing', secret: 'Hearing, with ears' },
     { id: 'smell', name: 'Smell', secret: 'Smelling scents' },
-    { id: 'touch', name: 'Touch', secret: 'Feeling what it touches' }
+    { id: 'touch', name: 'Touch', secret: 'Felt through the skin' }
   ];
   var CARDS = [
     { id: 'bee', s: 'sight', name: 'The bee', ask: 'A bee flying to a flower, following patterns on its petals that people cannot see at all.',

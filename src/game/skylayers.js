@@ -47,7 +47,7 @@
   var KINDS = [
     { id: 'tropo', name: 'Troposphere', secret: 'The lowest layer', col: '#9ccbea' },
     { id: 'strato', name: 'Stratosphere', secret: 'Holds the ozone layer', col: '#6a9ad0' },
-    { id: 'meso', name: 'Mesosphere', secret: 'Where meteors burn up', col: '#4a6aa8' },
+    { id: 'meso', name: 'Mesosphere', secret: 'Meteors burn up here', col: '#4a6aa8' },
     { id: 'thermo', name: 'Thermosphere', secret: 'Thin air, very hot', col: '#33427a' },
     { id: 'exo', name: 'Exosphere', secret: 'The outermost layer', col: '#1e2246' }
   ];

@@ -42,7 +42,7 @@
   var CW = 600, CH = 400;
   var PER_DAY = 3;
   var KINDS = [
-    { id: 'orbiter', name: 'Orbiter', short: 'Orbiter', secret: 'Goes round and round' },
+    { id: 'orbiter', name: 'Orbiter', short: 'Orbiter', secret: 'Keeps going round' },
     { id: 'lander', name: 'Lander', short: 'Lander', secret: 'Lands and stays put' },
     { id: 'rover', name: 'Rover', short: 'Rover', secret: 'Drives about' }
   ];

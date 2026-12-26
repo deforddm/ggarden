@@ -56,7 +56,7 @@
   var PARTS = [
     { id: 'source', name: 'Source', secret: 'Where the river starts' },
     { id: 'trib', name: 'Tributary', secret: 'A stream that joins it' },
-    { id: 'fall', name: 'Waterfall', secret: 'High up, over hard rock' },
+    { id: 'fall', name: 'Waterfall', secret: 'Falls over hard rock' },
     { id: 'meander', name: 'Meander', secret: 'A bend, on flatter land' },
     { id: 'mouth', name: 'Mouth', secret: 'Where it joins the sea' }
   ];

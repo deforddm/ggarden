@@ -64,7 +64,7 @@
 
   var KINDS = [
     { id: 'beam', name: 'Beam', secret: 'Pushes straight down' },
-    { id: 'arch', name: 'Arch', secret: 'Pushes out to the ends' },
+    { id: 'arch', name: 'Arch', secret: 'Pushes on its ends' },
     { id: 'susp', name: 'Suspension', secret: 'Held by big cables' },
     { id: 'stayed', name: 'Cable-stayed', secret: 'Cables go to towers' }
   ];

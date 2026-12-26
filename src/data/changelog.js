@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.246.0';
+  GG.VERSION = '1.246.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.246.1', title: 'Key clues that fit',
+      lines: [
+        'Under the key at the side of a card is a short clue to the answer. Sixteen of them were a little too long and had to be squeezed narrow to fit, like the topsoil’s and the heart’s. They are now a little shorter, like Most roots grow here and Pumps blood round, so every clue is written at its full width.',
+        'And the What’s new card now keeps only the names of versions 1.244.0 and 1.244.1.'
+      ]
+    },
     {
       v: '1.246.0', title: 'Bacteria, virus or fungus?',
       lines: [
@@ -54,22 +61,10 @@
         'A new decimal board stands near the house. After the decimal point come the tenths, then the hundredths, then the thousandths, and each place is a tenth the size of the one before it.',
         'Each day three of twelve cards come up, from a decimetre on a metre stick and a penny written in dollars to a millimetre on a ruler and a fuel price. Say which place each gold digit is in, and watch it drop into the chart and show what it is worth: tenths of a bar, hundredths of a square, or thousandths, slivers of one little square.'
       ]
-    },
-    {
-      v: '1.244.1', title: 'Key headings that fit',
-      lines: [
-        'The key at the side of a card has a heading over its three answers. On seven boards it was so long that it had to be squeezed narrow to fit, most of all on the observatory board. Those headings are now short, like Which telescope and Which average, so they are written at their full width.',
-        'And the What’s new card now keeps only the names of versions 1.242.0 and 1.242.1.'
-      ]
-    },
-    {
-      v: '1.244.0', title: 'Infrared, visible light or ultraviolet?',
-      lines: [
-        'A new light wave board stands near the house. Our eyes see only some of the light there is: visible light, the colours of the rainbow. Infrared, just past red, has longer waves, and we feel some of it as heat. Ultraviolet, just past violet, has shorter waves.',
-        'Each day three of twelve cards come up, from a TV remote and night-vision goggles to a rainbow, a red ladybird, sunburn and a bumblebee looking at a flower. Say which kind of light each one is, and watch a gold marker find it on the band of light and its wave run across the board.'
-      ]
     }
   ].concat([
+    '1.244.1 Key headings that fit',
+    '1.244.0 Infrared, visible light or ultraviolet?',
     '1.243.1 Words that fit the picture',
     '1.243.0 Mean, median or mode?',
     '1.242.1 Every look a quick one',

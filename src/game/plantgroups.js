@@ -72,10 +72,10 @@
   var PER_DAY = 3;
 
   var GROUPS = [
-    { id: 'flower', name: 'Flowering plant', secret: 'Seeds made in flowers' },
+    { id: 'flower', name: 'Flowering plant', secret: 'Seeds grow in flowers' },
     { id: 'cone', name: 'Conifer', secret: 'Seeds made in cones' },
     { id: 'fern', name: 'Fern', secret: 'Spores under fronds' },
-    { id: 'moss', name: 'Moss', secret: 'Spores in tiny capsules' }
+    { id: 'moss', name: 'Moss', secret: 'Spores in capsules' }
   ];
   var CARDS = [
     { id: 'sunflower', g: 'flower', name: 'Sunflower', ask: 'A tall plant with one big yellow flower, its middle packed with seeds.',

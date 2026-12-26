@@ -53,7 +53,7 @@
     { id: 'heat', name: 'Heat', secret: 'Particles moving', col: '#e8603a' },
     { id: 'motion', name: 'Motion', secret: 'Things moving', col: '#4aa0d8' },
     { id: 'sound', name: 'Sound', secret: 'Made by vibrating', col: '#9a6ad0' },
-    { id: 'elec', name: 'Electrical', secret: 'Electrons on the move', col: '#e0b020' },
+    { id: 'elec', name: 'Electrical', secret: 'Moving electrons', col: '#e0b020' },
     { id: 'chem', name: 'Chemical', secret: 'Stored in molecules', col: '#5aa85a' }
   ];
   var CARDS = [

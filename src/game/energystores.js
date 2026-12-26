@@ -57,7 +57,7 @@
   var KINDS = [
     { id: 'kinetic', name: 'Kinetic', short: 'Kinetic', secret: 'Moving', col: '#e8803a' },
     { id: 'grav', name: 'Gravitational', short: 'Gravitational', secret: 'Raised up', col: '#4a7ad8' },
-    { id: 'elastic', name: 'Elastic', short: 'Elastic', secret: 'Stretched or squashed', col: '#4aa84a' }
+    { id: 'elastic', name: 'Elastic', short: 'Elastic', secret: 'Stretch or squash', col: '#4aa84a' }
   ];
   var CARDS = [
     { id: 'skate', k: 'kinetic', name: 'A rolling skateboard', ask: 'A skateboard rolling along a flat path.',

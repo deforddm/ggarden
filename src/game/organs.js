@@ -52,7 +52,7 @@
   var BX = 210;   // the middle of the model
 
   var KINDS = [
-    { id: 'heart', name: 'Heart', secret: 'Pumps the blood round' },
+    { id: 'heart', name: 'Heart', secret: 'Pumps blood round' },
     { id: 'lungs', name: 'Lungs', secret: 'Breathe air in and out' },
     { id: 'brain', name: 'Brain', secret: 'The boss of the body' },
     { id: 'skin', name: 'Skin', secret: 'Covers and protects' }
