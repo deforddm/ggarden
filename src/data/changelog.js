@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.241.0';
+  GG.VERSION = '1.241.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.241.1', title: 'Quicker looks near the house',
+      lines: [
+        'Thirteen tables near the house, from the density tower to the soak test, each worked out hundreds of spots a little way from the house in their own moment as you came into the garden. Those spots are now worked out a little at a time beforehand, so their looks are quick too. Every table stands just where it did.',
+        'On the space mission board, Saturn’s rings now stay whole when the little spacecraft goes behind the planet.',
+        'And the What’s new card now keeps only the names of versions 1.239.0 and 1.239.1.'
+      ]
+    },
     {
       v: '1.241.0', title: 'Add, take away or double?',
       lines: [
@@ -53,22 +61,10 @@
         'A new space mission board stands near the house. Real spacecraft explore in different ways: an orbiter goes round and round a planet, a lander comes down onto the surface and stays put, and a rover drives about on it.',
         'Each day three of twelve cards come up, from Galileo at Jupiter and Cassini at Saturn to the Viking landers, Surveyor on the Moon, and the rovers Sojourner, Spirit, Opportunity and Curiosity on Mars. Say which kind each one was, and watch a little gold spacecraft show how it worked.'
       ]
-    },
-    {
-      v: '1.239.1', title: 'Bigger single blocks',
-      lines: [
-        'On the place value board, the sign for ones, a single block, was so small it was hard to see beside the hundred square and the ten rod. It is now bigger, on the board and in the key.',
-        'And the What’s new card now keeps only the names of versions 1.237.0 and 1.237.1.'
-      ]
-    },
-    {
-      v: '1.239.0', title: 'Hundreds, tens or ones?',
-      lines: [
-        'A new place value board stands near the house. What a digit is worth depends on its place in the number: ones on the right, then tens, then hundreds, each worth ten times the one before.',
-        'Each day three of twelve cards come up, from a spider’s 8 legs and 60 minutes in an hour to 365 days in a year and a jigsaw of 500 pieces, each with one digit in gold. Say which place it is in, and watch the number drop into the chart and its blocks appear: hundred squares, ten rods or single blocks.'
-      ]
     }
   ].concat([
+    '1.239.1 Bigger single blocks',
+    '1.239.0 Hundreds, tens or ones?',
     '1.238.1 Smoother mountains and galaxies',
     '1.238.0 Positive, negative or zero?',
     '1.237.1 A smoother mountain model',

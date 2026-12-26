@@ -198,11 +198,14 @@
     c.globalAlpha = clamp(e * 2.5, 0, 1);
     if (k === 'orbiter') {
       /* round and round the planet */
-      c.fillStyle = B[0]; circ(c, MX, 200, 26);
-      if (C.body === 'saturn') { nib(c, '#d8c088', 3); c.beginPath(); c.ellipse(MX, 200, 44, 10, -0.25, 0, TAU); c.stroke(); }
+      var planet = function () { c.fillStyle = B[0]; circ(c, MX, 200, 26); if (C.body === 'saturn') { nib(c, '#d8c088', 3); c.beginPath(); c.ellipse(MX, 200, 44, 10, -0.25, 0, TAU); c.stroke(); } };
+      planet();
       nib(c, 'rgba(255,216,74,0.5)', 1.5); c.setLineDash([4, 5]); c.beginPath(); c.ellipse(MX, 200, 70, 30, 0, 0, TAU); c.stroke(); c.setLineDash([]);
+      /* the spacecraft passes behind the planet on the far side of its
+         orbit, so the planet (with Saturn's rings, v1.241.1) is drawn again
+         over it */
       var a = -Math.PI / 2 + g * TAU * 1.25, sx = MX + Math.cos(a) * 70, sy = 200 + Math.sin(a) * 30;
-      if (Math.sin(a) < 0) { sat(c, sx, sy, 0.5, 0); c.fillStyle = B[0]; circ(c, MX, 200, 26); } else sat(c, sx, sy, 0.5, 0);
+      sat(c, sx, sy, 0.5, 0); if (Math.sin(a) < 0) planet();
     } else {
       c.fillStyle = B[0]; c.fillRect(222, 250, 172, 16); c.fillStyle = B[1]; c.fillRect(222, 250, 172, 3);
       if (k === 'lander') {

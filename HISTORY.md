@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.239 brought, as the game's What's new card said it at the time. From 1.239 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.240 brought, as the game's What's new card said it at the time. From 1.240 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.239.1: Bigger single blocks
+
+- On the place value board, the sign for ones, a single block, was so small it was hard to see beside the hundred square and the ten rod. It is now bigger, on the board and in the key.
+- And the What’s new card now keeps only the names of versions 1.237.0 and 1.237.1.
+
+## 1.239.0: Hundreds, tens or ones?
+
+- A new place value board stands near the house. What a digit is worth depends on its place in the number: ones on the right, then tens, then hundreds, each worth ten times the one before.
+- Each day three of twelve cards come up, from a spider’s 8 legs and 60 minutes in an hour to 365 days in a year and a jigsaw of 500 pieces, each with one digit in gold. Say which place it is in, and watch the number drop into the chart and its blocks appear: hundred squares, ten rods or single blocks.
 
 ## 1.238.1: Smoother mountains and galaxies
 

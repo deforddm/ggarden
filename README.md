@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker looks near the house (v1.241.1)** - `GG.warmLate`'s list for
+  the older tables (`LATE[2]`, `src/core/util.js`) now works out the
+  answers for the ring from 1100 px out (`outer`), not just its layout,
+  so the tables from the density tower to the soak test no longer answer
+  those spots in their own looks (200 to 1,000 each, up to about 5 ms).
+  Every answer, and so every place, is the same. The space mission board
+  draws Saturn's rings again with the planet when the spacecraft passes
+  behind it. What's new keeps only the names of 1.239.0 and 1.239.1; their
+  words are in `HISTORY.md`.
 * **Add, take away or double? (v1.241)** - a number pattern board
   (`src/game/patterns.js`, `GG.Patterns`, slot 168, all 8): twelve number
   patterns from everyday things, three a day (each card's `s`, its four

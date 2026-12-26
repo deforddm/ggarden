@@ -539,6 +539,11 @@
      a few hundred to 1,600 spots of in their own looks (3 to 10 ms a look).
      Only after the quick looks too, never on the title, so no table waits
      longer for its place */
+  /* v1.241.1: and the answers for that ring beyond (outer, 1100 px out and
+     on), not just its layout: the cabbage colour test and the thirteen
+     tables after it each worked out 200 to 1,000 of those spots in their
+     own looks (up to about 5 ms). The ring round the house is all answered
+     by the eighth table's turn, so there is time to spare for them */
   var LATE = { 1: { farW5b: 1, farW5c: 1, farW7b: 1, farW7c: 1, farW7d: 1 }, 2: { ring: 1, outer: 1 } }, LATE_ONLY = { farW5b: 1, farW5c: 1 };
   GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, 0); };
   GG.warmLate = function (W, ms, which) { return warmRun(W, 400, ms, which || 1); };
@@ -569,7 +574,7 @@
       var okb = seven ? TB_OKB7 : five || six || five2 ? TB_OKB5 : far && kind !== 'farW2' ? TB_OKB4 : undefined, OKB = okb || TB_OKB;
       if (!hadRing) { st.ring = st.job; return true; }
       if (st.ready !== st.job) { st.ready = st.job; GG.spotStillFn(W, near ? undefined : kind === 'farW2' || far ? 2 : true, okb); return true; }
-      var lo = 0, hi = kind === 'outer' ? 0 : R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;   // (outer: only its ring, laid out ahead)
+      var lo = 0, hi = R.n, cap = far ? n * 10 : n * 5, A2 = five ? KN.farW2b : null;   // (outer: its ring laid out ahead, then, since v1.241.1, its answers too)
       if (ringy) { var sp = GG.ringSpan(R, 360, 1100); lo = sp[0]; hi = sp[1]; }
       if (st.i < lo) st.i = lo;
       var RB = ringy ? GG.ringBioKnown(W) : null;
