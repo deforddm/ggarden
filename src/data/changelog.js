@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.253.1';
+  GG.VERSION = '1.254.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.254.0', title: 'Metal, non-metal or metalloid?',
+      lines: [
+        'A new element board stands in the tundra, north-west of the house. The elements can be sorted into three kinds: metals, which are shiny, bend without breaking and carry heat and electricity well; non-metals, more than half of which are gases; and metalloids, which have some of each.',
+        'Each day it has three cards out of twelve, like copper drawn out into wire, a sparkling diamond, and the silicon in a computer chip. Say which kind each one is.',
+        'Then watch: a gold bar is drawn out into a long wire, gold bubbles of gas rise, or a gold spark crawls across a chip, glowing only dimly. There is a question about the elements each day too.'
+      ]
+    },
     {
       v: '1.253.1', title: 'Quicker leaves and prairie grass',
       lines: [

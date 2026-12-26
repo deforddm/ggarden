@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Metal, non-metal or metalloid? (v1.254)** - an element board
+  (`src/game/metalkinds.js`, `GG.MetalKinds`, key `metalkinds`, letters
+  `nm`), in the Materials topic of the notebook; it stands at
+  -2180,-2040, in the tundra north-west of the house. Twelve cards, four
+  of each kind: drawn into wire, bends not breaks, shiny and conducts and
+  a liquid one (mercury) for metals; mostly gases, a diamond, soft and
+  slippery (graphite) and yellow sulfur for non-metals; computer chips, a
+  semiconductor, in the crust and heat-proof glass for metalloids. The
+  board: a gold bar is drawn out into a wire, gold bubbles of gas rise, or
+  a gold spark crawls dimly across a chip. Facts from OpenStax Chemistry
+  2e, 2.5 The Periodic Table, 18.3 (the metalloids) and 18.4 (the
+  non-metals); the metalloid list names only boron, silicon, germanium,
+  antimony and tellurium.
 * **Quicker leaves and prairie grass (v1.253.1)** - the leaf board's
   rows on the right (`board` in `src/game/leaftypes.js`) are painted once
   with `GG.dr.still` (slot `board`, key `lit-` and the answer, or `none`
