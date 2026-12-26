@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.248.1';
+  GG.VERSION = '1.249.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.249.0', title: 'Nebula, red giant or white dwarf?',
+      lines: [
+        'A new star board stands near the house. Stars are born in huge, cold clouds of gas and dust called nebulae. Billions of years later a star like the Sun swells into a red giant, then blows its outer layers away, leaving only its hot core: a white dwarf, roughly the size of Earth.',
+        'Each day it has three cards out of twelve, like the Pillars of Creation, the Sun one day, and a teaspoon that would weigh more than a pickup truck. Say whether each is a nebula, a red giant or a white dwarf.',
+        'Then watch: gold knots in a cloud light up as new stars, a little yellow star swells into a big red one, or a red giant’s outer layers drift away as a gold ring, leaving a tiny white core. There is a question about the lives of stars each day too.'
+      ]
+    },
     {
       v: '1.248.1', title: 'Quicker snow, moss and grass',
       lines: [

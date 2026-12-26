@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Nebula, red giant or white dwarf? (v1.249)** - a star board
+  (`src/game/starlife.js`, `GG.StarLife`, key `starlife`, letters `ys`),
+  north-east of the house, in the Space topic of the notebook. Twelve
+  cards, four of each stage: the Pillars of Creation, a star nursery, a
+  huge cold cloud and IC 418 (the Spirograph Nebula) for a nebula; the Sun
+  one day, out of hydrogen, hundreds of times bigger and helium into
+  carbon for a red giant; only the core left, the size of Earth, a heavy
+  teaspoon and slowly fading for a white dwarf. The board: gold knots in a
+  cloud light up as new stars, a yellow star swells into a red giant and
+  pulses, or a red giant's outer layers drift off as a gold ring round a
+  tiny white core. Facts from NASA Science (The Lives, Times and Deaths of
+  Stars), NASA Imagine the Universe (Stars) and ESA Kids (Stars).
 * **Quicker snow, moss and grass (v1.248.1)** - timing all 1,207
   cards' frames once done (`/tmp/sh/cardtime.js` style: the card drawn
   20 times), the slowest were the wetland board's moss card (about 3.9
