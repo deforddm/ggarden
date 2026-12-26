@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Mean, median or mode? (v1.243)** - a tally board
+  (`src/game/averages.js`, `GG.Averages`, slot 170, all 8): twelve small
+  sets of numbers (each card's `d`; with `cats`, which of a few named
+  things each one is), three a day, and she says whether the question asks
+  for the mean, the median or the mode. Then gold bars level out to the
+  mean, line up in order with the middle one lit, or stack up as dots
+  with the tallest stack lit. From OpenStax Contemporary Mathematics, 8.3
+  Mean, Median, and Mode. Its facts are in the notebook under Shapes and
+  numbers.
 * **Every look a quick one (v1.242.1)** - `GG.warmLate` gives the older
   tables' share (`which` 2, `src/core/util.js`) 1200 answers a moment
   rather than 400, still stopping at its few ms, so the ring round the

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.242.1';
+  GG.VERSION = '1.243.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.243.0', title: 'Mean, median or mode?',
+      lines: [
+        'A new tally board stands near the house. There are three ways to find one number that stands for a whole set: the mean shares everything out equally, the median is the middle one in order, and the mode is the one that comes up most often.',
+        'Each day three of twelve cards come up, from bags of marbles and five friends lined up by height to shoe sizes and birds at the feeder. Say which one each question asks for, and watch the numbers level out, line up or stack up as gold bars and dots.'
+      ]
+    },
     {
       v: '1.242.1', title: 'Every look a quick one',
       lines: [
