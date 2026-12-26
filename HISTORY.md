@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.235 brought, as the game's What's new card said it at the time. From 1.235 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.236 brought, as the game's What's new card said it at the time. From 1.236 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.235.1: A smoother title, part two
+
+- While the title shows, the game works out far spots for the tables a few milliseconds at a time, and looks at the clock now and then to know when to stop. Out in the widest rings it used to look only after every 32 spots, and a run of slow ones could carry a moment on to about 7 milliseconds.
+- Now it looks after every 8 spots everywhere, so each moment stops close to its time, and every answer, and every table’s place, is just as before. And the What’s new card now keeps only the names of versions 1.233.0 and 1.233.1.
+
+## 1.235.0: Bar chart, line graph or pie chart?
+
+- A new charts board stands east of the house. A chart shows numbers as a picture. A bar chart compares groups, a line graph shows a change over time, and a pie chart shows the parts of a whole.
+- Each day three of twelve cards come up, from four friends’ heights and a bookcase to a warm day, a growing sunflower, a whole day and a bag of marbles. Say which chart suits each, and watch the board draw it.
 
 ## 1.234.1: A smoother title
 

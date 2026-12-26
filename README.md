@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smoother mountain model (v1.237.1)** - the mountain model
+  (`src/game/mountains.js`) paints the inside of its mountain once per
+  card, at twice the size (`insideImg`), the moment it opens up: about 9
+  to 16 ms on the test machine (the block mountains, with 40 bands under
+  two clips, the slowest), so the picture skipped a frame just as it
+  opened. `scene` now paints it ahead on the card's second frame before
+  she answers (`warm` holds the card whose first frame has been drawn),
+  while nothing on the card moves: the slowest frame of the run is now
+  about 4 ms, and every picture is the same. What's new keeps only the
+  names of 1.235.0 and 1.235.1; their words are in `HISTORY.md`.
 * **Prime, square or neither? (v1.237)** - a numbers board
   (`src/game/primes.js`, `GG.Primes`, slot 164, all 8): twelve numbers of
   everyday things, three a day, and she says whether each is prime, square

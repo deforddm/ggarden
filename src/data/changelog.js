@@ -30,14 +30,21 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.237.0';
+  GG.VERSION = '1.237.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.237.1', title: 'A smoother mountain model',
+      lines: [
+        'When you answer at the mountain model, the mountain opens up to show the rock inside. Drawing that inside could take up to about a sixtieth of a second, long enough for the picture to skip just as it opened.',
+        'Now the inside is drawn ahead, while the card waits for your answer and nothing on it moves, so the mountain opens smoothly. It looks exactly the same. And the What’s new card now keeps only the names of versions 1.235.0 and 1.235.1.'
+      ]
+    },
     {
       v: '1.237.0', title: 'Prime, square or neither?',
       lines: [
         'A new numbers board stands near the house. A prime number has only two factors, 1 and itself. A square number is a whole number times itself. Other numbers, like 6 or 12, are neither.',
-        'Each day three of twelve cards come up, from a pair of socks and the days of a week to a chessboard, a century, a spider\u2019s legs and a year\u2019s months. Say which kind each number is, and watch its tiles laid out: in one long row, in a square, or in a rectangle.'
+        'Each day three of twelve cards come up, from a pair of socks and the days of a week to a chessboard, a century, a spider’s legs and a year’s months. Say which kind each number is, and watch its tiles laid out: in one long row, in a square, or in a rectangle.'
       ]
     },
     {
@@ -53,22 +60,10 @@
         'A new chances board stands east of the house. Probability is how likely something is to happen, from 0 to 1. Something impossible is 0, something certain is 1, and anything that might happen is in between.',
         'Each day three of twelve cards come up, from rolling a dice and tossing a coin to picking a marble from a bag or a heart from a pack of cards. Say whether each is certain, possible or impossible, and watch a gold marker slide to its place on the line.'
       ]
-    },
-    {
-      v: '1.235.1', title: 'A smoother title, part two',
-      lines: [
-        'While the title shows, the game works out far spots for the tables a few milliseconds at a time, and looks at the clock now and then to know when to stop. Out in the widest rings it used to look only after every 32 spots, and a run of slow ones could carry a moment on to about 7 milliseconds.',
-        'Now it looks after every 8 spots everywhere, so each moment stops close to its time, and every answer, and every table’s place, is just as before. And the What’s new card now keeps only the names of versions 1.233.0 and 1.233.1.'
-      ]
-    },
-    {
-      v: '1.235.0', title: 'Bar chart, line graph or pie chart?',
-      lines: [
-        'A new charts board stands east of the house. A chart shows numbers as a picture. A bar chart compares groups, a line graph shows a change over time, and a pie chart shows the parts of a whole.',
-        'Each day three of twelve cards come up, from four friends\u2019 heights and a bookcase to a warm day, a growing sunflower, a whole day and a bag of marbles. Say which chart suits each, and watch the board draw it.'
-      ]
     }
   ].concat([
+    '1.235.1 A smoother title, part two',
+    '1.235.0 Bar chart, line graph or pie chart?',
     '1.234.1 A smoother title',
     '1.234.0 Perimeter, area or volume?',
     '1.233.1 A smaller game, part forty-six',
