@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Jawless, cartilaginous or bony fish? (v1.251)** - a fish board
+  (`src/game/fishgroups.js`, `GG.FishGroups`, key `fishgroups`, letters
+  `fg`), in the Animals topic of the notebook, the first table whose spot
+  says all 9 (1.250.1). Twelve cards, four of each group: slime to
+  escape, back to fresh water, no paired fins and years in a river for
+  jawless fish; a shark's skeleton, a flat ray, feeling electricity and
+  tooth-like scales for cartilaginous fish; a swim bladder, a gill cover,
+  the coelacanth and the biggest group for bony fish. The board: a gold
+  jawless fish wriggles along, a gold shark's cartilage skeleton bends
+  as it swims, or a gold fish shows its bones and swim bladder. Facts
+  from OpenStax Biology 2e, 29.2 Fishes.
 * **Room nearer the house (v1.250.1)** - `GG.tableSpot` gains pass 9:
   a table whose spot says all 9 (none yet: the next new table will),
   having found no room in one of pass 8's six rings (`farW7a` to

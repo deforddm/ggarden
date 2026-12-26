@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.250.1';
+  GG.VERSION = '1.251.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.251.0', title: 'Jawless, cartilaginous or bony fish?',
+      lines: [
+        'A new fish board stands near the house. There are three main groups of fish. Jawless fish, the hagfishes and lampreys, have no jaws. Cartilaginous fish, like sharks and rays, have a skeleton of bendy cartilage. Bony fish, the biggest group, have a skeleton of bone.',
+        'Each day it has three cards out of twelve, like a hagfish slipping away in its slime, a ray seen from above, and the coelacanth, once thought to have died out 100 million years ago. Say which group each one belongs to.',
+        'Then watch: a gold jawless fish wriggles along, a gold shark swims with its bendy skeleton, or a gold fish shows its bones and its swim bladder. It is the first table to find its place nearer the house, thanks to 1.250.1. There is a question about fish each day too.'
+      ]
+    },
     {
       v: '1.250.1', title: 'Room nearer the house',
       lines: [
