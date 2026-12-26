@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.259.1';
+  GG.VERSION = '1.260.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.260.0', title: 'Equator, tropic or polar circle?',
+      lines: [
+        'A new globe board stands in the desert, north-west of the house. Three kinds of line go round the Earth: the Equator, the middle line at 0 degrees; the two tropics, as far north and south as the Sun is ever right overhead; and the two polar circles, inside which the Sun can stay up all day, or down all day.',
+        'Each day it has three cards out of twelve, like the quickest sunsets on Earth, the Sun right overhead at the June solstice, and a line that moves about 15 metres further north every year. Say which line each one is about.',
+        'Then watch: a gold Equator runs right round the turning globe, a gold sunbeam lands right overhead on one tropic and then the other, or a little gold Sun circles above the polar circle without setting. There is a question about the lines round the Earth each day too.'
+      ]
+    },
     {
       v: '1.259.1', title: 'Facts that stay true, part two',
       lines: [

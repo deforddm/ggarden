@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Equator, tropic or polar circle? (v1.260)** - a globe board
+  (`src/game/latlines.js`, `GG.LatLines`, key `latlines`, letters `lq`), in
+  the Space topic of the notebook; it stands at -2340,-1140, in the desert
+  north-west of the house. Twelve cards, four of each kind: latitude zero,
+  two halves, the long way round and the quickest sunset for the Equator;
+  the June Sun, the December Sun, about 23.5 degrees and as far as it goes
+  for the tropics; the midnight Sun, no sunrise at all, about 66.5 degrees
+  and on the move for the polar circles. The board: a gold Equator runs
+  right round the turning globe, a gold sunbeam lands right overhead on one
+  tropic and then the other, or a little gold Sun circles above the polar
+  circle without setting. Facts from National Geographic Education
+  (equator, latitude, solstice), the IAU Office of Astronomy for Education's
+  glossary (the polar circles) and EBSCO Research Starters (the Arctic
+  Circle).
 * **Facts that stay true, part two (v1.259.1)** - five older facts said
   something that changes from year to year, or more than their sources
   show: Gala as Washington's second biggest apple after Red Delicious and
