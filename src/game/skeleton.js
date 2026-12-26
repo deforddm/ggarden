@@ -107,7 +107,7 @@
       opts: ['The heart and lungs', 'The brain and eyes', 'The stomach and legs'], right: 0,
       why: 'The rib cage protects organs such as the heart and lungs.' },
     { id: 'spine', q: 'What does the spine protect?',
-      opts: ['The spinal cord', 'The brain', 'The heart'], right: 0,
+      opts: ['The spinal cord', 'The brain inside the skull', 'The heart'], right: 0,
       why: 'The spine, or backbone, protects the spinal cord.' },
     { id: 'break', q: 'Can bones break?',
       opts: ['Yes, they are strong but they can break', 'No, bones never break', 'Only in birds'], right: 0,

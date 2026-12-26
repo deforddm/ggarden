@@ -80,7 +80,7 @@
       opts: ['The thing you are lifting', 'The push you give it', 'The point it turns on'], right: 0,
       why: 'The thing you are lifting is called the load. The force you put in is the effort.' },
     { id: 'pivot', q: 'What is the pivot of a lever?',
-      opts: ['The fixed point it turns on', 'The heavy end', 'The person pushing'], right: 0,
+      opts: ['The fixed point it turns on', 'The heavy end', 'The person pushing down on the end'], right: 0,
       why: 'The pivot is the fixed point where a lever turns. It is also called the fulcrum.' },
     { id: 'near', q: 'Where should the pivot go to lift a heavy load with less effort?',
       opts: ['Nearer the load', 'Nearer the end you push', 'It makes no difference'], right: 0,

@@ -70,7 +70,7 @@
 
   var QS = [
     { id: 'lines', q: 'How does light travel?',
-      opts: ['In straight lines', 'In wiggly lines', 'Round in circles'], right: 0,
+      opts: ['In straight lines', 'In wiggly, wavy lines', 'Round in circles'], right: 0,
       why: 'Light travels in straight lines, until something like a mirror changes its direction.' },
     { id: 'reflect', q: 'What happens to light when it is reflected?',
       opts: ['It bounces off and changes direction', 'It stops still', 'It goes straight through'], right: 0,

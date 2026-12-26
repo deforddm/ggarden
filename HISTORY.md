@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.261 brought, as the game's What's new card said it at the time. From 1.261 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.262 brought, as the game's What's new card said it at the time. From 1.262 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.261.1: Room for more tables
+
+- The garden was filling up with tables: after six more, there would have been no place left for a new one, as the world ends not far west of the furthest tables.
+- Now a new table may stand a little closer still to the tables already there, so the next ones will find places much nearer the house again, and there is room for about 33 more. Every table already in the garden stays just where it is.
+- The What’s new card keeps only the names of versions 1.259.0 and 1.259.1.
+
+## 1.261.0: Seconds, minutes or hours?
+
+- A new clock board stands in the snowy pine woods, north-east of the house. Each card shows something that takes a certain time, with a stopwatch showing the number but not what it counts. Sixty seconds make a minute, and sixty minutes make an hour.
+- Each day it has three cards out of twelve, like light from the Moon, which takes about 1.3 to reach the Earth, sunlight, which takes 43 to reach Jupiter, and the Earth, which spins once in 23.9. Say whether the number counts seconds, minutes or hours.
+- Then watch: a gold second hand races round the clock, a gold minute hand sweeps round it, or a gold hour hand turns slowly while a gold hourglass runs. There is a question about how long things take each day too.
 
 ## 1.260.1: Facts that stay true, part three
 

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.263.0';
+  GG.VERSION = '1.263.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.263.1', title: 'Fairer questions',
+      lines: [
+        'At eight of the older tables, the right answer to more than half of the daily questions was also the longest one, so it could be guessed just by its length.',
+        'One wrong answer at each of them is now a little longer, so at every table the right answer is the longest one in no more than half of the questions.',
+        'The What’s new card keeps only the names of versions 1.261.0 and 1.261.1.'
+      ]
+    },
     {
       v: '1.263.0', title: 'Plankton, nekton or benthos?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the layer that turns to cork, the tree’s pipeline for water, or the wood that is in many ways as strong as steel. Say whether each is about the bark, the sapwood or the heartwood.',
         'Then watch: the bark round a slice of trunk glows gold, the sapwood glows gold while drops of water rise beside it, or the heartwood glows gold, ring by ring. There is a question about tree trunks each day too.'
       ]
-    },
-    {
-      v: '1.261.1', title: 'Room for more tables',
-      lines: [
-        'The garden was filling up with tables: after six more, there would have been no place left for a new one, as the world ends not far west of the furthest tables.',
-        'Now a new table may stand a little closer still to the tables already there, so the next ones will find places much nearer the house again, and there is room for about 33 more. Every table already in the garden stays just where it is.',
-        'The What’s new card keeps only the names of versions 1.259.0 and 1.259.1.'
-      ]
-    },
-    {
-      v: '1.261.0', title: 'Seconds, minutes or hours?',
-      lines: [
-        'A new clock board stands in the snowy pine woods, north-east of the house. Each card shows something that takes a certain time, with a stopwatch showing the number but not what it counts. Sixty seconds make a minute, and sixty minutes make an hour.',
-        'Each day it has three cards out of twelve, like light from the Moon, which takes about 1.3 to reach the Earth, sunlight, which takes 43 to reach Jupiter, and the Earth, which spins once in 23.9. Say whether the number counts seconds, minutes or hours.',
-        'Then watch: a gold second hand races round the clock, a gold minute hand sweeps round it, or a gold hour hand turns slowly while a gold hourglass runs. There is a question about how long things take each day too.'
-      ]
     }
   ].concat([
+    '1.261.1 Room for more tables',
+    '1.261.0 Seconds, minutes or hours?',
     '1.260.1 Facts that stay true, part three',
     '1.260.0 Equator, tropic or polar circle?',
     '1.259.1 Facts that stay true, part two',

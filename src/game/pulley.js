@@ -95,7 +95,7 @@
       opts: ['Pull more rope', 'Pull less rope', 'Pull the rope upwards'], right: 0,
       why: 'You pull with less force, but you have to pull further. With two wheels you pull the rope twice as far.' },
     { id: 'where', q: 'Which of these often uses pulleys?',
-      opts: ['A lift in a tall building', 'A bicycle bell', 'A pair of scissors'], right: 0,
+      opts: ['A lift in a tall building', 'A bicycle bell', 'A pair of scissors for cutting paper'], right: 0,
       why: 'Lifts (elevators) and garage doors often use pulleys. Pulleys are not always hung from a ceiling, either.' },
     { id: 'newton', q: 'What are forces measured in?',
       opts: ['Newtons', 'Metres', 'Kilograms'], right: 0,

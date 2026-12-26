@@ -90,7 +90,7 @@
       opts: ['Water is polar and oil is not', 'Oil is too cold', 'They do mix in the end'], right: 0,
       why: 'Water is a polar liquid and oil is not, so they will not mix and always stay separate.' },
     { id: 'order', q: 'If you pour the oil in first and the honey last, where does the honey end up?',
-      opts: ['At the bottom anyway', 'On top of the oil', 'Mixed into the oil'], right: 0,
+      opts: ['At the bottom anyway', 'On top of the oil', 'Mixed in with all of the oil'], right: 0,
       why: 'It does not matter what order you pour them in: the liquids sort themselves out by density, so the honey sinks to the bottom.' },
     { id: 'coin', q: 'Where does a coin stop when you drop it into the tower?',
       opts: ['At the very bottom', 'On top of the oil', 'In the middle of the water'], right: 0,

@@ -92,7 +92,7 @@
       opts: ['Completely see-through', 'Letting no light through at all', 'Very heavy'], right: 0,
       why: 'Transparent materials are completely see-through: light passes through them, so we can see things clearly through them.' },
     { id: 'opaque', q: 'What does opaque mean?',
-      opts: ['It does not let light pass through it', 'It is completely see-through', 'It glows in the dark'], right: 0,
+      opts: ['It does not let light pass through it', 'It is completely see-through', 'It glows softly in the dark by itself'], right: 0,
       why: 'Opaque materials do not let light pass through them.' },
     { id: 'see', q: 'Can you see things clearly through something translucent?',
       opts: ['No, they look blurry', 'Yes, perfectly clearly', 'No light at all gets through'], right: 0,

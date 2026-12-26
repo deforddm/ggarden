@@ -95,7 +95,7 @@
       opts: ['In outer space', 'Under water', 'Through a wall'], right: 0,
       why: 'Sound has to travel through something, like air, water or a solid. Sounds cannot be heard in outer space.' },
     { id: 'insulate', q: 'Which of these makes good sound insulation?',
-      opts: ['A cardboard box', 'An open window', 'A metal drum'], right: 0,
+      opts: ['A cardboard box', 'A window opened wide', 'A metal drum'], right: 0,
       why: 'A cardboard box makes good sound insulation: put over something noisy, it muffles the sound.' }
   ];
 

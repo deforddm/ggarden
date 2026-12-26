@@ -76,7 +76,7 @@
       opts: ['Its surface', 'Only the middle of it', 'Its colour'], right: 0,
       why: 'Water resistance acts on the surface of the thing that is moving through the water.' },
     { id: 'area', q: 'Which has more water resistance on it?',
-      opts: ['A big flat surface moving through the water', 'A small surface moving through the water', 'They always have the same'], right: 0,
+      opts: ['A big flat surface moving through the water', 'A small, rounded surface moving through the water', 'They always have the same'], right: 0,
       why: 'A greater surface area on a moving thing can increase water resistance.' },
     { id: 'stream', q: 'What does streamlined mean?',
       opts: ['Shaped to move through water or air more easily', 'Painted with long stripes', 'Very heavy'], right: 0,

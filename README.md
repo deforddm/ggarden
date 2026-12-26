@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Fairer questions (v1.263.1)** - the daily questions of every table
+  were checked for how often the right answer is also strictly the longest
+  of its options (it can then be guessed by its length; the options are
+  shown in a shuffled order, but the length still shows). At eight older
+  tables it was more than half: the oil and water layers (`layers.js`),
+  the torch test, the mirror, the shape race, the lever, the pulley, the
+  loudness meter and the skeleton, each 4 of 7. One wrong answer at each is
+  now a little longer, and the check finds none left over half (25 tables are at exactly half, as the checks for new tables allow). What's new
+  keeps only the names of 1.261.0 and 1.261.1; their words are in
+  `HISTORY.md`.
 * **Plankton, nekton or benthos? (v1.263)** - a sea board
   (`src/game/sealife.js`, `GG.SeaLife`, key `sealife`, letters `nk`), in
   the Rivers and oceans topic of the notebook; it stands at -1040,-760, in
