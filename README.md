@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Nucleus, coma or tail? (v1.259)** - a comet board
+  (`src/game/cometparts.js`, `GG.CometParts`, key `cometparts`, letters
+  `cx`), in the Space topic of the notebook; it stands at -2860,-1760, in
+  the tundra north-west of the house. Twelve cards, four of each kind: the
+  frozen heart, less than 16 km, a dark coat and Stardust flew by for the
+  nucleus; round the core, as it warms up, bigger than planets and far and
+  wide for the coma; always facing away, white and blue, longer near the
+  Sun and millions of km for the tail. The board: a gold frozen core turns
+  slowly, a gold fuzzy cloud swells round it, or a gold comet's tail
+  streams away from a little Sun. Facts from NASA Space Place (what is a
+  comet?), NASA Science (comet facts) and EBSCO Research Starters (a
+  comet's coma).
 * **Words that stand out (v1.258.1)** - every word written inside the
   110 tables' painted card pictures was checked for how well it stands out
   from the pixels under it (the contrast between the two, as for text on a

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.258.1';
+  GG.VERSION = '1.259.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.259.0', title: 'Nucleus, coma or tail?',
+      lines: [
+        'A new comet board stands in the tundra, north-west of the house. A comet has three parts: the nucleus, its solid, frozen core; the coma, a fuzzy cloud of gas and dust round it; and the tails, which stream away from the Sun.',
+        'Each day it has three cards out of twelve, like a core usually less than 16 kilometres across, a cloud that can grow bigger than planets, and two tails, one white and one blue. Say which part each one is about.',
+        'Then watch: a gold frozen core turns slowly, a gold fuzzy cloud swells round the core, or a gold comet’s tail streams away from a little Sun. There is a question about comets each day too.'
+      ]
+    },
     {
       v: '1.258.1', title: 'Words that stand out',
       lines: [
