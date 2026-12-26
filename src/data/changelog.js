@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.262.1';
+  GG.VERSION = '1.263.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.263.0', title: 'Plankton, nekton or benthos?',
+      lines: [
+        'A new sea board stands in the meadow, north-west of the house, not far away. Sea life can be sorted by how it lives: plankton drift with the tides and currents, nekton swim where they want, and benthos live on or in the sea floor.',
+        'Each day it has three cards out of twelve, like a jellyfish, a penguin or a grown-up crab. Say whether each is plankton, nekton or benthos.',
+        'Then watch: gold specks and a little gold jellyfish drift along with the current, a gold fish swims against it, or a gold sea star on the sea floor glows. There is a question about sea life each day too.'
+      ]
+    },
     {
       v: '1.262.1', title: 'A look round by night',
       lines: [

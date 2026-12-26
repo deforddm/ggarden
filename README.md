@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Plankton, nekton or benthos? (v1.263)** - a sea board
+  (`src/game/sealife.js`, `GG.SeaLife`, key `sealife`, letters `nk`), in
+  the Rivers and oceans topic of the notebook; it stands at -1040,-760, in
+  the meadow north-west of the house. Twelve cards, four of each kind: a
+  jellyfish, tiny green drifters, a baby crab and krill for plankton; a
+  school of fish, a squid, a sea turtle and a penguin for nekton; a sea
+  star, corals, a grown-up crab and worms in the mud for benthos. The
+  board: gold specks and a little gold jellyfish drift along with the
+  current, a gold fish swims against it, or a gold sea star on the sea
+  floor glows. Facts from NOAA's National Ocean Service (plankton, benthic,
+  corals), the Woods Hole Oceanographic Institution (benthic life) and
+  Segar and others, Introduction to Ocean Sciences (American
+  Meteorological Society; nekton).
 * **A look round by night (v1.262.1)** - every kind of ground
   (`W.biomeRaw`, 24 of them) drawn by night in clear weather, rain and snow,
   and at sunset: nothing drawn wrong. The words painted into card pictures
