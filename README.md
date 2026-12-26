@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Shelf, slope or abyssal plain? (v1.269)** - a sea floor board
+  (`src/game/seafloor.js`, `GG.SeaFloor`, key `seafloor`, letters `sf`),
+  in the Rivers and oceans topic of the notebook; it stands at 1760,620,
+  in the meadow east of the house, beside the planet board.
+  Twelve cards, four of each part: a few hundred feet deep, dry land in
+  the ice ages, about 65 km wide and full of life for the shelf; the
+  steep drop, canyons as big as the Grand Canyon, deep-sea corals and
+  sponges, and whales travelling along the canyons for the slope; the
+  flattest places on Earth, mud thousands of feet thick, the largest
+  habitat on Earth and most common in the Atlantic for the abyssal plain.
+  The board: the sea floor from the side, from the coast out to the deep;
+  that part glows gold while a little gold submarine glides along it.
+  The ocean zone board goes down through the water and the plate board
+  names the ridge and the trench; this one names the floor between. Facts
+  from NOAA ("Ocean floor features"; National Marine Sanctuaries, deep-sea
+  canyons and slopes; the Sanctuary Integrated Monitoring Network on
+  Monterey Canyon), the University of Texas Marine Science Institute
+  ("Abyssal plains") and EBSCO Research Starters ("Continental shelf and
+  slope"). Its pictures use a small `poly` of its own that takes [x, y]
+  corners, as `GG.dr.poly` takes a flat list (the first look at the cards
+  found the ground missing, drawn with the wrong one).
 * **Marbles you can see (v1.268.1)** - the chances board's three marble
   cards (all blue, red or blue, a green marble from a red bag) drew the
   same closed bag, with the six marbles as a small row of 10 px circles

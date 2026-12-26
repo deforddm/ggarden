@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.268.1';
+  GG.VERSION = '1.269.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.269.0', title: 'Shelf, slope or abyssal plain?',
+      lines: [
+        'A new sea floor board stands in the meadow, east of the house. Out from the coast, the sea floor has three main parts: the shelf, the shallow edge of the land, the slope, which drops steeply down, and the abyssal plain, the deep, flat floor of the ocean.',
+        'Each day it has three cards out of twelve, like land that was dry in the ice ages, canyons as big as the Grand Canyon, or the flattest places on Earth. Say which part of the sea floor each card is about.',
+        'Then watch: that part of the sea floor glows gold while a little gold submarine glides along it. There is a question about the sea floor each day too.'
+      ]
+    },
     {
       v: '1.268.1', title: 'Marbles you can see',
       lines: [
