@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Two figures in a map dot (v1.272.1)** - since v1.172.1 things to
+  do close together share one teal dot on the map, with a count once it
+  is more than one (`tealDot` in `src/main.js`). Near the house ten now
+  share one (at 348.8,116.8 on the map's 640 by 480), and "10" at 700
+  14px Fredoka touched the dot's white ring (radius 11, line 2.5). A
+  count of ten or more is now written at 12px. The map dot check
+  (`tests19760/mapdots.js`, outside the repo) looked for teal at one
+  pixel right of each dot's middle, which the "0" now covers; it counts
+  teal pixels in the 15 by 15 square round the middle instead (30 or
+  more). What's new keeps only the names of 1.270.0 and 1.270.1; their
+  words are in `HISTORY.md`.
 * **Plateau, mesa or butte? (v1.272)** - a flat top board
   (`src/game/flattops.js`, `GG.FlatTops`, key `flattops`, letters `tq`),
   in the Rocks and the land topic of the notebook; it stands at 1140,420,

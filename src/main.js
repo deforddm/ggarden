@@ -1567,7 +1567,9 @@
       c.fillStyle = '#ffffff';
       if (n > 1) {
         c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.font = '700 14px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
+        /* (v1.272.1) two figures, once ten or more share a dot, a little
+           smaller, so they sit inside its white ring and do not touch it */
+        c.font = '700 ' + (n > 9 ? 12 : 14) + 'px "Fredoka", "Nunito", "Trebuchet MS", sans-serif';
         c.fillText(String(n), x, y + 1);
         c.restore();
         return;

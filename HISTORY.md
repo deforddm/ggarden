@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.270 brought, as the game's What's new card said it at the time. From 1.270 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.271 brought, as the game's What's new card said it at the time. From 1.271 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.270.1: Words that fit, part four
+
+- On the strait board, the card about the way into the Mediterranean had the word Atlantic cut off at the left edge of its picture.
+- Now the narrow gap between the two seas is drawn a little to the right, so the whole word fits.
+- Every word on every card and board was checked, and none of the others runs past an edge.
+- The What’s new card keeps only the names of versions 1.268.0 and 1.268.1.
+
+## 1.270.0: Hot spring, geyser or mudpot?
+
+- A new hot water board stands near the house. Deep under Yellowstone, hot rock heats water, and it comes up in different ways: a hot spring is a calm pool, a geyser bursts up high, and a mudpot bubbles with acid mud.
+- Each day it has three cards out of twelve, like a pool of deep blue water, Old Faithful, or mud that smells of rotten eggs. Say which one each card is about.
+- Then watch: that one is drawn in gold, its water circling, bursting up through the narrow place in its pipe, or bubbling. There is a question about hot water each day too.
 
 ## 1.269.1: Room near the house
 

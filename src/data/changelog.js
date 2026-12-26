@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.272.0';
+  GG.VERSION = '1.272.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.272.1', title: 'Two figures in a map dot',
+      lines: [
+        'On the map, one teal dot can stand for several things to do close together, with a number saying how many. Near the house, ten of them now share a dot, and the 10 touched its white ring.',
+        'Now a number with two figures is written a little smaller, so it sits inside the ring.',
+        'The What’s new card keeps only the names of versions 1.270.0 and 1.270.1.'
+      ]
+    },
     {
       v: '1.272.0', title: 'Plateau, mesa or butte?',
       lines: [
@@ -56,25 +64,10 @@
         'Each day it has three cards out of twelve, like a hollow with a little lake in it, a peak shaped like a pyramid, or a ridge as jagged as a saw. Say which shape each card is about.',
         'Then watch: that shape is drawn in gold on the mountains, with the ice that carved it moving down beside it. There is a question about glaciers each day too.'
       ]
-    },
-    {
-      v: '1.270.1', title: 'Words that fit, part four',
-      lines: [
-        'On the strait board, the card about the way into the Mediterranean had the word Atlantic cut off at the left edge of its picture.',
-        'Now the narrow gap between the two seas is drawn a little to the right, so the whole word fits.',
-        'Every word on every card and board was checked, and none of the others runs past an edge.',
-        'The What’s new card keeps only the names of versions 1.268.0 and 1.268.1.'
-      ]
-    },
-    {
-      v: '1.270.0', title: 'Hot spring, geyser or mudpot?',
-      lines: [
-        'A new hot water board stands near the house. Deep under Yellowstone, hot rock heats water, and it comes up in different ways: a hot spring is a calm pool, a geyser bursts up high, and a mudpot bubbles with acid mud.',
-        'Each day it has three cards out of twelve, like a pool of deep blue water, Old Faithful, or mud that smells of rotten eggs. Say which one each card is about.',
-        'Then watch: that one is drawn in gold, its water circling, bursting up through the narrow place in its pipe, or bubbling. There is a question about hot water each day too.'
-      ]
     }
   ].concat([
+    '1.270.1 Words that fit, part four',
+    '1.270.0 Hot spring, geyser or mudpot?',
     '1.269.1 Room near the house',
     '1.269.0 Shelf, slope or abyssal plain?',
     '1.268.1 Marbles you can see',
