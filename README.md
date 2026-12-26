@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Island, peninsula or isthmus? (v1.250)** - a map board
+  (`src/game/landshapes.js`, `GG.LandShapes`, key `landshapes`, letters
+  `lm`), east of the house, in the Rocks and the land topic. Twelve cards,
+  four of each: Greenland, Surtsey, Madagascar and an ait in a river for
+  an island; most of Florida, Spain and Portugal, the two Koreas and a
+  point with just a lighthouse for a peninsula; Panama, Suez, the Panama
+  Canal's 14,000 ships a year and a tombolo for an isthmus. The board: a
+  little map where a gold wave runs round an island, gold water lines a
+  peninsula on three sides, or a gold strip joins two lands. Facts from
+  National Geographic Education (Island, Peninsula and Isthmus).
 * **Quicker atoms, coral and calendars (v1.249.1)** - timing every
   card's frames again after 1.248.1, the slowest were the states of
   matter board's packed solids (gold, copper, iron, salt and rust: up to
