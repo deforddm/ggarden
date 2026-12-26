@@ -192,9 +192,10 @@
       words(c, 'Lake Huron', 110, 270, 17, WHITE);
     } else if (id === 'gibraltar') {
       /* two seas, with a narrow gap between the lands */
-      c.fillStyle = LAND; poly(c, [18, 54, 202, 54, 202, 124, 96, 124, 86, 168, 76, 168, 66, 124, 18, 124]);
-      c.fillStyle = SAND; poly(c, [18, 302, 202, 302, 202, 236, 96, 236, 86, 184, 76, 184, 66, 236, 18, 236]);
-      words(c, 'Atlantic', 40, 200, 15, WHITE); words(c, 'Mediterranean', 148, 200, 15, WHITE);
+      /* (v1.270.1) the gap a little to the right, so "Atlantic" fits inside the picture */
+      c.fillStyle = LAND; poly(c, [18, 54, 202, 54, 202, 124, 100, 124, 90, 168, 80, 168, 70, 124, 18, 124]);
+      c.fillStyle = SAND; poly(c, [18, 302, 202, 302, 202, 236, 100, 236, 90, 184, 80, 184, 70, 236, 18, 236]);
+      words(c, 'Atlantic', 47, 200, 15, WHITE); words(c, 'Mediterranean', 148, 200, 15, WHITE);
     } else if (id === 'bosporus') {
       c.fillStyle = LAND; poly(c, [18, 120, 98, 118, 104, 160, 96, 200, 18, 210]);
       c.fillStyle = SAND; poly(c, [202, 120, 116, 118, 122, 160, 114, 200, 202, 210]);

@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.268 brought, as the game's What's new card said it at the time. From 1.268 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.269 brought, as the game's What's new card said it at the time. From 1.269 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.268.1: Marbles you can see
+
+- On the chances board, the three cards with a bag of marbles all showed the same closed bag, with the marbles in a small row underneath.
+- Now each bag is open at the front, with its six marbles big inside it, so you can see at once what is in the bag.
+- The What’s new card keeps only the names of versions 1.266.0 and 1.266.1.
+
+## 1.268.0: Mercury, Venus or Mars?
+
+- A new planet board stands in the meadow, east of the house. Three rocky planets share the inner solar system with Earth: Mercury, nearest the Sun, Venus, the hottest planet, and Mars, the red planet.
+- Each day it has three cards out of twelve, like a world with hot days and freezing nights, a sunrise in the west, or the biggest volcano in the solar system. Say which planet each card is about.
+- Then watch: that planet glows gold as it goes round the Sun on its own path, Mercury close in and quick, Venus a little farther out, and Mars farther still. There is a question about the planets each day too.
 
 ## 1.267.1: Sharing helpers
 

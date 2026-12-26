@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Words that fit, part four (v1.270.1)** - a check of every word drawn
+  on a card table's card, in its picture (184 x 248), on its board or
+  beside them, for running past the edge it belongs to (122 card
+  tables): only "Atlantic" on the strait board's Gibraltar card, 6 px
+  past the picture's left edge. The gap between the two seas in
+  `watershapes.js` is drawn 4 px further right and "Atlantic" centred at
+  47 instead of 40. The check is now `tests22380/picedges.js` (run with
+  ONLY=Key,... for some tables, NOMAIN=1 for the pictures alone). The one
+  error the random-tap check (`cardfuzz`) reports at every table is its
+  own test of itself, a button made to throw. What's new keeps only the
+  names of 1.268.0 and 1.268.1; their words are in `HISTORY.md`.
 * **Hot spring, geyser or mudpot? (v1.270)** - a hot water board
   (`src/game/hotwater.js`, `GG.HotWater`, key `hotwater`, letters `hy`),
   in the Rocks and the land topic of the notebook; it stands at 360,1040,
