@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.249.0';
+  GG.VERSION = '1.249.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.249.1', title: 'Quicker atoms, coral and calendars',
+      lines: [
+        'After the snow, moss and grass in 1.248.1, the slowest cards to draw were the states of matter board’s packed solids, like gold and salt, with up to 130 atoms each drawn as three circles every moment.',
+        'Now each kind of atom is drawn once and copied wherever one goes, so those cards take about a third of the time. The coral reef board’s rings and the weather or climate board’s calendar pages are a little quicker too, and they all look the same.',
+        'And the What’s new card now keeps only the names of versions 1.247.0 and 1.247.1.'
+      ]
+    },
     {
       v: '1.249.0', title: 'Nebula, red giant or white dwarf?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three of twelve cards come up, from how far a sprinkler’s water reaches and the distance across a coin to the trim round a rug. Say which one each is measuring, and watch a gold line sweep round from the centre, turn across the circle, or run all the way round it. And there is a question about circles each day after the three.',
         'Its facts go into your notebook, under Shapes and numbers.'
       ]
-    },
-    {
-      v: '1.247.1', title: 'Card names that fit',
-      lines: [
-        'Along the top of a card are the names of the day’s three cards, with a tick or a cross by each one you have done. On 45 boards some of those names were too long to fit beside the tick and were squeezed narrow, like the reef board’s The most common kind.',
-        'The tick now sits a little further to the right, which gives every name more room, and the 20 names still too long are a little shorter, like The Rockies and Hubble telescope. Every name now fits at its full width.',
-        'And the What’s new card now keeps only the names of versions 1.245.0 and 1.245.1.'
-      ]
-    },
-    {
-      v: '1.247.0', title: 'Gastropod, bivalve or cephalopod?',
-      lines: [
-        'There is a new table to find: a shell board, out in the Spruce Taiga north-east of the house. Each day it shows three molluscs out of twelve, like a garden snail, an oyster with its pearl, a bay scallop with rows of tiny blue eyes and an octopus with three hearts, and you say whether each one is a gastropod, a bivalve or a cephalopod.',
-        'Then the board shows it moving: a gold snail crawls along on its one big foot, a gold clam opens and shuts on its hinge, or a gold squid shoots away by jet propulsion. And there is a question about molluscs each day after the three.',
-        'Its facts go into a new page of your notebook, under Animals.'
-      ]
     }
   ].concat([
+    '1.247.1 Card names that fit',
+    '1.247.0 Gastropod, bivalve or cephalopod?',
     '1.246.1 Key clues that fit',
     '1.246.0 Bacteria, virus or fungus?',
     '1.245.1 Smoother soil and bracken',

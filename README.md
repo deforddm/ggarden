@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker atoms, coral and calendars (v1.249.1)** - timing every
+  card's frames again after 1.248.1, the slowest were the states of
+  matter board's packed solids (gold, copper, iron, salt and rust: up to
+  130 atoms, each a fill, an outline and a shine every frame). `atom` in
+  `src/game/matter.js` now paints each kind of atom at each size once a
+  card (`GG.dr.stillImg`, slot `atom` + kind + size) and copies it; the
+  atoms are round, so a turned molecule copies them just the same. Gold
+  about 4.2 ms down to 1.2 (with other checks running). The reef board's
+  `ring` fills its blobs a colour at a time and the climate board's
+  calendar `page` its 28 dots at once (`GG.dr.dot`). Pictures the same
+  but for edge pixels by a shade. What's new keeps only the names of
+  1.247.0 and 1.247.1; their words are in `HISTORY.md`.
 * **Nebula, red giant or white dwarf? (v1.249)** - a star board
   (`src/game/starlife.js`, `GG.StarLife`, key `starlife`, letters `ys`),
   north-east of the house, in the Space topic of the notebook. Twelve

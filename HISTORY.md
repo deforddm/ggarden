@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.247 brought, as the game's What's new card said it at the time. From 1.247 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.248 brought, as the game's What's new card said it at the time. From 1.248 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.247.1: Card names that fit
+
+- Along the top of a card are the names of the day’s three cards, with a tick or a cross by each one you have done. On 45 boards some of those names were too long to fit beside the tick and were squeezed narrow, like the reef board’s The most common kind.
+- The tick now sits a little further to the right, which gives every name more room, and the 20 names still too long are a little shorter, like The Rockies and Hubble telescope. Every name now fits at its full width.
+- And the What’s new card now keeps only the names of versions 1.245.0 and 1.245.1.
+
+## 1.247.0: Gastropod, bivalve or cephalopod?
+
+- There is a new table to find: a shell board, out in the Spruce Taiga north-east of the house. Each day it shows three molluscs out of twelve, like a garden snail, an oyster with its pearl, a bay scallop with rows of tiny blue eyes and an octopus with three hearts, and you say whether each one is a gastropod, a bivalve or a cephalopod.
+- Then the board shows it moving: a gold snail crawls along on its one big foot, a gold clam opens and shuts on its hinge, or a gold squid shoots away by jet propulsion. And there is a question about molluscs each day after the three.
+- Its facts go into a new page of your notebook, under Animals.
 
 ## 1.246.1: Key clues that fit
 

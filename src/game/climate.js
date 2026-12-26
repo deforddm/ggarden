@@ -149,12 +149,11 @@
     rect(c, '#fbfaf4', x, y, w, h); rect(c, '#c0453a', x, y, w, 26);
     c.fillStyle = '#ffffff'; cfont(c, '800 16px Nunito, sans-serif'); c.fillText(month, x + w / 2, y + 14, w - 10);
     nib(c, 'rgba(0,0,0,0.12)', 1); c.strokeRect(x, y, w, h);
-    var cw = (w - 12) / 7, rh = (h - 36) / 4;
-    for (var r = 0; r < 4; r++) for (var k = 0; k < 7; k++) {
-      var cx = x + 6 + cw * (k + 0.5), cy = y + 32 + rh * (r + 0.5);
-      if (icon === 'snow') { c.fillStyle = '#7ab0e0'; circ(c, cx, cy, 3.2); }
-      else { c.fillStyle = '#f3a62a'; circ(c, cx, cy, 3.4); }
-    }
+    var cw = (w - 12) / 7, rh = (h - 36) / 4, sn = icon === 'snow';
+    /* v1.249.1: the 28 dots filled together, not one by one */
+    c.fillStyle = sn ? '#7ab0e0' : '#f3a62a'; c.beginPath();
+    for (var r = 0; r < 4; r++) for (var k = 0; k < 7; k++) GG.dr.dot(c, x + 6 + cw * (k + 0.5), y + 32 + rh * (r + 0.5), sn ? 3.2 : 3.4, sn ? 3.2 : 3.4);
+    c.fill();
   }
   function thermo(c, x, y, h, f) {
     rect(c, '#ffffff', x - 9, y, 18, h); nib(c, '#7a7a7a', 2); c.strokeRect(x - 9, y, 18, h);

@@ -139,11 +139,15 @@
     Na: ['#9a6ad0', 7.5], Cl: ['#5ac84a', 9], Fe: ['#9a6a54', 9], Au: ['#e8c030', 10], Cu: ['#d8783a', 10], I: ['#8a909a', 10],
     q: ['#e8e8ec', 7], f: ['#e8a0a0', 7], m: ['#3a3a40', 7]
   };
+  /* v1.249.1: each kind of atom (at each size) is drawn once, as three
+     circles, and copied wherever one goes: a packed solid has up to 130 */
   function atom(c, k, x, y, s) {
-    var A = ATOM[k], r = A[1] * (s || 1);
-    c.fillStyle = A[0]; circ(c, x, y, r);
-    nib(c, 'rgba(30,30,40,0.45)', 1); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,0.45)'; circ(c, x - r * 0.35, y - r * 0.35, r * 0.3);
+    var A = ATOM[k], r = A[1] * (s || 1), h = Math.ceil(r) + 2;
+    c.drawImage(GG.dr.stillImg('screen-matter', 'atom' + k + (s || 1), 'a', XM._dpr || 1, h * 2, h * 2, function (e) {
+      e.fillStyle = A[0]; circ(e, h, h, r);
+      nib(e, 'rgba(30,30,40,0.45)', 1); e.beginPath(); e.arc(h, h, r, 0, TAU); e.stroke();
+      e.fillStyle = 'rgba(255,255,255,0.45)'; circ(e, h - r * 0.35, h - r * 0.35, r * 0.3);
+    }), x - h, y - h, h * 2, h * 2);
   }
   /* a joined group of atoms: [kind, dx, dy] round x, y, turned by a */
   function group(c, G, x, y, a) {

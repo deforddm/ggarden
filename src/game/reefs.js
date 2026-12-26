@@ -120,11 +120,17 @@
   }
   /* a ring of coral seen from above, rx by ry, made of little blobs */
   function ring(c, x, y, rx, ry, n, t, gaps, sz) {
-    for (var i = 0; i < n; i++) {
-      var a = i * TAU / n;
-      if (gaps && gaps.some(function (g) { return Math.abs(((a - g + Math.PI * 3) % TAU) - Math.PI) < 0.22; })) continue;
-      var px = x + Math.cos(a) * rx, py = y + Math.sin(a) * ry, s = (4.5 + ((i * 7) % 3)) * (sz || 1);
-      c.fillStyle = i % 3 ? CORAL : '#f0b06a'; circ(c, px, py, s + (t ? Math.sin(t * 3 + i) * 0.6 : 0));
+    /* v1.249.1: the blobs of each colour filled together, not one by one */
+    for (var k = 0; k < 2; k++) {
+      c.fillStyle = k ? '#f0b06a' : CORAL; c.beginPath();
+      for (var i = 0; i < n; i++) {
+        if (!(i % 3) !== !!k) continue;
+        var a = i * TAU / n;
+        if (gaps && gaps.some(function (g) { return Math.abs(((a - g + Math.PI * 3) % TAU) - Math.PI) < 0.22; })) continue;
+        var px = x + Math.cos(a) * rx, py = y + Math.sin(a) * ry, s = (4.5 + ((i * 7) % 3)) * (sz || 1);
+        GG.dr.dot(c, px, py, s + (t ? Math.sin(t * 3 + i) * 0.6 : 0), s + (t ? Math.sin(t * 3 + i) * 0.6 : 0));
+      }
+      c.fill();
     }
   }
   function sea(c, col) { rect(c, col || SEA, 10, 40, 400, 296); }
