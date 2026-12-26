@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.255.1';
+  GG.VERSION = '1.256.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.256.0', title: 'Rocky planet, gas giant or ice giant?',
+      lines: [
+        'A new planet board stands in the rainforest, east of the house, near the solid shape board. The eight planets are three kinds: rocky planets with solid surfaces, gas giants made mostly of hydrogen and helium, and ice giants made mostly of water, methane and ammonia.',
+        'Each day it has three cards out of twelve, like Venus, the hottest planet, the rings of Saturn, and Uranus spinning on its side. Say which kind each one is.',
+        'Then watch: a gold spacecraft lands on a rocky planet, a giant’s bands of cloud stream round it, or an ice giant, cut open, shows its small core while its rings turn on their side. There is a question about the planets each day too.'
+      ]
+    },
     {
       v: '1.255.1', title: 'Quicker squirrel, beak and bottle games',
       lines: [

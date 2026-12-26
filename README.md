@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Rocky planet, gas giant or ice giant? (v1.256)** - a planet board
+  (`src/game/planetkinds.js`, `GG.PlanetKinds`, key `planetkinds`,
+  letters `pk`), in the Space topic of the notebook; it stands at
+  2980,-480, in the rainforest east of the house, by the solid shape
+  board. Twelve cards, four of each kind: our home, the hottest planet,
+  small and near, and dry and cold Mars for rocky planets; the biggest
+  planet, a giant storm, the grandest rings and nowhere to land for gas
+  giants; spins on its side, the fastest winds, icy fluid inside and the
+  farthest planet for ice giants. The board: a gold spacecraft lands on
+  a gold rocky planet, a gold giant's bands of cloud stream round it, or a
+  gold ice giant shows its small core while its rings turn on their side.
+  Facts from The Planetary Society (what planets are made of) and NASA
+  Science's pages on the inner solar system, Jupiter, Saturn, Uranus and
+  Neptune.
 * **Quicker squirrel, beak and bottle games (v1.255.1)** - three of the
   first stations drew everything every frame while they waited. The
   squirrel's woodland floor (`ground` in `src/game/stash.js`) is painted
