@@ -307,7 +307,11 @@
     /* the paper the leaf lies on, and the board */
     rect(c, '#fffdf4', 24, 54, 164, 266); rect(c, '#dcd6bc', 204, 62, 178, 244);
     PICS[C.id](c, play ? t : 0.8);
-    board(c, C, play ? t : 0.8, play, e);
+    /* v1.253.1: the board stops changing once its answer has lit up and
+       its leaflets are counted (3 seconds in), and before she answers:
+       then it is painted once and copied */
+    if (!play || t >= 3) GG.dr.still(c, 'screen-leaftypes', 'board', play ? 'lit-' + C.k : 'none', LK._dpr || 1, 180, 50, 210, 264, function (x) { board(x, C, play ? 3 : 0.8, play, play ? 1 : 0); });
+    else board(c, C, play ? t : 0.8, play, e);
     if (play) GG.dr.lateLabel(c, label, t, kindOf(C.k).name.toLowerCase(), 210, 314);
     c.restore();
   }

@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker leaves and prairie grass (v1.253.1)** - the leaf board's
+  rows on the right (`board` in `src/game/leaftypes.js`) are painted once
+  with `GG.dr.still` (slot `board`, key `lit-` and the answer, or `none`
+  before she answers) whenever they cannot change: before she answers,
+  and from 3 seconds into the run (the answer fully lit and the
+  leaflets counted). The region runs from x 180 to 390 and y 50 to 314,
+  so the lit bud's ring, which reaches x 197, is kept. A beech card 1.45
+  down to 0.62 ms a frame. The biome board's 64 prairie tufts are
+  stroked a colour at a time (two strokes, or one for burnt grass) in
+  place of 64: a bison card 3.8 down to 2.4 ms when timed closely. The
+  grass's two greens now go on one after the other, so where tufts cross
+  the lighter one can sit on top; no other pixel moved by more than a
+  shade. What's new keeps only the names of 1.251.0 and 1.251.1; their
+  words are in `HISTORY.md`.
 * **Turtle, squamate or crocodilian? (v1.253)** - a reptile board
   (`src/game/reptiles.js`, `GG.Reptiles`, key `reptiles`, letters `rq`),
   in the Animals topic of the notebook; it stands at -2300,760, in the

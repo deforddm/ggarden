@@ -206,7 +206,19 @@
         sky(c, '#88c0e8', '#e4f2fa'); rect(c, '#b8a858', L, GY, R - L, BOT - GY);
         var burnt = look === 'fire' ? 1 - e : 0, gh = look === 'fire' ? 4 + 26 * e : 28;
         if (look === 'fire') { rect(c, 'rgba(60,40,30,' + (0.7 * burnt) + ')', L, GY, R - L, BOT - GY); }
-        for (i = 0; i < 64; i++) tuft(c, 12 + ((i * 37) % 64) * 6.2, GY + 6 + ((i * 23) % 9) * 9, gh * (0.75 + ((i * 7) % 5) * 0.1), look === 'fire' && e < 0.3 ? '#5a5a3a' : (i % 3 ? '#8aaa3a' : '#a0b448'), play ? Math.sin(t * 2 + i) * 3 : 0);
+        /* v1.253.1: the 64 tufts a colour at a time, one stroke for each
+           colour, in place of 64 strokes each frame */
+        var tc = look === 'fire' && e < 0.3 ? ['#5a5a3a'] : ['#8aaa3a', '#a0b448'];
+        c.lineCap = 'round';
+        for (var ci = 0; ci < tc.length; ci++) {
+          nib(c, tc[ci], 2); c.beginPath();
+          for (i = 0; i < 64; i++) {
+            if (tc.length > 1 && (i % 3 ? 0 : 1) !== ci) continue;
+            var tx = 12 + ((i * 37) % 64) * 6.2, ty = GY + 6 + ((i * 23) % 9) * 9, th = gh * (0.75 + ((i * 7) % 5) * 0.1), sw = play ? Math.sin(t * 2 + i) * 3 : 0;
+            for (var bl = -2; bl <= 2; bl++) { c.moveTo(tx + bl * 2, ty); c.lineTo(tx + bl * 4 + sw, ty - th + Math.abs(bl) * 3); }
+          }
+          c.stroke();
+        }
         if (look === 'prairie') { for (i = 0; i < 8; i++) { c.fillStyle = ['#e85a8a', '#f0c030', '#9a6ad8'][i % 3]; circ(c, 30 + i * 50, GY + 10 + (i % 3) * 24 - 20 * e, 4); } }
         if (look === 'steppe' && play) { cfont(c, '800 16px Nunito, sans-serif'); c.fillStyle = '#2a3a1a'; c.globalAlpha = e; c.fillText('prairie', 80, 90, 120); c.fillText('pampas', 210, 120, 120); c.fillText('steppe', 340, 90, 120); c.globalAlpha = 1; }
         if (look === 'fire' && play && e < 0.5) {

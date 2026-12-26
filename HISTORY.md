@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.251 brought, as the game's What's new card said it at the time. From 1.251 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.252 brought, as the game's What's new card said it at the time. From 1.252 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.251.1: Quicker keys, ponds and quakes
+
+- Beside each card, once you answer, a key fades in with the kinds to choose from. On 65 of the tables that key used to be drawn all over again 60 times a second while the card stayed open, though it never changed. Now it is painted once and copied, so those cards take less work to show.
+- The wetland board’s shrinking pond draws its ring of moss a few stars at a time, and the earthquake board draws its moving dots and its seismogram grid all at once, in place of one by one.
+- Everything looks just the same, and the What’s new card keeps only the names of versions 1.249.0 and 1.249.1.
+
+## 1.251.0: Jawless, cartilaginous or bony fish?
+
+- A new fish board stands near the house. There are three main groups of fish. Jawless fish, the hagfishes and lampreys, have no jaws. Cartilaginous fish, like sharks and rays, have a skeleton of bendy cartilage. Bony fish, the biggest group, have a skeleton of bone.
+- Each day it has three cards out of twelve, like a hagfish slipping away in its slime, a ray seen from above, and the coelacanth, once thought to have died out 100 million years ago. Say which group each one belongs to.
+- Then watch: a gold jawless fish wriggles along, a gold shark swims with its bendy skeleton, or a gold fish shows its bones and its swim bladder. It is the first table to find its place nearer the house, thanks to 1.250.1. There is a question about fish each day too.
 
 ## 1.250.1: Room nearer the house
 

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.253.0';
+  GG.VERSION = '1.253.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.253.1', title: 'Quicker leaves and prairie grass',
+      lines: [
+        'The leaf board’s three rows on the right stop changing once the answer has lit up, so now they are painted once and copied, and its cards take less than half the work to show.',
+        'The biome board’s prairie grass draws its 64 swaying tufts a colour at a time, in place of one by one, so the prairie, steppe, fire and bison cards are about a third quicker.',
+        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.251.0 and 1.251.1.'
+      ]
+    },
     {
       v: '1.253.0', title: 'Turtle, squamate or crocodilian?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a tadpole turning into a frog, the Mexican axolotl that never leaves its young form, and a caecilian that is nearly blind. Say which group each one belongs to.',
         'Then watch: a gold frog leaps, a gold salamander walks with its tail swinging from side to side, or a gold caecilian wriggles through the soil. There is a question about amphibians each day too.'
       ]
-    },
-    {
-      v: '1.251.1', title: 'Quicker keys, ponds and quakes',
-      lines: [
-        'Beside each card, once you answer, a key fades in with the kinds to choose from. On 65 of the tables that key used to be drawn all over again 60 times a second while the card stayed open, though it never changed. Now it is painted once and copied, so those cards take less work to show.',
-        'The wetland board’s shrinking pond draws its ring of moss a few stars at a time, and the earthquake board draws its moving dots and its seismogram grid all at once, in place of one by one.',
-        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.249.0 and 1.249.1.'
-      ]
-    },
-    {
-      v: '1.251.0', title: 'Jawless, cartilaginous or bony fish?',
-      lines: [
-        'A new fish board stands near the house. There are three main groups of fish. Jawless fish, the hagfishes and lampreys, have no jaws. Cartilaginous fish, like sharks and rays, have a skeleton of bendy cartilage. Bony fish, the biggest group, have a skeleton of bone.',
-        'Each day it has three cards out of twelve, like a hagfish slipping away in its slime, a ray seen from above, and the coelacanth, once thought to have died out 100 million years ago. Say which group each one belongs to.',
-        'Then watch: a gold jawless fish wriggles along, a gold shark swims with its bendy skeleton, or a gold fish shows its bones and its swim bladder. It is the first table to find its place nearer the house, thanks to 1.250.1. There is a question about fish each day too.'
-      ]
     }
   ].concat([
+    '1.251.1 Quicker keys, ponds and quakes',
+    '1.251.0 Jawless, cartilaginous or bony fish?',
     '1.250.1 Room nearer the house',
     '1.250.0 Island, peninsula or isthmus?',
     '1.249.1 Quicker atoms, coral and calendars',
