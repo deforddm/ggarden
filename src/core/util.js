@@ -768,7 +768,15 @@
          spots in the same order, only the room kept from the other tables
          differs (75, 65 and 55 hundredths), each list of rooms made when it
          is first needed */
-      var NEAR8 = [[8, 0.75], [9, 0.65], [10, 0.55]], nears8 = {};
+      /* (v1.269.1) all 11: after about six more tables pass 10 finds room
+         only far out, 3,000 to 4,500 px west of the house, a long walk. So
+         the newest tables look at each ring once more, standing half the
+         room the others keep from the tables before them, 80 px, which
+         still leaves a gap of more than 20 px between two tables' fronts:
+         the next 26 or so find room within about 3,200 px of the house,
+         half of them within 2,000. The tables before this pass 10 and
+         never look here, so they stay just where they were */
+      var NEAR8 = [[8, 0.75], [9, 0.65], [10, 0.55], [11, 0.5]], nears8 = {};
       var nearOf = function (f) {
         var a = nears8[f];
         if (!a) { a = nears8[f] = others.slice(); for (var j8 = o0; j8 < o1; j8++) a[j8] = [others[j8][0], others[j8][1], others[j8][2] * f]; }

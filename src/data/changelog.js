@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.269.0';
+  GG.VERSION = '1.269.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.269.1', title: 'Room near the house',
+      lines: [
+        'The garden was running out of room for new tables near the house. Soon the next ones would have stood far out to the west, a long walk away.',
+        'Now new tables may stand a little closer to the ones already there, so the next ones will be much nearer the house.',
+        'Every table already in the garden stays just where it is.',
+        'The What’s new card keeps only the names of versions 1.267.0 and 1.267.1.'
+      ]
+    },
     {
       v: '1.269.0', title: 'Shelf, slope or abyssal plain?',
       lines: [
@@ -56,24 +65,10 @@
         'Each day it has three cards out of twelve, like a world with hot days and freezing nights, a sunrise in the west, or the biggest volcano in the solar system. Say which planet each card is about.',
         'Then watch: that planet glows gold as it goes round the Sun on its own path, Mercury close in and quick, Venus a little farther out, and Mars farther still. There is a question about the planets each day too.'
       ]
-    },
-    {
-      v: '1.267.1', title: 'Sharing helpers',
-      lines: [
-        'Every table was checked for two cards whose pictures came out the same by mistake, and none did.',
-        'Many of the newer tables each had their own copy of the same two little drawing helpers. Now they share them, so the game is a little smaller, and every card draws exactly as before.',
-        'The What’s new card keeps only the names of versions 1.265.0 and 1.265.1.'
-      ]
-    },
-    {
-      v: '1.267.0', title: 'Crescent, linear or star dune?',
-      lines: [
-        'A new dune board stands in the snowy pine woods, north of the house. The wind shapes sand into dunes, and which way it blows gives each dune its shape.',
-        'Each day it has three cards out of twelve, like a curve of sand with two horns, ridges lying side by side, or star dunes that may be the tallest on Earth. Say which kind of dune each one is.',
-        'Then watch the wind: gold arrows blow from one side over a crescent, from two sides along a ridge, or from all round a star. There is a question about dunes each day too.'
-      ]
     }
   ].concat([
+    '1.267.1 Sharing helpers',
+    '1.267.0 Crescent, linear or star dune?',
     '1.266.1 Facts that agree',
     '1.266.0 Stalactite, stalagmite or column?',
     '1.265.1 Answers left for you to find',

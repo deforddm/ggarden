@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Room near the house (v1.269.1)** - pass 10 of `GG.tableSpot` (the
+  six rings from 1100 px out, 55 hundredths of the room the others keep)
+  would soon have found room only far out: after about six more tables,
+  3,000 to 4,500 px west of the house. Pass 11 looks at the same rings
+  once more, in the same loop (`NEAR8` in `src/core/util.js`), with half
+  the room, 80 px, still more than 20 px between two tables' fronts:
+  the next 26 or so find room within about 3,200 px, half of them within
+  2,000. A table takes pass 11 with `all` 11 in its `spot`; every table
+  before has `all` 10 or less and stays where it was. Test:
+  `tests22340/room11.js`. What's new keeps only the names of 1.267.0 and
+  1.267.1; their words are in `HISTORY.md`.
 * **Shelf, slope or abyssal plain? (v1.269)** - a sea floor board
   (`src/game/seafloor.js`, `GG.SeaFloor`, key `seafloor`, letters `sf`),
   in the Rivers and oceans topic of the notebook; it stands at 1760,620,

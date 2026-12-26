@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.267 brought, as the game's What's new card said it at the time. From 1.267 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.268 brought, as the game's What's new card said it at the time. From 1.268 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.267.1: Sharing helpers
+
+- Every table was checked for two cards whose pictures came out the same by mistake, and none did.
+- Many of the newer tables each had their own copy of the same two little drawing helpers. Now they share them, so the game is a little smaller, and every card draws exactly as before.
+- The What’s new card keeps only the names of versions 1.265.0 and 1.265.1.
+
+## 1.267.0: Crescent, linear or star dune?
+
+- A new dune board stands in the snowy pine woods, north of the house. The wind shapes sand into dunes, and which way it blows gives each dune its shape.
+- Each day it has three cards out of twelve, like a curve of sand with two horns, ridges lying side by side, or star dunes that may be the tallest on Earth. Say which kind of dune each one is.
+- Then watch the wind: gold arrows blow from one side over a crescent, from two sides along a ridge, or from all round a star. There is a question about dunes each day too.
 
 ## 1.266.1: Facts that agree
 
