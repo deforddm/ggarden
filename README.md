@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Face, edge or vertex? (v1.255)** - a solid shape board
+  (`src/game/shapeparts.js`, `GG.ShapeParts`, key `shapeparts`, letters
+  `vx`), in the Shapes and numbers topic of the notebook; it stands at
+  3000,-280, in the rainforest east of the house. Twelve cards, four of
+  each part: the top of a box, six on a dice, a pyramid's base and four
+  triangles for faces; where walls meet, twelve on a cube, round a tin and
+  nine on a tent for edges; a box's corner, eight on a cube, the tip of a
+  cone and five on a pyramid for vertices. The board: a gold cube's three
+  seen faces fill in, its twelve edges light up, or its eight corners pop
+  out, one after another (hidden ones dashed or faint). Facts from the
+  Open University's OpenLearn (3D shapes) and Third Space Learning (what
+  are 3D shapes); the two differ on whether a curved surface is a face,
+  so nothing asks how many faces a cylinder, cone or sphere has. The
+  pictures share three small drawers (`boxPts`, `pyrPts`, `prismPts`)
+  and `edges`, which strokes the seen edges in one path and the hidden
+  ones dashed in another.
 * **Quicker star colour cards (v1.254.1)** - the star colour board
   (`src/game/starcolours.js`) paints its night sky once with
   `GG.dr.still` (slot `sky`), Orion once for each way he looks (slot

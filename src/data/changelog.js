@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.254.1';
+  GG.VERSION = '1.255.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.255.0', title: 'Face, edge or vertex?',
+      lines: [
+        'A new solid shape board stands in the rainforest, east of the house. Solid shapes have three kinds of part: a face is a flat surface, an edge is where two faces meet, and a vertex is a corner, where edges meet.',
+        'Each day it has three cards out of twelve, like the top of a box, the rims round a tin, and the tip of a cone. Say which part each one is.',
+        'Then watch a gold cube: its faces fill in one by one, its twelve edges light up one after another, or its eight corners pop out. There is a question about solid shapes each day too.'
+      ]
+    },
     {
       v: '1.254.1', title: 'Quicker star colour cards',
       lines: [
