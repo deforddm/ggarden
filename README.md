@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Marbles you can see (v1.268.1)** - the chances board's three marble
+  cards (all blue, red or blue, a green marble from a red bag) drew the
+  same closed bag, with the six marbles as a small row of 10 px circles
+  under it; a check of each table's cards for pictures that look the same
+  (only the marbles told them apart) found them. `bag` (`chances.js`) now
+  draws the bag open at the front, with the marbles inside it, 13 px, in
+  two rows of three. A timing of each table's first look for its place
+  on the title screen found the triangle board's at 15 to 22 ms in one
+  go, but only 4.6 ms when timed on its own, so most of that is other
+  work landing on the same frame, and it is left as it is. What's new keeps only
+  the names of 1.266.0 and 1.266.1; their words are in `HISTORY.md`.
 * **Mercury, Venus or Mars? (v1.268)** - a planet board
   (`src/game/innerplanets.js`, `GG.InnerPlanets`, key `innerplanets`,
   letters `ir`), in the Space topic of the notebook; it stands at

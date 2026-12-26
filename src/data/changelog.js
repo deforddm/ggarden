@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.268.0';
+  GG.VERSION = '1.268.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.268.1', title: 'Marbles you can see',
+      lines: [
+        'On the chances board, the three cards with a bag of marbles all showed the same closed bag, with the marbles in a small row underneath.',
+        'Now each bag is open at the front, with its six marbles big inside it, so you can see at once what is in the bag.',
+        'The What’s new card keeps only the names of versions 1.266.0 and 1.266.1.'
+      ]
+    },
     {
       v: '1.268.0', title: 'Mercury, Venus or Mars?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a curve of sand with two horns, ridges lying side by side, or star dunes that may be the tallest on Earth. Say which kind of dune each one is.',
         'Then watch the wind: gold arrows blow from one side over a crescent, from two sides along a ridge, or from all round a star. There is a question about dunes each day too.'
       ]
-    },
-    {
-      v: '1.266.1', title: 'Facts that agree',
-      lines: [
-        'Some things are named at more than one place in the garden, like Mount Everest, the Mariana Trench and the Moon. Every number given for them was checked against the others, and they all agree.',
-        'The box where you type a name now tells a screen reader what to type.',
-        'The What’s new card keeps only the names of versions 1.264.0 and 1.264.1.'
-      ]
-    },
-    {
-      v: '1.266.0', title: 'Stalactite, stalagmite or column?',
-      lines: [
-        'A new cave board stands in the snowy pine woods, north of the house, not far away. In a limestone cave, dripping water leaves stone behind, drop by drop. Some shapes hang from the ceiling, some build up from the floor, and some join the two together.',
-        'Each day it has three cards out of twelve, like a hollow soda straw, a mound where the drops land, or a stone post from floor to ceiling. Say which shape each one is.',
-        'Then watch: the one that hangs from the ceiling glows gold while drops fall from its tip, the one on the floor glows gold while drops land on it, or the column glows gold from top to bottom. There is a question about caves each day too.'
-      ]
     }
   ].concat([
+    '1.266.1 Facts that agree',
+    '1.266.0 Stalactite, stalagmite or column?',
     '1.265.1 Answers left for you to find',
     '1.265.0 Petal, stamen or pistil?',
     '1.264.1 Facts that stay true, part four',

@@ -117,7 +117,12 @@
     c.beginPath(); c.moveTo(80, 168); c.lineTo(94, 128); c.lineTo(126, 128); c.lineTo(140, 168); c.closePath(); c.fill();
     c.fillStyle = '#c8a878'; c.beginPath(); c.moveTo(86, 114); c.lineTo(134, 114); c.lineTo(124, 132); c.lineTo(96, 132); c.closePath(); c.fill();
     nib(c, '#8a5a2a', 5); sline(c, 94, 134, 126, 134);
-    cols.forEach(function (col, i) { c.fillStyle = col; circ(c, 40 + i * 28, 290, 10); c.fillStyle = 'rgba(255,255,255,0.6)'; circ(c, 37 + i * 28, 287, 3); });
+    /* (v1.268.1) the bag is open at the front, so its six marbles show
+       inside it, big; they used to sit in a small row under it, and the
+       three bags looked the same */
+    c.fillStyle = '#f2e4c8'; ell(c, 110, 222, 54, 42);
+    nib(c, '#b8966a', 3); c.beginPath(); c.ellipse(110, 222, 54, 42, 0, 0, TAU); c.stroke();
+    cols.forEach(function (col, i) { var x = 80 + (i % 3) * 30, y = 206 + Math.floor(i / 3) * 30; c.fillStyle = col; circ(c, x, y, 13); c.fillStyle = 'rgba(255,255,255,0.6)'; circ(c, x - 4, y - 4, 4); });
   }
   function spinner(c, cols) {
     var n = cols.length, i;

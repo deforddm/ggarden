@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.266 brought, as the game's What's new card said it at the time. From 1.266 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.267 brought, as the game's What's new card said it at the time. From 1.267 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.266.1: Facts that agree
+
+- Some things are named at more than one place in the garden, like Mount Everest, the Mariana Trench and the Moon. Every number given for them was checked against the others, and they all agree.
+- The box where you type a name now tells a screen reader what to type.
+- The What’s new card keeps only the names of versions 1.264.0 and 1.264.1.
+
+## 1.266.0: Stalactite, stalagmite or column?
+
+- A new cave board stands in the snowy pine woods, north of the house, not far away. In a limestone cave, dripping water leaves stone behind, drop by drop. Some shapes hang from the ceiling, some build up from the floor, and some join the two together.
+- Each day it has three cards out of twelve, like a hollow soda straw, a mound where the drops land, or a stone post from floor to ceiling. Say which shape each one is.
+- Then watch: the one that hangs from the ceiling glows gold while drops fall from its tip, the one on the floor glows gold while drops land on it, or the column glows gold from top to bottom. There is a question about caves each day too.
 
 ## 1.265.1: Answers left for you to find
 
