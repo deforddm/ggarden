@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Mercury, Venus or Mars? (v1.268)** - a planet board
+  (`src/game/innerplanets.js`, `GG.InnerPlanets`, key `innerplanets`,
+  letters `ir`), in the Space topic of the notebook; it stands at
+  1680,680, in the meadow east of the house.
+  Twelve cards, four of each planet: like our Moon, 88 days, hot days and
+  cold nights and ice in its polar craters for Mercury; a sunrise in the
+  west, a day longer than its year, bright in the sky and Earth's twin for
+  Venus; Olympus Mons, Phobos and Deimos, Valles Marineris and dust storms
+  for Mars. No temperature is given for Venus (the planet line-up board
+  gives about 464 °C, NASA's Venus page about 467 °C). The board: the
+  planet glows gold as it goes round a Sun at the board's edge, each on
+  its own path and at its own speed. It goes with the giant moons board
+  (v1.264). Facts from NASA Science (Mercury, Venus and Mars facts). Uses
+  `GG.dr.words` and `GG.dr.arrowP` from the start.
 * **Sharing helpers (v1.267.1)** - `GG.dr.words` (words centred on a
   point in the game's bold letters) and `GG.dr.arrowP` (a straight arrow
   whose pointed head grows with its width `w`; `GG.dr.arrow`, the older

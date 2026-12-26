@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.267.1';
+  GG.VERSION = '1.268.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.268.0', title: 'Mercury, Venus or Mars?',
+      lines: [
+        'A new planet board stands in the meadow, east of the house. Three rocky planets share the inner solar system with Earth: Mercury, nearest the Sun, Venus, the hottest planet, and Mars, the red planet.',
+        'Each day it has three cards out of twelve, like a world with hot days and freezing nights, a sunrise in the west, or the biggest volcano in the solar system. Say which planet each card is about.',
+        'Then watch: that planet glows gold as it goes round the Sun on its own path, Mercury close in and quick, Venus a little farther out, and Mars farther still. There is a question about the planets each day too.'
+      ]
+    },
     {
       v: '1.267.1', title: 'Sharing helpers',
       lines: [
