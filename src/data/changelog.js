@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.261.1';
+  GG.VERSION = '1.262.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.262.0', title: 'Bark, sapwood or heartwood?',
+      lines: [
+        'A new trunk board stands in the meadow, south-east of the house, not far away. A tree trunk grows in layers: the bark on the outside, the sapwood that carries water up to the leaves, and the strong, dead heartwood in the middle.',
+        'Each day it has three cards out of twelve, like the layer that turns to cork, the tree’s pipeline for water, or the wood that is in many ways as strong as steel. Say whether each is about the bark, the sapwood or the heartwood.',
+        'Then watch: the bark round a slice of trunk glows gold, the sapwood glows gold while drops of water rise beside it, or the heartwood glows gold, ring by ring. There is a question about tree trunks each day too.'
+      ]
+    },
     {
       v: '1.261.1', title: 'Room for more tables',
       lines: [

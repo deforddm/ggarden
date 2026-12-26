@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Bark, sapwood or heartwood? (v1.262)** - a trunk board
+  (`src/game/trunklayers.js`, `GG.TrunkLayers`, key `trunklayers`, letters
+  `tn`), in the Plants and fungi topic of the notebook; it stands at
+  700,940, in the meadow south-east of the house, the first table found by
+  pass 10. Twelve cards, four of each kind: keeps the world out, rain and
+  dry air, sugars on the move and it turns to cork for the bark; water
+  going up, the new wood, one to 20 rings and slowly changing for the
+  sapwood; the middle pillar, dead but strong, as strong as steel and
+  twenty tons for the heartwood. The board: the bark round a slice of
+  trunk glows gold, the sapwood glows gold while drops of water rise beside
+  it, or the heartwood glows gold ring by ring. Facts from the US Forest
+  Service ("Anatomy of a tree"), the Arbor Day Foundation ("Anatomy of a
+  tree") and Iowa State University Extension ("Tree anatomy 101").
 * **Room for more tables (v1.261.1)** - after the 195th table pass 9 of
   `GG.tableSpot` had no room left (the world ends about 3,900 px west of
   the house), so pass 10 (`all` 10) looks at each of the six rings once
