@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.257.0';
+  GG.VERSION = '1.257.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.257.1', title: 'Quicker card names',
+      lines: [
+        'On every table’s card, the name under the picture, today’s three cards along the top and the answer bar were written out letter by letter every moment the card was moving, though they only change when she answers or a new card comes up.',
+        'Now each of them is painted once for how it looks and copied, so a moving card has fewer words to write each moment.',
+        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.255.0 and 1.255.1.'
+      ]
+    },
     {
       v: '1.257.0', title: 'Proton, neutron or electron?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like Venus, the hottest planet, the rings of Saturn, and Uranus spinning on its side. Say which kind each one is.',
         'Then watch: a gold spacecraft lands on a rocky planet, a giant’s bands of cloud stream round it, or an ice giant, cut open, shows its small core while its rings turn on their side. There is a question about the planets each day too.'
       ]
-    },
-    {
-      v: '1.255.1', title: 'Quicker squirrel, beak and bottle games',
-      lines: [
-        'Three of the garden’s first games drew their whole picture afresh every moment, even while nothing in it was moving: the squirrel’s woodland floor with its 160 tufts of grass, the beak game’s dish of seeds, and every scale of the pine cones on the bottle bench.',
-        'Now each part is painted once and copied for as long as it stays the same, so the squirrel and beak games take well under half the work to show, and the bottle bench about a tenth.',
-        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.253.0 and 1.253.1.'
-      ]
-    },
-    {
-      v: '1.255.0', title: 'Face, edge or vertex?',
-      lines: [
-        'A new solid shape board stands in the rainforest, east of the house. Solid shapes have three kinds of part: a face is a flat surface, an edge is where two faces meet, and a vertex is a corner, where edges meet.',
-        'Each day it has three cards out of twelve, like the top of a box, the rims round a tin, and the tip of a cone. Say which part each one is.',
-        'Then watch a gold cube: its faces fill in one by one, its twelve edges light up one after another, or its eight corners pop out. There is a question about solid shapes each day too.'
-      ]
     }
   ].concat([
+    '1.255.1 Quicker squirrel, beak and bottle games',
+    '1.255.0 Face, edge or vertex?',
     '1.254.1 Quicker star colour cards',
     '1.254.0 Metal, non-metal or metalloid?',
     '1.253.1 Quicker leaves and prairie grass',

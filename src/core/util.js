@@ -1232,19 +1232,42 @@
        the top, the one showing lit up, a tick or a cross on each one
        answered (field names the right answer on each card; pad and wd
        place the name once it has its tick). The very same drawing. */
+    /* v1.257.1: these three only change when she answers or the card
+       changes, so on a table's card (an upright canvas on its page) each is
+       painted once for how it looks and copied, not written out letter by
+       letter every frame. ovl says where to keep it, or null to draw */
+    ovl: function (c) {
+      var cv = c.canvas, m;
+      if (!cv || !c.getTransform) return null;
+      if (cv._scr === undefined) cv._scr = ((cv.closest && cv.closest('.panel')) || {}).id || null;
+      if (!cv._scr) return null;
+      m = c.getTransform();
+      if (m.b || m.c || m.e || m.f || m.a !== m.d || !(m.a > 0)) return null;
+      return { id: cv._scr, d: m.a };
+    },
     cardLabel: function (c, text, x, y) {
+      var K = GG.dr.ovl(c);
+      if (K) { GG.dr.still(c, K.id, '~name', text + '|' + x + '|' + y, K.d, x - 180, y - 20, 360, 40, function (e) { GG.dr.cardLabel(e, text, x, y); }); return; }
       GG.dr.cfont(c, '800 16px Nunito, sans-serif');
       var w = c.measureText(text).width + 16;
       GG.dr.rect(c, 'rgba(255,255,255,0.94)', x - w / 2, y - 13, w, 26);
       c.fillStyle = '#3a3a28'; c.fillText(text, x, y);
     },
     resultBar: function (c, ok, name) {
+      var K = GG.dr.ovl(c);
+      if (K) { GG.dr.still(c, K.id, '~bar', (ok ? '+' : '-') + name, K.d, 376, 38, 220, 42, function (e) { GG.dr.resultBar(e, ok, name); }); return; }
       GG.dr.rect(c, 'rgba(255,255,255,0.94)', 380, 42, 210, 34);
       c.fillStyle = ok ? '#3e7a2a' : '#b0583a'; GG.dr.cfont(c, '800 17px Nunito, sans-serif');
       c.fillText(name + (ok ? '  \u2713' : '  \u2717'), 485, 59, 200);
     },
     topCards: function (c, O, cur, G, v, field) {
-      var running = v.stage === 'run', i;
+      var running = v.stage === 'run', i, K = GG.dr.ovl(c);
+      if (K) {
+        var sk = cur ? cur.id : '';
+        for (i = 0; i < O.length; i++) sk += ',' + O[i].id + (O[i].id in G && !(running && O[i] === v.run) ? (G[O[i].id] === O[i][field] ? '+' : '-') : '');
+        GG.dr.still(c, K.id, '~top', sk, K.d, 0, 0, 600, 38, function (e) { GG.dr.topCards(e, O, cur, G, v, field); });
+        return;
+      }
       GG.dr.cfont(c, '800 16px Nunito, sans-serif');
       for (i = 0; i < O.length; i++) {
         var o2 = O[i], ox = 104 + i * 196, dn = o2.id in G && !(running && o2 === v.run);

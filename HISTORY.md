@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.255 brought, as the game's What's new card said it at the time. From 1.255 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.256 brought, as the game's What's new card said it at the time. From 1.256 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.255.1: Quicker squirrel, beak and bottle games
+
+- Three of the garden’s first games drew their whole picture afresh every moment, even while nothing in it was moving: the squirrel’s woodland floor with its 160 tufts of grass, the beak game’s dish of seeds, and every scale of the pine cones on the bottle bench.
+- Now each part is painted once and copied for as long as it stays the same, so the squirrel and beak games take well under half the work to show, and the bottle bench about a tenth.
+- Everything looks just the same, and the What’s new card keeps only the names of versions 1.253.0 and 1.253.1.
+
+## 1.255.0: Face, edge or vertex?
+
+- A new solid shape board stands in the rainforest, east of the house. Solid shapes have three kinds of part: a face is a flat surface, an edge is where two faces meet, and a vertex is a corner, where edges meet.
+- Each day it has three cards out of twelve, like the top of a box, the rims round a tin, and the tip of a cone. Say which part each one is.
+- Then watch a gold cube: its faces fill in one by one, its twelve edges light up one after another, or its eight corners pop out. There is a question about solid shapes each day too.
 
 ## 1.254.1: Quicker star colour cards
 

@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker card names (v1.257.1)** - `GG.dr.cardLabel`,
+  `GG.dr.resultBar` and `GG.dr.topCards` (`src/core/util.js`), which
+  every card table uses, now paint their words once with `GG.dr.still`
+  (slots `~name`, `~bar` and `~top`, keyed by what they show) and copy
+  them, when the context is a card on its page with an upright, unshifted
+  transform (`GG.dr.ovl` finds the page and the pixel ratio); otherwise,
+  and inside the painting itself, they draw as before. What's new keeps
+  only the names of 1.255.0 and 1.255.1; their words are in `HISTORY.md`.
 * **Proton, neutron or electron? (v1.257)** - an atom board
   (`src/game/atomparts.js`, `GG.AtomParts`, key `atomparts`, letters
   `ao`), in the Materials topic of the notebook; it stands at -2960,-600,
