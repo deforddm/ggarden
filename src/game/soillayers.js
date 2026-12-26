@@ -127,8 +127,14 @@
 
   /* ---------- the pieces ---------- */
   /* specks of grain over a patch, from a fixed pattern */
+  /* v1.245.1: painted once for each card and copied each frame (up to
+     160 specks, each filled on its own, were most of a frame's time) */
+  var GI = 0;
   function grains(c, x, y, w, h, n, cols, r) {
-    for (var i = 0; i < n; i++) { c.fillStyle = cols[i % cols.length]; circ(c, x + (i * 53 % 997) / 997 * w, y + (i * 31 % 991) / 991 * h, (r || 2) * (0.6 + (i % 3) * 0.3)); }
+    var p = Math.ceil((r || 2) * 1.2) + 2;
+    GG.dr.still(c, 'screen-soillayers', 'g' + (GI++), [x, y, w, h, n, cols.join(' '), r].join('|'), SZ._dpr || 1, x - p, y - p, w + 2 * p, h + 2 * p, function (e) {
+      for (var i = 0; i < n; i++) { e.fillStyle = cols[i % cols.length]; circ(e, x + (i * 53 % 997) / 997 * w, y + (i * 31 % 991) / 991 * h, (r || 2) * (0.6 + (i % 3) * 0.3)); }
+    });
   }
   function leaf(c, x, y, a, col) {
     c.save(); c.translate(x, y); c.rotate(a);
@@ -162,13 +168,18 @@
   /* each card's picture; t is the time (0 before it runs), e how far in */
   function picture(c, C, t, e) {
     var i, u, x, y, play = e > 0, tt = play ? t : 0;
+    GI = 0;
     c.lineCap = 'round'; c.lineJoin = 'round';
     switch (C.id) {
       case 'litter':
-        rect(c, '#4a3422', 10, 40, 400, 296);
-        for (i = 0; i < 26; i++) leaf(c, 30 + (i * 67) % 370, 60 + (i * 43) % 260, i * 0.7, ['#c8782a', '#a8502a', '#d8a83a', '#7a5a2a'][i % 4]);
-        nib(c, '#6a4a2a', 3); for (i = 0; i < 6; i++) { x = 40 + i * 64; sline(c, x, 90 + (i % 3) * 70, x + 40, 110 + (i % 3) * 70); }
-        nib(c, '#5a7a3a', 1.5); for (i = 0; i < 20; i++) { x = 20 + (i * 37) % 380; y = 70 + (i * 59) % 250; sline(c, x, y, x + 14, y - 5); }
+        /* v1.245.1: the leaves on the ground painted once and copied */
+        GG.dr.still(c, 'screen-soillayers', 'g' + (GI++), 'litter', SZ._dpr || 1, 10, 40, 400, 296, function (c) {
+          c.lineCap = 'round'; c.lineJoin = 'round';
+          rect(c, '#4a3422', 10, 40, 400, 296);
+          for (i = 0; i < 26; i++) leaf(c, 30 + (i * 67) % 370, 60 + (i * 43) % 260, i * 0.7, ['#c8782a', '#a8502a', '#d8a83a', '#7a5a2a'][i % 4]);
+          nib(c, '#6a4a2a', 3); for (i = 0; i < 6; i++) { x = 40 + i * 64; sline(c, x, 90 + (i % 3) * 70, x + 40, 110 + (i % 3) * 70); }
+          nib(c, '#5a7a3a', 1.5); for (i = 0; i < 20; i++) { x = 20 + (i * 37) % 380; y = 70 + (i * 59) % 250; sline(c, x, y, x + 14, y - 5); }
+        });
         if (play) for (i = 0; i < 4; i++) { u = (t * 0.35 + i / 4) % 1; leaf(c, 60 + i * 90 + Math.sin(t * 2 + i) * 20, 40 + u * 120, t + i, '#e0902a'); }
         break;
       case 'humus':

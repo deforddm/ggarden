@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.245.0';
+  GG.VERSION = '1.245.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.245.1', title: 'Smoother soil and bracken',
+      lines: [
+        'The soil layers model drew up to 160 little specks of soil, one at a time, in every moment of its picture, and the leaves on the ground one by one too. They are now painted once for each card and copied, so its pictures take about a quarter of the time they did, and look just the same.',
+        'On the plant sorting table, each leaflet of the swaying bracken is now placed straight where it goes, so that card is about a third quicker too.',
+        'And the What’s new card now keeps only the names of versions 1.243.0 and 1.243.1.'
+      ]
+    },
     {
       v: '1.245.0', title: 'Tenths, hundredths or thousandths?',
       lines: [
@@ -53,23 +61,10 @@
         'A new light wave board stands near the house. Our eyes see only some of the light there is: visible light, the colours of the rainbow. Infrared, just past red, has longer waves, and we feel some of it as heat. Ultraviolet, just past violet, has shorter waves.',
         'Each day three of twelve cards come up, from a TV remote and night-vision goggles to a rainbow, a red ladybird, sunburn and a bumblebee looking at a flower. Say which kind of light each one is, and watch a gold marker find it on the band of light and its wave run across the board.'
       ]
-    },
-    {
-      v: '1.243.1', title: 'Words that fit the picture',
-      lines: [
-        'On the symmetry board, the words under a picture with radial symmetry were so long that they ran past the edge of the picture. They now say lines round a middle, which fits.',
-        'On the observatory board, the great lens of the Yerkes telescope now shows at the end of its tube.',
-        'And the What’s new card now keeps only the names of versions 1.241.0 and 1.241.1.'
-      ]
-    },
-    {
-      v: '1.243.0', title: 'Mean, median or mode?',
-      lines: [
-        'A new tally board stands near the house. There are three ways to find one number that stands for a whole set: the mean shares everything out equally, the median is the middle one in order, and the mode is the one that comes up most often.',
-        'Each day three of twelve cards come up, from bags of marbles and five friends lined up by height to shoe sizes and birds at the feeder. Say which one each question asks for, and watch the numbers level out, line up or stack up as gold bars and dots.'
-      ]
     }
   ].concat([
+    '1.243.1 Words that fit the picture',
+    '1.243.0 Mean, median or mode?',
     '1.242.1 Every look a quick one',
     '1.242.0 Refracting, reflecting or radio telescope?',
     '1.241.1 Quicker looks near the house',

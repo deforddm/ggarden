@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.243 brought, as the game's What's new card said it at the time. From 1.243 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.244 brought, as the game's What's new card said it at the time. From 1.244 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.243.1: Words that fit the picture
+
+- On the symmetry board, the words under a picture with radial symmetry were so long that they ran past the edge of the picture. They now say lines round a middle, which fits.
+- On the observatory board, the great lens of the Yerkes telescope now shows at the end of its tube.
+- And the What’s new card now keeps only the names of versions 1.241.0 and 1.241.1.
+
+## 1.243.0: Mean, median or mode?
+
+- A new tally board stands near the house. There are three ways to find one number that stands for a whole set: the mean shares everything out equally, the median is the middle one in order, and the mode is the one that comes up most often.
+- Each day three of twelve cards come up, from bags of marbles and five friends lined up by height to shoe sizes and birds at the feeder. Say which one each question asks for, and watch the numbers level out, line up or stack up as gold bars and dots.
 
 ## 1.242.1: Every look a quick one
 

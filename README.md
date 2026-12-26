@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Smoother soil and bracken (v1.245.1)** - timing every card's last
+  frame (each card drawn 20 times), the slowest were the soil layers model (about 2 to 2.7 ms, `grains` filling
+  up to 160 specks one at a time every frame) and the plant sorting
+  table's bracken (3.5 ms, each leaflet of nine fronds drawn with its own
+  save, translate and rotate). `grains` and the leaf litter are now
+  painted once a card with `GG.dr.still` (slots `g0`, `g1`, ...) and
+  copied (soil cards about 0.3 to 1.2 ms), and `frond` places each leaflet
+  with its own position and angle (bracken about 2 ms). The pictures are
+  the same but for a few edge pixels by a shade. What's new keeps only
+  the names of 1.243.0 and 1.243.1; their words are in `HISTORY.md`.
 * **Tenths, hundredths or thousandths? (v1.245)** - a decimal board
   (`src/game/decimals.js`, `GG.Decimals`, slot 172, all 8): twelve
   decimals in pictures (each card's `n`, with its gold digit `d`), three a
