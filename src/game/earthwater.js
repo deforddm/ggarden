@@ -215,7 +215,7 @@
         var id = KINDS[i].id, y = 134 + i * 40, on = id === C.k;
         if (on) GG.dr.keyLit(c, e, 430, y - 16, 156, 32);
         rect(c, '#f4ece0', 436, y - 13, 26, 26); icon(c, id, 449, y);
-        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 468, y, 116); c.textAlign = 'center';
+        c.fillStyle = on ? '#3a2a10' : '#6a6458'; cfont(c, (on ? '800' : '700') + ' 15px Nunito, sans-serif'); c.textAlign = 'left'; c.fillText(KINDS[i].name, 467, y, 119); c.textAlign = 'center';
       }
     }, [424, 82, 168, 252, '#3a3a28', 508, 102, 508, 306]);
   }

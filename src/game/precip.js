@@ -152,14 +152,15 @@
     c.quadraticCurveTo(x - s, y - s * 0.2, x, y - s * 1.6); c.fill();
   }
   function flake(c, x, y, r, col) {
-    nib(c, col || '#ffffff', Math.max(1, r * 0.18));
+    /* v1.248.1: its 18 strokes drawn as one path, not one by one */
+    nib(c, col || '#ffffff', Math.max(1, r * 0.18)); c.beginPath();
     for (var i = 0; i < 6; i++) {
-      var a = i * Math.PI / 3, ex = x + Math.cos(a) * r, ey = y + Math.sin(a) * r;
-      sline(c, x, y, ex, ey);
-      var bx = x + Math.cos(a) * r * 0.55, by = y + Math.sin(a) * r * 0.55;
-      sline(c, bx, by, bx + Math.cos(a + 0.7) * r * 0.3, by + Math.sin(a + 0.7) * r * 0.3);
-      sline(c, bx, by, bx + Math.cos(a - 0.7) * r * 0.3, by + Math.sin(a - 0.7) * r * 0.3);
+      var a = i * Math.PI / 3, bx = x + Math.cos(a) * r * 0.55, by = y + Math.sin(a) * r * 0.55;
+      c.moveTo(x, y); c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a + 0.7) * r * 0.3, by + Math.sin(a + 0.7) * r * 0.3);
+      c.moveTo(bx, by); c.lineTo(bx + Math.cos(a - 0.7) * r * 0.3, by + Math.sin(a - 0.7) * r * 0.3);
     }
+    c.stroke();
   }
   function stone(c, x, y, r, fill) {
     c.fillStyle = fill || '#eef4fa'; circ(c, x, y, r);
@@ -191,10 +192,12 @@
   }
   /* things falling from the cloud, t seconds in */
   function falling(c, k, t) {
+    /* v1.248.1: one falling flake drawn once, then copied for each */
+    var F = k === 'snow' && GG.dr.stillImg('screen-precip', 'flake', 'f7', PQ._dpr || 1, 18, 18, function (e) { e.lineCap = 'round'; flake(e, 9, 9, 7); });
     for (var i = 0; i < 18; i++) {
       var x = 70 + (i * 53) % 300, sp = k === 'hail' ? 150 : k === 'snow' ? 50 : 120;
       var y = 120 + ((t * sp + i * 37) % 180), land = y > 292;
-      if (k === 'snow') { flake(c, x + Math.sin(t * 2 + i) * 6, Math.min(y, 296), 7); continue; }
+      if (F) { c.drawImage(F, x + Math.sin(t * 2 + i) * 6 - 9, Math.min(y, 296) - 9, 18, 18); continue; }
       if (k === 'hail') {
         var b = land ? 296 - Math.abs(Math.sin((y - 292) * 0.2)) * 10 : y;
         stone(c, x, b, 6); continue;

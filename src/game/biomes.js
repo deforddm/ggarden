@@ -138,7 +138,9 @@
   }
   function tuft(c, x, y, h, col, sway) {
     nib(c, col || '#7a9a3a', 2); c.lineCap = 'round';
-    for (var i = -2; i <= 2; i++) sline(c, x + i * 2, y, x + i * 4 + (sway || 0), y - h + Math.abs(i) * 3);
+    c.beginPath();
+    for (var i = -2; i <= 2; i++) { c.moveTo(x + i * 2, y); c.lineTo(x + i * 4 + (sway || 0), y - h + Math.abs(i) * 3); }
+    c.stroke();
   }
   function animal(c, x, y, s, col, horns) {
     c.fillStyle = col; ell(c, x, y, 16 * s, 9 * s); ell(c, x + 15 * s, y - 5 * s, 6 * s, 5 * s);

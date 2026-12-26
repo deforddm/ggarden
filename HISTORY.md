@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.246 brought, as the game's What's new card said it at the time. From 1.246 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.247 brought, as the game's What's new card said it at the time. From 1.247 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.246.1: Key clues that fit
+
+- Under the key at the side of a card is a short clue to the answer. Sixteen of them were a little too long and had to be squeezed narrow to fit, like the topsoil’s and the heart’s. They are now a little shorter, like Most roots grow here and Pumps blood round, so every clue is written at its full width.
+- And the What’s new card now keeps only the names of versions 1.244.0 and 1.244.1.
+
+## 1.246.0: Bacteria, virus or fungus?
+
+- A new microscope board stands near the house. Microbes are living things too small to see without a microscope: fungi are the biggest of the three kinds, bacteria are smaller, and viruses are smallest of all. Some help us, and some make us ill.
+- Each day three of twelve cards come up, from spots on the skin and chickenpox to the bumps on pea roots, athlete’s foot and a mushroom on the lawn. Say which kind of microbe each one is, and look down the microscope at bacteria drifting by, viruses gathering on a cell, or fungus threads branching out.
 
 ## 1.245.1: Smoother soil and bracken
 

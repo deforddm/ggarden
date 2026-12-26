@@ -213,17 +213,23 @@
         c.fillStyle = '#f0f0f0'; for (i = 0; i < 6; i++) circ(c, 46 + i * 72, 222, 4);
         break;
       case 'rain':
-        rect(c, '#9aa8b8', 10, 40, 400, 200); rect(c, '#6a5a3a', 10, 240, 400, 96);
-        c.fillStyle = '#8a7a8a'; oval(c, 120, 80, 70, 24); oval(c, 290, 74, 80, 26);
-        c.fillStyle = '#5a6a4a'; oval(c, 210, 260, 170, 30);
-        for (i = 0; i < 30; i++) moss(c, 60 + (i * 37) % 300, 252 + (i * 13) % 18, 1, i % 3 ? '#9aba5a' : '#c85a4a');
+        /* v1.248.1: the sky, the clouds and the mossy bog painted once */
+        GG.dr.still(c, 'screen-wetlands', 'rain', 'bog', WT._dpr || 1, 10, 40, 400, 296, function (c) {
+          rect(c, '#9aa8b8', 10, 40, 400, 200); rect(c, '#6a5a3a', 10, 240, 400, 96); c.lineCap = 'round'; c.lineJoin = 'round';
+          c.fillStyle = '#8a7a8a'; oval(c, 120, 80, 70, 24); oval(c, 290, 74, 80, 26);
+          c.fillStyle = '#5a6a4a'; oval(c, 210, 260, 170, 30);
+          for (var i = 0; i < 30; i++) moss(c, 60 + (i * 37) % 300, 252 + (i * 13) % 18, 1, i % 3 ? '#9aba5a' : '#c85a4a');
+        });
         nib(c, 'rgba(220,235,255,0.8)', 2);
         for (i = 0; i < 22; i++) { x = 50 + (i * 47) % 320; y = 100 + ((i * 29 + tt * 200) % 140); sline(c, x, y, x - 3, y + 12); }
         if (play) { c.fillStyle = 'rgba(255,255,255,' + e.toFixed(3) + ')'; cfont(c, '800 17px Nunito, sans-serif'); c.fillText('water from rain and snow', 210, 316); }
         break;
       case 'moss':
-        rect(c, '#5a4a3a', 10, 40, 400, 296);
-        for (i = 0; i < 90; i++) { x = 20 + (i * 53) % 380; y = 50 + (i * 31) % 280; moss(c, x, y, 2, ['#8aba4a', '#a8c85a', '#c8604a', '#7aa83a'][i % 4]); }
+        /* v1.248.1: the bed of 90 moss stars painted once and copied */
+        GG.dr.still(c, 'screen-wetlands', 'moss', 'bed', WT._dpr || 1, 10, 40, 400, 296, function (c) {
+          rect(c, '#5a4a3a', 10, 40, 400, 296); c.lineCap = 'round'; c.lineJoin = 'round';
+          for (var i = 0; i < 90; i++) moss(c, 20 + (i * 53) % 380, 50 + (i * 31) % 280, 2, ['#8aba4a', '#a8c85a', '#c8604a', '#7aa83a'][i % 4]);
+        });
         if (play) for (i = 0; i < 8; i++) { u = (t * 0.6 + i / 8) % 1; c.fillStyle = 'rgba(200,230,255,' + (0.8 * (1 - u) * e).toFixed(3) + ')'; circ(c, 40 + i * 48, 300 - u * 40, 4); }
         break;
       case 'pond':

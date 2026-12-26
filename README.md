@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker snow, moss and grass (v1.248.1)** - timing all 1,207
+  cards' frames once done (`/tmp/sh/cardtime.js` style: the card drawn
+  20 times), the slowest were the wetland board's moss card (about 3.9
+  ms: 90 moss stars, each a stroke and a fill, every frame), the rain and
+  snow board's three snow cards (about 3 ms: 18 falling flakes of 18
+  strokes each) and the biome board's four grassland cards (about 3 ms:
+  64 tufts of 5 strokes each). The moss bed and the rain card's sky,
+  clouds and bog are now `GG.dr.still` pictures painted once a card; one
+  falling flake is painted once (`GG.dr.stillImg`, 18 px square) and
+  copied for each; and `flake` and `tuft` each stroke one path. Moss
+  about 0.7 ms, rain about 0.8, snow about 0.55, grassland about 1.8;
+  pictures the same but for a few edge pixels by a shade. The water
+  board's key writes its names from 467 px in up to 119 (Lakes and rivers
+  is 118 px). What's new keeps only the names of 1.246.0 and 1.246.1;
+  their words are in `HISTORY.md`.
 * **Radius, diameter or circumference? (v1.248)** - a circle board
   (`src/game/circles.js`, `GG.Circles`, slot 175, all 8): twelve round
   things being measured, three a day (a sprinkler's reach, a pair of

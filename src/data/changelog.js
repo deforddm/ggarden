@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.248.0';
+  GG.VERSION = '1.248.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.248.1', title: 'Quicker snow, moss and grass',
+      lines: [
+        'Timing every card in the garden, the slowest to draw were the wetland board’s moss cards, the rain and snow board’s snow cards and the biome board’s grassland cards.',
+        'The moss bed and the rainy bog are now painted once and copied, each snowflake is drawn once and copied as it falls, and each tuft of grass is drawn in one go. Those cards now take between a third and a seventh of the time to draw, and look the same.',
+        'The water board’s key now has room for Lakes and rivers, and the What’s new card keeps only the names of versions 1.246.0 and 1.246.1.'
+      ]
+    },
     {
       v: '1.248.0', title: 'Radius, diameter or circumference?',
       lines: [
@@ -56,22 +64,10 @@
         'Then the board shows it moving: a gold snail crawls along on its one big foot, a gold clam opens and shuts on its hinge, or a gold squid shoots away by jet propulsion. And there is a question about molluscs each day after the three.',
         'Its facts go into a new page of your notebook, under Animals.'
       ]
-    },
-    {
-      v: '1.246.1', title: 'Key clues that fit',
-      lines: [
-        'Under the key at the side of a card is a short clue to the answer. Sixteen of them were a little too long and had to be squeezed narrow to fit, like the topsoil’s and the heart’s. They are now a little shorter, like Most roots grow here and Pumps blood round, so every clue is written at its full width.',
-        'And the What’s new card now keeps only the names of versions 1.244.0 and 1.244.1.'
-      ]
-    },
-    {
-      v: '1.246.0', title: 'Bacteria, virus or fungus?',
-      lines: [
-        'A new microscope board stands near the house. Microbes are living things too small to see without a microscope: fungi are the biggest of the three kinds, bacteria are smaller, and viruses are smallest of all. Some help us, and some make us ill.',
-        'Each day three of twelve cards come up, from spots on the skin and chickenpox to the bumps on pea roots, athlete’s foot and a mushroom on the lawn. Say which kind of microbe each one is, and look down the microscope at bacteria drifting by, viruses gathering on a cell, or fungus threads branching out.'
-      ]
     }
   ].concat([
+    '1.246.1 Key clues that fit',
+    '1.246.0 Bacteria, virus or fungus?',
     '1.245.1 Smoother soil and bracken',
     '1.245.0 Tenths, hundredths or thousandths?',
     '1.244.1 Key headings that fit',
