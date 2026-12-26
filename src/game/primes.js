@@ -203,7 +203,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     sign(c, id, x, y, 10);
   }
-  var effect = GG.dr.keyFx('Prime, square or neither', KINDS, icon);
+  var effect = GG.dr.keyFx('Which kind of number', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var PM = GG.Primes = GG.dr.kit('primes', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = PM.order, cardOf = PM.cardOf, kindOf = PM.kindOf;

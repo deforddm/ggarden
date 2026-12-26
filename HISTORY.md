@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.242 brought, as the game's What's new card said it at the time. From 1.242 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.243 brought, as the game's What's new card said it at the time. From 1.243 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.242.1: Every look a quick one
+
+- The cabbage colour test was the last table still working out spots round the house in its own moment as you came into the garden. The spots it needs are now worked out a little sooner, in moments with time to spare, so every table’s look is quick. Every table stands just where it did.
+- And the What’s new card now keeps only the names of versions 1.240.0 and 1.240.1.
+
+## 1.242.0: Refracting, reflecting or radio telescope?
+
+- A new observatory board stands near the house. Telescopes gather light from far away in different ways: a refracting telescope bends it with lenses, a reflecting telescope bounces it off curved mirrors, and a radio telescope gathers radio waves with a dish.
+- Each day three of twelve cards come up, from Galileo’s telescope and the great Yerkes lens to the Hubble and James Webb space telescopes and the radio dishes of the Very Large Array. Say which kind each one is, and watch gold lines show how it gathers.
 
 ## 1.241.1: Quicker looks near the house
 

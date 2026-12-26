@@ -248,7 +248,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     sign(c, id, x, y);
   }
-  var effect = GG.dr.keyFx('Add, take away or double', KINDS, icon);
+  var effect = GG.dr.keyFx('What is the rule', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var byId = {}; CARDS.forEach(function (C) { byId[C.id] = C; });

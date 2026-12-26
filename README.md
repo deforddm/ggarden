@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Key headings that fit (v1.244.1)** - the key's heading
+  (`GG.dr.keyFx`'s title) and its clue are written at 15 px in at most
+  160 px, so a longer one was squeezed narrow. Seven boards' headings were
+  over (the telescopes', 210 px, the most), now short questions (`Which
+  telescope`, `What is the rule`, `Where on the line`, `Which kind of
+  number`, `Which place value`, `Which kind of craft`, `Which average`);
+  no heading is over 160 px now and no clue (`secret`) over 168. What's
+  new keeps only the names of 1.242.0 and 1.242.1; their words are in
+  `HISTORY.md`.
 * **Infrared, visible light or ultraviolet? (v1.244)** - a light wave board
   (`src/game/spectrum.js`, `GG.Spectrum`, slot 171, all 8): twelve things
   made by light, three a day, and she says whether each is infrared,

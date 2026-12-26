@@ -248,7 +248,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     sign(c, id, x, y);
   }
-  var effect = GG.dr.keyFx('Mean, median or mode', KINDS, icon);
+  var effect = GG.dr.keyFx('Which average', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var byId = {}; CARDS.forEach(function (C) { byId[C.id] = C; });

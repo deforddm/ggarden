@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.244.0';
+  GG.VERSION = '1.244.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.244.1', title: 'Key headings that fit',
+      lines: [
+        'The key at the side of a card has a heading over its three answers. On seven boards it was so long that it had to be squeezed narrow to fit, most of all on the observatory board. Those headings are now short, like Which telescope and Which average, so they are written at their full width.',
+        'And the What’s new card now keeps only the names of versions 1.242.0 and 1.242.1.'
+      ]
+    },
     {
       v: '1.244.0', title: 'Infrared, visible light or ultraviolet?',
       lines: [
@@ -54,22 +61,10 @@
         'A new tally board stands near the house. There are three ways to find one number that stands for a whole set: the mean shares everything out equally, the median is the middle one in order, and the mode is the one that comes up most often.',
         'Each day three of twelve cards come up, from bags of marbles and five friends lined up by height to shoe sizes and birds at the feeder. Say which one each question asks for, and watch the numbers level out, line up or stack up as gold bars and dots.'
       ]
-    },
-    {
-      v: '1.242.1', title: 'Every look a quick one',
-      lines: [
-        'The cabbage colour test was the last table still working out spots round the house in its own moment as you came into the garden. The spots it needs are now worked out a little sooner, in moments with time to spare, so every table’s look is quick. Every table stands just where it did.',
-        'And the What’s new card now keeps only the names of versions 1.240.0 and 1.240.1.'
-      ]
-    },
-    {
-      v: '1.242.0', title: 'Refracting, reflecting or radio telescope?',
-      lines: [
-        'A new observatory board stands near the house. Telescopes gather light from far away in different ways: a refracting telescope bends it with lenses, a reflecting telescope bounces it off curved mirrors, and a radio telescope gathers radio waves with a dish.',
-        'Each day three of twelve cards come up, from Galileo’s telescope and the great Yerkes lens to the Hubble and James Webb space telescopes and the radio dishes of the Very Large Array. Say which kind each one is, and watch gold lines show how it gathers.'
-      ]
     }
   ].concat([
+    '1.242.1 Every look a quick one',
+    '1.242.0 Refracting, reflecting or radio telescope?',
     '1.241.1 Quicker looks near the house',
     '1.241.0 Add, take away or double?',
     '1.240.1 Quicker looks for far tables',

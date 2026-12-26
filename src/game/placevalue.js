@@ -229,7 +229,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     if (id === 'hund') block(c, id, x, y, 22); else if (id === 'tens') block(c, id, x, y, 26); else block(c, id, x, y, 110);
   }
-  var effect = GG.dr.keyFx('Hundreds, tens or ones', KINDS, icon);
+  var effect = GG.dr.keyFx('Which place value', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var PV = GG.PlaceValue = GG.dr.kit('placevalue', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = PV.order, cardOf = PV.cardOf, kindOf = PV.kindOf;

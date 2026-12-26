@@ -231,7 +231,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     sign(c, id, x, y);
   }
-  var effect = GG.dr.keyFx('Orbiter, lander or rover', KINDS, icon);
+  var effect = GG.dr.keyFx('Which kind of craft', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var byId = {}; CARDS.forEach(function (C) { byId[C.id] = C; });

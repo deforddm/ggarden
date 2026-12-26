@@ -271,7 +271,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     sign(c, id, x, y);
   }
-  var effect = GG.dr.keyFx('Refracting, reflecting or radio', KINDS, icon);
+  var effect = GG.dr.keyFx('Which telescope', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var TS = GG.Telescopes = GG.dr.kit('telescopes', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = TS.order, cardOf = TS.cardOf, kindOf = TS.kindOf;

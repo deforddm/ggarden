@@ -257,7 +257,7 @@
     rect(c, BG, x - 16, y - 16, 32, 32);
     sign(c, id, x, y, 10);
   }
-  var effect = GG.dr.keyFx('Positive, negative or zero', KINDS, icon);
+  var effect = GG.dr.keyFx('Where on the line', KINDS, icon);
 
   /* ------------------------------------------------------------------ */
   var IG = GG.Integers = GG.dr.kit('integers', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = IG.order, cardOf = IG.cardOf, kindOf = IG.kindOf;
