@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Plateau, mesa or butte? (v1.272)** - a flat top board
+  (`src/game/flattops.js`, `GG.FlatTops`, key `flattops`, letters `tq`),
+  in the Rocks and the land topic of the notebook; it stands at 1140,420,
+  in the meadow east of the house, placed by pass 11. Twelve cards, four
+  of each: many miles, the roof of the world (the Tibetan Plateau),
+  layers of lava and the Grand Canyon cut into the Colorado Plateau for
+  the plateau; Spanish for table, wider than tall, the biggest in the
+  world (Grand Mesa, about 64 km long, with a cap of basalt) and a piece
+  cut off by streams for the mesa; taller than wide, the Mittens in
+  Monument Valley, becoming a spire and steep on every side for the
+  butte. The board: the three side by side, each with a dark band of
+  caprock; the one the card is about is outlined in gold while rain
+  falls on it and bits of rock tumble down its sides. The garden's own
+  Mesa (v1.20) had no table to say what a mesa is. Facts from the
+  National Park Service ("Plateaus and Mesas"; "Arid and semi-arid region
+  landforms"), National Geographic Education ("Butte") and EBSCO Research
+  Starters ("Mesa (geology)"; "Plateau (geography)").
 * **Words that stand out, part two (v1.271.1)** - the contrast check of
   1.258.1 looked only at words inside card pictures (184 x 248); it now
   also looks at every word drawn on the stage left of x 416 (the boards

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.271.1';
+  GG.VERSION = '1.272.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.272.0', title: 'Plateau, mesa or butte?',
+      lines: [
+        'A new flat top board stands near the house. High, flat-topped land comes in three sizes: a plateau stretches for many miles, a mesa is a flat-topped hill wider than it is tall, and a butte is a flat-topped tower taller than it is wide.',
+        'Each day it has three cards out of twelve, like the roof of the world, the Spanish word for a table, or a pair of towers that look like giant mittens. Say which one each card is about.',
+        'Then watch: that one glows gold under its hard cap of rock, while rain wears at its sides and bits of rock tumble down. There is a question about flat-topped land each day too.'
+      ]
+    },
     {
       v: '1.271.1', title: 'Words that stand out, part two',
       lines: [
