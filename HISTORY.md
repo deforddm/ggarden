@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.237 brought, as the game's What's new card said it at the time. From 1.237 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.238 brought, as the game's What's new card said it at the time. From 1.238 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.237.1: A smoother mountain model
+
+- When you answer at the mountain model, the mountain opens up to show the rock inside. Drawing that inside could take up to about a sixtieth of a second, long enough for the picture to skip just as it opened.
+- Now the inside is drawn ahead, while the card waits for your answer and nothing on it moves, so the mountain opens smoothly. It looks exactly the same. And the What’s new card now keeps only the names of versions 1.235.0 and 1.235.1.
+
+## 1.237.0: Prime, square or neither?
+
+- A new numbers board stands near the house. A prime number has only two factors, 1 and itself. A square number is a whole number times itself. Other numbers, like 6 or 12, are neither.
+- Each day three of twelve cards come up, from a pair of socks and the days of a week to a chessboard, a century, a spider’s legs and a year’s months. Say which kind each number is, and watch its tiles laid out: in one long row, in a square, or in a rectangle.
 
 ## 1.236.1: Room for more tables
 

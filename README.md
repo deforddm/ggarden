@@ -4764,6 +4764,11 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Bigger single blocks (v1.239.1)** - the place value board's sign for
+  ones (`sign`, a single block) is drawn 14 px wide, not 9, and its key
+  icon 11 px, not 7, so it reads beside the hundreds square and the tens
+  rod. What's new keeps only the names of 1.237.0 and 1.237.1; their words
+  are in `HISTORY.md`.
 * **Hundreds, tens or ones? (v1.239)** - a place value board
   (`src/game/placevalue.js`, `GG.PlaceValue`, slot 166, all 8): twelve
   numbers from everyday things, three a day, each with one digit in gold

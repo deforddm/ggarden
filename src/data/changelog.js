@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.239.0';
+  GG.VERSION = '1.239.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.239.1', title: 'Bigger single blocks',
+      lines: [
+        'On the place value board, the sign for ones, a single block, was so small it was hard to see beside the hundred square and the ten rod. It is now bigger, on the board and in the key.',
+        'And the What’s new card now keeps only the names of versions 1.237.0 and 1.237.1.'
+      ]
+    },
     {
       v: '1.239.0', title: 'Hundreds, tens or ones?',
       lines: [
@@ -53,22 +60,10 @@
         'A new number line board stands near the house. Positive numbers are greater than zero. Negative numbers are less than zero, and have a minus sign in front, like -5. Zero is neither.',
         'Each day three of twelve cards come up, from the top of Mount Everest and a kite in the sky to a frosty night, a diver under the sea, a car park under the ground and the ground floor button in a lift. Say which kind each number is, and watch a gold marker slide up the number line, down it, or stay on zero.'
       ]
-    },
-    {
-      v: '1.237.1', title: 'A smoother mountain model',
-      lines: [
-        'When you answer at the mountain model, the mountain opens up to show the rock inside. Drawing that inside could take up to about a sixtieth of a second, long enough for the picture to skip just as it opened.',
-        'Now the inside is drawn ahead, while the card waits for your answer and nothing on it moves, so the mountain opens smoothly. It looks exactly the same. And the What’s new card now keeps only the names of versions 1.235.0 and 1.235.1.'
-      ]
-    },
-    {
-      v: '1.237.0', title: 'Prime, square or neither?',
-      lines: [
-        'A new numbers board stands near the house. A prime number has only two factors, 1 and itself. A square number is a whole number times itself. Other numbers, like 6 or 12, are neither.',
-        'Each day three of twelve cards come up, from a pair of socks and the days of a week to a chessboard, a century, a spider’s legs and a year’s months. Say which kind each number is, and watch its tiles laid out: in one long row, in a square, or in a rectangle.'
-      ]
     }
   ].concat([
+    '1.237.1 A smoother mountain model',
+    '1.237.0 Prime, square or neither?',
     '1.236.1 Room for more tables',
     '1.236.0 Certain, possible or impossible?',
     '1.235.1 A smoother title, part two',

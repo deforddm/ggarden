@@ -188,7 +188,7 @@
   function sign(c, k, x, y, col) {
     if (k === 'hund') block(c, k, x, y, 24, col);
     else if (k === 'tens') block(c, k, x, y, 30, col);
-    else block(c, k, x, y, 90, col);
+    else block(c, k, x, y, 140, col);
   }
   function board(c, C, e, t) {
     GG.dr.signs(c, PV, 'screen-placevalue', BG, 0.6, function (e2) {
@@ -227,7 +227,7 @@
   /* the key at the side: the three blocks */
   function icon(c, id, x, y) {
     rect(c, BG, x - 16, y - 16, 32, 32);
-    if (id === 'hund') block(c, id, x, y, 22); else if (id === 'tens') block(c, id, x, y, 26); else block(c, id, x, y, 70);
+    if (id === 'hund') block(c, id, x, y, 22); else if (id === 'tens') block(c, id, x, y, 26); else block(c, id, x, y, 110);
   }
   var effect = GG.dr.keyFx('Hundreds, tens or ones', KINDS, icon);
 
