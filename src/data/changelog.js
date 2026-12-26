@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.241.1';
+  GG.VERSION = '1.242.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.242.0', title: 'Refracting, reflecting or radio telescope?',
+      lines: [
+        'A new observatory board stands near the house. Telescopes gather light from far away in different ways: a refracting telescope bends it with lenses, a reflecting telescope bounces it off curved mirrors, and a radio telescope gathers radio waves with a dish.',
+        'Each day three of twelve cards come up, from Galileo’s telescope and the great Yerkes lens to the Hubble and James Webb space telescopes and the radio dishes of the Very Large Array. Say which kind each one is, and watch gold lines show how it gathers.'
+      ]
+    },
     {
       v: '1.241.1', title: 'Quicker looks near the house',
       lines: [

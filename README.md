@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Refracting, reflecting or radio telescope? (v1.242)** - an observatory
+  board (`src/game/telescopes.js`, `GG.Telescopes`, slot 169, all 8):
+  twelve real telescopes, three a day, and she says whether each gathers
+  its light with lenses, with curved mirrors or gathers radio waves with a
+  dish. Then gold lines bend through a lens to a point, bounce off a
+  curved mirror back to a point, or come down as radio waves and bounce off
+  a dish up to its receiver. From NASA Space Place, NASA Science
+  (Telescopes 101, Webb's mirrors), NASA Goddard's history of the
+  telescope and NRAO. Its facts are in the notebook under Space.
 * **Quicker looks near the house (v1.241.1)** - `GG.warmLate`'s list for
   the older tables (`LATE[2]`, `src/core/util.js`) now works out the
   answers for the ring from 1100 px out (`outer`), not just its layout,
