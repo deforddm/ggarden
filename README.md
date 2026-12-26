@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Orbiter, lander or rover? (v1.240)** - a space mission board
+  (`src/game/spacecraft.js`, `GG.Spacecraft`, slot 167, all 8): twelve
+  real spacecraft, three a day (each card's `body`, the planet or moon in
+  its picture), and she says whether each was an orbiter, a lander or a
+  rover. Then a little gold spacecraft circles a planet, comes down and
+  stays put, or comes down and drives off leaving tracks. From NASA's
+  Basics of Space Flight, Chapter 9 (Spacecraft Classification). Its facts
+  are in the notebook under Space.
 * **Bigger single blocks (v1.239.1)** - the place value board's sign for
   ones (`sign`, a single block) is drawn 14 px wide, not 9, and its key
   icon 11 px, not 7, so it reads beside the hundreds square and the tens

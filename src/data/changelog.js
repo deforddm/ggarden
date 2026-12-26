@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.239.1';
+  GG.VERSION = '1.240.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.240.0', title: 'Orbiter, lander or rover?',
+      lines: [
+        'A new space mission board stands near the house. Real spacecraft explore in different ways: an orbiter goes round and round a planet, a lander comes down onto the surface and stays put, and a rover drives about on it.',
+        'Each day three of twelve cards come up, from Galileo at Jupiter and Cassini at Saturn to the Viking landers, Surveyor on the Moon, and the rovers Sojourner, Spirit, Opportunity and Curiosity on Mars. Say which kind each one was, and watch a little gold spacecraft show how it worked.'
+      ]
+    },
     {
       v: '1.239.1', title: 'Bigger single blocks',
       lines: [
