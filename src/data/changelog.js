@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.263.1';
+  GG.VERSION = '1.264.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.264.0', title: 'Jupiter, Saturn or Uranus?',
+      lines: [
+        'A new moon board stands in the meadow, north of the house, not far away. The giant planets have many moons, and each moon is a world of its own.',
+        'Each day it has three cards out of twelve, like Io, the most volcanic world in the solar system, Titan, with its lakes of liquid methane, or Umbriel, the darkest of Uranus’s big moons. Say whose moon each one is.',
+        'Then watch: a gold planet comes out in the middle of the board, banded Jupiter, ringed Saturn or Uranus on its side, with the little moon going round it. There is a question about moons each day too.'
+      ]
+    },
     {
       v: '1.263.1', title: 'Fairer questions',
       lines: [

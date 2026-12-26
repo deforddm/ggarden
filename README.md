@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Jupiter, Saturn or Uranus? (v1.264)** - a moon board
+  (`src/game/giantmoons.js`, `GG.GiantMoons`, key `giantmoons`, letters
+  `gm`), in the Space topic of the notebook; it stands at -440,-1320, in
+  the meadow north of the house. Twelve cards, four of each kind: Io,
+  Europa, Ganymede and Callisto for Jupiter; Titan, Enceladus, Mimas and
+  Iapetus for Saturn; Titania, Miranda, Ariel and Umbriel for Uranus. No
+  count of moons is given, as the counts keep changing. The board: a gold
+  planet comes out in the middle, banded Jupiter, ringed Saturn or Uranus
+  on its side, with a little moon going round it. Facts from The Planetary
+  Society (Jupiter's Galilean moons) and NASA Science (Saturn's and
+  Uranus's moons).
 * **Fairer questions (v1.263.1)** - the daily questions of every table
   were checked for how often the right answer is also strictly the longest
   of its options (it can then be guessed by its length; the options are
