@@ -189,6 +189,8 @@
     rect(c, '#c8a070', 120, 250, 360, 18);
     rect(c, '#e8dcc0', 0, 268, CW, CH - 268);
   }
+  /* v1.256.1: the frosty lawn never changes, so the card paints it once
+     (for each screen sharpness) and copies it, not 110 blades each frame */
   function drawLawn(c, frost) {
     rect(c, frost ? '#c8d4e0' : '#a8d8f8', 0, 0, CW, 180);
     rect(c, frost ? '#9ab09a' : '#6aaa4a', 0, 180, CW, CH - 180);
@@ -223,7 +225,7 @@
       var E = ENDS[T.ans], S = { h: lerp(START.h, E.h, k), g: lerp(START.g, E.g, k), dr: lerp(START.dr, E.dr, k), n: lerp(START.n, E.n, k) };
       var px = 300, py = 262;
       if (T.scene === 'winter') {
-        drawLawn(c, true);
+        GG.dr.still(c, 'screen-plantneeds', 'lawn', 'frost', this._dpr || 1, 0, 0, CW, CH, function (e) { e.lineCap = 'round'; drawLawn(e, true); });
         /* a ruler beside the grass: the same height all week */
         rect(c, '#f0d060', 380, 200, 18, 120);
         c.fillStyle = '#5a4a20'; for (i = 0; i < 12; i++) c.fillRect(380, 204 + i * 10, i % 5 ? 6 : 10, 1.5);
@@ -231,7 +233,7 @@
         for (i = 0; i < 16; i++) { sline(c, 220 + i * 10, 320, 222 + i * 10, 296); }
         c.fillStyle = 'rgba(255,255,255,0.7)'; for (i = 0; i < 30; i++) ell(c, 30 + (i * 97) % 540, 200 + (i * 53) % 180, 2, 2);
       } else if (T.scene === 'cold') {
-        drawLawn(c, true);
+        GG.dr.still(c, 'screen-plantneeds', 'lawn', 'frost', this._dpr || 1, 0, 0, CW, CH, function (e) { e.lineCap = 'round'; drawLawn(e, true); });
         rect(c, '#b8b0a8', 170, 300, 260, 40);
         drawPot(c, px, py); drawPlant(c, px, py - 6, S, false);
         c.fillStyle = 'rgba(255,255,255,0.75)'; for (i = 0; i < 24; i++) ell(c, 20 + (i * 113) % 560, 20 + (i * 71) % 200, 2.4, 2.4);

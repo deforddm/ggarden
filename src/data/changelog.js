@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.256.0';
+  GG.VERSION = '1.256.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.256.1', title: 'Quicker plant, rock, sock and bottle band tables',
+      lines: [
+        'Four of the older tables drew parts of their picture afresh every moment, though those parts never change: the frosty lawn behind the plant test with its 110 blades of grass, the rock on the rock shelf speck by speck, the striped sock on the sock walk, and the glass of each bottle in the bottle band.',
+        'Now each of those parts is painted once and copied, so the plant test takes about a third of the work to show, the rock shelf and the sock walk a tenth or less, and the bottle band a little over half.',
+        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.254.0 and 1.254.1.'
+      ]
+    },
     {
       v: '1.256.0', title: 'Rocky planet, gas giant or ice giant?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the top of a box, the rims round a tin, and the tip of a cone. Say which part each one is.',
         'Then watch a gold cube: its faces fill in one by one, its twelve edges light up one after another, or its eight corners pop out. There is a question about solid shapes each day too.'
       ]
-    },
-    {
-      v: '1.254.1', title: 'Quicker star colour cards',
-      lines: [
-        'The star colour board drew its night sky, star by star, every moment a card was open, and its cards of Orion and of many stars drew every glowing star again too, though they only change when the colours show. Now each is painted once and copied.',
-        'The card with forty stars on it takes about a seventh of the work it did, and every other star colour card about a third of it, or less.',
-        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.252.0 and 1.252.1.'
-      ]
-    },
-    {
-      v: '1.254.0', title: 'Metal, non-metal or metalloid?',
-      lines: [
-        'A new element board stands in the tundra, north-west of the house. The elements can be sorted into three kinds: metals, which are shiny, bend without breaking and carry heat and electricity well; non-metals, more than half of which are gases; and metalloids, which have some of each.',
-        'Each day it has three cards out of twelve, like copper drawn out into wire, a sparkling diamond, and the silicon in a computer chip. Say which kind each one is.',
-        'Then watch: a gold bar is drawn out into a long wire, gold bubbles of gas rise, or a gold spark crawls across a chip, glowing only dimly. There is a question about the elements each day too.'
-      ]
     }
   ].concat([
+    '1.254.1 Quicker star colour cards',
+    '1.254.0 Metal, non-metal or metalloid?',
     '1.253.1 Quicker leaves and prairie grass',
     '1.253.0 Turtle, squamate or crocodilian?',
     '1.252.1 Quicker keys for older tables',

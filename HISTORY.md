@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.254 brought, as the game's What's new card said it at the time. From 1.254 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.255 brought, as the game's What's new card said it at the time. From 1.255 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.254.1: Quicker star colour cards
+
+- The star colour board drew its night sky, star by star, every moment a card was open, and its cards of Orion and of many stars drew every glowing star again too, though they only change when the colours show. Now each is painted once and copied.
+- The card with forty stars on it takes about a seventh of the work it did, and every other star colour card about a third of it, or less.
+- Everything looks just the same, and the What’s new card keeps only the names of versions 1.252.0 and 1.252.1.
+
+## 1.254.0: Metal, non-metal or metalloid?
+
+- A new element board stands in the tundra, north-west of the house. The elements can be sorted into three kinds: metals, which are shiny, bend without breaking and carry heat and electricity well; non-metals, more than half of which are gases; and metalloids, which have some of each.
+- Each day it has three cards out of twelve, like copper drawn out into wire, a sparkling diamond, and the silicon in a computer chip. Say which kind each one is.
+- Then watch: a gold bar is drawn out into a long wire, gold bubbles of gas rise, or a gold spark crawls across a chip, glowing only dimly. There is a question about the elements each day too.
 
 ## 1.253.1: Quicker leaves and prairie grass
 

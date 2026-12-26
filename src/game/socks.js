@@ -187,6 +187,11 @@
     c.restore();
   }
   GG.drawSockSeed = drawSeed;
+  /* v1.256.1: the sock never changes, so it is painted once for each place
+     it hangs and copied, not stripe by stripe each frame */
+  function sockStill(c, d, x, y, w, h) {
+    GG.dr.still(c, 'screen-socks', 'sock', String(x), d, x - 8, y - 8, w + 16, h + 16, function (e) { drawSock(e, x, y, w, h); });
+  }
 
   /* a woolly striped sock, toe to the right, filling w x h at x, y */
   function drawSock(c, x, y, w, h) {
@@ -583,7 +588,7 @@
       if (bd >= 0 && v.stage !== 'look') this.drawBag(c, 540, 40, bd);
       var SX = 40, SY = 46, SW = 230, SH = 240;
       if (v.stage === 'start' || v.stage === 'walking' || v.stage === 'partial' || v.stage === 'done') {
-        drawSock(c, SX + 40, SY, SW, SH);
+        sockStill(c, this._dpr || 1, SX + 40, SY, SW, SH);
         if (v.stage === 'partial') {
           var sp2 = sockSpots(SX + 40, SY, SW, SH);
           for (i = 0; i < W2.seeds.length; i++) { c.save(); c.translate(sp2[i].x, sp2[i].y); c.rotate((hz(i, 3, 91) - 0.5) * 1.2); drawSeed(c, W2.seeds[i], 0.34); c.restore(); }
@@ -594,7 +599,7 @@
         return;
       }
       /* the sock with its seeds, and the glass on the one she picked */
-      drawSock(c, SX, SY, SW, SH);
+      sockStill(c, this._dpr || 1, SX, SY, SW, SH);
       var spots = sockSpots(SX, SY, SW, SH);
       for (i = 0; i < W2.seeds.length; i++) {
         c.save(); c.translate(spots[i].x, spots[i].y); c.rotate((hz(i, 3, 91) - 0.5) * 1.2);

@@ -345,7 +345,9 @@
       c.fillStyle = '#d8c4a0'; for (i = 0; i < 6; i++) c.fillRect(0, 40 + i * 64, CW, 3);
       rect(c, '#7a9a6a', 332, 286, 252, 58);
       rect(c, '#6a8a5a', 332, 340, 252, 4);
-      rock(c, R.id, 458, 222, 214, 148);
+      /* v1.256.1: the rock on the shelf is painted once for each rock and
+         copied, not drawn speck by speck each frame */
+      GG.dr.still(c, 'screen-rocktypes', 'rock', R.id, this._dpr || 1, 330, 132, 256, 186, function (e) { rock(e, R.id, 458, 222, 214, 148); });
       rect(c, 'rgba(255,255,255,0.9)', 380, 356, 156, 30);
       c.fillStyle = '#3a3a28'; cfont(c, '800 18px Nunito, sans-serif');
       c.fillText(R.name, 458, 371, 148);

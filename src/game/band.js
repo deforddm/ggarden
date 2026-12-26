@@ -400,6 +400,7 @@
       var v = this.v, cv = GG.$('bb-stage');
       if (!v || !cv) return;
       var c = cv.getContext('2d'), dpr = this._dpr || 1, i, now = Date.now();
+      DPR = dpr;
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var night = GG.dr.night();
@@ -471,6 +472,18 @@
     c.lineTo(x + hw, foot - 8); c.quadraticCurveTo(x + hw, foot, x + hw - 8, foot); c.closePath();
   }
   /* one bottle: m water marks of water; age since it was played; the colour of its note */
+  var DPR = 1;
+  function drawGlass(c, x, foot) {
+    var inner = foot - 5, i;
+    bottlePath(c, x, foot);
+    c.fillStyle = 'rgba(225,242,250,0.28)'; c.fill();
+    nib(c, 'rgba(120,160,180,0.9)', 2.2); c.stroke();
+    nib(c, 'rgba(255,255,255,0.85)', 3.5);
+    sline(c, x - BW / 2 + 9, foot - 16, x - BW / 2 + 9, foot - BH + 70);
+    /* the water marks */
+    nib(c, 'rgba(70,100,120,0.35)', 1.2);
+    for (i = 1; i < MARKS; i++) { var my = inner - i * 15; sline(c, x + BW / 2 - 12, my, x + BW / 2 - 4, my); }
+  }
   function drawBottle(c, x, m, sel, age, col, mode, pourAge, pourDir) {
     var foot = SHELF, i;
     if (sel) { c.fillStyle = 'rgba(255,240,170,0.55)'; ell(c, x, foot - 70, 50, 92); }
@@ -503,15 +516,9 @@
       else { var drop = pourAge / 420; c.globalAlpha = 1 - drop; ell(c, x, foot - BH + 8 + drop * 20, 10, 5); c.globalAlpha = 1; }
     }
     c.restore();
-    /* the glass */
-    bottlePath(c, x, foot);
-    c.fillStyle = 'rgba(225,242,250,0.28)'; c.fill();
-    nib(c, 'rgba(120,160,180,0.9)', 2.2); c.stroke();
-    nib(c, 'rgba(255,255,255,0.85)', 3.5);
-    sline(c, x - BW / 2 + 9, foot - 16, x - BW / 2 + 9, foot - BH + 70);
-    /* the water marks */
-    nib(c, 'rgba(70,100,120,0.35)', 1.2);
-    for (i = 1; i < MARKS; i++) { var my = inner - i * 15; sline(c, x + BW / 2 - 12, my, x + BW / 2 - 4, my); }
+    /* the glass and its water marks never change, so each bottle's glass is
+       painted once and copied (v1.256.1) */
+    GG.dr.still(c, 'screen-band', 'g' + x, '', DPR, x - 40, foot - BH - 12, 80, BH + 24, function (e) { drawGlass(e, x, foot); });
     /* its number */
     cfont(c, '800 15px Nunito, sans-serif');
     c.fillStyle = '#fffaf0'; c.fillText(String(BXS.indexOf(x) + 1), x, foot + 8);

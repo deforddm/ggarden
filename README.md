@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker plant, rock, sock and bottle band tables (v1.256.1)** - four
+  older stations drew parts every frame that never change. The plant
+  test's frosty lawn (`drawLawn` in `src/game/plantneeds.js`) is painted
+  once with `GG.dr.still` (slot `lawn`, with round line caps, as the
+  stems left them); the rock shelf's rock (`rock` in
+  `src/game/rocktypes.js`) once for each rock (slot `rock`, key the
+  rock's id); the sock walk's sock (`sockStill` in `src/game/socks.js`)
+  once for each place it hangs; and each bottle band bottle's glass and
+  water marks (`drawGlass` in `src/game/band.js`) once for each bottle,
+  while the water, the rings of sound and the pouring stay live under
+  it. In the test copy, the plant test 2.2 down to 0.7 ms a frame, the
+  rock shelf 1.6 down to 0.1, the sock walk 1.3 down to 0.1, the bottle
+  band 2.0 down to 1.2. What's new keeps only the names of 1.254.0 and
+  1.254.1; their words are in `HISTORY.md`.
 * **Rocky planet, gas giant or ice giant? (v1.256)** - a planet board
   (`src/game/planetkinds.js`, `GG.PlanetKinds`, key `planetkinds`,
   letters `pk`), in the Space topic of the notebook; it stands at
