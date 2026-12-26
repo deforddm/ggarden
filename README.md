@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Every look a quick one (v1.242.1)** - `GG.warmLate` gives the older
+  tables' share (`which` 2, `src/core/util.js`) 1200 answers a moment
+  rather than 400, still stopping at its few ms, so the ring round the
+  house is answered by about the eighth table and `outer` by the cabbage
+  colour test, which no longer answers those spots in its own look. Every
+  answer, and so every place, is the same. What's new keeps only the
+  names of 1.240.0 and 1.240.1; their words are in `HISTORY.md`.
 * **Refracting, reflecting or radio telescope? (v1.242)** - an observatory
   board (`src/game/telescopes.js`, `GG.Telescopes`, slot 169, all 8):
   twelve real telescopes, three a day, and she says whether each gathers

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.242.0';
+  GG.VERSION = '1.242.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.242.1', title: 'Every look a quick one',
+      lines: [
+        'The cabbage colour test was the last table still working out spots round the house in its own moment as you came into the garden. The spots it needs are now worked out a little sooner, in moments with time to spare, so every table’s look is quick. Every table stands just where it did.',
+        'And the What’s new card now keeps only the names of versions 1.240.0 and 1.240.1.'
+      ]
+    },
     {
       v: '1.242.0', title: 'Refracting, reflecting or radio telescope?',
       lines: [
@@ -54,22 +61,10 @@
         'A new number pattern board stands near the house. Every number pattern follows a rule: some add the same number each time, some take away the same number each time, and some double.',
         'Each day three of twelve cards come up, from rows of tulips and the Mondays in a month to a rocket’s countdown, a folded sheet of paper and dividing cells. Say which rule each pattern follows, and watch its numbers rise as gold bars, with the next number at the end.'
       ]
-    },
-    {
-      v: '1.240.1', title: 'Quicker looks for far tables',
-      lines: [
-        'When you go into the garden, every table works out where it stands, one a moment. About thirty tables far from the house each worked out hundreds of far spots in their own moment, the slowest about 10 to 14 ms, long enough to make a picture late. Those spots are now worked out a little at a time in moments with time to spare, so every look is quick. Every table stands just where it did.',
-        'And the What’s new card now keeps only the names of versions 1.238.0 and 1.238.1.'
-      ]
-    },
-    {
-      v: '1.240.0', title: 'Orbiter, lander or rover?',
-      lines: [
-        'A new space mission board stands near the house. Real spacecraft explore in different ways: an orbiter goes round and round a planet, a lander comes down onto the surface and stays put, and a rover drives about on it.',
-        'Each day three of twelve cards come up, from Galileo at Jupiter and Cassini at Saturn to the Viking landers, Surveyor on the Moon, and the rovers Sojourner, Spirit, Opportunity and Curiosity on Mars. Say which kind each one was, and watch a little gold spacecraft show how it worked.'
-      ]
     }
   ].concat([
+    '1.240.1 Quicker looks for far tables',
+    '1.240.0 Orbiter, lander or rover?',
     '1.239.1 Bigger single blocks',
     '1.239.0 Hundreds, tens or ones?',
     '1.238.1 Smoother mountains and galaxies',

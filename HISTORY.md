@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.240 brought, as the game's What's new card said it at the time. From 1.240 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.241 brought, as the game's What's new card said it at the time. From 1.241 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.240.1: Quicker looks for far tables
+
+- When you go into the garden, every table works out where it stands, one a moment. About thirty tables far from the house each worked out hundreds of far spots in their own moment, the slowest about 10 to 14 ms, long enough to make a picture late. Those spots are now worked out a little at a time in moments with time to spare, so every look is quick. Every table stands just where it did.
+- And the What’s new card now keeps only the names of versions 1.238.0 and 1.238.1.
+
+## 1.240.0: Orbiter, lander or rover?
+
+- A new space mission board stands near the house. Real spacecraft explore in different ways: an orbiter goes round and round a planet, a lander comes down onto the surface and stays put, and a rover drives about on it.
+- Each day three of twelve cards come up, from Galileo at Jupiter and Cassini at Saturn to the Viking landers, Surveyor on the Moon, and the rovers Sojourner, Spirit, Opportunity and Curiosity on Mars. Say which kind each one was, and watch a little gold spacecraft show how it worked.
 
 ## 1.239.1: Bigger single blocks
 

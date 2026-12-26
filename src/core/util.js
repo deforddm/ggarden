@@ -546,7 +546,12 @@
      by the eighth table's turn, so there is time to spare for them */
   var LATE = { 1: { farW5b: 1, farW5c: 1, farW7b: 1, farW7c: 1, farW7d: 1 }, 2: { ring: 1, outer: 1 } }, LATE_ONLY = { farW5b: 1, farW5c: 1 };
   GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, 0); };
-  GG.warmLate = function (W, ms, which) { return warmRun(W, 400, ms, which || 1); };
+  /* v1.242.1: the older tables' share (which 2) is three times as many
+     answers a moment, still stopping once its few ms are up, so the ring
+     round the house is answered by about the eighth table's turn and the
+     ring beyond it by the cabbage test's, which then looks as quickly as
+     the rest */
+  GG.warmLate = function (W, ms, which) { return warmRun(W, which === 2 ? 1200 : 400, ms, which || 1); };
   function warmRun(W, n, ms, late) {
     var H = W && W.HOUSE;
     if (!H || !W.props) return false;
