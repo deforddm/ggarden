@@ -174,7 +174,7 @@
       C.d.forEach(function (n, b) { pip(c, 48 + (b % 3) * 62, 130 + Math.floor(b / 3) * 70, n); });
     } else if (id === 'colours') {
       C.d.forEach(function (k, b) {
-        var bx = 34 + b * 38; c.fillStyle = C.cats[k][1]; rect(c, '#c8ccd4', bx - 14, 150, 28, 46); rect(c, C.cats[k][1], bx - 14, 150, 28, 14); c.fillStyle = C.cats[k][1]; ell(c, bx, 150, 14, 5);
+        var bx = 38 + b * 36; c.fillStyle = C.cats[k][1]; rect(c, '#c8ccd4', bx - 14, 150, 28, 46); rect(c, C.cats[k][1], bx - 14, 150, 28, 14); c.fillStyle = C.cats[k][1]; ell(c, bx, 150, 14, 5);
         words(c, C.cats[k][0], bx, 220 + (b % 2) * 18, 15, '#2a2a3e');
       });
     } else {

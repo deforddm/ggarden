@@ -747,7 +747,7 @@
        before this pass 7 and never look here, so they stay just where they
        were */
     if (!found && all >= 8 && wide) {
-      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'], near8 = others.slice();
+      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'], near8 = others.slice(), near9 = null;
       for (var j8 = o0; j8 < o1; j8++) near8[j8] = [others[j8][0], others[j8][1], others[j8][2] * 0.75];
       for (var r8 = 0; r8 < R8.length && !found; r8++) {
         var nm8 = R8[r8], RG8 = ring7(nm8), L8 = KN[nm8] || (KN[nm8] = []), at8 = 'near8' + r8;
@@ -766,6 +766,33 @@
           if (un9) { found = { x: tx, y: ty }; under = un9; }
         }
         AT[at8] = found ? q8 - 1 : Math.max(q8, from(at8));
+        /* (v1.250.1) all 9: by the hundred and seventy-ninth table this pass
+           finds room only far out (the 180th would stand about 3,000 px from
+           the house, in the far tundra). So the newest tables, before moving
+           on to a farther ring, look at this one again, standing a little
+           closer still to the ones before them: 65 hundredths of the room
+           the others keep, 104 px, still more than two tables' fronts need
+           not to overlap. The tables before this pass 8 and never look here,
+           so they stay just where they were */
+        if (!found && all >= 9) {
+          if (!near9) { near9 = others.slice(); for (var j9 = o0; j9 < o1; j9++) near9[j9] = [others[j9][0], others[j9][1], others[j9][2] * 0.65]; }
+          var at9 = 'near9' + r8;
+          for (var q9 = from(at9); q9 < RG8.n && !found; q9++) {
+            var ux = H.x + RG8.dx[q9], uy = H.y + RG8.dy[q9];
+            if (L8[q9] === null) continue;
+            if (ux < 240 || uy < 240 || ux > W.W - 240 || uy > W.H - 240) { L8[q9] = null; continue; }
+            if (!GG.clearOf(near9, ux, uy)) continue;
+            var u9 = L8[q9];
+            if (u9 === undefined) {
+              var b9 = W.biomeAt(ux, uy);
+              u9 = sameAs7(KN, nm8, q9, b9);
+              if (u9 === undefined) u9 = still8(ux, uy, function () { return b9; });
+              L8[q9] = u9;
+            }
+            if (u9) { found = { x: ux, y: uy }; under = u9; }
+          }
+          AT[at9] = found ? q9 - 1 : Math.max(q9, from(at9));
+        }
       }
     }
     /* the ring round the house is full, so the table looks further out,

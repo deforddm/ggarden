@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.250.0';
+  GG.VERSION = '1.250.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.250.1', title: 'Room nearer the house',
+      lines: [
+        'The places near the house are filling up with tables. The next new table would have had to stand right out in the far tundra, a very long walk from the house.',
+        'Now a new table may stand a little closer to the tables already there, so the next one will find a place much nearer the house, and there is room for five more tables than before. Every table already in the garden stays just where it is.',
+        'The averages board’s colour cards keep their names inside the picture now, and the What’s new card keeps only the names of versions 1.248.0 and 1.248.1.'
+      ]
+    },
     {
       v: '1.250.0', title: 'Island, peninsula or isthmus?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the Pillars of Creation, the Sun one day, and a teaspoon that would weigh more than a pickup truck. Say whether each is a nebula, a red giant or a white dwarf.',
         'Then watch: gold knots in a cloud light up as new stars, a little yellow star swells into a big red one, or a red giant’s outer layers drift away as a gold ring, leaving a tiny white core. There is a question about the lives of stars each day too.'
       ]
-    },
-    {
-      v: '1.248.1', title: 'Quicker snow, moss and grass',
-      lines: [
-        'Timing every card in the garden, the slowest to draw were the wetland board’s moss cards, the rain and snow board’s snow cards and the biome board’s grassland cards.',
-        'The moss bed and the rainy bog are now painted once and copied, each snowflake is drawn once and copied as it falls, and each tuft of grass is drawn in one go. Those cards now take between a third and a seventh of the time to draw, and look the same.',
-        'The water board’s key now has room for Lakes and rivers, and the What’s new card keeps only the names of versions 1.246.0 and 1.246.1.'
-      ]
-    },
-    {
-      v: '1.248.0', title: 'Radius, diameter or circumference?',
-      lines: [
-        'There is a new table to find: a circle board. Every point on a circle is the same distance from its centre. The radius goes from the centre to the edge, the diameter goes right across through the centre, and the circumference goes all the way round.',
-        'Each day three of twelve cards come up, from how far a sprinkler’s water reaches and the distance across a coin to the trim round a rug. Say which one each is measuring, and watch a gold line sweep round from the centre, turn across the circle, or run all the way round it. And there is a question about circles each day after the three.',
-        'Its facts go into your notebook, under Shapes and numbers.'
-      ]
     }
   ].concat([
+    '1.248.1 Quicker snow, moss and grass',
+    '1.248.0 Radius, diameter or circumference?',
     '1.247.1 Card names that fit',
     '1.247.0 Gastropod, bivalve or cephalopod?',
     '1.246.1 Key clues that fit',

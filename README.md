@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Room nearer the house (v1.250.1)** - `GG.tableSpot` gains pass 9:
+  a table whose spot says all 9 (none yet: the next new table will),
+  having found no room in one of pass 8's six rings (`farW7a` to
+  `farW7f`, at three quarters of the room kept from the tables before
+  it), looks at that same ring again at 65 hundredths of the room (104
+  px, more than the 100 px two tables' fronts need not to overlap)
+  before moving on to the next ring, with its own place to start from
+  (`near9` + ring). Tables saying 8 or less never look there, so every
+  place is the same (the spots check unchanged). With all 9 the next
+  table finds room at -600,-1420 from the house (a meadow) instead of
+  2460,300 (the 180th would have stood at -2180,-2040 in the far tundra),
+  and the first fallback moves from the 191st table to the 196th. The
+  averages board's colour cards stand at 38 + 36 px a cup (was 34 + 38),
+  so the first and last names keep inside the picture. What's new keeps
+  only the names of 1.248.0 and 1.248.1; their words are in `HISTORY.md`.
 * **Island, peninsula or isthmus? (v1.250)** - a map board
   (`src/game/landshapes.js`, `GG.LandShapes`, key `landshapes`, letters
   `lm`), east of the house, in the Rocks and the land topic. Twelve cards,

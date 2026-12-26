@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.248 brought, as the game's What's new card said it at the time. From 1.248 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.249 brought, as the game's What's new card said it at the time. From 1.249 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.248.1: Quicker snow, moss and grass
+
+- Timing every card in the garden, the slowest to draw were the wetland board’s moss cards, the rain and snow board’s snow cards and the biome board’s grassland cards.
+- The moss bed and the rainy bog are now painted once and copied, each snowflake is drawn once and copied as it falls, and each tuft of grass is drawn in one go. Those cards now take between a third and a seventh of the time to draw, and look the same.
+- The water board’s key now has room for Lakes and rivers, and the What’s new card keeps only the names of versions 1.246.0 and 1.246.1.
+
+## 1.248.0: Radius, diameter or circumference?
+
+- There is a new table to find: a circle board. Every point on a circle is the same distance from its centre. The radius goes from the centre to the edge, the diameter goes right across through the centre, and the circumference goes all the way round.
+- Each day three of twelve cards come up, from how far a sprinkler’s water reaches and the distance across a coin to the trim round a rug. Say which one each is measuring, and watch a gold line sweep round from the centre, turn across the circle, or run all the way round it. And there is a question about circles each day after the three.
+- Its facts go into your notebook, under Shapes and numbers.
 
 ## 1.247.1: Card names that fit
 
