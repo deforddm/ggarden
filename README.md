@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Lake, bay or strait? (v1.258)** - a water map board
+  (`src/game/watershapes.js`, `GG.WaterShapes`, key `watershapes`,
+  letters `ws`), in the Rivers and oceans topic of the notebook; it stands
+  at 3020,400, in the rainforest east of the house. Twelve cards, four of
+  each kind: deep in Russia, called a sea, in a volcano and a river's old
+  bend for lakes; the biggest one, a drowned river, Rio's harbour and
+  opens onto a lake for bays; the only way in, Europe and Asia, round the
+  south and The Narrows for straits. The board: gold ripples spread across
+  a lake, gold waves roll into a bay from its open side, or a gold boat
+  sails through a strait. Facts from National Geographic Education's
+  encyclopedic entries for lake, bay and strait.
 * **Quicker card names (v1.257.1)** - `GG.dr.cardLabel`,
   `GG.dr.resultBar` and `GG.dr.topCards` (`src/core/util.js`), which
   every card table uses, now paint their words once with `GG.dr.still`

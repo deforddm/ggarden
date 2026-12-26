@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.257.1';
+  GG.VERSION = '1.258.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.258.0', title: 'Lake, bay or strait?',
+      lines: [
+        'A new water map board stands in the rainforest, east of the house. It is the water side of the island board: a lake has land all the way round it, a bay is partly ringed by land, and a strait is a narrow water joining two bigger ones.',
+        'Each day it has three cards out of twelve, like the deepest lake in the world, the drowned mouth of a river, and the only way into the Mediterranean. Say which kind of water each one is.',
+        'Then watch: gold ripples spread across a lake, gold waves roll into a bay from its open side, or a gold boat sails through a strait from one sea to the other. There is a question about lakes, bays and straits each day too.'
+      ]
+    },
     {
       v: '1.257.1', title: 'Quicker card names',
       lines: [
