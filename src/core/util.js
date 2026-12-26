@@ -747,7 +747,7 @@
        before this pass 7 and never look here, so they stay just where they
        were */
     if (!found && all >= 8 && wide) {
-      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'], near8 = others.slice(), near9 = null;
+      var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'], near8 = others.slice(), near9 = null, near10 = null;
       for (var j8 = o0; j8 < o1; j8++) near8[j8] = [others[j8][0], others[j8][1], others[j8][2] * 0.75];
       for (var r8 = 0; r8 < R8.length && !found; r8++) {
         var nm8 = R8[r8], RG8 = ring7(nm8), L8 = KN[nm8] || (KN[nm8] = []), at8 = 'near8' + r8;
@@ -792,6 +792,33 @@
             if (u9) { found = { x: ux, y: uy }; under = u9; }
           }
           AT[at9] = found ? q9 - 1 : Math.max(q9, from(at9));
+        }
+        /* (v1.261.1) all 10: by the hundred and ninety-sixth table pass 9
+           has no room left at all, as the world runs out about 3,900 px
+           west of the house. So the newest tables, before moving on to a
+           farther ring, look at this one once more, standing a little closer
+           still to the ones before them: 55 hundredths of the room the
+           others keep, 88 px, which still leaves a gap of more than 30 px
+           between two tables' fronts. The tables before this pass 9 and
+           never look here, so they stay just where they were */
+        if (!found && all >= 10) {
+          if (!near10) { near10 = others.slice(); for (var j10 = o0; j10 < o1; j10++) near10[j10] = [others[j10][0], others[j10][1], others[j10][2] * 0.55]; }
+          var at10 = 'near10' + r8;
+          for (var q10 = from(at10); q10 < RG8.n && !found; q10++) {
+            var vx10 = H.x + RG8.dx[q10], vy10 = H.y + RG8.dy[q10];
+            if (L8[q10] === null) continue;
+            if (vx10 < 240 || vy10 < 240 || vx10 > W.W - 240 || vy10 > W.H - 240) { L8[q10] = null; continue; }
+            if (!GG.clearOf(near10, vx10, vy10)) continue;
+            var u10 = L8[q10];
+            if (u10 === undefined) {
+              var b10 = W.biomeAt(vx10, vy10);
+              u10 = sameAs7(KN, nm8, q10, b10);
+              if (u10 === undefined) u10 = still8(vx10, vy10, function () { return b10; });
+              L8[q10] = u10;
+            }
+            if (u10) { found = { x: vx10, y: vy10 }; under = u10; }
+          }
+          AT[at10] = found ? q10 - 1 : Math.max(q10, from(at10));
         }
       }
     }

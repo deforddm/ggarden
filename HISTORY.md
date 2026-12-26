@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.259 brought, as the game's What's new card said it at the time. From 1.259 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.260 brought, as the game's What's new card said it at the time. From 1.260 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.259.1: Facts that stay true, part two
+
+- Five older facts had gone out of date, or said more than their sources show, and now say only what stays true.
+- Washington now grows more Gala apples than Red Delicious, so the Red Delicious card says it was the biggest crop for many years, and the Gala card tells where the Gala first came from. The cherry and apple tree cards no longer give an amount for one year, and the tulip card no longer calls its festival the biggest.
+- The What’s new card keeps only the names of versions 1.257.0 and 1.257.1.
+
+## 1.259.0: Nucleus, coma or tail?
+
+- A new comet board stands in the tundra, north-west of the house. A comet has three parts: the nucleus, its solid, frozen core; the coma, a fuzzy cloud of gas and dust round it; and the tails, which stream away from the Sun.
+- Each day it has three cards out of twelve, like a core usually less than 16 kilometres across, a cloud that can grow bigger than planets, and two tails, one white and one blue. Say which part each one is about.
+- Then watch: a gold frozen core turns slowly, a gold fuzzy cloud swells round the core, or a gold comet’s tail streams away from a little Sun. There is a question about comets each day too.
 
 ## 1.258.1: Words that stand out
 

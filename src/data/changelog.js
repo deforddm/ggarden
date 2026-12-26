@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.261.0';
+  GG.VERSION = '1.261.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.261.1', title: 'Room for more tables',
+      lines: [
+        'The garden was filling up with tables: after six more, there would have been no place left for a new one, as the world ends not far west of the furthest tables.',
+        'Now a new table may stand a little closer still to the tables already there, so the next ones will find places much nearer the house again, and there is room for about 33 more. Every table already in the garden stays just where it is.',
+        'The What’s new card keeps only the names of versions 1.259.0 and 1.259.1.'
+      ]
+    },
     {
       v: '1.261.0', title: 'Seconds, minutes or hours?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the quickest sunsets on Earth, the Sun right overhead at the June solstice, and a line that moves about 15 metres further north every year. Say which line each one is about.',
         'Then watch: a gold Equator runs right round the turning globe, a gold sunbeam lands right overhead on one tropic and then the other, or a little gold Sun circles above the polar circle without setting. There is a question about the lines round the Earth each day too.'
       ]
-    },
-    {
-      v: '1.259.1', title: 'Facts that stay true, part two',
-      lines: [
-        'Five older facts had gone out of date, or said more than their sources show, and now say only what stays true.',
-        'Washington now grows more Gala apples than Red Delicious, so the Red Delicious card says it was the biggest crop for many years, and the Gala card tells where the Gala first came from. The cherry and apple tree cards no longer give an amount for one year, and the tulip card no longer calls its festival the biggest.',
-        'The What’s new card keeps only the names of versions 1.257.0 and 1.257.1.'
-      ]
-    },
-    {
-      v: '1.259.0', title: 'Nucleus, coma or tail?',
-      lines: [
-        'A new comet board stands in the tundra, north-west of the house. A comet has three parts: the nucleus, its solid, frozen core; the coma, a fuzzy cloud of gas and dust round it; and the tails, which stream away from the Sun.',
-        'Each day it has three cards out of twelve, like a core usually less than 16 kilometres across, a cloud that can grow bigger than planets, and two tails, one white and one blue. Say which part each one is about.',
-        'Then watch: a gold frozen core turns slowly, a gold fuzzy cloud swells round the core, or a gold comet’s tail streams away from a little Sun. There is a question about comets each day too.'
-      ]
     }
   ].concat([
+    '1.259.1 Facts that stay true, part two',
+    '1.259.0 Nucleus, coma or tail?',
     '1.258.1 Words that stand out',
     '1.258.0 Lake, bay or strait?',
     '1.257.1 Quicker card names',

@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Room for more tables (v1.261.1)** - after the 195th table pass 9 of
+  `GG.tableSpot` had no room left (the world ends about 3,900 px west of
+  the house), so pass 10 (`all` 10) looks at each of the six rings once
+  more before a farther one, keeping 55 hundredths of the room the older
+  tables keep (88 px): the 190th table finds a place about 1,200 px from
+  the house, and there is room for about 33 more. Tables that ask for pass 9
+  or less never look there, so every table stays where it was
+  (`tests22160/room10.js`). The one-file copy's limit in the checks goes
+  from 5.5 MB to 6 MB. What's new keeps only the names of 1.259.0 and
+  1.259.1; their words are in `HISTORY.md`.
 * **Seconds, minutes or hours? (v1.261)** - a clock board
   (`src/game/timeunits.js`, `GG.TimeUnits`, key `timeunits`, letters
   `tu`), in the Shapes and numbers topic of the notebook; it stands at
