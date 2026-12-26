@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Bacteria, virus or fungus? (v1.246)** - a microscope board
+  (`src/game/microbes.js`, `GG.Microbes`, slot 173, all 8): twelve things
+  that microbes do, three a day, and she says whether each is bacteria, a
+  virus or a fungus. Then a microscope's round view opens: gold bacteria
+  (balls, rods and spirals) drift by, little viruses gather on a big host
+  cell, or fungus threads branch out and a mushroom pushes up. From e-Bug's
+  KS2 Introduction to Microbes (UK Health Security Agency), the NHS pages
+  on athlete's foot and ringworm, and OpenStax Biology 2e (22.5). Its
+  facts are in the notebook under Your body.
 * **Smoother soil and bracken (v1.245.1)** - timing every card's last
   frame (each card drawn 20 times), the slowest were the soil layers model (about 2 to 2.7 ms, `grains` filling
   up to 160 specks one at a time every frame) and the plant sorting

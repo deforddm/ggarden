@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.245.1';
+  GG.VERSION = '1.246.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.246.0', title: 'Bacteria, virus or fungus?',
+      lines: [
+        'A new microscope board stands near the house. Microbes are living things too small to see without a microscope: fungi are the biggest of the three kinds, bacteria are smaller, and viruses are smallest of all. Some help us, and some make us ill.',
+        'Each day three of twelve cards come up, from spots on the skin and chickenpox to the bumps on pea roots, athlete’s foot and a mushroom on the lawn. Say which kind of microbe each one is, and look down the microscope at bacteria drifting by, viruses gathering on a cell, or fungus threads branching out.'
+      ]
+    },
     {
       v: '1.245.1', title: 'Smoother soil and bracken',
       lines: [
