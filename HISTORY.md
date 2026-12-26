@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.257 brought, as the game's What's new card said it at the time. From 1.257 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.258 brought, as the game's What's new card said it at the time. From 1.258 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.257.1: Quicker card names
+
+- On every table’s card, the name under the picture, today’s three cards along the top and the answer bar were written out letter by letter every moment the card was moving, though they only change when she answers or a new card comes up.
+- Now each of them is painted once for how it looks and copied, so a moving card has fewer words to write each moment.
+- Everything looks just the same, and the What’s new card keeps only the names of versions 1.255.0 and 1.255.1.
+
+## 1.257.0: Proton, neutron or electron?
+
+- A new atom board stands in the desert, west of the house. Every atom is made of three kinds of particle: protons with a positive charge and neutrons with none, packed into the tiny nucleus, and electrons with a negative charge moving round it.
+- Each day it has three cards out of twelve, like the six that make an atom carbon, the 1,800 it takes to match a proton, and electricity moving from atom to atom. Say which particle each one is about.
+- Then watch: the gold protons in a nucleus glow and show their plus signs, the plain gold neutrons beside them glow, or a gold electron runs round and round the nucleus. There is a question about atoms each day too.
 
 ## 1.256.1: Quicker plant, rock, sock and bottle band tables
 

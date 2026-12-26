@@ -33,7 +33,11 @@
       care: 'Give it a wash and eat the whole thing. The pips are the only bit to leave.',
       facts: [
         'Gala is the first really good eating apple of the year, and it is golden orange with red stripes running down it.',
-        'Gala is Washington’s second biggest apple crop, after Red Delicious.',
+        /* v1.259.1: was "Washington's second biggest apple crop, after Red
+           Delicious", which is no longer so (the Gala now comes first);
+           this one stays true. Washington State University Tree Fruit,
+           Gala: from New Zealand, Kidd's Orange Red x Golden Delicious */
+        'Gala first came from New Zealand. Its parents were two other apples, Kidd’s Orange Red and Golden Delicious.',
         'An apple tree cannot make apples from its own pollen. It needs a different kind of apple tree nearby, and a bee to carry the pollen across.'
       ]
     },
@@ -45,7 +49,12 @@
       care: 'Wash it first. Apple pips are best left in the core, not chewed.',
       facts: [
         'You can tell a Red Delicious upside down: it has five little points around the bottom, like a crown.',
-        'It is still the apple Washington grows most of — about a third of the whole state’s crop — even though newer apples get more attention.',
+        /* v1.259.1: was "still the apple Washington grows most of, about a
+           third of the crop". The USDA's Economic Research Service had it
+           first in 2018/19 (a quarter of the crop); the Washington State
+           Tree Fruit Association's 2024 forecast had Gala at 19% and Red
+           Delicious at 13% (The Columbian, Aug 13 2024) */
+        'For many years it was the apple Washington grew most of. Now newer apples, like the Gala, are grown more.',
         'Every Red Delicious in the world comes from one single tree that grew by accident on a farm in Iowa in the 1870s. All the rest are cuttings of it.'
       ]
     },
@@ -69,7 +78,9 @@
       care: 'The red part is lovely. The stone in the middle is not food — eat around it and spit it out.',
       facts: [
         'Cherries hang in pairs off one long stem, which is why you so often pick two at a time.',
-        'Washington grows about a hundred and forty-five thousand tonnes of sweet cherries a year, more than anywhere else in the country.',
+        /* v1.259.1: without the tonnes a year, which change every year;
+           USDA NASS calls Washington the largest producing state */
+        'Washington grows more sweet cherries than any other state.',
         'The pale yellow and pink ones, called Rainier cherries, were bred at a research station in Prosser, Washington.'
       ]
     },

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.259.0';
+  GG.VERSION = '1.259.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.259.1', title: 'Facts that stay true, part two',
+      lines: [
+        'Five older facts had gone out of date, or said more than their sources show, and now say only what stays true.',
+        'Washington now grows more Gala apples than Red Delicious, so the Red Delicious card says it was the biggest crop for many years, and the Gala card tells where the Gala first came from. The cherry and apple tree cards no longer give an amount for one year, and the tulip card no longer calls its festival the biggest.',
+        'The What’s new card keeps only the names of versions 1.257.0 and 1.257.1.'
+      ]
+    },
     {
       v: '1.259.0', title: 'Nucleus, coma or tail?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the deepest lake in the world, the drowned mouth of a river, and the only way into the Mediterranean. Say which kind of water each one is.',
         'Then watch: gold ripples spread across a lake, gold waves roll into a bay from its open side, or a gold boat sails through a strait from one sea to the other. There is a question about lakes, bays and straits each day too.'
       ]
-    },
-    {
-      v: '1.257.1', title: 'Quicker card names',
-      lines: [
-        'On every table’s card, the name under the picture, today’s three cards along the top and the answer bar were written out letter by letter every moment the card was moving, though they only change when she answers or a new card comes up.',
-        'Now each of them is painted once for how it looks and copied, so a moving card has fewer words to write each moment.',
-        'Everything looks just the same, and the What’s new card keeps only the names of versions 1.255.0 and 1.255.1.'
-      ]
-    },
-    {
-      v: '1.257.0', title: 'Proton, neutron or electron?',
-      lines: [
-        'A new atom board stands in the desert, west of the house. Every atom is made of three kinds of particle: protons with a positive charge and neutrons with none, packed into the tiny nucleus, and electrons with a negative charge moving round it.',
-        'Each day it has three cards out of twelve, like the six that make an atom carbon, the 1,800 it takes to match a proton, and electricity moving from atom to atom. Say which particle each one is about.',
-        'Then watch: the gold protons in a nucleus glow and show their plus signs, the plain gold neutrons beside them glow, or a gold electron runs round and round the nucleus. There is a question about atoms each day too.'
-      ]
     }
   ].concat([
+    '1.257.1 Quicker card names',
+    '1.257.0 Proton, neutron or electron?',
     '1.256.1 Quicker plant, rock, sock and bottle band tables',
     '1.256.0 Rocky planet, gas giant or ice giant?',
     '1.255.1 Quicker squirrel, beak and bottle games',

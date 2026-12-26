@@ -400,7 +400,11 @@
       eat: 'never',
       care: 'A flower for looking at, not eating. Wash your hands after. Tulips are poisonous to dogs and cats.',
       facts: [
-        'Every April the Skagit Valley in Washington blooms with millions and millions of tulips. It is the biggest tulip festival in North America.',
+        /* v1.259.1: the festival calls itself the largest in North
+           America, but Ottawa's tulip festival makes a bigger claim, so the
+           game says only what the festival's own page shows: tens of
+           millions of tulips, all through April (tulipfestival.org) */
+        'Every April the Skagit Valley in Washington blooms with tens of millions of tulips, and its tulip festival lasts the whole month.',
         'Cut tulips keep on growing in a vase, sometimes an inch in a day!',
         'They bend towards the brightest light in the room.'
       ]

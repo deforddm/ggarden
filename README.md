@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Facts that stay true, part two (v1.259.1)** - five older facts said
+  something that changes from year to year, or more than their sources
+  show: Gala as Washington's second biggest apple after Red Delicious and
+  Red Delicious as still the biggest (the Washington State Tree Fruit
+  Association's 2024 forecast had Gala at 19% and Red Delicious at 13%), a
+  yearly tonnage of Washington's sweet cherries, "60 out of every 100"
+  apples in the USA, and the Skagit Valley's as the biggest tulip festival
+  in North America. Each now says only what stays true (`src/data/fruit.js`,
+  `src/data/leaves.js`, `src/data/pickables.js`; sources in a note beside
+  each). What's new keeps only the names of 1.257.0 and 1.257.1; their words
+  are in `HISTORY.md`.
 * **Nucleus, coma or tail? (v1.259)** - a comet board
   (`src/game/cometparts.js`, `GG.CometParts`, key `cometparts`, letters
   `cx`), in the Space topic of the notebook; it stands at -2860,-1760, in

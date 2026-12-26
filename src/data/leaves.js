@@ -160,7 +160,9 @@
       down: ['apples!', 'Fallen apples! And in spring, white and pink flowers with 5 petals.'],
       tell: 'An oval, toothed leaf that is fuzzy underneath, and apples on the ground.',
       facts: [
-        'Washington grows more apples than any other state: 60 out of every 100 apples grown in the USA!',
+        /* v1.259.1: not "60 out of every 100", which changes every year;
+           the USDA's Economic Research Service says about two-thirds */
+        'Washington grows more apples than any other state: more than half of all the apples grown in the USA!',
         'Apple flowers have 5 petals, white to pink, in spring.',
         'Apples are in the rose family, and so are cherries.'
       ],
