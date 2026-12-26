@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.266.0';
+  GG.VERSION = '1.266.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.266.1', title: 'Facts that agree',
+      lines: [
+        'Some things are named at more than one place in the garden, like Mount Everest, the Mariana Trench and the Moon. Every number given for them was checked against the others, and they all agree.',
+        'The box where you type a name now tells a screen reader what to type.',
+        'The What’s new card keeps only the names of versions 1.264.0 and 1.264.1.'
+      ]
+    },
     {
       v: '1.266.0', title: 'Stalactite, stalagmite or column?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a landing pad for a bee, the anther that makes the pollen, or the sticky stigma that catches it. Say which part of the flower each card is about.',
         'Then watch: that part of the cut-open flower glows gold, while specks of pollen float off the stamens, or a seed swells in the ovary. There is a question about flowers each day too.'
       ]
-    },
-    {
-      v: '1.264.1', title: 'Facts that stay true, part four',
-      lines: [
-        'The Curiosity card on the spacecraft board said that Curiosity drives across Mars, which will stop being true one day. Now it says that Curiosity touched down on Mars in 2012 to drive across it.',
-        'Every card was checked to make sure the answer it gives is its own kind, and every daily question to make sure its answer matches what it explains, and all were right.',
-        'The What’s new card keeps only the names of versions 1.262.0 and 1.262.1.'
-      ]
-    },
-    {
-      v: '1.264.0', title: 'Jupiter, Saturn or Uranus?',
-      lines: [
-        'A new moon board stands in the meadow, north of the house, not far away. The giant planets have many moons, and each moon is a world of its own.',
-        'Each day it has three cards out of twelve, like Io, the most volcanic world in the solar system, Titan, with its lakes of liquid methane, or Umbriel, the darkest of Uranus’s big moons. Say whose moon each one is.',
-        'Then watch: a gold planet comes out in the middle of the board, banded Jupiter, ringed Saturn or Uranus on its side, with the little moon going round it. There is a question about moons each day too.'
-      ]
     }
   ].concat([
+    '1.264.1 Facts that stay true, part four',
+    '1.264.0 Jupiter, Saturn or Uranus?',
     '1.263.1 Fairer questions',
     '1.263.0 Plankton, nekton or benthos?',
     '1.262.1 A look round by night',

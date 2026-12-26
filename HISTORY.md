@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.264 brought, as the game's What's new card said it at the time. From 1.264 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.265 brought, as the game's What's new card said it at the time. From 1.265 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.264.1: Facts that stay true, part four
+
+- The Curiosity card on the spacecraft board said that Curiosity drives across Mars, which will stop being true one day. Now it says that Curiosity touched down on Mars in 2012 to drive across it.
+- Every card was checked to make sure the answer it gives is its own kind, and every daily question to make sure its answer matches what it explains, and all were right.
+- The What’s new card keeps only the names of versions 1.262.0 and 1.262.1.
+
+## 1.264.0: Jupiter, Saturn or Uranus?
+
+- A new moon board stands in the meadow, north of the house, not far away. The giant planets have many moons, and each moon is a world of its own.
+- Each day it has three cards out of twelve, like Io, the most volcanic world in the solar system, Titan, with its lakes of liquid methane, or Umbriel, the darkest of Uranus’s big moons. Say whose moon each one is.
+- Then watch: a gold planet comes out in the middle of the board, banded Jupiter, ringed Saturn or Uranus on its side, with the little moon going round it. There is a question about moons each day too.
 
 ## 1.263.1: Fairer questions
 

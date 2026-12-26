@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Facts that agree (v1.266.1)** - a check over every table's cards,
+  daily questions and notebook facts for a named thing (a capitalised
+  name) given a number with a unit in two or more tables: 29 such names
+  (Mount Everest at 8,848 m and "more than 8,700 m", the Mariana Trench at
+  10,994 m and "nearly 11,000 m", the Moon's 28 and 29.5 days, which are
+  its trip round the Earth and its phases, the Arctic Circle, the
+  Tropics, Jupiter, Neptune, Tycho and others), and every one agrees. The
+  ask card's name box (`ask-input`, in `index.html`) has
+  `aria-labelledby` pointing at its question, so a screen reader says what
+  to type; every other button and box in the game already had a name.
+  What's new keeps only the names of 1.264.0 and 1.264.1; their words are
+  in `HISTORY.md`.
 * **Stalactite, stalagmite or column? (v1.266)** - a cave board
   (`src/game/cavedrips.js`, `GG.CaveDrips`, key `cavedrips`, letters
   `cq`), in the Rocks and the land topic of the notebook; it stands at
