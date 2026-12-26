@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Infrared, visible light or ultraviolet? (v1.244)** - a light wave board
+  (`src/game/spectrum.js`, `GG.Spectrum`, slot 171, all 8): twelve things
+  made by light, three a day, and she says whether each is infrared,
+  visible light or ultraviolet. Then a gold marker slides along a band of
+  light (infrared, the rainbow, ultraviolet) to its part, and a gold wave
+  runs across the board, long for infrared and short for ultraviolet.
+  From NASA Science's Tour of the Electromagnetic Spectrum (Infrared
+  Waves, Ultraviolet Waves and the booklet's visible light pages). Its
+  facts are in the notebook under Light and sound.
 * **Words that fit the picture (v1.243.1)** - the symmetry board's word
   for radial symmetry under the picture (`SAY.radial`,
   `src/game/symmetry.js`) is now `lines round a middle`, which fits inside

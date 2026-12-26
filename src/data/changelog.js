@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.243.1';
+  GG.VERSION = '1.244.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.244.0', title: 'Infrared, visible light or ultraviolet?',
+      lines: [
+        'A new light wave board stands near the house. Our eyes see only some of the light there is: visible light, the colours of the rainbow. Infrared, just past red, has longer waves, and we feel some of it as heat. Ultraviolet, just past violet, has shorter waves.',
+        'Each day three of twelve cards come up, from a TV remote and night-vision goggles to a rainbow, a red ladybird, sunburn and a bumblebee looking at a flower. Say which kind of light each one is, and watch a gold marker find it on the band of light and its wave run across the board.'
+      ]
+    },
     {
       v: '1.243.1', title: 'Words that fit the picture',
       lines: [
