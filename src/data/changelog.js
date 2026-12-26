@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.270.1';
+  GG.VERSION = '1.271.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.271.0', title: 'Cirque, horn or arête?',
+      lines: [
+        'A new mountain board stands near the house. High in the mountains, glaciers carve the rock into shapes: a cirque is a rounded hollow, a horn is a sharp, pointed peak, and an arête is a thin, jagged ridge between two glaciers.',
+        'Each day it has three cards out of twelve, like a hollow with a little lake in it, a peak shaped like a pyramid, or a ridge as jagged as a saw. Say which shape each card is about.',
+        'Then watch: that shape is drawn in gold on the mountains, with the ice that carved it moving down beside it. There is a question about glaciers each day too.'
+      ]
+    },
     {
       v: '1.270.1', title: 'Words that fit, part four',
       lines: [

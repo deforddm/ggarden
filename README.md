@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Cirque, horn or arête? (v1.271)** - a mountain board
+  (`src/game/icecarved.js`, `GG.IceCarved`, key `icecarved`, letters
+  `gq`), in the Rocks and the land topic of the notebook; it stands at
+  -1120,-140, in the meadow west of the house, placed by pass 11. Twelve
+  cards, four of each: a round, steep-sided hollow, ice digging into the
+  bedrock, a tarn inside and Piegan Glacier still in one for the cirque;
+  three or more glaciers round one peak, a pyramid shape with flat faces,
+  Reynolds Mountain and Flinsch Peak for the horn; a ridge between two
+  glaciers, saw blades, the Garden Wall and the dips called cols for the
+  arête. The board: mountains with a cirque at the left, a horn in the
+  middle and a jagged ridge at the right; the one the card is about is
+  drawn in gold, with ice moving down beside it. The glacier board (kinds
+  of glacier) and the weathering board (a U-shaped valley) had none of
+  these names. Facts from the National Park Service: Glacier National
+  Park, "Glacial geology"; "Nunataks, arêtes, and horns"; and Glacier
+  Bay, "Anatomy of a glacier". The game's two fonts keep one more
+  character, the ê of arête (`python3 tests/fontsubset.py`: 118
+  characters each).
 * **Words that fit, part four (v1.270.1)** - a check of every word drawn
   on a card table's card, in its picture (184 x 248), on its board or
   beside them, for running past the edge it belongs to (122 card
