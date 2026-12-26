@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Turtle, squamate or crocodilian? (v1.253)** - a reptile board
+  (`src/game/reptiles.js`, `GG.Reptiles`, key `reptiles`, letters `rq`),
+  in the Animals topic of the notebook; it stands at -2300,760, in the
+  mountains west of the house. Twelve cards, four of each group:
+  a shell of bone, two shells joined, eggs on land and from 8 cm to 2 m
+  for turtles; tasting the air, lizards long ago, tiny leftover legs (a
+  boa's spurs) and gecko to dragon for squamates; a fast gallop, mostly in
+  water, caring parents and cousin of dinosaurs for crocodilians. The
+  board: a gold turtle shows the backbone and ribs in its shell, a gold
+  snake slides along flicking its tongue, or a gold crocodile gallops.
+  Facts from OpenStax Biology 2e, 29.4 Reptiles (no species counts, as
+  those keep growing). The snake is one filled shape, thin at the tail,
+  and the pond board's caecilian now strokes its 22 rings in one path.
 * **Quicker keys for older tables (v1.252.1)** - `GG.dr.keyPanel` now
   hands its rows the context to draw on, as a third argument, and when a
   table's rows take it (`function (e, _k, c)`, the inner `c` standing in

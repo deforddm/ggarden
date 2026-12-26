@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.252.1';
+  GG.VERSION = '1.253.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.253.0', title: 'Turtle, squamate or crocodilian?',
+      lines: [
+        'A new reptile board stands in the mountains, west of the house. Reptiles have dry, scaly skin, and most belong to three groups: turtles, whose shell is part of their skeleton; squamates, which are the lizards and snakes; and crocodilians, the crocodiles, alligators and their kin.',
+        'Each day it has three cards out of twelve, like a turtle laying eggs on the beach, a snake tasting the air with its tongue, and a crocodile galloping. Say which group each one belongs to.',
+        'Then watch: a gold turtle shows the backbone and ribs inside its shell, a gold snake slides along flicking its tongue, or a gold crocodile gallops. There is a question about reptiles each day too.'
+      ]
+    },
     {
       v: '1.252.1', title: 'Quicker keys for older tables',
       lines: [

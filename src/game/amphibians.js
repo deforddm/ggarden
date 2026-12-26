@@ -171,7 +171,8 @@
     for (i = 0; i <= 24; i++) { if (i) c.lineTo(R[i][0], R[i][1]); else c.moveTo(R[i][0], R[i][1]); }
     c.stroke();
     nib(c, 'rgba(0,0,0,0.25)', 1.5);
-    if (L > 60) for (i = 2; i < 24; i++) { px = R[i][0]; py = R[i][1]; sline(c, px, py - L * 0.028, px, py + L * 0.028); }
+    /* v1.253.0: the rings in one path */
+    if (L > 60) { c.beginPath(); for (i = 2; i < 24; i++) { px = R[i][0]; py = R[i][1]; c.moveTo(px, py - L * 0.028); c.lineTo(px, py + L * 0.028); } c.stroke(); }
     c.fillStyle = 'rgba(0,0,0,0.5)'; circ(c, R[24][0] - L * 0.01, R[24][1] - L * 0.01, 1.4);
   }
   function grass(c, y) { nib(c, '#4a7a2a', 3); for (var i = 0; i < 12; i++) { var x = 26 + i * 15; sline(c, x, y, x - 3 + (i % 3) * 3, y - 12 - (i % 4) * 3); } }
