@@ -252,8 +252,9 @@
      v1.237.1: drawing it takes up to about 16 ms, long enough to skip a
      frame just as the mountain opens up, so it is drawn ahead, on the
      card's second frame while it waits for her answer and nothing moves
-     (warm: the card whose first frame has been drawn) */
-  var warm = null;
+     (v1.238.1: v._warm, the card whose first frame has been drawn since
+     the card opened, so a card opened again is not painted on its first
+     frame either) */
   function insideImg(v, C, P) { return GG.dr.stillImg('screen-mountains', 'inside', C.id, 2, R - L, BOT - TOP, function (x) { x.translate(-L, -TOP); inside(x, C, P, 1); }); }
   function yAt(P, x) {
     for (var i = 1; i < P.length; i++) if (P[i][0] >= x) { var a = P[i - 1], b = P[i], f = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * f; }
@@ -291,7 +292,7 @@
     for (var i = 0; i < P.length; i++) c.lineTo(P[i][0], P[i][1]);
     c.stroke();
     if (e > 0) { c.save(); c.globalAlpha = e; c.drawImage(insideImg(v, C, P), L, TOP, R - L, BOT - TOP); c.restore(); }
-    else if (!play) { if (warm === C.id) insideImg(v, C, P); warm = C.id; }
+    else if (!play && v) { if (v._warm === C.id) insideImg(v, C, P); v._warm = C.id; }
     if (sea) {
       c.fillStyle = 'rgba(40,110,170,0.42)'; c.fillRect(L, sea, R - L, BOT - sea);
       nib(c, 'rgba(255,255,255,0.8)', 2); sline(c, L, sea, R, sea);

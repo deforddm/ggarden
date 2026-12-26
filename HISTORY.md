@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.236 brought, as the game's What's new card said it at the time. From 1.236 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.237 brought, as the game's What's new card said it at the time. From 1.237 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.236.1: Room for more tables
+
+- Every new table finds its own place, clear of the tables before it. After the chances board, only two more places were left, far out at the edges of the world.
+- Now the newest tables may stand a little closer to the others, and look first in the rings nearest the house: there is room for about 26 more, the first of them only a short walk away. The chances board takes the first of these places, just west of the house. Every other table stands exactly where it did, and the What’s new card now keeps only the names of versions 1.234.0 and 1.234.1.
+
+## 1.236.0: Certain, possible or impossible?
+
+- A new chances board stands east of the house. Probability is how likely something is to happen, from 0 to 1. Something impossible is 0, something certain is 1, and anything that might happen is in between.
+- Each day three of twelve cards come up, from rolling a dice and tossing a coin to picking a marble from a bag or a heart from a pack of cards. Say whether each is certain, possible or impossible, and watch a gold marker slide to its place on the line.
 
 ## 1.235.1: A smoother title, part two
 

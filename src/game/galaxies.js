@@ -259,7 +259,11 @@
   }
 
   /* draws a card's galaxy; t is the time into the run (0 before) */
-  function scene(c, C, t, play) {
+  function scene(c, C, t, play, v) {
+    /* v1.238.1: the key's three little galaxies are painted ahead, on the
+       card's second frame while it waits for her answer, not all at once
+       on the first frame of the run (about 3 ms) */
+    if (!play && v) { if (v._warm) for (var w = 0; w < KINDS.length; w++) iconImg(KINDS[w].id); v._warm = 1; }
     GG.dr.frame(c, '#0e1028', '#b0b8d4');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineCap = 'round';

@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Smoother mountains and galaxies (v1.238.1)** - the mountain model
+  (`src/game/mountains.js`) kept the card whose first frame had been drawn
+  in a variable of its own, so a card opened again the same day painted its
+  inside (about 16 ms) on its very first frame; it is now `v._warm`, kept on
+  the card's view, which a new opening starts afresh. The star chart
+  (`src/game/galaxies.js`) paints the key's three galaxies (`iconImg`, about
+  3 ms, the spiral about 460 stars) on the card's second frame before she
+  answers, not on the first frame of the run. What's new keeps only the
+  names of 1.236.0 and 1.236.1; their words are in `HISTORY.md`.
 * **Positive, negative or zero? (v1.238)** - a number line board
   (`src/game/integers.js`, `GG.Integers`, slot 165, all 8): twelve numbers
   from everyday places, three a day (each card's `n` and how it is written,

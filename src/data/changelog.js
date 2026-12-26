@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.238.0';
+  GG.VERSION = '1.238.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.238.1', title: 'Smoother mountains and galaxies',
+      lines: [
+        'The mountain model draws the inside of its mountain ahead, while the card waits for your answer. But if you closed the card and opened it again, it drew it all at once as the card opened. Now it waits for a moment when nothing moves, every time.',
+        'The star chart now draws its three little galaxies for the key ahead too, so the key slides in smoothly when you answer. Everything looks exactly the same. And the What’s new card now keeps only the names of versions 1.236.0 and 1.236.1.'
+      ]
+    },
     {
       v: '1.238.0', title: 'Positive, negative or zero?',
       lines: [
@@ -53,22 +60,10 @@
         'A new numbers board stands near the house. A prime number has only two factors, 1 and itself. A square number is a whole number times itself. Other numbers, like 6 or 12, are neither.',
         'Each day three of twelve cards come up, from a pair of socks and the days of a week to a chessboard, a century, a spider’s legs and a year’s months. Say which kind each number is, and watch its tiles laid out: in one long row, in a square, or in a rectangle.'
       ]
-    },
-    {
-      v: '1.236.1', title: 'Room for more tables',
-      lines: [
-        'Every new table finds its own place, clear of the tables before it. After the chances board, only two more places were left, far out at the edges of the world.',
-        'Now the newest tables may stand a little closer to the others, and look first in the rings nearest the house: there is room for about 26 more, the first of them only a short walk away. The chances board takes the first of these places, just west of the house. Every other table stands exactly where it did, and the What’s new card now keeps only the names of versions 1.234.0 and 1.234.1.'
-      ]
-    },
-    {
-      v: '1.236.0', title: 'Certain, possible or impossible?',
-      lines: [
-        'A new chances board stands east of the house. Probability is how likely something is to happen, from 0 to 1. Something impossible is 0, something certain is 1, and anything that might happen is in between.',
-        'Each day three of twelve cards come up, from rolling a dice and tossing a coin to picking a marble from a bag or a heart from a pack of cards. Say whether each is certain, possible or impossible, and watch a gold marker slide to its place on the line.'
-      ]
     }
   ].concat([
+    '1.236.1 Room for more tables',
+    '1.236.0 Certain, possible or impossible?',
     '1.235.1 A smoother title, part two',
     '1.235.0 Bar chart, line graph or pie chart?',
     '1.234.1 A smoother title',
