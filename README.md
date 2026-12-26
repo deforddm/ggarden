@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Radius, diameter or circumference? (v1.248)** - a circle board
+  (`src/game/circles.js`, `GG.Circles`, slot 175, all 8): twelve round
+  things being measured, three a day (a sprinkler's reach, a pair of
+  compasses, a clock's minute hand, half the way across, across a coin,
+  across a round table, twice the radius, over a trampoline, edging for a
+  rug, round a paint lid, just over three diameters and a walk round a
+  pool), and she says whether each is the radius, the diameter or the
+  circumference. Then a gold line sweeps round from the centre like a
+  clock hand, turns across the circle through its centre, or a gold ring
+  is drawn all the way round. From OpenStax Prealgebra 2e (5.3, its
+  circles part) and Prealgebra (9.5). Its facts are in the notebook under
+  Shapes and numbers.
 * **Card names that fit (v1.247.1)** - after the key's headings and
   clues (1.244.1, 1.246.1), the names along the top of a card
   (`GG.dr.topCards`): once a card was done its name moved left to make

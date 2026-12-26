@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.247.1';
+  GG.VERSION = '1.248.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.248.0', title: 'Radius, diameter or circumference?',
+      lines: [
+        'There is a new table to find: a circle board. Every point on a circle is the same distance from its centre. The radius goes from the centre to the edge, the diameter goes right across through the centre, and the circumference goes all the way round.',
+        'Each day three of twelve cards come up, from how far a sprinkler’s water reaches and the distance across a coin to the trim round a rug. Say which one each is measuring, and watch a gold line sweep round from the centre, turn across the circle, or run all the way round it. And there is a question about circles each day after the three.',
+        'Its facts go into your notebook, under Shapes and numbers.'
+      ]
+    },
     {
       v: '1.247.1', title: 'Card names that fit',
       lines: [
