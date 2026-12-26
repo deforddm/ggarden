@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Stalactite, stalagmite or column? (v1.266)** - a cave board
+  (`src/game/cavedrips.js`, `GG.CaveDrips`, key `cavedrips`, letters
+  `cq`), in the Rocks and the land topic of the notebook; it stands at
+  -480,-1580, in the snowy pine woods north of the house. Twelve cards, four of each kind: hanging tight, the soda straw,
+  the Greek name and the massive pendants for the stalactite; might, the
+  mound where drops land, the wider one and the 2.2 million year old one
+  in Lehman Caves for the stalagmite; meeting, floor to ceiling, the
+  broomstick and over 20 metres for the column. It goes with the lava tube
+  on Cloudtop Ridge, which has no stalactites because it is lava, not
+  limestone (one of its daily questions asks why). The board: the one
+  that hangs glows gold while drops fall from its tip, the one on the
+  floor while drops land on it, or the column from top to bottom. Facts
+  from the US National Park Service (cave formations, and the pages of
+  Mammoth Cave, Great Basin and Oregon Caves).
 * **Answers left for you to find (v1.265.1)** - a check over every table
   built with `GG.dr.kit` for a card whose name or ask names one of its own
   table's kinds as a whole word: 26 of about 1,300 cards named their own

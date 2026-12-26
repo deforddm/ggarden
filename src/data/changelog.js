@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.265.1';
+  GG.VERSION = '1.266.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.266.0', title: 'Stalactite, stalagmite or column?',
+      lines: [
+        'A new cave board stands in the snowy pine woods, north of the house, not far away. In a limestone cave, dripping water leaves stone behind, drop by drop. Some shapes hang from the ceiling, some build up from the floor, and some join the two together.',
+        'Each day it has three cards out of twelve, like a hollow soda straw, a mound where the drops land, or a stone post from floor to ceiling. Say which shape each one is.',
+        'Then watch: the one that hangs from the ceiling glows gold while drops fall from its tip, the one on the floor glows gold while drops land on it, or the column glows gold from top to bottom. There is a question about caves each day too.'
+      ]
+    },
     {
       v: '1.265.1', title: 'Answers left for you to find',
       lines: [
