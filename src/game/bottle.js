@@ -122,6 +122,18 @@
     return coneWidth(L, open);
   }
 
+  /* v1.255.1: a cone on the bench that is not changing is painted once and
+     copied (about 50 scales each); one that is opening or shutting, or the
+     first frame of a new look, is drawn as it is. slot names its place */
+  var LASTK = {};
+  function cone(c, slot, d, x, y, L, open, ang) {
+    var k = L + '|' + open + '|' + ang;
+    if (LASTK[slot] !== k) { LASTK[slot] = k; return drawCone(c, x, y, L, open, ang); }
+    var r = L * 1.15;
+    c.drawImage(GG.dr.stillImg('screen-bottle', slot, k, d, 2 * r, 2 * r, function (e) { drawCone(e, r, r, L, open, ang); }), x - r, y - r, 2 * r, 2 * r);
+    return coneWidth(L, open);
+  }
+
   /* ------------------------------------------------------------------ */
   var BT = GG.Bottle = {
     v: null, open_: false, _ticks: 0, _hintT: 0, _entry: { y: 0, bottle: true }, _bound: false, _spot: undefined, _spotProps: null, _spotKey: '', _spotStamp: -1, _spr: null, _raf: 0, _wetAt: undefined,
@@ -403,13 +415,13 @@
       var hx = WX + WW / 2, hy = WY + WH + 26, wo = this.wcOpen();
       rect(c, '#7a5434', hx - 30, hy - 6, 60, 6);
       nib(c, '#d8c8a0', 1.5); sline(c, hx, hy, hx, hy + 22);
-      drawCone(c, hx, hy + 22, 120, wo, Math.PI / 2);
+      cone(c, 'wc', dpr, hx, hy + 22, 120, wo, Math.PI / 2);
       c.fillStyle = '#5a4a34'; c.font = 'bold 15px Nunito, sans-serif'; c.textAlign = 'center';
       c.fillText('weather cone', hx, CH - 50);
       /* the bowl of water, with a cone soaking in it */
       var bx = 330, by = CH - 70;
       var soaking = !!C && C.inDay < 0;
-      if (soaking) drawCone(c, bx - 54, by - 20, 108, 1 - this.shut(C), -0.06);
+      if (soaking) cone(c, 'soak', dpr, bx - 54, by - 20, 108, 1 - this.shut(C), -0.06);
       c.fillStyle = 'rgba(120,180,225,0.5)'; c.beginPath(); c.ellipse(bx, by - 8, 78, 16, 0, 0, TAU); c.fill();
       c.fillStyle = '#e8e2d4'; pen(c, bx - 82, by - 8); c.quadraticCurveTo(bx - 76, by + 30, bx, by + 30); c.quadraticCurveTo(bx + 76, by + 30, bx + 82, by - 8); c.closePath(); c.fill();
       nib(c, 'rgba(150,140,120,0.8)', 2); c.beginPath(); c.ellipse(bx, by - 8, 82, 18, 0, Math.PI, TAU); c.stroke();
@@ -420,10 +432,10 @@
       /* the bottle: a narrow neck, a round body */
       var ox = 486, NW = 46, BW = 120, BT = CH - 40, BH = 150, NT = BT - BH - 62;
       var inB = !!C && C.inDay >= 0;
-      if (inB) drawCone(c, ox, BT - 6, 118, this.dried(C), -Math.PI / 2);
+      if (inB) cone(c, 'inb', dpr, ox, BT - 6, 118, this.dried(C), -Math.PI / 2);
       else if (!C) {
         /* an open cone held over the bottle: far too wide for its neck */
-        drawCone(c, ox, NT - 112, 100, 1, Math.PI / 2);
+        cone(c, 'held', dpr, ox, NT - 112, 100, 1, Math.PI / 2);
       }
       c.fillStyle = 'rgba(200,228,242,0.35)';
       pen(c, ox - NW / 2, NT); c.lineTo(ox - NW / 2, BT - BH); c.quadraticCurveTo(ox - BW / 2, BT - BH + 6, ox - BW / 2, BT - BH + 40);
@@ -439,7 +451,7 @@
         rect(c, '#a07a50', 196, 126, 30 + n * 30, 6);
         for (i = 0; i < n; i++) {
           var sx = 216 + i * 30, sy = 126;
-          drawCone(c, sx, sy - 3, 26, 1, -Math.PI / 2);
+          cone(c, 'shelf', dpr, sx, sy - 3, 26, 1, -Math.PI / 2);
           rect(c, 'rgba(200,228,242,0.45)', sx - 11, sy - 30, 22, 30); c.fillRect(sx - 4, sy - 40, 8, 10);
           nib(c, 'rgba(110,150,170,0.85)', 1.2); c.strokeRect(sx - 11, sy - 30, 22, 30); c.strokeRect(sx - 4, sy - 40, 8, 10);
         }

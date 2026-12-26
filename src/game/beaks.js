@@ -754,7 +754,10 @@
       for (var k2 in f.tries) top = Math.max(top, f.tries[k2][0]);
       var got = v.stage === 'fact' ? 1 : top ? Math.min(1, most / top) * 0.7 : 0;
       if (fid === 'fish') got = v.tried.tongs ? 1 : 0;
-      drawFood(c, fid, t, got);
+      /* v1.255.1: a dish that does not move (all but the pond and the
+         fish) is painted once for each share taken from it, and copied */
+      if (fid === 'pond' || fid === 'fish') drawFood(c, fid, t, got);
+      else GG.dr.still(c, 'screen-beaks', 'food', fid + '|' + got, dpr, 20, 100, 280, 230, function (e) { drawFood(e, fid, t, got); });
       /* the right-hand side: the results, or the bird */
       c.fillStyle = 'rgba(255,255,255,0.88)';
       c.beginPath();

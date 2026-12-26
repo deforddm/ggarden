@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.253 brought, as the game's What's new card said it at the time. From 1.253 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.254 brought, as the game's What's new card said it at the time. From 1.254 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.253.1: Quicker leaves and prairie grass
+
+- The leaf board’s three rows on the right stop changing once the answer has lit up, so now they are painted once and copied, and its cards take less than half the work to show.
+- The biome board’s prairie grass draws its 64 swaying tufts a colour at a time, in place of one by one, so the prairie, steppe, fire and bison cards are about a third quicker.
+- Everything looks just the same, and the What’s new card keeps only the names of versions 1.251.0 and 1.251.1.
+
+## 1.253.0: Turtle, squamate or crocodilian?
+
+- A new reptile board stands in the mountains, west of the house. Reptiles have dry, scaly skin, and most belong to three groups: turtles, whose shell is part of their skeleton; squamates, which are the lizards and snakes; and crocodilians, the crocodiles, alligators and their kin.
+- Each day it has three cards out of twelve, like a turtle laying eggs on the beach, a snake tasting the air with its tongue, and a crocodile galloping. Say which group each one belongs to.
+- Then watch: a gold turtle shows the backbone and ribs inside its shell, a gold snake slides along flicking its tongue, or a gold crocodile gallops. There is a question about reptiles each day too.
 
 ## 1.252.1: Quicker keys for older tables
 

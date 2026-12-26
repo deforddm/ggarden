@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker squirrel, beak and bottle games (v1.255.1)** - three of the
+  first stations drew everything every frame while they waited. The
+  squirrel's woodland floor (`ground` in `src/game/stash.js`) is painted
+  once with `GG.dr.still` (slot `ground`); the beak game's dish
+  (`drawFood` in `src/game/beaks.js`) once for each share taken (slot
+  `food`, key the food and the share), except the pond and the fish,
+  which move; and the bottle bench's pine cones (`src/game/bottle.js`) go
+  through `cone`, which draws a cone as it is the first frame it looks a
+  new way, and from the next frame copies a picture of it (one slot for
+  each place: the weather cone, the soaking cone, the cone in the bottle,
+  the one held over it and the shelf), so a cone that is opening or
+  shutting is still drawn afresh each frame. In the test copy, the
+  squirrel game 3.6 down to 1.1 ms a frame, the beak game 2.6 down to 1.1,
+  the bottle bench 5.2 down to 0.5; three pixels by the shelf bottles
+  moved by a shade. What's new keeps only the names of 1.253.0 and
+  1.253.1; their words are in `HISTORY.md`.
 * **Face, edge or vertex? (v1.255)** - a solid shape board
   (`src/game/shapeparts.js`, `GG.ShapeParts`, key `shapeparts`, letters
   `vx`), in the Shapes and numbers topic of the notebook; it stands at

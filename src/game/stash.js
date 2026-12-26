@@ -614,7 +614,10 @@
       if (!c) return;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var R = v.R, seed = v.seed || 1;
-      this.ground(c, seed);
+      /* v1.255.1: the woodland floor never changes, so it is painted once
+         (for each screen sharpness) and copied, not 160 tufts each frame */
+      var self = this;
+      GG.dr.still(c, 'screen-stash', 'ground', '', dpr, 0, 0, CW, CH, function (e) { self.ground(e, seed); });
       var t = (Date.now() - v.t0) / 1000, def = squirrel();
       var pose = R && v.stage === 'watch' ? this.pose(R, t) : null;
       /* fresh earth where it has buried something, until the leaves come */
