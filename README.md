@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Frog, salamander or caecilian? (v1.252)** - a pond board
+  (`src/game/amphibians.js`, `GG.Amphibians`, key `amphibians`, letters
+  `fs`), in the Animals topic of the notebook; it stands at 2460,300, in the
+  rainforest east of the house.
+  Twelve cards, four of each group: from a tadpole, long back legs,
+  calling to talk and from 7 mm to 32 cm for frogs; legs and a tail, no
+  lungs at all, young for ever (the axolotl) and a guarded nest for
+  salamanders; no legs at all, like an earthworm, nearly blind and born
+  alive for caecilians. The board: a gold frog leaps in hops, a gold
+  salamander walks with its body swinging, or a gold caecilian wriggles
+  through the soil. Facts from OpenStax Biology 2e, 29.3 Amphibians, and
+  AmphibiaWeb's By the Numbers (nearly nine in ten kinds are frogs).
 * **Quicker keys, ponds and quakes (v1.251.1)** - `GG.dr.keyFx`, the
   key beside a card shared by 65 tables, keeps its finished picture: once
   the run is four fifths done (the panel fully faded in and the answer's
