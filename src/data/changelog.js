@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.297.1';
+  GG.VERSION = '1.298.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.298.0', title: 'Volts, amps, watts or ohms?',
+      lines: [
+        'A new table, the electric units board, stands east of the house.',
+        'Each day three cards come up, like an AA battery, a plug fuse or a long, thin wire. Say whether each is measured in volts, amps, watts or ohms.',
+        'Then the part of a little circuit that goes with it lights up in gold: the battery’s push, the flow round the wire, the bulb’s glow or the resistor.'
+      ]
+    },
     {
       v: '1.297.1', title: 'Quicker trips to far tables',
       lines: [

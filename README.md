@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Volts, amps, watts or ohms? (v1.298)** - an electric units board,
+  `src/game/elecunits.js` (`GG.ElecUnits`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `elecunits`, ids `eu-`),
+  at the 225th table slot (pass 13), east of the house at 2220,700, about
+  2,300 px away. Three cards for each unit: volts (an AA battery, the
+  first battery, electrical pressure), amps (a plug fuse, a meter in line,
+  flow past a point), watts (an old bulb's box, the steam engine name,
+  fewest for the light) and ohms (a long, thin wire, named after Georg, a
+  resistor). The board is a little circuit, a cell, a bulb and a resistor
+  joined in a loop, where the card's part lights up in gold: the cell
+  with an arrow (volts), dots running round the wire (amps), the bulb
+  lit (watts) or the resistor (ohms). Eight questions, one a day, and
+  nine facts in the notebook under Electricity. Facts from the National
+  MagLab (Volta, Watt, Ohm), a Duracell MN1500 data sheet, the EIA
+  ("Measuring electricity", "Batteries, circuits, and transformers", and
+  Energy Kids on Ohm), NIST (the ampere), OpenStax College Physics (21.4
+  and 2e 20.3), Electrical Safety First (plugs and fuses) and ENERGY STAR
+  (brightness). Test: `tests23440/elecunits.js` (outside the repo).
 * **Quicker trips to far tables (v1.297.1)** - while Go there walks her
   somewhere (`GG.Today.guideTo`, which Go there, Surprise me, Next thing
   to do and the notebook's Go there all use), she hurries:
