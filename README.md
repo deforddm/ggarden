@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **The nearest one still to find (v1.287.1)** - the notebook's Still
+  to find part (`#nb-find`) has a Go to the nearest one button
+  (`.nbnear`) above its list: `Notebook.nearest(left)` picks, of the
+  things to do she has not tried, the one whose front is nearest to her
+  (of those whose place is worked out; the first on the list if none is),
+  and the tap walks her there by `GG.Today.goWhenReady`, as Go there does.
+  It hides in the house, like Go there, and while the find box holds a
+  word. New test `tests23020/nearest.js`: the button and where it sits,
+  the pick checked against every table's distance, hiding with the find
+  box, a tap that walks her from the front door all the way to the
+  nearest (about 490 px), another place, a missing table and the house;
+  all good on this version, and it fails on 1.287.0. What's new keeps
+  only the names of 1.285.0 and 1.285.1; their words are in `HISTORY.md`.
 * **No parallel sides, one pair or two? (v1.287)** - a four-sided shape
   board, `src/game/foursides.js` (`GG.FourSides`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `foursides`,

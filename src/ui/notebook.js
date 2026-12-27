@@ -156,7 +156,7 @@
         for (var i = 0; i < D.length; i++) if (D[i].open) D[i].open = false;
       } else if (ul) {
         var dets = this._dets = [], refs = this._refs = [], tops = this._tops = [], rows = this._rows = [];
-        this._key = key; this._fill2 = null;
+        this._key = key; this._fill2 = null; this._near = null;
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         this.groups(P).forEach(function (g) {
          var gl = GG.el('li', 'topic'), hd = GG.el('div', 'topic-head'), pl = GG.el('ul', 'pages');
@@ -224,6 +224,18 @@
           var c2 = GG.el('span', 'count', left.length + (left.length === 1 ? ' page' : ' pages'));
           hd2.appendChild(c2);
           this._c2 = c2; this._n2 = left.length; this._det2 = det2;
+          /* v1.287.1: a button to walk to the nearest of them, wherever
+             she is in the garden (only out in the garden) */
+          var near = GG.el('button', 'btn small nbgo nbnear', 'Go to the nearest one'), self2 = this;
+          near.setAttribute('aria-label', 'Walk to the nearest thing to do you have not tried yet');
+          near.addEventListener('click', function () {
+            var k = self2.nearest(left);
+            if (!k) return;
+            if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+            GG.UI.close('screen-notebook');
+            GG.Today.goWhenReady(k);
+          });
+          this._near = near;
           fd.appendChild(hd2);
           dets.push(det2);
           sm2.appendChild(GG.el('b', '', 'The things to do you have not tried yet'));
@@ -254,6 +266,7 @@
           sm2.addEventListener('click', fill2);
           det2.addEventListener('toggle', fill2);
           det2.appendChild(ol2);
+          if (GG.Today && GG.Today.goWhenReady) fd.appendChild(near);
           box2.appendChild(det2); fd.appendChild(box2);
         }
       }
@@ -278,6 +291,21 @@
       GG.UI.open('screen-notebook');
       var scr = GG.$('screen-notebook'), body = scr && scr.querySelector('.body');
       if (body) body.scrollTop = 0;
+    },
+    /* v1.287.1: of the things to do in L, the one whose front is nearest
+       to her, among those whose place is worked out (the first in L if
+       none is yet) */
+    nearest: function (L) {
+      var P = GG.Player, best = null, bd = Infinity;
+      for (var i = 0; i < (L || []).length; i++) {
+        var S = GG[L[i]];
+        if (!S || typeof S.spotReady !== 'function' || !S.spotReady() || typeof S.front !== 'function') continue;
+        var f = S.front();
+        if (!f || !P) continue;
+        var d = (f.x - P.x) * (f.x - P.x) + (f.y - P.y) * (f.y - P.y);
+        if (d < bd) { bd = d; best = L[i]; }
+      }
+      return best || (L && L[0]) || null;
     },
     /* v1.285.1: find the pages with every word she types in their name or
        facts (part of a word will do: volc finds volcanoes), and the things
@@ -304,6 +332,7 @@
         if (this._det2) this._det2.open = on && n2 > 0;
         if (this._c2) { var n = on ? n2 : this._n2; this._c2.textContent = n + (n === 1 ? ' page' : ' pages'); }
       }
+      if (this._near) this._near.hidden = on;
       var qz = GG.$('nb-quiz'), tf = GG.$('nb-today'), no = GG.$('nb-none');
       if (qz) qz.hidden = on || !this._qzOn;
       if (tf) tf.hidden = on || !this._tfOn;

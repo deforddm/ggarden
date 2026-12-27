@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.285 brought, as the game's What's new card said it at the time. From 1.285 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.286 brought, as the game's What's new card said it at the time. From 1.286 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.285.1: Find a page in your notebook
+
+- Your notebook has a box at the top now. Type a word, or just the start of one, and only the pages with it in their name or their facts show. A few pages found open by themselves.
+- The things to do still to find show too, if the word is in their name.
+- On a computer keyboard, e, f and the space bar now type into your name, a friend’s name, a tank’s name and the notebook’s box, instead of the game taking them.
+- The What’s new card keeps only the names of versions 1.283.0 and 1.283.1.
+
+## 1.285.0: Beetle, butterfly, fly or bee?
+
+- A new insect group board stands near the house. Most insects belong to a few big groups: beetles have hard wing cases, butterflies and moths have wings of tiny scales, true flies have only one pair of wings, and bees, wasps and ants mostly have a thin waist.
+- Each day it has three cards out of twelve, like a stag beetle, a moth with feathery feelers, a daddy-long-legs or a swarm of winged ants. Say which group each insect belongs to.
+- Then watch an insect of that group, with the part that gives it away picked out in gold. There is a question about insect groups each day too, and its facts go in your notebook under Kinds of animal.
 
 ## 1.284.1: Still to find
 

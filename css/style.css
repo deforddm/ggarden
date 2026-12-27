@@ -1843,3 +1843,6 @@ ul.tips li{margin-bottom:3px}
 #nb-q::placeholder{color:#9a8a70;font-weight:600}
 #nb-none{display:block;margin:8px 4px 0;font-size:15px;line-height:1.4;color:#6a4a1a}
 #nb-none[hidden],#nb-list li[hidden],#nb-find .tofind-list li[hidden]{display:none}
+/* v1.287.1: the notebook's button to the nearest thing still to find */
+#nb-find .nbnear{display:block;margin:0 4px 8px auto;padding:6px 14px}
+#nb-find .nbnear[hidden],#nb-find.nogo .nbnear{display:none}
