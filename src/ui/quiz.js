@@ -113,6 +113,36 @@
       Q.forEach(function (q) { if (D.q[q.id] && q.q && q.opts && q.why) out.push({ key: k + ':' + q.id, k: k, Q: q }); });
       return out;
     },
+    /* v1.311.1: how many of the things to do ks she has got a question
+       right at, for Quiz me on a topic of her notebook */
+    topicPages: function (ks) {
+      var n = 0, self = this;
+      (ks || []).forEach(function (k) { if (self.pageQs(k).length) n++; });
+      return n;
+    },
+    /* up to three of the questions she has got right at the things to do ks
+       (a topic of her notebook, called name), each from a different thing
+       to do where it can be, in a shuffled order, just for fun; true if
+       there were any */
+    openTopic: function (name, ks) {
+      this.bind();
+      var self = this, by = [], L = [], i, j, t;
+      (ks || []).forEach(function (k) { var q = self.pageQs(k); if (q.length) by.push(q); });
+      if (!by.length) return false;
+      var mix = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)) % (i + 1); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+      mix(by); by.forEach(mix);
+      for (var r = 0; L.length < PER_DAY && r < 99; r++) {
+        var any = false;
+        for (i = 0; i < by.length && L.length < PER_DAY; i++) if (by[i][r]) { L.push(by[i][r]); any = true; }
+        if (!any) break;
+      }
+      this.open_ = true;
+      this._funSeen = {};
+      this.v = { wrong: {}, said: '', asked: null, solved: false, fun: { list: L, got: {}, ok: {}, topic: name } };
+      this.render();
+      GG.UI.open('screen-quiz');
+      return true;
+    },
     /* up to three of them, in a shuffled order, just for fun: why after each
        answer, but no sparkles and nothing saved; true if there were any */
     openPage: function (k) {
@@ -175,7 +205,7 @@
       v.solved = true;
       if (F.list.every(function (x) { return F.ok[x.key]; })) {
         var r = F.list.filter(function (x) { return F.got[x.key] === 'r'; }).length;
-        if (F.page) v.said += ' That is ' + (F.list.length === 1 ? 'the question' : 'all ' + F.list.length + ' questions') + ' from this page: ' + r + ' of ' + F.list.length + ' right first time. ' + (F.list.length === 1 ? 'It was' : 'They were') + ' just for fun, with no sparkles.';
+        if (F.page || F.topic) v.said += ' That is ' + (F.list.length === 1 ? 'the question' : 'all ' + F.list.length + ' questions') + (F.topic ? ' from ' + F.topic : ' from this page') + ': ' + r + ' of ' + F.list.length + ' right first time. ' + (F.list.length === 1 ? 'It was' : 'They were') + ' just for fun, with no sparkles.';
         else v.said += ' That is three more done: ' + r + ' of ' + F.list.length + ' right first time. These were just for fun, with no sparkles.';
       }
       this.render(true);
@@ -249,13 +279,18 @@
         });
       }
       if (say) say.textContent = keepSay && v.said ? v.said : (done && !A ? this.status().text : '');
-      if (acts && F && F.page) {
-        /* v1.310.1: Quiz me from a page of the notebook: back to that page */
+      if (acts && F && (F.page || F.topic)) {
+        /* v1.310.1: Quiz me from a page of the notebook: back to that page
+           (v1.311.1: or from a topic: back to that topic) */
         if (v.solved && left) add('Next question', 'primary', function () { self.nextQ(); });
         add('Back to the notebook', left ? '' : 'primary', function () {
-          var k = F.page;
+          var k = F.page, tn = F.topic;
           GG.UI.close('screen-quiz'); self.close();
-          if (GG.Notebook) { GG.Notebook.open(); if (GG.Notebook.openPage) GG.Notebook.openPage(k); }
+          if (GG.Notebook) {
+            GG.Notebook.open();
+            if (k && GG.Notebook.openPage) GG.Notebook.openPage(k);
+            else if (tn && GG.Notebook.openTopic) GG.Notebook.openTopic(tn);
+          }
         });
       } else if (acts) {
         if (v.solved && (F ? left : !done)) add('Next question', 'primary', function () { self.nextQ(); });

@@ -202,7 +202,7 @@
            table's own card since the list was made */
         (this._favFns || []).forEach(function (f) { f(); });
       } else if (ul) {
-        var dets = this._dets = [], refs = this._refs = [], tops = this._tops = [], rows = this._rows = [], favFns = this._favFns = [];
+        var dets = this._dets = [], refs = this._refs = [], tops = this._tops = [], tnames = this._tnames = [], rows = this._rows = [], favFns = this._favFns = [];
         this._key = key; this._fill2 = null; this._near = null;
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         this.groups(P).forEach(function (g) {
@@ -211,10 +211,26 @@
          /* v1.296.1: a topic with every page found says so, in gold */
          var full = g.total > 1 && g.pages.length >= g.total;
          hd.appendChild(GG.el('span', 'count' + (full ? ' full' : ''), full ? 'All ' + g.total + ' pages \u2726' : g.pages.length + ' of ' + g.total + (g.total === 1 ? ' page' : ' pages')));
+         /* v1.311.1: Quiz me on the whole topic, once she has got questions
+            right at two or more of its pages: up to three, from different
+            pages, just for fun */
+         if (GG.Quiz && GG.Quiz.openTopic) {
+           var tq = GG.el('button', 'btn small nbtquiz', 'Quiz me'), tks = g.pages.map(function (p) { return p.k; }), tn = g.name;
+           tq.type = 'button';
+           tq.setAttribute('aria-label', 'Quiz me on the pages of ' + tn);
+           tq.addEventListener('click', function () {
+             if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+             GG.UI.close('screen-notebook');
+             GG.Quiz.openTopic(tn, tks);
+           });
+           var showT = function () { tq.hidden = GG.Quiz.topicPages(tks) < 2; };
+           showT(); favFns.push(showT);
+           hd.appendChild(tq);
+         }
          gl.appendChild(hd);
          gl.appendChild(pl);
          ul.appendChild(gl);
-         tops.push(gl);
+         tops.push(gl); tnames.push(g.name);
          g.pages.forEach(function (p) {
           var li = GG.el('li', 'page'), det = GG.el('details'), sm = GG.el('summary');
           dets.push(det);
@@ -486,6 +502,25 @@
       if (r.li.scrollIntoView) r.li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
       r.li.classList.remove('shine'); void r.li.offsetWidth; r.li.classList.add('shine');
       setTimeout(function () { r.li.classList.remove('shine'); }, 1600);
+      return true;
+    },
+    /* v1.311.1: bring topic name into view, its heading shining for a
+       moment (showing every page first if a word in the find box, or only
+       her favourites, hides it); true if there is one */
+    openTopic: function (name) {
+      var T = this._tops || [], N = this._tnames || [], i = N.indexOf(name), gl = i < 0 ? null : T[i];
+      if (!gl) return false;
+      if (gl.hidden) {
+        var qi = GG.$('nb-q');
+        if (qi) qi.value = '';
+        this.favOnly(false);
+      }
+      var hd = gl.firstChild, calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (hd && hd.scrollIntoView) hd.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+      if (hd) {
+        hd.classList.remove('shine'); void hd.offsetWidth; hd.classList.add('shine');
+        setTimeout(function () { hd.classList.remove('shine'); }, 1600);
+      }
       return true;
     },
     /* v1.301.1: if she has every page of topic t (P: her pages), how many

@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quiz me on a topic (v1.311.1)** - in the science notebook, beside
+  each topic's name, a Quiz me button (`.nbtquiz`, shown once she has
+  answered questions right at two or more of that topic's pages, and
+  checked again each time the notebook opens) asks up to three of those
+  questions on the quiz card, each from a different page where it can,
+  in a shuffled order, just for fun: why after each answer, no sparkles
+  and nothing saved (`GG.Quiz.topicPages(ks)`, `openTopic(name, ks)`,
+  `v.fun.topic`). Back to the notebook opens the notebook and brings that
+  topic's heading into view, shining for a moment
+  (`GG.Notebook.openTopic(name)`; a word in the find box, or Only my
+  favourites, is cleared first if it hides the topic). What's new keeps
+  only the names of 1.309.0 and 1.309.1; their words are in `HISTORY.md`.
+  Test: `tests24000/topicquiz.js` (outside the repo).
 * **Diamond, ruby, sapphire or emerald? (v1.311)** - a gem board,
   `src/game/gems.js` (`GG.Gems`, on `GG.pickTable` with its usual answers
   and buttons, save key, card and screen `gems`, ids `gj-`), at the 238th

@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.309 brought, as the game's What's new card said it at the time. From 1.309 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.310 brought, as the game's What's new card said it at the time. From 1.310 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.309.1: Only my favourites
+
+- In your science notebook, once you have a favourite, a new button under the find box, Only my favourites, shows just your favourite pages. Tap it again to see every page.
+- How to play now says your notebook has a fact to remember each day.
+- The What’s new card keeps only the names of versions 1.307.0 and 1.307.1.
+
+## 1.309.0: Filament, fluorescent, neon or LED?
+
+- A new table, the lamp board, stands north-west of the house.
+- Each day three cards come up, like Edison’s lamps on New Year’s Eve 1879, a crimson glow in a tube or a tube bent into a spiral. Say whether each is about a filament bulb, a fluorescent lamp, a neon sign or an LED.
+- Then that lamp lights up and glows on a shelf of lamps.
 
 ## 1.308.1: Open this page
 

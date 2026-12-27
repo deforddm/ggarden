@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.311.0';
+  GG.VERSION = '1.311.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.311.1', title: 'Quiz me on a topic',
+      lines: [
+        'In your science notebook, each topic has a Quiz me button beside its name, once you have answered questions right at two or more of its pages.',
+        'It asks up to three of them, from different pages, just for fun, with no sparkles. Then Back to the notebook takes you back to that topic.',
+        'The What’s new card keeps only the names of versions 1.309.0 and 1.309.1.'
+      ]
+    },
     {
       v: '1.311.0', title: 'Diamond, ruby, sapphire or emerald?',
       lines: [
@@ -57,24 +65,10 @@
         'Each day three cards come up, like the loudest sound ever made by an animal, a tail lifted out of the sea or a white whale that can nod its head. Say whether each is about a blue whale, a humpback, an orca or a beluga.',
         'Then that whale lights up in gold, with the four drawn to the same size, from the biggest animal ever to the little beluga.'
       ]
-    },
-    {
-      v: '1.309.1', title: 'Only my favourites',
-      lines: [
-        'In your science notebook, once you have a favourite, a new button under the find box, Only my favourites, shows just your favourite pages. Tap it again to see every page.',
-        'How to play now says your notebook has a fact to remember each day.',
-        'The What’s new card keeps only the names of versions 1.307.0 and 1.307.1.'
-      ]
-    },
-    {
-      v: '1.309.0', title: 'Filament, fluorescent, neon or LED?',
-      lines: [
-        'A new table, the lamp board, stands north-west of the house.',
-        'Each day three cards come up, like Edison’s lamps on New Year’s Eve 1879, a crimson glow in a tube or a tube bent into a spiral. Say whether each is about a filament bulb, a fluorescent lamp, a neon sign or an LED.',
-        'Then that lamp lights up and glows on a shelf of lamps.'
-      ]
     }
   ].concat([
+    '1.309.1 Only my favourites',
+    '1.309.0 Filament, fluorescent, neon or LED?',
     '1.308.1 Open this page',
     '1.308.0 Nile, Amazon, Yangtze or Mississippi?',
     '1.307.1 Another fact',
