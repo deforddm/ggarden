@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **New tables nearer the house (v1.282.1)** - by the 209th table pass
+  11 of `GG.tableSpot` (util.js) found room only 2,300 to 3,200 px from
+  the house. Pass 12 (`all` 12, in the same loop as passes 8 to 11) looks
+  at the six rings from 1,100 px once more with the tables before keeping
+  45 hundredths of their room, 72 px: still more than 12 px between two
+  tables' fronts, and her place at a table's front is nearer that table
+  than any other (within the 50 px `near` reaches of no other table).
+  The net board (`nets.js`, spot `all` 12) stands at -500,980, in the
+  Flower Garden about 1,100 px from the house instead of 1340,-1760, and
+  the next seven find room 1,300 to 1,700 px away. The tables before
+  pass 11 and never look here, so every older table stays where it was
+  (the spot hash of the older tables is the same). New test
+  `tests22820/room12.js`: all good on this version, and it finds the long
+  walk on 1.282.0; `tests22800/nets.js` takes the 72 px room and the new
+  place when pass 12 is there. What's new keeps only the names of 1.280.0
+  and 1.280.1; their words are in `HISTORY.md`.
 * **Cube, prism, pyramid or cylinder? (v1.282)** - a net board,
   `src/game/nets.js` (`GG.Nets`, on `GG.pickTable` with its usual answers
   and buttons, save key, card and screen `nets`, ids `ne-`), at the 209th

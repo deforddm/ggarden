@@ -776,7 +776,15 @@
          the next 26 or so find room within about 3,200 px of the house,
          half of them within 2,000. The tables before this pass 10 and
          never look here, so they stay just where they were */
-      var NEAR8 = [[8, 0.75], [9, 0.65], [10, 0.55], [11, 0.5]], nears8 = {};
+      /* (v1.282.1) all 12: by the two hundred and ninth table pass 11 finds
+         room only 2,300 to 3,200 px from the house. So the newest tables look
+         at each ring once more, standing 45 hundredths of the room the others
+         keep, 72 px, which still leaves a gap of more than 12 px between two
+         tables' fronts, and she still stands nearer a table's own front than
+         any other table: the net board and the seven after it find room
+         1,100 to 1,700 px from the house. The tables before this pass 11
+         and never look here, so they stay just where they were */
+      var NEAR8 = [[8, 0.75], [9, 0.65], [10, 0.55], [11, 0.5], [12, 0.45]], nears8 = {};
       var nearOf = function (f) {
         var a = nears8[f];
         if (!a) { a = nears8[f] = others.slice(); for (var j8 = o0; j8 < o1; j8++) a[j8] = [others[j8][0], others[j8][1], others[j8][2] * f]; }

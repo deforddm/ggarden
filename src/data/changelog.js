@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.282.0';
+  GG.VERSION = '1.282.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.282.1', title: 'New tables nearer the house',
+      lines: [
+        'The rings round the house were nearly full, so the next new tables would have stood a long walk away.',
+        'Now the newest tables may stand a little closer to the ones beside them, and still each has its own front for you to stand at. The net board stands in the Flower Garden, much nearer the house, and the next new ones will be near too.',
+        'Every older table stays just where it was. The What’s new card keeps only the names of versions 1.280.0 and 1.280.1.'
+      ]
+    },
     {
       v: '1.282.0', title: 'Cube, prism, pyramid or cylinder?',
       lines: [
@@ -56,25 +64,10 @@
         'Each day it has three cards out of twelve, like a wave’s lowest point, a toy spring shaken up and down, waves in a storm or a louder sound. Say which part of a wave each is about.',
         'Then watch the board draw its wave and show that part in gold. There is a question about waves each day too, and its facts go in your notebook under Light and sound.'
       ]
-    },
-    {
-      v: '1.280.1', title: 'Quicker moon and machine cards',
-      lines: [
-        'The moon phase card drew its whole night sky again every moment, even under the view from far above. Now its sky and that view are painted once and copied, so it does about a quarter of the work.',
-        'The simple machines card’s skies and shelf are painted once too, and only the machine that moves is drawn each moment.',
-        'Five clues in the keys were squeezed to fit, like ‘Earth’s shadow on the Moon’ at the eclipse board. They are shorter now, like ‘In Earth’s shadow’, so their letters are not squashed.',
-        'The What’s new card keeps only the names of versions 1.278.0 and 1.278.1.'
-      ]
-    },
-    {
-      v: '1.280.0', title: 'Mixing light or mixing paint?',
-      lines: [
-        'A new colour mixing board stands near the house. Light and paint mix in opposite ways. The primary colours of light are red, green and blue, and together they make white. For paint and ink they are cyan, magenta and yellow, and together they make nearly black.',
-        'Each day it has three cards out of twelve, like red and green making yellow, cyan and yellow making green, a TV screen or a colour printer. Say whether each is about mixing light or mixing paint.',
-        'Then watch them mix: spotlights grow brighter where they overlap on black, and blobs of paint grow darker on white paper. There is a question about colours each day too, and its facts go in your notebook under Light and sound.'
-      ]
     }
   ].concat([
+    '1.280.1 Quicker moon and machine cards',
+    '1.280.0 Mixing light or mixing paint?',
     '1.279.1 A tidier notebook, part six',
     '1.279.0 Balanced or unbalanced?',
     '1.278.1 Every card its own name',

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.280 brought, as the game's What's new card said it at the time. From 1.280 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.281 brought, as the game's What's new card said it at the time. From 1.281 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.280.1: Quicker moon and machine cards
+
+- The moon phase card drew its whole night sky again every moment, even under the view from far above. Now its sky and that view are painted once and copied, so it does about a quarter of the work.
+- The simple machines card’s skies and shelf are painted once too, and only the machine that moves is drawn each moment.
+- Five clues in the keys were squeezed to fit, like ‘Earth’s shadow on the Moon’ at the eclipse board. They are shorter now, like ‘In Earth’s shadow’, so their letters are not squashed.
+- The What’s new card keeps only the names of versions 1.278.0 and 1.278.1.
+
+## 1.280.0: Mixing light or mixing paint?
+
+- A new colour mixing board stands near the house. Light and paint mix in opposite ways. The primary colours of light are red, green and blue, and together they make white. For paint and ink they are cyan, magenta and yellow, and together they make nearly black.
+- Each day it has three cards out of twelve, like red and green making yellow, cyan and yellow making green, a TV screen or a colour printer. Say whether each is about mixing light or mixing paint.
+- Then watch them mix: spotlights grow brighter where they overlap on black, and blobs of paint grow darker on white paper. There is a question about colours each day too, and its facts go in your notebook under Light and sound.
 
 ## 1.279.1: A tidier notebook, part six
 

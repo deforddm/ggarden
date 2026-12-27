@@ -395,7 +395,7 @@
     run: 'Watch it fold up\u2026', more: 'And a question about nets:',
     at: 'the net board'
   });
-  GG.tableBase(SET, { label: ['NETS', 'net board'], prompt: ['Tap to fold up some nets', 'Tap to look at today\u2019s nets'], spot: [209, 300, -1180, 11, true, 2], key: 'nets', pre: 'ne', hint: 'Near here there is a net board. Does each flat pattern fold up into a cube, a prism, a pyramid or a cylinder?', wait: WAIT, qs: QS, cw: CW, ch: CH,
+  GG.tableBase(SET, { label: ['NETS', 'net board'], prompt: ['Tap to fold up some nets', 'Tap to look at today\u2019s nets'], spot: [209, 300, -1180, 12, true, 2], key: 'nets', pre: 'ne', hint: 'Near here there is a net board. Does each flat pattern fold up into a cube, a prism, a pyramid or a cylinder?', wait: WAIT, qs: QS, cw: CW, ch: CH,
     /* a little dark board on a stand, with a cross of six squares on it. Painted once */
     sprite: [50, 54, function (c) {
       GG.dr.stand(c);
