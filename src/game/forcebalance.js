@@ -61,7 +61,7 @@
   var PER_DAY = 3;
   var KINDS = [
     { id: 'bal', name: 'Balanced', short: 'Balanced', secret: 'Speed stays the same' },
-    { id: 'unbal', name: 'Unbalanced', short: 'Unbalanced', secret: 'Speed or way changes' }
+    { id: 'unbal', name: 'Unbalanced', short: 'Unbalanced', secret: 'Its motion changes' }
   ];
   var CARDS = [
     { id: 'cyclist', k: 'bal', m: 'steady', name: 'A steady cyclist', ask: 'A cyclist pedalling along a flat road at one steady speed, never faster or slower.',

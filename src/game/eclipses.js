@@ -48,8 +48,8 @@
   var PER_DAY = 3;
   var SUN = '#ffd54a', SUNEDGE = '#f0a020', MOON = '#c8c8cc', NIGHT = '#141a34', DUSK = '#3a3a5a', RED = '#b8502a';
   var KINDS = [
-    { id: 'solar', name: 'Solar eclipse', short: 'Solar', secret: 'The Moon hides the Sun' },
-    { id: 'lunar', name: 'Lunar eclipse', short: 'Lunar', secret: 'Earth\u2019s shadow on the Moon' }
+    { id: 'solar', name: 'Solar eclipse', short: 'Solar', secret: 'Moon hides the Sun' },
+    { id: 'lunar', name: 'Lunar eclipse', short: 'Lunar', secret: 'In Earth\u2019s shadow' }
   ];
   var CARDS = [
     { id: 'between', k: 'solar', name: 'The Moon in the way', ask: 'The Moon moves between the Sun and Earth, and its shadow falls on Earth.',

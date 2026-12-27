@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.280.0';
+  GG.VERSION = '1.280.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.280.1', title: 'Quicker moon and machine cards',
+      lines: [
+        'The moon phase card drew its whole night sky again every moment, even under the view from far above. Now its sky and that view are painted once and copied, so it does about a quarter of the work.',
+        'The simple machines card’s skies and shelf are painted once too, and only the machine that moves is drawn each moment.',
+        'Five clues in the keys were squeezed to fit, like ‘Earth’s shadow on the Moon’ at the eclipse board. They are shorter now, like ‘In Earth’s shadow’, so their letters are not squashed.',
+        'The What’s new card keeps only the names of versions 1.278.0 and 1.278.1.'
+      ]
+    },
     {
       v: '1.280.0', title: 'Mixing light or mixing paint?',
       lines: [
@@ -56,24 +65,10 @@
         'Each day it has three cards out of twelve, like a boat floating on a lake, a skydiver falling at one speed, a plane racing for take-off or a parachute opening. Say whether the forces on each are balanced or unbalanced.',
         'Then watch a little cart: two equal arrows and it rolls on steadily, or one bigger arrow and it speeds up. There is a question about forces each day too, and its facts go in your notebook under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.278.1', title: 'Every card its own name',
-      lines: [
-        'Twenty names were shared by two or three cards at different boards, like ‘A sea star’ at three of them. Two cards in Your body were both called ‘Keeping balance’, one about the brain and one about the ear.',
-        'Each of those cards now has a name of its own, like ‘Three looping tubes’ for the ear and ‘Arms on a sea star’ for the prime numbers board. Only a few real places and stars, like Mount Everest and Titan, still have a card at two boards.',
-        'The What’s new card keeps only the names of versions 1.276.0 and 1.276.1.'
-      ]
-    },
-    {
-      v: '1.278.0', title: 'Celsius, Fahrenheit or Kelvin?',
-      lines: [
-        'A new thermometer board stands near the house. Temperature has three scales: on the Celsius scale water freezes at 0, on the Fahrenheit scale at 32, and the Kelvin scale starts at absolute zero, the coldest there can be.',
-        'Each day it has three cards out of twelve, like a kettle boiling, a sweltering day, ice on a pond or an old light bulb’s glow. Each gives a bare number. Work out which scale it must be on.',
-        'Then watch that scale’s thermometer fill up to the reading, with its own numbers for freezing and boiling. There is a question about temperature each day too, and its facts go in your notebook under Weather and ice.'
-      ]
     }
   ].concat([
+    '1.278.1 Every card its own name',
+    '1.278.0 Celsius, Fahrenheit or Kelvin?',
     '1.277.1 Card names that make you think',
     '1.277.0 Chlorophyll, carotenoid or anthocyanin?',
     '1.276.1 A tidier notebook, part five',

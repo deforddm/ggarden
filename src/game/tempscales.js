@@ -52,7 +52,7 @@
   var KINDS = [
     { id: 'c', name: 'Celsius', short: 'Celsius', secret: 'Water freezes at 0' },
     { id: 'f', name: 'Fahrenheit', short: 'Fahrenheit', secret: 'Water freezes at 32' },
-    { id: 'k', name: 'Kelvin', short: 'Kelvin', secret: 'Starts at absolute zero' }
+    { id: 'k', name: 'Kelvin', short: 'Kelvin', secret: 'From absolute zero' }
   ];
   /* t: the temperature in degrees Celsius, for the board's thermometer;
      r: the reading as the card gives it */

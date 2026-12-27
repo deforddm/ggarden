@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.278 brought, as the game's What's new card said it at the time. From 1.278 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.279 brought, as the game's What's new card said it at the time. From 1.279 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.278.1: Every card its own name
+
+- Twenty names were shared by two or three cards at different boards, like ‘A sea star’ at three of them. Two cards in Your body were both called ‘Keeping balance’, one about the brain and one about the ear.
+- Each of those cards now has a name of its own, like ‘Three looping tubes’ for the ear and ‘Arms on a sea star’ for the prime numbers board. Only a few real places and stars, like Mount Everest and Titan, still have a card at two boards.
+- The What’s new card keeps only the names of versions 1.276.0 and 1.276.1.
+
+## 1.278.0: Celsius, Fahrenheit or Kelvin?
+
+- A new thermometer board stands near the house. Temperature has three scales: on the Celsius scale water freezes at 0, on the Fahrenheit scale at 32, and the Kelvin scale starts at absolute zero, the coldest there can be.
+- Each day it has three cards out of twelve, like a kettle boiling, a sweltering day, ice on a pond or an old light bulb’s glow. Each gives a bare number. Work out which scale it must be on.
+- Then watch that scale’s thermometer fill up to the reading, with its own numbers for freezing and boiling. There is a question about temperature each day too, and its facts go in your notebook under Weather and ice.
 
 ## 1.277.1: Card names that make you think
 

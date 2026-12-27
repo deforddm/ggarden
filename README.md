@@ -4764,6 +4764,29 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker moon and machine cards (v1.280.1)** - timing every
+  table's card as it draws (`/tmp/drawtime.js`, outside the repo) put
+  MoonPhases far ahead of the rest (its whole sky scene was drawn again
+  under the view from above every frame) and then Machines (drawn the
+  whole time its card is open). MoonPhases now paints its sky
+  (`skyScene`) and the still parts of the view from above (`aboveBase`)
+  once for each card with `GG.dr.still`, and skips the sky once the view
+  covers it; only the Moon on its way round and the phase's name are
+  drawn each frame. Machines paints each card's sky and grass (`back`)
+  and its shelf with the five machines that stay still once (the one
+  that moves is drawn over it). Both look the same once their pictures
+  have faded in (the fade itself is now of the whole picture at once).
+  About a quarter and a fifth of the time a frame they took. Five key
+  clues over 160 px, which the key squeezed to fit, are shorter:
+  Eclipses ("Moon hides the Sun", "In Earth's shadow"), MetalKinds
+  ("Shiny and conducts"; its card of that name is now "Carries heat
+  well"), TempScales ("From absolute zero") and
+  ForceBalance ("Its motion changes"). New test
+  `tests22740/quickcards.js`: no gradient made again once a moon phase
+  or machine card has started, and every key heading and clue fits in
+  160 px; all good on this version, and it finds all three on 1.280.0.
+  What's new keeps only the names of 1.278.0 and 1.278.1; their words
+  are in `HISTORY.md`.
 * **Mixing light or mixing paint? (v1.280)** - a colour mixing board,
   `src/game/colourmix.js` (`GG.ColourMix`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `colourmix`, ids

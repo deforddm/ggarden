@@ -46,7 +46,7 @@
   var CW = 600, CH = 400;
   var PER_DAY = 3;
   var KINDS = [
-    { id: 'metal', name: 'Metal', short: 'Metal', secret: 'Shiny, bends, conducts' },
+    { id: 'metal', name: 'Metal', short: 'Metal', secret: 'Shiny and conducts' },
     { id: 'non', name: 'Non-metal', short: 'Non-metal', secret: 'Many are gases' },
     { id: 'semi', name: 'Metalloid', short: 'Metalloid', secret: 'Some of each' }
   ];
@@ -55,7 +55,7 @@
       says: 'Metal! Metals are ductile: they can be drawn out into wires, like copper wire.' },
     { id: 'bend', k: 'metal', name: 'Bends, not breaks', ask: 'You can hammer or bend it into a new shape, and it does not break.',
       says: 'Metal! Metals are malleable: they can be bent and shaped without breaking.' },
-    { id: 'shiny', k: 'metal', name: 'Shiny and conducts', ask: 'A shiny element that carries heat and electricity well.',
+    { id: 'shiny', k: 'metal', name: 'Carries heat well', ask: 'A shiny element that carries heat and electricity well.',
       says: 'Metal! Metals are shiny, and good conductors of heat and electricity.' },
     { id: 'mercury', k: 'metal', name: 'A liquid one', ask: 'Mercury, which is a liquid at room temperature, yet still belongs in this group.',
       says: 'Metal! Mercury is a metal, though it is a liquid at room temperature.' },

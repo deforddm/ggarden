@@ -228,8 +228,22 @@
   }
   /* from far above: the Sun's light from the left, Earth in the middle and
      the Moon on its way round, sunny half towards the Sun */
+  /* v1.280.1: all of it that stays still (everything but the Moon on its
+     way round and the phase's name) is painted once for each card and
+     copied, not drawn again every frame */
   function above(c, C, t) {
-    var L = LOOK[C.id], u = ease(clamp(t / 2.2, 0, 1));
+    var L = LOOK[C.id], u = ease(clamp(t / 2.2, 0, 1)), ex = 230, ey = 180, R = 96;
+    GG.dr.still(c, 'screen-moonphases', 'above', C.id, MP._dpr || 1, 10, 40, 400, 296, function (e2) { e2.lineCap = 'round'; e2.lineJoin = 'round'; aboveBase(e2, C); });
+    /* the Moon: round from new moon (on the Sun's side) the way it goes */
+    var turn = L.a - 0.1 * (1 - u), ang = Math.PI - turn * TAU;
+    var mx = ex + Math.cos(ang) * R, my = ey + Math.sin(ang) * R;
+    c.fillStyle = 'rgb(58,62,88)'; circ(c, mx, my, 13);
+    c.save(); c.beginPath(); c.arc(mx, my, 13, 0, TAU); c.clip(); rect(c, MOON, mx - 14, my - 14, 14, 28); c.restore();
+    c.globalAlpha *= clamp((t - 1.2) / 0.6, 0, 1);
+    label(c, L.nm, 230, 312);
+  }
+  function aboveBase(c, C) {
+    var L = LOOK[C.id];
     rect(c, '#0e1228', 10, 40, 400, 296); stars(c, 0.5);
     var g = c.createLinearGradient(10, 0, 90, 0); g.addColorStop(0, 'rgba(255,214,90,0.85)'); g.addColorStop(1, 'rgba(255,214,90,0)');
     c.fillStyle = g; c.fillRect(10, 40, 80, 296);
@@ -242,11 +256,6 @@
     c.fillStyle = '#3a7ac8'; circ(c, ex, ey, 20);
     c.fillStyle = '#5aa84a'; oval(c, ex - 6, ey - 4, 7, 5); oval(c, ex + 6, ey + 6, 6, 4);
     c.save(); c.beginPath(); c.arc(ex, ey, 20, 0, TAU); c.clip(); rect(c, 'rgba(10,14,40,0.6)', ex, ey - 20, 20, 40); c.restore();
-    /* the Moon: round from new moon (on the Sun's side) the way it goes */
-    var turn = L.a - 0.1 * (1 - u), ang = Math.PI - turn * TAU;
-    var mx = ex + Math.cos(ang) * R, my = ey + Math.sin(ang) * R;
-    c.fillStyle = 'rgb(58,62,88)'; circ(c, mx, my, 13);
-    c.save(); c.beginPath(); c.arc(mx, my, 13, 0, TAU); c.clip(); rect(c, MOON, mx - 14, my - 14, 14, 28); c.restore();
     /* which way it goes round: up on the right, where no card's Moon stands */
     var a0 = -0.12 * Math.PI, a1 = -0.36 * Math.PI, AR = R + 15;
     nib(c, 'rgba(200,210,255,0.7)', 3); c.beginPath(); c.arc(ex, ey, AR, a0, a1, true); c.stroke();
@@ -256,8 +265,6 @@
     rect(c, 'rgba(255,255,255,0.1)', 334, 250, 70, 80);
     phase(c, 369, 280, 22, L.k, L.s, 0.5);
     cfont(c, '800 15px Nunito, sans-serif'); c.fillStyle = '#dfe4ff'; c.fillText('we see', 369, 318, 66);
-    c.globalAlpha *= clamp((t - 1.2) / 0.6, 0, 1);
-    label(c, L.nm, 230, 312);
   }
 
   /* draws a card's scene; t is the time into the run */
@@ -265,8 +272,13 @@
     GG.dr.frame(c, '#1e2240', '#b8bcd0');
     c.save(); c.beginPath(); c.rect(10, 40, 400, 296); c.clip();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineCap = 'round'; c.lineJoin = 'round';
-    skyScene(c, C);
     var e = play ? clamp((t - 0.3) / 0.6, 0, 1) : 0;
+    /* v1.280.1: the sky as it looks for the card never moves, so it is
+       painted once and copied, and once the view from far above covers it
+       whole it is not drawn at all */
+    if (e < 1) GG.dr.still(c, 'screen-moonphases', 'sky', C.id, MP._dpr || 1, 10, 40, 400, 296, function (e2) {
+      e2.textAlign = 'center'; e2.textBaseline = 'middle'; e2.lineCap = 'round'; e2.lineJoin = 'round'; skyScene(e2, C);
+    });
     if (e > 0) { c.save(); c.globalAlpha = e; above(c, C, t - 0.3); c.restore(); }
     c.restore();
   }

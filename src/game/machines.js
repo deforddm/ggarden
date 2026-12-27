@@ -158,6 +158,11 @@
   /* ---------- the pieces ---------- */
   function sky(c, top, bot) { var g = c.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, top); g.addColorStop(1, bot); rect(c, g, 0, 0, CW, CH); }
   function grass(c, y) { rect(c, '#8acb5a', 0, y, CW, CH - y); rect(c, '#7ab84a', 0, y, CW, 4); }
+  /* v1.280.1: a card's sky and grass never move, so they are painted once
+     for the card and copied each frame, not drawn afresh */
+  function back(c, top, bot, y) {
+    GG.dr.still(c, 'screen-machines', 'back', top + bot + y, MC._dpr || 1, 0, 0, CW, CH, function (e) { sky(e, top, bot); if (y) grass(e, y); });
+  }
   var label = GG.dr.cardLabel;
   /* a fat arrow from (x0,y0) to (x1,y1), to show a push or a pull */
   function arrow(c, x0, y0, x1, y1, col) {
@@ -209,7 +214,7 @@
   function scene(c, C, t) {
     var u = clamp(t / 2.6, 0, 1), k = ease(u), sw = Math.sin(t * 2), i, x, y, a;
     if (C.id === 'seesaw') {
-      sky(c, '#a8d4f0', '#e4f2fa'); grass(c, 300);
+      back(c, '#a8d4f0', '#e4f2fa', 300);
       a = 0.24 * Math.sin(t * 2.2);
       c.save(); c.translate(210, 262); c.rotate(a);
       kid(c, -140, -8, '#e0604a', '#5a3a20'); kid(c, 140, -8, '#4a9ad0', '#e0b050');
@@ -236,7 +241,7 @@
       var hx = Q[0] + ca * 41 + sa * 214, hy = Q[1] + sa * 41 - ca * 214;
       arrow(c, hx + 56, hy + 6, hx + 8, hy + 6, '#e0603a');
     } else if (C.id === 'crowbar') {
-      sky(c, '#c8e0f0', '#eef6fa'); grass(c, 320);
+      back(c, '#c8e0f0', '#eef6fa', 320);
       var F = [190, 300], ang2 = -0.22 + 0.3 * k;
       var L = [F[0] - Math.cos(ang2) * 100, F[1] - Math.sin(ang2) * 100], R = [F[0] + Math.cos(ang2) * 210, F[1] + Math.sin(ang2) * 210];
       c.fillStyle = '#8a8a84'; ell(c, F[0], 312, 22, 14);
@@ -245,7 +250,7 @@
       nib(c, '#4a4e58', 9); c.lineCap = 'round'; line(c, L[0], L[1], R[0], R[1]); c.lineCap = 'butt';
       arrow(c, R[0] - 6, R[1] - 70, R[0] - 6, R[1] - 12, '#e0603a');
     } else if (C.id === 'cart') {
-      sky(c, '#a8d4f0', '#e4f2fa'); grass(c, 310);
+      back(c, '#a8d4f0', '#e4f2fa', 310);
       x = 40 + 220 * k; var rot = (220 * k) / 30;
       rect(c, '#a87440', x - 20, 222, 170, 56);
       rect(c, '#c8945a', x - 14, 228, 158, 44);
@@ -254,7 +259,7 @@
       rect(c, '#3a3a40', x + 26, 278, 100, 6);
       wheel(c, x + 30, 280, 30, rot, '#5a4028', '#2a2a30'); wheel(c, x + 120, 280, 30, rot, '#5a4028', '#2a2a30');
     } else if (C.id === 'roundabout') {
-      sky(c, '#a8d4f0', '#e4f2fa'); grass(c, 250);
+      back(c, '#a8d4f0', '#e4f2fa', 250);
       var cx2 = 210, cy2 = 270, sp = t * 1.6;
       rect(c, '#5a5e66', cx2 - 6, cy2 - 6, 12, 50);
       c.fillStyle = '#b84a3a'; ell(c, cx2, cy2 + 10, 150, 42);
@@ -273,7 +278,7 @@
       rect(c, '#5a5e66', cx2 - 6, cy2 - 70, 12, 70);
       c.fillStyle = '#3a3e44'; ell(c, cx2, cy2 - 70, 10, 4);
     } else if (C.id === 'winch') {
-      sky(c, '#c8e0f0', '#eef6fa'); grass(c, 290);
+      back(c, '#c8e0f0', '#eef6fa', 290);
       c.fillStyle = '#8a8478'; ell(c, 200, 300, 120, 30); rect(c, '#8a8478', 80, 240, 240, 60);
       c.fillStyle = '#a8a294'; ell(c, 200, 240, 120, 30);
       c.fillStyle = '#2a3a4a'; ell(c, 200, 240, 96, 22);
@@ -292,7 +297,7 @@
       line(c, 314, 131, 334, 131); line(c, 334, 131, x, y);
       c.fillStyle = '#a8603a'; circ(c, x, y, 7);
     } else if (C.id === 'flag') {
-      sky(c, '#a8d4f0', '#e4f2fa'); grass(c, 340);
+      back(c, '#a8d4f0', '#e4f2fa', 340);
       rect(c, '#c8ccd2', 196, 60, 8, 290);
       pulleyWheel(c, 200, 58, 12, t * 2 * (u < 1 ? 1 : 0));
       var fy = 300 - 210 * k;
@@ -303,7 +308,7 @@
       arrow(c, 160, 220, 160, 300, '#e0603a');
       arrow(c, 320, fy + 80, 320, fy + 20, '#3a8a4a');
     } else if (C.id === 'crane') {
-      sky(c, '#a8d4f0', '#e4f2fa'); grass(c, 330);
+      back(c, '#a8d4f0', '#e4f2fa', 330);
       nib(c, '#e8b030', 4);
       for (y = 80; y < 330; y += 30) { line(c, 70, y, 100, y + 30); line(c, 100, y, 70, y + 30); }
       line(c, 70, 80, 70, 330); line(c, 100, 80, 100, 330);
@@ -329,7 +334,7 @@
       c.fillStyle = '#a87440'; ell(c, 360, 208 + 100 * k, 5, 9);
       arrow(c, 390, 160 + 100 * k, 390, 220 + 100 * k, '#e0603a');
     } else if (C.id === 'wheelchair') {
-      sky(c, '#c8e0f0', '#eef6fa'); grass(c, 330);
+      back(c, '#c8e0f0', '#eef6fa', 330);
       rect(c, '#d8b890', 300, 120, 140, 210); rect(c, '#7a5430', 330, 190, 50, 90);
       c.fillStyle = '#e0c050'; circ(c, 370, 236, 3);
       rect(c, '#b0aca2', 290, 280, 150, 50);
@@ -344,7 +349,7 @@
       wheel(c, -4, -22, 22, s * 12, '#3a3a40', '#8a8e94'); c.fillStyle = '#3a3a40'; circ(c, 20, -5, 5);
       c.restore();
     } else if (C.id === 'ferry') {
-      sky(c, '#a8d4f0', '#e4f2fa');
+      back(c, '#a8d4f0', '#e4f2fa');
       rect(c, '#3a78b8', 0, 300, CW, 100);
       rect(c, '#9a968c', 0, 280, 170, 120);
       c.fillStyle = '#e8e4dc'; poly(c, [220, 250, 600, 250, 600, 330, 240, 330]);
@@ -396,7 +401,7 @@
       c.fillStyle = '#4a4e58'; poly(c, [dx, 330, dx + 100, 330, dx, 304]);
       if (u < 0.95) arrow(c, dx - 70, 312, dx - 12, 318, '#e0603a');
     } else if (C.id === 'spade') {
-      sky(c, '#c8e0f0', '#eef6fa');
+      back(c, '#c8e0f0', '#eef6fa');
       rect(c, '#7a5430', 0, 270, CW, 130); rect(c, '#6a8a3a', 0, 262, CW, 10);
       var d = 50 * k;
       c.fillStyle = '#5a3a20';
@@ -468,14 +473,19 @@
     var k = ease(f / 0.4), e = ease((f - 0.2) / 0.6), cx = 505, M = SHELF[C.k], id;
     if (k <= 0) return;
     c.save(); c.globalAlpha = k;
-    rect(c, 'rgba(255,255,255,0.92)', 420, 82, 170, 252);
-    rect(c, '#e8dcc0', 424, 86, 162, 210);
-    rect(c, '#c49a68', 424, 150, 162, 5); rect(c, '#c49a68', 424, 220, 162, 5); rect(c, '#c49a68', 424, 290, 162, 5);
-    for (id in SHELF) icon(c, id, SHELF[id][0], SHELF[id][1], id === C.k ? t : 0);
+    /* v1.280.1: the shelf, its words and the five machines that stay still
+       are painted once for the answer and copied; only the one that moves
+       is drawn each frame */
+    GG.dr.still(c, 'screen-machines', 'shelf', C.k, MC._dpr || 1, 420, 82, 170, 252, function (x) {
+      rect(x, 'rgba(255,255,255,0.92)', 420, 82, 170, 252);
+      rect(x, '#e8dcc0', 424, 86, 162, 210);
+      rect(x, '#c49a68', 424, 150, 162, 5); rect(x, '#c49a68', 424, 220, 162, 5); rect(x, '#c49a68', 424, 290, 162, 5);
+      for (id in SHELF) if (id !== C.k) icon(x, id, SHELF[id][0], SHELF[id][1], 0);
+      x.fillStyle = '#3a3a28'; cfont(x, '800 15px Nunito, sans-serif');
+      x.fillText(kindOf(C.k).secret, cx, 318, 160);
+    });
+    icon(c, C.k, M[0], M[1], t);
     if (e > 0) { c.globalAlpha = k * e; ring(c, M[0], M[1], 32, t); }
-    c.globalAlpha = k;
-    c.fillStyle = '#3a3a28'; cfont(c, '800 15px Nunito, sans-serif');
-    c.fillText(kindOf(C.k).secret, cx, 318, 160);
     c.restore();
   }
 
