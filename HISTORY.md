@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.286 brought, as the game's What's new card said it at the time. From 1.286 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.287 brought, as the game's What's new card said it at the time. From 1.287 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.286.1: Esc and Tab on a computer
+
+- On a computer keyboard, Esc now closes the card or menu on top, just as its × does.
+- If you move to a button with the Tab key, the space bar and Enter now press it, and they open and shut the pages in your notebook too.
+- The What’s new card keeps only the names of versions 1.284.0 and 1.284.1.
+
+## 1.286.0: 10%, 25%, 50% or 75%?
+
+- A new percentage board stands near the house. Per cent means for each hundred: 10% is a tenth of something, 25% is a quarter, 50% is a half and 75% is three quarters.
+- Each day it has three cards out of twelve, like one gold flower out of ten, a coin that could land heads or tails, or a battery with three of its four bars lit. Say which per cent each one shows.
+- Then watch a hundred square fill in that part of itself in gold. There is a question about percentages each day too, and its facts go in your notebook under Numbers and data.
 
 ## 1.285.1: Find a page in your notebook
 

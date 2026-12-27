@@ -750,6 +750,34 @@
        lists), only the room kept from the other tables is less. The tables
        before this pass 7 and never look here, so they stay just where they
        were */
+    /* v1.288.1: all 13. By the two hundred and fifteenth table every ring
+       from 1100 px out is full but far out (the unit of length board would
+       have stood about 2,200 px from the house). But the ring round the
+       house itself, from 300 to 1100 px, has only ever been looked at with
+       the whole room the others keep, and has spots left between the older
+       tables. So the newest tables, before looking farther out, look at it
+       once more, nearest first, standing three quarters of that room from
+       the tables before them, then 65, 55, 50 and at least 45 hundredths
+       (72 px, as pass 12), the same rooms as the passes for the far rings,
+       on the very same ground the first look allows (the same lists of
+       spots). The tables before this pass 12 and never look here, so they
+       stay just where they were */
+    if (!found && all >= 13 && wide) {
+      var NEAR13 = [0.75, 0.65, 0.55, 0.5, 0.45];
+      for (var p13 = 0; p13 < NEAR13.length && !found; p13++) {
+        var f13 = NEAR13[p13], nr13 = others.slice(), at13 = 'in13' + p13, k13;
+        for (var j13 = o0; j13 < o1; j13++) nr13[j13] = [others[j13][0], others[j13][1], others[j13][2] * f13];
+        for (k13 = Math.max(span[0], from(at13)); k13 < span[1] && !found; k13++) {
+          if (RB && (bk = RB[k13]) !== undefined && !TB_OKB[bk]) continue;
+          if (KN[RK][k13] === null) continue;
+          var x13 = H.x + cand[k13][1], y13 = H.y + cand[k13][2];
+          if (!GG.clearOf(nr13, x13, y13)) continue;
+          var kk13 = k13, un13 = GG.spotShared(W, RK, k13, function () { return still(x13, y13, function () { return GG.ringBiome(W, kk13); }); });
+          if (un13) { found = { x: x13, y: y13 }; under = un13; }
+        }
+        AT[at13] = found ? k13 - 1 : Math.max(k13, from(at13));
+      }
+    }
     if (!found && all >= 8 && wide) {
       var still8 = GG.spotStillFn(W, wide, TB_OKB7), R8 = ['farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];
       /* (v1.250.1) all 9: by the hundred and seventy-ninth table this pass

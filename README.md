@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **New tables nearer the house (v1.288.1)** - `GG.tableSpot` has a
+  thirteenth way of looking (all 13, from the unit of length board on):
+  by the 215th table every ring from 1100 px out is full but far out (the
+  unit of length board stood at 1340,-1760, about 2,200 px from the house),
+  but the ring round the house itself, 300 to 1100 px, had only ever been
+  looked at with the whole room the others keep. So before the far rings,
+  a table with all 13 looks at it once more, nearest first, standing 75,
+  then 65, 55, 50 and 45 hundredths of the room from the tables before it
+  (the same rooms as the far rings' passes, down to 72 px as in pass 12),
+  on the same ground and the same lists of spots as the first look, with
+  its own place in `tsMemo` for each room (`in13` and 0 to 4). The unit of
+  length board now stands in the Sunny Meadow at -620,80, about 625 px west
+  of the house, and eight more would find room within 1,100 px. Every older
+  table stays just where it was. New test `tests23060/room13.js`: the board
+  within 1,100 px, it and 15 pretend tables after it all placed, at least
+  72 px from every other table, 9 of them within 1,100 px, none in water or
+  in front of the door, no other table near any new table's front, every
+  older table unchanged, and the pretend ones placed in well under a
+  second; all good on this version, and it fails on 1.288.0. What's new
+  keeps only the names of 1.286.0 and 1.286.1; their words are in
+  `HISTORY.md`.
 * **mm, cm, m or km? (v1.288)** - a unit of length board,
   `src/game/lengthunits.js` (`GG.LengthUnits`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `lengthunits`, ids

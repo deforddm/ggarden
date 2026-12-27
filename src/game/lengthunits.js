@@ -281,7 +281,7 @@
     run: 'Watch the ladder of units\u2026', more: 'And a question about units of length:',
     at: 'the unit of length board'
   });
-  GG.tableBase(SET, { label: ['UNITS', 'unit of length board'], prompt: ['Tap to pick the best unit', 'Tap to look at today\u2019s unit cards'], spot: [215, 300, -1180, 12, true, 2], key: 'lengthunits', pre: 'lu', hint: 'Near here there is a unit of length board. Is each thing best measured in millimetres, centimetres, metres or kilometres?', wait: WAIT, qs: QS, cw: CW, ch: CH,
+  GG.tableBase(SET, { label: ['UNITS', 'unit of length board'], prompt: ['Tap to pick the best unit', 'Tap to look at today\u2019s unit cards'], spot: [215, 300, -1180, 13, true, 2], key: 'lengthunits', pre: 'lu', hint: 'Near here there is a unit of length board. Is each thing best measured in millimetres, centimetres, metres or kilometres?', wait: WAIT, qs: QS, cw: CW, ch: CH,
     /* a little dark board on a stand, with a gold ladder of bars.
        Painted once */
     sprite: [50, 54, function (c) {

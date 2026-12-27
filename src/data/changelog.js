@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.288.0';
+  GG.VERSION = '1.288.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.288.1', title: 'New tables nearer the house',
+      lines: [
+        'The newest tables were starting to stand a long way out. There was still room between the older tables round the house, so the newest ones stand there now.',
+        'The unit of length board is in the Sunny Meadow, just west of the house, and the next few tables will find room nearby too. Every older table stays just where it was.',
+        'The What’s new card keeps only the names of versions 1.286.0 and 1.286.1.'
+      ]
+    },
     {
       v: '1.288.0', title: 'mm, cm, m or km?',
       lines: [
@@ -55,24 +63,10 @@
         'Each day it has three cards out of twelve, like a kite in the sky, a lampshade, half a hexagon or a front door. Say how many pairs of parallel sides each shape has.',
         'Then watch the shape drawn on the board, with its parallel sides picked out in gold. There is a question about four-sided shapes each day too, and its facts go in your notebook under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.286.1', title: 'Esc and Tab on a computer',
-      lines: [
-        'On a computer keyboard, Esc now closes the card or menu on top, just as its × does.',
-        'If you move to a button with the Tab key, the space bar and Enter now press it, and they open and shut the pages in your notebook too.',
-        'The What’s new card keeps only the names of versions 1.284.0 and 1.284.1.'
-      ]
-    },
-    {
-      v: '1.286.0', title: '10%, 25%, 50% or 75%?',
-      lines: [
-        'A new percentage board stands near the house. Per cent means for each hundred: 10% is a tenth of something, 25% is a quarter, 50% is a half and 75% is three quarters.',
-        'Each day it has three cards out of twelve, like one gold flower out of ten, a coin that could land heads or tails, or a battery with three of its four bars lit. Say which per cent each one shows.',
-        'Then watch a hundred square fill in that part of itself in gold. There is a question about percentages each day too, and its facts go in your notebook under Numbers and data.'
-      ]
     }
   ].concat([
+    '1.286.1 Esc and Tab on a computer',
+    '1.286.0 10%, 25%, 50% or 75%?',
     '1.285.1 Find a page in your notebook',
     '1.285.0 Beetle, butterfly, fly or bee?',
     '1.284.1 Still to find',
