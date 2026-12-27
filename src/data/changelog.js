@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.274.0';
+  GG.VERSION = '1.274.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.274.1', title: 'Explanations that read well',
+      lines: [
+        'After a daily question, the game says ‘Yes!’ or ‘Not quite.’ and then why. Twelve of the whys began with their own ‘Yes’ or ‘No’, so a right answer of No read ‘Yes! No.’ Now they begin with the reason itself.',
+        'Two at the time board began with ‘So’ and ‘Because’, as if something were missing, and now say the answer first. Eight more whys now name the right answer, like the football stadium on the atom board.',
+        'The What’s new card keeps only the names of versions 1.272.0 and 1.272.1.'
+      ]
+    },
     {
       v: '1.274.0', title: 'Add, take away or one letter?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a dot that stands for a whole city, a bar like a ruler, or a single arrow pointing north. Say which part each card is about.',
         'Then watch: that part of the map glows gold and shows what it does. There is a question about maps each day too.'
       ]
-    },
-    {
-      v: '1.272.1', title: 'Two figures in a map dot',
-      lines: [
-        'On the map, one teal dot can stand for several things to do close together, with a number saying how many. Near the house, ten of them now share a dot, and the 10 touched its white ring.',
-        'Now a number with two figures is written a little smaller, so it sits inside the ring.',
-        'The What’s new card keeps only the names of versions 1.270.0 and 1.270.1.'
-      ]
-    },
-    {
-      v: '1.272.0', title: 'Plateau, mesa or butte?',
-      lines: [
-        'A new flat top board stands near the house. High, flat-topped land comes in three sizes: a plateau stretches for many miles, a mesa is a flat-topped hill wider than it is tall, and a butte is a flat-topped tower taller than it is wide.',
-        'Each day it has three cards out of twelve, like the roof of the world, the Spanish word for a table, or a pair of towers that look like giant mittens. Say which one each card is about.',
-        'Then watch: that one glows gold under its hard cap of rock, while rain wears at its sides and bits of rock tumble down. There is a question about flat-topped land each day too.'
-      ]
     }
   ].concat([
+    '1.272.1 Two figures in a map dot',
+    '1.272.0 Plateau, mesa or butte?',
     '1.271.1 Words that stand out, part two',
     '1.271.0 Cirque, horn or arête?',
     '1.270.1 Words that fit, part four',

@@ -102,7 +102,7 @@
       why: 'A translucent material lets light through, but scatters it in all directions, and that makes what you see through it blurry.' },
     { id: 'all', q: 'Is every material that lets light through transparent?',
       opts: ['No, translucent ones let some light through but are not see-through', 'Yes, every one of them', 'Only the shiny ones'], right: 0,
-      why: 'That is a common mistake! Translucent materials let some light through too, but they are not completely see-through.' },
+      why: 'Translucent materials let some light through too, but they are not completely see-through, so they are not transparent.' },
     { id: 'uses', q: 'Which of these is a good use for an opaque material?',
       opts: ['A wall', 'A window', 'The lenses of a pair of glasses'], right: 0,
       why: 'Materials that let no light through are useful for walls. Windows and glasses lenses need see-through materials, like glass.' },

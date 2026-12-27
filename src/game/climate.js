@@ -102,7 +102,7 @@
       why: 'The Big Island of Hawaii has 10 or 11 different climate zones.' },
     { id: 'blocks', q: 'Can the weather be different just a few blocks away?',
       opts: ['Yes', 'No, never', 'Only in deserts'], right: 0,
-      why: 'Yes: it can rain on one street while it stays dry a few blocks away.' },
+      why: 'It can rain on one street while it stays dry a few blocks away.' },
     { id: 'sort', q: 'How are places sorted into climates like desert or tundra?',
       opts: ['Mostly by temperature and rainfall', 'By how many people live there', 'By the colour of the soil'], right: 0,
       why: 'Places are sorted into climates mainly by their usual temperature and rainfall.' }

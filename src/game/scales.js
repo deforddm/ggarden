@@ -138,7 +138,7 @@
       why: 'To read a glass thermometer accurately, your eye needs to be level with the top of the coloured liquid.' },
     { id: 'zero', q: 'Your ruler has snapped and its 0 is missing. Can you still measure with it?',
       opts: ['Yes: find the difference', 'No, never', 'Only if it is short'], right: 0,
-      why: 'Yes. Find the difference between the numbers at the start and the end of the thing you are measuring.' },
+      why: 'Find the difference between the numbers at the start and the end of the thing you are measuring.' },
     { id: 'melt', q: 'At what temperature does pure ice melt?',
       opts: ['0 \u00b0C', '10 \u00b0C', '100 \u00b0C'], right: 0,
       why: 'Pure ice melts at 0 \u00b0C, and pure water boils at 100 \u00b0C.' },

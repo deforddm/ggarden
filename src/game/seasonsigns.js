@@ -116,7 +116,7 @@
       why: 'The Earth has seasons because its axis is tilted, so through the year each half gets more sunlight, then less.' },
     { id: 'south', q: 'When it is summer in the north of the world, what season is it in the south?',
       opts: ['Winter', 'Summer', 'Spring'], right: 0,
-      why: 'The northern and southern halves of the world have their seasons at opposite times.' },
+      why: 'The northern and southern halves of the world have their seasons at opposite times, so summer in the north is winter in the south.' },
     { id: 'swallow', q: 'Where do swallows go in autumn?',
       opts: ['South, to find warmer weather', 'Under the ground to sleep all winter', 'Nowhere, they stay all year'], right: 0,
       why: 'Swallows that spent the spring and summer here fly south in autumn, to find warmer weather.' }

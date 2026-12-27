@@ -77,7 +77,7 @@
       why: 'Acids turn cabbage water red or pink.' },
     { id: 'alkali', q: 'A liquid turns cabbage water green-yellow. What kind of liquid is it?',
       opts: ['A strong alkali', 'A strong acid', 'Plain water'], right: 0,
-      why: 'The more alkaline a liquid is, the further the colour goes: blue, then blue-green, then green-yellow.' },
+      why: 'The more alkaline a liquid is, the further the colour goes: blue, then blue-green, then green-yellow for a strong alkali.' },
     { id: 'pigment', q: 'What is the colour-changing stuff in red cabbage called?',
       opts: ['Anthocyanin', 'Chlorophyll', 'Salt'], right: 0,
       why: 'Red cabbage has a pigment called anthocyanin, which changes colour in acids and alkalis.' },

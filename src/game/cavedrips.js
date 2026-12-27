@@ -91,7 +91,7 @@
       why: 'A stalactite and a stalagmite that grew until they met.' },
     { id: 'size', q: 'Is the biggest formation in a cave always the oldest?',
       opts: ['No: size can be misleading', 'Yes, always', 'Only if it is a column'], right: 0,
-      why: 'No. In Lehman Caves, the biggest column may be younger than a soda straw just 5 centimetres long.' },
+      why: 'In Lehman Caves, the biggest column may be younger than a soda straw just 5 centimetres long.' },
     { id: 'old', q: 'About how old is the oldest stalagmite tested in Lehman Caves, Nevada?',
       opts: ['About 2.2 million years', 'About a hundred and fifty years', 'About 10 years'], right: 0,
       why: 'About 2.2 million years.' },

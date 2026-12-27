@@ -110,7 +110,7 @@
       why: 'Recycling and reusing things keeps rubbish out of landfill, where waste is buried in the ground.' },
     { id: 'allbad', q: 'Is everything people do to the environment bad for it?',
       opts: ['No: planting trees and nature reserves help', 'Yes, everything people do harms the environment', 'Only on Mondays'], right: 0,
-      why: 'No. People can have a positive impact too, by planting trees, making nature reserves, recycling and picking up rubbish.' },
+      why: 'People can have a positive impact too, by planting trees, making nature reserves, recycling and picking up rubbish.' },
     { id: 'bats', q: 'What can a nature reserve put up to help bats?',
       opts: ['Boxes to roost in', 'Bright lights', 'Tall fences'], right: 0,
       why: 'Bats can use boxes to roost in.' },

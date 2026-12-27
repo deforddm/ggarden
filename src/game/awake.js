@@ -109,7 +109,7 @@
       why: 'Butterflies fly almost only in the day, while many moths are nocturnal.' },
     { id: 'season', q: 'Can an animal change the time of day it is busy, as the seasons change?',
       opts: ['Yes, some do', 'No, never', 'Only fish can'], right: 0,
-      why: 'Yes. Snakes and lizards are out in the day in spring and autumn, but switch to dawn and dusk in the heat of summer.' },
+      why: 'Snakes and lizards are out in the day in spring and autumn, but switch to dawn and dusk in the heat of summer.' },
     { id: 'shelter', q: 'Where do butterflies usually go at night?',
       opts: ['They shelter under leaves or in cracks', 'They fly up to the Moon', 'They swim in ponds'], right: 0,
       why: 'At night, or in bad weather, butterflies usually shelter under leaves or in cracks.' }

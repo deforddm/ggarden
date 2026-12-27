@@ -90,7 +90,7 @@
       why: 'The axis is an imaginary straight line through the middle of the Earth, from the North Pole to the South Pole.' },
     { id: 'look', q: 'Is it safe to look straight at the Sun?',
       opts: ['No, never: it is dangerous', 'Yes, with sunglasses on', 'Yes, at midday'], right: 0,
-      why: 'No. It is dangerous to look straight at the Sun, even with sunglasses.' },
+      why: 'It is dangerous to look straight at the Sun, even with sunglasses.' },
     { id: 'spin', q: 'Seen from above the North Pole, which way does the Earth spin?',
       opts: ['Anticlockwise', 'Clockwise', 'It does not spin'], right: 0,
       why: 'Seen from above the North Pole, the Earth spins anticlockwise.' },

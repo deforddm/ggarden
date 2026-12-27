@@ -80,7 +80,7 @@
       why: 'The nucleus is a solid, frozen core of ice and dust.' },
     { id: 'tails', q: 'How many tails does a comet have, looked at closely?',
       opts: ['Two', 'One', 'Three'], right: 0,
-      why: 'A white dust tail and a bluish ion tail.' },
+      why: 'A comet has two tails: a white dust tail and a bluish ion tail.' },
     { id: 'point', q: 'Which way does a comet\u2019s ion tail always point?',
       opts: ['Away from the Sun', 'Towards the Sun', 'Towards the nearest planet'], right: 0,
       why: 'Sunlight and particles from the Sun push it straight away from the Sun.' },

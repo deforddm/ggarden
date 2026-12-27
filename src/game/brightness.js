@@ -103,7 +103,7 @@
       why: 'A voltage that is too high can make a bulb burn out, or blow.' },
     { id: 'size', q: 'Does a bigger cell always have a higher voltage?',
       opts: ['No: you have to read its voltage', 'Yes, always', 'Only if it is heavy'], right: 0,
-      why: 'No. You cannot tell the voltage from the size of a cell. Read the number of volts on it.' },
+      why: 'You cannot tell the voltage from the size of a cell. Read the number of volts on it.' },
     { id: 'share', q: 'Why are two bulbs dimmer than one?',
       opts: ['They share the voltage', 'They get in each other\u2019s light', 'They get too hot'], right: 0,
       why: 'Adding bulbs shares the voltage between them, so each bulb is dimmer.' },

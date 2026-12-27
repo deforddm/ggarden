@@ -93,7 +93,7 @@
       why: 'Some insects, such as bumblebees, can see ultraviolet light.' },
     { id: 'burn', q: 'Which rays in sunshine cause sunburn?',
       opts: ['Ultraviolet', 'Infrared', 'Visible light'], right: 0,
-      why: 'The Sun\u2019s UV-B rays are the ones that cause sunburn.' },
+      why: 'The Sun\u2019s ultraviolet UV-B rays are the ones that cause sunburn.' },
     { id: 'ozone', q: 'About how much of the Sun\u2019s UV-B does ozone soak up?',
       opts: ['About 95 percent', 'About half', 'None of it'], right: 0,
       why: 'Ozone in the air absorbs about 95 percent of the Sun\u2019s UV-B rays.' },

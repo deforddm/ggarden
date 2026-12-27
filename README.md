@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Explanations that read well (v1.274.1)** - after a daily question
+  the game says "Yes!" or "Not quite." and then the question's `why`
+  (`GG.answerFn` in `src/core/util.js`, and the game's own question cards
+  in `src/ui/quiz.js`). Twelve whys began with their own "Yes." or "No."
+  (living, wherelive, scales, nature, daynight, materials, brightness,
+  awake, climate and cavedrips), so a right answer of No read "Yes! No.
+  ..."; they now start with the reason. The time board's thunder and tide
+  whys began with "So" and "Because", and now give the answer first; the
+  light board's began "That is a common mistake!", which read oddly after
+  "Yes!". Eight more whys now name the right answer (seasons, the arm
+  lever, the atom's size and mass, the comet's two tails, the tallest
+  dunes, ultraviolet sunburn and a strong alkali), each from the facts
+  already on its table. New test `tests22500/whyreads.js`: all 1,468
+  whys read as whole sentences after "Yes!" or "Not quite." (it finds
+  14 on 1.274.0). What's new keeps only the names of 1.272.0 and 1.272.1;
+  their words are in `HISTORY.md`.
 * **Add, take away or one letter? (v1.274)** - a Roman numeral board
   (`src/game/romannums.js`, `GG.RomanNumerals`, key `romannumerals`, letters
   `rx`), in the Shapes and numbers topic of the notebook; it stands at

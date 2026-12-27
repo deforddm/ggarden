@@ -109,7 +109,7 @@
       why: 'Adaptations are passed on from parents to young, and they change slowly, over many years and generations.' },
     { id: 'hippo', q: 'Would a desert be a good habitat for a hippo?',
       opts: ['No: it spends most of its time in water', 'Yes, it is nice and warm', 'Only in summer'], right: 0,
-      why: 'No: a hippo spends most of its time in water, to keep its skin wet.' }
+      why: 'A hippo spends most of its time in water, to keep its skin wet.' }
   ];
 
   GG.WHERELIVE_FACTS = [

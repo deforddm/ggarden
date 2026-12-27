@@ -92,7 +92,7 @@
       why: 'Where the wind blows from only one direction and there is little or no vegetation.' },
     { id: 'tallest', q: 'Where may the tallest dunes on Earth be?',
       opts: ['The Badain Jaran Desert, in China', 'On a beach', 'In the middle of a forest'], right: 0,
-      why: 'Star dunes there are up to 500 metres tall.' },
+      why: 'Star dunes in the Badain Jaran Desert, in China, are up to 500 metres tall.' },
     { id: 'biggest', q: 'Where are the biggest crescent dunes, more than 3 kilometres from one crest to the next?',
       opts: ['The Taklimakan Desert, in China', 'Under the sea', 'On top of a mountain'], right: 0,
       why: 'The Taklimakan Desert, in China.' },

@@ -109,7 +109,7 @@
       why: 'The wheel is the fulcrum at one end, you lift the handles at the other, and the load sits in the middle.' },
     { id: 'arm', q: 'Which class of lever is your arm when you bend it?',
       opts: ['Third class', 'First class', 'Second class'], right: 0,
-      why: 'The elbow is the fulcrum, the biceps pulls in the middle, and the load is in your hand.' },
+      why: 'Your arm is a third class lever: the elbow is the fulcrum, the biceps pulls in the middle, and the load is in your hand.' },
     { id: 'body', q: 'Which class of lever is most common in your body?',
       opts: ['Third class', 'First class', 'Second class'], right: 0,
       why: 'Many of the levers made by your muscles and bones are third class.' },

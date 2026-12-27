@@ -99,7 +99,7 @@
       why: 'Materials that contain trapped pockets of air make good thermal insulators.' },
     { id: 'cold', q: 'Can a thermal insulator keep something cold?',
       opts: ['Yes, like a cool box', 'No, only warm', 'Only if it is wet'], right: 0,
-      why: 'Yes. Thermal insulators keep cold things cold, as well as warm things warm.' },
+      why: 'Thermal insulators keep cold things cold, as well as warm things warm.' },
     { id: 'conduct', q: 'Which material is best at conducting electricity?',
       opts: ['Metal', 'Plastic', 'Rubber'], right: 0,
       why: 'Metals are the best materials for conducting electricity.' },
