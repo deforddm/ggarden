@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Ape, monkey, lemur or tarsier? (v1.302)** - a primate board,
+  `src/game/primates.js` (`GG.Primates`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `primates`, ids `gb-`),
+  at the 229th table slot (pass 13), north-east of the house at
+  1100,-1840, about 2,140 px away. Three cards for each group: apes (arm
+  over arm, upright on two feet, calls that echo), monkeys (a tail that
+  grips, along the branches, three hundred kinds), lemurs (one island
+  only, tail up like a flag, sunbathing together) and tarsiers (enormous
+  eyes, looking behind, a giant leap). The board shows the four on a
+  branch and lights the card's group in gold, with what marks it out:
+  the ape with no tail, the monkey's tail, the lemur's striped tail and
+  the tarsier's eyes. Eight questions, one a day, and nine facts in the
+  notebook under Kinds of animal. Facts from Perth Zoo ("Is it a monkey
+  or an ape?"), Smithsonian's National Zoo (gibbon facts), National
+  Geographic Kids (spider monkey), the Duke Lemur Center (Madagascar
+  programmes and the ring-tailed lemur) and Animal Diversity Web
+  ("Tarsiidae"). Test: `tests23600/primates.js` (outside the repo).
 * **Every page in a topic, told (v1.301.1)** - the note that tells her a
   new page has come into her science notebook (`GG.Notebook.tick`) now
   says so too when that page is the last one of its topic ("That is every

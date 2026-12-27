@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.301.1';
+  GG.VERSION = '1.302.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.302.0', title: 'Ape, monkey, lemur or tarsier?',
+      lines: [
+        'A new table, the primate board, stands north-east of the house.',
+        'Each day three cards come up, like a gibbon swinging arm over arm, a spider monkey hanging by its tail or a tarsier with enormous eyes. Say whether each is about an ape, a monkey, a lemur or a tarsier.',
+        'Then that one lights up on the board in gold, with the thing that marks it out.'
+      ]
+    },
     {
       v: '1.301.1', title: 'Every page in a topic',
       lines: [
