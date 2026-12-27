@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.318 brought, as the game's What's new card said it at the time. From 1.318 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.319 brought, as the game's What's new card said it at the time. From 1.319 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.318.1: Fireflies for less motion
+
+- If your device is set to show less motion, the fireflies in the woods never flash all together. Each one keeps blinking on its own.
+- The What’s new card keeps only the names of versions 1.316.0 and 1.316.1.
+
+## 1.318.0: Beaver, weaver, caddisfly or termite?
+
+- A new table, the animal builders board, stands north-west of the house.
+- Each day three cards come up, like a dam 1,000 feet long, one nest shared by 400 birds or a little house of pebbles held together with silk. Say whether each is about a beaver, a sociable weaver, a caddisfly or a termite.
+- Then that builder lights up in gold in one of four windows, at its work.
 
 ## 1.317.1: Fireflies all together
 

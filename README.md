@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A grey whale out at sea (v1.320.1)** - in winter (`GG.Snow.season()`,
+  December to February), by day, where she can see the open sea well out
+  from the shore (`GG.FX.seaSpot`: at least three of twenty points across
+  the view are sea, with sea 90 px further out and to each side), now and
+  then a grey whale passes far out (`GG.FX.seaUpdate`, `GG.FX.drawSea`,
+  `src/render/fx.js`, drawn over the water and under everything that
+  stands up). The first comes after 12 s of looking at the sea, then one
+  every 75 s; each stays 16 s and swims slowly along: up with a V-shaped
+  spout, under, up with a spout again, then down with its tail. The first
+  time, a note says that in winter many grey whales swim to warm lagoons
+  off Mexico, where their calves are born (NOAA Fisheries, as on the
+  migration board); `Save.data.seenGreyWhale` keeps it to once. What's
+  new keeps only the names of 1.318.0 and 1.318.1 (their lines are in
+  `HISTORY.md`). Test: `tests24360/seawhale.js` (outside the repo).
 * **Arctic tern, monarch, grey whale or caribou? (v1.320)** - a
   migration board, `src/game/migrations.js` (`GG.Migrations`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

@@ -42,6 +42,14 @@
      (slow, small flashes: about one a second at most) */
   var UNISON_OK = { forest: 1, glade: 1 };
   var UNISON_EVERY = 80, UNISON_FROM = 20, UNISON_TO = 50, UNISON_CYCLE = 6;
+  /* v1.320.1: in winter, by day, a grey whale now and then passes far out
+     at sea, where she can see the open sea: the first after WHALE_FIRST
+     seconds of looking at it, then one every WHALE_EVERY seconds. Each
+     stays WHALE_LIFE seconds: up with a spout, under, up with a spout
+     again, then down with its tail. NOAA Fisheries: grey whale calves are
+     born from early January to mid-February, in the lagoons and bays of
+     Mexico, and the garden's winter is December to February. */
+  var WHALE_FIRST = 12, WHALE_EVERY = 75, WHALE_LIFE = 16, WHALE_SPEED = 9, WHALE_OUT = 90;
 
   var PETAL_COLS = ['#ffc6da', '#ffb3cf', '#ffe1ec', '#fff0f5'];
   var GARDEN_COLS = ['#ffb3cf', '#ffe38a', '#c9b5ff', '#ffffff'];
@@ -89,8 +97,105 @@
     acc: 0,
     syncT: 0,          // v1.317.1: time spent in the woods at night
     sync: 0,           // 0 to 1: how far the fireflies flash all together
+    seaT: 0,           // v1.320.1: time spent looking at the open sea, in winter, by day
+    whale: null,       // the grey whale passing now: { x, y, dir, life }
+    whales: 0,         // how many have passed this visit
+    _seaCheck: 0, _seaSeen: false,
     count: function () { return live; },
     _pool: pool,       // for the checks
+    /* v1.320.1: is there open sea in view, well out from the shore? Looked
+       at twice a second, on a few points across the view. Gives back one
+       of those points (the middle one along), or null */
+    seaSpot: function (cam, vw, vh) {
+      var W = GG.World, K = W.KIND, out = [], i, j, x, y;
+      if (!K) return null;
+      for (j = 1; j <= 4; j++) for (i = 1; i <= 5; i++) {
+        x = cam.x + vw * i / 6; y = cam.y + vh * j / 5;
+        if (W.waterKind(x, y) === K.SEA && W.waterKind(x, y - WHALE_OUT) === K.SEA &&
+          W.waterKind(x - 90, y) === K.SEA && W.waterKind(x + 90, y) === K.SEA) out.push([x, y]);
+      }
+      return out.length >= 3 ? out[Math.floor(out.length / 2)] : null;
+    },
+    seaUpdate: function (dt, cam, vw, vh) {
+      var winter = !!(GG.Snow && GG.Snow.season()), day = !GG.Time.isDark();
+      this._seaCheck -= dt;
+      if (this._seaCheck <= 0) { this._seaCheck = 0.5; this._spot = winter && day ? this.seaSpot(cam, vw, vh) : null; }
+      var wh = this.whale;
+      if (wh) {
+        wh.life += dt; wh.x += wh.dir * WHALE_SPEED * dt;
+        if (wh.life >= 1.2 && !wh.told && GG.Save && GG.Save.data && !GG.Save.data.seenGreyWhale && GG.UI && GG.UI.toast) {
+          wh.told = true; GG.Save.data.seenGreyWhale = true; GG.Save.save();
+          GG.UI.toast('A grey whale is passing, far out at sea. In winter, many grey whales swim to warm lagoons off Mexico, where their calves are born.', 5600);
+        }
+        if (wh.life >= WHALE_LIFE) this.whale = null;
+        return;
+      }
+      if (!this._spot) return;
+      this.seaT += dt;
+      var due = this.whales === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenGreyWhale) ? WHALE_FIRST : WHALE_EVERY;
+      if (this.seaT < due) return;
+      var dir = Math.random() < 0.5 ? -1 : 1, sx = this._spot[0], sy = this._spot[1];
+      var K = GG.World.KIND, ex = sx + dir * WHALE_SPEED * WHALE_LIFE;
+      if (GG.World.waterKind(ex, sy) !== K.SEA) { dir = -dir; ex = sx + dir * WHALE_SPEED * WHALE_LIFE; }
+      if (GG.World.waterKind(ex, sy) !== K.SEA) return;
+      this.whale = { x: sx, y: sy, dir: dir, life: 0, told: false };
+      this.seaT = 0; this.whales++;
+    },
+    /* drawn over the water and under everything that stands up */
+    drawSea: function (c, cam, t) {
+      var wh = this.whale;
+      if (!wh) return;
+      var L = wh.life, x = wh.x - cam.x, y = wh.y - cam.y, d = wh.dir, S = 1.6, i;
+      /* how far up: up from 0.5 to 5 s and from 8 to 11.5 s, then the dive */
+      var up = 0;
+      if (L < 5.5) up = Math.min(1, Math.max(0, (L - 0.5) / 0.8)) * Math.min(1, Math.max(0, (5.5 - L) / 0.8));
+      else if (L > 8 && L < 11.8) up = Math.min(1, (L - 8) / 0.8) * Math.min(1, Math.max(0, (11.8 - L) / 0.8));
+      c.save();
+      c.lineCap = 'round';
+      /* rings in the water where it is */
+      var ring = (L * 0.7) % 1;
+      c.strokeStyle = 'rgba(255,255,255,' + (0.35 * (1 - ring)).toFixed(3) + ')'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(x, y + 4, (30 + ring * 26) * S, (6 + ring * 5) * S, 0, 0, TAU); c.stroke();
+      if (up > 0.02) {
+        /* its long grey back, with pale patches, and a ridge of bumps near the tail */
+        var h = 9 * S * up, R = 32 * S;
+        c.fillStyle = '#5e6e7c';
+        c.beginPath(); c.ellipse(x, y, R, h, 0, Math.PI, TAU); c.fill();
+        c.fillStyle = '#a9b5bd';
+        for (i = 0; i < 7; i++) { c.beginPath(); c.ellipse(x - R * 0.7 + i * R * 0.22, y - h * (0.3 + (i % 2) * 0.3), 2.6 * S, 1.3 * S * up, 0, 0, TAU); c.fill(); }
+        c.fillStyle = '#4e5d6a';
+        for (i = 0; i < 4; i++) { c.beginPath(); c.arc(x - d * (14 + i * 5) * S, y - h * (0.8 - i * 0.12), 1.7 * S * up, 0, TAU); c.fill(); }
+        c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(x - R - 5, y + 1); c.quadraticCurveTo(x, y + 4, x + R + 5, y + 1); c.stroke();
+      }
+      /* a spout, like a V of mist, soon after it comes up each time */
+      var sp = L > 1.2 && L < 2.8 ? (L - 1.2) / 1.6 : L > 8.6 && L < 10.2 ? (L - 8.6) / 1.6 : -1;
+      if (sp >= 0) {
+        var bx = x + d * 20 * S, top = (10 + sp * 26) * S;
+        c.fillStyle = 'rgba(255,255,255,' + (0.85 * (1 - sp * 0.8)).toFixed(3) + ')';
+        for (i = 0; i < 6; i++) {
+          var f = (i + 1) / 6, r = (2.5 + f * 4 * (0.6 + sp)) * S;
+          c.beginPath(); c.arc(bx - f * top * 0.35, y - 6 * S - f * top, r, 0, TAU); c.fill();
+          c.beginPath(); c.arc(bx + f * top * 0.35, y - 6 * S - f * top, r, 0, TAU); c.fill();
+        }
+      }
+      /* the dive: its tail comes up out of the water, then slides down */
+      if (L > 12 && L < 14.6) {
+        var k = (L - 12) / 2.6, lift = Math.sin(k * Math.PI) * 22 * S, tx = x - d * 24 * S, q = S;
+        c.fillStyle = '#4e5d6a';
+        c.beginPath();
+        c.moveTo(tx, y);
+        c.lineTo(tx - 3 * q, y - lift * 0.6);
+        c.quadraticCurveTo(tx - 16 * q, y - lift * 0.9, tx - 20 * q, y - lift * 1.15);
+        c.quadraticCurveTo(tx - 8 * q, y - lift * 0.75, tx, y - lift * 0.85);
+        c.quadraticCurveTo(tx + 8 * q, y - lift * 0.75, tx + 20 * q, y - lift * 1.15);
+        c.quadraticCurveTo(tx + 16 * q, y - lift * 0.9, tx + 3 * q, y - lift * 0.6);
+        c.lineTo(tx, y); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(tx - 12 * q, y + 1); c.lineTo(tx + 12 * q, y + 1); c.stroke();
+      }
+      c.restore();
+    },
     /* how bright a firefly is at time t: on its own, or, in a spell in
        the woods, all at once with the rest */
     flash: function (p, t) {
@@ -148,6 +253,7 @@
         GG.Save.data.seenUnison = true; GG.Save.save();
         GG.UI.toast('The fireflies here are flashing all together, in unison, like one kind of firefly in the Great Smoky Mountains.', 4800);
       }
+      this.seaUpdate(dt, cam, vw, vh);
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -371,6 +477,7 @@
     clear: function () {
       for (var i = 0; i < MAX; i++) pool[i].on = false;
       live = 0; this.lastT = -1; this.sync = 0;
+      this.whale = null; this.seaT = 0; this._spot = null; this._seaCheck = 0;
     }
   };
 })(window.GG = window.GG || {});

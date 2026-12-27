@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.320.0';
+  GG.VERSION = '1.320.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.320.1', title: 'A grey whale out at sea',
+      lines: [
+        'In winter, by day, look out to sea from the beach: now and then a grey whale passes far out.',
+        'It comes up with a spout, goes under, comes up again, then dives with its tail. The first time, a note says where grey whales swim in winter.'
+      ]
+    },
     {
       v: '1.320.0', title: 'Arctic tern, monarch, grey whale or caribou?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like an obelisk’s shadow, a water clock found in a pharaoh’s tomb or a sandglass that hung from a ship’s beam. Say whether each is about a sundial, a water clock, an hourglass or a pendulum clock.',
         'Then that clock lights up in gold in one of four windows, telling the time.'
       ]
-    },
-    {
-      v: '1.318.1', title: 'Fireflies for less motion',
-      lines: [
-        'If your device is set to show less motion, the fireflies in the woods never flash all together. Each one keeps blinking on its own.',
-        'The What’s new card keeps only the names of versions 1.316.0 and 1.316.1.'
-      ]
-    },
-    {
-      v: '1.318.0', title: 'Beaver, weaver, caddisfly or termite?',
-      lines: [
-        'A new table, the animal builders board, stands north-west of the house.',
-        'Each day three cards come up, like a dam 1,000 feet long, one nest shared by 400 birds or a little house of pebbles held together with silk. Say whether each is about a beaver, a sociable weaver, a caddisfly or a termite.',
-        'Then that builder lights up in gold in one of four windows, at its work.'
-      ]
     }
   ].concat([
+    '1.318.1 Fireflies for less motion',
+    '1.318.0 Beaver, weaver, caddisfly or termite?',
     '1.317.1 Fireflies all together',
     '1.317.0 Firefly, plankton, mushroom or jellyfish?',
     '1.316.1 How to play, with your room',

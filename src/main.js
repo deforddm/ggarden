@@ -817,6 +817,7 @@
     canvas._vw = GG.view.w;
     W.drawWater(ctx, cam, t, GG.view.w, GG.view.h);
     GG.Fishing.drawShadows(ctx, cam, t);
+    if (GG.FX && GG.FX.drawSea) GG.FX.drawSea(ctx, cam, t);   // v1.320.1: a grey whale passing far out at sea, in winter
     if (GG.IcePond) GG.IcePond.draw(ctx, cam, GG.view.w, GG.view.h);   // v1.42: ice at the pond's edge
     if (GG.ConeFeeder) GG.ConeFeeder.drawGround(ctx, cam, GG.view.w, GG.view.h);   // v1.45: pine cones under the pines
     W.drawBridge(ctx, cam, t);
