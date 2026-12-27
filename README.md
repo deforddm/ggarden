@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Your quiz days (v1.314.1)** - the quiz of the day in the notebook
+  (`#nb-quiz`) now has a line (`.tally`, from `GG.Quiz.tallyText()`) with
+  how many days she has finished the quiz (`Save.data.quiz.days`), on how
+  many of them all three were right first time (`.right`), and how many
+  questions she has answered right at the things to do (the quiz's pool);
+  it shows once the quiz is open to her. Finishing a day's quiz now ends
+  with which quiz day that was ("That was your 12th quiz day."). Nothing
+  new is saved. What's new keeps only the names of 1.312.0 and 1.312.1
+  (their lines are in `HISTORY.md`). Test: `tests24120/quizdays.js`
+  (outside the repo).
 * **Arch, hoodoo, natural bridge or slot canyon? (v1.314)** - a red rock
   board, `src/game/redrocks.js` (`GG.RedRocks`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `redrocks`, ids

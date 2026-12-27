@@ -135,6 +135,9 @@
         if (QS) {
           qz.appendChild(GG.el('b', '', 'Quiz of the day'));
           qz.appendChild(GG.el('span', 'line', QS.text));
+          /* v1.314.1: her quiz days so far */
+          var tt = GG.Quiz.tallyText ? GG.Quiz.tallyText() : '';
+          if (QS.ready || QS.done) { if (tt) qz.appendChild(GG.el('span', 'line tally', tt)); }
           if (QS.ready) {
             var qb = GG.el('button', 'btn primary', 'Take today\u2019s quiz');
             qb.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-notebook'); GG.Quiz.open(); });

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.314.0';
+  GG.VERSION = '1.314.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.314.1', title: 'Your quiz days',
+      lines: [
+        'The quiz of the day in your notebook now shows how many days you have done it, on how many of them all three were right first time, and how many questions you have got right at the things to do.',
+        'When you finish a day’s quiz, it tells you which quiz day that was, like your 12th.',
+        'The What’s new card keeps only the names of versions 1.312.0 and 1.312.1.'
+      ]
+    },
     {
       v: '1.314.0', title: 'Arch, hoodoo, natural bridge or slot canyon?',
       lines: [
@@ -55,24 +63,10 @@
         'Each day three cards come up, like trees standing on stilts in the tide, flowers under the sea or little floats full of gas. Say whether each is about a kelp forest, a seagrass meadow, a mangrove forest or a coral reef.',
         'Then that place lights up in gold in one of four windows into the sea, and moves.'
       ]
-    },
-    {
-      v: '1.312.1', title: 'Quiz me on my favourites',
-      lines: [
-        'In your science notebook, beside Only my favourites, a new button, Quiz me on my favourites, shows once you have answered questions right at two or more of your favourite pages.',
-        'It asks up to three of them, from different pages, just for fun, with no sparkles. Then Back to the notebook shows just your favourites.',
-        'The What’s new card keeps only the names of versions 1.310.0 and 1.310.1.'
-      ]
-    },
-    {
-      v: '1.312.0', title: 'Sea ice, iceberg or ice shelf?',
-      lines: [
-        'A new table, the floating ice board, stands north-west of the house.',
-        'Each day three cards come up, like tiny crystals in dark water, a great liner in 1912 or a grand piano beside a chunk of ice. Say whether each is about sea ice, an iceberg or an ice shelf.',
-        'Then that ice lights up in gold on a polar coast, cut through at the waterline.'
-      ]
     }
   ].concat([
+    '1.312.1 Quiz me on my favourites',
+    '1.312.0 Sea ice, iceberg or ice shelf?',
     '1.311.1 Quiz me on a topic',
     '1.311.0 Diamond, ruby, sapphire or emerald?',
     '1.310.1 Quiz me',

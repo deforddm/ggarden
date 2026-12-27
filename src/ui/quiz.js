@@ -26,6 +26,11 @@
   var nameOf = GG.placeName;
 
   var PER_DAY = 3, PAY_DAY = 1, PAY_ALL = 1;
+  /* v1.314.1: 1st, 2nd, 3rd, 4th ... 11th, 12th, 13th ... 21st, 22nd */
+  function ordinal(n) {
+    var t = n % 100, u = n % 10;
+    return n + (t >= 11 && t <= 13 ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th');
+  }
 
 
   GG.Quiz = {
@@ -41,6 +46,23 @@
       return s;
     },
     peek: function () { var s = GG.Save.data.quiz; return s && typeof s === 'object' ? s : null; },
+    /* v1.314.1: her quiz days so far, for the notebook's quiz box: how
+       many days she has finished the quiz of the day, on how many of them
+       all three were right first time, and how many questions she has
+       answered right at the things to do (the questions the quiz asks
+       again). Read only: an old or odd save counts as none */
+    tally: function () {
+      var s = this.peek(), d = s && s.days > 0 ? Math.floor(s.days) : 0, r = s && s.right > 0 ? Math.floor(s.right) : 0;
+      return { days: d, right: Math.min(r, d), got: this.pool().length };
+    },
+    tallyText: function () {
+      var t = this.tally(), out = [];
+      if (t.days > 0) {
+        out.push('Quiz days so far: ' + t.days + (t.right <= 0 ? '.' : t.right === t.days ? (t.days === 1 ? ', with all three right first time.' : ', every one with all three right first time.') : ', with all three right first time on ' + t.right + ' of them.'));
+      }
+      if (t.got >= PER_DAY) out.push('Questions you have got right at the things to do: ' + t.got + '.');
+      return out.join(' ');
+    },
     /* every question she has already answered right at a thing to do */
     pool: function () {
       var out = [];
@@ -249,6 +271,8 @@
       GG.Save.save();
       var r = T.filter(function (A) { return G[A.key] === 'r'; }).length;
       this.v.said += ' That is today\u2019s quiz done: ' + r + ' of ' + PER_DAY + ' right first time. \u2726 +' + pay + '.';
+      /* v1.314.1: and which quiz day that was */
+      this.v.said += ' That was your ' + ordinal(D.days) + ' quiz day.';
     },
     nextQ: function () {
       var v = this.v;

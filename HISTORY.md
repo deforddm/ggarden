@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.312 brought, as the game's What's new card said it at the time. From 1.312 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.313 brought, as the game's What's new card said it at the time. From 1.313 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.312.1: Quiz me on my favourites
+
+- In your science notebook, beside Only my favourites, a new button, Quiz me on my favourites, shows once you have answered questions right at two or more of your favourite pages.
+- It asks up to three of them, from different pages, just for fun, with no sparkles. Then Back to the notebook shows just your favourites.
+- The What’s new card keeps only the names of versions 1.310.0 and 1.310.1.
+
+## 1.312.0: Sea ice, iceberg or ice shelf?
+
+- A new table, the floating ice board, stands north-west of the house.
+- Each day three cards come up, like tiny crystals in dark water, a great liner in 1912 or a grand piano beside a chunk of ice. Say whether each is about sea ice, an iceberg or an ice shelf.
+- Then that ice lights up in gold on a polar coast, cut through at the waterline.
 
 ## 1.311.1: Quiz me on a topic
 
