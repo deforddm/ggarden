@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.310.1';
+  GG.VERSION = '1.311.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.311.0', title: 'Diamond, ruby, sapphire or emerald?',
+      lines: [
+        'A new table, the gem board, stands north-west of the house.',
+        'Each day three cards come up, like a blue gem that glows red in the dark, a gem with a garden inside or the hardest thing in nature. Say whether each is about a diamond, a ruby, a sapphire or an emerald.',
+        'Then that gem lights up and sparkles on a dark velvet tray.'
+      ]
+    },
     {
       v: '1.310.1', title: 'Quiz me',
       lines: [

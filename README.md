@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Diamond, ruby, sapphire or emerald? (v1.311)** - a gem board,
+  `src/game/gems.js` (`GG.Gems`, on `GG.pickTable` with its usual answers
+  and buttons, save key, card and screen `gems`, ids `gj-`), at the 238th
+  table slot (pass 13), north-west of the house at -2760,-1580, about
+  3,180 px away. Three cards for each gem: diamond (the only gem made of
+  one element, carbon; the hardest material in nature, 10 on the Mohs
+  scale; the blue Hope Diamond's red glow after ultraviolet light), ruby
+  (red from a trace of chromium; the birthstone for July; the finest glow
+  red in sunlight), sapphire (corundum of every colour but red; the
+  needles inside called silk; the birthstone for September) and emerald
+  (green beryl, kin to aquamarine; its jardin, or garden; the first known
+  mines in Egypt). The board is a dark velvet tray with the four, and the
+  card's gem lights up and sparkles, with what it is made of. Eight
+  questions, one a day, and nine facts in the notebook under Rocks and
+  the Earth. Facts from the Gemological Institute of America and the
+  Smithsonian. Test: `tests23980/gems.js` (outside the repo).
 * **Quiz me (v1.310.1)** - in the science notebook, under each page's
   facts, a Quiz me button (`.nbquiz`, shown once she has answered one of
   that thing to do's questions right, and checked again each time the
