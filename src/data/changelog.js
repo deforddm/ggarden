@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.312.1';
+  GG.VERSION = '1.313.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.313.0', title: 'Kelp, seagrass, mangrove or coral reef?',
+      lines: [
+        'A new table, the sea habitat board, stands east of the house.',
+        'Each day three cards come up, like trees standing on stilts in the tide, flowers under the sea or little floats full of gas. Say whether each is about a kelp forest, a seagrass meadow, a mangrove forest or a coral reef.',
+        'Then that place lights up in gold in one of four windows into the sea, and moves.'
+      ]
+    },
     {
       v: '1.312.1', title: 'Quiz me on my favourites',
       lines: [

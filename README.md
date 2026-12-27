@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Kelp, seagrass, mangrove or coral reef? (v1.313)** - a sea habitat
+  board, `src/game/seahabitats.js` (`GG.SeaHabitats`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `seahabitats`, ids `hb-`), at the 240th table slot (pass 13), east of
+  the house at 3000,-100, about 3,000 px away. Three cards for each place:
+  the kelp forest (giant kelp grows up to 2 feet in a day; gas-filled
+  floats hold its blades up; holdfasts grip the rocks in cold water), the
+  seagrass meadow (flowering plants under the sea; pollen carried by
+  currents; rhizomes in the sand), the mangrove forest (trees on prop
+  roots, like stilts; flooded at least twice a day; roots that protect
+  the coast) and the coral reef (built by polyps; algae inside them give
+  their colours; a quarter of all sea life needs reefs). The board is
+  four windows into the sea, and the card's place lights up in gold and
+  sways; the key uses the short names (Seagrass, Mangroves) so they fit.
+  Eight questions, one a day, and eleven facts in the notebook under
+  Rivers and oceans. Facts from NOAA (National Marine Sanctuaries and the
+  National Ocean Service), the Smithsonian, the National Park Service and
+  the US EPA. Test: `tests24060/seahabitats.js` (outside the repo).
 * **Quiz me on my favourites (v1.312.1)** - in the science notebook,
   beside Only my favourites, a Quiz me on my favourites button
   (`#nb-favquiz`, shown once she has answered questions right at two or
