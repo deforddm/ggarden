@@ -1589,6 +1589,10 @@ ul.tips li{margin-bottom:3px}
 #td-list li.folded{display:none}
 #td-more{display:block;width:100%;margin:0 0 12px}
 #td-surprise[hidden]{display:none}
+#td-topicrow{display:flex;align-items:center;gap:10px;margin:0 2px 10px;font-weight:800;font-size:15px}
+#td-topicrow[hidden]{display:none}
+#td-topic{flex:1 1 auto;min-width:0;font:700 16px var(--font);padding:8px 10px;border-radius:12px;border:2px solid #e0cfa8;background:#fff;color:var(--ink)}
+#td-topic:focus{outline:none;border-color:#ffb830}
 /* v1.95: my science notebook */
 #nb-head{font-size:15px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
 #nb-today{display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#eef7ea;border:2px solid #b9d9a8;line-height:1.4}

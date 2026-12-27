@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.293.0';
+  GG.VERSION = '1.293.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.293.1', title: 'Pick a topic',
+      lines: [
+        'Things to do today has a menu above the list, to show just one topic from your notebook, like Space or Kinds of animal.',
+        'The menu says how many things are waiting in each topic, and Surprise me picks only from the topic you chose.',
+        'The What’s new card keeps only the names of versions 1.291.0 and 1.291.1.'
+      ]
+    },
     {
       v: '1.293.0', title: 'Spider, scorpion, harvestman or mite?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day three cards come up. Is each one about a convex lens, a concave lens or flat glass?',
         'Then that lens slides in, and its beams of light come out meeting, spreading or going straight on, in gold. There are eight questions too, one a day.'
       ]
-    },
-    {
-      v: '1.291.1', title: 'Labels that fit',
-      lines: [
-        'Sixteen labels under the card pictures were so long that some ran off the edge of the card. Each one now says the same in fewer words, like ‘hard wing cases’ for a beetle.',
-        'The What’s new card keeps only the names of versions 1.289.0 and 1.289.1.'
-      ]
-    },
-    {
-      v: '1.291.0', title: 'Blade, vein, stalk or stoma?',
-      lines: [
-        'A new leaf board stands in the garden, with a leaf on its twig and a round lens beside it.',
-        'Each day three cards come up. Is each one about the wide, flat blade, a vein, the stalk or a stoma, one of the tiny gaps underneath?',
-        'Then that part of the leaf lights up in gold, and there are eight questions to answer, one a day.'
-      ]
     }
   ].concat([
+    '1.291.1 Labels that fit',
+    '1.291.0 Blade, vein, stalk or stoma?',
     '1.290.1 Next thing to do on every card',
     '1.290.0 Cap, gills, stem or mycelium?',
     '1.289.1 Next thing to do',

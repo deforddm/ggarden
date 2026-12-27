@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.291 brought, as the game's What's new card said it at the time. From 1.291 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.292 brought, as the game's What's new card said it at the time. From 1.292 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.291.1: Labels that fit
+
+- Sixteen labels under the card pictures were so long that some ran off the edge of the card. Each one now says the same in fewer words, like ‘hard wing cases’ for a beetle.
+- The What’s new card keeps only the names of versions 1.289.0 and 1.289.1.
+
+## 1.291.0: Blade, vein, stalk or stoma?
+
+- A new leaf board stands in the garden, with a leaf on its twig and a round lens beside it.
+- Each day three cards come up. Is each one about the wide, flat blade, a vein, the stalk or a stoma, one of the tiny gaps underneath?
+- Then that part of the leaf lights up in gold, and there are eight questions to answer, one a day.
 
 ## 1.290.1: Next thing to do on every card
 

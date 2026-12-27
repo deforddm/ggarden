@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Pick a topic (v1.293.1)** - Things to do today has a menu above its
+  list (`#td-topic` in `#td-topicrow`), to show just one of the notebook's
+  topics (`GG.Notebook.topicOf`). Its first choice, Every topic, is the
+  whole list as before; each topic after it, in the notebook's order, says
+  how many things are waiting in it. With a topic picked, the list, its
+  count at the top, Show all and Surprise me keep to that topic, while the
+  badges still count every thing. The pick lasts until the game is closed
+  (`GG.Today._topic`), and is not saved. New test
+  `tests23260/topicpick.js`: the menu above the list, the topics in order
+  with their waiting counts, one topic's things and count, Surprise me
+  keeping to it, the pick kept when the list opens again, and Every topic
+  just as before; all good on this version, and it fails on 1.293.0.
+  What's new keeps only the names of 1.291.0 and 1.291.1; their words are
+  in `HISTORY.md`.
 * **Spider, scorpion, harvestman or mite? (v1.293)** - an arachnid board,
   `src/game/arachnids.js` (`GG.Arachnids`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `arachnids`, ids `ah-`),

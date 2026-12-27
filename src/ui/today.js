@@ -101,13 +101,45 @@
     },
     open: function () {
       var R = this.rows(), head = GG.$('td-head'), ul = GG.$('td-list');
+      /* v1.293.1: a topic to show, one of the notebook's topics; the list,
+         its count and Surprise me then keep to that topic, and the menu
+         says how many are waiting in each. Every topic is all of them, as
+         before. It lasts until the game is closed */
+      var all = R, NB = GG.Notebook, tp = this._topic || '', self = this;
+      if (tp && NB && NB.topicOf) R = all.filter(function (r) { return NB.topicOf(r.k) === tp; });
+      if (tp && !R.length) { tp = this._topic = ''; R = all; }
+      var sel = GG.$('td-topic'), row = GG.$('td-topicrow');
+      if (sel && row && NB && NB.topicOf) {
+        var names = [], wait = {}, order = (NB.TOPICS || []).map(function (t) { return t[0]; });
+        all.forEach(function (r) { var t = NB.topicOf(r.k); if (names.indexOf(t) < 0) { names.push(t); wait[t] = 0; } if (r.todo) wait[t]++; });
+        names.sort(function (a, b) { var ia = order.indexOf(a), ib = order.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
+        while (sel.firstChild) sel.removeChild(sel.firstChild);
+        [''].concat(names).forEach(function (t) {
+          var w = t ? wait[t] : all.filter(function (r) { return r.todo; }).length;
+          var o = GG.el('option', '', (t || 'Every topic') + (w ? ' (' + w + ' waiting)' : ''));
+          o.value = t; sel.appendChild(o);
+        });
+        sel.value = tp;
+        row.hidden = names.length < 2;
+        if (!sel._bound) {
+          sel._bound = true;
+          sel.addEventListener('change', function () {
+            if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+            self._topic = sel.value; self._all = false;
+            self.open();
+          });
+        }
+      }
       var n = R.filter(function (r) { return r.todo; }).length, nl = R.filter(function (r) { return r.later; }).length;
-      if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
+      if (head && tp) head.textContent = n ? n + ' of the ' + R.length + ' things to do in ' + tp + ' ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
+        (nl ? 'Nothing in ' + tp + ' is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
+          'You have done all ' + R.length + ' in ' + tp + ' today. Come back tomorrow for more!');
+      else if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
         (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today. On the map in the Garden Menu, ' + (n === 1 ? 'it is the teal dot.' : 'they are the teal dots.') :
           (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
             'You have done all ' + R.length + ' today. Come back tomorrow for more!'));
       var bs = { bronze: 0, silver: 0, gold: 0 }, any = 0;
-      R.forEach(function (r) { var B = levelOf(r.days); if (B) { bs[B[1]]++; any++; } });
+      all.forEach(function (r) { var B = levelOf(r.days); if (B) { bs[B[1]]++; any++; } });
       var bh = GG.$('td-badges');
       if (bh) bh.textContent = any ? 'Your badges: ' + [['gold', 'gold'], ['silver', 'silver'], ['bronze', 'bronze']].filter(function (b) { return bs[b[0]]; }).map(function (b) { return bs[b[0]] + ' ' + b[1]; }).join(', ') + '.' :
         'Do a thing on 3 different days to earn a bronze badge for it, on 7 for silver and on 15 for gold.';
@@ -143,7 +175,7 @@
           ul.appendChild(li);
         });
       }
-      var more = GG.$('td-more'), self = this;
+      var more = GG.$('td-more');
       if (more) {
         more.classList.toggle('hidden', R.length <= SHORT + 2);
         more.textContent = this._all ? 'Show only the nearest ' + SHORT : 'Show all ' + R.length + ' things to do';
