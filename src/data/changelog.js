@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.325.1';
+  GG.VERSION = '1.326.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.326.0', title: 'Telegraph, telephone, radio or television?',
+      lines: [
+        'A new table, the messages board, stands north-west of the house, among the pines of the northern woods.',
+        'Each day three cards come up, like the first message sent along a wire in 1844, the first words heard on a telephone, three dots that crossed the Atlantic, or a dummy’s head lit by hot lamps. Say whether each is about the telegraph, the telephone, the radio or the television.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.325.1', title: 'Quicker looks for the newest tables',
       lines: [

@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Telegraph, telephone, radio or television? (v1.326)** - a messages
+  board, `src/game/signals.js` (`GG.Signals`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `signals`, ids
+  `zq-`), at the 253rd table slot, on the rules of all 14, north-west of
+  the house at -840,-1560 among the pines of the northern woods, about 1,770 px away.
+  Three cards for each: the telegraph (Annie Ellsworth chose the words of
+  the first message in 1844; Morse code's dots and dashes; the line
+  across America that ended the Pony Express in 1861), the telephone
+  (Bell's notebook, 10 March 1876; speech and music sent to a Boston hall
+  in 1877; Watson a week away in 1915), the radio (three dots across the
+  Atlantic, 12 December 1901; the kite at Signal Hill; KDKA's election
+  night, 2 November 1920) and the television (Baird's dummy head, Stookie
+  Bill; the spinning disc with 30 holes, 26 January 1926; Farnsworth's
+  single line, 7 September 1927). The board is four windows, one for
+  each, and the card's one lights up in gold. Eight questions, one a day,
+  and twelve facts in the notebook under Electricity. Facts from the
+  Library of Congress, the Museum of the History of Science in Oxford,
+  the US Federal Communications Commission, the Science Museum Group and
+  the US Census Bureau. Test: `tests24580/signals.js` (outside the repo).
 * **Quicker looks for the newest tables (v1.325.1)** - the fog and frost
   board, the first table on `all` 14, took about 23 ms over its look, more
   than twice any other table: about 9 ms making `GG.fineRing` (17,400
