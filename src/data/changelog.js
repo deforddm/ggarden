@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.288.1';
+  GG.VERSION = '1.289.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.289.0', title: 'Even, multiple of 3, both or neither?',
+      lines: [
+        'A new Venn diagram board stands near the house. Its two circles overlap: the left one is for even numbers and the right one for multiples of 3.',
+        'Each day it has three cards out of twelve, like the wheels on a bicycle, the legs on a beetle or the hours in a day. Count, then say where the number goes: in one circle, where they overlap, or outside both.',
+        'Then watch that part of the diagram light up. There is a question about Venn diagrams each day too, and its facts go in your notebook under Numbers and data.'
+      ]
+    },
     {
       v: '1.288.1', title: 'New tables nearer the house',
       lines: [

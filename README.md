@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Even, multiple of 3, both or neither? (v1.289)** - a Venn diagram
+  board, `src/game/venn.js` (`GG.Venn`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `venn`, ids `vn-`), at
+  the 216th table slot (pass 13), east of the house at 740,80, about 740
+  px away. Four kinds, the four parts of a Venn diagram whose left circle
+  is for even numbers and right circle for multiples of 3: the left circle
+  only (bicycle wheels, butterfly wings, toes on two feet), the right
+  circle only (tricycle wheels, a quarter of an hour, every dot on a die),
+  where they overlap (legs on a beetle, numbers on a clock, hours in a
+  day) and outside both (a unicycle, toes on one foot, ladybird spots).
+  Each card keeps its number (`n`); the board lights its part of the
+  diagram in gold (`part`, by clipping) and the number drops into it on a
+  gold counter. The signs and key are little Venn diagrams with their
+  part filled in. Eight questions, one a day, and nine facts in the
+  notebook under Numbers and data. Facts from MacTutor (John Venn, from
+  the Oxford Dictionary of National Biography), OpenStax Prealgebra 2e
+  ("Find multiples and factors"), the Online Etymology Dictionary
+  ("tricycle"), Merriam-Webster ("unicycle") and InformedHealth.org ("How
+  do our feet work?"). Test: `tests23080/venn.js` (outside the repo).
 * **New tables nearer the house (v1.288.1)** - `GG.tableSpot` has a
   thirteenth way of looking (all 13, from the unit of length board on):
   by the 215th table every ring from 1100 px out is full but far out (the
