@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Mixing light or mixing paint? (v1.280)** - a colour mixing board,
+  `src/game/colourmix.js` (`GG.ColourMix`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `colourmix`, ids
+  `cm-`), at the 207th table slot. Twelve cards, six of each: mixing
+  light (red and green make yellow, green and blue make cyan, red and
+  blue make magenta, all three make white, a TV screen, a phone screen
+  under a magnifier) and mixing paint (cyan and yellow make green, yellow
+  and magenta make red, cyan and magenta make blue, all three make nearly
+  black, a colour printer's four inks, a mix that gets darker with every
+  colour). Each card's `mix` names the primaries that go in. The board
+  slides them together: spotlights on black, drawn with the canvas's
+  `lighter` blend so they grow brighter where they overlap, or blobs of
+  paint on white paper, drawn with `multiply` so they grow darker. Eight
+  questions, one a day, and ten facts in the notebook under Light and
+  sound. Facts from the Science Learning Hub ("Colours of light") and
+  UNSW Physclips ("Colour mixing and colour vision"). Test:
+  `tests22720/colourmix.js` (outside the repo).
 * **A tidier notebook, part six (v1.279.1)** - the notebook's Shapes
   and numbers topic had 22 pages, as many as any topic (with Rocks and
   the land), so it is two (`TOPICS`, notebook.js): Shapes and measures

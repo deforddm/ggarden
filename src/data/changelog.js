@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.279.1';
+  GG.VERSION = '1.280.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.280.0', title: 'Mixing light or mixing paint?',
+      lines: [
+        'A new colour mixing board stands near the house. Light and paint mix in opposite ways. The primary colours of light are red, green and blue, and together they make white. For paint and ink they are cyan, magenta and yellow, and together they make nearly black.',
+        'Each day it has three cards out of twelve, like red and green making yellow, cyan and yellow making green, a TV screen or a colour printer. Say whether each is about mixing light or mixing paint.',
+        'Then watch them mix: spotlights grow brighter where they overlap on black, and blobs of paint grow darker on white paper. There is a question about colours each day too, and its facts go in your notebook under Light and sound.'
+      ]
+    },
     {
       v: '1.279.1', title: 'A tidier notebook, part six',
       lines: [
