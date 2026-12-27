@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.308.1';
+  GG.VERSION = '1.309.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.309.0', title: 'Filament, fluorescent, neon or LED?',
+      lines: [
+        'A new table, the lamp board, stands north-west of the house.',
+        'Each day three cards come up, like Edison’s lamps on New Year’s Eve 1879, a crimson glow in a tube or a tube bent into a spiral. Say whether each is about a filament bulb, a fluorescent lamp, a neon sign or an LED.',
+        'Then that lamp lights up and glows on a shelf of lamps.'
+      ]
+    },
     {
       v: '1.308.1', title: 'Open this page',
       lines: [

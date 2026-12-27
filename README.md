@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Filament, fluorescent, neon or LED? (v1.309)** - a lamp board,
+  `src/game/lamps.js` (`GG.Lamps`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `lamps`, ids `qx-`), at
+  the 236th table slot (pass 13), north-west of the house at
+  -2840,-1360, about 3,150 px away. Three cards for each lamp: the
+  filament bulb (a thin wire heated until it glows, Edison's bulbs at
+  Menlo Park on New Year's Eve 1879, about 90% of its energy given off
+  as heat), the fluorescent lamp (ultraviolet light making the phosphor
+  coating glow, the first compact fluorescent spiral in 1976, the 1939
+  New York World's Fair), the neon sign (the crimson glow Ramsay and
+  Travers saw in 1898, Georges Claude's tubes at the Paris Motor Show in
+  1910, the first neon signs in the USA, in Los Angeles in 1923, which
+  caused traffic jams) and the LED (the blue LED that made white LED
+  lamps possible, up to 100,000 hours, cheap solar power far from any
+  grid). The board is a shelf with the four lamps switched off, and the
+  card's lamp lights up and glows. Eight questions, one a day, and ten
+  facts in the notebook under Electricity. Facts from the U.S.
+  Department of Energy, the Smithsonian, ENERGY STAR, Los Alamos National
+  Laboratory, the Science History Institute, the American Physical
+  Society and the Nobel Prize press release of 2014. Test:
+  `tests23880/lamps.js` (outside the repo).
 * **Open this page (v1.308.1)** - in the science notebook, under A fact
   to remember today (and under each Another fact), an Open this page
   button (`.nbopen`, in a row with Another fact, `.nbfactbtns`) opens the
