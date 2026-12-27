@@ -2255,6 +2255,30 @@
       ? 'This clears the guest garden only. Guin\u2019s garden is in a different place and is not touched.'
       : 'Starting again forgets every bug and fish, every tank and all your sparkles. There is no way to get them back.';
     hideResetStep2();
+    /* v1.303.1: copies are of Guin's own garden only */
+    $('copy-box').hidden = guest;
+    $('set-before').hidden = guest || !GG.Save.before();
+    hideBring();
+  }
+
+  /* v1.303.1: the copy waiting for her yes in Settings, and the question about it */
+  var _bring = null;
+  function hideBring() {
+    _bring = null;
+    $('bring-step2').hidden = true;
+  }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function dayOf(iso) {
+    var t = iso ? new Date(iso) : null;
+    return t && !isNaN(t.getTime()) ? t.getDate() + ' ' + MONTHS[t.getMonth()] + ' ' + t.getFullYear() : '';
+  }
+  function askBring(c, fromBefore) {
+    var n = GG.Save.countIn(c.save), here = GG.Save.countIn(GG.Save.data), d = dayOf(c.made);
+    _bring = { save: c.save, before: !!fromBefore };
+    $('bring-q').textContent = (fromBefore ? 'Put back the garden from before the copy came back?' : d ? 'Bring back the garden from ' + d + '?' : 'Bring back this garden?') +
+      ' It has ' + n + (n === 1 ? ' bug or fish' : ' bugs and fish') + ' in its books. It takes the place of this garden, which has ' + here + '.';
+    $('bring-yes').textContent = fromBefore ? 'Yes, put it back' : 'Yes, bring it back';
+    $('bring-step2').hidden = false;
   }
 
   function hideResetStep2() {
@@ -2297,6 +2321,66 @@
     $('set-whatsnew').addEventListener('click', function () {
       GG.Sfx.click();
       showNews(GG.CHANGELOG.slice(0, 1), true);
+    });
+
+    /* v1.303.1: Keep a copy of my garden: the whole garden as a little
+       file. On a phone or tablet the share sheet offers it (Save to Files and
+       the like); anywhere else it downloads */
+    $('set-keep').addEventListener('click', function () {
+      GG.Sfx.click();
+      GG.Save.save();
+      var name = GG.Save.copyName(), text = GG.Save.copyText(), file = null;
+      function done() { GG.UI.toast('Your copy, ' + name + ', is ready. Keep it somewhere safe \u2726', 5000); }
+      function download() {
+        if (typeof Blob === 'undefined' || !window.URL || !URL.createObjectURL) { GG.UI.toast('This device cannot keep a copy, sorry.', 4000); return; }
+        var url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { if (URL.revokeObjectURL) URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 4000);
+        done();
+      }
+      try { file = new File([text], name, { type: 'application/json' }); } catch (e) { file = null; }
+      var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches), can = false;
+      if (file && coarse && navigator.share && navigator.canShare) { try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; } }
+      if (can) navigator.share({ files: [file], title: name }).then(done, function (e) { if (!e || e.name !== 'AbortError') download(); });
+      else download();
+    });
+    /* Bring back a copy: pick the file, then a question with both gardens'
+       counts; only her yes puts it in place, and the garden that was here
+       is kept, for Put back the garden from before */
+    $('set-bring').addEventListener('click', function () {
+      GG.Sfx.click();
+      hideBring();
+      var f = $('set-file');
+      f.value = '';
+      f.click();
+    });
+    $('set-file').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      if (file.size > 8000000) { GG.UI.toast('That file is not a copy of a garden.', 4000); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var c = GG.Save.readCopy(String(rd.result || ''));
+        if (!c) { GG.UI.toast('That file is not a copy of a garden.', 4000); return; }
+        askBring(c, false);
+      };
+      rd.onerror = function () { GG.UI.toast('That file could not be read.', 4000); };
+      rd.readAsText(file);
+    });
+    $('set-before').addEventListener('click', function () {
+      GG.Sfx.click();
+      var b = GG.Save.before();
+      if (b) askBring(b, true);
+    });
+    $('bring-no').addEventListener('click', function () { GG.Sfx.click(); hideBring(); });
+    $('bring-yes').addEventListener('click', function () {
+      if (!_bring) return;
+      GG.Sfx.click();
+      var b = _bring;
+      hideBring();
+      if (!GG.Save.bringBack(b.save, b.before)) { GG.UI.toast('There is no room to keep this garden first, so nothing was changed.', 5000); return; }
+      (GG.reloadPage || function () { location.reload(); })();
     });
 
     /* Starting over is deliberately awkward: a button, then a question,

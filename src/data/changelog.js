@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.303.0';
+  GG.VERSION = '1.303.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.303.1', title: 'Keep a copy of your garden',
+      lines: [
+        'Settings has a new button, Keep a copy of my garden. It makes a small file with your whole garden in it, to keep somewhere safe.',
+        'If this device ever loses your garden, Bring back a copy puts it back, after asking first. The garden that was there is kept, so Put back the garden from before can undo it.',
+        'The What’s new card keeps only the names of versions 1.301.0 and 1.301.1.'
+      ]
+    },
     {
       v: '1.303.0', title: 'Sinkhole, cave, spring or limestone pavement?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day three cards come up, like a gibbon swinging arm over arm, a spider monkey hanging by its tail or a tarsier with enormous eyes. Say whether each is about an ape, a monkey, a lemur or a tarsier.',
         'Then that one lights up on the board in gold, with the thing that marks it out.'
       ]
-    },
-    {
-      v: '1.301.1', title: 'Every page in a topic',
-      lines: [
-        'When a new page in your science notebook is the last one of its topic, the note about it tells you that you have every page in that topic, with a little chime.',
-        'The What’s new card keeps only the names of versions 1.299.0 and 1.299.1.'
-      ]
-    },
-    {
-      v: '1.301.0', title: 'Add, subtract, multiply or divide?',
-      lines: [
-        'A new table, the number story board, stands east of the house.',
-        'Each day three little stories come up, like shells in two pails, leaves blown off the path or conkers shared out among friends. Say whether each one needs you to add, subtract, multiply or divide.',
-        'Then the story is counted out on the board in gold, dot by dot, with its answer underneath.'
-      ]
     }
   ].concat([
+    '1.301.1 Every page in a topic',
+    '1.301.0 Add, subtract, multiply or divide?',
     '1.300.1 Favourites on the map',
     '1.300.0 Lustre, streak, cleavage or hardness?',
     '1.299.1 Walk me home',

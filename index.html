@@ -125,6 +125,23 @@
         <h3 class="set-h">Your garden</h3>
         <button class="btn" id="set-whatsnew" style="width:100%;margin-bottom:8px">What&rsquo;s new in this version</button>
         <div class="note" id="set-version" style="text-align:center;margin-bottom:12px"></div>
+        <!-- v1.303.1: a copy of her garden as a file, and bringing one back -->
+        <div id="copy-box">
+          <button class="btn" id="set-keep" style="width:100%;margin-bottom:8px">Keep a copy of my garden</button>
+          <button class="btn" id="set-bring" style="width:100%;margin-bottom:8px">Bring back a copy&hellip;</button>
+          <button class="btn" id="set-before" style="width:100%;margin-bottom:8px" hidden>Put back the garden from before the copy&hellip;</button>
+          <!-- no accept list: some devices grey out a saved copy whose kind they do not know; the file is checked once read -->
+          <input type="file" id="set-file" hidden>
+          <div id="bring-step2" hidden style="margin-bottom:8px">
+            <div class="note"><b id="bring-q"></b></div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn small grow" id="bring-no">No, keep this garden</button>
+              <button class="btn small primary" id="bring-yes">Yes, bring it back</button>
+            </div>
+          </div>
+          <p class="note" id="copy-note" style="margin:0 0 12px">A copy is a small file with your whole garden in it.
+            Keep it somewhere safe, and if this device ever loses your garden, bring it back here.</p>
+        </div>
 
         <h3 class="set-h danger-h">Careful</h3>
         <div class="danger">

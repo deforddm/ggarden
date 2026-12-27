@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.301 brought, as the game's What's new card said it at the time. From 1.301 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.302 brought, as the game's What's new card said it at the time. From 1.302 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.301.1: Every page in a topic
+
+- When a new page in your science notebook is the last one of its topic, the note about it tells you that you have every page in that topic, with a little chime.
+- The What’s new card keeps only the names of versions 1.299.0 and 1.299.1.
+
+## 1.301.0: Add, subtract, multiply or divide?
+
+- A new table, the number story board, stands east of the house.
+- Each day three little stories come up, like shells in two pails, leaves blown off the path or conkers shared out among friends. Say whether each one needs you to add, subtract, multiply or divide.
+- Then the story is counted out on the board in gold, dot by dot, with its answer underneath.
 
 ## 1.300.1: Favourites on the map
 

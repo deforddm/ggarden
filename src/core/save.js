@@ -215,6 +215,58 @@
       this.data.version = GG.VERSION || null;
       this.save();
     },
+    /* v1.303.1: a copy of Guin's whole garden as a little file she can
+       keep (copyText), and a way to bring one back (readCopy, then
+       bringBack). Only her own garden, never a guest's. Before a copy takes
+       its place, the garden that was here is kept under a key of its own
+       (BEFORE_KEY), so Settings can put it back (before) if the copy was the
+       wrong one. Every key and value of the save goes into the copy just as
+       it is, and comes back just as it was. */
+    BEFORE_KEY: 'guins-garden-save-before-copy',
+    COPY_GAME: 'guins-garden',
+    copyText: function (when) {
+      var t = when || new Date();
+      return JSON.stringify({ game: this.COPY_GAME, kind: 'garden copy', made: t.toISOString(), version: GG.VERSION || null, save: this.data });
+    },
+    /* the file's name, by the day it is made on this device: guins-garden-2026-12-27.json */
+    copyName: function (when) {
+      var t = when || new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return 'guins-garden-' + t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate()) + '.json';
+    },
+    /* a copy's text read back: its save, or null if it is not a garden copy
+       (another file, a broken one, or a guest's garden) */
+    readCopy: function (text) {
+      var o;
+      if (typeof text !== 'string' || text.length > 8000000) return null;
+      try { o = JSON.parse(text); } catch (e) { return null; }
+      var d = o && o.game === this.COPY_GAME && o.save;
+      if (!d || typeof d !== 'object' || d.v !== 1 || d.guest || !d.caught || typeof d.caught !== 'object' || !Array.isArray(d.terrariums)) return null;
+      return { save: d, made: typeof o.made === 'string' ? o.made : '', version: typeof o.version === 'string' ? o.version : '' };
+    },
+    /* how many bugs and fish a save has in its books (as Starting again counts them) */
+    countIn: function (d) {
+      var n = function (o) { return o && typeof o === 'object' ? Object.keys(o).length : 0; };
+      return d ? n(d.caught) + n(d.seen) + n(d.caughtFish) : 0;
+    },
+    /* the garden kept from before the last copy came back, or null */
+    before: function () {
+      try { var raw = localStorage.getItem(this.BEFORE_KEY); return raw ? this.readCopy(raw) : null; } catch (e) { return null; }
+    },
+    /* put save d in place of Guin's garden; the garden here now is kept
+       first (unless it is the one from before coming back). Nothing changes
+       if there is no room to keep it. The page is reloaded after this. */
+    bringBack: function (d, fromBefore) {
+      if (this.isGuest() || !d) return false;
+      try {
+        var now = localStorage.getItem(KEY);
+        if (!fromBefore) {
+          if (now) localStorage.setItem(this.BEFORE_KEY, JSON.stringify({ game: this.COPY_GAME, kind: 'garden copy', made: new Date().toISOString(), version: GG.VERSION || null, save: JSON.parse(now) }));
+        } else localStorage.removeItem(this.BEFORE_KEY);
+        localStorage.setItem(KEY, JSON.stringify(d));
+      } catch (e) { return false; }
+      this.load();
+      return true;
+    },
     has: function (id) { return !!this.data.caught[id]; },
     countOf: function (id) { var c = this.data.caught[id]; return c ? c.count : 0; },
     totalSpecies: function () {

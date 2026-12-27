@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Keep a copy of your garden (v1.303.1)** - Settings, under Your garden,
+  gets Keep a copy of my garden: `GG.Save.copyText()` wraps the whole save
+  in `{ game: 'guins-garden', kind: 'garden copy', made, version, save }`,
+  named by the local day (`GG.Save.copyName()`, like
+  `guins-garden-2026-12-27.json`). On a touch screen it goes to the share
+  sheet when `navigator.canShare` takes files (Save to Files and the like),
+  and anywhere else, or if sharing fails, it downloads. Bring back a copy…
+  reads a picked file (`GG.Save.readCopy`, which takes only a garden copy
+  of a main garden, never a guest's), then asks with both gardens' counts
+  of bugs and fish; only Yes, bring it back puts it in place
+  (`GG.Save.bringBack`), after keeping the garden that was there under
+  `guins-garden-save-before-copy`, and reloads the page. Put back the
+  garden from before the copy… shows while that key exists and puts it
+  back the same way. Nothing changes if there is no room to keep the
+  garden first. A friend's visit has none of these. Test:
+  `tests23660/keepcopy.js` (outside the repo).
 * **Sinkhole, cave, spring or limestone pavement? (v1.303)** - a karst
   model, `src/game/karst.js` (`GG.Karst`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `karst`, ids
