@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.315.0';
+  GG.VERSION = '1.315.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.315.1', title: 'Seven new things for your home',
+      lines: [
+        'Seven new things to buy for your cottage with your sparkles: a telescope, a microscope, a rock and gem shelf, a moon lamp that glows at night, a crab cushion, and a star map and a fossil shell for the wall.',
+        'In the list of older versions on this card, 1.301.1 is now called Every page in a topic, told, so it is not the same as 1.296.1.',
+        'The What’s new card keeps only the names of versions 1.313.0 and 1.313.1.'
+      ]
+    },
     {
       v: '1.315.0', title: 'Crab, lobster, krill or barnacle?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day three cards come up, like a park with over 2,000 of them, a tall spire on a freezing night or a canyon where the sun reaches the floor only at midday. Say whether each is about an arch, a hoodoo, a natural bridge or a slot canyon.',
         'Then that shape lights up in gold in one of four windows onto red rock country.'
       ]
-    },
-    {
-      v: '1.313.1', title: 'How to play, with Quiz me',
-      lines: [
-        'How to play now says that Quiz me, in your science notebook, asks again the questions you got right on a page, a topic or your favourites.',
-        'The What’s new card keeps only the names of versions 1.311.0 and 1.311.1.'
-      ]
-    },
-    {
-      v: '1.313.0', title: 'Kelp, seagrass, mangrove or coral reef?',
-      lines: [
-        'A new table, the sea habitat board, stands east of the house.',
-        'Each day three cards come up, like trees standing on stilts in the tide, flowers under the sea or little floats full of gas. Say whether each is about a kelp forest, a seagrass meadow, a mangrove forest or a coral reef.',
-        'Then that place lights up in gold in one of four windows into the sea, and moves.'
-      ]
     }
   ].concat([
+    '1.313.1 How to play, with Quiz me',
+    '1.313.0 Kelp, seagrass, mangrove or coral reef?',
     '1.312.1 Quiz me on my favourites',
     '1.312.0 Sea ice, iceberg or ice shelf?',
     '1.311.1 Quiz me on a topic',
@@ -95,7 +90,7 @@
     '1.303.0 Sinkhole, cave, spring or limestone pavement?',
     '1.302.1 A favourite star on every card',
     '1.302.0 Ape, monkey, lemur or tarsier?',
-    '1.301.1 Every page in a topic',
+    '1.301.1 Every page in a topic, told',
     '1.301.0 Add, subtract, multiply or divide?',
     '1.300.1 Favourites on the map',
     '1.300.0 Lustre, streak, cleavage or hardness?',

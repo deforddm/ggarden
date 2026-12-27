@@ -811,6 +811,97 @@
     c.save(); c.translate(x - 4, y - 20); c.rotate(-0.7); c.fillRect(-1.5, -6, 3, 12); c.fillRect(3.5, -3, 1.5, 7); c.restore();
   };
 
+  /* v1.315.1: seven more things, for a girl whose garden is full of science */
+  ITEM.telescope = function (c, x, y) {
+    shadow(c, x, y, 14, 4);
+    /* three legs of a tripod */
+    nib(c, '#8a5f36', 2.2); c.lineCap = 'round';
+    pen(c, x, y - 26); c.lineTo(x - 12, y - 1); c.moveTo(x, y - 26); c.lineTo(x + 12, y - 1); c.moveTo(x, y - 26); c.lineTo(x + 1, y + 1); c.stroke();
+    /* the tube, pointing up at the sky */
+    c.save(); c.translate(x, y - 30); c.rotate(-0.62);
+    c.fillStyle = '#3d5aa8'; rr(c, -16, -4, 30, 8, 3);
+    c.fillStyle = '#5a7ad0'; c.fillRect(-14, -3.4, 26, 2);
+    c.fillStyle = '#c9a24a'; c.fillRect(12, -5, 4, 10); c.fillRect(-18, -3, 3, 6);
+    c.fillStyle = '#bfe4fb'; ell(c, 16.5, 0, 1.4, 4);
+    c.restore();
+    c.fillStyle = '#c9a24a'; circ(c, x, y - 28, 2.4);
+  };
+  ITEM.microscope = function (c, x, y) {
+    shadow(c, x, y, 10, 3);
+    c.fillStyle = '#e9edf2'; rr(c, x - 9, y - 5, 18, 5, 2);
+    nib(c, '#e9edf2', 3.2); c.lineCap = 'round';
+    pen(c, x + 5, y - 4); c.quadraticCurveTo(x + 9, y - 16, x + 3, y - 24); c.stroke();
+    c.fillStyle = '#cfd5dc'; c.fillRect(x - 8, y - 13, 12, 2.4);
+    c.fillStyle = '#9fd0f0'; c.fillRect(x - 5, y - 14, 6, 1.4);
+    c.save(); c.translate(x - 1, y - 21); c.rotate(-0.35);
+    c.fillStyle = '#4a4e58'; rr(c, -2.6, -9, 5.2, 14, 1.6);
+    c.fillStyle = '#2b2e34'; c.fillRect(-3.2, -11, 6.4, 3);
+    c.fillStyle = '#c9a24a'; c.fillRect(-2, 4, 4, 2.4);
+    c.restore();
+  };
+  ITEM.rockshelf = function (c, x, y) {
+    shadow(c, x, y, 22, 5);
+    rect(c, '#9a6a3e', x - 20, y - 50, 3, 50); c.fillRect(x + 17, y - 50, 3, 50);
+    var sh = [y - 2, y - 18, y - 34, y - 50];
+    for (var i = 0; i < sh.length; i++) { rect(c, '#c98f56', x - 20, sh[i] - 2.5, 40, 3); }
+    /* rocks, crystals and gems on each shelf */
+    c.fillStyle = '#8a8f96'; ell(c, x - 11, y - 8, 6, 4.5);
+    c.fillStyle = '#c9b49a'; ell(c, x + 1, y - 7, 5, 3.6);
+    c.fillStyle = '#7a5a8a'; pen(c, x + 9, y - 4.5); c.lineTo(x + 11, y - 13); c.lineTo(x + 13, y - 15); c.lineTo(x + 15, y - 12); c.lineTo(x + 15, y - 4.5); shut(c);
+    c.fillStyle = '#e04a5a'; pen(c, x - 14, y - 21); c.lineTo(x - 11, y - 27); c.lineTo(x - 8, y - 21); shut(c);
+    c.fillStyle = '#3a8ad8'; pen(c, x - 3, y - 21); c.lineTo(x, y - 28); c.lineTo(x + 3, y - 21); shut(c);
+    c.fillStyle = '#3ab86a'; pen(c, x + 7, y - 21); c.lineTo(x + 10, y - 27); c.lineTo(x + 13, y - 21); shut(c);
+    c.fillStyle = 'rgba(255,255,255,0.6)'; circ(c, x - 11.5, y - 25, 0.9); circ(c, x - 0.5, y - 26, 0.9); circ(c, x + 9.5, y - 25, 0.9);
+    c.fillStyle = '#e8e2d2'; ell(c, x - 8, y - 40, 7, 4); c.fillStyle = '#c8bca4'; ell(c, x - 8, y - 40, 3, 2);
+    c.fillStyle = '#4a4a50'; ell(c, x + 9, y - 40, 6, 4);
+    c.fillStyle = '#f4e6c8'; pen(c, x + 5, y - 37); c.lineTo(x + 8, y - 44); c.lineTo(x + 11, y - 37); shut(c);
+  };
+  ITEM.moonlamp = function (c, x, y) {
+    shadow(c, x, y, 9, 3);
+    c.fillStyle = '#6b4a2e'; rr(c, x - 6, y - 5, 12, 5, 2);
+    rect(c, '#8a5f36', x - 1, y - 12, 2, 7);
+    c.fillStyle = '#fff6d8'; circ(c, x, y - 23, 11);
+    c.fillStyle = 'rgba(200,180,140,0.45)'; circ(c, x - 4, y - 27, 2.6); circ(c, x + 4, y - 20, 2); circ(c, x + 3, y - 29, 1.4); circ(c, x - 3, y - 18, 1.6);
+    c.fillStyle = 'rgba(255,255,255,0.55)'; ell(c, x - 5, y - 28, 3, 1.6);
+  };
+  ITEM.crabcushion = function (c, x, y) {
+    shadow(c, x, y, 15, 4);
+    nib(c, '#e0604a', 2); c.lineCap = 'round';
+    for (var s = -1; s <= 1; s += 2) {
+      for (var i = 0; i < 3; i++) { pen(c, x + s * 9, y - 4 + i * 1.5); c.lineTo(x + s * 15, y - 7 + i * 3); c.lineTo(x + s * 16, y - 1 + i); c.stroke(); }
+      sline(c, x + s * 6, y - 9, x + s * 11, y - 13);
+      c.fillStyle = '#e0604a'; ell(c, x + s * 12.5, y - 15, 3.4, 3); 
+    }
+    c.fillStyle = '#ff7a5e'; ell(c, x, y - 6, 11, 6.5);
+    c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, x - 3, y - 8, 5, 2.4);
+    c.fillStyle = '#ffffff'; circ(c, x - 3.5, y - 9, 1.9); circ(c, x + 3.5, y - 9, 1.9);
+    c.fillStyle = '#2b2226'; circ(c, x - 3.5, y - 9, 0.9); circ(c, x + 3.5, y - 9, 0.9);
+    nib(c, '#2b2226', 0.8); pen(c, x - 2.5, y - 5.5); c.quadraticCurveTo(x, y - 4, x + 2.5, y - 5.5); c.stroke();
+  };
+  ITEM.starmap = function (c, x, y) {
+    rect(c, 'rgba(0,0,0,0.12)', x - 18, y - 34, 40, 36);
+    rect(c, '#e0a86c', x - 20, y - 36, 40, 36);
+    rect(c, '#1e2a5a', x - 17, y - 33, 34, 30);
+    /* a constellation joined up in lines, and other stars */
+    var P = [[-11, -27], [-4, -22], [3, -25], [9, -18], [6, -10], [-2, -12]];
+    nib(c, 'rgba(255,240,180,0.7)', 0.8);
+    pen(c, x + P[0][0], y + P[0][1]); for (var i = 1; i < P.length; i++) c.lineTo(x + P[i][0], y + P[i][1]); c.stroke();
+    c.fillStyle = '#fff2b0'; for (i = 0; i < P.length; i++) star(c, x + P[i][0], y + P[i][1], 2.2);
+    c.fillStyle = 'rgba(255,255,255,0.75)'; circ(c, x - 13, y - 10, 0.7); circ(c, x + 13, y - 30, 0.7); circ(c, x + 12, y - 7, 0.6); circ(c, x - 8, y - 6, 0.6); circ(c, x + 1, y - 31, 0.6);
+  };
+  ITEM.fossil = function (c, x, y) {
+    rect(c, 'rgba(0,0,0,0.12)', x - 13, y - 28, 30, 30);
+    c.fillStyle = '#8a5f36'; rr(c, x - 15, y - 30, 30, 30, 4);
+    c.fillStyle = '#d8c8a8'; circ(c, x, y - 15, 11.5);
+    /* a coiled shell, an ammonite, turning in on itself */
+    nib(c, '#8a7458', 1.4);
+    c.beginPath();
+    for (var a = 0; a < Math.PI * 5; a += 0.2) { var r = 10.5 * Math.exp(-a * 0.17); var px = x + Math.cos(a) * r, py = y - 15 + Math.sin(a) * r; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+    c.stroke();
+    nib(c, 'rgba(120,96,70,0.6)', 0.8);
+    for (a = 0; a < Math.PI * 3; a += 0.5) { var r1 = 10.5 * Math.exp(-a * 0.17), r2 = 10.5 * Math.exp(-(a + TAU) * 0.17); sline(c, x + Math.cos(a) * r1, y - 15 + Math.sin(a) * r1, x + Math.cos(a) * r2, y - 15 + Math.sin(a) * r2); }
+  };
+
   /* the paint pots and the little easel by the door: tap here to decorate */
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);

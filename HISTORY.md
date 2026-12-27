@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.313 brought, as the game's What's new card said it at the time. From 1.313 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.314 brought, as the game's What's new card said it at the time. From 1.314 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.313.1: How to play, with Quiz me
+
+- How to play now says that Quiz me, in your science notebook, asks again the questions you got right on a page, a topic or your favourites.
+- The What’s new card keeps only the names of versions 1.311.0 and 1.311.1.
+
+## 1.313.0: Kelp, seagrass, mangrove or coral reef?
+
+- A new table, the sea habitat board, stands east of the house.
+- Each day three cards come up, like trees standing on stilts in the tide, flowers under the sea or little floats full of gas. Say whether each is about a kelp forest, a seagrass meadow, a mangrove forest or a coral reef.
+- Then that place lights up in gold in one of four windows into the sea, and moves.
 
 ## 1.312.1: Quiz me on my favourites
 
@@ -135,7 +146,7 @@ What each version before 1.313 brought, as the game's What's new card said it at
 - Each day three cards come up, like a gibbon swinging arm over arm, a spider monkey hanging by its tail or a tarsier with enormous eyes. Say whether each is about an ape, a monkey, a lemur or a tarsier.
 - Then that one lights up on the board in gold, with the thing that marks it out.
 
-## 1.301.1: Every page in a topic
+## 1.301.1: Every page in a topic, told
 
 - When a new page in your science notebook is the last one of its topic, the note about it tells you that you have every page in that topic, with a little chime.
 - The What’s new card keeps only the names of versions 1.299.0 and 1.299.1.

@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Seven new things for your home (v1.315.1)** - seven more things in
+  the cottage's Things tab (`GG.HOME_DECOR.item`, drawn in
+  `src/render/homeart.js`): a telescope (40), a microscope (35), a rock
+  and gem shelf (45, solid), a moon lamp that glows at night (35), a crab
+  cushion (20), and for the wall a star map (25) and a fossil shell, an
+  ammonite (30). They are bought, put down, moved and put away like the
+  rest. The list of old versions on the What's new card calls 1.301.1
+  "Every page in a topic, told", as here, so it is no longer the same as
+  1.296.1. What's new keeps only the names of 1.313.0 and 1.313.1 (their
+  lines are in `HISTORY.md`). Test: `tests24160/scienceitems.js` (outside
+  the repo).
 * **Crab, lobster, krill or barnacle? (v1.315)** - a crustacean board,
   `src/game/crustaceans.js` (`GG.Crustaceans`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `crustaceans`, ids

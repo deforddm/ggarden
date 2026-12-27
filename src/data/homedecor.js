@@ -106,7 +106,15 @@
       { id: 'clock', name: 'Cuckoo clock', price: 30, wall: 1, fw: 26, ht: 40 },
       { id: 'rainbowpic', name: 'Rainbow picture', price: 20, wall: 1, fw: 42, ht: 32 },
       { id: 'garland', name: 'Star garland', price: 25, wall: 1, fw: 80, ht: 22 },
-      { id: 'mirror', name: 'Round mirror', price: 25, wall: 1, fw: 32, ht: 32 }
+      { id: 'mirror', name: 'Round mirror', price: 25, wall: 1, fw: 32, ht: 32 },
+      /* v1.315.1: seven more, for a girl whose garden is full of science */
+      { id: 'telescope', name: 'Telescope', price: 40, fw: 32, fd: 16, ht: 46 },
+      { id: 'microscope', name: 'Microscope', price: 35, fw: 20, fd: 12, ht: 34 },
+      { id: 'rockshelf', name: 'Rock and gem shelf', price: 45, fw: 42, fd: 14, ht: 54, solid: 1 },
+      { id: 'moonlamp', name: 'Moon lamp', price: 35, fw: 22, fd: 12, ht: 34, glow: 1 },
+      { id: 'crabcushion', name: 'Crab cushion', price: 20, fw: 34, fd: 14, ht: 18 },
+      { id: 'starmap', name: 'Star map', price: 25, wall: 1, fw: 40, ht: 36 },
+      { id: 'fossil', name: 'Fossil shell', price: 30, wall: 1, fw: 30, ht: 30 }
     ],
 
     MAX_ITEMS: 24,
