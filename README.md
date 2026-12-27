@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **How to play, with your room (v1.316.1)** - How to play's Sparkles
+  row now says that the things to do near the house earn sparkles too,
+  and that they buy things for her room as well as for her tanks: at
+  home, by the paint pots at the door, **Decorate my home** (the seven
+  new things of 1.315.1 among them). What's new keeps only the names of
+  1.314.0 and 1.314.1 (their lines are in `HISTORY.md`). Test:
+  `tests24200/howto5.js` (outside the repo).
 * **Electric eel, shark, platypus or bumblebee? (v1.316)** - an electric
   senses board, `src/game/elecsense.js` (`GG.ElecSense`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

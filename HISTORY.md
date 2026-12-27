@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.314 brought, as the game's What's new card said it at the time. From 1.314 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.315 brought, as the game's What's new card said it at the time. From 1.315 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.314.1: Your quiz days
+
+- The quiz of the day in your notebook now shows how many days you have done it, on how many of them all three were right first time, and how many questions you have got right at the things to do.
+- When you finish a day’s quiz, it tells you which quiz day that was, like your 12th.
+- The What’s new card keeps only the names of versions 1.312.0 and 1.312.1.
+
+## 1.314.0: Arch, hoodoo, natural bridge or slot canyon?
+
+- A new table, the red rock board, stands north-east of the house.
+- Each day three cards come up, like a park with over 2,000 of them, a tall spire on a freezing night or a canyon where the sun reaches the floor only at midday. Say whether each is about an arch, a hoodoo, a natural bridge or a slot canyon.
+- Then that shape lights up in gold in one of four windows onto red rock country.
 
 ## 1.313.1: How to play, with Quiz me
 

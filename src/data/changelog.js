@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.316.0';
+  GG.VERSION = '1.316.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.316.1', title: 'How to play, with your room',
+      lines: [
+        'How to play now says that the things to do near your house earn sparkles too, and that you can spend them on things for your room: at home, walk up to the paint pots by the door and tap Decorate my home.',
+        'The What’s new card keeps only the names of versions 1.314.0 and 1.314.1.'
+      ]
+    },
     {
       v: '1.316.0', title: 'Electric eel, shark, platypus or bumblebee?',
       lines: [
@@ -56,24 +63,10 @@
         'Each day three cards come up, like legs that reach 13 feet from tip to tip, a swarm big enough to see from space or a glue among the strongest in nature. Say whether each is about a crab, a lobster, krill or a barnacle.',
         'Then that animal lights up in gold in one of four windows into the sea.'
       ]
-    },
-    {
-      v: '1.314.1', title: 'Your quiz days',
-      lines: [
-        'The quiz of the day in your notebook now shows how many days you have done it, on how many of them all three were right first time, and how many questions you have got right at the things to do.',
-        'When you finish a day’s quiz, it tells you which quiz day that was, like your 12th.',
-        'The What’s new card keeps only the names of versions 1.312.0 and 1.312.1.'
-      ]
-    },
-    {
-      v: '1.314.0', title: 'Arch, hoodoo, natural bridge or slot canyon?',
-      lines: [
-        'A new table, the red rock board, stands north-east of the house.',
-        'Each day three cards come up, like a park with over 2,000 of them, a tall spire on a freezing night or a canyon where the sun reaches the floor only at midday. Say whether each is about an arch, a hoodoo, a natural bridge or a slot canyon.',
-        'Then that shape lights up in gold in one of four windows onto red rock country.'
-      ]
     }
   ].concat([
+    '1.314.1 Your quiz days',
+    '1.314.0 Arch, hoodoo, natural bridge or slot canyon?',
     '1.313.1 How to play, with Quiz me',
     '1.313.0 Kelp, seagrass, mangrove or coral reef?',
     '1.312.1 Quiz me on my favourites',
