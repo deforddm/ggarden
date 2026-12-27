@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.273.0';
+  GG.VERSION = '1.273.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.273.1', title: 'The garden’s own mesa',
+      lines: [
+        'The flat top board has a new daily question about the Mesa in this garden: is it a mesa, a butte or a plateau? It is wider than it is tall, with a flat top and steep sides.',
+        'It takes the place of the question about where in the United States mesas are found, so there are still eight.',
+        'The What’s new card keeps only the names of versions 1.271.0 and 1.271.1.'
+      ]
+    },
     {
       v: '1.273.0', title: 'Key, scale or compass rose?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the roof of the world, the Spanish word for a table, or a pair of towers that look like giant mittens. Say which one each card is about.',
         'Then watch: that one glows gold under its hard cap of rock, while rain wears at its sides and bits of rock tumble down. There is a question about flat-topped land each day too.'
       ]
-    },
-    {
-      v: '1.271.1', title: 'Words that stand out, part two',
-      lines: [
-        'Some words on the boards were hard to read, like white words on a pale sky: ‘cold air’ on the weather front board, ‘right’ and ‘left’ on the joint board, ‘the tide goes out’ on the wetland board, and the question mark before a card on the ocean zone and bridge boards.',
-        'Twenty-seven words and signs at sixteen tables are now dark on pale or white on dark, so each one stands out from what is under it. The bird song notes on the rain layer board are white with a dark edge, as they float over both sky and leaves.',
-        'The What’s new card keeps only the names of versions 1.269.0 and 1.269.1.'
-      ]
-    },
-    {
-      v: '1.271.0', title: 'Cirque, horn or arête?',
-      lines: [
-        'A new mountain board stands near the house. High in the mountains, glaciers carve the rock into shapes: a cirque is a rounded hollow, a horn is a sharp, pointed peak, and an arête is a thin, jagged ridge between two glaciers.',
-        'Each day it has three cards out of twelve, like a hollow with a little lake in it, a peak shaped like a pyramid, or a ridge as jagged as a saw. Say which shape each card is about.',
-        'Then watch: that shape is drawn in gold on the mountains, with the ice that carved it moving down beside it. There is a question about glaciers each day too.'
-      ]
     }
   ].concat([
+    '1.271.1 Words that stand out, part two',
+    '1.271.0 Cirque, horn or arête?',
     '1.270.1 Words that fit, part four',
     '1.270.0 Hot spring, geyser or mudpot?',
     '1.269.1 Room near the house',

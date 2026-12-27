@@ -104,9 +104,11 @@
     { id: 'word', q: 'What does the Spanish word mesa mean?',
       opts: ['Table', 'Tower', 'Mountain'], right: 0,
       why: 'Mesa is the Spanish word for table, as a mesa is flat on top like one.' },
-    { id: 'where', q: 'In which part of the United States are mesas most often found?',
-      opts: ['The Southwest', 'Florida', 'Alaska'], right: 0,
-      why: 'Mesas are most often found in Colorado, New Mexico, Utah and Arizona.' },
+    /* (v1.273.1) in place of where mesas are found: the garden's own Mesa
+       (v1.20) is wider than it is tall, with steep sides and a flat top */
+    { id: 'garden', q: 'The Mesa in this garden is wider than it is tall, with a flat top and steep sides. Which is it?',
+      opts: ['A mesa', 'A butte', 'A plateau'], right: 0,
+      why: 'Wide, flat on top and steep at the sides, it is a mesa, just as its name says.' },
     { id: 'carved', q: 'What carved mesas and buttes out of high, flat land?',
       opts: ['Water and wind wearing it away', 'Earthquakes', 'Animals digging'], right: 0,
       why: 'Streams, rain and wind slowly wore away the softer rock, leaving the parts under hard caprock standing.' },

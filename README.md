@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **The garden's own mesa (v1.273.1)** - the flat top board's daily
+  question about where mesas are most often found (the US Southwest) is
+  replaced by one about the garden's own Mesa (v1.20, `MESA` in
+  `src/game/world.js`: an ellipse 580 wide with a 66 px cliff face, so
+  wider than it is tall, flat-topped and steep-sided): is it a mesa, a
+  butte or a plateau? Still eight questions. The README's v1.272 entry
+  now says that the Mesa's own sign (`GG.MESA_FACTS` in `src/main.js`)
+  already said what a mesa and a butte are. What's new keeps only the
+  names of 1.271.0 and 1.271.1; their words are in `HISTORY.md`.
 * **Key, scale or compass rose? (v1.273)** - a map board
   (`src/game/mapparts.js`, `GG.MapParts`, key `mapparts`, letters `mq`),
   in the Shapes and numbers topic of the notebook; it stands at
@@ -4803,8 +4812,9 @@ checks something happens.
   Monument Valley, becoming a spire and steep on every side for the
   butte. The board: the three side by side, each with a dark band of
   caprock; the one the card is about is outlined in gold while rain
-  falls on it and bits of rock tumble down its sides. The garden's own
-  Mesa (v1.20) had no table to say what a mesa is. Facts from the
+  falls on it and bits of rock tumble down its sides. The sign at the
+  garden's own Mesa (v1.20) says what a mesa and a butte are, but no
+  table sorted the three or named a plateau. Facts from the
   National Park Service ("Plateaus and Mesas"; "Arid and semi-arid region
   landforms"), National Geographic Education ("Butte") and EBSCO Research
   Starters ("Mesa (geology)"; "Plateau (geography)").
