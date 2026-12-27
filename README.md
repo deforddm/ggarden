@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Rainbow, halo, sun dog or sun pillar? (v1.284)** - a rainbow and halo
+  board, `src/game/skyoptics.js` (`GG.SkyOptics`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `skyoptics`,
+  ids `ha-`), at the 211th table slot (pass 12), north-west of the house
+  at -1000,-820, about 1,300 px away. Twelve cards, three for each light:
+  rainbows (the Sun at your back, red along the top, a fainter second bow
+  with its colours reversed), halos (a ring round the Moon, a thin veil of
+  cirrostratus, the sharp reddish inside edge), sun dogs (two bright spots,
+  red nearest the Sun, the mock sun about 22 degrees out) and sun pillars
+  (a shaft at sunset, pillars over street lamps on a freezing night, plate
+  crystals fluttering down like little mirrors). The board has a window of
+  sky, painted once for each card: the rainbow's bands sweep across from
+  the left, the halo's ring and the sun dogs fade in with a gold line marked
+  22 degrees, and the pillar rises. Eight questions, one a day, and twelve
+  facts in the notebook under Weather and ice. Facts from the Met Office
+  ("Rainbows", "Optical effects", "Haloes and coronas", "Parhelion"), NOAA
+  SciJinks ("What Causes a Rainbow?"), HyperPhysics ("The 22 degree halo"),
+  the National Weather Service at La Crosse ("Why halos, sundogs and
+  pillars") and the University of Alaska Fairbanks Geophysical Institute
+  ("Sun pillars", "Sun dogs and light shafts"). Test:
+  `tests22880/skyoptics.js` (outside the repo).
 * **Go there from your notebook (v1.283.1)** - each page of the notebook
   (`src/ui/notebook.js`) has a Go there button (`.nbgo`) under its facts,
   for every thing to do with a `front()` and `spotReady()`; a tap closes

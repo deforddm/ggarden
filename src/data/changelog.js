@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.283.1';
+  GG.VERSION = '1.284.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.284.0', title: 'Rainbow, halo, sun dog or sun pillar?',
+      lines: [
+        'A new rainbow and halo board stands near the house. Raindrops make a rainbow when the Sun is behind you, but tiny ice crystals in high cloud make a halo right round the Sun, bright sun dogs on either side of it, and tall sun pillars when the Sun is low.',
+        'Each day it has three cards out of twelve, like a ring round the Moon, a patch of colour beside the Sun or beams of light over the street lamps on a freezing night. Say which light in the sky each one is.',
+        'Then watch it grow in a little window of sky. There is a question about lights in the sky each day too, and its facts go in your notebook under Weather and ice.'
+      ]
+    },
     {
       v: '1.283.1', title: 'Go there from your notebook',
       lines: [
