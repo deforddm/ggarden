@@ -4764,6 +4764,28 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **mm, cm, m or km? (v1.288)** - a unit of length board,
+  `src/game/lengthunits.js` (`GG.LengthUnits`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `lengthunits`, ids
+  `lu-`), at the 215th table slot (pass 12), north-east of the house at
+  1340,-1760, about 2,200 px away (the nearer rings are full now). Four
+  kinds, the everyday units of length: millimetres for very small things
+  (a ladybird on a leaf, rain in the gauge, a grain of sand), centimetres for small
+  things (a new pencil, a school ruler, snow on the lawn), metres for big
+  things (a swimming pool, a tall oak, the garden fence) and kilometres
+  for long distances (a marathon race, off to the Moon, over the hills).
+  The board is a ladder of the four units, kilometres at the top, each
+  with a bar of its own length; the card's unit lights up in gold and the
+  board says how it goes with the next (`SAY`). The signs are the units'
+  short names; the key gives their full names. Eight questions, one a
+  day, and nine facts in the notebook under Shapes and measures. Facts
+  from NIST ("Metric (SI) Prefixes"), the Woodland Trust ("7-spot
+  ladybird" and "English oak"), the Met Office ("How we measure
+  rainfall"), the Bureau of Meteorology ("Observation of rainfall"),
+  Colorado State University Extension (GardenNotes #214), the Government
+  of Western Australia's sports dimensions guide (swimming), World
+  Athletics ("Marathon") and NASA ("Moon facts"). Test:
+  `tests23040/lengthunits.js` (outside the repo).
 * **The nearest one still to find (v1.287.1)** - the notebook's Still
   to find part (`#nb-find`) has a Go to the nearest one button
   (`.nbnear`) above its list: `Notebook.nearest(left)` picks, of the

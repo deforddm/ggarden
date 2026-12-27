@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.287.1';
+  GG.VERSION = '1.288.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.288.0', title: 'mm, cm, m or km?',
+      lines: [
+        'A new unit of length board stands near the house. Millimetres are for very small things, centimetres for small things, metres for big things and kilometres for long distances.',
+        'Each day it has three cards out of twelve, like a ladybird, a new pencil, a big swimming pool or the way to the Moon. Say which unit fits best.',
+        'Then watch that unit light up on a ladder of units. There is a question about units of length each day too, and its facts go in your notebook under Shapes and measures.'
+      ]
+    },
     {
       v: '1.287.1', title: 'The nearest one still to find',
       lines: [
