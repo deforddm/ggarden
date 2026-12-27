@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Chlorophyll, carotenoid or anthocyanin? (v1.277)** - a leaf colour
+  board, `src/game/leafcolours.js` (`GG.LeafColours`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `leafcolours`, ids `au-`), at the 204th table slot, in the snowy pine
+  woods north of the house. Twelve cards, four for each pigment:
+  chlorophyll (a summer maple leaf, catching sunlight, needles in winter,
+  the first to fade), carotenoids (hidden all summer, quaking aspen,
+  witch hazel, in the shade) and anthocyanins (red maple, cool, crisp
+  nights, scarlet oak, purple all summer). The board shows a big maple
+  leaf: the sun pours gold light into it, its green fades to show the
+  yellow underneath, or red spreads through it under the moon of a cool
+  night. Eight questions, one a day, and eleven facts in the notebook
+  under Plants and fungi. Facts from the USDA Forest Service ("Why leaves
+  change color"), Clemson Cooperative Extension ("Color changes in
+  autumn leaves", HGIC 1029) and a USDA leaflet of the same name as
+  published by the Massachusetts government. Test:
+  `tests22600/leafcolours.js` (outside the repo).
 * **A tidier notebook, part five (v1.276.1)** - `src/ui/notebook.js`:
   the Animals topic had 25 pages again, the most of any topic, so BugKey,
   AnimalGroups, BugParts, MammalBabies, Molluscs, FishGroups, Amphibians

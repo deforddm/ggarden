@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.276.1';
+  GG.VERSION = '1.277.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.277.0', title: 'Chlorophyll, carotenoid or anthocyanin?',
+      lines: [
+        'A new leaf colour board stands near the house. A leaf’s colours come from pigments: green chlorophyll catches sunlight all summer, yellow and orange carotenoids hide under it all year, and red anthocyanins are mostly made in autumn.',
+        'Each day it has three cards out of twelve, like a pine tree’s needles in winter, a quaking aspen, a witch hazel bush or a red maple. Say which pigment each one is about.',
+        'Then watch the big leaf on the board: the sun pours light into it, its green fades to show the yellow underneath, or red spreads through it on a cool night. There is a question about leaf colours each day too, and its facts go in your notebook under Plants and fungi.'
+      ]
+    },
     {
       v: '1.276.1', title: 'A tidier notebook, part five',
       lines: [
