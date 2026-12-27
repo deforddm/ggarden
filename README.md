@@ -4764,6 +4764,11 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **How to play, with favourites (v1.306.1)** - How to play's Find
+  things out row now says to tap the ✦ on a table's card to make it one
+  of her favourites (v1.302.1), and its Find your way row says that Walk
+  me home, in the Garden Menu (v1.299.1), takes her back to the door when
+  she is far away. Test: `tests23780/howto3.js` (outside the repo).
 * **Permian, Triassic, Jurassic or Cretaceous? (v1.306)** - a dinosaur
   timeline, `src/game/dinotimes.js` (`GG.DinoTimes`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

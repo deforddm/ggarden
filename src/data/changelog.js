@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.306.0';
+  GG.VERSION = '1.306.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.306.1', title: 'How to play, with favourites',
+      lines: [
+        'How to play now says how to make a table one of your favourites: tap the gold star on its card.',
+        'It also says that Walk me home, in the Garden Menu, takes you back to the door when you are far away.',
+        'The What’s new card keeps only the names of versions 1.304.0 and 1.304.1.'
+      ]
+    },
     {
       v: '1.306.0', title: 'Permian, Triassic, Jurassic or Cretaceous?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like an electric car’s wheels turning, wind turbines on a hill or a crane lifting scrap iron. Say whether each is about a motor, a generator, an electromagnet or a solar cell.',
         'Then that machine lights up in gold, and works.'
       ]
-    },
-    {
-      v: '1.304.1', title: 'When you last kept a copy',
-      lines: [
-        'Settings now says when you last kept a copy of your garden, and how long ago once it has been a month or more.',
-        'How to play says where to keep a copy.',
-        'The What’s new card keeps only the names of versions 1.302.0 and 1.302.1.'
-      ]
-    },
-    {
-      v: '1.304.0', title: 'Ostrich, emu, penguin or kiwi?',
-      lines: [
-        'A new table, the flightless bird board, stands north-east of the house.',
-        'Each day three cards come up, like a bird sprinting across Africa, a father keeping his eggs warm on his feet or a little bird out among the ferns at night. Say whether each is about an ostrich, an emu, a penguin or a kiwi.',
-        'Then that bird lights up in gold, standing beside the others to the same scale, with how tall the tallest of its kind can be.'
-      ]
     }
   ].concat([
+    '1.304.1 When you last kept a copy',
+    '1.304.0 Ostrich, emu, penguin or kiwi?',
     '1.303.1 Keep a copy of your garden',
     '1.303.0 Sinkhole, cave, spring or limestone pavement?',
     '1.302.1 A favourite star on every card',

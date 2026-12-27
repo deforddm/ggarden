@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.304 brought, as the game's What's new card said it at the time. From 1.304 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.305 brought, as the game's What's new card said it at the time. From 1.305 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.304.1: When you last kept a copy
+
+- Settings now says when you last kept a copy of your garden, and how long ago once it has been a month or more.
+- How to play says where to keep a copy.
+- The What’s new card keeps only the names of versions 1.302.0 and 1.302.1.
+
+## 1.304.0: Ostrich, emu, penguin or kiwi?
+
+- A new table, the flightless bird board, stands north-east of the house.
+- Each day three cards come up, like a bird sprinting across Africa, a father keeping his eggs warm on his feet or a little bird out among the ferns at night. Say whether each is about an ostrich, an emu, a penguin or a kiwi.
+- Then that bird lights up in gold, standing beside the others to the same scale, with how tall the tallest of its kind can be.
 
 ## 1.303.1: Keep a copy of your garden
 
