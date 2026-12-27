@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quadrant I, II, III or IV? (v1.297)** - a coordinate board,
+  `src/game/quadrants.js` (`GG.Quadrants`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `quadrants`, ids `qu-`),
+  at the 224th table slot (pass 13), north-east of the house at
+  1340,-1760, about 2,200 px away, as the ring round the house has no
+  more room. Each card carries its point (`p`, [x, y]); three for each
+  quadrant (a kite at (2, 5), right 7 and up 1, a nest at (3, 3); left 4
+  and up 2, a boat at (-1, 6), first number below 0; both numbers below 0,
+  a cave at (-6, -1), left 3 and down 5; mind the order (2, -6), right 6
+  and down 3, a crab at (4, -2)). The pictures put the point on a grid of
+  their own (`grid`, `steps` for the cards given as steps, and a kite,
+  nest, boat, cave or crab); the board draws a grid from -7 to 7 with the
+  quadrants numbered, plots the point in gold, across first and then up
+  or down, and lights its quadrant. Eight questions, one a day, and eight
+  facts in the notebook under Numbers and data. Facts from OpenStax
+  Prealgebra 2e, 11.1 ("Use the Rectangular Coordinate System"). Test:
+  `tests23400/quadrants.js` (outside the repo).
 * **Every page in a topic (v1.296.1)** - in the science notebook, a topic
   whose pages are all found says "All N pages ✦" in its head, in dark gold
   (`.count.full`, #8a5400, dark enough to read on the notebook's cream),

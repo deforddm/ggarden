@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.296.1';
+  GG.VERSION = '1.297.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.297.0', title: 'Quadrant I, II, III or IV?',
+      lines: [
+        'A new table, the coordinate board, stands north-east of the house.',
+        'Each day three cards come up, like a kite at (2, 5), a cave on a treasure map or a crab at (4, −2). Say which of the grid’s four quadrants each point is in.',
+        'Then the point is plotted in gold, across first and then up or down, and its quadrant lights up.'
+      ]
+    },
     {
       v: '1.296.1', title: 'Every page in a topic',
       lines: [
