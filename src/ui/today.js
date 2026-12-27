@@ -105,22 +105,27 @@
          its count and Surprise me then keep to that topic, and the menu
          says how many are waiting in each. Every topic is all of them, as
          before. It lasts until the game is closed */
-      var all = R, NB = GG.Notebook, tp = this._topic || '', self = this;
-      if (tp && NB && NB.topicOf) R = all.filter(function (r) { return NB.topicOf(r.k) === tp; });
+      /* v1.298.1: and, above the topics, My favourites, once she has any:
+         just the things to do she keeps among her favourites */
+      var all = R, NB = GG.Notebook, tp = this._topic || '', self = this, FAV = this.FAV;
+      var favs = all.filter(function (r) { return self.isFav(r.k); });
+      if (tp === FAV) R = favs;
+      else if (tp && NB && NB.topicOf) R = all.filter(function (r) { return NB.topicOf(r.k) === tp; });
       if (tp && !R.length) { tp = this._topic = ''; R = all; }
+      var tl = tp === FAV ? 'your favourites' : tp;
       var sel = GG.$('td-topic'), row = GG.$('td-topicrow');
       if (sel && row && NB && NB.topicOf) {
         var names = [], wait = {}, order = (NB.TOPICS || []).map(function (t) { return t[0]; });
         all.forEach(function (r) { var t = NB.topicOf(r.k); if (names.indexOf(t) < 0) { names.push(t); wait[t] = 0; } if (r.todo) wait[t]++; });
         names.sort(function (a, b) { var ia = order.indexOf(a), ib = order.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
         while (sel.firstChild) sel.removeChild(sel.firstChild);
-        [''].concat(names).forEach(function (t) {
-          var w = t ? wait[t] : all.filter(function (r) { return r.todo; }).length;
-          var o = GG.el('option', '', (t || 'Every topic') + (w ? ' (' + w + ' waiting)' : ''));
+        [''].concat(favs.length ? [FAV] : [], names).forEach(function (t) {
+          var w = t === FAV ? favs.filter(function (r) { return r.todo; }).length : t ? wait[t] : all.filter(function (r) { return r.todo; }).length;
+          var o = GG.el('option', '', (t === FAV ? 'My favourites \u2726' : t || 'Every topic') + (w ? ' (' + w + ' waiting)' : ''));
           o.value = t; sel.appendChild(o);
         });
         sel.value = tp;
-        row.hidden = names.length < 2;
+        row.hidden = names.length < 2 && !favs.length;
         if (!sel._bound) {
           sel._bound = true;
           sel.addEventListener('change', function () {
@@ -131,9 +136,9 @@
         }
       }
       var n = R.filter(function (r) { return r.todo; }).length, nl = R.filter(function (r) { return r.later; }).length;
-      if (head && tp) head.textContent = n ? n + ' of the ' + R.length + ' things to do in ' + tp + ' ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
-        (nl ? 'Nothing in ' + tp + ' is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
-          'You have done all ' + R.length + ' in ' + tp + ' today. Come back tomorrow for more!');
+      if (head && tp) head.textContent = n ? n + ' of the ' + R.length + ' things to do in ' + tl + ' ' + (n === 1 ? 'is' : 'are') + ' waiting for you today.' :
+        (nl ? 'Nothing in ' + tl + ' is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
+          'You have done all ' + R.length + ' in ' + tl + ' today. Come back tomorrow for more!');
       else if (head) head.textContent = !R.length ? 'The things to do near your house will appear as you explore.' :
         (n ? n + ' of the ' + R.length + ' things to do near your house ' + (n === 1 ? 'is' : 'are') + ' waiting for you today. On the map in the Garden Menu, ' + (n === 1 ? 'it is the teal dot.' : 'they are the teal dots.') :
           (nl ? 'Nothing is waiting for you just now. ' + (nl === 1 ? 'One will be ready again later.' : nl + ' will be ready again later.') :
@@ -284,6 +289,18 @@
       }
     },
     going: function () { return this._go ? this._go.k : null; },
+    /* v1.298.1: the things to do she keeps among her favourites, from the
+       button on each page of her notebook: Save.data.favs, a key for each
+       (made the first time she adds one; older saves have none) */
+    FAV: '\u2726fav',
+    isFav: function (k) { var F = GG.Save && GG.Save.data && GG.Save.data.favs; return !!(F && typeof F === 'object' && F[k]); },
+    setFav: function (k, on) {
+      var D = GG.Save && GG.Save.data;
+      if (!D || !k) return;
+      if (!D.favs || typeof D.favs !== 'object') D.favs = {};
+      if (on) D.favs[k] = 1; else delete D.favs[k];
+      GG.Save.save();
+    },
     /* v1.297.1: true while Go there (Surprise me, Next thing to do and the
        notebook's Go there all set off this way) is walking her somewhere
        out in the garden, and was this frame or the one before, so she

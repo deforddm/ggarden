@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.298.0';
+  GG.VERSION = '1.298.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.298.1', title: 'Your favourite tables',
+      lines: [
+        'In your science notebook, each thing to do has an Add to favourites button beside Go there. Tap it again to take it off.',
+        'Your favourites have a gold star in the notebook, and the topic menu in Things to do today has My favourites, to show just those.',
+        'The What’s new card keeps only the names of versions 1.296.0 and 1.296.1.'
+      ]
+    },
     {
       v: '1.298.0', title: 'Volts, amps, watts or ohms?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a kite at (2, 5), a cave on a treasure map or a crab at (4, −2). Say which of the grid’s four quadrants each point is in.',
         'Then the point is plotted in gold, across first and then up or down, and its quadrant lights up.'
       ]
-    },
-    {
-      v: '1.296.1', title: 'Every page in a topic',
-      lines: [
-        'In your science notebook, a topic where you have found every page says so in gold, like All 11 pages.',
-        'How to play now tells you about the topic menu and Surprise me on the list of things to do, and the quiz in your notebook.',
-        'The What’s new card keeps only the names of versions 1.294.0 and 1.294.1.'
-      ]
-    },
-    {
-      v: '1.296.0', title: 'Sea star, urchin, sea cucumber or brittle star?',
-      lines: [
-        'A new table, the echinoderm board, stands south-west of the house.',
-        'Each day three cards come up, like swivelling spines, sticky white threads or an arm left behind. Say whether each is about a sea star, a sea urchin, a sea cucumber or a brittle star.',
-        'Then one of that kind comes up on the board, with the five parts of its body picked out in gold.'
-      ]
     }
   ].concat([
+    '1.296.1 Every page in a topic',
+    '1.296.0 Sea star, urchin, sea cucumber or brittle star?',
     '1.295.1 Three more, just for fun',
     '1.295.0 Power station, pylons, substation or poles?',
     '1.294.1 A smaller one-file copy',

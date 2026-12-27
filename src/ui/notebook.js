@@ -178,6 +178,11 @@
           var li = GG.el('li', 'page'), det = GG.el('details'), sm = GG.el('summary');
           dets.push(det);
           sm.appendChild(GG.el('b', '', p.name));
+          /* v1.298.1: a gold star after the name of a page she keeps among her favourites */
+          var fm = GG.el('span', 'favmark', '\u2726');
+          fm.hidden = !(GG.Today && GG.Today.isFav && GG.Today.isFav(p.k));
+          fm.setAttribute('aria-label', 'a favourite');
+          sm.appendChild(fm);
           var nf = p.facts.filter(function (f) { return !TRY.test(f); }).length;
           sm.appendChild(GG.el('span', 'count', nf + (nf === 1 ? ' fact' : ' facts')));
           det.appendChild(sm);
@@ -206,6 +211,24 @@
               GG.UI.close('screen-notebook');
               GG.Today.goWhenReady(k);
             });
+            /* v1.298.1: and before it, a button that keeps this thing to do
+               among her favourites (tapped again, it takes it off), for the
+               topic menu in Things to do today. Shown indoors too */
+            var fv = GG.el('button', 'btn small nbfav', '');
+            var showFav = function () {
+              var on = GG.Today.isFav(k);
+              fv.textContent = on ? 'A favourite \u2726' : 'Add to favourites';
+              fv.setAttribute('aria-pressed', on ? 'true' : 'false');
+              fv.classList.toggle('on', on);
+              fm.hidden = !on;
+            };
+            showFav();
+            fv.addEventListener('click', function () {
+              if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+              GG.Today.setFav(k, !GG.Today.isFav(k));
+              showFav();
+            });
+            det.appendChild(fv);
             det.appendChild(go);
           }
           li.appendChild(det);

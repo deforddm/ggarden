@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.296 brought, as the game's What's new card said it at the time. From 1.296 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.297 brought, as the game's What's new card said it at the time. From 1.297 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.296.1: Every page in a topic
+
+- In your science notebook, a topic where you have found every page says so in gold, like All 11 pages.
+- How to play now tells you about the topic menu and Surprise me on the list of things to do, and the quiz in your notebook.
+- The What’s new card keeps only the names of versions 1.294.0 and 1.294.1.
+
+## 1.296.0: Sea star, urchin, sea cucumber or brittle star?
+
+- A new table, the echinoderm board, stands south-west of the house.
+- Each day three cards come up, like swivelling spines, sticky white threads or an arm left behind. Say whether each is about a sea star, a sea urchin, a sea cucumber or a brittle star.
+- Then one of that kind comes up on the board, with the five parts of its body picked out in gold.
 
 ## 1.295.1: Three more, just for fun
 

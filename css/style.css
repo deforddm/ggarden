@@ -1627,6 +1627,9 @@ ul.tips li{margin-bottom:3px}
 /* v1.283.1: Go there under a notebook page's facts */
 #nb-list .nbgo{display:block;width:auto;margin:0 12px 10px auto;padding:6px 16px}
 #nb-list.nogo .nbgo{display:none}
+#nb-list .nbfav{display:block;width:auto;margin:0 12px 8px auto;padding:6px 16px}
+#nb-list .nbfav.on{color:#8a5400;font-weight:800}
+#nb-list .favmark{color:#8a5400;margin-left:4px;font-weight:800}
 /* v1.284.1: the things to do still to find, under the topics, each on a line with its topic */
 #nb-find{margin:0 0 10px}
 #nb-find .topic-head{display:flex;align-items:baseline;gap:10px;padding:2px 4px 6px;color:#6a4a1a}

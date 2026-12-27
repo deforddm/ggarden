@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Your favourite tables (v1.298.1)** - each notebook page with a Go
+  there button now has, before it, a button that keeps that thing to do
+  among her favourites (`.nbfav`, "Add to favourites", or "A favourite ✦"
+  with `aria-pressed` once it is one; tapped again, it takes it off),
+  just above Go there, and shown indoors too. A favourite page has a gold ✦ after its name (`.favmark`). Kept in
+  `Save.data.favs` (a key for each, made the first time she adds one;
+  older saves have none) through `GG.Today.isFav` and `GG.Today.setFav`.
+  Things to do today's topic menu then has My favourites ✦, after Every
+  topic and before the topics, with how many of them are waiting; picked,
+  the list, its heading ("... things to do in your favourites ..."),
+  its count and Surprise me keep to them, as for a topic. The menu shows
+  once she has a favourite, even with one topic. New test
+  `tests23460/favs.js`. What's new keeps only the names of 1.296.0 and
+  1.296.1; their words are in `HISTORY.md`.
 * **Volts, amps, watts or ohms? (v1.298)** - an electric units board,
   `src/game/elecunits.js` (`GG.ElecUnits`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `elecunits`, ids `eu-`),
