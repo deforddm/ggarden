@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.320 brought, as the game's What's new card said it at the time. From 1.320 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.321 brought, as the game's What's new card said it at the time. From 1.321 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.320.1: A grey whale out at sea
+
+- In winter, by day, look out to sea from the beach: now and then a grey whale passes far out.
+- It comes up with a spout, goes under, comes up again, then dives with its tail. The first time, a note says where grey whales swim in winter.
+
+## 1.320.0: Arctic tern, monarch, grey whale or caribou?
+
+- A new table, the migration board, stands west of the house.
+- Each day three cards come up, like a seabird that flies from near the North Pole to the seas off Antarctica, butterflies that spend the winter in fir forests in Mexico or a calf that can walk 10 miles a day when it is two days old. Say whether each is about an Arctic tern, a monarch, a grey whale or a caribou.
+- Then that traveller lights up in gold in one of four windows, on its way.
 
 ## 1.319.1: A clock for your home
 

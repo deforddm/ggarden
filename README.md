@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A model solar system for your home (v1.322.1)** - one more thing in
+  the cottage's Things tab: a model of the solar system on a little stand
+  (`orrery`, 45 sparkles, solid). Its stand, brass rings and Sun are
+  painted once like every other thing (`ITEM.orrery`,
+  `src/render/homeart.js`), and the eight planets and Pluto are drawn
+  live over it (`GG.HomeArt.orreryLive`, called from
+  `GG.House.drawEntry` and `GG.HomeArt.drawItem`, as the clock's hands
+  are), in their order from the Sun, each going round its ring at its
+  own pace, the nearer the quicker (`GG.HomeArt.orreryAngles`), Pluto
+  slowest on the outside ring. What's new keeps only the names of 1.320.0
+  and 1.320.1 (their lines are in `HISTORY.md`). Test:
+  `tests24440/orrery.js` (outside the repo).
 * **Pluto, Ceres, Eris or Haumea? (v1.322)** - a dwarf planets board,
   `src/game/dwarfplanets.js` (`GG.DwarfPlanets`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen

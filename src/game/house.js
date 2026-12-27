@@ -645,6 +645,7 @@
       c.drawImage(sp.cv, e.x - cam.x - sp.ax, e.y - cam.y - sp.ay, sp.cv.width / (this.scale || 2), sp.cv.height / (this.scale || 2));
       if (e.id === 'fishbowl') GG.HomeArt.fishInBowl(c, e.x - cam.x, e.y - cam.y, t);
       if (e.id === 'grandclock') GG.HomeArt.clockLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.319.1: the hands show the garden's time
+      if (e.id === 'orrery') GG.HomeArt.orreryLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.322.1: its planets go round the Sun
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

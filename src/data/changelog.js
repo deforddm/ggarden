@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.322.0';
+  GG.VERSION = '1.322.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.322.1', title: 'A model solar system for your home',
+      lines: [
+        'A new thing to buy for your cottage, by the paint pots at home: a model of the solar system on a little stand, for 45 sparkles.',
+        'Its eight planets go round the Sun in their order, the nearer ones quicker, with Pluto, a dwarf planet, slowest of all on the outside ring.'
+      ]
+    },
     {
       v: '1.322.0', title: 'Pluto, Ceres, Eris or Haumea?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like the seconds in a day, the miles to the Sun, the stars in our galaxy or the cells in your body, each with its number written out in digits. Read it and say whether it is in the thousands, millions, billions or trillions.',
         'Then its 1 and its groups of three zeros light up in gold, one group at a time.'
       ]
-    },
-    {
-      v: '1.320.1', title: 'A grey whale out at sea',
-      lines: [
-        'In winter, by day, look out to sea from the beach: now and then a grey whale passes far out.',
-        'It comes up with a spout, goes under, comes up again, then dives with its tail. The first time, a note says where grey whales swim in winter.'
-      ]
-    },
-    {
-      v: '1.320.0', title: 'Arctic tern, monarch, grey whale or caribou?',
-      lines: [
-        'A new table, the migration board, stands west of the house.',
-        'Each day three cards come up, like a seabird that flies from near the North Pole to the seas off Antarctica, butterflies that spend the winter in fir forests in Mexico or a calf that can walk 10 miles a day when it is two days old. Say whether each is about an Arctic tern, a monarch, a grey whale or a caribou.',
-        'Then that traveller lights up in gold in one of four windows, on its way.'
-      ]
     }
   ].concat([
+    '1.320.1 A grey whale out at sea',
+    '1.320.0 Arctic tern, monarch, grey whale or caribou?',
     '1.319.1 A clock for your home',
     '1.319.0 Sundial, water clock, hourglass or pendulum?',
     '1.318.1 Fireflies for less motion',

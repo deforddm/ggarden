@@ -938,6 +938,44 @@
     c.fillStyle = '#ffd23f'; circ(c, px + Math.sin(a) * L, py + Math.cos(a) * L, 3.2);
     c.restore();
   };
+  /* v1.322.1: a model of the solar system on a little stand. The stand,
+     its brass rings and the Sun are painted once; the eight planets going
+     round are drawn live over them (A.orreryLive), in their order from the
+     Sun and the nearer the Sun the quicker, as in the real solar system,
+     with Pluto, a dwarf planet, the slowest of all on the outside ring */
+  var ORRERY = [
+    { r: 4, col: '#a8a8a8', s: 1.1, p: 1.4, name: 'Mercury' },
+    { r: 6, col: '#f0d8a0', s: 1.5, p: 1.0, name: 'Venus' },
+    { r: 8, col: '#4a8ae0', s: 1.6, p: 0.8, name: 'Earth' },
+    { r: 10, col: '#d8603a', s: 1.3, p: 0.6, name: 'Mars' },
+    { r: 12.5, col: '#d8a878', s: 2.6, p: 0.32, name: 'Jupiter' },
+    { r: 14.5, col: '#e8d098', s: 2.2, p: 0.22, name: 'Saturn' },
+    { r: 16.2, col: '#9ad8e0', s: 1.7, p: 0.15, name: 'Uranus' },
+    { r: 17.8, col: '#4a6ae0', s: 1.7, p: 0.11, name: 'Neptune' },
+    { r: 19.4, col: '#d8b088', s: 1.0, p: 0.08, name: 'Pluto' }
+  ];
+  A.ORRERY = ORRERY;
+  ITEM.orrery = function (c, x, y) {
+    shadow(c, x, y, 12, 4);
+    rect(c, '#6b3e1e', x - 11, y - 5, 22, 5);
+    rect(c, '#8a5530', x - 2, y - 24, 4, 20);
+    var cy = y - 30;
+    nib(c, 'rgba(176,136,52,0.55)', 0.45);
+    for (var i = 0; i < ORRERY.length; i++) { c.beginPath(); c.ellipse(x, cy, ORRERY[i].r, ORRERY[i].r * 0.38, 0, 0, TAU); c.stroke(); }
+    c.fillStyle = '#ffb02a'; circ(c, x, cy, 3.6); c.fillStyle = '#ffe070'; circ(c, x, cy, 2.6);
+  };
+  /* where each body of the model is at time t: an angle round its ring */
+  A.orreryAngles = function (t) { return ORRERY.map(function (o, i) { return ((t || 0) * o.p + i * 1.7) % TAU; }); };
+  A.orreryLive = function (c, x, y, t) {
+    var cy = y - 30, an = A.orreryAngles(t);
+    c.save();
+    for (var i = 0; i < ORRERY.length; i++) {
+      var o = ORRERY[i], px = x + Math.cos(an[i]) * o.r, py = cy + Math.sin(an[i]) * o.r * 0.38;
+      c.fillStyle = o.col; circ(c, px, py, o.s);
+      if (o.name === 'Saturn') { nib(c, '#c8b078', 0.7); sline(c, px - 3.6, py + 0.8, px + 3.6, py - 0.8); }
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -969,6 +1007,7 @@
     f(c, x, y, t || 0, def || GG.HOME_DECOR.byId.item[id]);
     if (id === 'fishbowl') A.fishInBowl(c, x, y, t || 0);
     if (id === 'grandclock') A.clockLive(c, x, y, t || 0);
+    if (id === 'orrery') A.orreryLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

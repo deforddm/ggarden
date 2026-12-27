@@ -117,7 +117,11 @@
       { id: 'fossil', name: 'Fossil shell', price: 30, wall: 1, fw: 30, ht: 30 },
       /* v1.319.1: a tall clock whose hands show the time in the garden and
          whose pendulum swings (drawn live over its case: GG.HomeArt.clockLive) */
-      { id: 'grandclock', name: 'Pendulum clock', price: 50, fw: 26, fd: 14, ht: 66, solid: 1 }
+      { id: 'grandclock', name: 'Pendulum clock', price: 50, fw: 26, fd: 14, ht: 66, solid: 1 },
+      /* v1.322.1: a model of the solar system on a stand, its planets (and
+         a little Pluto, far out) going round the Sun (drawn live over its
+         stand: GG.HomeArt.orreryLive) */
+      { id: 'orrery', name: 'Model solar system', price: 45, fw: 42, fd: 18, ht: 46, solid: 1 }
     ],
 
     MAX_ITEMS: 24,
