@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Add, take away or one letter? (v1.274)** - a Roman numeral board
+  (`src/game/romannums.js`, `GG.RomanNumerals`, key `romannumerals`, letters
+  `rx`), in the Shapes and numbers topic of the notebook; it stands at
+  -400,-1400, in the meadow north of the house, placed by pass 11.
+  Twelve cards, four of each: VII (days in a week), XII (the top of a
+  clock face), VI (legs on an insect) and MDCCXXXII (the year 1732) are
+  read by adding; IV (legs on a dog), IX (a cat's nine lives), XL (not
+  extra large) and XC (degrees in a right angle) by taking a smaller
+  letter away; V (points on a star), X (ten-pin bowling), C (years in a
+  century) and M (metres in a kilometre) are one letter. The board: the
+  numeral's letters on stone tiles, with a gold + between letters that
+  add, a gold minus before a letter that takes away, or one tile in a
+  gold frame, and the number it makes. Daily questions also ask about M
+  and D, clock faces that write IIII, why 4 is IV, and where Roman
+  numerals are still used. Facts from the Encyclopedia of Mathematics
+  ("Roman numerals") and Wolfram MathWorld ("Roman Numerals").
 * **The garden's own mesa (v1.273.1)** - the flat top board's daily
   question about where mesas are most often found (the US Southwest) is
   replaced by one about the garden's own Mesa (v1.20, `MESA` in

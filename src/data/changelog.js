@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.273.1';
+  GG.VERSION = '1.274.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.274.0', title: 'Add, take away or one letter?',
+      lines: [
+        'A new Roman numeral board stands near the house. Roman numerals use seven letters, I, V, X, L, C, D and M. When a smaller letter comes after a bigger one, you add it; when it comes before a bigger one, you take it away.',
+        'Each day it has three cards out of twelve, like VII for the days in a week, IV for the legs on a dog, or C for the years in a century. Say how each one is read: add, take away, or one letter on its own.',
+        'Then watch the stone tiles show it, with the number it makes. There is a question about Roman numerals each day too.'
+      ]
+    },
     {
       v: '1.273.1', title: 'The garden’s own mesa',
       lines: [
