@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Angel, Victoria, Iguazu or Niagara Falls? (v1.324)** - a waterfalls
+  board, `src/game/waterfalls.js` (`GG.Waterfalls`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `waterfalls`,
+  ids `wf-`), at the 251st table slot (pass 13), west of the house at
+  -3540,-280, about 3,550 px away. Three cards for each waterfall: Angel Falls
+  (the tallest in the world, 979 metres; it pours off Auyan-tepui, a
+  mountain with a flat top; named after a pilot who flew over it in
+  1933), Victoria Falls (1,708 metres wide; a mist seen more than 20 km
+  away; between Zambia and Zimbabwe, with a rainforest in its spray),
+  Iguazu Falls (a river named for great water; cascades in a half circle
+  about 2,700 metres across; jaguars and tapirs in the forest round it)
+  and Niagara Falls (three falls side by side; worn 11 km back in about
+  14,000 years; up to three quarters of its river sent off for power at
+  night and in winter). The board is four windows, one for each waterfall,
+  and the card's one lights up in gold while its water pours. Eight
+  questions, one a day, and ten facts in the notebook under Rivers and
+  oceans. Facts from Guinness World Records, the IUCN World Heritage
+  Outlook, New York State Parks and the Canadian Encyclopedia. Test:
+  `tests24500/waterfalls.js` (outside the repo).
 * **Take a picture (v1.323.1)** - a button in the Garden Menu
   (`#menu-photo`) that keeps what she can see just now, in the garden or
   in her cottage, as a PNG file named for the day and time

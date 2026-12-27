@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.323.1';
+  GG.VERSION = '1.324.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.324.0', title: 'Angel, Victoria, Iguazu or Niagara Falls?',
+      lines: [
+        'A new table, the waterfalls board, stands west of the house.',
+        'Each day three cards come up, like the tallest waterfall in the world, a mist that can be seen more than 20 km away, a river whose name means great water, or three waterfalls side by side. Say whether each is about Angel Falls, Victoria Falls, Iguazu Falls or Niagara Falls.',
+        'Then that waterfall lights up in gold in one of four windows, and its water pours.'
+      ]
+    },
     {
       v: '1.323.1', title: 'Take a picture',
       lines: [
