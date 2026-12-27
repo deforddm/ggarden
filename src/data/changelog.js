@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.302.1';
+  GG.VERSION = '1.303.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.303.0', title: 'Sinkhole, cave, spring or limestone pavement?',
+      lines: [
+        'A new table, the karst model, stands north-west of the house.',
+        'Each day three cards come up, like rain draining into a hollow in a field, a passage under a hill or ferns in the cracks of flat grey rock. Say whether each is about a sinkhole, a cave, a spring or a limestone pavement.',
+        'Then that part of a limestone hill lights up in gold.'
+      ]
+    },
     {
       v: '1.302.1', title: 'A favourite star on every card',
       lines: [

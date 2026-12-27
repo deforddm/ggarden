@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Sinkhole, cave, spring or limestone pavement? (v1.303)** - a karst
+  model, `src/game/karst.js` (`GG.Karst`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `karst`, ids
+  `ks-`), at the 230th table slot (pass 13), north-west of the house at
+  -1640,-1880, about 2,490 px away. Three cards for each part of a
+  limestone landscape: sinkholes (rain drains down, suddenly fell in,
+  common in Florida), caves (cracks made wider, slightly acidic rain,
+  room under the hill), springs (spilling out, drinking water, from a
+  cave mouth) and limestone pavement (scraped flat by ice, clints and
+  grykes, ferns in the cracks). The board is a slice through a limestone
+  hill, with a sinkhole, a cave, a spring on its side and a pavement on
+  top, and lights the card's part in gold. Eight questions, one a day,
+  and nine facts in the notebook under Landscapes. Facts from the
+  National Park Service ("Karst landscapes" and "Caves and aquifers"),
+  the USGS ("What is a sinkhole?" and the Water Science School's
+  "Springs and the water cycle") and the Wildlife Trusts ("Limestone
+  pavement"). Test: `tests23640/karst.js` (outside the repo).
 * **A favourite star on every card (v1.302.1)** - every table's card has
   a round star button (`.favx`) in its top corner, just before its close
   button, put there the first time the card comes to the top
