@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.316.1';
+  GG.VERSION = '1.317.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.317.0', title: 'Firefly, plankton, mushroom or jellyfish?',
+      lines: [
+        'A new table, the living light board, stands west of the house.',
+        'Each day three cards come up, like fireflies flashing all together, waves that glow blue or a protein that glows green under ultraviolet light. Say whether each is about a firefly, glowing plankton, a glowing mushroom or a jellyfish.',
+        'Then it lights up in gold in one of four windows at night, and glows.'
+      ]
+    },
     {
       v: '1.316.1', title: 'How to play, with your room',
       lines: [

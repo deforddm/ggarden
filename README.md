@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Firefly, plankton, mushroom or jellyfish? (v1.317)** - a living
+  light board, `src/game/livinglight.js` (`GG.LivingLight`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `livinglight`, ids `ll-`), at the 244th table slot (pass 13),
+  west of the house at -3920,-480, about 3,950 px away (the room near the
+  house is nearly full). Three cards for each: the firefly (males of one
+  kind flashing in unison in the Great Smoky Mountains; 19 kinds in that
+  park; the dimmer females answering from the forest floor), glowing
+  plankton (Noctiluca, a single cell; the sea glowing blue where it is
+  stirred; the blooms called blue tears, seen by satellites), glowing
+  mushrooms (lit 24 hours a day; a glow that may draw night animals to
+  spread spores; a yellowish-green light) and the jellyfish Aequorea
+  victoria (its protein, GFP, glowing green under ultraviolet light; a
+  tag for watching parts of cells; the Nobel Prize in Chemistry, 2008).
+  The board is four windows at night, and the card's one lights up in
+  gold and glows (the fireflies flash, the wave shines and fades, the
+  mushrooms pulse and the jellyfish drifts). Eight questions, one a day,
+  and ten facts in the notebook under Light and sound. Facts from the
+  National Park Service, NASA's Earth Observatory, the US National
+  Science Foundation and the Nobel Prize press release of 2008. Test:
+  `tests24220/livinglight.js` (outside the repo).
 * **How to play, with your room (v1.316.1)** - How to play's Sparkles
   row now says that the things to do near the house earn sparkles too,
   and that they buy things for her room as well as for her tanks: at
