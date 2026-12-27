@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.272.1';
+  GG.VERSION = '1.273.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.273.0', title: 'Key, scale or compass rose?',
+      lines: [
+        'A new map board stands near the house. Three parts of a map help you read it: the key says what each symbol and colour means, the scale says how far a distance on the map is in real life, and the compass rose shows north, south, east and west.',
+        'Each day it has three cards out of twelve, like a dot that stands for a whole city, a bar like a ruler, or a single arrow pointing north. Say which part each card is about.',
+        'Then watch: that part of the map glows gold and shows what it does. There is a question about maps each day too.'
+      ]
+    },
     {
       v: '1.272.1', title: 'Two figures in a map dot',
       lines: [

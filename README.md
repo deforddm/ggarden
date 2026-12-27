@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Key, scale or compass rose? (v1.273)** - a map board
+  (`src/game/mapparts.js`, `GG.MapParts`, key `mapparts`, letters `mq`),
+  in the Shapes and numbers topic of the notebook; it stands at
+  -140,-1380, in the meadow north of the house, placed by pass 11.
+  Twelve cards, four of each: a list of symbols, its other name (the
+  legend), green for woods and blue for water, and a dot for a city for
+  the key; like a ruler, 1 cm for 1 km, 1:50,000 and how much smaller
+  for the scale; N, S, E and W, just one arrow (usually pointing north),
+  north not always at the top, and moving on the map for the compass
+  rose. The board: a little map with a wood, a river, a road and a town,
+  its key, a bar scale and a compass rose; the key lights up the wood
+  and the river, a gold bar measures along the map, or the needle swings
+  and settles on north. Daily questions also ask about contour lines,
+  grids and the cardinal directions. Facts from National Geographic
+  Education ("Map"; "Cardinal directions and maps") and the US
+  Geological Survey ("Finding your way with map and compass").
 * **Two figures in a map dot (v1.272.1)** - since v1.172.1 things to
   do close together share one teal dot on the map, with a count once it
   is more than one (`tealDot` in `src/main.js`). Near the house ten now
