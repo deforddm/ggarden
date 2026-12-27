@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.304.1';
+  GG.VERSION = '1.305.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.305.0', title: 'Motor, generator, electromagnet or solar cell?',
+      lines: [
+        'A new table, the electric machine board, stands north-west of the house.',
+        'Each day three cards come up, like an electric car’s wheels turning, wind turbines on a hill or a crane lifting scrap iron. Say whether each is about a motor, a generator, an electromagnet or a solar cell.',
+        'Then that machine lights up in gold, and works.'
+      ]
+    },
     {
       v: '1.304.1', title: 'When you last kept a copy',
       lines: [

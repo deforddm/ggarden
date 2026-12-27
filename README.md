@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Motor, generator, electromagnet or solar cell? (v1.305)** - an
+  electric machine board, `src/game/elecmachines.js` (`GG.ElecMachines`,
+  on `GG.pickTable` with its usual answers and buttons, save key, card
+  and screen `elecmachines`, ids `qm-`), at the 232nd table slot (pass
+  13), north-west of the house at -2220,-1280, about 2,560 px away. Three
+  cards for each machine: the motor (an electric car's wheels, spun by
+  batteries, a coil between magnets), the generator (Faraday in 1831,
+  blades in the wind, water through a dam), the electromagnet (lifting
+  scrap iron, a magnet only while current flows, wire round an iron rod)
+  and the solar cell (a calculator's strip, satellites in space, panels
+  on a roof). The board has four little windows, and the card's machine
+  lights up in gold and works: a fan spins on its battery, a wind turbine
+  turns and lights a bulb, paper clips jump to a coil on an iron rod, or
+  sunlight reaches a panel and lights a bulb. Eight questions, one a day,
+  and nine facts in the notebook under Electricity. Facts from the U.S.
+  Energy Information Administration, the National MagLab, the U.S.
+  Department of Energy's Alternative Fuels Data Center and
+  TeachEngineering. Test: `tests23720/elecmachines.js` (outside the
+  repo).
 * **When you last kept a copy (v1.304.1)** - Settings, under Keep a copy
   of my garden, says when she last kept one ("You last kept a copy on 27
   December 2026."), and how long ago once it is 30 days or more, or that
