@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.292 brought, as the game's What's new card said it at the time. From 1.292 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.293 brought, as the game's What's new card said it at the time. From 1.293 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.292.1: Surprise me
+
+- Things to do today has a Surprise me button beside Back to the garden.
+- Tap it and you walk to one of the things still waiting for you today, picked at random, so it is not always the nearest one.
+- The What’s new card keeps only the names of versions 1.290.0 and 1.290.1.
+
+## 1.292.0: Convex lens, concave lens or flat glass?
+
+- A new lens board stands in the garden, where three beams of light shine through a lens.
+- Each day three cards come up. Is each one about a convex lens, a concave lens or flat glass?
+- Then that lens slides in, and its beams of light come out meeting, spreading or going straight on, in gold. There are eight questions too, one a day.
 
 ## 1.291.1: Labels that fit
 

@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A smaller one-file copy (v1.294.1)** - after `bare()`, `tests/build.js`
+  gives the one-file pages' scripts to terser's mangler (`mangled`), with
+  compress off, so only the names used inside each script's own functions
+  (local variables, the names of its own functions and their arguments)
+  get short ones; no property, global or name in `GG` is touched, and
+  nothing is moved, joined or dropped. About 390 KB less (5.91 MB to
+  5.52 MB). The site's own scripts keep their names. terser is looked for
+  with `require('terser')`; where it cannot be found, or fails, the scripts
+  go in as `bare()` left them, with a warning. New test
+  `tests23300/mangled.js`: the page's script parses and is at least 300 KB
+  smaller than with its own names, the same names in `GG`, and every table
+  opening the same card with the same words from the one-file page as on
+  the site; all good on this version, and it fails on 1.294.0.
+  `tests19151/distsame.js` still plays the one-file pages picture for
+  picture like the site. What's new keeps only the names of 1.292.0 and
+  1.292.1; their words are in `HISTORY.md`.
 * **Reflex, baby reflex or on purpose? (v1.294)** - a reflex board,
   `src/game/reflexes.js` (`GG.Reflexes`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `reflexes`, ids `ry-`), at

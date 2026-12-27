@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.294.0';
+  GG.VERSION = '1.294.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.294.1', title: 'A smaller one-file copy',
+      lines: [
+        'The one-file copy of the game, the one that opens inside Claude, is about 390 KB smaller, so it is a little quicker to open.',
+        'Only the names inside its code are shorter. The game plays exactly the same, and your garden is kept.',
+        'The What’s new card keeps only the names of versions 1.292.0 and 1.292.1.'
+      ]
+    },
     {
       v: '1.294.0', title: 'Reflex, baby reflex or on purpose?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a slim waist, a sting on the tail or six legs when young. Say whether each is about a spider, a scorpion, a harvestman or a mite.',
         'Then one of that kind comes up on the board, and the part that marks it out shines gold.'
       ]
-    },
-    {
-      v: '1.292.1', title: 'Surprise me',
-      lines: [
-        'Things to do today has a Surprise me button beside Back to the garden.',
-        'Tap it and you walk to one of the things still waiting for you today, picked at random, so it is not always the nearest one.',
-        'The What’s new card keeps only the names of versions 1.290.0 and 1.290.1.'
-      ]
-    },
-    {
-      v: '1.292.0', title: 'Convex lens, concave lens or flat glass?',
-      lines: [
-        'A new lens board stands in the garden, where three beams of light shine through a lens.',
-        'Each day three cards come up. Is each one about a convex lens, a concave lens or flat glass?',
-        'Then that lens slides in, and its beams of light come out meeting, spreading or going straight on, in gold. There are eight questions too, one a day.'
-      ]
     }
   ].concat([
+    '1.292.1 Surprise me',
+    '1.292.0 Convex lens, concave lens or flat glass?',
     '1.291.1 Labels that fit',
     '1.291.0 Blade, vein, stalk or stoma?',
     '1.290.1 Next thing to do on every card',

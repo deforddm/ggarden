@@ -118,7 +118,27 @@ function bareOr(s, name) {
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
 /* v1.192.1: without the comment line naming each script before it (about
    8 KB over 230 scripts); they are joined by a line break as before. */
-const js = scripts.map(s => bareOr(read(s), s)).join('\n');
+const joined = scripts.map(s => bareOr(read(s), s)).join('\n');
+/* v1.294.1: and the names used only inside a script's own functions (its
+   local variables, the names of its own functions and their arguments) are
+   given short ones, by terser's mangler and nothing else: no property, no
+   global and no name in GG is touched, and nothing is moved, joined or
+   dropped (compress is off). That is about 390 KB less. The site itself
+   keeps its scripts as they are. Where terser cannot be found, or fails,
+   the scripts go in as bare() left them, with a warning
+   (tests23300/mangled.js plays the mangled page against the site). */
+function mangled(code) {
+  var T = null;
+  try { T = require('terser'); } catch (e) { console.warn('terser not found: the scripts keep their own names'); return code; }
+  try {
+    var r = T.minify_sync(code, { compress: false, mangle: { toplevel: false, keep_fnames: false }, ecma: 2015,
+      format: { ascii_only: false, comments: false, inline_script: true, max_line_len: 32000, semicolons: true } });
+    if (r && typeof r.code === 'string' && r.code.length > 1000) return r.code + '\n';
+    console.warn('terser gave nothing back: the scripts keep their own names');
+  } catch (e) { console.warn('terser failed (' + e.message + '): the scripts keep their own names'); }
+  return code;
+}
+const js = mangled(joined);
 
 // body markup only (between <body> and the first <script>)
 const bodyStart = html.indexOf('<body>') + '<body>'.length;
