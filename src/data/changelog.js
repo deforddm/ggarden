@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.322.1';
+  GG.VERSION = '1.323.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.323.0', title: 'Normal, reverse or strike-slip fault?',
+      lines: [
+        'A new table, the faults board, stands west of the house.',
+        'Each day three cards come up, like the crack that lifted the Teton Range, the one under Alaska that shook for four and a half minutes in 1964, or the San Andreas Fault, which bends streams. Say whether each is about a normal fault, a reverse fault or a strike-slip fault.',
+        'Then that kind lights up in gold in one of three windows, and its blocks of rock move: the top side drops, is pushed up, or the two sides slide past each other.'
+      ]
+    },
     {
       v: '1.322.1', title: 'A model solar system for your home',
       lines: [

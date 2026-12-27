@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Normal, reverse or strike-slip fault? (v1.323)** - a faults board,
+  `src/game/faults.js` (`GG.Faults`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `faults`, ids `fu-`), at
+  the 250th table slot (pass 13), west
+  of the house at -3540,-20, about 3,540 px away. Four cards for each kind of fault: normal (the Teton fault,
+  which has moved over 25,000 feet; the Basin and Range; land stretched
+  until it cracked; the Teton fault's last big earthquake about 5,900
+  years ago), reverse or thrust (where one plate goes down under another,
+  as near Japan; the 1964 Alaska earthquake; the buried fault under
+  Northridge in 1994 that lifted the Santa Susana Mountains; the
+  Himalaya) and strike-slip (the San Andreas Fault: more than 800 miles
+  long, up to 2 inches a year, a road at Tomales Bay moved almost 21 feet
+  in 1906, and streams that bend to the right). The board is three
+  windows, one for each kind, and the card's one lights up in gold while
+  its blocks of rock move. Eight questions, one a day, and ten facts in
+  the notebook under Rocks and the Earth. Facts from the US Geological
+  Survey and the National Park Service. Test: `tests24460/faults.js`
+  (outside the repo).
 * **A model solar system for your home (v1.322.1)** - one more thing in
   the cottage's Things tab: a model of the solar system on a little stand
   (`orrery`, 45 sparkles, solid). Its stand, brass rings and Sun are
