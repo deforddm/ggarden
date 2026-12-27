@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.274.1';
+  GG.VERSION = '1.275.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.275.0', title: 'Supernova, neutron star or black hole?',
+      lines: [
+        'A new big star board stands near the house. A very big star ends with a bang: it blows itself apart in a supernova, and its core becomes a neutron star, or a black hole that not even light can escape.',
+        'Each day it has three cards out of twelve, like the supernova people saw in 1054, a teaspoon that weighs 10 million tons, or the first picture of a black hole. Say what each card is about.',
+        'Then watch the board: a red star bursts, a tiny core spins its beams like a lighthouse, or a dark hole pulls glowing gas round it. There is a question about big stars each day too.'
+      ]
+    },
     {
       v: '1.274.1', title: 'Explanations that read well',
       lines: [

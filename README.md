@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Supernova, neutron star or black hole? (v1.275)** - a big star board
+  (`src/game/starends.js`, `GG.StarEnds`, key `starends`, letters `xe`),
+  in the Space topic of the notebook; it stands at -420,-1480, in the
+  meadow north of the house, placed by pass 11. It goes on from the star
+  life board (v1.249), which follows a star like the Sun to a white
+  dwarf. Twelve cards, four of each: the biggest bang, outshines a
+  galaxy, seen in 1054 (the Crab Nebula) and gold from stars for the
+  supernova; a spoonful of star (10 million tons), a town-sized star, a
+  space lighthouse (pulsars) and 30 spins a second (the Crab's) for the
+  neutron star; not even light, found by its tug, our galaxy's middle
+  (Sagittarius A*) and pictured in 2019 (M87*) for the black hole. The
+  board: a red star swells and bursts in a ring of gold, a tiny core
+  spins two sweeping beams, or a dark hole in a glowing ring pulls gold
+  gas round it. Daily questions also ask about Jocelyn Bell Burnell,
+  how often supernovas happen, the event horizon and the Event Horizon
+  Telescope. Facts from NASA Space Place ("What is a supernova?"), NASA
+  Science ("Black holes"; Hubble's "The Crab Nebula" and "Hubble's
+  pulsars") and NASA JPL Education ("Telescopes get extraordinary view
+  of Milky Way's black hole"). Each picture is clipped to its own frame,
+  so a star's glow stays inside it.
 * **Explanations that read well (v1.274.1)** - after a daily question
   the game says "Yes!" or "Not quite." and then the question's `why`
   (`GG.answerFn` in `src/core/util.js`, and the game's own question cards
