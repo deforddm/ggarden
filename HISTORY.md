@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.321 brought, as the game's What's new card said it at the time. From 1.321 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.322 brought, as the game's What's new card said it at the time. From 1.322 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.321.1: Your garden in numbers
+
+- At the end of your science notebook: how many bugs and fish you have caught, how many days you have spent in the garden, your pages and your sparkles.
+- Each number is written in digits and in words, and once one passes a thousand it says which size of number it is, like the numbers on the big numbers board.
+
+## 1.321.0: Thousand, million, billion or trillion?
+
+- A new table, the big numbers board, stands west of the house.
+- Each day three cards come up, like the seconds in a day, the miles to the Sun, the stars in our galaxy or the cells in your body, each with its number written out in digits. Read it and say whether it is in the thousands, millions, billions or trillions.
+- Then its 1 and its groups of three zeros light up in gold, one group at a time.
 
 ## 1.320.1: A grey whale out at sea
 

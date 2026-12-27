@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.323.0';
+  GG.VERSION = '1.323.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.323.1', title: 'Take a picture',
+      lines: [
+        'A new button in the Garden Menu: Take a picture. It keeps what you can see just now, in the garden or in your cottage, as a picture, without the buttons over it.',
+        'The camera flashes, and the picture has the day written in its corner. It is kept the same way as a copy of your garden: saved, shared or downloaded, whichever this device can do.'
+      ]
+    },
     {
       v: '1.323.0', title: 'Normal, reverse or strike-slip fault?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a world named by an 11-year-old girl, the first dwarf planet a spacecraft visited, a world whose air falls as snow or one that spins round every 4 hours. Say whether each is about Pluto, Ceres, Eris or Haumea.',
         'Then that world lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.321.1', title: 'Your garden in numbers',
-      lines: [
-        'At the end of your science notebook: how many bugs and fish you have caught, how many days you have spent in the garden, your pages and your sparkles.',
-        'Each number is written in digits and in words, and once one passes a thousand it says which size of number it is, like the numbers on the big numbers board.'
-      ]
-    },
-    {
-      v: '1.321.0', title: 'Thousand, million, billion or trillion?',
-      lines: [
-        'A new table, the big numbers board, stands west of the house.',
-        'Each day three cards come up, like the seconds in a day, the miles to the Sun, the stars in our galaxy or the cells in your body, each with its number written out in digits. Read it and say whether it is in the thousands, millions, billions or trillions.',
-        'Then its 1 and its groups of three zeros light up in gold, one group at a time.'
-      ]
     }
   ].concat([
+    '1.321.1 Your garden in numbers',
+    '1.321.0 Thousand, million, billion or trillion?',
     '1.320.1 A grey whale out at sea',
     '1.320.0 Arctic tern, monarch, grey whale or caribou?',
     '1.319.1 A clock for your home',

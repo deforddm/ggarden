@@ -2380,6 +2380,104 @@
       if (can) navigator.share({ files: [file], title: name }).then(done, function (e) { if (!e || e.name !== 'AbortError') download(); });
       else download();
     });
+    /* v1.323.1: Take a picture: what she sees of the garden (or of her
+       cottage) just now, without the buttons and boards over it, as a
+       picture file with the game's name and the day in a corner. Kept the
+       same ways as a copy of her garden: Claude's own save inside the
+       Claude app, the share sheet on a phone or tablet, a download
+       anywhere else */
+    GG.Photo = {
+      name: function (d) {
+        d = d || new Date();
+        var z = function (n) { return (n < 10 ? '0' : '') + n; };
+        return 'guins-garden-picture-' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + '.png';
+      },
+      caption: function (d) { d = d || new Date(); return 'Guin\u2019s Garden, ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); },
+      /* the picture: a copy of the game's canvas, with the caption on a
+         little pale strip in the bottom right corner */
+      make: function (d) {
+        var src = $('game');
+        if (!src || !src.width || !src.height) return null;
+        var c = document.createElement('canvas'), x;
+        c.width = src.width; c.height = src.height;
+        x = c.getContext && c.getContext('2d');
+        if (!x) return null;
+        x.drawImage(src, 0, 0);
+        var k = Math.max(1, Math.min(src.width / 640, src.height / 480)), fs = Math.round(16 * k), txt = this.caption(d);
+        x.font = '800 ' + fs + 'px Nunito, sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle';
+        var w = x.measureText(txt).width, pad = Math.round(8 * k), h = Math.round(fs * 1.6), m = Math.round(10 * k);
+        x.fillStyle = 'rgba(255,250,240,0.88)'; x.fillRect(c.width - m - w - pad * 2, c.height - m - h, w + pad * 2, h);
+        x.fillStyle = '#4a3a2a'; x.fillText(txt, c.width - m - pad, c.height - m - h / 2);
+        return c;
+      },
+      /* the picture as a file's bytes, by the canvas's own toBlob where it
+         has one, or from its picture as text */
+      blob: function (c, cb) {
+        if (c.toBlob) { try { c.toBlob(function (b) { cb(b || null); }, 'image/png'); return; } catch (e) { /* below */ } }
+        try {
+          var u = c.toDataURL('image/png'), bin = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+          cb(typeof Blob !== 'undefined' ? new Blob([a], { type: 'image/png' }) : null);
+        } catch (e) { cb(null); }
+      },
+      /* a quick white flash over the garden, like a camera's, unless her
+         device asks for less motion */
+      flash: function () {
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm) return;
+        var f = document.createElement('div');
+        f.className = 'snapflash';
+        document.body.appendChild(f);
+        setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 600);
+      },
+      take: function () {
+        var self = this, d = new Date(), name = this.name(d), c = this.make(d);
+        if (!c) { GG.UI.toast('This device cannot take a picture, sorry.', 4000); return; }
+        this.flash();
+        this.blob(c, function (b) {
+          if (!b) { GG.UI.toast('This device cannot take a picture, sorry.', 4000); return; }
+          self.keep(name, b);
+        });
+      },
+      keep: function (name, b) {
+        var self = this;
+        function done() {
+          GG.Save.data.pictures = (GG.Save.data.pictures | 0) + 1; GG.Save.save();
+          GG.UI.toast('Your picture, ' + name + ', is ready \u2726', 5000);
+        }
+        this.last = name;
+        if (_dl) {
+          _dl.save({ filename: name, data: b }).then(done, function (e) {
+            var c = e && e.code;
+            if (c === 'declined') return;
+            if (c === 'rate_limited') { GG.UI.toast('Wait a moment, then try again.', 4000); return; }
+            if (c === 'host_unavailable') { GG.UI.toast('This app cannot keep pictures. Open your garden in a web browser to take one.', 6000); return; }
+            GG.UI.toast('This device cannot keep a picture, sorry.', 4000);
+          });
+          return;
+        }
+        function download() {
+          if (!window.URL || !URL.createObjectURL) { GG.UI.toast('This device cannot keep a picture, sorry.', 4000); return; }
+          var url = URL.createObjectURL(b), a = document.createElement('a');
+          a.href = url; a.download = name; a.style.display = 'none';
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { if (URL.revokeObjectURL) URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 4000);
+          done();
+        }
+        var file = null, can = false;
+        try { file = new File([b], name, { type: 'image/png' }); } catch (e) { file = null; }
+        var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        if (file && coarse && navigator.share && navigator.canShare) { try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; } }
+        if (can) navigator.share({ files: [file], title: name }).then(done, function (e) { if (!e || e.name !== 'AbortError') download(); });
+        else download();
+        return self;
+      }
+    };
+    if ($('menu-photo')) $('menu-photo').addEventListener('click', function () {
+      GG.Sfx.click();
+      GG.UI.close('screen-menu');
+      GG.Photo.take();
+    });
     /* Bring back a copy: pick the file, then a question with both gardens'
        counts; only her yes puts it in place, and the garden that was here
        is kept, for Put back the garden from before */

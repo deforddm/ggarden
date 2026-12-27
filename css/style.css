@@ -1925,3 +1925,6 @@ ul.tips li{margin-bottom:3px}
 /* v1.287.1: the notebook's button to the nearest thing still to find */
 #nb-find .nbnear{display:block;margin:0 4px 8px auto;padding:6px 14px}
 #nb-find .nbnear[hidden],#nb-find.nogo .nbnear{display:none}
+/* v1.323.1: the camera flash when she takes a picture */
+.snapflash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:9999;animation:snapflash .5s ease-out forwards}
+@keyframes snapflash{from{opacity:.85}to{opacity:0}}

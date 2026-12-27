@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Take a picture (v1.323.1)** - a button in the Garden Menu
+  (`#menu-photo`) that keeps what she can see just now, in the garden or
+  in her cottage, as a PNG file named for the day and time
+  (`guins-garden-picture-YYYY-MM-DD-HHMM.png`). `GG.Photo.make` copies
+  the game's canvas (so the buttons and boards over it are left out) and
+  writes the game's name and the day on a pale strip in the bottom right
+  corner; `GG.Photo.blob` turns it into a file by the canvas's own
+  `toBlob`, or from `toDataURL` where there is none; `GG.Photo.keep`
+  offers it the same three ways as Keep a copy of my garden (Claude's own
+  save inside the Claude app, whose downloads capability takes a `png`;
+  the share sheet on a phone or tablet; a download anywhere else) and
+  counts the pictures kept (`Save.data.pictures`). A white flash fades
+  over the screen (`.snapflash`) unless her device asks for less motion.
+  How to play says where it is. What's new keeps only the names of 1.321.0
+  and 1.321.1 (their lines are in `HISTORY.md`). Test:
+  `tests24480/photo.js` (outside the repo).
 * **Normal, reverse or strike-slip fault? (v1.323)** - a faults board,
   `src/game/faults.js` (`GG.Faults`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `faults`, ids `fu-`), at
