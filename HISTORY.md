@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.306 brought, as the game's What's new card said it at the time. From 1.306 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.307 brought, as the game's What's new card said it at the time. From 1.307 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.306.1: How to play, with favourites
+
+- How to play now says how to make a table one of your favourites: tap the gold star on its card.
+- It also says that Walk me home, in the Garden Menu, takes you back to the door when you are far away.
+- The What’s new card keeps only the names of versions 1.304.0 and 1.304.1.
+
+## 1.306.0: Permian, Triassic, Jurassic or Cretaceous?
+
+- A new table, the dinosaur timeline, stands north-east of the house.
+- Each day three cards come up, like Stegosaurus with its plates, the very first little dinosaurs or Triceratops with its three horns. Say whether each is about the Permian, the Triassic, the Jurassic or the Cretaceous.
+- Then that period lights up in gold on the timeline, with its animal above it.
 
 ## 1.305.1: Your favourites, marked
 

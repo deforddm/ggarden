@@ -111,7 +111,7 @@
     /* v1.307.1: every fact on her pages, with the page it is from */
     facts: function (P) {
       var all = [];
-      P.forEach(function (p) { p.facts.forEach(function (f) { if (!TRY.test(f)) all.push({ name: p.name, fact: f }); }); });
+      P.forEach(function (p) { p.facts.forEach(function (f) { if (!TRY.test(f)) all.push({ k: p.k, name: p.name, fact: f }); }); });
       return all;
     },
     today: function (P) {
@@ -159,7 +159,14 @@
           /* v1.307.1: Another fact, from any page she has found, one at a
              time in a shuffled order, so none comes round again until she
              has seen them all; today's fact stays today's fact */
-          var FA = this.facts(P), self = this;
+          var FA = this.facts(P), self = this, cur = T;
+          /* v1.308.1: Open this page, under the fact, opens the page it is
+             from, further down the notebook, with all its facts */
+          var ob = GG.el('button', 'btn small nbopen', 'Open this page');
+          ob.addEventListener('click', function () {
+            if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+            self.openPage(cur.k);
+          });
           if (FA.length > 1) {
             var ab = GG.el('button', 'btn small nbmore', 'Another fact');
             ab.addEventListener('click', function () {
@@ -170,10 +177,17 @@
                 self._deck = D; self._deckN = FA.length;
               }
               var F = FA[self._deck.pop()];
+              cur = F;
               fh.textContent = 'Another fact from your notebook';
               fx.textContent = F.fact; fr.textContent = fromOf(F);
             });
             tf.appendChild(ab);
+          }
+          if (T.k) {
+            var row = GG.el('div', 'nbfactbtns');
+            if (FA.length > 1) row.appendChild(tf.lastChild);
+            row.appendChild(ob);
+            tf.appendChild(row);
           }
         }
       }
@@ -226,7 +240,7 @@
           det.appendChild(ol);
           /* v1.285.1: the words the find box looks through: the page's name
              and all its facts */
-          refs.push({ li: li, det: det, fill: fill, hay: fold(p.name + ' ' + F.join(' ')) });
+          refs.push({ k: p.k, li: li, det: det, fill: fill, hay: fold(p.name + ' ' + F.join(' ')) });
           /* v1.283.1: and a Go there button under the facts, which walks
              her back to that thing to do (only out in the garden) */
           var S = GG[p.k];
@@ -396,6 +410,22 @@
       if (tf) tf.hidden = on || !this._tfOn;
       if (no) no.hidden = !on || got.length + (on ? n2 : 0) > 0;
       return got.length + n2;
+    },
+    /* v1.308.1: open the page for thing to do k, with its facts, and bring
+       it into view, shining for a moment; true if there is one */
+    openPage: function (k) {
+      var R = this._refs || [], r = null;
+      for (var i = 0; i < R.length; i++) if (R[i].k === k) { r = R[i]; break; }
+      if (!r) return false;
+      /* a word in the find box may be hiding it */
+      var qi = GG.$('nb-q');
+      if (r.li.hidden && qi) { qi.value = ''; this.find(''); }
+      r.fill(); r.det.open = true;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (r.li.scrollIntoView) r.li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      r.li.classList.remove('shine'); void r.li.offsetWidth; r.li.classList.add('shine');
+      setTimeout(function () { r.li.classList.remove('shine'); }, 1600);
+      return true;
     },
     /* v1.301.1: if she has every page of topic t (P: her pages), how many
        there are; 0 if one or more is still to find, or it is the last group */

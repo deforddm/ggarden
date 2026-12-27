@@ -1606,7 +1606,12 @@ ul.tips li{margin-bottom:3px}
 #nb-today{display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#eef7ea;border:2px solid #b9d9a8;line-height:1.4}
 #nb-today .fact{font-size:15px}
 #nb-today .from{font-size:12px;color:#5f7a50}
-#nb-today .nbmore{align-self:flex-start;margin-top:4px}
+#nb-today .nbfactbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#nb-today .nbmore{white-space:nowrap}
+#nb-today .nbopen{white-space:nowrap}
+#nb-list .pages > li.shine{animation:nbshine 1.6s ease-out}
+@keyframes nbshine{0%{background:#ffe08a;border-color:#e0a830}100%{background:#fffaf0;border-color:#f0dcb4}}
+@media (prefers-reduced-motion:reduce){#nb-list .pages > li.shine{animation:none}}
 /* v1.97: the quiz of the day */
 #nb-quiz{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#eef2fb;border:2px solid #b8c6e8;line-height:1.4}
 #nb-quiz .line{font-size:14px}

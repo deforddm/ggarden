@@ -100,7 +100,7 @@
       opts: ['At a power station', 'In a substation', 'At the top of a pylon'], right: 0,
       why: 'Electricity is made at power stations, and then it travels through the grid to homes.' },
     { id: 'turbine', q: 'In most power stations, what spins the generators?',
-      opts: ['Turbines', 'Transformers', 'Meters'], right: 0,
+      opts: ['Turbines', 'Transformers', 'Electricity meters'], right: 0,
       why: 'Steam, water or wind pushes on a turbine\u2019s blades, and the turbine spins a generator.' },
     { id: 'faraday', q: 'What did Michael Faraday find in 1831?',
       opts: ['A moving magnet in a coil makes a current', 'Sunlight is made of colours', 'Wood floats on water'], right: 0,

@@ -4764,6 +4764,16 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Open this page (v1.308.1)** - in the science notebook, under A fact
+  to remember today (and under each Another fact), an Open this page
+  button (`.nbopen`, in a row with Another fact, `.nbfactbtns`) opens the
+  page that fact comes from, with all its facts, scrolls it into view and
+  makes it shine for a moment (`.shine`, not for anyone who asks for less
+  motion), clearing the find box first if a word there is hiding it
+  (`GG.Notebook.openPage(k)`; each fact now knows its page, `k`). Test:
+  `tests23860/openpage.js` (outside the repo). And the power grid board's
+  turbine question offers Electricity meters, not Meters, which the
+  British spelling check took for the American spelling of metres.
 * **Nile, Amazon, Yangtze or Mississippi? (v1.308)** - a great rivers
   board, `src/game/bigrivers.js` (`GG.BigRivers`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `bigrivers`,

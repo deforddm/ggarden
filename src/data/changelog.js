@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.308.0';
+  GG.VERSION = '1.308.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.308.1', title: 'Open this page',
+      lines: [
+        'In your science notebook, beside Another fact, a new button, Open this page, opens the page the fact comes from, with all its facts, and it shines for a moment so you can see it.',
+        'On the power grid board, one question’s answer now says Electricity meters, not just Meters.',
+        'The What’s new card keeps only the names of versions 1.306.0 and 1.306.1.'
+      ]
+    },
     {
       v: '1.308.0', title: 'Nile, Amazon, Yangtze or Mississippi?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a lighthouse left far behind by growing sand, wild horses on a long island or golden shell sand in Shetland. Say whether each is about a beach, a spit, a barrier island or a tombolo.',
         'Then that sandy shape lights up in gold on a map of the coast.'
       ]
-    },
-    {
-      v: '1.306.1', title: 'How to play, with favourites',
-      lines: [
-        'How to play now says how to make a table one of your favourites: tap the gold star on its card.',
-        'It also says that Walk me home, in the Garden Menu, takes you back to the door when you are far away.',
-        'The What’s new card keeps only the names of versions 1.304.0 and 1.304.1.'
-      ]
-    },
-    {
-      v: '1.306.0', title: 'Permian, Triassic, Jurassic or Cretaceous?',
-      lines: [
-        'A new table, the dinosaur timeline, stands north-east of the house.',
-        'Each day three cards come up, like Stegosaurus with its plates, the very first little dinosaurs or Triceratops with its three horns. Say whether each is about the Permian, the Triassic, the Jurassic or the Cretaceous.',
-        'Then that period lights up in gold on the timeline, with its animal above it.'
-      ]
     }
   ].concat([
+    '1.306.1 How to play, with favourites',
+    '1.306.0 Permian, Triassic, Jurassic or Cretaceous?',
     '1.305.1 Your favourites, marked',
     '1.305.0 Motor, generator, electromagnet or solar cell?',
     '1.304.1 When you last kept a copy',
