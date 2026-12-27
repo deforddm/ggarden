@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **10%, 25%, 50% or 75%? (v1.286)** - a percentage board,
+  `src/game/percents.js` (`GG.Percents`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `percents`, ids `pc-`), at
+  the 213th table slot (pass 12), north of the house at -540,-1460, about
+  1,550 px away. Twelve cards, three for each per cent: 10% (one gold
+  flower in ten, ten centimetres of a metre stick, five glowing sparkles
+  in a jar of fifty), 25% (an arrow turned 90 degrees, winter on a wheel of
+  four seasons, 25 squares of a hundred square), 50% (heads or tails, a
+  one-litre jug filled to 500 millilitres, the black squares of a
+  chessboard) and 75% (three of a battery's four bars, 45 minutes of an
+  hour, 15 out of 20 on a quiz). The board is a hundred square that fills
+  in its part in gold, square by square: one column of ten, the top left
+  block of 25, the left half, or all but the bottom right block, then
+  outlines it and says what it means out of a hundred. The signs and key
+  are little pies. Eight questions, one a day, and nine facts in the
+  notebook under Numbers and data. Facts from OpenStax Prealgebra
+  ("Understand Percent"), Newcastle University's Academic Skills Kit
+  ("Percentages"), Oak National Academy (finding 50%, 10% and 1% of a
+  number) and the Online Etymology Dictionary ("percent"); the rest is
+  counting. Test: `tests22960/percents.js` (outside the repo).
 * **Find a page in your notebook (v1.285.1)** - with 213 pages, the
   notebook (`src/ui/notebook.js`) has a find box, `#nb-search` with the
   search input `#nb-q`, just under its heading once she has three pages.

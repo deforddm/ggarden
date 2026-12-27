@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.285.1';
+  GG.VERSION = '1.286.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.286.0', title: '10%, 25%, 50% or 75%?',
+      lines: [
+        'A new percentage board stands near the house. Per cent means for each hundred: 10% is a tenth of something, 25% is a quarter, 50% is a half and 75% is three quarters.',
+        'Each day it has three cards out of twelve, like one gold flower out of ten, a coin that could land heads or tails, or a battery with three of its four bars lit. Say which per cent each one shows.',
+        'Then watch a hundred square fill in that part of itself in gold. There is a question about percentages each day too, and its facts go in your notebook under Numbers and data.'
+      ]
+    },
     {
       v: '1.285.1', title: 'Find a page in your notebook',
       lines: [
