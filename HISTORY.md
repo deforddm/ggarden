@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.322 brought, as the game's What's new card said it at the time. From 1.322 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.323 brought, as the game's What's new card said it at the time. From 1.323 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.322.1: A model solar system for your home
+
+- A new thing to buy for your cottage, by the paint pots at home: a model of the solar system on a little stand, for 45 sparkles.
+- Its eight planets go round the Sun in their order, the nearer ones quicker, with Pluto, a dwarf planet, slowest of all on the outside ring.
+
+## 1.322.0: Pluto, Ceres, Eris or Haumea?
+
+- A new table, the dwarf planets board, stands north-east of the house.
+- Each day three cards come up, like a world named by an 11-year-old girl, the first dwarf planet a spacecraft visited, a world whose air falls as snow or one that spins round every 4 hours. Say whether each is about Pluto, Ceres, Eris or Haumea.
+- Then that world lights up in gold in one of four windows.
 
 ## 1.321.1: Your garden in numbers
 

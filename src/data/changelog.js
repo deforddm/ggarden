@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.324.0';
+  GG.VERSION = '1.324.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.324.1', title: 'Room for more tables',
+      lines: [
+        'The garden was running out of room for new tables: the newest stand far out, 3,500 to 4,600 px from the house.',
+        'From the next new table on, tables may stand among the low plants of the hills, the northern woods and the tundra, and in the cherry grove and the bamboo grove, so there is room for at least sixty more, all much nearer the house. Every table there now stays just where it is.'
+      ]
+    },
     {
       v: '1.324.0', title: 'Angel, Victoria, Iguazu or Niagara Falls?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like the crack that lifted the Teton Range, the one under Alaska that shook for four and a half minutes in 1964, or the San Andreas Fault, which bends streams. Say whether each is about a normal fault, a reverse fault or a strike-slip fault.',
         'Then that kind lights up in gold in one of three windows, and its blocks of rock move: the top side drops, is pushed up, or the two sides slide past each other.'
       ]
-    },
-    {
-      v: '1.322.1', title: 'A model solar system for your home',
-      lines: [
-        'A new thing to buy for your cottage, by the paint pots at home: a model of the solar system on a little stand, for 45 sparkles.',
-        'Its eight planets go round the Sun in their order, the nearer ones quicker, with Pluto, a dwarf planet, slowest of all on the outside ring.'
-      ]
-    },
-    {
-      v: '1.322.0', title: 'Pluto, Ceres, Eris or Haumea?',
-      lines: [
-        'A new table, the dwarf planets board, stands north-east of the house.',
-        'Each day three cards come up, like a world named by an 11-year-old girl, the first dwarf planet a spacecraft visited, a world whose air falls as snow or one that spins round every 4 hours. Say whether each is about Pluto, Ceres, Eris or Haumea.',
-        'Then that world lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.322.1 A model solar system for your home',
+    '1.322.0 Pluto, Ceres, Eris or Haumea?',
     '1.321.1 Your garden in numbers',
     '1.321.0 Thousand, million, billion or trillion?',
     '1.320.1 A grey whale out at sea',

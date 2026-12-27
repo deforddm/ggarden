@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Room for more tables (v1.324.1)** - `GG.tableSpot` gets a pass for
+  `all` 14, which the next new tables will use. By the 271st table every
+  pass would be full (the capacity probe fell back there), and the newest
+  already stood 3,500 to 4,600 px from the house. Nearly every spot left
+  was ruled out only by low plants in the wider box round a table
+  (bunchgrass, reindeer lichen, cotton grass, moss hummocks, soil crust,
+  heather, dryas and wood sorrel), so for all 14 those may be round a table
+  and, hidden, under it (`TB_LOW14`, `TB_UNDER14`, `TB_LOWOK14`, passed to
+  `GG.spotStillFn` as its new `und` and `low`), and the cherry grove, the
+  bamboo grove and the swamp are allowed ground (`TB_OKB14`). The pass looks
+  first, before pass 13, at every spot of the garden 40 px apart, nearest
+  the house first (`GG.fineRing`, worked out once), with the whole room
+  the others keep, then 75, 50 and 45 hundredths of it, its answers kept in
+  `fine14`. Seventy probe tables found room 1,550 to 3,450 px from the
+  house, the first look taking about 60 ms once. Tables on all 13 or less
+  never look there, so every table's place is unchanged (spotdump2's
+  hash is the same). The size checks now allow 7 MB (the one-file copy
+  passed 6 MB at 1.321.1). What's new keeps only the names of 1.322.0 and
+  1.322.1 (their lines are in `HISTORY.md`). Test: `tests24520/room14.js`
+  (outside the repo).
 * **Angel, Victoria, Iguazu or Niagara Falls? (v1.324)** - a waterfalls
   board, `src/game/waterfalls.js` (`GG.Waterfalls`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `waterfalls`,

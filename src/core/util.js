@@ -432,6 +432,20 @@
   var TB_TALL = /tree|bamboo|willow|pine|oak|birch|palm|bush|hedge/i;
   var TB_UNDER = { flower: 1, grassTuft: 1, clover: 1 }, TB_LOWOK = { flower: 1, grassTuft: 1, clover: 1, pickFlower: 1, pebbles: 1, mushroom: 1 };
   var TB_SPOTP = { trackMud: 1, rockSpot: 1, leafSpot: 1, mothSheet: 1, beeHotel: 1, dipDeck: 1, telescope: 1, bed: 1, noticeboard: 1, sign: 1, nestBox: 1, feederPole: 1, birdBath: 1 };
+  /* v1.324.1: and, for all 14, the cherry grove, the bamboo grove and
+     the dry edges of the swamp, which no pass allowed before */
+  var TB_NEW14 = { cherry: 1, bamboo: 1, swamp: 1 }, TB_OKB14 = {};
+  /* and the low plants that cover the ground in the hills, the taiga and
+     the tundra (bunchgrass, lichen, cotton grass, moss, the crust on dry
+     soil, heather, mountain avens and wood sorrel), which may now be round
+     a table and, hidden, under it, as flowers and tufts of grass may */
+  var TB_LOW14 = { bunchgrass: 1, reindeerLichen: 1, cottonGrass: 1, mossHummock: 1, soilCrust: 1, heather: 1, dryas: 1, woodSorrel: 1 }, TB_UNDER14 = {}, TB_LOWOK14 = {};
+  (function () {
+    var k;
+    for (k in TB_OKB7) TB_OKB14[k] = 1; for (k in TB_NEW14) TB_OKB14[k] = 1;
+    for (k in TB_UNDER) TB_UNDER14[k] = 1; for (k in TB_LOWOK) TB_LOWOK14[k] = 1;
+    for (k in TB_LOW14) { TB_UNDER14[k] = 1; TB_LOWOK14[k] = 1; }
+  })();
   /* a small table keeps half as far from the others as they keep from each other */
   var TB_FAR = 0.5;
   /* v1.110.1: what tableSpot asks about a spot, apart from how near it is
@@ -441,15 +455,18 @@
      low plants under it and nothing tall just in front; dry, open ground
      with no water close by. The answer is the list of low plants under it,
      or null. wide as for GG.houseBins */
-  GG.spotStillFn = function (W, wide, okb) {
+  GG.spotStillFn = function (W, wide, okb, und, low) {
     var H = W.HOUSE, S = (GG.Yard && GG.Yard.SLOTS) || [], bins = GG.houseBins(W, wide), NF = GG.houseSolid(W), E = W.pond, OKB = okb || TB_OKB;
+    /* v1.324.1: und and low, what may be under the table and round it (all
+       14 only; every other pass keeps TB_UNDER and TB_LOWOK) */
+    var UNx = und || TB_UNDER, LOx = low || TB_LOWOK;
     return function (x, y, bm) {
       if (Math.abs(x - H.x) < 280 && y > H.y - 280 && y < H.y + 110) return null;
       if (NF.inside(x - 26, x + 26, y - 16, y + 14)) return null;
       if (GG.slotHit(S, x, y, 80, 130)) return null;
       if (!OKB[bm()]) return null;
       var un = [];
-      if (!GG.propsClear(bins, x, y, TB_SPOTP, TB_UNDER, TB_LOWOK, 26, 16, 14, 40, 56, 80, un, TB_TALL)) return null;
+      if (!GG.propsClear(bins, x, y, TB_SPOTP, UNx, LOx, 26, 16, 14, 40, 56, 80, un, TB_TALL)) return null;
       if (W.isWater(x, y) || W.isWater(x, y + 30) || W.blocked(x, y, 16) || W.blocked(x, y + 30, 12)) return null;
       if (E) { var ex = (x - E.cx) / (E.rx + 160), ey = (y + 30 - E.cy) / (E.ry + 160); if (ex * ex + ey * ey < 1) return null; }
       for (var j = 0; j < 12; j++) { var a2 = j * Math.PI * 2 / 12; if (W.isWater(x + Math.cos(a2) * 110, y + 30 + Math.sin(a2) * 80)) return null; }
@@ -652,6 +669,26 @@
     for (var i = 0; i < m; i++) if (K[i] !== PK[i]) return false;
     return true;
   }
+  /* v1.324.1: every spot of the garden 40 px apart, inside 240 px of its
+     edges and at least 300 px from the house, nearest the house first
+     (each as dx, dy from the house), for all 14. Worked out once */
+  var _fine = null;
+  GG.fineRing = function () {
+    var W = GG.World, H = W && W.HOUSE;
+    if (_fine && _fine.hx === H.x && _fine.hy === H.y && _fine.w === W.W && _fine.h === W.H) return _fine;
+    var P = [], x, y, d;
+    for (y = 240 + ((H.y - 240) % 40 + 40) % 40; y <= W.H - 240; y += 40) {
+      for (x = 240 + ((H.x - 240) % 40 + 40) % 40; x <= W.W - 240; x += 40) {
+        d = (x - H.x) * (x - H.x) + (y - H.y) * (y - H.y);
+        if (d >= 90000) P.push([d, x - H.x, y - H.y]);
+      }
+    }
+    P.sort(function (a, b) { return (a[0] - b[0]) || (a[2] - b[2]) || (a[1] - b[1]); });
+    var dx = new Int16Array(P.length), dy = new Int16Array(P.length);
+    for (var i = 0; i < P.length; i++) { dx[i] = P[i][1]; dy[i] = P[i][2]; }
+    _fine = { hx: H.x, hy: H.y, w: W.W, h: W.H, n: P.length, dx: dx, dy: dy };
+    return _fine;
+  };
   GG.tableSpot = function (Tb, n, fbx, fby, all, underToo, wide) {
     var W = GG.World, H = W && W.HOUSE;
     if (!W || !H || !W.props || !Tb.spotReady()) return null;
@@ -762,6 +799,38 @@
        on the very same ground the first look allows (the same lists of
        spots). The tables before this pass 12 and never look here, so they
        stay just where they were */
+    /* v1.324.1: all 14. By the two hundred and seventy-first table every
+       pass below would be full, even standing 45 hundredths of the room
+       from the tables before, and the ones before that already stand 3,500
+       to 4,600 px from the house. Nearly every spot left is ruled out only
+       by the low plants round it, bunchgrass, lichen, moss, heather and
+       the like (TB_LOW14), which may now be round a table and, hidden,
+       under it, as flowers and tufts of grass may; the cherry grove, the
+       bamboo grove and the dry edges of the swamp are allowed too
+       (TB_OKB14). So the newest tables look first at the whole garden, at
+       spots 40 px apart, nearest the house first (GG.fineRing), with the
+       whole room the others keep, then three quarters, half and 45
+       hundredths of it, before any farther pass: the next sixty or so
+       stand 1,550 to 3,300 px from the house. Each spot's answer is kept
+       under its own name (fine14), worked out only when a table first
+       looks there. The tables before this pass 13 and never look here, so
+       they stay just where they were */
+    if (!found && all >= 14 && wide) {
+      var still14 = GG.spotStillFn(W, wide, TB_OKB14, TB_UNDER14, TB_LOWOK14), RG14 = GG.fineRing(), L14 = KN.fine14 || (KN.fine14 = []), F14 = [1, 0.75, 0.5, 0.45];
+      for (var p14 = 0; p14 < F14.length && !found; p14++) {
+        var f14 = F14[p14], nr14 = others, at14 = 'fine14' + p14, q14;
+        if (f14 !== 1) { nr14 = others.slice(); for (var j14 = o0; j14 < o1; j14++) nr14[j14] = [others[j14][0], others[j14][1], others[j14][2] * f14]; }
+        for (q14 = from(at14); q14 < RG14.n && !found; q14++) {
+          if (L14[q14] === null) continue;
+          var sx14 = H.x + RG14.dx[q14], sy14 = H.y + RG14.dy[q14], un14 = L14[q14], b14 = null;
+          if (un14 === undefined) { b14 = W.biomeAt(sx14, sy14); if (!TB_OKB14[b14]) { L14[q14] = null; continue; } }
+          if (!GG.clearOf(nr14, sx14, sy14)) continue;
+          if (un14 === undefined) un14 = L14[q14] = still14(sx14, sy14, function () { return b14; });
+          if (un14) { found = { x: sx14, y: sy14 }; under = un14; }
+        }
+        AT[at14] = found ? q14 - 1 : Math.max(q14, from(at14));
+      }
+    }
     if (!found && all >= 13 && wide) {
       var NEAR13 = [0.75, 0.65, 0.55, 0.5, 0.45];
       for (var p13 = 0; p13 < NEAR13.length && !found; p13++) {
