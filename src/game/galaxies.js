@@ -77,7 +77,7 @@
       says: 'Spiral! The youngest stars form in a spiral galaxy\u2019s arms, where there is lots of gas. Older stars sit in the bulge in the middle.' },
     { id: 'm87', k: 'elliptical', name: 'Messier 87', look: 'jet', ask: 'A huge galaxy 54 million light-years away, home to several trillion stars.',
       says: 'Elliptical! Messier 87 is an enormous elliptical galaxy, in a big group of galaxies called the Virgo cluster.' },
-    { id: 'oval', k: 'elliptical', name: 'A smooth oval', look: 'oval', ask: 'A smooth glow, round or oval, with no arms and no flat disc.',
+    { id: 'oval', k: 'elliptical', name: 'No arms, no disc', look: 'oval', ask: 'A smooth glow, round or oval, with no arms and no flat disc.',
       says: 'Elliptical! Elliptical galaxies go from completely round to oval, with their stars spread fairly evenly.' },
     { id: 'oldstars', k: 'elliptical', name: 'Old, red stars', look: 'red', ask: 'Its stars are mostly old and reddish, and it has very little gas and dust.',
       says: 'Elliptical! Elliptical galaxies have little gas and dust, and their stars are older and redder than a spiral\u2019s.' },

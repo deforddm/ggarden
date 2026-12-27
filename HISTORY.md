@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.275 brought, as the game's What's new card said it at the time. From 1.275 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.276 brought, as the game's What's new card said it at the time. From 1.276 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.275.1: Little slips put right
+
+- Twenty-nine daily questions that stop short for you to finish, like ‘Hurricanes form over…’, ended in three full stops, where the rest of the game uses one … mark. Now they all match.
+- On the measuring board, the doorway card said ‘How tall something is is a length too’. It now says ‘A height is a length too’.
+- The What’s new card keeps only the names of versions 1.273.0 and 1.273.1.
+
+## 1.275.0: Supernova, neutron star or black hole?
+
+- A new big star board stands near the house. A very big star ends with a bang: it blows itself apart in a supernova, and its core becomes a neutron star, or a black hole that not even light can escape.
+- Each day it has three cards out of twelve, like the supernova people saw in 1054, a teaspoon that weighs 10 million tons, or the first picture of a black hole. Say what each card is about.
+- Then watch the board: a red star bursts, a tiny core spins its beams like a lighthouse, or a dark hole pulls glowing gas round it. There is a question about big stars each day too.
 
 ## 1.274.1: Explanations that read well
 

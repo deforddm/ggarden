@@ -58,7 +58,7 @@
       says: 'Diameter! The line straight across a circle through its centre is its diameter.' },
     { id: 'table', k: 'dia', name: 'Across a round table', ask: 'From one edge of a round table straight over its centre to the other edge.',
       says: 'Diameter! A diameter passes through the centre and joins two points on the edge.' },
-    { id: 'twice', k: 'dia', name: 'Twice the radius', ask: 'A line through the centre of a circle that is twice as long as the radius.',
+    { id: 'twice', k: 'dia', name: 'Through the centre', ask: 'A line through the centre of a circle that is twice as long as the radius.',
       says: 'Diameter! The diameter is twice as long as the radius.' },
     { id: 'tramp', k: 'dia', name: 'Over a trampoline', ask: 'From one side of a round trampoline straight across its middle to the other side.',
       says: 'Diameter! Straight across a circle through its middle is the diameter.' },

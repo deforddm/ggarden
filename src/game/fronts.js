@@ -50,19 +50,19 @@
     { id: 'occl', name: 'Occluded front', short: 'Occluded', secret: 'Cold catches warm' }
   ];
   var CARDS = [
-    { id: 'push', k: 'cold', name: 'Cold air pushes in', ask: 'The edge of a mass of cold air, pushing in and taking the place of warmer air.',
+    { id: 'push', k: 'cold', name: 'Chilly air arrives', ask: 'The edge of a mass of cold air, pushing in and taking the place of warmer air.',
       says: 'Cold front! A cold front is the leading edge of cold air pushing out warmer air.' },
     { id: 'tri', k: 'cold', name: 'Blue triangles', ask: 'On a weather map it is a blue line with triangles pointing the way it moves.',
       says: 'Cold front! Weather maps show a cold front as a blue line with triangles pointing the way it moves.' },
     { id: 'storm', k: 'cold', name: 'Storms, then clear', ask: 'A line of thunderstorms sweeps across. Then the wind changes, it turns colder and the sky clears.',
       says: 'Cold front! Thunderstorms often sweep across just ahead of a cold front. After it passes, it turns colder and the skies clear.' },
-    { id: 'move', k: 'warm', name: 'Warm air moves in', ask: 'The edge of a mass of warm air, moving in and taking the place of colder air.',
+    { id: 'move', k: 'warm', name: 'Milder air arrives', ask: 'The edge of a mass of warm air, moving in and taking the place of colder air.',
       says: 'Warm front! A warm front is the leading edge of warm air replacing colder air.' },
     { id: 'half', k: 'warm', name: 'Red half circles', ask: 'On a weather map it is a red line with half circles pointing the way it moves.',
       says: 'Warm front! Weather maps show a warm front as a red line with half circles pointing the way it moves.' },
     { id: 'lower', k: 'warm', name: 'Clouds come lower', ask: 'The clouds get lower and thicker, and then hours of light to moderate rain fall.',
       says: 'Warm front! Clouds lower and thicken as a warm front comes, bringing several hours of light to moderate rain.' },
-    { id: 'stop', k: 'still', name: 'Not moving', ask: 'A front between cold air and warm air that has stopped moving.',
+    { id: 'stop', k: 'still', name: 'Stuck in one place', ask: 'A front between cold air and warm air that has stopped moving.',
       says: 'Stationary front! A stationary front is one that is not moving.' },
     { id: 'redblue', k: 'still', name: 'Red and blue', ask: 'On a weather map it is a line that goes red, blue, red, blue, with triangles on one side and half circles on the other.',
       says: 'Stationary front! Weather maps show a stationary front as a red and blue line, with triangles on one side and half circles on the other.' },

@@ -56,7 +56,7 @@
     { id: 'fat', name: 'Fat layer', short: 'Fat layer', secret: 'The bottom layer' }
   ];
   var CARDS = [
-    { id: 'top', k: 'epi', name: 'The top layer', ask: 'The tough top layer of your skin, the part you can see and touch.',
+    { id: 'top', k: 'epi', name: 'The part you touch', ask: 'The tough top layer of your skin, the part you can see and touch.',
       says: 'Epidermis! The epidermis is the tough top layer of your skin.' },
     { id: 'colour', k: 'epi', name: 'Skin colour', ask: 'Cells here make melanin, which gives your skin its colour.',
       says: 'Epidermis! Cells deep in the epidermis make melanin. The more melanin, the darker the skin.' },
@@ -78,7 +78,7 @@
       says: 'Fat layer! Its fat is a cushion that protects your muscles and bones when you fall.' },
     { id: 'connect', k: 'fat', name: 'Holding on', ask: 'It joins your skin to the muscles and bones underneath.',
       says: 'Fat layer! The hypodermis connects your skin to your muscles and bones.' },
-    { id: 'bottom', k: 'fat', name: 'The bottom layer', ask: 'The deepest layer of your skin, with cells that store fat.',
+    { id: 'bottom', k: 'fat', name: 'The deepest part', ask: 'The deepest layer of your skin, with cells that store fat.',
       says: 'Fat layer! The hypodermis is the bottom layer of your skin.' }
   ];
   var RUN = 3.6, HOLD = 2.4;

@@ -73,7 +73,7 @@
       says: 'Birds! Hummingbirds push their long bills deep into its trumpets and come out with faces dusted in pollen.' },
     { id: 'saguaro', k: 'bats', name: 'Saguaro cactus', ask: 'The white flowers of the giant saguaro cactus in the desert.',
       says: 'Bats! The saguaro cactus and the agave plant depend on bats to pollinate them.' },
-    { id: 'night', k: 'bats', name: 'Big, pale, at night', ask: 'A large, pale flower that opens at night and smells of fermenting fruit.',
+    { id: 'night', k: 'bats', name: 'Opens after dark', ask: 'A large, pale flower that opens at night and smells of fermenting fruit.',
       says: 'Bats! Bat flowers open at night, are large and pale, and have a fruity smell.' },
     { id: 'fruit', k: 'bats', name: 'Banana flowers', ask: 'The flowers of banana, mango and guava trees in warm places.',
       says: 'Bats! More than 300 kinds of fruit, including mangoes, bananas and guavas, depend on bats for pollination.' }

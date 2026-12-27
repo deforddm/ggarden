@@ -67,7 +67,7 @@
       says: 'Tornado! The plains from South Dakota down to northern Texas, called Tornado Alley, have the most tornadoes in the U.S.' },
     { id: 'count', k: 'tornado', name: 'About 1,200 a year', ask: 'Spinning storms that touch down in the U.S. about 1,200 times a year, at any hour of any day.',
       says: 'Tornado! About 1,200 tornadoes happen in the U.S. each year, and they can happen in any state, on any day, at any hour.' },
-    { id: 'warm', k: 'hurricane', name: 'Over warm sea', ask: 'A huge spinning storm that forms near the equator over warm ocean water.',
+    { id: 'warm', k: 'hurricane', name: 'Near the equator', ask: 'A huge spinning storm that forms near the equator over warm ocean water.',
       says: 'Hurricane! Hurricanes form near the equator over ocean water that is 27 \u00b0C (80 \u00b0F) or warmer.' },
     { id: 'eye', k: 'hurricane', name: 'A calm eye', ask: 'A giant storm with a calm, clear middle, and winds twisting round it.',
       says: 'Hurricane! The calm middle of a hurricane is its eye, about 8 to 48 kilometres (5 to 30 miles) across.' },

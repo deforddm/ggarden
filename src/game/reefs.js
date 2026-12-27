@@ -49,7 +49,7 @@
     { id: 'atoll', name: 'Atoll', secret: 'A ring of coral', col: '#e8b030' }
   ];
   var CARDS = [
-    { id: 'shore', k: 'fringing', name: 'Right by the shore', ask: 'A reef growing out to sea straight from the shore.',
+    { id: 'shore', k: 'fringing', name: 'Out from the beach', ask: 'A reef growing out to sea straight from the shore.',
       says: 'Fringing reef! Fringing reefs grow out to sea straight from the shore, along coasts and around islands.' },
     { id: 'common', k: 'fringing', name: 'Most common kind', ask: 'The most common kind of coral reef of all.',
       says: 'Fringing reef! Fringing reefs are the most common kind of coral reef.' },
@@ -57,13 +57,13 @@
       says: 'Fringing reef! A fringing reef can grow round a volcanic island. If the island sinks, the reef can become a barrier reef, then an atoll.' },
     { id: 'years', k: 'fringing', name: '10,000 years', ask: 'A reef along the shore that can take as long as 10,000 years to form.',
       says: 'Fringing reef! It can take as long as 10,000 years for a fringing reef to form.' },
-    { id: 'lagoon', k: 'barrier', name: 'Across a lagoon', ask: 'A reef following the shore further out, with a lagoon of open, often deep water between.',
+    { id: 'lagoon', k: 'barrier', name: 'Deep water between', ask: 'A reef following the shore further out, with a lagoon of open, often deep water between.',
       says: 'Barrier reef! Barrier reefs border the shore further out, across a lagoon of open, often deep water.' },
     { id: 'sinking', k: 'barrier', name: 'A sinking island', ask: 'A reef left further from the land as the island inside it slowly sinks.',
       says: 'Barrier reef! As an island slowly sinks, the fringing reef round it turns into a barrier reef.' },
     { id: 'florida', k: 'barrier', name: 'The Florida Keys', ask: 'North America\u2019s only coral reef of this kind, off the Florida Keys.',
       says: 'Barrier reef! North America\u2019s only coral barrier reef is off the Florida Keys.' },
-    { id: 'ring', k: 'atoll', name: 'A ring of coral', ask: 'A ring of coral with an open lagoon in its middle.',
+    { id: 'ring', k: 'atoll', name: 'Lagoon in the middle', ask: 'A ring of coral with an open lagoon in its middle.',
       says: 'Atoll! An atoll is a ring of growing coral with an open lagoon in its centre.' },
     { id: 'sunk', k: 'atoll', name: 'A volcano sunk', ask: 'Coral still growing upward after the volcanic island it grew round has sunk right under the sea.',
       says: 'Atoll! When a volcanic island sinks right under the sea while its coral keeps growing upward, an atoll forms.' },

@@ -67,7 +67,7 @@
       says: 'Virus! Chickenpox is caused by a virus.' },
     { id: 'flu', k: 'virus', name: 'The flu', ask: 'The germ that gives people the flu.',
       says: 'Virus! The flu is caused by viruses.' },
-    { id: 'host', k: 'virus', name: 'Needs a host cell', ask: 'A germ that cannot survive by itself and needs a host cell to live in.',
+    { id: 'host', k: 'virus', name: 'Can\u2019t live alone', ask: 'A germ that cannot survive by itself and needs a host cell to live in.',
       says: 'Virus! Viruses cannot survive by themselves. They need a host cell.' },
     { id: 'inside', k: 'virus', name: 'The tiniest microbe', ask: 'The smallest kind of microbe, so small that it can live inside bacteria.',
       says: 'Virus! Viruses are even smaller than bacteria, and some can live inside them.' },

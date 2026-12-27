@@ -53,7 +53,7 @@
     { id: 'polar', name: 'Polar desert', short: 'Polar', secret: 'Very cold and dry' }
   ];
   var CARDS = [
-    { id: 'wind', k: 'trade', name: 'Dry winds', ask: 'Dry winds warm up as they blow towards the Equator, and clear the clouds away as they go.',
+    { id: 'wind', k: 'trade', name: 'Clouds cleared away', ask: 'Dry winds warm up as they blow towards the Equator, and clear the clouds away as they go.',
       says: 'Trade wind desert! The trade winds warm up as they blow towards the Equator, and clear away the clouds.' },
     { id: 'sahara', k: 'trade', name: 'The Sahara', ask: 'The Sahara, in North Africa, where it has been as hot as 57 \u00b0C.',
       says: 'Trade wind desert! The Sahara, in North Africa, is a trade wind desert. It has been as hot as 57 \u00b0C.' },
@@ -71,7 +71,7 @@
       says: 'Coastal desert! Cold ocean currents make fogs that often cover coastal deserts. Morning fog dampens the dunes of the Namib.' },
     { id: 'atacama', k: 'coast', name: 'The Atacama', ask: 'The Atacama, in South America, where enough rain to measure may fall only once every 5 to 20 years.',
       says: 'Coastal desert! The Atacama is the driest desert on Earth. Enough rain to measure may fall only once every 5 to 20 years.' },
-    { id: 'cold', k: 'polar', name: 'Cold and dry', ask: 'Less than 250 mm of rain and snow a year, and even the warmest month averages below 10 \u00b0C.',
+    { id: 'cold', k: 'polar', name: 'Even summer is cold', ask: 'Less than 250 mm of rain and snow a year, and even the warmest month averages below 10 \u00b0C.',
       says: 'Polar desert! Polar deserts get less than 250 mm of rain and snow a year, and their warmest month averages below 10 \u00b0C.' },
     { id: 'gravel', k: 'polar', name: 'Rock and gravel', ask: 'Wide, cold plains of bare rock and gravel, where freezing and thawing make patterns in the ground.',
       says: 'Polar desert! Polar deserts are mostly bare rock or gravel plains, and freezing and thawing make patterns in the ground, up to 5 metres across.' },

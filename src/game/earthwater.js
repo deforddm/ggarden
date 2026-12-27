@@ -60,7 +60,7 @@
   var CARDS = [
     { id: 'most', k: 'ocean', name: 'Nearly all of it', ask: 'This holds about 96.5 percent of all the water on Earth.',
       says: 'Oceans! The oceans hold about 96.5 percent of all Earth\u2019s water.' },
-    { id: 'salty', k: 'ocean', name: 'Salt water', ask: 'Its water is saline: salt water, not fresh water.',
+    { id: 'salty', k: 'ocean', name: 'Saline, not fresh', ask: 'Its water is saline: salt water, not fresh water.',
       says: 'Oceans! The water in the oceans is saline, or salt water.' },
     { id: 'evap', k: 'ocean', name: 'Up into the sky', ask: 'It gives about 90 percent of the water that evaporates into the water cycle.',
       says: 'Oceans! The oceans supply about 90 percent of the water that evaporates into the water cycle.' },

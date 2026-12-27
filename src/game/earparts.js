@@ -68,7 +68,7 @@
       says: 'Outer ear! The ear canal leads in to the eardrum.' },
     { id: 'wax', k: 'outer', name: 'Earwax', ask: 'Where earwax is made, which cleans out dirt and helps to stop infections.',
       says: 'Outer ear! Glands in the skin lining the ear canal make earwax.' },
-    { id: 'bones', k: 'middle', name: 'Three tiny bones', ask: 'Three tiny bones that the eardrum passes its vibrations on to.',
+    { id: 'bones', k: 'middle', name: 'A chain of bones', ask: 'Three tiny bones that the eardrum passes its vibrations on to.',
       says: 'Middle ear! The eardrum sends its vibrations to the three tiny bones of the middle ear.' },
     { id: 'louder', k: 'middle', name: 'Making it bigger', ask: 'Where the vibrations are made bigger before they go on to the cochlea.',
       says: 'Middle ear! Its three bones amplify the vibrations, which means they make them bigger, and send them on to the cochlea.' },

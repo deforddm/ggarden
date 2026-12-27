@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.277.0';
+  GG.VERSION = '1.277.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.277.1', title: 'Card names that make you think',
+      lines: [
+        'On 40 cards at 26 boards, the card’s name was the very words of the clue beside its answer on the key, like ‘The warmest ocean’ next to ‘Indian: The warmest ocean’. You could match them without reading the card.',
+        'Each of those cards now has a name of its own, like ‘Warmest of all’ or ‘Ancestors had legs’. The questions and answers are just the same.',
+        'The What’s new card keeps only the names of versions 1.275.0 and 1.275.1.'
+      ]
+    },
     {
       v: '1.277.0', title: 'Chlorophyll, carotenoid or anthocyanin?',
       lines: [
@@ -55,24 +63,10 @@
         'Each day it has three cards out of twelve, like a towering mountain, an iceberg, the oxygen we breathe or a blue whale. Say which sphere each one is part of.',
         'Then watch the little Earth on the board light up its rock, its water, its air or its trees. There is a question about Earth’s spheres each day too.'
       ]
-    },
-    {
-      v: '1.275.1', title: 'Little slips put right',
-      lines: [
-        'Twenty-nine daily questions that stop short for you to finish, like ‘Hurricanes form over…’, ended in three full stops, where the rest of the game uses one … mark. Now they all match.',
-        'On the measuring board, the doorway card said ‘How tall something is is a length too’. It now says ‘A height is a length too’.',
-        'The What’s new card keeps only the names of versions 1.273.0 and 1.273.1.'
-      ]
-    },
-    {
-      v: '1.275.0', title: 'Supernova, neutron star or black hole?',
-      lines: [
-        'A new big star board stands near the house. A very big star ends with a bang: it blows itself apart in a supernova, and its core becomes a neutron star, or a black hole that not even light can escape.',
-        'Each day it has three cards out of twelve, like the supernova people saw in 1054, a teaspoon that weighs 10 million tons, or the first picture of a black hole. Say what each card is about.',
-        'Then watch the board: a red star bursts, a tiny core spins its beams like a lighthouse, or a dark hole pulls glowing gas round it. There is a question about big stars each day too.'
-      ]
     }
   ].concat([
+    '1.275.1 Little slips put right',
+    '1.275.0 Supernova, neutron star or black hole?',
     '1.274.1 Explanations that read well',
     '1.274.0 Add, take away or one letter?',
     '1.273.1 The garden’s own mesa',

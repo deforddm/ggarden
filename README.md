@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Card names that make you think (v1.277.1)** - 40 cards at 26
+  older tables (OceanZones, Organs, EarthWater, SkyLayers, Oceans, Storms,
+  RainLayers, Wetlands, Reefs, Deserts, Fronts, SoilLayers, MoonPhases,
+  Pollinate, Galaxies, Precip, StarColours, SunLayers, SkinLayers,
+  EyeParts, EarParts, Fingerprints, Microbes, Circles, Amphibians and
+  Reptiles) had a name that was, or sat inside, the clue beside its
+  answer on the key (like "The warmest ocean" next to "Indian: The warmest
+  ocean"), so a card could be matched without reading it. Each has a new
+  name (like "Warmest of all", "Round the South Pole", "Ancestors had
+  legs"), 20 letters or fewer and on no other card; ids, questions,
+  answers and sayings are unchanged, so saves are the same. New test
+  `tests22620/nameclue.js` reads every card at every table with a key:
+  all good on this version, and it finds the 40 on 1.277.0. What's new
+  keeps only the names of 1.275.0 and 1.275.1; their words are in
+  `HISTORY.md`.
 * **Chlorophyll, carotenoid or anthocyanin? (v1.277)** - a leaf colour
   board, `src/game/leafcolours.js` (`GG.LeafColours`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

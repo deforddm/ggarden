@@ -51,7 +51,7 @@
     { id: 'croc', name: 'Crocodilian', short: 'Crocodilian', secret: 'Alligators, caimans' }
   ];
   var CARDS = [
-    { id: 'shell', k: 'turtle', name: 'A shell of bone', ask: 'Its shell is part of its skeleton: the top half takes in its backbone and ribs.',
+    { id: 'shell', k: 'turtle', name: 'Ribs in its shell', ask: 'Its shell is part of its skeleton: the top half takes in its backbone and ribs.',
       says: 'Turtle! A turtle\u2019s top shell, the carapace, includes its backbone and ribs.' },
     { id: 'plastron', k: 'turtle', name: 'Two shells joined', ask: 'A shell on top called the carapace, and one underneath called the plastron.',
       says: 'Turtle! The top shell is the carapace and the bottom one is the plastron, joined by a bridge.' },

@@ -55,7 +55,7 @@
   ];
   /* p: how the card's print is drawn (see prints below) */
   var CARDS = [
-    { id: 'plain', k: 'arch', p: 'plain', lab: 'a plain arch', name: 'Side to side', ask: 'Ridges come in on one side and flow out the other side, rising gently in the middle.',
+    { id: 'plain', k: 'arch', p: 'plain', lab: 'a plain arch', name: 'Rising in the middle', ask: 'Ridges come in on one side and flow out the other side, rising gently in the middle.',
       says: 'Arch! In a plain arch the ridges enter on one side, rise in the middle and flow out the other side.' },
     { id: 'tented', k: 'arch', p: 'tented', lab: 'a tented arch', name: 'Like a tent', ask: 'Ridges cross from side to side, but in the middle they rise to a sharp point, like a tent.',
       says: 'Arch! This is a tented arch: in the middle its ridges rise to a point, with one ridge thrusting up underneath, like a tent pole.' },

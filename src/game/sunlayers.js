@@ -75,7 +75,7 @@
       says: 'Core! The core is the Sun\u2019s central region. The radiative and convection zones lie around it.' },
     { id: 'trip', k: 'core', name: 'A long trip out', look: 'trip', ask: 'Where the Sun\u2019s energy starts a trip outward that takes about 170,000 years.',
       says: 'Core! Energy from the core takes about 170,000 years to bounce out to the top of the convection zone.' },
-    { id: 'surface', k: 'photo', name: 'The surface we see', look: 'surface', ask: 'The part of the Sun we call its surface, the part we can see.',
+    { id: 'surface', k: 'photo', name: 'The Sun\u2019s face', look: 'surface', ask: 'The part of the Sun we call its surface, the part we can see.',
       says: 'Photosphere! The photosphere is the part of the Sun we call its surface, the part we see.' },
     { id: 'spots', k: 'photo', name: 'Sunspots', look: 'spots', ask: 'Dark sunspots, which are patches a little cooler than the gas around them.',
       says: 'Photosphere! Sunspots are patches of the photosphere a little cooler than the rest, so they look dark.' },

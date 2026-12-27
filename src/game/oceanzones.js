@@ -58,7 +58,7 @@
   var CARDS = [
     { id: 'top', k: 'sun', name: 'The top 200 metres', ask: 'The top layer of the ocean, from the surface down to 200 metres.',
       says: 'Sunlight zone! It reaches from the surface of the ocean down to 200 metres.' },
-    { id: 'light', k: 'sun', name: 'Most of the light', ask: 'The layer that holds most of the ocean\u2019s light.',
+    { id: 'light', k: 'sun', name: 'Bright blue water', ask: 'The layer that holds most of the ocean\u2019s light.',
       says: 'Sunlight zone! Most of the light in the ocean is in this top layer.' },
     { id: 'wind', k: 'sun', name: 'Stirred by the wind', ask: 'The layer the wind keeps stirred and mixed.',
       says: 'Sunlight zone! The wind keeps this top layer of the ocean mixed.' },

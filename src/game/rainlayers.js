@@ -68,7 +68,7 @@
       says: 'Understorey! Understorey plants often have bright flowers, like heliconia.' },
     { id: 'frog', k: 'under', name: 'A tree frog', ask: 'A bright tree frog in a dim, still, very damp layer under the treetops that keeps its skin moist.',
       says: 'Understorey! Tree frogs do well in the understorey\u2019s damp air, which keeps their skin moist.' },
-    { id: 'dark', k: 'floor', name: 'The darkest layer', ask: 'The darkest layer of all, at the very bottom, where it is very hard for plants to grow.',
+    { id: 'dark', k: 'floor', name: 'Hardly any light', ask: 'The darkest layer of all, at the very bottom, where it is very hard for plants to grow.',
       says: 'Forest floor! The forest floor is the darkest layer of all, so it is very hard for plants to grow there.' },
     { id: 'decay', k: 'floor', name: 'Rotting leaves', ask: 'Fallen leaves breaking down quickly, helped by termites, slugs, worms and fungi.',
       says: 'Forest floor! Fallen leaves decay quickly here, broken down by termites, slugs, worms and fungi.' },

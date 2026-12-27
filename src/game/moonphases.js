@@ -78,7 +78,7 @@
       says: 'New moon! It is in the sky with the Sun, but its dark night side faces Earth, so we cannot see it.' },
     { id: 'cycle', k: 'new', name: 'Start of the month', ask: 'From one of these to the next one like it takes about 29.5 days.',
       says: 'New moon! It takes about 29.5 days to go from one new moon to the next.' },
-    { id: 'sliver', k: 'crescent', name: 'A thin curve', ask: 'Only a thin curve of the Moon is lit.',
+    { id: 'sliver', k: 'crescent', name: 'Just a sliver lit', ask: 'Only a thin curve of the Moon is lit.',
       says: 'Crescent! Only a tiny part of the Moon\u2019s lit half faces Earth, so we see a thin curve of light.' },
     { id: 'evening', k: 'crescent', name: 'Setting after sunset', ask: 'A little curve of Moon rises in the morning after the Sun is up and sets at night after the Sun goes down. It grows a little each day.',
       says: 'Crescent! A waxing crescent rises after the Sun and sets after it, growing a little every day.' },

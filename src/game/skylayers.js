@@ -58,7 +58,7 @@
       says: 'Troposphere! About 99 percent of the water vapour in the atmosphere is in the troposphere.' },
     { id: 'climb', k: 'tropo', name: 'Climbing higher', ask: 'The air pressure dropping, and the air getting colder, as you climb a mountain.',
       says: 'Troposphere! As you climb higher in the troposphere, the air pressure drops and it gets colder.' },
-    { id: 'ozone', k: 'strato', name: 'The ozone layer', ask: 'The ozone layer, which soaks up the Sun\u2019s ultraviolet light.',
+    { id: 'ozone', k: 'strato', name: 'A shield from UV', ask: 'The ozone layer, which soaks up the Sun\u2019s ultraviolet light.',
       says: 'Stratosphere! The ozone layer is in the stratosphere. It absorbs ultraviolet light from the Sun and shields us from it.' },
     { id: 'warmer', k: 'strato', name: 'Warmer going up', ask: 'A layer that gets warmer the higher you go, because its ozone turns ultraviolet light into heat.',
       says: 'Stratosphere! The stratosphere gets warmer the higher you go, because ozone absorbs the Sun\u2019s ultraviolet light and turns it into heat.' },
