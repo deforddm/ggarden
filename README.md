@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **No parallel sides, one pair or two? (v1.287)** - a four-sided shape
+  board, `src/game/foursides.js` (`GG.FourSides`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `foursides`,
+  ids `qd-`), at the 214th table slot (pass 12), north of the house at
+  -340,-1660, about 1,700 px away. Three kinds, by the number of pairs of
+  parallel sides, so that no card can be two of them: none (a kite in the
+  sky, an arrowhead, a crooked garden bed), one pair, a trapezium (a
+  lampshade, a plant pot, a ditch cut through, half a hexagon) and two
+  pairs, a parallelogram (a front door, a red diamond on a playing card, a
+  window's sunny patch leaning across the floor, a square tile, a slanted
+  car space). Each card keeps its own four corners (`Q`), and the board
+  draws that shape, then picks out each pair of parallel sides in gold
+  with arrow marks, one arrow for the first pair and two for the second
+  (`marks`). The signs and key are three little shapes, as on the
+  temperature scale board's three-kind key. Eight questions, one a day,
+  and nine facts in the notebook under Shapes and measures. Facts from
+  OpenStax Contemporary Mathematics ("Polygons, Perimeter, and
+  Circumference") and Wolfram MathWorld ("Parallelogram", "Trapezoid",
+  "Trapezium" and "Kite"). Test: `tests23000/foursides.js` (outside the
+  repo).
 * **Esc and Tab on a computer (v1.286.1)** - the garden's keydown
   handler (`src/core/input.js`) also leaves alone a key pressed on a
   button, link or `summary` inside an open panel (`onCard`), the title

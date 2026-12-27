@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.286.1';
+  GG.VERSION = '1.287.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.287.0', title: 'No parallel sides, one pair or two?',
+      lines: [
+        'A new four-sided shape board stands near the house. Parallel sides point the same way and never meet: a kite has none, a trapezium has one pair, and a parallelogram, like a rectangle, a square or a rhombus, has two pairs.',
+        'Each day it has three cards out of twelve, like a kite in the sky, a lampshade, half a hexagon or a front door. Say how many pairs of parallel sides each shape has.',
+        'Then watch the shape drawn on the board, with its parallel sides picked out in gold. There is a question about four-sided shapes each day too, and its facts go in your notebook under Shapes and measures.'
+      ]
+    },
     {
       v: '1.286.1', title: 'Esc and Tab on a computer',
       lines: [
