@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.299.1';
+  GG.VERSION = '1.300.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.300.0', title: 'Lustre, streak, cleavage or hardness?',
+      lines: [
+        'A new table, the mineral test bench, stands east of the house.',
+        'Each day three cards come up, like a crystal that shines like chrome, mica peeling into thin sheets or a copper coin. Say whether each is about a mineral’s lustre, streak, cleavage or hardness.',
+        'Then that test is done on the bench in gold: the mineral gleams, a line is drawn on a white tile, the mineral splits, or a marker climbs Mohs scale.'
+      ]
+    },
     {
       v: '1.299.1', title: 'Walk me home',
       lines: [

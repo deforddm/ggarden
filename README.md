@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Lustre, streak, cleavage or hardness? (v1.300)** - a mineral test
+  bench, `src/game/mineralprops.js` (`GG.MineralProps`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `mineralprops`, ids `mi-`), at the 227th table slot (pass 13), east of
+  the house at 1900,440, about 1,950 px away. Three cards for each test a
+  geologist uses to tell minerals apart: lustre (shiny like chrome,
+  glassy and bright, dull and earthy), streak (an unglazed tile, always
+  reddish-brown, fool's gold), cleavage (thin sheets, little cubes, two
+  flat faces) and hardness (a copper coin, a steel knife blade, ten from
+  talc up). The board is a dark bench with a lump of mineral, a white
+  streak tile and Mohs scale, and does the card's test in gold: the lump
+  gleams, a line is drawn across the tile, the lump splits along a flat
+  plane, or the scale fills from 1 to 10. Eight questions, one a day, and
+  nine facts in the notebook under Rocks and the Earth. Facts from Steven
+  Earle's Physical Geology, 2nd edition (2.6 "Mineral Properties"),
+  Johnson, Affolter, Inkenbrandt and Mosher's An Introduction to Geology
+  (3.6 "Identifying Minerals") and the Open University's OpenLearn ("An
+  introduction to minerals and rocks under the microscope", 1.3.6
+  "Hardness"). Test: `tests23520/mineralprops.js` (outside the repo).
 * **Walk me home (v1.299.1)** - the Garden Menu has a Walk me home
   button (`#menu-home`, with the house picture), after Things to do
   today. It shows each time the menu opens, but only out in the garden
