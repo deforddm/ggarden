@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.298 brought, as the game's What's new card said it at the time. From 1.298 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.299 brought, as the game's What's new card said it at the time. From 1.299 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.298.1: Your favourite tables
+
+- In your science notebook, each thing to do has an Add to favourites button beside Go there. Tap it again to take it off.
+- Your favourites have a gold star in the notebook, and the topic menu in Things to do today has My favourites, to show just those.
+- The What’s new card keeps only the names of versions 1.296.0 and 1.296.1.
+
+## 1.298.0: Volts, amps, watts or ohms?
+
+- A new table, the electric units board, stands east of the house.
+- Each day three cards come up, like an AA battery, a plug fuse or a long, thin wire. Say whether each is measured in volts, amps, watts or ohms.
+- Then the part of a little circuit that goes with it lights up in gold: the battery’s push, the flow round the wire, the bulb’s glow or the resistor.
 
 ## 1.297.1: Quicker trips to far tables
 

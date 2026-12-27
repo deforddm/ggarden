@@ -1581,14 +1581,24 @@
       }
       shut(c);
     }
+    /* v1.300.1: a dot where one of her favourites (v1.298.1) is waiting
+       gets a gold ring round its white one, so she can find them */
+    function favRing(x, y, n) {
+      c.beginPath(); c.arc(x, y, (n > 1 ? 11 : 9) + 3.5, 0, Math.PI * 2);
+      c.lineWidth = 3; c.strokeStyle = '#ffc21a'; c.stroke();
+    }
     var wt2 = GG.Today && GG.Today.waiting ? GG.Today.waiting() : [], wk2 = {}, inGroup = {};
+    var isFav = GG.Today && GG.Today.isFav ? function (k) { return GG.Today.isFav(k); } : function () { return false; };
     wt2.forEach(function (w) { wk2[w.k] = 1; });
     (GG.Today && GG.Today.mapGroups ? GG.Today.mapGroups() : []).forEach(function (g) {
-      var n = 0;
-      g.ks.forEach(function (k) { inGroup[k] = 1; if (wk2[k]) n++; });
-      if (n) tealDot(g.x * c.canvas.width / 640, g.y * c.canvas.height / 480, n);
+      var n = 0, fav = false;
+      g.ks.forEach(function (k) { inGroup[k] = 1; if (wk2[k]) { n++; if (isFav(k)) fav = true; } });
+      if (!n) return;
+      var gx0 = g.x * c.canvas.width / 640, gy0 = g.y * c.canvas.height / 480;
+      tealDot(gx0, gy0, n);
+      if (fav) favRing(gx0, gy0, n);
     });
-    wt2.forEach(function (w) { if (!inGroup[w.k]) tealDot(w.x * sx, w.y * sy, 1); });
+    wt2.forEach(function (w) { if (!inGroup[w.k]) { tealDot(w.x * sx, w.y * sy, 1); if (isFav(w.k)) favRing(w.x * sx, w.y * sy, 1); } });
     /* Guin: a pink dot in a soft pink glow */
     var gx = GG.Player.x * sx, gy = GG.Player.y * sy;
     c.fillStyle = 'rgba(255,95,146,0.28)';

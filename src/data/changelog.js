@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.300.0';
+  GG.VERSION = '1.300.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.300.1', title: 'Favourites on the map',
+      lines: [
+        'On the map in the Garden Menu, a teal dot where one of your favourite things to do is waiting has a gold ring round it.',
+        'Add a favourite with the button on its page in your science notebook.',
+        'The What’s new card keeps only the names of versions 1.298.0 and 1.298.1.'
+      ]
+    },
     {
       v: '1.300.0', title: 'Lustre, streak, cleavage or hardness?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like lichens on a rock, acorn barnacles or purple sea urchins. Say whether each belongs in the splash zone, the high zone, the middle zone or the low zone of a rocky shore.',
         'Then that band of the shore lights up in gold, while the tide comes in and goes out beside it.'
       ]
-    },
-    {
-      v: '1.298.1', title: 'Your favourite tables',
-      lines: [
-        'In your science notebook, each thing to do has an Add to favourites button beside Go there. Tap it again to take it off.',
-        'Your favourites have a gold star in the notebook, and the topic menu in Things to do today has My favourites, to show just those.',
-        'The What’s new card keeps only the names of versions 1.296.0 and 1.296.1.'
-      ]
-    },
-    {
-      v: '1.298.0', title: 'Volts, amps, watts or ohms?',
-      lines: [
-        'A new table, the electric units board, stands east of the house.',
-        'Each day three cards come up, like an AA battery, a plug fuse or a long, thin wire. Say whether each is measured in volts, amps, watts or ohms.',
-        'Then the part of a little circuit that goes with it lights up in gold: the battery’s push, the flow round the wire, the bulb’s glow or the resistor.'
-      ]
     }
   ].concat([
+    '1.298.1 Your favourite tables',
+    '1.298.0 Volts, amps, watts or ohms?',
     '1.297.1 Quicker trips to far tables',
     '1.297.0 Quadrant I, II, III or IV?',
     '1.296.1 Every page in a topic',

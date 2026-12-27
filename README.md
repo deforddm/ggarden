@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Favourites on the map (v1.300.1)** - on the map in the Garden Menu,
+  a teal dot where one of her favourites (v1.298.1) is waiting today has
+  a gold ring round its white one (`favRing` in `drawMinimap`, main.js,
+  using `GG.Today.isFav`); a dot shared by things to do close together
+  has it if any one of the waiting ones is a favourite. The words under
+  the map say what the gold ring means. Nothing in the save changes. New
+  test `tests23540/favmap.js`. What's new keeps only the names of
+  1.298.0 and 1.298.1; their words are in `HISTORY.md`.
 * **Lustre, streak, cleavage or hardness? (v1.300)** - a mineral test
   bench, `src/game/mineralprops.js` (`GG.MineralProps`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen
