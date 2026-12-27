@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.305 brought, as the game's What's new card said it at the time. From 1.305 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.306 brought, as the game's What's new card said it at the time. From 1.306 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.305.1: Your favourites, marked
+
+- In Things to do today, each of your favourites has a gold star after its name.
+- When you stand at one of your favourite tables, the button says so with a gold star too.
+- The What’s new card keeps only the names of versions 1.303.0 and 1.303.1.
+
+## 1.305.0: Motor, generator, electromagnet or solar cell?
+
+- A new table, the electric machine board, stands north-west of the house.
+- Each day three cards come up, like an electric car’s wheels turning, wind turbines on a hill or a crane lifting scrap iron. Say whether each is about a motor, a generator, an electromagnet or a solar cell.
+- Then that machine lights up in gold, and works.
 
 ## 1.304.1: When you last kept a copy
 

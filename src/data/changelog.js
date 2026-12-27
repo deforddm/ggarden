@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.307.0';
+  GG.VERSION = '1.307.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.307.1', title: 'Another fact',
+      lines: [
+        'In your science notebook, under the fact to remember today, a new button, Another fact, shows another fact from the pages you have found.',
+        'Each one comes up once before any comes round again.',
+        'The What’s new card keeps only the names of versions 1.305.0 and 1.305.1.'
+      ]
+    },
     {
       v: '1.307.0', title: 'Beach, spit, barrier island or tombolo?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like Stegosaurus with its plates, the very first little dinosaurs or Triceratops with its three horns. Say whether each is about the Permian, the Triassic, the Jurassic or the Cretaceous.',
         'Then that period lights up in gold on the timeline, with its animal above it.'
       ]
-    },
-    {
-      v: '1.305.1', title: 'Your favourites, marked',
-      lines: [
-        'In Things to do today, each of your favourites has a gold star after its name.',
-        'When you stand at one of your favourite tables, the button says so with a gold star too.',
-        'The What’s new card keeps only the names of versions 1.303.0 and 1.303.1.'
-      ]
-    },
-    {
-      v: '1.305.0', title: 'Motor, generator, electromagnet or solar cell?',
-      lines: [
-        'A new table, the electric machine board, stands north-west of the house.',
-        'Each day three cards come up, like an electric car’s wheels turning, wind turbines on a hill or a crane lifting scrap iron. Say whether each is about a motor, a generator, an electromagnet or a solar cell.',
-        'Then that machine lights up in gold, and works.'
-      ]
     }
   ].concat([
+    '1.305.1 Your favourites, marked',
+    '1.305.0 Motor, generator, electromagnet or solar cell?',
     '1.304.1 When you last kept a copy',
     '1.304.0 Ostrich, emu, penguin or kiwi?',
     '1.303.1 Keep a copy of your garden',

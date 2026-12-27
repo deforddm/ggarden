@@ -108,9 +108,14 @@
       return out;
     },
     /* one fact a day from her pages: the same all day, a new one tomorrow */
-    today: function (P) {
+    /* v1.307.1: every fact on her pages, with the page it is from */
+    facts: function (P) {
       var all = [];
       P.forEach(function (p) { p.facts.forEach(function (f) { if (!TRY.test(f)) all.push({ name: p.name, fact: f }); }); });
+      return all;
+    },
+    today: function (P) {
+      var all = this.facts(P);
       if (!all.length) return null;
       var d = GG.Time ? GG.Time.day : 0, h = (d * 2654435761) >>> 0;
       return all[h % all.length];
@@ -148,9 +153,28 @@
         while (tf.firstChild) tf.removeChild(tf.firstChild);
         tf.hidden = !T; this._tfOn = !!T;
         if (T) {
-          tf.appendChild(GG.el('b', '', 'A fact to remember today'));
-          tf.appendChild(GG.el('span', 'fact', T.fact));
-          tf.appendChild(GG.el('span', 'from', 'From your page on ' + T.name.charAt(0).toLowerCase() + T.name.slice(1) + '.'));
+          var fromOf = function (F) { return 'From your page on ' + F.name.charAt(0).toLowerCase() + F.name.slice(1) + '.'; };
+          var fh = GG.el('b', '', 'A fact to remember today'), fx = GG.el('span', 'fact', T.fact), fr = GG.el('span', 'from', fromOf(T));
+          tf.appendChild(fh); tf.appendChild(fx); tf.appendChild(fr);
+          /* v1.307.1: Another fact, from any page she has found, one at a
+             time in a shuffled order, so none comes round again until she
+             has seen them all; today's fact stays today's fact */
+          var FA = this.facts(P), self = this;
+          if (FA.length > 1) {
+            var ab = GG.el('button', 'btn small nbmore', 'Another fact');
+            ab.addEventListener('click', function () {
+              if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+              if (!self._deck || !self._deck.length || self._deckN !== FA.length) {
+                var D = []; for (var j = 0; j < FA.length; j++) if (FA[j].fact !== fx.textContent) D.push(j);
+                for (var m = D.length - 1; m > 0; m--) { var r = Math.floor(Math.random() * (m + 1)), tmp = D[m]; D[m] = D[r]; D[r] = tmp; }
+                self._deck = D; self._deckN = FA.length;
+              }
+              var F = FA[self._deck.pop()];
+              fh.textContent = 'Another fact from your notebook';
+              fx.textContent = F.fact; fr.textContent = fromOf(F);
+            });
+            tf.appendChild(ab);
+          }
         }
       }
       /* v1.187.1: the list is made again only when she has a new page (or

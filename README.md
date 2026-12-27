@@ -4764,6 +4764,13 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Another fact (v1.307.1)** - in the science notebook, under A fact to
+  remember today, an Another fact button (`.nbmore`) shows another fact
+  from the pages she has found (`GG.Notebook.facts`), from a shuffled
+  deck kept until the game is closed (`_deck`), so none comes round again
+  until she has seen them all; the heading becomes Another
+  fact from your notebook. Today's fact stays today's fact. Test:
+  `tests23820/morefact.js` (outside the repo).
 * **Beach, spit, barrier island or tombolo? (v1.307)** - a sandy coast
   board, `src/game/sandcoast.js` (`GG.SandCoast`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `sandcoast`,
