@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Labels that fit (v1.291.1)** - the words in the dark pill under each
+  card's picture (16 px, centred at 110 under the 184 px picture, the pill
+  18 px wider than its words), and the same words in gold under the board
+  beside it (15 px, centred on the 188 px board), come from each table's
+  `SAY`. On the 143 tables that have such a pill, four were wide enough
+  (184 to 195 px) to run the pill off the card's left edge, and twelve more
+  reached well past the picture's sides; all sixteen are said in fewer
+  words (InsectOrders, Venn, Mushrooms, Nets, Fractions, Circles,
+  MammalBabies, CaveDrips, WaterShapes, LeafColours, ColourMix, SkyOptics,
+  StarLife, LandShapes, Spacecraft, ElementFamilies), so the widest is now
+  174 px. New test `tests23180/labelfit.js` reads every pill's words as the
+  card draws them: each at most 175 px, every pill at least 10 px inside the
+  card, and each board line at most 172 px; all good on this version, and
+  it finds the sixteen on 1.291.0. What's new keeps only the names of
+  1.289.0 and 1.289.1; their words are in `HISTORY.md`.
 * **Blade, vein, stalk or stoma? (v1.291)** - a leaf board,
   `src/game/leafparts.js` (`GG.LeafParts`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `leafparts`, ids

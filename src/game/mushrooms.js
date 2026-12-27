@@ -274,7 +274,7 @@
     c.fillStyle = '#eef0ff'; c.fillText(kindOf(k).name, 308, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { cap: 'the top of the mushroom', gills: 'where the spores form', stem: 'holds the cap up', myc: 'the hidden threads' };
+  var SAY = { cap: 'the round top', gills: 'where the spores form', stem: 'holds the cap up', myc: 'the hidden threads' };
 
   function icon(c, id, x, y) {
     rect(c, BG, x - 16, y - 16, 32, 32);

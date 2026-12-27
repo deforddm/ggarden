@@ -427,7 +427,7 @@
     c.fillStyle = '#eef0ff'; c.fillText(kindOf(k).name, 308, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { rainbow: 'raindrops split the light', halo: 'a ring right round', dog: 'spots beside the Sun', pillar: 'light off flat crystals' };
+  var SAY = { rainbow: 'made by raindrops', halo: 'a ring right round', dog: 'spots beside the Sun', pillar: 'light off flat crystals' };
 
   /* the key at the side: the four signs */
   function icon(c, id, x, y) {

@@ -317,7 +317,7 @@
     c.fillStyle = '#f4ece0'; c.fillText(kindOf(k).name.toLowerCase(), CX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { green: 'soaks up sunlight', yellow: 'hidden under the green', red: 'made on cool nights' };
+  var SAY = { green: 'soaks up sunlight', yellow: 'hidden by the green', red: 'made on cool nights' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {

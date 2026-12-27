@@ -259,7 +259,7 @@
     c.fillStyle = '#d4dae4'; c.fillText(kindOf(k).name.toLowerCase(), CX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { lake: 'land all round', bay: 'partly ringed by land', strait: 'joins two bigger waters' };
+  var SAY = { lake: 'land all round', bay: 'partly ringed by land', strait: 'joins two big waters' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {

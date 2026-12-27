@@ -309,7 +309,7 @@
     c.fillStyle = '#d4dae4'; c.fillText(kindOf(k).name.toLowerCase(), CX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { neb: 'where stars are born', red: 'an old star swells up', white: 'the hot core left behind' };
+  var SAY = { neb: 'where stars are born', red: 'an old star swells up', white: 'the core left behind' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {

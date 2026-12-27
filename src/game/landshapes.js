@@ -281,7 +281,7 @@
     c.fillStyle = '#d4dae4'; c.fillText(kindOf(k).name.toLowerCase(), CX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { isl: 'water all the way round', pen: 'joined on at one side', isth: 'a strip joins two lands' };
+  var SAY = { isl: 'water all round', pen: 'joined on at one side', isth: 'a strip joins two lands' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) { sign(c, id, x, y); }

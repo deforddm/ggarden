@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.291.0';
+  GG.VERSION = '1.291.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.291.1', title: 'Labels that fit',
+      lines: [
+        'Sixteen labels under the card pictures were so long that some ran off the edge of the card. Each one now says the same in fewer words, like ‘hard wing cases’ for a beetle.',
+        'The What’s new card keeps only the names of versions 1.289.0 and 1.289.1.'
+      ]
+    },
     {
       v: '1.291.0', title: 'Blade, vein, stalk or stoma?',
       lines: [
@@ -56,24 +63,10 @@
         'Each day it has three cards out of twelve, like a red cap with white spots, a cup at the bottom of a stem or a fairy ring on a lawn. Say which part each one is about.',
         'Then watch that part light up on the board. There is a question about mushrooms each day too, and its facts go in your notebook under Plants and fungi.'
       ]
-    },
-    {
-      v: '1.289.1', title: 'Next thing to do',
-      lines: [
-        'When you have finished a table for today, its card has a Next thing to do button beside Back to the garden.',
-        'Tap it and you walk straight to the nearest thing to do that is still waiting for you today.',
-        'The What’s new card keeps only the names of versions 1.287.0 and 1.287.1.'
-      ]
-    },
-    {
-      v: '1.289.0', title: 'Even, multiple of 3, both or neither?',
-      lines: [
-        'A new Venn diagram board stands near the house. Its two circles overlap: the left one is for even numbers and the right one for multiples of 3.',
-        'Each day it has three cards out of twelve, like the wheels on a bicycle, the legs on a beetle or the hours in a day. Count, then say where the number goes: in one circle, where they overlap, or outside both.',
-        'Then watch that part of the diagram light up. There is a question about Venn diagrams each day too, and its facts go in your notebook under Numbers and data.'
-      ]
     }
   ].concat([
+    '1.289.1 Next thing to do',
+    '1.289.0 Even, multiple of 3, both or neither?',
     '1.288.1 New tables nearer the house',
     '1.288.0 mm, cm, m or km?',
     '1.287.1 The nearest one still to find',

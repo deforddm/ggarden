@@ -241,7 +241,7 @@
     c.fillStyle = '#d4dae4'; c.fillText(kindOf(k).name.toLowerCase(), CX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { rad: 'centre to the edge', dia: 'right through the centre', circ: 'all the way round' };
+  var SAY = { rad: 'centre to the edge', dia: 'through the centre', circ: 'all the way round' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {

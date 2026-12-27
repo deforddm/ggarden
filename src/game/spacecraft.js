@@ -224,7 +224,7 @@
     c.fillStyle = '#d4dae4'; c.fillText(kindOf(k).name.toLowerCase(), MX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { orbiter: 'goes round and round', lander: 'comes down, stays put', rover: 'drives about' };
+  var SAY = { orbiter: 'goes round and round', lander: 'lands and stays put', rover: 'drives about' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {

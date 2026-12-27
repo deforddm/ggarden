@@ -381,7 +381,7 @@
   }
 
   /* draws a card's picture; t is the time into the run (0 before) */
-  var SAY = { egg: 'hatches from an egg', pouch: 'grows in a pouch', womb: 'grows inside its mother' };
+  var SAY = { egg: 'hatches from an egg', pouch: 'grows in a pouch', womb: 'grows in its mother' };
 
   /* the key at the side: an egg, a pouch, a baby inside */
   function icon(c, id, x, y) {

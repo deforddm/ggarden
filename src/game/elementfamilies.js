@@ -305,7 +305,7 @@
     c.fillStyle = '#eef0ff'; c.fillText(kindOf(k).name, 308, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { alk: 'soft, and lively in water', hal: 'coloured and reactive', nob: 'gases that hardly react' };
+  var SAY = { alk: 'soft, lively in water', hal: 'coloured and reactive', nob: 'gases that hardly react' };
 
   /* the key at the side: a family's best-known element */
   function icon(c, id, x, y) {

@@ -212,7 +212,7 @@
   }
 
   /* draws a card's picture; t is the time into the run (0 before) */
-  var SAY = { half: 'one of two equal parts', third: 'one of three equal parts', quarter: 'one of four equal parts' };
+  var SAY = { half: 'one of 2 equal parts', third: 'one of 3 equal parts', quarter: 'one of 4 equal parts' };
 
   /* the key at the side: the three pies */
   function icon(c, id, x, y) {

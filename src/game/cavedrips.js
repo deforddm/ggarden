@@ -250,7 +250,7 @@
     c.fillStyle = '#efe4d4'; c.fillText(kindOf(k).name.toLowerCase(), CX, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { tite: 'hangs from the ceiling', mite: 'builds up from the floor', col: 'joins floor and ceiling' };
+  var SAY = { tite: 'hangs from the ceiling', mite: 'rises from the floor', col: 'joins floor and ceiling' };
 
   /* the key at the side: the three signs */
   function icon(c, id, x, y) {

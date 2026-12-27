@@ -364,7 +364,7 @@
     c.fillStyle = '#eef0ff'; c.fillText(kindOf(k).name, 308, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { beetle: 'hard cases over its wings', lep: 'wings of tiny scales', fly: 'one pair of wings', bee: 'a thin waist' };
+  var SAY = { beetle: 'hard wing cases', lep: 'wings of tiny scales', fly: 'one pair of wings', bee: 'a thin waist' };
 
   /* the key at the side: the four signs */
   function icon(c, id, x, y) {

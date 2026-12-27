@@ -286,7 +286,7 @@
     c.fillStyle = '#eef0ff'; c.fillText(kindOf(k).name, 308, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { even: 'In the left circle only', three: 'In the right circle only', both: 'Where the circles overlap', neither: 'Outside both circles' };
+  var SAY = { even: 'In the left circle only', three: 'In the right circle only', both: 'In both circles', neither: 'Outside both circles' };
 
   function icon(c, id, x, y) {
     rect(c, BG, x - 16, y - 16, 32, 32);

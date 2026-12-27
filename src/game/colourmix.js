@@ -238,7 +238,7 @@
     c.globalAlpha = 1;
   }
   /* under the picture: what the mix adds up to */
-  var SAY = { light: 'adds up to white', paint: 'adds up to nearly black' };
+  var SAY = { light: 'adds up to white', paint: 'makes nearly black' };
 
   /* the key at the side: the two signs */
   function icon(c, id, x, y) {

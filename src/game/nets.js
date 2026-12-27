@@ -377,7 +377,7 @@
     c.fillStyle = '#eef0ff'; c.fillText(kindOf(k).name, 308, 122);
     c.globalAlpha = 1;
   }
-  var SAY = { cube: 'six squares fold up', prism: 'triangles at both ends', pyr: 'triangles meet at a point', cyl: 'a rectangle rolls round' };
+  var SAY = { cube: 'six squares fold up', prism: 'triangles at both ends', pyr: 'triangles to a point', cyl: 'a rectangle rolls round' };
 
   /* the key at the side: the four solids */
   function icon(c, id, x, y) {
