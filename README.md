@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Ostrich, emu, penguin or kiwi? (v1.304)** - a flightless bird board,
+  `src/game/flightless.js` (`GG.Flightless`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `flightless`, ids
+  `nf-`), at the 231st table slot (pass 13), north-east of the house at
+  1980,-1580, about 2,530 px away. Three cards for each bird: the ostrich
+  (the tallest bird, just two toes, a 43 mph sprint), the emu (on a coat
+  of arms, the father keeping the eggs warm, the second biggest bird),
+  the emperor penguin (breeding in winter, an egg on his feet, huddled in
+  a storm) and the kiwi (out at night, feathers like hair, an egg a fifth
+  of the mother's weight). The board shows the four side by side, drawn
+  to the same scale against a ruler in metres, and lights the card's
+  bird in gold with how tall the tallest of its kind stands. Eight
+  questions, one a day, and nine facts in the notebook under Kinds of
+  animal. Facts from Smithsonian's National Zoo, PBS Nature, the
+  Australian Museum, the Australian Government's page on the
+  Commonwealth Coat of Arms, the Australian Antarctic Division, Woods
+  Hole Oceanographic Institution and Te Ara, the Encyclopedia of New
+  Zealand. Test: `tests23680/flightless.js` (outside the repo).
 * **Keep a copy of your garden (v1.303.1)** - Settings, under Your garden,
   gets Keep a copy of my garden: `GG.Save.copyText()` wraps the whole save
   in `{ game: 'guins-garden', kind: 'garden copy', made, version, save }`,

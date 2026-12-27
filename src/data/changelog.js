@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.303.1';
+  GG.VERSION = '1.304.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.304.0', title: 'Ostrich, emu, penguin or kiwi?',
+      lines: [
+        'A new table, the flightless bird board, stands north-east of the house.',
+        'Each day three cards come up, like a bird sprinting across Africa, a father keeping his eggs warm on his feet or a little bird out among the ferns at night. Say whether each is about an ostrich, an emu, a penguin or a kiwi.',
+        'Then that bird lights up in gold, standing beside the others to the same scale, with how tall the tallest of its kind can be.'
+      ]
+    },
     {
       v: '1.303.1', title: 'Keep a copy of your garden',
       lines: [
