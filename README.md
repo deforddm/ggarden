@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Fog, dew, frost or rime? (v1.325)** - a fog and frost board,
+  `src/game/fogfrost.js` (`GG.FogFrost`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `fogfrost`, ids `dx-`),
+  at the 252nd table slot, the first on the rules of all 14, east of
+  the house at 1480,480 in the cherry grove, about 1,560 px away. Three cards for each: fog (you
+  see less than 1,000 metres; thinner, it is mist; from the sea it is
+  haar), dew (drops on leaves in the morning or evening; most easily on
+  grass and car roofs; up to half a millimetre in a night), frost (when
+  the ground is colder than freezing; ice in patterns that branch like
+  tiny trees; an air frost measured at least a metre up) and rime (thickest
+  on the side the wind blows against; supercooled drops freezing on
+  touch; on aeroplanes too). The board is four windows, one for each, and
+  the card's one lights up in gold. Eight questions, one a day, and ten
+  facts in the notebook under Weather and ice. Facts from the Met Office,
+  the US National Weather Service and the World Meteorological
+  Organization's International Cloud Atlas. Test: `tests24540/fogfrost.js`
+  (outside the repo).
 * **Room for more tables (v1.324.1)** - `GG.tableSpot` gets a pass for
   `all` 14, which the next new tables will use. By the 271st table every
   pass would be full (the capacity probe fell back there), and the newest

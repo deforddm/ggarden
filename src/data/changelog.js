@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.324.1';
+  GG.VERSION = '1.325.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.325.0', title: 'Fog, dew, frost or rime?',
+      lines: [
+        'A new table, the fog and frost board, stands east of the house, in the cherry grove, much nearer than the newest tables before it.',
+        'Each day three cards come up, like a cloud down on the ground, drops on car roofs, ice that branches like tiny trees, or rough ice that builds up on the windy side of things. Say whether each is about fog, dew, frost or rime.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.324.1', title: 'Room for more tables',
       lines: [
