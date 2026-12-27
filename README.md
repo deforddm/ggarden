@@ -4764,6 +4764,14 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **When you last kept a copy (v1.304.1)** - Settings, under Keep a copy
+  of my garden, says when she last kept one ("You last kept a copy on 27
+  December 2026."), and how long ago once it is 30 days or more, or that
+  she has not kept one yet. The time is kept in the save as `copied`
+  (ms, 0 if never), set only once the download starts or the share
+  sheet says the file was shared, so closing the share sheet does not
+  count. How to play gets a line under the keys saying where to keep a
+  copy. Test: `tests23700/copywhen.js` (outside the repo).
 * **Ostrich, emu, penguin or kiwi? (v1.304)** - a flightless bird board,
   `src/game/flightless.js` (`GG.Flightless`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `flightless`, ids

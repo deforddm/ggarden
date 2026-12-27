@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.304.0';
+  GG.VERSION = '1.304.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.304.1', title: 'When you last kept a copy',
+      lines: [
+        'Settings now says when you last kept a copy of your garden, and how long ago once it has been a month or more.',
+        'How to play says where to keep a copy.',
+        'The What’s new card keeps only the names of versions 1.302.0 and 1.302.1.'
+      ]
+    },
     {
       v: '1.304.0', title: 'Ostrich, emu, penguin or kiwi?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like rain draining into a hollow in a field, a passage under a hill or ferns in the cracks of flat grey rock. Say whether each is about a sinkhole, a cave, a spring or a limestone pavement.',
         'Then that part of a limestone hill lights up in gold.'
       ]
-    },
-    {
-      v: '1.302.1', title: 'A favourite star on every card',
-      lines: [
-        'Every table’s card has a star in its top corner, beside the close button. Tap it to add that table to your favourites, and again to take it off.',
-        'A favourite’s star is gold, and your science notebook shows the same favourites.',
-        'The What’s new card keeps only the names of versions 1.300.0 and 1.300.1.'
-      ]
-    },
-    {
-      v: '1.302.0', title: 'Ape, monkey, lemur or tarsier?',
-      lines: [
-        'A new table, the primate board, stands north-east of the house.',
-        'Each day three cards come up, like a gibbon swinging arm over arm, a spider monkey hanging by its tail or a tarsier with enormous eyes. Say whether each is about an ape, a monkey, a lemur or a tarsier.',
-        'Then that one lights up on the board in gold, with the thing that marks it out.'
-      ]
     }
   ].concat([
+    '1.302.1 A favourite star on every card',
+    '1.302.0 Ape, monkey, lemur or tarsier?',
     '1.301.1 Every page in a topic',
     '1.301.0 Add, subtract, multiply or divide?',
     '1.300.1 Favourites on the map',

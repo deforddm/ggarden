@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.302 brought, as the game's What's new card said it at the time. From 1.302 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.303 brought, as the game's What's new card said it at the time. From 1.303 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.302.1: A favourite star on every card
+
+- Every table’s card has a star in its top corner, beside the close button. Tap it to add that table to your favourites, and again to take it off.
+- A favourite’s star is gold, and your science notebook shows the same favourites.
+- The What’s new card keeps only the names of versions 1.300.0 and 1.300.1.
+
+## 1.302.0: Ape, monkey, lemur or tarsier?
+
+- A new table, the primate board, stands north-east of the house.
+- Each day three cards come up, like a gibbon swinging arm over arm, a spider monkey hanging by its tail or a tarsier with enormous eyes. Say whether each is about an ape, a monkey, a lemur or a tarsier.
+- Then that one lights up on the board in gold, with the thing that marks it out.
 
 ## 1.301.1: Every page in a topic
 

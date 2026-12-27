@@ -2258,7 +2258,17 @@
     /* v1.303.1: copies are of Guin's own garden only */
     $('copy-box').hidden = guest;
     $('set-before').hidden = guest || !GG.Save.before();
+    copyWhen();
     hideBring();
+  }
+  /* v1.304.1: when she last kept a copy, and how long ago once it is a
+     month or more */
+  function copyWhen() {
+    var t = +GG.Save.data.copied || 0, el = $('copy-when');
+    if (!el) return;
+    if (!t) { el.textContent = 'You have not kept a copy yet.'; return; }
+    var days = Math.floor((Date.now() - t) / 86400000), d = dayOf(new Date(t).toISOString());
+    el.textContent = 'You last kept a copy on ' + d + '.' + (days >= 30 ? ' That was ' + days + ' days ago.' : '');
   }
 
   /* v1.303.1: the copy waiting for her yes in Settings, and the question about it */
@@ -2330,7 +2340,10 @@
       GG.Sfx.click();
       GG.Save.save();
       var name = GG.Save.copyName(), text = GG.Save.copyText(), file = null;
-      function done() { GG.UI.toast('Your copy, ' + name + ', is ready. Keep it somewhere safe \u2726', 5000); }
+      function done() {
+        GG.Save.data.copied = Date.now(); GG.Save.save(); copyWhen();
+        GG.UI.toast('Your copy, ' + name + ', is ready. Keep it somewhere safe \u2726', 5000);
+      }
       function download() {
         if (typeof Blob === 'undefined' || !window.URL || !URL.createObjectURL) { GG.UI.toast('This device cannot keep a copy, sorry.', 4000); return; }
         var url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');

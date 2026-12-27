@@ -50,7 +50,8 @@
       mesaSky: false,      // v1.21: has she looked up from the Mesa yet?
       favours: null,       // v1.22: today's three favours and how many done ever (see src/game/favours.js)
       favoursSeen: '',     // v1.22: the day whose board she has read
-      rank: 0              // v1.22: the rank she has been told about
+      rank: 0,             // v1.22: the rank she has been told about
+      copied: 0            // v1.304.1: when she last kept a copy of her garden (ms), 0 if never
     };
   }
 
