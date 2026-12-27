@@ -4764,6 +4764,30 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Cube, prism, pyramid or cylinder? (v1.282)** - a net board,
+  `src/game/nets.js` (`GG.Nets`, on `GG.pickTable` with its usual answers
+  and buttons, save key, card and screen `nets`, ids `ne-`), at the 209th
+  table slot. Twelve cards, three for each solid: cube (six squares in a
+  cross, six squares in a staircase, a dice laid flat with its opposite
+  faces adding up to 7), triangular prism (three rectangles with a
+  triangle above and below the middle one, the triangles on different
+  rectangles, three of its nine nets), square-based pyramid (a square
+  with a triangle on each side, four triangles fanned round one point,
+  a net half folded) and cylinder (a rectangle with a circle above and
+  below, a paint tin's label with its lid and base, a rectangle as long
+  as the distance round its circles). The board lays the card's own net
+  flat, seen from straight above, then folds it up face by face (each
+  face turns about the edge it shares with the face before it, the
+  cylinder's side curling up in 15 strips) while tipping it over to be
+  seen from the side, and outlines the solid in gold (once it stands
+  still it is painted once and copied). The pictures and
+  the signs in the key use the same nets. It uses the four-row key.
+  Eight questions, one a day, and eleven facts in the notebook under
+  Shapes and measures. Facts from Wolfram MathWorld ("Net", "Cube",
+  "Triangular prism", "Pyramid", "Square pyramid", "Octahedron",
+  "Tetrahedron" and "Dice") and OpenStax Contemporary Mathematics (10.7,
+  "Volume and surface area"). Test: `tests22800/nets.js` (outside the
+  repo).
 * **A tidier notebook, part seven (v1.281.1)** - the notebook's Rocks
   and the land topic had 22 pages, the most of any topic, so it is two
   (`TOPICS`, notebook.js): Rocks and the Earth (Fossil, RockTypes,

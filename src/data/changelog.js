@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.281.1';
+  GG.VERSION = '1.282.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.282.0', title: 'Cube, prism, pyramid or cylinder?',
+      lines: [
+        'A new net board stands near the house. A net is a flat pattern that folds up into a solid shape, like six squares that make a cube, or a rectangle and two circles that make a cylinder.',
+        'Each day it has three cards out of twelve, like six squares in a staircase, a square with a triangle on each side, or a paint tin’s label peeled off. Say which solid each one folds up into.',
+        'Then watch the board fold that net up, face by face. There is a question about nets each day too, and its facts go in your notebook under Shapes and measures.'
+      ]
+    },
     {
       v: '1.281.1', title: 'A tidier notebook, part seven',
       lines: [
