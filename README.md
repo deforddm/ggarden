@@ -4764,6 +4764,12 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **How to play, with Quiz me (v1.313.1)** - How to play's Find things
+  out row says that Quiz me, in the science notebook, asks again the
+  questions she got right on a page (v1.310.1), a topic (v1.311.1) or her
+  favourites (v1.312.1). What's new keeps only the names of 1.311.0 and
+  1.311.1; their words are in `HISTORY.md`. Test: `tests24080/howto4.js`
+  (outside the repo).
 * **Kelp, seagrass, mangrove or coral reef? (v1.313)** - a sea habitat
   board, `src/game/seahabitats.js` (`GG.SeaHabitats`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

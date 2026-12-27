@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.313.0';
+  GG.VERSION = '1.313.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.313.1', title: 'How to play, with Quiz me',
+      lines: [
+        'How to play now says that Quiz me, in your science notebook, asks again the questions you got right on a page, a topic or your favourites.',
+        'The What’s new card keeps only the names of versions 1.311.0 and 1.311.1.'
+      ]
+    },
     {
       v: '1.313.0', title: 'Kelp, seagrass, mangrove or coral reef?',
       lines: [
@@ -56,24 +63,10 @@
         'Each day three cards come up, like tiny crystals in dark water, a great liner in 1912 or a grand piano beside a chunk of ice. Say whether each is about sea ice, an iceberg or an ice shelf.',
         'Then that ice lights up in gold on a polar coast, cut through at the waterline.'
       ]
-    },
-    {
-      v: '1.311.1', title: 'Quiz me on a topic',
-      lines: [
-        'In your science notebook, each topic has a Quiz me button beside its name, once you have answered questions right at two or more of its pages.',
-        'It asks up to three of them, from different pages, just for fun, with no sparkles. Then Back to the notebook takes you back to that topic.',
-        'The What’s new card keeps only the names of versions 1.309.0 and 1.309.1.'
-      ]
-    },
-    {
-      v: '1.311.0', title: 'Diamond, ruby, sapphire or emerald?',
-      lines: [
-        'A new table, the gem board, stands north-west of the house.',
-        'Each day three cards come up, like a blue gem that glows red in the dark, a gem with a garden inside or the hardest thing in nature. Say whether each is about a diamond, a ruby, a sapphire or an emerald.',
-        'Then that gem lights up and sparkles on a dark velvet tray.'
-      ]
     }
   ].concat([
+    '1.311.1 Quiz me on a topic',
+    '1.311.0 Diamond, ruby, sapphire or emerald?',
     '1.310.1 Quiz me',
     '1.310.0 Blue whale, humpback, orca or beluga?',
     '1.309.1 Only my favourites',

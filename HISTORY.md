@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.311 brought, as the game's What's new card said it at the time. From 1.311 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.312 brought, as the game's What's new card said it at the time. From 1.312 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.311.1: Quiz me on a topic
+
+- In your science notebook, each topic has a Quiz me button beside its name, once you have answered questions right at two or more of its pages.
+- It asks up to three of them, from different pages, just for fun, with no sparkles. Then Back to the notebook takes you back to that topic.
+- The What’s new card keeps only the names of versions 1.309.0 and 1.309.1.
+
+## 1.311.0: Diamond, ruby, sapphire or emerald?
+
+- A new table, the gem board, stands north-west of the house.
+- Each day three cards come up, like a blue gem that glows red in the dark, a gem with a garden inside or the hardest thing in nature. Say whether each is about a diamond, a ruby, a sapphire or an emerald.
+- Then that gem lights up and sparkles on a dark velvet tray.
 
 ## 1.310.1: Quiz me
 
