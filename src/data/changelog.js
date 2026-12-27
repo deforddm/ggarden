@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.309.0';
+  GG.VERSION = '1.309.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.309.1', title: 'Only my favourites',
+      lines: [
+        'In your science notebook, once you have a favourite, a new button under the find box, Only my favourites, shows just your favourite pages. Tap it again to see every page.',
+        'How to play now says your notebook has a fact to remember each day.',
+        'The What’s new card keeps only the names of versions 1.307.0 and 1.307.1.'
+      ]
+    },
     {
       v: '1.309.0', title: 'Filament, fluorescent, neon or LED?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like two rivers of different colours meeting, a pink river dolphin or birds flying along a river on their way south. Say whether each is about the Nile, the Amazon, the Yangtze or the Mississippi.',
         'Then that river lights up in gold on a map of the world.'
       ]
-    },
-    {
-      v: '1.307.1', title: 'Another fact',
-      lines: [
-        'In your science notebook, under the fact to remember today, a new button, Another fact, shows another fact from the pages you have found.',
-        'Each one comes up once before any comes round again.',
-        'The What’s new card keeps only the names of versions 1.305.0 and 1.305.1.'
-      ]
-    },
-    {
-      v: '1.307.0', title: 'Beach, spit, barrier island or tombolo?',
-      lines: [
-        'A new table, the sandy coast board, stands north-east of the house.',
-        'Each day three cards come up, like a lighthouse left far behind by growing sand, wild horses on a long island or golden shell sand in Shetland. Say whether each is about a beach, a spit, a barrier island or a tombolo.',
-        'Then that sandy shape lights up in gold on a map of the coast.'
-      ]
     }
   ].concat([
+    '1.307.1 Another fact',
+    '1.307.0 Beach, spit, barrier island or tombolo?',
     '1.306.1 How to play, with favourites',
     '1.306.0 Permian, Triassic, Jurassic or Cretaceous?',
     '1.305.1 Your favourites, marked',

@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Only my favourites (v1.309.1)** - in the science notebook, under the
+  find box, once she keeps a favourite among her pages, an Only my
+  favourites button (`#nb-favonly`, `aria-pressed`) shows only those pages
+  and the topics that hold them, and hides Still to find; tapped again it
+  reads Show every page. The find box still narrows them, with its own
+  note when none of her favourites has the word (`#nb-nofav`). Every page
+  shows again each time the notebook opens; the button appears or goes as
+  she adds or takes off a favourite in the notebook, and Open this page
+  shows every page first if the page it opens is not a favourite
+  (`GG.Notebook.favOnly(on)`, `favButton()`). How to play's Find things
+  out row says the notebook has a fact to remember each day. Test:
+  `tests23900/favonly.js` (outside the repo).
 * **Filament, fluorescent, neon or LED? (v1.309)** - a lamp board,
   `src/game/lamps.js` (`GG.Lamps`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `lamps`, ids `qx-`), at

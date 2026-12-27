@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.307 brought, as the game's What's new card said it at the time. From 1.307 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.308 brought, as the game's What's new card said it at the time. From 1.308 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.307.1: Another fact
+
+- In your science notebook, under the fact to remember today, a new button, Another fact, shows another fact from the pages you have found.
+- Each one comes up once before any comes round again.
+- The What’s new card keeps only the names of versions 1.305.0 and 1.305.1.
+
+## 1.307.0: Beach, spit, barrier island or tombolo?
+
+- A new table, the sandy coast board, stands north-east of the house.
+- Each day three cards come up, like a lighthouse left far behind by growing sand, wild horses on a long island or golden shell sand in Shetland. Say whether each is about a beach, a spit, a barrier island or a tombolo.
+- Then that sandy shape lights up in gold on a map of the coast.
 
 ## 1.306.1: How to play, with favourites
 

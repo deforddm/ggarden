@@ -268,6 +268,8 @@
               if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
               GG.Today.setFav(k, !GG.Today.isFav(k));
               showFav();
+              /* v1.309.1: the favourites button shows once she has one */
+              if (GG.Notebook && GG.Notebook.favButton) GG.Notebook.favButton();
             });
             det.appendChild(fv);
             det.appendChild(go);
@@ -353,9 +355,21 @@
         /* Enter puts the phone keyboard away */
         qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); qi.blur(); } });
       }
+      /* v1.309.1: and beside it, once she keeps a favourite among her pages,
+         a button that shows only her favourites (tapped again, every page);
+         every page shows again each time the notebook opens */
+      var fo = GG.$('nb-favonly'), self2 = this;
+      if (fo && !this._foBound) {
+        this._foBound = true;
+        fo.addEventListener('click', function () {
+          if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+          self2.favOnly(!self2._favOnly);
+        });
+      }
+      this._favOnly = false;
       if (sb) sb.hidden = P.length < 3;
       if (qi) qi.value = '';
-      this.find('');
+      this.favOnly(false);
       /* v1.283.1: the Go there buttons show only out in the garden */
       var out = !(GG.debugScene && GG.debugScene() === 'world'), fd0 = GG.$('nb-find');
       if (ul) ul.classList.toggle('nogo', out);
@@ -385,31 +399,59 @@
        and the fact of the day, so what she finds is just under the box; a
        few pages found open by themselves. An empty box shows everything. */
     find: function (q) {
-      var W = fold(q).split(/\s+/).filter(Boolean), on = W.length > 0, i;
+      var W = fold(q).split(/\s+/).filter(Boolean), on = W.length > 0, i, fav = !!this._favOnly;
+      var isFav = function (k) { return !!(GG.Today && GG.Today.isFav && GG.Today.isFav(k)); };
       function has(h) { for (var j = 0; j < W.length; j++) if (h.indexOf(W[j]) < 0) return false; return true; }
       var R = this._refs || [], got = [];
       for (i = 0; i < R.length; i++) {
-        var m = !on || has(R[i].hay);
+        var m = (!on || has(R[i].hay)) && (!fav || isFav(R[i].k));
         R[i].li.hidden = !m;
         if (on && m) got.push(R[i]);
       }
-      (this._tops || []).forEach(function (t) { t.hidden = on && !t.querySelector('li.page:not([hidden])'); });
+      (this._tops || []).forEach(function (t) { t.hidden = (on || fav) && !t.querySelector('li.page:not([hidden])'); });
       for (i = 0; i < got.length && got.length <= 3; i++) { got[i].fill(); got[i].det.open = true; }
       if (!on) for (i = 0; i < R.length; i++) R[i].det.open = false;
       var fd = GG.$('nb-find'), n2 = 0;
       if (fd && this._fill2) {
         if (on) this._fill2();
         (this._rows || []).forEach(function (r) { var m2 = !on || has(r.hay); r.li.hidden = !m2; if (m2) n2++; });
-        fd.hidden = !this._fdOn || (on && !n2);
+        fd.hidden = !this._fdOn || (on && !n2) || fav;
         if (this._det2) this._det2.open = on && n2 > 0;
         if (this._c2) { var n = on ? n2 : this._n2; this._c2.textContent = n + (n === 1 ? ' page' : ' pages'); }
       }
-      if (this._near) this._near.hidden = on;
+      if (this._near) this._near.hidden = on || fav;
       var qz = GG.$('nb-quiz'), tf = GG.$('nb-today'), no = GG.$('nb-none');
       if (qz) qz.hidden = on || !this._qzOn;
       if (tf) tf.hidden = on || !this._tfOn;
-      if (no) no.hidden = !on || got.length + (on ? n2 : 0) > 0;
+      if (no) no.hidden = fav || !on || got.length + (on ? n2 : 0) > 0;
+      var nf = GG.$('nb-nofav');
+      if (nf) nf.hidden = !fav || !on || got.length > 0;
       return got.length + n2;
+    },
+    /* v1.309.1: show only the pages she keeps among her favourites (on), or
+       every page again; the find box still narrows them. The button shows
+       only while she has a favourite among her pages */
+    favOnly: function (on) {
+      var R = this._refs || [], n = 0, fo = GG.$('nb-favonly'), qi = GG.$('nb-q');
+      for (var i = 0; i < R.length; i++) if (GG.Today && GG.Today.isFav && GG.Today.isFav(R[i].k)) n++;
+      this._favOnly = !!on && n > 0;
+      if (fo) {
+        fo.hidden = !n;
+        fo.setAttribute('aria-pressed', this._favOnly ? 'true' : 'false');
+        fo.textContent = this._favOnly ? 'Show every page' : 'Only my favourites \u2726';
+      }
+      this.find(qi ? qi.value : '');
+      return this._favOnly;
+    },
+    /* v1.309.1: after a favourite is added or taken off in the notebook, the
+       button shows or hides; a page taken off stays in view until the
+       notebook opens again, unless she has no favourites left */
+    favButton: function () {
+      var R = this._refs || [], n = 0, fo = GG.$('nb-favonly');
+      for (var i = 0; i < R.length; i++) if (GG.Today && GG.Today.isFav && GG.Today.isFav(R[i].k)) n++;
+      if (!n && this._favOnly) return this.favOnly(false);
+      if (fo) fo.hidden = !n;
+      return this._favOnly;
     },
     /* v1.308.1: open the page for thing to do k, with its facts, and bring
        it into view, shining for a moment; true if there is one */
@@ -417,9 +459,13 @@
       var R = this._refs || [], r = null;
       for (var i = 0; i < R.length; i++) if (R[i].k === k) { r = R[i]; break; }
       if (!r) return false;
-      /* a word in the find box may be hiding it */
+      /* a word in the find box, or showing only her favourites (v1.309.1),
+         may be hiding it */
       var qi = GG.$('nb-q');
-      if (r.li.hidden && qi) { qi.value = ''; this.find(''); }
+      if (r.li.hidden) {
+        if (qi) qi.value = '';
+        this.favOnly(this._favOnly && !!(GG.Today && GG.Today.isFav && GG.Today.isFav(k)));
+      }
       r.fill(); r.det.open = true;
       var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (r.li.scrollIntoView) r.li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });

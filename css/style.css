@@ -1889,7 +1889,10 @@ ul.tips li{margin-bottom:3px}
 #nb-q{-webkit-appearance:none;appearance:none;font-family:var(--font);font-size:16px;font-weight:700;padding:10px 14px;border:3px solid var(--line);border-radius:14px;width:100%;background:#fff;color:var(--ink);min-height:48px}
 #nb-q:focus{outline:none;border-color:var(--sky)}
 #nb-q::placeholder{color:#9a8a70;font-weight:600}
-#nb-none{display:block;margin:8px 4px 0;font-size:15px;line-height:1.4;color:#6a4a1a}
+#nb-none,#nb-nofav{display:block;margin:8px 4px 0;font-size:15px;line-height:1.4;color:#6a4a1a}
+#nb-favonly{margin-top:8px}
+#nb-favonly[aria-pressed="true"]{background:#ffe08a;border-color:#e0a830}
+#nb-favonly[hidden],#nb-nofav[hidden]{display:none}
 #nb-none[hidden],#nb-list li[hidden],#nb-find .tofind-list li[hidden]{display:none}
 /* v1.287.1: the notebook's button to the nearest thing still to find */
 #nb-find .nbnear{display:block;margin:0 4px 8px auto;padding:6px 14px}
