@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.286.0';
+  GG.VERSION = '1.286.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.286.1', title: 'Esc and Tab on a computer',
+      lines: [
+        'On a computer keyboard, Esc now closes the card or menu on top, just as its × does.',
+        'If you move to a button with the Tab key, the space bar and Enter now press it, and they open and shut the pages in your notebook too.',
+        'The What’s new card keeps only the names of versions 1.284.0 and 1.284.1.'
+      ]
+    },
     {
       v: '1.286.0', title: '10%, 25%, 50% or 75%?',
       lines: [
@@ -57,24 +65,10 @@
         'Each day it has three cards out of twelve, like a stag beetle, a moth with feathery feelers, a daddy-long-legs or a swarm of winged ants. Say which group each insect belongs to.',
         'Then watch an insect of that group, with the part that gives it away picked out in gold. There is a question about insect groups each day too, and its facts go in your notebook under Kinds of animal.'
       ]
-    },
-    {
-      v: '1.284.1', title: 'Still to find',
-      lines: [
-        'Your notebook now lists the things to do you have not tried yet, under its topics, so you can see which pages you are still missing.',
-        'Each has a Go there button that walks you all the way to it. Its facts stay closed until you try it.',
-        'The What’s new card keeps only the names of versions 1.282.0 and 1.282.1.'
-      ]
-    },
-    {
-      v: '1.284.0', title: 'Rainbow, halo, sun dog or sun pillar?',
-      lines: [
-        'A new rainbow and halo board stands near the house. Raindrops make a rainbow when the Sun is behind you, but tiny ice crystals in high cloud make a halo right round the Sun, bright sun dogs on either side of it, and tall sun pillars when the Sun is low.',
-        'Each day it has three cards out of twelve, like a ring round the Moon, a patch of colour beside the Sun or beams of light over the street lamps on a freezing night. Say which light in the sky each one is.',
-        'Then watch it grow in a little window of sky. There is a question about lights in the sky each day too, and its facts go in your notebook under Weather and ice.'
-      ]
     }
   ].concat([
+    '1.284.1 Still to find',
+    '1.284.0 Rainbow, halo, sun dog or sun pillar?',
     '1.283.1 Go there from your notebook',
     '1.283.0 Alkali metal, halogen or noble gas?',
     '1.282.1 New tables nearer the house',

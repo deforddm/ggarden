@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Esc and Tab on a computer (v1.286.1)** - the garden's keydown
+  handler (`src/core/input.js`) also leaves alone a key pressed on a
+  button, link or `summary` inside an open panel (`onCard`), the title
+  screen included: the space bar and Enter took a button's own press
+  there, though the garden's actions wait while a panel is open
+  (`UI.anyOpen()` clears them each frame), so a button reached with Tab
+  could not be pressed from the keyboard, nor a notebook page opened. In
+  the garden nothing changes, even when a hidden button kept the focus.
+  Esc calls `GG.UI.escape()`, which presses the `.x` of the panel on top
+  of `openPanels` (or, for the three panels with none, Not now on the
+  question card, Done on the Decoration Box, Hooray! on the rank card),
+  so whatever the tap does is done too; never the title screen. How to
+  play's keyboard line says so. New test `tests22980/keyesc.js`: the title
+  screen, the garden's keys as before, a notebook page heading and a
+  button, Esc on the notebook, a table's card, the menu with Settings on
+  top, a question card and the night sky; all good on this version, and
+  it fails on 1.286.0. What's new keeps only the names of 1.284.0 and
+  1.284.1; their words are in `HISTORY.md`.
 * **10%, 25%, 50% or 75%? (v1.286)** - a percentage board,
   `src/game/percents.js` (`GG.Percents`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `percents`, ids `pc-`), at

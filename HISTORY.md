@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.284 brought, as the game's What's new card said it at the time. From 1.284 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.285 brought, as the game's What's new card said it at the time. From 1.285 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.284.1: Still to find
+
+- Your notebook now lists the things to do you have not tried yet, under its topics, so you can see which pages you are still missing.
+- Each has a Go there button that walks you all the way to it. Its facts stay closed until you try it.
+- The What’s new card keeps only the names of versions 1.282.0 and 1.282.1.
+
+## 1.284.0: Rainbow, halo, sun dog or sun pillar?
+
+- A new rainbow and halo board stands near the house. Raindrops make a rainbow when the Sun is behind you, but tiny ice crystals in high cloud make a halo right round the Sun, bright sun dogs on either side of it, and tall sun pillars when the Sun is low.
+- Each day it has three cards out of twelve, like a ring round the Moon, a patch of colour beside the Sun or beams of light over the street lamps on a freezing night. Say which light in the sky each one is.
+- Then watch it grow in a little window of sky. There is a question about lights in the sky each day too, and its facts go in your notebook under Weather and ice.
 
 ## 1.283.1: Go there from your notebook
 

@@ -203,8 +203,21 @@
         if (tg === 'TEXTAREA' || tg === 'SELECT' || t.isContentEditable) return true;
         return tg === 'INPUT' && !/^(button|submit|reset|checkbox|radio|image)$/i.test(t.type || 'text');
       }
+      /* v1.286.1: a button, link or page heading she has moved to with the
+         Tab key in an open card, menu or the title screen takes its own
+         space bar and Enter (the garden's actions wait while a card is open
+         anyway), and Esc closes the card or menu on top, as its x does */
+      function onCard(e) {
+        var t = e.target;
+        if (!t || !t.closest || !/^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return false;
+        return !!t.closest('.panel:not(.hidden)');
+      }
       window.addEventListener('keydown', function (e) {
-        if (typing(e)) return;
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          if (GG.UI && GG.UI.escape && GG.UI.escape()) e.preventDefault();
+          return;
+        }
+        if (typing(e) || onCard(e)) return;
         self.keys[e.key.toLowerCase()] = true;
         if (e.key.toLowerCase() === 'f') { self._action2Queued = true; e.preventDefault(); }
         if (e.key.toLowerCase() === 'e') { self._action3Queued = true; e.preventDefault(); }

@@ -160,6 +160,22 @@
       var app = $('app');
       if (app) app.classList.toggle('panel-open', this.openPanels.some(function (p) { return p !== 'screen-title'; }));
     },
+    /* v1.286.1: Esc on a computer closes the card or menu on top by
+       pressing its own x (or the button that stands for it), so whatever
+       that button does when tapped is done too. Not the title screen. */
+    escape: function () {
+      var L = this.openPanels, ESC = { 'screen-ask': 'ask-no', 'screen-homedecor': 'hd-done', 'screen-rank': 'rank-ok' };
+      for (var i = L.length - 1; i >= 0; i--) {
+        var p = $(L[i]);
+        if (!p || p.classList.contains('hidden')) continue;
+        if (L[i] === 'screen-title') return false;
+        var b = p.querySelector('header .x') || p.querySelector('.x') || $(ESC[L[i]]);
+        if (!b || b.disabled || b.hidden || b.closest('.hidden')) return false;
+        b.click();
+        return true;
+      }
+      return false;
+    },
     anyOpen: function () {
       return this.openPanels.length > 0 ||
         !$('catch-pop').classList.contains('hidden') ||
