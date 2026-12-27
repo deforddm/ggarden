@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Pluto, Ceres, Eris or Haumea? (v1.322)** - a dwarf planets board,
+  `src/game/dwarfplanets.js` (`GG.DwarfPlanets`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `dwarfplanets`, ids `dw-`), at the 249th table slot (pass 13), north-east
+  of the house at 3020,-1800, about 3,520 px away. Three cards for each world: Pluto (named by an 11-year-old
+  girl; New Horizons flew past in 2015; mountains of water ice), Ceres
+  (spotted by Giuseppe Piazzi in 1801; the first dwarf planet a
+  spacecraft visited, Dawn in 2015; perhaps a quarter water), Eris (found
+  in 2005; 557 Earth years round the Sun; its air falls as snow far from
+  the Sun) and Haumea (a day of 4 hours; the first Kuiper Belt object
+  found with a ring; named after a Hawaiian goddess, its moons after her
+  daughters). The board is four windows, one for each world, and the
+  card's one lights up in gold (Charon goes round Pluto, rocks drift past
+  Ceres, the far Sun twinkles beside Eris and Haumea spins). Eight
+  questions, one a day, and ten facts in the notebook under Space. Facts
+  from NASA Science's pages on each. Test: `tests24420/dwarfplanets.js`
+  (outside the repo).
 * **Your garden in numbers (v1.321.1)** - at the end of the science
   notebook, after the pages (`#nb-numbers`, `GG.Notebook.fillNumbers`):
   her bugs and fish caught, fruit picked, days in the garden, notebook

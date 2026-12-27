@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.321.1';
+  GG.VERSION = '1.322.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.322.0', title: 'Pluto, Ceres, Eris or Haumea?',
+      lines: [
+        'A new table, the dwarf planets board, stands north-east of the house.',
+        'Each day three cards come up, like a world named by an 11-year-old girl, the first dwarf planet a spacecraft visited, a world whose air falls as snow or one that spins round every 4 hours. Say whether each is about Pluto, Ceres, Eris or Haumea.',
+        'Then that world lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.321.1', title: 'Your garden in numbers',
       lines: [
