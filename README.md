@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Sea star, urchin, sea cucumber or brittle star? (v1.296)** - an
+  echinoderm board, `src/game/echinoderms.js` (`GG.Echinoderms`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `echinoderms`, ids `ek-`), at the 223rd table slot (pass 13),
+  south-west of the house at -440,940, about 1,040 px away. Four kinds: a
+  sea star (five arms or more, not a fish at all, tiny tube feet), a sea
+  urchin (like a pincushion, swivelling spines, a shell on the beach), a sea
+  cucumber (soft then stiff, sticky white threads, breathes from behind)
+  and a brittle star (a round middle disc, wriggling arms, an arm left
+  behind). The board draws one of that kind from above (`seastar`,
+  `urchin`, `cucumber`, `brittle`) and picks out its body's five parts in
+  gold (`five`): the sea star's arms, the parts of the sea urchin's shell,
+  rows along the sea cucumber and the tips of the brittle star's arms,
+  with five gold dots below. Eight questions, one a day, and ten facts in
+  the notebook under Kinds of animal. Facts from the Australian Museum and
+  the Western Australian Museum (echinoderms), NOAA's National Ocean
+  Service ("Are starfish really fish?"), the Monterey Bay Aquarium
+  ("Purple sea urchin") and the University of Texas Marine Science
+  Institute ("Slippery characters", "Juggling five jobs from behind").
+  Test: `tests23360/echinoderms.js` (outside the repo).
 * **Three more, just for fun (v1.295.1)** - once today's quiz of the day
   is done, the quiz card (`src/ui/quiz.js`) and the notebook's quiz box
   offer Three more, just for fun: three more of the questions she has

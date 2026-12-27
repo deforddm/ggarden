@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.295.1';
+  GG.VERSION = '1.296.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.296.0', title: 'Sea star, urchin, sea cucumber or brittle star?',
+      lines: [
+        'A new table, the echinoderm board, stands south-west of the house.',
+        'Each day three cards come up, like swivelling spines, sticky white threads or an arm left behind. Say whether each is about a sea star, a sea urchin, a sea cucumber or a brittle star.',
+        'Then one of that kind comes up on the board, with the five parts of its body picked out in gold.'
+      ]
+    },
     {
       v: '1.295.1', title: 'Three more, just for fun',
       lines: [
