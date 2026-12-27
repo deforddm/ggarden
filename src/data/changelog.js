@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.290.0';
+  GG.VERSION = '1.290.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.290.1', title: 'Next thing to do on every card',
+      lines: [
+        'The seventeen oldest tables, from Ice Suncatchers to the Blubber Glove, have a Next thing to do button on their cards now too.',
+        'It shows when that table has nothing more waiting for you just now, and walks you to the nearest thing that does.',
+        'The What’s new card keeps only the names of versions 1.288.0 and 1.288.1.'
+      ]
+    },
     {
       v: '1.290.0', title: 'Cap, gills, stem or mycelium?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like the wheels on a bicycle, the legs on a beetle or the hours in a day. Count, then say where the number goes: in one circle, where they overlap, or outside both.',
         'Then watch that part of the diagram light up. There is a question about Venn diagrams each day too, and its facts go in your notebook under Numbers and data.'
       ]
-    },
-    {
-      v: '1.288.1', title: 'New tables nearer the house',
-      lines: [
-        'The newest tables were starting to stand a long way out. There was still room between the older tables round the house, so the newest ones stand there now.',
-        'The unit of length board is in the Sunny Meadow, just west of the house, and the next few tables will find room nearby too. Every older table stays just where it was.',
-        'The What’s new card keeps only the names of versions 1.286.0 and 1.286.1.'
-      ]
-    },
-    {
-      v: '1.288.0', title: 'mm, cm, m or km?',
-      lines: [
-        'A new unit of length board stands near the house. Millimetres are for very small things, centimetres for small things, metres for big things and kilometres for long distances.',
-        'Each day it has three cards out of twelve, like a ladybird, a new pencil, a big swimming pool or the way to the Moon. Say which unit fits best.',
-        'Then watch that unit light up on a ladder of units. There is a question about units of length each day too, and its facts go in your notebook under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.288.1 New tables nearer the house',
+    '1.288.0 mm, cm, m or km?',
     '1.287.1 The nearest one still to find',
     '1.287.0 No parallel sides, one pair or two?',
     '1.286.1 Esc and Tab on a computer',

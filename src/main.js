@@ -1935,6 +1935,7 @@
     if (++_zoomCheck >= 30) { _zoomCheck = 0; checkScreen(); }
 
     var paused = GG.UI.anyOpen();
+    if (GG.nextGoTop) GG.nextGoTop();   // v1.290.1: Next thing to do on the oldest tables' cards
     /* v1.60.1: toasts held for the What's new card are let go if the card
        has somehow not come up after a little while of play */
     if (GG.UI._hold && !paused && (GG.UI._holdT -= dt) <= 0) GG.UI.releaseToasts();

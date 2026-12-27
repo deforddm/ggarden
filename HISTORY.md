@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.288 brought, as the game's What's new card said it at the time. From 1.288 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.289 brought, as the game's What's new card said it at the time. From 1.289 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.288.1: New tables nearer the house
+
+- The newest tables were starting to stand a long way out. There was still room between the older tables round the house, so the newest ones stand there now.
+- The unit of length board is in the Sunny Meadow, just west of the house, and the next few tables will find room nearby too. Every older table stays just where it was.
+- The What’s new card keeps only the names of versions 1.286.0 and 1.286.1.
+
+## 1.288.0: mm, cm, m or km?
+
+- A new unit of length board stands near the house. Millimetres are for very small things, centimetres for small things, metres for big things and kilometres for long distances.
+- Each day it has three cards out of twelve, like a ladybird, a new pencil, a big swimming pool or the way to the Moon. Say which unit fits best.
+- Then watch that unit light up on a ladder of units. There is a question about units of length each day too, and its facts go in your notebook under Shapes and measures.
 
 ## 1.287.1: The nearest one still to find
 

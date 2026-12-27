@@ -1628,6 +1628,50 @@
     b._k = k;
     b.hidden = !k;
   };
+  /* v1.290.1: the seventeen oldest tables each made their own card before
+     there was a shared one, so they had no Next thing to do button. Now
+     each gets one, after its Back to the garden, the first time its card
+     is on top. It shows once that table has nothing more waiting for her
+     just now (as Things to do today counts it), and a tap closes the card
+     just as its own button does and walks her to the nearest thing still
+     waiting. Only the card on top is looked at, and only while one is open:
+     with no card open this is one look at an empty list each moment */
+  var oldTop = { id: '', T: null, b: null, done: undefined }, oldScr = null;
+  GG.nextGoTop = function () {
+    var L = GG.UI.openPanels, id = L.length ? L[L.length - 1] : '';
+    if (id !== oldTop.id) {
+      oldTop.id = id; oldTop.T = oldTop.b = null; oldTop.done = undefined;
+      if (!id) return;
+      if (!oldScr) {
+        oldScr = {};
+        (GG.STATIONS || []).forEach(function (k) { if (GG[k] && !GG[k]._scr) oldScr['screen-' + k.toLowerCase()] = k; });
+      }
+      var k = oldScr[id], el = k && document.getElementById(id), f = el && el.querySelector('footer'), back = f && f.querySelector('[data-close="' + id + '"]');
+      if (!back) return;
+      var b = f.querySelector('.nextgo');
+      if (!b) {
+        b = document.createElement('button');
+        b.className = 'btn grow nextgo';
+        b.textContent = 'Next thing to do';
+        f.appendChild(b);
+        b.addEventListener('click', function () {
+          var go = b._k;
+          back.click();
+          if (go && GG.Today && GG.Today.goWhenReady) GG.Today.goWhenReady(go);
+        });
+      }
+      b.hidden = true;
+      oldTop.T = GG[k]; oldTop.b = b;
+    }
+    var T = oldTop.T;
+    if (!T) return;
+    var done = !(T.busy && T.busy());
+    if (done === oldTop.done) return;
+    oldTop.done = done;
+    var go = done ? GG.nextTodo(T) : null;
+    oldTop.b._k = go;
+    oldTop.b.hidden = !go;
+  };
   GG.closers = function (screen) {
     var el = document.getElementById(screen);
     return (el || document).querySelectorAll('[data-close="' + screen + '"]');

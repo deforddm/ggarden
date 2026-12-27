@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Next thing to do on every card (v1.290.1)** - the seventeen oldest
+  tables (Ice Suncatchers to the Blubber Glove, each with a card of its
+  own in `index.html`, so not built with `GG.tableBase`) get the Next thing
+  to do button too. `GG.nextGoTop()`, called once a frame from the main
+  loop, looks only at the card on top of `GG.UI.openPanels`: when that is
+  one of these tables' cards it adds the button after Back to the garden
+  the first time, and shows it while the table's `busy()` is false (as
+  Things to do today counts a table done for now), for `GG.nextTodo(T)`,
+  worked out again only when that changes or another card comes on top. A
+  tap clicks the card's own Back to the garden button, so the table closes
+  just as it always has, then walks her there by `GG.Today.goWhenReady`.
+  With no card open it is one look at an empty list. New test
+  `tests23140/nextgoold.js`: all seventeen get the button, shown when done
+  for the nearest waiting table and hidden while busy, a tap that closes
+  the ice card through its own button and walks her there, worked out
+  afresh when reopened elsewhere, hidden with nothing else waiting, kept
+  under a card on top, and the shared tables unchanged; all good on this
+  version, and it fails on 1.290.0. What's new keeps only the names of
+  1.288.0 and 1.288.1; their words are in `HISTORY.md`.
 * **Cap, gills, stem or mycelium? (v1.290)** - a mushroom board,
   `src/game/mushrooms.js` (`GG.Mushrooms`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `mushrooms`, ids
