@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Balanced or unbalanced? (v1.279)** - a force arrow board,
+  `src/game/forcebalance.js` (`GG.ForceBalance`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `forcebalance`, ids `fb-`), at the 206th table slot. Twelve cards, six
+  of each: balanced (a steady cyclist, a boat at rest, a tug of war that
+  nobody wins, a skydiver falling at one speed, a vase on a shelf, a jet
+  flying level at one speed) and unbalanced (a plane racing for take-off,
+  squeezing a bike's brakes, a sliding ice hockey puck, a golf ball blown
+  off course, a parachute opening, a tug of war that one team wins). The
+  board shows a little cart on a track: for balanced, two equal gold
+  arrows push on it from either side and it rolls on steadily, dropping
+  dots at even gaps; for unbalanced, one arrow is bigger and it speeds
+  up, its dots spreading further apart. Eight questions, one a day, and
+  ten facts in the notebook under Forces and magnets. Facts from Oak
+  National Academy ("Balanced and unbalanced forces") and NASA's
+  Beginner's Guide to Aeronautics ("Newton's laws of motion", "Aircraft
+  motion: Newton's first law" and "Falling object with air resistance").
+  Test: `tests22680/forcebalance.js` (outside the repo).
 * **Every card its own name (v1.278.1)** - 20 card names were shared
   by 21 cards at 15 tables (one of each pair, or two of the three sea
   stars, renamed): EarParts.balance (the inner ear, also "Keeping

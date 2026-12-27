@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.278.1';
+  GG.VERSION = '1.279.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.279.0', title: 'Balanced or unbalanced?',
+      lines: [
+        'A new force arrow board stands near the house. When two forces are the same size but push opposite ways, they are balanced: they cancel out, and speed stays the same. When one is bigger, they are unbalanced, and something speeds up, slows down or changes the way it is going.',
+        'Each day it has three cards out of twelve, like a boat floating on a lake, a skydiver falling at one speed, a plane racing for take-off or a parachute opening. Say whether the forces on each are balanced or unbalanced.',
+        'Then watch a little cart: two equal arrows and it rolls on steadily, or one bigger arrow and it speeds up. There is a question about forces each day too, and its facts go in your notebook under Forces and magnets.'
+      ]
+    },
     {
       v: '1.278.1', title: 'Every card its own name',
       lines: [
