@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.323 brought, as the game's What's new card said it at the time. From 1.323 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.324 brought, as the game's What's new card said it at the time. From 1.324 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.323.1: Take a picture
+
+- A new button in the Garden Menu: Take a picture. It keeps what you can see just now, in the garden or in your cottage, as a picture, without the buttons over it.
+- The camera flashes, and the picture has the day written in its corner. It is kept the same way as a copy of your garden: saved, shared or downloaded, whichever this device can do.
+
+## 1.323.0: Normal, reverse or strike-slip fault?
+
+- A new table, the faults board, stands west of the house.
+- Each day three cards come up, like the crack that lifted the Teton Range, the one under Alaska that shook for four and a half minutes in 1964, or the San Andreas Fault, which bends streams. Say whether each is about a normal fault, a reverse fault or a strike-slip fault.
+- Then that kind lights up in gold in one of three windows, and its blocks of rock move: the top side drops, is pushed up, or the two sides slide past each other.
 
 ## 1.322.1: A model solar system for your home
 

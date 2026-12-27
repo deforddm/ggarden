@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker looks for the newest tables (v1.325.1)** - the fog and frost
+  board, the first table on `all` 14, took about 23 ms over its look, more
+  than twice any other table: about 9 ms making `GG.fineRing` (17,400
+  spots sorted as lists of three numbers) and the rest answering about
+  2,700 of its spots. `GG.fineRing` now writes each spot as one number,
+  `(i*i + j*j) * 2^20 + (j + 512) * 1024 + (i + 512)` for a spot `i` and
+  `j` steps of 40 px from the house, and sorts a `Float64Array` of those
+  (the same spots in the same order; the old way is kept for a house off
+  whole pixels or a garden 20,000 px across). And `fine14` is the last of
+  `WARM_JOBS`, worked out only by `GG.warmLate` (`LATE[1]`, `LATE_ONLY`)
+  once `GG.spotAll` is 14: the ring made in a moment of its own, then each
+  spot's ground first and the whole answer after, a few ms at a time after
+  the other tables' quick looks, with the very rules the table's own look
+  uses (`wide` 2). By its turn every spot is answered, so its look takes
+  about 1 ms. Every place is unchanged (spotdump2's hash is the same).
+  What's new keeps only the names of 1.323.0 and 1.323.1 (their lines are
+  in `HISTORY.md`). Test: `tests24560/finewarm.js` (outside the repo).
 * **Fog, dew, frost or rime? (v1.325)** - a fog and frost board,
   `src/game/fogfrost.js` (`GG.FogFrost`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `fogfrost`, ids `dx-`),

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.325.0';
+  GG.VERSION = '1.325.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.325.1', title: 'Quicker looks for the newest tables',
+      lines: [
+        'When you go into the garden, every table works out where it stands, one a moment. The fog and frost board, the first to look by the new rules, took about 23 ms over it, more than twice as long as any other table, long enough to make a picture late.',
+        'The spots it looks at are now worked out a little at a time in moments with time to spare, so its look takes about 1 ms. Every table stands just where it did.'
+      ]
+    },
     {
       v: '1.325.0', title: 'Fog, dew, frost or rime?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like the tallest waterfall in the world, a mist that can be seen more than 20 km away, a river whose name means great water, or three waterfalls side by side. Say whether each is about Angel Falls, Victoria Falls, Iguazu Falls or Niagara Falls.',
         'Then that waterfall lights up in gold in one of four windows, and its water pours.'
       ]
-    },
-    {
-      v: '1.323.1', title: 'Take a picture',
-      lines: [
-        'A new button in the Garden Menu: Take a picture. It keeps what you can see just now, in the garden or in your cottage, as a picture, without the buttons over it.',
-        'The camera flashes, and the picture has the day written in its corner. It is kept the same way as a copy of your garden: saved, shared or downloaded, whichever this device can do.'
-      ]
-    },
-    {
-      v: '1.323.0', title: 'Normal, reverse or strike-slip fault?',
-      lines: [
-        'A new table, the faults board, stands west of the house.',
-        'Each day three cards come up, like the crack that lifted the Teton Range, the one under Alaska that shook for four and a half minutes in 1964, or the San Andreas Fault, which bends streams. Say whether each is about a normal fault, a reverse fault or a strike-slip fault.',
-        'Then that kind lights up in gold in one of three windows, and its blocks of rock move: the top side drops, is pushed up, or the two sides slide past each other.'
-      ]
     }
   ].concat([
+    '1.323.1 Take a picture',
+    '1.323.0 Normal, reverse or strike-slip fault?',
     '1.322.1 A model solar system for your home',
     '1.322.0 Pluto, Ceres, Eris or Haumea?',
     '1.321.1 Your garden in numbers',

@@ -479,7 +479,7 @@
      hundred at a time, so the tables' own looks on later frames find them
      ready. Each answer is the very one a table would have worked out for
      itself. Returns true while there are more to do. */
-  var WARM_JOBS = ['ring', 'outer', 'ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW5b', 'farW5c', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f'];   // (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll); (v1.231.1) and ring and outer first, only for GG.warmLate (LATE[2]); (v1.240.1) and farW5b and farW5c, only for GG.warmLate (LATE[1])
+  var WARM_JOBS = ['ring', 'outer', 'ringW', 'outerW', 'farW', 'farW2', 'farW2b', 'farW3', 'farW4', 'farW5a', 'farW6', 'farW5b', 'farW5c', 'farW7a', 'farW7b', 'farW7c', 'farW7d', 'farW7e', 'farW7f', 'fine14'];   // (v1.325.1) and fine14, see below; (v1.146.0) and farW4, see GG.edgeRing; (v1.219.0) and farW6, see GG.rimRing; (v1.219.1) and the rings of all 7, once a table looks there (GG.spotAll); (v1.231.1) and ring and outer first, only for GG.warmLate (LATE[2]); (v1.240.1) and farW5b and farW5c, only for GG.warmLate (LATE[1])
   /* v1.157.1: and farW5a, the farther ring again with the badlands, the
      desert, the savanna, the tundra and the mountains allowed too, where the
      newest tables (from the weather station on) stand. Those used to work
@@ -561,7 +561,15 @@
      tables after it each worked out 200 to 1,000 of those spots in their
      own looks (up to about 5 ms). The ring round the house is all answered
      by the eighth table's turn, so there is time to spare for them */
-  var LATE = { 1: { farW5b: 1, farW5c: 1, farW7b: 1, farW7c: 1, farW7d: 1 }, 2: { ring: 1, outer: 1 } }, LATE_ONLY = { farW5b: 1, farW5c: 1 };
+  /* v1.325.1: and, last, the fine ring of all 14 (GG.fineRing), once a
+     table looks there (GG.spotAll). The fog and frost board, the first
+     table to look there, made the ring and answered about 2,700 of its
+     spots in its own look, about 23 ms, the slowest look of any table by
+     far (the next was 10 ms). Now the ring is made in a moment of its own
+     and its spots answered a few ms at a time after the quick looks
+     before it, as these others are: by its turn they are all answered.
+     Every answer, and so every place, is the very one it was */
+  var LATE = { 1: { farW5b: 1, farW5c: 1, farW7b: 1, farW7c: 1, farW7d: 1, fine14: 1 }, 2: { ring: 1, outer: 1 } }, LATE_ONLY = { farW5b: 1, farW5c: 1, fine14: 1 };
   GG.warmSpots = function (W, n, ms) { return warmRun(W, n, ms, 0); };
   /* v1.242.1: the older tables' share (which 2) is three times as many
      answers a moment, still stopping once its few ms are up, so the ring
@@ -586,6 +594,30 @@
          place, is the very one it was */
       var near = kind === 'ring' || kind === 'outer', ringy = kind === 'ring' || kind === 'ringW', five2 = kind === 'farW5b' || kind === 'farW5c';
       if (late ? !LATE[late][kind] || (seven && GG.spotAll < 7) || (five2 && GG.spotAll < 5) : near || LATE_ONLY[kind] || (seven && (GG.spotAll < 7 || kind !== 'farW7a'))) { st.job++; st.i = -1; continue; }
+      if (kind === 'fine14') {
+        /* (v1.325.1) the fine ring of all 14: each spot's ground first (a
+           spot on ground no table of all 14 stands on is ruled out at once,
+           a fifth of an answer), then the whole answer, with the very rules
+           the tables' own look uses (those tables look widest, 2) */
+        if (GG.spotAll < 14) { st.job++; st.i = -1; continue; }
+        if (st.ring !== st.job) { if (done > 0) return true; st.ring = st.job; GG.fineRing(); return true; }
+        var RF = GG.fineRing(), LF = KN.fine14 || (KN.fine14 = []), stillF = null, capF = n * 10;
+        if (st.i < 0) st.i = 0;
+        for (; st.i < RF.n; st.i++) {
+          if (LF[st.i] !== undefined) continue;
+          var wF = done * 5 + quick;
+          if (wF >= capF) return true;
+          if (now && wF >= tn) { tn = wF + 40; if (wF && now() - t0 > ms) return true; }
+          var xF = H.x + RF.dx[st.i], yF = H.y + RF.dy[st.i];
+          bv = W.biomeAt(xF, yF);
+          if (!TB_OKB14[bv]) { LF[st.i] = null; quick++; continue; }
+          done++;
+          if (!stillF) stillF = GG.spotStillFn(W, 2, TB_OKB14, TB_UNDER14, TB_LOWOK14);
+          LF[st.i] = stillF(xF, yF, gbv);
+        }
+        st.job++; st.i = -1;
+        continue;
+      }
       var L = KN[kind] || (KN[kind] = []), still = null;
       var five = kind === 'farW5a', six = kind === 'farW6', far = five || six || five2 || seven || kind === 'farW2' || kind === 'farW2b' || kind === 'farW3' || kind === 'farW4', edge = kind === 'farW2' ? 120 : 240;
       /* (v1.142.1) each list's ring of spots and the props it looks at are
@@ -676,16 +708,42 @@
   GG.fineRing = function () {
     var W = GG.World, H = W && W.HOUSE;
     if (_fine && _fine.hx === H.x && _fine.hy === H.y && _fine.w === W.W && _fine.h === W.H) return _fine;
-    var P = [], x, y, d;
-    for (y = 240 + ((H.y - 240) % 40 + 40) % 40; y <= W.H - 240; y += 40) {
-      for (x = 240 + ((H.x - 240) % 40 + 40) % 40; x <= W.W - 240; x += 40) {
+    var P = [], x, y, d, i, dx, dy, x0 = 240 + ((H.x - 240) % 40 + 40) % 40, y0 = 240 + ((H.y - 240) % 40 + 40) % 40;
+    /* v1.325.1: where the house stands on whole pixels (it does), every
+       spot is a whole number of steps of 40 px from the house, i across
+       and j down, and its distance squared is 1,600 times i*i + j*j. The
+       spots are met row by row from the top, each row from the left, which
+       is already the order for spots just as far away; so they are counted
+       out by i*i + j*j (a counting sort, a few tenths of a millisecond),
+       instead of sorting lists of three numbers (about 8 ms the first
+       time): the very same spots in the very same order */
+    if (H.x === Math.round(H.x) && H.y === Math.round(H.y) && W.W < 20000 && W.H < 20000) {
+      var nx = Math.floor((W.W - 240 - x0) / 40) + 1, ny = Math.floor((W.H - 240 - y0) / 40) + 1, cap = Math.max(0, nx * ny);
+      var RR = new Int32Array(cap), II = new Int16Array(cap), JJ = new Int16Array(cap), m = 0, mx = 0, ii, jj, r;
+      for (y = y0; y <= W.H - 240; y += 40) {
+        jj = (y - H.y) / 40;
+        for (x = x0; x <= W.W - 240; x += 40) {
+          ii = (x - H.x) / 40; r = ii * ii + jj * jj;
+          if (r * 1600 >= 90000) { RR[m] = r; II[m] = ii; JJ[m] = jj; m++; if (r > mx) mx = r; }
+        }
+      }
+      var C = new Int32Array(mx + 2);
+      for (i = 0; i < m; i++) C[RR[i] + 1]++;
+      for (r = 1; r <= mx + 1; r++) C[r] += C[r - 1];
+      dx = new Int16Array(m); dy = new Int16Array(m);
+      for (i = 0; i < m; i++) { var q = C[RR[i]]++; dx[q] = II[i] * 40; dy[q] = JJ[i] * 40; }
+      _fine = { hx: H.x, hy: H.y, w: W.W, h: W.H, n: m, dx: dx, dy: dy };
+      return _fine;
+    }
+    for (y = y0; y <= W.H - 240; y += 40) {
+      for (x = x0; x <= W.W - 240; x += 40) {
         d = (x - H.x) * (x - H.x) + (y - H.y) * (y - H.y);
         if (d >= 90000) P.push([d, x - H.x, y - H.y]);
       }
     }
     P.sort(function (a, b) { return (a[0] - b[0]) || (a[2] - b[2]) || (a[1] - b[1]); });
-    var dx = new Int16Array(P.length), dy = new Int16Array(P.length);
-    for (var i = 0; i < P.length; i++) { dx[i] = P[i][1]; dy[i] = P[i][2]; }
+    dx = new Int16Array(P.length); dy = new Int16Array(P.length);
+    for (i = 0; i < P.length; i++) { dx[i] = P[i][1]; dy[i] = P[i][2]; }
     _fine = { hx: H.x, hy: H.y, w: W.W, h: W.H, n: P.length, dx: dx, dy: dy };
     return _fine;
   };
