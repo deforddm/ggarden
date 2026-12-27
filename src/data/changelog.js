@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.317.1';
+  GG.VERSION = '1.318.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.318.0', title: 'Beaver, weaver, caddisfly or termite?',
+      lines: [
+        'A new table, the animal builders board, stands north-west of the house.',
+        'Each day three cards come up, like a dam 1,000 feet long, one nest shared by 400 birds or a little house of pebbles held together with silk. Say whether each is about a beaver, a sociable weaver, a caddisfly or a termite.',
+        'Then that builder lights up in gold in one of four windows, at its work.'
+      ]
+    },
     {
       v: '1.317.1', title: 'Fireflies all together',
       lines: [

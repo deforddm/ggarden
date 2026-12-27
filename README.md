@@ -4764,6 +4764,29 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Beaver, weaver, caddisfly or termite? (v1.318)** - an animal
+  builders board, `src/game/animalbuilders.js` (`GG.AnimalBuilders`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `animalbuilders`, ids `ak-`), at the 245th table slot (pass 13),
+  north-west of the house at -3780,-1780, about 4,180 px away (the room
+  near the house is nearly full). Three cards for each builder: the
+  beaver (dams up to 1,000 feet long; a pond kept too deep to freeze to
+  the bottom; a lodge with two underwater tunnels), the sociable weaver
+  (one nest home to up to 400 birds; nests lived in for over 100 years;
+  a chamber that stayed at 61 degrees F or warmer on a freezing night),
+  the caddisfly (a young one's case of pebbles or twigs; held with silk
+  from glands near its mouth; a grown-up like a moth with hairy wings)
+  and the termite (a mound that breathes once a day, like a lung; air
+  down its outer tunnels and up its middle at night; built of soil and
+  saliva). The board is four windows, each builder at its work, and the
+  card's one lights up in gold (the beaver swims past its lodge, the
+  weavers fly round their nest, the caddisfly's case crawls along the
+  stream bed and air moves through the mound). Eight questions, one a
+  day, and eleven facts in the notebook under Animals. Facts from the
+  National Park Service, the San Diego Zoo Wildlife Alliance, the
+  National Wildlife Federation, the Cornell Lab of Ornithology, the
+  University of Kentucky and Harvard. Test:
+  `tests24260/animalbuilders.js` (outside the repo).
 * **Fireflies all together (v1.317.1)** - in the woods (`forest` and
   `glade`) at night, when it is not raining or snowy, the fireflies of
   `src/render/fx.js` now and then flash all together, in unison, like
