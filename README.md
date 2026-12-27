@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Reflex, baby reflex or on purpose? (v1.294)** - a reflex board,
+  `src/game/reflexes.js` (`GG.Reflexes`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `reflexes`, ids `ry-`), at
+  the 221st table slot (pass 13), west of the house at -880,-140, about
+  890 px away. Three kinds: a reflex (a tap below the knee, too hot to
+  touch, into bright sunshine, dust in your throat), a baby reflex (a tiny
+  tight grip, arms flung out, steps on a table, like a fencer) and
+  something done on purpose (blowing bubbles, a cheeky wink, a goal kick,
+  under the water). The board draws a child in outline with the brain and
+  spinal cord (`figure`), and lights the message's path in gold (`part`):
+  for a reflex, in from the hand to the spinal cord and straight back out,
+  with the brain lit only at the end; for a baby reflex the same on a baby,
+  with a bar of months fading away; for something done on purpose, from the
+  brain down the cord and out to the arm, which waves. Eight questions, one
+  a day, and ten facts in the notebook under Your body. Facts from
+  Cleveland Clinic ("Reflexes", "Blinking"), HealthyChildren.org ("Newborn
+  reflexes"), OpenStax Anatomy and Physiology 2e ("The process of
+  breathing") and the American Lung Association ("Learn about cough").
+  Test: `tests23280/reflexes.js` (outside the repo).
 * **Pick a topic (v1.293.1)** - Things to do today has a menu above its
   list (`#td-topic` in `#td-topicrow`), to show just one of the notebook's
   topics (`GG.Notebook.topicOf`). Its first choice, Every topic, is the

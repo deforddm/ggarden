@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.293.1';
+  GG.VERSION = '1.294.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.294.0', title: 'Reflex, baby reflex or on purpose?',
+      lines: [
+        'A new table, the reflex board, stands west of the house.',
+        'Each day three cards come up, like a tap below the knee, a tiny tight grip or a cheeky wink. Say whether each is a reflex, a baby reflex or something done on purpose.',
+        'Then the message’s path lights up in gold, from the skin to the spinal cord and back, or from the brain out to the arm.'
+      ]
+    },
     {
       v: '1.293.1', title: 'Pick a topic',
       lines: [
