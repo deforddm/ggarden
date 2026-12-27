@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.284.1';
+  GG.VERSION = '1.285.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.285.0', title: 'Beetle, butterfly, fly or bee?',
+      lines: [
+        'A new insect group board stands near the house. Most insects belong to a few big groups: beetles have hard wing cases, butterflies and moths have wings of tiny scales, true flies have only one pair of wings, and bees, wasps and ants mostly have a thin waist.',
+        'Each day it has three cards out of twelve, like a stag beetle, a moth with feathery feelers, a daddy-long-legs or a swarm of winged ants. Say which group each insect belongs to.',
+        'Then watch an insect of that group, with the part that gives it away picked out in gold. There is a question about insect groups each day too, and its facts go in your notebook under Kinds of animal.'
+      ]
+    },
     {
       v: '1.284.1', title: 'Still to find',
       lines: [

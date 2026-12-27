@@ -4764,6 +4764,30 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Beetle, butterfly, fly or bee? (v1.285)** - an insect group board,
+  `src/game/insectorders.js` (`GG.InsectOrders`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `insectorders`, ids
+  `io-`), at the 212th table slot (pass 12), north-west of the house at
+  -700,-1380, about 1,550 px away. Twelve cards, three for each group:
+  beetles (the stag beetle's antlers, hard wing cases over the thin wings,
+  the largest group of insects), butterflies and moths (scale wings,
+  clubbed feelers, feathery feelers and night flying), true flies (the
+  halteres, the daddy-long-legs, the hoverfly) and bees, wasps and ants (a
+  thin waist, wings held together by tiny hooks, the summer swarm of
+  winged queens and males). The board draws an insect of the group from
+  above (`insect()`, which also draws the pictures) and picks out in gold
+  what marks out its group: a beetle's cases swing open, a few of a
+  butterfly's scales, a fly's two halteres, a wasp's waist and wing hooks.
+  Eight questions, one a day, and twelve facts in the notebook under Kinds
+  of animal. Facts from the Amateur Entomologists' Society's fact files
+  (beetles, butterflies and moths, flies, and bees, wasps and ants), the
+  Royal Entomological Society ("True flies") and the Natural History
+  Museum ("When and why do winged ants swarm?"). `GG.tableSpot` now also
+  keeps a new table (from the 213th, `n` 212, on) 140 px clear of each
+  winter nest spot (`GG.Nests.all()`): at its first place, 1280,360, the
+  button at the board's front was the nest's in winter. The tables before
+  keep their places (the spot hash of the older tables is the same). Test:
+  `tests22920/insectorders.js` (outside the repo).
 * **Still to find (v1.284.1)** - once she has a page, the notebook
   (`src/ui/notebook.js`) lists the things to do she has not tried yet in
   `#nb-find`, just after the topics in `#nb-list` (so the topic list itself
