@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.295 brought, as the game's What's new card said it at the time. From 1.295 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.296 brought, as the game's What's new card said it at the time. From 1.296 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.295.1: Three more, just for fun
+
+- Once today’s quiz in your notebook is done, Three more, just for fun asks three more questions you have already got right at the tables.
+- They come from three different tables and topics, and you can keep going as long as you like. They earn no sparkles.
+- The What’s new card keeps only the names of versions 1.293.0 and 1.293.1.
+
+## 1.295.0: Power station, pylons, substation or poles?
+
+- A new table, the power grid board, stands west of the house.
+- Each day three cards come up, like spinning turbines, tall metal towers or a yellow danger sign. Say which part of electricity’s journey to a home each one is: the power station, the pylons, a substation or the poles along the street.
+- Then the line on the board lights up in gold, from the power station to that part of the journey.
 
 ## 1.294.1: A smaller one-file copy
 

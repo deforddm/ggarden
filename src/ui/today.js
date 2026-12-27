@@ -284,6 +284,12 @@
       }
     },
     going: function () { return this._go ? this._go.k : null; },
+    /* v1.297.1: true while Go there (Surprise me, Next thing to do and the
+       notebook's Go there all set off this way) is walking her somewhere
+       out in the garden, and was this frame or the one before, so she
+       hurries along (GG.Player.HURRY). Indoors, or once she has stepped in,
+       it is false at once, before goStep notices and forgets the trip */
+    hurrying: function () { var G = this._go; return !!G && (GG.frameNo | 0) - G.f <= 2; },
     stopGoing: function () { this._go = null; },
     goStep: function () {
       var G = this._go, I = GG.Input, P = GG.Player;

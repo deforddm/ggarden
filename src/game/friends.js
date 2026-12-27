@@ -1403,7 +1403,9 @@
       comp.gait = 0;
       if (d > 1.5) {
         var to = Math.atan2(ty - comp.y, tx - comp.x);
-        var rate = GG.clamp(d * 4.2, 0, 210);
+        /* v1.297.1: and keeps up when she hurries (GG.Player.HURRY), a
+           little faster than she goes, as it always did when she walks */
+        var rate = GG.clamp(d * 4.2, 0, Math.max(210, sp * 1.25));
         var move = Math.min(d, rate * dt);
         comp.x += Math.cos(to) * move;
         comp.y += Math.sin(to) * move;

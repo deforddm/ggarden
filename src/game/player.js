@@ -9,6 +9,13 @@
     dir: 'down', angle: Math.PI / 2,
     walk: 0, speed: 0,
     rad: 11,
+    /* v1.297.1: how much faster she goes while Go there walks her
+       somewhere (GG.Today.hurrying), not on a horse or seeing stars: with
+       the newest tables 2,000 px and more from the house, a trip there
+       takes about two thirds of the time. 252 px a second, 12.6 px in the
+       longest frame (0.05 s), still well under the 22 px across she is,
+       so she can never step through anything solid */
+    HURRY: 1.5,
     swing: 0,          // 0 = net down, counts down while swinging
     SWING_TIME: 0.42,
     caughtFlash: 0,
@@ -34,6 +41,7 @@
       var In = GG.Input;
       var mag = In.mag;
       var maxSpeed = this.stun > 0 ? 92 : 168;
+      if (this.stun <= 0 && GG.Today && GG.Today.hurrying && GG.Today.hurrying() && !(GG.Friends && GG.Friends.riding)) maxSpeed *= this.HURRY;
       var want = mag > 0.02;
       var tx = want ? In.x * maxSpeed * mag : 0;
       var ty = want ? In.y * maxSpeed * mag : 0;

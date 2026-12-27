@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.297.0';
+  GG.VERSION = '1.297.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.297.1', title: 'Quicker trips to far tables',
+      lines: [
+        'When you tap Go there, Next thing to do or Surprise me, you hurry along now, half as fast again as walking, so the tables far from the house are a shorter trip.',
+        'Your friend hurries along with you. Move or tap anywhere to stop, just as before.',
+        'The What’s new card keeps only the names of versions 1.295.0 and 1.295.1.'
+      ]
+    },
     {
       v: '1.297.0', title: 'Quadrant I, II, III or IV?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like swivelling spines, sticky white threads or an arm left behind. Say whether each is about a sea star, a sea urchin, a sea cucumber or a brittle star.',
         'Then one of that kind comes up on the board, with the five parts of its body picked out in gold.'
       ]
-    },
-    {
-      v: '1.295.1', title: 'Three more, just for fun',
-      lines: [
-        'Once today’s quiz in your notebook is done, Three more, just for fun asks three more questions you have already got right at the tables.',
-        'They come from three different tables and topics, and you can keep going as long as you like. They earn no sparkles.',
-        'The What’s new card keeps only the names of versions 1.293.0 and 1.293.1.'
-      ]
-    },
-    {
-      v: '1.295.0', title: 'Power station, pylons, substation or poles?',
-      lines: [
-        'A new table, the power grid board, stands west of the house.',
-        'Each day three cards come up, like spinning turbines, tall metal towers or a yellow danger sign. Say which part of electricity’s journey to a home each one is: the power station, the pylons, a substation or the poles along the street.',
-        'Then the line on the board lights up in gold, from the power station to that part of the journey.'
-      ]
     }
   ].concat([
+    '1.295.1 Three more, just for fun',
+    '1.295.0 Power station, pylons, substation or poles?',
     '1.294.1 A smaller one-file copy',
     '1.294.0 Reflex, baby reflex or on purpose?',
     '1.293.1 Pick a topic',

@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quicker trips to far tables (v1.297.1)** - while Go there walks her
+  somewhere (`GG.Today.guideTo`, which Go there, Surprise me, Next thing
+  to do and the notebook's Go there all use), she hurries:
+  `GG.Player.HURRY` (1.5) times her walking pace, 252 px a second, unless
+  she is on a horse or seeing stars. `GG.Today.hurrying()` is true only
+  while the trip was looked at this frame or the one before, so she slows
+  at once indoors. The newest tables stand 2,000 px and more from the
+  house (the ring round it has no more room), so a trip there takes about
+  two thirds of the time. In the longest frame (0.05 s) she moves 12.6 px,
+  well under the 22 px across she is, so nothing solid can be stepped
+  through. A friend following her keeps up: its pace is capped at
+  1.25 times hers when that is more than its old 210. New test
+  `tests23420/hurry.js`. What's new keeps only the names of 1.295.0 and
+  1.295.1; their words are in `HISTORY.md`.
 * **Quadrant I, II, III or IV? (v1.297)** - a coordinate board,
   `src/game/quadrants.js` (`GG.Quadrants`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `quadrants`, ids `qu-`),
