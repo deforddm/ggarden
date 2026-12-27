@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.313.1';
+  GG.VERSION = '1.314.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.314.0', title: 'Arch, hoodoo, natural bridge or slot canyon?',
+      lines: [
+        'A new table, the red rock board, stands north-east of the house.',
+        'Each day three cards come up, like a park with over 2,000 of them, a tall spire on a freezing night or a canyon where the sun reaches the floor only at midday. Say whether each is about an arch, a hoodoo, a natural bridge or a slot canyon.',
+        'Then that shape lights up in gold in one of four windows onto red rock country.'
+      ]
+    },
     {
       v: '1.313.1', title: 'How to play, with Quiz me',
       lines: [

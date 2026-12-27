@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Arch, hoodoo, natural bridge or slot canyon? (v1.314)** - a red rock
+  board, `src/game/redrocks.js` (`GG.RedRocks`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `redrocks`, ids
+  `rw-`), at the 241st table slot (pass 13), north-east of the house at
+  2520,-1920, about 3,170 px away. Three cards for each shape: the arch
+  (over 2,000 in Arches National Park; Landscape Arch's 306-foot opening;
+  an opening of at least 3 feet to be counted), the hoodoo (the most on
+  Earth at Bryce Canyon; ice wedging on over 170 freezing nights a year;
+  walls, then windows, then spires), the natural bridge (cut by a stream
+  through the wall between its bends; thick when young, like Kachina;
+  thin when old, like Owachomo) and the slot canyon (sunlight on the floor
+  only around midday; flash floods under a clear blue sky; formed along
+  joints). The board is four windows onto red rock country, and the
+  card's shape lights up in gold (the bridge's stream flows); the key uses
+  the short names (Bridge). Eight questions, one a day, and ten facts in
+  the notebook under Landscapes. Facts from the National Park Service
+  (Arches, Bryce Canyon, Natural Bridges). Test: `tests24100/redrocks.js`
+  (outside the repo).
 * **How to play, with Quiz me (v1.313.1)** - How to play's Find things
   out row says that Quiz me, in the science notebook, asks again the
   questions she got right on a page (v1.310.1), a topic (v1.311.1) or her
