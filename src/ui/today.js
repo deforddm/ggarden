@@ -158,6 +158,27 @@
           });
         }
       }
+      /* v1.292.1: Surprise me, beside Back to the garden: a walk to any
+         one of the things still waiting today, picked at random, so she is
+         not always sent to the nearest. Out in the garden, and only when at
+         least two are waiting away from where she stands */
+      var sur = GG.$('td-surprise');
+      if (sur) {
+        var pool = R.filter(function (r) { return r.todo && r.d >= 80; });
+        sur.hidden = pool.length < 2 || !!(GG.debugScene && GG.debugScene() !== 'world');
+        this._pool = pool;
+        if (!sur._bound) {
+          sur._bound = true;
+          sur.addEventListener('click', function () {
+            var L = GG.Today._pool || [];
+            if (!L.length) return;
+            var r = L[Math.floor(Math.random() * L.length) % L.length];
+            if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+            GG.UI.close('screen-today');
+            if (GG.Today.guideTo(r.k)) GG.UI.toast('Surprise! Off to ' + r.name + '. Move or tap anywhere to stop.', 3600);
+          });
+        }
+      }
       GG.UI.open('screen-today');
       var body = document.querySelector('#screen-today .body');
       if (body) body.scrollTop = 0;

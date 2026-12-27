@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.292.0';
+  GG.VERSION = '1.292.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.292.1', title: 'Surprise me',
+      lines: [
+        'Things to do today has a Surprise me button beside Back to the garden.',
+        'Tap it and you walk to one of the things still waiting for you today, picked at random, so it is not always the nearest one.',
+        'The What’s new card keeps only the names of versions 1.290.0 and 1.290.1.'
+      ]
+    },
     {
       v: '1.292.0', title: 'Convex lens, concave lens or flat glass?',
       lines: [
@@ -55,24 +63,10 @@
         'Each day three cards come up. Is each one about the wide, flat blade, a vein, the stalk or a stoma, one of the tiny gaps underneath?',
         'Then that part of the leaf lights up in gold, and there are eight questions to answer, one a day.'
       ]
-    },
-    {
-      v: '1.290.1', title: 'Next thing to do on every card',
-      lines: [
-        'The seventeen oldest tables, from Ice Suncatchers to the Blubber Glove, have a Next thing to do button on their cards now too.',
-        'It shows when that table has nothing more waiting for you just now, and walks you to the nearest thing that does.',
-        'The What’s new card keeps only the names of versions 1.288.0 and 1.288.1.'
-      ]
-    },
-    {
-      v: '1.290.0', title: 'Cap, gills, stem or mycelium?',
-      lines: [
-        'A new mushroom board stands near the house. A mushroom has a cap, gills and a stem, and under the ground is the mycelium, a web of fine threads that is the main body of the fungus.',
-        'Each day it has three cards out of twelve, like a red cap with white spots, a cup at the bottom of a stem or a fairy ring on a lawn. Say which part each one is about.',
-        'Then watch that part light up on the board. There is a question about mushrooms each day too, and its facts go in your notebook under Plants and fungi.'
-      ]
     }
   ].concat([
+    '1.290.1 Next thing to do on every card',
+    '1.290.0 Cap, gills, stem or mycelium?',
     '1.289.1 Next thing to do',
     '1.289.0 Even, multiple of 3, both or neither?',
     '1.288.1 New tables nearer the house',

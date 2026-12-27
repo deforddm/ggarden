@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Surprise me (v1.292.1)** - Things to do today has a second footer
+  button, Surprise me (`#td-surprise`), after Back to the garden. It shows
+  out in the garden when at least two things are still waiting today away
+  from where she stands (80 px or more), and a tap closes the list and
+  walks her to one of them picked at random (`GG.Today._pool`, made each
+  time the list opens), by `GG.Today.guideTo` as each row's Go button does.
+  New test `tests23220/surprise.js`: the button after Back to the garden,
+  shown with things waiting, a different waiting thing for a different
+  roll, a walk all the way there, hidden with only one waiting and in the
+  house, and the list itself unchanged; all good on this version, and it
+  fails on 1.292.0. What's new keeps only the names of 1.290.0 and 1.290.1;
+  their words are in `HISTORY.md`.
 * **Convex lens, concave lens or flat glass? (v1.292)** - a lens board,
   `src/game/lenses.js` (`GG.Lenses`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `lenses`, ids `lz-`), at

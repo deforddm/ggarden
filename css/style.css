@@ -1588,6 +1588,7 @@ ul.tips li{margin-bottom:3px}
 #td-badges{margin:-4px 2px 10px;text-align:left}
 #td-list li.folded{display:none}
 #td-more{display:block;width:100%;margin:0 0 12px}
+#td-surprise[hidden]{display:none}
 /* v1.95: my science notebook */
 #nb-head{font-size:15px;font-weight:700;line-height:1.45;margin:2px 2px 10px}
 #nb-today{display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#eef7ea;border:2px solid #b9d9a8;line-height:1.4}

@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.290 brought, as the game's What's new card said it at the time. From 1.290 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.291 brought, as the game's What's new card said it at the time. From 1.291 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.290.1: Next thing to do on every card
+
+- The seventeen oldest tables, from Ice Suncatchers to the Blubber Glove, have a Next thing to do button on their cards now too.
+- It shows when that table has nothing more waiting for you just now, and walks you to the nearest thing that does.
+- The What’s new card keeps only the names of versions 1.288.0 and 1.288.1.
+
+## 1.290.0: Cap, gills, stem or mycelium?
+
+- A new mushroom board stands near the house. A mushroom has a cap, gills and a stem, and under the ground is the mycelium, a web of fine threads that is the main body of the fungus.
+- Each day it has three cards out of twelve, like a red cap with white spots, a cup at the bottom of a stem or a fairy ring on a lawn. Say which part each one is about.
+- Then watch that part light up on the board. There is a question about mushrooms each day too, and its facts go in your notebook under Plants and fungi.
 
 ## 1.289.1: Next thing to do
 
