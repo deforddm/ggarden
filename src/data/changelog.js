@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.295.0';
+  GG.VERSION = '1.295.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.295.1', title: 'Three more, just for fun',
+      lines: [
+        'Once today’s quiz in your notebook is done, Three more, just for fun asks three more questions you have already got right at the tables.',
+        'They come from three different tables and topics, and you can keep going as long as you like. They earn no sparkles.',
+        'The What’s new card keeps only the names of versions 1.293.0 and 1.293.1.'
+      ]
+    },
     {
       v: '1.295.0', title: 'Power station, pylons, substation or poles?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a tap below the knee, a tiny tight grip or a cheeky wink. Say whether each is a reflex, a baby reflex or something done on purpose.',
         'Then the message’s path lights up in gold, from the skin to the spinal cord and back, or from the brain out to the arm.'
       ]
-    },
-    {
-      v: '1.293.1', title: 'Pick a topic',
-      lines: [
-        'Things to do today has a menu above the list, to show just one topic from your notebook, like Space or Kinds of animal.',
-        'The menu says how many things are waiting in each topic, and Surprise me picks only from the topic you chose.',
-        'The What’s new card keeps only the names of versions 1.291.0 and 1.291.1.'
-      ]
-    },
-    {
-      v: '1.293.0', title: 'Spider, scorpion, harvestman or mite?',
-      lines: [
-        'A new table, the arachnid board, stands south of the house.',
-        'Each day three cards come up, like a slim waist, a sting on the tail or six legs when young. Say whether each is about a spider, a scorpion, a harvestman or a mite.',
-        'Then one of that kind comes up on the board, and the part that marks it out shines gold.'
-      ]
     }
   ].concat([
+    '1.293.1 Pick a topic',
+    '1.293.0 Spider, scorpion, harvestman or mite?',
     '1.292.1 Surprise me',
     '1.292.0 Convex lens, concave lens or flat glass?',
     '1.291.1 Labels that fit',

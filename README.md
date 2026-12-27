@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Three more, just for fun (v1.295.1)** - once today's quiz of the day
+  is done, the quiz card (`src/ui/quiz.js`) and the notebook's quiz box
+  offer Three more, just for fun: three more of the questions she has
+  already got right at the tables (`GG.Quiz.funPool`, never today's
+  three), picked at random (`funPick`) from three different tables and
+  three different notebook topics where it can, and none she had before
+  since the quiz was opened while others are left. They work like the
+  day's three, with why after each answer (`answerFun`), but earn no
+  sparkles and change nothing in the save; she can go on round after
+  round. New test `tests23340/quizfun.js`: nothing more offered with only
+  today's three, today's quiz first, then three more that are none of
+  today's, from different tables and topics, no sparkles and the save
+  untouched, sixty rounds with no question asked twice, and the
+  notebook's button opening straight on three more; all good on this
+  version, and it fails on 1.295.0. What's new keeps only the names of
+  1.293.0 and 1.293.1; their words are in `HISTORY.md`.
 * **Power station, pylons, substation or poles? (v1.295)** - a power grid
   board, `src/game/powergrid.js` (`GG.PowerGrid`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `powergrid`, ids

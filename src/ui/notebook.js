@@ -135,6 +135,12 @@
             qb.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-notebook'); GG.Quiz.open(); });
             qz.appendChild(qb);
           }
+          /* v1.295.1: once today's quiz is done, three more just for fun */
+          if (QS.done && GG.Quiz.canFun && GG.Quiz.canFun()) {
+            var fb = GG.el('button', 'btn', 'Three more, just for fun');
+            fb.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-notebook'); GG.Quiz.open(true); });
+            qz.appendChild(fb);
+          }
         }
       }
       var T = this.today(P);

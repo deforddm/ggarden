@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.293 brought, as the game's What's new card said it at the time. From 1.293 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.294 brought, as the game's What's new card said it at the time. From 1.294 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.293.1: Pick a topic
+
+- Things to do today has a menu above the list, to show just one topic from your notebook, like Space or Kinds of animal.
+- The menu says how many things are waiting in each topic, and Surprise me picks only from the topic you chose.
+- The What’s new card keeps only the names of versions 1.291.0 and 1.291.1.
+
+## 1.293.0: Spider, scorpion, harvestman or mite?
+
+- A new table, the arachnid board, stands south of the house.
+- Each day three cards come up, like a slim waist, a sting on the tail or six legs when young. Say whether each is about a spider, a scorpion, a harvestman or a mite.
+- Then one of that kind comes up on the board, and the part that marks it out shines gold.
 
 ## 1.292.1: Surprise me
 
