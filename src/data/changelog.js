@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.307.1';
+  GG.VERSION = '1.308.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.308.0', title: 'Nile, Amazon, Yangtze or Mississippi?',
+      lines: [
+        'A new table, the great rivers board, stands west of the house.',
+        'Each day three cards come up, like two rivers of different colours meeting, a pink river dolphin or birds flying along a river on their way south. Say whether each is about the Nile, the Amazon, the Yangtze or the Mississippi.',
+        'Then that river lights up in gold on a map of the world.'
+      ]
+    },
     {
       v: '1.307.1', title: 'Another fact',
       lines: [

@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Nile, Amazon, Yangtze or Mississippi? (v1.308)** - a great rivers
+  board, `src/game/bigrivers.js` (`GG.BigRivers`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `bigrivers`,
+  ids `wr-`), at the 235th table slot (pass 13), west of the house at
+  -2620,1080, about 2,830 px away. Three cards for each river: the Nile
+  (the White and Blue Niles meeting at Khartoum, the flower of lights
+  seen from space at night, the world's longest river), the Amazon (the
+  Meeting of the Waters near Manaus, a dozen Niagaras, the pink boto),
+  the Yangtze (the Three Gorges Dam, its mouth near Shanghai, the smiling
+  finless porpoise) and the Mississippi (only 6 to 9 m wide at Lake
+  Itasca, a watershed of 31 states, the flyway for six in ten North
+  American birds). The board is a map of the world (128 W to 128 E, 52 N
+  to 36 S) with the four rivers in blue, and the card's river lights up
+  in gold. Eight questions, one a day, and ten facts in the notebook under
+  Rivers and oceans. Facts from NASA's Earth Observatory and Scientific
+  Visualization Studio, WWF, the USGS and the National Park Service.
+  Test: `tests23840/bigrivers.js` (outside the repo).
 * **Another fact (v1.307.1)** - in the science notebook, under A fact to
   remember today, an Another fact button (`.nbmore`) shows another fact
   from the pages she has found (`GG.Notebook.facts`), from a shuffled
