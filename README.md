@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Permian, Triassic, Jurassic or Cretaceous? (v1.306)** - a dinosaur
+  timeline, `src/game/dinotimes.js` (`GG.DinoTimes`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `dinotimes`, ids `jm-`), at the 233rd table slot (pass 13), north-east
+  of the house at 1040,-1800, about 2,080 px away. Three cards for each
+  period: the Permian (Dimetrodon's sail, the first conifers, the Great
+  Dying), the Triassic (early mammal relatives, the first small
+  dinosaurs, the first pterosaurs), the Jurassic (Stegosaurus,
+  Archaeopteryx, Pangaea splitting into Laurasia and Gondwana) and the
+  Cretaceous (T. rex, Triceratops, the asteroid off Mexico). The board is
+  a timeline from 299 to 66 million years ago in four bands drawn to
+  scale, with a small animal of each period over its band; the card's
+  band lights up in gold, with its animal bigger above it. Eight
+  questions, one a day, and ten facts in the notebook under Rocks and the
+  Earth. Facts from the Natural History Museum, London (its Triassic,
+  Jurassic and Cretaceous pages and its Dino Directory), the University
+  of California Museum of Paleontology (the Permian) and the Harvard
+  Museum of Natural History (Dimetrodon). Test:
+  `tests23760/dinotimes.js` (outside the repo).
 * **Your favourites, marked (v1.305.1)** - after the notebook's gold ✦,
   the map's gold rings and the star on every card: in Things to do today
   a favourite's row has a gold ✦ after its name (`#td-list .tdfav`), and

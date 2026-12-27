@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.305.1';
+  GG.VERSION = '1.306.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.306.0', title: 'Permian, Triassic, Jurassic or Cretaceous?',
+      lines: [
+        'A new table, the dinosaur timeline, stands north-east of the house.',
+        'Each day three cards come up, like Stegosaurus with its plates, the very first little dinosaurs or Triceratops with its three horns. Say whether each is about the Permian, the Triassic, the Jurassic or the Cretaceous.',
+        'Then that period lights up in gold on the timeline, with its animal above it.'
+      ]
+    },
     {
       v: '1.305.1', title: 'Your favourites, marked',
       lines: [
