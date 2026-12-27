@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.279.0';
+  GG.VERSION = '1.279.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.279.1', title: 'A tidier notebook, part six',
+      lines: [
+        'Shapes and numbers had 22 pages in your science notebook, as many as any topic. Now it is two.',
+        'Shapes and measures has the 12 pages about shapes, angles, measuring, time and maps. Numbers and data, just after it, has the 10 about numbers, fractions, charts, chances and averages.',
+        'The What’s new card keeps only the names of versions 1.277.0 and 1.277.1.'
+      ]
+    },
     {
       v: '1.279.0', title: 'Balanced or unbalanced?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a kettle boiling, a sweltering day, ice on a pond or an old light bulb’s glow. Each gives a bare number. Work out which scale it must be on.',
         'Then watch that scale’s thermometer fill up to the reading, with its own numbers for freezing and boiling. There is a question about temperature each day too, and its facts go in your notebook under Weather and ice.'
       ]
-    },
-    {
-      v: '1.277.1', title: 'Card names that make you think',
-      lines: [
-        'On 40 cards at 26 boards, the card’s name was the very words of the clue beside its answer on the key, like ‘The warmest ocean’ next to ‘Indian: The warmest ocean’. You could match them without reading the card.',
-        'Each of those cards now has a name of its own, like ‘Warmest of all’ or ‘Ancestors had legs’. The questions and answers are just the same.',
-        'The What’s new card keeps only the names of versions 1.275.0 and 1.275.1.'
-      ]
-    },
-    {
-      v: '1.277.0', title: 'Chlorophyll, carotenoid or anthocyanin?',
-      lines: [
-        'A new leaf colour board stands near the house. A leaf’s colours come from pigments: green chlorophyll catches sunlight all summer, yellow and orange carotenoids hide under it all year, and red anthocyanins are mostly made in autumn.',
-        'Each day it has three cards out of twelve, like a pine tree’s needles in winter, a quaking aspen, a witch hazel bush or a red maple. Say which pigment each one is about.',
-        'Then watch the big leaf on the board: the sun pours light into it, its green fades to show the yellow underneath, or red spreads through it on a cool night. There is a question about leaf colours each day too, and its facts go in your notebook under Plants and fungi.'
-      ]
     }
   ].concat([
+    '1.277.1 Card names that make you think',
+    '1.277.0 Chlorophyll, carotenoid or anthocyanin?',
     '1.276.1 A tidier notebook, part five',
     '1.276.0 Rock, water, air or life?',
     '1.275.1 Little slips put right',

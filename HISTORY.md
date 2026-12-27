@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.277 brought, as the game's What's new card said it at the time. From 1.277 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.278 brought, as the game's What's new card said it at the time. From 1.278 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.277.1: Card names that make you think
+
+- On 40 cards at 26 boards, the card’s name was the very words of the clue beside its answer on the key, like ‘The warmest ocean’ next to ‘Indian: The warmest ocean’. You could match them without reading the card.
+- Each of those cards now has a name of its own, like ‘Warmest of all’ or ‘Ancestors had legs’. The questions and answers are just the same.
+- The What’s new card keeps only the names of versions 1.275.0 and 1.275.1.
+
+## 1.277.0: Chlorophyll, carotenoid or anthocyanin?
+
+- A new leaf colour board stands near the house. A leaf’s colours come from pigments: green chlorophyll catches sunlight all summer, yellow and orange carotenoids hide under it all year, and red anthocyanins are mostly made in autumn.
+- Each day it has three cards out of twelve, like a pine tree’s needles in winter, a quaking aspen, a witch hazel bush or a red maple. Say which pigment each one is about.
+- Then watch the big leaf on the board: the sun pours light into it, its green fades to show the yellow underneath, or red spreads through it on a cool night. There is a question about leaf colours each day too, and its facts go in your notebook under Plants and fungi.
 
 ## 1.276.1: A tidier notebook, part five
 

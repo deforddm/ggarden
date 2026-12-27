@@ -41,7 +41,11 @@
     /* v1.229.1: and the four boards of shapes and lines, which had been
        put with the forces, are a topic of their own, with room for more
        about numbers */
-    ['Shapes and numbers', ['Triangles', 'Angles', 'Solids', 'LinePairs', 'Fractions', 'Measures', 'Transforms', 'Polygons', 'Areas', 'Charts', 'Chances', 'Primes', 'Integers', 'PlaceValue', 'Patterns', 'Averages', 'Decimals', 'Circles', 'ShapeParts', 'TimeUnits', 'MapParts', 'RomanNumerals']],
+    ['Shapes and measures', ['Triangles', 'Angles', 'Solids', 'LinePairs', 'Measures', 'Transforms', 'Polygons', 'Areas', 'Circles', 'ShapeParts', 'TimeUnits', 'MapParts']],
+    /* v1.279.1: Shapes and numbers had 22 pages, as many as any topic, so
+       the boards about numbers, charts and chances are a topic of their
+       own, just after the shapes and measures */
+    ['Numbers and data', ['Fractions', 'Charts', 'Chances', 'Primes', 'Integers', 'PlaceValue', 'Patterns', 'Averages', 'Decimals', 'RomanNumerals']],
     ['Light and sound', ['Prism', 'Band', 'Tele', 'Torch', 'Mirror', 'Puppet', 'Loudness', 'LightSource', 'Orchestra', 'LightPaths', 'SoundMedia', 'MirrorKinds', 'Spectrum']],
     ['Electricity', ['Balloon', 'Bulb', 'Circuits', 'Symbols', 'Brightness', 'Appliances', 'Renew', 'Energy', 'SeriesParallel']],
     /* v1.188.1: Earth and space had 25 pages, far more than any other

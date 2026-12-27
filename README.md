@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A tidier notebook, part six (v1.279.1)** - the notebook's Shapes
+  and numbers topic had 22 pages, as many as any topic (with Rocks and
+  the land), so it is two (`TOPICS`, notebook.js): Shapes and measures
+  (Triangles, Angles, Solids, LinePairs, Measures, Transforms, Polygons,
+  Areas, Circles, ShapeParts, TimeUnits, MapParts) and, just after it,
+  Numbers and data (Fractions, Charts, Chances, Primes, Integers,
+  PlaceValue, Patterns, Averages, Decimals, RomanNumerals), each in the
+  order the tables came. The notebook's own topic test
+  (`tests19221/topics.js`, 14 topics) and those 22 tables' tests accept
+  either name. New test `tests22700/numtopic.js`: all good on this
+  version, and it finds the old topic on 1.279.0. What's new keeps only
+  the names of 1.277.0 and 1.277.1; their words are in `HISTORY.md`.
 * **Balanced or unbalanced? (v1.279)** - a force arrow board,
   `src/game/forcebalance.js` (`GG.ForceBalance`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen
