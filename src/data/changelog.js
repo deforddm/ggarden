@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.285.0';
+  GG.VERSION = '1.285.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.285.1', title: 'Find a page in your notebook',
+      lines: [
+        'Your notebook has a box at the top now. Type a word, or just the start of one, and only the pages with it in their name or their facts show. A few pages found open by themselves.',
+        'The things to do still to find show too, if the word is in their name.',
+        'On a computer keyboard, e, f and the space bar now type into your name, a friend’s name, a tank’s name and the notebook’s box, instead of the game taking them.',
+        'The What’s new card keeps only the names of versions 1.283.0 and 1.283.1.'
+      ]
+    },
     {
       v: '1.285.0', title: 'Beetle, butterfly, fly or bee?',
       lines: [
@@ -56,24 +65,10 @@
         'Each day it has three cards out of twelve, like a ring round the Moon, a patch of colour beside the Sun or beams of light over the street lamps on a freezing night. Say which light in the sky each one is.',
         'Then watch it grow in a little window of sky. There is a question about lights in the sky each day too, and its facts go in your notebook under Weather and ice.'
       ]
-    },
-    {
-      v: '1.283.1', title: 'Go there from your notebook',
-      lines: [
-        'Each page of your notebook now has a Go there button under its facts. Tap it and you walk all the way back to that thing to do, so it is easy to find a favourite table again.',
-        'The buttons show when you open the notebook out in the garden, as on this card. You can take over at any moment by walking or tapping.',
-        'The What’s new card keeps only the names of versions 1.281.0 and 1.281.1.'
-      ]
-    },
-    {
-      v: '1.283.0', title: 'Alkali metal, halogen or noble gas?',
-      lines: [
-        'A new element family board stands near the house. Elements in the same column of the periodic table behave alike: the alkali metals are soft and react with water, the halogens are coloured and very reactive, and the noble gases hardly ever react.',
-        'Each day it has three cards out of twelve, like a metal soft enough to cut with a knife, a swimming pool, a purple vapour or balloons that float up. Say which family each element belongs to.',
-        'Then watch that family light up in the periodic table. There is a question about the families of elements each day too, and its facts go in your notebook under Materials.'
-      ]
     }
   ].concat([
+    '1.283.1 Go there from your notebook',
+    '1.283.0 Alkali metal, halogen or noble gas?',
     '1.282.1 New tables nearer the house',
     '1.282.0 Cube, prism, pyramid or cylinder?',
     '1.281.1 A tidier notebook, part seven',

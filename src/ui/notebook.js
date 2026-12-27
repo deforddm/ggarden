@@ -69,6 +69,11 @@
   var COUNTS = ['days', 'n', 'rounds', 'walks', 'races', 'dips', 'jars'];
   /* lines that tell her how to try it at home, not facts */
   var TRY = /^(Try it|Try this|Only use|Ask a grown-up|Ask an adult)/;
+  /* v1.285.1: words for the find box, in small letters, with curly
+     apostrophes made straight */
+  function fold(t) {
+    return String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  }
 
   function factsOf(k) { var F = GG[FACTS[k]]; return Array.isArray(F) ? F : []; }
 
@@ -121,7 +126,7 @@
       if (qz) {
         while (qz.firstChild) qz.removeChild(qz.firstChild);
         var QS = GG.Quiz ? GG.Quiz.status() : null;
-        qz.hidden = !QS;
+        qz.hidden = !QS; this._qzOn = !!QS;
         if (QS) {
           qz.appendChild(GG.el('b', '', 'Quiz of the day'));
           qz.appendChild(GG.el('span', 'line', QS.text));
@@ -135,7 +140,7 @@
       var T = this.today(P);
       if (tf) {
         while (tf.firstChild) tf.removeChild(tf.firstChild);
-        tf.hidden = !T;
+        tf.hidden = !T; this._tfOn = !!T;
         if (T) {
           tf.appendChild(GG.el('b', '', 'A fact to remember today'));
           tf.appendChild(GG.el('span', 'fact', T.fact));
@@ -150,8 +155,8 @@
         var D = this._dets || [];
         for (var i = 0; i < D.length; i++) if (D[i].open) D[i].open = false;
       } else if (ul) {
-        var dets = this._dets = [];
-        this._key = key;
+        var dets = this._dets = [], refs = this._refs = [], tops = this._tops = [], rows = this._rows = [];
+        this._key = key; this._fill2 = null;
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         this.groups(P).forEach(function (g) {
          var gl = GG.el('li', 'topic'), hd = GG.el('div', 'topic-head'), pl = GG.el('ul', 'pages');
@@ -160,6 +165,7 @@
          gl.appendChild(hd);
          gl.appendChild(pl);
          ul.appendChild(gl);
+         tops.push(gl);
          g.pages.forEach(function (p) {
           var li = GG.el('li', 'page'), det = GG.el('details'), sm = GG.el('summary');
           dets.push(det);
@@ -178,6 +184,9 @@
           sm.addEventListener('click', fill);
           det.addEventListener('toggle', fill);
           det.appendChild(ol);
+          /* v1.285.1: the words the find box looks through: the page's name
+             and all its facts */
+          refs.push({ li: li, det: det, fill: fill, hay: fold(p.name + ' ' + F.join(' ')) });
           /* v1.283.1: and a Go there button under the facts, which walks
              her back to that thing to do (only out in the garden) */
           var S = GG[p.k];
@@ -207,11 +216,14 @@
         if (fd) {
           while (fd.firstChild) fd.removeChild(fd.firstChild);
           fd.hidden = !(left.length && P.length);
+          this._fdOn = !fd.hidden;
         }
         if (fd && left.length && P.length) {
           var hd2 = GG.el('div', 'topic-head'), box2 = GG.el('div', 'findbox'), det2 = GG.el('details'), sm2 = GG.el('summary');
           hd2.appendChild(GG.el('b', '', 'Still to find'));
-          hd2.appendChild(GG.el('span', 'count', left.length + (left.length === 1 ? ' page' : ' pages')));
+          var c2 = GG.el('span', 'count', left.length + (left.length === 1 ? ' page' : ' pages'));
+          hd2.appendChild(c2);
+          this._c2 = c2; this._n2 = left.length; this._det2 = det2;
           fd.appendChild(hd2);
           dets.push(det2);
           sm2.appendChild(GG.el('b', '', 'The things to do you have not tried yet'));
@@ -235,14 +247,30 @@
                 row.appendChild(go2);
               }
               ol2.appendChild(row);
+              rows.push({ li: row, hay: fold(nameOf(k) + ' ' + topicOf(k)) });
             });
           };
+          this._fill2 = fill2;
           sm2.addEventListener('click', fill2);
           det2.addEventListener('toggle', fill2);
           det2.appendChild(ol2);
           box2.appendChild(det2); fd.appendChild(box2);
         }
       }
+      /* v1.285.1: the find box, once she has a few pages; it starts empty
+         each time the notebook opens */
+      var sb = GG.$('nb-search'), qi = GG.$('nb-q');
+      if (qi && !this._qBound) {
+        this._qBound = true;
+        var self = this;
+        qi.addEventListener('input', function () { self.find(qi.value); });
+        qi.addEventListener('search', function () { self.find(qi.value); });
+        /* Enter puts the phone keyboard away */
+        qi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); qi.blur(); } });
+      }
+      if (sb) sb.hidden = P.length < 3;
+      if (qi) qi.value = '';
+      this.find('');
       /* v1.283.1: the Go there buttons show only out in the garden */
       var out = !(GG.debugScene && GG.debugScene() === 'world'), fd0 = GG.$('nb-find');
       if (ul) ul.classList.toggle('nogo', out);
@@ -250,6 +278,37 @@
       GG.UI.open('screen-notebook');
       var scr = GG.$('screen-notebook'), body = scr && scr.querySelector('.body');
       if (body) body.scrollTop = 0;
+    },
+    /* v1.285.1: find the pages with every word she types in their name or
+       facts (part of a word will do: volc finds volcanoes), and the things
+       still to find with them in their name. The rest hide, with the quiz
+       and the fact of the day, so what she finds is just under the box; a
+       few pages found open by themselves. An empty box shows everything. */
+    find: function (q) {
+      var W = fold(q).split(/\s+/).filter(Boolean), on = W.length > 0, i;
+      function has(h) { for (var j = 0; j < W.length; j++) if (h.indexOf(W[j]) < 0) return false; return true; }
+      var R = this._refs || [], got = [];
+      for (i = 0; i < R.length; i++) {
+        var m = !on || has(R[i].hay);
+        R[i].li.hidden = !m;
+        if (on && m) got.push(R[i]);
+      }
+      (this._tops || []).forEach(function (t) { t.hidden = on && !t.querySelector('li.page:not([hidden])'); });
+      for (i = 0; i < got.length && got.length <= 3; i++) { got[i].fill(); got[i].det.open = true; }
+      if (!on) for (i = 0; i < R.length; i++) R[i].det.open = false;
+      var fd = GG.$('nb-find'), n2 = 0;
+      if (fd && this._fill2) {
+        if (on) this._fill2();
+        (this._rows || []).forEach(function (r) { var m2 = !on || has(r.hay); r.li.hidden = !m2; if (m2) n2++; });
+        fd.hidden = !this._fdOn || (on && !n2);
+        if (this._det2) this._det2.open = on && n2 > 0;
+        if (this._c2) { var n = on ? n2 : this._n2; this._c2.textContent = n + (n === 1 ? ' page' : ' pages'); }
+      }
+      var qz = GG.$('nb-quiz'), tf = GG.$('nb-today'), no = GG.$('nb-none');
+      if (qz) qz.hidden = on || !this._qzOn;
+      if (tf) tf.hidden = on || !this._tfOn;
+      if (no) no.hidden = !on || got.length + (on ? n2 : 0) > 0;
+      return got.length + n2;
     },
     /* v1.97.1: a little note when a new page is added, and once when the
        quiz of the day first opens, so she knows to look. The pages she

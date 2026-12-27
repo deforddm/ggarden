@@ -4764,6 +4764,31 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Find a page in your notebook (v1.285.1)** - with 213 pages, the
+  notebook (`src/ui/notebook.js`) has a find box, `#nb-search` with the
+  search input `#nb-q`, just under its heading once she has three pages.
+  Each page keeps its name and facts as one string in small letters, with
+  curly apostrophes made straight (`fold`), and
+  `Notebook.find(q)` shows only the pages that hold every word typed (part
+  of a word will do), hides topics left empty, and opens the pages found
+  when there are three or fewer. The things still to find (`#nb-find`) are
+  found by name and topic, their list opened and their count set to the
+  rows found. The quiz and the fact of the day hide while she looks, so
+  what she finds is just under the box; a word on no page shows `#nb-none`.
+  The box is emptied each time the notebook opens, and Enter puts the phone
+  keyboard away. Typing on a keyboard found a real slip: the garden's own
+  keydown handler (`src/core/input.js`) took e, f, the space bar, Enter
+  and the arrows on every key press, even in a text box, so on a computer
+  the name boxes (her own, a friend's, a tank's) could not take those
+  keys (typing "Fe Mae" in the friend's name box of the live game gave
+  "Ma"). Keys pressed in a text box, a select or a slider are now left to
+  it, and do not walk her. New test `tests22940/nbfind.js`: the box and
+  where it sits, part words, words found only in facts, capitals, two
+  words, apostrophes, things still to find, the note when nothing is
+  found, clearing, a new open, Enter, keys in the three boxes and on a
+  slider, and keys out in the garden working as before; all good on this
+  version, and it fails on 1.285.0. What's new keeps only the names of
+  1.283.0 and 1.283.1; their words are in `HISTORY.md`.
 * **Beetle, butterfly, fly or bee? (v1.285)** - an insect group board,
   `src/game/insectorders.js` (`GG.InsectOrders`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `insectorders`, ids

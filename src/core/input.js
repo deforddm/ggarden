@@ -193,7 +193,18 @@
         action3El.addEventListener('mouseleave', rel3);
       }
 
+      /* v1.285.1: a key pressed while she types in a box (her name, a
+         friend's name, a tank's name, the notebook's find box) or moves a
+         slider is that box's own: it no longer walks her, and the game no
+         longer swallows it, so e, f and spaces can be typed on a keyboard */
+      function typing(e) {
+        var t = e.target, tg = t && t.tagName;
+        if (!tg) return false;
+        if (tg === 'TEXTAREA' || tg === 'SELECT' || t.isContentEditable) return true;
+        return tg === 'INPUT' && !/^(button|submit|reset|checkbox|radio|image)$/i.test(t.type || 'text');
+      }
       window.addEventListener('keydown', function (e) {
+        if (typing(e)) return;
         self.keys[e.key.toLowerCase()] = true;
         if (e.key.toLowerCase() === 'f') { self._action2Queued = true; e.preventDefault(); }
         if (e.key.toLowerCase() === 'e') { self._action3Queued = true; e.preventDefault(); }
