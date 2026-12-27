@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Still to find (v1.284.1)** - once she has a page, the notebook
+  (`src/ui/notebook.js`) lists the things to do she has not tried yet in
+  `#nb-find`, just after the topics in `#nb-list` (so the topic list itself
+  is as it was): a Still to find heading with the count, and a shut
+  `details` whose rows are made the first time it opens, sorted by topic in
+  the notebook's order and then in the order they came to the garden. Each
+  row has the name, its topic and a Go there button (`.nbgo`, the same
+  `GG.Today.goWhenReady` walk as the pages' own), hidden when she is not
+  out in the garden. Their facts stay closed until she tries them. New
+  test `tests22900/tofind.js`: the list and its count, its order, a tap
+  that walks her all the way to the newest table, the table leaving the
+  list once tried, hidden in the house and with every page tried; all
+  good on this version, and it fails on 1.284.0. What's new keeps only the
+  names of 1.282.0 and 1.282.1; their words are in `HISTORY.md`.
 * **Rainbow, halo, sun dog or sun pillar? (v1.284)** - a rainbow and halo
   board, `src/game/skyoptics.js` (`GG.SkyOptics`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `skyoptics`,

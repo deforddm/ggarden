@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.284.0';
+  GG.VERSION = '1.284.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.284.1', title: 'Still to find',
+      lines: [
+        'Your notebook now lists the things to do you have not tried yet, under its topics, so you can see which pages you are still missing.',
+        'Each has a Go there button that walks you all the way to it. Its facts stay closed until you try it.',
+        'The What’s new card keeps only the names of versions 1.282.0 and 1.282.1.'
+      ]
+    },
     {
       v: '1.284.0', title: 'Rainbow, halo, sun dog or sun pillar?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like a metal soft enough to cut with a knife, a swimming pool, a purple vapour or balloons that float up. Say which family each element belongs to.',
         'Then watch that family light up in the periodic table. There is a question about the families of elements each day too, and its facts go in your notebook under Materials.'
       ]
-    },
-    {
-      v: '1.282.1', title: 'New tables nearer the house',
-      lines: [
-        'The rings round the house were nearly full, so the next new tables would have stood a long walk away.',
-        'Now the newest tables may stand a little closer to the ones beside them, and still each has its own front for you to stand at. The net board stands in the Flower Garden, much nearer the house, and the next new ones will be near too.',
-        'Every older table stays just where it was. The What’s new card keeps only the names of versions 1.280.0 and 1.280.1.'
-      ]
-    },
-    {
-      v: '1.282.0', title: 'Cube, prism, pyramid or cylinder?',
-      lines: [
-        'A new net board stands near the house. A net is a flat pattern that folds up into a solid shape, like six squares that make a cube, or a rectangle and two circles that make a cylinder.',
-        'Each day it has three cards out of twelve, like six squares in a staircase, a square with a triangle on each side, or a paint tin’s label peeled off. Say which solid each one folds up into.',
-        'Then watch the board fold that net up, face by face. There is a question about nets each day too, and its facts go in your notebook under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.282.1 New tables nearer the house',
+    '1.282.0 Cube, prism, pyramid or cylinder?',
     '1.281.1 A tidier notebook, part seven',
     '1.281.0 Crest, trough, wavelength or amplitude?',
     '1.280.1 Quicker moon and machine cards',

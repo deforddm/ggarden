@@ -195,9 +195,58 @@
           pl.appendChild(li);
          });
         });
+        /* v1.284.1: and last, the things to do she has not tried yet, by
+           topic, each with a Go there button, so she can find the ones she
+           has missed (their facts stay closed until she tries them) */
+        var tried = {}, left = [];
+        P.forEach(function (p) { tried[p.k] = 1; });
+        var tn = TOPICS.map(function (t) { return t[0]; }).concat([OTHER]);
+        (GG.STATIONS || []).forEach(function (k) { if (!tried[k] && nameOf(k) && factsOf(k).length) left.push(k); });
+        left.sort(function (a, b) { return (tn.indexOf(topicOf(a)) - tn.indexOf(topicOf(b))) || (GG.STATIONS.indexOf(a) - GG.STATIONS.indexOf(b)); });
+        var fd = GG.$('nb-find');
+        if (fd) {
+          while (fd.firstChild) fd.removeChild(fd.firstChild);
+          fd.hidden = !(left.length && P.length);
+        }
+        if (fd && left.length && P.length) {
+          var hd2 = GG.el('div', 'topic-head'), box2 = GG.el('div', 'findbox'), det2 = GG.el('details'), sm2 = GG.el('summary');
+          hd2.appendChild(GG.el('b', '', 'Still to find'));
+          hd2.appendChild(GG.el('span', 'count', left.length + (left.length === 1 ? ' page' : ' pages')));
+          fd.appendChild(hd2);
+          dets.push(det2);
+          sm2.appendChild(GG.el('b', '', 'The things to do you have not tried yet'));
+          det2.appendChild(sm2);
+          var ol2 = GG.el('ul', 'tofind-list');
+          var fill2 = function () {
+            if (ol2.firstChild) return;
+            left.forEach(function (k) {
+              var row = GG.el('li'), wh = GG.el('span', 'what'), S2 = GG[k];
+              wh.appendChild(GG.el('b', '', cap(nameOf(k))));
+              wh.appendChild(GG.el('span', 'tp', topicOf(k)));
+              row.appendChild(wh);
+              if (S2 && typeof S2.front === 'function' && typeof S2.spotReady === 'function' && GG.Today && GG.Today.goWhenReady) {
+                var go2 = GG.el('button', 'btn small nbgo', 'Go there');
+                go2.setAttribute('aria-label', 'Walk to ' + nameOf(k));
+                go2.addEventListener('click', function () {
+                  if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+                  GG.UI.close('screen-notebook');
+                  GG.Today.goWhenReady(k);
+                });
+                row.appendChild(go2);
+              }
+              ol2.appendChild(row);
+            });
+          };
+          sm2.addEventListener('click', fill2);
+          det2.addEventListener('toggle', fill2);
+          det2.appendChild(ol2);
+          box2.appendChild(det2); fd.appendChild(box2);
+        }
       }
       /* v1.283.1: the Go there buttons show only out in the garden */
-      if (ul) ul.classList.toggle('nogo', !(GG.debugScene && GG.debugScene() === 'world'));
+      var out = !(GG.debugScene && GG.debugScene() === 'world'), fd0 = GG.$('nb-find');
+      if (ul) ul.classList.toggle('nogo', out);
+      if (fd0) fd0.classList.toggle('nogo', out);
       GG.UI.open('screen-notebook');
       var scr = GG.$('screen-notebook'), body = scr && scr.querySelector('.body');
       if (body) body.scrollTop = 0;

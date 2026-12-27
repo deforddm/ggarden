@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.282 brought, as the game's What's new card said it at the time. From 1.282 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.283 brought, as the game's What's new card said it at the time. From 1.283 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.282.1: New tables nearer the house
+
+- The rings round the house were nearly full, so the next new tables would have stood a long walk away.
+- Now the newest tables may stand a little closer to the ones beside them, and still each has its own front for you to stand at. The net board stands in the Flower Garden, much nearer the house, and the next new ones will be near too.
+- Every older table stays just where it was. The What’s new card keeps only the names of versions 1.280.0 and 1.280.1.
+
+## 1.282.0: Cube, prism, pyramid or cylinder?
+
+- A new net board stands near the house. A net is a flat pattern that folds up into a solid shape, like six squares that make a cube, or a rectangle and two circles that make a cylinder.
+- Each day it has three cards out of twelve, like six squares in a staircase, a square with a triangle on each side, or a paint tin’s label peeled off. Say which solid each one folds up into.
+- Then watch the board fold that net up, face by face. There is a question about nets each day too, and its facts go in your notebook under Shapes and measures.
 
 ## 1.281.1: A tidier notebook, part seven
 
