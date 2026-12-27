@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A tidier notebook, part five (v1.276.1)** - `src/ui/notebook.js`:
+  the Animals topic had 25 pages again, the most of any topic, so BugKey,
+  AnimalGroups, BugParts, MammalBabies, Molluscs, FishGroups, Amphibians
+  and Reptiles (the pages that sort animals into their groups) are a new
+  topic, Kinds of animal, just after Animals (which keeps 17). The older
+  table tests for those eight, and `tests19221/topics.js`, accept either
+  topic name. New test `tests22580/kindtopic.js`: the eight are under
+  Kinds of animal, the rest of Animals is where it was, every page with
+  facts is in a named topic, and her notebook opens with the new topic
+  when she has one of its pages. Checked too, with nothing to change:
+  no words on any card's picture or board are drawn on top of other
+  words, except where meant (the climate board's stacked calendar pages,
+  and the transformation board's word with its mirror image). What's new
+  keeps only the names of 1.274.0 and 1.274.1; their words are in
+  `HISTORY.md`.
 * **Rock, water, air or life? (v1.276)** - an Earth spheres board
   (`src/game/earthspheres.js`, `GG.EarthSpheres`, key `earthspheres`,
   letters `eh`), in the Rocks and the land topic of the notebook; it

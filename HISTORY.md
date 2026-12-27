@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.274 brought, as the game's What's new card said it at the time. From 1.274 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.275 brought, as the game's What's new card said it at the time. From 1.275 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.274.1: Explanations that read well
+
+- After a daily question, the game says ‘Yes!’ or ‘Not quite.’ and then why. Twelve of the whys began with their own ‘Yes’ or ‘No’, so a right answer of No read ‘Yes! No.’ Now they begin with the reason itself.
+- Two at the time board began with ‘So’ and ‘Because’, as if something were missing, and now say the answer first. Eight more whys now name the right answer, like the football stadium on the atom board.
+- The What’s new card keeps only the names of versions 1.272.0 and 1.272.1.
+
+## 1.274.0: Add, take away or one letter?
+
+- A new Roman numeral board stands near the house. Roman numerals use seven letters, I, V, X, L, C, D and M. When a smaller letter comes after a bigger one, you add it; when it comes before a bigger one, you take it away.
+- Each day it has three cards out of twelve, like VII for the days in a week, IV for the legs on a dog, or C for the years in a century. Say how each one is read: add, take away, or one letter on its own.
+- Then watch the stone tiles show it, with the number it makes. There is a question about Roman numerals each day too.
 
 ## 1.273.1: The garden’s own mesa
 

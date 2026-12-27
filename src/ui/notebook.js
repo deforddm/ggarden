@@ -26,7 +26,12 @@
      a last group of its own, so a new page is never lost. */
   var TOPICS = [
     ['Plants and fungi', ['Compost', 'Bark', 'Socks', 'Bean', 'Bottle', 'Spores', 'Parts', 'PlantNeeds', 'SeedTravel', 'NewPlants', 'FlowerDye', 'PlantGroups', 'RainLayers', 'Pollinate', 'Roots', 'LeafTypes', 'PlantLives', 'Tropisms', 'TrunkLayers', 'FlowerParts']],
-    ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'BugKey', 'AnimalGroups', 'WhereLive', 'Living', 'Nature', 'LifeWheel', 'Adapt', 'Senses', 'Awake', 'Metamorph', 'BugParts', 'AnimalColours', 'CellKinds', 'Symmetry', 'BirdFeet', 'MammalBabies', 'Molluscs', 'FishGroups', 'Amphibians', 'Reptiles']],
+    ['Animals', ['Stash', 'Beaks', 'Moss', 'Choice', 'Blubber', 'WhereLive', 'Living', 'Nature', 'LifeWheel', 'Adapt', 'Senses', 'Awake', 'Metamorph', 'AnimalColours', 'CellKinds', 'Symmetry', 'BirdFeet']],
+    /* v1.276.1: Animals had 25 pages again, the most of any topic, so the
+       pages that sort animals into their groups (minibeasts, insects,
+       backbones, mammals, molluscs, fish, amphibians and reptiles) are a
+       topic of their own */
+    ['Kinds of animal', ['BugKey', 'AnimalGroups', 'BugParts', 'MammalBabies', 'Molluscs', 'FishGroups', 'Amphibians', 'Reptiles']],
     /* v1.202.1: Animals had 24 pages, far more than any other topic, so the
        pages about our own bodies are a topic of their own */
     ['Your body', ['Skeleton', 'HeartRate', 'Inherit', 'BloodTrip', 'Muscles', 'Organs', 'Joints', 'BrainParts', 'BloodCells', 'SkinLayers', 'BoneShapes', 'EyeParts', 'EarParts', 'Fingerprints', 'Microbes']],

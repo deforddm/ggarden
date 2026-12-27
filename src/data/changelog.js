@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.276.0';
+  GG.VERSION = '1.276.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.276.1', title: 'A tidier notebook, part five',
+      lines: [
+        'The Animals topic in your science notebook had 25 pages, the most of any topic. The eight pages that sort animals into their groups, from minibeasts and insects to mammals, molluscs, fish, amphibians and reptiles, are now a topic of their own, called Kinds of animal, just after Animals.',
+        'The What’s new card keeps only the names of versions 1.274.0 and 1.274.1.'
+      ]
+    },
     {
       v: '1.276.0', title: 'Rock, water, air or life?',
       lines: [
@@ -56,24 +63,10 @@
         'Each day it has three cards out of twelve, like the supernova people saw in 1054, a teaspoon that weighs 10 million tons, or the first picture of a black hole. Say what each card is about.',
         'Then watch the board: a red star bursts, a tiny core spins its beams like a lighthouse, or a dark hole pulls glowing gas round it. There is a question about big stars each day too.'
       ]
-    },
-    {
-      v: '1.274.1', title: 'Explanations that read well',
-      lines: [
-        'After a daily question, the game says ‘Yes!’ or ‘Not quite.’ and then why. Twelve of the whys began with their own ‘Yes’ or ‘No’, so a right answer of No read ‘Yes! No.’ Now they begin with the reason itself.',
-        'Two at the time board began with ‘So’ and ‘Because’, as if something were missing, and now say the answer first. Eight more whys now name the right answer, like the football stadium on the atom board.',
-        'The What’s new card keeps only the names of versions 1.272.0 and 1.272.1.'
-      ]
-    },
-    {
-      v: '1.274.0', title: 'Add, take away or one letter?',
-      lines: [
-        'A new Roman numeral board stands near the house. Roman numerals use seven letters, I, V, X, L, C, D and M. When a smaller letter comes after a bigger one, you add it; when it comes before a bigger one, you take it away.',
-        'Each day it has three cards out of twelve, like VII for the days in a week, IV for the legs on a dog, or C for the years in a century. Say how each one is read: add, take away, or one letter on its own.',
-        'Then watch the stone tiles show it, with the number it makes. There is a question about Roman numerals each day too.'
-      ]
     }
   ].concat([
+    '1.274.1 Explanations that read well',
+    '1.274.0 Add, take away or one letter?',
     '1.273.1 The garden’s own mesa',
     '1.273.0 Key, scale or compass rose?',
     '1.272.1 Two figures in a map dot',
