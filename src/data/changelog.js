@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.311.1';
+  GG.VERSION = '1.312.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.312.0', title: 'Sea ice, iceberg or ice shelf?',
+      lines: [
+        'A new table, the floating ice board, stands north-west of the house.',
+        'Each day three cards come up, like tiny crystals in dark water, a great liner in 1912 or a grand piano beside a chunk of ice. Say whether each is about sea ice, an iceberg or an ice shelf.',
+        'Then that ice lights up in gold on a polar coast, cut through at the waterline.'
+      ]
+    },
     {
       v: '1.311.1', title: 'Quiz me on a topic',
       lines: [

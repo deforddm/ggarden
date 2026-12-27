@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Sea ice, iceberg or ice shelf? (v1.312)** - a floating ice board,
+  `src/game/floatice.js` (`GG.FloatIce`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `floatice`, ids `fi-`),
+  at the 239th table slot (pass 13), north-west of the house at
+  -2220,-1980, about 2,980 px away. Three kinds and four cards for each:
+  sea ice (frozen seawater; frazil, its first tiny crystals; the most in
+  the Arctic each March and the least each September; 3 or 4 metres
+  thick, then ridges), the iceberg (a piece of a glacier, made of fresh
+  water; nine tenths below the waterline; the Titanic on 14 April 1912;
+  growlers, the size of a lorry or a grand piano) and the ice shelf
+  (partly on land, partly afloat; the biggest as big as France; up to
+  600 metres thick; most round Antarctica, with 15 major areas). The
+  board is a polar coast cut through at the waterline, with an ice shelf
+  reaching out from the land, an iceberg and a thin sheet of sea ice, and
+  the card's ice lights up in gold. Eight questions, one a day, and ten
+  facts in the notebook under Weather and ice. Facts from NASA's Earth
+  Observatory, NOAA (the National Ocean Service and JetStream), the U.S.
+  Coast Guard's International Ice Patrol, the USGS and the National Snow
+  and Ice Data Center. Test: `tests24020/floatice.js` (outside the repo).
 * **Quiz me on a topic (v1.311.1)** - in the science notebook, beside
   each topic's name, a Quiz me button (`.nbtquiz`, shown once she has
   answered questions right at two or more of that topic's pages, and
