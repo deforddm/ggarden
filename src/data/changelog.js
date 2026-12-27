@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.302.0';
+  GG.VERSION = '1.302.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.302.1', title: 'A favourite star on every card',
+      lines: [
+        'Every table’s card has a star in its top corner, beside the close button. Tap it to add that table to your favourites, and again to take it off.',
+        'A favourite’s star is gold, and your science notebook shows the same favourites.',
+        'The What’s new card keeps only the names of versions 1.300.0 and 1.300.1.'
+      ]
+    },
     {
       v: '1.302.0', title: 'Ape, monkey, lemur or tarsier?',
       lines: [
@@ -55,24 +63,10 @@
         'Each day three little stories come up, like shells in two pails, leaves blown off the path or conkers shared out among friends. Say whether each one needs you to add, subtract, multiply or divide.',
         'Then the story is counted out on the board in gold, dot by dot, with its answer underneath.'
       ]
-    },
-    {
-      v: '1.300.1', title: 'Favourites on the map',
-      lines: [
-        'On the map in the Garden Menu, a teal dot where one of your favourite things to do is waiting has a gold ring round it.',
-        'Add a favourite with the button on its page in your science notebook.',
-        'The What’s new card keeps only the names of versions 1.298.0 and 1.298.1.'
-      ]
-    },
-    {
-      v: '1.300.0', title: 'Lustre, streak, cleavage or hardness?',
-      lines: [
-        'A new table, the mineral test bench, stands east of the house.',
-        'Each day three cards come up, like a crystal that shines like chrome, mica peeling into thin sheets or a copper coin. Say whether each is about a mineral’s lustre, streak, cleavage or hardness.',
-        'Then that test is done on the bench in gold: the mineral gleams, a line is drawn on a white tile, the mineral splits, or a marker climbs Mohs scale.'
-      ]
     }
   ].concat([
+    '1.300.1 Favourites on the map',
+    '1.300.0 Lustre, streak, cleavage or hardness?',
     '1.299.1 Walk me home',
     '1.299.0 Splash, high, middle or low zone?',
     '1.298.1 Your favourite tables',

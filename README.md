@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A favourite star on every card (v1.302.1)** - every table's card has
+  a round star button (`.favx`) in its top corner, just before its close
+  button, put there the first time the card comes to the top
+  (`GG.favTop`, called each frame from main.js beside `GG.nextGoTop`;
+  `GG.favKeyOf` finds the thing to do from the card's id, with the pill
+  bug box's `screen-pillbox` as the one card not named for its key). A
+  tap adds that table to her favourites (v1.298.1) or takes it off, with
+  a short note; a favourite's star is gold. Her notebook's Add to
+  favourites buttons and gold stars now catch up, when it opens, with a
+  change made on a card. New test `tests23620/favcard.js`. What's new
+  keeps only the names of 1.300.0 and 1.300.1; their words are in
+  `HISTORY.md`.
 * **Ape, monkey, lemur or tarsier? (v1.302)** - a primate board,
   `src/game/primates.js` (`GG.Primates`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `primates`, ids `gb-`),

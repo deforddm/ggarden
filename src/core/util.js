@@ -1672,6 +1672,49 @@
     oldTop.b._k = go;
     oldTop.b.hidden = !go;
   };
+  /* v1.302.1: a gold-star button in the top corner of every table's card,
+     beside its close button, that adds that thing to do to her favourites
+     (v1.298.1), or takes it off. Put in the first time the card is on
+     top, and set again each time a card comes to the top */
+  var favMap = null, favTopId = '';
+  GG.favKeyOf = function (id) {
+    if (!favMap) {
+      favMap = {};
+      /* the pill bug box (v1.79) has a card named for the box, not for its key */
+      var ALIAS = { Choice: 'screen-pillbox' };
+      (GG.STATIONS || []).forEach(function (k) { var T = GG[k]; if (T) favMap[T._scr || ALIAS[k] || ('screen-' + k.toLowerCase())] = k; });
+    }
+    return favMap[id] || null;
+  };
+  GG.favShow = function (b, k) {
+    var on = !!(GG.Today && GG.Today.isFav && GG.Today.isFav(k));
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'One of your favourites' : 'Add to your favourites');
+    b.title = on ? 'One of your favourites (tap to take it off)' : 'Add to your favourites';
+  };
+  GG.favTop = function () {
+    var L = GG.UI.openPanels, id = L.length ? L[L.length - 1] : '';
+    if (id === favTopId) return;
+    favTopId = id;
+    if (!id || !GG.Today || !GG.Today.setFav) return;
+    var k = GG.favKeyOf(id), el = k && document.getElementById(id), hd = el && el.querySelector('header'), x = hd && hd.querySelector('.x');
+    if (!x) return;
+    var b = hd.querySelector('.favx');
+    if (!b) {
+      b = document.createElement('button');
+      b.className = 'favx'; b.textContent = '\u2726';
+      hd.insertBefore(b, x);
+      b.addEventListener('click', function () {
+        var on = !GG.Today.isFav(k);
+        GG.Today.setFav(k, on);
+        GG.favShow(b, k);
+        if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+        if (GG.UI.toast) GG.UI.toast(on ? 'Added to your favourites \u2726' : 'Taken off your favourites.', 2400);
+      });
+    }
+    GG.favShow(b, k);
+  };
   GG.closers = function (screen) {
     var el = document.getElementById(screen);
     return (el || document).querySelectorAll('[data-close="' + screen + '"]');

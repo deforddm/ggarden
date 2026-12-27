@@ -160,8 +160,11 @@
       if (ul && key === this._key && ul.firstChild) {
         var D = this._dets || [];
         for (var i = 0; i < D.length; i++) if (D[i].open) D[i].open = false;
+        /* v1.302.1: a favourite may have been added or taken off on a
+           table's own card since the list was made */
+        (this._favFns || []).forEach(function (f) { f(); });
       } else if (ul) {
-        var dets = this._dets = [], refs = this._refs = [], tops = this._tops = [], rows = this._rows = [];
+        var dets = this._dets = [], refs = this._refs = [], tops = this._tops = [], rows = this._rows = [], favFns = this._favFns = [];
         this._key = key; this._fill2 = null; this._near = null;
         while (ul.firstChild) ul.removeChild(ul.firstChild);
         this.groups(P).forEach(function (g) {
@@ -222,7 +225,7 @@
               fv.classList.toggle('on', on);
               fm.hidden = !on;
             };
-            showFav();
+            showFav(); favFns.push(showFav);
             fv.addEventListener('click', function () {
               if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
               GG.Today.setFav(k, !GG.Today.isFav(k));

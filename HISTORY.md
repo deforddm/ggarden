@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.300 brought, as the game's What's new card said it at the time. From 1.300 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.301 brought, as the game's What's new card said it at the time. From 1.301 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.300.1: Favourites on the map
+
+- On the map in the Garden Menu, a teal dot where one of your favourite things to do is waiting has a gold ring round it.
+- Add a favourite with the button on its page in your science notebook.
+- The What’s new card keeps only the names of versions 1.298.0 and 1.298.1.
+
+## 1.300.0: Lustre, streak, cleavage or hardness?
+
+- A new table, the mineral test bench, stands east of the house.
+- Each day three cards come up, like a crystal that shines like chrome, mica peeling into thin sheets or a copper coin. Say whether each is about a mineral’s lustre, streak, cleavage or hardness.
+- Then that test is done on the bench in gold: the mineral gleams, a line is drawn on a white tile, the mineral splits, or a marker climbs Mohs scale.
 
 ## 1.299.1: Walk me home
 
