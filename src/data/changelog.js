@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.318.1';
+  GG.VERSION = '1.319.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.319.0', title: 'Sundial, water clock, hourglass or pendulum?',
+      lines: [
+        'A new table, the old clocks board, stands west of the house.',
+        'Each day three cards come up, like an obelisk’s shadow, a water clock found in a pharaoh’s tomb or a sandglass that hung from a ship’s beam. Say whether each is about a sundial, a water clock, an hourglass or a pendulum clock.',
+        'Then that clock lights up in gold in one of four windows, telling the time.'
+      ]
+    },
     {
       v: '1.318.1', title: 'Fireflies for less motion',
       lines: [

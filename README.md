@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Sundial, water clock, hourglass or pendulum? (v1.319)** - an old
+  clocks board, `src/game/oldclocks.js` (`GG.OldClocks`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `oldclocks`, ids `ok-`), at the 246th table slot (pass 13),
+  west of the house at -4180,-280, about 4,190 px away (the room near the
+  house is nearly full). Three cards for each: the sundial (obelisks as
+  early as 3500 BCE; a shadow clock of about 1500 BCE splitting the day
+  into 10 parts; 13 styles described by Vitruvius by 30 BCE), the water
+  clock (one of the oldest in the tomb of Amenhotep I; the Greek name,
+  clepsydra, water thief; some that rang bells and gongs), the hourglass
+  (a four-hour glass for a watch at sea; a ship's glass made to hang from
+  a beam; two bulbs bound with twine and sealed with wax) and the
+  pendulum clock (the first, by Christiaan Huygens in the 1650s; out by
+  less than a minute a day; Galileo studying pendulums by 1582). The
+  board is four windows, each clock at work, and the card's one lights
+  up in gold (the shadow turns, the water drips, the sand runs and the
+  pendulum swings). Eight questions, one a day, and eleven facts in the
+  notebook under Shapes and measures. Facts from NIST's A Walk Through
+  Time and Royal Museums Greenwich (NIST gives 1656 for the first
+  pendulum clock and the pendulum table's source 1657, so both tables
+  say the 1650s). Test: `tests24300/oldclocks.js` (outside the repo).
 * **Fireflies for less motion (v1.318.1)** - the fireflies of 1.317.1
   never flash all together for anyone whose device asks for less motion
   (`prefers-reduced-motion`, read through `GG.FxUI.reduced()`): there
