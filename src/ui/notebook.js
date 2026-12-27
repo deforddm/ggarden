@@ -178,11 +178,26 @@
           sm.addEventListener('click', fill);
           det.addEventListener('toggle', fill);
           det.appendChild(ol);
+          /* v1.283.1: and a Go there button under the facts, which walks
+             her back to that thing to do (only out in the garden) */
+          var S = GG[p.k];
+          if (S && typeof S.front === 'function' && typeof S.spotReady === 'function' && GG.Today && GG.Today.goWhenReady) {
+            var go = GG.el('button', 'btn small nbgo', 'Go there'), k = p.k;
+            go.setAttribute('aria-label', 'Walk to ' + p.name.charAt(0).toLowerCase() + p.name.slice(1));
+            go.addEventListener('click', function () {
+              if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+              GG.UI.close('screen-notebook');
+              GG.Today.goWhenReady(k);
+            });
+            det.appendChild(go);
+          }
           li.appendChild(det);
           pl.appendChild(li);
          });
         });
       }
+      /* v1.283.1: the Go there buttons show only out in the garden */
+      if (ul) ul.classList.toggle('nogo', !(GG.debugScene && GG.debugScene() === 'world'));
       GG.UI.open('screen-notebook');
       var scr = GG.$('screen-notebook'), body = scr && scr.querySelector('.body');
       if (body) body.scrollTop = 0;

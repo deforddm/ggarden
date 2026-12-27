@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.283.0';
+  GG.VERSION = '1.283.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.283.1', title: 'Go there from your notebook',
+      lines: [
+        'Each page of your notebook now has a Go there button under its facts. Tap it and you walk all the way back to that thing to do, so it is easy to find a favourite table again.',
+        'The buttons show when you open the notebook out in the garden, as on this card. You can take over at any moment by walking or tapping.',
+        'The What’s new card keeps only the names of versions 1.281.0 and 1.281.1.'
+      ]
+    },
     {
       v: '1.283.0', title: 'Alkali metal, halogen or noble gas?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like six squares in a staircase, a square with a triangle on each side, or a paint tin’s label peeled off. Say which solid each one folds up into.',
         'Then watch the board fold that net up, face by face. There is a question about nets each day too, and its facts go in your notebook under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.281.1', title: 'A tidier notebook, part seven',
-      lines: [
-        'Rocks and the land had 22 pages in your science notebook, the most of any topic. Now it is two.',
-        'Rocks and the Earth has the 11 pages about rocks, fossils, soil, volcanoes, earthquakes and the Earth beneath them. Landscapes, just after it, has the 11 about mountains, deserts, dunes, caves, glaciers’ shapes and what wears the land away.',
-        'The What’s new card keeps only the names of versions 1.279.0 and 1.279.1.'
-      ]
-    },
-    {
-      v: '1.281.0', title: 'Crest, trough, wavelength or amplitude?',
-      lines: [
-        'A new wave board stands near the house. Every wave has the same parts: the crest is its top and the trough its bottom, the wavelength is from one crest to the next, and the amplitude is how high it rises from its middle line.',
-        'Each day it has three cards out of twelve, like a wave’s lowest point, a toy spring shaken up and down, waves in a storm or a louder sound. Say which part of a wave each is about.',
-        'Then watch the board draw its wave and show that part in gold. There is a question about waves each day too, and its facts go in your notebook under Light and sound.'
-      ]
     }
   ].concat([
+    '1.281.1 A tidier notebook, part seven',
+    '1.281.0 Crest, trough, wavelength or amplitude?',
     '1.280.1 Quicker moon and machine cards',
     '1.280.0 Mixing light or mixing paint?',
     '1.279.1 A tidier notebook, part six',

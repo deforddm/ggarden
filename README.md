@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Go there from your notebook (v1.283.1)** - each page of the notebook
+  (`src/ui/notebook.js`) has a Go there button (`.nbgo`) under its facts,
+  for every thing to do with a `front()` and `spotReady()`; a tap closes
+  the notebook and calls `GG.Today.goWhenReady`, the same walk as the
+  What's new card's Go there (it waits for a place still being worked
+  out, and walking or tapping calls it off). The list keeps its pages
+  between openings, so each opening marks it `nogo` when she is not out
+  in the garden (the house or the lava tube), and the style hides the
+  buttons then. New test `tests22860/nbgo.js`: a button on every one of
+  the 211 pages, a tap that walks her all the way to the newest table,
+  hidden in the house and shown again outside; all good on this version,
+  and it fails on 1.283.0. What's new keeps only the names of 1.281.0 and
+  1.281.1; their words are in `HISTORY.md`.
 * **Alkali metal, halogen or noble gas? (v1.283)** - an element family
   board, `src/game/elementfamilies.js` (`GG.ElementFamilies`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

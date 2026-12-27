@@ -1617,6 +1617,9 @@ ul.tips li{margin-bottom:3px}
 #nb-list .facts{margin:0;padding:0 14px 10px 34px;line-height:1.45}
 #nb-list .facts li{margin:0 0 6px}
 #nb-list .facts li.try{font-style:italic;color:#6a5a44}
+/* v1.283.1: Go there under a notebook page's facts */
+#nb-list .nbgo{display:block;width:auto;margin:0 12px 10px auto;padding:6px 16px}
+#nb-list.nogo .nbgo{display:none}
 /* v1.92: the cup telephone */
 #tp-stage{background:#e2f0f6}
 /* v1.93: the sink or float tub */

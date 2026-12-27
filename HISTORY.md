@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.281 brought, as the game's What's new card said it at the time. From 1.281 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.282 brought, as the game's What's new card said it at the time. From 1.282 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.281.1: A tidier notebook, part seven
+
+- Rocks and the land had 22 pages in your science notebook, the most of any topic. Now it is two.
+- Rocks and the Earth has the 11 pages about rocks, fossils, soil, volcanoes, earthquakes and the Earth beneath them. Landscapes, just after it, has the 11 about mountains, deserts, dunes, caves, glaciers’ shapes and what wears the land away.
+- The What’s new card keeps only the names of versions 1.279.0 and 1.279.1.
+
+## 1.281.0: Crest, trough, wavelength or amplitude?
+
+- A new wave board stands near the house. Every wave has the same parts: the crest is its top and the trough its bottom, the wavelength is from one crest to the next, and the amplitude is how high it rises from its middle line.
+- Each day it has three cards out of twelve, like a wave’s lowest point, a toy spring shaken up and down, waves in a storm or a louder sound. Say which part of a wave each is about.
+- Then watch the board draw its wave and show that part in gold. There is a question about waves each day too, and its facts go in your notebook under Light and sound.
 
 ## 1.280.1: Quicker moon and machine cards
 
