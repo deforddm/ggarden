@@ -156,7 +156,10 @@
           var li = GG.el('li', (r.todo ? 'todo' : r.later ? 'later' : 'done') + (fold && i >= SHORT ? ' folded' : ''));
           li.appendChild(GG.el('span', 'mark', r.todo ? '\u2726' : r.later ? '\u2026' : '\u2713'));
           var t = GG.el('span', 'what');
-          t.appendChild(GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1)));
+          var nm = GG.el('b', '', r.name.charAt(0).toUpperCase() + r.name.slice(1));
+          /* v1.305.1: a gold star after one of her favourites, as in her notebook */
+          if (self.isFav(r.k)) { var fs = GG.el('span', 'tdfav', '\u2726'); fs.title = 'One of your favourites'; nm.appendChild(fs); }
+          t.appendChild(nm);
           t.appendChild(GG.el('span', 'where', r.todo ? (r.d < 80 ? 'Right here' : r.way.charAt(0).toUpperCase() + r.way.slice(1) + ' of you, ' + far(r.d) + (r.d >= 400 && r.place ? ', ' + r.place : '')) : (r.later || 'Done for today')));
           li.appendChild(t);
           /* v1.91: the badge so far, or how many days until the next one */

@@ -4764,6 +4764,12 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Your favourites, marked (v1.305.1)** - after the notebook's gold ✦,
+  the map's gold rings and the star on every card: in Things to do today
+  a favourite's row has a gold ✦ after its name (`#td-list .tdfav`), and
+  standing at a favourite table, the action button's small words end in
+  ✦ ("primate board ✦"). Test: `tests23740/favmarks.js` (outside the
+  repo).
 * **Motor, generator, electromagnet or solar cell? (v1.305)** - an
   electric machine board, `src/game/elecmachines.js` (`GG.ElecMachines`,
   on `GG.pickTable` with its usual answers and buttons, save key, card

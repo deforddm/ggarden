@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.305.0';
+  GG.VERSION = '1.305.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.305.1', title: 'Your favourites, marked',
+      lines: [
+        'In Things to do today, each of your favourites has a gold star after its name.',
+        'When you stand at one of your favourite tables, the button says so with a gold star too.',
+        'The What’s new card keeps only the names of versions 1.303.0 and 1.303.1.'
+      ]
+    },
     {
       v: '1.305.0', title: 'Motor, generator, electromagnet or solar cell?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a bird sprinting across Africa, a father keeping his eggs warm on his feet or a little bird out among the ferns at night. Say whether each is about an ostrich, an emu, a penguin or a kiwi.',
         'Then that bird lights up in gold, standing beside the others to the same scale, with how tall the tallest of its kind can be.'
       ]
-    },
-    {
-      v: '1.303.1', title: 'Keep a copy of your garden',
-      lines: [
-        'Settings has a new button, Keep a copy of my garden. It makes a small file with your whole garden in it, to keep somewhere safe.',
-        'If this device ever loses your garden, Bring back a copy puts it back, after asking first. The garden that was there is kept, so Put back the garden from before can undo it.',
-        'The What’s new card keeps only the names of versions 1.301.0 and 1.301.1.'
-      ]
-    },
-    {
-      v: '1.303.0', title: 'Sinkhole, cave, spring or limestone pavement?',
-      lines: [
-        'A new table, the karst model, stands north-west of the house.',
-        'Each day three cards come up, like rain draining into a hollow in a field, a passage under a hill or ferns in the cracks of flat grey rock. Say whether each is about a sinkhole, a cave, a spring or a limestone pavement.',
-        'Then that part of a limestone hill lights up in gold.'
-      ]
     }
   ].concat([
+    '1.303.1 Keep a copy of your garden',
+    '1.303.0 Sinkhole, cave, spring or limestone pavement?',
     '1.302.1 A favourite star on every card',
     '1.302.0 Ape, monkey, lemur or tarsier?',
     '1.301.1 Every page in a topic',

@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.303 brought, as the game's What's new card said it at the time. From 1.303 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.304 brought, as the game's What's new card said it at the time. From 1.304 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.303.1: Keep a copy of your garden
+
+- Settings has a new button, Keep a copy of my garden. It makes a small file with your whole garden in it, to keep somewhere safe.
+- If this device ever loses your garden, Bring back a copy puts it back, after asking first. The garden that was there is kept, so Put back the garden from before can undo it.
+- The What’s new card keeps only the names of versions 1.301.0 and 1.301.1.
+
+## 1.303.0: Sinkhole, cave, spring or limestone pavement?
+
+- A new table, the karst model, stands north-west of the house.
+- Each day three cards come up, like rain draining into a hollow in a field, a passage under a hill or ferns in the cracks of flat grey rock. Say whether each is about a sinkhole, a cave, a spring or a limestone pavement.
+- Then that part of a limestone hill lights up in gold.
 
 ## 1.302.1: A favourite star on every card
 

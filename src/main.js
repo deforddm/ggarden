@@ -802,7 +802,7 @@
     else if (cloudAt) { var cll = GG.Clouds.labelOf(); setActionLabel(cll[0], cll[1]); }
     else if (gallAt) { var gll = GG.Galls.labelOf(); setActionLabel(gll[0], gll[1]); }
     else if (featherAt) { var fel = GG.Feathers.labelOf(); setActionLabel(fel[0], fel[1]); }
-    else if (tableAt) { var tbl = GG[tableK].labelOf(); setActionLabel(tbl[0], tbl[1]); }
+    else if (tableAt) { var tbl = GG[tableK].labelOf(); setActionLabel(tbl[0], tbl[1] + (GG.Today && GG.Today.isFav && GG.Today.isFav(tableK) ? ' \u2726' : '')); }   // v1.305.1: a star by a favourite
     else if (yardAt) setActionLabel('VISIT', GG.Yard.shortName(yardAt));
     else if (pickable) {
       var pf = GG.FRUIT_BY_ID[pickable.fruit];
