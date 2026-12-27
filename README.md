@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quiz me (v1.310.1)** - in the science notebook, under each page's
+  facts, a Quiz me button (`.nbquiz`, shown once she has answered one of
+  that thing to do's questions right, and checked again each time the
+  notebook opens) asks up to three of those questions again, in a
+  shuffled order, on the quiz card, just for fun: why after each answer,
+  no sparkles and nothing saved (`GG.Quiz.pageQs(k)`, `openPage(k)`,
+  `v.fun.page`). Back to the notebook opens the notebook at that page.
+  Test: `tests23940/quizme.js` (outside the repo). And inside the Claude
+  app, whose frame lets no page download a file or open the share sheet
+  by itself, Keep a copy of my garden hands the file to Claude's own save
+  (`window.claude.use('downloads')`, asked for once at the start; the
+  one-file copy in Claude declares the `downloads` capability), which
+  asks first: declined says nothing, other refusals say what to do, and
+  with no `window.claude` (the website) or no capability it works as
+  before. Test: `tests23960/claudesave.js` (outside the repo).
 * **Blue whale, humpback, orca or beluga? (v1.310)** - a whale board,
   `src/game/whales.js` (`GG.Whales`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `whales`, ids `wh-`), at

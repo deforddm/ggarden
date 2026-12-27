@@ -105,6 +105,28 @@
       out.forEach(function (x) { seen[x.key] = 1; });
       return out;
     },
+    /* v1.310.1: the questions she has got right at one thing to do, k,
+       for Quiz me on a page of her notebook */
+    pageQs: function (k) {
+      var S = GG[k], Q = S && S.QS, D = S && S.peek ? S.peek() : null, out = [];
+      if (!Array.isArray(Q) || !D || !D.q || typeof D.q !== 'object') return out;
+      Q.forEach(function (q) { if (D.q[q.id] && q.q && q.opts && q.why) out.push({ key: k + ':' + q.id, k: k, Q: q }); });
+      return out;
+    },
+    /* up to three of them, in a shuffled order, just for fun: why after each
+       answer, but no sparkles and nothing saved; true if there were any */
+    openPage: function (k) {
+      this.bind();
+      var L = this.pageQs(k), i, j, t;
+      if (!L.length) return false;
+      for (i = L.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)) % (i + 1); t = L[i]; L[i] = L[j]; L[j] = t; }
+      this.open_ = true;
+      this._funSeen = {};
+      this.v = { wrong: {}, said: '', asked: null, solved: false, fun: { list: L.slice(0, PER_DAY), got: {}, ok: {}, page: k } };
+      this.render();
+      GG.UI.open('screen-quiz');
+      return true;
+    },
     startFun: function () {
       var v = this.v;
       if (!v || !this.canFun()) return;
@@ -153,7 +175,8 @@
       v.solved = true;
       if (F.list.every(function (x) { return F.ok[x.key]; })) {
         var r = F.list.filter(function (x) { return F.got[x.key] === 'r'; }).length;
-        v.said += ' That is three more done: ' + r + ' of ' + F.list.length + ' right first time. These were just for fun, with no sparkles.';
+        if (F.page) v.said += ' That is ' + (F.list.length === 1 ? 'the question' : 'all ' + F.list.length + ' questions') + ' from this page: ' + r + ' of ' + F.list.length + ' right first time. ' + (F.list.length === 1 ? 'It was' : 'They were') + ' just for fun, with no sparkles.';
+        else v.said += ' That is three more done: ' + r + ' of ' + F.list.length + ' right first time. These were just for fun, with no sparkles.';
       }
       this.render(true);
     },
@@ -226,7 +249,15 @@
         });
       }
       if (say) say.textContent = keepSay && v.said ? v.said : (done && !A ? this.status().text : '');
-      if (acts) {
+      if (acts && F && F.page) {
+        /* v1.310.1: Quiz me from a page of the notebook: back to that page */
+        if (v.solved && left) add('Next question', 'primary', function () { self.nextQ(); });
+        add('Back to the notebook', left ? '' : 'primary', function () {
+          var k = F.page;
+          GG.UI.close('screen-quiz'); self.close();
+          if (GG.Notebook) { GG.Notebook.open(); if (GG.Notebook.openPage) GG.Notebook.openPage(k); }
+        });
+      } else if (acts) {
         if (v.solved && (F ? left : !done)) add('Next question', 'primary', function () { self.nextQ(); });
         /* v1.295.1: once today's three (or three more) are done */
         var over = done && (F ? !left : (!A || v.solved));

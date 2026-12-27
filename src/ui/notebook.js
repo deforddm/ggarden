@@ -238,6 +238,21 @@
           sm.addEventListener('click', fill);
           det.addEventListener('toggle', fill);
           det.appendChild(ol);
+          /* v1.310.1: Quiz me, under the facts: the questions she has got
+             right at this thing to do, again, just for fun. Shown once she
+             has one, indoors too */
+          if (GG.Quiz && GG.Quiz.openPage) {
+            var qb = GG.el('button', 'btn small nbquiz', 'Quiz me'), qk = p.k;
+            qb.setAttribute('aria-label', 'Quiz me on ' + p.name.charAt(0).toLowerCase() + p.name.slice(1));
+            qb.addEventListener('click', function () {
+              if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+              GG.UI.close('screen-notebook');
+              GG.Quiz.openPage(qk);
+            });
+            var showQ = function () { qb.hidden = !GG.Quiz.pageQs(qk).length; };
+            showQ(); favFns.push(showQ);
+            det.appendChild(qb);
+          }
           /* v1.285.1: the words the find box looks through: the page's name
              and all its facts */
           refs.push({ k: p.k, li: li, det: det, fill: fill, hay: fold(p.name + ' ' + F.join(' ')) });

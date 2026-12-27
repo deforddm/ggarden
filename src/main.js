@@ -2333,6 +2333,17 @@
       showNews(GG.CHANGELOG.slice(0, 1), true);
     });
 
+    /* v1.310.1: inside the Claude app the page may not start a download or
+       open the share sheet itself, but it may hand the file to Claude's own
+       save (its downloads capability), which asks first. Asked for once, as
+       the game starts; anywhere else there is no window.claude, and nothing
+       changes */
+    var _dl = null;
+    try {
+      if (window.claude && typeof window.claude.use === 'function') {
+        Promise.resolve(window.claude.use('downloads')).then(function (d) { _dl = d && typeof d.save === 'function' ? d : null; }, function () { _dl = null; });
+      }
+    } catch (e) { _dl = null; }
     /* v1.303.1: Keep a copy of my garden: the whole garden as a little
        file. On a phone or tablet the share sheet offers it (Save to Files and
        the like); anywhere else it downloads */
@@ -2343,6 +2354,16 @@
       function done() {
         GG.Save.data.copied = Date.now(); GG.Save.save(); copyWhen();
         GG.UI.toast('Your copy, ' + name + ', is ready. Keep it somewhere safe \u2726', 5000);
+      }
+      if (_dl) {
+        _dl.save({ filename: name, data: text }).then(done, function (e) {
+          var c = e && e.code;
+          if (c === 'declined') return;
+          if (c === 'rate_limited') { GG.UI.toast('Wait a moment, then try again.', 4000); return; }
+          if (c === 'host_unavailable') { GG.UI.toast('This app cannot keep files. Open your garden in a web browser to keep a copy.', 6000); return; }
+          GG.UI.toast('This device cannot keep a copy, sorry.', 4000);
+        });
+        return;
       }
       function download() {
         if (typeof Blob === 'undefined' || !window.URL || !URL.createObjectURL) { GG.UI.toast('This device cannot keep a copy, sorry.', 4000); return; }

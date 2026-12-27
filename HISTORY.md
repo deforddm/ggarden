@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.308 brought, as the game's What's new card said it at the time. From 1.308 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.309 brought, as the game's What's new card said it at the time. From 1.309 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.308.1: Open this page
+
+- In your science notebook, beside Another fact, a new button, Open this page, opens the page the fact comes from, with all its facts, and it shines for a moment so you can see it.
+- On the power grid board, one question’s answer now says Electricity meters, not just Meters.
+- The What’s new card keeps only the names of versions 1.306.0 and 1.306.1.
+
+## 1.308.0: Nile, Amazon, Yangtze or Mississippi?
+
+- A new table, the great rivers board, stands west of the house.
+- Each day three cards come up, like two rivers of different colours meeting, a pink river dolphin or birds flying along a river on their way south. Say whether each is about the Nile, the Amazon, the Yangtze or the Mississippi.
+- Then that river lights up in gold on a map of the world.
 
 ## 1.307.1: Another fact
 

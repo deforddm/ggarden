@@ -1607,6 +1607,8 @@ ul.tips li{margin-bottom:3px}
 #nb-today .fact{font-size:15px}
 #nb-today .from{font-size:12px;color:#5f7a50}
 #nb-today .nbfactbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#nb-list .nbquiz{display:block;width:auto;margin:0 12px 8px auto;padding:6px 16px}
+#nb-list .nbquiz[hidden]{display:none}
 #nb-today .nbmore{white-space:nowrap}
 #nb-today .nbopen{white-space:nowrap}
 #nb-list .pages > li.shine{animation:nbshine 1.6s ease-out}

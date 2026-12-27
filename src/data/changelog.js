@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.310.0';
+  GG.VERSION = '1.310.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.310.1', title: 'Quiz me',
+      lines: [
+        'In your science notebook, each page has a new button, Quiz me, once you have answered one of its questions right. It asks you that page’s questions again, just for fun, with no sparkles.',
+        'Then Back to the notebook opens that same page.',
+        'In Settings, Keep a copy of my garden now works when you play inside the Claude app too: it asks before it saves the file.',
+        'The What’s new card keeps only the names of versions 1.308.0 and 1.308.1.'
+      ]
+    },
     {
       v: '1.310.0', title: 'Blue whale, humpback, orca or beluga?',
       lines: [
@@ -56,24 +65,10 @@
         'Each day three cards come up, like Edison’s lamps on New Year’s Eve 1879, a crimson glow in a tube or a tube bent into a spiral. Say whether each is about a filament bulb, a fluorescent lamp, a neon sign or an LED.',
         'Then that lamp lights up and glows on a shelf of lamps.'
       ]
-    },
-    {
-      v: '1.308.1', title: 'Open this page',
-      lines: [
-        'In your science notebook, beside Another fact, a new button, Open this page, opens the page the fact comes from, with all its facts, and it shines for a moment so you can see it.',
-        'On the power grid board, one question’s answer now says Electricity meters, not just Meters.',
-        'The What’s new card keeps only the names of versions 1.306.0 and 1.306.1.'
-      ]
-    },
-    {
-      v: '1.308.0', title: 'Nile, Amazon, Yangtze or Mississippi?',
-      lines: [
-        'A new table, the great rivers board, stands west of the house.',
-        'Each day three cards come up, like two rivers of different colours meeting, a pink river dolphin or birds flying along a river on their way south. Say whether each is about the Nile, the Amazon, the Yangtze or the Mississippi.',
-        'Then that river lights up in gold on a map of the world.'
-      ]
     }
   ].concat([
+    '1.308.1 Open this page',
+    '1.308.0 Nile, Amazon, Yangtze or Mississippi?',
     '1.307.1 Another fact',
     '1.307.0 Beach, spit, barrier island or tombolo?',
     '1.306.1 How to play, with favourites',
