@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.321.0';
+  GG.VERSION = '1.321.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.321.1', title: 'Your garden in numbers',
+      lines: [
+        'At the end of your science notebook: how many bugs and fish you have caught, how many days you have spent in the garden, your pages and your sparkles.',
+        'Each number is written in digits and in words, and once one passes a thousand it says which size of number it is, like the numbers on the big numbers board.'
+      ]
+    },
     {
       v: '1.321.0', title: 'Thousand, million, billion or trillion?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a seabird that flies from near the North Pole to the seas off Antarctica, butterflies that spend the winter in fir forests in Mexico or a calf that can walk 10 miles a day when it is two days old. Say whether each is about an Arctic tern, a monarch, a grey whale or a caribou.',
         'Then that traveller lights up in gold in one of four windows, on its way.'
       ]
-    },
-    {
-      v: '1.319.1', title: 'A clock for your home',
-      lines: [
-        'A tall pendulum clock to buy for your cottage with 50 sparkles. Its hands show the time in the garden, and its pendulum swings.',
-        'The What’s new card keeps only the names of versions 1.317.0 and 1.317.1.'
-      ]
-    },
-    {
-      v: '1.319.0', title: 'Sundial, water clock, hourglass or pendulum?',
-      lines: [
-        'A new table, the old clocks board, stands west of the house.',
-        'Each day three cards come up, like an obelisk’s shadow, a water clock found in a pharaoh’s tomb or a sandglass that hung from a ship’s beam. Say whether each is about a sundial, a water clock, an hourglass or a pendulum clock.',
-        'Then that clock lights up in gold in one of four windows, telling the time.'
-      ]
     }
   ].concat([
+    '1.319.1 A clock for your home',
+    '1.319.0 Sundial, water clock, hourglass or pendulum?',
     '1.318.1 Fireflies for less motion',
     '1.318.0 Beaver, weaver, caddisfly or termite?',
     '1.317.1 Fireflies all together',

@@ -77,10 +77,75 @@
 
   function factsOf(k) { var F = GG[FACTS[k]]; return Array.isArray(F) ? F : []; }
 
+  /* v1.321.1: a whole number written with commas (1,234), and in words,
+     the British way, with "and" after the hundreds and before a last
+     group under a hundred: 1,234 is one thousand, two hundred and
+     thirty-four; 1,005 is one thousand and five. Up to the trillions, as
+     on the big numbers board */
+  var ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  var BIG = ['', 'thousand', 'million', 'billion', 'trillion'];
+  function small(n) {
+    var h = Math.floor(n / 100), r = n % 100, out = h ? ONES[h] + ' hundred' : '';
+    if (r) out += (h ? ' and ' : '') + (r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : ''));
+    return out;
+  }
+  function words(n) {
+    n = Math.floor(Math.abs(n || 0));
+    if (!n) return 'zero';
+    var G = [], out = '', first = true;
+    while (n > 0) { G.push(n % 1000); n = Math.floor(n / 1000); }
+    for (var i = G.length - 1; i >= 0; i--) {
+      if (!G[i]) continue;
+      if (!first) out += i === 0 && G[i] < 100 ? ' and ' : ', ';
+      out += small(G[i]) + (BIG[i] ? ' ' + BIG[i] : '');
+      first = false;
+    }
+    return out;
+  }
+  function digits(n) { return String(Math.floor(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function sum(o) { var t = 0; for (var k in o) if (o[k] && o[k].count > 0) t += o[k].count; return t; }
+
   GG.Notebook = {
     FACTS: FACTS,
     TOPICS: TOPICS,
     topicOf: topicOf,
+    words: words,
+    digits: digits,
+    /* v1.321.1: her own garden in numbers, each one she has more than none
+       of: [number, what it counts (one), (many)] */
+    numbers: function (P) {
+      var d = (GG.Save && GG.Save.data) || {};
+      return [
+        [sum(d.caught), 'bug caught', 'bugs caught'],
+        [sum(d.caughtFish), 'fish caught', 'fish caught'],
+        [sum(d.fruit), 'fruit picked', 'fruits picked'],
+        [d.day || 0, 'day in the garden', 'days in the garden'],
+        [P ? P.length : 0, 'page in this notebook', 'pages in this notebook'],
+        [d.sparkles || 0, 'sparkle to spend', 'sparkles to spend']
+      ].filter(function (r) { return r[0] > 0; });
+    },
+    fillNumbers: function (P) {
+      var box = GG.$('nb-numbers');
+      if (!box) return;
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var N = this.numbers(P), top = 0;
+      box.hidden = !N.length; this._nnOn = !!N.length;
+      if (!N.length) return;
+      box.appendChild(GG.el('b', '', 'Your garden in numbers'));
+      N.forEach(function (r) {
+        var ln = GG.el('span', 'line');
+        ln.appendChild(GG.el('b', 'num', digits(r[0])));
+        ln.appendChild(document.createTextNode(' ' + (r[0] === 1 ? r[1] : r[2]) + ': ' + words(r[0]) + '.'));
+        box.appendChild(ln);
+        if (r[0] > top) top = r[0];
+      });
+      if (top >= 1000) {
+        var g = 0, t = top; while (t >= 1000 && g < 4) { t = Math.floor(t / 1000); g++; }
+        box.appendChild(GG.el('span', 'line big', 'Your biggest number, ' + digits(top) + ', is in the ' + BIG[g] + 's, like the numbers on the big numbers board.'));
+      }
+    },
     /* the topics in order, each with the pages she has in it and how many
        pages it has in all; topics with none of her pages yet are left out */
     groups: function (P) {
@@ -194,6 +259,7 @@
           }
         }
       }
+      this.fillNumbers(P);   // v1.321.1
       /* v1.187.1: the list is made again only when she has a new page (or
          a page has moved topic); otherwise the one already made is kept,
          with every page shut */
@@ -470,6 +536,8 @@
       var qz = GG.$('nb-quiz'), tf = GG.$('nb-today'), no = GG.$('nb-none');
       if (qz) qz.hidden = on || !this._qzOn;
       if (tf) tf.hidden = on || !this._tfOn;
+      var nn = GG.$('nb-numbers');
+      if (nn) nn.hidden = on || fav || !this._nnOn;
       if (no) no.hidden = fav || !on || got.length + (on ? n2 : 0) > 0;
       var nf = GG.$('nb-nofav');
       if (nf) nf.hidden = !fav || !on || got.length > 0;

@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Your garden in numbers (v1.321.1)** - at the end of the science
+  notebook, after the pages (`#nb-numbers`, `GG.Notebook.fillNumbers`):
+  her bugs and fish caught, fruit picked, days in the garden, notebook
+  pages and sparkles to spend, each she has more than none of, written
+  with commas and in words (`GG.Notebook.digits`, `GG.Notebook.words`,
+  the British way: 1,234 is one thousand, two hundred and thirty-four,
+  1,005 is one thousand and five, up to the trillions), and, once one
+  passes a thousand, which size her biggest number is, as on the big
+  numbers board. Hidden while she looks for a page or shows only her
+  favourites. What's new keeps only the names of 1.319.0 and 1.319.1
+  (their lines are in `HISTORY.md`). Test: `tests24400/numbers.js`
+  (outside the repo).
 * **Thousand, million, billion or trillion? (v1.321)** - a big numbers
   board, `src/game/bignumbers.js` (`GG.BigNumbers`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

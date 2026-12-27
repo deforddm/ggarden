@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.319 brought, as the game's What's new card said it at the time. From 1.319 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.320 brought, as the game's What's new card said it at the time. From 1.320 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.319.1: A clock for your home
+
+- A tall pendulum clock to buy for your cottage with 50 sparkles. Its hands show the time in the garden, and its pendulum swings.
+- The What’s new card keeps only the names of versions 1.317.0 and 1.317.1.
+
+## 1.319.0: Sundial, water clock, hourglass or pendulum?
+
+- A new table, the old clocks board, stands west of the house.
+- Each day three cards come up, like an obelisk’s shadow, a water clock found in a pharaoh’s tomb or a sandglass that hung from a ship’s beam. Say whether each is about a sundial, a water clock, an hourglass or a pendulum clock.
+- Then that clock lights up in gold in one of four windows, telling the time.
 
 ## 1.318.1: Fireflies for less motion
 
