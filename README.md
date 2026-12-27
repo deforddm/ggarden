@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Crab, lobster, krill or barnacle? (v1.315)** - a crustacean board,
+  `src/game/crustaceans.js` (`GG.Crustaceans`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `crustaceans`, ids
+  `cu-`), at the 242nd table slot (pass 13), west of the house at
+  -3380,-120, about 3,380 px away. Three cards for each animal: the crab
+  (most walk sideways, a way of walking traced back about 200 million
+  years; the Japanese spider crab's 13-foot leg span; Christmas Island's
+  red crabs marching to the sea), the lobster (live American lobsters
+  are olive-green or greenish-brown; up to 44 pounds; eggs carried under
+  the tail for 9 to 11 months), krill (swarms seen from space; shrinking
+  in the dark winter; about 500 million tonnes in the Southern Ocean) and
+  the barnacle (glued head first; one of the most powerful natural glues;
+  six plates and a door of four). The board is four windows into the
+  sea, and the card's animal lights up in gold (the crab scuttles, the
+  lobster's feelers wave, the krill swirl and the barnacles open and
+  shut). Eight questions, one a day, and eleven facts in the notebook
+  under Kinds of animal. Facts from NOAA Fisheries, NOAA's National Ocean
+  Service, Woods Hole Oceanographic Institution, the Australian Antarctic
+  Division, the Smithsonian and Christmas Island National Park. Test:
+  `tests24140/crustaceans.js` (outside the repo).
 * **Your quiz days (v1.314.1)** - the quiz of the day in the notebook
   (`#nb-quiz`) now has a line (`.tally`, from `GG.Quiz.tallyText()`) with
   how many days she has finished the quiz (`Save.data.quiz.days`), on how

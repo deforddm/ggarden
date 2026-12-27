@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.314.1';
+  GG.VERSION = '1.315.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.315.0', title: 'Crab, lobster, krill or barnacle?',
+      lines: [
+        'A new table, the crustacean board, stands west of the house.',
+        'Each day three cards come up, like legs that reach 13 feet from tip to tip, a swarm big enough to see from space or a glue among the strongest in nature. Say whether each is about a crab, a lobster, krill or a barnacle.',
+        'Then that animal lights up in gold in one of four windows into the sea.'
+      ]
+    },
     {
       v: '1.314.1', title: 'Your quiz days',
       lines: [
