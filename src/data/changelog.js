@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.289.0';
+  GG.VERSION = '1.289.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.289.1', title: 'Next thing to do',
+      lines: [
+        'When you have finished a table for today, its card has a Next thing to do button beside Back to the garden.',
+        'Tap it and you walk straight to the nearest thing to do that is still waiting for you today.',
+        'The What’s new card keeps only the names of versions 1.287.0 and 1.287.1.'
+      ]
+    },
     {
       v: '1.289.0', title: 'Even, multiple of 3, both or neither?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day it has three cards out of twelve, like a ladybird, a new pencil, a big swimming pool or the way to the Moon. Say which unit fits best.',
         'Then watch that unit light up on a ladder of units. There is a question about units of length each day too, and its facts go in your notebook under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.287.1', title: 'The nearest one still to find',
-      lines: [
-        'In your notebook, Still to find has a button that walks you to the nearest thing to do you have not tried yet, wherever you are in the garden.',
-        'The What’s new card keeps only the names of versions 1.285.0 and 1.285.1.'
-      ]
-    },
-    {
-      v: '1.287.0', title: 'No parallel sides, one pair or two?',
-      lines: [
-        'A new four-sided shape board stands near the house. Parallel sides point the same way and never meet: a kite has none, a trapezium has one pair, and a parallelogram, like a rectangle, a square or a rhombus, has two pairs.',
-        'Each day it has three cards out of twelve, like a kite in the sky, a lampshade, half a hexagon or a front door. Say how many pairs of parallel sides each shape has.',
-        'Then watch the shape drawn on the board, with its parallel sides picked out in gold. There is a question about four-sided shapes each day too, and its facts go in your notebook under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.287.1 The nearest one still to find',
+    '1.287.0 No parallel sides, one pair or two?',
     '1.286.1 Esc and Tab on a computer',
     '1.286.0 10%, 25%, 50% or 75%?',
     '1.285.1 Find a page in your notebook',

@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.287 brought, as the game's What's new card said it at the time. From 1.287 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.288 brought, as the game's What's new card said it at the time. From 1.288 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.287.1: The nearest one still to find
+
+- In your notebook, Still to find has a button that walks you to the nearest thing to do you have not tried yet, wherever you are in the garden.
+- The What’s new card keeps only the names of versions 1.285.0 and 1.285.1.
+
+## 1.287.0: No parallel sides, one pair or two?
+
+- A new four-sided shape board stands near the house. Parallel sides point the same way and never meet: a kite has none, a trapezium has one pair, and a parallelogram, like a rectangle, a square or a rhombus, has two pairs.
+- Each day it has three cards out of twelve, like a kite in the sky, a lampshade, half a hexagon or a front door. Say how many pairs of parallel sides each shape has.
+- Then watch the shape drawn on the board, with its parallel sides picked out in gold. There is a question about four-sided shapes each day too, and its facts go in your notebook under Shapes and measures.
 
 ## 1.286.1: Esc and Tab on a computer
 

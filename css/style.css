@@ -703,6 +703,7 @@ ul.tips li{margin-bottom:3px}
   border:3px solid #e0cfa8;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 #char-name:focus{outline:none;border-color:#ffb830}
 .char-sheet footer{gap:10px}
+.sheet footer .nextgo[hidden]{display:none}
 .char-surprise{min-height:52px;font-size:17px;padding:10px 16px}
 .char-go{min-height:56px;font-size:21px !important}
 @keyframes cs-pop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1.06)}}

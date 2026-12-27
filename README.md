@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Next thing to do (v1.289.1)** - every table built with
+  `GG.tableBase` (199 of them) has a second footer button, Next thing to
+  do (`.nextgo`), after Back to the garden. It shows once the table's turn
+  is done for today and something else is still waiting today:
+  `GG.nextTodo(T)` takes the first waiting row of Things to do today
+  (`GG.Today.rows()`, nearest first) that is not this table, none in the
+  house. `GG.nextGo(T)` works this out only when the card opens or its
+  turn ends (from `pickTable`'s render and the card's frame loop, which
+  check whether `doneToday()` changed), and a tap closes the card and
+  walks her there by `GG.Today.goWhenReady`, as Go there does. New test
+  `tests23100/nextgo.js`: the button on every shared-way table, hidden
+  before the three cards, shown after them for the nearest waiting table,
+  a tap that walks her all the way there, shown at once when the card is
+  reopened, hidden with nothing else waiting and in the house, and the
+  prime number board too; all good on this version, and it fails on
+  1.289.0. What's new keeps only the names of 1.287.0 and 1.287.1; their
+  words are in `HISTORY.md`.
 * **Even, multiple of 3, both or neither? (v1.289)** - a Venn diagram
   board, `src/game/venn.js` (`GG.Venn`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `venn`, ids `vn-`), at

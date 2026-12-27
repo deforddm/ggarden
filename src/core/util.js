@@ -1509,7 +1509,10 @@
         mk('div', { id: pre + '-acts' }), mk('div', { 'class': 'note', id: pre + '-note' }),
         mk('div', { 'class': 'favhead' }, el.getAttribute('data-fav')), mk('ul', { id: pre + '-facts' })
       ]),
-      mk('footer', {}, null, [mk('button', { 'class': 'btn primary grow', 'data-close': screen }, 'Back to the garden')])
+      /* v1.289.1: and, beside it, a button that walks her on to the
+         nearest thing to do still waiting today, once this one is done
+         (GG.nextGo) */
+      mk('footer', {}, null, [mk('button', { 'class': 'btn primary grow', 'data-close': screen }, 'Back to the garden'), mk('button', { 'class': 'btn grow nextgo', hidden: '' }, 'Next thing to do')])
     ]));
     ['data-title', 'data-fav', 'data-w', 'data-h'].forEach(function (k) { el.removeAttribute(k); });
   }
@@ -1566,6 +1569,7 @@
       var step = function () {
         self._raf = 0;
         if (!self.open_) return;
+        if (self._scr) GG.nextGo(self);
         if (mode) self.tick();
         if (mode < 2 && (!GG.cardRests || !GG.cardRests(self))) self.draw();
         self._raf = window.requestAnimationFrame(step);
@@ -1601,6 +1605,29 @@
     for (var i = 0; i < L.length; i++) if (L[i][0] === k) return L[i][1];
     return null;
   };
+  /* v1.289.1: once a table's turn is done for today, its card shows a
+     Next thing to do button that closes it and walks her to the nearest
+     other thing to do still waiting today (the first waiting row of
+     Things to do today, which lists them nearest first), as its Go there
+     button does. Worked out again only when the card opens or its turn
+     ends, so a card left open does no more work each moment */
+  GG.nextTodo = function (T) {
+    if (!GG.Today || !GG.Today.rows || (GG.debugScene && GG.debugScene() !== 'world')) return null;
+    var R = GG.Today.rows();
+    for (var i = 0; i < R.length; i++) if (R[i].todo && GG[R[i].k] !== T) return R[i].k;
+    return null;
+  };
+  GG.nextGo = function (T) {
+    var b = T._nextB;
+    if (b === undefined) { var el = document.getElementById(T._scr); b = T._nextB = el ? el.querySelector('.nextgo') : null; }
+    if (!b) return;
+    var done = !!(T.open_ && T.doneToday && T.doneToday());
+    if (done === T._nextDone) return;
+    T._nextDone = done;
+    var k = done ? GG.nextTodo(T) : null;
+    b._k = k;
+    b.hidden = !k;
+  };
   GG.closers = function (screen) {
     var el = document.getElementById(screen);
     return (el || document).querySelectorAll('[data-close="' + screen + '"]');
@@ -1617,6 +1644,7 @@
     GG.tableFields(T, o.key);
     var REACH = 50, HINT = 380, SCREEN = 'screen-' + o.key;
     tablePage(SCREEN, o.pre);
+    T._scr = SCREEN;
     var def = {
       /* v1.153.1: ready to work out its place once it has waited its frames */
       spotReady: function () { return this._ticks >= o.wait; },
@@ -1660,7 +1688,7 @@
         return null;
       },
       collect: GG.collectFn(60, 10, 80),
-      close: function () { this.open_ = false; this.v = null; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
+      close: function () { this.open_ = false; this.v = null; this._nextDone = undefined; if (this._raf && window.cancelAnimationFrame) window.cancelAnimationFrame(this._raf); this._raf = 0; },
       say: function (s) { var e = GG.$(o.pre + '-say'); if (e) e.textContent = s; },
       fit: function () { GG.dr.fit(this, o.pre + '-stage', o.cw, o.ch); },
       /* v1.111.1: the tries she has made on the puzzle she is part way
@@ -1688,6 +1716,12 @@
         var self = this;
         GG.closers(SCREEN).forEach(function (e) {
           e.addEventListener('click', function () { self.close(); });
+        });
+        var nb = document.querySelector('#' + SCREEN + ' .nextgo');
+        if (nb) nb.addEventListener('click', function () {
+          var k = nb._k;
+          GG.UI.close(SCREEN); self.close();
+          if (k && GG.Today && GG.Today.goWhenReady) GG.Today.goWhenReady(k);
         });
         if (GG.onFreshPictures) GG.onFreshPictures(function () { self._spr = null; });
       },
@@ -1838,6 +1872,7 @@
         if (note) note.textContent = o.note(D, QS.filter(function (q) { return D.q[q.id]; }).length);
         var fl = GG.$(o.pre + '-facts');
         if (fl && !fl.children.length) o.facts.forEach(function (x) { fl.appendChild(GG.el('li', '', x)); });
+        if (this._scr) GG.nextGo(this);
       },
       renderButtons: function () {
         var self = this, v = this.v;
