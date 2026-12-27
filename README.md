@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Fireflies all together (v1.317.1)** - in the woods (`forest` and
+  `glade`) at night, when it is not raining or snowy, the fireflies of
+  `src/render/fx.js` now and then flash all together, in unison, like
+  one kind of firefly in the Great Smoky Mountains (the living light
+  board's card). After 20 s in the woods at night, for 30 s in every
+  80 (`GG.FX.syncT`, `GG.FX.sync` fading in over 3 s and out over 2 s):
+  up to 18 fireflies instead of 9, and every one as bright as the rest
+  (`GG.FX.flash`), three quick flashes and then dark, every 6 s (slow
+  and small, about one flash a second at most). The first time she sees
+  it, a note says so (`Save.data.seenUnison`). What's new keeps only the
+  names of 1.315.0 and 1.315.1 (their lines are in `HISTORY.md`). Test:
+  `tests24240/unison.js` (outside the repo).
 * **Firefly, plankton, mushroom or jellyfish? (v1.317)** - a living
   light board, `src/game/livinglight.js` (`GG.LivingLight`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

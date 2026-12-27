@@ -33,6 +33,15 @@
   /* where fireflies dance on a summer night */
   var FIREFLY_OK = { meadow: 1, garden: 1, pond: 1, forest: 1, glade: 1, orchard: 1, swamp: 1,
     riverbank: 1, cherry: 1, birdtown: 1, farmyard: 1, bamboo: 1, dogpark: 1, rainforest: 1 };
+  /* v1.317.1: in the woods at night, now and then, the fireflies flash all
+     together, in unison, like one kind of firefly in the Great Smoky
+     Mountains (National Park Service, "Synchronous fireflies"; the living
+     light board has its card). After 20 s in the woods at night, for 30 s
+     in every 80: twice as many fireflies, and every one of them flashes
+     at the same moment, three quick flashes and then dark, every 6 s
+     (slow, small flashes: about one a second at most) */
+  var UNISON_OK = { forest: 1, glade: 1 };
+  var UNISON_EVERY = 80, UNISON_FROM = 20, UNISON_TO = 50, UNISON_CYCLE = 6;
 
   var PETAL_COLS = ['#ffc6da', '#ffb3cf', '#ffe1ec', '#fff0f5'];
   var GARDEN_COLS = ['#ffb3cf', '#ffe38a', '#c9b5ff', '#ffffff'];
@@ -78,7 +87,21 @@
   var FX = GG.FX = {
     lastT: -1,
     acc: 0,
+    syncT: 0,          // v1.317.1: time spent in the woods at night
+    sync: 0,           // 0 to 1: how far the fireflies flash all together
     count: function () { return live; },
+    _pool: pool,       // for the checks
+    /* how bright a firefly is at time t: on its own, or, in a spell in
+       the woods, all at once with the rest */
+    flash: function (p, t) {
+      var own = Math.max(0, Math.sin(p.life * 2.4 + p.ph));
+      own *= own;
+      if (FX.sync <= 0) return own;
+      var u = ((t % UNISON_CYCLE) + UNISON_CYCLE) % UNISON_CYCLE;
+      var all = u < 2.4 ? Math.max(0, Math.sin(u * TAU * 1.25)) : 0;
+      all *= all;
+      return own * (1 - FX.sync) + all * FX.sync;
+    },
 
     /* move everything on, and let new things in; dt comes from the world
        clock, so a paused game stays still */
@@ -111,7 +134,17 @@
           if (have < rule[2]) { this.spawn(rule[0], place, cam, vw, vh); have++; }
         }
       }
-      if (night && !rain && !snowy && FIREFLY_OK[place] && flies < 9 && Math.random() < dt * 2.5) this.spawn(FIREFLY, place, cam, vw, vh);
+      /* v1.317.1: a spell of flashing all together, in the woods */
+      var woods = night && !rain && !snowy && UNISON_OK[place];
+      if (woods) this.syncT += dt;
+      var ph = this.syncT % UNISON_EVERY, spell = woods && ph > UNISON_FROM && ph < UNISON_TO;
+      this.sync = Math.max(0, Math.min(1, this.sync + (spell ? dt / 3 : -dt / 2)));
+      var many = this.sync > 0.3;
+      if (night && !rain && !snowy && FIREFLY_OK[place] && flies < (many ? 18 : 9) && Math.random() < dt * (many ? 6 : 2.5)) this.spawn(FIREFLY, place, cam, vw, vh);
+      if (this.sync >= 1 && flies >= 8 && GG.Save && GG.Save.data && !GG.Save.data.seenUnison && GG.UI && GG.UI.toast) {
+        GG.Save.data.seenUnison = true; GG.Save.save();
+        GG.UI.toast('The fireflies here are flashing all together, in unison, like one kind of firefly in the Great Smoky Mountains.', 4800);
+      }
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -319,8 +352,7 @@
       for (i = 0; i < MAX; i++) {
         p = pool[i];
         if (!p.on || p.kind !== FIREFLY) continue;
-        var blink = Math.max(0, Math.sin(p.life * 2.4 + p.ph));
-        blink = blink * blink;
+        var blink = FX.flash(p, t);
         var f = Math.min(1, p.life / 0.8, (p.max - p.life) / 0.8);
         if (blink * f < 0.02) continue;
         var sx = p.x - cam.x, sy = p.y - cam.y;
@@ -335,7 +367,7 @@
 
     clear: function () {
       for (var i = 0; i < MAX; i++) pool[i].on = false;
-      live = 0; this.lastT = -1;
+      live = 0; this.lastT = -1; this.sync = 0;
     }
   };
 })(window.GG = window.GG || {});

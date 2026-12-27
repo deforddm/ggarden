@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.315 brought, as the game's What's new card said it at the time. From 1.315 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.316 brought, as the game's What's new card said it at the time. From 1.316 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.315.1: Seven new things for your home
+
+- Seven new things to buy for your cottage with your sparkles: a telescope, a microscope, a rock and gem shelf, a moon lamp that glows at night, a crab cushion, and a star map and a fossil shell for the wall.
+- In the list of older versions on this card, 1.301.1 is now called Every page in a topic, told, so it is not the same as 1.296.1.
+- The What’s new card keeps only the names of versions 1.313.0 and 1.313.1.
+
+## 1.315.0: Crab, lobster, krill or barnacle?
+
+- A new table, the crustacean board, stands west of the house.
+- Each day three cards come up, like legs that reach 13 feet from tip to tip, a swarm big enough to see from space or a glue among the strongest in nature. Say whether each is about a crab, a lobster, krill or a barnacle.
+- Then that animal lights up in gold in one of four windows into the sea.
 
 ## 1.314.1: Your quiz days
 

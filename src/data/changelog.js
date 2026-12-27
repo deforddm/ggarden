@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.317.0';
+  GG.VERSION = '1.317.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.317.1', title: 'Fireflies all together',
+      lines: [
+        'In the woods at night, now and then, the fireflies flash all together, in unison, for half a minute, like one kind of firefly in the Great Smoky Mountains. There are more of them then, too.',
+        'The What’s new card keeps only the names of versions 1.315.0 and 1.315.1.'
+      ]
+    },
     {
       v: '1.317.0', title: 'Firefly, plankton, mushroom or jellyfish?',
       lines: [
@@ -55,24 +62,10 @@
         'Each day three cards come up, like a shock of 860 volts, a bill striped with 40,000 sensors or hairs that bend near a flower. Say whether each is about an electric eel, a shark, a platypus or a bumblebee.',
         'Then that animal lights up in gold in one of four windows, with its electric field.'
       ]
-    },
-    {
-      v: '1.315.1', title: 'Seven new things for your home',
-      lines: [
-        'Seven new things to buy for your cottage with your sparkles: a telescope, a microscope, a rock and gem shelf, a moon lamp that glows at night, a crab cushion, and a star map and a fossil shell for the wall.',
-        'In the list of older versions on this card, 1.301.1 is now called Every page in a topic, told, so it is not the same as 1.296.1.',
-        'The What’s new card keeps only the names of versions 1.313.0 and 1.313.1.'
-      ]
-    },
-    {
-      v: '1.315.0', title: 'Crab, lobster, krill or barnacle?',
-      lines: [
-        'A new table, the crustacean board, stands west of the house.',
-        'Each day three cards come up, like legs that reach 13 feet from tip to tip, a swarm big enough to see from space or a glue among the strongest in nature. Say whether each is about a crab, a lobster, krill or a barnacle.',
-        'Then that animal lights up in gold in one of four windows into the sea.'
-      ]
     }
   ].concat([
+    '1.315.1 Seven new things for your home',
+    '1.315.0 Crab, lobster, krill or barnacle?',
     '1.314.1 Your quiz days',
     '1.314.0 Arch, hoodoo, natural bridge or slot canyon?',
     '1.313.1 How to play, with Quiz me',
