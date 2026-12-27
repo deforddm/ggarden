@@ -920,13 +920,13 @@ ul.tips li{margin-bottom:3px}
 
 /* the menu buttons each get a round badge with a picture, so a child who
    cannot read the words yet can still find the one she wants */
-#btn-char,#btn-howto,#btn-settings,#btn-guest,#menu-favours,#menu-today,#menu-book,#menu-char,#menu-help,#menu-settings{
+#btn-char,#btn-howto,#btn-settings,#btn-guest,#menu-favours,#menu-today,#menu-home,#menu-book,#menu-char,#menu-help,#menu-settings{
   position:relative;padding-left:56px;padding-right:20px;text-align:left;--bc1:#ffc070;--bc2:#f07c16}
-#btn-char::before,#btn-howto::before,#btn-settings::before,#btn-guest::before,#menu-favours::before,#menu-today::before,#menu-book::before,
+#btn-char::before,#btn-howto::before,#btn-settings::before,#btn-guest::before,#menu-favours::before,#menu-today::before,#menu-home::before,#menu-book::before,
 #menu-char::before,#menu-help::before,#menu-settings::before{content:"";position:absolute;left:8px;top:50%;width:36px;height:36px;
   margin-top:-19px;border-radius:50%;background:linear-gradient(var(--bc1),var(--bc2));
   box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.55),0 2px 0 rgba(255,255,255,.9)}
-#btn-char::after,#btn-howto::after,#btn-settings::after,#btn-guest::after,#menu-favours::after,#menu-today::after,#menu-book::after,
+#btn-char::after,#btn-howto::after,#btn-settings::after,#btn-guest::after,#menu-favours::after,#menu-today::after,#menu-home::after,#menu-book::after,
 #menu-char::after,#menu-help::after,#menu-settings::after{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;
   margin-top:-11px;background:#fff;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 #btn-char,#menu-char{--ico:var(--i-person);--bc1:#ffa6c6;--bc2:#e65089}
@@ -936,6 +936,8 @@ ul.tips li{margin-bottom:3px}
 #menu-favours{--ico:var(--i-heart);--bc1:#ffc070;--bc2:#f07c16}
 #menu-book{--ico:var(--i-book);--bc1:#8fe57f;--bc2:#34a02f}
 #menu-today{--ico:var(--i-list);--bc1:#8fe6d6;--bc2:#22a890}
+#menu-home{--ico:var(--i-house);--bc1:#ffc6a0;--bc2:#e0783a}
+#menu-home[hidden]{display:none!important}
 #btn-play{padding-left:14px}
 
 /* the big round button: a picture of what it will do above the word, a

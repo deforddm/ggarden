@@ -289,6 +289,26 @@
       }
     },
     going: function () { return this._go ? this._go.k : null; },
+    /* v1.299.1: Walk me home, from the Garden Menu: the same kind of trip
+       as Go there (so she hurries), to just in front of the front door.
+       The button shows only out in the garden, when she is more than
+       HOME_FAR px from the door */
+    HOME_FAR: 600,
+    homeFar: function () {
+      var W = GG.World, P = GG.Player;
+      if (!W || !W.DOOR || !P || (GG.debugScene && GG.debugScene() !== 'world')) return false;
+      return Math.hypot(P.x - W.DOOR.x, P.y - W.DOOR.y - 40) > this.HOME_FAR;
+    },
+    guideHome: function () {
+      var W = GG.World, P = GG.Player;
+      if (!W || !W.DOOR || !P) return false;
+      if (GG.debugScene && GG.debugScene() !== 'world') { GG.UI.toast(INSIDE, 3600); return false; }
+      var x = W.DOOR.x, y = W.DOOR.y + 40;
+      this._pend = null;
+      this._go = { k: 'home', x: x, y: y, pts: this.route(P.x, P.y, x, y), i: 0, leg: null, stuck: 0, f: GG.frameNo | 0 };
+      if (!this._go.pts) { this._go = null; GG.UI.toast(NOWAY, 4200); return false; }
+      return true;
+    },
     /* v1.298.1: the things to do she keeps among her favourites, from the
        button on each page of her notebook: Save.data.favs, a key for each
        (made the first time she adds one; older saves have none) */
@@ -534,6 +554,16 @@
     init: function () {
       var self = this, b = GG.$('menu-today');
       if (b) b.addEventListener('click', function () { if (GG.Sfx && GG.Sfx.click) GG.Sfx.click(); GG.UI.close('screen-menu'); self.open(); });
+      /* v1.299.1: Walk me home, shown each time the menu opens if she is far from the door */
+      var hb = GG.$('menu-home'), mb = GG.$('btn-menu');
+      if (hb) {
+        hb.addEventListener('click', function () {
+          if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+          GG.UI.close('screen-menu');
+          if (self.guideHome()) GG.UI.toast('Off home! Move or tap anywhere to stop.', 3600);
+        });
+        if (mb) mb.addEventListener('click', function () { hb.hidden = !self.homeFar(); });
+      }
       /* v1.126.1: a tap on a teal dot on the map walks her there too */
       var mm = GG.$('minimap');
       if (mm) mm.addEventListener('click', function (e) {

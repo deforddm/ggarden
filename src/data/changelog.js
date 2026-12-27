@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.299.0';
+  GG.VERSION = '1.299.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.299.1', title: 'Walk me home',
+      lines: [
+        'A long way from the house? In the Garden Menu, Walk me home takes you back to your front door, hurrying all the way.',
+        'It shows when you are out in the garden and far from the house. Move or tap anywhere to stop.',
+        'The What’s new card keeps only the names of versions 1.297.0 and 1.297.1.'
+      ]
+    },
     {
       v: '1.299.0', title: 'Splash, high, middle or low zone?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like an AA battery, a plug fuse or a long, thin wire. Say whether each is measured in volts, amps, watts or ohms.',
         'Then the part of a little circuit that goes with it lights up in gold: the battery’s push, the flow round the wire, the bulb’s glow or the resistor.'
       ]
-    },
-    {
-      v: '1.297.1', title: 'Quicker trips to far tables',
-      lines: [
-        'When you tap Go there, Next thing to do or Surprise me, you hurry along now, half as fast again as walking, so the tables far from the house are a shorter trip.',
-        'Your friend hurries along with you. Move or tap anywhere to stop, just as before.',
-        'The What’s new card keeps only the names of versions 1.295.0 and 1.295.1.'
-      ]
-    },
-    {
-      v: '1.297.0', title: 'Quadrant I, II, III or IV?',
-      lines: [
-        'A new table, the coordinate board, stands north-east of the house.',
-        'Each day three cards come up, like a kite at (2, 5), a cave on a treasure map or a crab at (4, −2). Say which of the grid’s four quadrants each point is in.',
-        'Then the point is plotted in gold, across first and then up or down, and its quadrant lights up.'
-      ]
     }
   ].concat([
+    '1.297.1 Quicker trips to far tables',
+    '1.297.0 Quadrant I, II, III or IV?',
     '1.296.1 Every page in a topic',
     '1.296.0 Sea star, urchin, sea cucumber or brittle star?',
     '1.295.1 Three more, just for fun',

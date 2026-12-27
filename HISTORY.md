@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.297 brought, as the game's What's new card said it at the time. From 1.297 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.298 brought, as the game's What's new card said it at the time. From 1.298 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.297.1: Quicker trips to far tables
+
+- When you tap Go there, Next thing to do or Surprise me, you hurry along now, half as fast again as walking, so the tables far from the house are a shorter trip.
+- Your friend hurries along with you. Move or tap anywhere to stop, just as before.
+- The What’s new card keeps only the names of versions 1.295.0 and 1.295.1.
+
+## 1.297.0: Quadrant I, II, III or IV?
+
+- A new table, the coordinate board, stands north-east of the house.
+- Each day three cards come up, like a kite at (2, 5), a cave on a treasure map or a crab at (4, −2). Say which of the grid’s four quadrants each point is in.
+- Then the point is plotted in gold, across first and then up or down, and its quadrant lights up.
 
 ## 1.296.1: Every page in a topic
 

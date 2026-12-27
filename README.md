@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Walk me home (v1.299.1)** - the Garden Menu has a Walk me home
+  button (`#menu-home`, with the house picture), after Things to do
+  today. It shows each time the menu opens, but only out in the garden
+  and more than `GG.Today.HOME_FAR` (600) px from the front door
+  (`GG.Today.homeFar`). A tap closes the menu and `GG.Today.guideHome`
+  walks her along the same kind of route as Go there to just in front
+  of the door, so she hurries (v1.297.1) and moving or tapping stops it,
+  as for Go there; while it walks her, `GG.Today.going()` is `'home'`.
+  The newest tables stand 2,000 px and more out, so the walk back is a
+  long one. New test `tests23500/walkhome.js`. What's new keeps only the
+  names of 1.297.0 and 1.297.1; their words are in `HISTORY.md`.
 * **Splash, high, middle or low zone? (v1.299)** - a rocky shore board,
   `src/game/shorezones.js` (`GG.ShoreZones`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `shorezones`, ids
