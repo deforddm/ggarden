@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.316 brought, as the game's What's new card said it at the time. From 1.316 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.317 brought, as the game's What's new card said it at the time. From 1.317 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.316.1: How to play, with your room
+
+- How to play now says that the things to do near your house earn sparkles too, and that you can spend them on things for your room: at home, walk up to the paint pots by the door and tap Decorate my home.
+- The What’s new card keeps only the names of versions 1.314.0 and 1.314.1.
+
+## 1.316.0: Electric eel, shark, platypus or bumblebee?
+
+- A new table, the electric senses board, stands west of the house.
+- Each day three cards come up, like a shock of 860 volts, a bill striped with 40,000 sensors or hairs that bend near a flower. Say whether each is about an electric eel, a shark, a platypus or a bumblebee.
+- Then that animal lights up in gold in one of four windows, with its electric field.
 
 ## 1.315.1: Seven new things for your home
 

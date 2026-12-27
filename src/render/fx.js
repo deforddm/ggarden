@@ -135,10 +135,13 @@
         }
       }
       /* v1.317.1: a spell of flashing all together, in the woods */
-      var woods = night && !rain && !snowy && UNISON_OK[place];
+      /* v1.318.1: not for anyone who has asked their device for less
+         motion: there, each firefly keeps blinking on its own */
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      var woods = night && !rain && !snowy && !calm && UNISON_OK[place];
       if (woods) this.syncT += dt;
       var ph = this.syncT % UNISON_EVERY, spell = woods && ph > UNISON_FROM && ph < UNISON_TO;
-      this.sync = Math.max(0, Math.min(1, this.sync + (spell ? dt / 3 : -dt / 2)));
+      this.sync = calm ? 0 : Math.max(0, Math.min(1, this.sync + (spell ? dt / 3 : -dt / 2)));
       var many = this.sync > 0.3;
       if (night && !rain && !snowy && FIREFLY_OK[place] && flies < (many ? 18 : 9) && Math.random() < dt * (many ? 6 : 2.5)) this.spawn(FIREFLY, place, cam, vw, vh);
       if (this.sync >= 1 && flies >= 8 && GG.Save && GG.Save.data && !GG.Save.data.seenUnison && GG.UI && GG.UI.toast) {

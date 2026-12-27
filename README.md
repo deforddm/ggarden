@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Fireflies for less motion (v1.318.1)** - the fireflies of 1.317.1
+  never flash all together for anyone whose device asks for less motion
+  (`prefers-reduced-motion`, read through `GG.FxUI.reduced()`): there
+  each firefly keeps blinking on its own, no more of them come out than
+  on other nights, and no note is shown; asking for less motion part way
+  through a spell stops it at once. Go there still finds its way from
+  the front door to every table, the newest about 4,000 px out included.
+  What's new keeps only the names of 1.316.0 and 1.316.1 (their lines are
+  in `HISTORY.md`). Test: `tests24280/calmflies.js` (outside the repo).
 * **Beaver, weaver, caddisfly or termite? (v1.318)** - an animal
   builders board, `src/game/animalbuilders.js` (`GG.AnimalBuilders`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

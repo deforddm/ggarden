@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.318.0';
+  GG.VERSION = '1.318.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.318.1', title: 'Fireflies for less motion',
+      lines: [
+        'If your device is set to show less motion, the fireflies in the woods never flash all together. Each one keeps blinking on its own.',
+        'The What’s new card keeps only the names of versions 1.316.0 and 1.316.1.'
+      ]
+    },
     {
       v: '1.318.0', title: 'Beaver, weaver, caddisfly or termite?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like fireflies flashing all together, waves that glow blue or a protein that glows green under ultraviolet light. Say whether each is about a firefly, glowing plankton, a glowing mushroom or a jellyfish.',
         'Then it lights up in gold in one of four windows at night, and glows.'
       ]
-    },
-    {
-      v: '1.316.1', title: 'How to play, with your room',
-      lines: [
-        'How to play now says that the things to do near your house earn sparkles too, and that you can spend them on things for your room: at home, walk up to the paint pots by the door and tap Decorate my home.',
-        'The What’s new card keeps only the names of versions 1.314.0 and 1.314.1.'
-      ]
-    },
-    {
-      v: '1.316.0', title: 'Electric eel, shark, platypus or bumblebee?',
-      lines: [
-        'A new table, the electric senses board, stands west of the house.',
-        'Each day three cards come up, like a shock of 860 volts, a bill striped with 40,000 sensors or hairs that bend near a flower. Say whether each is about an electric eel, a shark, a platypus or a bumblebee.',
-        'Then that animal lights up in gold in one of four windows, with its electric field.'
-      ]
     }
   ].concat([
+    '1.316.1 How to play, with your room',
+    '1.316.0 Electric eel, shark, platypus or bumblebee?',
     '1.315.1 Seven new things for your home',
     '1.315.0 Crab, lobster, krill or barnacle?',
     '1.314.1 Your quiz days',
