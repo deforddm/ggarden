@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.319.1';
+  GG.VERSION = '1.320.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.320.0', title: 'Arctic tern, monarch, grey whale or caribou?',
+      lines: [
+        'A new table, the migration board, stands west of the house.',
+        'Each day three cards come up, like a seabird that flies from near the North Pole to the seas off Antarctica, butterflies that spend the winter in fir forests in Mexico or a calf that can walk 10 miles a day when it is two days old. Say whether each is about an Arctic tern, a monarch, a grey whale or a caribou.',
+        'Then that traveller lights up in gold in one of four windows, on its way.'
+      ]
+    },
     {
       v: '1.319.1', title: 'A clock for your home',
       lines: [

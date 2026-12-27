@@ -4764,6 +4764,28 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Arctic tern, monarch, grey whale or caribou? (v1.320)** - a
+  migration board, `src/game/migrations.js` (`GG.Migrations`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `migrations`, ids `my-`), at the 247th table slot (pass 13),
+  west of the house at -4280,20, about 4,280 px away (the room near the
+  house is nearly full). Three cards for each traveller: the Arctic tern
+  (the longest migration of all birds; near the North Pole to the seas
+  off Antarctica; about 25,000 miles in less than four months), the
+  monarch butterfly (as far as 3,000 miles; winters in fir forests high
+  in Mexico's mountains; the generation that flies south living up to
+  eight months), the grey whale (about 10,000 miles there and back;
+  calves born off Mexico; about 49 feet long) and the caribou (2,000
+  miles a year in Alaska's Western Arctic Herd; a calf two days old
+  travelling 10 miles a day; hollow hair for swimming). The board is
+  four windows, each traveller on its way, and the card's one lights up
+  in gold (the tern flaps over the sea, the monarch flutters between the
+  firs, the whale swims and spouts and the caribou walks across the
+  snow). Eight questions, one a day, and ten facts in the notebook under
+  Animals. Facts from the Smithsonian, the USDA Forest Service, the US
+  Fish and Wildlife Service, NOAA Fisheries and the National Park
+  Service; grey is spelt the British way. Test:
+  `tests24340/migrations.js` (outside the repo).
 * **A clock for your home (v1.319.1)** - one more thing in the cottage's
   Things tab: a tall pendulum clock (`grandclock`, 50 sparkles, solid).
   Its case is painted once like every other thing (`ITEM.grandclock`,
