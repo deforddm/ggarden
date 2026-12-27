@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.277.1';
+  GG.VERSION = '1.278.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.278.0', title: 'Celsius, Fahrenheit or Kelvin?',
+      lines: [
+        'A new thermometer board stands near the house. Temperature has three scales: on the Celsius scale water freezes at 0, on the Fahrenheit scale at 32, and the Kelvin scale starts at absolute zero, the coldest there can be.',
+        'Each day it has three cards out of twelve, like a kettle boiling, a sweltering day, ice on a pond or an old light bulb’s glow. Each gives a bare number. Work out which scale it must be on.',
+        'Then watch that scale’s thermometer fill up to the reading, with its own numbers for freezing and boiling. There is a question about temperature each day too, and its facts go in your notebook under Weather and ice.'
+      ]
+    },
     {
       v: '1.277.1', title: 'Card names that make you think',
       lines: [

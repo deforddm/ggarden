@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Celsius, Fahrenheit or Kelvin? (v1.278)** - a thermometer board,
+  `src/game/tempscales.js` (`GG.TempScales`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `tempscales`, ids
+  `ts-`), at the 205th table slot. Twelve cards, each a temperature given
+  as a bare number, four for each scale: Celsius (a kettle boiling at
+  100, a healthy person at 37, a comfy room at 20, a sweltering day at
+  40), Fahrenheit (ice on the pond at 32, a bubbling flask at 212, a hot
+  day out at 86, a weather report in the United States) and Kelvin (the
+  coldest possible at 0, melting ice at 273, a light bulb's glow at
+  3,000, no degree sign at 294). The board has three thermometers side
+  by side with water's freezing and boiling points marked at the same
+  heights on all three; the card's scale lights up gold, fills to the
+  reading and shows its own numbers for freezing and boiling. Eight
+  questions, one a day, and eleven facts in the notebook under Weather
+  and ice. Facts from NIST ("SI units: temperature", "Redefining the
+  kelvin") and APS News ("May 24, 1686: Birth of Daniel Gabriel
+  Fahrenheit"). Test: `tests22640/tempscales.js` (outside the repo).
 * **Card names that make you think (v1.277.1)** - 40 cards at 26
   older tables (OceanZones, Organs, EarthWater, SkyLayers, Oceans, Storms,
   RainLayers, Wetlands, Reefs, Deserts, Fronts, SoilLayers, MoonPhases,
