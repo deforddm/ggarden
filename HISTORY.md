@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.324 brought, as the game's What's new card said it at the time. From 1.324 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.325 brought, as the game's What's new card said it at the time. From 1.325 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.324.1: Room for more tables
+
+- The garden was running out of room for new tables: the newest stand far out, 3,500 to 4,600 px from the house.
+- From the next new table on, tables may stand among the low plants of the hills, the northern woods and the tundra, and in the cherry grove and the bamboo grove, so there is room for at least sixty more, all much nearer the house. Every table there now stays just where it is.
+
+## 1.324.0: Angel, Victoria, Iguazu or Niagara Falls?
+
+- A new table, the waterfalls board, stands west of the house.
+- Each day three cards come up, like the tallest waterfall in the world, a mist that can be seen more than 20 km away, a river whose name means great water, or three waterfalls side by side. Say whether each is about Angel Falls, Victoria Falls, Iguazu Falls or Niagara Falls.
+- Then that waterfall lights up in gold in one of four windows, and its water pours.
 
 ## 1.323.1: Take a picture
 

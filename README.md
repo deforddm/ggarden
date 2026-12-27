@@ -4764,6 +4764,20 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A telegraph key for your home (v1.326.1)** - a new thing for her
+  cottage in `GG.HOME_DECOR.item`: `telegraph`, Telegraph key, 35
+  sparkles, standing on the floor (fw 30, fd 16, ht 34). `ITEM.telegraph`
+  paints the little desk, the key's base and its lamp once; its brass
+  lever and the lamp's light are drawn live over them
+  (`GG.HomeArt.telegraphLive`, from `A.drawItem` and `House.drawEntry`),
+  tapping out GUIN in International Morse code over and over
+  (`A.MORSE`, `A.morseTaps`, `A.morseDown`, a dot 0.16 s): G dash dash
+  dot, U dot dot dash, I dot dot, N dash dot, a dash three dots long, one
+  dot between the signals of a letter, three between letters and seven
+  before it starts again, as the ITU's Recommendation M.1677 sets out.
+  What's new keeps only the names of 1.324.0 and 1.324.1 (their lines
+  are in `HISTORY.md`). Test: `tests24600/telegraphkey.js` (outside the
+  repo).
 * **Telegraph, telephone, radio or television? (v1.326)** - a messages
   board, `src/game/signals.js` (`GG.Signals`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `signals`, ids

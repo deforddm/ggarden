@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.326.0';
+  GG.VERSION = '1.326.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.326.1', title: 'A telegraph key for your home',
+      lines: [
+        'A new thing for your cottage, in Things: a telegraph key on a little desk, for 35 sparkles.',
+        'In your room it taps out GUIN in Morse code, over and over: dash dash dot, dot dot dash, dot dot, dash dot. Its little lamp lights up with every tap.'
+      ]
+    },
     {
       v: '1.326.0', title: 'Telegraph, telephone, radio or television?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a cloud down on the ground, drops on car roofs, ice that branches like tiny trees, or rough ice that builds up on the windy side of things. Say whether each is about fog, dew, frost or rime.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.324.1', title: 'Room for more tables',
-      lines: [
-        'The garden was running out of room for new tables: the newest stand far out, 3,500 to 4,600 px from the house.',
-        'From the next new table on, tables may stand among the low plants of the hills, the northern woods and the tundra, and in the cherry grove and the bamboo grove, so there is room for at least sixty more, all much nearer the house. Every table there now stays just where it is.'
-      ]
-    },
-    {
-      v: '1.324.0', title: 'Angel, Victoria, Iguazu or Niagara Falls?',
-      lines: [
-        'A new table, the waterfalls board, stands west of the house.',
-        'Each day three cards come up, like the tallest waterfall in the world, a mist that can be seen more than 20 km away, a river whose name means great water, or three waterfalls side by side. Say whether each is about Angel Falls, Victoria Falls, Iguazu Falls or Niagara Falls.',
-        'Then that waterfall lights up in gold in one of four windows, and its water pours.'
-      ]
     }
   ].concat([
+    '1.324.1 Room for more tables',
+    '1.324.0 Angel, Victoria, Iguazu or Niagara Falls?',
     '1.323.1 Take a picture',
     '1.323.0 Normal, reverse or strike-slip fault?',
     '1.322.1 A model solar system for your home',

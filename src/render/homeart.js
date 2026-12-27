@@ -976,6 +976,55 @@
     }
     c.restore();
   };
+  /* v1.326.1: a telegraph key on a little desk. The desk, the key's base
+     and its lamp are painted once; the brass lever and the lamp's light are
+     drawn live over them (A.telegraphLive), tapping out GUIN in
+     International Morse code, over and over. From the ITU's Recommendation
+     M.1677, International Morse code: G is dash dash dot, U dot dot dash,
+     I dot dot and N dash dot; a dash is as long as three dots, the space
+     between the signals of one letter is one dot, between two letters
+     three dots and between two words seven dots */
+  var MORSE = { G: '--.', U: '..-', I: '..', N: '-.' }, DOT = 0.16;
+  A.MORSE = MORSE;
+  /* a word's taps, as a list of [key down?, how many dots long], ending
+     with the space before it starts again */
+  A.morseTaps = function (word) {
+    var out = [], w = String(word || 'GUIN').toUpperCase();
+    for (var i = 0; i < w.length; i++) {
+      var code = MORSE[w.charAt(i)] || '';
+      for (var j = 0; j < code.length; j++) {
+        out.push([true, code.charAt(j) === '-' ? 3 : 1]);
+        out.push([false, j < code.length - 1 ? 1 : (i < w.length - 1 ? 3 : 7)]);
+      }
+    }
+    return out;
+  };
+  var _taps = null, _tapLen = 0;
+  /* whether the key is down at time t (seconds) */
+  A.morseDown = function (t) {
+    if (!_taps) { _taps = A.morseTaps('GUIN'); _tapLen = 0; for (var i = 0; i < _taps.length; i++) _tapLen += _taps[i][1]; }
+    var u = (((t || 0) / DOT) % _tapLen + _tapLen) % _tapLen;
+    for (var k = 0; k < _taps.length; k++) { if (u < _taps[k][1]) return _taps[k][0]; u -= _taps[k][1]; }
+    return false;
+  };
+  ITEM.telegraph = function (c, x, y) {
+    shadow(c, x, y, 15, 4);
+    rect(c, '#6b3e1e', x - 13, y - 22, 3, 22); rect(c, '#6b3e1e', x + 10, y - 22, 3, 22);
+    c.fillStyle = '#8a5530'; rr(c, x - 15, y - 26, 30, 5, 1.5);
+    rect(c, '#5a3418', x - 10, y - 31, 16, 5);
+    c.fillStyle = '#c8a040'; circ(c, x - 6, y - 32, 1.6);
+    rect(c, '#3a3a3a', x + 9, y - 36, 2, 10);
+    c.fillStyle = '#d8d0b0'; circ(c, x + 10, y - 37, 3);
+  };
+  A.telegraphLive = function (c, x, y, t) {
+    var down = A.morseDown(t), tip = down ? 2 : 0;
+    c.save();
+    c.lineCap = 'round';
+    nib(c, '#c8a040', 2); pen(c, x - 7, y - 33); c.lineTo(x + 3, y - 34 + tip); c.stroke();
+    c.fillStyle = '#2a2018'; circ(c, x + 3.5, y - 35 + tip, 2.2);
+    if (down) { c.fillStyle = 'rgba(255,224,96,0.45)'; circ(c, x + 10, y - 37, 6); c.fillStyle = '#ffe060'; circ(c, x + 10, y - 37, 3); }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1008,6 +1057,7 @@
     if (id === 'fishbowl') A.fishInBowl(c, x, y, t || 0);
     if (id === 'grandclock') A.clockLive(c, x, y, t || 0);
     if (id === 'orrery') A.orreryLive(c, x, y, t || 0);
+    if (id === 'telegraph') A.telegraphLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

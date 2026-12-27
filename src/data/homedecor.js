@@ -121,7 +121,11 @@
       /* v1.322.1: a model of the solar system on a stand, its planets (and
          a little Pluto, far out) going round the Sun (drawn live over its
          stand: GG.HomeArt.orreryLive) */
-      { id: 'orrery', name: 'Model solar system', price: 45, fw: 42, fd: 18, ht: 46, solid: 1 }
+      { id: 'orrery', name: 'Model solar system', price: 45, fw: 42, fd: 18, ht: 46, solid: 1 },
+      /* v1.326.1: a telegraph key on a little desk, which taps out GUIN in
+         Morse code, its lamp lighting with each tap (drawn live over the
+         desk: GG.HomeArt.telegraphLive) */
+      { id: 'telegraph', name: 'Telegraph key', price: 35, fw: 30, fd: 16, ht: 34, solid: 1 }
     ],
 
     MAX_ITEMS: 24,
