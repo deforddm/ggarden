@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Blue whale, humpback, orca or beluga? (v1.310)** - a whale board,
+  `src/game/whales.js` (`GG.Whales`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `whales`, ids `wh-`), at
+  the 237th table slot (pass 13), west of the house at -2920,940,
+  about 3,070 px away. Three cards for each whale: the
+  blue whale (the largest animal ever, up to 110 feet; the loudest sound
+  ever recorded from an animal; named for its colour under water), the
+  humpback (the singing whale, whose songs change from year to year;
+  Megaptera, big-winged; the pattern under its tail, used like a
+  fingerprint), the orca (the largest member of the dolphin family;
+  family calls that work like a badge; its white eye patches) and the
+  beluga (the canary of the sea; a neck that can nod; a ridge, not a fin,
+  for swimming under the Arctic ice). The board is a dark sea with the
+  four drawn to the same scale (1.5 px a foot) over a ruler, and the
+  card's whale lights up in gold, with how long it can grow. Eight
+  questions, one a day, and eleven facts in the notebook under Kinds of
+  animal. Facts from NOAA Fisheries. Test: `tests23920/whales.js`
+  (outside the repo).
 * **Only my favourites (v1.309.1)** - in the science notebook, under the
   find box, once she keeps a favourite among her pages, an Only my
   favourites button (`#nb-favonly`, `aria-pressed`) shows only those pages

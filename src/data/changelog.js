@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.309.1';
+  GG.VERSION = '1.310.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.310.0', title: 'Blue whale, humpback, orca or beluga?',
+      lines: [
+        'A new table, the whale board, stands west of the house.',
+        'Each day three cards come up, like the loudest sound ever made by an animal, a tail lifted out of the sea or a white whale that can nod its head. Say whether each is about a blue whale, a humpback, an orca or a beluga.',
+        'Then that whale lights up in gold, with the four drawn to the same size, from the biggest animal ever to the little beluga.'
+      ]
+    },
     {
       v: '1.309.1', title: 'Only my favourites',
       lines: [
