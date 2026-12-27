@@ -83,7 +83,7 @@
     { id: 'two', q: 'Which two places are covered by ice sheets?',
       opts: ['Antarctica and Greenland', 'Iceland and Japan', 'Alaska and Peru'], right: 0,
       why: 'The only ice sheets on Earth cover Antarctica and Greenland.' },
-    { id: 'tongue', q: 'Valley glaciers spill down mountain valleys, looking like giant...',
+    { id: 'tongue', q: 'Valley glaciers spill down mountain valleys, looking like giant\u2026',
       opts: ['tongues', 'staircases', 'snowflakes'], right: 0,
       why: 'Valley glaciers spill down mountain valleys, looking much like giant tongues.' },
     { id: 'berg', q: 'What breaks off the end of a tidewater glacier?',
@@ -98,10 +98,10 @@
     { id: 'form', q: 'How does a glacier start?',
       opts: ['Snow piles up and turns to ice', 'Seawater freezes', 'Hail falls'], right: 0,
       why: 'A glacier forms when snow piles up over time, turns to ice, and starts to flow under its own weight.' },
-    { id: 'cap', q: 'A small ice sheet, covering less than 50,000 square kilometres, is called...',
+    { id: 'cap', q: 'A small ice sheet, covering less than 50,000 square kilometres, is called\u2026',
       opts: ['an ice cap', 'an iceberg', 'a snowdrift'], right: 0,
       why: 'Ice caps are like small ice sheets, covering less than 50,000 square kilometres.' },
-    { id: 'sea', q: 'A tidewater glacier is a valley glacier that flows far enough to reach the...',
+    { id: 'sea', q: 'A tidewater glacier is a valley glacier that flows far enough to reach the\u2026',
       opts: ['sea', 'Moon', 'desert'], right: 0,
       why: 'Tidewater glaciers are valley glaciers that flow far enough to reach the sea.' }
   ];

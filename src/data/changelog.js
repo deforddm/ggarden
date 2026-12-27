@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.275.0';
+  GG.VERSION = '1.275.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.275.1', title: 'Little slips put right',
+      lines: [
+        'Twenty-nine daily questions that stop short for you to finish, like ‘Hurricanes form over…’, ended in three full stops, where the rest of the game uses one … mark. Now they all match.',
+        'On the measuring board, the doorway card said ‘How tall something is is a length too’. It now says ‘A height is a length too’.',
+        'The What’s new card keeps only the names of versions 1.273.0 and 1.273.1.'
+      ]
+    },
     {
       v: '1.275.0', title: 'Supernova, neutron star or black hole?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day it has three cards out of twelve, like VII for the days in a week, IV for the legs on a dog, or C for the years in a century. Say how each one is read: add, take away, or one letter on its own.',
         'Then watch the stone tiles show it, with the number it makes. There is a question about Roman numerals each day too.'
       ]
-    },
-    {
-      v: '1.273.1', title: 'The garden’s own mesa',
-      lines: [
-        'The flat top board has a new daily question about the Mesa in this garden: is it a mesa, a butte or a plateau? It is wider than it is tall, with a flat top and steep sides.',
-        'It takes the place of the question about where in the United States mesas are found, so there are still eight.',
-        'The What’s new card keeps only the names of versions 1.271.0 and 1.271.1.'
-      ]
-    },
-    {
-      v: '1.273.0', title: 'Key, scale or compass rose?',
-      lines: [
-        'A new map board stands near the house. Three parts of a map help you read it: the key says what each symbol and colour means, the scale says how far a distance on the map is in real life, and the compass rose shows north, south, east and west.',
-        'Each day it has three cards out of twelve, like a dot that stands for a whole city, a bar like a ruler, or a single arrow pointing north. Say which part each card is about.',
-        'Then watch: that part of the map glows gold and shows what it does. There is a question about maps each day too.'
-      ]
     }
   ].concat([
+    '1.273.1 The garden’s own mesa',
+    '1.273.0 Key, scale or compass rose?',
     '1.272.1 Two figures in a map dot',
     '1.272.0 Plateau, mesa or butte?',
     '1.271.1 Words that stand out, part two',

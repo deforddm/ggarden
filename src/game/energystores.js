@@ -93,7 +93,7 @@
     { id: 'speed', q: 'If a ball moves twice as fast, how much energy is in its kinetic store?',
       opts: ['Four times as much', 'Twice as much', 'The same'], right: 0,
       why: 'Twice the speed gives four times the energy in the kinetic store.' },
-    { id: 'mass', q: 'A trolley carries twice the mass at the same speed. Its kinetic store has...',
+    { id: 'mass', q: 'A trolley carries twice the mass at the same speed. Its kinetic store has\u2026',
       opts: ['Twice as much', 'Four times as much', 'Half as much'], right: 0,
       why: 'Twice the mass at the same speed gives twice the energy in the kinetic store.' },
     { id: 'fall', q: 'When something falls, where does the energy in its gravitational store go?',

@@ -94,7 +94,7 @@
     { id: 'wind', q: 'Wind is an example of which kind of energy?',
       opts: ['Motion energy', 'Chemical energy', 'Nuclear energy'], right: 0,
       why: 'Motion energy is the energy of moving things, and wind is an example.' },
-    { id: 'vib', q: 'Sound is made when a force makes something...',
+    { id: 'vib', q: 'Sound is made when a force makes something\u2026',
       opts: ['vibrate', 'freeze', 'shine'], right: 0,
       why: 'Sound is made when a force makes an object vibrate.' },
     { id: 'geo', q: 'What is geothermal energy?',
@@ -106,7 +106,7 @@
     { id: 'spring', q: 'A stretched rubber band stores which kind of energy?',
       opts: ['Mechanical energy', 'Radiant energy', 'Electrical energy'], right: 0,
       why: 'Stretched rubber bands and squashed springs store mechanical energy.' },
-    { id: 'hill', q: 'Riding a bike down a steep hill turns gravitational energy into...',
+    { id: 'hill', q: 'Riding a bike down a steep hill turns gravitational energy into\u2026',
       opts: ['motion energy', 'chemical energy', 'radio waves'], right: 0,
       why: 'Going down a steep hill turns gravitational energy into motion energy.' }
   ];

@@ -96,7 +96,7 @@
     { id: 'bell', q: 'Where does the sound come out of a trumpet?',
       opts: ['The bell, at the wide end', 'The small end', 'A little hole in the side'], right: 0,
       why: 'The bell is the flared end of the brass tube, and that is where the sound comes out.' },
-    { id: 'vib', q: 'Every sound is made when something...',
+    { id: 'vib', q: 'Every sound is made when something\u2026',
       opts: ['vibrates', 'gets cold', 'turns blue'], right: 0,
       why: 'Sounds are made when something vibrates.' },
     { id: 'wood', q: 'Were all woodwinds once made of wood?',

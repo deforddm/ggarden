@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Little slips put right (v1.275.1)** - 29 daily questions that stop
+  short for the answer to finish them (storms, glaciers, reefs, deserts,
+  fronts, wetlands, soil layers, heat, energy and others) ended in three
+  full stops; they now end in the one character the rest of the game uses
+  (an ellipsis, written \u2026). The measuring board's doorway card said
+  "How tall something is is a length too", and now says "A height is a
+  length too". New test `tests22540/textlint.js` reads every card's
+  name, words and saying, every daily question with its answers and why,
+  and every notebook fact (13,912 in all) for a word written twice, two
+  spaces, a space before a stop, three full stops, brackets that do not
+  close and spaces at the ends: all good on this version, and it finds
+  the 30 on 1.275.0. What's new keeps only the names of 1.273.0 and
+  1.273.1; their words are in `HISTORY.md`.
 * **Supernova, neutron star or black hole? (v1.275)** - a big star board
   (`src/game/starends.js`, `GG.StarEnds`, key `starends`, letters `xe`),
   in the Space topic of the notebook; it stands at -420,-1480, in the

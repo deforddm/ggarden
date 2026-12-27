@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.273 brought, as the game's What's new card said it at the time. From 1.273 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.274 brought, as the game's What's new card said it at the time. From 1.274 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.273.1: The garden’s own mesa
+
+- The flat top board has a new daily question about the Mesa in this garden: is it a mesa, a butte or a plateau? It is wider than it is tall, with a flat top and steep sides.
+- It takes the place of the question about where in the United States mesas are found, so there are still eight.
+- The What’s new card keeps only the names of versions 1.271.0 and 1.271.1.
+
+## 1.273.0: Key, scale or compass rose?
+
+- A new map board stands near the house. Three parts of a map help you read it: the key says what each symbol and colour means, the scale says how far a distance on the map is in real life, and the compass rose shows north, south, east and west.
+- Each day it has three cards out of twelve, like a dot that stands for a whole city, a bar like a ruler, or a single arrow pointing north. Say which part each card is about.
+- Then watch: that part of the map glows gold and shows what it does. There is a question about maps each day too.
 
 ## 1.272.1: Two figures in a map dot
 

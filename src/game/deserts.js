@@ -95,13 +95,13 @@
     { id: 'west', q: 'Coastal deserts are usually on which edge of a continent?',
       opts: ['The western edge', 'The eastern edge', 'The middle'], right: 0,
       why: 'Coastal deserts are usually on the western edges of continents, beside cold ocean currents.' },
-    { id: 'trade', q: 'As the trade winds blow towards the Equator, they...',
+    { id: 'trade', q: 'As the trade winds blow towards the Equator, they\u2026',
       opts: ['warm up and clear the clouds', 'freeze', 'bring snow'], right: 0,
       why: 'The trade winds warm up as they blow towards the Equator, and clear away the clouds.' },
     { id: 'fog', q: 'What do the cold currents beside a coastal desert make?',
       opts: ['Fog', 'Sand dunes', 'Volcanoes'], right: 0,
       why: 'Cold ocean currents make fogs that often cover coastal deserts and block out the sunshine.' },
-    { id: 'kinds', q: 'Deserts are sorted into kinds by where they are and their...',
+    { id: 'kinds', q: 'Deserts are sorted into kinds by where they are and their\u2026',
       opts: ['usual weather', 'colour of sand', 'tallest dune'], right: 0,
       why: 'Deserts are sorted into kinds by where they are and by their usual weather.' }
   ];

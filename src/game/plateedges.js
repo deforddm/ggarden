@@ -110,7 +110,7 @@
     { id: 'speed', q: 'About how fast does the Mid-Atlantic Ridge widen?',
       opts: ['About 2.5 cm a year', 'About 2.5 m a day', 'About 2.5 km a year'], right: 0,
       why: 'On average the Mid-Atlantic Ridge widens by about 2.5 centimetres a year.' },
-    { id: 'neither', q: 'Where plates slide past each other, crust is...',
+    { id: 'neither', q: 'Where plates slide past each other, crust is\u2026',
       opts: ['neither made nor destroyed', 'made', 'melted'], right: 0,
       why: 'Where plates slide past each other, crust is neither made nor destroyed.' },
     { id: 'nazca', q: 'Which plate is sinking under South America?',

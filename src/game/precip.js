@@ -112,7 +112,7 @@
     { id: 'clouds', q: 'What are clouds made of?',
       opts: ['Tiny drops of water or ice', 'Smoke', 'Cotton wool'], right: 0,
       why: 'Clouds are made of tiny water droplets, or ice crystals when it is cold enough.' },
-    { id: 'start', q: 'Rain can start in the cloud as...',
+    { id: 'start', q: 'Rain can start in the cloud as\u2026',
       opts: ['Ice crystals', 'Hailstones', 'Grains of sand'], right: 0,
       why: 'Rain can start as water droplets or ice crystals in a cloud, but it always lands as liquid water.' },
     { id: 'graupel', q: 'What is graupel?',

@@ -88,7 +88,7 @@
     { id: 'inside', q: 'What happens inside a pupa?',
       opts: ['The body changes into an adult', 'It gets ready to become an egg again', 'Nothing at all'], right: 0,
       why: 'Inside the pupa, the larva\u2019s body changes completely into an adult.' },
-    { id: 'caterpillar', q: 'A caterpillar is the larva of a...',
+    { id: 'caterpillar', q: 'A caterpillar is the larva of a\u2026',
       opts: ['butterfly or moth', 'grasshopper', 'dragonfly'], right: 0,
       why: 'The larvae of butterflies and moths are usually called caterpillars.' },
     { id: 'water', q: 'Where do young dragonflies live?',

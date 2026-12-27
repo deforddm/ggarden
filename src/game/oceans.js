@@ -101,7 +101,7 @@
     { id: 'ridge', q: 'What is the longest mountain range on Earth?',
       opts: ['The mid-ocean ridge', 'The Alps', 'The Rocky Mountains'], right: 0,
       why: 'The longest mountain range on Earth is the mid-ocean ridge, and about 90 percent of it is under the ocean.' },
-    { id: 'atlas', q: 'The Atlantic Ocean is named after...',
+    { id: 'atlas', q: 'The Atlantic Ocean is named after\u2026',
       opts: ['Atlas, a Greek god', 'a famous ship', 'a kind of fish'], right: 0,
       why: 'The Atlantic Ocean takes its name from the Greek god Atlas.' }
   ];

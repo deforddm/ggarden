@@ -103,13 +103,13 @@
     { id: 'notsoil', q: 'Which layer is not soil at all?',
       opts: ['Bedrock', 'Topsoil', 'Subsoil'], right: 0,
       why: 'The R horizon is bedrock, solid rock, and it is not soil.' },
-    { id: 'letters', q: 'Soil layers are called horizons, and named with...',
+    { id: 'letters', q: 'Soil layers are called horizons, and named with\u2026',
       opts: ['letters', 'colours of the rainbow', 'days of the week'], right: 0,
       why: 'Soil horizons are named with letters: O, A, E, B, C and R, from the top down.' },
     { id: 'time', q: 'What do soil layers need to form?',
       opts: ['Time', 'Darkness', 'Snow'], right: 0,
       why: 'Soil horizons take time to form.' },
-    { id: 'parent', q: 'The C horizon is the material the soil...',
+    { id: 'parent', q: 'The C horizon is the material the soil\u2026',
       opts: ['formed from', 'floats on', 'was painted with'], right: 0,
       why: 'The C horizon is the parent material, the deposit the soil above it formed from.' }
   ];

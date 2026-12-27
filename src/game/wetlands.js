@@ -73,7 +73,7 @@
   ];
   var RUN = 3.2, HOLD = 2.4;
   var QS = [
-    { id: 'woody', q: 'A wetland where trees and other woody plants grow most is called a...',
+    { id: 'woody', q: 'A wetland where trees and other woody plants grow most is called a\u2026',
       opts: ['swamp', 'marsh', 'fen'], right: 0,
       why: 'A swamp is any wetland where woody plants, like trees and shrubs, grow most.' },
     { id: 'rain', q: 'Where does a bog get most of its water?',
@@ -88,7 +88,7 @@
     { id: 'tide', q: 'What floods and drains a tidal marsh?',
       opts: ['The ocean tides', 'Melting glaciers', 'Rain'], right: 0,
       why: 'Tidal marshes are flooded and drained by the ocean tides.' },
-    { id: 'soft', q: 'Marshes are full of soft-stemmed plants like...',
+    { id: 'soft', q: 'Marshes are full of soft-stemmed plants like\u2026',
       opts: ['cattails and reeds', 'oak trees', 'cactuses'], right: 0,
       why: 'Marshes are full of soft-stemmed plants like cattails, reeds, bulrushes and lily pads.' },
     { id: 'pond', q: 'How can a bog form?',

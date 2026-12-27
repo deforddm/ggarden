@@ -45,7 +45,7 @@
     { id: 'rope', k: 'len', u: 'metres', name: 'A skipping rope', ask: 'How long a skipping rope is, from one handle to the other.',
       says: 'Length! How long something is, measured in metres.' },
     { id: 'door', k: 'len', u: 'metres', name: 'A doorway', ask: 'How tall a doorway is, from the floor to the top.',
-      says: 'Length! How tall something is is a length too, measured in metres.' },
+      says: 'Length! A height is a length too, measured in metres.' },
     { id: 'track', k: 'len', u: 'metres', name: 'A running track', ask: 'How far it is once round a running track.',
       says: 'Length! How far is a length too. Long ways are measured in metres or kilometres.' },
     { id: 'pencil', k: 'len', u: 'centimetres', name: 'A pencil', ask: 'How long a pencil is.',
