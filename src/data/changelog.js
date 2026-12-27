@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.306.1';
+  GG.VERSION = '1.307.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.307.0', title: 'Beach, spit, barrier island or tombolo?',
+      lines: [
+        'A new table, the sandy coast board, stands north-east of the house.',
+        'Each day three cards come up, like a lighthouse left far behind by growing sand, wild horses on a long island or golden shell sand in Shetland. Say whether each is about a beach, a spit, a barrier island or a tombolo.',
+        'Then that sandy shape lights up in gold on a map of the coast.'
+      ]
+    },
     {
       v: '1.306.1', title: 'How to play, with favourites',
       lines: [

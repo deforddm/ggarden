@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Beach, spit, barrier island or tombolo? (v1.307)** - a sandy coast
+  board, `src/game/sandcoast.js` (`GG.SandCoast`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `sandcoast`,
+  ids `zc-`), at the 234th table slot (pass 13), north-east of the house
+  at 1460,-1920, about 2,410 px away. Three cards for each shape: the
+  beach (sand on the move, a pocket beach between headlands, California's
+  pocket beaches whose sand swings with the seasons), the spit (Sandy
+  Hook's lighthouse left behind as it grew, Cape Cod's tip at
+  Provincetown, a spit closing off a bay into a lagoon), the barrier
+  island (Padre Island's 70 wild miles, Assateague's wild horses, storms
+  washing over from ocean to bay) and the tombolo (waves bending round an
+  island, Presque Isle on Stockton Island in Lake Superior, St Ninian's
+  golden shell sand in Shetland). The board is a sandy coast seen from
+  above, with all four, and the card's shape lights up in gold. Eight
+  questions, one a day, and ten facts in the notebook under Landscapes.
+  Facts from the National Park Service (sandy coast landforms, the
+  Apostle Islands, Padre Island and Assateague Island), the USGS, NASA's
+  Earth Observatory and the Scottish Geology Trust. Test:
+  `tests23800/sandcoast.js` (outside the repo).
 * **How to play, with favourites (v1.306.1)** - How to play's Find
   things out row now says to tap the ✦ on a table's card to make it one
   of her favourites (v1.302.1), and its Find your way row says that Walk
