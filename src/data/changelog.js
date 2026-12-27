@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.301.0';
+  GG.VERSION = '1.301.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.301.1', title: 'Every page in a topic',
+      lines: [
+        'When a new page in your science notebook is the last one of its topic, the note about it tells you that you have every page in that topic, with a little chime.',
+        'The What’s new card keeps only the names of versions 1.299.0 and 1.299.1.'
+      ]
+    },
     {
       v: '1.301.0', title: 'Add, subtract, multiply or divide?',
       lines: [
@@ -56,24 +63,10 @@
         'Each day three cards come up, like a crystal that shines like chrome, mica peeling into thin sheets or a copper coin. Say whether each is about a mineral’s lustre, streak, cleavage or hardness.',
         'Then that test is done on the bench in gold: the mineral gleams, a line is drawn on a white tile, the mineral splits, or a marker climbs Mohs scale.'
       ]
-    },
-    {
-      v: '1.299.1', title: 'Walk me home',
-      lines: [
-        'A long way from the house? In the Garden Menu, Walk me home takes you back to your front door, hurrying all the way.',
-        'It shows when you are out in the garden and far from the house. Move or tap anywhere to stop.',
-        'The What’s new card keeps only the names of versions 1.297.0 and 1.297.1.'
-      ]
-    },
-    {
-      v: '1.299.0', title: 'Splash, high, middle or low zone?',
-      lines: [
-        'A new table, the rocky shore board, stands west of the house.',
-        'Each day three cards come up, like lichens on a rock, acorn barnacles or purple sea urchins. Say whether each belongs in the splash zone, the high zone, the middle zone or the low zone of a rocky shore.',
-        'Then that band of the shore lights up in gold, while the tide comes in and goes out beside it.'
-      ]
     }
   ].concat([
+    '1.299.1 Walk me home',
+    '1.299.0 Splash, high, middle or low zone?',
     '1.298.1 Your favourite tables',
     '1.298.0 Volts, amps, watts or ohms?',
     '1.297.1 Quicker trips to far tables',

@@ -4764,6 +4764,15 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Every page in a topic, told (v1.301.1)** - the note that tells her a
+  new page has come into her science notebook (`GG.Notebook.tick`) now
+  says so too when that page is the last one of its topic ("That is every
+  page in Electricity: all 11 ✦."), shown a little longer (7 s), with the
+  `GG.Sfx.unlocked` chime. `GG.Notebook.topicDone(t, P)` gives how many
+  pages topic `t` has when she has them all, and 0 otherwise (and for the
+  last, catch-all group). The notebook already shows a full topic in gold
+  (v1.296.1). New test `tests23580/topicdone.js`. What's new keeps only
+  the names of 1.299.0 and 1.299.1; their words are in `HISTORY.md`.
 * **Add, subtract, multiply or divide? (v1.301)** - a number story
   board, `src/game/fourops.js` (`GG.FourOps`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `fourops`, ids

@@ -370,6 +370,20 @@
       if (no) no.hidden = !on || got.length + (on ? n2 : 0) > 0;
       return got.length + n2;
     },
+    /* v1.301.1: if she has every page of topic t (P: her pages), how many
+       there are; 0 if one or more is still to find, or it is the last group */
+    topicDone: function (t, P) {
+      if (!t || t === OTHER) return 0;
+      var n = 0, have = {};
+      (P || this.pages()).forEach(function (p) { have[p.k] = 1; });
+      var L = GG.STATIONS || [];
+      for (var i = 0; i < L.length; i++) {
+        if (!nameOf(L[i]) || !factsOf(L[i]).length || topicOf(L[i]) !== t) continue;
+        if (!have[L[i]]) return 0;
+        n++;
+      }
+      return n;
+    },
     /* v1.97.1: a little note when a new page is added, and once when the
        quiz of the day first opens, so she knows to look. The pages she
        already had when this came in are counted quietly. Only when nothing
@@ -389,7 +403,12 @@
       for (i = 0; i < P.length; i++) {
         if (N.had[P[i].k]) continue;
         N.had[P[i].k] = 1; GG.Save.save();
-        GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + ', under ' + topicOf(P[i].k).toLowerCase() + '. Open it from the Garden Menu.', 5200);
+        /* v1.301.1: when that page is the last one of its topic, she is told
+           she has found every page in it */
+        var tp = topicOf(P[i].k), all = this.topicDone(tp, P);
+        GG.UI.toast('A new page in your science notebook: ' + P[i].name.charAt(0).toLowerCase() + P[i].name.slice(1) + ', under ' + tp.toLowerCase() + '. ' +
+          (all ? 'That is every page in ' + tp + ': all ' + all + ' \u2726. Open it from the Garden Menu.' : 'Open it from the Garden Menu.'), all ? 7000 : 5200);
+        if (all && GG.Sfx && GG.Sfx.unlocked) GG.Sfx.unlocked();
         return;
       }
       if (!N.quiz && GG.Quiz && GG.Quiz.pool().length >= GG.Quiz.PER_DAY) {

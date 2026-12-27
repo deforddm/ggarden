@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.299 brought, as the game's What's new card said it at the time. From 1.299 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.300 brought, as the game's What's new card said it at the time. From 1.300 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.299.1: Walk me home
+
+- A long way from the house? In the Garden Menu, Walk me home takes you back to your front door, hurrying all the way.
+- It shows when you are out in the garden and far from the house. Move or tap anywhere to stop.
+- The What’s new card keeps only the names of versions 1.297.0 and 1.297.1.
+
+## 1.299.0: Splash, high, middle or low zone?
+
+- A new table, the rocky shore board, stands west of the house.
+- Each day three cards come up, like lichens on a rock, acorn barnacles or purple sea urchins. Say whether each belongs in the splash zone, the high zone, the middle zone or the low zone of a rocky shore.
+- Then that band of the shore lights up in gold, while the tide comes in and goes out beside it.
 
 ## 1.298.1: Your favourite tables
 
