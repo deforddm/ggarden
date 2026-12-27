@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.289.1';
+  GG.VERSION = '1.290.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.290.0', title: 'Cap, gills, stem or mycelium?',
+      lines: [
+        'A new mushroom board stands near the house. A mushroom has a cap, gills and a stem, and under the ground is the mycelium, a web of fine threads that is the main body of the fungus.',
+        'Each day it has three cards out of twelve, like a red cap with white spots, a cup at the bottom of a stem or a fairy ring on a lawn. Say which part each one is about.',
+        'Then watch that part light up on the board. There is a question about mushrooms each day too, and its facts go in your notebook under Plants and fungi.'
+      ]
+    },
     {
       v: '1.289.1', title: 'Next thing to do',
       lines: [

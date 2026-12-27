@@ -4764,6 +4764,22 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Cap, gills, stem or mycelium? (v1.290)** - a mushroom board,
+  `src/game/mushrooms.js` (`GG.Mushrooms`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `mushrooms`, ids
+  `mu-`), at the 217th table slot (pass 13), west of the house at -940,0,
+  about 940 px away. Four kinds, the parts of a mushroom and its fungus:
+  the cap (red with white spots, like an umbrella, up to 20 cm across), the
+  gills (where spores form, thin flaps, a print on card), the stem (a skirt
+  round it, a cup at the bottom, lifts it up) and the mycelium (threads in
+  the soil, a fairy ring, round tree roots). The board draws a mushroom
+  from the side, cut through the ground so its threads show, and lights
+  the card's part in gold (`part`); the signs and key are the same little
+  mushroom with its part pale. Eight questions, one a day, and nine facts
+  in the notebook under Plants and fungi. Facts from Kew ("The hidden
+  world of fungi"), the Woodland Trust ("Fly agaric"), the Royal
+  Horticultural Society ("Fairy rings") and Wytham Woods ("How to make a
+  spore print"). Test: `tests23120/mushrooms.js` (outside the repo).
 * **Next thing to do (v1.289.1)** - every table built with
   `GG.tableBase` (199 of them) has a second footer button, Next thing to
   do (`.nextgo`), after Back to the garden. It shows once the table's turn
