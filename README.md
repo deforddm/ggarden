@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Blade, vein, stalk or stoma? (v1.291)** - a leaf board,
+  `src/game/leafparts.js` (`GG.LeafParts`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `leafparts`, ids
+  `lb-`), at the 218th table slot (pass 13), west of the house at
+  -940,-100, about 945 px away. Four kinds, the parts of a leaf: the blade
+  (the widest part, broad for sunlight, flat on the pond), a vein (down
+  the middle, water to every part, straight on a tulip), the stalk (joins
+  it to the twig, aspen leaves flutter, where it lets go) and a stoma (tiny
+  gaps beneath, two guard cells, shut to save water). The board draws a
+  leaf on its twig with a round lens beside it showing one stoma close up,
+  and lights the card's part in gold (`part`, `stoma`); the signs and key
+  are the same little leaf with its part pale, and two guard cells for a
+  stoma. Eight questions, one a day, and ten facts in the notebook under
+  Plants and fungi. Facts from OpenStax Biology for AP Courses 2e
+  ("Leaves"), the Science Learning Hub ("Stoma open and closed"), Radboud
+  University ("The leaf: floating plants"), the Woodland Trust ("Aspen")
+  and the USDA Forest Service ("Why leaves change color"). Test:
+  `tests23160/leafparts.js` (outside the repo).
 * **Next thing to do on every card (v1.290.1)** - the seventeen oldest
   tables (Ice Suncatchers to the Blubber Glove, each with a card of its
   own in `index.html`, so not built with `GG.tableBase`) get the Next thing
