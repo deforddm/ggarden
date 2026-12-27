@@ -1620,6 +1620,7 @@ ul.tips li{margin-bottom:3px}
 #nb-list details[open] summary::before{transform:rotate(90deg)}
 #nb-list summary b{flex:1 1 auto}
 #nb-list .count{font-size:12px;color:#9a8a70}
+#nb-list .topic-head .count.full{color:#8a5400;font-weight:800}
 #nb-list .facts{margin:0;padding:0 14px 10px 34px;line-height:1.45}
 #nb-list .facts li{margin:0 0 6px}
 #nb-list .facts li.try{font-style:italic;color:#6a5a44}

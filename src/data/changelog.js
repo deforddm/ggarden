@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.296.0';
+  GG.VERSION = '1.296.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.296.1', title: 'Every page in a topic',
+      lines: [
+        'In your science notebook, a topic where you have found every page says so in gold, like All 11 pages.',
+        'How to play now tells you about the topic menu and Surprise me on the list of things to do, and the quiz in your notebook.',
+        'The What’s new card keeps only the names of versions 1.294.0 and 1.294.1.'
+      ]
+    },
     {
       v: '1.296.0', title: 'Sea star, urchin, sea cucumber or brittle star?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like spinning turbines, tall metal towers or a yellow danger sign. Say which part of electricity’s journey to a home each one is: the power station, the pylons, a substation or the poles along the street.',
         'Then the line on the board lights up in gold, from the power station to that part of the journey.'
       ]
-    },
-    {
-      v: '1.294.1', title: 'A smaller one-file copy',
-      lines: [
-        'The one-file copy of the game, the one that opens inside Claude, is about 390 KB smaller, so it is a little quicker to open.',
-        'Only the names inside its code are shorter. The game plays exactly the same, and your garden is kept.',
-        'The What’s new card keeps only the names of versions 1.292.0 and 1.292.1.'
-      ]
-    },
-    {
-      v: '1.294.0', title: 'Reflex, baby reflex or on purpose?',
-      lines: [
-        'A new table, the reflex board, stands west of the house.',
-        'Each day three cards come up, like a tap below the knee, a tiny tight grip or a cheeky wink. Say whether each is a reflex, a baby reflex or something done on purpose.',
-        'Then the message’s path lights up in gold, from the skin to the spinal cord and back, or from the brain out to the arm.'
-      ]
     }
   ].concat([
+    '1.294.1 A smaller one-file copy',
+    '1.294.0 Reflex, baby reflex or on purpose?',
     '1.293.1 Pick a topic',
     '1.293.0 Spider, scorpion, harvestman or mite?',
     '1.292.1 Surprise me',

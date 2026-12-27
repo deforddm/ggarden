@@ -167,7 +167,9 @@
         this.groups(P).forEach(function (g) {
          var gl = GG.el('li', 'topic'), hd = GG.el('div', 'topic-head'), pl = GG.el('ul', 'pages');
          hd.appendChild(GG.el('b', '', g.name));
-         hd.appendChild(GG.el('span', 'count', g.pages.length + ' of ' + g.total + (g.total === 1 ? ' page' : ' pages')));
+         /* v1.296.1: a topic with every page found says so, in gold */
+         var full = g.total > 1 && g.pages.length >= g.total;
+         hd.appendChild(GG.el('span', 'count' + (full ? ' full' : ''), full ? 'All ' + g.total + ' pages \u2726' : g.pages.length + ' of ' + g.total + (g.total === 1 ? ' page' : ' pages')));
          gl.appendChild(hd);
          gl.appendChild(pl);
          ul.appendChild(gl);

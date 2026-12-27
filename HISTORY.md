@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.294 brought, as the game's What's new card said it at the time. From 1.294 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.295 brought, as the game's What's new card said it at the time. From 1.295 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.294.1: A smaller one-file copy
+
+- The one-file copy of the game, the one that opens inside Claude, is about 390 KB smaller, so it is a little quicker to open.
+- Only the names inside its code are shorter. The game plays exactly the same, and your garden is kept.
+- The What’s new card keeps only the names of versions 1.292.0 and 1.292.1.
+
+## 1.294.0: Reflex, baby reflex or on purpose?
+
+- A new table, the reflex board, stands west of the house.
+- Each day three cards come up, like a tap below the knee, a tiny tight grip or a cheeky wink. Say whether each is a reflex, a baby reflex or something done on purpose.
+- Then the message’s path lights up in gold, from the skin to the spinal cord and back, or from the brain out to the arm.
 
 ## 1.293.1: Pick a topic
 

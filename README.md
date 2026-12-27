@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Every page in a topic (v1.296.1)** - in the science notebook, a topic
+  whose pages are all found says "All N pages ✦" in its head, in dark gold
+  (`.count.full`, #8a5400, dark enough to read on the notebook's cream),
+  in place of "N of N pages"; topics with one page are left as they were.
+  How to play's two rows from v1.190.1 now name what came since: Find
+  things out says the notebook has a quiz each day, and Find your way says
+  to pick a topic, tap Go, or tap Surprise me. Still eleven rows, so
+  `tests20670/howto.js` holds. New test `tests23380/howto2.js`: the two
+  rows' words, and that the list really has a topic menu, Go buttons and
+  Surprise me and the notebook a quiz; a topic with every page tried says
+  so in gold, and one with a page still to find counts as before; all
+  good on this version, and it fails on 1.296.0. What's new keeps only
+  the names of 1.294.0 and 1.294.1; their words are in `HISTORY.md`.
 * **Sea star, urchin, sea cucumber or brittle star? (v1.296)** - an
   echinoderm board, `src/game/echinoderms.js` (`GG.Echinoderms`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and
