@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Add, subtract, multiply or divide? (v1.301)** - a number story
+  board, `src/game/fourops.js` (`GG.FourOps`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `fourops`, ids
+  `ca-`), at the 228th table slot (pass 13), east of the house at
+  1860,760, about 2,010 px away. Three little stories for each way of
+  working: adding (shells in two pails, five more beetles, two days of
+  reading), subtracting (blown off the path, a snail race, saving for a
+  hat), multiplying (rows of seedlings, three spiders' legs, five times as
+  tall) and dividing (conkers shared out, bags of five, three equal
+  teams). Each card's numbers (`n`) are counted out in gold on a counting
+  tray: the second number joining the first, dots taken away from the
+  end, rows of the same size lighting up, or a heap moving into equal
+  groups, with the story's answer (`eq`) written underneath. The game's
+  fonts have no division sign, so division is said in words everywhere.
+  Eight questions, one a day, and nine facts in the notebook under
+  Numbers and data. Facts from OpenStax Prealgebra 2e (chapter 1 "Key
+  concepts", 1.4 "Multiply whole numbers" and 1.5 "Divide whole
+  numbers"). Test: `tests23560/fourops.js` (outside the repo).
 * **Favourites on the map (v1.300.1)** - on the map in the Garden Menu,
   a teal dot where one of her favourites (v1.298.1) is waiting today has
   a gold ring round its white one (`favRing` in `drawMinimap`, main.js,

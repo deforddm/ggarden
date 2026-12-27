@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.300.1';
+  GG.VERSION = '1.301.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.301.0', title: 'Add, subtract, multiply or divide?',
+      lines: [
+        'A new table, the number story board, stands east of the house.',
+        'Each day three little stories come up, like shells in two pails, leaves blown off the path or conkers shared out among friends. Say whether each one needs you to add, subtract, multiply or divide.',
+        'Then the story is counted out on the board in gold, dot by dot, with its answer underneath.'
+      ]
+    },
     {
       v: '1.300.1', title: 'Favourites on the map',
       lines: [
