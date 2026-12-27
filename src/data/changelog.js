@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.298.1';
+  GG.VERSION = '1.299.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.299.0', title: 'Splash, high, middle or low zone?',
+      lines: [
+        'A new table, the rocky shore board, stands west of the house.',
+        'Each day three cards come up, like lichens on a rock, acorn barnacles or purple sea urchins. Say whether each belongs in the splash zone, the high zone, the middle zone or the low zone of a rocky shore.',
+        'Then that band of the shore lights up in gold, while the tide comes in and goes out beside it.'
+      ]
+    },
     {
       v: '1.298.1', title: 'Your favourite tables',
       lines: [

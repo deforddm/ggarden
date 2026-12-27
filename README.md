@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Splash, high, middle or low zone? (v1.299)** - a rocky shore board,
+  `src/game/shorezones.js` (`GG.ShoreZones`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `shorezones`, ids
+  `tz-`), at the 226th table slot (pass 13), west of the house at
+  -2340,-880, about 2,500 px away. Three cards for each zone: the splash
+  zone (grey and yellow lichens, damp with spray, sun, rain and frost),
+  the high zone (acorn barnacles, rockweed, dry for hours), the middle
+  zone (gooseneck barnacles, aggregating anemones, in and out twice) and
+  the low zone (purple sea urchins, bat stars, the lowest tides). The
+  board draws a rocky shore from the side, with dashed high tide and low
+  tide lines and the sea rising and falling between them, and lights the
+  card's band of the shore in gold. Eight questions, one a day, and nine
+  facts in the notebook under Rivers and oceans. Facts from NOAA ("What
+  is the intertidal zone?"), the National Park Service ("Intertidal", and
+  its Pacific Coast Science and Learning Center's "Intertidal
+  ecosystems"), Stanford SeaNet ("Rocky shores") and Smithsonian Ocean
+  ("Seaside lichens"). Test: `tests23480/shorezones.js` (outside the repo).
 * **Your favourite tables (v1.298.1)** - each notebook page with a Go
   there button now has, before it, a button that keeps that thing to do
   among her favourites (`.nbfav`, "Add to favourites", or "A favourite ✦"
