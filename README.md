@@ -4764,6 +4764,27 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Electric eel, shark, platypus or bumblebee? (v1.316)** - an electric
+  senses board, `src/game/elecsense.js` (`GG.ElecSense`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `elecsense`, ids `ez-`), at the 243rd table slot (pass 13), west
+  of the house at -3380,-200, about 3,390 px away, beside the crustacean
+  board (the room near the house is nearly full). Three cards for each
+  animal: the electric eel (860 volts from one kind; really a knifefish;
+  electric organs filling 80 percent of its body), the shark (canals of
+  jelly behind pores on its snout; feeling very small changes in electric
+  fields; the same sense in the skates), the platypus (about 40,000
+  sensors in stripes on its bill; eyes, nose and ears shut when it dives;
+  its head swinging from side to side) and the bumblebee (hairs that bend
+  in a flower's electric field; a positive charge from flying; a flower's
+  field changed for minutes after a landing). The board is four windows,
+  and the card's animal lights up in gold with its electric field (the
+  eel sparks, the shark's and the flower's fields pulse and the platypus
+  swings its head). Eight questions, one a day, and ten facts in the
+  notebook under Electricity. Facts from the Smithsonian, the National
+  Institutes of Health, the American Museum of Natural History and the
+  University of Bristol. Test: `tests24180/elecsense.js` (outside the
+  repo).
 * **Seven new things for your home (v1.315.1)** - seven more things in
   the cottage's Things tab (`GG.HOME_DECOR.item`, drawn in
   `src/render/homeart.js`): a telescope (40), a microscope (35), a rock

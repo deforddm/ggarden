@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.315.1';
+  GG.VERSION = '1.316.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.316.0', title: 'Electric eel, shark, platypus or bumblebee?',
+      lines: [
+        'A new table, the electric senses board, stands west of the house.',
+        'Each day three cards come up, like a shock of 860 volts, a bill striped with 40,000 sensors or hairs that bend near a flower. Say whether each is about an electric eel, a shark, a platypus or a bumblebee.',
+        'Then that animal lights up in gold in one of four windows, with its electric field.'
+      ]
+    },
     {
       v: '1.315.1', title: 'Seven new things for your home',
       lines: [
