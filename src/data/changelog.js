@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.312.0';
+  GG.VERSION = '1.312.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.312.1', title: 'Quiz me on my favourites',
+      lines: [
+        'In your science notebook, beside Only my favourites, a new button, Quiz me on my favourites, shows once you have answered questions right at two or more of your favourite pages.',
+        'It asks up to three of them, from different pages, just for fun, with no sparkles. Then Back to the notebook shows just your favourites.',
+        'The What’s new card keeps only the names of versions 1.310.0 and 1.310.1.'
+      ]
+    },
     {
       v: '1.312.0', title: 'Sea ice, iceberg or ice shelf?',
       lines: [
@@ -56,25 +64,10 @@
         'Each day three cards come up, like a blue gem that glows red in the dark, a gem with a garden inside or the hardest thing in nature. Say whether each is about a diamond, a ruby, a sapphire or an emerald.',
         'Then that gem lights up and sparkles on a dark velvet tray.'
       ]
-    },
-    {
-      v: '1.310.1', title: 'Quiz me',
-      lines: [
-        'In your science notebook, each page has a new button, Quiz me, once you have answered one of its questions right. It asks you that page’s questions again, just for fun, with no sparkles.',
-        'Then Back to the notebook opens that same page.',
-        'In Settings, Keep a copy of my garden now works when you play inside the Claude app too: it asks before it saves the file.',
-        'The What’s new card keeps only the names of versions 1.308.0 and 1.308.1.'
-      ]
-    },
-    {
-      v: '1.310.0', title: 'Blue whale, humpback, orca or beluga?',
-      lines: [
-        'A new table, the whale board, stands west of the house.',
-        'Each day three cards come up, like the loudest sound ever made by an animal, a tail lifted out of the sea or a white whale that can nod its head. Say whether each is about a blue whale, a humpback, an orca or a beluga.',
-        'Then that whale lights up in gold, with the four drawn to the same size, from the biggest animal ever to the little beluga.'
-      ]
     }
   ].concat([
+    '1.310.1 Quiz me',
+    '1.310.0 Blue whale, humpback, orca or beluga?',
     '1.309.1 Only my favourites',
     '1.309.0 Filament, fluorescent, neon or LED?',
     '1.308.1 Open this page',

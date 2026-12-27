@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Quiz me on my favourites (v1.312.1)** - in the science notebook,
+  beside Only my favourites, a Quiz me on my favourites button
+  (`#nb-favquiz`, shown once she has answered questions right at two or
+  more of the pages she keeps among her favourites, and checked again
+  whenever the favourites button is, so each time the notebook opens and
+  each time she adds or takes off a favourite there) asks up to three of
+  those questions on the quiz card, each from a different page where it
+  can, just for fun, as Quiz me on a topic does (`GG.Notebook.favKeys()`,
+  `favQuiz()`; `GG.Quiz.openTopic('your favourites', ks, true)`, which
+  sets `v.fun.fav`). Back to the notebook opens it showing only her
+  favourites. What's new keeps only the names of 1.310.0 and 1.310.1;
+  their words are in `HISTORY.md`. Test: `tests24040/favquiz.js` (outside
+  the repo).
 * **Sea ice, iceberg or ice shelf? (v1.312)** - a floating ice board,
   `src/game/floatice.js` (`GG.FloatIce`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `floatice`, ids `fi-`),

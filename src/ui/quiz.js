@@ -124,7 +124,7 @@
        (a topic of her notebook, called name), each from a different thing
        to do where it can be, in a shuffled order, just for fun; true if
        there were any */
-    openTopic: function (name, ks) {
+    openTopic: function (name, ks, fav) {
       this.bind();
       var self = this, by = [], L = [], i, j, t;
       (ks || []).forEach(function (k) { var q = self.pageQs(k); if (q.length) by.push(q); });
@@ -138,7 +138,7 @@
       }
       this.open_ = true;
       this._funSeen = {};
-      this.v = { wrong: {}, said: '', asked: null, solved: false, fun: { list: L, got: {}, ok: {}, topic: name } };
+      this.v = { wrong: {}, said: '', asked: null, solved: false, fun: { list: L, got: {}, ok: {}, topic: name, fav: !!fav } };
       this.render();
       GG.UI.open('screen-quiz');
       return true;
@@ -289,6 +289,8 @@
           if (GG.Notebook) {
             GG.Notebook.open();
             if (k && GG.Notebook.openPage) GG.Notebook.openPage(k);
+            /* v1.312.1: from Quiz me on my favourites, back to only her favourites */
+            else if (F.fav && GG.Notebook.favOnly) GG.Notebook.favOnly(true);
             else if (tn && GG.Notebook.openTopic) GG.Notebook.openTopic(tn);
           }
         });

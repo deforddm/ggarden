@@ -1902,6 +1902,9 @@ ul.tips li{margin-bottom:3px}
 #nb-favonly{margin-top:8px}
 #nb-favonly[aria-pressed="true"]{background:#ffe08a;border-color:#e0a830}
 #nb-favonly[hidden],#nb-nofav[hidden]{display:none}
+/* v1.312.1: Quiz me on my favourites, beside Only my favourites */
+#nb-favquiz{margin:8px 0 0 8px}
+#nb-favquiz[hidden]{display:none}
 #nb-none[hidden],#nb-list li[hidden],#nb-find .tofind-list li[hidden]{display:none}
 /* v1.287.1: the notebook's button to the nearest thing still to find */
 #nb-find .nbnear{display:block;margin:0 4px 8px auto;padding:6px 14px}

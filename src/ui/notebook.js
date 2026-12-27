@@ -397,6 +397,19 @@
           self2.favOnly(!self2._favOnly);
         });
       }
+      /* v1.312.1: and Quiz me on my favourites, once she has got questions
+         right at two or more of her favourite pages: up to three of them,
+         from different pages, just for fun */
+      var fq = GG.$('nb-favquiz');
+      if (fq && !this._fqBound && GG.Quiz && GG.Quiz.openTopic) {
+        this._fqBound = true;
+        fq.addEventListener('click', function () {
+          if (GG.Sfx && GG.Sfx.click) GG.Sfx.click();
+          var ks = self2.favKeys();
+          GG.UI.close('screen-notebook');
+          GG.Quiz.openTopic('your favourites', ks, true);
+        });
+      }
       this._favOnly = false;
       if (sb) sb.hidden = P.length < 3;
       if (qi) qi.value = '';
@@ -471,6 +484,7 @@
         fo.setAttribute('aria-pressed', this._favOnly ? 'true' : 'false');
         fo.textContent = this._favOnly ? 'Show every page' : 'Only my favourites \u2726';
       }
+      this.favQuiz();
       this.find(qi ? qi.value : '');
       return this._favOnly;
     },
@@ -482,7 +496,21 @@
       for (var i = 0; i < R.length; i++) if (GG.Today && GG.Today.isFav && GG.Today.isFav(R[i].k)) n++;
       if (!n && this._favOnly) return this.favOnly(false);
       if (fo) fo.hidden = !n;
+      this.favQuiz();
       return this._favOnly;
+    },
+    /* v1.312.1: the things to do among her pages that she keeps among her
+       favourites */
+    favKeys: function () {
+      var R = this._refs || [], out = [];
+      for (var i = 0; i < R.length; i++) if (GG.Today && GG.Today.isFav && GG.Today.isFav(R[i].k)) out.push(R[i].k);
+      return out;
+    },
+    /* and Quiz me on my favourites shows once she has got questions right
+       at two or more of them */
+    favQuiz: function () {
+      var fq = GG.$('nb-favquiz');
+      if (fq) fq.hidden = !(GG.Quiz && GG.Quiz.topicPages && GG.Quiz.topicPages(this.favKeys()) >= 2);
     },
     /* v1.308.1: open the page for thing to do k, with its facts, and bring
        it into view, shining for a moment; true if there is one */

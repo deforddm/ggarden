@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.310 brought, as the game's What's new card said it at the time. From 1.310 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.311 brought, as the game's What's new card said it at the time. From 1.311 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.310.1: Quiz me
+
+- In your science notebook, each page has a new button, Quiz me, once you have answered one of its questions right. It asks you that page’s questions again, just for fun, with no sparkles.
+- Then Back to the notebook opens that same page.
+- In Settings, Keep a copy of my garden now works when you play inside the Claude app too: it asks before it saves the file.
+- The What’s new card keeps only the names of versions 1.308.0 and 1.308.1.
+
+## 1.310.0: Blue whale, humpback, orca or beluga?
+
+- A new table, the whale board, stands west of the house.
+- Each day three cards come up, like the loudest sound ever made by an animal, a tail lifted out of the sea or a white whale that can nod its head. Say whether each is about a blue whale, a humpback, an orca or a beluga.
+- Then that whale lights up in gold, with the four drawn to the same size, from the biggest animal ever to the little beluga.
 
 ## 1.309.1: Only my favourites
 
