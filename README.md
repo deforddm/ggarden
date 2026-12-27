@@ -4764,6 +4764,19 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A tidier notebook, part seven (v1.281.1)** - the notebook's Rocks
+  and the land topic had 22 pages, the most of any topic, so it is two
+  (`TOPICS`, notebook.js): Rocks and the Earth (Fossil, RockTypes,
+  Volcano, EarthLayers, SoilLayers, PlateEdges, Hardness, QuakeWaves,
+  VolcanoTypes, HotWater, EarthSpheres) and, just after it, Landscapes
+  (Erosion, Continents, Deserts, Mountains, Weathering, Biomes,
+  LandShapes, CaveDrips, DuneShapes, IceCarved, FlatTops), each in the
+  order the tables came. The notebook's own topic test
+  (`tests19221/topics.js`, 15 topics) and the 34 older tables' tests that
+  look for their topic accept either name. New test
+  `tests22780/landtopic.js`: all good on this version, and it finds the
+  old topic on 1.281.0. What's new keeps only the names of 1.279.0 and
+  1.279.1; their words are in `HISTORY.md`.
 * **Crest, trough, wavelength or amplitude? (v1.281)** - a wave board,
   `src/game/waveparts.js` (`GG.WaveParts`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `waveparts`, ids

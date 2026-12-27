@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.279 brought, as the game's What's new card said it at the time. From 1.279 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.280 brought, as the game's What's new card said it at the time. From 1.280 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.279.1: A tidier notebook, part six
+
+- Shapes and numbers had 22 pages in your science notebook, as many as any topic. Now it is two.
+- Shapes and measures has the 12 pages about shapes, angles, measuring, time and maps. Numbers and data, just after it, has the 10 about numbers, fractions, charts, chances and averages.
+- The What’s new card keeps only the names of versions 1.277.0 and 1.277.1.
+
+## 1.279.0: Balanced or unbalanced?
+
+- A new force arrow board stands near the house. When two forces are the same size but push opposite ways, they are balanced: they cancel out, and speed stays the same. When one is bigger, they are unbalanced, and something speeds up, slows down or changes the way it is going.
+- Each day it has three cards out of twelve, like a boat floating on a lake, a skydiver falling at one speed, a plane racing for take-off or a parachute opening. Say whether the forces on each are balanced or unbalanced.
+- Then watch a little cart: two equal arrows and it rolls on steadily, or one bigger arrow and it speeds up. There is a question about forces each day too, and its facts go in your notebook under Forces and magnets.
 
 ## 1.278.1: Every card its own name
 

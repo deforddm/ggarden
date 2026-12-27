@@ -51,7 +51,12 @@
     /* v1.188.1: Earth and space had 25 pages, far more than any other
        topic, so it is three now, and the layers of the sky go with the
        weather */
-    ['Rocks and the land', ['Fossil', 'RockTypes', 'Erosion', 'Volcano', 'EarthLayers', 'Continents', 'Deserts', 'SoilLayers', 'PlateEdges', 'Hardness', 'Mountains', 'Weathering', 'Biomes', 'QuakeWaves', 'VolcanoTypes', 'LandShapes', 'CaveDrips', 'DuneShapes', 'HotWater', 'IceCarved', 'FlatTops', 'EarthSpheres']],
+    ['Rocks and the Earth', ['Fossil', 'RockTypes', 'Volcano', 'EarthLayers', 'SoilLayers', 'PlateEdges', 'Hardness', 'QuakeWaves', 'VolcanoTypes', 'HotWater', 'EarthSpheres']],
+    /* v1.281.1: Rocks and the land had 22 pages, the most of any topic, so
+       the boards about the shapes of the land (mountains, deserts, dunes,
+       caves and what wears the land away) are a topic of their own, just
+       after the rocks, volcanoes and the Earth beneath them */
+    ['Landscapes', ['Erosion', 'Continents', 'Deserts', 'Mountains', 'Weathering', 'Biomes', 'LandShapes', 'CaveDrips', 'DuneShapes', 'IceCarved', 'FlatTops']],
     ['Rivers and oceans', ['River', 'OceanZones', 'EarthWater', 'Oceans', 'Wetlands', 'Reefs', 'Tides', 'SeaMoves', 'WaterShapes', 'SeaLife', 'SeaFloor']],
     ['Space', ['Planets', 'DayNight', 'Cycles', 'SkyBodies', 'Eclipses', 'MoonPhases', 'Galaxies', 'StarColours', 'Meteors', 'SunLayers', 'MoonFeatures', 'Spacecraft', 'Telescopes', 'StarLife', 'PlanetKinds', 'CometParts', 'LatLines', 'GiantMoons', 'InnerPlanets', 'StarEnds']]
   ];
