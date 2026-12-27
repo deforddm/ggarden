@@ -4764,6 +4764,28 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Alkali metal, halogen or noble gas? (v1.283)** - an element family
+  board, `src/game/elementfamilies.js` (`GG.ElementFamilies`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `elementfamilies`, ids `ef-`), at the 210th table slot, the first
+  table placed by pass 12. Twelve cards, four for each family: alkali
+  metals (soft enough to cut with a knife, kept under oil, lithium floating
+  on water, potassium's hydrogen catching fire with a lilac flame),
+  halogens (chlorine in swimming pools, iodine's purple vapour, fluorine
+  the most reactive element, bromine a dark red liquid) and noble gases
+  (helium balloons, neon signs glowing reddish orange, argon a little less
+  than 1% of the air, single atoms with no colour or smell). The board has
+  a little periodic table; the family's column lights up, its elements come
+  out below as tiles (the halogens in their own colours, neon glowing), and
+  the card's own element, or the whole family, is outlined in gold. Eight
+  questions, one a day, and eleven facts in the notebook under Materials.
+  Facts from OpenStax Chemistry 2e (2.5, "The periodic table"), the Open
+  University (OpenLearn, "Alkali metals"), Chemguide ("Group 7: the
+  halogens", "Group 0: the noble gases"), Los Alamos National Laboratory's
+  periodic table (fluorine, helium, neon), the UCAR Center for Science
+  Education ("Argon") and the US Geological Survey ("How does our swimming
+  pool stay so clean?"). Test: `tests22840/elementfamilies.js` (outside
+  the repo).
 * **New tables nearer the house (v1.282.1)** - by the 209th table pass
   11 of `GG.tableSpot` (util.js) found room only 2,300 to 3,200 px from
   the house. Pass 12 (`all` 12, in the same loop as passes 8 to 11) looks

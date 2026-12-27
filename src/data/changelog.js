@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.282.1';
+  GG.VERSION = '1.283.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.283.0', title: 'Alkali metal, halogen or noble gas?',
+      lines: [
+        'A new element family board stands near the house. Elements in the same column of the periodic table behave alike: the alkali metals are soft and react with water, the halogens are coloured and very reactive, and the noble gases hardly ever react.',
+        'Each day it has three cards out of twelve, like a metal soft enough to cut with a knife, a swimming pool, a purple vapour or balloons that float up. Say which family each element belongs to.',
+        'Then watch that family light up in the periodic table. There is a question about the families of elements each day too, and its facts go in your notebook under Materials.'
+      ]
+    },
     {
       v: '1.282.1', title: 'New tables nearer the house',
       lines: [
