@@ -4764,6 +4764,17 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **A clock for your home (v1.319.1)** - one more thing in the cottage's
+  Things tab: a tall pendulum clock (`grandclock`, 50 sparkles, solid).
+  Its case is painted once like every other thing (`ITEM.grandclock`,
+  `src/render/homeart.js`), and its hands and pendulum are drawn live
+  over it (`GG.HomeArt.clockLive`, called from `GG.House.drawEntry` and
+  `GG.HomeArt.drawItem`, as the goldfish is): the hands show the time in
+  the garden (`GG.HomeArt.clockHands(GG.Time.minutes)`), and the
+  pendulum swings there and back in two seconds (`clockSwing`). The
+  older check of the seven science things now counts 31 things or more.
+  What's new keeps only the names of 1.317.0 and 1.317.1 (their lines are
+  in `HISTORY.md`). Test: `tests24320/grandclock.js` (outside the repo).
 * **Sundial, water clock, hourglass or pendulum? (v1.319)** - an old
   clocks board, `src/game/oldclocks.js` (`GG.OldClocks`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

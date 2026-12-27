@@ -903,6 +903,41 @@
   };
 
   /* the paint pots and the little easel by the door: tap here to decorate */
+  /* v1.319.1: a tall pendulum clock. Its case is painted once; its hands
+     and its swinging pendulum are drawn live over it (A.clockLive), so the
+     hands show the time in the garden */
+  ITEM.grandclock = function (c, x, y) {
+    shadow(c, x, y, 13, 4);
+    c.fillStyle = '#6b3e1e'; rr(c, x - 12, y - 66, 24, 66, 3);
+    c.fillStyle = '#8a5530'; pen(c, x - 13, y - 62); c.lineTo(x, y - 70); c.lineTo(x + 13, y - 62); shut(c);
+    c.fillStyle = '#4a2a14'; rr(c, x - 8, y - 40, 16, 34, 2);
+    c.fillStyle = 'rgba(255,255,255,0.12)'; rr(c, x - 7, y - 39, 5, 32, 2);
+    c.fillStyle = '#fff6dc'; circ(c, x, y - 53, 8);
+    nib(c, '#c8a040', 1.4); c.beginPath(); c.arc(x, y - 53, 8, 0, TAU); c.stroke();
+    c.fillStyle = '#3a2618'; for (var i = 0; i < 12; i++) { var a = i * TAU / 12; circ(c, x + Math.cos(a) * 6.2, y - 53 + Math.sin(a) * 6.2, i % 3 ? 0.5 : 0.9); }
+    rect(c, '#5a3418', x - 13, y - 4, 26, 4);
+  };
+  /* where the clock's hands point at a time of day (minutes since
+     midnight): the minute hand once round an hour, the hour hand once round
+     twelve, both from twelve o'clock, clockwise */
+  A.clockHands = function (minutes) {
+    var m = ((minutes % 1440) + 1440) % 1440;
+    return { hour: ((m / 60) % 12) / 12 * TAU, minute: (m % 60) / 60 * TAU };
+  };
+  /* how far the pendulum swings at time t: there and back in 2 seconds */
+  A.clockSwing = function (t) { return Math.sin((t || 0) * Math.PI) * 0.32; };
+  A.clockLive = function (c, x, y, t) {
+    var mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600, h = A.clockHands(mins), cx = x, cy = y - 53;
+    c.save();
+    c.lineCap = 'round';
+    nib(c, '#3a2618', 1.8); pen(c, cx, cy); c.lineTo(cx + Math.sin(h.hour) * 3.8, cy - Math.cos(h.hour) * 3.8); c.stroke();
+    nib(c, '#3a2618', 1.1); pen(c, cx, cy); c.lineTo(cx + Math.sin(h.minute) * 6, cy - Math.cos(h.minute) * 6); c.stroke();
+    c.fillStyle = '#c8a040'; circ(c, cx, cy, 1);
+    var a = A.clockSwing(t), px = x, py = y - 38, L = 24;
+    nib(c, '#c8a040', 1.3); pen(c, px, py); c.lineTo(px + Math.sin(a) * L, py + Math.cos(a) * L); c.stroke();
+    c.fillStyle = '#ffd23f'; circ(c, px + Math.sin(a) * L, py + Math.cos(a) * L, 3.2);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -933,6 +968,7 @@
     var f = ITEM[id]; if (!f) return;
     f(c, x, y, t || 0, def || GG.HOME_DECOR.byId.item[id]);
     if (id === 'fishbowl') A.fishInBowl(c, x, y, t || 0);
+    if (id === 'grandclock') A.clockLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

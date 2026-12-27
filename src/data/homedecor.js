@@ -114,7 +114,10 @@
       { id: 'moonlamp', name: 'Moon lamp', price: 35, fw: 22, fd: 12, ht: 34, glow: 1 },
       { id: 'crabcushion', name: 'Crab cushion', price: 20, fw: 34, fd: 14, ht: 18 },
       { id: 'starmap', name: 'Star map', price: 25, wall: 1, fw: 40, ht: 36 },
-      { id: 'fossil', name: 'Fossil shell', price: 30, wall: 1, fw: 30, ht: 30 }
+      { id: 'fossil', name: 'Fossil shell', price: 30, wall: 1, fw: 30, ht: 30 },
+      /* v1.319.1: a tall clock whose hands show the time in the garden and
+         whose pendulum swings (drawn live over its case: GG.HomeArt.clockLive) */
+      { id: 'grandclock', name: 'Pendulum clock', price: 50, fw: 26, fd: 14, ht: 66, solid: 1 }
     ],
 
     MAX_ITEMS: 24,

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.319.0';
+  GG.VERSION = '1.319.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.319.1', title: 'A clock for your home',
+      lines: [
+        'A tall pendulum clock to buy for your cottage with 50 sparkles. Its hands show the time in the garden, and its pendulum swings.',
+        'The What’s new card keeps only the names of versions 1.317.0 and 1.317.1.'
+      ]
+    },
     {
       v: '1.319.0', title: 'Sundial, water clock, hourglass or pendulum?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a dam 1,000 feet long, one nest shared by 400 birds or a little house of pebbles held together with silk. Say whether each is about a beaver, a sociable weaver, a caddisfly or a termite.',
         'Then that builder lights up in gold in one of four windows, at its work.'
       ]
-    },
-    {
-      v: '1.317.1', title: 'Fireflies all together',
-      lines: [
-        'In the woods at night, now and then, the fireflies flash all together, in unison, for half a minute, like one kind of firefly in the Great Smoky Mountains. There are more of them then, too.',
-        'The What’s new card keeps only the names of versions 1.315.0 and 1.315.1.'
-      ]
-    },
-    {
-      v: '1.317.0', title: 'Firefly, plankton, mushroom or jellyfish?',
-      lines: [
-        'A new table, the living light board, stands west of the house.',
-        'Each day three cards come up, like fireflies flashing all together, waves that glow blue or a protein that glows green under ultraviolet light. Say whether each is about a firefly, glowing plankton, a glowing mushroom or a jellyfish.',
-        'Then it lights up in gold in one of four windows at night, and glows.'
-      ]
     }
   ].concat([
+    '1.317.1 Fireflies all together',
+    '1.317.0 Firefly, plankton, mushroom or jellyfish?',
     '1.316.1 How to play, with your room',
     '1.316.0 Electric eel, shark, platypus or bumblebee?',
     '1.315.1 Seven new things for your home',

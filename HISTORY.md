@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.317 brought, as the game's What's new card said it at the time. From 1.317 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.318 brought, as the game's What's new card said it at the time. From 1.318 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.317.1: Fireflies all together
+
+- In the woods at night, now and then, the fireflies flash all together, in unison, for half a minute, like one kind of firefly in the Great Smoky Mountains. There are more of them then, too.
+- The What’s new card keeps only the names of versions 1.315.0 and 1.315.1.
+
+## 1.317.0: Firefly, plankton, mushroom or jellyfish?
+
+- A new table, the living light board, stands west of the house.
+- Each day three cards come up, like fireflies flashing all together, waves that glow blue or a protein that glows green under ultraviolet light. Say whether each is about a firefly, glowing plankton, a glowing mushroom or a jellyfish.
+- Then it lights up in gold in one of four windows at night, and glows.
 
 ## 1.316.1: How to play, with your room
 
