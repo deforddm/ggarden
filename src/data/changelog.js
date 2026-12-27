@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.294.1';
+  GG.VERSION = '1.295.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.295.0', title: 'Power station, pylons, substation or poles?',
+      lines: [
+        'A new table, the power grid board, stands west of the house.',
+        'Each day three cards come up, like spinning turbines, tall metal towers or a yellow danger sign. Say which part of electricity’s journey to a home each one is: the power station, the pylons, a substation or the poles along the street.',
+        'Then the line on the board lights up in gold, from the power station to that part of the journey.'
+      ]
+    },
     {
       v: '1.294.1', title: 'A smaller one-file copy',
       lines: [

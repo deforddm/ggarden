@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Power station, pylons, substation or poles? (v1.295)** - a power grid
+  board, `src/game/powergrid.js` (`GG.PowerGrid`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `powergrid`, ids
+  `pw-`), at the 222nd table slot (pass 13), west of the house at
+  -1000,-40, about 1,000 px away. Four kinds, the parts of electricity's
+  journey to a home: the power station (spinning turbines, a magnet in a
+  coil, water through a dam), the pylons (tall metal towers, across the
+  country, very high voltage), the substation (voltage stepped down,
+  behind a tall fence, a yellow danger sign) and the poles (made of wood, a
+  metal bucket, along your street). The board draws the whole journey from
+  left to right (`stages`: `station`, `pylon`, `substation`, `pole` and
+  `house`, joined by one sagging line), and lights the line in gold
+  (`goldPath`) from the power station as far as the card's part, which is
+  ringed. Eight questions, one a day, and eleven facts in the notebook
+  under Electricity. Facts from the U.S. Energy Information Administration
+  ("Delivery to consumers", "How electricity is generated"), Penn State
+  Extension ("From power plant to plug"), UK Power Networks ("What is an
+  electrical substation?") and National Grid ("Where does electricity come
+  from?"). Test: `tests23320/powergrid.js` (outside the repo).
 * **A smaller one-file copy (v1.294.1)** - after `bare()`, `tests/build.js`
   gives the one-file pages' scripts to terser's mangler (`mangled`), with
   compress off, so only the names used inside each script's own functions
