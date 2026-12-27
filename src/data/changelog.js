@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.292.1';
+  GG.VERSION = '1.293.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.293.0', title: 'Spider, scorpion, harvestman or mite?',
+      lines: [
+        'A new table, the arachnid board, stands south of the house.',
+        'Each day three cards come up, like a slim waist, a sting on the tail or six legs when young. Say whether each is about a spider, a scorpion, a harvestman or a mite.',
+        'Then one of that kind comes up on the board, and the part that marks it out shines gold.'
+      ]
+    },
     {
       v: '1.292.1', title: 'Surprise me',
       lines: [

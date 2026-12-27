@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Spider, scorpion, harvestman or mite? (v1.293)** - an arachnid board,
+  `src/game/arachnids.js` (`GG.Arachnids`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `arachnids`, ids `ah-`),
+  at the 220th table slot (pass 13), south of the house at 260,1020, about
+  1,050 px away. Four kinds: a spider (a slim waist, spinnerets, flying on
+  a thread), a scorpion (pincers in front, a sting on the tail, glows in
+  UV light), a harvestman (two eyes on a bump, no venom at all, legs bent
+  up high) and a mite (six legs when young, red velvet on a tree, many in
+  the soil). The board draws one of that kind from above (`arach`, with
+  its legs from `LEGS`), and picks out in gold a spider's waist and
+  spinnerets, a scorpion's pincers and sting, a harvestman's eyes on their
+  bump, or a mite's round body beside a speck its real size. The
+  harvestman with its legs bent up high is drawn from the side
+  (`harvSide`). Eight questions, one a day, and eleven facts in the
+  notebook under Kinds of animal. Facts from the Australian Museum ("What
+  are spiders?", "What do scorpions look like?"), the Science Learning Hub
+  ("Spiderling ballooning"), Ask A Biologist ("Ultraviolet scorpion"), the
+  British Arachnological Society (harvestmen) and the University of
+  Kentucky (mites). Test: `tests23240/arachnids.js` (outside the repo).
 * **Surprise me (v1.292.1)** - Things to do today has a second footer
   button, Surprise me (`#td-surprise`), after Back to the garden. It shows
   out in the garden when at least two things are still waiting today away
