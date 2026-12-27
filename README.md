@@ -4764,6 +4764,26 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Rock, water, air or life? (v1.276)** - an Earth spheres board
+  (`src/game/earthspheres.js`, `GG.EarthSpheres`, key `earthspheres`,
+  letters `eh`), in the Rocks and the land topic of the notebook; it
+  stands at 160,-1820, in the taiga north of the house, placed by pass
+  11. The first card table with four kinds since the desert and glacier
+  boards, so it uses their key layout (four rows, smaller signs). Twelve
+  cards, three of each: towering mountains, grains on a beach and deep
+  and hot (the partly melted rock under the crust) for the geosphere;
+  salty seas, deep in the ground and an iceberg (ice is part of the
+  hydrosphere, also called the cryosphere) for the hydrosphere; what we
+  breathe, mostly nitrogen and a shield of ozone for the atmosphere; a
+  great rainforest (the Great Bear Rainforest), on a log (a mushroom)
+  and far out at sea (a blue whale, alive though it lives in the water)
+  for the biosphere. The board: a little Earth whose rock, sea, ring of
+  air or tiny trees light up gold. Daily questions also ask how much of
+  the surface is water, which gas is most of the air, where most fresh
+  water is and how rain and rock work together. Facts from National
+  Geographic Education ("Earth's systems"), the US Geological Survey
+  ("How much water is there on Earth?") and the UCAR Center for Science
+  Education ("What's in the air?").
 * **Little slips put right (v1.275.1)** - 29 daily questions that stop
   short for the answer to finish them (storms, glaciers, reefs, deserts,
   fronts, wetlands, soil layers, heat, energy and others) ended in three

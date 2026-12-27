@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.275.1';
+  GG.VERSION = '1.276.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.276.0', title: 'Rock, water, air or life?',
+      lines: [
+        'A new Earth spheres board stands near the house. Earth has four big systems that work together: the geosphere of rock, the hydrosphere of water, the atmosphere of air and the biosphere of living things.',
+        'Each day it has three cards out of twelve, like a towering mountain, an iceberg, the oxygen we breathe or a blue whale. Say which sphere each one is part of.',
+        'Then watch the little Earth on the board light up its rock, its water, its air or its trees. There is a question about Earth’s spheres each day too.'
+      ]
+    },
     {
       v: '1.275.1', title: 'Little slips put right',
       lines: [
