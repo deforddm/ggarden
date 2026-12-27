@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.291.1';
+  GG.VERSION = '1.292.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.292.0', title: 'Convex lens, concave lens or flat glass?',
+      lines: [
+        'A new lens board stands in the garden, where three beams of light shine through a lens.',
+        'Each day three cards come up. Is each one about a convex lens, a concave lens or flat glass?',
+        'Then that lens slides in, and its beams of light come out meeting, spreading or going straight on, in gold. There are eight questions too, one a day.'
+      ]
+    },
     {
       v: '1.291.1', title: 'Labels that fit',
       lines: [

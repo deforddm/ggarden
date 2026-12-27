@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Convex lens, concave lens or flat glass? (v1.292)** - a lens board,
+  `src/game/lenses.js` (`GG.Lenses`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `lenses`, ids `lz-`), at
+  the 219th table slot (pass 13), east of the house at 980,380, about
+  1,050 px away. Three kinds: a convex lens (over a ladybird, for long
+  sight, rays meet at a point, thick in the middle), a concave lens (for
+  short sight, thin in the middle, rays fan out, things look smaller) and
+  flat glass (a window pane, a glass block, in front of a photo, both
+  sides alike). The board sends three beams of light in from the left; the
+  card's lens slides in (`lens`, `lensPath`) and its beams come out
+  meeting at a focal point, spreading or going straight on, in gold
+  (`outPath`). Eight questions, one a day, and eight facts in the notebook
+  under Light and sound. Facts from OpenStax Physics ("Lenses") and the
+  University of Colorado Boulder ("Blackboard optics: refraction at flat
+  surfaces"). Test: `tests23200/lenses.js` (outside the repo).
 * **Labels that fit (v1.291.1)** - the words in the dark pill under each
   card's picture (16 px, centred at 110 under the 184 px picture, the pill
   18 px wider than its words), and the same words in gold under the board
