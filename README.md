@@ -4764,6 +4764,25 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Thousand, million, billion or trillion? (v1.321)** - a big numbers
+  board, `src/game/bignumbers.js` (`GG.BigNumbers`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `bignumbers`, ids `bq-`), at the 248th table slot (pass 13), west of
+  the house. Each card is a real number written out in digits, and she
+  says how big it is: in the thousands (86,400 seconds in a day, about
+  100,000 heartbeats a day, light's 186,000 miles a second), millions
+  (93,000,000 miles to the Sun, 1,300,000 Earths to fill it, 31,536,000
+  seconds in a year), billions (100,000,000,000 stars in the Milky Way,
+  8,000,000,000 people in November 2022, Earth formed 4,500,000,000
+  years ago) or trillions (30,000,000,000,000 cells in a body,
+  3,000,000,000,000 trees counted in 2015, 6,000,000,000,000 miles in a
+  light-year). The key shows how many zeros each has (3, 6, 9, 12), and
+  the board is four windows, each a 1 and its groups of 000, where the
+  card's one lights up in gold, a group at a time. Eight questions, one a
+  day, and ten facts in the notebook under Numbers and data. Facts from
+  NASA, the United Nations, the Cleveland Clinic, Sender, Fuchs and Milo
+  (2016, in the US National Library of Medicine) and Yale. Test:
+  `tests24380/bignumbers.js` (outside the repo).
 * **A grey whale out at sea (v1.320.1)** - in winter (`GG.Snow.season()`,
   December to February), by day, where she can see the open sea well out
   from the shore (`GG.FX.seaSpot`: at least three of twenty points across

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.320.1';
+  GG.VERSION = '1.321.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.321.0', title: 'Thousand, million, billion or trillion?',
+      lines: [
+        'A new table, the big numbers board, stands west of the house.',
+        'Each day three cards come up, like the seconds in a day, the miles to the Sun, the stars in our galaxy or the cells in your body, each with its number written out in digits. Read it and say whether it is in the thousands, millions, billions or trillions.',
+        'Then its 1 and its groups of three zeros light up in gold, one group at a time.'
+      ]
+    },
     {
       v: '1.320.1', title: 'A grey whale out at sea',
       lines: [
