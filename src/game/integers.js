@@ -49,7 +49,7 @@
   var CARDS = [
     { id: 'everest', k: 'pos', n: 8848, show: '8,848', name: 'Mount Everest', ask: 'The top of Mount Everest: 8,848 metres above sea level.',
       says: 'Positive! Heights above sea level are positive numbers. Everest is the highest point above sea level.' },
-    { id: 'warm', k: 'pos', n: 25, show: '25', name: 'A warm day', ask: 'A warm summer day: 25 degrees above zero.',
+    { id: 'warm', k: 'pos', n: 25, show: '25', name: 'A warm summer day', ask: 'A warm summer day: 25 degrees above zero.',
       says: 'Positive! 25 degrees is above zero. A number with no minus sign is positive.' },
     { id: 'flat', k: 'pos', n: 3, show: '3', name: 'Floor 3', ask: 'A flat three floors above the ground floor: floor 3.',
       says: 'Positive! 3 is a counting number, and all the counting numbers are positive.' },

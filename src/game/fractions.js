@@ -60,7 +60,7 @@
       says: 'A third! Three equal stripes, and the bottom number of the fraction is 3.' },
     { id: 'quarterpast', k: 'quarter', name: 'Quarter past', ask: 'A clock at quarter past nine, the time gone since nine shaded.',
       says: 'A quarter! 15 minutes is one of four equal parts of an hour, because 4 times 15 is 60.' },
-    { id: 'window', k: 'quarter', name: 'A window', ask: 'A window with four equal panes, one of them tinted yellow.',
+    { id: 'window', k: 'quarter', name: 'Four window panes', ask: 'A window with four equal panes, one of them tinted yellow.',
       says: 'A quarter! One pane out of four equal panes. It takes four quarters to make the whole window.' },
     { id: 'tiles', k: 'quarter', name: 'Four tiles', ask: 'A square of four equal tiles, one of them green.',
       says: 'A quarter! The square is cut into four equal tiles, and one of the four is green.' },

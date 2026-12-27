@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.276 brought, as the game's What's new card said it at the time. From 1.276 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.277 brought, as the game's What's new card said it at the time. From 1.277 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.276.1: A tidier notebook, part five
+
+- The Animals topic in your science notebook had 25 pages, the most of any topic. The eight pages that sort animals into their groups, from minibeasts and insects to mammals, molluscs, fish, amphibians and reptiles, are now a topic of their own, called Kinds of animal, just after Animals.
+- The What’s new card keeps only the names of versions 1.274.0 and 1.274.1.
+
+## 1.276.0: Rock, water, air or life?
+
+- A new Earth spheres board stands near the house. Earth has four big systems that work together: the geosphere of rock, the hydrosphere of water, the atmosphere of air and the biosphere of living things.
+- Each day it has three cards out of twelve, like a towering mountain, an iceberg, the oxygen we breathe or a blue whale. Say which sphere each one is part of.
+- Then watch the little Earth on the board light up its rock, its water, its air or its trees. There is a question about Earth’s spheres each day too.
 
 ## 1.275.1: Little slips put right
 

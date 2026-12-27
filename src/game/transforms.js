@@ -63,7 +63,7 @@
       says: 'Rotation! The gate turns about its hinges, so its far end moves furthest.' },
     { id: 'wheel', k: 'turn', name: 'A steering wheel', ask: 'A steering wheel is turned a quarter of the way round.',
       says: 'Rotation! The wheel turns about its middle, and the mark on its rim goes round with it.' },
-    { id: 'lake', k: 'flip', name: 'A still lake', ask: 'A tree and its upside-down picture in a still lake.',
+    { id: 'lake', k: 'flip', name: 'Upside-down tree', ask: 'A tree and its upside-down picture in a still lake.',
       says: 'Reflection! The edge of the water is the mirror line, and the picture is a mirror image.' },
     { id: 'boots', k: 'flip', name: 'A pair of boots', ask: 'A left wellington boot beside a right one.',
       says: 'Reflection! A left boot is a mirror image of a right boot.' },

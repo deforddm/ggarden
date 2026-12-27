@@ -55,7 +55,7 @@
       says: 'Take away! A countdown takes away 1 each time, all the way down to 0.' },
     { id: 'seeds', k: 'take', s: [25, 20, 15, 10, 5], step: '-5 each time', name: 'A seed packet', ask: 'A packet of 25 seeds, with 5 planted each day: 25, 20, 15, then 10 left.',
       says: 'Take away! 5 seeds go each day. Next there are 5 left.' },
-    { id: 'pages', k: 'take', s: [50, 40, 30, 20, 10], step: '-10 each time', name: 'A book', ask: 'A 50 page book, with 10 pages read each day: 50, 40, 30, then 20 pages to go.',
+    { id: 'pages', k: 'take', s: [50, 40, 30, 20, 10], step: '-10 each time', name: 'Pages left to read', ask: 'A 50 page book, with 10 pages read each day: 50, 40, 30, then 20 pages to go.',
       says: 'Take away! 10 fewer pages each day. Next, 10 to go.' },
     { id: 'month', k: 'take', s: [30, 23, 16, 9, 2], step: '-7 each time', name: 'Days left in a month', ask: 'Days left in a 30 day month as each week goes by: 30, 23, 16, 9.',
       says: 'Take away! A week of 7 days goes by each time. After the next week, 2 days are left.' },

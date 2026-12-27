@@ -51,11 +51,11 @@
     { id: 'mud', name: 'Mudpot', short: 'Mudpot', secret: 'Bubbling acid mud' }
   ];
   var CARDS = [
-    { id: 'common', k: 'spring', name: 'The most common', ask: 'The most common kind of hot water feature in Yellowstone.',
+    { id: 'common', k: 'spring', name: 'Most in Yellowstone', ask: 'The most common kind of hot water feature in Yellowstone.',
       says: 'Hot spring! Hot springs are the most common hot water features in Yellowstone.' },
     { id: 'blue', k: 'spring', name: 'Deep blue water', ask: 'A pool of deep, clear water that looks bright blue, as sunlight reaches far down and blue light scatters most.',
       says: 'Hot spring! Some hot springs look bright blue, as sunlight reaches deep into the clear water.' },
-    { id: 'circle', k: 'spring', name: 'Round and round', ask: 'Its water keeps circling, rising and sinking, so it never gets hot enough to erupt.',
+    { id: 'circle', k: 'spring', name: 'Water that circles', ask: 'Its water keeps circling, rising and sinking, so it never gets hot enough to erupt.',
       says: 'Hot spring! In a hot spring the water keeps circling, so it never gets hot enough to erupt.' },
     { id: 'open', k: 'spring', name: 'Wide-open pipes', ask: 'Heated water rises to the top through open cracks and pipes in the rock, with nothing to hold it back.',
       says: 'Hot spring! A hot spring\u2019s water rises through open pipes in the rock.' },

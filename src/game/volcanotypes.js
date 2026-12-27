@@ -65,7 +65,7 @@
       says: 'Shield volcano! It is built almost entirely from lava that was very runny, and most of its eruptions are gentle, not explosive.' },
     { id: 'tubes', k: 'shield', name: 'Lava tubes', ask: 'A volcano whose lava can travel great distances from the vent, in channels or tubes.',
       says: 'Shield volcano! Its runny lava can travel great distances in channels or in lava tubes.' },
-    { id: 'biggest', k: 'shield', name: 'The biggest of all', ask: 'The kind of volcano that includes the largest volcanoes on Earth, like Mauna Loa.',
+    { id: 'biggest', k: 'shield', name: 'Largest on Earth', ask: 'The kind of volcano that includes the largest volcanoes on Earth, like Mauna Loa.',
       says: 'Shield volcano! Shield volcanoes are the largest volcanoes on Earth, and Mauna Loa in Hawaii is the largest active volcano on the planet.' },
     { id: 'fuji', k: 'composite', name: 'Steep near the top', ask: 'A tall, cone-shaped volcano that gets steeper near the top, like Mount Fuji in Japan.',
       says: 'Composite volcano! Mount Fuji is a composite volcano, also called a stratovolcano: a big cone that is steeper near its top.' },

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.278.0';
+  GG.VERSION = '1.278.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.278.1', title: 'Every card its own name',
+      lines: [
+        'Twenty names were shared by two or three cards at different boards, like ‘A sea star’ at three of them. Two cards in Your body were both called ‘Keeping balance’, one about the brain and one about the ear.',
+        'Each of those cards now has a name of its own, like ‘Three looping tubes’ for the ear and ‘Arms on a sea star’ for the prime numbers board. Only a few real places and stars, like Mount Everest and Titan, still have a card at two boards.',
+        'The What’s new card keeps only the names of versions 1.276.0 and 1.276.1.'
+      ]
+    },
     {
       v: '1.278.0', title: 'Celsius, Fahrenheit or Kelvin?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day it has three cards out of twelve, like a pine tree’s needles in winter, a quaking aspen, a witch hazel bush or a red maple. Say which pigment each one is about.',
         'Then watch the big leaf on the board: the sun pours light into it, its green fades to show the yellow underneath, or red spreads through it on a cool night. There is a question about leaf colours each day too, and its facts go in your notebook under Plants and fungi.'
       ]
-    },
-    {
-      v: '1.276.1', title: 'A tidier notebook, part five',
-      lines: [
-        'The Animals topic in your science notebook had 25 pages, the most of any topic. The eight pages that sort animals into their groups, from minibeasts and insects to mammals, molluscs, fish, amphibians and reptiles, are now a topic of their own, called Kinds of animal, just after Animals.',
-        'The What’s new card keeps only the names of versions 1.274.0 and 1.274.1.'
-      ]
-    },
-    {
-      v: '1.276.0', title: 'Rock, water, air or life?',
-      lines: [
-        'A new Earth spheres board stands near the house. Earth has four big systems that work together: the geosphere of rock, the hydrosphere of water, the atmosphere of air and the biosphere of living things.',
-        'Each day it has three cards out of twelve, like a towering mountain, an iceberg, the oxygen we breathe or a blue whale. Say which sphere each one is part of.',
-        'Then watch the little Earth on the board light up its rock, its water, its air or its trees. There is a question about Earth’s spheres each day too.'
-      ]
     }
   ].concat([
+    '1.276.1 A tidier notebook, part five',
+    '1.276.0 Rock, water, air or life?',
     '1.275.1 Little slips put right',
     '1.275.0 Supernova, neutron star or black hole?',
     '1.274.1 Explanations that read well',

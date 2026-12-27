@@ -46,7 +46,7 @@
   var CARDS = [
     { id: 'socks', k: 'prime', n: 2, r: 1, c: 2, name: 'A pair of socks', ask: 'A pair of socks: 2 socks.',
       says: 'Prime! 2 has only two factors, 1 and 2. It is the only even prime number.' },
-    { id: 'seastar', k: 'prime', n: 5, r: 1, c: 5, name: 'A sea star', ask: 'A sea star with 5 arms.',
+    { id: 'seastar', k: 'prime', n: 5, r: 1, c: 5, name: 'Arms on a sea star', ask: 'A sea star with 5 arms.',
       says: 'Prime! 5 tiles can only be laid in one row: its only factors are 1 and 5.' },
     { id: 'week', k: 'prime', n: 7, r: 1, c: 7, name: 'A week', ask: 'A week: 7 days.',
       says: 'Prime! 7 is a prime number, with no factors but 1 and 7.' },

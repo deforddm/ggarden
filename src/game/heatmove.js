@@ -71,7 +71,7 @@
       says: 'Convection! As warm air rises, cooler air moves in to take its place, and we feel it as wind.' },
     { id: 'fire', k: 'rad', name: 'By a campfire', ask: 'Standing by a campfire, the side of you nearest the fire getting warm.',
       says: 'Radiation! The side nearest the fire warms while the other side does not, and the air in between has nothing to do with it.' },
-    { id: 'sun', k: 'rad', name: 'Sunshine', ask: 'The Sun\u2019s heat reaching the Earth, all the way across space.',
+    { id: 'sun', k: 'rad', name: 'Heat across space', ask: 'The Sun\u2019s heat reaching the Earth, all the way across space.',
       says: 'Radiation! Radiation carries heat energy through space, from the Sun to the Earth.' },
     { id: 'road', k: 'rad', name: 'A dark road', ask: 'A dark road soaking up sunshine faster than the pale ground beside it.',
       says: 'Radiation! Dark things like a road absorb the Sun\u2019s energy faster than light-coloured things, and give it off faster too.' },

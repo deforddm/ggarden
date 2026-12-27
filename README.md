@@ -4764,6 +4764,21 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Every card its own name (v1.278.1)** - 20 card names were shared
+  by 21 cards at 15 tables (one of each pair, or two of the three sea
+  stars, renamed): EarParts.balance (the inner ear, also "Keeping
+  balance" at Organs for the brain, in the same notebook topic),
+  SkinLayers.germs, HeatMove.sun, Solids.drum and battery,
+  SkyLayers.meteor, VolcanoTypes.biggest, BloodCells.small,
+  HotWater.common and circle, Transforms.lake, SeaLife.jelly and star,
+  Primes.seastar, Fractions.window, Integers.warm, PlaceValue.week,
+  century, spider and months, and Patterns.pages. Ids, questions,
+  answers and sayings are unchanged, so saves are the same. Only six
+  real places and stars (Mount Everest, the Sahara, the Alps, Titan,
+  Proxima Centauri, Old Faithful) are still the name of a card at two or
+  three boards. New test `tests22660/onename.js`: all good on this
+  version, and it finds the 20 on 1.278.0. What's new keeps only the
+  names of 1.276.0 and 1.276.1; their words are in `HISTORY.md`.
 * **Celsius, Fahrenheit or Kelvin? (v1.278)** - a thermometer board,
   `src/game/tempscales.js` (`GG.TempScales`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `tempscales`, ids

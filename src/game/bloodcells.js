@@ -89,7 +89,7 @@
       says: 'Platelet! Platelets gather where blood is leaking and clump together into a plug, which helps blood clot.' },
     { id: 'bits', k: 'plate', name: 'Tiny bits of cells', ask: 'Not really a whole cell at all, just a small piece of one.',
       says: 'Platelet! Platelets are not whole cells, just small pieces of cells.' },
-    { id: 'small', k: 'plate', name: 'The smallest of all', ask: 'Much smaller than the other things floating in your blood.',
+    { id: 'small', k: 'plate', name: 'Tiniest in the blood', ask: 'Much smaller than the other things floating in your blood.',
       says: 'Platelet! Platelets are much smaller than red and white blood cells.' },
     { id: 'days', k: 'plate', name: 'About nine days', ask: 'Lasts only about nine days in the blood before new ones take over.',
       says: 'Platelet! A platelet lasts only about nine days, and the bone marrow keeps making new ones.' }

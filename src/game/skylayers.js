@@ -62,7 +62,7 @@
       says: 'Stratosphere! The ozone layer is in the stratosphere. It absorbs ultraviolet light from the Sun and shields us from it.' },
     { id: 'warmer', k: 'strato', name: 'Warmer going up', ask: 'A layer that gets warmer the higher you go, because its ozone turns ultraviolet light into heat.',
       says: 'Stratosphere! The stratosphere gets warmer the higher you go, because ozone absorbs the Sun\u2019s ultraviolet light and turns it into heat.' },
-    { id: 'meteor', k: 'meso', name: 'A shooting star', ask: 'A shooting star: a meteor glowing as it falls.',
+    { id: 'meteor', k: 'meso', name: 'Glowing as it falls', ask: 'A shooting star: a meteor glowing as it falls.',
       says: 'Mesosphere! Most meteors burn up in the mesosphere.' },
     { id: 'cold', k: 'meso', name: 'The coldest air', ask: 'The coldest air in Earth\u2019s atmosphere, about minus 90 degrees Celsius.',
       says: 'Mesosphere! The coldest temperatures in Earth\u2019s atmosphere, about \u221290 \u00b0C, are near the top of the mesosphere.' },

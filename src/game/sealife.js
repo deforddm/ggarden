@@ -53,7 +53,7 @@
     { id: 'ben', name: 'Benthos', short: 'Benthos', secret: 'Lives on the sea floor' }
   ];
   var CARDS = [
-    { id: 'jelly', k: 'plank', name: 'A jellyfish', ask: 'A jellyfish: a weak swimmer, carried along by the tides and currents.',
+    { id: 'jelly', k: 'plank', name: 'Carried by currents', ask: 'A jellyfish: a weak swimmer, carried along by the tides and currents.',
       says: 'Plankton! Weak swimmers like jellyfish are carried along by the tides and currents.' },
     { id: 'green', k: 'plank', name: 'Tiny green drifters', ask: 'Tiny plant drifters that take in carbon dioxide and give out oxygen.',
       says: 'Plankton! Plant plankton, called phytoplankton, take in carbon dioxide and give out oxygen.' },
@@ -69,7 +69,7 @@
       says: 'Nekton! Sea turtles swim strongly enough to go where they want.' },
     { id: 'penguin', k: 'nek', name: 'A penguin', ask: 'A penguin: a bird that cannot fly, but swims strongly under the water.',
       says: 'Nekton! Penguins are birds, but they swim strongly through the water.' },
-    { id: 'star', k: 'ben', name: 'A sea star', ask: 'A sea star, among the sea anemones, sponges and sea urchins at the bottom of the sea.',
+    { id: 'star', k: 'ben', name: 'Among the anemones', ask: 'A sea star, among the sea anemones, sponges and sea urchins at the bottom of the sea.',
       says: 'Benthos! Sea stars, sea anemones, sponges and sea urchins all live on the sea floor.' },
     { id: 'coral', k: 'ben', name: 'Corals', ask: 'Corals, which fix themselves to the bottom for good, a little like plants taking root.',
       says: 'Benthos! Corals attach themselves to the sea floor for good.' },

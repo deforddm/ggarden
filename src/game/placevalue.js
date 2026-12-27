@@ -45,13 +45,13 @@
   ];
   /* n: the number as written; d: which of its digits is gold, from the left */
   var CARDS = [
-    { id: 'spider', k: 'ones', n: '8', d: 0, name: 'A spider', ask: 'A spider\u2019s 8 legs: the 8.',
+    { id: 'spider', k: 'ones', n: '8', d: 0, name: 'A spider’s 8 legs', ask: 'A spider\u2019s 8 legs: the 8.',
       says: 'Ones! 8 has just one digit, so it is in the ones place. It is worth 8.' },
     { id: 'hours', k: 'ones', n: '24', d: 1, name: 'A day', ask: '24 hours in a day: the 4.',
       says: 'Ones! In 24 the 4 is in the ones place, worth 4. The 2 is in the tens place, worth 20.' },
-    { id: 'months', k: 'ones', n: '12', d: 1, name: 'A year', ask: '12 months in a year: the 2.',
+    { id: 'months', k: 'ones', n: '12', d: 1, name: 'Months in a year', ask: '12 months in a year: the 2.',
       says: 'Ones! In 12 the 2 is on the right, in the ones place. The 1 is worth 10.' },
-    { id: 'week', k: 'ones', n: '7', d: 0, name: 'A week', ask: '7 days in a week: the 7.',
+    { id: 'week', k: 'ones', n: '7', d: 0, name: 'Seven days', ask: '7 days in a week: the 7.',
       says: 'Ones! 7 has just one digit, in the ones place.' },
     { id: 'minutes', k: 'tens', n: '60', d: 0, name: 'An hour', ask: '60 minutes in an hour: the 6.',
       says: 'Tens! In 60 the 6 is in the tens place, so it is worth 60: six tens.' },
@@ -63,7 +63,7 @@
       says: 'Tens! In 365 the 6 is in the middle, the tens place. It is worth 60.' },
     { id: 'days3', k: 'hund', n: '365', d: 0, name: '365, the 3', ask: '365 days in a year: the 3.',
       says: 'Hundreds! In 365 the 3 is in the hundreds place, so it is worth 300.' },
-    { id: 'century', k: 'hund', n: '100', d: 0, name: 'A century', ask: '100 years in a century: the 1.',
+    { id: 'century', k: 'hund', n: '100', d: 0, name: 'One hundred years', ask: '100 years in a century: the 1.',
       says: 'Hundreds! In 100 the 1 is in the hundreds place, worth 100. The zeros hold the tens and ones places.' },
     { id: 'book', k: 'hund', n: '250', d: 0, name: 'A book', ask: 'A book with 250 pages: the 2.',
       says: 'Hundreds! The 2 in 250 is in the hundreds place: two hundreds, worth 200.' },

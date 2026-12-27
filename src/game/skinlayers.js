@@ -62,7 +62,7 @@
       says: 'Epidermis! Cells deep in the epidermis make melanin. The more melanin, the darker the skin.' },
     { id: 'newskin', k: 'epi', name: 'New skin', ask: 'Cells here keep making new skin, so the whole top layer is replaced about every 28 days.',
       says: 'Epidermis! Its old cells flake off and new ones take their place, about every 28 days.' },
-    { id: 'germs', k: 'epi', name: 'Keeping germs out', ask: 'A tough wall that keeps germs and bacteria out of your body.',
+    { id: 'germs', k: 'epi', name: 'A tough outer wall', ask: 'A tough wall that keeps germs and bacteria out of your body.',
       says: 'Epidermis! The epidermis keeps germs from getting into your body and blood.' },
     { id: 'sweat', k: 'derm', name: 'Sweat', ask: 'Glands here let out sweat through tiny pores when you are hot.',
       says: 'Dermis! Sweat glands in the dermis let out sweat through pores, which helps you cool down.' },
