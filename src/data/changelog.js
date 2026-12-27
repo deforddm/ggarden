@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.280.1';
+  GG.VERSION = '1.281.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.281.0', title: 'Crest, trough, wavelength or amplitude?',
+      lines: [
+        'A new wave board stands near the house. Every wave has the same parts: the crest is its top and the trough its bottom, the wavelength is from one crest to the next, and the amplitude is how high it rises from its middle line.',
+        'Each day it has three cards out of twelve, like a wave’s lowest point, a toy spring shaken up and down, waves in a storm or a louder sound. Say which part of a wave each is about.',
+        'Then watch the board draw its wave and show that part in gold. There is a question about waves each day too, and its facts go in your notebook under Light and sound.'
+      ]
+    },
     {
       v: '1.280.1', title: 'Quicker moon and machine cards',
       lines: [

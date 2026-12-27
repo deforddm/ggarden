@@ -4764,6 +4764,23 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Crest, trough, wavelength or amplitude? (v1.281)** - a wave board,
+  `src/game/waveparts.js` (`GG.WaveParts`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `waveparts`, ids
+  `wa-`), at the 208th table slot. Twelve cards, three for each part:
+  crest (the highest point, the part sometimes called the peak, the top
+  of each wave on a shaken toy spring), trough (the lowest point, the dip
+  between two tops, the bottom of each wave on the spring), wavelength
+  (top to top, trough to trough, shorter in storms) and amplitude (how
+  far a wave rises from its resting line, a louder sound, a big
+  earthquake). The board draws a wave from left to right and marks that
+  part in gold: the crests, the trough, an arrow from crest to crest, or
+  an arrow up from the dashed middle line. It uses the four-row key.
+  Eight questions, one a day, and ten facts in the notebook under Light
+  and sound. Facts from NOAA's National Data Buoy Center ("How are ocean
+  waves described?") and OpenStax Physics (13.2, "Wave properties:
+  speed, amplitude, frequency and period"). Test:
+  `tests22760/waveparts.js` (outside the repo).
 * **Quicker moon and machine cards (v1.280.1)** - timing every
   table's card as it draws (`/tmp/drawtime.js`, outside the repo) put
   MoonPhases far ahead of the rest (its whole sky scene was drawn again
