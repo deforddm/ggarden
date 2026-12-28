@@ -313,8 +313,9 @@
         S = H / span;
         img = PA.renderTo(lk, 'down', S, { headOnly: true });
       } else if (tl.kind === 'acc') {
-        /* the whole top half, so a neckerchief shows too */
-        span = 34; cx = 0; cy = -26.5;
+        /* the whole top half, so a neckerchief shows too (v1.351.1: and
+           a little more above for cat ears, so their tips show) */
+        span = tl.value === 'catears' ? 36 : 34; cx = 0; cy = tl.value === 'catears' ? -27.5 : -26.5;
         S = H / span;
         img = PA.renderTo(lk, 'down', S, {});
       } else {

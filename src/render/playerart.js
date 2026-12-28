@@ -1077,6 +1077,27 @@
         c.beginPath(); c.arc(hx - 0.8, hy, 1.0, 0, TAU); c.arc(hx + 0.8, hy, 1.0, 0, TAU);
         c.moveTo(hx - 1.8, hy + 0.3); c.lineTo(hx, hy + 2.2); c.lineTo(hx + 1.8, hy + 0.3); c.fill();
       }
+    } else if (a === 'catears') {
+      /* v1.351.1: cat ears on a band, after the wild cats board: two
+         pointed ears in the band's colour, pink inside (white inside pink
+         ones), seen from the front, the side or behind */
+      var inner = R.acc.toLowerCase() === '#ff8fb0' ? '#fff0f4' : '#ffbfd0';
+      var ear = function (x, yb, lean, w, tall, inside, col) {
+        shade3(c, function (c) { c.moveTo(x - w, yb); c.quadraticCurveTo(x + lean - 0.6, yb - tall * 0.7, x + lean, yb - tall); c.quadraticCurveTo(x + lean + 0.6, yb - tall * 0.6, x + w, yb); c.closePath(); }, col || R.acc, R.accD, R.accL, 0.55);
+        if (inside) { c.fillStyle = inner; c.beginPath(); c.moveTo(x - w * 0.5, yb - 0.7); c.lineTo(x + lean * 0.8, yb - tall * 0.68); c.lineTo(x + w * 0.5, yb - 0.7); c.closePath(); c.fill(); }
+      };
+      c.save();
+      c.lineCap = 'round';
+      c.beginPath();
+      if (side) { c.moveTo(-2.2, -28.4); c.quadraticCurveTo(-1.4, -38.6, 5.2, -37.4); }
+      else if (up) c.ellipse(0, -29.4, 10.2, 8.6, 0, Math.PI * 1.04, Math.PI * 1.96);
+      else c.ellipse(0, -29.2, 9.8, 7.6, 0, Math.PI * 1.02, Math.PI * 1.98);
+      nib(c, R.accD, 2.4); c.stroke();
+      nib(c, R.acc, 1.6); c.stroke();
+      c.restore();
+      if (side) { ear(-2.4, -36.2, -0.8, 2.8, 7.4, false, R.accD); ear(2.6, -37.4, 0.6, 3.0, 8, true); }
+      else if (up) { ear(-6.2, -35.4, -1.4, 3.1, 8.2, false); ear(6.2, -35.4, 1.4, 3.1, 8.2, false); }
+      else { ear(-6.0, -35.6, -1.4, 3.1, 8.2, true); ear(6.0, -35.6, 1.4, 3.1, 8.2, true); }
     } else if (a === 'cap') {
       if (o.noHat) return;
       var capC = R.acc, capD = R.accD;

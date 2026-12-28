@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.349 brought, as the game's What's new card said it at the time. From 1.349 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.350 brought, as the game's What's new card said it at the time. From 1.350 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.349.1: A counting frame for your home
+
+- In Decorate my home, under Things, there is a counting frame with three rows of ten beads.
+- Its beads show which day it is in your garden: count the beads pushed to the left. The top row is the hundreds, the middle row the tens and the bottom row the ones.
+
+## 1.349.0: Abacus, Napier’s rods, slide rule or calculator?
+
+- A new table, the counting tools board, stands east of the house, in the rainforest.
+- Each day three cards come up, like little stones moved along lines in the sand, sticks with times tables on them, a tool students carried on their belts, or a machine that printed its answers on paper. Say whether each is about an abacus, Napier’s rods, a slide rule or a calculator.
+- Then that one comes to life in one of four windows. And there is a question about counting tools, each day.
 
 ## 1.348.1: A sundial by the gate
 

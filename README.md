@@ -4896,6 +4896,16 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Cat ears to wear (v1.351.1)** - after the wild cats board, a new
+  accessory in My character, Cat ears (`catears` in `GG.LOOKS.ACCS`, after
+  Headband): a band over the head, like the headband's, with two pointed
+  ears in the accessory's colour, pink inside (pale pink-white inside pink
+  ones), drawn from the front, the side (the far ear in the darker shade)
+  and behind (no inside showing) by `drawAcc` in
+  `src/render/playerart.js`. The ears reach up to 44 px above the feet at
+  scale 1, inside the sprite's box. Surprise me can pick them too.
+  What's new keeps only the names of 1.349.0 and 1.349.1 (their lines are
+  in `HISTORY.md`). Test: `tests25600/catears.js` (outside the repo).
 * **Lion, tiger, cheetah or clouded leopard? (v1.351)** - a wild cats
   board, `src/game/bigcats.js` (`GG.BigCats`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `bigcats`, ids

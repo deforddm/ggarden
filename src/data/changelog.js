@@ -30,9 +30,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.351.0';
+  GG.VERSION = '1.351.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.351.1', title: 'Cat ears to wear',
+      lines: [
+        'In My character, there are cat ears to wear now, on a band in any colour you like, pink inside.'
+      ]
+    },
     {
       v: '1.351.0', title: 'Lion, tiger, cheetah or clouded leopard?',
       lines: [
@@ -54,23 +60,10 @@
         'Each day three cards come up, like a lake 25 million years old, the coldest of the Great Lakes, islands made of reeds, or the river that flows out to become the Nile. Say whether each is about Lake Baikal, Lake Superior, Lake Titicaca or Lake Victoria.',
         'Then that one comes to life in one of four windows. And there is a question about lakes, each day.'
       ]
-    },
-    {
-      v: '1.349.1', title: 'A counting frame for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a counting frame with three rows of ten beads.',
-        'Its beads show which day it is in your garden: count the beads pushed to the left. The top row is the hundreds, the middle row the tens and the bottom row the ones.'
-      ]
-    },
-    {
-      v: '1.349.0', title: 'Abacus, Napier’s rods, slide rule or calculator?',
-      lines: [
-        'A new table, the counting tools board, stands east of the house, in the rainforest.',
-        'Each day three cards come up, like little stones moved along lines in the sand, sticks with times tables on them, a tool students carried on their belts, or a machine that printed its answers on paper. Say whether each is about an abacus, Napier’s rods, a slide rule or a calculator.',
-        'Then that one comes to life in one of four windows. And there is a question about counting tools, each day.'
-      ]
     }
   ].concat([
+    '1.349.1 A counting frame for your home',
+    '1.349.0 Abacus, Napier’s rods, slide rule or calculator?',
     '1.348.1 A sundial by the gate',
     '1.348.0 Metre, kilogram, second or candela?',
     '1.347.1 A model lighthouse for your home',

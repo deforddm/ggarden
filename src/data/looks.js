@@ -158,6 +158,7 @@
       { id: 'flower', name: 'Flower clip' },   // Guin
       { id: 'bow', name: 'Bow' },
       { id: 'headband', name: 'Headband' },
+      { id: 'catears', name: 'Cat ears' },
       { id: 'cap', name: 'Cap' },
       { id: 'sunhat', name: 'Sun hat' },
       { id: 'glasses', name: 'Glasses' },
