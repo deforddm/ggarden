@@ -4896,6 +4896,26 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Traction, saltation, suspension or solution? (v1.359)** - a river
+  loads board, `src/game/riverloads.js` (`GG.RiverLoads`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `riverloads`, ids `qe-`), at the 286th table slot, on the rules
+  of all 14, west of the house at -2720,160 in the desert, about
+  2,720 px away.
+  Three cards for each of the four ways a river carries its load:
+  traction (boulders rolled or pushed along the bed; only when the river
+  is high and fast; dragged along by the current), saltation (pebbles
+  that hop along the bed; sand and gravel bouncing the way the water
+  flows; a name from a Latin word for leaping), suspension (fine silt and
+  clay held up in the water; a river brown after heavy rain; the Yellow
+  River and its loess) and solution (minerals carried out of sight; chalk
+  and limestone; hard water). The board is four little windows, and the
+  card's one comes to life in gold (a boulder rolls, a pebble hops, mud
+  drifts, specks fade into the water). Eight questions, one a day, and
+  ten facts in the notebook under Rivers and oceans. Facts from Internet
+  Geography, Oak National Academy, Seneca Learning, Merriam-Webster,
+  NASA's Earth Observatory and the US Geological Survey. Test:
+  `tests25900/riverloads.js` (outside the repo).
 * **A binary clock for your home (v1.358.1)** - after the number bases
   board, a binary clock in Decorate my home, under Things (`binclock`, 30
   sparkles): a little dark panel on a wooden stand with two rows of lights.

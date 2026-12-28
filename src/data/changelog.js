@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.358.1';
+  GG.VERSION = '1.359.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.359.0', title: 'Traction, saltation, suspension or solution?',
+      lines: [
+        'A new table, the river loads board, stands west of the house, in the desert.',
+        'Each day three cards come up, like boulders rolled along in a flood, pebbles that hop along the bed, a river turned brown with mud, or rock that dissolves out of sight. Say whether each is carried by traction, saltation, suspension or solution.',
+        'Then that one comes to life in one of four windows. And there is a question about how rivers carry things, each day.'
+      ]
+    },
     {
       v: '1.358.1', title: 'A binary clock for your home',
       lines: [
