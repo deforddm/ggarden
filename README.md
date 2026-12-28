@@ -4896,6 +4896,22 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Thunder and lightning (v1.341.1)** - after the lightning board, some
+  showers are thunderstorms (`GG.Thunder`, `src/game/thunder.js`): the first
+  shower after this version is one, and after that about two in five are.
+  While one is on and she is out in the garden, the sky flashes once (a soft
+  wash of light, stronger at night, gone in under half a second, and none at
+  all for less motion), the first 6 to 12 seconds in, then 16 to 34 seconds
+  after each roll of thunder. The thunder (`GG.Sfx.thunder`) follows 3 to 15
+  seconds behind its flash, louder with a crack in front when it is 5 seconds
+  or less, softer when further. Thunder already on its way is still heard
+  indoors, but nothing flashes there. The first time, a note counts the
+  seconds, says that every 5 seconds is about a mile and so how far away the
+  storm is, to the nearest half mile, and ends with the US National Weather
+  Service's own saying, When thunder roars, go indoors
+  (`Save.data.seenThunder`). What's new keeps only the names of 1.339.0 and
+  1.339.1 (their lines are in `HISTORY.md`). Test: `tests25200/thunder.js`
+  (outside the repo).
 * **Ground strike, sprite, blue jet or elf? (v1.341)** - a lightning board,
   `src/game/lightning.js` (`GG.Lightning`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `lightning`, ids

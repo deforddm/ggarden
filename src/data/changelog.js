@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.341.0';
+  GG.VERSION = '1.341.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.341.1', title: 'Thunder and lightning',
+      lines: [
+        'Some showers are thunderstorms now. Out in the garden, the sky flashes, and a few seconds later the thunder rolls.',
+        'Count the seconds between the flash and the thunder. Every 5 seconds is about a mile, so you can tell how far away the storm is.',
+        'And remember: when thunder roars, go indoors!'
+      ]
+    },
     {
       v: '1.341.0', title: 'Ground strike, sprite, blue jet or elf?',
       lines: [
@@ -55,23 +63,10 @@
         'Each day three cards come up, like a voyage of 1,000 days, a dive to the deepest place in the ocean, a submarine with five little windows, or robots that drift deep under the sea. Say whether each is about HMS Challenger, Trieste, Alvin or the Argo floats.',
         'Then that one lights up in gold in one of four windows, and comes to life.'
       ]
-    },
-    {
-      v: '1.339.1', title: 'A sand timer for your home',
-      lines: [
-        'You can buy a sand timer for your cottage in Things, in Decorate my home. Its sand is pink, like the sand of Bermuda.',
-        'For a minute the sand runs from the top into the bottom, and then the timer turns itself over and starts again.'
-      ]
-    },
-    {
-      v: '1.339.0', title: 'Black, green, pink or white sand?',
-      lines: [
-        'A new table, the sand colours board, stands south-west of the house, up in the mountains.',
-        'Each day three cards come up, like lava meeting the sea, a beach near South Point in Hawaii, the beaches of Bermuda, or dunes that would dissolve in water. Say whether each is about black, green, pink or white sand.',
-        'Then that one lights up in gold in one of four windows, and its waves roll in.'
-      ]
     }
   ].concat([
+    '1.339.1 A sand timer for your home',
+    '1.339.0 Black, green, pink or white sand?',
     '1.338.1 A smaller copy in Claude',
     '1.338.0 Triangular, cube, Fibonacci or doubling?',
     '1.337.1 A seal at sea',

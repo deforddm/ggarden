@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.339 brought, as the game's What's new card said it at the time. From 1.339 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.340 brought, as the game's What's new card said it at the time. From 1.340 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.339.1: A sand timer for your home
+
+- You can buy a sand timer for your cottage in Things, in Decorate my home. Its sand is pink, like the sand of Bermuda.
+- For a minute the sand runs from the top into the bottom, and then the timer turns itself over and starts again.
+
+## 1.339.0: Black, green, pink or white sand?
+
+- A new table, the sand colours board, stands south-west of the house, up in the mountains.
+- Each day three cards come up, like lava meeting the sea, a beach near South Point in Hawaii, the beaches of Bermuda, or dunes that would dissolve in water. Say whether each is about black, green, pink or white sand.
+- Then that one lights up in gold in one of four windows, and its waves roll in.
 
 ## 1.338.1: A smaller copy in Claude
 

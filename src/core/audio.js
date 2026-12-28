@@ -447,6 +447,23 @@
       tone(f * 2, 0.6, 'sine', 0.012, null, delay);
       noise(0.7, 0.02, f * 3, delay);
     },
+    /* v1.341.1: a roll of thunder: low brown noise, swelling and dying
+       away over a few seconds; near: louder, with a crack at the front */
+    thunder: function (near) {
+      if (sfxOff()) return;
+      var a = ac(); if (!a) return;
+      var t0 = a.currentTime + LEAD, dur = near ? 2.8 : 3.6, peak = near ? 0.34 : 0.2;
+      var s = a.createBufferSource(); s.buffer = noiseBuffer(a);
+      var f = a.createBiquadFilter(); f.type = 'lowpass';
+      f.frequency.setValueAtTime(near ? 420 : 240, t0); f.frequency.exponentialRampToValueAtTime(110, t0 + dur);
+      var g = a.createGain(); g.gain.value = 0;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(peak, t0 + 0.14);
+      g.gain.exponentialRampToValueAtTime(peak * 0.4, t0 + 0.9);
+      g.gain.exponentialRampToValueAtTime(0.0003, t0 + dur - 0.02); g.gain.linearRampToValueAtTime(0, t0 + dur);
+      s.connect(f); f.connect(g); g.connect(busSfx);
+      s.start(t0, Math.random() * 1.5); s.stop(t0 + dur + 0.05);
+      if (near) noise(0.22, 0.09, 700);
+    },
     shootingStar: function () { tone(2400, 0.5, 'sine', 0.03, 700); noise(0.35, 0.012, 5200); },
     ouch: function () {
       tone(560, 0.13, 'square', 0.11, 170);

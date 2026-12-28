@@ -715,6 +715,7 @@
     if (stung) onSting(stung);
     if (hurtFlash > 0) hurtFlash -= dt;
     updateRain(dt);
+    if (GG.Thunder) GG.Thunder.update(dt, true);   // v1.341.1: thunderstorms
 
     cam.x = GG.clamp(P.x - GG.view.w / 2, 0, W.W - GG.view.w);
     cam.y = GG.clamp(P.y - GG.view.h / 2 - 12, 0, W.H - GG.view.h);
@@ -950,6 +951,7 @@
     if (GG.YardArt) GG.YardArt.drawLights(ctx, cam, t, grade.night);   // v1.20 yard: string lights, lanterns
     if (GG.MothSheet) GG.MothSheet.drawLit(ctx, cam, t, grade.night);   // v1.26: the lit moth sheet
     drawRain();
+    if (GG.Thunder) GG.Thunder.draw(ctx, GG.view.w, GG.view.h);   // v1.341.1: a flash of lightning
     if (GG.Snow) GG.Snow.drawFlakes(ctx, grade.night);   // v1.35
     if (GG.Polish) GG.Polish.drawVignette(ctx, GG.view.w, GG.view.h);   // v1.23
     if (hurtFlash > 0) {
@@ -968,6 +970,7 @@
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
+    if (GG.Thunder) GG.Thunder.update(dt, false);   // v1.341.1: thunder on its way is heard indoors too
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.336.1: while she sleeps she stays in bed */
@@ -1140,6 +1143,7 @@
     GG.Time.update(dt);
     if (GG.Snow) GG.Snow.update(dt);   // v1.35: snow days
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
+    if (GG.Thunder) GG.Thunder.update(dt, false);
     GG.Input.blockedFn = _blockedCave;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     P.update(dt, function (x, y, r) { return C.blocked(x, y, r); });
