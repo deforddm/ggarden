@@ -4896,6 +4896,19 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A settling jar for your home (v1.359.1)** - after the river loads
+  board, a settling jar in Decorate my home, under Things (`settlejar`, 25
+  sparkles): a glass jar of river water with sand, silt and clay in it, on
+  a little wooden stand. Every 40 seconds it turns itself over, end over
+  end, and the water goes muddy; then the sand settles first (in about 2
+  seconds), the silt next (12) and the clay last (30), each in its own
+  layer, and the muddy water clears from the top, as in the jar test the
+  Clemson Home & Garden Information Center describes (sand within a
+  minute, silt in about 2 hours, clay in about 48). Only its shadow and
+  stand are painted once (`ITEM.settlejar`); the jar is drawn live
+  (`GG.HomeArt.settleJarLive`, from `settleJarAt(t)`). What's new keeps
+  only the names of 1.357.0 and 1.357.1 (their lines are in
+  `HISTORY.md`). Test: `tests25920/settlejar.js` (outside the repo).
 * **Traction, saltation, suspension or solution? (v1.359)** - a river
   loads board, `src/game/riverloads.js` (`GG.RiverLoads`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

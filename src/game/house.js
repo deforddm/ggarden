@@ -767,6 +767,7 @@
       if (e.id === 'cactus') GG.HomeArt.cactusLive(c, e.x - cam.x, e.y - cam.y);   // v1.354.1: its flower opens after rain
       if (e.id === 'camtoy') GG.HomeArt.camToyLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.356.1: its handle turns and the bird bobs
       if (e.id === 'binclock') GG.HomeArt.binClockLive(c, e.x - cam.x, e.y - cam.y);   // v1.358.1: its lights show the garden's time in base 2
+      if (e.id === 'settlejar') GG.HomeArt.settleJarLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.359.1: it turns over, and the sand, silt and clay settle in turn
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.357 brought, as the game's What's new card said it at the time. From 1.357 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.358 brought, as the game's What's new card said it at the time. From 1.358 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.357.1: A world winds map for your home
+
+- In Decorate my home, under Things, there is a world winds map to hang on your wall.
+- Little arrows blow along it: the trade winds near the equator and the polar easterlies near the poles blow west, and the westerlies in between blow east.
+
+## 1.357.0: Trades, westerlies, polar easterlies or jets?
+
+- A new table, the world winds board, stands north-west of the house, in the taiga.
+- Each day three cards come up, like sailing ships crossing the ocean, the Roaring Forties, cold air sinking over the poles, or a plane riding a fast wind miles up. Say whether each is about the trade winds, the westerlies, the polar easterlies or a jet stream.
+- Then that one comes to life in one of four windows. And there is a question about the world’s winds, each day.
 
 ## 1.356.1: A cam toy for your home
 

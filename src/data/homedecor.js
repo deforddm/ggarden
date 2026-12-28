@@ -187,7 +187,12 @@
          rows of lights show the garden's hour and minutes in base 2 (its
          panel painted once; the lit lights drawn live:
          GG.HomeArt.binClockLive, from GG.Time) */
-      { id: 'binclock', name: 'Binary clock', price: 30, fw: 34, fd: 12, ht: 32, fresh: 1 }
+      { id: 'binclock', name: 'Binary clock', price: 30, fw: 34, fd: 12, ht: 32, fresh: 1 },
+      /* v1.359.1: after the river loads board, a settling jar of river
+         water, sand, silt and clay that turns itself over every so often
+         and settles again, the sand first, the silt next and the clay
+         last (drawn live: GG.HomeArt.settleJarLive) */
+      { id: 'settlejar', name: 'Settling jar', price: 25, fw: 22, fd: 10, ht: 38, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

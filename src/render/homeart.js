@@ -1673,6 +1673,54 @@
     binLights(c, x, y, false);
   };
   A.binClockLive = function (c, x, y) { binLights(c, x, y, true); };
+  /* v1.359.1: a settling jar, after the river loads board: a glass jar of
+     river water with sand, silt and clay in it, on a little wooden stand.
+     Every 40 seconds it turns itself over, end over end, and the water goes
+     muddy; then it settles as a slowing river drops its load, the sand
+     first (in about 2 seconds), the silt next (12) and the clay last (30),
+     each in its own layer, and the water clears from the top. Only its
+     shadow and stand are painted once (ITEM.settlejar); the jar is drawn
+     live (A.settleJarLive), because it turns over */
+  var SJ = { cycle: 40, turn: 2.4, hw: 7, hh: 13, cy: -18, sand: 2, silt: 12, clay: 30, layers: [5, 3.5, 2] };
+  A.SETTLE_JAR = SJ;
+  /* where it is: a, how far it has turned over (0 to 1); sand, silt and
+     clay, how much of each has settled (0 to 1) */
+  A.settleJarAt = function (t) {
+    var tt = Math.max(0, t || 0) % SJ.cycle;
+    if (tt < SJ.turn) { var f = tt / SJ.turn; return { a: f * f * (3 - 2 * f), sand: 0, silt: 0, clay: 0 }; }
+    var s = tt - SJ.turn, k = function (n) { var v = Math.min(1, s / n); return 1 - (1 - v) * (1 - v); };
+    return { a: 0, sand: k(SJ.sand), silt: k(SJ.silt), clay: k(SJ.clay) };
+  };
+  ITEM.settlejar = function (c, x, y) {
+    shadow(c, x, y, 10, 2.6);
+    rect(c, '#8a5a30', x - 10, y - 4, 20, 4);
+    rect(c, '#a8703e', x - 10, y - 5, 20, 1.4);
+  };
+  A.settleJarLive = function (c, x, y, t) {
+    var at = A.settleJarAt(t), lift = Math.sin(at.a * Math.PI) * 6, H = SJ.hh, W = SJ.hw, L = SJ.layers, i;
+    c.save();
+    c.translate(x, y + SJ.cy - lift); c.rotate(at.a * Math.PI * 2);
+    /* inside the glass */
+    c.save(); c.beginPath(); c.rect(-W + 0.6, -H + 0.6, (W - 0.6) * 2, H * 2 - 1.2); c.clip();
+    c.fillStyle = 'rgba(200,228,242,0.6)'; c.fillRect(-W, -H, W * 2, H * 2);
+    var bot = H - 0.6, ys = bot - L[0] * at.sand, ysi = ys - L[1] * at.silt, yc = ysi - L[2] * at.clay;
+    c.fillStyle = '#d8b878'; c.fillRect(-W, ys, W * 2, bot - ys);
+    c.fillStyle = '#8a7a64'; c.fillRect(-W, ysi, W * 2, ys - ysi);
+    c.fillStyle = '#b89070'; c.fillRect(-W, yc, W * 2, ysi - yc);
+    if (at.sand > 0.5) { c.fillStyle = 'rgba(140,110,60,0.6)'; for (i = 0; i < 6; i++) c.fillRect(-W + 1 + i * 2.2, ys + 1 + (i % 2), 0.8, 0.8); }
+    /* what is still held up in the water: a muddy cloud whose top sinks as
+       the clay settles, paler as the silt goes */
+    var top = -H + 2 + (yc - (-H + 2)) * at.clay, haze = 0.55 + 0.35 * (1 - at.silt);
+    if (at.clay < 1 && yc > top) { c.fillStyle = 'rgba(150,112,72,' + haze.toFixed(3) + ')'; c.fillRect(-W, top, W * 2, yc - top); }
+    if (at.sand < 1) { c.fillStyle = 'rgba(200,160,96,0.9)'; for (i = 0; i < 7; i++) { var gy = -H + 3 + ((i * 5 + (1 - at.sand) * 9) % 1) + (ys + H - 4) * (at.sand * 0.8 + (i % 4) * 0.05); c.fillRect(-W + 1.2 + i * 1.8, Math.min(ys - 1, gy), 0.9, 0.9); } }
+    c.restore();
+    /* the glass and its lid */
+    nib(c, 'rgba(110,150,170,0.8)', 0.8); c.strokeRect(-W, -H, W * 2, H * 2);
+    c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(-W + 1.3, -H + 2, 0.9, H * 1.3);
+    rect(c, '#6a8a9a', -W - 0.6, -H - 3.2, W * 2 + 1.2, 3.2);
+    rect(c, '#8aa8b8', -W - 0.6, -H - 3.2, W * 2 + 1.2, 1);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1719,6 +1767,7 @@
     if (id === 'camtoy') A.camToyLive(c, x, y, t || 0);
     if (id === 'windmap' && !still) A.windMapLive(c, x, y, t || 0);
     if (id === 'binclock') A.binClockLive(c, x, y);
+    if (id === 'settlejar') A.settleJarLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

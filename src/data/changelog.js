@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.359.0';
+  GG.VERSION = '1.359.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.359.1', title: 'A settling jar for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a settling jar, with river water, sand, silt and clay in it.',
+        'Every so often it turns itself over and the water goes muddy. Then the sand settles first, the silt next and the clay last, the way a slowing river drops its load, and the water clears from the top.'
+      ]
+    },
     {
       v: '1.359.0', title: 'Traction, saltation, suspension or solution?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like the way computers keep their numbers, counting on your fingers, counting to 12 with your thumb, or the 60 seconds in a minute. Say whether each is about counting in base 2, base 10, base 12 or base 60.',
         'Then that one comes to life in one of four windows. And there is a question about counting in bases, each day.'
       ]
-    },
-    {
-      v: '1.357.1', title: 'A world winds map for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a world winds map to hang on your wall.',
-        'Little arrows blow along it: the trade winds near the equator and the polar easterlies near the poles blow west, and the westerlies in between blow east.'
-      ]
-    },
-    {
-      v: '1.357.0', title: 'Trades, westerlies, polar easterlies or jets?',
-      lines: [
-        'A new table, the world winds board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up, like sailing ships crossing the ocean, the Roaring Forties, cold air sinking over the poles, or a plane riding a fast wind miles up. Say whether each is about the trade winds, the westerlies, the polar easterlies or a jet stream.',
-        'Then that one comes to life in one of four windows. And there is a question about the world’s winds, each day.'
-      ]
     }
   ].concat([
+    '1.357.1 A world winds map for your home',
+    '1.357.0 Trades, westerlies, polar easterlies or jets?',
     '1.356.1 A cam toy for your home',
     '1.356.0 Linear, rotary, oscillating or reciprocating?',
     '1.355.1 Frogs that call at dusk',
