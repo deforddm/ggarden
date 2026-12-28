@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.327.0';
+  GG.VERSION = '1.327.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.327.1', title: 'Postcards for your wall',
+      lines: [
+        'A new thing for your cottage wall, in Things: four postcards, for 20 sparkles.',
+        'They come from the four places on the landmarks board: the Grand Canyon, Uluru, Ha Long Bay and Mount Fuji, each pinned up with a little red pin.'
+      ]
+    },
     {
       v: '1.327.0', title: 'Grand Canyon, Uluru, Ha Long Bay or Mount Fuji?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like the first message sent along a wire in 1844, the first words heard on a telephone, three dots that crossed the Atlantic, or a dummy’s head lit by hot lamps. Say whether each is about the telegraph, the telephone, the radio or the television.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.325.1', title: 'Quicker looks for the newest tables',
-      lines: [
-        'When you go into the garden, every table works out where it stands, one a moment. The fog and frost board, the first to look by the new rules, took about 23 ms over it, more than twice as long as any other table, long enough to make a picture late.',
-        'The spots it looks at are now worked out a little at a time in moments with time to spare, so its look takes about 1 ms. Every table stands just where it did.'
-      ]
-    },
-    {
-      v: '1.325.0', title: 'Fog, dew, frost or rime?',
-      lines: [
-        'A new table, the fog and frost board, stands east of the house, in the cherry grove, much nearer than the newest tables before it.',
-        'Each day three cards come up, like a cloud down on the ground, drops on car roofs, ice that branches like tiny trees, or rough ice that builds up on the windy side of things. Say whether each is about fog, dew, frost or rime.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.325.1 Quicker looks for the newest tables',
+    '1.325.0 Fog, dew, frost or rime?',
     '1.324.1 Room for more tables',
     '1.324.0 Angel, Victoria, Iguazu or Niagara Falls?',
     '1.323.1 Take a picture',

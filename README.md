@@ -4764,6 +4764,18 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Postcards for your wall (v1.327.1)** - a new thing for her cottage
+  wall in `GG.HOME_DECOR.item`: `postcards`, Landmark postcards, 20
+  sparkles (wall, fw 46, ht 34). `ITEM.postcards` paints four little
+  postcards two by two, each a little tilted and pinned with a red pin,
+  one from each place on the landmarks board (`A.POSTCARDS`: the Grand
+  Canyon's banded walls and river, Uluru on its red plain, Ha Long Bay's
+  stone pillars in the sea and Mount Fuji's snowy cone). Before it, timed
+  the tables' work in the garden once all 255 stand (their updates,
+  places and the stamp of which are ready: about half a millisecond a
+  moment in all), and nothing there was worth speeding up. What's new
+  keeps only the names of 1.325.0 and 1.325.1 (their lines are in
+  `HISTORY.md`). Test: `tests24640/postcards.js` (outside the repo).
 * **Grand Canyon, Uluru, Ha Long Bay or Mount Fuji? (v1.327)** - a
   landmarks board, `src/game/landmarks.js` (`GG.Landmarks`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

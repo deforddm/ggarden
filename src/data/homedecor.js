@@ -125,7 +125,11 @@
       /* v1.326.1: a telegraph key on a little desk, which taps out GUIN in
          Morse code, its lamp lighting with each tap (drawn live over the
          desk: GG.HomeArt.telegraphLive) */
-      { id: 'telegraph', name: 'Telegraph key', price: 35, fw: 30, fd: 16, ht: 34, solid: 1 }
+      { id: 'telegraph', name: 'Telegraph key', price: 35, fw: 30, fd: 16, ht: 34, solid: 1 },
+      /* v1.327.1: four postcards pinned to the wall, one from each of the
+         landmarks board's places: the Grand Canyon, Uluru, Ha Long Bay and
+         Mount Fuji */
+      { id: 'postcards', name: 'Landmark postcards', price: 20, wall: 1, fw: 46, ht: 34 }
     ],
 
     MAX_ITEMS: 24,

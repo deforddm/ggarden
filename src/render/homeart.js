@@ -1025,6 +1025,40 @@
     if (down) { c.fillStyle = 'rgba(255,224,96,0.45)'; circ(c, x + 10, y - 37, 6); c.fillStyle = '#ffe060'; circ(c, x + 10, y - 37, 3); }
     c.restore();
   };
+  /* v1.327.1: four postcards pinned to the wall, two by two, one from each
+     place on the landmarks board: the Grand Canyon's banded walls and its
+     river, Uluru red on its plain, Ha Long Bay's stone pillars in the sea
+     and Mount Fuji's snowy cone. A.POSTCARDS lists them, in that order */
+  var POSTCARDS = ['canyon', 'uluru', 'halong', 'fuji'];
+  A.POSTCARDS = POSTCARDS;
+  ITEM.postcards = function (c, x, y) {
+    for (var i = 0; i < 4; i++) {
+      var px = x - 22 + (i % 2) * 23, py = y - 34 + Math.floor(i / 2) * 17, w = 20, h = 15, tilt = (i % 3 - 1) * 0.06;
+      c.save(); c.translate(px + w / 2, py + h / 2); c.rotate(tilt); c.translate(-w / 2, -h / 2);
+      rect(c, 'rgba(0,0,0,0.12)', 1, 1, w, h);
+      rect(c, '#fffaf0', 0, 0, w, h);
+      rect(c, '#bfe0f4', 1.5, 1.5, w - 3, h - 3);
+      var k = POSTCARDS[i];
+      if (k === 'canyon') {
+        rect(c, '#e0a870', 1.5, 5, 6, 8.5); rect(c, '#e0a870', w - 7.5, 5, 6, 8.5);
+        rect(c, '#b8704a', 1.5, 8, 7, 5.5); rect(c, '#b8704a', w - 8.5, 8, 7, 5.5);
+        rect(c, '#3a8ab0', 8.5, 11, 3, 2.5);
+      } else if (k === 'uluru') {
+        rect(c, '#d87a3a', 1.5, 10, w - 3, 3.5);
+        c.fillStyle = '#c8502a'; pen(c, 3, 10.5); c.quadraticCurveTo(4, 5, 7, 5); c.lineTo(13, 5); c.quadraticCurveTo(16, 5, 17, 10.5); shut(c);
+      } else if (k === 'halong') {
+        rect(c, '#3a8a9a', 1.5, 9.5, w - 3, 4);
+        rect(c, '#8a9a7a', 4, 4, 3, 7); rect(c, '#8a9a7a', 10, 6, 3, 5); rect(c, '#8a9a7a', 14.5, 3.5, 2.5, 7.5);
+        rect(c, '#4a7a3a', 3.5, 3.5, 4, 1.5); rect(c, '#4a7a3a', 9.5, 5.5, 4, 1.5); rect(c, '#4a7a3a', 14, 3, 3.5, 1.5);
+      } else {
+        rect(c, '#6a9a5a', 1.5, 11, w - 3, 2.5);
+        c.fillStyle = '#5a6a8a'; pen(c, 3, 11.5); c.lineTo(9, 3.5); c.lineTo(11, 3.5); c.lineTo(17, 11.5); shut(c);
+        c.fillStyle = '#ffffff'; pen(c, 7.6, 5.4); c.lineTo(9, 3.5); c.lineTo(11, 3.5); c.lineTo(12.4, 5.4); shut(c);
+      }
+      c.fillStyle = '#e04a4a'; circ(c, w / 2, 1.2, 1.3);
+      c.restore();
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';

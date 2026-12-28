@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.325 brought, as the game's What's new card said it at the time. From 1.325 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.326 brought, as the game's What's new card said it at the time. From 1.326 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.325.1: Quicker looks for the newest tables
+
+- When you go into the garden, every table works out where it stands, one a moment. The fog and frost board, the first to look by the new rules, took about 23 ms over it, more than twice as long as any other table, long enough to make a picture late.
+- The spots it looks at are now worked out a little at a time in moments with time to spare, so its look takes about 1 ms. Every table stands just where it did.
+
+## 1.325.0: Fog, dew, frost or rime?
+
+- A new table, the fog and frost board, stands east of the house, in the cherry grove, much nearer than the newest tables before it.
+- Each day three cards come up, like a cloud down on the ground, drops on car roofs, ice that branches like tiny trees, or rough ice that builds up on the windy side of things. Say whether each is about fog, dew, frost or rime.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.324.1: Room for more tables
 
