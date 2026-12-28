@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.381.1';
+  GG.VERSION = '1.382.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.382.0', title: 'Panama, Suez, Grand Canal or Corinth?',
+      lines: [
+        'A new table, the famous canals board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a canal whose Pacific end is further east than its Atlantic end, a canal with no locks at all or one with rock walls about 90 metres high. Say which of four famous canals it is about.',
+        'Then that one comes to life in one of four windows, from a ship rising in a lock to a tug pulling a ship between cliffs. And there is a question about famous canals, each day.'
+      ]
+    },
     {
       v: '1.381.1', title: 'A cyanometer for your home',
       lines: [

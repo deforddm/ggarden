@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Panama, Suez, Grand Canal or Corinth? (v1.382)** - a board of four
+  famous canals, `src/game/famouscanals.js` (`GG.FamousCanals`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `famouscanals`, ids `ul-`), at the 309th table slot, on the rules
+  of all 14, west of the house at -3120,-640 in the badlands, about
+  3,190 px away. Three cards for each of four: the Panama Canal (it
+  joins the Atlantic Ocean to the Pacific across Central America; its
+  locks lift ships 26 metres up to Gatun Lake, a lake of fresh water, and
+  down again; its Pacific end is a little further east than its Atlantic
+  end), the Suez Canal (it joins the Mediterranean Sea to the Red Sea, so
+  ships between Europe and Asia need not sail round Africa; it has no
+  locks, as the land is flat and its ends are almost level; ships go
+  through in convoys, passing in the Great Bitter Lake), the Grand Canal
+  (about 1,776 km from Beijing to Hangzhou, the longest waterway people
+  have made; it links five rivers, among them the Yellow River and the
+  Yangtze; Qiao Weiyue invented the pound lock on it in 984) and the
+  Corinth Canal (its rock walls rise about 90 metres, at about 80 degrees;
+  only about 25 metres wide, so bigger boats are towed through by tugs;
+  before it, ships were pulled across the land on a stone trackway, the
+  Diolkos). The board is four little windows, and the card's one lights
+  up in gold and comes to life: a ship rises in a lock as it fills
+  (`GG.FamousCanals.lift(t)`), a ship glides through the desert
+  (`GG.FamousCanals.glide(t)`), a boat floats under an arched stone bridge
+  (`GG.FamousCanals.pass(t)`) and a tug pulls a ship between cliffs
+  (`GG.FamousCanals.tow(t)`). Eight questions, one a day, and fifteen
+  facts in the notebook under Rivers and oceans. Facts from Wikipedia on
+  the Panama Canal, the Suez Canal, the Grand Canal of China and the
+  Corinth Canal. Test: `tests26820/famouscanals.js` (outside the repo).
 * **A cyanometer for your home (v1.381.1)** - after the sky or sunset
   board, a cyanometer for the cottage wall, in Decorate my home under
   Things (`cyanometer`, 25 sparkles, for the wall, with a New label): a
