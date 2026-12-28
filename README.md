@@ -4896,6 +4896,24 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Sea, land, valley or mountain breeze? (v1.346)** - a breezes board,
+  `src/game/breezes.js` (`GG.Breezes`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `breezes`, ids `qy-`), at
+  the 273rd table slot, on the rules of all 14, north-west of the house at -1200,-2080 out on the
+  tundra, about 2,400 px away. Three cards for each of four breezes that come and go with the day and the night: the sea
+  breeze (cool air blowing in on a sunny day as the land warms faster; the
+  air 15 to 20 F cooler as its front passes; two meeting head on at the
+  northern tip of New Zealand), the land breeze (out over the water at
+  night; much weaker; most common in autumn and winter), the valley breeze
+  (up the warm slopes; up the sunny side of a hill; also called an
+  anabatic wind) and the mountain breeze (cold air down into the valley at
+  night; frost in the dips; valley fog). The board is four windows, two
+  little coasts and two little valleys, by day and by night, and the
+  card's breeze blows in gold. Eight questions, one a day, and ten facts in
+  the notebook under Weather and ice. Facts from NOAA JetStream's The Sea
+  Breeze, the US National Weather Service's training pages on winds, and
+  the Met Office's fact sheet on microclimates. Test:
+  `tests25380/breezes.js` (outside the repo).
 * **Sweet dreams (v1.345.1)** - after the sleep stages board, on a night's
   sleep in her bed (not a nap: dreams come mostly in REM sleep, about 90
   minutes after falling asleep), once she has caught a bug she dreams of

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.345.1';
+  GG.VERSION = '1.346.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.346.0', title: 'Sea, land, valley or mountain breeze?',
+      lines: [
+        'A new table, the breezes board, stands north-west of the house, out on the tundra.',
+        'Each day three cards come up, like cool air blowing in on a sunny day, a gentle breeze after dark, warm air flowing up the sunny side of a hill, or fog filling a valley. Say whether each is about a sea, land, valley or mountain breeze.',
+        'Then that breeze blows in one of four windows, by day or by night. And there is a question about breezes, each day.'
+      ]
+    },
     {
       v: '1.345.1', title: 'Sweet dreams',
       lines: [
