@@ -4896,6 +4896,23 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Linear, rotary, oscillating or reciprocating? (v1.356)** - a motion
+  board, `src/game/motions.js` (`GG.Motions`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `motions`, ids
+  `qa-`), at the 283rd table slot, on the rules of all 14, north-west of the house at -1880,-1920 in the
+  taiga, about 2,690 px away.
+  Three cards for each of four kinds of motion: linear (a train on a
+  straight track; a conveyor belt; a straight path one way), rotary (a
+  bicycle wheel; a children's roundabout; a wheel on a fixed axle),
+  oscillating (a pendulum clock; a playground swing, from the Latin for a
+  swing; a lever rocking about its pivot) and reciprocating (a bicycle
+  pump's handle; a piston; a cam pushing its follower up and down). The
+  board is four little windows, and the card's one comes to life in gold
+  (the train runs along, the wheel turns, the pendulum swings, the piston
+  goes up and down). Eight questions, one a day, and nine facts in the
+  notebook under Forces and magnets. Facts from Oak National Academy, V.
+  Ryan's technologystudent.com, Seneca Learning, Wikipedia and
+  Merriam-Webster. Test: `tests25780/motions.js` (outside the repo).
 * **Frogs that call at dusk (v1.355.1)** - after the animal calls board, in
   the evening and at night the frogs in the garden call: every 3.4 seconds a
   frog's pale throat pouch puffs out under its chin, holds and goes down

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.355.1';
+  GG.VERSION = '1.356.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.356.0', title: 'Linear, rotary, oscillating or reciprocating?',
+      lines: [
+        'A new table, the motion board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up, like a train on a straight track, a bicycle wheel, a playground swing or the handle of a bicycle pump. Say whether each one moves in linear, rotary, oscillating or reciprocating motion.',
+        'Then that one comes to life in one of four windows. And there is a question about motion, each day.'
+      ]
+    },
     {
       v: '1.355.1', title: 'Frogs that call at dusk',
       lines: [
