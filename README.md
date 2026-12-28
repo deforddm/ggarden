@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A gear drawing set for your home (v1.372.1)** - after the maths
+  makers board, a gear drawing set in Decorate my home, under Things
+  (`geardraw`, 25 sparkles): a little drawing board on a wooden stand,
+  with a clear ring of 96 teeth pinned to its paper and three coloured
+  pens on its foot. A toothed wheel rolls round inside the ring, and a pen
+  in one of its holes draws a looping curve (a hypotrochoid). The two
+  numbers of teeth cut down to lowest terms give the loops and how many
+  times the wheel goes round before the curve closes: 60 teeth make 8
+  loops in 5 times round, 40 teeth 12 loops in 5, and 72 teeth 4 loops
+  in 3 (Craig Kaplan, University of Waterloo, on Spirograph curves,
+  Bridges 2016). Each pattern takes 2 seconds a time round, stays 2
+  seconds and is wiped for the next, in another colour
+  (`GG.HomeArt.gearDrawAt(t)`, `GG.HomeArt.gearDrawPen`). The board, its
+  stand and the ring are painted once (`ITEM.geardraw`); the pen's line
+  and the wheel are drawn live (`GG.HomeArt.gearDrawLive`). What's new
+  keeps only the names of 1.370.0 and 1.370.1 (their lines are in
+  `HISTORY.md`). Test: `tests26440/geardraw.js` (outside the repo).
 * **Pythagoras, Euclid, Al-Khwarizmi or Lovelace? (v1.372)** - a maths
   makers board, `src/game/mathpioneers.js` (`GG.MathPioneers`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

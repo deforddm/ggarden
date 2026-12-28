@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.370 brought, as the game's What's new card said it at the time. From 1.370 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.371 brought, as the game's What's new card said it at the time. From 1.371 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.370.1: A tide clock for your home
+
+- In Decorate my home, under Things, there is a tide clock for your wall, with the sea rising and falling in a little window under it.
+- Its hand goes round once every 12 hours and 25 minutes of your garden’s time, from high tide at the top to low tide at the bottom, the time from one high tide to the next on many coasts.
+
+## 1.370.0: Delta, estuary, fjord or lagoon?
+
+- A new table, the coast waters board, stands west of the house, in the desert.
+- Each day three cards come up, like a river that slows and drops its mud, a valley carved by a glacier or a ring of coral. Say which of four places where water shapes the coast it is.
+- Then that one comes to life in one of four windows, from water running down a delta to waves breaking on a reef. And there is a question about the coast waters, each day.
 
 ## 1.369.1: A balance scale for your home
 

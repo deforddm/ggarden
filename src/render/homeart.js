@@ -2299,6 +2299,85 @@
     c.fillStyle = s.lit > 0 ? B.red : B.dim;
     c.beginPath(); c.moveTo(x + 13, y - 14); c.lineTo(x + 13, y - 17); c.arc(x + 15.5, y - 17, 2.5, Math.PI, 0); c.lineTo(x + 18, y - 14); c.closePath(); c.fill();
   };
+  /* v1.372.1: a gear drawing set, after the maths makers board: a small
+     drawing board on a stand with a clear ring of 96 teeth pinned to it.
+     A little toothed wheel rolls round inside the ring, and a pen in one
+     of its holes draws a looping curve (a hypotrochoid). How many loops it
+     makes, and how many times the wheel goes round before the pen gets
+     back where it began, come from the two numbers of teeth cut down to
+     lowest terms: 96 and 60 are 8 and 5, so a wheel of 60 teeth makes 8
+     loops in 5 times round; 96 and 40 are 12 and 5, so 12 loops in 5
+     times round; 96 and 72 are 4 and 3, so 4 loops in 3 times round
+     (Craig Kaplan, University of Waterloo, on Spirograph curves, Bridges
+     2016). Each pattern is drawn, stays a moment and is wiped for the
+     next, in another colour. The board, its stand and the ring are painted
+     once (ITEM.geardraw); the pen's line and the wheel are drawn live
+     (A.gearDrawLive) */
+  var GDR = { ring: 96, R: 12, cy: -30, pen: 0.75, lap: 2, hold: 2,
+    wheels: [[60, '#3a7ad8'], [40, '#3a9a4a'], [72, '#e8584a']],
+    paper: '#fbfaf4', plastic: '#bcd8f0', teeth: '#7aa0c8', wheel: 'rgba(255,214,90,0.55)', rim: '#d8a020' };
+  (function () {
+    function gcd(a, b) { while (b) { var k = a % b; a = b; b = k; } return a; }
+    var at = 0;
+    GDR.parts = GDR.wheels.map(function (w) {
+      var g = gcd(GDR.ring, w[0]), laps = w[0] / g, P = { teeth: w[0], col: w[1], loops: GDR.ring / g, laps: laps, from: at, draw: laps * GDR.lap };
+      P.to = at + P.draw + GDR.hold; at = P.to; return P;
+    });
+    GDR.cycle = at;
+    GDR.start = GDR.parts[0].draw;   /* so it begins with the first pattern just finished */
+  })();
+  A.GEAR_DRAW = GDR;
+  /* the pen's place, from the ring's centre, when the wheel's centre has
+     gone round by the angle th */
+  A.gearDrawPen = function (P, th) {
+    var R = GDR.R, r = R * P.teeth / GDR.ring, d = r * GDR.pen, k = (R - r) / r;
+    return { x: (R - r) * Math.cos(th) + d * Math.cos(k * th), y: (R - r) * Math.sin(th) - d * Math.sin(k * th) };
+  };
+  /* at time t: which pattern, how far round the wheel has gone (th), and
+     where the wheel and the pen are */
+  A.gearDrawAt = function (t) {
+    var tt = (Math.max(0, +t || 0) + GDR.start) % GDR.cycle, i = 0;
+    while (i < GDR.parts.length - 1 && tt >= GDR.parts[i].to) i++;
+    var P = GDR.parts[i], f = Math.min(1, (tt - P.from) / P.draw), th = f * P.laps * TAU;
+    var r = GDR.R * P.teeth / GDR.ring;
+    return { i: i, part: P, f: f, done: f >= 1, th: th, wheel: { x: (GDR.R - r) * Math.cos(th), y: (GDR.R - r) * Math.sin(th), r: r }, pen: A.gearDrawPen(P, th), cycle: GDR.cycle };
+  };
+  ITEM.geardraw = function (c, x, y) {
+    var G = GDR, cx = x, cy = y + G.cy, k;
+    shadow(c, x, y, 19, 3.6);
+    /* the stand: a wooden foot and two legs, leaning the board back */
+    rect(c, '#8a5f36', x - 17, y - 5, 34, 5);
+    rect(c, '#a0703f', x - 17, y - 5, 34, 1.2);
+    nib(c, '#8a5f36', 2); sline(c, x - 11, y - 5, x - 11, y - 13); sline(c, x + 11, y - 5, x + 11, y - 13);
+    /* three coloured pens lying on the foot */
+    for (k = 0; k < 3; k++) { rect(c, G.wheels[k][1], x - 12 + k * 9, y - 4, 7, 1.6); rect(c, '#26262c', x - 5.6 + k * 9, y - 3.8, 1, 1.2); }
+    /* the board and its paper */
+    c.fillStyle = '#a0703f'; rr(c, x - 17, y - 48, 34, 36, 2);
+    c.fillStyle = G.paper; c.fillRect(x - 15, y - 46, 30, 32);
+    /* the clear ring, with its teeth round the inside */
+    c.fillStyle = G.plastic; circ(c, cx, cy, G.R + 2.2);
+    c.fillStyle = G.paper; circ(c, cx, cy, G.R);
+    nib(c, G.teeth, 0.5);
+    c.beginPath();
+    for (k = 0; k < 48; k++) { var a = k / 48 * TAU; c.moveTo(cx + Math.cos(a) * G.R, cy + Math.sin(a) * G.R); c.lineTo(cx + Math.cos(a) * (G.R + 0.9), cy + Math.sin(a) * (G.R + 0.9)); }
+    c.stroke();
+    /* two pins holding the ring to the board */
+    c.fillStyle = '#d83a4a'; circ(c, cx - G.R - 1.1, cy, 0.8); circ(c, cx + G.R + 1.1, cy, 0.8);
+  };
+  A.gearDrawLive = function (c, x, y, t) {
+    var G = GDR, s = A.gearDrawAt(t), P = s.part, cx = x, cy = y + G.cy;
+    if (s.th > 0) {
+      var steps = Math.max(1, Math.ceil(s.th / (TAU / 90))), j, q;
+      nib(c, P.col, 0.7); c.lineJoin = 'round';
+      q = A.gearDrawPen(P, 0); c.beginPath(); c.moveTo(cx + q.x, cy + q.y);
+      for (j = 1; j <= steps; j++) { q = A.gearDrawPen(P, s.th * j / steps); c.lineTo(cx + q.x, cy + q.y); }
+      c.stroke();
+    }
+    /* the little wheel, rolling round inside the ring, and the pen in it */
+    c.fillStyle = G.wheel; circ(c, cx + s.wheel.x, cy + s.wheel.y, s.wheel.r);
+    nib(c, G.rim, 0.5); c.beginPath(); c.arc(cx + s.wheel.x, cy + s.wheel.y, s.wheel.r, 0, TAU); c.stroke();
+    c.fillStyle = P.col; circ(c, cx + s.pen.x, cy + s.pen.y, 1);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2358,6 +2437,7 @@
     if (id === 'balancescale') A.balanceScaleLive(c, x, y, t || 0);
     if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
+    if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.372.0';
+  GG.VERSION = '1.372.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.372.1', title: 'A gear drawing set for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a gear drawing set: a little drawing board with a clear ring of 96 teeth pinned to it.',
+        'A toothed wheel rolls round inside the ring while a pen in it draws loops. A wheel of 60 teeth makes 8 loops, one of 40 teeth makes 12 and one of 72 teeth makes 4, because 96 and its teeth cut down to 8 and 5, 12 and 5, or 4 and 3.'
+      ]
+    },
     {
       v: '1.372.0', title: 'Pythagoras, Euclid, Al-Khwarizmi or Lovelace?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like coloured stripes, a camera’s flash or a chip that holds billions. Say which of four little parts inside electronics it is.',
         'Then that one comes to life in one of four windows, from a capacitor storing up a flash to a transistor switching a lamp on and off. And there is a question about the circuit parts, each day.'
       ]
-    },
-    {
-      v: '1.370.1', title: 'A tide clock for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a tide clock for your wall, with the sea rising and falling in a little window under it.',
-        'Its hand goes round once every 12 hours and 25 minutes of your garden’s time, from high tide at the top to low tide at the bottom, the time from one high tide to the next on many coasts.'
-      ]
-    },
-    {
-      v: '1.370.0', title: 'Delta, estuary, fjord or lagoon?',
-      lines: [
-        'A new table, the coast waters board, stands west of the house, in the desert.',
-        'Each day three cards come up, like a river that slows and drops its mud, a valley carved by a glacier or a ring of coral. Say which of four places where water shapes the coast it is.',
-        'Then that one comes to life in one of four windows, from water running down a delta to waves breaking on a reef. And there is a question about the coast waters, each day.'
-      ]
     }
   ].concat([
+    '1.370.1 A tide clock for your home',
+    '1.370.0 Delta, estuary, fjord or lagoon?',
     '1.369.1 A balance scale for your home',
     '1.369.0 Ounce, pound, stone or ton?',
     '1.368.1 A marble run for your home',
