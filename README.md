@@ -4776,6 +4776,19 @@ checks something happens.
   moment in all), and nothing there was worth speeding up. What's new
   keeps only the names of 1.325.0 and 1.325.1 (their lines are in
   `HISTORY.md`). Test: `tests24640/postcards.js` (outside the repo).
+* **A snow globe for your home (v1.328.1)** - a new thing for her
+  cottage in `GG.HOME_DECOR.item`: `snowglobe`, Snow globe, 25 sparkles,
+  standing on the floor (fw 24, fd 12, ht 34). `ITEM.snowglobe` paints
+  the wooden base, the glass ball and the little polar bear on its ice
+  inside once; `GG.HomeArt.snowGlobeLive` draws the snow over them,
+  `A.GLOBE_FLAKES` (12) flakes drifting down inside the glass, round and
+  round, kept inside it, and a glint on the glass (called from
+  `A.drawItem` and the room's `drawEntry`, like the telegraph key). Before
+  it, profiled where the tables' looks spend their time as she comes into
+  the garden (about 0.6 s over the first 364 moments, the slowest single
+  look about 16 ms) and found nothing worth changing. What's new keeps
+  only the names of 1.326.0 and 1.326.1 (their lines are in
+  `HISTORY.md`). Test: `tests24680/snowglobe.js` (outside the repo).
 * **Polar bear, panda, brown bear or sun bear? (v1.328)** - a bears
   board, `src/game/bears.js` (`GG.Bears`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `bears`, ids

@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.326 brought, as the game's What's new card said it at the time. From 1.326 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.327 brought, as the game's What's new card said it at the time. From 1.327 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.326.1: A telegraph key for your home
+
+- A new thing for your cottage, in Things: a telegraph key on a little desk, for 35 sparkles.
+- In your room it taps out GUIN in Morse code, over and over: dash dash dot, dot dot dash, dot dot, dash dot. Its little lamp lights up with every tap.
+
+## 1.326.0: Telegraph, telephone, radio or television?
+
+- A new table, the messages board, stands north-west of the house, among the pines of the northern woods.
+- Each day three cards come up, like the first message sent along a wire in 1844, the first words heard on a telephone, three dots that crossed the Atlantic, or a dummy’s head lit by hot lamps. Say whether each is about the telegraph, the telephone, the radio or the television.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.325.1: Quicker looks for the newest tables
 

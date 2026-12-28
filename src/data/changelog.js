@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.328.0';
+  GG.VERSION = '1.328.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.328.1', title: 'A snow globe for your home',
+      lines: [
+        'A new thing for your cottage, in Things: a snow globe, for 25 sparkles.',
+        'Inside it a little polar bear stands on the ice, and the snow keeps falling round it, all day and all night.'
+      ]
+    },
     {
       v: '1.328.0', title: 'Polar bear, panda, brown bear or sun bear?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like rocks 1.7 billion years old at the bottom of a canyon, one huge rock on a red plain, some 1,600 islands of limestone, or a snowy volcano drawn by a famous artist. Say whether each is about the Grand Canyon, Uluru, Ha Long Bay or Mount Fuji.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.326.1', title: 'A telegraph key for your home',
-      lines: [
-        'A new thing for your cottage, in Things: a telegraph key on a little desk, for 35 sparkles.',
-        'In your room it taps out GUIN in Morse code, over and over: dash dash dot, dot dot dash, dot dot, dash dot. Its little lamp lights up with every tap.'
-      ]
-    },
-    {
-      v: '1.326.0', title: 'Telegraph, telephone, radio or television?',
-      lines: [
-        'A new table, the messages board, stands north-west of the house, among the pines of the northern woods.',
-        'Each day three cards come up, like the first message sent along a wire in 1844, the first words heard on a telephone, three dots that crossed the Atlantic, or a dummy’s head lit by hot lamps. Say whether each is about the telegraph, the telephone, the radio or the television.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.326.1 A telegraph key for your home',
+    '1.326.0 Telegraph, telephone, radio or television?',
     '1.325.1 Quicker looks for the newest tables',
     '1.325.0 Fog, dew, frost or rime?',
     '1.324.1 Room for more tables',

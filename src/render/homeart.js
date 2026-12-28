@@ -1059,6 +1059,42 @@
       c.restore();
     }
   };
+  /* v1.328.1: a snow globe on a wooden base, after the bears board. The
+     base, the glass and the little polar bear on its ice inside are
+     painted once; the snow is drawn live over them (A.snowGlobeLive),
+     A.GLOBE_FLAKES flakes drifting down inside the glass, round and round,
+     never outside it */
+  var GLOBE_R = 11, GLOBE_Y = 20, GLOBE_FLAKES = 12;
+  A.GLOBE_FLAKES = GLOBE_FLAKES;
+  ITEM.snowglobe = function (c, x, y) {
+    shadow(c, x, y, 12, 3.5);
+    c.fillStyle = '#7a4a26'; pen(c, x - 11, y); c.lineTo(x + 11, y); c.lineTo(x + 8, y - 8); c.lineTo(x - 8, y - 8); shut(c);
+    rect(c, '#a8703e', x - 9, y - 6, 18, 2);
+    var cy = y - GLOBE_Y;
+    c.fillStyle = 'rgba(190,224,246,0.85)'; circ(c, x, cy, GLOBE_R);
+    /* the ice and the bear on it */
+    c.fillStyle = '#ffffff'; ell(c, x, cy + 7, 8.5, 2.6);
+    c.fillStyle = '#f4efe0'; ell(c, x - 0.5, cy + 3.2, 4.2, 2.4);
+    circ(c, x + 3.6, cy + 1.8, 1.9); circ(c, x + 3, cy + 0.2, 0.7);
+    rect(c, '#e0d8c4', x - 3.6, cy + 4, 1.3, 2.6); rect(c, '#e0d8c4', x + 1.6, cy + 4, 1.3, 2.6);
+    c.fillStyle = '#111111'; circ(c, x + 5.3, cy + 2, 0.5);
+    nib(c, 'rgba(120,150,170,0.7)', 1); c.beginPath(); c.arc(x, cy, GLOBE_R, 0, TAU); c.stroke();
+  };
+  A.snowGlobeLive = function (c, x, y, t) {
+    var cy = y - GLOBE_Y, tt = t || 0;
+    c.save();
+    c.beginPath(); c.arc(x, cy, GLOBE_R - 0.8, 0, TAU); c.clip();
+    c.fillStyle = '#ffffff';
+    for (var i = 0; i < GLOBE_FLAKES; i++) {
+      var h = Math.sin(i * 91.7 + 3.3) * 43758.5453, r = h - Math.floor(h);
+      var fy = ((tt * (2.2 + r * 1.6) + r * 22) % 22) - 11;
+      var fx = (r - 0.5) * 18 + Math.sin(tt * 0.9 + i) * 1.6;
+      circ(c, x + fx, cy + fy, 0.55 + (i % 3) * 0.2);
+    }
+    /* a glint on the glass */
+    c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.ellipse(x - 4.5, cy - 5, 2.2, 3.6, -0.6, 0, TAU); c.fill();
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1092,6 +1128,7 @@
     if (id === 'grandclock') A.clockLive(c, x, y, t || 0);
     if (id === 'orrery') A.orreryLive(c, x, y, t || 0);
     if (id === 'telegraph') A.telegraphLive(c, x, y, t || 0);
+    if (id === 'snowglobe') A.snowGlobeLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;
