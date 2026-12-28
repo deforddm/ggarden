@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.348.1';
+  GG.VERSION = '1.349.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.349.0', title: 'Abacus, Napier’s rods, slide rule or calculator?',
+      lines: [
+        'A new table, the counting tools board, stands east of the house, in the rainforest.',
+        'Each day three cards come up, like little stones moved along lines in the sand, sticks with times tables on them, a tool students carried on their belts, or a machine that printed its answers on paper. Say whether each is about an abacus, Napier’s rods, a slide rule or a calculator.',
+        'Then that one comes to life in one of four windows. And there is a question about counting tools, each day.'
+      ]
+    },
     {
       v: '1.348.1', title: 'A sundial by the gate',
       lines: [

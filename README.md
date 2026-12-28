@@ -4896,6 +4896,28 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Abacus, Napier's rods, slide rule or calculator? (v1.349)** - a counting
+  tools board, `src/game/calctools.js` (`GG.CalcTools`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `calctools`, ids `xk-`), at the 276th table slot, on the rules of all 14,
+  east of the house at 2440,-480 in the rainforest, about 2,490 px away.
+  Three cards for each of four tools people have used to work out sums:
+  the abacus (small stones called calculi moved along lines in sand or
+  stone; the soroban's one bead above the bar and four below; merchants'
+  counters on a table, and the shop counter), Napier's rods (written about
+  in 1617, three years after logarithms; a counting number at the top and
+  its times table down each; a set with a tide table on its box), the
+  slide rule (lining up its scales to multiply or divide; the main tool
+  for working out sums from the late 1800s until about 1970; carried on
+  students' belts) and the calculator (Texas Instruments' 1967 Cal Tech,
+  printing its answers on paper; its seventeen keys and zero bar; the
+  Pocketronic, on sale in 1970). The board is four windows, one for each,
+  and the card's one comes to life in gold. Eight questions, one a day,
+  and nine facts in the notebook under Numbers and data. Facts from the
+  Smithsonian's National Museum of American History (the abacus and the
+  numeral frame, slide rules, the Cal Tech prototype), Royal Museums
+  Greenwich and the Science Museum Group (Napier's bones). Test:
+  `tests25500/calctools.js` (outside the repo).
 * **A sundial by the gate (v1.348.1)** - after the base units board, a
   sundial just outside the garden gate (`World.sundial`, at -45,120 from
   the house, solid, set down without rolling the dice so nothing else on
