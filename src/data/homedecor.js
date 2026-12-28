@@ -223,7 +223,11 @@
       /* v1.366.1: after the named winds board, wind chimes for the wall,
          five tubes that swing gently on their strings, the longer ones
          more slowly (drawn live: GG.HomeArt.windChimesLive) */
-      { id: 'windchimes', name: 'Wind chimes', price: 20, wall: 1, fw: 30, ht: 50, fresh: 1 }
+      { id: 'windchimes', name: 'Wind chimes', price: 20, wall: 1, fw: 30, ht: 50, fresh: 1 },
+      /* v1.367.1: after the note lengths board, a metronome whose arm swings
+         to the beat, slower as its weight slides up (drawn live:
+         GG.HomeArt.metronomeLive) */
+      { id: 'metronome', name: 'Metronome', price: 25, fw: 34, fd: 14, ht: 46, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

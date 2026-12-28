@@ -2053,6 +2053,42 @@
     });
     c.fillStyle = WCH.wood; ell(c, x, ty, WCH.ring, 2.4);
   };
+  /* v1.367.1: a metronome, after the note lengths board: a wooden case
+     like a little pyramid, with a pendulum arm that swings from side to
+     side, one swing for each beat, and a brass weight on the arm. The
+     weight slowly slides up and down the arm, and as on a real metronome
+     the higher it is, the slower the beat: from 120 beats a minute with
+     the weight at the bottom to 60 with it at the top, over half a minute.
+     Only the case is painted once (ITEM.metronome); the arm and its
+     weight are drawn live (A.metronomeLive) */
+  var MET = { pivot: 7, len: 33, amp: 0.34, b0: 1.5, b1: 0.5, cycle: 30, lo: 11, hi: 27, case: '#8a5a30', face: '#e8d0a0', arm: '#3a3a40', brass: '#c8a040' };
+  A.METRONOME = MET;
+  /* at time t: the arm's angle, the beats so far, the beats a minute and
+     where the weight sits along the arm (p is 0 at the bottom, 1 at the top) */
+  A.metronomeAt = function (t) {
+    var tt = Math.max(0, +t || 0), w = Math.PI * 2 / MET.cycle;
+    var b = MET.b0 - MET.b1 * Math.cos(w * tt), beats = MET.b0 * tt - MET.b1 / w * Math.sin(w * tt);
+    var p = (MET.b0 + MET.b1 - b) / (2 * MET.b1);
+    return { a: MET.amp * Math.sin(Math.PI * beats), beats: beats, bpm: b * 60, p: p, at: MET.lo + p * (MET.hi - MET.lo) };
+  };
+  ITEM.metronome = function (c, x, y) {
+    shadow(c, x, y, 17, 4);
+    c.fillStyle = MET.case; c.beginPath(); c.moveTo(x - 14, y); c.lineTo(x + 14, y); c.lineTo(x + 5, y - 44); c.lineTo(x - 5, y - 44); c.closePath(); c.fill();
+    rect(c, '#6a4220', x - 15, y - 3, 30, 3);
+    c.fillStyle = MET.face; c.beginPath(); c.moveTo(x - 9, y - 5); c.lineTo(x + 9, y - 5); c.lineTo(x + 3.4, y - 40); c.lineTo(x - 3.4, y - 40); c.closePath(); c.fill();
+    nib(c, 'rgba(90,60,30,0.6)', 0.6);
+    for (var i = 0; i < 8; i++) { var yy = y - 12 - i * 3.6; sline(c, x - 1.6, yy, x + 1.6, yy); }
+    c.fillStyle = '#5a3a1a'; ell(c, x, y - 44, 5, 1.6);
+  };
+  A.metronomeLive = function (c, x, y, t) {
+    var m = A.metronomeAt(t), px = x, py = y - MET.pivot, sa = Math.sin(m.a), ca = Math.cos(m.a);
+    nib(c, MET.arm, 1.6); c.lineCap = 'round';
+    sline(c, px, py, px + sa * MET.len, py - ca * MET.len);
+    c.save(); c.translate(px + sa * m.at, py - ca * m.at); c.rotate(m.a);
+    c.fillStyle = MET.brass; c.beginPath(); c.moveTo(-3.6, 2.2); c.lineTo(3.6, 2.2); c.lineTo(2.4, -2.6); c.lineTo(-2.4, -2.6); c.closePath(); c.fill();
+    c.restore();
+    c.fillStyle = MET.arm; ell(c, px, py, 1.8, 1.8);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2107,6 +2143,7 @@
     if (id === 'eonclock' && !still) A.eonClockLive(c, x, y, t || 0);
     if (id === 'rockcamel') A.rockCamelLive(c, x, y, t || 0);
     if (id === 'windchimes' && !still) A.windChimesLive(c, x, y, t || 0);
+    if (id === 'metronome') A.metronomeLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

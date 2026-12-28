@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.365 brought, as the game's What's new card said it at the time. From 1.365 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.366 brought, as the game's What's new card said it at the time. From 1.366 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.365.1: A rocking camel for your home
+
+- In Decorate my home, under Things, there is a wooden rocking camel.
+- It has two humps, like a Bactrian camel, with a red blanket between them, and it gently rocks to and fro on its curved rockers.
+
+## 1.365.0: Dromedary, Bactrian, llama or alpaca?
+
+- A new table, the camel cousins board, stands north-east of the house, in the taiga.
+- Each day three cards come up, like a shaggy winter coat, llamas carrying silver for the Inca, or fleece in 22 colours. Say which member of the camel family it is.
+- Then that one comes to life in one of four windows. And there is a question about the camel family, each day.
 
 ## 1.364.1: An Earth history clock for your home
 

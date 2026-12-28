@@ -779,6 +779,7 @@
       if (e.id === 'kaleidoscope') GG.HomeArt.kaleidoscopeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.361.1: its cell turns and the pattern slowly changes
       if (e.id === 'trainset') GG.HomeArt.trainSetLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.362.1: the little train runs round its track
       if (e.id === 'rockcamel') GG.HomeArt.rockCamelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.365.1: it rocks to and fro on its rockers
+      if (e.id === 'metronome') GG.HomeArt.metronomeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.367.1: its arm swings to the beat
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

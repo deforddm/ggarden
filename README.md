@@ -4921,6 +4921,19 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A metronome for your home (v1.367.1)** - after the note lengths board,
+  a metronome in Decorate my home, under Things (`metronome`, 25
+  sparkles): a wooden case like a little pyramid, with a pendulum arm
+  that swings from side to side, one swing for each beat, and a brass
+  weight on the arm. The weight slowly slides up and down the arm, and as
+  on a real metronome the higher it is, the slower the beat: from 120
+  beats a minute at the bottom to 60 at the top and back, over 30 seconds
+  (`GG.HomeArt.metronomeAt(t)`, its beats counted smoothly so the arm
+  never jumps). Only the case is painted once (`ITEM.metronome`); the arm
+  and its weight are drawn live (`GG.HomeArt.metronomeLive`). Facts from
+  Wikipedia's Metronome page. What's new keeps only the names of 1.365.0
+  and 1.365.1 (their lines are in `HISTORY.md`). Test:
+  `tests26240/metronome.js` (outside the repo).
 * **Semibreve, minim, crotchet or quaver? (v1.367)** - a note lengths
   board, `src/game/notevalues.js` (`GG.NoteValues`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `notevalues`,

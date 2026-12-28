@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.367.0';
+  GG.VERSION = '1.367.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.367.1', title: 'A metronome for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a metronome, whose arm swings from side to side, one swing for each beat.',
+        'Its brass weight slowly slides up and down the arm, and as on a real metronome, the higher the weight, the slower the beat.'
+      ]
+    },
     {
       v: '1.367.0', title: 'Semibreve, minim, crotchet or quaver?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like trees that lean in Provence, red sand in the rain, a haze like fog, or a word that means season. Say which of four winds with names of their own it is.',
         'Then that one comes to life in one of four windows. And there is a question about the named winds, each day.'
       ]
-    },
-    {
-      v: '1.365.1', title: 'A rocking camel for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a wooden rocking camel.',
-        'It has two humps, like a Bactrian camel, with a red blanket between them, and it gently rocks to and fro on its curved rockers.'
-      ]
-    },
-    {
-      v: '1.365.0', title: 'Dromedary, Bactrian, llama or alpaca?',
-      lines: [
-        'A new table, the camel cousins board, stands north-east of the house, in the taiga.',
-        'Each day three cards come up, like a shaggy winter coat, llamas carrying silver for the Inca, or fleece in 22 colours. Say which member of the camel family it is.',
-        'Then that one comes to life in one of four windows. And there is a question about the camel family, each day.'
-      ]
     }
   ].concat([
+    '1.365.1 A rocking camel for your home',
+    '1.365.0 Dromedary, Bactrian, llama or alpaca?',
     '1.364.1 An Earth history clock for your home',
     '1.364.0 Hadean, Archaean, Proterozoic or Phanerozoic?',
     '1.363.1 A mountain height chart for your home',
