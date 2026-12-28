@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.340.0';
+  GG.VERSION = '1.340.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.340.1', title: 'A tall ship at sea',
+      lines: [
+        'Stand on the beach by day, in spring, summer or autumn, and look out to sea: now and then a tall ship with three masts sails slowly past.',
+        'The first time, a note tells you about HMS Challenger, a ship like it that sailed round the world.'
+      ]
+    },
     {
       v: '1.340.0', title: 'Challenger, Trieste, Alvin or Argo?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like lava meeting the sea, a beach near South Point in Hawaii, the beaches of Bermuda, or dunes that would dissolve in water. Say whether each is about black, green, pink or white sand.',
         'Then that one lights up in gold in one of four windows, and its waves roll in.'
       ]
-    },
-    {
-      v: '1.338.1', title: 'A smaller copy in Claude',
-      lines: [
-        'Your garden in Claude is now packed small, at well under half the size it was, so it comes down sooner.',
-        'It unpacks itself in a moment as it opens, and plays just the same.'
-      ]
-    },
-    {
-      v: '1.338.0', title: 'Triangular, cube, Fibonacci or doubling?',
-      lines: [
-        'A new table, the number lists board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like ten bowling pins, 27 little blocks, a puzzle about rabbits from 1202, or a sheet of paper folded five times. Say whether each is about triangular, cube, Fibonacci or doubling numbers.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.338.1 A smaller copy in Claude',
+    '1.338.0 Triangular, cube, Fibonacci or doubling?',
     '1.337.1 A seal at sea',
     '1.337.0 True seal, sea lion, fur seal or walrus?',
     '1.336.1 A good night’s sleep and a clearer map',

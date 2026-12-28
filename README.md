@@ -4896,6 +4896,19 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A tall ship at sea (v1.340.1)** - after the ocean explorers board, by
+  day in spring, summer and autumn, where she can see the open sea
+  (`GG.FX.seaSpot`), a tall ship with three masts now and then sails slowly
+  across (`GG.FX.shipUpdate`, `GG.FX.drawShip`): further out than the seals
+  (70 px further from the shore, or 40 px nearer it where that would be out
+  of sight), the first after 20 seconds of looking at the sea, then one
+  every 120 seconds, each in sight for 26 seconds at 12 px a second, its
+  whole path on the open sea. It never sets off while a seal is up, and the
+  winter sea stays the grey whales'. The first time, a note says that HMS
+  Challenger, a ship like it, sailed round the world for 1,000 days in the
+  1870s to learn about the sea (`Save.data.seenTallShip`). What's new keeps
+  only the names of 1.338.0 and 1.338.1 (their lines are in `HISTORY.md`).
+  Test: `tests25160/tallship.js` (outside the repo).
 * **Challenger, Trieste, Alvin or Argo? (v1.340)** - an ocean explorers
   board, `src/game/seaexplorers.js` (`GG.SeaExplorers`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

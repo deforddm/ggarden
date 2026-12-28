@@ -59,6 +59,16 @@
      time, a note says what she is looking at (NOAA Fisheries: true seals
      have holes for ears, but no ear flaps). */
   var SEAL_FIRST = 8, SEAL_EVERY = 45, SEAL_LIFE = 7;
+  /* v1.340.1: and, after the ocean explorers board, a tall ship with three
+     masts now and then sails slowly across, further out than the seals
+     (SHIP_OUT further from the shore, or nearer it where that would be out
+     of sight), by day in spring, summer and autumn,
+     never while a seal is up: the first after SHIP_FIRST seconds of
+     looking at the sea, then one every SHIP_EVERY seconds, each in sight
+     for SHIP_LIFE seconds. The first time, a note says that HMS
+     Challenger, a ship like it, sailed round the world for 1,000 days in
+     the 1870s to learn about the sea (NOAA Ocean Exploration). */
+  var SHIP_FIRST = 20, SHIP_EVERY = 120, SHIP_LIFE = 26, SHIP_SPEED = 12, SHIP_OUT = 70;
 
   var PETAL_COLS = ['#ffc6da', '#ffb3cf', '#ffe1ec', '#fff0f5'];
   var GARDEN_COLS = ['#ffb3cf', '#ffe38a', '#c9b5ff', '#ffffff'];
@@ -112,6 +122,9 @@
     seal: null,        // the seal looking about now: { x, y, life, look }
     seals: 0,          // how many have come up this visit
     whales: 0,         // how many have passed this visit
+    shipT: 0,          // v1.340.1: time spent looking at the open sea, by day
+    ship: null,        // the tall ship sailing past now: { x, y, dir, life }
+    ships: 0,          // how many have sailed past this visit
     _seaCheck: 0, _seaSeen: false,
     count: function () { return live; },
     _pool: pool,       // for the checks
@@ -133,6 +146,7 @@
       this._seaCheck -= dt;
       if (this._seaCheck <= 0) { this._seaCheck = 0.5; this._spot = day ? this.seaSpot(cam, vw, vh) : null; }
       this.sealUpdate(dt, winter);
+      this.shipUpdate(dt, winter, cam, vh);
       var wh = this.whale;
       if (wh) {
         wh.life += dt; wh.x += wh.dir * WHALE_SPEED * dt;
@@ -176,6 +190,64 @@
       this.seal = { x: sx, y: sy, life: 0, look: Math.random() < 0.5 ? -1 : 1, told: false };
       this.sealT = 0; this.seals++;
     },
+    /* v1.340.1: the tall ship: across the sea in view, further out */
+    shipUpdate: function (dt, winter, cam, vh) {
+      var sh = this.ship;
+      if (sh) {
+        sh.life += dt; sh.x += sh.dir * SHIP_SPEED * dt;
+        if (sh.life >= 2.5 && !sh.told && GG.Save && GG.Save.data && !GG.Save.data.seenTallShip && GG.UI && GG.UI.toast) {
+          sh.told = true; GG.Save.data.seenTallShip = true; GG.Save.save();
+          GG.UI.toast('A tall ship with three masts is sailing past. In the 1870s, a ship like this, HMS Challenger, sailed round the world for 1,000 days to learn about the sea.', 6200);
+        }
+        if (sh.life >= SHIP_LIFE) this.ship = null;
+        return;
+      }
+      if (!this._spot || this.whale || this.seal || winter) return;
+      this.shipT += dt;
+      var due = this.ships === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenTallShip) ? SHIP_FIRST : SHIP_EVERY;
+      if (this.shipT < due) return;
+      var K = GG.World.KIND, dir = Math.random() < 0.5 ? -1 : 1, run = SHIP_SPEED * SHIP_LIFE;
+      /* further out than the seals if that is still in view, or else a little nearer the shore */
+      var sy = this._spot[1] + SHIP_OUT, sx = this._spot[0] - dir * run / 2;
+      if (cam && vh && sy > cam.y + vh - 24) sy = this._spot[1] - 40;
+      var sea = function (x) { return GG.World.waterKind(x, sy) === K.SEA && GG.World.waterKind(x, sy - 30) === K.SEA; };
+      if (!sea(sx) || !sea(sx + dir * run) || !sea(sx + dir * run / 2)) {
+        dir = -dir; sx = this._spot[0] - dir * run / 2;
+        if (!sea(sx) || !sea(sx + dir * run) || !sea(sx + dir * run / 2)) { this.shipT = due - 5; return; }
+      }
+      this.ship = { x: sx, y: sy, dir: dir, life: 0, told: false };
+      this.shipT = 0; this.ships++;
+    },
+    drawShip: function (c, cam) {
+      var sh = this.ship;
+      if (!sh) return;
+      var L = sh.life, x = sh.x - cam.x, y = sh.y - cam.y, d = sh.dir, S = 1.05, i;
+      var a = Math.min(1, L / 2) * Math.min(1, Math.max(0, (SHIP_LIFE - L) / 2));
+      var bob = Math.sin(L * 1.4) * 0.8;
+      c.save();
+      c.globalAlpha = a;
+      c.lineCap = 'round';
+      /* its wake, behind it */
+      c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2;
+      for (i = 0; i < 3; i++) { var wx = x - d * (34 + i * 16) * S; c.beginPath(); c.moveTo(wx, y + 3 + i * 2); c.lineTo(wx - d * 12 * S, y + 4 + i * 3); c.stroke(); }
+      c.translate(x, y + bob);
+      /* the hull, its bow pointing the way it goes */
+      c.fillStyle = '#4a3220';
+      c.beginPath(); c.moveTo(-d * 30 * S, -4 * S); c.lineTo(d * 26 * S, -4 * S); c.lineTo(d * 34 * S, -8 * S); c.lineTo(d * 24 * S, 4 * S); c.lineTo(-d * 26 * S, 4 * S); c.closePath(); c.fill();
+      c.fillStyle = '#e8dcc0'; c.fillRect(-28 * S, -5 * S, 54 * S, 1.6 * S);
+      /* three masts, and their square sails */
+      c.strokeStyle = '#3a2618'; c.lineWidth = 1.6;
+      for (i = -1; i <= 1; i++) {
+        var mx = i * 15 * S, tall = (i === 0 ? 44 : 38) * S;
+        c.beginPath(); c.moveTo(mx, -4 * S); c.lineTo(mx, -4 * S - tall); c.stroke();
+        c.fillStyle = '#fbf8ee';
+        c.beginPath(); c.moveTo(mx - 9 * S, -10 * S); c.quadraticCurveTo(mx + d * 2 * S, -16 * S, mx + 9 * S, -10 * S); c.lineTo(mx + 9 * S, -22 * S); c.lineTo(mx - 9 * S, -22 * S); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(mx - 7 * S, -25 * S); c.quadraticCurveTo(mx + d * 2 * S, -30 * S, mx + 7 * S, -25 * S); c.lineTo(mx + 7 * S, -4 * S - tall + 4 * S); c.lineTo(mx - 7 * S, -4 * S - tall + 4 * S); c.closePath(); c.fill();
+      }
+      /* a little red flag at the top */
+      c.fillStyle = '#d8403a'; c.beginPath(); c.moveTo(0, -48 * S); c.lineTo(-d * 7 * S, -46 * S); c.lineTo(0, -44 * S); c.closePath(); c.fill();
+      c.restore();
+    },
     drawSeal: function (c, cam) {
       var sl = this.seal;
       if (!sl) return;
@@ -216,6 +288,7 @@
     },
     /* drawn over the water and under everything that stands up */
     drawSea: function (c, cam, t) {
+      this.drawShip(c, cam);
       this.drawSeal(c, cam);
       var wh = this.whale;
       if (!wh) return;
@@ -553,6 +626,7 @@
       live = 0; this.lastT = -1; this.sync = 0;
       this.whale = null; this.seaT = 0; this._spot = null; this._seaCheck = 0;
       this.seal = null; this.sealT = 0;
+      this.ship = null; this.shipT = 0;
     }
   };
 })(window.GG = window.GG || {});

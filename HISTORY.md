@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.338 brought, as the game's What's new card said it at the time. From 1.338 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.339 brought, as the game's What's new card said it at the time. From 1.339 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.338.1: A smaller copy in Claude
+
+- Your garden in Claude is now packed small, at well under half the size it was, so it comes down sooner.
+- It unpacks itself in a moment as it opens, and plays just the same.
+
+## 1.338.0: Triangular, cube, Fibonacci or doubling?
+
+- A new table, the number lists board, stands north of the house, out on the tundra.
+- Each day three cards come up, like ten bowling pins, 27 little blocks, a puzzle about rabbits from 1202, or a sheet of paper folded five times. Say whether each is about triangular, cube, Fibonacci or doubling numbers.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.337.1: A seal at sea
 
