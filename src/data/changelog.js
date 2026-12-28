@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.364.1';
+  GG.VERSION = '1.365.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.365.0', title: 'Dromedary, Bactrian, llama or alpaca?',
+      lines: [
+        'A new table, the camel cousins board, stands north-east of the house, in the taiga.',
+        'Each day three cards come up, like a shaggy winter coat, llamas carrying silver for the Inca, or fleece in 22 colours. Say which member of the camel family it is.',
+        'Then that one comes to life in one of four windows. And there is a question about the camel family, each day.'
+      ]
+    },
     {
       v: '1.364.1', title: 'An Earth history clock for your home',
       lines: [

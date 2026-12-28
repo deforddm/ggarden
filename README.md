@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Dromedary, Bactrian, llama or alpaca? (v1.365)** - a camel cousins
+  board, `src/game/camelids.js` (`GG.Camelids`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `camelids`,
+  ids `ql-`), at the 292nd table slot, on the rules of all 14,
+  north-east of the house at 2160,-1800 in the taiga, about 2,810 px away.
+  Three cards for each of four members of the camel family: the
+  dromedary, with one hump (northern Africa and south-western Asia; the
+  taller camel, with short, light hair; brought to Australia too), the
+  Bactrian camel, with two (its shaggy winter coat; its freezing
+  winters; the Gobi Desert), the llama, with ears shaped like bananas
+  (the bigger of the Andes cousins; carrying a quarter of its weight; the
+  Inca's silver) and the alpaca, with its soft, fine fleece (about 22
+  colours; the smallest of the family that people keep; the huacaya and
+  the suri). The board is four little windows, and the card's one comes
+  to life in gold (a dromedary walks across the dunes, snow falls on a
+  Bactrian camel, a llama climbs a mountain path with its packs, an
+  alpaca hums). Eight questions, one a day, and twelve facts in the
+  notebook under Kinds of animal. Facts from the San Diego Zoo Wildlife
+  Alliance Library, National Geographic, Discover Wildlife, DesertUSA,
+  PBS and the Smithsonian's National Zoo. Test: `tests26140/camelids.js`
+  (outside the repo).
 * **An Earth history clock for your home (v1.364.1)** - after the deep
   time board, a round clock to hang on the wall in Decorate my home, under
   Things (`eonclock`, 25 sparkles): its face is split into the four eons,
