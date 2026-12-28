@@ -4830,6 +4830,23 @@ checks something happens.
   NIST (the metre's history, Handbook 44 and the survey foot's
   retirement), the American Museum of Natural History and the Ordnance
   Survey. Test: `tests24940/bodymeasures.js` (outside the repo).
+* **Pituitary, thyroid, adrenal or pineal? (v1.336)** - a glands board,
+  `src/game/glands.js` (`GG.Glands`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `glands`, ids `xv-`), at
+  the 263rd table slot, on the rules of all 14, north-east of the house at
+  880,-2040 on the tundra, about 2,220 px away.
+  Three cards for each: the pituitary (about the size of a pea, under the
+  brain; the master gland, in charge of many others; in the bony hollow
+  called the Turkish saddle), the thyroid (butterfly-shaped, at the front
+  of the neck; two lobes either side of the windpipe; its hormones control
+  how quickly the body uses energy), the adrenal glands (one on top of each
+  kidney; adrenaline, for fight or flight; an outer cortex and an inner
+  medulla) and the pineal gland (deep in the middle of the brain; more
+  melatonin when it is dark; the body's daily clock). The board is four
+  windows, one for each, and the card's one lights up in gold. Eight
+  questions, one a day, and fourteen facts in the notebook under Your body.
+  Facts from the Society for Endocrinology's You and Your Hormones, with
+  nothing about illness. Test: `tests24980/glands.js` (outside the repo).
 * **A weather house for your home (v1.334.1)** - a new thing for her
   cottage in `GG.HOME_DECOR.item`: `weatherhouse`, Weather house, 30
   sparkles, standing on the floor (fw 30, fd 12, ht 44), marked `fresh` so

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.335.1';
+  GG.VERSION = '1.336.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.336.0', title: 'Pituitary, thyroid, adrenal or pineal?',
+      lines: [
+        'A new table, the glands board, stands north-east of the house, out on the tundra.',
+        'Glands make hormones, your body’s chemical messengers. Each day three cards come up, like a gland the size of a pea, one shaped like a butterfly, two that sit on your kidneys, or one that is busiest in the dark. Say whether each is about the pituitary, the thyroid, the adrenal glands or the pineal gland.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.335.1', title: 'Your walks, counted in paces',
       lines: [
