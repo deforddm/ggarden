@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.346.0';
+  GG.VERSION = '1.346.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.346.1', title: 'The breeze on the beach',
+      lines: [
+        'On the beach, you can see the breeze drift by: in from the sea on a sunny day, and gently out to sea at night.',
+        'The first time you see each one, a note says why it blows that way.'
+      ]
+    },
     {
       v: '1.346.0', title: 'Sea, land, valley or mountain breeze?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a little twitch as you drift off, your body cooling down, the sleep that leaves you refreshed, or eyes darting behind closed eyelids. Say whether each is about stage 1, stage 2, deep sleep or REM sleep.',
         'Then a little sleeper in one of four windows shows that stage. And there is a question about sleep, each day.'
       ]
-    },
-    {
-      v: '1.344.1', title: 'How to play: sleep and storms',
-      lines: [
-        'How to play now tells you how to sleep the night through in your bed at home.',
-        'And how to count the seconds between the flash and the thunder in a storm, to tell how far away it is.'
-      ]
-    },
-    {
-      v: '1.344.0', title: 'Lift, weight, thrust or drag?',
-      lines: [
-        'A new table, the flight forces board, stands north-west of the house, up in the mountains.',
-        'Each day three cards come up, like a glider with no engine, a plane taking on fuel and bags, a rocket climbing straight up, or the air pushing back. Say whether each is about lift, weight, thrust or drag.',
-        'Then that force’s arrow grows on a little plane in one of four windows. And there is a question about flying, each day.'
-      ]
     }
   ].concat([
+    '1.344.1 How to play: sleep and storms',
+    '1.344.0 Lift, weight, thrust or drag?',
     '1.343.1 Lightning at your window',
     '1.343.0 King, gentoo, chinstrap or macaroni?',
     '1.342.1 The weather at your window',

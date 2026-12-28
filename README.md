@@ -4896,6 +4896,18 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **The breeze on the beach (v1.346.1)** - after the breezes board, on the
+  beach (`GG.FX.breezeDir`: within 40 cells of the sea on the water mask,
+  not in the water) pale wavy wisps drift across (`GG.FX.breezeUpdate`,
+  `drawBreeze`): in from the sea by day, inland along the slope of the
+  distance to the sea (the sea breeze, up to 7 at once), and out to sea at
+  night, fewer and slower (the land breeze, often much weaker, up to 3),
+  none in rain or snow, none for less motion. Each has a soft blue-grey
+  edge under the white, so it shows on sand and grass. After 6 s by the sea
+  a note says why, once by day (`Save.data.seenSeaBreeze`) and once at
+  night (`Save.data.seenLandBreeze`), never over another note. What's new
+  keeps only the names of 1.344.0 and 1.344.1 (their lines are in
+  `HISTORY.md`). Test: `tests25400/seabreeze.js` (outside the repo).
 * **Sea, land, valley or mountain breeze? (v1.346)** - a breezes board,
   `src/game/breezes.js` (`GG.Breezes`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `breezes`, ids `qy-`), at

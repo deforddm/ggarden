@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.344 brought, as the game's What's new card said it at the time. From 1.344 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.345 brought, as the game's What's new card said it at the time. From 1.345 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.344.1: How to play: sleep and storms
+
+- How to play now tells you how to sleep the night through in your bed at home.
+- And how to count the seconds between the flash and the thunder in a storm, to tell how far away it is.
+
+## 1.344.0: Lift, weight, thrust or drag?
+
+- A new table, the flight forces board, stands north-west of the house, up in the mountains.
+- Each day three cards come up, like a glider with no engine, a plane taking on fuel and bags, a rocket climbing straight up, or the air pushing back. Say whether each is about lift, weight, thrust or drag.
+- Then that force’s arrow grows on a little plane in one of four windows. And there is a question about flying, each day.
 
 ## 1.343.1: Lightning at your window
 

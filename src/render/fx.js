@@ -69,6 +69,14 @@
      Challenger, a ship like it, sailed round the world for 1,000 days in
      the 1870s to learn about the sea (NOAA Ocean Exploration). */
   var SHIP_FIRST = 20, SHIP_EVERY = 120, SHIP_LIFE = 26, SHIP_SPEED = 12, SHIP_OUT = 70;
+  /* v1.346.1: and, after the breezes board, on the beach (within BREEZE_NEAR
+     of the sea, in cells of the water mask) pale wisps of the breeze drift
+     across: in from the sea by day (the sea breeze), and out to sea at
+     night, fewer and slower (the land breeze, often much weaker), none in
+     rain or snow, and none for less motion. After BREEZE_TELL seconds by
+     the sea, a note says why, once by day and once at night (NOAA
+     JetStream, The Sea Breeze). */
+  var BREEZE_NEAR = 40, BREEZE_DAY = 60, BREEZE_NIGHT = 28, BREEZE_TELL = 6;
 
   var PETAL_COLS = ['#ffc6da', '#ffb3cf', '#ffe1ec', '#fff0f5'];
   var GARDEN_COLS = ['#ffb3cf', '#ffe38a', '#c9b5ff', '#ffffff'];
@@ -126,6 +134,60 @@
     ship: null,        // the tall ship sailing past now: { x, y, dir, life }
     ships: 0,          // how many have sailed past this visit
     _seaCheck: 0, _seaSeen: false,
+    breeze: [],        // v1.346.1: the wisps of the breeze drifting across now: { x, y, dx, dy, life, max, ph }
+    breezeT: 0, _breezeDir: null, _breezeCheck: 0,
+    /* which way is inland from where she is, as a unit [x, y], when she is on
+       the beach or near it (not in the water); null anywhere else */
+    breezeDir: function () {
+      var W = GG.World, P = GG.Player;
+      if (!W.dSea || !P) return null;
+      var d = function (x, y) { return W.dSea[W.maskIndex(x, y)]; }, here = d(P.x, P.y);
+      if (!(here > 0 && here <= BREEZE_NEAR)) return null;
+      var gx = d(P.x + 64, P.y) - d(P.x - 64, P.y), gy = d(P.x, P.y + 64) - d(P.x, P.y - 64), L = Math.sqrt(gx * gx + gy * gy);
+      return L >= 1 ? [gx / L, gy / L] : null;
+    },
+    breezeUpdate: function (dt, cam, vw, vh, night, wet) {
+      this._breezeCheck -= dt;
+      if (this._breezeCheck <= 0) { this._breezeCheck = 0.5; this._breezeDir = wet ? null : this.breezeDir(); }
+      var dir = this._breezeDir, list = this.breeze, speed = night ? BREEZE_NIGHT : BREEZE_DAY, i, b;
+      for (i = list.length - 1; i >= 0; i--) {
+        b = list[i]; b.life += dt; b.x += b.dx * speed * dt; b.y += b.dy * speed * dt;
+        if (b.life >= b.max) list.splice(i, 1);
+      }
+      if (!dir) { this.breezeT = 0; return; }
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var way = night ? -1 : 1;
+      if (!calm && list.length < (night ? 3 : 7) && Math.random() < dt * (night ? 0.8 : 2.4))
+        list.push({ x: cam.x + Math.random() * vw, y: cam.y + Math.random() * vh, dx: dir[0] * way, dy: dir[1] * way, life: 0, max: 2.6 + Math.random(), ph: Math.random() * 6 });
+      this.breezeT += dt;
+      var S = GG.Save, key = night ? 'seenLandBreeze' : 'seenSeaBreeze';
+      if (this.breezeT >= BREEZE_TELL && S && S.data && !S.data[key] && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data[key] = true; S.save();
+        GG.UI.toast(night ? 'The breeze has turned round. At night the land cools down below the sea, so a gentle land breeze blows out over the water.'
+          : 'Feel the sea breeze! On a sunny day the land warms up faster than the sea, so cooler air from the sea blows in onto the land.', 6400);
+      }
+    },
+    /* each wisp: a short pale wavy line along the way the breeze blows, fading in and out */
+    drawBreeze: function (c, cam) {
+      var list = this.breeze;
+      if (!list.length) return;
+      c.save();
+      c.lineCap = 'round'; c.lineWidth = 2;
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i], a = Math.min(1, b.life / 0.6, (b.max - b.life) / 0.6);
+        if (a <= 0) continue;
+        var x = b.x - cam.x, y = b.y - cam.y, nx = -b.dy, ny = b.dx;
+        c.beginPath();
+        for (var k = 0; k <= 8; k++) {
+          var s = (k - 4) * 4.5, w = Math.sin(k * 0.9 + b.ph + b.life * 3) * 2.2;
+          if (k === 0) c.moveTo(x + b.dx * s + nx * w, y + b.dy * s + ny * w); else c.lineTo(x + b.dx * s + nx * w, y + b.dy * s + ny * w);
+        }
+        /* a soft blue-grey edge under the white, so it shows on pale sand as well as on grass */
+        c.strokeStyle = 'rgba(70,110,150,' + (0.3 * a).toFixed(3) + ')'; c.lineWidth = 4.5; c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,' + (0.8 * a).toFixed(3) + ')'; c.lineWidth = 2; c.stroke();
+      }
+      c.restore();
+    },
     count: function () { return live; },
     _pool: pool,       // for the checks
     /* v1.320.1: is there open sea in view, well out from the shore? Looked
@@ -401,6 +463,7 @@
         GG.UI.toast('The fireflies here are flashing all together, in unison, like one kind of firefly in the Great Smoky Mountains.', 4800);
       }
       this.seaUpdate(dt, cam, vw, vh);
+      this.breezeUpdate(dt, cam, vw, vh, night, rain || snowy);   // v1.346.1
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -514,6 +577,7 @@
 
     /* the drifting things, in the air over everything */
     draw: function (c, cam, t, vw, vh) {
+      this.drawBreeze(c, cam);   // v1.346.1
       var W = GG.World;
       var place = W.biomeAt(GG.Player.x, GG.Player.y);
       /* long soft shafts of sun slanting down into the glade */
@@ -627,6 +691,7 @@
       this.whale = null; this.seaT = 0; this._spot = null; this._seaCheck = 0;
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
+      this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
     }
   };
 })(window.GG = window.GG || {});
