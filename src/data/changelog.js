@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.347.1';
+  GG.VERSION = '1.348.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.348.0', title: 'Metre, kilogram, second or candela?',
+      lines: [
+        'A new table, the base units board, stands north-east of the house, in the taiga.',
+        'Each day three cards come up, like a line measured from Dunkirk to Barcelona, a metal cylinder kept in a locked vault, atoms that tick like a clock, or a wax candle. Say whether each is about the metre, the kilogram, the second or the candela.',
+        'Then that one comes to life in one of four windows. And there is a question about units, each day.',
+        'On the map, the word Tundra now moves a little further along, so it keeps clear of the teal dots.'
+      ]
+    },
     {
       v: '1.347.1', title: 'A model lighthouse for your home',
       lines: [
@@ -43,7 +52,7 @@
     {
       v: '1.347.0', title: 'Lens, flash pattern, daymark or fog signal?',
       lines: [
-        'A new table, the lighthouse board, stands east of the house, out on the tundra.',
+        'A new table, the lighthouse board, stands east of the house, in the rainforest.',
         'Each day three cards come up, like a lens big enough to stand inside, a light that flashes on and off, a tower painted with spiral stripes, or a bell that rings in the fog. Say whether each is about a Fresnel lens, a flash pattern, a daymark or a fog signal.',
         'Then that one comes to life in one of four windows. And there is a question about lighthouses, each day.'
       ]

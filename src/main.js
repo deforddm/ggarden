@@ -1519,7 +1519,7 @@
     ['River', 5350, 2980], ['Inlet', 6380, 3520], ['Beach', 5700, 3780],
     ['Tidepools', 7320, 3090], ['The Sea', 7100, 4020],
     ['Desert', 1900, 2780], ['Ridge', 2760, 2980], ['Taiga', 4000, 740, 100],
-    ['Tundra', 4000, 260, 100], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
+    ['Tundra', 4000, 260, 140], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
     ['Scablands', 700, 1700], ['Savanna', 620, 3900], ['Marsh', 3500, 3560],
     ['Bamboo', 4450, 1800], ['Cherry', 6300, 2800], ['Bird Town', 4380, 1380],
     ['Farmyard', 4420, 3200], ['Dog\u2019s Paradise', 3700, 2100], ['Mesa', 880, 2330]];
@@ -1588,6 +1588,8 @@
          the tundra, filled up with things to do, and no place near the
          middle of either was clear of their dots, so a name that still sits
          on one may go further along its band, left or right, to find one */
+      /* (v1.348.0) the tundra filled up further, so its name may go 140 px
+         along, not 100 */
       var reach = MAP_NAMES[i][3];
       if (bn && reach) {
         var WIDE = mapWide(reach);

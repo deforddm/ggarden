@@ -9,7 +9,7 @@ What each version before 1.346 brought, as the game's What's new card said it at
 
 ## 1.345.0: Stage 1, stage 2, deep sleep or REM?
 
-- A new table, the sleep stages board, stands west of the house, out on the tundra.
+- A new table, the sleep stages board, stands west of the house, in the desert.
 - Each day three cards come up, like a little twitch as you drift off, your body cooling down, the sleep that leaves you refreshed, or eyes darting behind closed eyelids. Say whether each is about stage 1, stage 2, deep sleep or REM sleep.
 - Then a little sleeper in one of four windows shows that stage. And there is a question about sleep, each day.
 

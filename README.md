@@ -4896,6 +4896,30 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Metre, kilogram, second or candela? (v1.348)** - a base units board,
+  `src/game/baseunits.js` (`GG.BaseUnits`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `baseunits`, ids
+  `jx-`), at the 275th table slot, on the rules of all 14, north-east of the house at
+  1680,-1800 in the taiga, about 2,460 px away.
+  Three cards for each of four of the base units that measuring everywhere
+  is built on, and how each was first set and is set now: the metre (one
+  ten-millionth of the distance from the North Pole to the equator; the
+  1792 survey from Dunkirk to Barcelona; light in empty space since 1983),
+  the kilogram (the platinum and iridium cylinder in a triple-locked vault
+  near Paris, Le Grand K; about the size of a golf ball; the Planck
+  constant since the 2018 vote), the second (9,192,631,770 waves from
+  caesium atoms; caesium clocks within a three-millionth of a second a
+  year; from watching the Earth turn to atoms) and the candela (about as
+  bright as a wax candle; green light, as our eyes are most sensitive to
+  greenish-yellow light by day; Jules Violle's glowing platinum, 1879). The
+  board is four windows, one for each, and the card's one comes to life in
+  gold. Eight questions, one a day, and ten facts in the notebook under
+  Shapes and measures. Facts from NIST's pages on the metre, the kilogram,
+  the second and the candela. The Tundra's name on the map may now go 140
+  px along its band, not 100, to keep clear of the teal dots there. What's
+  new, `HISTORY.md` and this README now say rightly where the lighthouse
+  board (in the rainforest) and the sleep stages board (in the desert)
+  stand. Test: `tests25460/baseunits.js` (outside the repo).
 * **A model lighthouse for your home (v1.347.1)** - after the lighthouse
   board, a model lighthouse in Things (`lighthouse`, 30 sparkles, wearing a
   New label): Bodie Island's, on a little rock, with its daymark of broad
@@ -4911,7 +4935,7 @@ checks something happens.
   board, `src/game/lighthouses.js` (`GG.Lighthouses`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen
   `lighthouses`, ids `kx-`), at the 274th table slot, on the rules of all
-  14, east of the house at 2400,80 out on the tundra, about 2,400 px away.
+  14, east of the house at 2400,80 in the rainforest, about 2,400 px away.
   Three cards for each of four ways a lighthouse helps sailors,
   with light and with sound: its Fresnel lens (glass prisms sending out one
   strong beam; big enough to stand inside; seen 18 miles away), its flash
@@ -4974,7 +4998,7 @@ checks something happens.
 * **Stage 1, stage 2, deep sleep or REM? (v1.345)** - a sleep stages board,
   `src/game/sleepstages.js` (`GG.SleepStages`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `sleepstages`, ids
-  `zw-`), at the 272nd table slot, on the rules of all 14, west of the house at -2320,-600 out on the tundra, about
+  `zw-`), at the 272nd table slot, on the rules of all 14, west of the house at -2320,-600 in the desert, about
   2,400 px away. Three
   cards for each stage of a night's sleep: stage 1 (the changeover from
   awake to asleep; muscles relaxing with now and then a twitch; lasting
