@@ -11,9 +11,13 @@
 
     set: function (m, d) { this.minutes = m; if (d) this.day = d; },
 
+    /* v1.354.1: the last day it rained in her garden, kept in her save, so
+       the cactus in her cottage can flower that day and the next */
+    noteRain: function () { var S = GG.Save; if (S && S.data) S.data.rainDay = this.day; },
+
     update: function (dt) {
       this.minutes += dt * this.RATE;
-      if (this.minutes >= 1440) { this.minutes -= 1440; this.day++; }
+      if (this.minutes >= 1440) { this.minutes -= 1440; this.day++; if (this.rain) this.noteRain(); }
       this.rainTimer -= dt;
       if (this.rainTimer <= 0) {
         var was = this.rain || this.snow;
@@ -24,6 +28,7 @@
         this.firstSnow = false;
         this.rain = wet && !cold;
         this.snow = wet && cold;
+        if (this.rain) this.noteRain();
         this.rainTimer = wet ? GG.rand(50, 95) : GG.rand(150, 320);
       }
     },

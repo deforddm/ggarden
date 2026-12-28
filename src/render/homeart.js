@@ -1489,6 +1489,47 @@
     }
     c.restore();
   };
+  /* v1.354.1: a potted cactus, after the drylands board: a little green
+     cactus with two arms, ribbed and dotted with spines, in a clay pot
+     (ITEM.cactus, painted once). On a day it rains in her garden, and the
+     day after, a pink flower is open on its top (A.cactusLive). */
+  var CT = { top: -40, w: 11, flower: 5.5 };
+  A.CACTUS = CT;
+  A.cactusBloom = function () {
+    var T = GG.Time, S = GG.Save, d = S && S.data && S.data.rainDay;
+    if (!T) return false;
+    if (T.rain) return true;
+    return typeof d === 'number' && T.day >= d && T.day - d <= 1;
+  };
+  ITEM.cactus = function (c, x, y) {
+    shadow(c, x, y, 11);
+    var g = '#3f8a3a', gl = '#5aa84c', gd = '#2c6a2a', i;
+    /* the arms, then the stem, rounded on top */
+    c.fillStyle = g;
+    rr(c, x - 12, y - 30, 5, 13, 2.5); rr(c, x - 12, y - 20, 8, 5, 2.5);
+    rr(c, x + 7, y - 34, 5, 13, 2.5); rr(c, x + 4, y - 24, 8, 5, 2.5);
+    rr(c, x - CT.w / 2, y + CT.top + 2, CT.w, 30, 5.5);
+    c.fillStyle = gl; rr(c, x - 2.6, y + CT.top + 4, 2.4, 25, 1.2); rr(c, x - 10.8, y - 28, 1.6, 9, 0.8); rr(c, x + 8.2, y - 32, 1.6, 9, 0.8);
+    nib(c, gd, 0.9);
+    sline(c, x + 2.4, y + CT.top + 5, x + 2.4, y - 12); sline(c, x - 4, y + CT.top + 8, x - 4, y - 12);
+    /* spines: little pale dots in rows */
+    c.fillStyle = '#f4f0c8';
+    for (i = 0; i < 7; i++) { circ(c, x - 1.2, y + CT.top + 6 + i * 4, 0.7); circ(c, x + 3.6, y + CT.top + 8 + i * 4, 0.7); }
+    for (i = 0; i < 3; i++) { circ(c, x - 9.5, y - 28 + i * 4, 0.6); circ(c, x + 9.5, y - 32 + i * 4, 0.6); }
+    /* the clay pot */
+    c.fillStyle = '#c86a3a';
+    pen(c, x - 9, y - 12); c.lineTo(x + 9, y - 12); c.lineTo(x + 7, y); c.lineTo(x - 7, y); shut(c);
+    c.fillStyle = '#e08452'; rr(c, x - 10.5, y - 14, 21, 4.5, 1.5);
+    rect(c, 'rgba(255,255,255,0.22)', x - 5, y - 9, 2.2, 8);
+  };
+  A.cactusLive = function (c, x, y) {
+    if (!A.cactusBloom()) return;
+    var fy = y + CT.top + 1, i;
+    c.fillStyle = '#ff6fa8';
+    for (i = 0; i < 6; i++) { var a = i / 6 * TAU - Math.PI / 2; ell(c, x + Math.cos(a) * 3.2, fy + Math.sin(a) * 2.2, 3, 2.2); }
+    c.fillStyle = '#ffa8cc'; ell(c, x, fy, 2.6, 1.9);
+    c.fillStyle = '#ffd84a'; circ(c, x, fy - 0.3, 1.3);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1531,6 +1572,7 @@
     if (id === 'lighthouse') A.lighthouseLive(c, x, y, t || 0);
     if (id === 'abacus') A.abacusLive(c, x, y, t || 0);
     if (id === 'meteorite') A.meteoriteLive(c, x, y, t || 0);
+    if (id === 'cactus') A.cactusLive(c, x, y);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

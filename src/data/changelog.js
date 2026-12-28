@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.354.0';
+  GG.VERSION = '1.354.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.354.1', title: 'A cactus for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a little potted cactus.',
+        'On a day it rains in your garden, a pink flower opens on top, and it stays open the next day too.'
+      ]
+    },
     {
       v: '1.354.0', title: 'Playa, alluvial fan, inselberg or arroyo?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like water rushing down a big pipe, blades shaped like a plane’s wing, a tower of mirrors, or steam from 3 kilometres underground. Say whether each is about hydropower, wind power, solar power or geothermal power.',
         'Then that one comes to life in one of four windows. And there is a question about making electricity, each day.'
       ]
-    },
-    {
-      v: '1.352.1', title: 'A meteorite slice for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a polished slice of a stony-iron meteorite, with olive-green crystals set in shiny metal.',
-        'Every few seconds a glint of light crosses it, and the green crystals shine.'
-      ]
-    },
-    {
-      v: '1.352.0', title: 'Chondrite, achondrite, iron or stony-iron?',
-      lines: [
-        'A new table, the meteorites board, stands north-east of the house, out on the tundra.',
-        'Each day three cards come up, like tiny round grains found in no rock made on Earth, a stone from Mars, a criss-cross pattern in metal, or green crystals set in silver. Say whether each is about a chondrite, an achondrite, an iron meteorite or a stony-iron.',
-        'Then that one comes to life in one of four windows. And there is a question about meteorites, each day.'
-      ]
     }
   ].concat([
+    '1.352.1 A meteorite slice for your home',
+    '1.352.0 Chondrite, achondrite, iron or stony-iron?',
     '1.351.1 Cat ears to wear',
     '1.351.0 Lion, tiger, cheetah or clouded leopard?',
     '1.350.1 A reed raft on the pond',

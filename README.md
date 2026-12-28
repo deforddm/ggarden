@@ -4896,6 +4896,17 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A cactus for your home (v1.354.1)** - after the drylands board, a
+  Potted cactus in Decorate my home, under Things (20 sparkles, new): a
+  little green cactus with two arms, ribbed and dotted with spines, in a
+  clay pot (`ITEM.cactus` in `homeart.js`, painted once). On a day it rains
+  in her garden, and the day after, a pink flower is open on its top
+  (`GG.HomeArt.cactusLive`, from `GG.HomeArt.cactusBloom()`: while it
+  rains, or when `Save.data.rainDay`, kept by `GG.Time.noteRain()` when a
+  shower of rain starts or a new day begins in the rain, is today or
+  yesterday; snow does not count). What's new keeps only the names of
+  1.352.0 and 1.352.1 (their lines are in `HISTORY.md`). Test:
+  `tests25720/cactus.js` (outside the repo).
 * **Playa, alluvial fan, inselberg or arroyo? (v1.354)** - a drylands board,
   `src/game/desertforms.js` (`GG.DesertForms`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `desertforms`, ids

@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.352 brought, as the game's What's new card said it at the time. From 1.352 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.353 brought, as the game's What's new card said it at the time. From 1.353 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.352.1: A meteorite slice for your home
+
+- In Decorate my home, under Things, there is a polished slice of a stony-iron meteorite, with olive-green crystals set in shiny metal.
+- Every few seconds a glint of light crosses it, and the green crystals shine.
+
+## 1.352.0: Chondrite, achondrite, iron or stony-iron?
+
+- A new table, the meteorites board, stands north-east of the house, out on the tundra.
+- Each day three cards come up, like tiny round grains found in no rock made on Earth, a stone from Mars, a criss-cross pattern in metal, or green crystals set in silver. Say whether each is about a chondrite, an achondrite, an iron meteorite or a stony-iron.
+- Then that one comes to life in one of four windows. And there is a question about meteorites, each day.
 
 ## 1.351.1: Cat ears to wear
 
