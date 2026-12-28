@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.354 brought, as the game's What's new card said it at the time. From 1.354 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.355 brought, as the game's What's new card said it at the time. From 1.355 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.354.1: A cactus for your home
+
+- In Decorate my home, under Things, there is a little potted cactus.
+- On a day it rains in your garden, a pink flower opens on top, and it stays open the next day too.
+
+## 1.354.0: Playa, alluvial fan, inselberg or arroyo?
+
+- A new table, the drylands board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like rocks that slide across the ground pushed by ice and wind, a fan of sand in a crater on Mars, a rock called an island mountain, or a stream bed that is dry most days. Say whether each is about a playa, an alluvial fan, an inselberg or an arroyo.
+- Then that one comes to life in one of four windows. And there is a question about desert shapes, each day.
 
 ## 1.353.1: A wind turbine by the gate
 

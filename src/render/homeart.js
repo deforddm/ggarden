@@ -1530,6 +1530,64 @@
     c.fillStyle = '#ffa8cc'; ell(c, x, fy, 2.6, 1.9);
     c.fillStyle = '#ffd84a'; circ(c, x, fy - 0.3, 1.3);
   };
+  /* v1.356.1: a wooden cam toy, after the motion board: a little wooden
+     box with an opening in its front, a handle on its side and a wooden
+     bird on a rod on its top. The box is painted once (ITEM.camtoy); the
+     rest is drawn live (A.camToyLive): the handle goes round once every 3
+     seconds (rotary motion), turning a pear-shaped cam inside, which can be
+     seen through the opening, and the cam pushes the rod up and lets it
+     down again, so the bird rises and drops once each turn (reciprocating
+     motion), as a cam's follower does */
+  var CM = { turn: 3, cy: -10, r: 3.2, bump: 2.8, lift: 6, top: -20, w: 28, crank: 5.5 };
+  A.CAM_TOY = CM;
+  /* where it is in its turn: a, the cam's angle; up, how far the bird is
+     lifted (0 to 1), which is the cam's reach above its middle */
+  A.camToyAt = function (t) {
+    var tt = Math.max(0, t || 0) % CM.turn, a = tt / CM.turn * TAU;
+    var k = Math.max(0, Math.cos(a)); return { a: a, up: k * k };
+  };
+  ITEM.camtoy = function (c, x, y) {
+    shadow(c, x, y, 16, 3.4);
+    var L = x - CM.w / 2, T = y + CM.top;
+    c.fillStyle = '#b07a48'; rr(c, L, T, CM.w, -CM.top, 2);
+    c.fillStyle = '#c89260'; c.fillRect(L + 1, T + 1, CM.w - 2, 2.2);
+    c.fillStyle = '#8a5a30'; c.fillRect(L, y - 2, CM.w, 2);
+    /* the opening in the front, dark inside */
+    c.fillStyle = '#4a2e18'; rr(c, x - 8, T + 4, 16, 12, 1.5);
+    /* the rod's hole in the lid, and the axle's bearing on the side */
+    c.fillStyle = '#6a4424'; c.fillRect(x - 1.6, T - 0.5, 3.2, 1.5);
+    c.fillStyle = '#8a5a30'; circ(c, x + CM.w / 2, y + CM.cy, 2.4);
+  };
+  A.camToyLive = function (c, x, y, t) {
+    var at = A.camToyAt(t), cy = y + CM.cy, i, b, r, T = y + CM.top;
+    /* the cam, seen through the opening, its widest part going round */
+    c.save(); c.beginPath(); c.rect(x - 7.5, T + 4.5, 15, 11); c.clip();
+    c.fillStyle = '#e0b070'; c.beginPath();
+    for (i = 0; i <= 32; i++) {
+      b = i / 32 * TAU; var k = Math.max(0, Math.cos(b - at.a + Math.PI / 2)); r = CM.r + CM.bump * k * k;
+      if (i) c.lineTo(x + Math.cos(b) * r, cy + Math.sin(b) * r); else c.moveTo(x + Math.cos(b) * r, cy + Math.sin(b) * r);
+    }
+    c.closePath(); c.fill();
+    c.fillStyle = '#6a4424'; circ(c, x, cy, 0.9);
+    /* the follower rod, resting on the cam's top */
+    var rodFoot = cy - CM.r - CM.bump * at.up;
+    rect(c, '#d8d0c0', x - 1, T, 2, rodFoot - T);
+    c.restore();
+    /* the rod above the lid, and the bird on it */
+    var by = T - 5 - CM.lift * at.up;
+    rect(c, '#d8d0c0', x - 1, by, 2, T - by);
+    c.fillStyle = '#d84a3a'; ell(c, x, by - 2.5, 5.5, 3.6);
+    c.fillStyle = '#a83428'; ell(c, x - 1, by - 3.2, 3.4, 1.8);
+    pen(c, x - 4.5, by - 3); c.lineTo(x - 9, by - 5.5); c.lineTo(x - 8.5, by - 1.5); shut(c);
+    c.fillStyle = '#d84a3a'; circ(c, x + 4.5, by - 5.5, 2.6);
+    c.fillStyle = '#ffc040'; pen(c, x + 6.8, by - 6.3); c.lineTo(x + 9.8, by - 5.4); c.lineTo(x + 6.8, by - 4.4); shut(c);
+    c.fillStyle = '#1e1a16'; circ(c, x + 5.2, by - 6.1, 0.7);
+    /* the handle on its side, going round with the cam */
+    var hx = x + CM.w / 2 + 1.5, kx = hx + Math.cos(at.a) * CM.crank * 0.45, ky = cy + Math.sin(at.a) * CM.crank;
+    nib(c, '#6a4424', 1.6); sline(c, hx, cy, kx, ky);
+    c.fillStyle = '#8a5a30'; circ(c, hx, cy, 1.6);
+    c.fillStyle = '#d84a3a'; circ(c, kx, ky, 1.9);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1573,6 +1631,7 @@
     if (id === 'abacus') A.abacusLive(c, x, y, t || 0);
     if (id === 'meteorite') A.meteoriteLive(c, x, y, t || 0);
     if (id === 'cactus') A.cactusLive(c, x, y);
+    if (id === 'camtoy') A.camToyLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

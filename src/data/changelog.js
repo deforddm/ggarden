@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.356.0';
+  GG.VERSION = '1.356.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.356.1', title: 'A cam toy for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a wooden cam toy.',
+        'Its little handle goes round and round, and a cam inside lifts a wooden bird up and lets it drop, again and again, just like the cam on the motion board.'
+      ]
+    },
     {
       v: '1.356.0', title: 'Linear, rotary, oscillating or reciprocating?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a cricket running one wing over the other, a bird singing two notes at once, a frog’s deep boink, or a woodpecker tapping 26 times a second. Say whether each sound comes from rubbing, a syrinx, a vocal sac or drumming.',
         'Then that one comes to life in one of four windows. And there is a question about animal calls, each day.'
       ]
-    },
-    {
-      v: '1.354.1', title: 'A cactus for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a little potted cactus.',
-        'On a day it rains in your garden, a pink flower opens on top, and it stays open the next day too.'
-      ]
-    },
-    {
-      v: '1.354.0', title: 'Playa, alluvial fan, inselberg or arroyo?',
-      lines: [
-        'A new table, the drylands board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like rocks that slide across the ground pushed by ice and wind, a fan of sand in a crater on Mars, a rock called an island mountain, or a stream bed that is dry most days. Say whether each is about a playa, an alluvial fan, an inselberg or an arroyo.',
-        'Then that one comes to life in one of four windows. And there is a question about desert shapes, each day.'
-      ]
     }
   ].concat([
+    '1.354.1 A cactus for your home',
+    '1.354.0 Playa, alluvial fan, inselberg or arroyo?',
     '1.353.1 A wind turbine by the gate',
     '1.353.0 Hydro, wind, solar or geothermal?',
     '1.352.1 A meteorite slice for your home',

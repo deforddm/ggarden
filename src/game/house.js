@@ -757,6 +757,7 @@
       if (e.id === 'abacus') GG.HomeArt.abacusLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.349.1: its beads show the day in her garden
       if (e.id === 'meteorite') GG.HomeArt.meteoriteLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.352.1: a glint of light crosses it
       if (e.id === 'cactus') GG.HomeArt.cactusLive(c, e.x - cam.x, e.y - cam.y);   // v1.354.1: its flower opens after rain
+      if (e.id === 'camtoy') GG.HomeArt.camToyLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.356.1: its handle turns and the bird bobs
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

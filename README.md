@@ -4896,6 +4896,16 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A cam toy for your home (v1.356.1)** - after the motion board, a wooden
+  cam toy in Decorate my home, under Things (`camtoy`, 30 sparkles): a
+  little wooden box with an opening in its front, a handle on its side and
+  a wooden bird on a rod on its top. Its box is painted once
+  (`ITEM.camtoy`); the rest is drawn live (`GG.HomeArt.camToyLive`, from
+  `camToyAt(t)`): the handle goes round once every 3 seconds, turning a
+  pear-shaped cam seen through the opening, and the cam's point pushes the
+  rod up and lets it down, so the bird rises and drops once each turn.
+  What's new keeps only the names of 1.354.0 and 1.354.1 (their lines are
+  in `HISTORY.md`). Test: `tests25800/camtoy.js` (outside the repo).
 * **Linear, rotary, oscillating or reciprocating? (v1.356)** - a motion
   board, `src/game/motions.js` (`GG.Motions`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `motions`, ids

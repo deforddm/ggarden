@@ -173,7 +173,12 @@
          flowers on a day it rains in her garden and the day after (its pot
          and stem painted once; the flower drawn live: GG.HomeArt.cactusLive,
          from GG.Time.rain and Save.data.rainDay) */
-      { id: 'cactus', name: 'Potted cactus', price: 20, fw: 22, fd: 14, ht: 46, fresh: 1 }
+      { id: 'cactus', name: 'Potted cactus', price: 20, fw: 22, fd: 14, ht: 46, fresh: 1 },
+      /* v1.356.1: after the motion board, a wooden cam toy: its handle goes
+         round, and a cam inside lifts a wooden bird up and down (its box
+         painted once; the cam, the rod, the bird and the handle drawn live:
+         GG.HomeArt.camToyLive) */
+      { id: 'camtoy', name: 'Wooden cam toy', price: 30, fw: 38, fd: 14, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
