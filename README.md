@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Semibreve, minim, crotchet or quaver? (v1.367)** - a note lengths
+  board, `src/game/notevalues.js` (`GG.NoteValues`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `notevalues`,
+  ids `qp-`), at the 294th table slot, on the rules of all 14,
+  north-west of the house at -1840,-2200 out on the tundra, about 2,870 px
+  away.
+  Three cards for each of four musical notes that show how long a sound
+  lasts: the semibreve (an American whole note; the only one with no
+  stem; half of an older note, the breve, from the Latin for short), the
+  minim (named for the smallest, as it was once the shortest note; an
+  open head with a stem; an American half note), the crotchet (from the
+  Old French for a little hook; one beat in four-four time; a noire,
+  black, in French) and the quaver (from a word meaning to tremble; a
+  flag on the right of its stem; joined to others by beams). The board is
+  four little windows, each a bar of music in four beats: one semibreve,
+  two minims, four crotchets or eight quavers, and the card's one lights
+  up in gold and plays, each note turning orange as its beat comes round
+  (`GG.NoteValues.playing(k, t)`, one bar every 2.4 seconds). Eight
+  questions, one a day, and eleven facts in the notebook under Light and
+  sound. Facts from the Open University, musicteachers.co.uk, teoria.com,
+  MusicRadar, The Saturday Evening Post, Wikipedia and Classical Music
+  magazine. Test: `tests26220/notevalues.js` (outside the repo).
 * **Wind chimes for your home (v1.366.1)** - after the named winds board,
   wind chimes to hang on the wall in Decorate my home, under Things
   (`windchimes`, 20 sparkles): five silver tubes of different lengths on

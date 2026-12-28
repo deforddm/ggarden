@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.366.1';
+  GG.VERSION = '1.367.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.367.0', title: 'Semibreve, minim, crotchet or quaver?',
+      lines: [
+        'A new table, the note lengths board, stands north-west of the house, out on the tundra.',
+        'Each day three cards come up, like a note with no stem, a name meaning a little hook, or notes joined by a beam. Say which of four notes that show how long a sound lasts in music it is.',
+        'Then that one plays a bar of music in one of four windows, each note lighting up as its beat comes round. And there is a question about the note lengths, each day.'
+      ]
+    },
     {
       v: '1.366.1', title: 'Wind chimes for your home',
       lines: [

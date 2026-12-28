@@ -273,7 +273,7 @@
       tag(c, 'late May or June', 110, 282);
     } else if (id === 'warms') {
       backdrop(c, 18, 54, 184, 248, '#a8d0ec', '#e4f0f4');
-      sun(c, 50, 90, 16);
+      sun(c, 42, 80, 14);
       rect(c, '#c8a868', 18, 220, 92, 82); rect(c, '#4a8ac8', 110, 226, 92, 76);
       arrow(c, 64, 214, 64, 130, '#e8784a', 4);
       arrow(c, 190, 190, 120, 190, '#3a6aa8', 4);
