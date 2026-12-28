@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Archimedes, Galileo, Newton or Hooke? (v1.379)** - a force finders
+  board, four people who found out how things move, float, fall and
+  stretch, `src/game/forcepioneers.js` (`GG.ForcePioneers`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `forcepioneers`, ids `uh-`), at the 306th table slot, on the rules
+  of all 14, north-west of the house at -2200,-2200 in
+  the tundra, about 3,110 px away. Three cards for each of four: Archimedes (born in
+  Syracuse, in Sicily, about 287 BC; the water screw named after him; he
+  moved a loaded ship across land with pulleys), Galileo (born in Pisa in
+  1564; he rolled balls down ramps to slow their fall so he could study it;
+  he found four moons going round Jupiter), Newton (born on 25 December
+  1642 at Woolsthorpe; the same gravity felt on Earth keeps the planets
+  going round the Sun; he spread light into colours with prisms and built
+  the first reflecting telescope) and Hooke (his law: pull a spring twice
+  as hard and it stretches twice as far; he named the little boxes in cork
+  cells; he built an air pump with Robert Boyle). The board is four little
+  windows, and the card's one lights up in gold and comes to life: a screw
+  lifts water (`GG.ForcePioneers.lift(t)`), a ball rolls down a ramp,
+  faster and faster (`GG.ForcePioneers.roll(t)`), a planet goes round the
+  Sun (`GG.ForcePioneers.orbit(t)`) and a spring stretches, then stretches
+  twice as far with two weights (`GG.ForcePioneers.stretch(t)`). Eight
+  questions, one a day, and fifteen facts in the notebook under Forces and
+  magnets. Facts from the University of St Andrews' MacTutor on
+  Archimedes, Galileo and Hooke, the High Altitude Observatory on Newton,
+  the UC Museum of Paleontology on Hooke and physics.info on springs.
+  Test: `tests26700/forcepioneers.js` (outside the repo).
 * **A rock tumbler for your home (v1.378.1)** - after the hematite or
   bauxite board, a rock tumbler for the cottage, in Decorate my home under
   Things (`rocktumbler`, 25 sparkles, for the floor, with a New label): a

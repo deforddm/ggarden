@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.378.1';
+  GG.VERSION = '1.379.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.379.0', title: 'Archimedes, Galileo, Newton or Hooke?',
+      lines: [
+        'A new table, the force finders board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up, like someone who rolled balls down ramps, someone born on Christmas Day or someone who named the tiny boxes in cork cells. Say which of four people who found out how things move, float, fall and stretch it is about.',
+        'Then that one comes to life in one of four windows, from a screw lifting water to a spring stretching. And there is a question about the force finders, each day.'
+      ]
+    },
     {
       v: '1.378.1', title: 'A rock tumbler for your home',
       lines: [
