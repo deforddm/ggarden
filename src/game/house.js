@@ -754,6 +754,7 @@
       if (e.id === 'weatherhouse') GG.HomeArt.weatherHouseLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.334.1: the girl or the boy comes out, by the weather
       if (e.id === 'sandtimer') GG.HomeArt.sandTimerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.339.1: its sand runs down, and it turns over
       if (e.id === 'lighthouse') GG.HomeArt.lighthouseLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.347.1: its lamp keeps Bodie Island's flash pattern
+      if (e.id === 'abacus') GG.HomeArt.abacusLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.349.1: its beads show the day in her garden
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

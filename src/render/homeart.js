@@ -1411,6 +1411,41 @@
     nib(c, '#2a2a30', 0.8); sline(c, x, ly - 2.8, x, ly + 3);
     c.restore();
   };
+  /* v1.349.1: a counting frame, after the counting tools board: a wooden
+     frame on two feet with three wires of ten beads, red, blue and yellow.
+     The frame is painted once (ITEM.abacus); the beads are drawn live
+     (A.abacusLive), showing the day it is in her garden: on the top wire
+     the hundreds, on the middle one the tens and on the bottom one the
+     ones, the counted beads pushed to the left and the rest to the right.
+     They move only when the day changes, so it is the same for less motion */
+  var AB = { w: 40, top: -36, gap: 9, bead: 1.3, cols: ['#d8443c', '#3a78c8', '#f0c030'] };
+  A.ABACUS = AB;
+  A.abacusDigits = function (day) {
+    var d = Math.max(0, Math.floor(day || 0)) % 1000;
+    return [Math.floor(d / 100), Math.floor(d / 10) % 10, d % 10];
+  };
+  ITEM.abacus = function (c, x, y) {
+    shadow(c, x, y, 15, 3);
+    rect(c, '#7a4a26', x - AB.w / 2 - 2, y - 4, 4, 4);
+    rect(c, '#7a4a26', x + AB.w / 2 - 2, y - 4, 4, 4);
+    rect(c, '#a8703e', x - AB.w / 2 - 2, y + AB.top - 3, 3, -AB.top - 1);
+    rect(c, '#a8703e', x + AB.w / 2 - 1, y + AB.top - 3, 3, -AB.top - 1);
+    rect(c, '#8a5a30', x - AB.w / 2 - 3, y + AB.top - 4, AB.w + 6, 3);
+    rect(c, '#8a5a30', x - AB.w / 2 - 3, y - 8, AB.w + 6, 3);
+    nib(c, '#5a5a62', 0.7);
+    for (var r = 0; r < 3; r++) sline(c, x - AB.w / 2 + 1, y + AB.top + 3 + r * AB.gap, x + AB.w / 2 - 1, y + AB.top + 3 + r * AB.gap);
+  };
+  A.abacusLive = function (c, x, y) {
+    var dg = A.abacusDigits(GG.Time ? GG.Time.day : 1), bw = AB.bead * 2, left = x - AB.w / 2 + 1, right = x + AB.w / 2 - 1;
+    for (var r = 0; r < 3; r++) {
+      var wy = y + AB.top + 3 + r * AB.gap;
+      for (var i = 0; i < 10; i++) {
+        var counted = i < dg[r];
+        var bx = counted ? left + bw * (i + 0.5) : right - bw * (10 - i - 0.5);
+        c.fillStyle = AB.cols[r]; ell(c, bx, wy, AB.bead, AB.bead * 1.5);
+      }
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1451,6 +1486,7 @@
     if (id === 'weatherhouse') A.weatherHouseLive(c, x, y, t || 0);
     if (id === 'sandtimer') A.sandTimerLive(c, x, y, t || 0);
     if (id === 'lighthouse') A.lighthouseLive(c, x, y, t || 0);
+    if (id === 'abacus') A.abacusLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

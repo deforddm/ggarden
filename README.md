@@ -4896,6 +4896,18 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A counting frame for your home (v1.349.1)** - after the counting tools
+  board, a counting frame in Things (`abacus`, 25 sparkles, wearing a New
+  label): a wooden frame on two feet with three wires of ten beads, red,
+  blue and yellow, its frame painted once (`ITEM.abacus`). Its beads are
+  drawn live (`GG.HomeArt.abacusLive`, from `GG.HomeArt.abacusDigits` and
+  `GG.Time.day`), showing the day it is in her garden: hundreds on the top
+  wire, tens on the middle one and ones on the bottom one, the counted
+  beads pushed to the left and the rest to the right (round again after
+  day 999). They move only when the day changes, so it is the same for
+  less motion. What's new keeps only the names of 1.347.0 and 1.347.1
+  (their lines are in `HISTORY.md`). Test: `tests25520/countingframe.js`
+  (outside the repo).
 * **Abacus, Napier's rods, slide rule or calculator? (v1.349)** - a counting
   tools board, `src/game/calctools.js` (`GG.CalcTools`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

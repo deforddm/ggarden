@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.347 brought, as the game's What's new card said it at the time. From 1.347 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.348 brought, as the game's What's new card said it at the time. From 1.348 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.347.1: A model lighthouse for your home
+
+- In Decorate my home, under Things, there is a model lighthouse, painted with broad black and white bands like the one at Bodie Island.
+- Its lamp keeps Bodie Island’s own pattern: 5 seconds on, 5 off, 5 on, then 22.5 seconds off.
+
+## 1.347.0: Lens, flash pattern, daymark or fog signal?
+
+- A new table, the lighthouse board, stands east of the house, in the rainforest.
+- Each day three cards come up, like a lens big enough to stand inside, a light that flashes on and off, a tower painted with spiral stripes, or a bell that rings in the fog. Say whether each is about a Fresnel lens, a flash pattern, a daymark or a fog signal.
+- Then that one comes to life in one of four windows. And there is a question about lighthouses, each day.
 
 ## 1.346.1: The breeze on the beach
 

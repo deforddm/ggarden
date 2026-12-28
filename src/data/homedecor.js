@@ -159,7 +159,13 @@
          white bands, whose lamp keeps Bodie Island's own flash pattern: 5
          seconds on, 5 off, 5 on, then 22.5 off (its tower painted once;
          the lamp drawn live: GG.HomeArt.lighthouseLive) */
-      { id: 'lighthouse', name: 'Model lighthouse', price: 30, fw: 22, fd: 14, ht: 54, fresh: 1 }
+      { id: 'lighthouse', name: 'Model lighthouse', price: 30, fw: 22, fd: 14, ht: 54, fresh: 1 },
+      /* v1.349.1: a counting frame, after the counting tools board, whose
+         beads show the day it is in her garden: the top row hundreds, the
+         middle row tens and the bottom row ones, the counted beads pushed
+         to the left (its frame painted once; the beads drawn live:
+         GG.HomeArt.abacusLive, from GG.Time.day) */
+      { id: 'abacus', name: 'Counting frame', price: 25, fw: 46, fd: 12, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

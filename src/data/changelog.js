@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.349.0';
+  GG.VERSION = '1.349.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.349.1', title: 'A counting frame for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a counting frame with three rows of ten beads.',
+        'Its beads show which day it is in your garden: count the beads pushed to the left. The top row is the hundreds, the middle row the tens and the bottom row the ones.'
+      ]
+    },
     {
       v: '1.349.0', title: 'Abacus, Napier’s rods, slide rule or calculator?',
       lines: [
@@ -56,23 +63,10 @@
         'Then that one comes to life in one of four windows. And there is a question about units, each day.',
         'On the map, the word Tundra now moves a little further along, so it keeps clear of the teal dots.'
       ]
-    },
-    {
-      v: '1.347.1', title: 'A model lighthouse for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a model lighthouse, painted with broad black and white bands like the one at Bodie Island.',
-        'Its lamp keeps Bodie Island’s own pattern: 5 seconds on, 5 off, 5 on, then 22.5 seconds off.'
-      ]
-    },
-    {
-      v: '1.347.0', title: 'Lens, flash pattern, daymark or fog signal?',
-      lines: [
-        'A new table, the lighthouse board, stands east of the house, in the rainforest.',
-        'Each day three cards come up, like a lens big enough to stand inside, a light that flashes on and off, a tower painted with spiral stripes, or a bell that rings in the fog. Say whether each is about a Fresnel lens, a flash pattern, a daymark or a fog signal.',
-        'Then that one comes to life in one of four windows. And there is a question about lighthouses, each day.'
-      ]
     }
   ].concat([
+    '1.347.1 A model lighthouse for your home',
+    '1.347.0 Lens, flash pattern, daymark or fog signal?',
     '1.346.1 The breeze on the beach',
     '1.346.0 Sea, land, valley or mountain breeze?',
     '1.345.1 Sweet dreams',
