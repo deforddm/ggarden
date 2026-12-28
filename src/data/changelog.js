@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.359.1';
+  GG.VERSION = '1.360.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.360.0', title: 'Cervical, thoracic, lumbar or sacral?',
+      lines: [
+        'A new table, the spine board, stands west of the house, up in the mountains.',
+        'Each day three cards come up, like the neck bone named after a Titan, the bones your ribs are joined to, the ones that carry most of your weight, or the triangle bone at the bottom. Say whether each is part of the cervical, thoracic, lumbar or sacral spine.',
+        'Then that one comes to life in one of four windows. And there is a question about your spine, each day.'
+      ]
+    },
     {
       v: '1.359.1', title: 'A settling jar for your home',
       lines: [

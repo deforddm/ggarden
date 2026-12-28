@@ -4909,6 +4909,24 @@ checks something happens.
   (`GG.HomeArt.settleJarLive`, from `settleJarAt(t)`). What's new keeps
   only the names of 1.357.0 and 1.357.1 (their lines are in
   `HISTORY.md`). Test: `tests25920/settlejar.js` (outside the repo).
+* **Cervical, thoracic, lumbar or sacral? (v1.360)** - a spine board,
+  `src/game/spineparts.js` (`GG.SpineParts`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `spineparts`, ids
+  `qf-`), at the 287th table slot, on the rules of all 14, west of the house at -2600,840 in the mountains,
+  about 2,730 px away.
+  Three cards for each of four parts of the spine: the cervical spine (the
+  atlas, named after a Titan, holding up the skull; seven neck bones in a
+  giraffe too; nodding yes and shaking no), the thoracic spine (the ribs
+  joined to it; twelve bones in the middle of the back; its outward
+  curve), the lumbar spine (five big bones; most of the body's weight; its
+  inward curve) and the sacrum (a triangle bone; five vertebrae joined into
+  one; part of the pelvis). The board is four little windows, and the
+  card's one comes to life in gold (a head nods and shakes, the ribs rise
+  and fall, a child lifts a box, five bones join into one). Eight
+  questions, one a day, and ten facts in the notebook under Your body,
+  with nothing about anything going wrong with a back. Facts from the
+  Cleveland Clinic, the LibreTexts Human Anatomy Laboratory Manual and PBS
+  Nature. Test: `tests25940/spineparts.js` (outside the repo).
 * **Traction, saltation, suspension or solution? (v1.359)** - a river
   loads board, `src/game/riverloads.js` (`GG.RiverLoads`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and
