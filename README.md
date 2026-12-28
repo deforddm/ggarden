@@ -4921,6 +4921,19 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A blinking light kit for your home (v1.371.1)** - after the circuit
+  parts board, a blinking light kit in Decorate my home, under Things
+  (`blinker`, 25 sparkles): a little green circuit board on short legs
+  with a battery pack, a resistor, a capacitor and a red LED. The battery
+  charges the capacitor through the resistor along a capacitor's curve,
+  fast at first and then more slowly, about 63% full after one time
+  constant (0.8 seconds here); at 90% it empties through the LED, which
+  flashes, and it begins again, about every 2 seconds
+  (`GG.HomeArt.blinkerAt(t)`). The board, the battery, the resistor and
+  the capacitor's case are painted once (`ITEM.blinker`); the charge in
+  the capacitor and the LED are drawn live (`GG.HomeArt.blinkerLive`).
+  What's new keeps only the names of 1.369.0 and 1.369.1 (their lines are
+  in `HISTORY.md`). Test: `tests26400/blinker.js` (outside the repo).
 * **Resistor, capacitor, diode or transistor? (v1.371)** - a circuit parts
   board, `src/game/circuitparts.js` (`GG.CircuitParts`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

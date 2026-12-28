@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.371.0';
+  GG.VERSION = '1.371.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.371.1', title: 'A blinking light kit for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a blinking light kit: a little circuit board with a battery, a resistor, a capacitor and a red LED.',
+        'The capacitor slowly fills with charge through the resistor, fast at first and then more slowly, and when it is nearly full the LED flashes and it starts again.'
+      ]
+    },
     {
       v: '1.371.0', title: 'Resistor, capacitor, diode or transistor?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a river that slows and drops its mud, a valley carved by a glacier or a ring of coral. Say which of four places where water shapes the coast it is.',
         'Then that one comes to life in one of four windows, from water running down a delta to waves breaking on a reef. And there is a question about the coast waters, each day.'
       ]
-    },
-    {
-      v: '1.369.1', title: 'A balance scale for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a balance scale with a pound weight on one side.',
-        'Little ounce weights go on the other side one by one, and only with the sixteenth does the beam come level, because sixteen ounces make a pound.'
-      ]
-    },
-    {
-      v: '1.369.0', title: 'Ounce, pound, stone or ton?',
-      lines: [
-        'A new table, the weights board, stands west of the house, in the desert.',
-        'Each day three cards come up, like a Latin word for a twelfth part, stones used as weights or a huge vessel for liquids. Say which of four old units of weight it is.',
-        'Then that one lands on a scale in one of four windows, and the heavier it is, the further the needle swings. And there is a question about the old weights, each day.'
-      ]
     }
   ].concat([
+    '1.369.1 A balance scale for your home',
+    '1.369.0 Ounce, pound, stone or ton?',
     '1.368.1 A marble run for your home',
     '1.368.0 Static, sliding, rolling or fluid?',
     '1.367.1 A metronome for your home',

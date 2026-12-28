@@ -2251,6 +2251,54 @@
     sline(c, x, cy, x + Math.cos(at.a) * (R - 3), cy + Math.sin(at.a) * (R - 3));
     c.fillStyle = TDC.hand; circ(c, x, cy, 1.6);
   };
+  /* v1.371.1: a blinking light kit, after the circuit parts board: a
+     little green circuit board on short legs with a battery pack, a
+     resistor, a capacitor and a red LED. The battery charges the capacitor
+     slowly through the resistor, faster at first and then more and more
+     slowly, as a capacitor does: after one time constant (the resistor's
+     ohms times the capacitor's farads, here 0.8 seconds) it is about 63%
+     charged (Wikipedia, RC time constant). When it is 90% charged, it
+     empties all at once through the LED, which flashes, and it begins
+     again, about every 2 seconds. Its board, its battery, its resistor and
+     the capacitor's case are painted once (ITEM.blinker); the charge in
+     the capacitor and the LED are drawn live (A.blinkerLive) */
+  var BLK = { tau: 0.8, at: 0.9, flash: 0.15, board: '#2e6a40', cap: '#2a4a9a', fill: '#7ac0ff', red: '#ff5a4a', dim: '#a8443c' };
+  BLK.charge = -BLK.tau * Math.log(1 - BLK.at);
+  BLK.cycle = BLK.charge + BLK.flash;
+  A.BLINKER = BLK;
+  /* at time t: q, how charged the capacitor is (0 to 1); lit, how bright
+     the LED is (0 to 1) */
+  A.blinkerAt = function (t) {
+    var B = BLK, tt = Math.max(0, +t || 0) % B.cycle;
+    if (tt < B.charge) return { q: 1 - Math.exp(-tt / B.tau), lit: 0, cycle: B.cycle };
+    var f = (tt - B.charge) / B.flash;
+    return { q: B.at * (1 - f), lit: 1 - f * 0.6, cycle: B.cycle };
+  };
+  ITEM.blinker = function (c, x, y) {
+    var B = BLK;
+    shadow(c, x, y, 20, 3.4);
+    rect(c, '#9a9aa2', x - 17, y - 4, 2, 4); rect(c, '#9a9aa2', x + 15, y - 4, 2, 4);
+    rect(c, B.board, x - 20, y - 8, 40, 5);
+    rect(c, '#3e8a54', x - 20, y - 8, 40, 1.2);
+    /* the battery pack on the left: two cells in a black holder */
+    rect(c, '#26262c', x - 18, y - 15, 12, 7);
+    rect(c, '#d8a020', x - 17, y - 14, 4.6, 5); rect(c, '#d8a020', x - 11.6, y - 14, 4.6, 5);
+    /* the resistor, lying on the board, with its coloured stripes */
+    rect(c, '#e8d0a0', x - 4, y - 11, 8, 3);
+    rect(c, '#7a4a20', x - 2.6, y - 11, 1, 3); rect(c, '#26262c', x - 0.8, y - 11, 1, 3); rect(c, '#d83a2a', x + 1, y - 11, 1, 3);
+    /* the capacitor's case, standing up */
+    rect(c, B.cap, x + 5, y - 20, 6, 12);
+    rect(c, '#c8ccd4', x + 5, y - 20, 6, 1.4);
+    /* the LED's legs */
+    nib(c, '#c8ccd4', 0.8); sline(c, x + 14, y - 8, x + 14, y - 14); sline(c, x + 17, y - 8, x + 17, y - 13);
+  };
+  A.blinkerLive = function (c, x, y, t) {
+    var B = BLK, s = A.blinkerAt(t), h = 9.6 * s.q;
+    c.fillStyle = B.fill; c.fillRect(x + 6, y - 9 - h, 4, h);
+    if (s.lit > 0) { c.fillStyle = 'rgba(255,120,100,' + (0.45 * s.lit) + ')'; circ(c, x + 15.5, y - 17, 7 * s.lit + 2); }
+    c.fillStyle = s.lit > 0 ? B.red : B.dim;
+    c.beginPath(); c.moveTo(x + 13, y - 14); c.lineTo(x + 13, y - 17); c.arc(x + 15.5, y - 17, 2.5, Math.PI, 0); c.lineTo(x + 18, y - 14); c.closePath(); c.fill();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2309,6 +2357,7 @@
     if (id === 'marblerun') A.marbleRunLive(c, x, y, t || 0);
     if (id === 'balancescale') A.balanceScaleLive(c, x, y, t || 0);
     if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
+    if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

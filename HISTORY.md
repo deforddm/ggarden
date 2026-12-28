@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.369 brought, as the game's What's new card said it at the time. From 1.369 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.370 brought, as the game's What's new card said it at the time. From 1.370 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.369.1: A balance scale for your home
+
+- In Decorate my home, under Things, there is a balance scale with a pound weight on one side.
+- Little ounce weights go on the other side one by one, and only with the sixteenth does the beam come level, because sixteen ounces make a pound.
+
+## 1.369.0: Ounce, pound, stone or ton?
+
+- A new table, the weights board, stands west of the house, in the desert.
+- Each day three cards come up, like a Latin word for a twelfth part, stones used as weights or a huge vessel for liquids. Say which of four old units of weight it is.
+- Then that one lands on a scale in one of four windows, and the heavier it is, the further the needle swings. And there is a question about the old weights, each day.
 
 ## 1.368.1: A marble run for your home
 

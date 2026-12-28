@@ -241,7 +241,11 @@
          garden's time, from high tide at the top to low tide at the
          bottom, with the sea rising and falling in a little window
          (drawn live: GG.HomeArt.tideClockLive) */
-      { id: 'tideclock', name: 'Tide clock', price: 25, wall: 1, fw: 40, ht: 50, fresh: 1 }
+      { id: 'tideclock', name: 'Tide clock', price: 25, wall: 1, fw: 40, ht: 50, fresh: 1 },
+      /* v1.371.1: after the circuit parts board, a blinking light kit, its
+         capacitor charging slowly through a resistor and then flashing an
+         LED, about every 2 seconds (drawn live: GG.HomeArt.blinkerLive) */
+      { id: 'blinker', name: 'Blinking light kit', price: 25, fw: 44, fd: 14, ht: 30, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
