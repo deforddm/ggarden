@@ -4801,6 +4801,28 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Wegener, Anning, Hutton or Lehmann? (v1.331)** - an Earth scientists
+  board, `src/game/earthscientists.js` (`GG.EarthScientists`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `earthscientists`, ids `fy-`), at the 258th table slot, on the
+  rules of all 14, north-west of the house at -1000,-1800 in the northern
+  woods (taiga), about 2,060 px away. Three cards for each: Alfred Wegener (South
+  America's east coast fitting Africa's west, in a letter of 1910;
+  Mesosaurus fossils on continents far apart; more than 52 hours in a
+  balloon with his brother Kurt in 1906), Mary Anning (the ichthyosaur
+  her brother found when she was 12, five metres long; the first
+  complete Plesiosaurus, 1823; her statue in Lyme Regis in 2022, after a
+  campaign by Evie Swire, aged 11), James Hutton (Siccar Point, upright
+  grey rock under flat red sandstone; "no vestige of a beginning, no
+  prospect of an end", 1788; fourteen years running two farms) and Inge
+  Lehmann (the New Zealand earthquake of 1929; her records on cards in
+  cardboard boxes; the solid inner core, 1936). The board is four
+  windows, one for each, and the card's one lights up in gold. Eight
+  questions, one a day, and fourteen facts in the notebook under Rocks
+  and the Earth. Facts from NASA's Earth Observatory, the Natural History
+  Museum in London, the American Museum of Natural History, the Linda
+  Hall Library and the American Physical Society. Test:
+  `tests24780/earthscientists.js` (outside the repo).
 * **New things show in your shop (v1.330.1)** - in Decorate my home
   (`GG.HomeDecor.buildGrid`), the things in Things that she has not
   looked at yet wear a red New label (`.hd-tile .newtag`) while the
