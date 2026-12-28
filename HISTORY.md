@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.373 brought, as the game's What's new card said it at the time. From 1.373 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.374 brought, as the game's What's new card said it at the time. From 1.374 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.373.1: Antlers to wear
+
+- In My character, there are antlers to wear now, on a band in any colour you like.
+- They are like a reindeer’s, and in reindeer both the males and the females grow antlers.
+
+## 1.373.0: Antler, horn, ossicone or pronghorn?
+
+- A new table, the headgear board, stands west of the house, in the desert.
+- Each day three cards come up, like soft velvet, a giraffe born with its headgear lying flat or a cover that comes off every year. Say which of four kinds of headgear that animals grow it is about.
+- Then that one comes to life in one of four windows, from a deer’s antlers growing and falling to a giraffe’s ossicones standing up. And there is a question about animal headgear, each day.
 
 ## 1.372.1: A gear drawing set for your home
 

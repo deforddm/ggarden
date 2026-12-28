@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.375.0';
+  GG.VERSION = '1.375.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.375.1', title: 'Prairie dogs by the gate',
+      lines: [
+        'Just outside the garden, out to the right of the gate, three prairie dogs sit up on their mounds.',
+        'Now and then one stretches up tall, throws its arms out and its head back and calls wee-oo. Then its neighbours do it too, one after another, like a wave. It is called a jump-yip.',
+        'At night they are tucked away in their burrows.'
+      ]
+    },
     {
       v: '1.375.0', title: 'Prairie, steppe, pampas or savanna?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day three cards come up, like a snap that makes a little sound, a dog catching one from its owner or a cat fluffing up its fur. Say which of four things your body does all by itself it is about.',
         'Then that one comes to life in one of four windows, from a muscle jumping under the lungs to hairs standing up on the skin. And there is a question about what your body does by itself, each day.'
       ]
-    },
-    {
-      v: '1.373.1', title: 'Antlers to wear',
-      lines: [
-        'In My character, there are antlers to wear now, on a band in any colour you like.',
-        'They are like a reindeer’s, and in reindeer both the males and the females grow antlers.'
-      ]
-    },
-    {
-      v: '1.373.0', title: 'Antler, horn, ossicone or pronghorn?',
-      lines: [
-        'A new table, the headgear board, stands west of the house, in the desert.',
-        'Each day three cards come up, like soft velvet, a giraffe born with its headgear lying flat or a cover that comes off every year. Say which of four kinds of headgear that animals grow it is about.',
-        'Then that one comes to life in one of four windows, from a deer’s antlers growing and falling to a giraffe’s ossicones standing up. And there is a question about animal headgear, each day.'
-      ]
     }
   ].concat([
+    '1.373.1 Antlers to wear',
+    '1.373.0 Antler, horn, ossicone or pronghorn?',
     '1.372.1 A gear drawing set for your home',
     '1.372.0 Pythagoras, Euclid, Al-Khwarizmi or Lovelace?',
     '1.371.1 A blinking light kit for your home',

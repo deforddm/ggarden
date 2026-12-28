@@ -120,6 +120,38 @@
       return wet ? s * 1.7 : s;
     }
   };
+  /* v1.375.1: and, after the prairie or steppe board, a little town of
+     three black-tailed prairie dogs outside the fence, by the gate. Now
+     and then one of them stretches up tall, throws its arms out and its
+     head back and calls wee-oo, and its neighbours do it too, one after
+     another, like a wave through a crowd: a jump-yip (National
+     Geographic, 2014, on James Hare's work at the University of Manitoba:
+     it helps them find out how many neighbours are about and paying
+     attention). One wave every 8 seconds, from the left and then from the
+     right; at night they are tucked in their burrows, and for less motion
+     they sit still. The first time she stands by them, by day, a note
+     says what they are doing */
+  var PD_NEAR = 110, PD_TELL = 1.5;
+  var PrairieDogs = GG.PrairieDogs = {
+    N: 3, EVERY: 8, GAP: 0.4, RISE: 0.25, HOLD: 0.5, FALL: 0.35,
+    /* the wave that is on at clock time t: its number k, and when it began */
+    wave: function (t) { var k = Math.floor(Math.max(0, +t || 0) / PrairieDogs.EVERY); return { k: k, t0: k * PrairieDogs.EVERY }; },
+    /* where dog i comes in wave k: from the left in even waves, from the
+       right in odd ones */
+    turn: function (k, i) { return k % 2 ? PrairieDogs.N - 1 - i : i; },
+    /* how far dog i is stretched up at clock time t, from 0, sitting, to
+       1, at full stretch */
+    up: function (t, i) {
+      var D = PrairieDogs, w = D.wave(t), s = Math.max(0, +t || 0) - w.t0 - D.turn(w.k, i) * D.GAP;
+      if (s < 0) return 0;
+      if (s < D.RISE) return s / D.RISE;
+      if (s < D.RISE + D.HOLD) return 1;
+      if (s < D.RISE + D.HOLD + D.FALL) return 1 - (s - D.RISE - D.HOLD) / D.FALL;
+      return 0;
+    },
+    /* out of their burrows? Not at night */
+    out: function () { var T = GG.Time; return !(T && T.phase && T.phase() === 'night'); }
+  };
   GG.Sundial = {
     /* the shadow at hour h (0-24, a fraction): a, its angle clockwise from
        north (up the screen), in radians; alpha, how dark it is (0-1) */
@@ -194,6 +226,8 @@
     raftT: 0,          // v1.350.1: how far round the pond the reed raft has drifted, in seconds
     turbineA: 0,       // v1.353.1: the wind turbine's blades, in turns (0-1)
     turbineT: 0,       // and how long she has stood by it, by day
+    pdClock: 0,        // v1.375.1: the prairie dogs' clock, for their waves
+    pdT: 0,            // and how long she has stood by them, by day
     _turbineClock: 0,
     raftSeen: 0,       // and how long she has been looking at it, by day
     breezeT: 0, _breezeDir: null, _breezeCheck: 0,
@@ -252,6 +286,17 @@
       if (this.turbineT >= TURBINE_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
         S.data.seenTurbine = true; S.save();
         GG.UI.toast('A little wind turbine! The moving air gives its blades lift, like a plane\u2019s wing, and as they turn they spin a generator that makes electricity.', 6400);
+      }
+    },
+    pdUpdate: function (dt, night) {
+      this.pdClock += dt;
+      var W = GG.World, P = GG.Player, D = W && W.prairiedogs, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenPrairieDogs) return;
+      if (night || Math.hypot(P.x - D.x, P.y - D.y) > PD_NEAR) { this.pdT = 0; return; }
+      this.pdT += dt;
+      if (this.pdT >= PD_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenPrairieDogs = true; S.save();
+        GG.UI.toast('Prairie dogs! When one stretches up and calls wee-oo, its neighbours do it too, one after another, like a wave. It helps them find out who is about and paying attention.', 6400);
       }
     },
     /* the raft: two bundles of reeds with turned-up ends, tied with bands */
@@ -586,6 +631,7 @@
       this.sundialUpdate(dt, rain || snowy);   // v1.348.1
       this.raftUpdate(dt, cam, vw, vh, night);   // v1.350.1
       this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
+      this.pdUpdate(dt, night);   // v1.375.1
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -814,7 +860,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0;
     }
   };
 })(window.GG = window.GG || {});

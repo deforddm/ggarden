@@ -808,6 +808,49 @@
     c.fillStyle = '#9aa0aa'; ell(c, x, top, r * 0.1, r * 0.1);
   };
 
+  /* v1.375.1: the prairie dogs' town outside the fence: three low mounds of
+     earth, each with a burrow, and on each a black-tailed prairie dog
+     sitting up; in its jump-yip one stretches up tall, its arms out and
+     its head back, its mouth open in a wee-oo (GG.PrairieDogs.up, on
+     GG.FX.pdClock); at night only the mounds show */
+  var PD_FUR = '#c89a62', PD_DARK = '#8a643a', PD_PALE = '#ecd2a8';
+  P.prairiedogs = function (c, x, y, r) {
+    var D = GG.PrairieDogs, out = D && D.out(), calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+    var clock = GG.FX ? GG.FX.pdClock : 0, i;
+    for (i = 0; i < 3; i++) {
+      var mx = x + (i - 1) * r * 1.3, my = y + (i === 1 ? -r * 0.3 : 0);
+      shadow(c, mx, my + r * 0.05, r * 0.55, r * 0.16);
+      c.fillStyle = '#a8784a'; ell(c, mx, my - r * 0.06, r * 0.56, r * 0.2);
+      c.fillStyle = '#b88a58'; ell(c, mx, my - r * 0.12, r * 0.44, r * 0.13);
+      c.fillStyle = '#4a3020'; ell(c, mx, my - r * 0.12, r * 0.2, r * 0.07);
+      if (out) P.prairiedog(c, mx, my - r * 0.12, r * 0.5, calm ? 0 : D.up(clock, i));
+    }
+  };
+  /* one prairie dog, sitting up at the top of its burrow, s about half its
+     height; up from 0, sitting, to 1, stretched up tall in a jump-yip */
+  P.prairiedog = function (c, x, y, s, up) {
+    var h = s * (1.2 + 0.75 * up), hx = x, hy = y - h - s * 0.28 + s * 0.08 * up;
+    /* the black tip of its tail, on the ground beside it */
+    c.fillStyle = PD_FUR; ell(c, x + s * 0.5, y - s * 0.12, s * 0.26, s * 0.1, -0.3);
+    c.fillStyle = '#2a2018'; ell(c, x + s * 0.72, y - s * 0.2, s * 0.12, s * 0.08, -0.5);
+    /* the body, longer when it stretches up */
+    c.fillStyle = PD_FUR; ell(c, x, y - h * 0.5, s * 0.46, h * 0.55);
+    c.fillStyle = PD_PALE; ell(c, x, y - h * 0.42, s * 0.28, h * 0.4);
+    /* the arms: little paws held at the chest, or thrown up and out */
+    nib(c, PD_FUR, s * 0.18);
+    var ay = y - h * 0.68, ax = s * (0.18 + 0.3 * up), ty = ay - s * (0.05 + 0.75 * up);
+    sline(c, x - s * 0.26, ay, x - ax - s * 0.12 * up, ty); sline(c, x + s * 0.26, ay, x + ax + s * 0.12 * up, ty);
+    /* the head, tipped back as it calls */
+    c.fillStyle = PD_FUR; ell(c, hx, hy, s * 0.34, s * 0.3);
+    c.fillStyle = PD_DARK; ell(c, hx - s * 0.26, hy - s * 0.22, s * 0.08, s * 0.07); ell(c, hx + s * 0.26, hy - s * 0.22, s * 0.08, s * 0.07);
+    c.fillStyle = PD_PALE; ell(c, hx, hy + s * 0.1 - s * 0.08 * up, s * 0.17, s * 0.12);
+    c.fillStyle = '#2a2018';
+    if (up > 0.3) { c.fillRect(hx - s * 0.2, hy - s * 0.12, s * 0.12, s * 0.035); c.fillRect(hx + s * 0.08, hy - s * 0.12, s * 0.12, s * 0.035); }
+    else { ell(c, hx - s * 0.13, hy - s * 0.04, s * 0.05, s * 0.06); ell(c, hx + s * 0.13, hy - s * 0.04, s * 0.05, s * 0.06); }
+    ell(c, hx, hy + s * 0.04 - s * 0.08 * up, s * 0.05, s * 0.035);
+    if (up > 0.3) { c.fillStyle = '#6a2a2a'; ell(c, hx, hy + s * 0.18 - s * 0.06 * up, s * 0.07, s * 0.09 * up); }
+  };
+
   P.beehive = function (c, x, y, r, t, seed) {
     shadow(c, x, y, r * 0.7);
     c.fillStyle = '#d9a648';

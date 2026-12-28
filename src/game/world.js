@@ -1088,6 +1088,13 @@
          its blades turn live (GG.WindTurbine, GG.FX.turbineA) */
       this.turbine = { type: 'windturbine', x: HOUSE.x + 118, y: HOUSE.y + 122, r: 24, seed: 0.5, solid: true, rad: 6 };
       self.props.push(this.turbine); self._addSolid(this.turbine);
+      /* (v1.375.1) and, after the prairie or steppe board, a little town of
+         three prairie dogs on their mounds, further out to the right of
+         the gate, set down the same way and not solid; the flowers and
+         tufts that grew just where their mounds are go, so none sprouts
+         through a mound (GG.PrairieDogs, GG.FX.pdClock) */
+      this.prairiedogs = { type: 'prairiedogs', x: HOUSE.x + 172, y: HOUSE.y + 196, r: 20, seed: 0.5, solid: false, rad: 0 };
+      self.props.push(this.prairiedogs);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });
@@ -1149,6 +1156,13 @@
          away above left them as they were */
       if (this._solidStale) this._rebuildSolids();
 
+      /* (v1.375.1) the flowers, tufts and reeds that grew just where the
+         prairie dogs' mounds are go, once everything has been set down */
+      var PDT = this.prairiedogs;
+      for (var q = this.props.length - 1; PDT && q >= 0; q--) {
+        var o = this.props[q];
+        if (!o.solid && (o.type === 'flower' || o.type === 'grassTuft' || o.type === 'reed') && Math.abs(o.x - PDT.x) < 46 && Math.abs(o.y - PDT.y) < 24) this.props.splice(q, 1);
+      }
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;
       this.reindex();

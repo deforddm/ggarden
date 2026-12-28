@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Prairie dogs by the gate (v1.375.1)** - after the prairie or steppe
+  board, a little town of three black-tailed prairie dogs just outside the
+  garden, out to the right of the gate (`World.prairiedogs`, a prop of
+  its own, `prairiedogs` in `src/render/propart.js`, set down without
+  rolling the dice and not solid; the flowers, tufts and reeds just where
+  their mounds are go). Each sits up on its mound by its burrow, and every
+  8 seconds a jump-yip goes through them like a wave: one stretches up
+  tall, its arms out and its head back, its mouth open in a wee-oo, then
+  the next and the next, 0.4 s apart, from the left and then from the
+  right (`GG.PrairieDogs.up(t, i)` on `GG.FX.pdClock`). At night only the
+  mounds show, and for less motion they sit still. The first time she
+  stands by them, by day, a note says what they are doing
+  (`Save.data.seenPrairieDogs`). From National Geographic (2014) on James
+  Hare's work at the University of Manitoba: jump-yips spread through a
+  colony like a wave through a crowd, and help a prairie dog find out how
+  many neighbours are about and paying attention. What's new keeps only
+  the names of 1.373.0 and 1.373.1 (their lines are in `HISTORY.md`).
+  Test: `tests26560/prairiedogs.js` (outside the repo).
 * **Prairie, steppe, pampas or savanna? (v1.375)** - a board of the
   world's great grasslands, `src/game/grasslands.js` (`GG.Grasslands`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and
