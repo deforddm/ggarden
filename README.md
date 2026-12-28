@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A rock tumbler for your home (v1.378.1)** - after the hematite or
+  bauxite board, a rock tumbler for the cottage, in Decorate my home under
+  Things (`rocktumbler`, 25 sparkles, for the floor, with a New label): a
+  little box with two rollers, and on them a rubber barrel, seen end on,
+  with stones, grit and water inside. The barrel turns once every 2.4
+  seconds and the stones are carried up its side and tumble back down
+  (`GG.HomeArt.rockTumblerAt(t, day)`). Each week of the garden the grit
+  is finer, coarse, medium, fine and then polish, shown by four little
+  lights on the box, and the stones go from dull and many-sided to round
+  and shiny by the fourth week; then rough ones go in again
+  (`GG.HomeArt.rockTumblerWeek(day)`). From Geology.com on rock tumblers
+  (coarse grit for one or two weeks, then medium, fine and polish for a
+  week each; the stones come out rounded and brightly polished) and the
+  International Gem Society (tumbling is like a stream or a beach rounding
+  stones, much faster, about a month in all). The box, the rollers and the
+  lights' sockets are painted once (`ITEM.rocktumbler`); the barrel, the
+  stones and the lit light are drawn live (`GG.HomeArt.rockTumblerLive`,
+  from `A.drawItem` and the room's `drawEntry`). What's new keeps only the
+  names of 1.376.0 and 1.376.1 (their lines are in `HISTORY.md`). Test:
+  `tests26680/rocktumbler.js` (outside the repo).
 * **Hematite, bauxite, malachite or cassiterite? (v1.378)** - a board of
   four ores, the rocks and minerals that metals come from,
   `src/game/ores.js` (`GG.Ores`, on `GG.pickTable` with its usual answers

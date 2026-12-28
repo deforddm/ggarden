@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.378.0';
+  GG.VERSION = '1.378.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.378.1', title: 'A rock tumbler for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a rock tumbler: a little barrel that turns round and round on its rollers, with rough stones, grit and water inside.',
+        'The stones tumble and rub together, and the grit wears their sharp edges away. Each week of the garden the grit is finer, coarse, then medium, then fine, then polish, and by the fourth week the stones come out round and shiny.',
+        'It is like the way a stream or a beach rounds pebbles, only much faster.'
+      ]
+    },
     {
       v: '1.378.0', title: 'Hematite, bauxite, malachite or cassiterite?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like the metal of big church bells, trumpets and horns or a bell that will not ring clearly. Say which of four alloys, metals mixed with other elements, it is about.',
         'Then that one comes to life in one of four windows, from a big bell ringing to a train crossing a bridge. And there is a question about alloys, each day.'
       ]
-    },
-    {
-      v: '1.376.1', title: 'Iceland spar for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a piece of Iceland spar: a clear crystal of calcite on a little turning stand, over a card with one black dot on it.',
-        'Look through the crystal and the one dot looks like two, because the crystal splits light in two. As the stand turns, one dot stays where it is and the other goes round it.',
-        'Iceland spar is named after Iceland, where there is a lot of it.'
-      ]
-    },
-    {
-      v: '1.376.0', title: 'Quartz, feldspar, mica or calcite?',
-      lines: [
-        'A new table, the quartz or mica board, stands east of the house, in the rainforest.',
-        'Each day three cards come up, like sheets that peel apart like the pages of a book, a crystal that helps clocks keep time or a mineral that fizzes. Say which of four minerals that rocks are made of it is about.',
-        'Then that one comes to life in one of four windows, from light catching a crystal to bubbles fizzing up. And there is a question about the minerals in rocks, each day.'
-      ]
     }
   ].concat([
+    '1.376.1 Iceland spar for your home',
+    '1.376.0 Quartz, feldspar, mica or calcite?',
     '1.375.1 Prairie dogs by the gate',
     '1.375.0 Prairie, steppe, pampas or savanna?',
     '1.374.1 Model lungs for your home',

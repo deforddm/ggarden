@@ -263,7 +263,11 @@
          five steel balls: one swings in, and the one at the far end swings
          out; let two go and two swing out (drawn live:
          GG.HomeArt.newtonCradleLive) */
-      { id: 'newtoncradle', name: 'Newton’s cradle', price: 25, fw: 66, fd: 14, ht: 42, fresh: 1 }
+      { id: 'newtoncradle', name: 'Newton’s cradle', price: 25, fw: 66, fd: 14, ht: 42, fresh: 1 },
+      /* v1.378.1: after the hematite or bauxite board, a rock tumbler
+         whose barrel turns, its stones rounder and shinier each garden week
+         (drawn live: GG.HomeArt.rockTumblerLive) */
+      { id: 'rocktumbler', name: 'Rock tumbler', price: 25, fw: 44, fd: 16, ht: 42, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

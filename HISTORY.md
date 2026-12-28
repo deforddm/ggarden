@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.376 brought, as the game's What's new card said it at the time. From 1.376 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.377 brought, as the game's What's new card said it at the time. From 1.377 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.376.1: Iceland spar for your home
+
+- In Decorate my home, under Things, there is a piece of Iceland spar: a clear crystal of calcite on a little turning stand, over a card with one black dot on it.
+- Look through the crystal and the one dot looks like two, because the crystal splits light in two. As the stand turns, one dot stays where it is and the other goes round it.
+- Iceland spar is named after Iceland, where there is a lot of it.
+
+## 1.376.0: Quartz, feldspar, mica or calcite?
+
+- A new table, the quartz or mica board, stands east of the house, in the rainforest.
+- Each day three cards come up, like sheets that peel apart like the pages of a book, a crystal that helps clocks keep time or a mineral that fizzes. Say which of four minerals that rocks are made of it is about.
+- Then that one comes to life in one of four windows, from light catching a crystal to bubbles fizzing up. And there is a question about the minerals in rocks, each day.
 
 ## 1.375.1: Prairie dogs by the gate
 

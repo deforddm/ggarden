@@ -2568,6 +2568,85 @@
       c.fillStyle = N.shine; circ(c, x + b.x - 1.1, y + b.y - 1.1, N.r * 0.28);
     }
   };
+  /* v1.378.1: a rock tumbler, after the hematite or bauxite board: a
+     little box with two rollers, and on them a rubber barrel, seen end on,
+     with rough stones, grit and water inside. The barrel turns round and
+     round, carrying the stones up its side until they tumble back down,
+     rubbing on each other, and the grit wears their sharp edges away. Each
+     week of the garden the grit is finer: coarse, medium, fine and then
+     polish, a week each, and by the fourth week the stones are round and
+     shiny; then rough ones go in again (Geology.com on rock tumblers:
+     coarse grit for one or two weeks, then medium, fine and polish for a
+     week each; the stones come out slightly smaller, rounded and brightly
+     polished; the International Gem Society: it is like the way a stream
+     or a beach rounds stones, only much faster, about a month in all).
+     Four little lights on the box show which week it is. The box, the
+     rollers and the lights' sockets are painted once (ITEM.rocktumbler);
+     the barrel, the stones and the lit light are drawn live
+     (A.rockTumblerLive) */
+  var RTB = { turn: 2.4, R: 13, lid: 9.5, cy: -27, n: 6, carry: 0.7, from: Math.PI / 2, to: Math.PI * 0.9,
+    stages: ['coarse', 'medium', 'fine', 'polish'], rubber: '#2a2a30', rib: '#4a4a54', lidc: 'rgba(200,226,240,0.18)', box: '#3a7ab8', boxD: '#2a5a8a', lamp: '#ffd84a', lampOff: '#1e3a5a',
+    stoneCols: ['#d88a8a', '#c8583a', '#e8c06a', '#8ab89a', '#b8a0d8', '#d8d0c0'] };
+  A.ROCK_TUMBLER = RTB;
+  /* a stone's colour: dull and grey while rough, bright once polished */
+  A.rockTumblerColour = function (hex, round) {
+    var f = 0.6 * (1 - Math.max(0, Math.min(1, +round || 0))), g = [138, 138, 138], o = [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); });
+    return 'rgb(' + o.map(function (v, i) { return Math.round(v + (g[i] - v) * f); }).join(',') + ')';
+  };
+  /* the garden week it shows, 0 to 3, from the garden's day */
+  A.rockTumblerWeek = function (day) { var d = Math.max(1, Math.floor(+day || 1)); return Math.floor((d - 1) / 7) % 4; };
+  /* at time t on garden day day: how far the barrel has turned (th), the
+     week and its grit, how round the stones are (0 rough to 1 polished),
+     and where each stone is inside the barrel, from its middle */
+  A.rockTumblerAt = function (t, day) {
+    var S = RTB, tt = Math.max(0, +t || 0), th = (tt / S.turn % 1) * TAU, wk = A.rockTumblerWeek(day), st = [], j;
+    var r = S.lid - 2.9;
+    for (j = 0; j < S.n; j++) {
+      var u = ((tt / S.turn) * 2 + j / S.n) % 1, a, x, y;
+      if (u < S.carry) { a = S.from + (S.to - S.from) * (u / S.carry); x = Math.cos(a) * r; y = Math.sin(a) * r; }
+      else { var f = (u - S.carry) / (1 - S.carry), a1 = S.to, a0 = S.from, x1 = Math.cos(a1) * r, y1 = Math.sin(a1) * r, x0 = Math.cos(a0) * r, y0 = Math.sin(a0) * r; x = x1 + (x0 - x1) * f; y = y1 + (y0 - y1) * f - Math.sin(f * Math.PI) * 2.5; }
+      st.push({ x: x, y: y, u: u });
+    }
+    return { th: th, turn: S.turn, week: wk, stage: S.stages[wk], round: wk / 3, stones: st };
+  };
+  ITEM.rocktumbler = function (c, x, y) {
+    var S = RTB, k;
+    shadow(c, x, y, 21, 3.4);
+    /* the box, with its four little lights for the weeks */
+    c.fillStyle = S.box; rr(c, x - 20, y - 14, 40, 14, 2);
+    rect(c, S.boxD, x - 20, y - 3, 40, 3);
+    for (k = 0; k < 4; k++) { c.fillStyle = S.lampOff; circ(c, x - 9 + k * 6, y - 8, 1.6); }
+    /* the two rollers the barrel sits on */
+    c.fillStyle = '#9aa4ae'; circ(c, x - 8, y - 15, 2.6); circ(c, x + 8, y - 15, 2.6);
+  };
+  A.rockTumblerLive = function (c, x, y, t) {
+    var S = RTB, day = (GG.Save && GG.Save.data && GG.Save.data.day) || 1, s = A.rockTumblerAt(t, day), cx = x, cy = y + S.cy, k;
+    /* the barrel's rubber rim, with ribs that turn with it */
+    c.fillStyle = S.rubber; circ(c, cx, cy, S.R);
+    nib(c, S.rib, 1.4); c.beginPath();
+    for (k = 0; k < 10; k++) { var a = s.th + k / 10 * TAU; c.moveTo(cx + Math.cos(a) * (S.lid + 0.8), cy + Math.sin(a) * (S.lid + 0.8)); c.lineTo(cx + Math.cos(a) * (S.R - 0.8), cy + Math.sin(a) * (S.R - 0.8)); }
+    c.stroke();
+    /* inside, through its clear lid: grey water, and the stones */
+    c.fillStyle = '#8a9098'; circ(c, cx, cy, S.lid);
+    c.fillStyle = 'rgba(120,130,140,0.9)'; c.beginPath(); c.arc(cx, cy, S.lid, 0.15, Math.PI - 0.15); c.closePath(); c.fill();
+    for (k = 0; k < S.n; k++) {
+      var p = s.stones[k], col = S.stoneCols[k], rr0 = 2.7;
+      c.save(); c.translate(cx + p.x, cy + p.y);
+      c.fillStyle = A.rockTumblerColour(col, s.round);
+      if (s.round < 1) {
+        /* a rough stone: a few straight sides, fewer as it wears down */
+        var sides = 4 + Math.round(s.round * 6); c.beginPath();
+        for (var q = 0; q < sides; q++) { var qa = q / sides * TAU + k, qr = rr0 * (1 - (1 - s.round) * 0.3 * ((q + k) % 2)); if (q) c.lineTo(Math.cos(qa) * qr, Math.sin(qa) * qr); else c.moveTo(Math.cos(qa) * qr, Math.sin(qa) * qr); }
+        c.closePath(); c.fill();
+      } else circ(c, 0, 0, rr0);
+      if (s.round >= 1) { c.fillStyle = 'rgba(255,255,255,0.85)'; circ(c, -0.7, -0.7, 0.6); }
+      c.restore();
+    }
+    c.fillStyle = S.lidc; circ(c, cx, cy, S.lid);
+    nib(c, 'rgba(255,255,255,0.6)', 0.6); c.beginPath(); c.arc(cx, cy, S.lid - 1.2, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
+    /* the light for this week */
+    c.fillStyle = S.lamp; circ(c, x - 9 + s.week * 6, y - 8, 1.6);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2631,6 +2710,7 @@
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);
     if (id === 'icespar') A.iceSparLive(c, x, y, t || 0);
     if (id === 'newtoncradle') A.newtonCradleLive(c, x, y, t || 0);
+    if (id === 'rocktumbler') A.rockTumblerLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

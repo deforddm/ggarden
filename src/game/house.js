@@ -789,6 +789,7 @@
       if (e.id === 'lungmodel') GG.HomeArt.lungModelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.374.1: its sheet is pulled down and its balloons fill with air
       if (e.id === 'icespar') GG.HomeArt.iceSparLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.376.1: the crystal turns, and one of the two dots seen through it goes round the other
       if (e.id === 'newtoncradle') GG.HomeArt.newtonCradleLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.377.1: an end ball swings in, and the one at the other end swings out
+      if (e.id === 'rocktumbler') GG.HomeArt.rockTumblerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.378.1: the barrel turns and its stones tumble
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {
