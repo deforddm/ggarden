@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.329.1';
+  GG.VERSION = '1.330.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.330.0', title: 'Franklin, Volta, Faraday or Edison?',
+      lines: [
+        'A new table, the electricity pioneers board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like a key on a kite string in a storm, a pile of metal discs, a wire that went round and round a magnet, or a light bulb that glowed for thirteen hours. Say whether each is about Benjamin Franklin, Alessandro Volta, Michael Faraday or Thomas Edison.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.329.1', title: 'Your days, written the old ways',
       lines: [

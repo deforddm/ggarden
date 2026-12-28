@@ -4801,6 +4801,25 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Franklin, Volta, Faraday or Edison? (v1.330)** - an electricity
+  pioneers board, `src/game/elecpioneers.js` (`GG.ElecPioneers`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `elecpioneers`, ids `wz-`), at the 257th table slot, on the rules
+  of all 14, north of the house at -400,-1960 on the tundra, about 2,000
+  px away. Three cards for each: Franklin (a key on a kite string
+  in June 1752; the kite never struck, a spark from the key; lightning is
+  electricity, and the lightning rod), Volta (the pile of zinc and copper
+  discs, 1800; the volt named after him in 1881; a pile given to Faraday
+  in Milan in 1814), Faraday (a blacksmith's son and a bookbinder at 14;
+  electricity into movement in 1821; the Christmas Lectures, 19 series)
+  and Edison (the phonograph and Mary Had a Little Lamb, 1877; a bulb that
+  glowed for more than thirteen hours, 1879; Pearl Street, 1882). The
+  board is four windows, one for each, and the card's one lights up in
+  gold. Eight questions, one a day, and thirteen facts in the notebook
+  under Electricity. Facts from the Franklin Institute, the National
+  MagLab, the Linda Hall Library, the Royal Institution, MacTutor and the
+  US National Park Service. Test: `tests24740/elecpioneers.js` (outside
+  the repo).
 * **Egyptian, Babylonian, Maya or Hindu-Arabic? (v1.329)** - a numerals
   board, `src/game/numerals.js` (`GG.Numerals`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `numerals`,
