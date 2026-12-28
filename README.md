@@ -4896,6 +4896,25 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Stage 1, stage 2, deep sleep or REM? (v1.345)** - a sleep stages board,
+  `src/game/sleepstages.js` (`GG.SleepStages`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `sleepstages`, ids
+  `zw-`), at the 272nd table slot, on the rules of all 14, west of the house at -2320,-600 out on the tundra, about
+  2,400 px away. Three
+  cards for each stage of a night's sleep: stage 1 (the changeover from
+  awake to asleep; muscles relaxing with now and then a twitch; lasting
+  several minutes), stage 2 (body temperature dropping and the eyes still;
+  slower brain waves with brief bursts of activity; more of the night than
+  any other stage), deep sleep, or stage 3 (what you need to feel
+  refreshed; longer spells in the first half of the night; heartbeat and
+  breathing at their slowest) and REM sleep (the eyes moving from side to
+  side behind closed lids; most dreams; arm and leg muscles still, so you
+  do not act out your dreams). The board is four windows, each a little
+  sleeper in bed, and the card's one comes to life in gold. Eight
+  questions, one a day, and twelve facts in the notebook under Your body.
+  Facts from the US National Institute of Neurological Disorders and
+  Stroke's Brain Basics: Understanding Sleep. Test:
+  `tests25340/sleepstages.js` (outside the repo).
 * **How to play: sleep and storms (v1.344.1)** - How to play (`#screen-help`)
   gains two notes under its rows: how to sleep (at home, walk up to the bed
   and tap SLEEP; in the evening she sleeps the night through, as 1.336.1
