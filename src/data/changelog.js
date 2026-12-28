@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.351.1';
+  GG.VERSION = '1.352.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.352.0', title: 'Chondrite, achondrite, iron or stony-iron?',
+      lines: [
+        'A new table, the meteorites board, stands north-east of the house, out on the tundra.',
+        'Each day three cards come up, like tiny round grains found in no rock made on Earth, a stone from Mars, a criss-cross pattern in metal, or green crystals set in silver. Say whether each is about a chondrite, an achondrite, an iron meteorite or a stony-iron.',
+        'Then that one comes to life in one of four windows. And there is a question about meteorites, each day.'
+      ]
+    },
     {
       v: '1.351.1', title: 'Cat ears to wear',
       lines: [

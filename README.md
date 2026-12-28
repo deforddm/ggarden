@@ -4896,6 +4896,29 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Chondrite, achondrite, iron or stony-iron? (v1.352)** - a meteorites
+  board, `src/game/meteoritekinds.js` (`GG.MeteoriteKinds`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `meteoritekinds`, ids `kv-`), at the 279th table slot, on the
+  rules of all 14, north-east of the house at 1480,-2080 out on the
+  tundra, about 2,550 px away.
+  Three cards for each of four kinds of meteorite: the chondrite (full of
+  millimetre chondrules not found in Earth rocks; by far the most common
+  stony kind; Allende, 1969, with some of the oldest matter in the Solar
+  System), the achondrite (a few from Mars and the Moon; melted into magma
+  long ago; some from Vesta), the iron meteorite (iron and nickel, very
+  heavy for its size; pieces of the cores of asteroids that melted; the
+  criss-cross crystal pattern shown by cutting and etching, grown as it
+  cooled about 1 C every million years) and the stony-iron (pallasites'
+  olive-green olivine set in metal; mesosiderites mixed from two asteroids
+  that collided; metal from the top of a core and olivine from just above
+  it). The board is four little polished slices of them, and the card's
+  one comes to life in gold. Eight questions, one a day, and ten facts in
+  the notebook under Rocks and the Earth. Facts from NASA's Astromaterials
+  pages, the Natural History Museum in London, UCLA's Meteorite Gallery,
+  the American Museum of Natural History and the Smithsonian's National
+  Museum of Natural History. Test: `tests25620/meteoritekinds.js`
+  (outside the repo).
 * **Cat ears to wear (v1.351.1)** - after the wild cats board, a new
   accessory in My character, Cat ears (`catears` in `GG.LOOKS.ACCS`, after
   Headband): a band over the head, like the headband's, with two pointed
