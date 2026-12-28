@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.346.1';
+  GG.VERSION = '1.347.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.347.0', title: 'Lens, flash pattern, daymark or fog signal?',
+      lines: [
+        'A new table, the lighthouse board, stands east of the house, out on the tundra.',
+        'Each day three cards come up, like a lens big enough to stand inside, a light that flashes on and off, a tower painted with spiral stripes, or a bell that rings in the fog. Say whether each is about a Fresnel lens, a flash pattern, a daymark or a fog signal.',
+        'Then that one comes to life in one of four windows. And there is a question about lighthouses, each day.'
+      ]
+    },
     {
       v: '1.346.1', title: 'The breeze on the beach',
       lines: [

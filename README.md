@@ -4896,6 +4896,25 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Lens, flash pattern, daymark or fog signal? (v1.347)** - a lighthouse
+  board, `src/game/lighthouses.js` (`GG.Lighthouses`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `lighthouses`, ids `kx-`), at the 274th table slot, on the rules of all
+  14, east of the house at 2400,80 out on the tundra, about 2,400 px away.
+  Three cards for each of four ways a lighthouse helps sailors,
+  with light and with sound: its Fresnel lens (glass prisms sending out one
+  strong beam; big enough to stand inside; seen 18 miles away), its flash
+  pattern (how sailors know it at night; Bodie Island's 5 on, 5 off, 5 on,
+  22.5 off; Cape Hatteras's beacon turning every 15 seconds), its daymark
+  (how sailors know it by day; Cape Hatteras's spiral stripes; Bodie
+  Island's bands) and its fog signal (a sound when fog hides the light;
+  South Manitou Island's 1,000-pound bell; each with its own blasts and
+  silences). The board is four windows, one for each, and the card's one
+  comes to life in gold. Eight questions, one a day, and ten facts in the
+  notebook under Light and sound. Facts from the US National Park
+  Service's lighthouse activity guide and its page on the South Manitou
+  Island steam whistle. Test: `tests25420/lighthouses.js` (outside the
+  repo).
 * **The breeze on the beach (v1.346.1)** - after the breezes board, on the
   beach (`GG.FX.breezeDir`: within 40 cells of the sea on the water mask,
   not in the water) pale wavy wisps drift across (`GG.FX.breezeUpdate`,
