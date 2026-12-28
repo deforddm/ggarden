@@ -103,6 +103,27 @@
   };
 
   /* ---------------- frog ---------------- */
+  /* v1.355.1: after the animal calls board, in the evening and at night a
+     frog calls: every few seconds its pale throat pouch, its vocal sac,
+     puffs out and goes down again (each frog in its own time, from the t it
+     is drawn with). Still, with no pouch, for less motion. */
+  var FrogCall = GG.FrogCall = {
+    CYCLE: 3.4, UP: 0.35, HOLD: 0.9, DOWN: 1.3,
+    calling: function () {
+      var T = GG.Time; if (!T || !T.phase) return false;
+      var p = T.phase(); if (p !== 'evening' && p !== 'night') return false;
+      return !(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+    },
+    /* how far the pouch is puffed, 0 to 1, at time t */
+    puff: function (t) {
+      if (!FrogCall.calling()) return 0;
+      var u = ((t || 0) % FrogCall.CYCLE + FrogCall.CYCLE) % FrogCall.CYCLE;
+      if (u < FrogCall.UP) return u / FrogCall.UP;
+      if (u < FrogCall.HOLD) return 1;
+      if (u < FrogCall.DOWN) return 1 - (u - FrogCall.HOLD) / (FrogCall.DOWN - FrogCall.HOLD);
+      return 0;
+    }
+  };
   S.frog = function (c, a, t) {
     var breathe = Math.sin(t * 1.6) * 0.5;
     /* back legs, folded up ready to spring */
@@ -160,6 +181,14 @@
     if (a.pads) {
       c.fillStyle = GG.shade(a.body, 0.3);
       ell(c, 12.4, 13.4, 1.3, 1.1); ell(c, 6.4, 13.7, 1.3, 1.1);
+    }
+    /* v1.355.1: the throat pouch, puffed out under its chin as it calls */
+    var sac = FrogCall.puff(t);
+    if (sac > 0) {
+      c.fillStyle = GG.shade(a.belly, 0.05);
+      ell(c, 11, 5.6, 2.4 + 3.6 * sac, 2 + 3.2 * sac);
+      c.fillStyle = 'rgba(255,255,255,0.5)';
+      ell(c, 10, 4.2, 0.8 + 1.4 * sac, 0.6 + 1 * sac);
     }
 
     /* the big domed eyes on top */

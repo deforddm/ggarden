@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.355.0';
+  GG.VERSION = '1.355.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.355.1', title: 'Frogs that call at dusk',
+      lines: [
+        'In the evening and at night, the frogs in your garden call.',
+        'Every few seconds a frog’s pale throat pouch puffs out and goes down again, just as a real frog’s vocal sac does.'
+      ]
+    },
     {
       v: '1.355.0', title: 'Rubbing, syrinx, vocal sac or drumming?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like rocks that slide across the ground pushed by ice and wind, a fan of sand in a crater on Mars, a rock called an island mountain, or a stream bed that is dry most days. Say whether each is about a playa, an alluvial fan, an inselberg or an arroyo.',
         'Then that one comes to life in one of four windows. And there is a question about desert shapes, each day.'
       ]
-    },
-    {
-      v: '1.353.1', title: 'A wind turbine by the gate',
-      lines: [
-        'Outside the garden fence, just right of the gate, a little wind turbine turns in the wind, faster as it gusts and faster still in a storm.',
-        'Stand by it to find out how it makes electricity.'
-      ]
-    },
-    {
-      v: '1.353.0', title: 'Hydro, wind, solar or geothermal?',
-      lines: [
-        'A new table, the power board, stands north-east of the house, in the taiga.',
-        'Each day three cards come up, like water rushing down a big pipe, blades shaped like a plane’s wing, a tower of mirrors, or steam from 3 kilometres underground. Say whether each is about hydropower, wind power, solar power or geothermal power.',
-        'Then that one comes to life in one of four windows. And there is a question about making electricity, each day.'
-      ]
     }
   ].concat([
+    '1.353.1 A wind turbine by the gate',
+    '1.353.0 Hydro, wind, solar or geothermal?',
     '1.352.1 A meteorite slice for your home',
     '1.352.0 Chondrite, achondrite, iron or stony-iron?',
     '1.351.1 Cat ears to wear',

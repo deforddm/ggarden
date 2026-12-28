@@ -4896,6 +4896,14 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Frogs that call at dusk (v1.355.1)** - after the animal calls board, in
+  the evening and at night the frogs in the garden call: every 3.4 seconds a
+  frog's pale throat pouch puffs out under its chin, holds and goes down
+  again (`GG.FrogCall.puff(t)` in `animalart.js`, drawn in `S.frog`; each
+  frog in its own time, from the t it is drawn with; none for less motion,
+  and none by day). What's new keeps only the names of 1.353.0 and 1.353.1
+  (their lines are in `HISTORY.md`). Test: `tests25760/frogcall.js` (outside
+  the repo).
 * **Rubbing, syrinx, vocal sac or drumming? (v1.355)** - an animal calls
   board, `src/game/animalsounds.js` (`GG.AnimalSounds`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

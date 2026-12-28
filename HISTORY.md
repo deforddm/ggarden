@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.353 brought, as the game's What's new card said it at the time. From 1.353 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.354 brought, as the game's What's new card said it at the time. From 1.354 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.353.1: A wind turbine by the gate
+
+- Outside the garden fence, just right of the gate, a little wind turbine turns in the wind, faster as it gusts and faster still in a storm.
+- Stand by it to find out how it makes electricity.
+
+## 1.353.0: Hydro, wind, solar or geothermal?
+
+- A new table, the power board, stands north-east of the house, in the taiga.
+- Each day three cards come up, like water rushing down a big pipe, blades shaped like a plane’s wing, a tower of mirrors, or steam from 3 kilometres underground. Say whether each is about hydropower, wind power, solar power or geothermal power.
+- Then that one comes to life in one of four windows. And there is a question about making electricity, each day.
 
 ## 1.352.1: A meteorite slice for your home
 
