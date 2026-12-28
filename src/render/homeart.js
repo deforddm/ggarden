@@ -2711,6 +2711,78 @@
     }
     nib(c, 'rgba(255,255,255,0.55)', 0.7); sline(c, x - S.half + 1.4, y + S.top + 3, x - S.half + 1.4, y + S.bot - 3);
   };
+  /* v1.380.1: after the balloon or radar board, a rain radar screen for
+     her wall: a round dark screen in a grey case, with the coast, rings for
+     distance and a gold dot for her cottage in the middle. Its beam goes
+     round and round, as a weather radar scans all the way round about
+     itself (the Met Office: its radars make a set of scans round about
+     themselves, at different heights, every five minutes); and when it is
+     raining or snowing in her garden, showers drift across the screen in
+     colours for how heavy they are, light at their edges and heaviest in
+     their middles (the Met Office: the radar picture uses colours for how
+     heavy the rain is), brightest just after the beam passes over them.
+     When it is dry the screen shows no rain. The case, the screen, the
+     coast and the rings are painted once (ITEM.rainradar); the beam and the
+     showers are drawn live (A.rainRadarLive), from GG.Time */
+  var RRD = { cy: -24, r: 15, turn: 4, trail: 0.9, drift: 40, frame: '#4a525c', frameD: '#353b43', screen: '#0c2418', land: '#1c4a2c',
+    ring: 'rgba(110,220,140,0.35)', beam: '#8af0a8', home: '#ffd84a', rain: ['#3a8ad8', '#40c060', '#f0d040'], snow: ['#a8c8e8', '#d8e8f4', '#ffffff'],
+    cells: [[-9, -4, 4.6], [3, 5, 3.6], [8, -8, 3]] };
+  A.RAIN_RADAR = RRD;
+  /* at time t: the beam's angle (a, from straight up, turning clockwise);
+     and, when it is wet, where each shower is on the screen, from its
+     middle (they drift slowly across and come round again), and how bright
+     it is, from 0.55 to 1, brightest just after the beam has passed it */
+  A.rainRadarAt = function (t, wet, snow) {
+    var S = RRD, tt = Math.max(0, +t || 0), a = (tt / S.turn % 1) * TAU, cells = [], k;
+    if (wet) for (k = 0; k < S.cells.length; k++) {
+      var b = S.cells[k], span = 2 * S.r + 2 * b[2], x = ((b[0] + S.r + b[2] + tt * S.r * 2 / S.drift) % span) - S.r - b[2], y = b[1];
+      var ang = (Math.atan2(x, -y) + TAU) % TAU, age = ((a - ang) % TAU + TAU) % TAU / TAU;
+      cells.push({ x: x, y: y, r: b[2], glow: 1 - 0.45 * age });
+    }
+    return { a: a, turn: S.turn, cells: cells, snow: !!(wet && snow) };
+  };
+  ITEM.rainradar = function (c, x, y) {
+    var S = RRD, cy = y + S.cy, R = S.r;
+    c.fillStyle = 'rgba(0,0,0,0.12)'; rr(c, x - R - 3, cy - R - 3 + 2, 2 * R + 8, 2 * R + 8, 4);
+    c.fillStyle = S.frame; rr(c, x - R - 4, cy - R - 4, 2 * R + 8, 2 * R + 8, 4);
+    c.fillStyle = S.frameD; rr(c, x - R - 4, cy + R + 1, 2 * R + 8, 3, 1.5);
+    c.fillStyle = S.screen; pen(c, x, cy); c.arc(x, cy, R, 0, TAU); c.fill();
+    /* the coast down one side */
+    c.save(); pen(c, x, cy); c.arc(x, cy, R, 0, TAU); c.clip();
+    c.fillStyle = S.land; pen(c, x - R, cy - R); c.lineTo(x + 2, cy - R); c.quadraticCurveTo(x - 4, cy - 4, x + 3, cy + 2); c.quadraticCurveTo(x + 8, cy + 8, x + 4, cy + R); c.lineTo(x - R, cy + R); shut(c);
+    c.restore();
+    nib(c, S.ring, 0.6);
+    pen(c, x + R * 0.5, cy); c.arc(x, cy, R * 0.5, 0, TAU); c.stroke();
+    pen(c, x + R - 0.6, cy); c.arc(x, cy, R - 0.6, 0, TAU); c.stroke();
+    sline(c, x - R, cy, x + R, cy); sline(c, x, cy - R, x, cy + R);
+    c.fillStyle = S.home; circ(c, x, cy, 1.2);
+    /* a little knob and a light on the case */
+    c.fillStyle = '#9aa4ae'; circ(c, x + R + 1.5, cy + R + 1.5, 1);
+  };
+  A.rainRadarLive = function (c, x, y, t) {
+    var S = RRD, T = GG.Time || {}, s = A.rainRadarAt(t, !!(T.rain || T.snow), !!T.snow), cy = y + S.cy, R = S.r, k, j;
+    c.save(); pen(c, x, cy); c.arc(x, cy, R, 0, TAU); c.clip();
+    /* the showers, in rings from light at the edge to heavy in the middle */
+    var cols = s.snow ? S.snow : S.rain;
+    for (k = 0; k < s.cells.length; k++) {
+      var p = s.cells[k];
+      c.globalAlpha = p.glow;
+      for (j = 0; j < 3; j++) { c.fillStyle = cols[j]; circ(c, x + p.x, cy + p.y, p.r * (1 - j * 0.32)); }
+    }
+    c.globalAlpha = 1;
+    /* the beam, with a fading trail behind it */
+    var n = 8;
+    for (j = n; j >= 1; j--) {
+      var aa = s.a - S.trail * j / n;
+      c.fillStyle = 'rgba(138,240,168,' + (0.22 * (1 - j / (n + 1))).toFixed(3) + ')';
+      pen(c, x, cy); c.arc(x, cy, R, aa - Math.PI / 2, aa - Math.PI / 2 + S.trail / n); shut(c);
+    }
+    nib(c, S.beam, 1); c.lineCap = 'round';
+    sline(c, x, cy, x + Math.sin(s.a) * R, cy - Math.cos(s.a) * R);
+    c.restore();
+    c.fillStyle = S.home; circ(c, x, cy, 1.2);
+    c.fillStyle = (T.rain || T.snow) ? '#7af09a' : '#2a5a3a'; circ(c, x - R - 1.5, cy + R + 1.5, 0.9);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2769,6 +2841,7 @@
     if (id === 'marblerun') A.marbleRunLive(c, x, y, t || 0);
     if (id === 'balancescale') A.balanceScaleLive(c, x, y, t || 0);
     if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
+    if (id === 'rainradar' && !still) A.rainRadarLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

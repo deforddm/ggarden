@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.378 brought, as the game's What's new card said it at the time. From 1.378 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.379 brought, as the game's What's new card said it at the time. From 1.379 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.378.1: A rock tumbler for your home
+
+- In Decorate my home, under Things, there is a rock tumbler: a little barrel that turns round and round on its rollers, with rough stones, grit and water inside.
+- The stones tumble and rub together, and the grit wears their sharp edges away. Each week of the garden the grit is finer, coarse, then medium, then fine, then polish, and by the fourth week the stones come out round and shiny.
+- It is like the way a stream or a beach rounds pebbles, only much faster.
+
+## 1.378.0: Hematite, bauxite, malachite or cassiterite?
+
+- A new table, the hematite or bauxite board, stands west of the house, in the desert.
+- Each day three cards come up, like a mineral that helps make Mars look red, a rock that forms where warm rain falls or one so heavy that it collects in stream beds. Say which of four ores, the rocks and minerals that metals come from, it is about.
+- Then that one comes to life in one of four windows, from a red streak being drawn to heavy grains sinking in a stream. And there is a question about ores, each day.
 
 ## 1.377.1: A Newton’s cradle for your home
 

@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A rain radar screen for your home (v1.380.1)** - after the balloon or
+  radar board, a rain radar screen for the cottage wall, in Decorate my
+  home under Things (`rainradar`, 25 sparkles, for the wall, with a New
+  label): a round dark screen in a grey case, with the coast, rings for
+  distance and a gold dot for the cottage in the middle. Its beam goes
+  round once every 4 seconds, with a fading trail behind it; when it is
+  raining or snowing in the garden (`GG.Time.rain`, `GG.Time.snow`), three
+  showers drift slowly across the screen, light at their edges and heaviest
+  in their middles, pale for snow, brightest just after the beam has passed
+  over them, and a little light on the case is lit; when it is dry the
+  screen shows no rain (`GG.HomeArt.rainRadarAt(t, wet, snow)`). From the
+  Met Office on its rainfall radar (its radars make a set of scans round
+  about themselves, at different heights, every five minutes, and the
+  picture uses colours for how heavy the rain is). The case, the screen,
+  the coast and the rings are painted once (`ITEM.rainradar`); the beam and
+  the showers are drawn live (`GG.HomeArt.rainRadarLive`, from
+  `A.drawItem` and the room's `drawWallLive`). What's new keeps only the
+  names of 1.378.0 and 1.378.1 (their lines are in `HISTORY.md`). Test:
+  `tests26760/rainradar.js` (outside the repo).
 * **Balloon, radar, satellite or buoy? (v1.380)** - a balloon or radar
   board, four ways people watch the weather, `src/game/weatherwatch.js`
   (`GG.WeatherWatch`, on `GG.pickTable` with its usual answers and

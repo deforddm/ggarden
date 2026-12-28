@@ -271,7 +271,12 @@
       /* v1.379.1: after the force finders board, a Galileo thermometer
          whose glass bulbs sink one by one as the cottage warms and float up
          as it cools (drawn live: GG.HomeArt.galileoThermoLive) */
-      { id: 'galileothermo', name: 'Galileo thermometer', price: 25, fw: 22, fd: 10, ht: 66, fresh: 1 }
+      { id: 'galileothermo', name: 'Galileo thermometer', price: 25, fw: 22, fd: 10, ht: 66, fresh: 1 },
+      /* v1.380.1: after the balloon or radar board, a rain radar screen
+         for the wall, its beam going round and round, and the garden's rain
+         or snow drifting across it in colours for how heavy it is (drawn
+         live: GG.HomeArt.rainRadarLive) */
+      { id: 'rainradar', name: 'Rain radar screen', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

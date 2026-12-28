@@ -749,6 +749,7 @@
         if (items[i].id === 'eonclock') HA.eonClockLive(c, items[i].x, items[i].y, t);   // v1.364.1: its hand sweeps through the eons
         if (items[i].id === 'windchimes') HA.windChimesLive(c, items[i].x, items[i].y, t);   // v1.366.1: its tubes swing on their strings
         if (items[i].id === 'tideclock') HA.tideClockLive(c, items[i].x, items[i].y);   // v1.370.1: its hand and its sea follow the garden's tide
+        if (items[i].id === 'rainradar') HA.rainRadarLive(c, items[i].x, items[i].y, t);   // v1.380.1: its beam goes round, and shows the garden's rain
       }
     },
 

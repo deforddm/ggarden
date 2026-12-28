@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.380.0';
+  GG.VERSION = '1.380.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.380.1', title: 'A rain radar screen for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a rain radar screen for your wall: a round dark screen with the coast, rings for distance and a gold dot in the middle for your cottage.',
+        'Its beam goes round and round, as a real weather radar scans all the way round itself. When it is raining or snowing in your garden, the showers drift across the screen in colours that show how heavy they are.',
+        'When it is dry, the screen shows no rain at all, and its little light goes dim.'
+      ]
+    },
     {
       v: '1.380.0', title: 'Balloon, radar, satellite or buoy?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like someone who rolled balls down ramps, someone born on Christmas Day or someone who named the tiny boxes in cork cells. Say which of four people who found out how things move, float, fall and stretch it is about.',
         'Then that one comes to life in one of four windows, from a screw lifting water to a spring stretching. And there is a question about the force finders, each day.'
       ]
-    },
-    {
-      v: '1.378.1', title: 'A rock tumbler for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a rock tumbler: a little barrel that turns round and round on its rollers, with rough stones, grit and water inside.',
-        'The stones tumble and rub together, and the grit wears their sharp edges away. Each week of the garden the grit is finer, coarse, then medium, then fine, then polish, and by the fourth week the stones come out round and shiny.',
-        'It is like the way a stream or a beach rounds pebbles, only much faster.'
-      ]
-    },
-    {
-      v: '1.378.0', title: 'Hematite, bauxite, malachite or cassiterite?',
-      lines: [
-        'A new table, the hematite or bauxite board, stands west of the house, in the desert.',
-        'Each day three cards come up, like a mineral that helps make Mars look red, a rock that forms where warm rain falls or one so heavy that it collects in stream beds. Say which of four ores, the rocks and minerals that metals come from, it is about.',
-        'Then that one comes to life in one of four windows, from a red streak being drawn to heavy grains sinking in a stream. And there is a question about ores, each day.'
-      ]
     }
   ].concat([
+    '1.378.1 A rock tumbler for your home',
+    '1.378.0 Hematite, bauxite, malachite or cassiterite?',
     '1.377.1 A Newton’s cradle for your home',
     '1.377.0 Bronze, brass, steel or pewter?',
     '1.376.1 Iceland spar for your home',
