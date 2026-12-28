@@ -4801,6 +4801,28 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Sargasso, Mediterranean, Red or Black Sea? (v1.332)** - a four seas
+  board, `src/game/fourseas.js` (`GG.FourSeas`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `fourseas`, ids
+  `rm-`), at the 259th table slot, on the rules of all 14, north of the
+  house at 0,-2160 on the tundra, about 2,160 px away. Three
+  cards for each: the Sargasso Sea (no land at its edges, ocean currents
+  all round it; named after sargassum, a floating brown seaweed; young sea
+  turtles sheltering in it), the Mediterranean (the Strait of Gibraltar
+  its only link to the Atlantic; nearly dried up about six million years
+  ago, scientists think; its name from the Latin medius and terra), the
+  Red Sea (opened as Arabia split from Africa about 30 million years ago;
+  no rivers flowing in; up to 14 in every 100 kinds of its corals, fish
+  and molluscs found nowhere else) and the Black Sea (hardly any oxygen
+  from about 200 m down; a Greek trading ship of about 400 BC lying whole
+  more than 2 km down, told of in 2018; the Danube flowing in). The board
+  is four windows, one for each, and the card's one lights up in gold.
+  Eight questions, one a day, and fourteen facts in the notebook under
+  Rivers and oceans. Facts from NOAA's National Ocean Service, the Online
+  Etymology Dictionary, National Geographic, the Florida Museum of
+  Natural History, the University of Southampton and the International
+  Commission for the Protection of the Danube River. Test:
+  `tests24820/fourseas.js` (outside the repo).
 * **Your globe turns (v1.331.1)** - the globe for her cottage (`globe`,
   30 sparkles, since 1.20) now turns. `ITEM.globe` paints its stand, its
   brass ring and the sea once, and `GG.HomeArt.globeLive` (from

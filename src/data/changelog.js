@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.331.1';
+  GG.VERSION = '1.332.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.332.0', title: 'Sargasso, Mediterranean, Red or Black Sea?',
+      lines: [
+        'A new table, the four seas board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like seaweed floating far out in the ocean, a narrow way out to the Atlantic, a sea that no rivers flow into, or a ship 2,400 years old lying whole in the deep. Say whether each is about the Sargasso Sea, the Mediterranean, the Red Sea or the Black Sea.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.331.1', title: 'Your globe turns',
       lines: [
