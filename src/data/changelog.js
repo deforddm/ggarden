@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.382.0';
+  GG.VERSION = '1.382.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.382.1', title: 'A model canal lock for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a model canal lock for your cottage: a long glass tank on a wooden stand, with low water on one side, high water on the other and a lock between them with a gate at each end.',
+        'A little boat sails into the lock and the gate closes behind it. Water flows in from the high side and lifts the boat until it is level with the high water, then the gate ahead opens and out it sails. Then it comes back down the same way.',
+        'A real lock needs no pump to fill it: the water flows in from the higher side all by itself, and out to the lower side to bring a boat back down.'
+      ]
+    },
     {
       v: '1.382.0', title: 'Panama, Suez, Grand Canal or Corinth?',
       lines: [
@@ -57,24 +65,10 @@
         'Each day three cards come up, like light that travels as shorter waves, a sky that turns blue-grey on Mars or a cloud so thick that little light gets through. Say which of four colours of the sky it is about, and find out why it is that colour.',
         'Then that one comes to life in one of four windows, from blue light scattering to a cloud growing dark. And there is a question about the colours of the sky, each day.'
       ]
-    },
-    {
-      v: '1.380.1', title: 'A rain radar screen for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a rain radar screen for your wall: a round dark screen with the coast, rings for distance and a gold dot in the middle for your cottage.',
-        'Its beam goes round and round, as a real weather radar scans all the way round itself. When it is raining or snowing in your garden, the showers drift across the screen in colours that show how heavy they are.',
-        'When it is dry, the screen shows no rain at all, and its little light goes dim.'
-      ]
-    },
-    {
-      v: '1.380.0', title: 'Balloon, radar, satellite or buoy?',
-      lines: [
-        'A new table, the balloon or radar board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like something that climbs higher than most planes fly, something that spends nearly all its time listening or something that goes round the Earth from pole to pole. Say which of four ways people watch the weather it is about.',
-        'Then that one comes to life in one of four windows, from a balloon rising to a buoy on the waves. And there is a question about watching the weather, each day.'
-      ]
     }
   ].concat([
+    '1.380.1 A rain radar screen for your home',
+    '1.380.0 Balloon, radar, satellite or buoy?',
     '1.379.1 A Galileo thermometer for your home',
     '1.379.0 Archimedes, Galileo, Newton or Hooke?',
     '1.378.1 A rock tumbler for your home',

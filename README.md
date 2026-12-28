@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A model canal lock for your home (v1.382.1)** - after the famous
+  canals board, a model canal lock for the cottage, in Decorate my home
+  under Things (`canallock`, 25 sparkles, for the floor, with a New
+  label): a long glass tank on a wooden stand, seen from the side, with
+  low water on the left, high water on the right on a raised stone bed,
+  and a lock between them with a gate at each end. On a 24-second round
+  (`GG.HomeArt.canalLockAt(t)`), a little narrowboat sails into the lock
+  and the gate closes behind it; water flows in from the high side and
+  lifts it until it is level with the high water; the gate ahead opens and
+  it sails out; then it comes back into the lock, the gate behind it
+  closes, the water flows out to the low side and lowers it, and the gate
+  ahead opens to let it out again. The boat only passes an open gate, the
+  water in the lock only moves while both gates are shut, and the boat
+  always floats on the water under it. The model's gates slide down into
+  slots in its floor to open. From the Canal and River Trust on how a
+  canal lock works (a stretch of canal blocked off at each end by solid
+  gates; the gates close behind a boat, and when the water reaches the
+  level of the next part of the canal, the gates ahead open) and Parks
+  Canada on how locks work (boats are raised or lowered by filling or
+  emptying the lock chamber, the water entering by gravity). The stand,
+  the glass and the stone bed are painted once (`ITEM.canallock`); the
+  water, the gates and the boat are drawn live
+  (`GG.HomeArt.canalLockLive`, from `A.drawItem` and the room's
+  `drawEntry`). What's new keeps only the names of 1.380.0 and 1.380.1
+  (their lines are in `HISTORY.md`). Test: `tests26840/canallock.js`
+  (outside the repo).
+
 * **Panama, Suez, Grand Canal or Corinth? (v1.382)** - a board of four
   famous canals, `src/game/famouscanals.js` (`GG.FamousCanals`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

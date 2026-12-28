@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.380 brought, as the game's What's new card said it at the time. From 1.380 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.381 brought, as the game's What's new card said it at the time. From 1.381 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.380.1: A rain radar screen for your home
+
+- In Decorate my home, under Things, there is a rain radar screen for your wall: a round dark screen with the coast, rings for distance and a gold dot in the middle for your cottage.
+- Its beam goes round and round, as a real weather radar scans all the way round itself. When it is raining or snowing in your garden, the showers drift across the screen in colours that show how heavy they are.
+- When it is dry, the screen shows no rain at all, and its little light goes dim.
+
+## 1.380.0: Balloon, radar, satellite or buoy?
+
+- A new table, the balloon or radar board, stands west of the house, in the badlands.
+- Each day three cards come up, like something that climbs higher than most planes fly, something that spends nearly all its time listening or something that goes round the Earth from pole to pole. Say which of four ways people watch the weather it is about.
+- Then that one comes to life in one of four windows, from a balloon rising to a buoy on the waves. And there is a question about watching the weather, each day.
 
 ## 1.379.1: A Galileo thermometer for your home
 

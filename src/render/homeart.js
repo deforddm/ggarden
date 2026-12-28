@@ -2861,6 +2861,100 @@
     c.lineTo(ex + Math.cos(na) * 1.3, ey + Math.sin(na) * 1.3); c.lineTo(ex - Math.cos(na) * 1.3, ey - Math.sin(na) * 1.3); shut(c);
     c.fillStyle = S.pin; circ(c, x, cy, 1.3);
   };
+  /* v1.382.1: a model canal lock, after the famous canals board: a long
+     glass tank on a wooden stand, seen from the side, with low water on the
+     left, high water on the right (on a raised stone bed) and a lock
+     between them with a gate at each end. A little narrowboat sails into
+     the lock and the gate closes behind it; water flows in from the high
+     side and lifts it until it is level with the high water; the gate
+     ahead opens and out it sails. Then it comes back down the same way,
+     the water flowing out to the low side (the Canal and River Trust: a
+     lock is a stretch of canal blocked off at each end by solid gates; when
+     a boat enters, the gates close behind it, and when the water reaches
+     the level of the next part of the canal, the gates ahead open; Parks
+     Canada: boats are raised or lowered by filling or emptying the lock
+     chamber, the water entering by gravity). The model's gates slide down
+     into slots in its floor to open. The stand, the glass and the stone
+     bed are painted once (ITEM.canallock); the water, the gates and the
+     boat are drawn live (A.canalLockLive), on a 24-second round */
+  var CLK = { period: 24, w: 33, bed: -7, low: -15, high: -27, step: -19, top: -31, gx: 12, bx: 22,
+    wood: '#8a5f36', woodD: '#6a4526', glass: 'rgba(200,228,246,0.55)', stone: '#9a9488', stoneD: '#7a756b', water: '#4a8ad0', waterT: '#a8d0f0',
+    gate: '#7a4e28', hull: '#b8403a', cabin: '#2e7a4a', roof: '#f0e6c8' };
+  A.CANAL_LOCK = CLK;
+  /* at time t: how full the lock is (level, 0 low to 1 high), how open each
+     gate is (0 shut, 1 open), where the boat is (boat, from -22 on the low
+     side through 0 in the lock to 22 on the high side) and which way water
+     is flowing (fill, drain) */
+  A.canalLockAt = function (t) {
+    var S = CLK, P = S.period, tt = ((+t || 0) % P + P) % P, e = function (a, b) { var u = Math.max(0, Math.min(1, (tt - a) / (b - a))); return u * u * (3 - 2 * u); };
+    var r = { t: tt, level: 0, low: 1, high: 0, boat: -S.bx, fill: false, drain: false };
+    if (tt < 2.5) { r.boat = -S.bx + S.bx * e(0, 2.5); }
+    else if (tt < 3.3) { r.boat = 0; r.low = 1 - e(2.5, 3.3); }
+    else if (tt < 8.3) { r.boat = 0; r.low = 0; r.level = e(3.3, 8.3); r.fill = true; }
+    else if (tt < 9.1) { r.boat = 0; r.low = 0; r.level = 1; r.high = e(8.3, 9.1); }
+    else if (tt < 11.6) { r.low = 0; r.level = 1; r.high = 1; r.boat = S.bx * e(9.1, 11.6); }
+    else if (tt < 12.4) { r.low = 0; r.level = 1; r.high = 1; r.boat = S.bx; }
+    else if (tt < 14.9) { r.low = 0; r.level = 1; r.high = 1; r.boat = S.bx - S.bx * e(12.4, 14.9); }
+    else if (tt < 15.7) { r.low = 0; r.level = 1; r.boat = 0; r.high = 1 - e(14.9, 15.7); }
+    else if (tt < 20.7) { r.low = 0; r.high = 0; r.boat = 0; r.level = 1 - e(15.7, 20.7); r.drain = true; }
+    else if (tt < 21.5) { r.high = 0; r.boat = 0; r.low = e(20.7, 21.5); }
+    else { r.high = 0; r.boat = -S.bx * e(21.5, 24); }
+    /* the top of the water under the boat, from the stand's foot (negative is up) */
+    r.boatY = r.boat < -S.gx ? S.low : r.boat > S.gx ? S.high : S.low + (S.high - S.low) * r.level;
+    return r;
+  };
+  ITEM.canallock = function (c, x, y) {
+    var S = CLK, W = S.w;
+    shadow(c, x, y, W + 4, 4);
+    c.fillStyle = S.woodD; rr(c, x - W - 3, y + S.bed - 1, 2 * W + 6, 8, 2);
+    c.fillStyle = S.wood; rr(c, x - W - 3, y + S.bed - 1, 2 * W + 6, 5, 2);
+    c.fillStyle = S.glass; c.fillRect(x - W, y + S.top - 4, 2 * W, S.bed - S.top + 4);
+    /* the raised stone bed on the high side */
+    c.fillStyle = S.stone; c.fillRect(x + S.gx, y + S.step, W - S.gx, S.bed - S.step);
+    nib(c, S.stoneD, 0.6); sline(c, x + S.gx, y + S.step + 4, x + W, y + S.step + 4); sline(c, x + S.gx + 8, y + S.step, x + S.gx + 8, y + S.step + 4); sline(c, x + S.gx + 15, y + S.step + 4, x + S.gx + 15, y + S.bed);
+    /* the lock's walls: two slots in the floor for its gates */
+    c.fillStyle = S.stoneD; c.fillRect(x - S.gx - 2, y + S.bed - 1, 4, 1.5); c.fillRect(x + S.gx - 2, y + S.step - 1, 4, 1.5);
+    /* the glass's frame */
+    nib(c, 'rgba(255,255,255,0.8)', 0.8); c.strokeRect(x - W, y + S.top - 4, 2 * W, S.bed - S.top + 4);
+    c.fillStyle = S.woodD; c.fillRect(x - W - 1.5, y + S.top - 5, 3, S.bed - S.top + 5); c.fillRect(x + W - 1.5, y + S.top - 5, 3, S.bed - S.top + 5);
+  };
+  A.canalLockLive = function (c, x, y, t) {
+    var S = CLK, W = S.w, r = A.canalLockAt(t), tt = +t || 0, i;
+    var lv = y + S.low + (S.high - S.low) * r.level;
+    c.save(); c.beginPath(); c.rect(x - W, y + S.top - 4, 2 * W, S.bed - S.top + 4); c.clip();
+    /* the water: low on the left, the lock between, high on the right */
+    c.fillStyle = S.water;
+    c.fillRect(x - W, y + S.low, W - S.gx, S.bed - S.low);
+    c.fillRect(x - S.gx, lv, 2 * S.gx, y + S.bed - lv);
+    c.fillRect(x + S.gx, y + S.high, W - S.gx, S.step - S.high);
+    nib(c, S.waterT, 0.9);
+    sline(c, x - W, y + S.low, x - S.gx, y + S.low); sline(c, x - S.gx, lv, x + S.gx, lv); sline(c, x + S.gx, y + S.high, x + W, y + S.high);
+    /* water running in from the high side, or out to the low side */
+    if (r.fill || r.drain) {
+      c.fillStyle = 'rgba(255,255,255,0.85)';
+      for (i = 0; i < 5; i++) {
+        var u = ((tt * 1.6 + i / 5) % 1);
+        if (r.fill) circ(c, x + S.gx - 1 - u * 7, y + S.step + 2 + u * 3, 0.7);
+        else circ(c, x - S.gx - 1 - u * 7, y + S.bed - 3 + (i % 2) * 1.2, 0.7);
+      }
+    }
+    /* the gates, each sliding down into its slot to open */
+    c.fillStyle = S.gate;
+    var lt = y + S.top, lb = y + S.bed, lh = (lb - lt) * (1 - r.low);
+    if (lh > 0.3) { c.fillRect(x - S.gx - 1.5, lb - lh, 3, lh); }
+    var ht = y + S.top, hb = y + S.step, hh = (hb - ht) * (1 - r.high);
+    if (hh > 0.3) { c.fillRect(x + S.gx - 1.5, hb - hh, 3, hh); }
+    nib(c, '#4a2e14', 0.5);
+    if (lh > 3) for (i = lb - 3; i > lb - lh; i -= 4) sline(c, x - S.gx - 1.5, i, x - S.gx + 1.5, i);
+    if (hh > 3) for (i = hb - 3; i > hb - hh; i -= 4) sline(c, x + S.gx - 1.5, i, x + S.gx + 1.5, i);
+    /* the little narrowboat, floating on the water under it */
+    var bx = x + r.boat, by = y + r.boatY + 1;
+    c.fillStyle = S.hull; c.beginPath(); c.moveTo(bx - 8, by - 3); c.lineTo(bx + 8.5, by - 3); c.lineTo(bx + 7, by); c.lineTo(bx - 7, by); c.closePath(); c.fill();
+    c.fillStyle = S.cabin; c.fillRect(bx - 5, by - 6.5, 10, 3.5);
+    c.fillStyle = S.roof; c.fillRect(bx - 5.5, by - 7.2, 11, 0.9);
+    c.fillStyle = '#ffe08a'; for (i = 0; i < 3; i++) c.fillRect(bx - 3.6 + i * 3, by - 5.6, 1.4, 1.4);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2928,6 +3022,7 @@
     if (id === 'newtoncradle') A.newtonCradleLive(c, x, y, t || 0);
     if (id === 'rocktumbler') A.rockTumblerLive(c, x, y, t || 0);
     if (id === 'galileothermo') A.galileoThermoLive(c, x, y, t || 0);
+    if (id === 'canallock') A.canalLockLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

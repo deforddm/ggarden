@@ -281,7 +281,11 @@
          a ring of blue squares from white to the darkest blue, its needle
          pointing to the one that matches the garden's sky (drawn live:
          GG.HomeArt.cyanometerLive) */
-      { id: 'cyanometer', name: 'Cyanometer', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 }
+      { id: 'cyanometer', name: 'Cyanometer', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 },
+      /* v1.382.1: after the famous canals board, a model canal lock whose
+         little boat goes up through the lock as it fills, and back down as
+         it empties (drawn live: GG.HomeArt.canalLockLive) */
+      { id: 'canallock', name: 'Model canal lock', price: 25, fw: 72, fd: 16, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
