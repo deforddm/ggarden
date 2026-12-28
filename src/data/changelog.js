@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.339.1';
+  GG.VERSION = '1.340.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.340.0', title: 'Challenger, Trieste, Alvin or Argo?',
+      lines: [
+        'A new table, the ocean explorers board, stands west of the house, up in the mountains.',
+        'Each day three cards come up, like a voyage of 1,000 days, a dive to the deepest place in the ocean, a submarine with five little windows, or robots that drift deep under the sea. Say whether each is about HMS Challenger, Trieste, Alvin or the Argo floats.',
+        'Then that one lights up in gold in one of four windows, and comes to life.'
+      ]
+    },
     {
       v: '1.339.1', title: 'A sand timer for your home',
       lines: [

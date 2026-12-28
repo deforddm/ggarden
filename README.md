@@ -4896,6 +4896,26 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Challenger, Trieste, Alvin or Argo? (v1.340)** - an ocean explorers
+  board, `src/game/seaexplorers.js` (`GG.SeaExplorers`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `seaexplorers`, ids `wq-`), at the 267th table slot, on the rules of all
+  14, west of the house at -2280,-320 in the mountains, about 2,300 px
+  away. Three cards for each: HMS Challenger (a voyage of 1,000 days
+  and more than 68,000 nautical miles; 15 of its 17 guns taken out for
+  laboratories; a report of 50 volumes that took 23 years), Trieste (the
+  deepest place in the ocean on 23 January 1960; a hull holding 22,000
+  gallons of petrol; about 20 minutes at the bottom), Alvin (named after
+  Allyn Vine; a pilot, two scientists, five windows and two robot arms;
+  tubeworms by hot vents in 1977) and the Argo floats (10 days drifting
+  deep, then up to send by satellite; oil pumped into a bladder to rise;
+  about 4,000 of them from 28 countries). The board is four windows, one
+  for each, and the card's one lights up in gold and comes to life. Eight
+  questions, one a day, and thirteen facts in the notebook under Rivers
+  and oceans. Facts from NOAA Ocean Exploration, the Naval History and
+  Heritage Command, the Woods Hole Oceanographic Institution, NOAA AOML
+  and the Argo programme. Test: `tests25140/seaexplorers.js` (outside the
+  repo).
 * **A sand timer for her cottage (v1.339.1)** - after the sand colours
   board, Things in Decorate my home has a sand timer (`sandtimer`, 25
   sparkles, with a New label), its sand pink like Bermuda's. Only its
