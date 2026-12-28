@@ -4921,6 +4921,31 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Hiccup, yawn, shiver or goosebumps? (v1.374)** - a board of things
+  the body does by itself, `src/game/bodyactions.js` (`GG.BodyActions`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `bodyactions`, ids `uc-`), at the 301st table slot, on the rules
+  of all 14,
+  east of the house at 2920,-680 in the rainforest, about 3,000 px away.
+  Three cards for each of four: a hiccup (air rushes in and the throat
+  snaps shut with a hic; the diaphragm under the lungs pulls down harder
+  than usual; babies hiccup much more than grown-ups), a yawn (seeing,
+  hearing or reading about one can make you yawn; dogs catch them from
+  their owners; one idea is that yawning cools the brain), a shiver
+  (muscles tightening fast, over and over, to make heat; sensors all over
+  the body notice the cold; all mammals, and birds too) and goosebumps
+  (the medical name, from the Latin for skin and goose; a furry animal
+  fluffs up its fur to trap warm air; moving music can bring them on).
+  The board is four little windows, and the card's one lights up in gold
+  and comes to life: the diaphragm jumps down with a hic
+  (`GG.BodyActions.jump(t)`), a face yawns wide (`GG.BodyActions.mouth(t)`),
+  a child shakes in the snow (`GG.BodyActions.shake(t)`) and hairs stand
+  up on the skin (`GG.BodyActions.stand(t)`). Eight questions, one a day,
+  and thirteen facts in the notebook under Your body. Facts from
+  Scientific American and National Geographic on hiccups, Ask A Biologist
+  on yawning, The Conversation on shivering, and Harvard Health and the
+  Smithsonian's Human Origins Program on goosebumps. Test:
+  `tests26500/bodyactions.js` (outside the repo).
 * **Antlers to wear (v1.373.1)** - after the headgear board, a new
   accessory in My character, Antlers (`antlers` in `GG.LOOKS.ACCS`, after
   Cat ears): a band over the head, like the headband's, in the

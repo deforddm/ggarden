@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.373.1';
+  GG.VERSION = '1.374.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.374.0', title: 'Hiccup, yawn, shiver or goosebumps?',
+      lines: [
+        'A new table, the hiccup or yawn board, stands east of the house, in the rainforest.',
+        'Each day three cards come up, like a snap that makes a little sound, a dog catching one from its owner or a cat fluffing up its fur. Say which of four things your body does all by itself it is about.',
+        'Then that one comes to life in one of four windows, from a muscle jumping under the lungs to hairs standing up on the skin. And there is a question about what your body does by itself, each day.'
+      ]
+    },
     {
       v: '1.373.1', title: 'Antlers to wear',
       lines: [
