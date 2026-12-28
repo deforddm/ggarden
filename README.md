@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Resistor, capacitor, diode or transistor? (v1.371)** - a circuit parts
+  board, `src/game/circuitparts.js` (`GG.CircuitParts`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `circuitparts`, ids `qt-`), at the 298th table slot, on the rules of all
+  14, west of the house at -2920,280 in the desert, about 2,930 px away.
+  Three cards for each of four little parts found inside electronics: the
+  resistor (its coloured stripes a code for how strongly it holds back the
+  current; wired with an LED to keep its current small; measured in
+  ohms), the capacitor (two plates close together but kept apart; storing
+  energy for a camera's flash; the Leyden jar of the 1740s), the diode
+  (current through it one way only; its name from the Greek for two and
+  path, its ends the anode and the cathode; an LED is one) and the
+  transistor (a switch with no moving parts; the first working one made
+  at Bell Labs in 1947; billions on one chip). The board is four little
+  windows, and the card's one lights up in gold and comes to life: a
+  little current goes slowly through a resistor to an LED, charge piles
+  up on a capacitor's plates and goes all at once in a flash
+  (`GG.CircuitParts.charge(t)`), current goes through a diode one way and
+  is stopped the other, and a transistor switches a lamp on and off
+  (`GG.CircuitParts.switchedOn(t)`). Eight questions, one a day, and
+  thirteen facts in the notebook under Electricity. Facts from SparkFun
+  and Wikipedia. Test: `tests26380/circuitparts.js` (outside the repo).
 * **A tide clock for your home (v1.370.1)** - after the coast waters
   board, a tide clock in Decorate my home, under Things (`tideclock`, 25
   sparkles, for the wall): a round clock with one hand that goes round

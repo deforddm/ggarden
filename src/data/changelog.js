@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.370.1';
+  GG.VERSION = '1.371.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.371.0', title: 'Resistor, capacitor, diode or transistor?',
+      lines: [
+        'A new table, the circuit parts board, stands west of the house, in the desert.',
+        'Each day three cards come up, like coloured stripes, a camera’s flash or a chip that holds billions. Say which of four little parts inside electronics it is.',
+        'Then that one comes to life in one of four windows, from a capacitor storing up a flash to a transistor switching a lamp on and off. And there is a question about the circuit parts, each day.'
+      ]
+    },
     {
       v: '1.370.1', title: 'A tide clock for your home',
       lines: [
