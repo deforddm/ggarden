@@ -4896,6 +4896,24 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Base 2, base 10, base 12 or base 60? (v1.358)** - a number bases
+  board, `src/game/numberbases.js` (`GG.NumberBases`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `numberbases`, ids `qc-`), at the 285th table slot, on the rules of all
+  14, north-east of the house at 1640,-2160 out on the tundra, about
+  2,710 px away.
+  Three cards for each of four bases people count in: base 2 (only 0 and
+  1; how computers keep numbers, each digit a bit; 2 written 10), base 10
+  (perhaps from counting on our fingers; the digits 0 to 9; a digit worth
+  more by where it stands), base 12 (a dozen and a gross; counting the
+  finger joints with the thumb; shared by 2, 3, 4 and 6) and base 60
+  (seconds and minutes; degrees and minutes on a map; the smallest number
+  that 1 to 6 all go into). The board is four little windows, and the
+  card's one comes to life in gold (four lights count in binary, dots
+  count to ten, a thumb counts twelve joints, a second hand goes round).
+  Eight questions, one a day, and nine facts in the notebook under
+  Numbers and data. Facts from Scientific American and Wikipedia. Test:
+  `tests25860/numberbases.js` (outside the repo).
 * **A world winds map for your home (v1.357.1)** - after the world winds
   board, a world winds map to hang on the cottage wall, in Decorate my
   home, under Things (`windmap`, 25 sparkles): a framed picture of the

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.357.1';
+  GG.VERSION = '1.358.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.358.0', title: 'Base 2, base 10, base 12 or base 60?',
+      lines: [
+        'A new table, the number bases board, stands north-east of the house, out on the tundra.',
+        'Each day three cards come up, like the way computers keep their numbers, counting on your fingers, counting to 12 with your thumb, or the 60 seconds in a minute. Say whether each is about counting in base 2, base 10, base 12 or base 60.',
+        'Then that one comes to life in one of four windows. And there is a question about counting in bases, each day.'
+      ]
+    },
     {
       v: '1.357.1', title: 'A world winds map for your home',
       lines: [
