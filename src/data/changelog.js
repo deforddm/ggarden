@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.345.0';
+  GG.VERSION = '1.345.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.345.1', title: 'Sweet dreams',
+      lines: [
+        'When you sleep the night through in your bed at home, you dream of one of the bugs you have caught, in a dream bubble over your pillow.',
+        'And when you wake up, the good morning note says what you dreamt of.'
+      ]
+    },
     {
       v: '1.345.0', title: 'Stage 1, stage 2, deep sleep or REM?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a glider with no engine, a plane taking on fuel and bags, a rocket climbing straight up, or the air pushing back. Say whether each is about lift, weight, thrust or drag.',
         'Then that force’s arrow grows on a little plane in one of four windows. And there is a question about flying, each day.'
       ]
-    },
-    {
-      v: '1.343.1', title: 'Lightning at your window',
-      lines: [
-        'When there is a thunderstorm and you are in your cottage, the lightning flashes in the window, and then you hear the thunder.',
-        'Count the seconds between them to tell how far away the storm is.'
-      ]
-    },
-    {
-      v: '1.343.0', title: 'King, gentoo, chinstrap or macaroni?',
-      lines: [
-        'A new table, the penguin board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like a chick in a woolly brown coat, a nest of pebbles, a thin black band from ear to ear, or orange, tufty eyebrows. Say whether each is a king, a gentoo, a chinstrap or a macaroni penguin.',
-        'Then that penguin waddles and flaps in one of four windows. And there is a question about penguins, each day.'
-      ]
     }
   ].concat([
+    '1.343.1 Lightning at your window',
+    '1.343.0 King, gentoo, chinstrap or macaroni?',
     '1.342.1 The weather at your window',
     '1.342.0 Drumlin, esker, kettle or erratic?',
     '1.341.1 Thunder and lightning',

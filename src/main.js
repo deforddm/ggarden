@@ -976,6 +976,7 @@
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.336.1: while she sleeps she stays in bed */
     if (nap > 0) { stepNap(dt); GG.Input.actionPressed = false; GG.Input.x = GG.Input.y = 0; GG.Input.mag = 0; }
+    stepDreamNote();   // v1.345.1
     /* v1.20: if she has just put something solid down where she stands,
        step her out onto clear floor */
     if (H.blocked(P.x, P.y, P.rad)) { var fr = H.freeNear(P.x, P.y, P.rad); P.x = fr.x; P.y = fr.y; }
@@ -1064,7 +1065,21 @@
      a night's sleep, and she is told how many hours she slept. A nap after
      midnight wakes her at seven the same day; it used to skip a whole day
      (the clock had already turned the day over at midnight). */
-  var NAP_LEN = 2.6, nap = 0, napWoke = false, napNight = false, napHours = 0, napAt = null;
+  /* v1.345.1: sweet dreams. On a night's sleep (not a nap: dreams come
+     mostly in REM sleep, about 90 minutes after falling asleep), once she
+     has caught a bug or two she dreams of one of them: while the room is
+     dark a dream bubble rises over her pillow with the bug in it, the
+     night lasts a little longer so it can be seen, and the good morning
+     note says what she dreamt of. The first time, a note says that most
+     dreams come in REM sleep. */
+  var NAP_LEN = 2.6, DREAM_LEN = 4.2, napLen = NAP_LEN, napDream = null, dreamNote = false;
+  var nap = 0, napWoke = false, napNight = false, napHours = 0, napAt = null;
+  function pickDream() {
+    var c = (GG.Save.data && GG.Save.data.caught) || {}, ids = Object.keys(c).filter(function (k) { return c[k] && GG.BUG_BY_ID[k]; });
+    if (!ids.length) return null;
+    return GG.BUG_BY_ID[ids[Math.min(ids.length - 1, Math.floor(Math.random() * ids.length))]];
+  }
+  function dreamWords(def) { return (/^[aeiou]/i.test(def.name) ? 'an ' : 'a ') + def.name; }
   function sleep(spot) {
     if (nap > 0) return;
     var m = GG.Time.minutes, left = 7 * 60 - m;
@@ -1072,7 +1087,9 @@
     napNight = m >= 19 * 60 || m < 5 * 60;
     napHours = Math.max(1, Math.round(left / 60));
     napAt = spot ? { x: spot.x, y: spot.y } : { x: GG.Player.x, y: GG.Player.y };
-    nap = NAP_LEN; napWoke = false;
+    napDream = napNight ? pickDream() : null;
+    napLen = napDream ? DREAM_LEN : NAP_LEN;
+    nap = napLen; napWoke = false;
     GG.Input.clearTarget();
     GG.Sfx.night();
   }
@@ -1086,18 +1103,32 @@
   }
   function stepNap(dt) {
     nap -= dt;
-    if (!napWoke && nap <= NAP_LEN / 2) { napWoke = true; wakeUp(); }
+    if (!napWoke && nap <= napLen / 2) { napWoke = true; wakeUp(); }
     if (nap <= 0) {
       nap = 0;
-      GG.UI.toast(napNight ? 'You slept the night through, ' + napHours + ' hours. Good morning! It is day ' + GG.Time.day + '.'
-        : 'You had a lovely nap. It is day ' + GG.Time.day + '!', 2600);
+      GG.UI.toast(napNight ? 'You slept the night through, ' + napHours + ' hours' + (napDream ? ', and dreamt of ' + dreamWords(napDream) : '') + '. Good morning! It is day ' + GG.Time.day + '.'
+        : 'You had a lovely nap. It is day ' + GG.Time.day + '!', napDream ? 3600 : 2600);
+      if (napDream && !GG.Save.data.seenDream) dreamNote = true;
     }
+  }
+  /* the first dream's note waits until the good morning note has been read */
+  function stepDreamNote() {
+    if (!dreamNote || nap > 0 || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+    dreamNote = false;
+    GG.Save.data.seenDream = true; GG.Save.save();
+    GG.UI.toast('Sweet dreams! Most dreams come in REM sleep, when your eyes dart about behind your closed eyelids. It first comes about 90 minutes after you fall asleep.', 7000);
   }
   /* how dark the room is (0 to 1) as she falls asleep and wakes */
   function napDark() {
     if (nap <= 0) return 0;
-    var p = 1 - nap / NAP_LEN;
-    return p < 0.35 ? p / 0.35 : (p < 0.65 ? 1 : (1 - p) / 0.35);
+    var p = 1 - nap / napLen, f = napDream ? 0.25 : 0.35;
+    return p < f ? p / f : (p < 1 - f ? 1 : (1 - p) / f);
+  }
+  /* how much of the dream bubble shows (0 to 1): only while the room is dark */
+  function dreamShow() {
+    if (nap <= 0 || !napDream) return 0;
+    var p = 1 - nap / napLen;
+    return Math.max(0, Math.min(1, (p - 0.27) / 0.1, (0.73 - p) / 0.1));
   }
   /* while she sleeps she is in her bed: her head on the pillow and the
      quilt up to her chin, in her own skin and hair colours */
@@ -1123,7 +1154,7 @@
     if (a <= 0) return;
     c.fillStyle = 'rgba(8,10,34,' + (a * 0.8).toFixed(3) + ')';
     c.fillRect(0, 0, GG.view.w, GG.view.h);
-    var p = 1 - nap / NAP_LEN, calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var p = 1 - nap / napLen, calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var B = GG.House.BED, bx = (B.x0 + B.x1) / 2 + 20 - cam.x, by = B.y0 - 4 - cam.y;
     c.save();
     c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -1135,6 +1166,25 @@
       c.fillText('z', bx + i * 14 + Math.sin(u * 6 + i) * 3, by - i * 18 - u * 26);
     }
     c.restore();
+    drawDream(c, cam, calm);
+  }
+  /* the dream: a soft bubble over her pillow with the bug in it, drifting a little */
+  function drawDream(c, cam, calm) {
+    var d = dreamShow();
+    if (d <= 0) return;
+    var B = GG.House.BED, px = (B.x0 + B.x1) / 2 - cam.x, py = B.y0 + 13 - cam.y;
+    var bob = calm ? 0 : Math.sin(performance.now() / 600) * 3;
+    var x = px - 46, y = py - 62 + bob;
+    c.save();
+    c.globalAlpha = d;
+    c.fillStyle = 'rgba(255,255,255,0.92)';
+    c.beginPath(); c.ellipse(x, y, 40, 31, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(px - 16, py - 26, 6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(px - 8, py - 14, 3.5, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(160,170,230,0.9)'; c.lineWidth = 2;
+    c.beginPath(); c.ellipse(x, y, 40, 31, 0, 0, Math.PI * 2); c.stroke();
+    c.restore();
+    GG.BugArt.draw(c, napDream, x, y, Math.min(1.9, 1.9 / Math.max(0.6, napDream.size || 1)), -Math.PI / 2, calm ? 1.2 : performance.now() / 1000, { alpha: d });
   }
 
   /* ---------- the lava tube ---------- */

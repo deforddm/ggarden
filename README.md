@@ -4896,6 +4896,21 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Sweet dreams (v1.345.1)** - after the sleep stages board, on a night's
+  sleep in her bed (not a nap: dreams come mostly in REM sleep, about 90
+  minutes after falling asleep), once she has caught a bug she dreams of
+  one of them, picked at random from `Save.data.caught`: while the room is
+  dark a dream bubble rises over her pillow with that bug in it
+  (`GG.BugArt`, drifting a little, still for less motion), the night lasts
+  4.2 s rather than 2.6 s so it can be seen, and the good morning note says
+  what she dreamt of. The first time, once that note has been read, a note
+  says that most dreams come in REM sleep, when your eyes dart about behind
+  your closed eyelids, and that it first comes about 90 minutes after you
+  fall asleep (`Save.data.seenDream`). A night before she has caught
+  anything, and every nap, stays as 1.336.1 made it. The frost note now
+  waits for any note still up. What's new keeps only the names of 1.343.0
+  and 1.343.1 (their lines are in `HISTORY.md`). Test:
+  `tests25360/dreams.js` (outside the repo).
 * **Stage 1, stage 2, deep sleep or REM? (v1.345)** - a sleep stages board,
   `src/game/sleepstages.js` (`GG.SleepStages`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `sleepstages`, ids

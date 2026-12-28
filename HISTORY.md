@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.343 brought, as the game's What's new card said it at the time. From 1.343 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.344 brought, as the game's What's new card said it at the time. From 1.344 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.343.1: Lightning at your window
+
+- When there is a thunderstorm and you are in your cottage, the lightning flashes in the window, and then you hear the thunder.
+- Count the seconds between them to tell how far away the storm is.
+
+## 1.343.0: King, gentoo, chinstrap or macaroni?
+
+- A new table, the penguin board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like a chick in a woolly brown coat, a nest of pebbles, a thin black band from ear to ear, or orange, tufty eyebrows. Say whether each is a king, a gentoo, a chinstrap or a macaroni penguin.
+- Then that penguin waddles and flaps in one of four windows. And there is a question about penguins, each day.
 
 ## 1.342.1: The weather at your window
 

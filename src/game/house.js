@@ -670,6 +670,7 @@
       if (asleep || this.frostAt() < 0.5) { this._frostLook = 0; return; }
       this._frostLook += dt || 0;
       if (this._frostLook < this.FROST_LOOK) return;
+      if (GG.UI.toastBusy && GG.UI.toastBusy()) return;   // v1.345.1: not over another note (the first dream's)
       S.data.seenWindowFrost = true; S.save();
       GG.UI.toast('Frost on the window! On a cold night, water vapour in the air turns straight into ice on the glass, in patterns that branch like tiny trees.', 7000);
     },
