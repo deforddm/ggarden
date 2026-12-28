@@ -4909,6 +4909,18 @@ checks something happens.
   (`GG.HomeArt.settleJarLive`, from `settleJarAt(t)`). What's new keeps
   only the names of 1.357.0 and 1.357.1 (their lines are in
   `HISTORY.md`). Test: `tests25920/settlejar.js` (outside the repo).
+* **A model spine for your home (v1.360.1)** - after the spine board, a
+  model spine on a stand in Decorate my home, under Things (`spinemodel`,
+  25 sparkles), seen from the front, its parts in four colours as on the
+  board: the seven neck bones blue, the twelve of the middle back green,
+  the five of the lower back orange and the sacrum red, with the tailbone
+  under it and the hip bones either side. It bends gently from side to
+  side once every 6 seconds, each bone leaning a little more than the one
+  below it, the sacrum held still. Its shadow, stand, hips and sacrum are
+  painted once (`ITEM.spinemodel`); the bones above are drawn live
+  (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
+  only the names of 1.358.0 and 1.358.1 (their lines are in
+  `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
 * **Cervical, thoracic, lumbar or sacral? (v1.360)** - a spine board,
   `src/game/spineparts.js` (`GG.SpineParts`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `spineparts`, ids

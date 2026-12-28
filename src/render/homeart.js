@@ -1721,6 +1721,50 @@
     rect(c, '#8aa8b8', -W - 0.6, -H - 3.2, W * 2 + 1.2, 1);
     c.restore();
   };
+  /* v1.360.1: a model spine, after the spine board: a little model of the
+     spine seen from the front, on a stand, its parts in four colours: the
+     seven neck bones blue, the twelve of the middle back green, the five of
+     the lower back orange and the sacrum red, with the tailbone under it.
+     It bends gently from side to side, once every 6 seconds, each bone a
+     little more than the one below it, the sacrum held still on its stand.
+     Only its shadow, stand, hips and sacrum are painted once
+     (ITEM.spinemodel); the rest of the spine is drawn live
+     (A.spineModelLive) */
+  var SPM = { cycle: 6, bend: 0.012, base: -9, parts: [['cer', 7, 1.25, 4.2, '#5a9ae8'], ['tho', 12, 1.4, 5.2, '#5ab86a'], ['lum', 5, 1.9, 6.6, '#f0a040']], sacrum: '#e8584a' };
+  A.SPINE_MODEL = SPM;
+  /* how far it leans, from -1 to 1 */
+  A.spineModelAt = function (t) { return Math.sin(Math.max(0, t || 0) * TAU / SPM.cycle); };
+  ITEM.spinemodel = function (c, x, y) {
+    shadow(c, x, y, 10, 2.6);
+    rect(c, '#8a5a30', x - 9, y - 4, 18, 4);
+    rect(c, '#a8703e', x - 9, y - 5, 18, 1.4);
+    rect(c, '#7a7e86', x - 0.7, y - 9, 1.4, 5);
+    /* the hip bones either side of the sacrum, and the sacrum and tailbone,
+       which do not move */
+    var cy = y + SPM.base;
+    c.fillStyle = '#ece2c8';
+    pen(c, x - 3, cy - 5.5); c.quadraticCurveTo(x - 10, cy - 8.5, x - 9.5, cy - 4); c.quadraticCurveTo(x - 8, cy - 0.5, x - 3.5, cy - 0.5); shut(c);
+    pen(c, x + 3, cy - 5.5); c.quadraticCurveTo(x + 10, cy - 8.5, x + 9.5, cy - 4); c.quadraticCurveTo(x + 8, cy - 0.5, x + 3.5, cy - 0.5); shut(c);
+    c.fillStyle = SPM.sacrum; pen(c, x - 3.6, cy - 6); c.lineTo(x + 3.6, cy - 6); c.lineTo(x + 1, cy); c.lineTo(x - 1, cy); shut(c);
+    c.fillStyle = '#c8483a'; circ(c, x, cy + 0.9, 0.8);
+  };
+  A.spineModelLive = function (c, x, y, t) {
+    var lean = A.spineModelAt(t), cx = x, cy = y + SPM.base, a = 0, i, j, P = SPM.parts;
+    var px = cx, py = cy - 6;
+    for (i = P.length - 1; i >= 0; i--) {
+      for (j = 0; j < P[i][1]; j++) {
+        a += SPM.bend * lean;
+        var h = P[i][2], w = P[i][3] * (i === 2 ? 1 - j * 0.03 : i === 1 ? 1 - j * 0.012 : 1 - j * 0.02);
+        var nx = px + Math.sin(a) * h, ny = py - Math.cos(a) * h;
+        c.save(); c.translate((px + nx) / 2, (py + ny) / 2); c.rotate(a);
+        c.fillStyle = P[i][4]; rr(c, -w / 2, -h / 2 + 0.15, w, h - 0.3, Math.min(0.7, h / 3));
+        c.fillRect(-w / 2 - 1.1, -h * 0.15, w + 2.2, h * 0.38);
+        c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-w / 2 + 0.5, -h / 2 + 0.3, w * 0.35, 0.45);
+        c.restore();
+        px = nx; py = ny;
+      }
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1768,6 +1812,7 @@
     if (id === 'windmap' && !still) A.windMapLive(c, x, y, t || 0);
     if (id === 'binclock') A.binClockLive(c, x, y);
     if (id === 'settlejar') A.settleJarLive(c, x, y, t || 0);
+    if (id === 'spinemodel') A.spineModelLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

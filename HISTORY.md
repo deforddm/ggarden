@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.358 brought, as the game's What's new card said it at the time. From 1.358 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.359 brought, as the game's What's new card said it at the time. From 1.359 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.358.1: A binary clock for your home
+
+- In Decorate my home, under Things, there is a binary clock.
+- Its top row of lights shows the hour in your garden and its bottom row the minutes, counted in base 2. Each light is worth twice the one on its right, so add up the lit ones.
+
+## 1.358.0: Base 2, base 10, base 12 or base 60?
+
+- A new table, the number bases board, stands north-east of the house, out on the tundra.
+- Each day three cards come up, like the way computers keep their numbers, counting on your fingers, counting to 12 with your thumb, or the 60 seconds in a minute. Say whether each is about counting in base 2, base 10, base 12 or base 60.
+- Then that one comes to life in one of four windows. And there is a question about counting in bases, each day.
 
 ## 1.357.1: A world winds map for your home
 

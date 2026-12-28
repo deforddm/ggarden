@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.360.0';
+  GG.VERSION = '1.360.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.360.1', title: 'A model spine for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a model spine on a stand.',
+        'Its seven neck bones are blue, the twelve in the middle of the back green, the five in the lower back orange and the sacrum red, and it bends gently from side to side.'
+      ]
+    },
     {
       v: '1.360.0', title: 'Cervical, thoracic, lumbar or sacral?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like boulders rolled along in a flood, pebbles that hop along the bed, a river turned brown with mud, or rock that dissolves out of sight. Say whether each is carried by traction, saltation, suspension or solution.',
         'Then that one comes to life in one of four windows. And there is a question about how rivers carry things, each day.'
       ]
-    },
-    {
-      v: '1.358.1', title: 'A binary clock for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a binary clock.',
-        'Its top row of lights shows the hour in your garden and its bottom row the minutes, counted in base 2. Each light is worth twice the one on its right, so add up the lit ones.'
-      ]
-    },
-    {
-      v: '1.358.0', title: 'Base 2, base 10, base 12 or base 60?',
-      lines: [
-        'A new table, the number bases board, stands north-east of the house, out on the tundra.',
-        'Each day three cards come up, like the way computers keep their numbers, counting on your fingers, counting to 12 with your thumb, or the 60 seconds in a minute. Say whether each is about counting in base 2, base 10, base 12 or base 60.',
-        'Then that one comes to life in one of four windows. And there is a question about counting in bases, each day.'
-      ]
     }
   ].concat([
+    '1.358.1 A binary clock for your home',
+    '1.358.0 Base 2, base 10, base 12 or base 60?',
     '1.357.1 A world winds map for your home',
     '1.357.0 Trades, westerlies, polar easterlies or jets?',
     '1.356.1 A cam toy for your home',

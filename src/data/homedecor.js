@@ -192,7 +192,11 @@
          water, sand, silt and clay that turns itself over every so often
          and settles again, the sand first, the silt next and the clay
          last (drawn live: GG.HomeArt.settleJarLive) */
-      { id: 'settlejar', name: 'Settling jar', price: 25, fw: 22, fd: 10, ht: 38, fresh: 1 }
+      { id: 'settlejar', name: 'Settling jar', price: 25, fw: 22, fd: 10, ht: 38, fresh: 1 },
+      /* v1.360.1: after the spine board, a model spine on a stand, its
+         parts in four colours, bending gently from side to side (drawn
+         live: GG.HomeArt.spineModelLive) */
+      { id: 'spinemodel', name: 'Model spine', price: 25, fw: 20, fd: 12, ht: 50, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
