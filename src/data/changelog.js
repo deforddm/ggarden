@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.341.1';
+  GG.VERSION = '1.342.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.342.0', title: 'Drumlin, esker, kettle or erratic?',
+      lines: [
+        'A new table, the ice age board, stands north-east of the house, in the taiga forest.',
+        'Each day three cards come up, like a hill shaped like an upside-down teaspoon, a ridge left by a river under the ice, Walden Pond, or a boulder the size of a minivan. Say whether each is a drumlin, an esker, a kettle or an erratic.',
+        'Then the ice on the board melts back to show it. And there is a question about what the ice left behind, each day.'
+      ]
+    },
     {
       v: '1.341.1', title: 'Thunder and lightning',
       lines: [

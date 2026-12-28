@@ -4896,6 +4896,27 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Drumlin, esker, kettle or erratic? (v1.342)** - an ice age board,
+  `src/game/iceage.js` (`GG.IceAge`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `iceage`, ids `qw-`), at
+  the 269th table slot, on the rules of all 14, north-east of the
+  house at 1760,-1560 in the taiga, about 2,350 px away. Three cards for
+  each of four things the great ice sheets left behind when they melted:
+  the drumlin (an oblong hill like an upside-down teaspoon; Boston
+  Harbor's partly drowned drumlin field, one of three in the world; its
+  long side pointing the way the ice moved), the esker (sand and gravel
+  laid down by meltwater in a tunnel under the ice; up to 100 miles long
+  in Maine; climbing hillsides and through gaps), the kettle (a hollow
+  where a buried block of ice melted; Walden Pond, where Thoreau lived
+  from 1845 to 1847; perhaps 100 to 200 years to melt) and the erratic
+  (Bubble Rock in Acadia National Park, the size of a minivan; its granite
+  from about 30 miles away; Daggett Rock, about 8,000 tons). The board is
+  four windows, one for each, and in the card's one the ice melts back
+  to show it. Eight questions, one a day, and twelve facts in the
+  notebook under Landscapes. Facts from the US National Park Service
+  (Boston Harbor Islands and Acadia), the Maine Geological Survey and the
+  US Geological Survey (Walden Pond). Test: `tests25220/iceage.js`
+  (outside the repo).
 * **Thunder and lightning (v1.341.1)** - after the lightning board, some
   showers are thunderstorms (`GG.Thunder`, `src/game/thunder.js`): the first
   shower after this version is one, and after that about two in five are.
