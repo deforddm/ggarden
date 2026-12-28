@@ -4896,6 +4896,27 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Playa, alluvial fan, inselberg or arroyo? (v1.354)** - a drylands board,
+  `src/game/desertforms.js` (`GG.DesertForms`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `desertforms`, ids
+  `zy-`), at the 281st table slot, on the rules of all 14,
+  north-west of the house at -1520,-2120 out on the tundra, about 2,610 px
+  away.
+  Three cards for each of four shapes of the land in deserts: a playa (one
+  of the flattest landforms; the sailing stones of the Racetrack, pushed by
+  thin ice and a light wind; space shuttles landing on Rogers Lake), an
+  alluvial fan (sand and stones spread where a mountain stream reaches flat
+  land; fans joined into a bajada; one in Gale Crater on Mars, built by
+  about 24 channels), an inselberg (German for island mountain; hard rock
+  left standing as the land round it wore away; Uluru) and an arroyo (dry
+  most of the time; filling fast after heavy rain; also called a wash or a
+  wadi). The board is four little windows, and the card's one comes to
+  life in gold (a stone slides and leaves its trail, a stream spreads over
+  the fan, the sun crosses the sky over the hill, rain fills the channel and
+  it dries again). Eight questions, one a day, and ten facts in the
+  notebook under Landscapes. Facts from the National Park Service, the US
+  Geological Survey, NASA's Jet Propulsion Laboratory, Merriam-Webster and
+  IUGS Geoheritage. Test: `tests25700/desertforms.js` (outside the repo).
 * **A wind turbine by the gate (v1.353.1)** - after the power board, a
   little wind turbine on a pole outside the garden fence, just right of the
   gate (`World.turbine`, type `windturbine`, at the house +118,+122, solid,

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.353.1';
+  GG.VERSION = '1.354.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.354.0', title: 'Playa, alluvial fan, inselberg or arroyo?',
+      lines: [
+        'A new table, the drylands board, stands north-west of the house, out on the tundra.',
+        'Each day three cards come up, like rocks that slide across the ground pushed by ice and wind, a fan of sand in a crater on Mars, a rock called an island mountain, or a stream bed that is dry most days. Say whether each is about a playa, an alluvial fan, an inselberg or an arroyo.',
+        'Then that one comes to life in one of four windows. And there is a question about desert shapes, each day.'
+      ]
+    },
     {
       v: '1.353.1', title: 'A wind turbine by the gate',
       lines: [
