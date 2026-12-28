@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.351 brought, as the game's What's new card said it at the time. From 1.351 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.352 brought, as the game's What's new card said it at the time. From 1.352 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.351.1: Cat ears to wear
+
+- In My character, there are cat ears to wear now, on a band in any colour you like, pink inside.
+
+## 1.351.0: Lion, tiger, cheetah or clouded leopard?
+
+- A new table, the wild cats board, stands west of the house, in the desert.
+- Each day three cards come up, like a roar heard 5 miles away, the biggest cat of all, a runner faster than any other, or a cat that climbs down trees headfirst. Say whether each is about a lion, a tiger, a cheetah or a clouded leopard.
+- Then that one comes to life in one of four windows. And there is a question about wild cats, each day.
 
 ## 1.350.1: A reed raft on the pond
 

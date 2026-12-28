@@ -1083,6 +1083,11 @@
          GG.Sundial) */
       this.sundial = { type: 'sundial', x: HOUSE.x - 45, y: HOUSE.y + 120, r: 20, seed: 0.5, solid: true, rad: 11 };
       self.props.push(this.sundial); self._addSolid(this.sundial);
+      /* (v1.353.1) and, after the power board, a little wind turbine on a
+         pole outside the fence, right of the gate, set down the same way;
+         its blades turn live (GG.WindTurbine, GG.FX.turbineA) */
+      this.turbine = { type: 'windturbine', x: HOUSE.x + 118, y: HOUSE.y + 122, r: 24, seed: 0.5, solid: true, rad: 6 };
+      self.props.push(this.turbine); self._addSolid(this.turbine);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });

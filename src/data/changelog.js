@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.353.0';
+  GG.VERSION = '1.353.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.353.1', title: 'A wind turbine by the gate',
+      lines: [
+        'Outside the garden fence, just right of the gate, a little wind turbine turns in the wind, faster as it gusts and faster still in a storm.',
+        'Stand by it to find out how it makes electricity.'
+      ]
+    },
     {
       v: '1.353.0', title: 'Hydro, wind, solar or geothermal?',
       lines: [
@@ -55,22 +62,10 @@
         'Each day three cards come up, like tiny round grains found in no rock made on Earth, a stone from Mars, a criss-cross pattern in metal, or green crystals set in silver. Say whether each is about a chondrite, an achondrite, an iron meteorite or a stony-iron.',
         'Then that one comes to life in one of four windows. And there is a question about meteorites, each day.'
       ]
-    },
-    {
-      v: '1.351.1', title: 'Cat ears to wear',
-      lines: [
-        'In My character, there are cat ears to wear now, on a band in any colour you like, pink inside.'
-      ]
-    },
-    {
-      v: '1.351.0', title: 'Lion, tiger, cheetah or clouded leopard?',
-      lines: [
-        'A new table, the wild cats board, stands west of the house, in the desert.',
-        'Each day three cards come up, like a roar heard 5 miles away, the biggest cat of all, a runner faster than any other, or a cat that climbs down trees headfirst. Say whether each is about a lion, a tiger, a cheetah or a clouded leopard.',
-        'Then that one comes to life in one of four windows. And there is a question about wild cats, each day.'
-      ]
     }
   ].concat([
+    '1.351.1 Cat ears to wear',
+    '1.351.0 Lion, tiger, cheetah or clouded leopard?',
     '1.350.1 A reed raft on the pond',
     '1.350.0 Baikal, Superior, Titicaca or Victoria?',
     '1.349.1 A counting frame for your home',

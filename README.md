@@ -4896,6 +4896,18 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A wind turbine by the gate (v1.353.1)** - after the power board, a
+  little wind turbine on a pole outside the garden fence, just right of the
+  gate (`World.turbine`, type `windturbine`, at the house +118,+122, solid,
+  set down without rolling the dice, so nothing else on the map moves). Its
+  three blades, seen from the front, turn live (`P.windturbine` in
+  `propart.js`, turned to `GG.FX.turbineA`): `GG.WindTurbine.spin(t, wet)`
+  gives about 0.2 to 0.7 turns a second as the wind gusts, 1.7 times that
+  in rain or snow; still for less motion. The first time she stands within
+  110 px of it by day, for 1.5 s, a note says how it makes electricity
+  (`Save.data.seenTurbine`). What's new keeps only the names of 1.351.0 and
+  1.351.1 (their lines are in `HISTORY.md`). Test:
+  `tests25680/windturbine.js` (outside the repo).
 * **Hydro, wind, solar or geothermal? (v1.353)** - a power board,
   `src/game/powersources.js` (`GG.PowerSources`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `powersources`, ids

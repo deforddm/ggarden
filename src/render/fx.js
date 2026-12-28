@@ -107,6 +107,19 @@
       return { x: P.cx + Math.cos(a) * P.rx * RAFT_R, y: P.cy + Math.sin(a) * P.ry * RAFT_R, dir: calm ? 1 : (Math.sin(a) > 0 ? -1 : 1), bob: calm ? 0 : Math.sin(t * 1.7) * 1.2 };
     }
   };
+  /* v1.353.1: and, after the power board, a little wind turbine outside
+     the fence: its three blades turn, faster and slower as the wind gusts,
+     and faster in rain and snow, when the wind blows harder; still for less
+     motion. The first time she stands by it, by day, a note says how it
+     makes electricity */
+  var TURBINE_NEAR = 110, TURBINE_TELL = 1.5;
+  GG.WindTurbine = {
+    /* how fast the blades turn t seconds in, in turns a second */
+    spin: function (t, wet) {
+      var s = 0.42 + 0.18 * Math.sin(t * 0.11) + 0.09 * Math.sin(t * 0.31 + 1);
+      return wet ? s * 1.7 : s;
+    }
+  };
   GG.Sundial = {
     /* the shadow at hour h (0-24, a fraction): a, its angle clockwise from
        north (up the screen), in radians; alpha, how dark it is (0-1) */
@@ -179,6 +192,9 @@
     breeze: [],        // v1.346.1: the wisps of the breeze drifting across now: { x, y, dx, dy, life, max, ph }
     dialT: 0,          // v1.348.1: time spent by the sundial while it has a shadow
     raftT: 0,          // v1.350.1: how far round the pond the reed raft has drifted, in seconds
+    turbineA: 0,       // v1.353.1: the wind turbine's blades, in turns (0-1)
+    turbineT: 0,       // and how long she has stood by it, by day
+    _turbineClock: 0,
     raftSeen: 0,       // and how long she has been looking at it, by day
     breezeT: 0, _breezeDir: null, _breezeCheck: 0,
     /* which way is inland from where she is, as a unit [x, y], when she is on
@@ -223,6 +239,19 @@
       if (this.raftSeen >= RAFT_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
         S.data.seenReedRaft = true; S.save();
         GG.UI.toast('A little raft of reeds is drifting on the pond, like the ones the Uros people make from totora reeds on Lake Titicaca.', 6000);
+      }
+    },
+    turbineUpdate: function (dt, night, wet) {
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      this._turbineClock += dt;
+      if (!calm) this.turbineA = (this.turbineA + GG.WindTurbine.spin(this._turbineClock, wet) * dt) % 1;
+      var W = GG.World, P = GG.Player, D = W && W.turbine, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenTurbine) return;
+      if (night || Math.hypot(P.x - D.x, P.y - D.y) > TURBINE_NEAR) { this.turbineT = 0; return; }
+      this.turbineT += dt;
+      if (this.turbineT >= TURBINE_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenTurbine = true; S.save();
+        GG.UI.toast('A little wind turbine! The moving air gives its blades lift, like a plane\u2019s wing, and as they turn they spin a generator that makes electricity.', 6400);
       }
     },
     /* the raft: two bundles of reeds with turned-up ends, tied with bands */
@@ -556,6 +585,7 @@
       this.breezeUpdate(dt, cam, vw, vh, night, rain || snowy);   // v1.346.1
       this.sundialUpdate(dt, rain || snowy);   // v1.348.1
       this.raftUpdate(dt, cam, vw, vh, night);   // v1.350.1
+      this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -784,7 +814,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0;
     }
   };
 })(window.GG = window.GG || {});

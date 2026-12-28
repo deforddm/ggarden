@@ -788,6 +788,26 @@
     c.beginPath(); c.moveTo(x - 1.6, cy + ry * 0.1); c.lineTo(x + 1.6, cy + ry * 0.1); c.lineTo(x + 1.6, cy - ry * 0.75); c.lineTo(x, cy - ry * 0.75 - r * 0.55); c.lineTo(x - 1.6, cy - ry * 0.75); c.closePath(); c.fill();
   };
 
+  /* v1.353.1: the little wind turbine outside the fence: a slim pole on a
+     base, and at its top a hub with three long blades, seen from the front,
+     turned to GG.FX.turbineA */
+  P.windturbine = function (c, x, y, r) {
+    shadow(c, x, y, r * 0.35, r * 0.12);
+    var top = y - r * 3.1, L = r * 1.05, a0 = (GG.FX ? GG.FX.turbineA : 0) * Math.PI * 2, k;
+    c.fillStyle = '#9aa0aa'; c.fillRect(x - r * 0.28, y - r * 0.12, r * 0.56, r * 0.12);
+    c.fillStyle = '#e8ecf0'; c.beginPath(); c.moveTo(x - r * 0.11, y - r * 0.1); c.lineTo(x - r * 0.06, top); c.lineTo(x + r * 0.06, top); c.lineTo(x + r * 0.11, y - r * 0.1); c.closePath(); c.fill();
+    nib(c, 'rgba(70,80,100,0.75)', 1); c.stroke();
+    c.fillStyle = 'rgba(60,70,90,0.18)'; c.beginPath(); c.moveTo(x + r * 0.01, y - r * 0.1); c.lineTo(x + r * 0.01, top); c.lineTo(x + r * 0.06, top); c.lineTo(x + r * 0.11, y - r * 0.1); c.closePath(); c.fill();
+    c.fillStyle = '#8a909a'; ell(c, x, top, r * 0.22, r * 0.18); c.fillStyle = '#c8ccd4'; ell(c, x, top, r * 0.18, r * 0.14);
+    for (k = 0; k < 3; k++) {
+      var b = a0 + k * Math.PI * 2 / 3 - Math.PI / 2, cb = Math.cos(b), sb = Math.sin(b), w = r * 0.09;
+      c.fillStyle = '#f6f8fa';
+      c.beginPath(); c.moveTo(x - sb * w, top + cb * w); c.lineTo(x + cb * L, top + sb * L); c.lineTo(x + sb * w * 1.6, top - cb * w * 1.6); c.closePath(); c.fill();
+      nib(c, 'rgba(70,80,100,0.9)', 1.1); c.stroke();
+    }
+    c.fillStyle = '#9aa0aa'; ell(c, x, top, r * 0.1, r * 0.1);
+  };
+
   P.beehive = function (c, x, y, r, t, seed) {
     shadow(c, x, y, r * 0.7);
     c.fillStyle = '#d9a648';
