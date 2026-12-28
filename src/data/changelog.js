@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.333.1';
+  GG.VERSION = '1.334.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.334.0', title: 'Hottest, coldest, wettest or windiest?',
+      lines: [
+        'A new table, the weather records board, stands north-west of the house, in the mountains.',
+        'Each day three cards come up, like air at 56.7 °C in Death Valley, a station high on the ice of Antarctica, bridges grown from the roots of trees, or a gust of wind at 408 km/h. Say whether each is about the hottest, the coldest, the wettest or the windiest weather.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.333.1', title: 'A lava lamp for your home',
       lines: [

@@ -4801,6 +4801,28 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Hottest, coldest, wettest or windiest? (v1.334)** - a weather records
+  board, `src/game/weatherrecords.js` (`GG.WeatherRecords`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `weatherrecords`, ids `jq-`), at the 261st table slot, on the
+  rules of all 14, north-west of the house at -1640,-1480 in the mountains,
+  about 2,210 px away. Three cards for each: the hottest (56.7 C at
+  Furnace Creek in Death Valley on 10 July 1913; the ground at 201 F in
+  1972; 154 days in a row at 100 F or more in 2001), the coldest (-89.2 C
+  at Vostok on 21 July 1983; Vostok 3,420 m up in the polar winter's dark;
+  satellites finding hollows at -98 C), the wettest (Mawsynram's 11,872 mm
+  in an average year; the Khasi living root bridges near Cherrapunji;
+  1,825 mm in 24 hours at Foc-Foc in 1966) and the windiest (a 408 km/h
+  gust on Barrow Island in 1996; Mount Washington's 372 km/h in 1934, the
+  record for almost 62 years; Mawson's 97 mph for six hours at Cape
+  Denison in 1913). The board is four windows, one for each, and the
+  card's one lights up in gold. Eight questions, one a day, and fourteen
+  facts in the notebook under Weather and ice, the records dated 2025.
+  Nothing about harm the weather did. Facts from the World Meteorological
+  Organization's World Weather and Climate Extremes Archive, the US
+  National Park Service, the American Geophysical Union, UNESCO, NOAA's
+  National Weather Service Heritage pages and the Australian Antarctic
+  Division. Test: `tests24900/weatherrecords.js` (outside the repo).
 * **A lava lamp (v1.333.1)** - a new thing for her cottage in
   `GG.HOME_DECOR.item`: `lavalamp`, Lava lamp, 30 sparkles, standing on
   the floor (fw 18, fd 10, ht 42), marked `glow` so that it glows at
