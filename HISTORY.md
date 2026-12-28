@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.355 brought, as the game's What's new card said it at the time. From 1.355 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.356 brought, as the game's What's new card said it at the time. From 1.356 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.355.1: Frogs that call at dusk
+
+- In the evening and at night, the frogs in your garden call.
+- Every few seconds a frog’s pale throat pouch puffs out and goes down again, just as a real frog’s vocal sac does.
+
+## 1.355.0: Rubbing, syrinx, vocal sac or drumming?
+
+- A new table, the animal calls board, stands north-east of the house, out on the tundra.
+- Each day three cards come up, like a cricket running one wing over the other, a bird singing two notes at once, a frog’s deep boink, or a woodpecker tapping 26 times a second. Say whether each sound comes from rubbing, a syrinx, a vocal sac or drumming.
+- Then that one comes to life in one of four windows. And there is a question about animal calls, each day.
 
 ## 1.354.1: A cactus for your home
 

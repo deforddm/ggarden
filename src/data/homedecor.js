@@ -178,7 +178,11 @@
          round, and a cam inside lifts a wooden bird up and down (its box
          painted once; the cam, the rod, the bird and the handle drawn live:
          GG.HomeArt.camToyLive) */
-      { id: 'camtoy', name: 'Wooden cam toy', price: 30, fw: 38, fd: 14, ht: 40, fresh: 1 }
+      { id: 'camtoy', name: 'Wooden cam toy', price: 30, fw: 38, fd: 14, ht: 40, fresh: 1 },
+      /* v1.357.1: after the world winds board, a framed map of the Earth's
+         wind belts for the wall, with little arrows blowing along them (the
+         map painted once; the arrows drawn live: GG.HomeArt.windMapLive) */
+      { id: 'windmap', name: 'World winds map', price: 25, wall: 1, fw: 44, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

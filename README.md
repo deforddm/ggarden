@@ -4896,6 +4896,17 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A world winds map for your home (v1.357.1)** - after the world winds
+  board, a world winds map to hang on the cottage wall, in Decorate my
+  home, under Things (`windmap`, 25 sparkles): a framed picture of the
+  Earth with its latitude lines at 30 and 60 degrees, painted once
+  (`ITEM.windmap`). Little gold arrows drawn live (`GG.HomeArt.windMapLive`,
+  from `windMapAt(t, dir)`) blow along three belts in both halves of the
+  world, each crossing the Earth once every 4 seconds: west at 15 degrees
+  (the trade winds), east at 45 (the westerlies) and west at 66 (the polar
+  easterlies). What's new keeps only the names of 1.355.0 and 1.355.1
+  (their lines are in `HISTORY.md`). Test: `tests25840/windmap.js`
+  (outside the repo).
 * **Trades, westerlies, polar easterlies or jets? (v1.357)** - a world
   winds board, `src/game/globalwinds.js` (`GG.GlobalWinds`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

@@ -440,7 +440,7 @@
       if (items) {
         for (i = 0; i < items.length; i++) {
           var wd = GG.HOME_DECOR.byId.item[items[i].id];
-          if (wd && wd.wall) HA.drawItem(c, items[i].id, items[i].x, items[i].y, 0, wd);
+          if (wd && wd.wall) HA.drawItem(c, items[i].id, items[i].x, items[i].y, 0, wd, true);   // v1.357.1: still, without what moves
         }
       }
 
@@ -731,8 +731,16 @@
       c.save();
       c.translate(-cam.x, -cam.y);
       this.drawWindowWeather(c, t);   // v1.342.1
+      this.drawWallLive(c, t);   // v1.357.1
       this.drawFire(c, t);
       c.restore();
+    },
+
+    /* v1.357.1: the parts of things on the wall that move (the world winds
+       map's arrows), drawn every frame over the room's still picture */
+    drawWallLive: function (c, t) {
+      var items = this.items(), HA = GG.HomeArt;
+      for (var i = 0; i < items.length; i++) if (items[i].id === 'windmap') HA.windMapLive(c, items[i].x, items[i].y, t);
     },
 
     /* the paint pots and the things on the floor, for main.js's y-sorted pass */
@@ -778,6 +786,7 @@
       var night = GG.Time.isDark(), items = this.items(), i;
       this.drawStatic(c, st, night, items);
       this.drawWindowWeather(c, 1.234);
+      this.drawWallLive(c, 1.234);
       this.drawFire(c, 1.234);
       var list = [{ y: STAND.y, id: '_decorate', x: STAND.x }];
       for (i = 0; i < items.length; i++) {

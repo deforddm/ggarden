@@ -1588,6 +1588,50 @@
     c.fillStyle = '#8a5a30'; circ(c, hx, cy, 1.6);
     c.fillStyle = '#d84a3a'; circ(c, kx, ky, 1.9);
   };
+  /* v1.357.1: a world winds map, after the world winds board: a framed
+     picture of the Earth with its wind belts, painted once
+     (ITEM.windmap); little arrows drawn live (A.windMapLive) blow along
+     each belt, west near the equator (the trade winds), east across the
+     middle (the westerlies) and west again near the poles (the polar
+     easterlies), the same in both halves of the world, each going right
+     across the Earth once every 4 seconds */
+  var WM = { r: 15, cy: -20, cycle: 4, belts: [[15, -1], [45, 1], [66, -1]] };
+  A.WIND_MAP = WM;
+  /* where an arrow is along its belt: 0 at the belt's west end, 1 at its
+     east end; dir -1 blows west, 1 east */
+  A.windMapAt = function (t, dir) {
+    var f = (Math.max(0, t || 0) % WM.cycle) / WM.cycle;
+    return dir > 0 ? f : 1 - f;
+  };
+  ITEM.windmap = function (c, x, y) {
+    rect(c, 'rgba(0,0,0,0.12)', x - 20, y - 38, 44, 40);
+    rect(c, '#8a5f36', x - 22, y - 40, 44, 40);
+    rect(c, '#0e1c34', x - 19, y - 37, 38, 34);
+    var cy = y + WM.cy, r = WM.r;
+    c.save(); c.beginPath(); c.arc(x, cy, r, 0, TAU); c.clip();
+    rect(c, '#3a7ac8', x - r, cy - r, r * 2, r * 2);
+    c.fillStyle = '#6aa85a'; ell(c, x - 6, cy - 5, 4.5, 3.4); ell(c, x - 4, cy + 6, 2.4, 4.4); ell(c, x + 6, cy - 4, 5, 3); ell(c, x + 5, cy + 4, 2.6, 3.8);
+    rect(c, '#eef6fc', x - r, cy - r, r * 2, 2.4); rect(c, '#eef6fc', x - r, cy + r - 2.4, r * 2, 2.4);
+    nib(c, 'rgba(255,255,255,0.5)', 0.6);
+    [0, 30, 60].forEach(function (lat) { var dy = Math.sin(lat * Math.PI / 180) * r; sline(c, x - r, cy - dy, x + r, cy - dy); if (lat) sline(c, x - r, cy + dy, x + r, cy + dy); });
+    c.restore();
+    nib(c, 'rgba(255,255,255,0.6)', 0.8); c.beginPath(); c.arc(x, cy, r, 0, TAU); c.stroke();
+  };
+  A.windMapLive = function (c, x, y, t) {
+    var cy = y + WM.cy, r = WM.r, i, s;
+    for (i = 0; i < WM.belts.length; i++) {
+      var lat = WM.belts[i][0], dir = WM.belts[i][1], dy = Math.sin(lat * Math.PI / 180) * r, half = Math.sqrt(Math.max(0, r * r - dy * dy)) - 1.5;
+      var f = A.windMapAt(t, dir), ax = x - half + f * half * 2, fade = Math.min(1, Math.min(f, 1 - f) * 6);
+      if (fade <= 0) continue;
+      c.globalAlpha = fade;
+      for (s = -1; s <= 1; s += 2) {
+        var ay = cy - s * dy;
+        nib(c, '#ffd84a', 1); sline(c, ax - dir * 3, ay, ax + dir * 1.5, ay);
+        c.fillStyle = '#ffd84a'; pen(c, ax + dir * 3, ay); c.lineTo(ax + dir * 0.6, ay - 1.6); c.lineTo(ax + dir * 0.6, ay + 1.6); shut(c);
+      }
+      c.globalAlpha = 1;
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1614,7 +1658,7 @@
     c.fillStyle = '#ff5a6e'; circ(c, x + 17.3, y - 17.6, 1.6);
   };
 
-  A.drawItem = function (c, id, x, y, t, def) {
+  A.drawItem = function (c, id, x, y, t, def, still) {
     var f = ITEM[id]; if (!f) return;
     f(c, x, y, t || 0, def || GG.HOME_DECOR.byId.item[id]);
     if (id === 'fishbowl') A.fishInBowl(c, x, y, t || 0);
@@ -1632,6 +1676,7 @@
     if (id === 'meteorite') A.meteoriteLive(c, x, y, t || 0);
     if (id === 'cactus') A.cactusLive(c, x, y);
     if (id === 'camtoy') A.camToyLive(c, x, y, t || 0);
+    if (id === 'windmap' && !still) A.windMapLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

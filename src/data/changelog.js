@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.357.0';
+  GG.VERSION = '1.357.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.357.1', title: 'A world winds map for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a world winds map to hang on your wall.',
+        'Little arrows blow along it: the trade winds near the equator and the polar easterlies near the poles blow west, and the westerlies in between blow east.'
+      ]
+    },
     {
       v: '1.357.0', title: 'Trades, westerlies, polar easterlies or jets?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a train on a straight track, a bicycle wheel, a playground swing or the handle of a bicycle pump. Say whether each one moves in linear, rotary, oscillating or reciprocating motion.',
         'Then that one comes to life in one of four windows. And there is a question about motion, each day.'
       ]
-    },
-    {
-      v: '1.355.1', title: 'Frogs that call at dusk',
-      lines: [
-        'In the evening and at night, the frogs in your garden call.',
-        'Every few seconds a frog’s pale throat pouch puffs out and goes down again, just as a real frog’s vocal sac does.'
-      ]
-    },
-    {
-      v: '1.355.0', title: 'Rubbing, syrinx, vocal sac or drumming?',
-      lines: [
-        'A new table, the animal calls board, stands north-east of the house, out on the tundra.',
-        'Each day three cards come up, like a cricket running one wing over the other, a bird singing two notes at once, a frog’s deep boink, or a woodpecker tapping 26 times a second. Say whether each sound comes from rubbing, a syrinx, a vocal sac or drumming.',
-        'Then that one comes to life in one of four windows. And there is a question about animal calls, each day.'
-      ]
     }
   ].concat([
+    '1.355.1 Frogs that call at dusk',
+    '1.355.0 Rubbing, syrinx, vocal sac or drumming?',
     '1.354.1 A cactus for your home',
     '1.354.0 Playa, alluvial fan, inselberg or arroyo?',
     '1.353.1 A wind turbine by the gate',
