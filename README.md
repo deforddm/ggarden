@@ -4921,6 +4921,18 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A rocking camel for your home (v1.365.1)** - after the camel cousins
+  board, a wooden rocking camel in Decorate my home, under Things
+  (`rockcamel`, 30 sparkles): a toy Bactrian camel, with its two humps and
+  a red blanket between them, on two curved rockers that gently rock it to
+  and fro, once every 2.4 seconds. The rockers are an arc of a circle with a
+  radius of 42 px, and they roll along the floor as they rock, as
+  real ones do, so their lowest point always touches it
+  (`GG.HomeArt.rockCamelAt(t)`). Only its shadow is painted once
+  (`ITEM.rockcamel`); the camel and its rockers are drawn live
+  (`GG.HomeArt.rockCamelLive`). What's new keeps only the names of 1.363.0
+  and 1.363.1 (their lines are in `HISTORY.md`). Test:
+  `tests26160/rockcamel.js` (outside the repo).
 * **Dromedary, Bactrian, llama or alpaca? (v1.365)** - a camel cousins
   board, `src/game/camelids.js` (`GG.Camelids`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `camelids`,

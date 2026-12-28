@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.363 brought, as the game's What's new card said it at the time. From 1.363 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.364 brought, as the game's What's new card said it at the time. From 1.364 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.363.1: A mountain height chart for your home
+
+- In Decorate my home, under Things, there is a mountain height chart to hang on the wall.
+- It shows Kilimanjaro, Aconcagua, Elbrus and Kosciuszko side by side, all drawn to the same scale, and a little red flag climbs to the top of each in turn.
+
+## 1.363.0: Kilimanjaro, Aconcagua, Elbrus or Kosciuszko?
+
+- A new table, the high peaks board, stands west of the house, in the desert.
+- Each day three cards come up, like three volcanic peaks in Tanzania, the highest mountain outside Asia, a car driven to the top, or a chair lift most of the way up. Say which of four of the highest mountains of the continents it is.
+- Then that one comes to life in one of four windows. And there is a question about the highest mountains, each day.
 
 ## 1.362.1: A toy train set for your home
 

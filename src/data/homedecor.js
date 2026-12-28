@@ -215,7 +215,11 @@
          wall, its face split into the four eons as big as the time each
          lasted, with a hand that sweeps through them all every 24 seconds
          (its hand drawn live: GG.HomeArt.eonClockLive) */
-      { id: 'eonclock', name: 'Earth history clock', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 }
+      { id: 'eonclock', name: 'Earth history clock', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 },
+      /* v1.365.1: after the camel cousins board, a wooden rocking camel, a
+         two-humped toy camel on curved rockers that gently rocks to and
+         fro (drawn live: GG.HomeArt.rockCamelLive) */
+      { id: 'rockcamel', name: 'Rocking camel', price: 30, fw: 50, fd: 14, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

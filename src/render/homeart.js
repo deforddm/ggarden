@@ -1968,6 +1968,44 @@
     nib(c, '#282232', 1.3); c.lineCap = 'round'; sline(c, x, cy, x + Math.cos(h.a) * (EOC.r - 2), cy + Math.sin(h.a) * (EOC.r - 2));
     c.fillStyle = '#282232'; pen(c, x, cy); c.arc(x, cy, 1.6, 0, Math.PI * 2); c.fill();
   };
+  /* v1.365.1: a rocking camel, after the camel cousins board: a wooden
+     toy Bactrian camel, with its two humps and a red blanket between them,
+     standing on two curved rockers that gently rock it to and fro, once
+     every 2.4 seconds. The rockers roll on the floor as they rock, as real
+     ones do, so their lowest point always touches it. Only its shadow is
+     painted once (ITEM.rockcamel); the camel and its rockers are drawn
+     live (A.rockCamelLive) */
+  var RKC = { R: 42, amp: 0.16, period: 2.4, half: 20, body: '#c8955a', wood: '#8a5f36', blanket: '#d8443a' };
+  A.ROCK_CAMEL = RKC;
+  /* how far it is tipped at time t (forwards is plus), and how far the
+     rockers have rolled along the floor */
+  A.rockCamelAt = function (t) {
+    var a = RKC.amp * Math.sin(Math.max(0, +t || 0) / RKC.period * Math.PI * 2);
+    return { a: a, roll: -RKC.R * a };
+  };
+  ITEM.rockcamel = function (c, x, y) {
+    shadow(c, x, y, 20, 4);
+  };
+  A.rockCamelLive = function (c, x, y, t) {
+    var r = A.rockCamelAt(t), R = RKC.R, h = RKC.half;
+    c.save(); c.translate(x + r.roll, y - R); c.rotate(r.a); c.translate(0, R);
+    /* the rockers: an arc of the circle the toy rolls on, with its two legs
+       pairs standing on it */
+    var a0 = Math.asin(h / R);
+    nib(c, RKC.wood, 2.6); c.lineCap = 'round';
+    pen(c, -h, -R + Math.sqrt(R * R - h * h) - 0.0); c.arc(0, -R, R, Math.PI / 2 + a0, Math.PI / 2 - a0, true); c.stroke();
+    nib(c, RKC.wood, 2.2);
+    sline(c, -11, -2.4, -9, -16); sline(c, 11, -2.4, 9, -16);
+    /* the camel */
+    c.fillStyle = RKC.body; ell(c, 0, -19, 15, 6);
+    ell(c, -6, -25, 5, 6); ell(c, 6, -25, 5, 6);
+    c.fillStyle = RKC.blanket; c.fillRect(-2.5, -26, 5, 8);
+    nib(c, RKC.body, 4); pen(c, 12, -21); c.quadraticCurveTo(19, -20, 19, -31); c.stroke();
+    c.fillStyle = RKC.body; ell(c, 22, -33, 5, 3, 0.15);
+    c.fillStyle = '#1a1a1a'; ell(c, 23, -34.5, 0.9, 0.9);
+    nib(c, RKC.body, 1.4); sline(c, -15, -19, -18, -12);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2020,6 +2058,7 @@
     if (id === 'trainset') A.trainSetLive(c, x, y, t || 0);
     if (id === 'peakchart' && !still) A.peakChartLive(c, x, y, t || 0);
     if (id === 'eonclock' && !still) A.eonClockLive(c, x, y, t || 0);
+    if (id === 'rockcamel') A.rockCamelLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;
