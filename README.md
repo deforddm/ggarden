@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Spirals, hexagons, branches or stripes? (v1.361)** - a nature
+  patterns board, `src/game/naturepatterns.js` (`GG.NaturePatterns`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `naturepatterns`, ids `qg-`), at the 288th table slot, on the
+  rules of all 14, north-west of the house at -1680,-2200 on the tundra,
+  about 2,770 px away.
+  Three cards for each of four patterns nature makes: spirals (snail
+  shells, most coiling to the right; a hurricane's rain bands; the Milky
+  Way's arms), hexagons (six-sided snowflakes; bees' wax comb; the jet
+  stream round Saturn's north pole), branches (lightning reaching down;
+  the air tubes in the lungs; streams joining like a tree's roots) and
+  stripes (each zebra's own pattern; ripples in the sand; the rock layers
+  of the Grand Canyon). The board is four little windows, and the card's
+  one comes to life in gold (a spiral of stars turns, hexagons fill in,
+  a branch splits and splits, ripples drift). Eight questions, one a day,
+  and eleven facts in the notebook under Shapes and measures. Facts from
+  NOAA, PBS NOVA, NASA, the University of Nottingham, the National
+  Weather Service, NHLBI, Ohio University, the Smithsonian and the
+  National Park Service. Test: `tests25980/naturepatterns.js` (outside
+  the repo).
 * **Cervical, thoracic, lumbar or sacral? (v1.360)** - a spine board,
   `src/game/spineparts.js` (`GG.SpineParts`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `spineparts`, ids
