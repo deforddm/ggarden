@@ -2378,6 +2378,67 @@
     nib(c, G.rim, 0.5); c.beginPath(); c.arc(cx + s.wheel.x, cy + s.wheel.y, s.wheel.r, 0, TAU); c.stroke();
     c.fillStyle = P.col; circ(c, cx + s.pen.x, cy + s.pen.y, 1);
   };
+  /* v1.374.1: model lungs, after the hiccup or yawn board: a clear bottle
+     on a little stand, like the model in Science Buddies' lung model
+     activity. The bottle is the ribcage; inside it a forked tube, the
+     windpipe, holds two balloons, the lungs; and a rubber sheet stretched
+     over the bottle's open bottom is the diaphragm. When the sheet is
+     pulled down there is more room inside the bottle, the air in it is at
+     a lower pressure, and air comes in down the tube and fills the
+     balloons; when the sheet goes back up, the air is pushed out again.
+     It breathes 15 times a minute, one breath every 4 seconds, inside the
+     12 to 20 breaths a minute that the American Lung Association gives
+     for a grown-up at rest. The stand, the bottle and the tube are
+     painted once (ITEM.lungmodel); the balloons and the sheet are drawn
+     live (A.lungModelLive) */
+  var LGM = { perMinute: 15, low: 12, high: 20, top: -44, neck: -40, base: -10, half: 11,
+    lung: '#f08a9a', lungD: '#c8607a', sheet: '#e8c04a', sheetD: '#b88a20', glass: 'rgba(200,226,246,0.38)', rim: '#8ab0cc', tube: '#d8dce4' };
+  LGM.cycle = 60 / LGM.perMinute;
+  A.LUNG_MODEL = LGM;
+  /* at time t: pull, how far the sheet is pulled down (0 at rest to 1 at
+     its lowest); fill, how full the balloons are (0 to 1); inhale, true
+     while air goes in */
+  A.lungModelAt = function (t) {
+    var L = LGM, tt = Math.max(0, +t || 0) % L.cycle, ph = tt / L.cycle, pull = (1 - Math.cos(2 * Math.PI * ph)) / 2;
+    return { pull: pull, fill: pull, inhale: ph < 0.5, cycle: L.cycle };
+  };
+  /* the size of one balloon when the balloons are fill full */
+  A.lungModelBalloon = function (fill) { return { rx: 2.8 + 1.4 * fill, ry: 4.2 + 3.2 * fill }; };
+  ITEM.lungmodel = function (c, x, y) {
+    var L = LGM, b = y + L.base, h = L.half;
+    shadow(c, x, y, 16, 3.2);
+    /* the stand: a wooden foot and two legs that hold the bottle up, so
+       its sheet can be pulled down below it */
+    rect(c, '#a8733e', x - 15, y - 3, 30, 3);
+    rect(c, '#c48a4a', x - 15, y - 3, 30, 1);
+    rect(c, '#8a5a2e', x - 14, b - 6, 3, y - 3 - b + 6); rect(c, '#8a5a2e', x + 11, b - 6, 3, y - 3 - b + 6);
+    /* the clear bottle: the ribcage */
+    c.fillStyle = L.glass;
+    c.beginPath(); c.moveTo(x - h, b - 2); c.lineTo(x - h, y - 34); c.quadraticCurveTo(x - h, y + L.neck, x - 3, y + L.neck); c.lineTo(x + 3, y + L.neck); c.quadraticCurveTo(x + h, y + L.neck, x + h, y - 34); c.lineTo(x + h, b - 2); c.closePath(); c.fill();
+    rect(c, L.glass, x - 3, y + L.top, 6, L.neck - L.top);
+    nib(c, L.rim, 0.9);
+    c.beginPath(); c.moveTo(x - h, b - 2); c.lineTo(x - h, y - 34); c.quadraticCurveTo(x - h, y + L.neck, x - 3, y + L.neck); c.lineTo(x - 3, y + L.top); c.moveTo(x + 3, y + L.top); c.lineTo(x + 3, y + L.neck); c.quadraticCurveTo(x + h, y + L.neck, x + h, y - 34); c.lineTo(x + h, b - 2); c.stroke();
+    nib(c, 'rgba(255,255,255,0.7)', 0.9); sline(c, x - h + 2, y - 32, x - h + 2, b - 5);
+    /* a cork in its neck, and the windpipe: a tube that forks into two */
+    rect(c, '#b8865a', x - 3.4, y + L.top - 2, 6.8, 4);
+    nib(c, L.tube, 1.6);
+    c.beginPath(); c.moveTo(x, y + L.top - 3); c.lineTo(x, y - 33); c.lineTo(x - 4.5, y - 29); c.moveTo(x, y - 33); c.lineTo(x + 4.5, y - 29); c.stroke();
+  };
+  A.lungModelLive = function (c, x, y, t) {
+    var L = LGM, s = A.lungModelAt(t), bl = A.lungModelBalloon(s.fill), b = y + L.base - 2, h = L.half, dip = 4.5 * s.pull;
+    /* the two balloons, the lungs, hanging from the tube's two ends */
+    for (var k = -1; k <= 1; k += 2) {
+      var cx = x + k * 4.6, cy = y - 29 + bl.ry;
+      c.fillStyle = L.lung; ell(c, cx, cy, bl.rx, bl.ry);
+      c.fillStyle = L.lungD; ell(c, cx, y - 29 + 0.6, 1.2, 0.9);
+      c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, cx - bl.rx * 0.35, cy - bl.ry * 0.35, bl.rx * 0.25, bl.ry * 0.2);
+    }
+    /* the rubber sheet over the bottom, the diaphragm, and its knot */
+    c.fillStyle = L.sheet;
+    c.beginPath(); c.moveTo(x - h - 0.8, b - 0.6); c.quadraticCurveTo(x, b + 2 * dip, x + h + 0.8, b - 0.6); c.lineTo(x + h + 0.8, b + 0.6); c.quadraticCurveTo(x, b + 2 * dip + 1.6, x - h - 0.8, b + 0.6); c.closePath(); c.fill();
+    var ky = b + dip + 1.2;
+    c.fillStyle = L.sheetD; circ(c, x, ky + 0.8, 1.6);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2438,6 +2499,7 @@
     if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
+    if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

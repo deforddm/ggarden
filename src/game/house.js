@@ -786,6 +786,7 @@
       if (e.id === 'balancescale') GG.HomeArt.balanceScaleLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.369.1: ounces go on one by one until they balance the pound
       if (e.id === 'blinker') GG.HomeArt.blinkerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.371.1: its capacitor charges and its LED flashes
       if (e.id === 'geardraw') GG.HomeArt.gearDrawLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.372.1: its wheel rolls round the ring and its pen draws loops
+      if (e.id === 'lungmodel') GG.HomeArt.lungModelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.374.1: its sheet is pulled down and its balloons fill with air
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

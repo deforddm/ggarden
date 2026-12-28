@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Model lungs for your home (v1.374.1)** - after the hiccup or yawn
+  board, a new thing in Decorate my home, Model lungs (`lungmodel` in
+  `src/data/homedecor.js`, 25 sparkles, for the floor): a clear bottle on
+  a little wooden stand, like the model lung in Science Buddies' lung
+  model activity. The bottle is the ribcage; a forked tube through its
+  cork, the windpipe, holds two balloons, the lungs; and a rubber sheet
+  over its open bottom is the diaphragm. When the sheet is pulled down
+  there is more room inside, so air comes in and the balloons fill; when
+  it goes back up, the air goes out again. It breathes 15 times a minute,
+  one breath every 4 seconds (`GG.HomeArt.LUNG_MODEL`,
+  `GG.HomeArt.lungModelAt(t)`), inside the 12 to 20 breaths a minute that
+  the American Lung Association gives for a grown-up at rest. The stand,
+  the bottle and the tube are painted once (`ITEM.lungmodel` in
+  `src/render/homeart.js`); the balloons and the sheet are drawn live by
+  `GG.HomeArt.lungModelLive`, in Decorate my home and in her room
+  (`src/game/house.js`). What's new keeps only the names of 1.372.0 and
+  1.372.1 (their lines are in `HISTORY.md`). Test:
+  `tests26520/lungmodel.js` (outside the repo).
 * **Hiccup, yawn, shiver or goosebumps? (v1.374)** - a board of things
   the body does by itself, `src/game/bodyactions.js` (`GG.BodyActions`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

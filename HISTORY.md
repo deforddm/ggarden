@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.372 brought, as the game's What's new card said it at the time. From 1.372 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.373 brought, as the game's What's new card said it at the time. From 1.373 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.372.1: A gear drawing set for your home
+
+- In Decorate my home, under Things, there is a gear drawing set: a little drawing board with a clear ring of 96 teeth pinned to it.
+- A toothed wheel rolls round inside the ring while a pen in it draws loops. A wheel of 60 teeth makes 8 loops, one of 40 teeth makes 12 and one of 72 teeth makes 4, because 96 and its teeth cut down to 8 and 5, 12 and 5, or 4 and 3.
+
+## 1.372.0: Pythagoras, Euclid, Al-Khwarizmi or Lovelace?
+
+- A new table, the maths makers board, stands north-west of the house, in the taiga.
+- Each day three cards come up, like squares on a triangle’s sides, a great work in thirteen books or notes on a computing engine. Say which of four people whose ideas shaped mathematics it is about.
+- Then that one’s work comes to life in one of four windows, from a compass drawing a circle to the digits we write today. And there is a question about the maths makers, each day.
 
 ## 1.371.1: A blinking light kit for your home
 

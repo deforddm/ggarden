@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.374.0';
+  GG.VERSION = '1.374.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.374.1', title: 'Model lungs for your home',
+      lines: [
+        'In Decorate my home, under Things, there are model lungs: a clear bottle with two balloons inside it on a forked tube, and a rubber sheet across its bottom.',
+        'The bottle is your ribcage, the balloons are your lungs and the sheet is your diaphragm. When the sheet is pulled down there is more room inside, so air comes in and the balloons fill. When it goes back up, the air goes out again.',
+        'It breathes 15 times a minute, inside the 12 to 20 breaths a minute a grown-up takes at rest.'
+      ]
+    },
     {
       v: '1.374.0', title: 'Hiccup, yawn, shiver or goosebumps?',
       lines: [
@@ -55,23 +63,10 @@
         'Each day three cards come up, like soft velvet, a giraffe born with its headgear lying flat or a cover that comes off every year. Say which of four kinds of headgear that animals grow it is about.',
         'Then that one comes to life in one of four windows, from a deer’s antlers growing and falling to a giraffe’s ossicones standing up. And there is a question about animal headgear, each day.'
       ]
-    },
-    {
-      v: '1.372.1', title: 'A gear drawing set for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a gear drawing set: a little drawing board with a clear ring of 96 teeth pinned to it.',
-        'A toothed wheel rolls round inside the ring while a pen in it draws loops. A wheel of 60 teeth makes 8 loops, one of 40 teeth makes 12 and one of 72 teeth makes 4, because 96 and its teeth cut down to 8 and 5, 12 and 5, or 4 and 3.'
-      ]
-    },
-    {
-      v: '1.372.0', title: 'Pythagoras, Euclid, Al-Khwarizmi or Lovelace?',
-      lines: [
-        'A new table, the maths makers board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up, like squares on a triangle’s sides, a great work in thirteen books or notes on a computing engine. Say which of four people whose ideas shaped mathematics it is about.',
-        'Then that one’s work comes to life in one of four windows, from a compass drawing a circle to the digits we write today. And there is a question about the maths makers, each day.'
-      ]
     }
   ].concat([
+    '1.372.1 A gear drawing set for your home',
+    '1.372.0 Pythagoras, Euclid, Al-Khwarizmi or Lovelace?',
     '1.371.1 A blinking light kit for your home',
     '1.371.0 Resistor, capacitor, diode or transistor?',
     '1.370.1 A tide clock for your home',

@@ -249,7 +249,11 @@
       /* v1.372.1: after the maths makers board, a gear drawing set, a little
          toothed wheel rolling round inside a ring of 96 teeth while its pen
          draws 8, 12 or 4 loops (drawn live: GG.HomeArt.gearDrawLive) */
-      { id: 'geardraw', name: 'Gear drawing set', price: 25, fw: 40, fd: 14, ht: 50, fresh: 1 }
+      { id: 'geardraw', name: 'Gear drawing set', price: 25, fw: 40, fd: 14, ht: 50, fresh: 1 },
+      /* v1.374.1: after the hiccup or yawn board, model lungs, a clear bottle
+         whose rubber sheet is pulled down, so air comes in and fills two
+         balloons, 15 times a minute (drawn live: GG.HomeArt.lungModelLive) */
+      { id: 'lungmodel', name: 'Model lungs', price: 25, fw: 34, fd: 14, ht: 50, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
