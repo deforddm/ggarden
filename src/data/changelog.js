@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.337.1';
+  GG.VERSION = '1.338.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.338.0', title: 'Triangular, cube, Fibonacci or doubling?',
+      lines: [
+        'A new table, the number lists board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like ten bowling pins, 27 little blocks, a puzzle about rabbits from 1202, or a sheet of paper folded five times. Say whether each is about triangular, cube, Fibonacci or doubling numbers.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.337.1', title: 'A seal at sea',
       lines: [

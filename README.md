@@ -4896,6 +4896,23 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Triangular, cube, Fibonacci or doubling? (v1.338)** - a number lists
+  board, `src/game/sequences.js` (`GG.Sequences`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `sequences`,
+  ids `zv-`), at the 265th table slot, on the rules of all 14, north of the
+  house at -640,-2160 on the tundra, about 2,250 px away.
+  Three cards for each: the triangular numbers (ten bowling pins in a
+  triangle, 12 inches apart; snooker's 15 reds; adding on the next counting
+  number), the cube numbers (8, 27 and 1,000 little blocks building bigger
+  blocks), the Fibonacci numbers (the rabbit puzzle of 1202; sunflower seed
+  spirals in the 2016 Turing's Sunflowers study; each the two before added
+  together) and the doubling numbers (five folds of paper make 32 layers;
+  1, 2, 4, 8, 16, 32, 64; ten 2s make 1,024). The board is four windows,
+  one for each, and the card's one lights up in gold. Eight questions, one
+  a day, and thirteen facts in the notebook under Numbers and data. Facts
+  from MacTutor (St Andrews), the University of Manchester, the United
+  States Bowling Congress and the snooker rules; the rest is arithmetic.
+  Test: `tests25060/sequences.js` (outside the repo).
 * **A weather house for your home (v1.334.1)** - a new thing for her
   cottage in `GG.HOME_DECOR.item`: `weatherhouse`, Weather house, 30
   sparkles, standing on the floor (fw 30, fd 12, ht 44), marked `fresh` so
