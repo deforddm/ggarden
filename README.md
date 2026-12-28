@@ -4896,6 +4896,25 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Hydro, wind, solar or geothermal? (v1.353)** - a power board,
+  `src/game/powersources.js` (`GG.PowerSources`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `powersources`, ids
+  `yz-`), at the 280th table slot, on the rules of all 14, north-east of
+  the house at 1880,-1800 in the taiga, about 2,600 px away.
+  Three cards for each of four ways to make electricity without burning
+  anything: hydropower (water down a penstock turning a turbine; more water
+  falling further makes more; pumped storage), wind power (blades shaped
+  for lift, like a wing; the biggest as tall as 20-storey buildings, blades
+  over 30 m; sailing the Nile 7,000 years ago), solar power (photons
+  knocking electrons loose in a photovoltaic cell; a power tower's mirrors,
+  up to 1,500 times; satellites by the late 1950s) and geothermal (wells
+  up to about 3 km deep, steam or water at about 150 to 370 C; the Ring of
+  Fire; the first plant, Italy, 1904). The board is four little windows,
+  and the card's one comes to life in gold (the water wheel spins, the
+  turbines turn, the panel glints, the steam rises). Eight questions, one a
+  day, and ten facts in the notebook under Electricity. Facts from the US
+  Energy Information Administration's Energy Kids pages. Test:
+  `tests25660/powersources.js` (outside the repo).
 * **A meteorite slice for your home (v1.352.1)** - after the meteorites
   board, a meteorite slice in Things (`meteorite`, 35 sparkles, wearing a
   New label): a polished slice of a pallasite standing in a little wooden

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.352.1';
+  GG.VERSION = '1.353.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.353.0', title: 'Hydro, wind, solar or geothermal?',
+      lines: [
+        'A new table, the power board, stands north-east of the house, in the taiga.',
+        'Each day three cards come up, like water rushing down a big pipe, blades shaped like a plane’s wing, a tower of mirrors, or steam from 3 kilometres underground. Say whether each is about hydropower, wind power, solar power or geothermal power.',
+        'Then that one comes to life in one of four windows. And there is a question about making electricity, each day.'
+      ]
+    },
     {
       v: '1.352.1', title: 'A meteorite slice for your home',
       lines: [
