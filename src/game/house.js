@@ -788,6 +788,7 @@
       if (e.id === 'geardraw') GG.HomeArt.gearDrawLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.372.1: its wheel rolls round the ring and its pen draws loops
       if (e.id === 'lungmodel') GG.HomeArt.lungModelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.374.1: its sheet is pulled down and its balloons fill with air
       if (e.id === 'icespar') GG.HomeArt.iceSparLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.376.1: the crystal turns, and one of the two dots seen through it goes round the other
+      if (e.id === 'newtoncradle') GG.HomeArt.newtonCradleLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.377.1: an end ball swings in, and the one at the other end swings out
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

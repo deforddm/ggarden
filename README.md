@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A Newton's cradle for your home (v1.377.1)** - after the bronze or
+  brass board, a Newton's cradle for the cottage, in Decorate my home
+  under Things (`newtoncradle`, 25 sparkles, for the floor, with a New
+  label): five steel balls hanging in a row from a steel frame on a
+  wooden base, just touching. An end ball swings out and back, knocks the
+  row, and the ball at the other end swings out to the same height while
+  the three between stay still, and back again; three times round with
+  one ball, then three with two, when two swing out at the other end
+  (`GG.HomeArt.newtonCradleAt(t)`, a swing every 0.55 s). From Virginia
+  Tech's physics demonstrations (the same number of balls go up on the
+  other side to about the same height; momentum and energy are passed
+  on) and Wikipedia's Newton's cradle (the balls are usually steel). The
+  frame is painted once (`ITEM.newtoncradle`); the threads and balls are
+  drawn live (`GG.HomeArt.newtonCradleLive`, from `A.drawItem` and the
+  room's `drawEntry`). What's new keeps only the names of 1.375.0 and
+  1.375.1 (their lines are in `HISTORY.md`). Test:
+  `tests26640/newtoncradle.js` (outside the repo).
 * **Bronze, brass, steel or pewter? (v1.377)** - a board of four alloys,
   metals mixed with other elements, `src/game/alloys.js` (`GG.Alloys`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

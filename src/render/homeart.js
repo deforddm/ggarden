@@ -2514,6 +2514,60 @@
     var g0 = P(C[0], h), g1 = P(C[1], h);
     nib(c, 'rgba(255,255,255,0.85)', 0.6); sline(c, g0.x + (g1.x - g0.x) * 0.2, g0.y + (g1.y - g0.y) * 0.2 + 0.6, g0.x + (g1.x - g0.x) * 0.6, g0.y + (g1.y - g0.y) * 0.6 + 0.6);
   };
+  /* v1.377.1: Newton's cradle, after the bronze or brass board: five steel
+     balls hanging in a row from a frame, just touching. One end ball swings
+     out and back, knocks into the row, and the ball at the other end swings
+     out to the same height, while the balls between stay still; then it
+     swings back, and so on. Three times round with one ball, then three
+     with two: let two go and two swing out at the other end. It shows
+     momentum and energy passing through the row (Virginia Tech's physics
+     demonstrations: the same number of balls go up on the other side to
+     about the same height; Wikipedia, Newton's cradle: the balls are
+     usually steel, which stays springy with little lost as heat). The
+     frame is painted once (ITEM.newtoncradle); the threads and balls are
+     drawn live (A.newtonCradleLive) */
+  var NCR = { n: 5, r: 3.8, L: 24, top: -38, A: 0.38, half: 0.55, reps: 3, post: 30,
+    steel: '#b8c2cc', steelD: '#7a8490', shine: '#f4f8fc', thread: '#6a6a72', frame: '#8a9098', wood: '#8a5f36' };
+  NCR.cycle = 2 * NCR.half * NCR.reps * 2;
+  A.NEWTON_CRADLE = NCR;
+  /* at time t: how many balls are swinging (k, 1 or 2), which end is out
+     (side, -1 the left, 1 the right, as it goes out and back), how far
+     through that swing it is (u, 0 to 1) and each ball's angle from
+     hanging straight down (to the right is plus) */
+  A.newtonCradleAt = function (t) {
+    var N = NCR, tt = (Math.max(0, +t || 0)) % N.cycle, swing = Math.floor(tt / N.half), u = tt / N.half - swing;
+    var k = swing < 2 * N.reps ? 1 : 2, side = swing % 2 ? 1 : -1, a = side * N.A * Math.sin(Math.PI * u), ang = [], i;
+    for (i = 0; i < N.n; i++) ang.push((side < 0 && i < k) || (side > 0 && i >= N.n - k) ? a : 0);
+    return { k: k, side: side, u: u, ang: ang, cycle: N.cycle };
+  };
+  /* where ball i is, from the middle of the top bar, at angle a */
+  A.newtonCradleBall = function (i, a) {
+    var N = NCR, px = (i - (N.n - 1) / 2) * 2 * N.r;
+    return { px: px, x: px + N.L * Math.sin(a), y: N.top + N.L * Math.cos(a) };
+  };
+  ITEM.newtoncradle = function (c, x, y) {
+    var N = NCR, p = N.post;
+    shadow(c, x, y, 31, 3.4);
+    /* a wooden base and a steel frame: two posts and a bar across the top */
+    rect(c, N.wood, x - p - 3, y - 5, 2 * p + 6, 5);
+    rect(c, '#a0703f', x - p - 3, y - 5, 2 * p + 6, 1.2);
+    nib(c, N.frame, 2.2);
+    c.beginPath(); c.moveTo(x - p, y - 5); c.lineTo(x - p, y + N.top - 2); c.lineTo(x + p, y + N.top - 2); c.lineTo(x + p, y - 5); c.stroke();
+    nib(c, 'rgba(255,255,255,0.3)', 0.7); sline(c, x - p + 0.6, y - 6, x - p + 0.6, y + N.top);
+  };
+  A.newtonCradleLive = function (c, x, y, t) {
+    var N = NCR, s = A.newtonCradleAt(t), i, b;
+    nib(c, N.thread, 0.5);
+    c.beginPath();
+    for (i = 0; i < N.n; i++) { b = A.newtonCradleBall(i, s.ang[i]); c.moveTo(x + b.px, y + N.top - 1); c.lineTo(x + b.x, y + b.y); }
+    c.stroke();
+    for (i = 0; i < N.n; i++) {
+      b = A.newtonCradleBall(i, s.ang[i]);
+      c.fillStyle = N.steelD; circ(c, x + b.x, y + b.y, N.r);
+      c.fillStyle = N.steel; circ(c, x + b.x - 0.4, y + b.y - 0.4, N.r * 0.8);
+      c.fillStyle = N.shine; circ(c, x + b.x - 1.1, y + b.y - 1.1, N.r * 0.28);
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2576,6 +2630,7 @@
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);
     if (id === 'icespar') A.iceSparLive(c, x, y, t || 0);
+    if (id === 'newtoncradle') A.newtonCradleLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

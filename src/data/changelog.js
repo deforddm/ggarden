@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.377.0';
+  GG.VERSION = '1.377.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.377.1', title: 'A Newton’s cradle for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a Newton’s cradle: five steel balls hanging in a row, just touching.',
+        'One end ball swings in and knocks the row, and the ball at the other end swings out, nearly as high, while the balls in the middle stay still. Let two go, and two swing out at the other end.',
+        'It shows the push of the knock passing right through the row.'
+      ]
+    },
     {
       v: '1.377.0', title: 'Bronze, brass, steel or pewter?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like sheets that peel apart like the pages of a book, a crystal that helps clocks keep time or a mineral that fizzes. Say which of four minerals that rocks are made of it is about.',
         'Then that one comes to life in one of four windows, from light catching a crystal to bubbles fizzing up. And there is a question about the minerals in rocks, each day.'
       ]
-    },
-    {
-      v: '1.375.1', title: 'Prairie dogs by the gate',
-      lines: [
-        'Just outside the garden, out to the right of the gate, three prairie dogs sit up on their mounds.',
-        'Now and then one stretches up tall, throws its arms out and its head back and calls wee-oo. Then its neighbours do it too, one after another, like a wave. It is called a jump-yip.',
-        'At night they are tucked away in their burrows.'
-      ]
-    },
-    {
-      v: '1.375.0', title: 'Prairie, steppe, pampas or savanna?',
-      lines: [
-        'A new table, the prairie or steppe board, stands west of the house, in the desert.',
-        'Each day three cards come up, like grass taller than a grown-up, a name from a Russian word or trees dotted across a warm plain. Say which of four great grasslands of the world it is about.',
-        'Then that one comes to life in one of four windows, from tall grass swaying in the wind to a giraffe strolling past the trees. And there is a question about the world’s grasslands, each day.'
-      ]
     }
   ].concat([
+    '1.375.1 Prairie dogs by the gate',
+    '1.375.0 Prairie, steppe, pampas or savanna?',
     '1.374.1 Model lungs for your home',
     '1.374.0 Hiccup, yawn, shiver or goosebumps?',
     '1.373.1 Antlers to wear',

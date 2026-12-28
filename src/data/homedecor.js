@@ -258,7 +258,12 @@
          calcite on a turning stand: through it one dot looks like two, and
          as it turns one stays and the other goes round it (drawn live:
          GG.HomeArt.iceSparLive) */
-      { id: 'icespar', name: 'Iceland spar', price: 25, fw: 34, fd: 14, ht: 32, fresh: 1 }
+      { id: 'icespar', name: 'Iceland spar', price: 25, fw: 34, fd: 14, ht: 32, fresh: 1 },
+      /* v1.377.1: after the bronze or brass board, a Newton’s cradle of
+         five steel balls: one swings in, and the one at the far end swings
+         out; let two go and two swing out (drawn live:
+         GG.HomeArt.newtonCradleLive) */
+      { id: 'newtoncradle', name: 'Newton’s cradle', price: 25, fw: 66, fd: 14, ht: 42, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

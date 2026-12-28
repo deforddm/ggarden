@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.375 brought, as the game's What's new card said it at the time. From 1.375 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.376 brought, as the game's What's new card said it at the time. From 1.376 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.375.1: Prairie dogs by the gate
+
+- Just outside the garden, out to the right of the gate, three prairie dogs sit up on their mounds.
+- Now and then one stretches up tall, throws its arms out and its head back and calls wee-oo. Then its neighbours do it too, one after another, like a wave. It is called a jump-yip.
+- At night they are tucked away in their burrows.
+
+## 1.375.0: Prairie, steppe, pampas or savanna?
+
+- A new table, the prairie or steppe board, stands west of the house, in the desert.
+- Each day three cards come up, like grass taller than a grown-up, a name from a Russian word or trees dotted across a warm plain. Say which of four great grasslands of the world it is about.
+- Then that one comes to life in one of four windows, from tall grass swaying in the wind to a giraffe strolling past the trees. And there is a question about the world’s grasslands, each day.
 
 ## 1.374.1: Model lungs for your home
 
