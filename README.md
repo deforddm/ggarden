@@ -4896,6 +4896,16 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A binary clock for your home (v1.358.1)** - after the number bases
+  board, a binary clock in Decorate my home, under Things (`binclock`, 30
+  sparkles): a little dark panel on a wooden stand with two rows of lights.
+  The top row of four shows the garden's hour (1 to 12) and the bottom row
+  of six its minutes (0 to 59), in base 2, the lights worth 8, 4, 2 and 1,
+  and 32, 16, 8, 4, 2 and 1 from left to right. The panel and its unlit
+  lights are painted once (`ITEM.binclock`); the lit ones are drawn live
+  (`GG.HomeArt.binClockLive`, from `binClockTime()`, from `GG.Time`).
+  What's new keeps only the names of 1.356.0 and 1.356.1 (their lines are
+  in `HISTORY.md`). Test: `tests25880/binclock.js` (outside the repo).
 * **Base 2, base 10, base 12 or base 60? (v1.358)** - a number bases
   board, `src/game/numberbases.js` (`GG.NumberBases`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

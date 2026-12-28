@@ -182,7 +182,12 @@
       /* v1.357.1: after the world winds board, a framed map of the Earth's
          wind belts for the wall, with little arrows blowing along them (the
          map painted once; the arrows drawn live: GG.HomeArt.windMapLive) */
-      { id: 'windmap', name: 'World winds map', price: 25, wall: 1, fw: 44, ht: 40, fresh: 1 }
+      { id: 'windmap', name: 'World winds map', price: 25, wall: 1, fw: 44, ht: 40, fresh: 1 },
+      /* v1.358.1: after the number bases board, a binary clock whose two
+         rows of lights show the garden's hour and minutes in base 2 (its
+         panel painted once; the lit lights drawn live:
+         GG.HomeArt.binClockLive, from GG.Time) */
+      { id: 'binclock', name: 'Binary clock', price: 30, fw: 34, fd: 12, ht: 32, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.356 brought, as the game's What's new card said it at the time. From 1.356 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.357 brought, as the game's What's new card said it at the time. From 1.357 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.356.1: A cam toy for your home
+
+- In Decorate my home, under Things, there is a wooden cam toy.
+- Its little handle goes round and round, and a cam inside lifts a wooden bird up and lets it drop, again and again, just like the cam on the motion board.
+
+## 1.356.0: Linear, rotary, oscillating or reciprocating?
+
+- A new table, the motion board, stands north-west of the house, in the taiga.
+- Each day three cards come up, like a train on a straight track, a bicycle wheel, a playground swing or the handle of a bicycle pump. Say whether each one moves in linear, rotary, oscillating or reciprocating motion.
+- Then that one comes to life in one of four windows. And there is a question about motion, each day.
 
 ## 1.355.1: Frogs that call at dusk
 

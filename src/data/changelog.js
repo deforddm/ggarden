@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.358.0';
+  GG.VERSION = '1.358.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.358.1', title: 'A binary clock for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a binary clock.',
+        'Its top row of lights shows the hour in your garden and its bottom row the minutes, counted in base 2. Each light is worth twice the one on its right, so add up the lit ones.'
+      ]
+    },
     {
       v: '1.358.0', title: 'Base 2, base 10, base 12 or base 60?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like sailing ships crossing the ocean, the Roaring Forties, cold air sinking over the poles, or a plane riding a fast wind miles up. Say whether each is about the trade winds, the westerlies, the polar easterlies or a jet stream.',
         'Then that one comes to life in one of four windows. And there is a question about the world’s winds, each day.'
       ]
-    },
-    {
-      v: '1.356.1', title: 'A cam toy for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a wooden cam toy.',
-        'Its little handle goes round and round, and a cam inside lifts a wooden bird up and lets it drop, again and again, just like the cam on the motion board.'
-      ]
-    },
-    {
-      v: '1.356.0', title: 'Linear, rotary, oscillating or reciprocating?',
-      lines: [
-        'A new table, the motion board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up, like a train on a straight track, a bicycle wheel, a playground swing or the handle of a bicycle pump. Say whether each one moves in linear, rotary, oscillating or reciprocating motion.',
-        'Then that one comes to life in one of four windows. And there is a question about motion, each day.'
-      ]
     }
   ].concat([
+    '1.356.1 A cam toy for your home',
+    '1.356.0 Linear, rotary, oscillating or reciprocating?',
     '1.355.1 Frogs that call at dusk',
     '1.355.0 Rubbing, syrinx, vocal sac or drumming?',
     '1.354.1 A cactus for your home',

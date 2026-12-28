@@ -1632,6 +1632,47 @@
       c.globalAlpha = 1;
     }
   };
+  /* v1.358.1: a binary clock, after the number bases board: a little dark
+     panel on a wooden stand with two rows of lights. The top row of four
+     shows the hour in her garden (1 to 12) and the bottom row of six the
+     minutes (0 to 59), counted in base 2: the lights are worth 8, 4, 2 and
+     1, and 32, 16, 8, 4, 2 and 1, from left to right, and a lit light
+     counts. Its panel and its unlit lights are painted once
+     (ITEM.binclock); the lit ones are drawn live (A.binClockLive), from
+     GG.Time */
+  var BC = { w: 30, h: 20, top: -30, gap: 4.6, r: 1.7, hours: [8, 4, 2, 1], mins: [32, 16, 8, 4, 2, 1] };
+  A.BIN_CLOCK = BC;
+  /* the hour (1 to 12) and the minute (0 to 59) the clock shows */
+  A.binClockTime = function () {
+    var T = GG.Time, m = T && typeof T.minutes === 'number' ? T.minutes : 0;
+    m = ((m % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60) % 12; if (h === 0) h = 12;
+    return { h: h, m: Math.floor(m % 60) };
+  };
+  function binLights(c, x, y, lit) {
+    var t = lit ? A.binClockTime() : null, i, ry;
+    for (var row = 0; row < 2; row++) {
+      var vals = row ? BC.mins : BC.hours, n = row ? (t && t.m) : (t && t.h);
+      ry = y + BC.top + 6 + row * 9;
+      for (i = 0; i < vals.length; i++) {
+        var lx = x - (vals.length - 1) * BC.gap / 2 + i * BC.gap;
+        if (!lit) { c.fillStyle = '#3a3e4a'; circ(c, lx, ry, BC.r); continue; }
+        if (Math.floor(n / vals[i]) % 2 !== 1) continue;
+        c.fillStyle = row ? 'rgba(106,232,138,0.35)' : 'rgba(255,216,74,0.35)'; circ(c, lx, ry, BC.r * 1.8);
+        c.fillStyle = row ? '#6ae88a' : '#ffd84a'; circ(c, lx, ry, BC.r);
+      }
+    }
+  }
+  ITEM.binclock = function (c, x, y) {
+    shadow(c, x, y, 14, 3);
+    rect(c, '#8a5a30', x - 12, y - 6, 24, 6);
+    rect(c, '#a8703e', x - 12, y - 7, 24, 1.5);
+    rect(c, '#6a4424', x - 2, y - 11, 4, 5);
+    c.fillStyle = '#20222c'; rr(c, x - BC.w / 2, y + BC.top, BC.w, BC.h, 3);
+    c.fillStyle = 'rgba(255,255,255,0.08)'; rr(c, x - BC.w / 2 + 2, y + BC.top + 1.2, BC.w - 4, 1.6, 0.8);
+    binLights(c, x, y, false);
+  };
+  A.binClockLive = function (c, x, y) { binLights(c, x, y, true); };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1677,6 +1718,7 @@
     if (id === 'cactus') A.cactusLive(c, x, y);
     if (id === 'camtoy') A.camToyLive(c, x, y, t || 0);
     if (id === 'windmap' && !still) A.windMapLive(c, x, y, t || 0);
+    if (id === 'binclock') A.binClockLive(c, x, y);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;
