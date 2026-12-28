@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.359 brought, as the game's What's new card said it at the time. From 1.359 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.360 brought, as the game's What's new card said it at the time. From 1.360 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.359.1: A settling jar for your home
+
+- In Decorate my home, under Things, there is a settling jar, with river water, sand, silt and clay in it.
+- Every so often it turns itself over and the water goes muddy. Then the sand settles first, the silt next and the clay last, the way a slowing river drops its load, and the water clears from the top.
+
+## 1.359.0: Traction, saltation, suspension or solution?
+
+- A new table, the river loads board, stands west of the house, in the desert.
+- Each day three cards come up, like boulders rolled along in a flood, pebbles that hop along the bed, a river turned brown with mud, or rock that dissolves out of sight. Say whether each is carried by traction, saltation, suspension or solution.
+- Then that one comes to life in one of four windows. And there is a question about how rivers carry things, each day.
 
 ## 1.358.1: A binary clock for your home
 

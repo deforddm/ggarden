@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.361.0';
+  GG.VERSION = '1.361.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.361.1', title: 'A kaleidoscope for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a kaleidoscope on a little stand.',
+        'The round picture above it shows what you would see if you looked through it: coloured pieces copied round and round by its mirrors, in a pattern that slowly changes as the end of it turns.'
+      ]
+    },
     {
       v: '1.361.0', title: 'Spirals, hexagons, branches or stripes?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like the neck bone named after a Titan, the bones your ribs are joined to, the ones that carry most of your weight, or the triangle bone at the bottom. Say whether each is part of the cervical, thoracic, lumbar or sacral spine.',
         'Then that one comes to life in one of four windows. And there is a question about your spine, each day.'
       ]
-    },
-    {
-      v: '1.359.1', title: 'A settling jar for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a settling jar, with river water, sand, silt and clay in it.',
-        'Every so often it turns itself over and the water goes muddy. Then the sand settles first, the silt next and the clay last, the way a slowing river drops its load, and the water clears from the top.'
-      ]
-    },
-    {
-      v: '1.359.0', title: 'Traction, saltation, suspension or solution?',
-      lines: [
-        'A new table, the river loads board, stands west of the house, in the desert.',
-        'Each day three cards come up, like boulders rolled along in a flood, pebbles that hop along the bed, a river turned brown with mud, or rock that dissolves out of sight. Say whether each is carried by traction, saltation, suspension or solution.',
-        'Then that one comes to life in one of four windows. And there is a question about how rivers carry things, each day.'
-      ]
     }
   ].concat([
+    '1.359.1 A settling jar for your home',
+    '1.359.0 Traction, saltation, suspension or solution?',
     '1.358.1 A binary clock for your home',
     '1.358.0 Base 2, base 10, base 12 or base 60?',
     '1.357.1 A world winds map for your home',

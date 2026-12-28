@@ -1765,6 +1765,79 @@
       }
     }
   };
+  /* v1.361.1: a kaleidoscope, after the nature patterns board: a red tube
+     on a little wooden stand, its eyepiece at the left end and at the right
+     end a turning cell of coloured pieces; a round picture above it shows
+     what you would see through it: the pieces copied round and round by
+     its mirrors into a pattern with six mirrored parts, which slowly
+     changes as the cell turns (the Huntington Library: David Brewster
+     invented it in 1816 and named it from the Greek words for beautiful
+     image viewer; Wikipedia: its mirrors are tilted to each other, and
+     turning the cell moves the pieces and changes the view). The pattern
+     comes back the same every 30 seconds. Only its shadow, stand, tube and
+     the dark round picture are painted once (ITEM.kaleidoscope); the
+     cell's pieces and the pattern are drawn live (A.kaleidoscopeLive) */
+  var KAL = { cycle: 30, cx: 0, cy: -38, r: 8.4, wheel: [10.2, -26.4, 3.4],
+    pieces: [[1, 2, 0.1, 0.3, 1.6, '#ff5a6e'], [2, 1, 0.55, 0.8, 1.3, '#ffd23f'], [3, 3, 0.3, 0.05, 1.1, '#4fa6e8'], [1, 4, 0.8, 0.6, 1.0, '#5ad07a'], [2, 2, 0.15, 0.45, 0.9, '#c87af0']] };
+  A.KALEIDOSCOPE = KAL;
+  /* the pieces in one mirrored part at time t: each with how far out it is
+     (0 to 1 of the picture's size), its angle (0 to 30 degrees, in
+     radians), its size and its colour */
+  A.kaleidoscopeAt = function (t) {
+    var u = Math.max(0, t || 0) / KAL.cycle;
+    return KAL.pieces.map(function (P) {
+      var f = u * P[0] + P[2], tri = 1 - Math.abs(2 * (f - Math.floor(f)) - 1);
+      return { r: 0.22 + 0.66 * (0.5 + 0.5 * Math.cos(TAU * (u * P[1] + P[3]))), a: tri * Math.PI / 6, s: P[4], col: P[5] };
+    });
+  };
+  /* every copy of each piece: six turns, each with its mirror image */
+  A.kaleidoscopeCopies = function (t) {
+    var out = [];
+    A.kaleidoscopeAt(t).forEach(function (q, i) {
+      for (var k = 0; k < 6; k++) [1, -1].forEach(function (m) { out.push({ i: i, a: k * Math.PI / 3 + m * q.a, r: q.r, s: q.s, col: q.col }); });
+    });
+    return out;
+  };
+  ITEM.kaleidoscope = function (c, x, y) {
+    shadow(c, x, y, 12, 3);
+    /* the stand: a little wooden base and two legs */
+    rect(c, '#8a5a30', x - 10, y - 3.5, 20, 3.5);
+    rect(c, '#a8703e', x - 10, y - 4.5, 20, 1.4);
+    nib(c, '#8a5a30', 1.6); c.lineCap = 'round';
+    sline(c, x - 5, y - 4, x - 2, y - 21); sline(c, x + 5, y - 4, x + 2, y - 23);
+    /* the tube, rising a little to the right */
+    c.save(); c.translate(x, y - 24); c.rotate(-0.18);
+    c.fillStyle = '#c8384a'; rr(c, -11, -3, 21, 6, 2.4);
+    c.fillStyle = '#e85a6a'; c.fillRect(-10, -2.4, 19, 1.3);
+    rect(c, '#d8b048', -12.2, -3.4, 2.4, 6.8);
+    rect(c, '#2a2a34', -12.9, -1.4, 1, 2.8);
+    rect(c, '#d8b048', 8.6, -3.8, 2, 7.6);
+    c.restore();
+    /* the round picture of what you would see through it, its brass rim
+       and dark glass */
+    var cx = x + KAL.cx, cy = y + KAL.cy;
+    c.fillStyle = '#b8902a'; circ(c, cx, cy, KAL.r + 1.4);
+    c.fillStyle = '#1c1a2a'; circ(c, cx, cy, KAL.r);
+    c.fillStyle = 'rgba(255,255,255,0.5)';
+    pen(c, x - 1.6, y - 28.2); c.lineTo(cx - 1.2, cy + KAL.r + 1); c.lineTo(cx + 1.2, cy + KAL.r + 1); c.lineTo(x + 0.4, y - 28.6); shut(c);
+  };
+  A.kaleidoscopeLive = function (c, x, y, t) {
+    var cx = x + KAL.cx, cy = y + KAL.cy, R = KAL.r, W = KAL.wheel, turn = Math.max(0, t || 0) / KAL.cycle * TAU;
+    /* the cell at the end of the tube, turning */
+    var wx = x + W[0], wy = y + W[1];
+    for (var k = 0; k < 5; k++) {
+      c.fillStyle = KAL.pieces[k][5];
+      c.beginPath(); c.moveTo(wx, wy); c.arc(wx, wy, W[2], turn + k * TAU / 5, turn + (k + 1) * TAU / 5); c.closePath(); c.fill();
+    }
+    c.fillStyle = 'rgba(255,255,255,0.45)'; circ(c, wx, wy, W[2] * 0.3);
+    /* the pattern: each piece, six times round, each with its mirror image */
+    c.save(); c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.clip();
+    A.kaleidoscopeCopies(t).forEach(function (q) {
+      c.fillStyle = q.col; circ(c, cx + Math.cos(q.a - Math.PI / 2) * q.r * R, cy + Math.sin(q.a - Math.PI / 2) * q.r * R, q.s);
+    });
+    c.fillStyle = '#ffffff'; circ(c, cx, cy, 0.9);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1813,6 +1886,7 @@
     if (id === 'binclock') A.binClockLive(c, x, y);
     if (id === 'settlejar') A.settleJarLive(c, x, y, t || 0);
     if (id === 'spinemodel') A.spineModelLive(c, x, y, t || 0);
+    if (id === 'kaleidoscope') A.kaleidoscopeLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

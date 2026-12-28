@@ -4921,6 +4921,21 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A kaleidoscope for your home (v1.361.1)** - after the nature patterns
+  board, a kaleidoscope on a little wooden stand in Decorate my home, under
+  Things (`kaleidoscope`, 30 sparkles): a red tube with its eyepiece at the
+  left end and a turning cell of coloured pieces at the right, and above
+  it a round picture of what you would see through it, five pieces copied
+  six times round, each with its mirror image, so the pattern has six
+  mirrored parts. As the cell turns the pieces move in and out and across
+  their part, and the pattern comes back the same every 30 seconds. David
+  Brewster invented it in 1816 and named it from the Greek words for
+  beautiful image viewer (the Huntington Library). Its shadow, stand, tube
+  and the dark round picture are painted once (`ITEM.kaleidoscope`); the
+  cell and the pattern are drawn live (`GG.HomeArt.kaleidoscopeLive`, from
+  `kaleidoscopeAt(t)` and `kaleidoscopeCopies(t)`). What's new keeps only
+  the names of 1.359.0 and 1.359.1 (their lines are in `HISTORY.md`).
+  Test: `tests26000/kaleidoscope.js` (outside the repo).
 * **Spirals, hexagons, branches or stripes? (v1.361)** - a nature
   patterns board, `src/game/naturepatterns.js` (`GG.NaturePatterns`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

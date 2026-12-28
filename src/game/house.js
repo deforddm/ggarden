@@ -769,6 +769,7 @@
       if (e.id === 'binclock') GG.HomeArt.binClockLive(c, e.x - cam.x, e.y - cam.y);   // v1.358.1: its lights show the garden's time in base 2
       if (e.id === 'settlejar') GG.HomeArt.settleJarLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.359.1: it turns over, and the sand, silt and clay settle in turn
       if (e.id === 'spinemodel') GG.HomeArt.spineModelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.360.1: it bends gently from side to side
+      if (e.id === 'kaleidoscope') GG.HomeArt.kaleidoscopeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.361.1: its cell turns and the pattern slowly changes
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {
