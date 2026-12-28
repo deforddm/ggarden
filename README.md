@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Ounce, pound, stone or ton? (v1.369)** - a weights board,
+  `src/game/weightunits.js` (`GG.WeightUnits`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `weightunits`, ids
+  `qr-`), at the 296th table slot, on the rules of all 14,
+  west of the house at -2840,680 in the desert, about 2,920 px away.
+  Three cards for each of four old units of weight: the ounce (from the
+  Latin uncia, a twelfth part, like the inch; oz from the Italian onza;
+  sixteen to a pound), the pound (lb from the Latin libra; a name for
+  money too; fourteen to a stone), the stone (named after stones used as
+  weights; its size once changing with the goods and the place; two to a
+  quarter) and the ton (from the same word as the tun, a huge vessel for
+  liquids; a long British ton of 2,240 pounds and an American one of
+  2,000; twenty hundredweight). The board is four little windows, each a
+  scale, and the card's one lights up in gold as its weight lands and the
+  needle swings, further the heavier it is (`GG.WeightUnits.landing(k, t)`).
+  Eight questions, one a day, and twelve facts in the notebook under
+  Shapes and measures. Facts from the University of Nottingham, The
+  Saturday Evening Post, Merriam-Webster, Ask Dr. Universe and Wikipedia.
+  Test: `tests26300/weightunits.js` (outside the repo).
 * **A marble run for your home (v1.368.1)** - after the friction board, a
   marble run in Decorate my home, under Things (`marblerun`, 30
   sparkles): a wooden frame with four sloping ramps, one under the other.

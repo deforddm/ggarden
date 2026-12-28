@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.368.1';
+  GG.VERSION = '1.369.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.369.0', title: 'Ounce, pound, stone or ton?',
+      lines: [
+        'A new table, the weights board, stands west of the house, in the desert.',
+        'Each day three cards come up, like a Latin word for a twelfth part, stones used as weights or a huge vessel for liquids. Say which of four old units of weight it is.',
+        'Then that one lands on a scale in one of four windows, and the heavier it is, the further the needle swings. And there is a question about the old weights, each day.'
+      ]
+    },
     {
       v: '1.368.1', title: 'A marble run for your home',
       lines: [
