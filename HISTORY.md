@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.337 brought, as the game's What's new card said it at the time. From 1.337 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.338 brought, as the game's What's new card said it at the time. From 1.338 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.337.1: A seal at sea
+
+- Stand on the beach by day, in spring, summer or autumn, and look out to sea: now and then a harbour seal pokes its head up out of the water.
+- It looks one way and then the other, blinks, and slips under again. The first time, a note says what it is.
+
+## 1.337.0: True seal, sea lion, fur seal or walrus?
+
+- A new table, the seals board, stands west of the house, up in the mountains.
+- Each day three cards come up, like holes for ears instead of flaps, a loud bark from the rocks, a coat with 46,500 hairs in every square centimetre, or two long tusks to pull up onto the ice. Say whether each is about a true seal, a sea lion, a fur seal or a walrus.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.336.1: A good night’s sleep and a clearer map
 

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.339.0';
+  GG.VERSION = '1.339.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.339.1', title: 'A sand timer for your home',
+      lines: [
+        'You can buy a sand timer for your cottage in Things, in Decorate my home. Its sand is pink, like the sand of Bermuda.',
+        'For a minute the sand runs from the top into the bottom, and then the timer turns itself over and starts again.'
+      ]
+    },
     {
       v: '1.339.0', title: 'Black, green, pink or white sand?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like ten bowling pins, 27 little blocks, a puzzle about rabbits from 1202, or a sheet of paper folded five times. Say whether each is about triangular, cube, Fibonacci or doubling numbers.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.337.1', title: 'A seal at sea',
-      lines: [
-        'Stand on the beach by day, in spring, summer or autumn, and look out to sea: now and then a harbour seal pokes its head up out of the water.',
-        'It looks one way and then the other, blinks, and slips under again. The first time, a note says what it is.'
-      ]
-    },
-    {
-      v: '1.337.0', title: 'True seal, sea lion, fur seal or walrus?',
-      lines: [
-        'A new table, the seals board, stands west of the house, up in the mountains.',
-        'Each day three cards come up, like holes for ears instead of flaps, a loud bark from the rocks, a coat with 46,500 hairs in every square centimetre, or two long tusks to pull up onto the ice. Say whether each is about a true seal, a sea lion, a fur seal or a walrus.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.337.1 A seal at sea',
+    '1.337.0 True seal, sea lion, fur seal or walrus?',
     '1.336.1 A good night’s sleep and a clearer map',
     '1.336.0 Pituitary, thyroid, adrenal or pineal?',
     '1.335.1 Your walks, counted in paces',

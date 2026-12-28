@@ -652,6 +652,7 @@
       if (e.id === 'shipbottle') GG.HomeArt.shipBottleLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.332.1: the little ship rocks on its waves
       if (e.id === 'lavalamp') GG.HomeArt.lavaLampLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.333.1: its blobs rise and sink
       if (e.id === 'weatherhouse') GG.HomeArt.weatherHouseLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.334.1: the girl or the boy comes out, by the weather
+      if (e.id === 'sandtimer') GG.HomeArt.sandTimerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.339.1: its sand runs down, and it turns over
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

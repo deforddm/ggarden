@@ -4896,6 +4896,17 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A sand timer for her cottage (v1.339.1)** - after the sand colours
+  board, Things in Decorate my home has a sand timer (`sandtimer`, 25
+  sparkles, with a New label), its sand pink like Bermuda's. Only its
+  shadow is painted once; the whole timer is drawn live
+  (`GG.HomeArt.sandTimerLive`, its glass `GG.HomeArt.sandGlass`, where it
+  is in its turn `GG.HomeArt.sandTimerAt`), because it turns over: for a
+  minute the sand runs from the top bulb into the bottom one in a thin
+  stream, and then it turns slowly over, end over end, in 2.5 seconds, and
+  starts again. No sand is ever drawn outside the glass. What's new keeps
+  only the names of 1.337.0 and 1.337.1 (their lines are in `HISTORY.md`).
+  Test: `tests25120/sandtimer.js` (outside the repo).
 * **Black, green, pink or white sand? (v1.339)** - a sand colours board,
   `src/game/sands.js` (`GG.Sands`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `sands`, ids `yq-`), at

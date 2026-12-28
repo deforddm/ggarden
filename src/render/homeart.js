@@ -1280,6 +1280,76 @@
     }
     c.restore();
   };
+  /* v1.339.1: a sand timer, after the sand colours board, its sand pink
+     like Bermuda's. Only its shadow is painted once (ITEM.sandtimer); the
+     whole timer is drawn live (A.sandTimerLive), because it turns over:
+     for a minute the sand runs from the top bulb into the bottom one in a
+     thin stream, the top emptying and the bottom filling, and then the
+     timer turns slowly over, end over end, and starts again. Every sand
+     grain is drawn inside the glass */
+  var ST = { run: 60, flip: 2.5, hh: 14, cy: -17, bw: 5.6 };
+  A.SAND_TIMER = ST;
+  /* the glass of the two bulbs, round its middle (0, 0): wide at the ends,
+     narrow at the neck */
+  function sandGlass(c, x, y, inset) {
+    var k = inset || 0, h = ST.hh - k, w = ST.bw - k, n = 0.9;
+    c.beginPath();
+    c.moveTo(x - w, y - h);
+    c.bezierCurveTo(x - w - 1, y - h * 0.35, x - n - 1.2, y - 2, x - n, y);
+    c.bezierCurveTo(x - n - 1.2, y + 2, x - w - 1, y + h * 0.35, x - w, y + h);
+    c.lineTo(x + w, y + h);
+    c.bezierCurveTo(x + w + 1, y + h * 0.35, x + n + 1.2, y + 2, x + n, y);
+    c.bezierCurveTo(x + n + 1.2, y - 2, x + w + 1, y - h * 0.35, x + w, y - h);
+    c.closePath();
+  }
+  A.sandGlass = sandGlass;
+  ITEM.sandtimer = function (c, x, y) {
+    shadow(c, x, y, 9, 2.6);
+  };
+  /* where it is in its turn: p, how much of the sand is in the bottom bulb
+     (0 to 1) while it runs; a, how far it has turned over (0 to 1) */
+  A.sandTimerAt = function (t) {
+    var tt = Math.max(0, t || 0) % (ST.run + ST.flip);
+    if (tt < ST.run) return { p: tt / ST.run, a: 0 };
+    var f = (tt - ST.run) / ST.flip;
+    return { p: 1, a: f * f * (3 - 2 * f) };
+  };
+  A.sandTimerLive = function (c, x, y, t) {
+    var at = A.sandTimerAt(t), p = at.p, lift = Math.sin(at.a * Math.PI) * 5;
+    var H = ST.hh, cx = x, cy = y + ST.cy - lift;
+    c.save();
+    c.translate(cx, cy); c.rotate(at.a * Math.PI);
+    /* the sand, inside the glass */
+    c.save(); sandGlass(c, 0, 0, 0.6); c.clip();
+    c.fillStyle = 'rgba(214,236,246,0.45)'; c.fillRect(-ST.bw - 2, -H, (ST.bw + 2) * 2, H * 2);
+    c.fillStyle = '#eaa4a2';
+    var top = (1 - p) * (H - 2.2), bot = p * (H - 2.2);
+    if (top > 0.05) {
+      /* what is left in the top bulb, sitting on the neck, dipping in the middle */
+      c.beginPath(); c.moveTo(-ST.bw - 2, -1 - top); c.lineTo(-2.6, -1 - top); c.quadraticCurveTo(0, -1 - top + Math.min(top, 2.6), 2.6, -1 - top); c.lineTo(ST.bw + 2, -1 - top); c.lineTo(ST.bw + 2, 0); c.lineTo(-ST.bw - 2, 0); c.closePath(); c.fill();
+    }
+    if (bot > 0.05) {
+      /* the pile in the bottom bulb, with a little heap in the middle */
+      c.beginPath(); c.moveTo(-ST.bw - 2, H); c.lineTo(-ST.bw - 2, H - bot); c.lineTo(-2.4, H - bot); c.lineTo(0, H - bot - Math.min(2, bot)); c.lineTo(2.4, H - bot); c.lineTo(ST.bw + 2, H - bot); c.lineTo(ST.bw + 2, H); c.closePath(); c.fill();
+    }
+    if (at.a === 0 && p > 0 && p < 1) {
+      /* the thin stream through the neck */
+      c.fillStyle = '#e0908e'; c.fillRect(-0.45, -1, 0.9, H - bot - 1 + 1);
+    }
+    c.fillStyle = 'rgba(160,80,80,0.35)';
+    for (var i = 0; i < 6; i++) { var gx = ((i * 37) % 9) - 4; if (bot > 2) c.fillRect(gx, H - bot * (0.3 + (i % 3) * 0.2), 0.7, 0.7); }
+    c.restore();
+    nib(c, 'rgba(110,150,170,0.75)', 0.7); sandGlass(c, 0, 0, 0); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillRect(-ST.bw + 1.2, -H + 2, 0.9, 6);
+    /* the wooden ends and the posts between them */
+    rect(c, '#8a5a30', -ST.bw - 2.6, -H - 3, (ST.bw + 2.6) * 2, 3);
+    rect(c, '#8a5a30', -ST.bw - 2.6, H, (ST.bw + 2.6) * 2, 3);
+    rect(c, '#a8703e', -ST.bw - 2.6, -H - 3, (ST.bw + 2.6) * 2, 1);
+    rect(c, '#a8703e', -ST.bw - 2.6, H, (ST.bw + 2.6) * 2, 1);
+    rect(c, '#7a4a26', -ST.bw - 2, -H, 1.3, H * 2);
+    rect(c, '#7a4a26', ST.bw + 0.7, -H, 1.3, H * 2);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1318,6 +1388,7 @@
     if (id === 'shipbottle') A.shipBottleLive(c, x, y, t || 0);
     if (id === 'lavalamp') A.lavaLampLive(c, x, y, t || 0);
     if (id === 'weatherhouse') A.weatherHouseLive(c, x, y, t || 0);
+    if (id === 'sandtimer') A.sandTimerLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -148,7 +148,12 @@
          when it rains or snows she goes in and the boy comes out with his
          umbrella (drawn live over the house: GG.HomeArt.weatherHouseLive,
          from GG.Time.rain and GG.Time.snow) */
-      { id: 'weatherhouse', name: 'Weather house', price: 30, fw: 30, fd: 12, ht: 44, fresh: 1 }
+      { id: 'weatherhouse', name: 'Weather house', price: 30, fw: 30, fd: 12, ht: 44, fresh: 1 },
+      /* v1.339.1: a sand timer, after the sand colours board, with pink
+         sand like Bermuda's: for a minute its sand runs from the top bulb
+         to the bottom, and then it turns over and starts again (drawn live:
+         GG.HomeArt.sandTimerLive) */
+      { id: 'sandtimer', name: 'Sand timer', price: 25, fw: 18, fd: 10, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
