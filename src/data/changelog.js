@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.334.0';
+  GG.VERSION = '1.334.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.334.1', title: 'A weather house for your home',
+      lines: [
+        'A new thing for your cottage, in Things: a little weather house, for 30 sparkles.',
+        'When your garden is dry, the girl comes out of her door. When it rains or snows, she goes in, and the boy comes out with his umbrella.'
+      ]
+    },
     {
       v: '1.334.0', title: 'Hottest, coldest, wettest or windiest?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a lake in a volcano whose top fell in, little points of rock hanging in a tunnel, a tall rock called the winged rock, or more than 40,000 pillars of rock by the sea. Say whether each is about a caldera, a lava tube, a volcanic neck or basalt columns.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.332.1', title: 'A ship in a bottle',
-      lines: [
-        'A new thing for your cottage, in Things: a ship in a bottle, for 25 sparkles.',
-        'Its little sailing ship rocks gently on the waves inside the glass, all day and all night.'
-      ]
-    },
-    {
-      v: '1.332.0', title: 'Sargasso, Mediterranean, Red or Black Sea?',
-      lines: [
-        'A new table, the four seas board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like seaweed floating far out in the ocean, a narrow way out to the Atlantic, a sea that no rivers flow into, or a ship 2,400 years old lying whole in the deep. Say whether each is about the Sargasso Sea, the Mediterranean, the Red Sea or the Black Sea.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.332.1 A ship in a bottle',
+    '1.332.0 Sargasso, Mediterranean, Red or Black Sea?',
     '1.331.1 Your globe turns',
     '1.331.0 Wegener, Anning, Hutton or Lehmann?',
     '1.330.1 New things show in your shop',

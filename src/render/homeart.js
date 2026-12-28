@@ -1213,6 +1213,73 @@
     c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(x - 4.2, y - 30, 1.2, 12);
     c.restore();
   };
+  /* v1.334.1: a weather house, after the weather records board. The little
+     wooden house with its two doorways is painted once; the girl and the
+     boy are drawn live (A.weatherHouseLive). When the garden is dry the
+     girl stands out in front of her door and the boy waits inside his;
+     when it rains or snows they swap over, slowly, the boy coming out with
+     his umbrella. A.weatherHouseWet() says which it should be now */
+  var WH = { lx: -7, rx: 7, door: -9 };
+  A.WEATHER_HOUSE = WH;
+  ITEM.weatherhouse = function (c, x, y) {
+    shadow(c, x, y, 15, 3.5);
+    rect(c, '#7a4a26', x - 14, y - 4, 28, 4);
+    rect(c, '#e8c890', x - 12, y - 30, 24, 26);
+    nib(c, 'rgba(120,80,40,0.35)', 0.6); for (var i = 1; i < 4; i++) sline(c, x - 12, y - 30 + i * 6.5, x + 12, y - 30 + i * 6.5);
+    /* the roof, with its overhang */
+    c.fillStyle = '#8a3a2a'; pen(c, x - 16, y - 29); c.lineTo(x, y - 43); c.lineTo(x + 16, y - 29); c.lineTo(x + 13, y - 27); c.lineTo(x, y - 39); c.lineTo(x - 13, y - 27); shut(c);
+    c.fillStyle = '#f0e0c0'; pen(c, x - 11, y - 29); c.lineTo(x, y - 38); c.lineTo(x + 11, y - 29); shut(c);
+    c.fillStyle = '#e04a5a'; pen(c, x, y - 31); c.bezierCurveTo(x - 3.4, y - 33.6, x - 1.6, y - 36.4, x, y - 34.6); c.bezierCurveTo(x + 1.6, y - 36.4, x + 3.4, y - 33.6, x, y - 31); shut(c);
+    /* two arched doorways, dark inside */
+    [WH.lx, WH.rx].forEach(function (dx) {
+      c.fillStyle = '#3a2416'; c.beginPath(); c.moveTo(x + dx - 4, y - 4); c.lineTo(x + dx - 4, y - 18); c.arc(x + dx, y - 18, 4, Math.PI, TAU); c.lineTo(x + dx + 4, y - 4); c.closePath(); c.fill();
+    });
+    /* a little thermometer between them */
+    rect(c, '#ffffff', x - 1, y - 24, 2, 14); c.fillStyle = '#ffffff'; circ(c, x, y - 9, 1.8);
+    c.fillStyle = '#e0303a'; c.fillRect(x - 0.5, y - 17, 1, 8); circ(c, x, y - 9, 1.1);
+    /* the balcony rail along the front */
+    rect(c, '#9a6a3a', x - 13, y - 7, 26, 1.4);
+    nib(c, '#9a6a3a', 1); for (var j = 0; j < 7; j++) sline(c, x - 12 + j * 4, y - 7, x - 12 + j * 4, y - 4);
+  };
+  A.weatherHouseWet = function () { var T = GG.Time; return !!(T && (T.rain || T.snow)); };
+  A._wh = null;
+  A.weatherHouseLive = function (c, x, y, t) {
+    var tt = t || 0, want = A.weatherHouseWet() ? 1 : 0, s = A._wh;
+    if (!s) s = A._wh = { v: want, t: tt };
+    var dt = Math.max(0, Math.min(0.5, tt - s.t)); s.t = tt;
+    if (s.v < want) s.v = Math.min(want, s.v + dt * 0.6); else if (s.v > want) s.v = Math.max(want, s.v - dt * 0.6);
+    var e = s.v * s.v * (3 - 2 * s.v);   // ease in and out
+    /* whoever is further in is drawn first, behind */
+    var girl = function () { A.whFigure(c, x + WH.lx, y, 1 - e, false); }, boy = function () { A.whFigure(c, x + WH.rx, y, e, true); };
+    if (e < 0.5) { boy(); girl(); } else { girl(); boy(); }
+  };
+  /* one figure: out (0 inside the doorway, small and in shadow; 1 out in
+     front, full size); wet: the boy with his umbrella, or the girl */
+  A.whFigure = function (c, x, y, out, wet) {
+    var s = 0.62 + 0.38 * out, by = y - 5 - (1 - out) * 3;
+    c.save(); c.translate(x, by); c.scale(s, s);
+    c.globalAlpha = 0.5 + 0.5 * out;
+    if (wet) {
+      c.fillStyle = '#2a5ab0'; pen(c, -3.4, 0); c.lineTo(3.4, 0); c.lineTo(2.4, -8); c.lineTo(-2.4, -8); shut(c);
+      c.fillStyle = '#f2c8a0'; circ(c, 0, -10.4, 2.6);
+      c.fillStyle = '#3a3a48'; c.fillRect(-2.8, -13.6, 5.6, 1.6); c.fillRect(-1.8, -15.4, 3.6, 2);
+      /* his umbrella, held up once he is out */
+      if (out > 0.4) {
+        c.globalAlpha *= Math.min(1, (out - 0.4) / 0.4);
+        nib(c, '#3a2a1a', 0.8); sline(c, 3, -6, 3, -17);
+        c.fillStyle = '#e04a4a'; c.beginPath(); c.arc(3, -16, 7, Math.PI, TAU); c.closePath(); c.fill();
+        c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(3, -23); c.lineTo(0.6, -16); c.lineTo(5.4, -16); c.closePath(); c.fill();
+      }
+    } else {
+      c.fillStyle = '#ffc83a'; pen(c, -4, 0); c.lineTo(4, 0); c.lineTo(1.6, -8); c.lineTo(-1.6, -8); shut(c);
+      c.fillStyle = '#f2c8a0'; circ(c, 0, -10.4, 2.6);
+      c.fillStyle = '#7a4a26'; c.beginPath(); c.arc(0, -11, 2.9, Math.PI * 0.95, Math.PI * 2.05); c.fill(); c.fillRect(-3, -11, 1.4, 4); c.fillRect(1.6, -11, 1.4, 4);
+      /* a flower in her hand */
+      nib(c, '#3a8a3a', 0.7); sline(c, -4, -4, -5.4, -9);
+      c.fillStyle = '#ff6a8a'; circ(c, -5.4, -9.4, 1.3);
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1250,6 +1317,7 @@
     if (id === 'globe') A.globeLive(c, x, y, t || 0);
     if (id === 'shipbottle') A.shipBottleLive(c, x, y, t || 0);
     if (id === 'lavalamp') A.lavaLampLive(c, x, y, t || 0);
+    if (id === 'weatherhouse') A.weatherHouseLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

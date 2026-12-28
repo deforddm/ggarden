@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.332 brought, as the game's What's new card said it at the time. From 1.332 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.333 brought, as the game's What's new card said it at the time. From 1.333 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.332.1: A ship in a bottle
+
+- A new thing for your cottage, in Things: a ship in a bottle, for 25 sparkles.
+- Its little sailing ship rocks gently on the waves inside the glass, all day and all night.
+
+## 1.332.0: Sargasso, Mediterranean, Red or Black Sea?
+
+- A new table, the four seas board, stands north of the house, out on the tundra.
+- Each day three cards come up, like seaweed floating far out in the ocean, a narrow way out to the Atlantic, a sea that no rivers flow into, or a ship 2,400 years old lying whole in the deep. Say whether each is about the Sargasso Sea, the Mediterranean, the Red Sea or the Black Sea.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.331.1: Your globe turns
 

@@ -4801,6 +4801,21 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **A weather house for your home (v1.334.1)** - a new thing for her
+  cottage in `GG.HOME_DECOR.item`: `weatherhouse`, Weather house, 30
+  sparkles, standing on the floor (fw 30, fd 12, ht 44), marked `fresh` so
+  that it wears a New label in Things. `ITEM.weatherhouse` paints the
+  little wooden house once (its roof and heart, two arched doorways, a
+  thermometer and a balcony rail; the doorways' places in
+  `GG.HomeArt.WEATHER_HOUSE`); the girl and the boy are drawn live over it
+  (`GG.HomeArt.weatherHouseLive`, from `A.drawItem` and `House.drawEntry`,
+  each figure by `GG.HomeArt.whFigure`). When the garden is dry the girl
+  stands out in front of her door and the boy waits inside his, smaller and
+  in shadow; when it rains or snows (`GG.Time.rain` or `GG.Time.snow`, read
+  by `GG.HomeArt.weatherHouseWet`) they swap over slowly, in about two
+  seconds, and the boy comes out with his red umbrella. What's new keeps
+  only the names of 1.332.0 and 1.332.1 (their lines are in `HISTORY.md`).
+  Test: `tests24920/weatherhouse.js` (outside the repo).
 * **Hottest, coldest, wettest or windiest? (v1.334)** - a weather records
   board, `src/game/weatherrecords.js` (`GG.WeatherRecords`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and
