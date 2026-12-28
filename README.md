@@ -4776,6 +4776,26 @@ checks something happens.
   moment in all), and nothing there was worth speeding up. What's new
   keeps only the names of 1.325.0 and 1.325.1 (their lines are in
   `HISTORY.md`). Test: `tests24640/postcards.js` (outside the repo).
+* **Polar bear, panda, brown bear or sun bear? (v1.328)** - a bears
+  board, `src/game/bears.js` (`GG.Bears`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `bears`, ids
+  `bz-`), at the 255th table slot, on the rules of all 14, north-west of the house at -1040,-1560 in the
+  northern woods (taiga), about 1,870 px away. Three
+  cards for each: the polar bear (hollow hairs over black skin; counted
+  as a marine mammal; slightly webbed front paws), the giant panda (a
+  pink, blind cub about 1/900th the size of its mother; the pseudo thumb,
+  a wrist bone; chirps, honks, bleats and barks), the brown bear (all
+  grizzlies are brown bears; the shoulder hump, a mass of muscle; about
+  171 days in the den for a mother with cubs in Yellowstone) and the sun
+  bear (named for the golden mark on its chest; a tongue about 30 cm
+  long; lowland rainforests, no hibernation). Nothing on it is about
+  what bears find to live on. The board is four windows, one for each,
+  and the card's one lights up in gold. Eight questions, one a day, and
+  thirteen facts in the notebook under Kinds of animal. Facts from the
+  World Wildlife Fund, the US Fish and Wildlife Service, the
+  Smithsonian's National Zoo, the US National Park Service (Katmai and
+  Yellowstone) and the Saint Louis Zoo. Test: `tests24660/bears.js`
+  (outside the repo).
 * **Grand Canyon, Uluru, Ha Long Bay or Mount Fuji? (v1.327)** - a
   landmarks board, `src/game/landmarks.js` (`GG.Landmarks`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

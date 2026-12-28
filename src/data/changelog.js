@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.327.1';
+  GG.VERSION = '1.328.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.328.0', title: 'Polar bear, panda, brown bear or sun bear?',
+      lines: [
+        'A new table, the bears board, stands north-west of the house, among the pines of the northern woods.',
+        'Each day three cards come up, like a coat of hollow hairs over black skin, a newborn cub about 1/900th the size of its mother, a hump of muscle on the shoulders, or a golden mark on the chest. Say whether each is about a polar bear, a giant panda, a brown bear or a sun bear.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.327.1', title: 'Postcards for your wall',
       lines: [
