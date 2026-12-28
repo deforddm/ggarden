@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.361.1';
+  GG.VERSION = '1.362.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.362.0', title: 'Overhead wire, third rail, battery or maglev?',
+      lines: [
+        'A new table, the electric travel board, stands north-west of the house, in the desert.',
+        'Each day three cards come up, like a train’s folding arm reaching up to a wire, metal blocks sliding along an extra rail, a car plugged in to charge, or a train floating on magnets. Say how each one gets the power to go.',
+        'Then that one comes to life in one of four windows. And there is a question about electric travel, each day.'
+      ]
+    },
     {
       v: '1.361.1', title: 'A kaleidoscope for your home',
       lines: [

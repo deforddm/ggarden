@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Overhead wire, third rail, battery or maglev? (v1.362)** - an
+  electric travel board, `src/game/electransport.js` (`GG.ElecTransport`,
+  on `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `electransport`, ids `qh-`), at the 289th table slot, on the
+  rules of all 14, north-west of the house at -2480,-1240 in the desert,
+  about 2,770 px away.
+  Three cards for each of four ways electric trains, buses and cars get
+  the power to go: a wire over the track (a pantograph on a train's roof;
+  a trolleybus's two poles, as a bus has no rails to send the power back;
+  high-speed lines), an extra rail beside the track (shoegear sliding
+  along it; Britain's network, the largest in the world; 750 volts), a
+  battery carried on board (an electric car plugged in to charge; no
+  exhaust; the charger inside it) and floating on magnets (a maglev train
+  hovering about 5 inches above its track; rubbing only against the air;
+  its extremely cold magnets). The board is four little windows, and the
+  card's one comes to life in gold (a train runs under its wire, a shoe
+  slides along its rail, a battery fills up, a maglev train floats). Eight
+  questions, one a day, and eleven facts in the notebook under
+  Electricity. Facts from Network Rail, Railway Technology, the US
+  Department of Energy and Wikipedia. Test:
+  `tests26020/electransport.js` (outside the repo).
 * **A kaleidoscope for your home (v1.361.1)** - after the nature patterns
   board, a kaleidoscope on a little wooden stand in Decorate my home, under
   Things (`kaleidoscope`, 30 sparkles): a red tube with its eyepiece at the
