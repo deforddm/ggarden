@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Prairie, steppe, pampas or savanna? (v1.375)** - a board of the
+  world's great grasslands, `src/game/grasslands.js` (`GG.Grasslands`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `grasslands`, ids `ud-`), at the 302nd table slot, on the rules
+  of all 14,
+  west of the house at -3000,0 in the desert, about 3,000 px away.
+  Three cards for each of four: the prairie (grasses in North America
+  2 metres tall or more; more than three quarters of each tall grass
+  under the ground, in its roots; a French name, from the Latin for a
+  meadow), the steppe (known for short grasses; a Russian name; about
+  8,000 km from Hungary to north-east China), the pampas (a name from
+  Quechua for a flat, endless plain; across Argentina from the Atlantic,
+  into Uruguay and southern Brazil; pampas grass, with feathery plumes up
+  to 3 metres, named after them) and the savanna (single trees dotted
+  across it; almost half of Africa; a name that came through Spanish
+  from the Taino people of the Caribbean). The board is four little
+  windows, and the card's one lights up in gold and comes to life: tall
+  grass sways round a little person (`GG.Grasslands.sway(t)`), clouds
+  drift over short grass and a round felt tent
+  (`GG.Grasslands.drift(t)`), pampas plumes wave in the breeze, and a
+  giraffe strolls past the flat-topped trees (`GG.Grasslands.stroll(t)`).
+  Eight questions, one a day, and fifteen facts in the notebook under
+  Landscapes. Facts from the University of California Museum of
+  Paleontology on the grassland biome, the US National Park Service on
+  the Flint Hills tallgrasses, Merriam-Webster and Dictionary.com on the
+  four names, Wikipedia on the Eurasian Steppe and the Cambridge
+  University Botanic Garden on pampas grass. Test:
+  `tests26540/grasslands.js` (outside the repo).
 * **Model lungs for your home (v1.374.1)** - after the hiccup or yawn
   board, a new thing in Decorate my home, Model lungs (`lungmodel` in
   `src/data/homedecor.js`, 25 sparkles, for the floor): a clear bottle on

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.374.1';
+  GG.VERSION = '1.375.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.375.0', title: 'Prairie, steppe, pampas or savanna?',
+      lines: [
+        'A new table, the prairie or steppe board, stands west of the house, in the desert.',
+        'Each day three cards come up, like grass taller than a grown-up, a name from a Russian word or trees dotted across a warm plain. Say which of four great grasslands of the world it is about.',
+        'Then that one comes to life in one of four windows, from tall grass swaying in the wind to a giraffe strolling past the trees. And there is a question about the world’s grasslands, each day.'
+      ]
+    },
     {
       v: '1.374.1', title: 'Model lungs for your home',
       lines: [
