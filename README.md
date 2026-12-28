@@ -4789,6 +4789,26 @@ checks something happens.
   look about 16 ms) and found nothing worth changing. What's new keeps
   only the names of 1.326.0 and 1.326.1 (their lines are in
   `HISTORY.md`). Test: `tests24680/snowglobe.js` (outside the repo).
+* **Egyptian, Babylonian, Maya or Hindu-Arabic? (v1.329)** - a numerals
+  board, `src/game/numerals.js` (`GG.Numerals`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `numerals`,
+  ids `dz-`), at the 256th table slot, on the rules of all 14, north of
+  the house at 760,-1840 on the tundra, about 1,990 px away.
+  Three cards for each: Egyptian (a lotus flower for 1,000, a coil of
+  rope for 100; a tadpole for 100,000 and the god Heh for a million; no
+  place value, so 300 is the rope three times), Babylonian (groups of 60,
+  still in the minutes of an hour; pressed into clay with a reed; just two
+  signs, a unit and a ten), Maya (a dot for one and a bar for five; a
+  shell for zero; counting in twenties, and the Dresden Codex) and
+  Hindu-Arabic (nine signs from India, written of in 662; the Codex
+  Vigilanus, copied by a monk in Spain in 976; Fibonacci's Liber abaci,
+  1202). The board is four windows, each writing seven its own way, and
+  the card's one lights up in gold and counts from one to nine. Eight
+  questions, one a day, and thirteen facts in the notebook under Numbers
+  and data. Facts from MacTutor (University of St Andrews), the
+  Mathematical Association of America's Convergence and New York
+  University's Institute for the Study of the Ancient World. Test:
+  `tests24700/numerals.js` (outside the repo).
 * **Polar bear, panda, brown bear or sun bear? (v1.328)** - a bears
   board, `src/game/bears.js` (`GG.Bears`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `bears`, ids

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.328.1';
+  GG.VERSION = '1.329.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.329.0', title: 'Egyptian, Babylonian, Maya or Hindu-Arabic?',
+      lines: [
+        'A new table, the numerals board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like a lotus flower for a thousand, numbers pressed into clay, a shell for zero, or nine signs from India. Say whether each is about Egyptian, Babylonian, Maya or Hindu-Arabic numbers, the ones we use today.',
+        'Then that one lights up in gold in one of four windows, and counts from one to nine its own way.'
+      ]
+    },
     {
       v: '1.328.1', title: 'A snow globe for your home',
       lines: [
