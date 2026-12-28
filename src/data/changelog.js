@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.326.1';
+  GG.VERSION = '1.327.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.327.0', title: 'Grand Canyon, Uluru, Ha Long Bay or Mount Fuji?',
+      lines: [
+        'A new table, the landmarks board, stands north-west of the house.',
+        'Each day three cards come up, like rocks 1.7 billion years old at the bottom of a canyon, one huge rock on a red plain, some 1,600 islands of limestone, or a snowy volcano drawn by a famous artist. Say whether each is about the Grand Canyon, Uluru, Ha Long Bay or Mount Fuji.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.326.1', title: 'A telegraph key for your home',
       lines: [

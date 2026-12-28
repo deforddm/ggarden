@@ -4764,6 +4764,24 @@ checks something happens.
   few ms at a time after each quick look of the tables before it
   (`findThenLate`, main.js); its own look would otherwise answer about
   ten thousand spots at once (about 17 ms). Every place is the same.
+* **Grand Canyon, Uluru, Ha Long Bay or Mount Fuji? (v1.327)** - a
+  landmarks board, `src/game/landmarks.js` (`GG.Landmarks`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `landmarks`, ids `qn-`), at the 254th table slot, on the rules
+  of all 14, north-west of the house at -1520,-960 in the mountains,
+  about 1,800 px away. Three cards for each: the Grand Canyon (nearly
+  1,500 m deep, carved by the Colorado River; rocks about 1.7 billion
+  years old at the bottom; fossils of a warm, shallow sea), Uluru (about
+  348 m above a red, sandy plain; the Anangu, its traditional owners;
+  the domes of Kata Tjuta to the west), Ha Long Bay (some 1,600 islands
+  and islets; floating villages, one 7,000 years old; tower karst flooded
+  by the sea) and Mount Fuji (a lone volcano 3,776 m high, about 100 km
+  from Tokyo; Hokusai's Thirty-Six Views; the Fuji Five Lakes and the
+  pilgrims who climbed it). The board is four windows, one for each, and
+  the card's one lights up in gold. Eight questions, one a day, and
+  twelve facts in the notebook under Landscapes. Facts from UNESCO's
+  World Heritage Centre, the US Geological Survey and the IUCN World
+  Heritage Outlook. Test: `tests24620/landmarks.js` (outside the repo).
 * **A telegraph key for your home (v1.326.1)** - a new thing for her
   cottage in `GG.HOME_DECOR.item`: `telegraph`, Telegraph key, 35
   sparkles, standing on the floor (fw 30, fd 16, ht 34). `ITEM.telegraph`
