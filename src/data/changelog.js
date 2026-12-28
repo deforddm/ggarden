@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.365.1';
+  GG.VERSION = '1.366.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.366.0', title: 'Mistral, sirocco, harmattan or monsoon?',
+      lines: [
+        'A new table, the named winds board, stands north-west of the house, out on the tundra.',
+        'Each day three cards come up, like trees that lean in Provence, red sand in the rain, a haze like fog, or a word that means season. Say which of four winds with names of their own it is.',
+        'Then that one comes to life in one of four windows. And there is a question about the named winds, each day.'
+      ]
+    },
     {
       v: '1.365.1', title: 'A rocking camel for your home',
       lines: [

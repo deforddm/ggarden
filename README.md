@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Mistral, sirocco, harmattan or monsoon? (v1.366)** - a named winds
+  board, `src/game/namedwinds.js` (`GG.NamedWinds`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `namedwinds`,
+  ids `qo-`), at the 293rd table slot, on the rules of all 14,
+  north-west of the house at -1960,-2080 out on the tundra, about 2,860 px
+  away.
+  Three cards for each of four winds with names of their own: the
+  mistral, cold and dry from the north (down a river valley in southern
+  France to the sea; the leaning trees and open bell towers of Provence;
+  a name meaning masterly), the sirocco, hot from the Sahara to southern
+  Europe (red sand in its rain; damp after crossing the sea; the jugo and
+  the marin), the harmattan, dry over West Africa (its dust far out over
+  the Atlantic; late November to mid-March; a haze like fog) and the
+  monsoon, which turns with the seasons (from the Arabic mausim; arriving
+  in India; land warming faster than the sea). The board is four little
+  windows, and the card's one comes to life in gold (trees bend in the
+  wind, dust drifts north over the sea, a haze comes and goes over the
+  Sun, the wind turns round with the rain). Eight questions, one a day,
+  and fourteen facts in the notebook under Weather and ice. Facts from
+  Infoplaza, SKYbrary, Wikipedia and the Met Office. Test:
+  `tests26180/namedwinds.js` (outside the repo).
 * **A rocking camel for your home (v1.365.1)** - after the camel cousins
   board, a wooden rocking camel in Decorate my home, under Things
   (`rockcamel`, 30 sparkles): a toy Bactrian camel, with its two humps and
