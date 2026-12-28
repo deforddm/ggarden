@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Delta, estuary, fjord or lagoon? (v1.370)** - a coast waters board,
+  `src/game/coastwaters.js` (`GG.CoastWaters`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `coastwaters`, ids
+  `qs-`), at the 297th table slot, on the rules of all 14,
+  west of the house at -2880,520 in the desert, about 2,930 px away.
+  Three cards for each of four places where rivers, ice and the sea shape
+  the coast: the delta (named after a triangle-shaped Greek letter; new
+  land built from the mud a slowing river drops; the Mississippi's shaped
+  like a bird's foot), the estuary (fresh river water mixing with the sea
+  into brackish water; calm, safe water for small fish, shellfish and
+  migrating birds; big cities grown up around them), the fjord (a deep,
+  steep-sided valley a glacier carved and the sea flooded; its name from
+  Norwegian, from an old word for water crossed by boat; usually deepest
+  far inland) and the lagoon (kept apart from the open sea by a reef or a
+  sandbar; the water in the middle of an atoll; from the Italian laguna, a
+  pond or lake). The board is four little windows, and the card's one
+  lights up in gold and comes to life: water runs down a delta's channels,
+  the salt water comes and goes with the tide in an estuary
+  (`GG.CoastWaters.tide(t)`), a little boat sails up a fjord, and waves
+  break on a reef while the lagoon behind it stays calm. Eight questions,
+  one a day, and fourteen facts in the notebook under Rivers and oceans.
+  Facts from National Geographic Education, Wikipedia and NOAA's National
+  Ocean Service. With so many things to do in the desert now, the map's
+  Desert name may go up to 100 px along to find a place clear of their
+  dots (`MAP_NAMES` in `src/main.js`), as the Taiga's and the Tundra's
+  do. Test: `tests26340/coastwaters.js` (outside the repo).
 * **A balance scale for your home (v1.369.1)** - after the weights board,
   a balance scale in Decorate my home, under Things (`balancescale`, 25
   sparkles): a pound weight on the left pan, and on the right, one by one

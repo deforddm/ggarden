@@ -1518,7 +1518,7 @@
     ['Pond', 3820, 2980], ['Garden', 4720, 2790], ['Stream', 4200, 2290],
     ['River', 5350, 2980], ['Inlet', 6380, 3520], ['Beach', 5700, 3780],
     ['Tidepools', 7320, 3090], ['The Sea', 7100, 4020],
-    ['Desert', 1900, 2780], ['Ridge', 2760, 2980], ['Taiga', 4000, 740, 100],
+    ['Desert', 1900, 2780, 100], ['Ridge', 2760, 2980], ['Taiga', 4000, 740, 100],
     ['Tundra', 4000, 260, 140], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
     ['Scablands', 700, 1700], ['Savanna', 620, 3900], ['Marsh', 3500, 3560],
     ['Bamboo', 4450, 1800], ['Cherry', 6300, 2800], ['Bird Town', 4380, 1380],
@@ -1590,6 +1590,8 @@
          on one may go further along its band, left or right, to find one */
       /* (v1.348.0) the tundra filled up further, so its name may go 140 px
          along, not 100 */
+      /* (v1.370.0) the desert filled up with things to do too, so its name
+         may go 100 px along to find a clear place */
       var reach = MAP_NAMES[i][3];
       if (bn && reach) {
         var WIDE = mapWide(reach);

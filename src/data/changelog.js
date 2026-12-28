@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.369.1';
+  GG.VERSION = '1.370.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.370.0', title: 'Delta, estuary, fjord or lagoon?',
+      lines: [
+        'A new table, the coast waters board, stands west of the house, in the desert.',
+        'Each day three cards come up, like a river that slows and drops its mud, a valley carved by a glacier or a ring of coral. Say which of four places where water shapes the coast it is.',
+        'Then that one comes to life in one of four windows, from water running down a delta to waves breaking on a reef. And there is a question about the coast waters, each day.'
+      ]
+    },
     {
       v: '1.369.1', title: 'A balance scale for your home',
       lines: [
