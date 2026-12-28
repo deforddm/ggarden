@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Kilimanjaro, Aconcagua, Elbrus or Kosciuszko? (v1.363)** - a high
+  peaks board, `src/game/continentpeaks.js` (`GG.ContinentPeaks`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `continentpeaks`, ids `qi-`), at the 290th table slot, on the
+  rules of all 14, west of the house at -2760,320 in the desert, about
+  2,780 px away.
+  Three cards for each of four of the highest mountains of the
+  continents: Kilimanjaro, the top of Africa (its three volcanic peaks;
+  the largest free-standing volcanic mountain, alone above the plains; its
+  snow and its ring of forest), Aconcagua, the top of the Americas (the
+  highest outside Asia; the highest in the Southern and Western
+  Hemispheres; first climbed in 1897), Elbrus, usually counted as the top
+  of Europe (its two summits; a Land Rover driven to the top in 1997; its
+  Balkar name, like a thousand mountains) and Kosciuszko, the top of
+  mainland Australia (named in 1840 after a Polish hero; a chair lift and
+  a 6-kilometre walk; the lowest of the four). The board is four little
+  windows, and the card's one comes to life in gold (a cloud drifts past,
+  a bird glides, a cable car climbs, a chair lift runs). Eight questions,
+  one a day, and eleven facts in the notebook under Landscapes. Facts from
+  UNESCO, Wikipedia, Live Science and National Geographic Education. Test:
+  `tests26060/continentpeaks.js` (outside the repo).
 * **A toy train set for your home (v1.362.1)** - after the electric
   travel board, a toy train set in Decorate my home, under Things
   (`trainset`, 30 sparkles): an oval of track on the floor, its sleepers

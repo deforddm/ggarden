@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.362.1';
+  GG.VERSION = '1.363.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.363.0', title: 'Kilimanjaro, Aconcagua, Elbrus or Kosciuszko?',
+      lines: [
+        'A new table, the high peaks board, stands west of the house, in the desert.',
+        'Each day three cards come up, like three volcanic peaks in Tanzania, the highest mountain outside Asia, a car driven to the top, or a chair lift most of the way up. Say which of four of the highest mountains of the continents it is.',
+        'Then that one comes to life in one of four windows. And there is a question about the highest mountains, each day.'
+      ]
+    },
     {
       v: '1.362.1', title: 'A toy train set for your home',
       lines: [
