@@ -1446,6 +1446,49 @@
       }
     }
   };
+  /* v1.352.1: a meteorite slice, after the meteorites board: a polished
+     slice of a pallasite, a stony-iron meteorite, standing in a little
+     wooden holder, its shiny metal set with olive-green crystals of
+     olivine inside its dark crust. The slice is painted once
+     (ITEM.meteorite); a glint of light crosses it slowly (A.meteoriteLive),
+     taking 2.4 seconds, once every 6, and the crystals it passes shine */
+  var MT = { w: 24, h: 28, cy: -24, cycle: 6, sweep: 2.4,
+    crystals: [[-6, -6, 3.2], [3.5, -8.5, 2.8], [6.5, 1.5, 3.4], [-3, 4, 3], [0.5, -1.5, 2.2], [-7.5, 3.5, 2], [2.5, 8, 2.5]] };
+  A.METEORITE = MT;
+  A.meteoriteGlint = function (t) {
+    var tt = Math.max(0, t || 0) % MT.cycle;
+    return tt < MT.sweep ? tt / MT.sweep : -1;
+  };
+  ITEM.meteorite = function (c, x, y) {
+    shadow(c, x, y, 12, 3);
+    rect(c, '#8a5a30', x - 11, y - 5, 22, 5);
+    rect(c, '#a8703e', x - 11, y - 6, 22, 1.5);
+    rect(c, '#6a4424', x - 8, y - 12, 2.2, 7);
+    rect(c, '#6a4424', x + 5.8, y - 12, 2.2, 7);
+    var cy = y + MT.cy, i;
+    c.fillStyle = '#3a3430'; ell(c, x, cy, MT.w / 2, MT.h / 2);
+    c.fillStyle = '#c4c8d0'; ell(c, x, cy, MT.w / 2 - 1.6, MT.h / 2 - 1.6);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; ell(c, x - 3, cy - 5, 4, 6);
+    for (i = 0; i < MT.crystals.length; i++) {
+      var k = MT.crystals[i];
+      c.fillStyle = '#5a7a26'; ell(c, x + k[0], cy + k[1], k[2], k[2] * 0.85);
+      c.fillStyle = '#8ab43a'; ell(c, x + k[0] - 0.3, cy + k[1] - 0.3, k[2] * 0.75, k[2] * 0.62);
+    }
+  };
+  A.meteoriteLive = function (c, x, y, t) {
+    var g = A.meteoriteGlint(t); if (g < 0) return;
+    var cy = y + MT.cy, gx = x - MT.w / 2 + g * MT.w, i;
+    c.save();
+    c.beginPath(); c.ellipse(x, cy, MT.w / 2 - 1.6, MT.h / 2 - 1.6, 0, 0, TAU); c.clip();
+    var gr = c.createLinearGradient(gx - 5, 0, gx + 5, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = gr; c.fillRect(gx - 5, cy - MT.h / 2, 10, MT.h);
+    for (i = 0; i < MT.crystals.length; i++) {
+      var k = MT.crystals[i];
+      if (Math.abs(x + k[0] - gx) < k[2] + 2) { c.fillStyle = 'rgba(230,255,150,0.85)'; ell(c, x + k[0] - 0.3, cy + k[1] - 0.3, k[2] * 0.75, k[2] * 0.62); }
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1487,6 +1530,7 @@
     if (id === 'sandtimer') A.sandTimerLive(c, x, y, t || 0);
     if (id === 'lighthouse') A.lighthouseLive(c, x, y, t || 0);
     if (id === 'abacus') A.abacusLive(c, x, y, t || 0);
+    if (id === 'meteorite') A.meteoriteLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -165,7 +165,10 @@
          middle row tens and the bottom row ones, the counted beads pushed
          to the left (its frame painted once; the beads drawn live:
          GG.HomeArt.abacusLive, from GG.Time.day) */
-      { id: 'abacus', name: 'Counting frame', price: 25, fw: 46, fd: 12, ht: 40, fresh: 1 }
+      { id: 'abacus', name: 'Counting frame', price: 25, fw: 46, fd: 12, ht: 40, fresh: 1 },
+      /* v1.352.1: after the meteorites board, a polished slice of a
+         stony-iron meteorite, its green crystals catching the light */
+      { id: 'meteorite', name: 'Meteorite slice', price: 35, fw: 26, fd: 12, ht: 42, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -4896,6 +4896,15 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A meteorite slice for your home (v1.352.1)** - after the meteorites
+  board, a meteorite slice in Things (`meteorite`, 35 sparkles, wearing a
+  New label): a polished slice of a pallasite standing in a little wooden
+  holder, its shiny metal set with olive-green olivine crystals inside a
+  dark crust, painted once (`ITEM.meteorite`). A glint of light crosses it
+  (`A.meteoriteLive`, `A.meteoriteGlint(t)`): 2.4 s across, once every 6 s,
+  and each crystal it passes shines a paler green. What's new keeps only
+  the names of 1.350.0 and 1.350.1 (their lines are in `HISTORY.md`).
+  Test: `tests25640/meteoriteslice.js` (outside the repo).
 * **Chondrite, achondrite, iron or stony-iron? (v1.352)** - a meteorites
   board, `src/game/meteoritekinds.js` (`GG.MeteoriteKinds`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

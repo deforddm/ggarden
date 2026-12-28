@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.352.0';
+  GG.VERSION = '1.352.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.352.1', title: 'A meteorite slice for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a polished slice of a stony-iron meteorite, with olive-green crystals set in shiny metal.',
+        'Every few seconds a glint of light crosses it, and the green crystals shine.'
+      ]
+    },
     {
       v: '1.352.0', title: 'Chondrite, achondrite, iron or stony-iron?',
       lines: [
@@ -54,22 +61,10 @@
         'Each day three cards come up, like a roar heard 5 miles away, the biggest cat of all, a runner faster than any other, or a cat that climbs down trees headfirst. Say whether each is about a lion, a tiger, a cheetah or a clouded leopard.',
         'Then that one comes to life in one of four windows. And there is a question about wild cats, each day.'
       ]
-    },
-    {
-      v: '1.350.1', title: 'A reed raft on the pond',
-      lines: [
-        'A little raft made of reeds drifts slowly round the garden pond, like the ones the Uros people make on Lake Titicaca.'
-      ]
-    },
-    {
-      v: '1.350.0', title: 'Baikal, Superior, Titicaca or Victoria?',
-      lines: [
-        'A new table, the famous lakes board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like a lake 25 million years old, the coldest of the Great Lakes, islands made of reeds, or the river that flows out to become the Nile. Say whether each is about Lake Baikal, Lake Superior, Lake Titicaca or Lake Victoria.',
-        'Then that one comes to life in one of four windows. And there is a question about lakes, each day.'
-      ]
     }
   ].concat([
+    '1.350.1 A reed raft on the pond',
+    '1.350.0 Baikal, Superior, Titicaca or Victoria?',
     '1.349.1 A counting frame for your home',
     '1.349.0 Abacus, Napier’s rods, slide rule or calculator?',
     '1.348.1 A sundial by the gate',

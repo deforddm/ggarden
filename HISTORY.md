@@ -1,6 +1,16 @@
 # Guin's Garden: the history
 
-What each version before 1.350 brought, as the game's What's new card said it at the time. From 1.350 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.351 brought, as the game's What's new card said it at the time. From 1.351 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.350.1: A reed raft on the pond
+
+- A little raft made of reeds drifts slowly round the garden pond, like the ones the Uros people make on Lake Titicaca.
+
+## 1.350.0: Baikal, Superior, Titicaca or Victoria?
+
+- A new table, the famous lakes board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like a lake 25 million years old, the coldest of the Great Lakes, islands made of reeds, or the river that flows out to become the Nile. Say whether each is about Lake Baikal, Lake Superior, Lake Titicaca or Lake Victoria.
+- Then that one comes to life in one of four windows. And there is a question about lakes, each day.
 
 ## 1.349.1: A counting frame for your home
 
