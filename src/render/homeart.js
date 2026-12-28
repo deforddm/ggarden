@@ -2006,6 +2006,53 @@
     nib(c, RKC.body, 1.4); sline(c, -15, -19, -18, -12);
     c.restore();
   };
+  /* v1.366.1: wind chimes, after the named winds board: five silver tubes
+     of different lengths hanging on strings from a wooden ring, with a
+     little wooden sail in the middle. Each tube swings gently on its
+     string like a pendulum, and as with any pendulum the longer ones swing
+     more slowly: the time of each swing grows with the square root of its
+     length. Only the hook is painted once (ITEM.windchimes); the ring, the
+     tubes and the sail are drawn live (A.windChimesLive) */
+  var WCH = { top: -40, ring: 11, amp: 0.13, base: 2.6, long: 24, tubes: [[-8, 24], [-4, 20], [0, 17], [4, 14], [8, 11]], sail: 26, metal: '#b8c4cc', wood: '#8a5f36' };
+  A.WIND_CHIMES = WCH;
+  /* how far each tube (and, last, the sail) is swung at time t, and how
+     long each one's swing takes */
+  A.windChimesAt = function (t) {
+    var tt = Math.max(0, +t || 0), out = WCH.tubes.map(function (T, i) {
+      var P = WCH.base * Math.sqrt(T[1] / WCH.long);
+      return { x: T[0], len: T[1], period: P, a: WCH.amp * Math.sin(tt / P * Math.PI * 2 + i * 1.3) };
+    });
+    var Ps = WCH.base * Math.sqrt(WCH.sail / WCH.long);
+    out.push({ x: 0, len: WCH.sail, period: Ps, a: WCH.amp * 0.7 * Math.sin(tt / Ps * Math.PI * 2 + 0.6), sail: true });
+    return out;
+  };
+  ITEM.windchimes = function (c, x, y) {
+    nib(c, '#5a4a3a', 1.6); c.lineCap = 'round';
+    pen(c, x, y + WCH.top - 8); c.lineTo(x, y + WCH.top - 3); c.stroke();
+    rect(c, '#5a4a3a', x - 3, y + WCH.top - 10, 6, 2);
+  };
+  A.windChimesLive = function (c, x, y, t) {
+    var S = A.windChimesAt(t), ty = y + WCH.top;
+    nib(c, 'rgba(60,50,40,0.6)', 0.6);
+    sline(c, x, ty - 3, x - WCH.ring + 1, ty); sline(c, x, ty - 3, x + WCH.ring - 1, ty);
+    S.forEach(function (T) {
+      var px = x + T.x, py = ty + 1.5, sx = Math.sin(T.a), cy = Math.cos(T.a);
+      if (T.sail) {
+        var ex = px + sx * T.len, ey = py + cy * T.len;
+        nib(c, 'rgba(60,50,40,0.6)', 0.5); sline(c, px, py, ex, ey);
+        c.save(); c.translate(ex, ey); c.rotate(-T.a);
+        c.fillStyle = WCH.wood; ell(c, 0, 4, 3.4, 5.2);
+        c.restore();
+        return;
+      }
+      var s0 = 3, ax = px + sx * s0, ay = py + cy * s0, bx = px + sx * T.len, by = py + cy * T.len;
+      nib(c, 'rgba(60,50,40,0.6)', 0.5); sline(c, px, py, ax, ay);
+      nib(c, WCH.metal, 2.4); c.lineCap = 'butt'; sline(c, ax, ay, bx, by);
+      nib(c, 'rgba(255,255,255,0.7)', 0.6); sline(c, ax - 0.6 * cy, ay + 0.6 * sx, bx - 0.6 * cy, by + 0.6 * sx);
+      c.lineCap = 'round';
+    });
+    c.fillStyle = WCH.wood; ell(c, x, ty, WCH.ring, 2.4);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2059,6 +2106,7 @@
     if (id === 'peakchart' && !still) A.peakChartLive(c, x, y, t || 0);
     if (id === 'eonclock' && !still) A.eonClockLive(c, x, y, t || 0);
     if (id === 'rockcamel') A.rockCamelLive(c, x, y, t || 0);
+    if (id === 'windchimes' && !still) A.windChimesLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

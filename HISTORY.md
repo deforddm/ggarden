@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.364 brought, as the game's What's new card said it at the time. From 1.364 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.365 brought, as the game's What's new card said it at the time. From 1.365 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.364.1: An Earth history clock for your home
+
+- In Decorate my home, under Things, there is an Earth history clock to hang on the wall.
+- Its face is split into the four eons, each as big as the time it lasted, and its hand sweeps through all of Earth’s history every 24 seconds, as if it were one day. The eon we live in is less than the last three hours.
+
+## 1.364.0: Hadean, Archaean, Proterozoic or Phanerozoic?
+
+- A new table, the deep time board, stands east of the house, in the rainforest.
+- Each day three cards come up, like the oldest crystal yet found, layered mounds built by tiny living things, ice that may have reached the equator, or a name that means visible life. Say which of the four eons of Earth’s history it is.
+- Then that one comes to life in one of four windows. And there is a question about the eons, each day.
 
 ## 1.363.1: A mountain height chart for your home
 

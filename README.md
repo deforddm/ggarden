@@ -4921,6 +4921,18 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Wind chimes for your home (v1.366.1)** - after the named winds board,
+  wind chimes to hang on the wall in Decorate my home, under Things
+  (`windchimes`, 20 sparkles): five silver tubes of different lengths on
+  strings from a wooden ring, with a little wooden sail in the middle.
+  Each swings gently like a pendulum, and the longer ones swing more
+  slowly, each swing taking a time that grows with the square root of
+  its length (`GG.HomeArt.windChimesAt(t)`). Only the hook is painted once
+  (`ITEM.windchimes`); the ring, the tubes and the sail are drawn live
+  (`GG.HomeArt.windChimesLive`, with the other moving things on the wall
+  in `GG.House.drawWallLive`). What's new keeps only the names of 1.364.0
+  and 1.364.1 (their lines are in `HISTORY.md`). Test:
+  `tests26200/windchimes.js` (outside the repo).
 * **Mistral, sirocco, harmattan or monsoon? (v1.366)** - a named winds
   board, `src/game/namedwinds.js` (`GG.NamedWinds`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `namedwinds`,

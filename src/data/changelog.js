@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.366.0';
+  GG.VERSION = '1.366.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.366.1', title: 'Wind chimes for your home',
+      lines: [
+        'In Decorate my home, under Things, there are wind chimes to hang on the wall.',
+        'Their five silver tubes swing gently on their strings, and like every pendulum, the longer ones swing more slowly.'
+      ]
+    },
     {
       v: '1.366.0', title: 'Mistral, sirocco, harmattan or monsoon?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a shaggy winter coat, llamas carrying silver for the Inca, or fleece in 22 colours. Say which member of the camel family it is.',
         'Then that one comes to life in one of four windows. And there is a question about the camel family, each day.'
       ]
-    },
-    {
-      v: '1.364.1', title: 'An Earth history clock for your home',
-      lines: [
-        'In Decorate my home, under Things, there is an Earth history clock to hang on the wall.',
-        'Its face is split into the four eons, each as big as the time it lasted, and its hand sweeps through all of Earth’s history every 24 seconds, as if it were one day. The eon we live in is less than the last three hours.'
-      ]
-    },
-    {
-      v: '1.364.0', title: 'Hadean, Archaean, Proterozoic or Phanerozoic?',
-      lines: [
-        'A new table, the deep time board, stands east of the house, in the rainforest.',
-        'Each day three cards come up, like the oldest crystal yet found, layered mounds built by tiny living things, ice that may have reached the equator, or a name that means visible life. Say which of the four eons of Earth’s history it is.',
-        'Then that one comes to life in one of four windows. And there is a question about the eons, each day.'
-      ]
     }
   ].concat([
+    '1.364.1 An Earth history clock for your home',
+    '1.364.0 Hadean, Archaean, Proterozoic or Phanerozoic?',
     '1.363.1 A mountain height chart for your home',
     '1.363.0 Kilimanjaro, Aconcagua, Elbrus or Kosciuszko?',
     '1.362.1 A toy train set for your home',
