@@ -4867,6 +4867,23 @@ checks something happens.
   questions, one a day, and fourteen facts in the notebook under Your body.
   Facts from the Society for Endocrinology's You and Your Hormones, with
   nothing about illness. Test: `tests24980/glands.js` (outside the repo).
+* **True seal, sea lion, fur seal or walrus? (v1.337)** - a seals board,
+  `src/game/pinnipeds.js` (`GG.Pinnipeds`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `pinnipeds`, ids
+  `kq-`), at the 264th table slot, on the rules of all 14, west of the house
+  at -2200,360 in the mountains, about 2,230 px away.
+  Three cards for each: the true seal (holes for ears and no flaps; a
+  caterpillar-like wriggle on its belly; grey seal pups that sound like a
+  crying baby), the sea lion (a loud bark; the California males' blonde
+  crest; paddling with its front flippers and steering with its back ones),
+  the fur seal (about 46,500 hairs in each square centimetre; the longest
+  flippers in its family; more than 300 days a year at sea) and the walrus
+  (tusks on males and females; tusks to pull itself onto the ice; males up
+  to 12 feet and 2 tons). The board is four windows, one for each, and the
+  card's one lights up in gold. Eight questions, one a day, and fourteen
+  facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
+  and the Alaska Department of Fish and Game, with nothing about what any
+  of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
 * **A weather house for your home (v1.334.1)** - a new thing for her
   cottage in `GG.HOME_DECOR.item`: `weatherhouse`, Weather house, 30
   sparkles, standing on the floor (fw 30, fd 12, ht 44), marked `fresh` so

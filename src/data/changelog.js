@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.336.1';
+  GG.VERSION = '1.337.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.337.0', title: 'True seal, sea lion, fur seal or walrus?',
+      lines: [
+        'A new table, the seals board, stands west of the house, up in the mountains.',
+        'Each day three cards come up, like holes for ears instead of flaps, a loud bark from the rocks, a coat with 46,500 hairs in every square centimetre, or two long tusks to pull up onto the ice. Say whether each is about a true seal, a sea lion, a fur seal or a walrus.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.336.1', title: 'A good night’s sleep and a clearer map',
       lines: [
