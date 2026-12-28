@@ -4896,6 +4896,27 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **King, gentoo, chinstrap or macaroni? (v1.343)** - a penguin board,
+  `src/game/penguins.js` (`GG.Penguins`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `penguins`, ids `jz-`),
+  at the 270th table slot, on the rules of all 14, north-west
+  of the house at -1360,-1960 on the tundra, about 2,390 px away. Three cards for
+  each of four penguins from the far south (the flightless birds board
+  has the emperor): the king (the second largest, about 94 cm, with
+  orange-gold on its neck; chicks in woolly coats once thought to be a
+  different animal; 10 to 13 months to raise a chick, so two chicks in
+  three years), the gentoo (a tail that sweeps from side to side; a nest
+  of pebbles, fiercely guarded; a red-orange beak, and over 450 dives in
+  15 hours), the chinstrap (a black band from ear to ear under its chin;
+  diving at night; the same nest site and partner each year) and the
+  macaroni (orange, tufty plumes for eyebrows; over six million breeding
+  pairs, the most numerous; a small first egg and a bigger second one).
+  The board is four windows, one for each, and the card's penguin
+  waddles and flaps. Nothing on it is about what penguins catch. Eight
+  questions, one a day, and twelve facts in the notebook under Kinds of
+  animal. Facts from the British Antarctic Survey's penguin leaflet (2017)
+  and the Australian Antarctic Division. Test: `tests25260/penguins.js`
+  (outside the repo).
 * **The weather at your window (v1.342.1)** - after the ice age board, the
   cottage window (`GG.House.drawWindowWeather`, every frame over the
   cached room, and in the decorating preview) shows the garden's weather:

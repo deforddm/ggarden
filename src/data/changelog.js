@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.342.1';
+  GG.VERSION = '1.343.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.343.0', title: 'King, gentoo, chinstrap or macaroni?',
+      lines: [
+        'A new table, the penguin board, stands north-west of the house, out on the tundra.',
+        'Each day three cards come up, like a chick in a woolly brown coat, a nest of pebbles, a thin black band from ear to ear, or orange, tufty eyebrows. Say whether each is a king, a gentoo, a chinstrap or a macaroni penguin.',
+        'Then that penguin waddles and flaps in one of four windows. And there is a question about penguins, each day.'
+      ]
+    },
     {
       v: '1.342.1', title: 'The weather at your window',
       lines: [
