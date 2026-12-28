@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.380.1';
+  GG.VERSION = '1.381.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.381.0', title: 'Blue sky, sunset, white cloud or grey cloud?',
+      lines: [
+        'A new table, the sky or sunset board, stands west of the house, in the desert.',
+        'Each day three cards come up, like light that travels as shorter waves, a sky that turns blue-grey on Mars or a cloud so thick that little light gets through. Say which of four colours of the sky it is about, and find out why it is that colour.',
+        'Then that one comes to life in one of four windows, from blue light scattering to a cloud growing dark. And there is a question about the colours of the sky, each day.'
+      ]
+    },
     {
       v: '1.380.1', title: 'A rain radar screen for your home',
       lines: [

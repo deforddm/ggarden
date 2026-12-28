@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Blue sky, sunset, white cloud or grey cloud? (v1.381)** - a sky or
+  sunset board, four colours the sky shows and why,
+  `src/game/skycolours.js` (`GG.SkyColours`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `skycolours`, ids
+  `uk-`), at the 308th table slot, on the rules of all 14, west of the
+  house at -3040,-880 in the desert, about 3,170 px away. Three
+  cards for each of four: a blue sky (sunlight is made of all the colours;
+  blue travels as shorter, smaller waves and the air scatters it most; the
+  scattered blue comes from every direction), a sunset (the low Sun's
+  light passes through more air, so the blue is scattered away and the
+  reds and yellows come through; dust can make the western sky glow red;
+  on Mars the dusty sky is orange by day and blue-grey round the setting
+  Sun), a white cloud (its drops and ice crystals scatter every colour
+  strongly; no colour wins, so they mix to white; at sunset it glows red,
+  as white paper does under a red light) and a grey cloud (a thicker cloud
+  reflects more sunlight and lets less through; its underside looks dull
+  and dark; bigger drops near its base soak up more light). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life: blue light scatters out from a bit of air
+  (`GG.SkyColours.scatter(t)`), the Sun goes down and the sky turns orange
+  (`GG.SkyColours.setting(t)`), a white cloud drifts by
+  (`GG.SkyColours.drift(t)`) and a cloud grows dark until it rains
+  (`GG.SkyColours.darken(t)`). Eight questions, one a day, and fifteen
+  facts in the notebook under Light and sound. Facts from NASA Space Place
+  and NOAA SciJinks on why the sky is blue, and the Hong Kong Observatory
+  on the colours of clouds. Test: `tests26780/skycolours.js` (outside the
+  repo).
 * **A rain radar screen for your home (v1.380.1)** - after the balloon or
   radar board, a rain radar screen for the cottage wall, in Decorate my
   home under Things (`rainradar`, 25 sparkles, for the wall, with a New
