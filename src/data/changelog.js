@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.375.1';
+  GG.VERSION = '1.376.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.376.0', title: 'Quartz, feldspar, mica or calcite?',
+      lines: [
+        'A new table, the quartz or mica board, stands east of the house, in the rainforest.',
+        'Each day three cards come up, like sheets that peel apart like the pages of a book, a crystal that helps clocks keep time or a mineral that fizzes. Say which of four minerals that rocks are made of it is about.',
+        'Then that one comes to life in one of four windows, from light catching a crystal to bubbles fizzing up. And there is a question about the minerals in rocks, each day.'
+      ]
+    },
     {
       v: '1.375.1', title: 'Prairie dogs by the gate',
       lines: [

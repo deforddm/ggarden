@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Quartz, feldspar, mica or calcite? (v1.376)** - a board of four of
+  the commonest minerals in rocks, `src/game/rockminerals.js`
+  (`GG.RockMinerals`, on `GG.pickTable` with its usual answers and
+  buttons, save key, card and screen `rockminerals`, ids `ue-`), at the
+  303rd table slot, on the rules of all 14,
+  east of the house at 3000,120 in the rainforest, about 3,000 px away.
+  Three cards for each of four: quartz (most of our glass comes from it;
+  its crystals help clocks and radios to work; six-sided crystals with
+  pointed ends), feldspar (over half of the Earth's crust; its name from
+  the German for field and crystal; moonstone is a kind of it), mica
+  (big clear sheets were once windows, called Muscovy glass; its flakes
+  make the sparkle in pretend snow; it peels apart like the pages of a
+  book) and calcite (it fizzes with a drop of weak acid; corals, snails
+  and clams build their shells of it; it makes the decorations in caves).
+  The board is four little windows, and the card's one lights up in gold
+  and comes to life: a glint of light runs up a quartz crystal
+  (`GG.RockMinerals.glint(t)`), a moonstone shimmers on a slab of granite,
+  the top sheet of mica peels off (`GG.RockMinerals.peel(t)`) and a drop
+  falls on calcite and it fizzes (`GG.RockMinerals.drip(t)`). Eight
+  questions, one a day, and fifteen facts in the notebook under Rocks and
+  the Earth. Facts from the University of Minnesota's Common Minerals
+  pages on quartz, potassium feldspar, muscovite and calcite, and
+  Geology.com on muscovite. Test: `tests26580/rockminerals.js` (outside
+  the repo).
 * **Prairie dogs by the gate (v1.375.1)** - after the prairie or steppe
   board, a little town of three black-tailed prairie dogs just outside the
   garden, out to the right of the gate (`World.prairiedogs`, a prop of
