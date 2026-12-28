@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Static, sliding, rolling or fluid? (v1.368)** - a friction board,
+  `src/game/frictionkinds.js` (`GG.FrictionKinds`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `frictionkinds`, ids `qq-`), at the 295th table slot, on the rules of
+  all 14, north-west of the house at -2480,-1520 in the taiga, about
+  2,910 px away.
+  Three cards for each of four kinds of friction: static friction, which
+  holds still things still (a heavy chest of drawers; a book on a table;
+  the strongest kind), sliding friction, as solid surfaces rub past each
+  other (a pencil on paper; a puck on the ice; hands rubbed warm),
+  rolling friction, as something rolls (wheels on a road; a bowling
+  ball; a toy car; the weakest kind) and fluid friction, as something
+  moves through air or water (a swimmer; a skydiver; a submarine). The
+  board is four little windows, and the card's one comes to life in gold
+  (a push that never moves the chest, a puck that slides and slows to a
+  stop, `GG.FrictionKinds.slide(t)`, a wheel that rolls along turning, a
+  submarine with the water streaming past). Eight questions, one a day,
+  and eleven facts in the notebook under Forces and magnets. Facts from
+  ACCESS Virtual Learning, Science Notes, YourDictionary and the Georgia
+  Tech Physics Book. Test: `tests26260/frictionkinds.js` (outside the
+  repo).
 * **A metronome for your home (v1.367.1)** - after the note lengths board,
   a metronome in Decorate my home, under Things (`metronome`, 25
   sparkles): a wooden case like a little pyramid, with a pendulum arm

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.367.1';
+  GG.VERSION = '1.368.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.368.0', title: 'Static, sliding, rolling or fluid?',
+      lines: [
+        'A new table, the friction board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up, like a heavy chest of drawers, a puck on the ice, a bowling ball or a skydiver. Say which of four kinds of friction it is.',
+        'Then that one comes to life in one of four windows. And there is a question about friction, each day.'
+      ]
+    },
     {
       v: '1.367.1', title: 'A metronome for your home',
       lines: [
