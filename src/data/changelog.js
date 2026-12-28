@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.342.0';
+  GG.VERSION = '1.342.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.342.1', title: 'The weather at your window',
+      lines: [
+        'Look out of your cottage window: when it rains, the rain runs down the glass, and when it snows, the snowflakes drift past.',
+        'When snow lies outside, the ground in the window is white too.',
+        'And on a winter morning, frost grows in the corners of the panes, until the day warms up.'
+      ]
+    },
     {
       v: '1.342.0', title: 'Drumlin, esker, kettle or erratic?',
       lines: [
@@ -56,23 +64,10 @@
         'Each day three cards come up, like a flash that flickers up to 20 times, red shapes like jellyfish high above a storm, narrow cones of light shooting up, or a glow found from the Space Shuttle in 1992. Say whether each is about a ground strike, a sprite, a blue jet or an elf.',
         'Then that one lights up in gold in one of four windows, and flashes.'
       ]
-    },
-    {
-      v: '1.340.1', title: 'A tall ship at sea',
-      lines: [
-        'Stand on the beach by day, in spring, summer or autumn, and look out to sea: now and then a tall ship with three masts sails slowly past.',
-        'The first time, a note tells you about HMS Challenger, a ship like it that sailed round the world.'
-      ]
-    },
-    {
-      v: '1.340.0', title: 'Challenger, Trieste, Alvin or Argo?',
-      lines: [
-        'A new table, the ocean explorers board, stands west of the house, up in the mountains.',
-        'Each day three cards come up, like a voyage of 1,000 days, a dive to the deepest place in the ocean, a submarine with five little windows, or robots that drift deep under the sea. Say whether each is about HMS Challenger, Trieste, Alvin or the Argo floats.',
-        'Then that one lights up in gold in one of four windows, and comes to life.'
-      ]
     }
   ].concat([
+    '1.340.1 A tall ship at sea',
+    '1.340.0 Challenger, Trieste, Alvin or Argo?',
     '1.339.1 A sand timer for your home',
     '1.339.0 Black, green, pink or white sand?',
     '1.338.1 A smaller copy in Claude',

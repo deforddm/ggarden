@@ -4896,6 +4896,21 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **The weather at your window (v1.342.1)** - after the ice age board, the
+  cottage window (`GG.House.drawWindowWeather`, every frame over the
+  cached room, and in the decorating preview) shows the garden's weather:
+  while it rains, clouds cover the sky and streaks run down the glass;
+  while it snows, flakes drift past; by day, snow lying outside
+  (`GG.Snow.level`) turns the ground in the window white; and on a winter
+  morning (`GG.Snow.season()`) frost grows in from the corners of the four
+  panes, full until 8 and gone by 10 (`GG.House.frostAt`). All of it is
+  kept off her curtains (`GG.HomeArt.curtainPath`, the curtain panels'
+  outline, clipped even-odd) and drawn under the glazing bars. The first
+  frosty morning she is at home, a note says how frost forms on glass, in
+  patterns that branch like tiny trees (`Save.data.seenWindowFrost`), as
+  the fog and frost board says. What's new keeps only the names of 1.340.0
+  and 1.340.1 (their lines are in `HISTORY.md`). Test:
+  `tests25240/windowweather.js` (outside the repo).
 * **Drumlin, esker, kettle or erratic? (v1.342)** - an ice age board,
   `src/game/iceage.js` (`GG.IceAge`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `iceage`, ids `qw-`), at

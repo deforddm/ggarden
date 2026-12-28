@@ -416,6 +416,20 @@
   };
 
   /* ================= curtains, round a window at wx, wy (ww x wh) ================= */
+  /* v1.342.1: the two curtain panels as subpaths, the same shapes as A.curtain
+     draws, so the window's weather can be kept off them */
+  A.curtainPath = function (c, id, wx, wy, ww, wh) {
+    if (id === 'none' || !GG.HOME_DECOR.byId.curtain[id]) return;
+    var top = wy - 9, bot = wy + wh + 12;
+    for (var side = -1; side <= 1; side += 2) {
+      var ex = side < 0 ? wx - 20 : wx + ww + 20, ix = side < 0 ? wx + 14 : wx + ww - 14;
+      var tx = side < 0 ? wx + 1 : wx + ww - 1, ty = wy + wh * 0.62;
+      c.moveTo(ex, top); c.lineTo(ix, top);
+      c.quadraticCurveTo(ix, ty - 12, tx, ty);
+      c.quadraticCurveTo(tx - side * 3, ty + 12, tx + side * 3, bot);
+      c.lineTo(ex, bot + 1); c.closePath();
+    }
+  };
   A.curtain = function (c, id, wx, wy, ww, wh) {
     if (id === 'none' || !GG.HOME_DECOR.byId.curtain[id]) return;
     var o = GG.HOME_DECOR.byId.curtain[id];

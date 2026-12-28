@@ -24,6 +24,7 @@
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, shut = GG.dr.shut, rect = GG.dr.rect, nib = GG.dr.nib;
+  var clampN = GG.dr.clamp;   // v1.342.1
 
   var W = 560, H = 440;
 
@@ -576,6 +577,101 @@
       c.fillText('HELLO', DOOR.x, H - SIDE - 6.5);
     },
 
+    /* v1.342.1: the weather at the window, every frame: rain running down
+       the glass, snow falling past, snow lying on the ground outside, and on
+       a winter morning, frost in the corners of the panes until about ten */
+    WIN: { x: 136, y: 24, w: 56, h: 46 },
+    frostAt: function () {
+      if (!GG.Snow || !GG.Snow.season()) return 0;
+      var h = GG.Time.minutes / 60;
+      if (h < 5.5 || h >= 10) return 0;
+      return h < 8 ? 1 : 1 - (h - 8) / 2;
+    },
+    weatherNow: function () {
+      var T = GG.Time, night = T.isDark();
+      return { rain: !!T.rain, snow: !!T.snow, lying: !night && GG.Snow ? clampN(GG.Snow.level * 1.6, 0, 1) : 0, frost: this.frostAt(), night: night };
+    },
+    drawWindowWeather: function (c, t) {
+      var W = this.WIN, wx = W.x, wy = W.y, ww = W.w, wh = W.h, k = this.weatherNow(), i, x, y;
+      if (!k.rain && !k.snow && k.lying <= 0 && k.frost <= 0) return;
+      c.save();
+      c.beginPath(); c.rect(wx, wy, ww, wh);
+      if (GG.HomeArt.curtainPath) GG.HomeArt.curtainPath(c, this.style().curtain, wx, wy, ww, wh);
+      c.clip('evenodd');
+      /* clouds over the sun or the moon while it rains or snows */
+      if (k.rain || k.snow) {
+        var g = c.createLinearGradient(0, wy, 0, wy + wh);
+        if (k.night) { g.addColorStop(0, 'rgba(36,44,68,0.94)'); g.addColorStop(1, 'rgba(36,44,68,0.6)'); }
+        else { g.addColorStop(0, 'rgba(158,168,182,0.96)'); g.addColorStop(0.7, 'rgba(158,168,182,0.7)'); g.addColorStop(1, 'rgba(120,132,146,0.45)'); }
+        c.fillStyle = g; c.fillRect(wx, wy, ww, wh);
+      }
+      if (k.lying > 0) { c.fillStyle = 'rgba(246,250,255,' + k.lying.toFixed(3) + ')'; c.fillRect(wx, wy + wh - 12, ww, 12); }
+      if (k.rain) {
+        c.strokeStyle = 'rgba(222,236,255,0.75)'; c.lineWidth = 1; c.beginPath();
+        for (i = 0; i < 16; i++) {
+          x = wx - 4 + ((i * 13.7 + t * 9) % (ww + 8)); y = wy - 8 + ((i * 29.3 + t * 120) % (wh + 16));
+          c.moveTo(x, y); c.lineTo(x - 1.5, y + 7);
+        }
+        c.stroke();
+      }
+      if (k.snow) {
+        c.fillStyle = 'rgba(255,255,255,0.92)';
+        for (i = 0; i < 18; i++) {
+          y = wy - 4 + ((i * 23.1 + t * 14) % (wh + 8));
+          x = wx + ((i * 17.9) % ww) + Math.sin(t * 1.3 + i) * 2.5;
+          c.beginPath(); c.arc(x, y, 1.1 + (i % 3) * 0.3, 0, 6.2832); c.fill();
+        }
+      }
+      if (k.frost > 0) this.drawFrost(c, wx, wy, ww, wh, k.frost);
+      /* the glazing bars again, over the weather */
+      nib(c, '#8a6a45', 3);
+      pen(c, wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
+      c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2);
+      c.stroke();
+      c.restore();
+    },
+    /* frost ferns growing in from the corners of each of the four panes */
+    drawFrost: function (c, wx, wy, ww, wh, a) {
+      var pw = ww / 2, ph = wh / 2, q, cx, cy, sx, sy, b, j, L, ang, ex, ey, m;
+      c.save(); c.globalAlpha *= a;
+      c.fillStyle = 'rgba(240,248,255,0.28)';
+      for (q = 0; q < 4; q++) {
+        cx = wx + (q % 2) * pw; cy = wy + (q >> 1) * ph;
+        /* the pane's outer corner, where the frost is thickest */
+        sx = q % 2 ? cx + pw : cx; sy = q >> 1 ? cy + ph : cy;
+        var g = c.createRadialGradient(sx, sy, 1, sx, sy, 14);
+        g.addColorStop(0, 'rgba(244,250,255,0.75)'); g.addColorStop(1, 'rgba(244,250,255,0)');
+        c.fillStyle = g; c.fillRect(cx, cy, pw, ph);
+        c.strokeStyle = 'rgba(250,253,255,0.9)'; c.lineWidth = 0.8; c.beginPath();
+        for (b = 0; b < 3; b++) {
+          ang = (q % 2 ? Math.PI : 0) + (q % 2 ? -1 : 1) * ((q >> 1) ? -1 : 1) * (0.25 + b * 0.5);
+          L = 9 + ((q * 3 + b * 5) % 4) * 2;
+          ex = sx + Math.cos(ang) * L; ey = sy + Math.sin(ang) * L;
+          c.moveTo(sx, sy); c.lineTo(ex, ey);
+          for (j = 1; j <= 3; j++) {
+            m = j / 4; var px = sx + (ex - sx) * m, py = sy + (ey - sy) * m, tl = (1 - m) * 4.5;
+            c.moveTo(px, py); c.lineTo(px + Math.cos(ang + 0.7) * tl, py + Math.sin(ang + 0.7) * tl);
+            c.moveTo(px, py); c.lineTo(px + Math.cos(ang - 0.7) * tl, py + Math.sin(ang - 0.7) * tl);
+          }
+        }
+        c.stroke();
+      }
+      c.restore();
+    },
+    /* the first frosty morning she spends at home, a word about it, once she
+       has been up and about by the window for a few seconds (not while she
+       sleeps, nor the moment she wakes) */
+    FROST_LOOK: 6, _frostLook: 0,
+    weatherUpdate: function (dt, asleep) {
+      var S = GG.Save;
+      if (!S || !S.data || S.data.seenWindowFrost || !GG.UI || !GG.UI.toast) return;
+      if (asleep || this.frostAt() < 0.5) { this._frostLook = 0; return; }
+      this._frostLook += dt || 0;
+      if (this._frostLook < this.FROST_LOOK) return;
+      S.data.seenWindowFrost = true; S.save();
+      GG.UI.toast('Frost on the window! On a cold night, water vapour in the air turns straight into ice on the glass, in patterns that branch like tiny trees.', 7000);
+    },
+
     /* the fire and its glow, every frame */
     drawFire: function (c, t) {
       var fx = 232, fw = 64;
@@ -631,6 +727,7 @@
       c.restore();
       c.save();
       c.translate(-cam.x, -cam.y);
+      this.drawWindowWeather(c, t);   // v1.342.1
       this.drawFire(c, t);
       c.restore();
     },
@@ -672,6 +769,7 @@
       opts = opts || {};
       var night = GG.Time.isDark(), items = this.items(), i;
       this.drawStatic(c, st, night, items);
+      this.drawWindowWeather(c, 1.234);
       this.drawFire(c, 1.234);
       var list = [{ y: STAND.y, id: '_decorate', x: STAND.x }];
       for (i = 0; i < items.length; i++) {

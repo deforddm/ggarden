@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.340 brought, as the game's What's new card said it at the time. From 1.340 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.341 brought, as the game's What's new card said it at the time. From 1.341 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.340.1: A tall ship at sea
+
+- Stand on the beach by day, in spring, summer or autumn, and look out to sea: now and then a tall ship with three masts sails slowly past.
+- The first time, a note tells you about HMS Challenger, a ship like it that sailed round the world.
+
+## 1.340.0: Challenger, Trieste, Alvin or Argo?
+
+- A new table, the ocean explorers board, stands west of the house, up in the mountains.
+- Each day three cards come up, like a voyage of 1,000 days, a dive to the deepest place in the ocean, a submarine with five little windows, or robots that drift deep under the sea. Say whether each is about HMS Challenger, Trieste, Alvin or the Argo floats.
+- Then that one lights up in gold in one of four windows, and comes to life.
 
 ## 1.339.1: A sand timer for your home
 
