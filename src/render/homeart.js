@@ -2647,6 +2647,70 @@
     /* the light for this week */
     c.fillStyle = S.lamp; circ(c, x - 9 + s.week * 6, y - 8, 1.6);
   };
+  /* v1.379.1: after the force finders board, a Galileo thermometer: a tall
+     glass tube of clear liquid with five glass bulbs in it, each with a
+     little gold tag stamped with a temperature, 18, 20, 22, 24 and 26
+     degrees. As the room warms the liquid gets lighter for its size, so the
+     bulbs sink one by one, the one marked lowest first; as it cools they
+     float up again, and the lowest bulb still floating at the top shows
+     about how warm it is (the Royal Meteorological Society: the balls sink
+     as the temperature rises and float up as it falls, and the reading is
+     the tag on the lowest floating ball; Wikipedia: named after Galileo,
+     who found the idea it works on, but made by the Accademia del Cimento
+     in Florence). The cottage is coolest, 18 degrees, at 5 in the morning
+     and warmest, 26, at 5 in the afternoon. The base, the cap and the
+     empty tube are painted once (ITEM.galileothermo); the liquid's shine
+     and the bulbs are drawn live (A.galileoThermoLive) */
+  var GTH = { tags: [18, 20, 22, 24, 26], cols: ['#5a9ad8', '#4ec08a', '#f0c840', '#f0963a', '#e8789a'],
+    low: 18, high: 26, coolest: 300, top: -58, bot: -8, half: 5.5, r: 2.7, gap: 6, band: 0.4,
+    wood: '#8a5f36', woodD: '#6a4526', brass: '#c8a040', tag: '#e8c24a', glass: 'rgba(210,236,250,0.35)', liquid: 'rgba(200,230,246,0.45)' };
+  A.GALILEO_THERMO = GTH;
+  /* how warm the cottage is, in degrees, at a time of the garden's day (minutes after midnight) */
+  A.galileoTemp = function (mins) {
+    var m = +mins; if (!isFinite(m)) m = 600;
+    return (GTH.low + GTH.high) / 2 - (GTH.high - GTH.low) / 2 * Math.cos((m - GTH.coolest) / 1440 * TAU);
+  };
+  /* at that warmth: how far up each bulb is floating (1 at the top, 0 sunk
+     to the bottom), where its middle is from the base, and which tag it
+     reads, the lowest bulb still floating at the top */
+  A.galileoThermoAt = function (mins) {
+    var S = GTH, temp = A.galileoTemp(mins), n = S.tags.length, b = [], k, read = null;
+    for (k = 0; k < n; k++) {
+      var f = Math.max(0, Math.min(1, 0.5 + (S.tags[k] - temp) / (2 * S.band))), e = f * f * (3 - 2 * f);
+      var yUp = S.top + S.r + 1 + (n - 1 - k) * S.gap, yDown = S.bot - S.r - 3 - k * S.gap;
+      b.push({ tag: S.tags[k], up: f, y: yDown + (yUp - yDown) * e });
+      if (read === null && f >= 0.5) read = S.tags[k];
+    }
+    return { temp: temp, bulbs: b, read: read };
+  };
+  ITEM.galileothermo = function (c, x, y) {
+    var S = GTH;
+    shadow(c, x, y, 12, 3);
+    /* the wooden base and the brass cap */
+    c.fillStyle = S.woodD; rr(c, x - 10, y - 6, 20, 6, 2);
+    c.fillStyle = S.wood; rr(c, x - 8, y - 9, 16, 4, 1.5);
+    c.fillStyle = S.brass; rr(c, x - 7, y + S.top - 4, 14, 4, 1.5);
+    c.fillStyle = S.brass; circ(c, x, y + S.top - 4.6, 1.6);
+    /* the empty glass tube */
+    c.fillStyle = S.glass; c.fillRect(x - S.half, y + S.top, S.half * 2, S.bot - S.top);
+    nib(c, 'rgba(120,160,190,0.7)', 0.8); sline(c, x - S.half, y + S.top, x - S.half, y + S.bot); sline(c, x + S.half, y + S.top, x + S.half, y + S.bot);
+  };
+  A.galileoThermoLive = function (c, x, y, t) {
+    var S = GTH, mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600, s = A.galileoThermoAt(mins), k;
+    c.fillStyle = S.liquid; c.fillRect(x - S.half + 0.6, y + S.top + 1.5, S.half * 2 - 1.2, S.bot - S.top - 1.5);
+    /* each bulb's little gold tag hangs just under it, behind the bulb below */
+    for (k = 0; k < s.bulbs.length; k++) {
+      var q = y + s.bulbs[k].y;
+      nib(c, S.tag, 0.5); sline(c, x, q + S.r, x, q + S.r + 1);
+      c.fillStyle = S.tag; circ(c, x, q + S.r + 1.7, 1.1);
+    }
+    for (k = 0; k < s.bulbs.length; k++) {
+      var p = s.bulbs[k], by = y + p.y;
+      c.fillStyle = S.cols[k]; circ(c, x, by, S.r);
+      c.fillStyle = 'rgba(255,255,255,0.7)'; circ(c, x - 0.9, by - 0.9, 0.7);
+    }
+    nib(c, 'rgba(255,255,255,0.55)', 0.7); sline(c, x - S.half + 1.4, y + S.top + 3, x - S.half + 1.4, y + S.bot - 3);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2711,6 +2775,7 @@
     if (id === 'icespar') A.iceSparLive(c, x, y, t || 0);
     if (id === 'newtoncradle') A.newtonCradleLive(c, x, y, t || 0);
     if (id === 'rocktumbler') A.rockTumblerLive(c, x, y, t || 0);
+    if (id === 'galileothermo') A.galileoThermoLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.379.0';
+  GG.VERSION = '1.379.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.379.1', title: 'A Galileo thermometer for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a Galileo thermometer: a tall glass tube of clear liquid with five coloured glass bulbs in it, each with a little gold tag for a temperature, from 18 to 26 degrees Celsius.',
+        'As your cottage warms up, the liquid gets lighter for its size and the bulbs sink one by one; as it cools, they float up again. The lowest bulb still floating at the top shows about how warm it is.',
+        'It is named after Galileo, who found out the idea it works on, though it was made by a group of scientists in Florence. Your cottage is coolest early in the morning and warmest late in the afternoon.'
+      ]
+    },
     {
       v: '1.379.0', title: 'Archimedes, Galileo, Newton or Hooke?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a mineral that helps make Mars look red, a rock that forms where warm rain falls or one so heavy that it collects in stream beds. Say which of four ores, the rocks and minerals that metals come from, it is about.',
         'Then that one comes to life in one of four windows, from a red streak being drawn to heavy grains sinking in a stream. And there is a question about ores, each day.'
       ]
-    },
-    {
-      v: '1.377.1', title: 'A Newton’s cradle for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a Newton’s cradle: five steel balls hanging in a row, just touching.',
-        'One end ball swings in and knocks the row, and the ball at the other end swings out, nearly as high, while the balls in the middle stay still. Let two go, and two swing out at the other end.',
-        'It shows the push of the knock passing right through the row.'
-      ]
-    },
-    {
-      v: '1.377.0', title: 'Bronze, brass, steel or pewter?',
-      lines: [
-        'A new table, the bronze or brass board, stands east of the house, in the rainforest.',
-        'Each day three cards come up, like the metal of big church bells, trumpets and horns or a bell that will not ring clearly. Say which of four alloys, metals mixed with other elements, it is about.',
-        'Then that one comes to life in one of four windows, from a big bell ringing to a train crossing a bridge. And there is a question about alloys, each day.'
-      ]
     }
   ].concat([
+    '1.377.1 A Newton’s cradle for your home',
+    '1.377.0 Bronze, brass, steel or pewter?',
     '1.376.1 Iceland spar for your home',
     '1.376.0 Quartz, feldspar, mica or calcite?',
     '1.375.1 Prairie dogs by the gate',

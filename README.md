@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A Galileo thermometer for your home (v1.379.1)** - after the force
+  finders board, a Galileo thermometer for the cottage, in Decorate my home
+  under Things (`galileothermo`, 25 sparkles, for the floor, with a New
+  label): a tall glass tube of clear liquid on a wooden base, with five
+  coloured glass bulbs in it, each with a little gold tag for 18, 20, 22,
+  24 or 26 degrees Celsius. The cottage is coolest, 18 degrees, at 5 in
+  the morning and warmest, 26, at 5 in the afternoon
+  (`GG.HomeArt.galileoTemp(minutes)`); as it warms the bulbs sink one by
+  one, the one marked lowest first, and as it cools they float up again,
+  and the lowest bulb still floating at the top shows about how warm it is
+  (`GG.HomeArt.galileoThermoAt(minutes)`). From the Royal Meteorological
+  Society (the balls sink as the temperature rises and float up as it
+  falls; the reading is the tag on the lowest floating ball) and Wikipedia
+  on the Galileo thermometer (named after Galileo, who found the idea it
+  works on, but made by the Accademia del Cimento in Florence). The base,
+  the cap and the empty tube are painted once (`ITEM.galileothermo`); the
+  liquid and the bulbs are drawn live (`GG.HomeArt.galileoThermoLive`, from
+  `A.drawItem` and the room's `drawEntry`). What's new keeps only the names
+  of 1.377.0 and 1.377.1 (their lines are in `HISTORY.md`). Test:
+  `tests26720/galileothermo.js` (outside the repo).
 * **Archimedes, Galileo, Newton or Hooke? (v1.379)** - a force finders
   board, four people who found out how things move, float, fall and
   stretch, `src/game/forcepioneers.js` (`GG.ForcePioneers`, on

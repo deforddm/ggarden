@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.377 brought, as the game's What's new card said it at the time. From 1.377 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.378 brought, as the game's What's new card said it at the time. From 1.378 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.377.1: A Newton’s cradle for your home
+
+- In Decorate my home, under Things, there is a Newton’s cradle: five steel balls hanging in a row, just touching.
+- One end ball swings in and knocks the row, and the ball at the other end swings out, nearly as high, while the balls in the middle stay still. Let two go, and two swing out at the other end.
+- It shows the push of the knock passing right through the row.
+
+## 1.377.0: Bronze, brass, steel or pewter?
+
+- A new table, the bronze or brass board, stands east of the house, in the rainforest.
+- Each day three cards come up, like the metal of big church bells, trumpets and horns or a bell that will not ring clearly. Say which of four alloys, metals mixed with other elements, it is about.
+- Then that one comes to life in one of four windows, from a big bell ringing to a train crossing a bridge. And there is a question about alloys, each day.
 
 ## 1.376.1: Iceland spar for your home
 

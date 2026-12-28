@@ -267,7 +267,11 @@
       /* v1.378.1: after the hematite or bauxite board, a rock tumbler
          whose barrel turns, its stones rounder and shinier each garden week
          (drawn live: GG.HomeArt.rockTumblerLive) */
-      { id: 'rocktumbler', name: 'Rock tumbler', price: 25, fw: 44, fd: 16, ht: 42, fresh: 1 }
+      { id: 'rocktumbler', name: 'Rock tumbler', price: 25, fw: 44, fd: 16, ht: 42, fresh: 1 },
+      /* v1.379.1: after the force finders board, a Galileo thermometer
+         whose glass bulbs sink one by one as the cottage warms and float up
+         as it cools (drawn live: GG.HomeArt.galileoThermoLive) */
+      { id: 'galileothermo', name: 'Galileo thermometer', price: 25, fw: 22, fd: 10, ht: 66, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
