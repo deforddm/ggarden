@@ -125,15 +125,18 @@
       /* v1.326.1: a telegraph key on a little desk, which taps out GUIN in
          Morse code, its lamp lighting with each tap (drawn live over the
          desk: GG.HomeArt.telegraphLive) */
-      { id: 'telegraph', name: 'Telegraph key', price: 35, fw: 30, fd: 16, ht: 34, solid: 1 },
+      { id: 'telegraph', name: 'Telegraph key', price: 35, fw: 30, fd: 16, ht: 34, solid: 1, fresh: 1 },
       /* v1.327.1: four postcards pinned to the wall, one from each of the
          landmarks board's places: the Grand Canyon, Uluru, Ha Long Bay and
          Mount Fuji */
-      { id: 'postcards', name: 'Landmark postcards', price: 20, wall: 1, fw: 46, ht: 34 },
+      { id: 'postcards', name: 'Landmark postcards', price: 20, wall: 1, fw: 46, ht: 34, fresh: 1 },
       /* v1.328.1: a snow globe with a little polar bear inside, standing
          on the ice while the snow falls round it (drawn live over the
          globe: GG.HomeArt.snowGlobeLive) */
-      { id: 'snowglobe', name: 'Snow globe', price: 25, fw: 24, fd: 12, ht: 34 }
+      { id: 'snowglobe', name: 'Snow globe', price: 25, fw: 24, fd: 12, ht: 34, fresh: 1 }
+      /* v1.330.1: fresh marks the things that came most lately, which wear
+         a New label in Things the first time she looks (GG.HomeDecor); any
+         thing added after that is new to her until she has seen it */
     ],
 
     MAX_ITEMS: 24,

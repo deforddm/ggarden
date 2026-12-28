@@ -662,6 +662,10 @@ ul.tips li{margin-bottom:3px}
   color:var(--ink);min-height:44px;box-shadow:0 3px 0 #eaddc0}
 .hd-tile:active{transform:translateY(2px);box-shadow:0 1px 0 #eaddc0}
 .hd-tile canvas{display:block;width:100%;height:auto;aspect-ratio:100/64;border-radius:10px}
+.hd-tile{position:relative}
+.hd-tab{position:relative}
+.hd-tab.hasnew::after{content:'';position:absolute;top:3px;right:4px;width:10px;height:10px;border-radius:50%;background:#c62f42;box-shadow:0 0 0 2px #fff}
+.hd-tile .newtag{position:absolute;top:2px;left:2px;background:#c62f42;color:#fff;font-size:12px;font-weight:800;line-height:1;padding:3px 7px;border-radius:999px;box-shadow:0 1px 0 rgba(0,0,0,.2);pointer-events:none}
 .hd-tile .nm{font-size:12px;font-weight:bold;line-height:1.15;margin-top:4px;min-height:28px;display:flex;align-items:center;justify-content:center}
 .hd-tile .pr{font-size:12px;font-weight:bold;color:#8a6212;margin-top:2px}
 .hd-tile .pr.owned,.hd-tile .pr.free{color:var(--green-d)}

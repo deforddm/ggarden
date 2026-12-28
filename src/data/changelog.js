@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.330.0';
+  GG.VERSION = '1.330.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.330.1', title: 'New things show in your shop',
+      lines: [
+        'In Decorate my home, a red dot on Things shows when there is something new, and the things you have not looked at yet wear a little red New label, like the telegraph key, the postcards and the snow globe.',
+        'Once you have looked, the labels go, and the next new things will wear one too.'
+      ]
+    },
     {
       v: '1.330.0', title: 'Franklin, Volta, Faraday or Edison?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a lotus flower for a thousand, numbers pressed into clay, a shell for zero, or nine signs from India. Say whether each is about Egyptian, Babylonian, Maya or Hindu-Arabic numbers, the ones we use today.',
         'Then that one lights up in gold in one of four windows, and counts from one to nine its own way.'
       ]
-    },
-    {
-      v: '1.328.1', title: 'A snow globe for your home',
-      lines: [
-        'A new thing for your cottage, in Things: a snow globe, for 25 sparkles.',
-        'Inside it a little polar bear stands on the ice, and the snow keeps falling round it, all day and all night.'
-      ]
-    },
-    {
-      v: '1.328.0', title: 'Polar bear, panda, brown bear or sun bear?',
-      lines: [
-        'A new table, the bears board, stands north-west of the house, among the pines of the northern woods.',
-        'Each day three cards come up, like a coat of hollow hairs over black skin, a newborn cub about 1/900th the size of its mother, a hump of muscle on the shoulders, or a golden mark on the chest. Say whether each is about a polar bear, a giant panda, a brown bear or a sun bear.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.328.1 A snow globe for your home',
+    '1.328.0 Polar bear, panda, brown bear or sun bear?',
     '1.327.1 Postcards for your wall',
     '1.327.0 Grand Canyon, Uluru, Ha Long Bay or Mount Fuji?',
     '1.326.1 A telegraph key for your home',

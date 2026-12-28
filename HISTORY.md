@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.328 brought, as the game's What's new card said it at the time. From 1.328 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.329 brought, as the game's What's new card said it at the time. From 1.329 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.328.1: A snow globe for your home
+
+- A new thing for your cottage, in Things: a snow globe, for 25 sparkles.
+- Inside it a little polar bear stands on the ice, and the snow keeps falling round it, all day and all night.
+
+## 1.328.0: Polar bear, panda, brown bear or sun bear?
+
+- A new table, the bears board, stands north-west of the house, among the pines of the northern woods.
+- Each day three cards come up, like a coat of hollow hairs over black skin, a newborn cub about 1/900th the size of its mother, a hump of muscle on the shoulders, or a golden mark on the chest. Say whether each is about a polar bear, a giant panda, a brown bear or a sun bear.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.327.1: Postcards for your wall
 

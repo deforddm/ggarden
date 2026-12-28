@@ -4801,6 +4801,19 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **New things show in your shop (v1.330.1)** - in Decorate my home
+  (`GG.HomeDecor.buildGrid`), the things in Things that she has not
+  looked at yet wear a red New label (`.hd-tile .newtag`) while the
+  panel is open, and count as seen from then on: the save keeps their
+  ids in `home.seenThings`. While any are unseen, the Things tab wears a
+  red dot (`.hd-tab.hasnew`, from `GG.HomeDecor.unseenThings`). The
+  first time, every thing but the freshest (marked `fresh` in
+  `GG.HOME_DECOR.item`: the telegraph key, the landmark postcards and
+  the snow globe) counts as seen; any thing added after that is new to
+  her until she has looked. A thing she has bought wears no label.
+  What's new keeps only the names of 1.328.0 and 1.328.1 (their lines
+  are in `HISTORY.md`). Test: `tests24760/newthings.js` (outside the
+  repo).
 * **Franklin, Volta, Faraday or Edison? (v1.330)** - an electricity
   pioneers board, `src/game/elecpioneers.js` (`GG.ElecPioneers`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

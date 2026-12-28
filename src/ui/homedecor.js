@@ -27,6 +27,7 @@
     open: function () {
       this._wire();
       this.tryOn = {}; this.mode = null; this.sel = null; this.picked = -1;
+      this._newNow = null;   // v1.330.1: worked out again on the first look at Things
       GG.UI.open('screen-homedecor');
       this.setKind(this.kind || 'wall');
       this.fit();
@@ -114,11 +115,18 @@
       if (body) body.scrollTop = 0;
     },
 
+    /* v1.330.1: how many things in Things she has not looked at yet */
+    unseenThings: function () {
+      var home = GG.Save.data.home, seen = home && home.seenThings;
+      return D().item.filter(function (o) { return Array.isArray(seen) ? seen.indexOf(o.id) < 0 : !!o.fresh; }).length;
+    },
+
     /* each tab wears a little picture of what is up in the room now */
     drawTabIcons: function () {
-      var self = this;
+      var self = this, unseen = this.unseenThings();
       document.querySelectorAll('#hd-tabs .hd-tab').forEach(function (b) {
         var k = b.getAttribute('data-kind'), cv = b.querySelector('canvas');
+        if (k === 'item') b.classList.toggle('hasnew', unseen > 0);   // v1.330.1: a red dot while Things has something new
         if (!cv) return;
         var c = cv.getContext('2d');
         c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
@@ -135,6 +143,18 @@
       $('hd-sparkles').innerHTML = '&#10022; ' + (d.sparkles || 0);
       var list = D()[kind];
       var current = kind === 'item' ? null : (this.tryOn[kind] || H.look(kind));
+      /* v1.330.1: the things she has not looked at yet in Things wear a
+         New label while the panel is open, and count as seen from then on
+         (home.seenThings). The first time, only the freshest are new */
+      if (kind === 'item') {
+        var home = H.ensureHome();
+        if (!Array.isArray(home.seenThings)) home.seenThings = list.filter(function (o) { return !o.fresh; }).map(function (o) { return o.id; });
+        if (!this._newNow) {
+          var fresh = {};
+          list.forEach(function (o) { if (home.seenThings.indexOf(o.id) < 0) { fresh[o.id] = 1; home.seenThings.push(o.id); } });
+          this._newNow = fresh;
+        }
+      }
       list.forEach(function (o) {
         var el = GG.el('button', 'hd-tile');
         el.setAttribute('data-id', o.id);
@@ -157,6 +177,7 @@
           if (current === o.id) el.classList.add('on');
         }
         el.appendChild(GG.el('div', 'pr ' + cls, price));
+        if (kind === 'item' && self._newNow && self._newNow[o.id] && !(o.price && H.owns('item', o.id))) el.appendChild(GG.el('span', 'newtag', 'New'));
         el.addEventListener('click', function () { GG.Sfx.click(); self.tapTile(o.id); });
         grid.appendChild(el);
       });
