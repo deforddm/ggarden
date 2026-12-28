@@ -4921,6 +4921,29 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Hematite, bauxite, malachite or cassiterite? (v1.378)** - a board of
+  four ores, the rocks and minerals that metals come from,
+  `src/game/ores.js` (`GG.Ores`, on `GG.pickTable` with its usual answers
+  and buttons, save key, card and screen `ores`, ids `ug-`), at the 305th
+  table slot, on the rules of all 14, west of the house at -2920,-1000 in
+  the desert, about 3,090 px away. Three cards for each of four:
+  hematite (it always leaves a reddish streak; one of the commonest
+  minerals on Mars; used as red paint for at least 40,000 years), bauxite
+  (it forms in warm, wet places, where rain washes much of the soil away;
+  some is full of tiny round grains; making metal from it takes a huge
+  amount of electricity), malachite (bright green with bands of greens;
+  one of the first ores used for copper; made into gems, carvings and
+  green paint) and cassiterite (so heavy and hard that it collects in
+  stream beds as stream tin; about seven times as heavy as the same amount
+  of water; its rare clear crystals sparkle almost like a diamond). The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life: a red streak is drawn on a white tile
+  (`GG.Ores.streak(t)`), rain falls on warm hills (`GG.Ores.rain(t)`),
+  green bands swirl (`GG.Ores.swirl(t)`) and heavy dark grains sink in a
+  stream (`GG.Ores.sink(t)`). Eight questions, one a day, and fifteen facts
+  in the notebook under Rocks and the Earth. Facts from Geology.com on
+  hematite, bauxite, malachite and cassiterite. Test: `tests26660/ores.js`
+  (outside the repo).
 * **A Newton's cradle for your home (v1.377.1)** - after the bronze or
   brass board, a Newton's cradle for the cottage, in Decorate my home
   under Things (`newtoncradle`, 25 sparkles, for the floor, with a New

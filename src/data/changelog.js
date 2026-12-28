@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.377.1';
+  GG.VERSION = '1.378.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.378.0', title: 'Hematite, bauxite, malachite or cassiterite?',
+      lines: [
+        'A new table, the hematite or bauxite board, stands west of the house, in the desert.',
+        'Each day three cards come up, like a mineral that helps make Mars look red, a rock that forms where warm rain falls or one so heavy that it collects in stream beds. Say which of four ores, the rocks and minerals that metals come from, it is about.',
+        'Then that one comes to life in one of four windows, from a red streak being drawn to heavy grains sinking in a stream. And there is a question about ores, each day.'
+      ]
+    },
     {
       v: '1.377.1', title: 'A Newton’s cradle for your home',
       lines: [
