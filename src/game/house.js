@@ -648,6 +648,7 @@
       if (e.id === 'orrery') GG.HomeArt.orreryLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.322.1: its planets go round the Sun
       if (e.id === 'telegraph') GG.HomeArt.telegraphLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.326.1: it taps out GUIN in Morse code
       if (e.id === 'snowglobe') GG.HomeArt.snowGlobeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.328.1: the snow falls round the little polar bear
+      if (e.id === 'globe') GG.HomeArt.globeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.331.1: the continents go slowly round
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

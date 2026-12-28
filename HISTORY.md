@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.329 brought, as the game's What's new card said it at the time. From 1.329 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.330 brought, as the game's What's new card said it at the time. From 1.330 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.329.1: Your days, written the old ways
+
+- In your notebook, Your garden in numbers now writes how many days you have been in the garden in Roman numerals.
+- And it draws the same number the way the Egyptians, the Babylonians and the Maya wrote numbers, as on the numerals board.
+
+## 1.329.0: Egyptian, Babylonian, Maya or Hindu-Arabic?
+
+- A new table, the numerals board, stands north of the house, out on the tundra.
+- Each day three cards come up, like a lotus flower for a thousand, numbers pressed into clay, a shell for zero, or nine signs from India. Say whether each is about Egyptian, Babylonian, Maya or Hindu-Arabic numbers, the ones we use today.
+- Then that one lights up in gold in one of four windows, and counts from one to nine its own way.
 
 ## 1.328.1: A snow globe for your home
 

@@ -629,19 +629,48 @@
     c.beginPath(); c.ellipse(fx, fy, 3.2, 2, 0, 0, TAU); c.fill();
     pen(c, fx - dir * 2.6, fy); c.lineTo(fx - dir * 5.2, fy - 2); c.lineTo(fx - dir * 5.2, fy + 2); shut(c);
   };
+  /* v1.331.1: the globe turns. Its stand, its brass ring and the sea are
+     painted once; the land, the ice at the top and the glint are drawn live
+     over them (A.globeLive), the continents going slowly round from left to
+     right, as the Earth turns towards the east. Each piece of land sits at
+     about its own longitude and latitude (A.GLOBE_LAND: longitude in
+     radians, then height, width and depth as parts of the globe's radius),
+     and only the half that faces her is drawn, squeezed as it turns away,
+     so the Americas come round, then Asia and Australia, then Europe and
+     Africa. Antarctica stays along the bottom */
+  var GLOBE_R2 = 11, GLOBE_Y2 = 30;
+  var GLOBE_LAND = [
+    { name: 'North America', lon: -1.75, y: -0.38, w: 0.52, h: 0.34 },
+    { name: 'Greenland', lon: -0.72, y: -0.72, w: 0.2, h: 0.14 },
+    { name: 'South America', lon: -1.05, y: 0.3, w: 0.25, h: 0.42 },
+    { name: 'Europe', lon: 0.3, y: -0.52, w: 0.22, h: 0.15 },
+    { name: 'Africa', lon: 0.35, y: 0.08, w: 0.34, h: 0.44 },
+    { name: 'Asia', lon: 1.75, y: -0.42, w: 0.56, h: 0.32 },
+    { name: 'Australia', lon: 2.35, y: 0.44, w: 0.25, h: 0.17 }
+  ];
+  A.GLOBE_LAND = GLOBE_LAND;
+  A.GLOBE_SPIN = 0.4;   // radians a second: once round in about 16 s
   ITEM.globe = function (c, x, y) {
     shadow(c, x, y, 10, 3);
     c.fillStyle = '#8a5f36'; ell(c, x, y - 2, 8, 2.6); c.fillRect(x - 1.2, y - 18, 2.4, 16);
-    c.fillStyle = '#4fa6e8'; circ(c, x, y - 30, 11);
-    c.save(); c.beginPath(); c.arc(x, y - 30, 11, 0, TAU); c.clip();
-    c.fillStyle = '#76c85a';
-    ell(c, x - 4, y - 35, 5, 3.5); ell(c, x - 2, y - 28, 3, 4.5); ell(c, x + 5, y - 32, 4, 3); ell(c, x + 6, y - 24, 3, 2);
-    c.fillStyle = '#ffffff'; ell(c, x, y - 40.5, 7, 2);
-    c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, x - 4, y - 35, 4, 6);
-    c.restore();
+    c.fillStyle = '#4fa6e8'; circ(c, x, y - GLOBE_Y2, GLOBE_R2);
     nib(c, '#e0a86c', 1.8);
-    c.beginPath(); c.arc(x, y - 30, 13.5, -Math.PI * 0.62, Math.PI * 0.62); c.stroke();
+    c.beginPath(); c.arc(x, y - GLOBE_Y2, 13.5, -Math.PI * 0.62, Math.PI * 0.62); c.stroke();
     c.fillStyle = '#e0a86c'; circ(c, x, y - 17, 1.8);
+  };
+  A.globeLive = function (c, x, y, t) {
+    var cy = y - GLOBE_Y2, R = GLOBE_R2, turn = (t || 0) * A.GLOBE_SPIN;
+    c.save();
+    c.beginPath(); c.arc(x, cy, R - 0.7, 0, TAU); c.clip();
+    c.fillStyle = '#76c85a';
+    for (var i = 0; i < GLOBE_LAND.length; i++) {
+      var L = GLOBE_LAND[i], a = L.lon + turn, k = Math.cos(a);
+      if (k <= 0) continue;
+      c.beginPath(); c.ellipse(x + R * Math.sqrt(1 - L.y * L.y) * Math.sin(a), cy + R * L.y, Math.max(0.3, R * L.w * k), R * L.h, 0, 0, TAU); c.fill();
+    }
+    c.fillStyle = '#ffffff'; ell(c, x, cy - 10.5, 7, 2); ell(c, x, cy + 10.5, 7, 2);
+    c.fillStyle = 'rgba(255,255,255,0.3)'; ell(c, x - 4, cy - 5, 4, 6);
+    c.restore();
   };
   ITEM.piano = function (c, x, y) {
     shadow(c, x, y, 18, 4);
@@ -1129,6 +1158,7 @@
     if (id === 'orrery') A.orreryLive(c, x, y, t || 0);
     if (id === 'telegraph') A.telegraphLive(c, x, y, t || 0);
     if (id === 'snowglobe') A.snowGlobeLive(c, x, y, t || 0);
+    if (id === 'globe') A.globeLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -93,7 +93,7 @@
       { id: 'beanbag', name: 'Bean bag', price: 20, fw: 38, fd: 20, ht: 26 },
       { id: 'flowertable', name: 'Table of flowers', price: 25, fw: 30, fd: 14, ht: 40 },
       { id: 'fishbowl', name: 'Fish bowl', price: 35, fw: 22, fd: 12, ht: 44 },
-      { id: 'globe', name: 'Globe', price: 30, fw: 22, fd: 12, ht: 44 },
+      { id: 'globe', name: 'Globe', price: 30, fw: 22, fd: 12, ht: 44 },   // v1.331.1: it turns (GG.HomeArt.globeLive)
       { id: 'piano', name: 'Toy piano', price: 35, fw: 36, fd: 14, ht: 28 },
       { id: 'stool', name: 'Ladybird stool', price: 10, fw: 20, fd: 12, ht: 16 },
       { id: 'easel', name: 'Painting easel', price: 25, fw: 30, fd: 14, ht: 58 },

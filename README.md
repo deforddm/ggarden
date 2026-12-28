@@ -4801,6 +4801,20 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Your globe turns (v1.331.1)** - the globe for her cottage (`globe`,
+  30 sparkles, since 1.20) now turns. `ITEM.globe` paints its stand, its
+  brass ring and the sea once, and `GG.HomeArt.globeLive` (from
+  `A.drawItem` and `House.drawEntry`) draws the land, the ice at each
+  pole and the glint over them, the continents going slowly round from
+  left to right (`A.GLOBE_SPIN`, 0.4 radians a second), as the Earth
+  turns towards the east. Each piece of land in `A.GLOBE_LAND` (North
+  America, Greenland, South America, Europe, Africa, Asia and Australia)
+  sits at about its own longitude and latitude, and only the half facing
+  her is drawn, squeezed as it turns away, so the Americas come round,
+  then Asia and Australia, then Europe and Africa. A globe already in her
+  room turns too. What's new keeps only the names of 1.329.0 and 1.329.1
+  (their lines are in `HISTORY.md`). Test: `tests24800/globeturns.js`
+  (outside the repo).
 * **Wegener, Anning, Hutton or Lehmann? (v1.331)** - an Earth scientists
   board, `src/game/earthscientists.js` (`GG.EarthScientists`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

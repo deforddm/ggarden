@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.331.0';
+  GG.VERSION = '1.331.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.331.1', title: 'Your globe turns',
+      lines: [
+        'The globe for your cottage now turns slowly round, the continents going by from left to right, the way the Earth turns towards the east.',
+        'Each one sits about where it really is, so the Americas come round, then Asia and Australia, then Europe and Africa.'
+      ]
+    },
     {
       v: '1.331.0', title: 'Wegener, Anning, Hutton or Lehmann?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a key on a kite string in a storm, a pile of metal discs, a wire that went round and round a magnet, or a light bulb that glowed for thirteen hours. Say whether each is about Benjamin Franklin, Alessandro Volta, Michael Faraday or Thomas Edison.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.329.1', title: 'Your days, written the old ways',
-      lines: [
-        'In your notebook, Your garden in numbers now writes how many days you have been in the garden in Roman numerals.',
-        'And it draws the same number the way the Egyptians, the Babylonians and the Maya wrote numbers, as on the numerals board.'
-      ]
-    },
-    {
-      v: '1.329.0', title: 'Egyptian, Babylonian, Maya or Hindu-Arabic?',
-      lines: [
-        'A new table, the numerals board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like a lotus flower for a thousand, numbers pressed into clay, a shell for zero, or nine signs from India. Say whether each is about Egyptian, Babylonian, Maya or Hindu-Arabic numbers, the ones we use today.',
-        'Then that one lights up in gold in one of four windows, and counts from one to nine its own way.'
-      ]
     }
   ].concat([
+    '1.329.1 Your days, written the old ways',
+    '1.329.0 Egyptian, Babylonian, Maya or Hindu-Arabic?',
     '1.328.1 A snow globe for your home',
     '1.328.0 Polar bear, panda, brown bear or sun bear?',
     '1.327.1 Postcards for your wall',
