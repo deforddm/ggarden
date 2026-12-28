@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.361 brought, as the game's What's new card said it at the time. From 1.361 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.362 brought, as the game's What's new card said it at the time. From 1.362 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.361.1: A kaleidoscope for your home
+
+- In Decorate my home, under Things, there is a kaleidoscope on a little stand.
+- The round picture above it shows what you would see if you looked through it: coloured pieces copied round and round by its mirrors, in a pattern that slowly changes as the end of it turns.
+
+## 1.361.0: Spirals, hexagons, branches or stripes?
+
+- A new table, the nature patterns board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like a snail’s shell, a snowflake, lightning reaching down to the ground, or a zebra’s coat. Say whether each is a pattern of spirals, hexagons, branches or stripes.
+- Then that one comes to life in one of four windows. And there is a question about patterns in nature, each day.
 
 ## 1.360.1: A model spine for your home
 

@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.363.0';
+  GG.VERSION = '1.363.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.363.1', title: 'A mountain height chart for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a mountain height chart to hang on the wall.',
+        'It shows Kilimanjaro, Aconcagua, Elbrus and Kosciuszko side by side, all drawn to the same scale, and a little red flag climbs to the top of each in turn.'
+      ]
+    },
     {
       v: '1.363.0', title: 'Kilimanjaro, Aconcagua, Elbrus or Kosciuszko?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a train’s folding arm reaching up to a wire, metal blocks sliding along an extra rail, a car plugged in to charge, or a train floating on magnets. Say how each one gets the power to go.',
         'Then that one comes to life in one of four windows. And there is a question about electric travel, each day.'
       ]
-    },
-    {
-      v: '1.361.1', title: 'A kaleidoscope for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a kaleidoscope on a little stand.',
-        'The round picture above it shows what you would see if you looked through it: coloured pieces copied round and round by its mirrors, in a pattern that slowly changes as the end of it turns.'
-      ]
-    },
-    {
-      v: '1.361.0', title: 'Spirals, hexagons, branches or stripes?',
-      lines: [
-        'A new table, the nature patterns board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like a snail’s shell, a snowflake, lightning reaching down to the ground, or a zebra’s coat. Say whether each is a pattern of spirals, hexagons, branches or stripes.',
-        'Then that one comes to life in one of four windows. And there is a question about patterns in nature, each day.'
-      ]
     }
   ].concat([
+    '1.361.1 A kaleidoscope for your home',
+    '1.361.0 Spirals, hexagons, branches or stripes?',
     '1.360.1 A model spine for your home',
     '1.360.0 Cervical, thoracic, lumbar or sacral?',
     '1.359.1 A settling jar for your home',

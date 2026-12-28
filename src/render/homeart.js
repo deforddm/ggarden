@@ -1891,6 +1891,38 @@
       body(p, TRS.ht, p.col, true);
     });
   };
+  /* v1.363.1: a mountain height chart, after the high peaks board: a
+     framed picture of Kilimanjaro, Aconcagua, Elbrus and Kosciuszko side by
+     side, all drawn to the same scale, so Aconcagua stands tallest and
+     Kosciuszko not half as tall as the rest; a little red flag climbs to
+     the top of each in turn, 2 seconds on each. The chart is painted once
+     (ITEM.peakchart); the flag is drawn live (A.peakChartLive) */
+  var PKC = { base: -7, scale: 24 / 7000, half: 6.5, each: 2, peaks: [['kil', 5895, -15, '#8a7a6a'], ['aco', 6960, -5, '#6a6058'], ['elb', 5642, 5, '#8a8a92'], ['kos', 2228, 15, '#6a9a5a']] };
+  A.PEAK_CHART = PKC;
+  /* which peak the flag is on at time t, and where its top is */
+  A.peakChartAt = function (t) {
+    var i = Math.floor(Math.max(0, t || 0) / PKC.each) % PKC.peaks.length, P = PKC.peaks[i];
+    return { i: i, id: P[0], x: P[2], y: PKC.base - P[1] * PKC.scale };
+  };
+  ITEM.peakchart = function (c, x, y) {
+    rect(c, 'rgba(0,0,0,0.12)', x - 22, y - 38, 48, 40);
+    rect(c, '#8a5f36', x - 24, y - 40, 48, 40);
+    var g = c.createLinearGradient(0, y - 37, 0, y - 3); g.addColorStop(0, '#a8d0ec'); g.addColorStop(1, '#e8f2f4');
+    c.fillStyle = g; c.fillRect(x - 21, y - 37, 42, 34);
+    rect(c, '#c8b878', x - 21, y + PKC.base, 42, -PKC.base - 3);
+    PKC.peaks.forEach(function (P) {
+      var px = x + P[2], top = y + PKC.base - P[1] * PKC.scale, h = P[1] * PKC.scale;
+      c.fillStyle = P[3]; pen(c, px - PKC.half, y + PKC.base); c.lineTo(px, top); c.lineTo(px + PKC.half, y + PKC.base); shut(c);
+      if (P[1] > 4000) { c.fillStyle = '#f8fafc'; pen(c, px - PKC.half * 0.3, top + h * 0.3); c.lineTo(px, top); c.lineTo(px + PKC.half * 0.3, top + h * 0.3); shut(c); }
+    });
+    nib(c, 'rgba(36,48,58,0.35)', 0.4);
+    for (var m = 1000; m <= 7000; m += 1000) { var ly = y + PKC.base - m * PKC.scale; sline(c, x - 21, ly, x - 19, ly); }
+  };
+  A.peakChartLive = function (c, x, y, t) {
+    var f = A.peakChartAt(t), fx = x + f.x, fy = y + f.y;
+    nib(c, '#3a3e46', 0.6); sline(c, fx, fy, fx, fy - 5);
+    c.fillStyle = '#e8384a'; pen(c, fx, fy - 5); c.lineTo(fx + 3.4, fy - 4); c.lineTo(fx, fy - 3); shut(c);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1941,6 +1973,7 @@
     if (id === 'spinemodel') A.spineModelLive(c, x, y, t || 0);
     if (id === 'kaleidoscope') A.kaleidoscopeLive(c, x, y, t || 0);
     if (id === 'trainset') A.trainSetLive(c, x, y, t || 0);
+    if (id === 'peakchart' && !still) A.peakChartLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

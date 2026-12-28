@@ -4921,6 +4921,18 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A mountain height chart for your home (v1.363.1)** - after the high
+  peaks board, a mountain height chart to hang on the wall in Decorate my
+  home, under Things (`peakchart`, 25 sparkles): a framed picture of
+  Kilimanjaro, Aconcagua, Elbrus and Kosciuszko side by side, all drawn to
+  the same scale (24 px for 7,000 metres, with a mark for each 1,000), the
+  three tall ones with snow on top. The chart is painted once
+  (`ITEM.peakchart`); a little red flag drawn live climbs to the top of
+  each in turn, 2 seconds on each (`GG.HomeArt.peakChartLive`, from
+  `peakChartAt(t)`, drawn with the world winds map's arrows in
+  `GG.House.drawWallLive`). What's new keeps only the names of 1.361.0 and
+  1.361.1 (their lines are in `HISTORY.md`). Test:
+  `tests26080/peakchart.js` (outside the repo).
 * **Kilimanjaro, Aconcagua, Elbrus or Kosciuszko? (v1.363)** - a high
   peaks board, `src/game/continentpeaks.js` (`GG.ContinentPeaks`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and
