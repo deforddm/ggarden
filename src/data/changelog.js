@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.371.1';
+  GG.VERSION = '1.372.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.372.0', title: 'Pythagoras, Euclid, Al-Khwarizmi or Lovelace?',
+      lines: [
+        'A new table, the maths makers board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up, like squares on a triangle’s sides, a great work in thirteen books or notes on a computing engine. Say which of four people whose ideas shaped mathematics it is about.',
+        'Then that one’s work comes to life in one of four windows, from a compass drawing a circle to the digits we write today. And there is a question about the maths makers, each day.'
+      ]
+    },
     {
       v: '1.371.1', title: 'A blinking light kit for your home',
       lines: [

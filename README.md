@@ -4921,6 +4921,29 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Pythagoras, Euclid, Al-Khwarizmi or Lovelace? (v1.372)** - a maths
+  makers board, `src/game/mathpioneers.js` (`GG.MathPioneers`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `mathpioneers`, ids `ua-`, the two-letter ids starting with q
+  being all used), at the 299th table slot, on the rules of all 14,
+  north-west of the house at -2360,-1760 in the taiga, about 2,940 px away.
+  Three cards for each of four people whose ideas shaped mathematics:
+  Pythagoras (born on Samos; the rule about the squares on a right-angled
+  triangle's sides; strings that sound in tune), Euclid (the Elements in
+  thirteen books; a teacher in Alexandria; at the centre of maths teaching
+  for about 2,000 years), Al-Khwarizmi (algebra from al-jabr in his book's
+  title; algorithm from his name; the numbers we write, zero and all,
+  brought to Europe) and Ada Lovelace (her notes of 1843 on Charles
+  Babbage's Analytical Engine; a machine that might write music; the poet
+  Lord Byron's daughter). The board is four little windows, and the
+  card's one lights up in gold and its work comes to life: the squares on
+  a 3, 4, 5 triangle's sides glow in turn, a compass draws a circle
+  (`GG.MathPioneers.drawn(t)`), the digits we write appear one by one
+  (`GG.MathPioneers.written(t)`) and a card with holes runs through an
+  engine as its wheels turn. Eight questions, one a day, and thirteen
+  facts in the notebook under Numbers and data. Facts from MacTutor, the
+  University of St Andrews' history of mathematics. Test:
+  `tests26420/mathpioneers.js` (outside the repo).
 * **A blinking light kit for your home (v1.371.1)** - after the circuit
   parts board, a blinking light kit in Decorate my home, under Things
   (`blinker`, 25 sparkles): a little green circuit board on short legs
