@@ -4801,6 +4801,17 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Your walks, counted in paces (v1.335.1)** - after the body measures
+  board, the garden counts her footsteps: each step sound in
+  `GG.Player.update` adds one to `Save.data.steps` (new in `GG.Save`'s
+  fresh save, 0 for an older save), but not while a friend carries her
+  (`GG.Friends.riding`). Your garden in numbers, in her notebook
+  (`GG.Notebook.numbers`), gains a line for her paces walked, two steps to
+  a pace, and once she has walked a thousand paces, a line saying how many
+  Roman miles they make, at a thousand paces to the mile. A guest's steps
+  stay in the guest's own save. What's new keeps only the names of 1.333.0
+  and 1.333.1 (their lines are in `HISTORY.md`). Test:
+  `tests24960/paces.js` (outside the repo).
 * **Cubit, hand, foot or pace? (v1.335)** - a body measures board,
   `src/game/bodymeasures.js` (`GG.BodyMeasures`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `bodymeasures`,

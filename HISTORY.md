@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.333 brought, as the game's What's new card said it at the time. From 1.333 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.334 brought, as the game's What's new card said it at the time. From 1.334 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.333.1: A lava lamp for your home
+
+- A new thing for your cottage, in Things: a lava lamp, for 30 sparkles.
+- Its warm blobs rise slowly up the glass and sink back down again, and at night it glows.
+
+## 1.333.0: Caldera, lava tube, volcanic neck or columns?
+
+- A new table, the lava landscapes board, stands north of the house, out on the tundra.
+- Each day three cards come up, like a lake in a volcano whose top fell in, little points of rock hanging in a tunnel, a tall rock called the winged rock, or more than 40,000 pillars of rock by the sea. Say whether each is about a caldera, a lava tube, a volcanic neck or basalt columns.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.332.1: A ship in a bottle
 

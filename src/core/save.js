@@ -51,7 +51,8 @@
       favours: null,       // v1.22: today's three favours and how many done ever (see src/game/favours.js)
       favoursSeen: '',     // v1.22: the day whose board she has read
       rank: 0,             // v1.22: the rank she has been told about
-      copied: 0            // v1.304.1: when she last kept a copy of her garden (ms), 0 if never
+      copied: 0,           // v1.304.1: when she last kept a copy of her garden (ms), 0 if never
+      steps: 0             // v1.335.1: the steps she has walked in the garden (two to a pace), not on a horse
     };
   }
 

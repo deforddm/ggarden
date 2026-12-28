@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.335.0';
+  GG.VERSION = '1.335.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.335.1', title: 'Your walks, counted in paces',
+      lines: [
+        'Your garden now counts your steps as you walk about. Two steps make one pace.',
+        'Your garden in numbers, in your notebook, says how many paces you have walked, and how many Roman miles of a thousand paces they make.'
+      ]
+    },
     {
       v: '1.335.0', title: 'Cubit, hand, foot or pace?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like air at 56.7 °C in Death Valley, a station high on the ice of Antarctica, bridges grown from the roots of trees, or a gust of wind at 408 km/h. Say whether each is about the hottest, the coldest, the wettest or the windiest weather.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.333.1', title: 'A lava lamp for your home',
-      lines: [
-        'A new thing for your cottage, in Things: a lava lamp, for 30 sparkles.',
-        'Its warm blobs rise slowly up the glass and sink back down again, and at night it glows.'
-      ]
-    },
-    {
-      v: '1.333.0', title: 'Caldera, lava tube, volcanic neck or columns?',
-      lines: [
-        'A new table, the lava landscapes board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like a lake in a volcano whose top fell in, little points of rock hanging in a tunnel, a tall rock called the winged rock, or more than 40,000 pillars of rock by the sea. Say whether each is about a caldera, a lava tube, a volcanic neck or basalt columns.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.333.1 A lava lamp for your home',
+    '1.333.0 Caldera, lava tube, volcanic neck or columns?',
     '1.332.1 A ship in a bottle',
     '1.332.0 Sargasso, Mediterranean, Red or Black Sea?',
     '1.331.1 Your globe turns',

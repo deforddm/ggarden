@@ -122,6 +122,7 @@
         [sum(d.caughtFish), 'fish caught', 'fish caught'],
         [sum(d.fruit), 'fruit picked', 'fruits picked'],
         [d.day || 0, 'day in the garden', 'days in the garden'],
+        [Math.floor((d.steps | 0) / 2), 'pace walked', 'paces walked'],   // v1.335.1: two steps to a pace
         [P ? P.length : 0, 'page in this notebook', 'pages in this notebook'],
         [d.sparkles || 0, 'sparkle to spend', 'sparkles to spend']
       ].filter(function (r) { return r[0] > 0; });
@@ -141,6 +142,10 @@
         box.appendChild(ln);
         if (r[0] > top) top = r[0];
       });
+      /* v1.335.1: her paces as Roman miles, a thousand paces each, as on
+         the body measures board */
+      var pc = Math.floor(((GG.Save && GG.Save.data && GG.Save.data.steps) | 0) / 2), rm = Math.floor(pc / 1000);
+      if (rm >= 1) box.appendChild(GG.el('span', 'line miles', 'Your ' + digits(pc) + ' paces make about ' + (rm === 1 ? 'one Roman mile' : digits(rm) + ' Roman miles') + ', at a thousand paces to the mile, the way the Romans counted.'));
       if (top >= 1000) {
         var g = 0, t = top; while (t >= 1000 && g < 4) { t = Math.floor(t / 1000); g++; }
         box.appendChild(GG.el('span', 'line big', 'Your biggest number, ' + digits(top) + ', is in the ' + BIG[g] + 's, like the numbers on the big numbers board.'));

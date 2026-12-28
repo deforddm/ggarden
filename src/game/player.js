@@ -78,6 +78,9 @@
         if (GG.Polish) GG.Polish.step(this.x, this.y, surf);
         if (GG.Snow && surf === 'snow') GG.Snow.step(this.x, this.y, this.dir);   // v1.35: footprints
         this.stepTimer = 0.34 - Math.min(0.16, this.speed / 1400);
+        /* v1.335.1: each footstep counted, for her paces in Your garden in
+           numbers; not when a friend carries her */
+        if (!(GG.Friends && GG.Friends.riding) && GG.Save && GG.Save.data) GG.Save.data.steps = (GG.Save.data.steps | 0) + 1;
       }
     },
 
