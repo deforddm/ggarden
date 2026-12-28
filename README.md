@@ -4896,6 +4896,22 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A sundial by the gate (v1.348.1)** - after the base units board, a
+  sundial just outside the garden gate (`World.sundial`, at -45,120 from
+  the house, solid, set down without rolling the dice so nothing else on
+  the map moves): a stone dial on a short pillar with its hour lines, 6 in
+  the morning to 6 in the evening, and its gnomon on the noon line, tall to
+  the north (`GG.Props.sundial`, drawn live). Its shadow
+  (`GG.Sundial.shadow(h, wet)`) points away from the Sun at the hour on the
+  garden's clock: on a flat dial the shadow's angle from the noon line is
+  atan(sin(latitude) x tan(hour angle)), the hour angle being 15 degrees
+  for each hour from noon, at a middle latitude of 45 degrees; north at
+  noon, west in the morning and east in the evening, fading in after 5.30
+  and out before 6.30 in the evening, and none at night or in rain or
+  snow. The first time she stands by it while it has a shadow, a note says
+  how it works (`Save.data.seenSundial`). What's new keeps only the names
+  of 1.346.0 and 1.346.1 (their lines are in `HISTORY.md`). Test:
+  `tests25480/sundial.js` (outside the repo).
 * **Metre, kilogram, second or candela? (v1.348)** - a base units board,
   `src/game/baseunits.js` (`GG.BaseUnits`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `baseunits`, ids

@@ -751,6 +751,43 @@
     }
   };
 
+  /* v1.348.1: the sundial in the front garden: a stone dial on a short
+     pillar, the gnomon standing on its noon line with its tall end to the
+     north (up the screen), and the shadow drawn live from the hour
+     (GG.Sundial), on the dial only */
+  P.sundial = function (c, x, y, r) {
+    shadow(c, x, y, r * 0.55, r * 0.2);
+    var pw = r * 0.3, ph = r * 0.9, cy = y - ph - r * 0.1, rx = r * 0.95, ry = r * 0.46, k, a;
+    c.fillStyle = '#a69e8e'; c.fillRect(x - r * 0.45, y - r * 0.14, r * 0.9, r * 0.14);
+    c.fillStyle = '#c4bcac'; c.fillRect(x - pw, y - ph - r * 0.12, pw * 2, ph);
+    c.fillStyle = 'rgba(70,60,40,0.16)'; c.fillRect(x + pw * 0.35, y - ph - r * 0.12, pw * 0.65, ph);
+    c.fillStyle = '#8a8272'; ell(c, x, cy + r * 0.12, rx, ry);
+    c.fillStyle = '#e2dac8'; ell(c, x, cy, rx, ry);
+    /* the hour lines, 6 in the morning to 6 in the evening */
+    nib(c, 'rgba(90,76,52,0.75)', 1.2);
+    c.beginPath();
+    for (k = 6; k <= 18; k++) {
+      a = GG.Sundial.line(k);
+      var sx = Math.sin(a), sy = -Math.cos(a);
+      c.moveTo(x + sx * rx * 0.68, cy + sy * ry * 0.68); c.lineTo(x + sx * rx * 0.86, cy + sy * ry * 0.86);
+    }
+    c.stroke();
+    var S = GG.Sundial.now();
+    if (S.alpha > 0) {
+      c.save(); c.beginPath(); c.ellipse(x, cy, rx * 0.97, ry * 0.97, 0, 0, Math.PI * 2); c.clip();
+      var w = 0.15;
+      c.globalAlpha = S.alpha * 0.72; c.fillStyle = '#3a3020';
+      c.beginPath(); c.moveTo(x, cy);
+      c.lineTo(x + Math.sin(S.a - w) * rx * 1.05, cy - Math.cos(S.a - w) * ry * 1.05);
+      c.lineTo(x + Math.sin(S.a + w) * rx * 1.05, cy - Math.cos(S.a + w) * ry * 1.05);
+      c.closePath(); c.fill();
+      c.globalAlpha = 1; c.restore();
+    }
+    /* the gnomon, seen nearly end on: low at the middle, tall to the north */
+    c.fillStyle = '#6e5a36';
+    c.beginPath(); c.moveTo(x - 1.6, cy + ry * 0.1); c.lineTo(x + 1.6, cy + ry * 0.1); c.lineTo(x + 1.6, cy - ry * 0.75); c.lineTo(x, cy - ry * 0.75 - r * 0.55); c.lineTo(x - 1.6, cy - ry * 0.75); c.closePath(); c.fill();
+  };
+
   P.beehive = function (c, x, y, r, t, seed) {
     shadow(c, x, y, r * 0.7);
     c.fillStyle = '#d9a648';

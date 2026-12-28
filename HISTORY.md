@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.346 brought, as the game's What's new card said it at the time. From 1.346 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.347 brought, as the game's What's new card said it at the time. From 1.347 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.346.1: The breeze on the beach
+
+- On the beach, you can see the breeze drift by: in from the sea on a sunny day, and gently out to sea at night.
+- The first time you see each one, a note says why it blows that way.
+
+## 1.346.0: Sea, land, valley or mountain breeze?
+
+- A new table, the breezes board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like cool air blowing in on a sunny day, a gentle breeze after dark, warm air flowing up the sunny side of a hill, or fog filling a valley. Say whether each is about a sea, land, valley or mountain breeze.
+- Then that breeze blows in one of four windows, by day or by night. And there is a question about breezes, each day.
 
 ## 1.345.1: Sweet dreams
 

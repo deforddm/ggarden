@@ -1077,6 +1077,12 @@
       this.hive = add('beehive', HOUSE.x + 150, HOUSE.y - 40, 26, true, 14);
       /* clear of the fence, so the rail does not run through the post */
       add('sign', HOUSE.x - 170, HOUSE.y + 56, 26, false, 0, { label: 'Home' });
+      /* (v1.348.1) a sundial just outside the garden gate, left of the way
+         out: set down without rolling the dice (as the house is), so nothing
+         else on the map moves; its shadow is drawn live (propart.js,
+         GG.Sundial) */
+      this.sundial = { type: 'sundial', x: HOUSE.x - 45, y: HOUSE.y + 120, r: 20, seed: 0.5, solid: true, rad: 11 };
+      self.props.push(this.sundial); self._addSolid(this.sundial);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });

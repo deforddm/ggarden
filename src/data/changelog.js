@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.348.0';
+  GG.VERSION = '1.348.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.348.1', title: 'A sundial by the gate',
+      lines: [
+        'Just outside your garden gate there is a sundial. Its shadow turns with the time of day: west in the morning, north at noon and east in the evening.',
+        'At night, or when clouds bring rain or snow, there is no shadow at all.'
+      ]
+    },
     {
       v: '1.348.0', title: 'Metre, kilogram, second or candela?',
       lines: [
@@ -56,23 +63,10 @@
         'Each day three cards come up, like a lens big enough to stand inside, a light that flashes on and off, a tower painted with spiral stripes, or a bell that rings in the fog. Say whether each is about a Fresnel lens, a flash pattern, a daymark or a fog signal.',
         'Then that one comes to life in one of four windows. And there is a question about lighthouses, each day.'
       ]
-    },
-    {
-      v: '1.346.1', title: 'The breeze on the beach',
-      lines: [
-        'On the beach, you can see the breeze drift by: in from the sea on a sunny day, and gently out to sea at night.',
-        'The first time you see each one, a note says why it blows that way.'
-      ]
-    },
-    {
-      v: '1.346.0', title: 'Sea, land, valley or mountain breeze?',
-      lines: [
-        'A new table, the breezes board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like cool air blowing in on a sunny day, a gentle breeze after dark, warm air flowing up the sunny side of a hill, or fog filling a valley. Say whether each is about a sea, land, valley or mountain breeze.',
-        'Then that breeze blows in one of four windows, by day or by night. And there is a question about breezes, each day.'
-      ]
     }
   ].concat([
+    '1.346.1 The breeze on the beach',
+    '1.346.0 Sea, land, valley or mountain breeze?',
     '1.345.1 Sweet dreams',
     '1.345.0 Stage 1, stage 2, deep sleep or REM?',
     '1.344.1 How to play: sleep and storms',

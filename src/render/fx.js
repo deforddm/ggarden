@@ -77,6 +77,30 @@
      the sea, a note says why, once by day and once at night (NOAA
      JetStream, The Sea Breeze). */
   var BREEZE_NEAR = 40, BREEZE_DAY = 60, BREEZE_NIGHT = 28, BREEZE_TELL = 6;
+  /* v1.348.1: and, after the base units board, a sundial in the front
+     garden (world.js). Its shadow points away from the Sun, from the hour on
+     the garden's clock: on a flat dial the shadow's angle from the noon line
+     is atan(sin(latitude) x tan(hour angle)), the hour angle being 15
+     degrees for each hour from noon, at a middle latitude of 45 degrees.
+     It points north at noon, west in the morning and east in the evening;
+     it fades in after sunrise and out before sunset, and there is none at
+     night or when rain or snow clouds hide the Sun. The first time she
+     stands by it for SUNDIAL_TELL seconds while it has a shadow, a note says
+     how it works. */
+  var SUNDIAL_LAT = 45 * Math.PI / 180, SUNDIAL_NEAR = 110, SUNDIAL_TELL = 1.5;
+  var SUN_UP = 5.5, SUN_DOWN = 18.5;
+  GG.Sundial = {
+    /* the shadow at hour h (0-24, a fraction): a, its angle clockwise from
+       north (up the screen), in radians; alpha, how dark it is (0-1) */
+    shadow: function (h, wet) {
+      var H = (h - 12) * 15 * Math.PI / 180;
+      var up = Math.min(1, Math.max(0, h - SUN_UP), Math.max(0, SUN_DOWN - h));
+      return { a: Math.atan2(Math.sin(SUNDIAL_LAT) * Math.sin(H), Math.cos(H)), alpha: wet ? 0 : up };
+    },
+    /* the angle of the line for a whole hour on the dial, the same way */
+    line: function (hr) { var H = (hr - 12) * 15 * Math.PI / 180; return Math.atan2(Math.sin(SUNDIAL_LAT) * Math.sin(H), Math.cos(H)); },
+    now: function () { var T = GG.Time; return this.shadow(T.minutes / 60, T.rain || T.snow); }
+  };
 
   var PETAL_COLS = ['#ffc6da', '#ffb3cf', '#ffe1ec', '#fff0f5'];
   var GARDEN_COLS = ['#ffb3cf', '#ffe38a', '#c9b5ff', '#ffffff'];
@@ -135,6 +159,7 @@
     ships: 0,          // how many have sailed past this visit
     _seaCheck: 0, _seaSeen: false,
     breeze: [],        // v1.346.1: the wisps of the breeze drifting across now: { x, y, dx, dy, life, max, ph }
+    dialT: 0,          // v1.348.1: time spent by the sundial while it has a shadow
     breezeT: 0, _breezeDir: null, _breezeCheck: 0,
     /* which way is inland from where she is, as a unit [x, y], when she is on
        the beach or near it (not in the water); null anywhere else */
@@ -165,6 +190,17 @@
         S.data[key] = true; S.save();
         GG.UI.toast(night ? 'The breeze has turned round. At night the land cools down below the sea, so a gentle land breeze blows out over the water.'
           : 'Feel the sea breeze! On a sunny day the land warms up faster than the sea, so cooler air from the sea blows in onto the land.', 6400);
+      }
+    },
+    sundialUpdate: function (dt, wet) {
+      var W = GG.World, P = GG.Player, D = W && W.sundial, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenSundial || !GG.Time) return;
+      var sh = GG.Sundial.shadow(GG.Time.minutes / 60, wet);
+      if (sh.alpha < 0.5 || Math.hypot(P.x - D.x, P.y - D.y) > SUNDIAL_NEAR) { this.dialT = 0; return; }
+      this.dialT += dt;
+      if (this.dialT >= SUNDIAL_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenSundial = true; S.save();
+        GG.UI.toast('A sundial! As the Earth turns, the Sun seems to move across the sky, so the shadow moves round and tells the time. In your garden it points north at noon.', 6400);
       }
     },
     /* each wisp: a short pale wavy line along the way the breeze blows, fading in and out */
@@ -464,6 +500,7 @@
       }
       this.seaUpdate(dt, cam, vw, vh);
       this.breezeUpdate(dt, cam, vw, vh, night, rain || snowy);   // v1.346.1
+      this.sundialUpdate(dt, rain || snowy);   // v1.348.1
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -692,6 +729,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
+      this.dialT = 0;
     }
   };
 })(window.GG = window.GG || {});
