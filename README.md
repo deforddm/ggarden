@@ -4896,6 +4896,26 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Lion, tiger, cheetah or clouded leopard? (v1.351)** - a wild cats
+  board, `src/game/bigcats.js` (`GG.BigCats`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `bigcats`, ids
+  `vk-`), at the 278th table slot, on the rules of all 14,
+  west of the house at -2520,-280 in the desert, about 2,540 px away.
+  Three cards for each of four wild cats: the lion (a roar heard more than
+  5 miles, 8 km, away on open savanna; a pride of six to twenty females,
+  one or two males and their cubs, the most social cats; the male's mane,
+  still debated), the tiger (the largest cat, Amur tigers the biggest and
+  Sumatran the smallest; an excellent swimmer; cubs with their mothers for
+  two or three years), the cheetah (the fastest land mammal, 60 to 70 mph;
+  no roar, but purrs, chirps, barks and hisses; spots and tail rings like
+  a fingerprint) and the clouded leopard (one of only two cats that climb
+  down trees headfirst; a blotchy brown or yellow-grey coat, though it is
+  no kind of leopard; the cloud forests of Southeast Asia). The board is
+  four windows, and the card's one comes to life in gold (the lion roars,
+  the tiger swims, the cheetah runs, the clouded leopard climbs down).
+  Eight questions, one a day, and ten facts in the notebook under Kinds of
+  animal. Facts from the Smithsonian's National Zoo, with nothing about
+  what any of them catch. Test: `tests25580/bigcats.js` (outside the repo).
 * **A reed raft on the pond (v1.350.1)** - after the famous lakes board, a
   little raft of totora reeds, like those the Uros people make on Lake
   Titicaca, drifts slowly round the middle of the garden pond
