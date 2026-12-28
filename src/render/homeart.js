@@ -2193,6 +2193,64 @@
     c.fillStyle = B.brass;
     for (var i = 0; i < m.ounces; i++) c.fillRect(rx - 8 + (i % 8) * 2, ry + 13.5 - 2.4 - Math.floor(i / 8) * 2.6, 1.8, 2.4);
   };
+  /* v1.370.1: a tide clock, after the coast waters board: a round clock
+     for the wall with one hand that goes round once every 12 hours and 25
+     minutes of her garden's time. That is the time from one high tide to
+     the next on coasts with two tides a day, because a place on the Earth
+     takes about 24 hours and 50 minutes to turn round under the Moon
+     (Wikipedia, Tide clock). At the top it is high tide and at the bottom
+     low tide; the hand goes round clockwise, down the right side towards
+     low tide and up the left towards high tide, with twelve marks round
+     the face. A little window under the face shows the sea rising and
+     falling with it. The face and the window's frame are painted once
+     (ITEM.tideclock); the hand and the water are drawn live
+     (A.tideClockLive), from GG.Time */
+  var TDC = { cy: -32, r: 13, period: 745.25, wy: -11, ww: 20, wh: 9, wood: '#7a5a3a', face: '#f4f0e4', sea: '#3a7ab0', sky: '#d8ecf4', sand: '#e0c890', hand: '#1c303c' };
+  A.TIDE_CLOCK = TDC;
+  /* her garden's time in minutes, counted on from her first day, so the
+     tide runs on past midnight */
+  A.tideClockMinutes = function () {
+    var T = GG.Time; if (!T) return 0;
+    var m = typeof T.minutes === 'number' && isFinite(T.minutes) ? T.minutes : 0, d = typeof T.day === 'number' && isFinite(T.day) ? T.day : 1;
+    return (d - 1) * 1440 + m;
+  };
+  /* where the tide is at minute m of her garden's time: f, how far round
+     the hand is from high tide (0) through low tide (0.5) and back; a, the
+     hand's angle; level, how high the sea is, from 0 (low) to 1 (high) */
+  A.tideClockAt = function (m) {
+    if (typeof m !== 'number' || !isFinite(m)) m = A.tideClockMinutes();
+    var P = TDC.period, f = (((m % P) + P) % P) / P;
+    return { f: f, a: -Math.PI / 2 + f * Math.PI * 2, level: (1 + Math.cos(f * Math.PI * 2)) / 2 };
+  };
+  ITEM.tideclock = function (c, x, y) {
+    var cy = y + TDC.cy, R = TDC.r, i, a;
+    c.fillStyle = 'rgba(0,0,0,0.12)'; pen(c, x + 2, cy + 2); c.arc(x + 2, cy + 2, R + 3, 0, TAU); c.fill();
+    c.fillStyle = TDC.wood; pen(c, x, cy); c.arc(x, cy, R + 3, 0, TAU); c.fill();
+    c.fillStyle = TDC.face; pen(c, x, cy); c.arc(x, cy, R, 0, TAU); c.fill();
+    /* high tide at the top, a blue wave; low tide at the bottom, sand */
+    c.fillStyle = TDC.sea; pen(c, x - 5, cy - R + 7); c.quadraticCurveTo(x - 2.5, cy - R + 2.5, x, cy - R + 5); c.quadraticCurveTo(x + 2.5, cy - R + 2.5, x + 5, cy - R + 5.5); c.lineTo(x + 5, cy - R + 7); shut(c);
+    c.fillStyle = TDC.sand; pen(c, x - 5, cy + R - 4); c.quadraticCurveTo(x, cy + R - 7, x + 5, cy + R - 4); shut(c);
+    nib(c, 'rgba(28,48,60,0.55)', 0.6);
+    for (i = 0; i < 12; i++) { if (i === 0 || i === 6) continue; a = -Math.PI / 2 + i * TAU / 12; sline(c, x + Math.cos(a) * (R - 2.2), cy + Math.sin(a) * (R - 2.2), x + Math.cos(a) * (R - 0.6), cy + Math.sin(a) * (R - 0.6)); }
+    /* the little window under it, its wooden frame */
+    rect(c, TDC.wood, x - TDC.ww / 2 - 1.5, y + TDC.wy - 1.5, TDC.ww + 3, TDC.wh + 3);
+    rect(c, TDC.sky, x - TDC.ww / 2, y + TDC.wy, TDC.ww, TDC.wh);
+    rect(c, TDC.wood, x - 1, cy + R + 2.5, 2, y + TDC.wy - 1.5 - (cy + R + 2.5));
+  };
+  A.tideClockLive = function (c, x, y, m) {
+    var at = A.tideClockAt(m), cy = y + TDC.cy, R = TDC.r;
+    /* the sea in the window, higher at high tide, with a little wave on top */
+    var h = 1.5 + at.level * (TDC.wh - 3), top = y + TDC.wy + TDC.wh - h;
+    c.save(); c.beginPath(); c.rect(x - TDC.ww / 2, y + TDC.wy, TDC.ww, TDC.wh); c.clip();
+    c.fillStyle = TDC.sea; pen(c, x - TDC.ww / 2, top + 0.6);
+    for (var i = 0; i < 4; i++) { var x0 = x - TDC.ww / 2 + i * TDC.ww / 4; c.quadraticCurveTo(x0 + TDC.ww / 8, top - 0.9, x0 + TDC.ww / 4, top + 0.6); }
+    c.lineTo(x + TDC.ww / 2, y + TDC.wy + TDC.wh); c.lineTo(x - TDC.ww / 2, y + TDC.wy + TDC.wh); shut(c);
+    c.restore();
+    /* the hand */
+    nib(c, TDC.hand, 1.4); c.lineCap = 'round';
+    sline(c, x, cy, x + Math.cos(at.a) * (R - 3), cy + Math.sin(at.a) * (R - 3));
+    c.fillStyle = TDC.hand; circ(c, x, cy, 1.6);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2250,6 +2308,7 @@
     if (id === 'metronome') A.metronomeLive(c, x, y, t || 0);
     if (id === 'marblerun') A.marbleRunLive(c, x, y, t || 0);
     if (id === 'balancescale') A.balanceScaleLive(c, x, y, t || 0);
+    if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

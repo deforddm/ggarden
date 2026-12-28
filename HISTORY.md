@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.368 brought, as the game's What's new card said it at the time. From 1.368 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.369 brought, as the game's What's new card said it at the time. From 1.369 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.368.1: A marble run for your home
+
+- In Decorate my home, under Things, there is a marble run: a marble rolls down four ramps in turn, speeding up as it goes, and a little lift carries it back to the top.
+- It turns as it rolls, without slipping, so it goes once round for every length of its own edge.
+
+## 1.368.0: Static, sliding, rolling or fluid?
+
+- A new table, the friction board, stands north-west of the house, in the taiga.
+- Each day three cards come up, like a heavy chest of drawers, a puck on the ice, a bowling ball or a skydiver. Say which of four kinds of friction it is.
+- Then that one comes to life in one of four windows. And there is a question about friction, each day.
 
 ## 1.367.1: A metronome for your home
 

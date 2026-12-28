@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.370.0';
+  GG.VERSION = '1.370.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.370.1', title: 'A tide clock for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a tide clock for your wall, with the sea rising and falling in a little window under it.',
+        'Its hand goes round once every 12 hours and 25 minutes of your garden’s time, from high tide at the top to low tide at the bottom, the time from one high tide to the next on many coasts.'
+      ]
+    },
     {
       v: '1.370.0', title: 'Delta, estuary, fjord or lagoon?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a Latin word for a twelfth part, stones used as weights or a huge vessel for liquids. Say which of four old units of weight it is.',
         'Then that one lands on a scale in one of four windows, and the heavier it is, the further the needle swings. And there is a question about the old weights, each day.'
       ]
-    },
-    {
-      v: '1.368.1', title: 'A marble run for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a marble run: a marble rolls down four ramps in turn, speeding up as it goes, and a little lift carries it back to the top.',
-        'It turns as it rolls, without slipping, so it goes once round for every length of its own edge.'
-      ]
-    },
-    {
-      v: '1.368.0', title: 'Static, sliding, rolling or fluid?',
-      lines: [
-        'A new table, the friction board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up, like a heavy chest of drawers, a puck on the ice, a bowling ball or a skydiver. Say which of four kinds of friction it is.',
-        'Then that one comes to life in one of four windows. And there is a question about friction, each day.'
-      ]
     }
   ].concat([
+    '1.368.1 A marble run for your home',
+    '1.368.0 Static, sliding, rolling or fluid?',
     '1.367.1 A metronome for your home',
     '1.367.0 Semibreve, minim, crotchet or quaver?',
     '1.366.1 Wind chimes for your home',

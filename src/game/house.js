@@ -738,7 +738,8 @@
 
     /* v1.357.1: the parts of things on the wall that move (the world winds
        map's arrows, from v1.363.1 the height chart's flag, from v1.364.1
-       the Earth history clock's hand and from v1.366.1 the wind chimes),
+       the Earth history clock's hand, from v1.366.1 the wind chimes and
+       from v1.370.1 the tide clock's hand and sea),
        drawn every frame over the room's still picture */
     drawWallLive: function (c, t) {
       var items = this.items(), HA = GG.HomeArt;
@@ -747,6 +748,7 @@
         if (items[i].id === 'peakchart') HA.peakChartLive(c, items[i].x, items[i].y, t);   // v1.363.1: its flag climbs each peak in turn
         if (items[i].id === 'eonclock') HA.eonClockLive(c, items[i].x, items[i].y, t);   // v1.364.1: its hand sweeps through the eons
         if (items[i].id === 'windchimes') HA.windChimesLive(c, items[i].x, items[i].y, t);   // v1.366.1: its tubes swing on their strings
+        if (items[i].id === 'tideclock') HA.tideClockLive(c, items[i].x, items[i].y);   // v1.370.1: its hand and its sea follow the garden's tide
       }
     },
 

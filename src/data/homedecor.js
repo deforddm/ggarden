@@ -235,7 +235,13 @@
       /* v1.369.1: after the weights board, a balance scale, where sixteen
          ounce weights go on one by one until they balance a pound (drawn
          live: GG.HomeArt.balanceScaleLive) */
-      { id: 'balancescale', name: 'Balance scale', price: 25, fw: 52, fd: 14, ht: 50, fresh: 1 }
+      { id: 'balancescale', name: 'Balance scale', price: 25, fw: 52, fd: 14, ht: 50, fresh: 1 },
+      /* v1.370.1: after the coast waters board, a tide clock for the wall,
+         its hand going round once every 12 hours and 25 minutes of her
+         garden's time, from high tide at the top to low tide at the
+         bottom, with the sea rising and falling in a little window
+         (drawn live: GG.HomeArt.tideClockLive) */
+      { id: 'tideclock', name: 'Tide clock', price: 25, wall: 1, fw: 40, ht: 50, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

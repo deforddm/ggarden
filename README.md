@@ -4921,6 +4921,19 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A tide clock for your home (v1.370.1)** - after the coast waters
+  board, a tide clock in Decorate my home, under Things (`tideclock`, 25
+  sparkles, for the wall): a round clock with one hand that goes round
+  clockwise once every 12 hours and 25 minutes of her garden's time,
+  counted on across the days (`GG.HomeArt.tideClockMinutes()`), the time
+  from one high tide to the next on coasts with two tides a day. It
+  points to the blue wave at the top at high tide and to the sand at the
+  bottom at low tide, and the sea in a little window under the face rises
+  and falls with it (`GG.HomeArt.tideClockAt(m)`). The face and the
+  window's frame are painted once (`ITEM.tideclock`); the hand and the
+  sea are drawn live (`GG.HomeArt.tideClockLive`). What's new keeps only
+  the names of 1.368.0 and 1.368.1 (their lines are in `HISTORY.md`).
+  Test: `tests26360/tideclock.js` (outside the repo).
 * **Delta, estuary, fjord or lagoon? (v1.370)** - a coast waters board,
   `src/game/coastwaters.js` (`GG.CoastWaters`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `coastwaters`, ids
