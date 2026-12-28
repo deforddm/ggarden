@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.340.1';
+  GG.VERSION = '1.341.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.341.0', title: 'Ground strike, sprite, blue jet or elf?',
+      lines: [
+        'A new table, the lightning board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like a flash that flickers up to 20 times, red shapes like jellyfish high above a storm, narrow cones of light shooting up, or a glow found from the Space Shuttle in 1992. Say whether each is about a ground strike, a sprite, a blue jet or an elf.',
+        'Then that one lights up in gold in one of four windows, and flashes.'
+      ]
+    },
     {
       v: '1.340.1', title: 'A tall ship at sea',
       lines: [

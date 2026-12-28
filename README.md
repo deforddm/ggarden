@@ -4896,6 +4896,23 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Ground strike, sprite, blue jet or elf? (v1.341)** - a lightning board,
+  `src/game/lightning.js` (`GG.Lightning`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `lightning`, ids
+  `vz-`), at the 268th table slot, on the rules of all 14, north of the
+  house at -800,-2160 on the tundra, about 2,300 px away. Three
+  cards for each: the ground strike (a stepped leader in steps of about 50
+  yards; a return stroke at about 60,000 miles a second; up to 20 strokes,
+  so it flickers), the sprite (red shapes like jellyfish, carrots or
+  columns; up to 60 miles above the cloud top; faint, so seen only at
+  night), the blue jet (narrow cones fanning out upwards; seen by pilots;
+  gone by 25 to 35 miles up) and the elf (a disk of glow spreading fast; up
+  to 300 miles across; found in 1992 by a camera on the Space Shuttle). The
+  board is four windows, each a storm cloud at night, and the card's one
+  lights up in gold and flashes. Nothing on it is about harm lightning
+  does. Eight questions, one a day, and thirteen facts in the notebook
+  under Electricity. Facts from NOAA's National Severe Storms Laboratory.
+  Test: `tests25180/lightning.js` (outside the repo).
 * **A tall ship at sea (v1.340.1)** - after the ocean explorers board, by
   day in spring, summer and autumn, where she can see the open sea
   (`GG.FX.seaSpot`), a tall ship with three masts now and then sails slowly
