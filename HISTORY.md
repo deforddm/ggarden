@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.334 brought, as the game's What's new card said it at the time. From 1.334 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.335 brought, as the game's What's new card said it at the time. From 1.335 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.334.1: A weather house for your home
+
+- A new thing for your cottage, in Things: a little weather house, for 30 sparkles.
+- When your garden is dry, the girl comes out of her door. When it rains or snows, she goes in, and the boy comes out with his umbrella.
+
+## 1.334.0: Hottest, coldest, wettest or windiest?
+
+- A new table, the weather records board, stands north-west of the house, in the mountains.
+- Each day three cards come up, like air at 56.7 °C in Death Valley, a station high on the ice of Antarctica, bridges grown from the roots of trees, or a gust of wind at 408 km/h. Say whether each is about the hottest, the coldest, the wettest or the windiest weather.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.333.1: A lava lamp for your home
 

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.336.0';
+  GG.VERSION = '1.336.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.336.1', title: 'A good night’s sleep and a clearer map',
+      lines: [
+        'Your bed in the cottage no longer jumps straight to the morning. The room grows dark, a few soft z’s float up from your pillow, and then it is morning.',
+        'After an evening in the garden, it tells you how many hours you slept. A nap after midnight wakes you at seven the same day, instead of skipping a whole day.',
+        'On your map, the names Taiga and Tundra had teal dots on top of them. They move along a little now, so you can read them.'
+      ]
+    },
     {
       v: '1.336.0', title: 'Pituitary, thyroid, adrenal or pineal?',
       lines: [
@@ -55,23 +63,10 @@
         'Each day three cards come up, like a pharaoh’s arm, a Shire horse 19 of them tall, a measure exactly 0.3048 metres long, or a thousand of them that gave us the word mile. Say whether each is about a cubit, a hand, a foot or a pace.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.334.1', title: 'A weather house for your home',
-      lines: [
-        'A new thing for your cottage, in Things: a little weather house, for 30 sparkles.',
-        'When your garden is dry, the girl comes out of her door. When it rains or snows, she goes in, and the boy comes out with his umbrella.'
-      ]
-    },
-    {
-      v: '1.334.0', title: 'Hottest, coldest, wettest or windiest?',
-      lines: [
-        'A new table, the weather records board, stands north-west of the house, in the mountains.',
-        'Each day three cards come up, like air at 56.7 °C in Death Valley, a station high on the ice of Antarctica, bridges grown from the roots of trees, or a gust of wind at 408 km/h. Say whether each is about the hottest, the coldest, the wettest or the windiest weather.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.334.1 A weather house for your home',
+    '1.334.0 Hottest, coldest, wettest or windiest?',
     '1.333.1 A lava lamp for your home',
     '1.333.0 Caldera, lava tube, volcanic neck or columns?',
     '1.332.1 A ship in a bottle',

@@ -4830,6 +4830,26 @@ checks something happens.
   NIST (the metre's history, Handbook 44 and the survey foot's
   retirement), the American Museum of Natural History and the Ordnance
   Survey. Test: `tests24940/bodymeasures.js` (outside the repo).
+* **A good night's sleep and a clearer map (v1.336.1)** - after the glands board (the body
+  clock), her bed in the cottage no longer jumps straight to the morning.
+  `sleep()` in `src/main.js` starts a 2.6 second nap: the room dims to
+  dark and back (`drawNap`), a few soft z's rise above her pillow (still
+  ones for less motion), she lies in the bed with her eyes shut, in her
+  own skin and hair colours (`drawSleeper`), and she cannot walk off until
+  she wakes. The clock moves on to seven in the morning while it is dark
+  (`wakeUp`), and the toast comes as she wakes: after an evening (from
+  seven at night to five in the morning) it is a night's sleep, with the
+  hours she slept; in the day it is still a lovely nap. A nap after
+  midnight now wakes her at seven the same day; it used to skip a whole
+  day, as the clock had already turned the day over at midnight. What's
+  new keeps only the names of 1.334.0 and 1.334.1 (their lines are in
+  `HISTORY.md`). Test: `tests25000/goodnight.js` (outside the repo).
+  The map's names Taiga and Tundra had come to sit under teal dots, as the
+  newest tables filled the top of the map; `GG.mapLabelLayout` now lets
+  the names of those two long bands go further along them, up to 100 px
+  left or right, when no place nearer is clear (`mapWide`), so they can be
+  read again. `tests20310/mapgroups.js` counts six names touching a dot,
+  as before the newest tables.
 * **Pituitary, thyroid, adrenal or pineal? (v1.336)** - a glands board,
   `src/game/glands.js` (`GG.Glands`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `glands`, ids `xv-`), at

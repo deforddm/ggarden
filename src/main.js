@@ -970,6 +970,8 @@
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
+    /* v1.336.1: while she sleeps she stays in bed */
+    if (nap > 0) { stepNap(dt); GG.Input.actionPressed = false; GG.Input.x = GG.Input.y = 0; GG.Input.mag = 0; }
     /* v1.20: if she has just put something solid down where she stands,
        step her out onto clear floor */
     if (H.blocked(P.x, P.y, P.rad)) { var fr = H.freeNear(P.x, P.y, P.rad); P.x = fr.x; P.y = fr.y; }
@@ -992,7 +994,7 @@
       if (spot.id === 'book') GG.Book.open();
       if (spot.id === 'terrarium') GG.Terrarium.open();
       if (spot.id === 'shop') GG.Shop.open();
-      if (spot.id === 'bed') sleep();
+      if (spot.id === 'bed') sleep(spot);
       if (spot.id === 'decorate') GG.HomeDecor.open();
     }
 
@@ -1017,7 +1019,7 @@
     indoors.sort(function (a, b) { return a.y - b.y; });
     for (var i = 0; i < indoors.length; i++) {
       var e = indoors[i];
-      if (e.player) GG.Player.draw(ctx, GG.Player.x - cam.x, GG.Player.y - cam.y, t);
+      if (e.player) { if (nap > 0) drawSleeper(ctx, cam); else GG.Player.draw(ctx, GG.Player.x - cam.x, GG.Player.y - cam.y, t); }
       else if (e.homeItem) GG.House.drawEntry(ctx, e, cam, t);
       else GG.Friends.drawEntry(ctx, e, cam, t);
     }
@@ -1026,6 +1028,7 @@
       ctx.fillRect(0, 0, GG.view.w, GG.view.h);
       GG.House.drawGlows(ctx, cam);
     }
+    drawNap(ctx, cam);
   }
 
   function enterHouse() {
@@ -1050,14 +1053,84 @@
     GG.Player.reset(GG.World.DOOR.x, GG.World.DOOR.y + 92);
     GG.UI.prompt(null);
   }
-  function sleep() {
+  /* v1.336.1: a good night's sleep. Her bed no longer jumps straight to
+     the morning: the cottage dims for a moment while a few soft z's rise
+     from her pillow, the clock moves on while it is dark, and the room
+     comes back in the morning light. After an evening in the garden it is
+     a night's sleep, and she is told how many hours she slept. A nap after
+     midnight wakes her at seven the same day; it used to skip a whole day
+     (the clock had already turned the day over at midnight). */
+  var NAP_LEN = 2.6, nap = 0, napWoke = false, napNight = false, napHours = 0, napAt = null;
+  function sleep(spot) {
+    if (nap > 0) return;
+    var m = GG.Time.minutes, left = 7 * 60 - m;
+    if (left <= 0) left += 24 * 60;
+    napNight = m >= 19 * 60 || m < 5 * 60;
+    napHours = Math.max(1, Math.round(left / 60));
+    napAt = spot ? { x: spot.x, y: spot.y } : { x: GG.Player.x, y: GG.Player.y };
+    nap = NAP_LEN; napWoke = false;
+    GG.Input.clearTarget();
+    GG.Sfx.night();
+  }
+  function wakeUp() {
     var T = GG.Time;
-    T.minutes = 7 * 60; T.day++;
+    if (T.minutes >= 7 * 60) T.day++;
+    T.minutes = 7 * 60;
     T.rain = false; T.rainTimer = GG.rand(160, 320);
     GG.Save.data.clock = T.minutes; GG.Save.data.day = T.day;
     GG.Save.save();
-    GG.UI.toast('You had a lovely nap. It is day ' + T.day + '!', 2400);
-    GG.Sfx.night();
+  }
+  function stepNap(dt) {
+    nap -= dt;
+    if (!napWoke && nap <= NAP_LEN / 2) { napWoke = true; wakeUp(); }
+    if (nap <= 0) {
+      nap = 0;
+      GG.UI.toast(napNight ? 'You slept the night through, ' + napHours + ' hours. Good morning! It is day ' + GG.Time.day + '.'
+        : 'You had a lovely nap. It is day ' + GG.Time.day + '!', 2600);
+    }
+  }
+  /* how dark the room is (0 to 1) as she falls asleep and wakes */
+  function napDark() {
+    if (nap <= 0) return 0;
+    var p = 1 - nap / NAP_LEN;
+    return p < 0.35 ? p / 0.35 : (p < 0.65 ? 1 : (1 - p) / 0.35);
+  }
+  /* while she sleeps she is in her bed: her head on the pillow and the
+     quilt up to her chin, in her own skin and hair colours */
+  function drawSleeper(c, cam) {
+    var B = GG.House.BED, L = GG.LOOKS, look = GG.playerLook() || {};
+    var skin = ((L.SKINS || []).find(function (k) { return k.id === look.skin; }) || { base: '#fadcc0' }).base;
+    var hair = ((L.HAIR_COLORS || []).find(function (k) { return k.id === look.hairCol; }) || { base: '#3a2a1e' }).base;
+    var x = (B.x0 + B.x1) / 2 - cam.x, y = B.y0 + 13 - cam.y;
+    c.save();
+    /* her shape under the quilt */
+    c.fillStyle = 'rgba(255,255,255,0.16)';
+    c.beginPath(); c.ellipse(x, B.y0 + 56 - cam.y, 26, 36, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = hair; c.beginPath(); c.ellipse(x, y - 2, 13, 11, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = skin; c.beginPath(); c.ellipse(x, y + 2, 10, 9, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = hair; c.beginPath(); c.ellipse(x, y - 4, 10.5, 5.5, 0, Math.PI, 0); c.fill();
+    c.strokeStyle = '#2f2119'; c.lineWidth = 1.4; c.lineCap = 'round';
+    c.beginPath(); c.arc(x - 3.6, y + 2, 2.2, 0.3, Math.PI - 0.3); c.stroke();
+    c.beginPath(); c.arc(x + 3.6, y + 2, 2.2, 0.3, Math.PI - 0.3); c.stroke();
+    c.restore();
+  }
+  function drawNap(c, cam) {
+    var a = napDark();
+    if (a <= 0) return;
+    c.fillStyle = 'rgba(8,10,34,' + (a * 0.8).toFixed(3) + ')';
+    c.fillRect(0, 0, GG.view.w, GG.view.h);
+    var p = 1 - nap / NAP_LEN, calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var B = GG.House.BED, bx = (B.x0 + B.x1) / 2 + 20 - cam.x, by = B.y0 - 4 - cam.y;
+    c.save();
+    c.font = '800 18px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#e8ecff';
+    for (var i = 0; i < 3; i++) {
+      var u = calm ? 0.5 : Math.max(0, Math.min(1, p * 1.6 - i * 0.25));
+      c.globalAlpha = a * (calm ? 1 : Math.min(1, u * 3) * (1 - u * 0.5));
+      c.font = '800 ' + (16 + i * 3) + 'px Nunito, sans-serif';
+      c.fillText('z', bx + i * 14 + Math.sin(u * 6 + i) * 3, by - i * 18 - u * 26);
+    }
+    c.restore();
   }
 
   /* ---------- the lava tube ---------- */
@@ -1390,8 +1463,8 @@
     ['Pond', 3820, 2980], ['Garden', 4720, 2790], ['Stream', 4200, 2290],
     ['River', 5350, 2980], ['Inlet', 6380, 3520], ['Beach', 5700, 3780],
     ['Tidepools', 7320, 3090], ['The Sea', 7100, 4020],
-    ['Desert', 1900, 2780], ['Ridge', 2760, 2980], ['Taiga', 4000, 740],
-    ['Tundra', 4000, 260], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
+    ['Desert', 1900, 2780], ['Ridge', 2760, 2980], ['Taiga', 4000, 740, 100],
+    ['Tundra', 4000, 260, 100], ['Glade', 5900, 1680], ['Rainforest', 7450, 2500],
     ['Scablands', 700, 1700], ['Savanna', 620, 3900], ['Marsh', 3500, 3560],
     ['Bamboo', 4450, 1800], ['Cherry', 6300, 2800], ['Bird Town', 4380, 1380],
     ['Farmyard', 4420, 3200], ['Dog\u2019s Paradise', 3700, 2100], ['Mesa', 880, 2330]];
@@ -1403,6 +1476,16 @@
     o.x0 = -64; o.x1 = 64; o.y0 = -42; o.y1 = 42;
     return o;
   })();
+  /* (v1.336.1) the further places a band's name may try, nearest first,
+     beyond the ones MAP_NUDGE has already tried */
+  var _wide = {};
+  function mapWide(reach) {
+    if (_wide[reach]) return _wide[reach];
+    var o = [], dx, dy;
+    for (dy = -30; dy <= 30; dy += 6) for (dx = -reach; dx <= reach; dx += 8) if (Math.abs(dx) > 64) o.push([dx, dy]);
+    o.sort(function (a, b) { return (a[0] * a[0] + a[1] * a[1] * 4) - (b[0] * b[0] + b[1] * b[1] * 4); });
+    return (_wide[reach] = o);
+  }
   var _mapLay = null;
   GG.mapLabelLayout = function (c, sx, sy) {
     var W = GG.World, L = GG.STATIONS, marks = [], i, j;
@@ -1445,6 +1528,21 @@
         var x = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, hx + MAP_NUDGE[j][0])), y = Math.max(20, Math.min(ch - 8, hy + MAP_NUDGE[j][1]));
         var n = covers(x, y, w, -1, M, B, bn);
         if (n < bn) { bn = n; best = [x, y]; if (!n) break; }
+      }
+      /* (v1.336.1) the long bands across the top of the map, the taiga and
+         the tundra, filled up with things to do, and no place near the
+         middle of either was clear of their dots, so a name that still sits
+         on one may go further along its band, left or right, to find one */
+      var reach = MAP_NAMES[i][3];
+      if (bn && reach) {
+        var WIDE = mapWide(reach);
+        M = marks.filter(function (m) { return m[0] + m[2] > hx - reach - w && m[0] - m[2] < hx + reach + w && m[1] + m[2] > Y0 && m[1] - m[2] < Y1; });
+        B = boxes.filter(function (b, k) { return k !== skip && b && b[0] < hx + reach + w && b[2] > hx - reach - w && b[1] < Y1 && b[3] > Y0; });
+        for (j = 0; j < WIDE.length && bn; j++) {
+          var x2 = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, hx + WIDE[j][0])), y2 = Math.max(20, Math.min(ch - 8, hy + WIDE[j][1]));
+          var n2 = covers(x2, y2, w, -1, M, B, bn);
+          if (n2 < bn) { bn = n2; best = [x2, y2]; }
+        }
       }
       return [best, bn];
     }
