@@ -4896,6 +4896,15 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **How to play: sleep and storms (v1.344.1)** - How to play (`#screen-help`)
+  gains two notes under its rows: how to sleep (at home, walk up to the bed
+  and tap SLEEP; in the evening she sleeps the night through, as 1.336.1
+  made it) and how to tell how far away a thunderstorm is (count the
+  seconds from the flash to the thunder, every 5 seconds about a mile, and
+  the US National Weather Service's saying, When thunder roars, go
+  indoors). Its eleven rows stay as they were. What's new keeps only the
+  names of 1.342.0 and 1.342.1 (their lines are in `HISTORY.md`). Test:
+  `tests25320/howto6.js` (outside the repo).
 * **Lift, weight, thrust or drag? (v1.344)** - a flight forces board,
   `src/game/flightforces.js` (`GG.FlightForces`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen

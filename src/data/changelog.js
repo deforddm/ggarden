@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.344.0';
+  GG.VERSION = '1.344.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.344.1', title: 'How to play: sleep and storms',
+      lines: [
+        'How to play now tells you how to sleep the night through in your bed at home.',
+        'And how to count the seconds between the flash and the thunder in a storm, to tell how far away it is.'
+      ]
+    },
     {
       v: '1.344.0', title: 'Lift, weight, thrust or drag?',
       lines: [
@@ -55,24 +62,10 @@
         'Each day three cards come up, like a chick in a woolly brown coat, a nest of pebbles, a thin black band from ear to ear, or orange, tufty eyebrows. Say whether each is a king, a gentoo, a chinstrap or a macaroni penguin.',
         'Then that penguin waddles and flaps in one of four windows. And there is a question about penguins, each day.'
       ]
-    },
-    {
-      v: '1.342.1', title: 'The weather at your window',
-      lines: [
-        'Look out of your cottage window: when it rains, the rain runs down the glass, and when it snows, the snowflakes drift past.',
-        'When snow lies outside, the ground in the window is white too.',
-        'And on a winter morning, frost grows in the corners of the panes, until the day warms up.'
-      ]
-    },
-    {
-      v: '1.342.0', title: 'Drumlin, esker, kettle or erratic?',
-      lines: [
-        'A new table, the ice age board, stands north-east of the house, in the taiga forest.',
-        'Each day three cards come up, like a hill shaped like an upside-down teaspoon, a ridge left by a river under the ice, Walden Pond, or a boulder the size of a minivan. Say whether each is a drumlin, an esker, a kettle or an erratic.',
-        'Then the ice on the board melts back to show it. And there is a question about what the ice left behind, each day.'
-      ]
     }
   ].concat([
+    '1.342.1 The weather at your window',
+    '1.342.0 Drumlin, esker, kettle or erratic?',
     '1.341.1 Thunder and lightning',
     '1.341.0 Ground strike, sprite, blue jet or elf?',
     '1.340.1 A tall ship at sea',

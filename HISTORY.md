@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.342 brought, as the game's What's new card said it at the time. From 1.342 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.343 brought, as the game's What's new card said it at the time. From 1.343 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.342.1: The weather at your window
+
+- Look out of your cottage window: when it rains, the rain runs down the glass, and when it snows, the snowflakes drift past.
+- When snow lies outside, the ground in the window is white too.
+- And on a winter morning, frost grows in the corners of the panes, until the day warms up.
+
+## 1.342.0: Drumlin, esker, kettle or erratic?
+
+- A new table, the ice age board, stands north-east of the house, in the taiga forest.
+- Each day three cards come up, like a hill shaped like an upside-down teaspoon, a ridge left by a river under the ice, Walden Pond, or a boulder the size of a minivan. Say whether each is a drumlin, an esker, a kettle or an erratic.
+- Then the ice on the board melts back to show it. And there is a question about what the ice left behind, each day.
 
 ## 1.341.1: Thunder and lightning
 
