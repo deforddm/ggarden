@@ -4896,6 +4896,28 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Baikal, Superior, Titicaca or Victoria? (v1.350)** - a famous lakes
+  board, `src/game/famouslakes.js` (`GG.FamousLakes`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `famouslakes`,
+  ids `xj-`), at the 277th table slot, on the rules of all 14,
+  north-west of the house at -1360,-2120 out on the tundra, about 2,520 px
+  away.
+  Three cards for each of four of the world's great lakes: Lake Baikal
+  (about 25 million years old, the oldest lake; a fifth of the world's
+  unfrozen fresh water; the Baikal seal, and plants and animals found
+  nowhere else), Lake Superior (Gichigami, big water, and Superior because
+  it lies furthest north; enough water to cover the Americas about 30 cm
+  deep; the coldest Great Lake, about 4 C, and the youngest), Lake Titicaca
+  (3,812 m up, the highest large lake; the Uros' islands of totora reeds;
+  the centre of the Inca civilisation) and Lake Victoria (in Kenya,
+  Tanzania and Uganda, the largest lake in Africa; the White Nile its only
+  outlet; huge but shallow). The board is four little maps of the lakes,
+  and the card's one comes to life in gold. Eight questions, one a day, and
+  nine facts in the notebook under Rivers and oceans. Facts from UNESCO's
+  World Heritage page on Lake Baikal, the US National Park Service
+  (Pictured Rocks) and EPA on Lake Superior, NASA's Earth Observatory on
+  Lake Titicaca and Lake Victoria, and Smithsonian Magazine (2015) on the
+  reed islands. Test: `tests25540/famouslakes.js` (outside the repo).
 * **A counting frame for your home (v1.349.1)** - after the counting tools
   board, a counting frame in Things (`abacus`, 25 sparkles, wearing a New
   label): a wooden frame on two feet with three wires of ten beads, red,

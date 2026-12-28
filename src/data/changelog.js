@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.349.1';
+  GG.VERSION = '1.350.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.350.0', title: 'Baikal, Superior, Titicaca or Victoria?',
+      lines: [
+        'A new table, the famous lakes board, stands north-west of the house, out on the tundra.',
+        'Each day three cards come up, like a lake 25 million years old, the coldest of the Great Lakes, islands made of reeds, or the river that flows out to become the Nile. Say whether each is about Lake Baikal, Lake Superior, Lake Titicaca or Lake Victoria.',
+        'Then that one comes to life in one of four windows. And there is a question about lakes, each day.'
+      ]
+    },
     {
       v: '1.349.1', title: 'A counting frame for your home',
       lines: [
