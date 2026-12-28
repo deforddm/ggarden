@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.376.1';
+  GG.VERSION = '1.377.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.377.0', title: 'Bronze, brass, steel or pewter?',
+      lines: [
+        'A new table, the bronze or brass board, stands east of the house, in the rainforest.',
+        'Each day three cards come up, like the metal of big church bells, trumpets and horns or a bell that will not ring clearly. Say which of four alloys, metals mixed with other elements, it is about.',
+        'Then that one comes to life in one of four windows, from a big bell ringing to a train crossing a bridge. And there is a question about alloys, each day.'
+      ]
+    },
     {
       v: '1.376.1', title: 'Iceland spar for your home',
       lines: [

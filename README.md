@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Bronze, brass, steel or pewter? (v1.377)** - a board of four alloys,
+  metals mixed with other elements, `src/game/alloys.js` (`GG.Alloys`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `alloys`, ids `uf-`), at the 304th table slot, on the rules of
+  all 14, east of the house at 2960,-840 in the rainforest, about 3,080 px
+  away. Three cards for each of four: bronze (big church bells are cast
+  from bell metal, a bronze with nearly a quarter tin; the Bronze Age;
+  with about 5 per cent tin it is harder than copper), brass (trumpets,
+  trombones and many saxophones; golden, about two parts copper to one
+  of zinc; doorknobs, locks, hinges and little gears), steel (girders for
+  bridges and electricity pylons; bicycle chains and cutting tools;
+  stainless steel, with chromium, does not rust) and pewter (little
+  figures, game pieces and models; it melts at only about 170 to 230
+  degrees Celsius; a pewter bell does not ring clearly unless it is made
+  very cold). The board is four little windows, and the card's one lights
+  up in gold and comes to life: a big bell swings and rings
+  (`GG.Alloys.swing(t)`), a trumpet plays (`GG.Alloys.toot(t)`), a train
+  crosses a steel bridge (`GG.Alloys.cross(t)`) and a shine runs across a
+  little pewter cat (`GG.Alloys.shine(t)`). Eight questions, one a day,
+  and fifteen facts in the notebook under Materials. Facts from the Royal
+  Society of Chemistry's periodic table pages on tin and iron, the
+  University of Cambridge's Department of Materials Science and
+  Metallurgy on bell bronze and on stainless steels, and Wikipedia on
+  brass and pewter. Test: `tests26620/alloys.js` (outside the repo).
 * **Iceland spar for your home (v1.376.1)** - after the quartz or mica
   board, a piece of Iceland spar for the cottage, in Decorate my home under
   Things (`icespar`, 25 sparkles, for the floor, with a New label): a clear
