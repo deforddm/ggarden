@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.356.1';
+  GG.VERSION = '1.357.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.357.0', title: 'Trades, westerlies, polar easterlies or jets?',
+      lines: [
+        'A new table, the world winds board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up, like sailing ships crossing the ocean, the Roaring Forties, cold air sinking over the poles, or a plane riding a fast wind miles up. Say whether each is about the trade winds, the westerlies, the polar easterlies or a jet stream.',
+        'Then that one comes to life in one of four windows. And there is a question about the world’s winds, each day.'
+      ]
+    },
     {
       v: '1.356.1', title: 'A cam toy for your home',
       lines: [

@@ -4896,6 +4896,27 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Trades, westerlies, polar easterlies or jets? (v1.357)** - a world
+  winds board, `src/game/globalwinds.js` (`GG.GlobalWinds`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `globalwinds`, ids `qb-`), at the 284th table slot, on the rules
+  of all 14, north-west of the house at -2040,-1760 in the taiga, about
+  2,690 px away.
+  Three cards for each of four great winds that blow round the whole
+  Earth: the trade winds (from the east on both sides of the equator;
+  early sailing ships to the Americas; meeting in the doldrums), the
+  westerlies (from the south-west between 30 and 60 degrees north; the
+  Roaring Forties; harder in winter), the polar easterlies (cold, from
+  the north-east beyond 60 degrees; air sinking over the poles; at both
+  ends of the world) and a jet stream (five to nine miles up; about 110
+  miles per hour on average; a quicker flight from west to east). The
+  board is four little windows, and the card's one comes to life in gold
+  (a ship sails west, clouds drift east, snow blows from the east, a plane
+  rides the jet stream). Eight questions, one a day, and nine facts in the
+  notebook under Weather and ice. Facts from NOAA's Ocean Service, SciJinks
+  and JetStream school, the University of Hawaii, the University of
+  British Columbia and the Met Office. Test: `tests25820/globalwinds.js`
+  (outside the repo).
 * **A cam toy for your home (v1.356.1)** - after the motion board, a wooden
   cam toy in Decorate my home, under Things (`camtoy`, 30 sparkles): a
   little wooden box with an opening in its front, a handle on its side and
