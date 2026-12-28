@@ -4921,6 +4921,18 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **An Earth history clock for your home (v1.364.1)** - after the deep
+  time board, a round clock to hang on the wall in Decorate my home, under
+  Things (`eonclock`, 25 sparkles): its face is split into the four eons,
+  each wedge as big as the time it lasted (536, 1,531, 1,961 and 539
+  million years, from the Geological Survey of Western Australia's dates),
+  so the Proterozoic takes up nearly half of it. The face is painted once
+  (`ITEM.eonclock`); its one hand drawn live sweeps through all of Earth's
+  history every 24 seconds, as if it were one day, and the eon it is in
+  glows (`GG.HomeArt.eonClockLive`, from `eonClockAt(t)`, drawn with the
+  other moving things on the wall in `GG.House.drawWallLive`). What's new
+  keeps only the names of 1.362.0 and 1.362.1 (their lines are in
+  `HISTORY.md`). Test: `tests26120/eonclock.js` (outside the repo).
 * **Hadean, Archaean, Proterozoic or Phanerozoic? (v1.364)** - a deep
   time board, `src/game/eartheons.js` (`GG.EarthEons`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

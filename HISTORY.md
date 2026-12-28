@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.362 brought, as the game's What's new card said it at the time. From 1.362 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.363 brought, as the game's What's new card said it at the time. From 1.363 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.362.1: A toy train set for your home
+
+- In Decorate my home, under Things, there is a toy train set: an oval of track to put on the floor.
+- A little electric engine and two carriages run round and round it, and the engine has a folding arm on its roof, like a real electric train.
+
+## 1.362.0: Overhead wire, third rail, battery or maglev?
+
+- A new table, the electric travel board, stands north-west of the house, in the desert.
+- Each day three cards come up, like a train’s folding arm reaching up to a wire, metal blocks sliding along an extra rail, a car plugged in to charge, or a train floating on magnets. Say how each one gets the power to go.
+- Then that one comes to life in one of four windows. And there is a question about electric travel, each day.
 
 ## 1.361.1: A kaleidoscope for your home
 

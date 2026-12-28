@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.364.0';
+  GG.VERSION = '1.364.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.364.1', title: 'An Earth history clock for your home',
+      lines: [
+        'In Decorate my home, under Things, there is an Earth history clock to hang on the wall.',
+        'Its face is split into the four eons, each as big as the time it lasted, and its hand sweeps through all of Earth’s history every 24 seconds, as if it were one day. The eon we live in is less than the last three hours.'
+      ]
+    },
     {
       v: '1.364.0', title: 'Hadean, Archaean, Proterozoic or Phanerozoic?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like three volcanic peaks in Tanzania, the highest mountain outside Asia, a car driven to the top, or a chair lift most of the way up. Say which of four of the highest mountains of the continents it is.',
         'Then that one comes to life in one of four windows. And there is a question about the highest mountains, each day.'
       ]
-    },
-    {
-      v: '1.362.1', title: 'A toy train set for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a toy train set: an oval of track to put on the floor.',
-        'A little electric engine and two carriages run round and round it, and the engine has a folding arm on its roof, like a real electric train.'
-      ]
-    },
-    {
-      v: '1.362.0', title: 'Overhead wire, third rail, battery or maglev?',
-      lines: [
-        'A new table, the electric travel board, stands north-west of the house, in the desert.',
-        'Each day three cards come up, like a train’s folding arm reaching up to a wire, metal blocks sliding along an extra rail, a car plugged in to charge, or a train floating on magnets. Say how each one gets the power to go.',
-        'Then that one comes to life in one of four windows. And there is a question about electric travel, each day.'
-      ]
     }
   ].concat([
+    '1.362.1 A toy train set for your home',
+    '1.362.0 Overhead wire, third rail, battery or maglev?',
     '1.361.1 A kaleidoscope for your home',
     '1.361.0 Spirals, hexagons, branches or stripes?',
     '1.360.1 A model spine for your home',

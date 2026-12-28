@@ -1923,6 +1923,51 @@
     nib(c, '#3a3e46', 0.6); sline(c, fx, fy, fx, fy - 5);
     c.fillStyle = '#e8384a'; pen(c, fx, fy - 5); c.lineTo(fx + 3.4, fy - 4); c.lineTo(fx, fy - 3); shut(c);
   };
+  /* v1.364.1: an Earth history clock, after the deep time board: a round
+     clock for the wall whose face is split into the four eons, each as big
+     as the time it lasted (the Hadean 536 million years, the Archaean 1,531
+     million, the Proterozoic 1,961 million and the Phanerozoic 539
+     million, from the Geological Survey of Western Australia's dates), so
+     the Proterozoic takes up nearly half of it. Its one hand sweeps through
+     all of Earth's history once every 24 seconds, as if it were one day,
+     and the eon it is in glows. The face is painted once (ITEM.eonclock);
+     the hand and the glow are drawn live (A.eonClockLive) */
+  var EOC = { cy: -22, r: 17, day: 24, eons: [['had', 536, '#6a6a8a'], ['arc', 1531, '#b8a878'], ['pro', 1961, '#7ab8c8'], ['pha', 539, '#7ab86a']] };
+  EOC.total = EOC.eons.reduce(function (s, E) { return s + E[1]; }, 0);
+  A.EON_CLOCK = EOC;
+  /* where each eon's wedge starts and ends, as parts of the whole way round
+     from the top */
+  A.eonClockParts = function () {
+    var at = 0;
+    return EOC.eons.map(function (E) { var p = { id: E[0], from: at / EOC.total, to: (at + E[1]) / EOC.total }; at += E[1]; return p; });
+  };
+  /* how far round the hand is at time t, and which eon it is in */
+  A.eonClockAt = function (t) {
+    var tt = Math.max(0, +t || 0), f = (tt % EOC.day) / EOC.day, parts = A.eonClockParts(), i = 0;
+    while (i < parts.length - 1 && f >= parts[i].to) i++;
+    return { f: f, i: i, id: parts[i].id, a: -Math.PI / 2 + f * Math.PI * 2 };
+  };
+  function eonWedge(c, x, y, r, from, to) {
+    var a0 = -Math.PI / 2 + from * Math.PI * 2, a1 = -Math.PI / 2 + to * Math.PI * 2;
+    pen(c, x, y); c.arc(x, y, r, a0, a1); c.closePath();
+  }
+  ITEM.eonclock = function (c, x, y) {
+    var cy = y + EOC.cy;
+    c.fillStyle = 'rgba(0,0,0,0.12)'; pen(c, x + 2, cy + 2); c.arc(x + 2, cy + 2, EOC.r + 3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#8a5f36'; pen(c, x, cy); c.arc(x, cy, EOC.r + 3, 0, Math.PI * 2); c.fill();
+    A.eonClockParts().forEach(function (p, i) { c.fillStyle = EOC.eons[i][2]; eonWedge(c, x, cy, EOC.r, p.from, p.to); c.fill(); });
+    nib(c, 'rgba(40,34,50,0.45)', 0.5);
+    A.eonClockParts().forEach(function (p) { var a = -Math.PI / 2 + p.from * Math.PI * 2; sline(c, x, cy, x + Math.cos(a) * EOC.r, cy + Math.sin(a) * EOC.r); });
+    nib(c, '#f6f0e0', 0.8); sline(c, x, cy - EOC.r + 0.5, x, cy - EOC.r + 3);
+    rect(c, '#8a5f36', x - 1.5, cy + EOC.r + 2, 3, 3);
+  };
+  A.eonClockLive = function (c, x, y, t) {
+    var h = A.eonClockAt(t), p = A.eonClockParts()[h.i], cy = y + EOC.cy;
+    c.fillStyle = 'rgba(255,240,180,0.45)'; eonWedge(c, x, cy, EOC.r, p.from, p.to); c.fill();
+    nib(c, '#ffd84a', 0.9); eonWedge(c, x, cy, EOC.r - 0.4, p.from, p.to); c.stroke();
+    nib(c, '#282232', 1.3); c.lineCap = 'round'; sline(c, x, cy, x + Math.cos(h.a) * (EOC.r - 2), cy + Math.sin(h.a) * (EOC.r - 2));
+    c.fillStyle = '#282232'; pen(c, x, cy); c.arc(x, cy, 1.6, 0, Math.PI * 2); c.fill();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1974,6 +2019,7 @@
     if (id === 'kaleidoscope') A.kaleidoscopeLive(c, x, y, t || 0);
     if (id === 'trainset') A.trainSetLive(c, x, y, t || 0);
     if (id === 'peakchart' && !still) A.peakChartLive(c, x, y, t || 0);
+    if (id === 'eonclock' && !still) A.eonClockLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

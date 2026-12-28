@@ -737,13 +737,15 @@
     },
 
     /* v1.357.1: the parts of things on the wall that move (the world winds
-       map's arrows, and from v1.363.1 the height chart's flag), drawn every
-       frame over the room's still picture */
+       map's arrows, from v1.363.1 the height chart's flag and from v1.364.1
+       the Earth history clock's hand), drawn every frame over the room's
+       still picture */
     drawWallLive: function (c, t) {
       var items = this.items(), HA = GG.HomeArt;
       for (var i = 0; i < items.length; i++) {
         if (items[i].id === 'windmap') HA.windMapLive(c, items[i].x, items[i].y, t);
         if (items[i].id === 'peakchart') HA.peakChartLive(c, items[i].x, items[i].y, t);   // v1.363.1: its flag climbs each peak in turn
+        if (items[i].id === 'eonclock') HA.eonClockLive(c, items[i].x, items[i].y, t);   // v1.364.1: its hand sweeps through the eons
       }
     },
 
