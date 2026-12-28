@@ -4896,6 +4896,25 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A smaller copy in Claude (v1.338.1)** - the copy of the garden that
+  opens in Claude had passed 6 MB, nearly all of it the one big script.
+  `tests/pack.js` (`node tests/pack.js [dist/artifact.html] out`) now packs
+  that script with deflate (zlib level 9) and writes it in base64 inside a
+  `<script type="text/plain" id="ggz">` that the browser does not run,
+  followed by a short script that unpacks it at once (its own plain
+  inflate, RFC 1951, using only `atob`, typed arrays and `TextDecoder`) and
+  puts it in a script of its own in the same place, so the same program runs
+  at the same moment, before the page goes on (should a page ever refuse
+  a script made by a script, the same text goes in as a `blob:` script
+  instead). 6.31 MB to 2.77 MB, and about
+  a tenth of a second to unpack. If the packed text were ever damaged, the
+  page says so instead of running half a program. The style sheet, the
+  fonts and the markup stay as they are; the site, `dist/index.html` and
+  `dist/artifact.html` are not changed (the packed copy is made from
+  `dist/artifact.html` only when the copy in Claude is updated, so nothing
+  new goes into the repository with each version). What's new keeps only
+  the names of 1.336.0 and 1.336.1 (their lines are in `HISTORY.md`).
+  Test: `tests25080/packed.js` (outside the repo).
 * **Triangular, cube, Fibonacci or doubling? (v1.338)** - a number lists
   board, `src/game/sequences.js` (`GG.Sequences`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `sequences`,

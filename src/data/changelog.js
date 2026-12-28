@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.338.0';
+  GG.VERSION = '1.338.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.338.1', title: 'A smaller copy in Claude',
+      lines: [
+        'Your garden in Claude is now packed small, at well under half the size it was, so it comes down sooner.',
+        'It unpacks itself in a moment as it opens, and plays just the same.'
+      ]
+    },
     {
       v: '1.338.0', title: 'Triangular, cube, Fibonacci or doubling?',
       lines: [
@@ -55,24 +62,10 @@
         'Each day three cards come up, like holes for ears instead of flaps, a loud bark from the rocks, a coat with 46,500 hairs in every square centimetre, or two long tusks to pull up onto the ice. Say whether each is about a true seal, a sea lion, a fur seal or a walrus.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.336.1', title: 'A good night’s sleep and a clearer map',
-      lines: [
-        'Your bed in the cottage no longer jumps straight to the morning. The room grows dark, a few soft z’s float up from your pillow, and then it is morning.',
-        'After an evening in the garden, it tells you how many hours you slept. A nap after midnight wakes you at seven the same day, instead of skipping a whole day.',
-        'On your map, the names Taiga and Tundra had teal dots on top of them. They move along a little now, so you can read them.'
-      ]
-    },
-    {
-      v: '1.336.0', title: 'Pituitary, thyroid, adrenal or pineal?',
-      lines: [
-        'A new table, the glands board, stands north-east of the house, out on the tundra.',
-        'Glands make hormones, your body’s chemical messengers. Each day three cards come up, like a gland the size of a pea, one shaped like a butterfly, two that sit on your kidneys, or one that is busiest in the dark. Say whether each is about the pituitary, the thyroid, the adrenal glands or the pineal gland.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.336.1 A good night’s sleep and a clearer map',
+    '1.336.0 Pituitary, thyroid, adrenal or pineal?',
     '1.335.1 Your walks, counted in paces',
     '1.335.0 Cubit, hand, foot or pace?',
     '1.334.1 A weather house for your home',

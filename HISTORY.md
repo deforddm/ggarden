@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.336 brought, as the game's What's new card said it at the time. From 1.336 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.337 brought, as the game's What's new card said it at the time. From 1.337 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.336.1: A good night’s sleep and a clearer map
+
+- Your bed in the cottage no longer jumps straight to the morning. The room grows dark, a few soft z’s float up from your pillow, and then it is morning.
+- After an evening in the garden, it tells you how many hours you slept. A nap after midnight wakes you at seven the same day, instead of skipping a whole day.
+- On your map, the names Taiga and Tundra had teal dots on top of them. They move along a little now, so you can read them.
+
+## 1.336.0: Pituitary, thyroid, adrenal or pineal?
+
+- A new table, the glands board, stands north-east of the house, out on the tundra.
+- Glands make hormones, your body’s chemical messengers. Each day three cards come up, like a gland the size of a pea, one shaped like a butterfly, two that sit on your kidneys, or one that is busiest in the dark. Say whether each is about the pituitary, the thyroid, the adrenal glands or the pineal gland.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.335.1: Your walks, counted in paces
 
