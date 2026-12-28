@@ -4789,6 +4789,18 @@ checks something happens.
   look about 16 ms) and found nothing worth changing. What's new keeps
   only the names of 1.326.0 and 1.326.1 (their lines are in
   `HISTORY.md`). Test: `tests24680/snowglobe.js` (outside the repo).
+* **Your days, written the old ways (v1.329.1)** - in her notebook,
+  Your garden in numbers (`GG.Notebook.fillNumbers`) now ends with her
+  days in the garden written the old ways (`GG.Notebook.fillWays`, from
+  1 to 3,999): a line giving it in Roman numerals (`GG.Numerals.roman`),
+  and a canvas, `#nb-ways`, where `GG.Numerals.paintWays` draws it three
+  ways side by side, as on the numerals board: Egyptian (lotuses, ropes,
+  hobbles and strokes, a row for each, `GG.Numerals.egyptCount`),
+  Babylonian (its places in sixties, tens and units in wedges) and Maya
+  (its places in twenties, stacked, a shell for an empty place;
+  `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
+  1.327.1 (their lines are in `HISTORY.md`). Test:
+  `tests24720/oldways.js` (outside the repo).
 * **Egyptian, Babylonian, Maya or Hindu-Arabic? (v1.329)** - a numerals
   board, `src/game/numerals.js` (`GG.Numerals`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `numerals`,

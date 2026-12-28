@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.329.0';
+  GG.VERSION = '1.329.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.329.1', title: 'Your days, written the old ways',
+      lines: [
+        'In your notebook, Your garden in numbers now writes how many days you have been in the garden in Roman numerals.',
+        'And it draws the same number the way the Egyptians, the Babylonians and the Maya wrote numbers, as on the numerals board.'
+      ]
+    },
     {
       v: '1.329.0', title: 'Egyptian, Babylonian, Maya or Hindu-Arabic?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a coat of hollow hairs over black skin, a newborn cub about 1/900th the size of its mother, a hump of muscle on the shoulders, or a golden mark on the chest. Say whether each is about a polar bear, a giant panda, a brown bear or a sun bear.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.327.1', title: 'Postcards for your wall',
-      lines: [
-        'A new thing for your cottage wall, in Things: four postcards, for 20 sparkles.',
-        'They come from the four places on the landmarks board: the Grand Canyon, Uluru, Ha Long Bay and Mount Fuji, each pinned up with a little red pin.'
-      ]
-    },
-    {
-      v: '1.327.0', title: 'Grand Canyon, Uluru, Ha Long Bay or Mount Fuji?',
-      lines: [
-        'A new table, the landmarks board, stands north-west of the house.',
-        'Each day three cards come up, like rocks 1.7 billion years old at the bottom of a canyon, one huge rock on a red plain, some 1,600 islands of limestone, or a snowy volcano drawn by a famous artist. Say whether each is about the Grand Canyon, Uluru, Ha Long Bay or Mount Fuji.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.327.1 Postcards for your wall',
+    '1.327.0 Grand Canyon, Uluru, Ha Long Bay or Mount Fuji?',
     '1.326.1 A telegraph key for your home',
     '1.326.0 Telegraph, telephone, radio or television?',
     '1.325.1 Quicker looks for the newest tables',

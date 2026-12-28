@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.327 brought, as the game's What's new card said it at the time. From 1.327 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.328 brought, as the game's What's new card said it at the time. From 1.328 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.327.1: Postcards for your wall
+
+- A new thing for your cottage wall, in Things: four postcards, for 20 sparkles.
+- They come from the four places on the landmarks board: the Grand Canyon, Uluru, Ha Long Bay and Mount Fuji, each pinned up with a little red pin.
+
+## 1.327.0: Grand Canyon, Uluru, Ha Long Bay or Mount Fuji?
+
+- A new table, the landmarks board, stands north-west of the house.
+- Each day three cards come up, like rocks 1.7 billion years old at the bottom of a canyon, one huge rock on a red plain, some 1,600 islands of limestone, or a snowy volcano drawn by a famous artist. Say whether each is about the Grand Canyon, Uluru, Ha Long Bay or Mount Fuji.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.326.1: A telegraph key for your home
 

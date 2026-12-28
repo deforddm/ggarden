@@ -328,4 +328,74 @@
       c.fillStyle = STONE; c.fillRect(-18, -46, 36, 30);
       lotus(c, 0, -31, 0.7);
     }], draw: ['dz-stage', GG.dr.scene(SET, 'screen-numerals', BG, '#f6efe6', '#faf6f0', '#f6efe6', paintThing, board, label, SAY), effect, cardOf, order, kindOf, RUN, HOLD, 508, true] });
+
+  /* ---------- v1.329.1: any number written the old ways ----------
+     For her notebook's garden in numbers: her days in the garden in Roman
+     numerals, and drawn in Egyptian, Babylonian and Maya numbers. */
+  var ROM = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  /* Roman numerals, from 1 to 3,999 ('' for any other number) */
+  SET.roman = function (n) {
+    n = Math.floor(n); if (!(n >= 1 && n <= 3999)) return '';
+    var out = '';
+    for (var i = 0; i < ROM.length; i++) while (n >= ROM[i][0]) { out += ROM[i][1]; n -= ROM[i][0]; }
+    return out;
+  };
+  /* how many of each Egyptian sign, from the lotus (1,000) down to the
+     stroke (1): [lotuses, ropes, hobbles, strokes], for 1 to 9,999 */
+  SET.egyptCount = function (n) { n = Math.floor(n); return [Math.floor(n / 1000) % 10, Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; };
+  /* the places of a number counted in groups of b (60 or 20), biggest first */
+  SET.places = function (n, b) { n = Math.floor(n); var out = []; do { out.unshift(n % b); n = Math.floor(n / b); } while (n > 0); return out; };
+  var EG = [lotus, rope, hobble, stroke1], EGW = [28, 58, 24, 10], EGH = [38, 58, 34, 32];   // each sign's width and height at its own size
+  function egyptWay(c, n, x, y, w, h) {
+    /* each kind of sign in lines of up to five, the biggest first */
+    var G = SET.egyptCount(n), lines = [], i, j, k;
+    for (i = 0; i < 4; i++) for (k = G[i]; k > 0; k -= 5) lines.push([EG[i], Math.min(5, k), EGW[i], EGH[i]]);
+    var wide = 0, tall = 0;
+    lines.forEach(function (L) { if (L[1] * L[2] > wide) wide = L[1] * L[2]; tall += L[3]; });
+    var s = Math.min(0.5, (h - 4) / tall, (w - 6) / wide), ly = y + (h - tall * s) / 2;
+    for (i = 0; i < lines.length; i++) {
+      var L = lines[i], cy = ly + L[3] * s / 2;
+      for (j = 0; j < L[1]; j++) L[0](c, x + w / 2 + (j - (L[1] - 1) / 2) * L[2] * s, cy, s);
+      ly += L[3] * s;
+    }
+  }
+  function babylonWay(c, n, x, y, w, h) {
+    var P = SET.places(n, 60), widths = [], total = 0, i, j;
+    for (i = 0; i < P.length; i++) { var t = Math.floor(P[i] / 10), u = P[i] % 10, wd = Math.ceil(t / 3) * 16 + Math.ceil(u / 3) * 12 + 4; widths.push(wd); total += wd + (i ? 14 : 0); }
+    var s = Math.min(0.8, (w - 8) / total, (h - 6) / 66), px = x + (w - total * s) / 2, cy = y + h / 2;
+    for (i = 0; i < P.length; i++) {
+      if (i) px += 14 * s;
+      var tn = Math.floor(P[i] / 10), un = P[i] % 10, qx = px;
+      for (j = 0; j < tn; j++) tenW(c, qx + (Math.floor(j / 3) * 16 + 9) * s, cy + ((j % 3) - 1) * 20 * s, s);
+      qx += Math.ceil(tn / 3) * 16 * s;
+      for (j = 0; j < un; j++) unitW(c, qx + (Math.floor(j / 3) * 12 + 7) * s, cy + ((j % 3) - 1) * 20 * s, s);
+      px += widths[i] * s;
+    }
+  }
+  function mayaWay(c, n, x, y, w, h) {
+    var P = SET.places(n, 20), hs = [], total = 0, i;
+    for (i = 0; i < P.length; i++) { var hh = P[i] ? Math.floor(P[i] / 5) * 8 + (P[i] % 5 ? 8 : 0) : 12; hs.push(hh); total += hh + (i ? 16 : 0); }
+    var s = Math.min(1, (h - 6) / total, (w - 8) / 36), py = y + (h - total * s) / 2;
+    for (i = 0; i < P.length; i++) {
+      if (i) py += 16 * s;
+      if (P[i]) mayaNum(c, P[i], x + w / 2, py + hs[i] * s, s);
+      else shell(c, x + w / 2, py + 6 * s, s * 0.6);
+      py += hs[i] * s;
+    }
+  }
+  /* the three drawings side by side, each with its name over it, in a
+     canvas wd by ht (css px); only for 1 to 9,999 */
+  SET.paintWays = function (c, n, wd, ht) {
+    if (!(n >= 1 && n <= 9999)) return false;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    var cw = wd / 3, names = ['Egyptian', 'Babylonian', 'Maya'], fns = [egyptWay, babylonWay, mayaWay], bgs = [STONE, CLAY, '#d8e8c8'];
+    for (var i = 0; i < 3; i++) {
+      var x = i * cw + 3;
+      c.fillStyle = bgs[i]; c.beginPath(); GG.roundRect(c, x, 0, cw - 6, ht, 8); c.fill();
+      c.font = '800 15px Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#3a2a1a';
+      c.fillText(names[i], x + (cw - 6) / 2, 14);
+      fns[i](c, n, x + 2, 28, cw - 10, ht - 32);
+    }
+    return true;
+  };
 })(window.GG = window.GG || {});

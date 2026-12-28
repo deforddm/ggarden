@@ -145,6 +145,23 @@
         var g = 0, t = top; while (t >= 1000 && g < 4) { t = Math.floor(t / 1000); g++; }
         box.appendChild(GG.el('span', 'line big', 'Your biggest number, ' + digits(top) + ', is in the ' + BIG[g] + 's, like the numbers on the big numbers board.'));
       }
+      this.fillWays();
+    },
+    /* v1.329.1: and her days in the garden written the old ways: in Roman
+       numerals, and drawn in Egyptian, Babylonian and Maya numbers, as on
+       the numerals board (GG.Numerals.paintWays), from 1 to 3,999 */
+    fillWays: function () {
+      var box = GG.$('nb-numbers'), N = GG.Numerals, day = Math.floor((GG.Save && GG.Save.data && GG.Save.data.day) || 0);
+      if (!box || !N || !N.roman || !N.paintWays || !(day >= 1 && day <= 3999)) return;
+      box.appendChild(GG.el('span', 'line ways', 'Day ' + digits(day) + ' in Roman numerals is ' + N.roman(day) + '. Here it is the way the Egyptians, the Babylonians and the Maya wrote numbers:'));
+      var cv = document.createElement('canvas'), W = 330, H = 120, r = Math.min(3, window.devicePixelRatio || 1);
+      cv.id = 'nb-ways'; cv.width = Math.round(W * r); cv.height = Math.round(H * r);
+      cv.style.width = W + 'px'; cv.style.maxWidth = '100%'; cv.style.height = 'auto';
+      cv.setAttribute('role', 'img');
+      cv.setAttribute('aria-label', 'Day ' + day + ' in Egyptian, Babylonian and Maya numbers');
+      var c = cv.getContext('2d');
+      if (c) { c.scale(r, r); N.paintWays(c, day, W, H); }
+      box.appendChild(cv);
     },
     /* the topics in order, each with the pages she has in it and how many
        pages it has in all; topics with none of her pages yet are left out */
