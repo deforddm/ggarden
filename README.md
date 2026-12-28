@@ -4896,6 +4896,17 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A model lighthouse for your home (v1.347.1)** - after the lighthouse
+  board, a model lighthouse in Things (`lighthouse`, 30 sparkles, wearing a
+  New label): Bodie Island's, on a little rock, with its daymark of broad
+  black and white bands and a red cap, painted once (`ITEM.lighthouse`).
+  Its lamp is drawn live (`GG.HomeArt.lighthouseLive`, from
+  `GG.HomeArt.lighthouseOn(t)`), keeping Bodie Island's own flash pattern:
+  5 seconds on, 5 off, 5 on, then 22.5 off, round and round, a warm yellow
+  with a soft glow when on and dark glass when off; on and off only, so it
+  is the same for less motion. What's new keeps only the names of 1.345.0
+  and 1.345.1 (their lines are in `HISTORY.md`). Test:
+  `tests25440/modellighthouse.js` (outside the repo).
 * **Lens, flash pattern, daymark or fog signal? (v1.347)** - a lighthouse
   board, `src/game/lighthouses.js` (`GG.Lighthouses`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen

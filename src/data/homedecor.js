@@ -153,7 +153,13 @@
          sand like Bermuda's: for a minute its sand runs from the top bulb
          to the bottom, and then it turns over and starts again (drawn live:
          GG.HomeArt.sandTimerLive) */
-      { id: 'sandtimer', name: 'Sand timer', price: 25, fw: 18, fd: 10, ht: 40, fresh: 1 }
+      { id: 'sandtimer', name: 'Sand timer', price: 25, fw: 18, fd: 10, ht: 40, fresh: 1 },
+      /* v1.347.1: a model lighthouse, after the lighthouse board, on a
+         little rock, painted with Bodie Island's daymark of broad black and
+         white bands, whose lamp keeps Bodie Island's own flash pattern: 5
+         seconds on, 5 off, 5 on, then 22.5 off (its tower painted once;
+         the lamp drawn live: GG.HomeArt.lighthouseLive) */
+      { id: 'lighthouse', name: 'Model lighthouse', price: 30, fw: 22, fd: 14, ht: 54, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

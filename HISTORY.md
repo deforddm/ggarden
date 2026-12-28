@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.345 brought, as the game's What's new card said it at the time. From 1.345 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.346 brought, as the game's What's new card said it at the time. From 1.346 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.345.1: Sweet dreams
+
+- When you sleep the night through in your bed at home, you dream of one of the bugs you have caught, in a dream bubble over your pillow.
+- And when you wake up, the good morning note says what you dreamt of.
+
+## 1.345.0: Stage 1, stage 2, deep sleep or REM?
+
+- A new table, the sleep stages board, stands west of the house, out on the tundra.
+- Each day three cards come up, like a little twitch as you drift off, your body cooling down, the sleep that leaves you refreshed, or eyes darting behind closed eyelids. Say whether each is about stage 1, stage 2, deep sleep or REM sleep.
+- Then a little sleeper in one of four windows shows that stage. And there is a question about sleep, each day.
 
 ## 1.344.1: How to play: sleep and storms
 

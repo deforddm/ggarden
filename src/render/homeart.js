@@ -1364,6 +1364,53 @@
     rect(c, '#7a4a26', ST.bw + 0.7, -H, 1.3, H * 2);
     c.restore();
   };
+  /* v1.347.1: a model lighthouse, after the lighthouse board: Bodie
+     Island's, with its daymark of broad black and white bands, on a little
+     rock. The tower is painted once (ITEM.lighthouse); its lamp is drawn
+     live (A.lighthouseLive), keeping Bodie Island's own flash pattern, 5
+     seconds on, 5 off, 5 on, then 22.5 off, round and round. On and off
+     only, never a flicker, so it is the same for less motion */
+  var LH = { on: [[0, 5], [10, 15]], cycle: 37.5, lamp: -46 };
+  A.LIGHTHOUSE = LH;
+  A.lighthouseOn = function (t) {
+    var tt = Math.max(0, t || 0) % LH.cycle;
+    for (var i = 0; i < LH.on.length; i++) if (tt >= LH.on[i][0] && tt < LH.on[i][1]) return true;
+    return false;
+  };
+  ITEM.lighthouse = function (c, x, y) {
+    shadow(c, x, y, 12, 3);
+    /* the rock it stands on */
+    c.fillStyle = '#7a7a84'; pen(c, x - 11, y); c.lineTo(x - 9, y - 5); c.lineTo(x - 3, y - 7); c.lineTo(x + 5, y - 6); c.lineTo(x + 10, y - 3); c.lineTo(x + 11, y); shut(c);
+    c.fillStyle = '#9a9aa4'; pen(c, x - 8, y - 4); c.lineTo(x - 3, y - 6); c.lineTo(x + 4, y - 5); c.lineTo(x + 2, y - 3); shut(c);
+    /* the tower, narrowing as it rises, banded black and white */
+    c.save();
+    pen(c, x - 6, y - 6); c.lineTo(x - 4, y - 40); c.lineTo(x + 4, y - 40); c.lineTo(x + 6, y - 6); shut(c);
+    c.clip();
+    rect(c, '#f4f4ee', x - 7, y - 41, 14, 36);
+    for (var b = 0; b < 3; b++) rect(c, '#24242a', x - 7, y - 15 - b * 10, 14, 5);
+    rect(c, 'rgba(0,0,0,0.12)', x + 1.5, y - 41, 6, 36);
+    c.restore();
+    rect(c, '#5a3a24', x - 1.3, y - 11, 2.6, 5);
+    /* the gallery, the lantern room's frame and its red cap */
+    rect(c, '#2a2a30', x - 6, y - 42, 12, 2.2);
+    nib(c, '#2a2a30', 0.8); c.strokeRect(x - 3.6, y + LH.lamp - 3, 7.2, 6.4);
+    sline(c, x, y + LH.lamp - 3, x, y + LH.lamp + 3.4);
+    c.fillStyle = '#c0392b'; pen(c, x - 4.6, y + LH.lamp - 3); c.lineTo(x, y + LH.lamp - 8); c.lineTo(x + 4.6, y + LH.lamp - 3); shut(c);
+    circ(c, x, y + LH.lamp - 8.6, 0.9);
+  };
+  A.lighthouseLive = function (c, x, y, t) {
+    var on = A.lighthouseOn(t), ly = y + LH.lamp + 0.2;
+    c.save();
+    if (on) {
+      var g = c.createRadialGradient(x, ly, 0, x, ly, 14);
+      g.addColorStop(0, 'rgba(255,236,150,0.75)'); g.addColorStop(1, 'rgba(255,236,150,0)');
+      c.fillStyle = g; c.fillRect(x - 14, ly - 14, 28, 28);
+    }
+    rect(c, on ? '#ffe680' : '#6a8aa0', x - 3, ly - 2.6, 6, 5.4);
+    if (on) rect(c, '#fffbe0', x - 1.2, ly - 1.4, 2.4, 2.6);
+    nib(c, '#2a2a30', 0.8); sline(c, x, ly - 2.8, x, ly + 3);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1403,6 +1450,7 @@
     if (id === 'lavalamp') A.lavaLampLive(c, x, y, t || 0);
     if (id === 'weatherhouse') A.weatherHouseLive(c, x, y, t || 0);
     if (id === 'sandtimer') A.sandTimerLive(c, x, y, t || 0);
+    if (id === 'lighthouse') A.lighthouseLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

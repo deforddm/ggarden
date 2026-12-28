@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.347.0';
+  GG.VERSION = '1.347.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.347.1', title: 'A model lighthouse for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a model lighthouse, painted with broad black and white bands like the one at Bodie Island.',
+        'Its lamp keeps Bodie Island’s own pattern: 5 seconds on, 5 off, 5 on, then 22.5 seconds off.'
+      ]
+    },
     {
       v: '1.347.0', title: 'Lens, flash pattern, daymark or fog signal?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like cool air blowing in on a sunny day, a gentle breeze after dark, warm air flowing up the sunny side of a hill, or fog filling a valley. Say whether each is about a sea, land, valley or mountain breeze.',
         'Then that breeze blows in one of four windows, by day or by night. And there is a question about breezes, each day.'
       ]
-    },
-    {
-      v: '1.345.1', title: 'Sweet dreams',
-      lines: [
-        'When you sleep the night through in your bed at home, you dream of one of the bugs you have caught, in a dream bubble over your pillow.',
-        'And when you wake up, the good morning note says what you dreamt of.'
-      ]
-    },
-    {
-      v: '1.345.0', title: 'Stage 1, stage 2, deep sleep or REM?',
-      lines: [
-        'A new table, the sleep stages board, stands west of the house, out on the tundra.',
-        'Each day three cards come up, like a little twitch as you drift off, your body cooling down, the sleep that leaves you refreshed, or eyes darting behind closed eyelids. Say whether each is about stage 1, stage 2, deep sleep or REM sleep.',
-        'Then a little sleeper in one of four windows shows that stage. And there is a question about sleep, each day.'
-      ]
     }
   ].concat([
+    '1.345.1 Sweet dreams',
+    '1.345.0 Stage 1, stage 2, deep sleep or REM?',
     '1.344.1 How to play: sleep and storms',
     '1.344.0 Lift, weight, thrust or drag?',
     '1.343.1 Lightning at your window',
