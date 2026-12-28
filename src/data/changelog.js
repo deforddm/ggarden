@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.372.1';
+  GG.VERSION = '1.373.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.373.0', title: 'Antler, horn, ossicone or pronghorn?',
+      lines: [
+        'A new table, the headgear board, stands west of the house, in the desert.',
+        'Each day three cards come up, like soft velvet, a giraffe born with its headgear lying flat or a cover that comes off every year. Say which of four kinds of headgear that animals grow it is about.',
+        'Then that one comes to life in one of four windows, from a deer’s antlers growing and falling to a giraffe’s ossicones standing up. And there is a question about animal headgear, each day.'
+      ]
+    },
     {
       v: '1.372.1', title: 'A gear drawing set for your home',
       lines: [

@@ -4921,6 +4921,29 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Antler, horn, ossicone or pronghorn? (v1.373)** - a headgear board,
+  `src/game/headgear.js` (`GG.HeadGear`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `headgear`, ids `ub-`),
+  at the 300th table slot, on the rules of all 14,
+  west of the house at -2760,-1120 in the desert, about 2,980 px away.
+  Three cards for each of four kinds of headgear that animals grow:
+  antlers (an elk's can grow about an inch a day; grown under soft
+  velvet; on female reindeer too), horns (a bone core in keratin, like
+  fingernails; on cows, goats and their relatives; never shed, growing
+  all through life), ossicones (every giraffe is born with them, lying
+  flat; only on giraffes and okapis; cartilage that hardens into bone)
+  and the pronghorn's (on just one animal alive today; its keratin cover
+  shed every year; a cover that branches). The board is four little
+  windows, and the card's one lights up in gold and comes to life: a
+  deer's antlers grow in velvet, turn to bare bone and fall
+  (`GG.HeadGear.antlerAt(t)`), a goat keeps its horns through summer
+  and snow, a newborn giraffe's ossicones stand up
+  (`GG.HeadGear.upright(t)`) and a pronghorn's cover lifts off and a new
+  one grows (`GG.HeadGear.cover(t)`). Eight questions, one a day, and
+  thirteen facts in the notebook under Animals. Facts from the American
+  Museum of Natural History and the US National Park Service on horns and
+  antlers, and the Giraffe Conservation Foundation on ossicones. Test:
+  `tests26460/headgear.js` (outside the repo).
 * **A gear drawing set for your home (v1.372.1)** - after the maths
   makers board, a gear drawing set in Decorate my home, under Things
   (`geardraw`, 25 sparkles): a little drawing board on a wooden stand,
