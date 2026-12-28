@@ -4801,6 +4801,24 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Cubit, hand, foot or pace? (v1.335)** - a body measures board,
+  `src/game/bodymeasures.js` (`GG.BodyMeasures`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `bodymeasures`,
+  ids `qv-`), at the 262nd table slot, on the rules of all 14, north of the house at 520,-2160 on the tundra,
+  about 2,220 px away.
+  Three cards for each: the cubit (the arm from the elbow to the tip of the
+  middle finger; Egypt's royal cubit, the pharaoh's arm; master cubits of
+  granite marked into smaller lengths), the hand (a Shire horse 19 hands to
+  its withers; 4 inches, about a fist wide; a miniature horse as small as 5
+  hands), the foot (exactly 0.3048 m since 1959; the US survey foot,
+  retired on 1 January 2023; three to a yard) and the pace (a left step and
+  a right; mille passus, a thousand paces, and the word mile; walkers
+  counting paces of two steps). The board is four windows, one for each,
+  and the card's one lights up in gold. Eight questions, one a day, and
+  thirteen facts in the notebook under Shapes and measures. Facts from
+  NIST (the metre's history, Handbook 44 and the survey foot's
+  retirement), the American Museum of Natural History and the Ordnance
+  Survey. Test: `tests24940/bodymeasures.js` (outside the repo).
 * **A weather house for your home (v1.334.1)** - a new thing for her
   cottage in `GG.HOME_DECOR.item`: `weatherhouse`, Weather house, 30
   sparkles, standing on the floor (fw 30, fd 12, ht 44), marked `fresh` so

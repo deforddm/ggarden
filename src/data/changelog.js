@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.334.1';
+  GG.VERSION = '1.335.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.335.0', title: 'Cubit, hand, foot or pace?',
+      lines: [
+        'A new table, the body measures board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like a pharaoh’s arm, a Shire horse 19 of them tall, a measure exactly 0.3048 metres long, or a thousand of them that gave us the word mile. Say whether each is about a cubit, a hand, a foot or a pace.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.334.1', title: 'A weather house for your home',
       lines: [
