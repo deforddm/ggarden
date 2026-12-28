@@ -4801,6 +4801,17 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **A ship in a bottle (v1.332.1)** - a new thing for her cottage in
+  `GG.HOME_DECOR.item`: `shipbottle`, Ship in a bottle, 25 sparkles,
+  standing on the floor (fw 40, fd 12, ht 24), marked `fresh` so that it
+  wears a New label in Things. `ITEM.shipbottle` paints the little
+  wooden stand, the bottle lying on its side (its shape in
+  `GG.HomeArt.SHIP_BOTTLE`), its cork and the sea inside once; the sailing
+  ship and the ripples are drawn live over them
+  (`GG.HomeArt.shipBottleLive`, from `A.drawItem` and `House.drawEntry`),
+  the ship rocking gently on the waves, never outside the glass. What's
+  new keeps only the names of 1.330.0 and 1.330.1 (their lines are in
+  `HISTORY.md`). Test: `tests24840/shipbottle.js` (outside the repo).
 * **Sargasso, Mediterranean, Red or Black Sea? (v1.332)** - a four seas
   board, `src/game/fourseas.js` (`GG.FourSeas`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `fourseas`, ids

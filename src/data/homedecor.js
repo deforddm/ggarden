@@ -133,7 +133,11 @@
       /* v1.328.1: a snow globe with a little polar bear inside, standing
          on the ice while the snow falls round it (drawn live over the
          globe: GG.HomeArt.snowGlobeLive) */
-      { id: 'snowglobe', name: 'Snow globe', price: 25, fw: 24, fd: 12, ht: 34, fresh: 1 }
+      { id: 'snowglobe', name: 'Snow globe', price: 25, fw: 24, fd: 12, ht: 34, fresh: 1 },
+      /* v1.332.1: a ship in a bottle on a little stand, its sailing ship
+         rocking gently on the waves inside (drawn live over the bottle:
+         GG.HomeArt.shipBottleLive) */
+      { id: 'shipbottle', name: 'Ship in a bottle', price: 25, fw: 40, fd: 12, ht: 24, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

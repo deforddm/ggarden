@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.330 brought, as the game's What's new card said it at the time. From 1.330 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.331 brought, as the game's What's new card said it at the time. From 1.331 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.330.1: New things show in your shop
+
+- In Decorate my home, a red dot on Things shows when there is something new, and the things you have not looked at yet wear a little red New label, like the telegraph key, the postcards and the snow globe.
+- Once you have looked, the labels go, and the next new things will wear one too.
+
+## 1.330.0: Franklin, Volta, Faraday or Edison?
+
+- A new table, the electricity pioneers board, stands north of the house, out on the tundra.
+- Each day three cards come up, like a key on a kite string in a storm, a pile of metal discs, a wire that went round and round a magnet, or a light bulb that glowed for thirteen hours. Say whether each is about Benjamin Franklin, Alessandro Volta, Michael Faraday or Thomas Edison.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.329.1: Your days, written the old ways
 

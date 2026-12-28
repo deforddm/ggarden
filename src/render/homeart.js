@@ -1124,6 +1124,43 @@
     c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.ellipse(x - 4.5, cy - 5, 2.2, 3.6, -0.6, 0, TAU); c.fill();
     c.restore();
   };
+  /* v1.332.1: a ship in a bottle, after the four seas board. The bottle
+     lies on its side on a little wooden stand; the stand, the glass, the
+     cork and the sea inside are painted once, and the little sailing ship
+     is drawn live over them (A.shipBottleLive), rocking gently on the
+     waves, never outside the glass */
+  var SB = { x0: -17, x1: 9, y0: -21, y1: -7, sea: -12 };
+  A.SHIP_BOTTLE = SB;
+  ITEM.shipbottle = function (c, x, y) {
+    shadow(c, x, y, 17, 3.5);
+    rect(c, '#7a4a26', x - 16, y - 3, 30, 3);
+    c.fillStyle = '#8a5530'; pen(c, x - 13, y - 3); c.lineTo(x - 9, y - 3); c.lineTo(x - 8, y - 8); c.lineTo(x - 14, y - 8); shut(c);
+    pen(c, x + 3, y - 3); c.lineTo(x + 7, y - 3); c.lineTo(x + 8, y - 8); c.lineTo(x + 2, y - 8); shut(c);
+    c.fillStyle = 'rgba(196,228,240,0.8)'; rr(c, x + SB.x0, y + SB.y0, SB.x1 - SB.x0, SB.y1 - SB.y0, 6);
+    c.fillRect(x + SB.x1 - 2, y - 17, 10, 6);
+    c.fillStyle = '#b07a44'; rr(c, x + SB.x1 + 7, y - 17.5, 4, 7, 1);
+    c.save(); GG.roundRect(c, x + SB.x0, y + SB.y0, SB.x1 - SB.x0, SB.y1 - SB.y0, 6); c.clip();
+    c.fillStyle = '#3a7ab8'; c.fillRect(x + SB.x0, y + SB.sea, SB.x1 - SB.x0, SB.y1 - SB.sea);
+    c.restore();
+    nib(c, 'rgba(110,150,170,0.75)', 0.8); GG.roundRect(c, x + SB.x0, y + SB.y0, SB.x1 - SB.x0, SB.y1 - SB.y0, 6); c.stroke();
+  };
+  A.shipBottleLive = function (c, x, y, t) {
+    var tt = t || 0, a = Math.sin(tt * 1.6) * 0.12, bob = Math.sin(tt * 1.6 + 1) * 0.5;
+    c.save();
+    GG.roundRect(c, x + SB.x0 + 0.8, y + SB.y0 + 0.8, SB.x1 - SB.x0 - 1.6, SB.y1 - SB.y0 - 1.6, 5.4); c.clip();
+    c.translate(x - 4, y + SB.sea + bob); c.rotate(a);
+    c.fillStyle = '#8a5a34'; pen(c, -6, -1); c.lineTo(6, -1); c.lineTo(4, 2); c.lineTo(-4.5, 2); shut(c);
+    rect(c, '#5a3a20', -0.4, -8, 0.8, 7);
+    c.fillStyle = '#ffffff'; pen(c, 0.6, -7.6); c.lineTo(5, -1.8); c.lineTo(0.6, -1.8); shut(c);
+    pen(c, -0.6, -6.6); c.lineTo(-4.4, -1.8); c.lineTo(-0.6, -1.8); shut(c);
+    c.fillStyle = '#e04a4a'; pen(c, 0.4, -8); c.lineTo(2.6, -7.3); c.lineTo(0.4, -6.6); shut(c);
+    c.restore();
+    c.save(); GG.roundRect(c, x + SB.x0 + 0.8, y + SB.y0 + 0.8, SB.x1 - SB.x0 - 1.6, SB.y1 - SB.y0 - 1.6, 5.4); c.clip();
+    nib(c, 'rgba(255,255,255,0.7)', 0.8);
+    for (var i = 0; i < 3; i++) { var wx = x + SB.x0 + 4 + i * 8 + Math.sin(tt * 1.2 + i) * 1.2; c.beginPath(); c.moveTo(wx - 2, y + SB.sea + 0.6); c.quadraticCurveTo(wx, y + SB.sea - 0.6, wx + 2, y + SB.sea + 0.6); c.stroke(); }
+    c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(x + SB.x0 + 4, y + SB.y0 + 2, 12, 1.4);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1159,6 +1196,7 @@
     if (id === 'telegraph') A.telegraphLive(c, x, y, t || 0);
     if (id === 'snowglobe') A.snowGlobeLive(c, x, y, t || 0);
     if (id === 'globe') A.globeLive(c, x, y, t || 0);
+    if (id === 'shipbottle') A.shipBottleLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

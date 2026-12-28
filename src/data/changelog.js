@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.332.0';
+  GG.VERSION = '1.332.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.332.1', title: 'A ship in a bottle',
+      lines: [
+        'A new thing for your cottage, in Things: a ship in a bottle, for 25 sparkles.',
+        'Its little sailing ship rocks gently on the waves inside the glass, all day and all night.'
+      ]
+    },
     {
       v: '1.332.0', title: 'Sargasso, Mediterranean, Red or Black Sea?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like two coasts that fit together like a jigsaw, a sea reptile’s skeleton dug out of a cliff, grey rock under red sandstone, or the waves of an earthquake passing through the Earth. Say whether each is about Alfred Wegener, Mary Anning, James Hutton or Inge Lehmann.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.330.1', title: 'New things show in your shop',
-      lines: [
-        'In Decorate my home, a red dot on Things shows when there is something new, and the things you have not looked at yet wear a little red New label, like the telegraph key, the postcards and the snow globe.',
-        'Once you have looked, the labels go, and the next new things will wear one too.'
-      ]
-    },
-    {
-      v: '1.330.0', title: 'Franklin, Volta, Faraday or Edison?',
-      lines: [
-        'A new table, the electricity pioneers board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like a key on a kite string in a storm, a pile of metal discs, a wire that went round and round a magnet, or a light bulb that glowed for thirteen hours. Say whether each is about Benjamin Franklin, Alessandro Volta, Michael Faraday or Thomas Edison.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.330.1 New things show in your shop',
+    '1.330.0 Franklin, Volta, Faraday or Edison?',
     '1.329.1 Your days, written the old ways',
     '1.329.0 Egyptian, Babylonian, Maya or Hindu-Arabic?',
     '1.328.1 A snow globe for your home',
