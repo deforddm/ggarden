@@ -4921,6 +4921,18 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A balance scale for your home (v1.369.1)** - after the weights board,
+  a balance scale in Decorate my home, under Things (`balancescale`, 25
+  sparkles): a pound weight on the left pan, and on the right, one by one
+  every half second, little ounce weights. Until there are sixteen the
+  pound is heavier and its side stays down, the beam rising a little with
+  each one; with the sixteenth it comes level, because sixteen ounces make
+  a pound. Then the ounces are lifted off and it begins again, every 11
+  seconds (`GG.HomeArt.balanceScaleAt(t)`). Only the stand is painted once
+  (`ITEM.balancescale`); the beam, the pans and the weights are drawn live
+  (`GG.HomeArt.balanceScaleLive`). What's new keeps only the names of
+  1.367.0 and 1.367.1 (their lines are in `HISTORY.md`). Test:
+  `tests26320/balancescale.js` (outside the repo).
 * **Ounce, pound, stone or ton? (v1.369)** - a weights board,
   `src/game/weightunits.js` (`GG.WeightUnits`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `weightunits`, ids

@@ -781,6 +781,7 @@
       if (e.id === 'rockcamel') GG.HomeArt.rockCamelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.365.1: it rocks to and fro on its rockers
       if (e.id === 'metronome') GG.HomeArt.metronomeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.367.1: its arm swings to the beat
       if (e.id === 'marblerun') GG.HomeArt.marbleRunLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.368.1: a marble rolls down its ramps and rides the lift back up
+      if (e.id === 'balancescale') GG.HomeArt.balanceScaleLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.369.1: ounces go on one by one until they balance the pound
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

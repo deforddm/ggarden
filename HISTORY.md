@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.367 brought, as the game's What's new card said it at the time. From 1.367 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.368 brought, as the game's What's new card said it at the time. From 1.368 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.367.1: A metronome for your home
+
+- In Decorate my home, under Things, there is a metronome, whose arm swings from side to side, one swing for each beat.
+- Its brass weight slowly slides up and down the arm, and as on a real metronome, the higher the weight, the slower the beat.
+
+## 1.367.0: Semibreve, minim, crotchet or quaver?
+
+- A new table, the note lengths board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like a note with no stem, a name meaning a little hook, or notes joined by a beam. Say which of four notes that show how long a sound lasts in music it is.
+- Then that one plays a bar of music in one of four windows, each note lighting up as its beat comes round. And there is a question about the note lengths, each day.
 
 ## 1.366.1: Wind chimes for your home
 

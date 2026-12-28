@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.369.0';
+  GG.VERSION = '1.369.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.369.1', title: 'A balance scale for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a balance scale with a pound weight on one side.',
+        'Little ounce weights go on the other side one by one, and only with the sixteenth does the beam come level, because sixteen ounces make a pound.'
+      ]
+    },
     {
       v: '1.369.0', title: 'Ounce, pound, stone or ton?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a heavy chest of drawers, a puck on the ice, a bowling ball or a skydiver. Say which of four kinds of friction it is.',
         'Then that one comes to life in one of four windows. And there is a question about friction, each day.'
       ]
-    },
-    {
-      v: '1.367.1', title: 'A metronome for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a metronome, whose arm swings from side to side, one swing for each beat.',
-        'Its brass weight slowly slides up and down the arm, and as on a real metronome, the higher the weight, the slower the beat.'
-      ]
-    },
-    {
-      v: '1.367.0', title: 'Semibreve, minim, crotchet or quaver?',
-      lines: [
-        'A new table, the note lengths board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like a note with no stem, a name meaning a little hook, or notes joined by a beam. Say which of four notes that show how long a sound lasts in music it is.',
-        'Then that one plays a bar of music in one of four windows, each note lighting up as its beat comes round. And there is a question about the note lengths, each day.'
-      ]
     }
   ].concat([
+    '1.367.1 A metronome for your home',
+    '1.367.0 Semibreve, minim, crotchet or quaver?',
     '1.366.1 Wind chimes for your home',
     '1.366.0 Mistral, sirocco, harmattan or monsoon?',
     '1.365.1 A rocking camel for your home',

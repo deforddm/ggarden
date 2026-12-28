@@ -2151,6 +2151,48 @@
     c.fillStyle = '#e8f4ff'; c.fillRect(-R.r * 0.6, -0.6, R.r * 1.2, 1.2);
     c.restore();
   };
+  /* v1.369.1: a balance scale, after the weights board: on one pan a pound
+     weight, and on the other, one by one, little ounce weights. Until there
+     are sixteen the pound is heavier and its side stays down; with the
+     sixteenth the beam comes level, because sixteen ounces make a pound.
+     Then the ounces are lifted off and it begins again. Only the stand is
+     painted once (ITEM.balancescale); the beam, the pans and the weights
+     are drawn live (A.balanceScaleLive) */
+  var BAL = { post: 40, arm: 16, tilt: 0.32, add: 0.5, hold: 2, off: 1, brass: '#c8a040', iron: '#4a4a52', wood: '#8a5f36' };
+  BAL.cycle = 16 * BAL.add + BAL.hold + BAL.off;
+  A.BALANCE_SCALE = BAL;
+  /* at time t: how many ounce weights are on (0 to 16), and the beam's
+     tilt (positive: the pound's side, on the left, is down) */
+  A.balanceScaleAt = function (t) {
+    var B = BAL, tt = ((Math.max(0, +t || 0)) % B.cycle), n, on;
+    if (tt < 16 * B.add) { n = tt / B.add; on = Math.floor(n + 1e-9); }
+    else if (tt < 16 * B.add + B.hold) { n = 16; on = 16; }
+    else { n = 16 * (1 - (tt - 16 * B.add - B.hold) / B.off); on = Math.ceil(n - 1e-9); }
+    /* the beam swings smoothly towards where the weights put it */
+    return { ounces: on, a: B.tilt * (16 - n) / 16, cycle: B.cycle };
+  };
+  ITEM.balancescale = function (c, x, y) {
+    var B = BAL;
+    shadow(c, x, y, 22, 4);
+    rect(c, B.wood, x - 16, y - 5, 32, 5);
+    rect(c, '#6a4a2a', x - 2, y - B.post, 4, B.post - 5);
+  };
+  A.balanceScaleLive = function (c, x, y, t) {
+    var B = BAL, m = A.balanceScaleAt(t), py = y - B.post, ca = Math.cos(m.a), sa = Math.sin(m.a);
+    var lx = x - ca * B.arm, ly = py + sa * B.arm, rx = x + ca * B.arm, ry = py - sa * B.arm;
+    nib(c, '#5a4a3a', 2.4); c.lineCap = 'round'; sline(c, lx, ly, rx, ry);
+    c.fillStyle = '#5a4a3a'; ell(c, x, py, 2.4, 2.4);
+    [[lx, ly], [rx, ry]].forEach(function (p) {
+      nib(c, '#5a4a3a', 0.8); sline(c, p[0], p[1], p[0] - 7, p[1] + 14); sline(c, p[0], p[1], p[0] + 7, p[1] + 14);
+      c.fillStyle = '#8a7a5a'; ell(c, p[0], p[1] + 15, 9, 2.4);
+    });
+    /* the pound weight on the left pan */
+    var wy = ly + 13.5;
+    c.fillStyle = B.iron; c.beginPath(); c.moveTo(lx - 6, wy); c.lineTo(lx + 6, wy); c.lineTo(lx + 4.4, wy - 8); c.lineTo(lx - 4.4, wy - 8); c.closePath(); c.fill(); circ(c, lx, wy - 9.4, 1.8);
+    /* the ounce weights on the right pan, in rows of eight */
+    c.fillStyle = B.brass;
+    for (var i = 0; i < m.ounces; i++) c.fillRect(rx - 8 + (i % 8) * 2, ry + 13.5 - 2.4 - Math.floor(i / 8) * 2.6, 1.8, 2.4);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2207,6 +2249,7 @@
     if (id === 'windchimes' && !still) A.windChimesLive(c, x, y, t || 0);
     if (id === 'metronome') A.metronomeLive(c, x, y, t || 0);
     if (id === 'marblerun') A.marbleRunLive(c, x, y, t || 0);
+    if (id === 'balancescale') A.balanceScaleLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;
