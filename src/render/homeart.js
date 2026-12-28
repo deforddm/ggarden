@@ -2089,6 +2089,68 @@
     c.restore();
     c.fillStyle = MET.arm; ell(c, px, py, 1.8, 1.8);
   };
+  /* v1.368.1: a marble run, after the friction board: a wooden frame
+     with four sloping ramps, one under the other. A glass marble rolls
+     down the top ramp, drops onto the next one and rolls back the other
+     way, and so on to the bottom, speeding up as it rolls downhill each
+     time; then a little lift carries it back up to the top to go round
+     again. It turns as it rolls, without slipping: once round for every
+     length of its own edge that it rolls. The ramps take it as far right
+     as left, so it turns back to just as it was each time round. Only the
+     frame and the ramps are painted once (ITEM.marblerun); the marble and
+     the lift's cup are drawn live (A.marbleRunLive) */
+  var MRN = { r: 3, liftX: -21, sit: 1.3, ramp: 1.1, fall: 0.25, last: 0.35, lift: 1.6, hop: 0.3,
+    ramps: [{ x0: -16, x1: 14, y0: -40, y1: -37 }, { x0: 16, x1: -12, y0: -30, y1: -27 }, { x0: -14, x1: 14, y0: -20, y1: -17 }, { x0: 16, x1: -14, y0: -10, y1: -7 }],
+    wood: '#a8703c', dark: '#6a4220', glass: '#3a8ad8' };
+  A.MARBLE_RUN = MRN;
+  MRN.cycle = 4 * MRN.ramp + 3 * MRN.fall + MRN.last + MRN.lift + MRN.hop;
+  /* where the marble is at time t (x and y from the foot of the frame), and
+     how far it has turned: on a ramp (0 to 3), falling to the next, falling
+     into the lift's cup, riding the lift up, or hopping onto the top ramp */
+  A.marbleRunAt = function (t) {
+    var R = MRN, Q = R.ramps, tt = ((Math.max(0, +t || 0)) % R.cycle), i, turned = 0, top = Q[0].y0 - R.r - R.sit - 4;
+    var on = function (q, f) { return { x: q.x0 + (q.x1 - q.x0) * f, y: q.y0 + (q.y1 - q.y0) * f - R.r - R.sit }; };
+    var out = function (o, stage, k, f, turn, cup) { o.stage = stage; o.ramp = k; o.f = f; o.turn = turn; o.cup = cup; o.cycle = R.cycle; return o; };
+    for (i = 0; i < 4; i++) {
+      var q = Q[i];
+      if (tt < R.ramp) {
+        var u = tt / R.ramp, f = 0.3 * u + 0.7 * u * u;
+        return out(on(q, f), 'ramp', i, f, (turned + (q.x1 - q.x0) * f) / R.r, i === 0 ? top + R.r + (-2 - top - R.r) * u : -2);
+      }
+      tt -= R.ramp; turned += q.x1 - q.x0;
+      if (i < 3) {
+        if (tt < R.fall) {
+          var g = tt / R.fall, a = on(q, 1), b = on(Q[i + 1], 0);
+          return out({ x: a.x + (b.x - a.x) * g, y: a.y + (b.y - a.y) * g * g }, 'fall', -1, g, turned / R.r, -2);
+        }
+        tt -= R.fall;
+      }
+    }
+    var e = on(Q[3], 1);
+    if (tt < R.last) { var h = tt / R.last; return out({ x: e.x + (R.liftX - e.x) * h, y: e.y + (-2 - R.r - e.y) * h * h }, 'fall', -1, h, turned / R.r, -2); }
+    tt -= R.last;
+    if (tt < R.lift) { var l = tt / R.lift, ly = -2 - R.r + (top - (-2 - R.r)) * l; return out({ x: R.liftX, y: ly }, 'lift', -1, l, turned / R.r, ly + R.r); }
+    tt -= R.lift;
+    var k = tt / R.hop, s0 = on(Q[0], 0);
+    return out({ x: R.liftX + (s0.x - R.liftX) * k, y: top + (s0.y - top) * k - Math.sin(k * Math.PI) * 2 }, 'hop', -1, k, turned / R.r, top + R.r);
+  };
+  ITEM.marblerun = function (c, x, y) {
+    var R = MRN;
+    shadow(c, x, y, 26, 4);
+    rect(c, R.dark, x - 26, y - 52, 4, 52); rect(c, R.dark, x + 22, y - 52, 4, 52);
+    rect(c, R.wood, x - 26, y - 3, 52, 3);
+    nib(c, R.wood, 2.6); c.lineCap = 'round';
+    R.ramps.forEach(function (q) { sline(c, x + q.x0, y + q.y0, x + q.x1, y + q.y1); });
+    nib(c, 'rgba(90,60,30,0.45)', 1); sline(c, x + R.liftX, y - 3, x + R.liftX, y + R.ramps[0].y0 - 6);
+  };
+  A.marbleRunLive = function (c, x, y, t) {
+    var m = A.marbleRunAt(t), R = MRN, mx = x + m.x, my = y + m.y;
+    c.fillStyle = R.dark; c.fillRect(x + R.liftX - 4, y + m.cup, 8, 2);
+    c.fillStyle = R.glass; circ(c, mx, my, R.r);
+    c.save(); c.translate(mx, my); c.rotate(m.turn);
+    c.fillStyle = '#e8f4ff'; c.fillRect(-R.r * 0.6, -0.6, R.r * 1.2, 1.2);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2144,6 +2206,7 @@
     if (id === 'rockcamel') A.rockCamelLive(c, x, y, t || 0);
     if (id === 'windchimes' && !still) A.windChimesLive(c, x, y, t || 0);
     if (id === 'metronome') A.metronomeLive(c, x, y, t || 0);
+    if (id === 'marblerun') A.marbleRunLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

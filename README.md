@@ -4921,6 +4921,20 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A marble run for your home (v1.368.1)** - after the friction board, a
+  marble run in Decorate my home, under Things (`marblerun`, 30
+  sparkles): a wooden frame with four sloping ramps, one under the other.
+  A glass marble rolls down each ramp in turn, speeding up as it goes,
+  drops onto the next and rolls back the other way; at the bottom a
+  little lift carries it back up, and it hops onto the top ramp to go
+  round again, every 7.4 seconds (`GG.HomeArt.marbleRunAt(t)`). It turns
+  as it rolls, without slipping, once round for every length of its own
+  edge, and the ramps take it as far right as left, so it is turned just
+  as it was each time round. Only the frame and the ramps are painted
+  once (`ITEM.marblerun`); the marble and the lift's cup are drawn live
+  (`GG.HomeArt.marbleRunLive`). What's new keeps only the names of 1.366.0
+  and 1.366.1 (their lines are in `HISTORY.md`). Test:
+  `tests26280/marblerun.js` (outside the repo).
 * **Static, sliding, rolling or fluid? (v1.368)** - a friction board,
   `src/game/frictionkinds.js` (`GG.FrictionKinds`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen

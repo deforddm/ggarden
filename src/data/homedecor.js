@@ -227,7 +227,11 @@
       /* v1.367.1: after the note lengths board, a metronome whose arm swings
          to the beat, slower as its weight slides up (drawn live:
          GG.HomeArt.metronomeLive) */
-      { id: 'metronome', name: 'Metronome', price: 25, fw: 34, fd: 14, ht: 46, fresh: 1 }
+      { id: 'metronome', name: 'Metronome', price: 25, fw: 34, fd: 14, ht: 46, fresh: 1 },
+      /* v1.368.1: after the friction board, a marble run, its marble rolling
+         down four ramps and riding a lift back up (drawn live:
+         GG.HomeArt.marbleRunLive) */
+      { id: 'marblerun', name: 'Marble run', price: 30, fw: 52, fd: 14, ht: 52, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

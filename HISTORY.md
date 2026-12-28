@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.366 brought, as the game's What's new card said it at the time. From 1.366 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.367 brought, as the game's What's new card said it at the time. From 1.367 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.366.1: Wind chimes for your home
+
+- In Decorate my home, under Things, there are wind chimes to hang on the wall.
+- Their five silver tubes swing gently on their strings, and like every pendulum, the longer ones swing more slowly.
+
+## 1.366.0: Mistral, sirocco, harmattan or monsoon?
+
+- A new table, the named winds board, stands north-west of the house, out on the tundra.
+- Each day three cards come up, like trees that lean in Provence, red sand in the rain, a haze like fog, or a word that means season. Say which of four winds with names of their own it is.
+- Then that one comes to life in one of four windows. And there is a question about the named winds, each day.
 
 ## 1.365.1: A rocking camel for your home
 

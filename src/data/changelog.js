@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.368.0';
+  GG.VERSION = '1.368.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.368.1', title: 'A marble run for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a marble run: a marble rolls down four ramps in turn, speeding up as it goes, and a little lift carries it back to the top.',
+        'It turns as it rolls, without slipping, so it goes once round for every length of its own edge.'
+      ]
+    },
     {
       v: '1.368.0', title: 'Static, sliding, rolling or fluid?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a note with no stem, a name meaning a little hook, or notes joined by a beam. Say which of four notes that show how long a sound lasts in music it is.',
         'Then that one plays a bar of music in one of four windows, each note lighting up as its beat comes round. And there is a question about the note lengths, each day.'
       ]
-    },
-    {
-      v: '1.366.1', title: 'Wind chimes for your home',
-      lines: [
-        'In Decorate my home, under Things, there are wind chimes to hang on the wall.',
-        'Their five silver tubes swing gently on their strings, and like every pendulum, the longer ones swing more slowly.'
-      ]
-    },
-    {
-      v: '1.366.0', title: 'Mistral, sirocco, harmattan or monsoon?',
-      lines: [
-        'A new table, the named winds board, stands north-west of the house, out on the tundra.',
-        'Each day three cards come up, like trees that lean in Provence, red sand in the rain, a haze like fog, or a word that means season. Say which of four winds with names of their own it is.',
-        'Then that one comes to life in one of four windows. And there is a question about the named winds, each day.'
-      ]
     }
   ].concat([
+    '1.366.1 Wind chimes for your home',
+    '1.366.0 Mistral, sirocco, harmattan or monsoon?',
     '1.365.1 A rocking camel for your home',
     '1.365.0 Dromedary, Bactrian, llama or alpaca?',
     '1.364.1 An Earth history clock for your home',
