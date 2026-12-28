@@ -1838,6 +1838,59 @@
     c.fillStyle = '#ffffff'; circ(c, cx, cy, 0.9);
     c.restore();
   };
+  /* v1.362.1: a toy train set, after the electric travel board: an oval
+     of track on the floor, seen from above and a little in front, with a
+     little electric engine and two carriages running round and round it,
+     once every 8 seconds, the engine with a folding arm on its roof like a
+     real electric train's. Only its shadow and the track are painted once
+     (ITEM.trainset); the train is drawn live (A.trainSetLive) */
+  var TRS = { lap: 8, cx: 0, cy: -12, rx: 26, ry: 10, cars: [['#e8584a', 1], ['#3a7ad8', 0], ['#5ab86a', 0]], gap: 0.4, len: 8.4, wid: 4.2, ht: 4.6 };
+  A.TRAIN_SET = TRS;
+  /* where each car is at time t: its angle round the oval (the engine
+     first), its place, and which way it is heading */
+  A.trainSetAt = function (t) {
+    var a0 = Math.max(0, t || 0) / TRS.lap * TAU;
+    return TRS.cars.map(function (C, i) {
+      var a = a0 - i * TRS.gap;
+      return { a: a, x: TRS.cx + Math.cos(a) * TRS.rx, y: TRS.cy + Math.sin(a) * TRS.ry, dir: Math.atan2(Math.cos(a) * TRS.ry, -Math.sin(a) * TRS.rx), col: C[0], engine: !!C[1] };
+    });
+  };
+  ITEM.trainset = function (c, x, y) {
+    shadow(c, x, y - 11, 29, 12);
+    var cx = x + TRS.cx, cy = y + TRS.cy, k;
+    /* sleepers round the oval, then the two rails */
+    c.fillStyle = '#8a5a30';
+    for (k = 0; k < 38; k++) {
+      var a = k / 38 * TAU, px = cx + Math.cos(a) * TRS.rx, py = cy + Math.sin(a) * TRS.ry, d = Math.atan2(Math.cos(a) * TRS.ry, -Math.sin(a) * TRS.rx);
+      c.save(); c.translate(px, py); c.rotate(d); c.fillRect(-0.7, -2.6, 1.4, 5.2); c.restore();
+    }
+    nib(c, '#9aa0a8', 0.7);
+    c.beginPath(); c.ellipse(cx, cy, TRS.rx + 1.8, TRS.ry + 1.6, 0, 0, TAU); c.stroke();
+    c.beginPath(); c.ellipse(cx, cy, TRS.rx - 1.8, TRS.ry - 1.6, 0, 0, TAU); c.stroke();
+  };
+  A.trainSetLive = function (c, x, y, t) {
+    var P = A.trainSetAt(t).slice().sort(function (p, q) { return p.y - q.y; }), sq = TRS.ry / TRS.rx;
+    /* each car is drawn in the floor's own plane, squashed the way the
+       oval is, and raised into a little block */
+    function body(p, lift, col, roof) {
+      c.save(); c.translate(x + TRS.cx, y + TRS.cy - lift); c.scale(1, sq);
+      c.translate(Math.cos(p.a) * TRS.rx, Math.sin(p.a) * TRS.rx); c.rotate(p.a + Math.PI / 2);
+      c.fillStyle = col; rr(c, -TRS.len / 2, -TRS.wid / 2, TRS.len, TRS.wid, 0.9);
+      if (roof) {
+        c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(-TRS.len / 2 + 0.8, -TRS.wid / 2 + 0.5, TRS.len - 1.6, 0.7);
+        if (p.engine) {
+          c.fillStyle = '#ffd23f'; c.fillRect(TRS.len / 2 - 1.4, -TRS.wid / 2, 1.4, TRS.wid);
+          nib(c, '#3a3e46', 0.6); c.beginPath(); c.moveTo(-1.8, 0); c.lineTo(-0.2, -1.1); c.lineTo(1.2, 0); c.stroke();
+        }
+      }
+      c.restore();
+    }
+    var SIDE = { '#e8584a': '#a83a30', '#3a7ad8': '#2a5aa0', '#5ab86a': '#3a8a4a' };
+    P.forEach(function (p) {
+      for (var h = 0; h < TRS.ht; h += 0.5) body(p, h, SIDE[p.col] || '#555', false);
+      body(p, TRS.ht, p.col, true);
+    });
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1887,6 +1940,7 @@
     if (id === 'settlejar') A.settleJarLive(c, x, y, t || 0);
     if (id === 'spinemodel') A.spineModelLive(c, x, y, t || 0);
     if (id === 'kaleidoscope') A.kaleidoscopeLive(c, x, y, t || 0);
+    if (id === 'trainset') A.trainSetLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

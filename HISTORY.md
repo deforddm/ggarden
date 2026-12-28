@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.360 brought, as the game's What's new card said it at the time. From 1.360 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.361 brought, as the game's What's new card said it at the time. From 1.361 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.360.1: A model spine for your home
+
+- In Decorate my home, under Things, there is a model spine on a stand.
+- Its seven neck bones are blue, the twelve in the middle of the back green, the five in the lower back orange and the sacrum red, and it bends gently from side to side.
+
+## 1.360.0: Cervical, thoracic, lumbar or sacral?
+
+- A new table, the spine board, stands west of the house, up in the mountains.
+- Each day three cards come up, like the neck bone named after a Titan, the bones your ribs are joined to, the ones that carry most of your weight, or the triangle bone at the bottom. Say whether each is part of the cervical, thoracic, lumbar or sacral spine.
+- Then that one comes to life in one of four windows. And there is a question about your spine, each day.
 
 ## 1.359.1: A settling jar for your home
 

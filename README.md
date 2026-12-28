@@ -4921,6 +4921,17 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A toy train set for your home (v1.362.1)** - after the electric
+  travel board, a toy train set in Decorate my home, under Things
+  (`trainset`, 30 sparkles): an oval of track on the floor, its sleepers
+  and two rails painted once (`ITEM.trainset`), with a red electric engine
+  and a blue and a green carriage running round it once every 8 seconds,
+  drawn live (`GG.HomeArt.trainSetLive`, from `trainSetAt(t)`), each car
+  drawn in the floor's own plane, squashed the way the oval is, and
+  raised into a little block, the engine with a folding arm on its roof
+  like the pantographs on the board. What's new keeps only the names of
+  1.360.0 and 1.360.1 (their lines are in `HISTORY.md`). Test:
+  `tests26040/trainset.js` (outside the repo).
 * **Overhead wire, third rail, battery or maglev? (v1.362)** - an
   electric travel board, `src/game/electransport.js` (`GG.ElecTransport`,
   on `GG.pickTable` with its usual answers and buttons, save key, card and

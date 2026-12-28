@@ -770,6 +770,7 @@
       if (e.id === 'settlejar') GG.HomeArt.settleJarLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.359.1: it turns over, and the sand, silt and clay settle in turn
       if (e.id === 'spinemodel') GG.HomeArt.spineModelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.360.1: it bends gently from side to side
       if (e.id === 'kaleidoscope') GG.HomeArt.kaleidoscopeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.361.1: its cell turns and the pattern slowly changes
+      if (e.id === 'trainset') GG.HomeArt.trainSetLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.362.1: the little train runs round its track
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

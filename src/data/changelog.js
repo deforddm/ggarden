@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.362.0';
+  GG.VERSION = '1.362.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.362.1', title: 'A toy train set for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a toy train set: an oval of track to put on the floor.',
+        'A little electric engine and two carriages run round and round it, and the engine has a folding arm on its roof, like a real electric train.'
+      ]
+    },
     {
       v: '1.362.0', title: 'Overhead wire, third rail, battery or maglev?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like a snail’s shell, a snowflake, lightning reaching down to the ground, or a zebra’s coat. Say whether each is a pattern of spirals, hexagons, branches or stripes.',
         'Then that one comes to life in one of four windows. And there is a question about patterns in nature, each day.'
       ]
-    },
-    {
-      v: '1.360.1', title: 'A model spine for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a model spine on a stand.',
-        'Its seven neck bones are blue, the twelve in the middle of the back green, the five in the lower back orange and the sacrum red, and it bends gently from side to side.'
-      ]
-    },
-    {
-      v: '1.360.0', title: 'Cervical, thoracic, lumbar or sacral?',
-      lines: [
-        'A new table, the spine board, stands west of the house, up in the mountains.',
-        'Each day three cards come up, like the neck bone named after a Titan, the bones your ribs are joined to, the ones that carry most of your weight, or the triangle bone at the bottom. Say whether each is part of the cervical, thoracic, lumbar or sacral spine.',
-        'Then that one comes to life in one of four windows. And there is a question about your spine, each day.'
-      ]
     }
   ].concat([
+    '1.360.1 A model spine for your home',
+    '1.360.0 Cervical, thoracic, lumbar or sacral?',
     '1.359.1 A settling jar for your home',
     '1.359.0 Traction, saltation, suspension or solution?',
     '1.358.1 A binary clock for your home',

@@ -201,7 +201,11 @@
          stand, with a round picture of what you would see through it, a
          pattern with six mirrored parts that slowly changes as its cell
          turns (drawn live: GG.HomeArt.kaleidoscopeLive) */
-      { id: 'kaleidoscope', name: 'Kaleidoscope', price: 30, fw: 26, fd: 12, ht: 48, fresh: 1 }
+      { id: 'kaleidoscope', name: 'Kaleidoscope', price: 30, fw: 26, fd: 12, ht: 48, fresh: 1 },
+      /* v1.362.1: after the electric travel board, a toy train set, a
+         little electric train running round an oval of track on the floor
+         (drawn live: GG.HomeArt.trainSetLive) */
+      { id: 'trainset', name: 'Toy train set', price: 30, fw: 60, fd: 26, ht: 28, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
