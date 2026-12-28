@@ -4896,6 +4896,23 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Lift, weight, thrust or drag? (v1.344)** - a flight forces board,
+  `src/game/flightforces.js` (`GG.FlightForces`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `flightforces`, ids `zj-`), at the 271st table slot, on the rules of all
+  14, north-west of the house at -2040,-1240 in the mountains, about
+  2,390 px away. Three cards for each of the four forces on a plane in
+  flight: lift (most made by the wings; holding the plane up against
+  gravity; a glider's wings make it with no engine), weight (always
+  towards the centre of the Earth; growing with fuel, passengers and bags;
+  what a rocket's engines must beat), thrust (made by the engines; gas
+  pushed out of the back; the Space Shuttle's rockets, only to launch it)
+  and drag (the air pushing back; partly from the plane's shape; what the
+  engines must beat or the plane slows). The board is four windows, each
+  a little plane in the sky, and the card's arrow grows in gold. Eight
+  questions, one a day, and ten facts in the notebook under Forces and
+  magnets. Facts from NASA Glenn Research Center's Beginner's Guide to
+  Aeronautics. Test: `tests25300/flightforces.js` (outside the repo).
 * **Lightning at your window (v1.343.1)** - after the penguin board, a
   thunderstorm goes on while she is in the cottage (`GG.Thunder.update`
   takes a third argument, `windowed`): its flashes light up the cottage

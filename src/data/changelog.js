@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.343.1';
+  GG.VERSION = '1.344.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.344.0', title: 'Lift, weight, thrust or drag?',
+      lines: [
+        'A new table, the flight forces board, stands north-west of the house, up in the mountains.',
+        'Each day three cards come up, like a glider with no engine, a plane taking on fuel and bags, a rocket climbing straight up, or the air pushing back. Say whether each is about lift, weight, thrust or drag.',
+        'Then that force’s arrow grows on a little plane in one of four windows. And there is a question about flying, each day.'
+      ]
+    },
     {
       v: '1.343.1', title: 'Lightning at your window',
       lines: [
