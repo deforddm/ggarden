@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Balloon, radar, satellite or buoy? (v1.380)** - a balloon or radar
+  board, four ways people watch the weather, `src/game/weatherwatch.js`
+  (`GG.WeatherWatch`, on `GG.pickTable` with its usual answers and
+  buttons, save key, card and screen `weatherwatch`, ids `uj-`), at the
+  307th table slot, on the rules of all 14, west of the house at -3160,0
+  in the badlands, about 3,160 px away. Three cards for each of
+  four: a weather balloon (let go at the same times every day from over
+  800 places; it climbs more than 35 km, higher than most planes fly; it
+  grows from about 1.5 m to over 6 m wide before it bursts, and a little
+  orange parachute brings its sensors down), a radar (it sends out a pulse
+  and listens for the echo; in an hour it sends pulses for only about 7
+  seconds; in 2026, 18 of them watch over the United Kingdom and Ireland,
+  each out to 255 km), a satellite (some stay over one spot, 35,800 km
+  above the equator; some go round from pole to pole about every 100
+  minutes; at night its infrared pictures show the highest, coldest cloud
+  tops as white) and a buoy (some drift with the currents; some are round,
+  3, 10 or 12 m across, and some are boat-shaped; anchored ones measure the
+  wind and its gusts). The board is four little windows, and the card's
+  one lights up in gold and comes to life: a balloon rises and grows
+  (`GG.WeatherWatch.rise(t)`), a radar pulse goes out to a cloud and its
+  echo comes back (`GG.WeatherWatch.pulse(t)`), a satellite goes round the
+  Earth (`GG.WeatherWatch.orbit(t)`) and a buoy bobs on the waves with its
+  wind cups turning (`GG.WeatherWatch.bob(t)`). Eight questions, one a
+  day, and fifteen facts in the notebook under Weather and ice. Facts from
+  the US National Weather Service on weather balloons, NOAA JetStream on
+  how radar works, the Met Office on observations and on pictures from
+  space, and NOAA's National Data Buoy Center on its moored buoys. Test:
+  `tests26740/weatherwatch.js` (outside the repo).
 * **A Galileo thermometer for your home (v1.379.1)** - after the force
   finders board, a Galileo thermometer for the cottage, in Decorate my home
   under Things (`galileothermo`, 25 sparkles, for the floor, with a New

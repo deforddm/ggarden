@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.379.1';
+  GG.VERSION = '1.380.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.380.0', title: 'Balloon, radar, satellite or buoy?',
+      lines: [
+        'A new table, the balloon or radar board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like something that climbs higher than most planes fly, something that spends nearly all its time listening or something that goes round the Earth from pole to pole. Say which of four ways people watch the weather it is about.',
+        'Then that one comes to life in one of four windows, from a balloon rising to a buoy on the waves. And there is a question about watching the weather, each day.'
+      ]
+    },
     {
       v: '1.379.1', title: 'A Galileo thermometer for your home',
       lines: [
