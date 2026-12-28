@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.343.0';
+  GG.VERSION = '1.343.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.343.1', title: 'Lightning at your window',
+      lines: [
+        'When there is a thunderstorm and you are in your cottage, the lightning flashes in the window, and then you hear the thunder.',
+        'Count the seconds between them to tell how far away the storm is.'
+      ]
+    },
     {
       v: '1.343.0', title: 'King, gentoo, chinstrap or macaroni?',
       lines: [
@@ -56,24 +63,10 @@
         'Each day three cards come up, like a hill shaped like an upside-down teaspoon, a ridge left by a river under the ice, Walden Pond, or a boulder the size of a minivan. Say whether each is a drumlin, an esker, a kettle or an erratic.',
         'Then the ice on the board melts back to show it. And there is a question about what the ice left behind, each day.'
       ]
-    },
-    {
-      v: '1.341.1', title: 'Thunder and lightning',
-      lines: [
-        'Some showers are thunderstorms now. Out in the garden, the sky flashes, and a few seconds later the thunder rolls.',
-        'Count the seconds between the flash and the thunder. Every 5 seconds is about a mile, so you can tell how far away the storm is.',
-        'And remember: when thunder roars, go indoors!'
-      ]
-    },
-    {
-      v: '1.341.0', title: 'Ground strike, sprite, blue jet or elf?',
-      lines: [
-        'A new table, the lightning board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like a flash that flickers up to 20 times, red shapes like jellyfish high above a storm, narrow cones of light shooting up, or a glow found from the Space Shuttle in 1992. Say whether each is about a ground strike, a sprite, a blue jet or an elf.',
-        'Then that one lights up in gold in one of four windows, and flashes.'
-      ]
     }
   ].concat([
+    '1.341.1 Thunder and lightning',
+    '1.341.0 Ground strike, sprite, blue jet or elf?',
     '1.340.1 A tall ship at sea',
     '1.340.0 Challenger, Trieste, Alvin or Argo?',
     '1.339.1 A sand timer for your home',

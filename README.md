@@ -4896,6 +4896,15 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Lightning at your window (v1.343.1)** - after the penguin board, a
+  thunderstorm goes on while she is in the cottage (`GG.Thunder.update`
+  takes a third argument, `windowed`): its flashes light up the cottage
+  window, and only the window (`GG.House.drawWindowWeather`, a pale wash
+  over the glass that fades with the flash, none for less motion), and the
+  thunder follows as it does outdoors. In the cave nothing flashes, and
+  thunder already on its way is still heard there. What's new keeps only
+  the names of 1.341.0 and 1.341.1 (their lines are in `HISTORY.md`).
+  Test: `tests25280/windowflash.js` (outside the repo).
 * **King, gentoo, chinstrap or macaroni? (v1.343)** - a penguin board,
   `src/game/penguins.js` (`GG.Penguins`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `penguins`, ids `jz-`),

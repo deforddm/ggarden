@@ -13,6 +13,9 @@
    miles; light travels faster than sound, so the thunder comes after;
    "When Thunder Roars, Go Indoors". The first shower after this version
    is a thunderstorm; after that, about two in five are.
+   v1.343.1: in the cottage the storm goes on: the flashes light up its
+   window (and only the window), and the thunder follows as outdoors. In
+   the cave, nothing flashes.
    Saved: Save.data.seenThunder. */
 (function (GG) {
   'use strict';
@@ -35,7 +38,7 @@
       if (m === 1) return half ? 'a mile and a half' : 'a mile';
       return m + (half ? ' and a half' : '') + ' miles';
     },
-    update: function (dt, outdoors) {
+    update: function (dt, outdoors, windowed) {
       var T = GG.Time, raining = !!(T && T.rain), S = GG.Save && GG.Save.data;
       if (raining && !this.wasRain) {
         this.storm = !(S && S.seenThunder) || Math.random() < CHANCE;
@@ -48,7 +51,7 @@
         this.pending.t -= dt;
         if (this.pending.t <= 0) { var p = this.pending; this.pending = null; this.rumble(p); }
       }
-      if (!this.storm || !outdoors || this.pending) return;
+      if (!this.storm || !(outdoors || windowed) || this.pending) return;
       this.t -= dt;
       if (this.t > 0) return;
       this.strike();

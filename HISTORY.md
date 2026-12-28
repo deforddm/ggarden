@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.341 brought, as the game's What's new card said it at the time. From 1.341 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.342 brought, as the game's What's new card said it at the time. From 1.342 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.341.1: Thunder and lightning
+
+- Some showers are thunderstorms now. Out in the garden, the sky flashes, and a few seconds later the thunder rolls.
+- Count the seconds between the flash and the thunder. Every 5 seconds is about a mile, so you can tell how far away the storm is.
+- And remember: when thunder roars, go indoors!
+
+## 1.341.0: Ground strike, sprite, blue jet or elf?
+
+- A new table, the lightning board, stands north of the house, out on the tundra.
+- Each day three cards come up, like a flash that flickers up to 20 times, red shapes like jellyfish high above a storm, narrow cones of light shooting up, or a glow found from the Space Shuttle in 1992. Say whether each is about a ground strike, a sprite, a blue jet or an elf.
+- Then that one lights up in gold in one of four windows, and flashes.
 
 ## 1.340.1: A tall ship at sea
 

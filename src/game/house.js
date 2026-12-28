@@ -593,7 +593,8 @@
     },
     drawWindowWeather: function (c, t) {
       var W = this.WIN, wx = W.x, wy = W.y, ww = W.w, wh = W.h, k = this.weatherNow(), i, x, y;
-      if (!k.rain && !k.snow && k.lying <= 0 && k.frost <= 0) return;
+      var Th = GG.Thunder, fl = Th && Th.flash > 0 && !Th.reduced() ? Th.flash : 0;   // v1.343.1: a flash of lightning
+      if (!k.rain && !k.snow && k.lying <= 0 && k.frost <= 0 && !fl) return;
       c.save();
       c.beginPath(); c.rect(wx, wy, ww, wh);
       if (GG.HomeArt.curtainPath) GG.HomeArt.curtainPath(c, this.style().curtain, wx, wy, ww, wh);
@@ -623,6 +624,7 @@
         }
       }
       if (k.frost > 0) this.drawFrost(c, wx, wy, ww, wh, k.frost);
+      if (fl) { c.fillStyle = 'rgba(236,240,255,' + (0.85 * fl).toFixed(3) + ')'; c.fillRect(wx, wy, ww, wh); }
       /* the glazing bars again, over the weather */
       nib(c, '#8a6a45', 3);
       pen(c, wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
