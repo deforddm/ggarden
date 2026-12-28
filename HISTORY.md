@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.331 brought, as the game's What's new card said it at the time. From 1.331 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.332 brought, as the game's What's new card said it at the time. From 1.332 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.331.1: Your globe turns
+
+- The globe for your cottage now turns slowly round, the continents going by from left to right, the way the Earth turns towards the east.
+- Each one sits about where it really is, so the Americas come round, then Asia and Australia, then Europe and Africa.
+
+## 1.331.0: Wegener, Anning, Hutton or Lehmann?
+
+- A new table, the Earth scientists board, stands north-west of the house, among the pines of the northern woods.
+- Each day three cards come up, like two coasts that fit together like a jigsaw, a sea reptile’s skeleton dug out of a cliff, grey rock under red sandstone, or the waves of an earthquake passing through the Earth. Say whether each is about Alfred Wegener, Mary Anning, James Hutton or Inge Lehmann.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.330.1: New things show in your shop
 

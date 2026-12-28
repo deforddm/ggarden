@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.333.0';
+  GG.VERSION = '1.333.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.333.1', title: 'A lava lamp for your home',
+      lines: [
+        'A new thing for your cottage, in Things: a lava lamp, for 30 sparkles.',
+        'Its warm blobs rise slowly up the glass and sink back down again, and at night it glows.'
+      ]
+    },
     {
       v: '1.333.0', title: 'Caldera, lava tube, volcanic neck or columns?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like seaweed floating far out in the ocean, a narrow way out to the Atlantic, a sea that no rivers flow into, or a ship 2,400 years old lying whole in the deep. Say whether each is about the Sargasso Sea, the Mediterranean, the Red Sea or the Black Sea.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.331.1', title: 'Your globe turns',
-      lines: [
-        'The globe for your cottage now turns slowly round, the continents going by from left to right, the way the Earth turns towards the east.',
-        'Each one sits about where it really is, so the Americas come round, then Asia and Australia, then Europe and Africa.'
-      ]
-    },
-    {
-      v: '1.331.0', title: 'Wegener, Anning, Hutton or Lehmann?',
-      lines: [
-        'A new table, the Earth scientists board, stands north-west of the house, among the pines of the northern woods.',
-        'Each day three cards come up, like two coasts that fit together like a jigsaw, a sea reptile’s skeleton dug out of a cliff, grey rock under red sandstone, or the waves of an earthquake passing through the Earth. Say whether each is about Alfred Wegener, Mary Anning, James Hutton or Inge Lehmann.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.331.1 Your globe turns',
+    '1.331.0 Wegener, Anning, Hutton or Lehmann?',
     '1.330.1 New things show in your shop',
     '1.330.0 Franklin, Volta, Faraday or Edison?',
     '1.329.1 Your days, written the old ways',

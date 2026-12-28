@@ -4801,6 +4801,18 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **A lava lamp (v1.333.1)** - a new thing for her cottage in
+  `GG.HOME_DECOR.item`: `lavalamp`, Lava lamp, 30 sparkles, standing on
+  the floor (fw 18, fd 10, ht 42), marked `glow` so that it glows at
+  night like the other lamps, and `fresh` so that it wears a New label in
+  Things. `ITEM.lavalamp` paints the metal base, the cap and the glass
+  with its warm liquid once (the glass's shape in `GG.HomeArt.lavaGlass`);
+  the blobs of wax are drawn live over them (`GG.HomeArt.lavaLampLive`,
+  from `A.drawItem` and `House.drawEntry`), rising slowly up the glass,
+  stretching a little as they go, and sinking back to the pool at the
+  bottom, never outside the glass. What's new keeps only the names of
+  1.331.0 and 1.331.1 (their lines are in `HISTORY.md`). Test:
+  `tests24880/lavalamp.js` (outside the repo).
 * **Caldera, lava tube, volcanic neck or columns? (v1.333)** - a lava
   landscapes board, `src/game/lavalands.js` (`GG.LavaLands`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

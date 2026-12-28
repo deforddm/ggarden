@@ -1161,6 +1161,58 @@
     c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(x + SB.x0 + 4, y + SB.y0 + 2, 12, 1.4);
     c.restore();
   };
+  /* v1.333.1: a lava lamp, after the lava landscapes board. The base, the
+     cap and the glass with its warm liquid are painted once; the blobs of
+     wax are drawn live over them (A.lavaLampLive), rising slowly up the
+     glass, stretching a little as they go, and sinking back to the pool
+     at the bottom, never outside the glass */
+  var LL = { y0: -40, y1: -12, pool: -15 };
+  A.LAVA_LAMP = LL;
+  /* the glass: widest a little above the base, narrowing to the cap */
+  function lavaGlass(c, x, y, inset) {
+    var k = inset || 0;
+    c.beginPath();
+    c.moveTo(x - 5.4 + k, y - 12);
+    c.quadraticCurveTo(x - 7.2 + k, y - 20, x - 3 + k, y - 40 + k);
+    c.lineTo(x + 3 - k, y - 40 + k);
+    c.quadraticCurveTo(x + 7.2 - k, y - 20, x + 5.4 - k, y - 12);
+    c.closePath();
+  }
+  A.lavaGlass = lavaGlass;
+  ITEM.lavalamp = function (c, x, y) {
+    shadow(c, x, y, 9, 3);
+    /* the base, a cone of brushed metal */
+    c.fillStyle = '#8a8f9a'; pen(c, x - 8, y); c.lineTo(x + 8, y); c.lineTo(x + 5.6, y - 12); c.lineTo(x - 5.6, y - 12); shut(c);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; pen(c, x - 6, y - 1); c.lineTo(x - 3.5, y - 1); c.lineTo(x - 2.6, y - 11); c.lineTo(x - 4.4, y - 11); shut(c);
+    rect(c, '#5d626c', x - 8, y - 1.5, 16, 1.5);
+    /* the glass and its warm liquid */
+    var g = c.createLinearGradient(0, y - 12, 0, y - 40);
+    g.addColorStop(0, '#ffd26a'); g.addColorStop(0.55, '#f6a43c'); g.addColorStop(1, '#e07a26');   // brightest near the bulb in the base
+    c.fillStyle = g; lavaGlass(c, x, y); c.fill();
+    c.save(); lavaGlass(c, x, y); c.clip();
+    c.fillStyle = '#d2283a'; ell(c, x, y - 12, 6, 3.2);
+    c.restore();
+    nib(c, 'rgba(120,60,20,0.7)', 0.8); lavaGlass(c, x, y); c.stroke();
+    /* the cap */
+    c.fillStyle = '#8a8f9a'; pen(c, x - 3.4, y - 40); c.lineTo(x + 3.4, y - 40); c.lineTo(x + 1.8, y - 44); c.lineTo(x - 1.8, y - 44); shut(c);
+  };
+  A.lavaLampLive = function (c, x, y, t) {
+    var tt = t || 0, i, B = [[0, 0.21, 2.6, -1.4], [2.1, 0.17, 2.1, 1.6], [4.0, 0.26, 1.7, 0.2]];
+    c.save(); lavaGlass(c, x, y, 0.7); c.clip();
+    c.fillStyle = '#d2283a';
+    for (i = 0; i < B.length; i++) {
+      var b = B[i], u = 0.5 - 0.5 * Math.cos(tt * b[1] * 2 + b[0]);   // 0 at the pool, 1 near the top
+      var v = Math.abs(Math.sin(tt * b[1] * 2 + b[0]));               // how fast it is going
+      var by = y - 14 - u * 22, bx = x + b[3] * (1 - u * 0.6) + Math.sin(tt * 0.7 + i) * 0.6;
+      var r = b[2] * (1 - u * 0.25);
+      c.beginPath(); c.ellipse(bx, by, r * (1 - v * 0.18), r * (1 + v * 0.3), 0, 0, TAU); c.fill();
+    }
+    /* the pool at the bottom swells and settles */
+    c.beginPath(); c.ellipse(x, y - 12, 6, 3.2 + Math.sin(tt * 0.9) * 0.5, 0, 0, TAU); c.fill();
+    /* a glint on the glass */
+    c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(x - 4.2, y - 30, 1.2, 12);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -1197,6 +1249,7 @@
     if (id === 'snowglobe') A.snowGlobeLive(c, x, y, t || 0);
     if (id === 'globe') A.globeLive(c, x, y, t || 0);
     if (id === 'shipbottle') A.shipBottleLive(c, x, y, t || 0);
+    if (id === 'lavalamp') A.lavaLampLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -137,7 +137,12 @@
       /* v1.332.1: a ship in a bottle on a little stand, its sailing ship
          rocking gently on the waves inside (drawn live over the bottle:
          GG.HomeArt.shipBottleLive) */
-      { id: 'shipbottle', name: 'Ship in a bottle', price: 25, fw: 40, fd: 12, ht: 24, fresh: 1 }
+      { id: 'shipbottle', name: 'Ship in a bottle', price: 25, fw: 40, fd: 12, ht: 24, fresh: 1 },
+      /* v1.333.1: a lava lamp, after the lava landscapes board, whose warm
+         blobs rise slowly up the glass and sink again, and which glows at
+         night like the other lamps (drawn live over the glass:
+         GG.HomeArt.lavaLampLive) */
+      { id: 'lavalamp', name: 'Lava lamp', price: 30, fw: 18, fd: 10, ht: 42, glow: 1, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

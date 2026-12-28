@@ -650,6 +650,7 @@
       if (e.id === 'snowglobe') GG.HomeArt.snowGlobeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.328.1: the snow falls round the little polar bear
       if (e.id === 'globe') GG.HomeArt.globeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.331.1: the continents go slowly round
       if (e.id === 'shipbottle') GG.HomeArt.shipBottleLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.332.1: the little ship rocks on its waves
+      if (e.id === 'lavalamp') GG.HomeArt.lavaLampLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.333.1: its blobs rise and sink
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {
