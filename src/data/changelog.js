@@ -30,9 +30,15 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.350.0';
+  GG.VERSION = '1.350.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.350.1', title: 'A reed raft on the pond',
+      lines: [
+        'A little raft made of reeds drifts slowly round the garden pond, like the ones the Uros people make on Lake Titicaca.'
+      ]
+    },
     {
       v: '1.350.0', title: 'Baikal, Superior, Titicaca or Victoria?',
       lines: [
@@ -55,24 +61,10 @@
         'Each day three cards come up, like little stones moved along lines in the sand, sticks with times tables on them, a tool students carried on their belts, or a machine that printed its answers on paper. Say whether each is about an abacus, Napier’s rods, a slide rule or a calculator.',
         'Then that one comes to life in one of four windows. And there is a question about counting tools, each day.'
       ]
-    },
-    {
-      v: '1.348.1', title: 'A sundial by the gate',
-      lines: [
-        'Just outside your garden gate there is a sundial. Its shadow turns with the time of day: west in the morning, north at noon and east in the evening.',
-        'At night, or when clouds bring rain or snow, there is no shadow at all.'
-      ]
-    },
-    {
-      v: '1.348.0', title: 'Metre, kilogram, second or candela?',
-      lines: [
-        'A new table, the base units board, stands north-east of the house, in the taiga.',
-        'Each day three cards come up, like a line measured from Dunkirk to Barcelona, a metal cylinder kept in a locked vault, atoms that tick like a clock, or a wax candle. Say whether each is about the metre, the kilogram, the second or the candela.',
-        'Then that one comes to life in one of four windows. And there is a question about units, each day.',
-        'On the map, the word Tundra now moves a little further along, so it keeps clear of the teal dots.'
-      ]
     }
   ].concat([
+    '1.348.1 A sundial by the gate',
+    '1.348.0 Metre, kilogram, second or candela?',
     '1.347.1 A model lighthouse for your home',
     '1.347.0 Lens, flash pattern, daymark or fog signal?',
     '1.346.1 The breeze on the beach',

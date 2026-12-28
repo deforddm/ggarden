@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.348 brought, as the game's What's new card said it at the time. From 1.348 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.349 brought, as the game's What's new card said it at the time. From 1.349 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.348.1: A sundial by the gate
+
+- Just outside your garden gate there is a sundial. Its shadow turns with the time of day: west in the morning, north at noon and east in the evening.
+- At night, or when clouds bring rain or snow, there is no shadow at all.
+
+## 1.348.0: Metre, kilogram, second or candela?
+
+- A new table, the base units board, stands north-east of the house, in the taiga.
+- Each day three cards come up, like a line measured from Dunkirk to Barcelona, a metal cylinder kept in a locked vault, atoms that tick like a clock, or a wax candle. Say whether each is about the metre, the kilogram, the second or the candela.
+- Then that one comes to life in one of four windows. And there is a question about units, each day.
+- On the map, the word Tundra now moves a little further along, so it keeps clear of the teal dots.
 
 ## 1.347.1: A model lighthouse for your home
 

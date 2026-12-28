@@ -89,6 +89,24 @@
      how it works. */
   var SUNDIAL_LAT = 45 * Math.PI / 180, SUNDIAL_NEAR = 110, SUNDIAL_TELL = 1.5;
   var SUN_UP = 5.5, SUN_DOWN = 18.5;
+  /* v1.350.1: and, after the famous lakes board, a little raft of totora
+     reeds, like those the Uros people make on Lake Titicaca, drifts slowly
+     round the middle of the garden pond, once every RAFT_ROUND seconds,
+     bobbing gently (still, at its mooring, for less motion). It is drawn
+     on the water, under everything that stands up (drawSea). The first
+     time she sees it by day, for RAFT_TELL seconds, a note says what it is
+     (Smithsonian Magazine, 2015: the Uros' islands and rafts of reeds). */
+  var RAFT_ROUND = 240, RAFT_TELL = 3, RAFT_R = 0.42;
+  GG.ReedRaft = {
+    ROUND: RAFT_ROUND,
+    /* where it is t seconds into its round: x, y, which way it faces (1 to
+       the right, -1 to the left) and how far it bobs, in px */
+    at: function (t, calm) {
+      var P = GG.World && GG.World.pond; if (!P) return null;
+      var a = calm ? 0.6 : (t / RAFT_ROUND) * Math.PI * 2 + 0.6;
+      return { x: P.cx + Math.cos(a) * P.rx * RAFT_R, y: P.cy + Math.sin(a) * P.ry * RAFT_R, dir: calm ? 1 : (Math.sin(a) > 0 ? -1 : 1), bob: calm ? 0 : Math.sin(t * 1.7) * 1.2 };
+    }
+  };
   GG.Sundial = {
     /* the shadow at hour h (0-24, a fraction): a, its angle clockwise from
        north (up the screen), in radians; alpha, how dark it is (0-1) */
@@ -160,6 +178,8 @@
     _seaCheck: 0, _seaSeen: false,
     breeze: [],        // v1.346.1: the wisps of the breeze drifting across now: { x, y, dx, dy, life, max, ph }
     dialT: 0,          // v1.348.1: time spent by the sundial while it has a shadow
+    raftT: 0,          // v1.350.1: how far round the pond the reed raft has drifted, in seconds
+    raftSeen: 0,       // and how long she has been looking at it, by day
     breezeT: 0, _breezeDir: null, _breezeCheck: 0,
     /* which way is inland from where she is, as a unit [x, y], when she is on
        the beach or near it (not in the water); null anywhere else */
@@ -191,6 +211,39 @@
         GG.UI.toast(night ? 'The breeze has turned round. At night the land cools down below the sea, so a gentle land breeze blows out over the water.'
           : 'Feel the sea breeze! On a sunny day the land warms up faster than the sea, so cooler air from the sea blows in onto the land.', 6400);
       }
+    },
+    raftUpdate: function (dt, cam, vw, vh, night) {
+      this.raftT = (this.raftT + dt) % RAFT_ROUND;
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      var R = GG.ReedRaft.at(this.raftT, calm), S = GG.Save;
+      if (!R || !cam) return;
+      var seen = R.x > cam.x + 40 && R.x < cam.x + vw - 40 && R.y > cam.y + 40 && R.y < cam.y + vh - 40;
+      if (!seen || night || !S || !S.data || S.data.seenReedRaft) { this.raftSeen = 0; return; }
+      this.raftSeen += dt;
+      if (this.raftSeen >= RAFT_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenReedRaft = true; S.save();
+        GG.UI.toast('A little raft of reeds is drifting on the pond, like the ones the Uros people make from totora reeds on Lake Titicaca.', 6000);
+      }
+    },
+    /* the raft: two bundles of reeds with turned-up ends, tied with bands */
+    drawRaft: function (c, cam) {
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      var R = GG.ReedRaft.at(this.raftT, calm);
+      if (!R) return;
+      var x = R.x - cam.x, y = R.y - cam.y + R.bob, cv = c.canvas;
+      if (x < -60 || y < -60 || x > cv.width + 60 || y > cv.height + 60) return;
+      c.save();
+      c.fillStyle = 'rgba(255,255,255,0.28)'; c.beginPath(); c.ellipse(x, y + 5, 36, 6, 0, 0, Math.PI * 2); c.fill();
+      for (var b = 0; b < 2; b++) {
+        var yy = y - b * 5;
+        c.fillStyle = b ? '#d8bc66' : '#c8a64e';
+        c.beginPath(); c.moveTo(x - 30, yy - 10); c.quadraticCurveTo(x - 26, yy + 3, x - 16, yy + 3); c.lineTo(x + 16, yy + 3);
+        c.quadraticCurveTo(x + 26, yy + 3, x + 30, yy - 10); c.quadraticCurveTo(x + 22, yy - 3, x + 14, yy - 3); c.lineTo(x - 14, yy - 3); c.quadraticCurveTo(x - 22, yy - 3, x - 30, yy - 10); c.fill();
+        c.strokeStyle = '#8a6a26'; c.lineWidth = 1.5; c.beginPath();
+        for (var k = -2; k <= 2; k++) { c.moveTo(x + k * 9, yy - 3); c.lineTo(x + k * 9, yy + 3); }
+        c.stroke();
+      }
+      c.restore();
     },
     sundialUpdate: function (dt, wet) {
       var W = GG.World, P = GG.Player, D = W && W.sundial, S = GG.Save;
@@ -386,6 +439,7 @@
     },
     /* drawn over the water and under everything that stands up */
     drawSea: function (c, cam, t) {
+      this.drawRaft(c, cam);   // v1.350.1
       this.drawShip(c, cam);
       this.drawSeal(c, cam);
       var wh = this.whale;
@@ -501,6 +555,7 @@
       this.seaUpdate(dt, cam, vw, vh);
       this.breezeUpdate(dt, cam, vw, vh, night, rain || snowy);   // v1.346.1
       this.sundialUpdate(dt, rain || snowy);   // v1.348.1
+      this.raftUpdate(dt, cam, vw, vh, night);   // v1.350.1
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {
@@ -729,7 +784,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0;
+      this.dialT = 0; this.raftSeen = 0;
     }
   };
 })(window.GG = window.GG || {});

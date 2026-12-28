@@ -4896,6 +4896,17 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **A reed raft on the pond (v1.350.1)** - after the famous lakes board, a
+  little raft of totora reeds, like those the Uros people make on Lake
+  Titicaca, drifts slowly round the middle of the garden pond
+  (`GG.ReedRaft.at(t, calm)`: on an ellipse at 0.42 of the pond's own,
+  once every 240 s, facing the way it goes, bobbing a pixel or so; still,
+  at its mooring, for less motion). It is drawn on the water, under
+  everything that stands up (`GG.FX.drawRaft`, from `drawSea`): two
+  bundles of reeds with turned-up ends, tied with bands. The first time she
+  sees it by day, for 3 s, a note says what it is (`Save.data.seenReedRaft`).
+  What's new keeps only the names of 1.348.0 and 1.348.1 (their lines are
+  in `HISTORY.md`). Test: `tests25560/reedraft.js` (outside the repo).
 * **Baikal, Superior, Titicaca or Victoria? (v1.350)** - a famous lakes
   board, `src/game/famouslakes.js` (`GG.FamousLakes`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `famouslakes`,
