@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.354.1';
+  GG.VERSION = '1.355.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.355.0', title: 'Rubbing, syrinx, vocal sac or drumming?',
+      lines: [
+        'A new table, the animal calls board, stands north-east of the house, out on the tundra.',
+        'Each day three cards come up, like a cricket running one wing over the other, a bird singing two notes at once, a frog’s deep boink, or a woodpecker tapping 26 times a second. Say whether each sound comes from rubbing, a syrinx, a vocal sac or drumming.',
+        'Then that one comes to life in one of four windows. And there is a question about animal calls, each day.'
+      ]
+    },
     {
       v: '1.354.1', title: 'A cactus for your home',
       lines: [

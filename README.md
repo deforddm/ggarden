@@ -4896,6 +4896,25 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Rubbing, syrinx, vocal sac or drumming? (v1.355)** - an animal calls
+  board, `src/game/animalsounds.js` (`GG.AnimalSounds`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `animalsounds`, ids `lh-`), at the 282nd table slot, on the rules of all
+  14, north-east of the house at 1720,-2000 out on the tundra, about 2,640
+  px away.
+  Three cards for each of four ways animals make their calls: rubbing (a
+  cricket runs one wing over the other, stridulation; only males chirp; the
+  female hears from far off), a syrinx (where a bird's windpipe splits; two
+  notes at once; songs learnt in the nest), a vocal sac (air bounced between
+  the lungs and the pouch; males call most in the evening; the green frog's
+  boink and the spring peeper's peep) and drumming (a woodpecker's beat
+  instead of a song; metal for the loudest sound; a hairy woodpecker's 26 a
+  second). The board is four little windows, and the card's one comes to
+  life in gold (the cricket's wing lifts, notes rise from the bird, the
+  frog's pouch puffs, the woodpecker taps). Eight questions, one a day, and
+  nine facts in the notebook under Light and sound. Facts from the
+  Smithsonian, the Cornell Lab of Ornithology and the US Fish and Wildlife
+  Service. Test: `tests25740/animalsounds.js` (outside the repo).
 * **A cactus for your home (v1.354.1)** - after the drylands board, a
   Potted cactus in Decorate my home, under Things (20 sparkles, new): a
   little green cactus with two arms, ribbed and dotted with spines, in a
