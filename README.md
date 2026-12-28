@@ -4801,6 +4801,27 @@ checks something happens.
   `GG.Numerals.places`). What's new keeps only the names of 1.327.0 and
   1.327.1 (their lines are in `HISTORY.md`). Test:
   `tests24720/oldways.js` (outside the repo).
+* **Caldera, lava tube, volcanic neck or columns? (v1.333)** - a lava
+  landscapes board, `src/game/lavalands.js` (`GG.LavaLands`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `lavalands`, ids `vq-`), at the 260th table slot, on the rules of
+  all 14, north of the house at -160,-2160 on the tundra, about 2,170 px
+  away. Three cards for each: the caldera (ground falling into an
+  emptied magma chamber, more than 1 km across; Crater Lake, filled with
+  rainwater after Mount Mazama fell in about 7,700 years ago; Kilauea's
+  top sinking more than 500 m in 2018), the lava tube (lava draining from
+  under a hard crust; lavacicles, and the lava tube on the garden's own
+  Cloudtop Ridge; Kazumura Cave, 40.7 miles long and 3,614 feet deep), the
+  volcanic neck (Shiprock, Tse Bitai, the winged rock; a volcano's feeder
+  pipe left standing about 30 million years on; its six dikes) and basalt
+  columns (the Giant's Causeway's more than 40,000; a lava lake about 90 m
+  deep cracking as it cooled; Finn McCool, and Northern Ireland's only
+  World Heritage Site). The board is four windows, one for each, and the
+  card's one lights up in gold. Eight questions, one a day, and fourteen
+  facts in the notebook under Landscapes. Facts from the US Geological
+  Survey, the US National Park Service, the New Mexico Bureau of Geology
+  and Mineral Resources and the British Geological Survey. Test:
+  `tests24860/lavalands.js` (outside the repo).
 * **A ship in a bottle (v1.332.1)** - a new thing for her cottage in
   `GG.HOME_DECOR.item`: `shipbottle`, Ship in a bottle, 25 sparkles,
   standing on the floor (fw 40, fd 12, ht 24), marked `fresh` so that it

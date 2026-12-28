@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.332.1';
+  GG.VERSION = '1.333.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.333.0', title: 'Caldera, lava tube, volcanic neck or columns?',
+      lines: [
+        'A new table, the lava landscapes board, stands north of the house, out on the tundra.',
+        'Each day three cards come up, like a lake in a volcano whose top fell in, little points of rock hanging in a tunnel, a tall rock called the winged rock, or more than 40,000 pillars of rock by the sea. Say whether each is about a caldera, a lava tube, a volcanic neck or basalt columns.',
+        'Then that one lights up in gold in one of four windows.'
+      ]
+    },
     {
       v: '1.332.1', title: 'A ship in a bottle',
       lines: [
