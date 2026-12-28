@@ -2439,6 +2439,81 @@
     var ky = b + dip + 1.2;
     c.fillStyle = L.sheetD; circ(c, x, ky + 0.8, 1.6);
   };
+  /* v1.376.1: Iceland spar, after the quartz or mica board: a clear crystal
+     of calcite on a little turning stand. Iceland spar is the clear,
+     colourless kind of calcite, named after Iceland, where a lot of it was
+     found; it splits light into two rays, so whatever is seen through it
+     looks doubled (Wikipedia, Iceland spar). The crystal sits on a white
+     card over one black dot, at the middle of a stand that turns once
+     every 16 seconds, so through it there are two dots: as the crystal
+     turns, one of them stays where it is and the other goes round it
+     (Florida State University's Molecular Expressions primer on Iceland
+     spar: one image stays still while the other goes round the first).
+     The one that stays is the ordinary ray's; the one that goes round is
+     the extraordinary ray's, and it is always the same way across the
+     crystal. The plinth, the stand and its card are painted once
+     (ITEM.icespar); the crystal, the two dots and a red mark on the card's
+     rim, which shows the stand turning, are drawn live (A.iceSparLive) */
+  var ISP = { turn: 16, d: 3.6, side: 10, ang: 78, sy: 0.5, h: 5, cy: -22.4, card: 13, mark: 11.2, phi: 0.5,
+    dot: '#26262e', glass: 'rgba(226,242,252,0.5)', face: 'rgba(196,224,240,0.55)', edge: '#8fb0c6', red: '#e8584a', paper: '#fbfaf4' };
+  A.ICE_SPAR = ISP;
+  /* at time t: how far round the crystal has turned (th), where the two
+     dots are, from the middle of the card, seen from straight above, and
+     the crystal's four corners */
+  A.iceSparAt = function (t) {
+    var S = ISP, tt = Math.max(0, +t || 0), th = (tt / S.turn % 1) * TAU, a = S.ang * Math.PI / 180;
+    var ux = S.side * Math.cos(th), uy = S.side * Math.sin(th), vx = S.side * Math.cos(th + a), vy = S.side * Math.sin(th + a);
+    var p0 = { x: -(ux + vx) / 2, y: -(uy + vy) / 2 };
+    return { th: th, turn: S.turn,
+      o: { x: 0, y: 0 },
+      e: { x: S.d * Math.cos(th + S.phi), y: S.d * Math.sin(th + S.phi) },
+      mark: { x: S.mark * Math.cos(th), y: S.mark * Math.sin(th) },
+      corners: [p0, { x: p0.x + ux, y: p0.y + uy }, { x: p0.x + ux + vx, y: p0.y + uy + vy }, { x: p0.x + vx, y: p0.y + vy }] };
+  };
+  ITEM.icespar = function (c, x, y) {
+    var S = ISP, cy = y + S.cy;
+    shadow(c, x, y, 16, 3.2);
+    /* a little wooden plinth */
+    rect(c, '#8a5f36', x - 10, y - 14, 20, 14);
+    rect(c, '#a0703f', x - 10, y - 14, 3, 14);
+    rect(c, '#a0703f', x - 12, y - 16, 24, 2.5);
+    /* the round turning stand on it */
+    c.fillStyle = '#6e4a28'; ell(c, x, y - 17, 15, 7.5);
+    rect(c, '#6e4a28', x - 15, y - 22, 30, 5);
+    c.fillStyle = '#b8864e'; ell(c, x, y - 22, 15, 7.5);
+    c.fillStyle = '#d8a020'; circ(c, x + 9, y - 15.8, 1.1);
+    /* the white card on it, with one black dot under the crystal */
+    c.fillStyle = S.paper; ell(c, x, cy, S.card, S.card * S.sy);
+    nib(c, '#d8d2c0', 0.5); c.beginPath(); c.ellipse(x, cy, S.card, S.card * S.sy, 0, 0, TAU); c.stroke();
+  };
+  A.iceSparLive = function (c, x, y, t) {
+    var S = ISP, s = A.iceSparAt(t), cy = y + S.cy, h = S.h, k;
+    var P = function (q, up) { return { x: x + q.x, y: cy + q.y * S.sy - (up || 0) }; };
+    /* the red mark on the card's rim, turning with the stand */
+    var m = P(s.mark); c.fillStyle = S.red; ell(c, m.x, m.y, 1.1, 0.8);
+    /* the crystal: its sides that face us, then its top */
+    var C = s.corners, n = C.length;
+    for (k = 0; k < n; k++) {
+      var a = C[k], b = C[(k + 1) % n], nx = b.y - a.y, ny = -(b.x - a.x);
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+      if (ny <= 0) continue;
+      var a0 = P(a), b0 = P(b), a1 = P(a, h), b1 = P(b, h);
+      c.fillStyle = S.face; c.beginPath(); c.moveTo(a0.x, a0.y); c.lineTo(b0.x, b0.y); c.lineTo(b1.x, b1.y); c.lineTo(a1.x, a1.y); c.closePath(); c.fill();
+      nib(c, S.edge, 0.5); c.beginPath(); c.moveTo(a0.x, a0.y); c.lineTo(b0.x, b0.y); c.moveTo(a0.x, a0.y); c.lineTo(a1.x, a1.y); c.stroke();
+    }
+    c.fillStyle = S.glass; c.beginPath();
+    for (k = 0; k < n; k++) { var q = P(C[k], h); if (k) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y); }
+    c.closePath(); c.fill();
+    /* the two dots seen through it: one stays, the other goes round it */
+    var o = P(s.o, h), e = P(s.e, h);
+    c.fillStyle = S.dot; ell(c, o.x, o.y, 1, 0.65); ell(c, e.x, e.y, 1, 0.65);
+    nib(c, S.edge, 0.6); c.beginPath();
+    for (k = 0; k <= n; k++) { var r = P(C[k % n], h); if (k) c.lineTo(r.x, r.y); else c.moveTo(r.x, r.y); }
+    c.stroke();
+    var g0 = P(C[0], h), g1 = P(C[1], h);
+    nib(c, 'rgba(255,255,255,0.85)', 0.6); sline(c, g0.x + (g1.x - g0.x) * 0.2, g0.y + (g1.y - g0.y) * 0.2 + 0.6, g0.x + (g1.x - g0.x) * 0.6, g0.y + (g1.y - g0.y) * 0.6 + 0.6);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2500,6 +2575,7 @@
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);
+    if (id === 'icespar') A.iceSparLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

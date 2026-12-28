@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Iceland spar for your home (v1.376.1)** - after the quartz or mica
+  board, a piece of Iceland spar for the cottage, in Decorate my home under
+  Things (`icespar`, 25 sparkles, for the floor, with a New label): a clear
+  crystal of calcite on a little turning stand on a wooden plinth, over a
+  white card with one black dot. The stand turns once every 16 seconds
+  (`GG.HomeArt.iceSparAt(t)`), and through the crystal the one dot looks
+  like two: one stays where it is, the other goes round it, always the same
+  way across the crystal. A red mark on the card's rim shows the stand
+  turning. Iceland spar is the clear, colourless kind of calcite, named
+  after Iceland, where there is a lot of it, and it splits light into two
+  rays, so what is seen through it looks doubled (Wikipedia, Iceland spar);
+  as the crystal turns, one image stays still and the other goes round it
+  (Florida State University's Molecular Expressions primer on Iceland
+  spar). The plinth, the stand and its card are painted once
+  (`ITEM.icespar`); the crystal, the dots and the mark are drawn live
+  (`GG.HomeArt.iceSparLive`, from `A.drawItem` and the room's
+  `drawEntry`). What's new keeps only the names of 1.374.0 and 1.374.1
+  (their lines are in `HISTORY.md`). Test: `tests26600/icespar.js`
+  (outside the repo).
 * **Quartz, feldspar, mica or calcite? (v1.376)** - a board of four of
   the commonest minerals in rocks, `src/game/rockminerals.js`
   (`GG.RockMinerals`, on `GG.pickTable` with its usual answers and

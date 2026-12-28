@@ -253,7 +253,12 @@
       /* v1.374.1: after the hiccup or yawn board, model lungs, a clear bottle
          whose rubber sheet is pulled down, so air comes in and fills two
          balloons, 15 times a minute (drawn live: GG.HomeArt.lungModelLive) */
-      { id: 'lungmodel', name: 'Model lungs', price: 25, fw: 34, fd: 14, ht: 50, fresh: 1 }
+      { id: 'lungmodel', name: 'Model lungs', price: 25, fw: 34, fd: 14, ht: 50, fresh: 1 },
+      /* v1.376.1: after the quartz or mica board, a clear crystal of
+         calcite on a turning stand: through it one dot looks like two, and
+         as it turns one stays and the other goes round it (drawn live:
+         GG.HomeArt.iceSparLive) */
+      { id: 'icespar', name: 'Iceland spar', price: 25, fw: 34, fd: 14, ht: 32, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

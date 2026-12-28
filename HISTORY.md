@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.374 brought, as the game's What's new card said it at the time. From 1.374 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.375 brought, as the game's What's new card said it at the time. From 1.375 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.374.1: Model lungs for your home
+
+- In Decorate my home, under Things, there are model lungs: a clear bottle with two balloons inside it on a forked tube, and a rubber sheet across its bottom.
+- The bottle is your ribcage, the balloons are your lungs and the sheet is your diaphragm. When the sheet is pulled down there is more room inside, so air comes in and the balloons fill. When it goes back up, the air goes out again.
+- It breathes 15 times a minute, inside the 12 to 20 breaths a minute a grown-up takes at rest.
+
+## 1.374.0: Hiccup, yawn, shiver or goosebumps?
+
+- A new table, the hiccup or yawn board, stands east of the house, in the rainforest.
+- Each day three cards come up, like a snap that makes a little sound, a dog catching one from its owner or a cat fluffing up its fur. Say which of four things your body does all by itself it is about.
+- Then that one comes to life in one of four windows, from a muscle jumping under the lungs to hairs standing up on the skin. And there is a question about what your body does by itself, each day.
 
 ## 1.373.1: Antlers to wear
 
