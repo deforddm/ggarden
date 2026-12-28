@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.373.0';
+  GG.VERSION = '1.373.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.373.1', title: 'Antlers to wear',
+      lines: [
+        'In My character, there are antlers to wear now, on a band in any colour you like.',
+        'They are like a reindeer’s, and in reindeer both the males and the females grow antlers.'
+      ]
+    },
     {
       v: '1.373.0', title: 'Antler, horn, ossicone or pronghorn?',
       lines: [
@@ -55,23 +62,10 @@
         'Each day three cards come up, like squares on a triangle’s sides, a great work in thirteen books or notes on a computing engine. Say which of four people whose ideas shaped mathematics it is about.',
         'Then that one’s work comes to life in one of four windows, from a compass drawing a circle to the digits we write today. And there is a question about the maths makers, each day.'
       ]
-    },
-    {
-      v: '1.371.1', title: 'A blinking light kit for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a blinking light kit: a little circuit board with a battery, a resistor, a capacitor and a red LED.',
-        'The capacitor slowly fills with charge through the resistor, fast at first and then more slowly, and when it is nearly full the LED flashes and it starts again.'
-      ]
-    },
-    {
-      v: '1.371.0', title: 'Resistor, capacitor, diode or transistor?',
-      lines: [
-        'A new table, the circuit parts board, stands west of the house, in the desert.',
-        'Each day three cards come up, like coloured stripes, a camera’s flash or a chip that holds billions. Say which of four little parts inside electronics it is.',
-        'Then that one comes to life in one of four windows, from a capacitor storing up a flash to a transistor switching a lamp on and off. And there is a question about the circuit parts, each day.'
-      ]
     }
   ].concat([
+    '1.371.1 A blinking light kit for your home',
+    '1.371.0 Resistor, capacitor, diode or transistor?',
     '1.370.1 A tide clock for your home',
     '1.370.0 Delta, estuary, fjord or lagoon?',
     '1.369.1 A balance scale for your home',

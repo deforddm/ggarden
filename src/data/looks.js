@@ -159,6 +159,7 @@
       { id: 'bow', name: 'Bow' },
       { id: 'headband', name: 'Headband' },
       { id: 'catears', name: 'Cat ears' },
+      { id: 'antlers', name: 'Antlers' },
       { id: 'cap', name: 'Cap' },
       { id: 'sunhat', name: 'Sun hat' },
       { id: 'glasses', name: 'Glasses' },

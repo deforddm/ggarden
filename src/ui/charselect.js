@@ -314,8 +314,9 @@
         img = PA.renderTo(lk, 'down', S, { headOnly: true });
       } else if (tl.kind === 'acc') {
         /* the whole top half, so a neckerchief shows too (v1.351.1: and
-           a little more above for cat ears, so their tips show) */
-        span = tl.value === 'catears' ? 36 : 34; cx = 0; cy = tl.value === 'catears' ? -27.5 : -26.5;
+           a little more above for cat ears, so their tips show; v1.373.1:
+           and more again for antlers) */
+        span = tl.value === 'antlers' ? 40 : tl.value === 'catears' ? 36 : 34; cx = 0; cy = tl.value === 'antlers' ? -30 : tl.value === 'catears' ? -27.5 : -26.5;
         S = H / span;
         img = PA.renderTo(lk, 'down', S, {});
       } else {

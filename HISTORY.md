@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.371 brought, as the game's What's new card said it at the time. From 1.371 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.372 brought, as the game's What's new card said it at the time. From 1.372 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.371.1: A blinking light kit for your home
+
+- In Decorate my home, under Things, there is a blinking light kit: a little circuit board with a battery, a resistor, a capacitor and a red LED.
+- The capacitor slowly fills with charge through the resistor, fast at first and then more slowly, and when it is nearly full the LED flashes and it starts again.
+
+## 1.371.0: Resistor, capacitor, diode or transistor?
+
+- A new table, the circuit parts board, stands west of the house, in the desert.
+- Each day three cards come up, like coloured stripes, a camera’s flash or a chip that holds billions. Say which of four little parts inside electronics it is.
+- Then that one comes to life in one of four windows, from a capacitor storing up a flash to a transistor switching a lamp on and off. And there is a question about the circuit parts, each day.
 
 ## 1.370.1: A tide clock for your home
 

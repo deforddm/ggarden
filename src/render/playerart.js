@@ -48,6 +48,8 @@
     return hex(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t);
   }
   function lum(h) { var x = rgb(h); return (x[0] * 0.3 + x[1] * 0.59 + x[2] * 0.11) / 255; }
+  /* v1.373.1: an antler's own brown, and its edge */
+  var ANTLER = '#b88a5a', ANTLER_D = '#6a4a2a';
   function dark(h, k) { return mix(h, '#2e1838', k == null ? 0.24 : k); }
   function light(h, k) { return mix(h, '#ffffff', k == null ? 0.38 : k); }
 
@@ -1098,6 +1100,29 @@
       if (side) { ear(-2.4, -36.2, -0.8, 2.8, 7.4, false, R.accD); ear(2.6, -37.4, 0.6, 3.0, 8, true); }
       else if (up) { ear(-6.2, -35.4, -1.4, 3.1, 8.2, false); ear(6.2, -35.4, 1.4, 3.1, 8.2, false); }
       else { ear(-6.0, -35.6, -1.4, 3.1, 8.2, true); ear(6.0, -35.6, 1.4, 3.1, 8.2, true); }
+    } else if (a === 'antlers') {
+      /* v1.373.1: antlers on a band, after the headgear board, like a
+         reindeer's (in reindeer both the males and the females grow
+         antlers): the band in the accessory's colour and two branching
+         antlers in an antler's own brown, seen from the front, the side
+         (the far one in a darker brown) or behind */
+      var antler = function (x, yb, d, col, dk) {
+        var k = 1, p = [x, yb, x + d * 1.6 * k, yb - 4 * k, x + d * 2.8 * k, yb - 8.5 * k, x + d * 2.0 * k, yb - 12 * k];
+        var path = function () { c.beginPath(); c.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.moveTo(p[2], p[3]); c.lineTo(x - d * 1.0 * k, yb - 7 * k); c.moveTo(p[4], p[5]); c.lineTo(x + d * 5.6 * k, yb - 10.4 * k); };
+        path(); nib(c, dk, 2.3); c.stroke();
+        path(); nib(c, col, 1.4); c.stroke();
+      };
+      c.save();
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath();
+      if (side) { c.moveTo(-2.2, -28.4); c.quadraticCurveTo(-1.4, -38.6, 5.2, -37.4); }
+      else if (up) c.ellipse(0, -29.4, 10.2, 8.6, 0, Math.PI * 1.04, Math.PI * 1.96);
+      else c.ellipse(0, -29.2, 9.8, 7.6, 0, Math.PI * 1.02, Math.PI * 1.98);
+      nib(c, R.accD, 2.4); c.stroke();
+      nib(c, R.acc, 1.6); c.stroke();
+      if (side) { antler(-2.0, -35.8, -1, '#8a6440', '#5a3e24'); antler(2.4, -37.2, -1, ANTLER, ANTLER_D); }
+      else { antler(-5.4, -35.4, -1, ANTLER, ANTLER_D); antler(5.4, -35.4, 1, ANTLER, ANTLER_D); }
+      c.restore();
     } else if (a === 'cap') {
       if (o.noHat) return;
       var capC = R.acc, capD = R.accD;

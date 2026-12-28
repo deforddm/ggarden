@@ -4921,6 +4921,19 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Antlers to wear (v1.373.1)** - after the headgear board, a new
+  accessory in My character, Antlers (`antlers` in `GG.LOOKS.ACCS`, after
+  Cat ears): a band over the head, like the headband's, in the
+  accessory's colour, with two branching antlers in an antler's own brown
+  (`ANTLER`, `ANTLER_D`), drawn from the front, the side (the far one in
+  a darker brown) and behind by `drawAcc` in `src/render/playerart.js`.
+  They are like a reindeer's: in reindeer both the males and the females
+  grow antlers (the American Museum of Natural History). The antlers
+  reach up to about 48 px above the feet at scale 1, inside the sprite's
+  box, and their tile in My character shows a little more above the head
+  (`src/ui/charselect.js`). Surprise me can pick them too. What's new
+  keeps only the names of 1.371.0 and 1.371.1 (their lines are in
+  `HISTORY.md`). Test: `tests26480/antlers.js` (outside the repo).
 * **Antler, horn, ossicone or pronghorn? (v1.373)** - a headgear board,
   `src/game/headgear.js` (`GG.HeadGear`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `headgear`, ids `ub-`),
