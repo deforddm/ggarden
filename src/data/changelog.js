@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.381.0';
+  GG.VERSION = '1.381.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.381.1', title: 'A cyanometer for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a cyanometer for your wall: a round card with a ring of sixteen blue squares, from almost white to the darkest blue, and a needle in the middle.',
+        'The needle points to the square that matches the sky outside. On a clear day it points to a deep blue at midday and to paler blues in the morning and evening. When it rains or snows it points to almost white, and at night it rests at the top.',
+        'More than 200 years ago, the Swiss scientist de Saussure made cyanometers to measure how blue the sky is. His had 53 shades, from 0 for white to 52 for black, and he held it up to the sky to find the closest one.',
+        'High in the mountains near Mont Blanc, the sky was a deeper blue than down in Geneva, as there was less haze between him and the sky.'
+      ]
+    },
     {
       v: '1.381.0', title: 'Blue sky, sunset, white cloud or grey cloud?',
       lines: [
@@ -56,24 +65,10 @@
         'Each day three cards come up, like something that climbs higher than most planes fly, something that spends nearly all its time listening or something that goes round the Earth from pole to pole. Say which of four ways people watch the weather it is about.',
         'Then that one comes to life in one of four windows, from a balloon rising to a buoy on the waves. And there is a question about watching the weather, each day.'
       ]
-    },
-    {
-      v: '1.379.1', title: 'A Galileo thermometer for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a Galileo thermometer: a tall glass tube of clear liquid with five coloured glass bulbs in it, each with a little gold tag for a temperature, from 18 to 26 degrees Celsius.',
-        'As your cottage warms up, the liquid gets lighter for its size and the bulbs sink one by one; as it cools, they float up again. The lowest bulb still floating at the top shows about how warm it is.',
-        'It is named after Galileo, who found out the idea it works on, though it was made by a group of scientists in Florence. Your cottage is coolest early in the morning and warmest late in the afternoon.'
-      ]
-    },
-    {
-      v: '1.379.0', title: 'Archimedes, Galileo, Newton or Hooke?',
-      lines: [
-        'A new table, the force finders board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up, like someone who rolled balls down ramps, someone born on Christmas Day or someone who named the tiny boxes in cork cells. Say which of four people who found out how things move, float, fall and stretch it is about.',
-        'Then that one comes to life in one of four windows, from a screw lifting water to a spring stretching. And there is a question about the force finders, each day.'
-      ]
     }
   ].concat([
+    '1.379.1 A Galileo thermometer for your home',
+    '1.379.0 Archimedes, Galileo, Newton or Hooke?',
     '1.378.1 A rock tumbler for your home',
     '1.378.0 Hematite, bauxite, malachite or cassiterite?',
     '1.377.1 A Newton’s cradle for your home',

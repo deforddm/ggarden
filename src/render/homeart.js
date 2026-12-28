@@ -2783,6 +2783,84 @@
     c.fillStyle = S.home; circ(c, x, cy, 1.2);
     c.fillStyle = (T.rain || T.snow) ? '#7af09a' : '#2a5a3a'; circ(c, x - R - 1.5, cy + R + 1.5, 0.9);
   };
+  /* v1.381.1: a cyanometer for the wall, after the sky or sunset board: a
+     round card with a ring of sixteen blue squares, from nearly white at
+     the top round to the darkest blue, and a needle in the middle that
+     points to the square that matches the sky outside (Wikipedia on the
+     cyanometer: Horace de Saussure's had 53 shades of Prussian blue, from
+     0 for white to 52 for black; it was held up to the sky to find the
+     closest colour, and his readings were highest about noon and lower in
+     the early morning and evening; wet haze makes the sky paler). In the
+     garden the needle points to a deep blue at midday on a clear day, to
+     paler squares in the morning and evening, to almost white when it
+     rains or snows, and rests at the top at night. The card, its wooden
+     rim and the squares are painted once (ITEM.cyanometer); the needle and
+     the glow round the matched square are drawn live (A.cyanometerLive),
+     from GG.Time */
+  var CYN = { cy: -22, r: 17, n: 16, rs: 12, side: 4.2, wood: '#b0804c', woodD: '#8a5f36', card: '#f4efe2', mid: '#fbf8f0',
+    needle: '#3a2a1a', pin: '#d8b04a', speed: 3, cur: null, lastT: null,
+    stops: [[0, [246, 249, 252]], [3, [200, 222, 242]], [6, [138, 182, 228]], [9, [70, 130, 202]], [12, [28, 76, 150]], [15, [10, 24, 60]]] };
+  A.CYANOMETER = CYN;
+  /* the colour of square k, 0 nearly white to 15 the darkest blue */
+  A.cyanShade = function (k) {
+    var S = CYN.stops, i, a, b, u;
+    k = Math.max(0, Math.min(15, k));
+    for (i = 0; i < S.length - 1; i++) if (k <= S[i + 1][0]) break;
+    a = S[i]; b = S[i + 1]; u = (k - a[0]) / (b[0] - a[0]);
+    return 'rgb(' + Math.round(a[1][0] + (b[1][0] - a[1][0]) * u) + ',' + Math.round(a[1][1] + (b[1][1] - a[1][1]) * u) + ',' + Math.round(a[1][2] + (b[1][2] - a[1][2]) * u) + ')';
+  };
+  /* the square the sky matches at garden time mins (0-1440): from 2 at
+     sunrise up to 11 at midday on a clear day, 1 when it rains or snows,
+     and 0 at night (it rests at the top); sun is how high the Sun is, 0-1 */
+  A.cyanometerAt = function (mins, wet) {
+    var h = ((+mins || 0) % 1440 + 1440) % 1440 / 60, night = h < 5.5 || h > 19.5;
+    var sun = night ? 0 : Math.max(0, Math.sin(Math.PI * (h - 5.5) / 14));
+    var sq = night ? 0 : wet ? 1 : 2 + 9 * Math.pow(sun, 0.8);
+    return { sq: sq, sun: sun, night: night, wet: !!wet && !night };
+  };
+  ITEM.cyanometer = function (c, x, y) {
+    var S = CYN, cy = y + S.cy, R = S.r, k;
+    c.fillStyle = 'rgba(0,0,0,0.12)'; circ(c, x + 1, cy + 2, R + 0.5);
+    /* the nail and the cord it hangs by */
+    nib(c, '#7a6a58', 0.8);
+    pen(c, x - 6, cy - R + 3); c.lineTo(x, cy - R - 4); c.lineTo(x + 6, cy - R + 3); c.stroke();
+    c.fillStyle = '#8a8a90'; circ(c, x, cy - R - 4, 1.2);
+    c.fillStyle = S.wood; circ(c, x, cy, R);
+    c.fillStyle = S.woodD; pen(c, x + R, cy); c.arc(x, cy, R, 0, Math.PI); c.arc(x, cy, R - 1.5, Math.PI, 0, true); shut(c);
+    c.fillStyle = S.card; circ(c, x, cy, R - 1.8);
+    /* the ring of blue squares, 0 at the top, going round clockwise */
+    for (k = 0; k < S.n; k++) {
+      var a = k / S.n * TAU, px = x + Math.sin(a) * S.rs, py = cy - Math.cos(a) * S.rs;
+      c.save(); c.translate(px, py); c.rotate(a);
+      c.fillStyle = A.cyanShade(k); c.fillRect(-S.side / 2, -S.side / 2, S.side, S.side);
+      c.strokeStyle = 'rgba(60,60,80,0.35)'; c.lineWidth = 0.5; c.strokeRect(-S.side / 2, -S.side / 2, S.side, S.side);
+      c.restore();
+    }
+    c.fillStyle = S.mid; circ(c, x, cy, 6.6);
+    nib(c, 'rgba(120,100,70,0.45)', 0.6); pen(c, x + 6.6, cy); c.arc(x, cy, 6.6, 0, TAU); c.stroke();
+  };
+  A.cyanometerLive = function (c, x, y, t) {
+    var S = CYN, T = GG.Time || {}, tt = +t || 0, r = A.cyanometerAt(T.minutes, !!(T.rain || T.snow)), cy = y + S.cy;
+    /* the needle swings round to a new square rather than jumping */
+    var dt = S.lastT == null ? -1 : tt - S.lastT;
+    if (S.cur == null || !(dt >= 0 && dt < 0.5)) S.cur = r.sq;
+    else S.cur += Math.max(-S.speed * dt, Math.min(S.speed * dt, r.sq - S.cur));
+    S.lastT = tt;
+    var k = Math.round(S.cur) % S.n, a = k / S.n * TAU, px = x + Math.sin(a) * S.rs, py = cy - Math.cos(a) * S.rs;
+    /* a soft glow round the square it points to (none at night, when it only rests) */
+    if (!r.night) {
+      c.save(); c.translate(px, py); c.rotate(a);
+      c.strokeStyle = 'rgba(255,236,150,' + (0.55 + 0.35 * Math.sin(tt * 3)).toFixed(3) + ')'; c.lineWidth = 1.1;
+      c.strokeRect(-S.side / 2 - 0.9, -S.side / 2 - 0.9, S.side + 1.8, S.side + 1.8);
+      c.restore();
+    }
+    var na = S.cur / S.n * TAU + 0.035 * Math.sin(tt * 1.7), L = 8.6, ex = x + Math.sin(na) * L, ey = cy - Math.cos(na) * L;
+    nib(c, S.needle, 1.2); c.lineCap = 'round';
+    sline(c, x - Math.sin(na) * 2.5, cy + Math.cos(na) * 2.5, ex, ey);
+    c.fillStyle = S.needle; pen(c, ex + Math.sin(na) * 1.6, ey - Math.cos(na) * 1.6);
+    c.lineTo(ex + Math.cos(na) * 1.3, ey + Math.sin(na) * 1.3); c.lineTo(ex - Math.cos(na) * 1.3, ey - Math.sin(na) * 1.3); shut(c);
+    c.fillStyle = S.pin; circ(c, x, cy, 1.3);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -2842,6 +2920,7 @@
     if (id === 'balancescale') A.balanceScaleLive(c, x, y, t || 0);
     if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
     if (id === 'rainradar' && !still) A.rainRadarLive(c, x, y, t || 0);
+    if (id === 'cyanometer' && !still) A.cyanometerLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

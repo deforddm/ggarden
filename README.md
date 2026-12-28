@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A cyanometer for your home (v1.381.1)** - after the sky or sunset
+  board, a cyanometer for the cottage wall, in Decorate my home under
+  Things (`cyanometer`, 25 sparkles, for the wall, with a New label): a
+  round card in a wooden rim, hanging from a nail, with a ring of sixteen
+  blue squares, from almost white at the top round to the darkest blue,
+  and a needle in the middle that points to the square matching the
+  garden's sky (`GG.HomeArt.cyanometerAt(minutes, wet)`): from square 2 at
+  sunrise up to 11 at midday on a clear day, following how high the Sun
+  is, 1 when it rains or snows (`GG.Time.rain`, `GG.Time.snow`), and 0 at
+  night, when it rests at the top. The needle swings round to a new square
+  rather than jumping, and the square it points to glows softly. From
+  Wikipedia on the cyanometer (Horace de Saussure's had 53 shades of
+  Prussian blue, from 0 for white to 52 for black, held up to the sky to
+  find the closest colour; his readings were highest about noon, lower in
+  the early morning and evening, and higher near Mont Blanc than at Geneva
+  or Chamonix, with less haze in the line of sight). The card, the rim and
+  the squares are painted once (`ITEM.cyanometer`); the needle and the
+  glow are drawn live (`GG.HomeArt.cyanometerLive`, from `A.drawItem` and
+  the room's `drawWallLive`). What's new keeps only the names of 1.379.0
+  and 1.379.1 (their lines are in `HISTORY.md`). Test:
+  `tests26800/cyanometer.js` (outside the repo).
+
 * **Blue sky, sunset, white cloud or grey cloud? (v1.381)** - a sky or
   sunset board, four colours the sky shows and why,
   `src/game/skycolours.js` (`GG.SkyColours`, on `GG.pickTable` with its

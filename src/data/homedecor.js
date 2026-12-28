@@ -276,7 +276,12 @@
          for the wall, its beam going round and round, and the garden's rain
          or snow drifting across it in colours for how heavy it is (drawn
          live: GG.HomeArt.rainRadarLive) */
-      { id: 'rainradar', name: 'Rain radar screen', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 }
+      { id: 'rainradar', name: 'Rain radar screen', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 },
+      /* v1.381.1: after the sky or sunset board, a cyanometer for the wall,
+         a ring of blue squares from white to the darkest blue, its needle
+         pointing to the one that matches the garden's sky (drawn live:
+         GG.HomeArt.cyanometerLive) */
+      { id: 'cyanometer', name: 'Cyanometer', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
