@@ -4896,6 +4896,24 @@ checks something happens.
   facts in the notebook under Kinds of animal. Facts from NOAA Fisheries
   and the Alaska Department of Fish and Game, with nothing about what any
   of them catch. Test: `tests25020/pinnipeds.js` (outside the repo).
+* **Black, green, pink or white sand? (v1.339)** - a sand colours board,
+  `src/game/sands.js` (`GG.Sands`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `sands`, ids `yq-`), at
+  the 266th table slot, on the rules of all 14, south-west of the house at
+  -2080,920 in the mountains, about 2,270 px away. Three cards for
+  each: black sand (hot lava that cools fast in the sea and shatters; a
+  beach in Hawaii Volcanoes National Park on some of the newest land on
+  Earth; magnetite, which a magnet pulls), green sand (shiny olivine; the
+  famous beach near South Point below an old cone of Mauna Loa; dense
+  grains that the waves leave behind), pink sand (the tiny red foram
+  Homotrema rubrum under coral ledges; Bermuda's beaches; forams mostly
+  under 1 mm) and white sand (tough quartz; Gulf Islands National
+  Seashore; the gypsum dunes of White Sands, which would dissolve in
+  water). The board is four windows, each a little beach of that sand, and
+  the card's one lights up in gold as its waves roll in. Eight questions,
+  one a day, and thirteen facts in the notebook under Rocks and the Earth.
+  Facts from the National Park Service, the USGS and the Bermuda Institute
+  of Ocean Sciences. Test: `tests25100/sands.js` (outside the repo).
 * **A smaller copy in Claude (v1.338.1)** - the copy of the garden that
   opens in Claude had passed 6 MB, nearly all of it the one big script.
   `tests/pack.js` (`node tests/pack.js [dist/artifact.html] out`) now packs

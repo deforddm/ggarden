@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.338.1';
+  GG.VERSION = '1.339.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.339.0', title: 'Black, green, pink or white sand?',
+      lines: [
+        'A new table, the sand colours board, stands south-west of the house, up in the mountains.',
+        'Each day three cards come up, like lava meeting the sea, a beach near South Point in Hawaii, the beaches of Bermuda, or dunes that would dissolve in water. Say whether each is about black, green, pink or white sand.',
+        'Then that one lights up in gold in one of four windows, and its waves roll in.'
+      ]
+    },
     {
       v: '1.338.1', title: 'A smaller copy in Claude',
       lines: [
