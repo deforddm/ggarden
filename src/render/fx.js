@@ -50,6 +50,15 @@
      born from early January to mid-February, in the lagoons and bays of
      Mexico, and the garden's winter is December to February. */
   var WHALE_FIRST = 12, WHALE_EVERY = 75, WHALE_LIFE = 16, WHALE_SPEED = 9, WHALE_OUT = 90;
+  /* v1.337.1: by day, in spring, summer and autumn (the winter sea is the
+     grey whales'), where she can see the open sea, a harbour seal now and
+     then pokes its head up out of the water, looks about, blinks, and
+     slips under again: the first after SEAL_FIRST seconds of looking at
+     the sea, then one every SEAL_EVERY seconds, each up for SEAL_LIFE
+     seconds. The first
+     time, a note says what she is looking at (NOAA Fisheries: true seals
+     have holes for ears, but no ear flaps). */
+  var SEAL_FIRST = 8, SEAL_EVERY = 45, SEAL_LIFE = 7;
 
   var PETAL_COLS = ['#ffc6da', '#ffb3cf', '#ffe1ec', '#fff0f5'];
   var GARDEN_COLS = ['#ffb3cf', '#ffe38a', '#c9b5ff', '#ffffff'];
@@ -99,6 +108,9 @@
     sync: 0,           // 0 to 1: how far the fireflies flash all together
     seaT: 0,           // v1.320.1: time spent looking at the open sea, in winter, by day
     whale: null,       // the grey whale passing now: { x, y, dir, life }
+    sealT: 0,          // v1.337.1: time spent looking at the open sea, by day
+    seal: null,        // the seal looking about now: { x, y, life, look }
+    seals: 0,          // how many have come up this visit
     whales: 0,         // how many have passed this visit
     _seaCheck: 0, _seaSeen: false,
     count: function () { return live; },
@@ -119,7 +131,8 @@
     seaUpdate: function (dt, cam, vw, vh) {
       var winter = !!(GG.Snow && GG.Snow.season()), day = !GG.Time.isDark();
       this._seaCheck -= dt;
-      if (this._seaCheck <= 0) { this._seaCheck = 0.5; this._spot = winter && day ? this.seaSpot(cam, vw, vh) : null; }
+      if (this._seaCheck <= 0) { this._seaCheck = 0.5; this._spot = day ? this.seaSpot(cam, vw, vh) : null; }
+      this.sealUpdate(dt, winter);
       var wh = this.whale;
       if (wh) {
         wh.life += dt; wh.x += wh.dir * WHALE_SPEED * dt;
@@ -130,7 +143,7 @@
         if (wh.life >= WHALE_LIFE) this.whale = null;
         return;
       }
-      if (!this._spot) return;
+      if (!this._spot || !winter) return;
       this.seaT += dt;
       var due = this.whales === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenGreyWhale) ? WHALE_FIRST : WHALE_EVERY;
       if (this.seaT < due) return;
@@ -141,8 +154,69 @@
       this.whale = { x: sx, y: sy, dir: dir, life: 0, told: false };
       this.seaT = 0; this.whales++;
     },
+    /* v1.337.1: the seal: up, a look about, and down again */
+    sealUpdate: function (dt, winter) {
+      var sl = this.seal;
+      if (sl) {
+        sl.life += dt;
+        if (sl.life >= 1 && !sl.told && GG.Save && GG.Save.data && !GG.Save.data.seenSeal && GG.UI && GG.UI.toast) {
+          sl.told = true; GG.Save.data.seenSeal = true; GG.Save.save();
+          GG.UI.toast('A harbour seal has popped its head up to look about. True seals have holes for ears, but no ear flaps.', 5200);
+        }
+        if (sl.life >= SEAL_LIFE) this.seal = null;
+        return;
+      }
+      if (!this._spot || this.whale || winter) return;
+      this.sealT += dt;
+      var due = this.seals === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenSeal) ? SEAL_FIRST : SEAL_EVERY;
+      if (this.sealT < due) return;
+      /* a little to one side of the middle of the sea in view, if that is sea too */
+      var K = GG.World.KIND, sx = this._spot[0] + (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 80), sy = this._spot[1];
+      if (GG.World.waterKind(sx, sy) !== K.SEA) sx = this._spot[0];
+      this.seal = { x: sx, y: sy, life: 0, look: Math.random() < 0.5 ? -1 : 1, told: false };
+      this.sealT = 0; this.seals++;
+    },
+    drawSeal: function (c, cam) {
+      var sl = this.seal;
+      if (!sl) return;
+      var L = sl.life, x = sl.x - cam.x, y = sl.y - cam.y, S = 1.5, i;
+      var up = Math.min(1, L / 0.7) * Math.min(1, Math.max(0, (SEAL_LIFE - L) / 0.8));
+      /* it looks one way, then the other, now and then blinking */
+      var turn = Math.sin(L * 1.3) * sl.look, blink = (L % 2.4) > 2.25 ? 0.2 : 1;
+      c.save();
+      var ring = (L * 0.8) % 1;
+      c.strokeStyle = 'rgba(255,255,255,' + (0.4 * (1 - ring)).toFixed(3) + ')'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(x, y + 2, (12 + ring * 16) * S, (3 + ring * 4) * S, 0, 0, TAU); c.stroke();
+      if (up > 0.02) {
+        var h = 15 * S * up;
+        c.beginPath(); c.rect(x - 20 * S, y - 30 * S, 40 * S, 30 * S + 1); c.clip();
+        c.fillStyle = '#7d848c';
+        c.beginPath(); c.ellipse(x, y + 4 * S - h, 10 * S, 11 * S, 0, 0, TAU); c.fill();
+        c.fillRect(x - 10 * S, y + 4 * S - h, 20 * S, h);
+        c.fillStyle = '#5e646c';
+        for (i = 0; i < 5; i++) { c.beginPath(); c.arc(x - 6 * S + ((i * 37) % 12) * S, y + 6 * S - h + ((i * 23) % 9) * S, 1.1 * S, 0, TAU); c.fill(); }
+        /* its face: big dark eyes, a nose and whiskers, turned a little as it looks */
+        var fx = x + turn * 3 * S, fy = y + 2 * S - h;
+        c.fillStyle = '#1e2228';
+        c.beginPath(); c.ellipse(fx - 4 * S, fy - 2 * S, 2.2 * S, 2.4 * S * blink, 0, 0, TAU); c.fill();
+        c.beginPath(); c.ellipse(fx + 4 * S, fy - 2 * S, 2.2 * S, 2.4 * S * blink, 0, 0, TAU); c.fill();
+        c.fillStyle = '#9aa0a8'; c.beginPath(); c.ellipse(fx, fy + 4 * S, 5 * S, 3.4 * S, 0, 0, TAU); c.fill();
+        c.fillStyle = '#1e2228'; c.beginPath(); c.arc(fx - 1.4 * S, fy + 3 * S, 0.8 * S, 0, TAU); c.fill(); c.beginPath(); c.arc(fx + 1.4 * S, fy + 3 * S, 0.8 * S, 0, TAU); c.fill();
+        c.strokeStyle = 'rgba(240,240,240,0.8)'; c.lineWidth = 1;
+        for (i = 0; i < 3; i++) {
+          c.beginPath(); c.moveTo(fx - 4 * S, fy + (4 + i) * S); c.lineTo(fx - 11 * S, fy + (3 + i * 2) * S); c.stroke();
+          c.beginPath(); c.moveTo(fx + 4 * S, fy + (4 + i) * S); c.lineTo(fx + 11 * S, fy + (3 + i * 2) * S); c.stroke();
+        }
+      }
+      c.restore();
+      c.save();
+      c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(x - 14 * S, y + 1); c.quadraticCurveTo(x, y + 4, x + 14 * S, y + 1); c.stroke();
+      c.restore();
+    },
     /* drawn over the water and under everything that stands up */
     drawSea: function (c, cam, t) {
+      this.drawSeal(c, cam);
       var wh = this.whale;
       if (!wh) return;
       var L = wh.life, x = wh.x - cam.x, y = wh.y - cam.y, d = wh.dir, S = 1.6, i;
@@ -478,6 +552,7 @@
       for (var i = 0; i < MAX; i++) pool[i].on = false;
       live = 0; this.lastT = -1; this.sync = 0;
       this.whale = null; this.seaT = 0; this._spot = null; this._seaCheck = 0;
+      this.seal = null; this.sealT = 0;
     }
   };
 })(window.GG = window.GG || {});

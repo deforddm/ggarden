@@ -4867,6 +4867,18 @@ checks something happens.
   questions, one a day, and fourteen facts in the notebook under Your body.
   Facts from the Society for Endocrinology's You and Your Hormones, with
   nothing about illness. Test: `tests24980/glands.js` (outside the repo).
+* **A seal at sea (v1.337.1)** - after the seals board, by day in
+  spring, summer and autumn (the winter sea is the grey whales'), where she can see the open sea (`GG.FX.seaSpot`, which now
+  looks all year round, by day; the grey whale still comes only in
+  winter), a harbour seal now and then pokes its head up out of the water,
+  looks one way and the other, blinks, and slips under again
+  (`GG.FX.sealUpdate`, `GG.FX.drawSeal`): the first after 8 seconds of
+  looking at the sea, then one every 45 seconds, each up for 7 seconds.
+  The first time, a note says it is a
+  harbour seal, and that true seals have holes for ears, but no ear flaps
+  (`Save.data.seenSeal`). What's new keeps only the names of 1.335.0 and
+  1.335.1 (their lines are in `HISTORY.md`). Test: `tests25040/seal.js`
+  (outside the repo).
 * **True seal, sea lion, fur seal or walrus? (v1.337)** - a seals board,
   `src/game/pinnipeds.js` (`GG.Pinnipeds`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `pinnipeds`, ids

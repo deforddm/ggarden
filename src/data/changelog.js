@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.337.0';
+  GG.VERSION = '1.337.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.337.1', title: 'A seal at sea',
+      lines: [
+        'Stand on the beach by day, in spring, summer or autumn, and look out to sea: now and then a harbour seal pokes its head up out of the water.',
+        'It looks one way and then the other, blinks, and slips under again. The first time, a note says what it is.'
+      ]
+    },
     {
       v: '1.337.0', title: 'True seal, sea lion, fur seal or walrus?',
       lines: [
@@ -56,23 +63,10 @@
         'Glands make hormones, your body’s chemical messengers. Each day three cards come up, like a gland the size of a pea, one shaped like a butterfly, two that sit on your kidneys, or one that is busiest in the dark. Say whether each is about the pituitary, the thyroid, the adrenal glands or the pineal gland.',
         'Then that one lights up in gold in one of four windows.'
       ]
-    },
-    {
-      v: '1.335.1', title: 'Your walks, counted in paces',
-      lines: [
-        'Your garden now counts your steps as you walk about. Two steps make one pace.',
-        'Your garden in numbers, in your notebook, says how many paces you have walked, and how many Roman miles of a thousand paces they make.'
-      ]
-    },
-    {
-      v: '1.335.0', title: 'Cubit, hand, foot or pace?',
-      lines: [
-        'A new table, the body measures board, stands north of the house, out on the tundra.',
-        'Each day three cards come up, like a pharaoh’s arm, a Shire horse 19 of them tall, a measure exactly 0.3048 metres long, or a thousand of them that gave us the word mile. Say whether each is about a cubit, a hand, a foot or a pace.',
-        'Then that one lights up in gold in one of four windows.'
-      ]
     }
   ].concat([
+    '1.335.1 Your walks, counted in paces',
+    '1.335.0 Cubit, hand, foot or pace?',
     '1.334.1 A weather house for your home',
     '1.334.0 Hottest, coldest, wettest or windiest?',
     '1.333.1 A lava lamp for your home',

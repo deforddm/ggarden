@@ -1,6 +1,17 @@
 # Guin's Garden: the history
 
-What each version before 1.335 brought, as the game's What's new card said it at the time. From 1.335 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.336 brought, as the game's What's new card said it at the time. From 1.336 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.335.1: Your walks, counted in paces
+
+- Your garden now counts your steps as you walk about. Two steps make one pace.
+- Your garden in numbers, in your notebook, says how many paces you have walked, and how many Roman miles of a thousand paces they make.
+
+## 1.335.0: Cubit, hand, foot or pace?
+
+- A new table, the body measures board, stands north of the house, out on the tundra.
+- Each day three cards come up, like a pharaoh’s arm, a Shire horse 19 of them tall, a measure exactly 0.3048 metres long, or a thousand of them that gave us the word mile. Say whether each is about a cubit, a hand, a foot or a pace.
+- Then that one lights up in gold in one of four windows.
 
 ## 1.334.1: A weather house for your home
 
