@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Hadean, Archaean, Proterozoic or Phanerozoic? (v1.364)** - a deep
+  time board, `src/game/eartheons.js` (`GG.EarthEons`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `eartheons`, ids `qj-`), at the 291st table slot, on the rules of all
+  14, east of the house at 2800,-240 in the rainforest, about 2,810 px
+  away.
+  Three cards for each of the four eons of Earth's history: the Hadean,
+  Earth's first eon (the Earth forming; a zircon crystal from the Jack
+  Hills about 4.4 billion years old; liquid water already), the Archaean
+  (stromatolites 3.48 billion years old; air with almost no oxygen; a
+  name from the Greek for ancient), the Proterozoic (Snowball Earth; the
+  soft-bodied living things near its end; nearly 2 billion years long)
+  and the Phanerozoic, the eon we live in (its name, visible life; most
+  groups of animals turning up as fossils at its start; its three eras).
+  The board is four little windows, and the card's one comes to life in
+  gold (the Moon rises over a young sea, bubbles rise from layered
+  mounds, a soft jelly-like living thing drifts, a butterfly crosses green
+  land). Eight questions, one a day, and fourteen facts in the notebook
+  under Rocks and the Earth. Facts from the Geological Survey of Western
+  Australia, Smithsonian Magazine, Live Science, the University of
+  California Museum of Paleontology, the American Society for
+  Microbiology, Space.com, Maricopa Open Digital Press and the Digital
+  Atlas of Ancient Life. Test: `tests26100/eartheons.js` (outside the
+  repo).
 * **A mountain height chart for your home (v1.363.1)** - after the high
   peaks board, a mountain height chart to hang on the wall in Decorate my
   home, under Things (`peakchart`, 25 sparkles): a framed picture of

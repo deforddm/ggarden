@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.363.1';
+  GG.VERSION = '1.364.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.364.0', title: 'Hadean, Archaean, Proterozoic or Phanerozoic?',
+      lines: [
+        'A new table, the deep time board, stands east of the house, in the rainforest.',
+        'Each day three cards come up, like the oldest crystal yet found, layered mounds built by tiny living things, ice that may have reached the equator, or a name that means visible life. Say which of the four eons of Earth’s history it is.',
+        'Then that one comes to life in one of four windows. And there is a question about the eons, each day.'
+      ]
+    },
     {
       v: '1.363.1', title: 'A mountain height chart for your home',
       lines: [
