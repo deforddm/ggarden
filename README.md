@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Ruler, protractor, compasses or set square? (v1.401)** - a drawing
+  tools board, four tools for measuring and drawing shapes,
+  `src/game/drawtools.js` (`GG.DrawTools`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `drawtools`, ids
+  `vf-`), at the 328th table slot, on the rules of all 14, west of the
+  house at -3440,-1000 in the badlands, about 3,580 px away. Three cards
+  for each of four: the ruler (it measures lengths and helps draw straight
+  lines; the usual one is about 30 cm long; one found at Mohenjo-daro, in
+  the Indus Valley, is marked in steps of 33.5 mm; Anton Ullrich invented
+  the folding ruler in 1851), the protractor (it measures angles, in
+  degrees; many are a half-circle of clear plastic marked to 180 degrees,
+  some a full circle marked to 360; military ones are made to lie on top
+  of detailed maps), the pair of compasses (two legs joined by a hinge,
+  one with a spike and the other holding a pencil, for circles and arcs;
+  opening the legs changes the circle's size; with a straight edge it is
+  used to construct shapes in geometry, as Euclid did in his Elements) and
+  the set square (a triangle for drawing at a right angle or another set
+  angle; one usual kind has corners of 45, 45 and 90 degrees and the other
+  30, 60 and 90; the simplest is clear plastic with its middle cut out; in
+  American English it is called a triangle). The pictures share one ruler,
+  protractor, pair of compasses, set square and pencil (`ruler`,
+  `protractor`, `compasses`, `setSquare`, `pencil`), on squared paper
+  (`paper`). The board is four little windows, and the card's one lights
+  up in gold and comes to life (`GG.DrawTools.beat(t)`,
+  `GG.DrawTools.swell(t)`): a pencil draws a straight line along a ruler,
+  a protractor's pointer sweeps round and its angle is marked, a pair of
+  compasses draws a circle round its spike, and a pencil draws a line
+  straight up along a set square standing on a straight edge. Eight
+  questions, one a day, and twelve facts in the notebook under Shapes and
+  measures. Facts from Wikipedia on the ruler, the protractor, the compass
+  (drawing tool) and the set square. Test: `tests27580/drawtools.js`
+  (outside the repo).
 * **A wave bottle for your home (v1.400.1)** - after the ocean currents
   board, a wave bottle in Things (`wavebottle`, for the floor): a glass
   bottle lying on a little wooden rocker, half blue water and half clear

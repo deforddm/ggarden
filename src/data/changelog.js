@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.400.1';
+  GG.VERSION = '1.401.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.401.0', title: 'Ruler, protractor, compasses or set square?',
+      lines: [
+        'A new table, the drawing tools board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a tool that folds up, one that lies on top of maps or one with a spike and a pencil. Say which tool it is about: a ruler, a protractor, a pair of compasses or a set square.',
+        'On the board, the one you are looking for comes to life: a pencil draws a straight line along a ruler, a protractor measures an angle, a pair of compasses draws a circle, and a pencil draws a line straight up along a set square.',
+        'After the three cards, there is a question a day about drawing tools, and twelve facts for your notebook, under Shapes and measures.'
+      ]
+    },
     {
       v: '1.400.1', title: 'A wave bottle for your home',
       lines: [
