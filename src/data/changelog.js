@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.431.1';
+  GG.VERSION = '1.432.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.432.0', title: 'Mimosa, prayer, telegraph or resurrection plant?',
+      lines: [
+        'A new table, the plants that move board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four plants that move: Mimosa, the prayer plant, the telegraph plant and the resurrection plant. Say which plant each card is about.',
+        'On the board, the one you are looking for comes to life: a Mimosa leaf folds up when a fingertip touches it, the prayer plant’s leaves rise as night falls, the telegraph plant’s little side leaflets go round and round, and a dry resurrection plant opens out green in the rain.',
+        'After the three cards, there is a question a day about plants that move, and twelve facts for your notebook, under Plants and fungi.'
+      ]
+    },
     {
       v: '1.431.1', title: 'A model Moon landing for your home',
       lines: [

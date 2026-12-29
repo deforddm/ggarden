@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Mimosa, prayer, telegraph or resurrection plant? (v1.432)** - a plants
+  that move board, `src/game/plantmoves.js` (`GG.PlantMoves`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `plantmoves`, ids `xl-`, the 359th spot, west of the house, in the
+  badlands). Three cards for each of four: Mimosa, the sensitive plant (its
+  leaves fold and droop when touched, and open again a few minutes later;
+  pudica, meaning bashful or shrinking, and the shy plant; round pale pink
+  or purple flower heads), the prayer plant (its leaves stand upright at
+  night, as if in prayer; leuconeura, meaning white-veined; it carpets the
+  forest floor in Brazil), the telegraph plant (side leaflets that move fast
+  enough to see; round in about three to five minutes; in Darwin's 1880 The
+  Power of Movement in Plants) and the resurrection plant (a tight ball when
+  dry, opening when wet; several years without water, losing up to 95% of
+  it; spores, not seeds). Young sunflowers following the sun are already in
+  the meadow's notes, and Darwin's book about roots is on the bean board, so
+  those are left out. The pictures share the four plants (`mimosaLeaf`,
+  `prayerLeaf`, `telegraphLeaf`, `resurrection`), a pot, a pink pompom and a
+  fingertip. The board is four little windows, and the card's one lights up
+  in gold and comes to life: a fingertip touches a Mimosa leaf and it folds,
+  then slowly opens (`folding`), night falls and the prayer plant's leaves
+  rise (`rising`), the telegraph plant's side leaflets go round (`dancing`),
+  and rain falls on a dry resurrection plant until it opens out green
+  (`opening`). A question a day about plants that move, and twelve facts in
+  the notebook, under Plants and fungi. From Wikipedia on Mimosa pudica,
+  Maranta leuconeura, Codariocalyx motorius and Selaginella lepidophylla.
+  Test: `tests28840/plantmoves.js` (outside the repo).
+
 * **A model Moon landing for your home (v1.431.1)** - after the famous
   astronauts board, a model of the Moon landing on a little wooden plinth,
   in Things for 25 sparkles (`moonlander` in `src/data/homedecor.js`): a
