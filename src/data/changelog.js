@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.434.1';
+  GG.VERSION = '1.435.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.435.0', title: 'Which static electricity machine?',
+      lines: [
+        'A new table, the static machines board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up about four machines that make static electricity: the Van de Graaff generator, the Wimshurst machine, the electrophorus and the Kelvin water dropper. Say which machine each card is about.',
+        'On the board, the one you are looking for does its work: a belt carries charge up to a metal ball, two discs turn opposite ways, a plate is rubbed, touched and lifted, or drops of water fall into two cans, until a little spark jumps.',
+        'After the three cards, there is a question a day about static electricity machines, and twelve facts for your notebook, under Electricity.'
+      ]
+    },
     {
       v: '1.434.1', title: 'Five Platonic solids for your home',
       lines: [

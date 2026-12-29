@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Which static electricity machine? (v1.435)** - a static machines board,
+  `src/game/staticmach.js` (`GG.StaticMach`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `staticmach`, ids
+  `xp-`, the 362nd spot, north-west of the house, in the taiga). Three cards
+  for each of four machines that make static electricity: the Van de Graaff
+  generator (invented in 1929 to power particle accelerators; museums use
+  small ones to make hair stand up; a moving belt carries charge up to a
+  hollow metal ball), the Wimshurst machine (two discs that turn opposite
+  ways; James Wimshurst, 1880 to 1883; sparks between two metal balls, up to
+  a third of a disc's width), the electrophorus (its Greek name means
+  electricity bearer; a resin plate rubbed with fur, a metal plate put on,
+  touched and lifted; charged again and again with no more rubbing) and the
+  Kelvin water dropper (Lord Kelvin, 1867, his water-dropping condenser;
+  each ring joined to the other side's can; simple enough for students to
+  build). The balloon board has static from rubbing and the parts of a
+  circuit board the Leyden jar, so those are left out. Each machine is drawn
+  by its own helper (`vdg`, `wimshurst`, `resinPlate`, `metalPlate`, `fur`,
+  `dropper`), with a pale zigzag `spark` that is never orange. The board is
+  four little windows, and the card's one lights up in gold and does its
+  work (`belting`, `charging`, `spinning`, `lifting`, `dripping`), with its
+  spark at the end of the go (`sparking`). A question a day about the
+  machines, and twelve facts in the notebook, under Electricity. From
+  Wikipedia on the Van de Graaff generator, the Wimshurst machine, the
+  electrophorus and the Kelvin water dropper. Test:
+  `tests28960/staticmach.js` (outside the repo).
+
 * **Five Platonic solids for your home (v1.434.1)** - after the Platonic
   solids board, a little wooden shelf for her wall, in Things for 25
   sparkles (`solidshelf` in `src/data/homedecor.js`), with all five Platonic
