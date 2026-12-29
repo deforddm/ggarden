@@ -329,7 +329,9 @@
       /* v1.399.1: after the electric music board, a record player whose record turns while its arm plays it from the outside edge in */
       { id: 'recordplayer', name: 'Record player', price: 25, fw: 54, fd: 16, ht: 44, fresh: 1 },
       /* v1.400.1: after the ocean currents board, a wave bottle whose water rolls from end to end under clear oil as it rocks */
-      { id: 'wavebottle', name: 'Wave bottle', price: 25, fw: 56, fd: 14, ht: 30, fresh: 1 }
+      { id: 'wavebottle', name: 'Wave bottle', price: 25, fw: 56, fd: 14, ht: 30, fresh: 1 },
+      /* v1.401.1: after the drawing tools board, a drawing pantograph for the wall whose pencil draws each shape twice the size */
+      { id: 'pantograph', name: 'Drawing pantograph', price: 25, wall: 1, fw: 44, ht: 46, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

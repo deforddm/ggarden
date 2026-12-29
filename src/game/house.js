@@ -758,6 +758,7 @@
         if (items[i].id === 'snowframe') HA.snowFrameLive(c, items[i].x, items[i].y, t);   // v1.391.1: its snow crystals fade one into the next
         if (items[i].id === 'loom') HA.loomLive(c, items[i].x, items[i].y, t);   // v1.392.1: its cloth is woven row by row
         if (items[i].id === 'slidepuzzle') HA.slidePuzzleLive(c, items[i].x, items[i].y, t);   // v1.397.1: its tiles slide until the picture comes right
+        if (items[i].id === 'pantograph') HA.pantographLive(c, items[i].x, items[i].y, t);   // v1.401.1: its pointer traces a small shape while its pencil draws it twice the size
       }
     },
 

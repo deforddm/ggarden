@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.401.0';
+  GG.VERSION = '1.401.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.401.1', title: 'A drawing pantograph for your home',
+      lines: [
+        'Decorate my home has a drawing pantograph in Things, for 25 sparkles. It hangs on the wall, and its pointer traces a little star, heart, house or flower while its pencil draws the same shape twice the size.',
+        'A pantograph is four bars joined in a parallelogram and pinned at one corner. The pencil always stays twice as far from the pin as the pointer, in the same direction, so every line it draws is twice as long.',
+        'In 1603 Christoph Scheiner used a pantograph to copy diagrams and make them bigger or smaller. Its name comes from Greek words meaning “all” and “to write”.'
+      ]
+    },
     {
       v: '1.401.0', title: 'Ruler, protractor, compasses or set square?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for flows across its little map: round Florida and north, past Japan, north up the coast of South America, or right round Antarctica.',
         'After the three cards, there is a question a day about ocean currents, and twelve facts for your notebook, under Rivers and oceans.'
       ]
-    },
-    {
-      v: '1.399.1', title: 'A record player for your home',
-      lines: [
-        'Decorate my home has a record player in Things, for 25 sparkles. Its record turns at 33 and a third turns a minute, and its arm swings over, plays its way from the outside edge in towards the middle while little notes float up, then lifts and goes back to its rest.',
-        'On a real record, the music is one long spiral groove that starts near the outside edge and ends near the middle. As the record turns, a tiny point called a stylus runs along the groove, and the shape of the groove makes it vibrate, which is turned back into sound.',
-        'Thomas Edison invented the phonograph in 1877, and in the 1890s Emile Berliner moved from cylinders to flat discs. Big 12-inch long-playing records turn at 33 and a third turns a minute, and small 7-inch singles at 45.'
-      ]
-    },
-    {
-      v: '1.399.0', title: 'Guitar, theremin, synthesiser or organ?',
-      lines: [
-        'A new table, the electric music board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like magnets wound with wire, an instrument played without touching it or wheels that spin to make a sound. Say which instrument it is about: an electric guitar, a theremin, a synthesiser or a Hammond organ.',
-        'On the board, the one you are looking for comes to life: a plucked string sounds through a speaker, a hand comes closer to a theremin and its note rises, a synthesiser smooths a wave, and an organ’s wheels go round.',
-        'After the three cards, there is a question a day about electric music, and twelve facts for your notebook, under Electricity.'
-      ]
     }
   ].concat([
+    '1.399.1 A record player for your home',
+    '1.399.0 Guitar, theremin, synthesiser or organ?',
     '1.398.1 A top bun for your character',
     '1.398.0 Hair, nail, eyelash or eyebrow?',
     '1.397.1 A sliding picture puzzle for your home',

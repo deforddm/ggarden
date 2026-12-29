@@ -4533,6 +4533,102 @@
     c.fillStyle = S.woodD; c.fillRect(-13, -8.5, 3, 1); c.fillRect(10, -8.5, 3, 1);
     c.restore();
   };
+  /* v1.401.1: after the drawing tools board, a drawing pantograph for her
+     wall: a little drawing board with four wooden bars joined in a
+     parallelogram, fixed at one corner; its pointer traces a small shape,
+     and its pencil, at the far end, draws the same shape twice the size,
+     a star, then a heart, a little house and a flower, each fading away
+     before the next (Wikipedia, Pantograph: a mechanical linkage based on
+     parallelograms, in which the movement of one pen tracing an image is
+     copied by a second pen; it was first used for copying and scaling
+     line drawings; in 1603 Christoph Scheiner used one to copy and scale
+     diagrams; its name is from the Greek for all and to write). The board
+     is painted once (ITEM.pantograph); the small shapes, the big copies,
+     the bars, the pointer and the pencil are drawn live
+     (A.pantographLive), from where they are at each moment
+     (A.pantographAt): the pencil is always twice as far from the fixed
+     corner as the pointer, in the same direction. */
+  var PNT = { O: [-16, 16], L: 19, trace: 5, hold: 1.2, fade: 0.8, half: 21, top: -44, bot: 0,
+    wood: '#b8844e', woodD: '#8a5a32', paper: '#fbfaf2', bar: '#e2b060', barD: '#9a6a30', ink: '#4a4a58', small: 'rgba(90,110,160,0.5)',
+    shapes: ['star', 'heart', 'house', 'flower'] };
+  A.PANTOGRAPH = PNT;
+  A.pantographRound = function () { return PNT.shapes.length * (PNT.trace + PNT.hold + PNT.fade); };
+  /* the small shape's path (in the board's own space), as points, closed: k is which shape */
+  function pntPath(k) {
+    var c = [-7, 4], pts = [], i, a, r;
+    if (k === 'star') { for (i = 0; i <= 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; r = i % 2 ? 1.45 : 3.5; pts.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]); } }
+    else if (k === 'heart') { for (i = 0; i <= 40; i++) { a = i / 40 * Math.PI * 2; pts.push([c[0] + 0.21 * 16 * Math.pow(Math.sin(a), 3), c[1] - 0.21 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) + 0.3]); } }
+    else if (k === 'house') { pts = [[-2.7, 3], [2.7, 3], [2.7, -0.8], [0, -3.5], [-2.7, -0.8], [-2.7, 3]].map(function (p) { return [c[0] + p[0], c[1] + p[1] + 0.3]; }); }
+    else { for (i = 0; i <= 60; i++) { a = i / 60 * Math.PI * 2; r = 2 + 1.4 * Math.abs(Math.cos(2.5 * a)); pts.push([c[0] + Math.cos(a - Math.PI / 2) * r, c[1] + Math.sin(a - Math.PI / 2) * r]); } }
+    return pts;
+  }
+  var PNT_PATHS = {};
+  PNT.shapes.forEach(function (k) {
+    var pts = pntPath(k), L = [0];
+    for (var i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    PNT_PATHS[k] = { pts: pts, L: L, tot: L[L.length - 1] };
+  });
+  function pntAlong(P, u) {
+    var d = Math.max(0, Math.min(1, u)) * P.tot, i;
+    for (i = 1; i < P.pts.length; i++) if (P.L[i] >= d || i === P.pts.length - 1) break;
+    var f = (d - P.L[i - 1]) / ((P.L[i] - P.L[i - 1]) || 1), a = P.pts[i - 1], b = P.pts[i];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  }
+  /* the bars, for the pointer at T: the fixed corner O, the pencil P (twice as far from O as T), the knee K
+     (L from both O and P), and the middles of the two long bars, M1 and M2, that the short bars join to T */
+  function pntBars(T) {
+    var S = PNT, O = S.O, P = [2 * T[0] - O[0], 2 * T[1] - O[1]], mx = (O[0] + P[0]) / 2, my = (O[1] + P[1]) / 2, dx = P[0] - O[0], dy = P[1] - O[1], d = Math.hypot(dx, dy) || 1,
+      h = Math.sqrt(Math.max(0, S.L * S.L * 4 - d * d)) / 2, nx = dy / d, ny = -dx / d;
+    if (ny < 0) { nx = -nx; ny = -ny; }
+    var K = [mx + nx * h, my + ny * h];
+    return { O: O, T: T, P: P, K: K, M1: [(O[0] + K[0]) / 2, (O[1] + K[1]) / 2], M2: [(K[0] + P[0]) / 2, (K[1] + P[1]) / 2] };
+  }
+  /* where things are at time t: which shape (k), how far along it the pointer has traced (u, 0 to 1), how faded its
+     drawings are (show, 1 to 0), and the bars */
+  A.pantographAt = function (t) {
+    var S = PNT, tt = +t || 0;
+    if (!isFinite(tt) || tt < 0) tt = 0;
+    var each = S.trace + S.hold + S.fade, R = each * S.shapes.length, w = tt % R, n = Math.floor(w / each), s = w - n * each, k = S.shapes[n];
+    var u = Math.min(1, s / S.trace), show = s < S.trace + S.hold ? 1 : Math.max(0, 1 - (s - S.trace - S.hold) / S.fade);
+    var P = PNT_PATHS[k], T = s < S.trace + S.hold ? pntAlong(P, u) : pntAlong(P, 1 - Math.min(1, (s - S.trace - S.hold) / S.fade) * 0);
+    return { k: k, u: u, show: show, bars: pntBars(T), path: P.pts };
+  };
+  ITEM.pantograph = function (c, x, y) {
+    var S = PNT, h = S.half;
+    rect(c, S.woodD, x - h, y + S.top, 2 * h, S.bot - S.top);
+    rect(c, S.wood, x - h + 1.5, y + S.top + 1.5, 2 * h - 3, S.bot - S.top - 3);
+    rect(c, S.paper, x - h + 3.5, y + S.top + 3.5, 2 * h - 7, S.bot - S.top - 7);
+    c.fillStyle = '#c84a3a'; circ(c, x - h + 5.5, y + S.top + 5.5, 0.9); circ(c, x + h - 5.5, y + S.top + 5.5, 0.9);
+  };
+  A.pantographLive = function (c, x, y, t) {
+    var S = PNT, W = A.pantographAt(t), B = W.bars, my = y + (S.top + S.bot) / 2;
+    function at(p) { return [x + p[0], my + p[1]]; }
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    /* the small shape, printed faintly, and the big copy the pencil has drawn so far, both fading together at the end */
+    c.save(); c.globalAlpha *= W.show;
+    nib(c, S.small, 0.6); c.beginPath(); W.path.forEach(function (p, i) { var q = at(p); c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); c.stroke();
+    var Pp = PNT_PATHS[W.k], d = W.u * Pp.tot;
+    nib(c, S.ink, 0.8); c.beginPath();
+    for (var i = 0; i < Pp.pts.length; i++) {
+      var big = [2 * Pp.pts[i][0] - S.O[0], 2 * Pp.pts[i][1] - S.O[1]], q = at(big);
+      if (Pp.L[i] > d) { var e = [2 * B.T[0] - S.O[0], 2 * B.T[1] - S.O[1]], q2 = at(e); c.lineTo(q2[0], q2[1]); break; }
+      c[i ? 'lineTo' : 'moveTo'](q[0], q[1]);
+    }
+    c.stroke();
+    c.restore();
+    /* the bars: two long ones from the fixed corner to the knee and on to the pencil, and two short ones to the pointer */
+    function bar(a, b) { var p = at(a), q = at(b); nib(c, S.barD, 1.9); sline(c, p[0], p[1], q[0], q[1]); nib(c, S.bar, 1.2); sline(c, p[0], p[1], q[0], q[1]); }
+    bar(B.O, B.K); bar(B.K, B.P); bar(B.M1, B.T); bar(B.T, B.M2);
+    [B.K, B.M1, B.M2].forEach(function (p) { var q = at(p); c.fillStyle = S.barD; circ(c, q[0], q[1], 0.8); });
+    var o = at(B.O); c.fillStyle = '#6a7080'; circ(c, o[0], o[1], 1.6); c.fillStyle = '#b8bcc8'; circ(c, o[0], o[1], 0.8);
+    /* the pointer, and the pencil at the far end */
+    var tq = at(B.T); c.fillStyle = '#6a7080'; circ(c, tq[0], tq[1], 1.1); c.fillStyle = '#e8566a'; circ(c, tq[0], tq[1], 0.55);
+    var pq = at(B.P);
+    nib(c, '#f4c430', 1.6); sline(c, pq[0], pq[1] - 1, pq[0] + 1.2, pq[1] - 4.5);
+    c.fillStyle = '#f2d8b0'; c.beginPath(); c.moveTo(pq[0], pq[1]); c.lineTo(pq[0] - 0.8, pq[1] - 1.4); c.lineTo(pq[0] + 0.8, pq[1] - 1.2); c.closePath(); c.fill();
+    c.fillStyle = S.ink; circ(c, pq[0], pq[1], 0.35);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4617,6 +4713,7 @@
     if (id === 'carousel') A.carouselLive(c, x, y, t || 0);
     if (id === 'recordplayer') A.recordPlayerLive(c, x, y, t || 0);
     if (id === 'wavebottle') A.waveBottleLive(c, x, y, t || 0);
+    if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

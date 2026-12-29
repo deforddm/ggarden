@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A drawing pantograph for your home (v1.401.1)** - after the drawing
+  tools board, a drawing pantograph in Things (`pantograph`, for the
+  wall): a little drawing board with four wooden bars joined in a
+  parallelogram and pinned at one corner. Its pointer traces a small star,
+  heart, house or flower in turn, and its pencil, always twice as far from
+  the pin as the pointer and in the same direction, draws the same shape
+  twice the size; each copy fades before the next. The board, paper and
+  pin are painted once (`ITEM.pantograph` in `src/render/homeart.js`); the
+  bars, the pointer, the pencil and the drawing are drawn live
+  (`GG.HomeArt.pantographLive`, from `pantographAt(t)`, whose bars come
+  from `pntBars`). From Wikipedia on the pantograph (a linkage based on
+  parallelograms, in which one pen tracing a picture makes a second pen
+  move the same way; it was first used for copying and scaling line
+  drawings; in 1603 Christoph Scheiner used one to copy and scale
+  diagrams; its name comes from the Greek for all and to write). What's
+  new keeps only the names of 1.399.0 and 1.399.1 (their lines are in
+  `HISTORY.md`). Test: `tests27600/pantograph.js` (outside the repo).
 * **Ruler, protractor, compasses or set square? (v1.401)** - a drawing
   tools board, four tools for measuring and drawing shapes,
   `src/game/drawtools.js` (`GG.DrawTools`, on `GG.pickTable` with its

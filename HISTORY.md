@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.399 brought, as the game's What's new card said it at the time. From 1.399 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.400 brought, as the game's What's new card said it at the time. From 1.400 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.399.1: A record player for your home
+
+- Decorate my home has a record player in Things, for 25 sparkles. Its record turns at 33 and a third turns a minute, and its arm swings over, plays its way from the outside edge in towards the middle while little notes float up, then lifts and goes back to its rest.
+- On a real record, the music is one long spiral groove that starts near the outside edge and ends near the middle. As the record turns, a tiny point called a stylus runs along the groove, and the shape of the groove makes it vibrate, which is turned back into sound.
+- Thomas Edison invented the phonograph in 1877, and in the 1890s Emile Berliner moved from cylinders to flat discs. Big 12-inch long-playing records turn at 33 and a third turns a minute, and small 7-inch singles at 45.
+
+## 1.399.0: Guitar, theremin, synthesiser or organ?
+
+- A new table, the electric music board, stands west of the house, in the badlands.
+- Each day three cards come up, like magnets wound with wire, an instrument played without touching it or wheels that spin to make a sound. Say which instrument it is about: an electric guitar, a theremin, a synthesiser or a Hammond organ.
+- On the board, the one you are looking for comes to life: a plucked string sounds through a speaker, a hand comes closer to a theremin and its note rises, a synthesiser smooths a wave, and an organ’s wheels go round.
+- After the three cards, there is a question a day about electric music, and twelve facts for your notebook, under Electricity.
 
 ## 1.398.1: A top bun for your character
 
