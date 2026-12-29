@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Gulf Stream, Kuroshio, Humboldt or Circumpolar? (v1.400)** - an ocean
+  currents board, four of the great currents of the sea,
+  `src/game/oceancurrents.js` (`GG.OceanCurrents`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `oceancurrents`, ids `ve-`), at the 327th table slot, on the rules of
+  all 14, north-west of the house at -2920,-2000 in the tundra, about
+  3,540 px away. Three cards for each of four: the Gulf Stream (a warm,
+  swift current of the Atlantic; it starts in the Gulf of Mexico and flows
+  out through the Straits of Florida; Benjamin Franklin's chart of it was
+  printed in London in 1769; it makes Western and Northern Europe warmer
+  and milder than they would otherwise be), the Kuroshio (a warm current
+  flowing north on the west side of the North Pacific, then along the
+  southern edge of Japan; named the Black Current for the deep blue look
+  of its waters; the Pacific's version of the Gulf Stream), the Humboldt
+  Current (cold and low in salt, flowing north along the west coast of
+  South America; named after Alexander von Humboldt, who reported
+  measuring it in his book Cosmos in 1846; largely why the Atacama Desert
+  is so dry) and the Antarctic Circumpolar Current (it flows from west to
+  east right round Antarctica; at the Drake Passage it carries about 135
+  times as much water as all the world's rivers; it joins the Atlantic,
+  Pacific and Indian Oceans). The pictures share three little maps, of
+  Florida, Japan and the west coast of South America, and Antarctica from
+  above (`FLORIDA`, `japan`, `southAm`, `antarctica`), with broad arrows
+  for the currents (`current`, `ringArrows`). The board is four little
+  maps, and the card's one lights up in gold and its water flows along it
+  (`flow`, from `GG.OceanCurrents.beat(t)`): round the tip of Florida and
+  up the coast, along the islands of Japan, north up the coast of South
+  America, and clockwise right round Antarctica, as seen from above the
+  South Pole. Eight questions, one a day, and twelve facts in the notebook
+  under Rivers and oceans. Facts from Wikipedia on the Gulf Stream, the
+  Kuroshio Current, the Humboldt Current and the Antarctic Circumpolar
+  Current. Test: `tests27540/oceancurrents.js` (outside the repo).
 * **A record player for your home (v1.399.1)** - after the electric music
   board, a record player in Things (`recordplayer`, for the floor): a
   wooden box with a speaker in front, its record turning clockwise at 33
