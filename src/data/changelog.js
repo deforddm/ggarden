@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.410.1';
+  GG.VERSION = '1.411.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.411.0', title: 'Rocket, Flying Scotsman, Mallard or Shinkansen?',
+      lines: [
+        'A new table, the famous trains board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like pulling 13 tons, a wind tunnel model or a kingfisher nose. Say which train it is about: Rocket, Flying Scotsman, Mallard or the Shinkansen.',
+        'On the board, the one you are looking for comes to life and runs past: Rocket puffs along with its driver, Flying Scotsman steams by in apple green, Mallard races past in garter blue, and a Shinkansen glides by in front of a snowy mountain.',
+        'After the three cards, there is a question a day about famous trains, and twelve facts for your notebook, under Forces and magnets.'
+      ]
+    },
     {
       v: '1.410.1', title: 'A model junk for your home',
       lines: [

@@ -4921,6 +4921,41 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Rocket, Flying Scotsman, Mallard or Shinkansen? (v1.411)** - a famous
+  trains board, four trains that made railway history,
+  `src/game/famoustrains.js` (`GG.FamousTrains`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `famoustrains`,
+  ids `vw-`), at the 338th table slot, on the rules of all 14, west of the
+  house at -3720,760 in the badlands, about 3,800 px away. Three cards for
+  each of four: Rocket (the only engine to finish the Rainhill trials of
+  October 1829, held by the Liverpool and Manchester Railway to find out
+  whether engines could pull its trains; it reached 30 miles per hour
+  pulling 13 tons), Flying Scotsman (the first steam engine to reach an
+  officially measured 100 miles per hour, on 30 November 1934; on its tour
+  of Australia it set a world record for the longest non-stop run by a
+  steam engine, 422 miles; often called the most famous steam engine in
+  the world), Mallard (126 miles per hour on 3 July 1938, the world speed
+  record for steam, which still stands; a wooden model a twelfth of its
+  size had smoke tests in a wind tunnel; one of six new engines each named
+  after a bird, as Nigel Gresley liked breeding wild birds) and the
+  Shinkansen (its first line, Tokyo to Osaka, opened on 1 October 1964,
+  just before the Tokyo Olympics; the 500 Series has a front shaped like a
+  kingfisher's beak, to use less energy and make less noise; in 2016 the
+  trains on JR Central's line were 24 seconds late on average). The
+  pictures share Rocket with its driver and water barrel, Flying Scotsman
+  with its tender, Mallard, a Shinkansen, a kingfisher, a mallard duck, a
+  stretch of line, spoked wheels that turn and puffs of steam (`rocket`,
+  `scotsman`, `mallard`, `bullet`, `kingfisher`, `duck`, `rails`, `wheel`,
+  `puff`). The board is four little windows, and the card's one lights up
+  in gold and its train runs right across it, in at the left and out at
+  the right, the oldest slowest and the bullet train fastest
+  (`GG.FamousTrains.along(k, t)`): Rocket puffs along with its driver,
+  Flying Scotsman steams by, Mallard races past with the wind streaming
+  behind it, and a Shinkansen glides by in front of a snowy mountain.
+  Eight questions, one a day, and twelve facts in the notebook under
+  Forces and magnets. Facts from Wikipedia on the Rainhill trials, Flying
+  Scotsman, Mallard, the Shinkansen and the 500 Series Shinkansen. Test:
+  `tests27980/famoustrains.js` (outside the repo).
 * **A model junk for your home (v1.410.1)** - after the world boats board,
   a model junk in Things, for 25 sparkles, for the floor and marked new
   (`modeljunk`, after the thaumatrope): a junk with a high stern on a
