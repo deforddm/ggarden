@@ -4921,6 +4921,37 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Swan, goose, mallard or eider? (v1.428)** - a water birds board, four
+  birds of the duck family, `src/game/waterfowl.js` (`GG.Waterfowl`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `waterfowl`, ids `xf-`), at the 355th table slot, on the rules of
+  all 14, west of the house at -4160,440 in the badlands, about 4,180 px
+  away. Three cards for each of four: the mute swan (named for being quiet,
+  though it hisses; swan upping on the Thames in the third week of July,
+  when its young are weighed and measured; tired cygnets riding on a
+  parent's back), the Canada goose (flying in a V, about 1 km up; the male's
+  honk and the female's hrink; brought to Britain in the late 17th century
+  for King James II's water birds in St James's Park), the mallard (the deep
+  quack is the female's; the drake's thin white collar; ducklings kept close
+  to their mother by imprinting) and the common eider (the down that lines
+  its nest, and the eiderdown quilt; St Cuthbert's duck, with a famous
+  colony on the Farne Islands; mothers sharing their ducklings in creches).
+  The mallard's blue wing patch is already in the feathers' notes, and that
+  most farm ducks come from mallards in the mallard's own notes, so both are
+  left out. The pictures share one bird of the duck family floating on the
+  water, drawn nine ways (`bird`: a swan, a cygnet, a goose, a mallard drake
+  and duck, a duckling and an eider drake and duck), a goose in flight, a
+  skiff of swan uppers, reeds and water (`flyingGoose`, `skiff`, `reeds`,
+  `water`). The board is four little windows, and the card's one lights up
+  in gold and comes to life: a tired cygnet climbs onto its parent's back
+  (`GG.Waterfowl.boarding(f)`), Canada geese fly over in a V (`flying`), a
+  line of ducklings follows their mother across the pond (`following`), and
+  eider ducklings bob along together with their mothers (`bobbing`). Eight
+  questions, one a day, and twelve facts in the notebook under Kinds of
+  animal. Facts from Wikipedia on the mute swan, swan upping, the Canada
+  goose, the mallard, the common eider and the eiderdown. Test:
+  `tests28680/waterfowl.js` (outside the repo).
+
 * **Your name in lights (v1.427.1)** - after the bits and bytes board, a
   little wooden sign for her wall, in Things for 25 sparkles (`namelights`),
   that spells out her name one letter at a time. For each letter a row of

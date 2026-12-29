@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.427.1';
+  GG.VERSION = '1.428.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.428.0', title: 'Swan, goose, mallard or eider?',
+      lines: [
+        'A new table, the water birds board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four birds of the duck family: the mute swan, the Canada goose, the mallard and the common eider. Say which bird each card is about.',
+        'On the board, the one you are looking for comes to life: a tired cygnet climbs onto its parent’s back, Canada geese fly over in a V, a line of ducklings follows their mother across the pond, and eider ducklings bob along together with their mothers.',
+        'After the three cards, there is a question a day about water birds, and twelve facts for your notebook, under Kinds of animal.'
+      ]
+    },
     {
       v: '1.427.1', title: 'Your name in lights',
       lines: [
