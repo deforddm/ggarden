@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.404.1';
+  GG.VERSION = '1.405.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.405.0', title: 'Needle ice, hair ice, ice spike or frost flower?',
+      lines: [
+        'A new table, the ice shapes board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like rabbit ice, a fungus that helps or a bird bath. Say which shape of ice it is about: needle ice, hair ice, an ice spike or a frost flower.',
+        'On the board, the one you are looking for comes to life: columns of ice grow out of the ground and lift the soil on top of them, fine hairs of ice grow out of a damp log, a spike of ice grows up out of a frozen bird bath, and ribbons of ice curl out of a plant’s stem.',
+        'After the three cards, there is a question a day about the shapes ice can grow into, and twelve facts for your notebook, under Weather and ice.'
+      ]
+    },
     {
       v: '1.404.1', title: 'A magnetic field tray for your home',
       lines: [

@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Needle ice, hair ice, ice spike or frost flower? (v1.405)** - an ice
+  shapes board, four surprising shapes that ice can grow into,
+  `src/game/iceshapes.js` (`GG.IceShapes`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `iceshapes`, ids
+  `vj-`), at the 332nd table slot, on the rules of all 14, west of the
+  house at -3640,-680 in the badlands, about 3,700 px away. Three cards
+  for each of four: needle ice (columns of ice that grow from water in the
+  ground when the soil is above freezing but the air is below; they lift a
+  thin crust of frozen soil on top; called shimobashira, frost pillars, in
+  Japan), hair ice (fine, silky strands on damp old wood from broadleaf
+  trees, about 0.02 mm thick and up to 20 cm long; Alfred Wegener wrote
+  about it in 1918, and in 2015 scientists found a fungus in the wood is
+  the key to it), ice spikes (often like an icicle upside down, in bird
+  baths, pets' water bowls and freezer trays of distilled water, as water
+  is pushed up through a hole in the frozen surface and freezes round its
+  edge; in 1963 a man saw spikes 1.5 m high all over Lake Erie) and frost
+  flowers (thin layers of ice pushed out of the stems of plants such as
+  frostweed in autumn or early winter; the ribbon kinds are called rabbit
+  ice; they melt in sunlight, so they are seen early in the morning or in
+  shade). The pictures share columns of needle ice with their lifted
+  crust, a log, tufts of ice hairs, a bird bath, a spike of ice, a plant
+  stem, a curling ribbon of ice, a robin and a rabbit (`needles`, `log`,
+  `hairs`, `birdbath`, `spike`, `stem`, `ribbon`, `bird`, `rabbit`). The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life, each growing as far as `GG.IceShapes.grown(k, f)` says
+  (`GG.IceShapes.beat(t)`, `GG.IceShapes.swell(t)`): columns of ice grow
+  out of the ground and lift the soil on top of them; fine hairs of ice
+  grow out of a damp log; a spike of ice grows up out of a frozen bird
+  bath; and ribbons of ice curl out of a plant's stem. Eight questions,
+  one a day, and twelve facts in the notebook under Weather and ice. Facts
+  from Wikipedia on needle ice, hair ice, ice spikes and frost flowers.
+  Test: `tests27740/iceshapes.js` (outside the repo).
 * **A magnetic field tray for your home (v1.404.1)** - after the mineral
   powers board, a magnetic field tray in Things (`magnettray`, for the
   floor): a little wooden table with a tray on it, where iron filings lie
