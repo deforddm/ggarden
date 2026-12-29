@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.392.0';
+  GG.VERSION = '1.392.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.392.1', title: 'A little weaving loom for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a little weaving loom for your cottage wall. On its nine warp threads, a striped cloth is woven, row by row.',
+        'For each row, the heddle bar lifts every other warp thread, the shuttle carries the weft across, one way and then the other, and the beater pushes the new row down. After twelve rows, it starts again.',
+        'A real loom holds the warp threads tight so the weft can be woven between them. Lifting every other thread, then the others, makes a plain weave called tabby. The earliest picture of a horizontal loom is on a pottery dish from ancient Egypt, from 4400 BC.'
+      ]
+    },
     {
       v: '1.392.0', title: 'Cotton, wool, linen or nylon?',
       lines: [
@@ -56,25 +64,10 @@
         'Each day three cards come up, like a crystal shaped like a short pencil, one that looks like two wheels on an axle or one with six branching arms. Say which of four shapes of snow crystal it is about.',
         'Then that one grows in one of four windows, from a thin, flat hexagon to arms branching out. And there is a question about snow, each day.'
       ]
-    },
-    {
-      v: '1.390.1', title: 'A planisphere for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a planisphere for your cottage wall: a round star map on a disc, with a cover on top whose window shows part of the sky.',
-        'Its star disc turns slowly with the garden clock, once round each garden day, as the stars seem to wheel round the North Star. The Plough and Cassiopeia stay in the window all the time, but Orion comes and goes.',
-        'To use a real one, you turn the disc until the time on the cover lines up with the date on the disc, and the window shows the stars you can see. Each one is made for a particular latitude, how far north or south you are.',
-        'The first star chart called a planisphere was made in 1624, by Jacob Bartsch.'
-      ]
-    },
-    {
-      v: '1.390.0', title: 'Orion, Plough, Cassiopeia or Southern Cross?',
-      lines: [
-        'A new table, the star patterns board, stands north-east of the house, out on the tundra.',
-        'Each day three cards come up, like three bright stars in a row, two stars that point to the North Star or a pattern on five countries’ flags. Say which of four star patterns it is about.',
-        'Then that one comes to life in one of four windows, from a belt pointing to Sirius to a W turning round. And there is a question about the stars, each day.'
-      ]
     }
   ].concat([
+    '1.390.1 A planisphere for your home',
+    '1.390.0 Orion, Plough, Cassiopeia or Southern Cross?',
     '1.389.1 A layered hill model for your home',
     '1.389.0 Peak, ridge, valley or saddle?',
     '1.388.1 Signal flags for your home',

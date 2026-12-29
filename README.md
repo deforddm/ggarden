@@ -4921,6 +4921,29 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A little weaving loom for your home (v1.392.1)** - after the fibres
+  board, a wooden frame loom for the cottage wall, in Decorate my home
+  under Things (`loom`, 25 sparkles, for the wall, with a New label), hung
+  from a nail by a cord, with nine warp threads held between two bars. A
+  striped cloth is woven on it, row by row, in pink, yellow, blue and green:
+  for each row the heddle bar lifts every other warp thread to open the
+  shed, a little shuttle carries the weft across, one way and then the
+  other, and the beater comes down to push the new row against the cloth;
+  each row goes over and under the warp threads the other way from the row
+  below (`GG.HomeArt.loomOver(row, warp)`, a tabby weave). After twelve
+  rows the cloth rests, then fades away and weaving starts again
+  (`GG.HomeArt.loomAt(t)`, a 33-second round). From Wikipedia on the loom
+  (it holds the warp threads under tension so the weft can be woven
+  between them; shedding, picking and battening; the shed is the space
+  between the raised and unraised warp threads, through which the shuttle
+  carries the weft; the newest weft thread is beaten against the fell;
+  lifting the odd and the even threads alternately makes a tabby weave;
+  the earliest evidence of a horizontal loom is on a pottery dish from
+  ancient Egypt, from 4400 BC). Painted once (`ITEM.loom`), with the cloth,
+  shuttle, heddle bar and beater drawn again live (`GG.HomeArt.loomLive`,
+  from the room's `drawWallLive`). What's new keeps only the names of
+  1.390.0 and 1.390.1 (their lines are in `HISTORY.md`). Test:
+  `tests27240/loom.js` (outside the repo).
 * **Cotton, wool, linen or nylon? (v1.392)** - a fibres board, four
   fibres that cloth is made from, `src/game/fibres.js` (`GG.Fibres`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

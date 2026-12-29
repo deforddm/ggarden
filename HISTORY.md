@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.390 brought, as the game's What's new card said it at the time. From 1.390 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.391 brought, as the game's What's new card said it at the time. From 1.391 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.390.1: A planisphere for your home
+
+- In Decorate my home, under Things, there is a planisphere for your cottage wall: a round star map on a disc, with a cover on top whose window shows part of the sky.
+- Its star disc turns slowly with the garden clock, once round each garden day, as the stars seem to wheel round the North Star. The Plough and Cassiopeia stay in the window all the time, but Orion comes and goes.
+- To use a real one, you turn the disc until the time on the cover lines up with the date on the disc, and the window shows the stars you can see. Each one is made for a particular latitude, how far north or south you are.
+- The first star chart called a planisphere was made in 1624, by Jacob Bartsch.
+
+## 1.390.0: Orion, Plough, Cassiopeia or Southern Cross?
+
+- A new table, the star patterns board, stands north-east of the house, out on the tundra.
+- Each day three cards come up, like three bright stars in a row, two stars that point to the North Star or a pattern on five countries’ flags. Say which of four star patterns it is about.
+- Then that one comes to life in one of four windows, from a belt pointing to Sirius to a W turning round. And there is a question about the stars, each day.
 
 ## 1.389.1: A layered hill model for your home
 

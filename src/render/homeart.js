@@ -3759,6 +3759,105 @@
     for (var i = 0; i < a.length; i++) if (a[i] > 0.001) { c.globalAlpha = a[i]; snfCrystal(c, S.kinds[i], x, cy); }
     c.globalAlpha = 1; c.restore();
   };
+  /* v1.392.1: after the fibres board, a little weaving loom for her wall:
+     a wooden frame with nine warp threads held tight between two bars, on
+     which a striped cloth is woven, row by row. For each row the heddle bar
+     lifts every other warp thread to open the shed, a little shuttle carries
+     the weft across, one way and then the other, and the beater pushes the
+     new row down against the cloth; after twelve rows the cloth rests, then
+     fades away and weaving starts again (Wikipedia, Loom: a loom holds the
+     warp threads under tension so the weft threads can be woven between
+     them; its three motions are shedding, picking and battening; the shed is
+     the space between the raised and unraised warp threads, through which
+     the shuttle carries the weft; the newest weft thread is beaten against
+     the fell; lifting all the odd threads and all the even threads
+     alternately makes a tabby weave; the earliest evidence of a horizontal
+     loom is on a pottery dish from ancient Egypt, from 4400 BC). The frame
+     is painted once (ITEM.loom); the cloth, shuttle, heddle and beater are
+     drawn live (A.loomLive), as A.loomAt says. */
+  var LOOM = { rows: 12, row: 2.5, shed: 0.3, pick: 1.4, beat: 0.8, rest: 2, fade: 1, warps: 9,
+    top: -42, bot: -5, half: 17, gap: 3, rowH: 2.3, first: -8.5, heddleY: -37.5,
+    wood: '#9a6a3e', woodD: '#6e4a2a', woodL: '#b8855a', warp: '#f4efe2', back: '#e8dcc4',
+    stripes: ['#e86a9a', '#f4c24a', '#5aa0e0', '#7ac46a'], shuttle: '#8a5a34', nail: '#7a6a58' };
+  A.LOOM = LOOM;
+  /* the round: twelve rows, each opening the shed, carrying the weft across and beating it down; then a rest and a fade */
+  A.loomRound = function () { return LOOM.rows * LOOM.row + LOOM.rest + LOOM.fade; };
+  /* at time t: rows woven, the row being woven, how far the shuttle is across (0 at its start side, 1 at its end side),
+     which side it starts from, which warps are lifted, how far down the beater is (0 up, 1 on the cloth), and how faded */
+  A.loomAt = function (t) {
+    var L = LOOM, R = A.loomRound(), tt = +t || 0, u = ((tt % R) + R) % R, weave = L.rows * L.row;
+    var o = { done: 0, row: -1, across: 0, from: -1, lifted: 0, beater: 0, shed: 0, fade: 0 };
+    if (u >= weave) { o.done = L.rows; o.fade = u < weave + L.rest ? 0 : (u - weave - L.rest) / L.fade; o.fade = o.fade * o.fade * (3 - 2 * o.fade); return o; }
+    var r = Math.floor(u / L.row), f = u - r * L.row, ease = function (m) { m = Math.max(0, Math.min(1, m)); return m * m * (3 - 2 * m); };
+    o.done = r; o.row = r; o.from = r % 2 ? 1 : -1; o.lifted = r % 2;
+    o.shed = f < L.shed ? ease(f / L.shed) : (f < L.shed + L.pick ? 1 : 1 - ease((f - L.shed - L.pick) / 0.3));
+    o.across = f < L.shed ? 0 : ease((f - L.shed) / L.pick);
+    var b = f - L.shed - L.pick; o.beater = b <= 0 ? 0 : (b < L.beat / 2 ? ease(b / (L.beat / 2)) : 1 - ease((b - L.beat / 2) / (L.beat / 2)));
+    if (b > 0 && b >= L.beat / 2) o.done = r + 1;
+    return o;
+  };
+  /* in row r, does the weft pass over warp w? Over and under, alternating in each row: a tabby weave */
+  A.loomOver = function (r, w) { return (r + w) % 2 === 0; };
+  function loomWarpX(w) { return (w - (LOOM.warps - 1) / 2) * LOOM.gap; }
+  function loomRowY(r) { return LOOM.first - r * LOOM.rowH; }
+  function loomRow(c, x, y, r, upto) {
+    var L = LOOM, col = L.stripes[Math.floor(r / 3) % L.stripes.length], x0 = x + loomWarpX(0) - 1.6, x1 = x + loomWarpX(L.warps - 1) + 1.6, yy = y + loomRowY(r);
+    var lim = upto === undefined ? x1 : upto;
+    if (lim <= x0) return;
+    c.fillStyle = col; c.fillRect(x0, yy - L.rowH / 2, Math.min(x1, lim) - x0, L.rowH - 0.3);
+    c.fillStyle = 'rgba(0,0,0,0.16)';
+    for (var w = 0; w < L.warps; w++) { var wx = x + loomWarpX(w); if (wx > lim) break; if (!A.loomOver(r, w)) c.fillRect(wx - 0.55, yy - L.rowH / 2, 1.1, L.rowH - 0.3); }
+  }
+  ITEM.loom = function (c, x, y) {
+    var L = LOOM, h = L.half;
+    rect(c, 'rgba(0,0,0,0.12)', x - h + 2, y + L.top + 2, 2 * h, L.bot - L.top + 2);
+    nib(c, '#8a7a64', 0.6); sline(c, x, y + L.top - 5, x - 10, y + L.top - 1); sline(c, x, y + L.top - 5, x + 10, y + L.top - 1);
+    c.fillStyle = L.nail; circ(c, x, y + L.top - 5, 0.9);
+    rect(c, L.back, x - h + 2, y + L.top + 2, 2 * h - 4, L.bot - L.top - 2);
+    rect(c, L.woodD, x - h, y + L.top, 2.5, L.bot - L.top + 2); rect(c, L.woodD, x + h - 2.5, y + L.top, 2.5, L.bot - L.top + 2);
+    rect(c, L.wood, x - h, y + L.top - 1, 2 * h, 3); rect(c, L.woodL, x - h, y + L.top - 1, 2 * h, 0.8);
+    rect(c, L.wood, x - h, y + L.bot - 1, 2 * h, 3); rect(c, L.woodL, x - h, y + L.bot - 1, 2 * h, 0.8);
+    /* the warp threads, wound round both bars */
+    nib(c, L.warp, 0.75); for (var w = 0; w < L.warps; w++) sline(c, x + loomWarpX(w), y + L.top - 1, x + loomWarpX(w), y + L.bot + 2);
+  };
+  A.loomLive = function (c, x, y, t) {
+    var L = LOOM, s = A.loomAt(t), w, h = L.half;
+    /* the space inside the frame, painted again each frame */
+    rect(c, L.back, x - h + 2.5, y + L.top + 2, 2 * h - 5, L.bot - L.top - 3);
+    /* the woven rows, and the one being woven up to the shuttle */
+    c.globalAlpha = 1 - s.fade;
+    for (var r = 0; r < Math.min(s.done, L.rows); r++) if (r !== s.row) loomRow(c, x, y, r);
+    if (s.row >= 0) {
+      var x0 = x + loomWarpX(0) - 1.6, x1 = x + loomWarpX(L.warps - 1) + 1.6, sx = s.from < 0 ? x0 + (x1 - x0) * s.across : x1 - (x1 - x0) * s.across;
+      if (s.from < 0) loomRow(c, x, y, s.row, sx);
+      else if (s.across > 0) { c.save(); c.beginPath(); c.rect(sx, y + L.top, x1 - sx + 1, L.bot - L.top); c.clip(); loomRow(c, x, y, s.row); c.restore(); }
+    }
+    c.globalAlpha = 1;
+    /* the warp threads, every other one a little forward while the shed is open */
+    for (w = 0; w < L.warps; w++) {
+      var lift = (w % 2 === s.lifted) ? s.shed : 0;
+      nib(c, L.warp, 0.75); sline(c, x + loomWarpX(w), y + L.top + 2.4, x + loomWarpX(w), y + L.bot - 1.4);
+      if (lift > 0.01) { nib(c, 'rgba(90,60,30,0.22)', 0.5); sline(c, x + loomWarpX(w) + 0.5 * lift, y + L.heddleY + 1, x + loomWarpX(w) + 0.5 * lift, y + L.bot - 1.5); }
+    }
+    /* the woven rows sit over the warp threads where the weft passes over */
+    c.globalAlpha = 1 - s.fade;
+    for (r = 0; r < Math.min(s.done, L.rows); r++) if (r !== s.row) for (w = 0; w < L.warps; w++) if (A.loomOver(r, w)) { c.fillStyle = L.stripes[Math.floor(r / 3) % L.stripes.length]; c.fillRect(x + loomWarpX(w) - 0.6, y + loomRowY(r) - L.rowH / 2, 1.2, L.rowH - 0.3); }
+    c.globalAlpha = 1;
+    /* the heddle bar, lifted a little while the shed is open */
+    var hy = y + L.heddleY - 1.2 * s.shed;
+    rect(c, L.woodD, x - h + 2.5, hy - 0.8, 2 * h - 5, 1.6);
+    /* the beater, coming down to push the new row against the cloth */
+    if (s.row >= 0) {
+      var restY = y + L.heddleY + 3, toY = y + loomRowY(s.row) - L.rowH / 2 - 0.6, by = restY + (toY - restY) * s.beater;
+      rect(c, L.woodL, x - h + 2.5, by - 0.9, 2 * h - 5, 1.8);
+      /* the shuttle, carrying the weft across the open shed */
+      if (s.across > 0 && s.across < 1) {
+        var x0b = x + loomWarpX(0) - 1.6, x1b = x + loomWarpX(L.warps - 1) + 1.6, shx = Math.max(x0b + 2.6, Math.min(x1b - 2.6, s.from < 0 ? x0b + (x1b - x0b) * s.across : x1b - (x1b - x0b) * s.across)), shy = y + loomRowY(s.row);
+        c.fillStyle = L.shuttle; c.beginPath(); c.moveTo(shx - 3.2, shy); c.quadraticCurveTo(shx, shy - 1.6, shx + 3.2, shy); c.quadraticCurveTo(shx, shy + 1.6, shx - 3.2, shy); c.fill();
+        c.fillStyle = L.stripes[Math.floor(s.row / 3) % L.stripes.length]; circ(c, shx, shy, 0.7);
+      }
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3824,6 +3923,7 @@
     if (id === 'signalflags' && !still) A.signalFlagsLive(c, x, y, t || 0);
     if (id === 'planisphere' && !still) A.planisphereLive(c, x, y, t || 0);
     if (id === 'snowframe' && !still) A.snowFrameLive(c, x, y, t || 0);
+    if (id === 'loom' && !still) A.loomLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);
