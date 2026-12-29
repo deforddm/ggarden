@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.421.1';
+  GG.VERSION = '1.422.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.422.0', title: 'Compass, astrolabe, sextant or chronometer?',
+      lines: [
+        'A new table, the navigation board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four tools that sailors used to find their way at sea: the magnetic compass, the mariner’s astrolabe, the sextant and the marine chronometer. Say which tool each card is about.',
+        'On the board, the one you are looking for comes to life: a compass needle swings and settles on north, an astrolabe’s arm turns up to sight the Sun, a sextant brings the Sun down to sit on the horizon, and a chronometer’s face stays level as the ship rolls.',
+        'After the three cards, there is a question a day about finding the way at sea, and twelve facts for your notebook, under Shapes and measures.'
+      ]
+    },
     {
       v: '1.421.1', title: 'An ant farm for your home',
       lines: [

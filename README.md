@@ -4921,6 +4921,37 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Compass, astrolabe, sextant or chronometer? (v1.422)** - a navigation
+  board, four tools that sailors used to find their way at sea,
+  `src/game/navtools.js` (`GG.NavTools`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `navtools`, ids `wu-`), at
+  the 349th table slot, on the rules of all 14, west of the house at
+  -3800,-1400 in the badlands, about 4,050 px away. Three cards for each of
+  four: the magnetic compass (at first a magnetised needle floating in a
+  bowl of water; the first record of sailors using one, from China, between
+  1111 and 1117; Alexander Neckam's record of one in Europe, around 1190),
+  the mariner's astrolabe (held up to measure how high the Sun was at noon;
+  an open ring so the wind blew through it; made heavy, with extra brass low
+  down, to hang steady), the sextant (its frame one sixth of a circle, from
+  the Latin sextans; two mirrors, made first by John Hadley and Thomas
+  Godfrey around 1731; used by Buzz Aldrin on Gemini XII in 1966) and the
+  marine chronometer (John Harrison's H4, just 5 seconds slow on reaching
+  Jamaica in 1761; like a big pocket watch 12 cm across; kept below deck in
+  a box hung in gimbals). The pictures share a compass needle and card, an
+  astrolabe with its turning arm, a sextant with its mirrors and little
+  telescope, a chronometer's face, a sailing ship and a person (`needle`,
+  `rose`, `astrolabe`, `sextant`, `face`, `hull`, `person`). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life: a compass needle swings and settles on north
+  (`GG.NavTools.settling(f)`), an astrolabe's arm turns up to sight the Sun
+  (`sighting`), a sextant brings the Sun's picture down to sit on the
+  horizon (`bringing`), and a chronometer's face stays level in its gimbals
+  as the ship rolls (`rocking`). Eight questions, one a day, and twelve
+  facts in the notebook under Shapes and measures. Facts from Wikipedia on
+  the history of the compass, the mariner's astrolabe, the sextant, the
+  marine chronometer and John Harrison. Test: `tests28440/navtools.js`
+  (outside the repo).
+
 * **An ant farm for your home (v1.421.1)** - after the famous tunnels
   board, an ant farm for her cottage, in Things for 25 sparkles (`antfarm`
   in `src/data/homedecor.js`, `grows: 10`): two panes of glass in a little
