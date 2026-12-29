@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.424 brought, as the game's What's new card said it at the time. From 1.424 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.425 brought, as the game's What's new card said it at the time. From 1.425 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.424.1: A Black Forest hat to wear
+
+- In My character, under Accessory, there is now a Black Forest hat to wear: a wide white straw hat with big round bobbles on top, in the colour you pick.
+- It is like the Bollenhut, the traditional hat of the Black Forest in Germany, whose bobbles are red for women who are not married and black for married women.
+- Like the cap and the sun hat, it comes off when you ride, so the riding helmet can go on.
+
+## 1.424.0: Amazon, Black Forest, Sherwood or Daintree?
+
+- A new table, the famous forests board, stands west of the house, in the savanna.
+- Each day three cards come up about four of the most famous forests in the world: the Amazon rainforest, the Black Forest in Germany, Sherwood Forest in England and the Daintree Rainforest in Australia. Say which forest each card is about.
+- On the board, the one you are looking for comes to life: a macaw flies over the treetops of the Amazon, a cuckoo pops out of its clock among the Black Forest’s dark firs, acorns drop from Sherwood’s Major Oak, and waves lap the beach where the Daintree meets the sea.
+- After the three cards, there is a question a day about famous forests, and twelve facts for your notebook, under Plants and fungi.
 
 ## 1.423.1: A four seasons picture for your home
 

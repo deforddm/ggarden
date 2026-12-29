@@ -1109,6 +1109,12 @@
          tufts that grew just where the bed is go, below */
       this.floralclock = { type: 'floralclock', x: HOUSE.x + 70, y: HOUSE.y + 206, r: 34, seed: 0.5, solid: false, rad: 0 };
       self.props.push(this.floralclock);
+      /* (v1.426.1) and, after the kites board, the post her diamond kite
+         flies from, down from the gate and to the left of the way out, set
+         down the same way; the kite flies live over the garden
+         (GG.Kite, GG.FX.drawKite) */
+      this.kitepost = { type: 'kitepost', x: HOUSE.x - 90, y: HOUSE.y + 210, r: 16, seed: 0.5, solid: true, rad: 4 };
+      self.props.push(this.kitepost); self._addSolid(this.kitepost);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });

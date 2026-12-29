@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.426.0';
+  GG.VERSION = '1.426.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.426.1', title: 'A kite of your own',
+      lines: [
+        'Outside the fence, down from the gate and to the left, there is now a little post with a reel of line, and on it flies a red and yellow diamond kite of your own.',
+        'By day, when it is dry, it flies high over the garden in the same wind as the wind turbine, higher when the wind blows harder, its tail waving. At night, and in rain or snow, it rests on the grass by its post.',
+        'Stand by it while it flies to find out how a kite stays up.'
+      ]
+    },
     {
       v: '1.426.0', title: 'Diamond, box, delta or tetrahedral kite?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: water lilies open one by one under Monet’s green bridge, the light comes in through the window of one of Vermeer’s rooms, Seurat’s river picture is painted dot by dot, and one of O’Keeffe’s flowers grows until it fills the whole picture.',
         'After the three cards, there is a question a day about famous painters, and twelve facts for your notebook, under Light and sound.'
       ]
-    },
-    {
-      v: '1.424.1', title: 'A Black Forest hat to wear',
-      lines: [
-        'In My character, under Accessory, there is now a Black Forest hat to wear: a wide white straw hat with big round bobbles on top, in the colour you pick.',
-        'It is like the Bollenhut, the traditional hat of the Black Forest in Germany, whose bobbles are red for women who are not married and black for married women.',
-        'Like the cap and the sun hat, it comes off when you ride, so the riding helmet can go on.'
-      ]
-    },
-    {
-      v: '1.424.0', title: 'Amazon, Black Forest, Sherwood or Daintree?',
-      lines: [
-        'A new table, the famous forests board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four of the most famous forests in the world: the Amazon rainforest, the Black Forest in Germany, Sherwood Forest in England and the Daintree Rainforest in Australia. Say which forest each card is about.',
-        'On the board, the one you are looking for comes to life: a macaw flies over the treetops of the Amazon, a cuckoo pops out of its clock among the Black Forest’s dark firs, acorns drop from Sherwood’s Major Oak, and waves lap the beach where the Daintree meets the sea.',
-        'After the three cards, there is a question a day about famous forests, and twelve facts for your notebook, under Plants and fungi.'
-      ]
     }
   ].concat([
+    '1.424.1 A Black Forest hat to wear',
+    '1.424.0 Amazon, Black Forest, Sherwood or Daintree?',
     '1.423.1 A four seasons picture for your home',
     '1.423.0 Bach, Handel, Vivaldi or Mozart?',
     '1.422.1 A ship’s compass for your home',

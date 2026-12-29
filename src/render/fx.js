@@ -209,6 +209,35 @@
       return { x: A.x + (Z.x - A.x) * e, y: A.y + (Z.y - A.y) * e, up: KF_UP - 10 * Math.sin(Math.PI * u), dir: Z.x > A.x ? 1 : -1, fly: u, flap: Math.sin(q * 38) };
     }
   };
+  /* v1.426.1: and, after the kites board, a diamond kite of her own,
+     flying on a long line from a little post outside the fence, down and to
+     the left of the gate. By day, when it is dry, it flies high over the
+     garden in the same wind as the wind turbine: higher and further out as
+     the wind blows harder, swaying, its tail waving; at night and in rain or
+     snow it lies on the grass by its post. Still for less motion. The first
+     time she stands by it while it flies, a note says how it stays up
+     (Wikipedia, Kite: the lift that holds it up comes as the air moves
+     round it, and the line it is tied to holds it against the pull; and
+     Diamond kite: a frame of two crossed sticks, and a tail to keep it
+     steady). The post is a prop (propart.js); the line and the kite are
+     drawn over the garden (GG.FX.drawKite) */
+  var KITE_NEAR = 110, KITE_TELL = 1.5;
+  GG.Kite = {
+    /* the top of its post, where its line is tied, above the post's foot */
+    TOP: 22,
+    /* is it flying just now: by day, when it is dry */
+    up: function () { var T = GG.Time; return !!T && !T.rain && !T.snow && !(T.isDark && T.isDark()); },
+    /* how strong the wind is, 0 to 1, t seconds in, in the same wind as the turbine */
+    wind: function (t) { var s = GG.WindTurbine.spin(+t || 0, false); var k = (s - 0.15) / 0.54; return isFinite(k) ? Math.max(0, Math.min(1, k)) : 0.5; },
+    /* where the kite is t seconds in, from the top of its post: dx, dy
+       (up is less), its tilt a and its tail's wave p; higher and further
+       out in a stronger wind, and still for less motion */
+    at: function (t, calm) {
+      var u = calm ? 0 : (+t || 0); if (!isFinite(u)) u = 0;
+      var k = calm ? 0.5 : GG.Kite.wind(u);
+      return { dx: -95 - k * 45 + Math.sin(u * 0.9) * 10, dy: -95 - k * 55 + Math.sin(u * 1.7) * 6, a: -0.2 + Math.sin(u * 1.3) * 0.16, p: u * 0.7 };
+    }
+  };
   GG.Anemometer = {
     /* its cups turn this many times faster than the turbine's blades */
     CUPS: 2.4,
@@ -424,6 +453,16 @@
         GG.UI.toast('A cup anemometer! The wind blows its cups round, and the faster the wind, the faster they turn. Just now the wind is blowing at about ' + GG.Anemometer.knots(this._turbineClock, wet) + ' knots.', 6400);
       }
     },
+    kiteUpdate: function (dt) {
+      var W = GG.World, P = GG.Player, D = W && W.kitepost, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenKite) return;
+      if (!GG.Kite.up() || Math.hypot(P.x - D.x, P.y - D.y) > KITE_NEAR) { this.kiteT = 0; return; }
+      this.kiteT += dt;
+      if (this.kiteT >= KITE_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenKite = true; S.save();
+        GG.UI.toast('A diamond kite, flying high on its long line! As the air moves round it, it gives the kite lift, and the line holds it against the wind\u2019s pull, so up it stays. Its tail keeps it steady.', 7000);
+      }
+    },
     kfUpdate: function (dt, cam, vw, vh, night) {
       this.kfT = (this.kfT + dt) % KF_PERIOD;
       var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
@@ -565,6 +604,31 @@
       }
     },
     /* each wisp: a short pale wavy line along the way the breeze blows, fading in and out */
+    /* v1.426.1: the kite's line, from the top of its post, and the kite,
+       over the garden, while it flies */
+    drawKite: function (c, cam) {
+      var D = GG.World && GG.World.kitepost;
+      if (!D || !GG.Kite.up()) return;
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      var K = GG.Kite.at(this._turbineClock || 0, calm), x0 = D.x - cam.x, y0 = D.y - GG.Kite.TOP - cam.y, x = x0 + K.dx, y = y0 + K.dy;
+      c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = 'rgba(46,52,64,0.65)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + K.dx * 0.35, y0 + K.dy * 0.35 + 22, x, y + 4); c.stroke();
+      c.translate(x, y); c.rotate(K.a);
+      var s = 1.6;
+      c.fillStyle = '#e04a3a'; c.beginPath(); c.moveTo(0, -16 * s); c.lineTo(10 * s, -4 * s); c.lineTo(0, -4 * s); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(0, 20 * s); c.lineTo(-10 * s, -4 * s); c.lineTo(0, -4 * s); c.closePath(); c.fill();
+      c.fillStyle = '#f6c83a'; c.beginPath(); c.moveTo(10 * s, -4 * s); c.lineTo(0, 20 * s); c.lineTo(0, -4 * s); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(-10 * s, -4 * s); c.lineTo(0, -16 * s); c.lineTo(0, -4 * s); c.closePath(); c.fill();
+      c.strokeStyle = '#7a5434'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(0, -16 * s); c.lineTo(0, 20 * s); c.moveTo(-10 * s, -4 * s); c.lineTo(10 * s, -4 * s); c.stroke();
+      /* its tail, waving, with little bows */
+      c.strokeStyle = 'rgba(46,52,64,0.75)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 20 * s);
+      var i, P = [];
+      for (i = 1; i <= 8; i++) { var tx = Math.sin(K.p * Math.PI * 2 + i * 0.8) * 6 * (i / 8), ty = 20 * s + i * 7; c.lineTo(tx, ty); P.push([tx, ty]); }
+      c.stroke();
+      for (i = 0; i < 8; i += 2) { var B = P[i]; c.fillStyle = i % 4 ? '#f6c83a' : '#e04a3a'; c.beginPath(); c.moveTo(B[0] - 4.4, B[1] - 2); c.lineTo(B[0], B[1]); c.lineTo(B[0] - 4.4, B[1] + 2); c.moveTo(B[0] + 4.4, B[1] - 2); c.lineTo(B[0], B[1]); c.lineTo(B[0] + 4.4, B[1] + 2); c.fill(); }
+      c.restore();
+    },
     drawBreeze: function (c, cam) {
       var list = this.breeze;
       if (!list.length) return;
@@ -928,6 +992,7 @@
       this.raftUpdate(dt, cam, vw, vh, night);   // v1.350.1
       this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
       this.anemoUpdate(dt, night, rain || snowy);   // v1.409.1
+      this.kiteUpdate(dt);   // v1.426.1
       this.kfUpdate(dt, cam, vw, vh, night);   // v1.411.1
       this.sbUpdate(dt);   // v1.414.1
       this.pdUpdate(dt, night);   // v1.375.1
@@ -1046,6 +1111,7 @@
     /* the drifting things, in the air over everything */
     draw: function (c, cam, t, vw, vh) {
       this.drawBreeze(c, cam);   // v1.346.1
+      this.drawKite(c, cam);   // v1.426.1
       var W = GG.World;
       var place = W.biomeAt(GG.Player.x, GG.Player.y);
       /* long soft shafts of sun slanting down into the glade */
@@ -1162,7 +1228,7 @@
       this.ship = null; this.shipT = 0;
       this.turtle = null; this.turtleT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0; this.kiteT = 0;
     }
   };
 })(window.GG = window.GG || {});

@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A kite of your own (v1.426.1)** - after the kites board, a red and
+  yellow diamond kite of her own, flying on a long line from a little post
+  with a reel outside the fence, down from the gate and to the left of the
+  way out (`World.kitepost`, at -90,210 from the house, set down without
+  rolling the dice, as the house is, so nothing else on the map moves;
+  solid, so she walks round it). By day, when it is dry, it flies high over
+  the garden in the same wind as the wind turbine, higher and further out as
+  the wind blows harder, swaying, its tail waving (`GG.Kite.wind(t)` and
+  `GG.Kite.at(t, calm)`, on the turbine's clock); at night and in rain or
+  snow it lies on the grass by its post (`GG.Kite.up()`); still for less
+  motion. The post is a prop (`GG.Props.kitepost`, `src/render/propart.js`);
+  the line and the kite are drawn over the garden (`GG.FX.drawKite`,
+  `src/render/fx.js`). The first time she stands by it while it flies, a
+  note says how it stays up (`seenKite` in the save). From Wikipedia on
+  kites (lift as the air moves round it, held against by its line) and the
+  diamond kite (two crossed sticks, and a tail to keep it steady). What's
+  new now keeps only the names of 1.424.0 and 1.424.1 (their words are in
+  `HISTORY.md`). Test: `tests28620/kitepost.js` (outside the repo).
+
 * **Diamond, box, delta or tetrahedral kite? (v1.426)** - a kites board,
   four kinds of kite, `src/game/kites.js` (`GG.Kites`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen `kites`, ids

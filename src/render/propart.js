@@ -837,6 +837,33 @@
     c.fillStyle = '#9aa0aa'; ell(c, x, top, r * 0.1, r * 0.1);
   };
 
+  /* v1.426.1: the post that her diamond kite flies from, outside the
+     fence: a short wooden post with a reel of line on it. While the kite
+     flies, its line goes up from the top of the post (GG.FX.drawKite); at
+     night and in rain or snow the kite lies on the grass beside it */
+  P.kitepost = function (c, x, y, r) {
+    shadow(c, x, y, r * 0.4, r * 0.13);
+    var top = y - (GG.Kite ? GG.Kite.TOP : 22);
+    c.fillStyle = '#8a5f36'; c.fillRect(x - 2.2, top, 4.4, y - top);
+    c.fillStyle = '#a8784a'; c.fillRect(x - 2.2, top, 1.6, y - top);
+    c.fillStyle = '#6e4a2e'; c.fillRect(x - 3, top - 1.5, 6, 2);
+    /* a reel of line, wound round */
+    c.fillStyle = '#c8a070'; c.beginPath(); c.ellipse(x, top + 9, 4.6, 3, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(240,236,226,0.95)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x - 3.6, top + 8); c.lineTo(x + 3.6, top + 8); c.moveTo(x - 3.8, top + 10); c.lineTo(x + 3.8, top + 10); c.stroke();
+    if (GG.Kite && !GG.Kite.up()) {
+      /* the kite, lying on the grass, its tail curled beside it */
+      var kx = x + 22, ky = y + 1, q = 0.55;
+      c.fillStyle = 'rgba(0,0,0,0.12)'; c.beginPath(); c.ellipse(kx, ky + 1.5, 12, 8 * q + 2, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#e04a3a'; c.beginPath(); c.moveTo(kx, ky - 14 * q); c.lineTo(kx + 10, ky - 3 * q); c.lineTo(kx, ky - 3 * q); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(kx, ky + 18 * q); c.lineTo(kx - 10, ky - 3 * q); c.lineTo(kx, ky - 3 * q); c.closePath(); c.fill();
+      c.fillStyle = '#f6c83a'; c.beginPath(); c.moveTo(kx + 10, ky - 3 * q); c.lineTo(kx, ky + 18 * q); c.lineTo(kx, ky - 3 * q); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(kx - 10, ky - 3 * q); c.lineTo(kx, ky - 14 * q); c.lineTo(kx, ky - 3 * q); c.closePath(); c.fill();
+      c.strokeStyle = '#7a5434'; c.lineWidth = 1; c.beginPath(); c.moveTo(kx, ky - 14 * q); c.lineTo(kx, ky + 18 * q); c.moveTo(kx - 10, ky - 3 * q); c.lineTo(kx + 10, ky - 3 * q); c.stroke();
+      /* its tail, curled on the grass */
+      c.strokeStyle = 'rgba(46,52,64,0.6)'; c.beginPath(); c.moveTo(kx, ky + 18 * q); c.quadraticCurveTo(kx + 14, ky + 14, kx + 16, ky + 4); c.quadraticCurveTo(kx + 18, ky - 4, kx + 24, ky - 2); c.stroke();
+    }
+  };
+
   /* v1.409.1: the cup anemometer outside the fence: a slim pole on a
      little base, and at its top a hub with three arms, each ending in a
      cup, seen from a little above, turned to GG.FX.anemoA; the cups at
