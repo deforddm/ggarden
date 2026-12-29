@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Bubble wrap, Post-it, Bakelite or Silly Putty? (v1.433)** - an invented
+  materials board, `src/game/invented.js` (`GG.Invented`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen `invented`,
+  ids `xn-`, the 360th spot, west of the house, in the savanna). Three cards
+  for each of four: bubble wrap (first meant as a three-dimensional plastic
+  wallpaper by Alfred Fielding and Marc Chavannes; IBM's 1401 computers
+  wrapped in it in 1960; its own day, the last Monday of January), the
+  Post-it note (Spencer Silver's light, reusable glue of 1968; Art Fry's
+  hymn book bookmark; yellow by chance, from the scrap paper next door),
+  Bakelite (Leo Baekeland's, of 1907, named after himself; the first plastic
+  made from synthetic materials; the material of a thousand uses) and Silly
+  Putty (it bounces, but breaks when hit or pulled sharply; it slowly
+  spreads into a puddle; round the Moon with Apollo 8 in 1968). The fibres
+  board has nylon and three boards name Velcro, so those are left out. The
+  pictures share the four (`wrapSheet`, `bubble`, `note`, `radio`, `putty`)
+  with a page, a hymn book, a telephone, a bangle, a flask, an early
+  computer, a mould, the Moon and a little command module. The board is four
+  little windows, and the card's one lights up in gold and comes to life: a
+  fingertip pops a row of bubble wrap (`popping`), a yellow note comes down
+  and sticks, peels off and sticks again lower down (`sticking`), a mould
+  shuts and opens and a Bakelite radio case rises out with a gleam
+  (`moulding`), and a ball of Silly Putty bounces, then slowly spreads out
+  flat (`bouncing`). A question a day about invented materials, and twelve
+  facts in the notebook, under Materials. From Wikipedia on bubble wrap, the
+  Post-it note, Bakelite and Silly Putty. Test: `tests28880/invented.js`
+  (outside the repo).
+
 * **A Mimosa for your home (v1.432.1)** - after the plants that move board,
   a potted Mimosa, the sensitive plant, in Things for 20 sparkles
   (`mimosapot` in `src/data/homedecor.js`): a clay pot with feathery leaves

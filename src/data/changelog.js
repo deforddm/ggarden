@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.432.1';
+  GG.VERSION = '1.433.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.433.0', title: 'Bubble wrap, Post-it, Bakelite or Silly Putty?',
+      lines: [
+        'A new table, the invented materials board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four materials that people invented: bubble wrap, the Post-it note, Bakelite and Silly Putty. Say which one each card is about.',
+        'On the board, the one you are looking for comes to life: a fingertip pops bubble wrap’s little air pockets one by one, a yellow note sticks to a page, peels off and sticks again, a mould presses out a shiny Bakelite radio case, and a ball of Silly Putty bounces, then slowly spreads out flat.',
+        'After the three cards, there is a question a day about invented materials, and twelve facts for your notebook, under Materials.'
+      ]
+    },
     {
       v: '1.432.1', title: 'A Mimosa for your home',
       lines: [
