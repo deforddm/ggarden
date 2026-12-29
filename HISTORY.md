@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.411 brought, as the game's What's new card said it at the time. From 1.411 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.412 brought, as the game's What's new card said it at the time. From 1.412 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.411.1: A kingfisher at the Lily Pond
+
+- By day, a kingfisher now sits on a bare branch over the Lily Pond. Every so often it darts fast and low across the water to another branch, sits there a while, then darts back.
+- It is blue on top and orange underneath, with a long beak, and as it flies it calls a short, sharp whistle: chee, chee. The first time you see it, a note tells you what it is.
+- One kind of Shinkansen, the bullet train, has a front shaped like a kingfisher’s beak, which helps it use less energy and make less noise.
+
+## 1.411.0: Rocket, Flying Scotsman, Mallard or Shinkansen?
+
+- A new table, the famous trains board, stands west of the house, in the badlands.
+- Each day three cards come up, like pulling 13 tons, a wind tunnel model or a kingfisher nose. Say which train it is about: Rocket, Flying Scotsman, Mallard or the Shinkansen.
+- On the board, the one you are looking for comes to life and runs past: Rocket puffs along with its driver, Flying Scotsman steams by in apple green, Mallard races past in garter blue, and a Shinkansen glides by in front of a snowy mountain.
+- After the three cards, there is a question a day about famous trains, and twelve facts for your notebook, under Forces and magnets.
 
 ## 1.410.1: A model junk for your home
 

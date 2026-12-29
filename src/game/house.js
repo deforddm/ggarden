@@ -634,6 +634,64 @@
       c.stroke();
       c.restore();
     },
+    /* v1.413.1: on a clear night, just after dark and just before dawn, the
+       International Space Station glides across the window, a steady bright
+       point with no blinking lights, from the left to the right (Wikipedia,
+       Night sky: shortly after sunset and before sunrise, satellites often
+       look like stars but move quite quickly, and those in low Earth orbit
+       cross the sky in a couple of minutes; Satellite watching: they shine
+       only by sunlight they reflect, so the best times are a few hours after
+       dusk or before dawn, and they grow dimmer towards the horizon). It
+       goes over on the hour at 8 and 9 in the evening and 4 and 5 in the
+       morning, taking 24 minutes of the garden's clock (12 seconds) */
+    STATION_EVERY: 60, STATION_CROSS: 24, STATION_LOOK: 2, _stationLook: 0,
+    stationAt: function () {
+      var T = GG.Time;
+      if (!T || T.rain || T.snow) return null;
+      var m = +T.minutes || 0, h = m / 60;
+      if (!((h >= 20 && h < 21.4) || (h >= 4 && h < 5.4))) return null;
+      var k = m % this.STATION_EVERY;
+      return k < this.STATION_CROSS ? k / this.STATION_CROSS : null;
+    },
+    /* where it is in the window, p of the way across, and how bright */
+    stationSpot: function (p) {
+      var W = this.WIN, s = Math.sin(Math.PI * p);
+      return { x: W.x - 4 + (W.w + 8) * p, y: W.y + W.h - 4 - 12 * s, a: Math.min(1, s * 2.4) };
+    },
+    drawWindowStation: function (c) {
+      var p = this.stationAt();
+      if (p == null) return;
+      var W = this.WIN, wx = W.x, wy = W.y, ww = W.w, wh = W.h, P = this.stationSpot(p);
+      c.save();
+      c.beginPath(); c.rect(wx, wy, ww, wh);
+      if (GG.HomeArt.curtainPath) GG.HomeArt.curtainPath(c, this.style().curtain, wx, wy, ww, wh);
+      c.clip('evenodd');
+      c.globalAlpha *= P.a;
+      var g = c.createRadialGradient(P.x, P.y, 0, P.x, P.y, 5);
+      g.addColorStop(0, 'rgba(255,255,248,0.85)'); g.addColorStop(1, 'rgba(255,255,248,0)');
+      c.fillStyle = g; c.fillRect(P.x - 5, P.y - 5, 10, 10);
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(P.x, P.y, 1.6, 0, 6.2832); c.fill();
+      c.globalAlpha = 1;
+      /* the glazing bars again, over it */
+      nib(c, '#8a6a45', 3);
+      pen(c, wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
+      c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2);
+      c.stroke();
+      c.restore();
+    },
+    /* the first time she watches it go over (awake, for a couple of seconds
+       while it is well inside the window), a word about it */
+    stationUpdate: function (dt, asleep) {
+      var S = GG.Save;
+      if (!S || !S.data || S.data.seenStation || !GG.UI || !GG.UI.toast) return;
+      var p = this.stationAt();
+      if (asleep || p == null || p < 0.15 || p > 0.85) { this._stationLook = 0; return; }
+      this._stationLook += dt || 0;
+      if (this._stationLook < this.STATION_LOOK) return;
+      if (GG.UI.toastBusy && GG.UI.toastBusy()) return;
+      S.data.seenStation = true; S.save();
+      GG.UI.toast('The Space Station! Just after dark and before dawn, it can look like a star gliding across the sky. Sunlight still shines on it, high above, though it is dark where you are.', 7500);
+    },
     /* frost ferns growing in from the corners of each of the four panes */
     drawFrost: function (c, wx, wy, ww, wh, a) {
       var pw = ww / 2, ph = wh / 2, q, cx, cy, sx, sy, b, j, L, ang, ex, ey, m;
@@ -733,6 +791,7 @@
       c.save();
       c.translate(-cam.x, -cam.y);
       this.drawWindowWeather(c, t);   // v1.342.1
+      this.drawWindowStation(c);   // v1.413.1
       this.drawWallLive(c, t);   // v1.357.1
       this.drawFire(c, t);
       c.restore();

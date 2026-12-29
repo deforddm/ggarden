@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.413.0';
+  GG.VERSION = '1.413.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.413.1', title: 'The Space Station in your window',
+      lines: [
+        'On a clear night, just after dark or just before dawn, look out of your cottage window: now and then the International Space Station glides across the sky, a bright, steady point of light with no blinking lights.',
+        'It can look like a star that moves. Sunlight still shines on it, high above, though it is already dark on the ground, and it crosses the whole sky in a couple of minutes.',
+        'The first time you see it go over, a note tells you what it is.'
+      ]
+    },
     {
       v: '1.413.0', title: 'Sputnik 1, Voyager 1, Hubble or the ISS?',
       lines: [
@@ -57,25 +65,10 @@
         'On the board, the one you are looking for comes to life: fog drifts past Hyperion while an arrow climbs to its top, friends walk round General Sherman’s huge trunk, Methuselah’s rings appear one by one, and Pando’s shared roots light up under its trunks while its leaves quake.',
         'After the three cards, there is a question a day about record trees, and twelve facts for your notebook, under Plants and fungi.'
       ]
-    },
-    {
-      v: '1.411.1', title: 'A kingfisher at the Lily Pond',
-      lines: [
-        'By day, a kingfisher now sits on a bare branch over the Lily Pond. Every so often it darts fast and low across the water to another branch, sits there a while, then darts back.',
-        'It is blue on top and orange underneath, with a long beak, and as it flies it calls a short, sharp whistle: chee, chee. The first time you see it, a note tells you what it is.',
-        'One kind of Shinkansen, the bullet train, has a front shaped like a kingfisher’s beak, which helps it use less energy and make less noise.'
-      ]
-    },
-    {
-      v: '1.411.0', title: 'Rocket, Flying Scotsman, Mallard or Shinkansen?',
-      lines: [
-        'A new table, the famous trains board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like pulling 13 tons, a wind tunnel model or a kingfisher nose. Say which train it is about: Rocket, Flying Scotsman, Mallard or the Shinkansen.',
-        'On the board, the one you are looking for comes to life and runs past: Rocket puffs along with its driver, Flying Scotsman steams by in apple green, Mallard races past in garter blue, and a Shinkansen glides by in front of a snowy mountain.',
-        'After the three cards, there is a question a day about famous trains, and twelve facts for your notebook, under Forces and magnets.'
-      ]
     }
   ].concat([
+    '1.411.1 A kingfisher at the Lily Pond',
+    '1.411.0 Rocket, Flying Scotsman, Mallard or Shinkansen?',
     '1.410.1 A model junk for your home',
     '1.410.0 Dhow, junk, outrigger or coracle?',
     '1.409.1 A cup anemometer by the gate',

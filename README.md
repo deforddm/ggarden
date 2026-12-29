@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **The Space Station in your window (v1.413.1)** - after the famous
+  spacecraft board, on a clear night (no rain or snow), just after dark
+  and just before dawn, the International Space Station glides across the
+  cottage window from left to right, a steady bright point with no
+  blinking lights, rising a little towards the middle and dimmer near the
+  edges (`GG.House.stationAt()`, `stationSpot(p)`, `drawWindowStation(c)`
+  in `src/game/house.js`). It goes over on the hour at 8 and 9 in the
+  evening and 4 and 5 in the morning, taking 24 minutes of the garden's
+  clock (12 seconds) to cross. The first time she watches it go over,
+  awake, for a couple of seconds while it is well inside the window, a
+  note says what it is (`stationUpdate`, called from `updateHouse` in
+  `src/main.js`; `Save.data.seenStation`). From Wikipedia on the night sky
+  (shortly after sunset and before sunrise, satellites often look like
+  stars but move quite quickly; those in low Earth orbit cross the sky in
+  a couple of minutes) and on satellite watching (they shine only by the
+  sunlight they reflect, so the best times are a few hours after dusk or
+  before dawn). What's new now keeps only the names of 1.411.0 and 1.411.1
+  (their words are in `HISTORY.md`). Test: `tests28080/station.js`
+  (outside the repo).
 * **Sputnik 1, Voyager 1, Hubble or the ISS? (v1.413)** - a famous
   spacecraft board, four spacecraft that made history,
   `src/game/famouscraft.js` (`GG.FamousCraft`, on `GG.pickTable` with its

@@ -972,6 +972,7 @@
     if (GG.Flakes) GG.Flakes.update(dt);   // v1.36
     if (GG.Thunder) GG.Thunder.update(dt, false, true);   // v1.341.1: thunder on its way is heard indoors too; v1.343.1: and the flashes light up the window
     if (GG.House.weatherUpdate) GG.House.weatherUpdate(dt, nap > 0);   // v1.342.1: frost on the window
+    if (GG.House.stationUpdate) GG.House.stationUpdate(dt, nap > 0);   // v1.413.1: the Space Station going over
     GG.Input.blockedFn = _blockedHouse;
     if (sceneLock > 0) { sceneLock -= dt; GG.Input.actionPressed = false; }
     /* v1.336.1: while she sleeps she stays in bed */
