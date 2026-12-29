@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Dhow, junk, outrigger or coracle? (v1.410)** - a world boats board,
+  four traditional boats from round the world, `src/game/worldboats.js`
+  (`GG.WorldBoats`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `worldboats`, ids `vu-`), at the 337th table
+  slot, on the rules of all 14, north-west of the house at -3240,-1960 in
+  the tundra, about 3,790 px away. Three cards for each of four: the dhow
+  (sailing boats of the Red Sea and the Indian Ocean, with lateen or
+  settee sails; they often sail south with the monsoon and home again in
+  late spring or early summer; in former times the planks of the hull were
+  held together with coconut rope; the largest wooden one ever built, in
+  Kuwait City, has never been floated), the junk (a Chinese sailing ship
+  whose full-length battens keep its sails flat; walls inside its hull
+  made watertight rooms; the Keying sailed from China round the Cape of
+  Good Hope to the United States and England between 1846 and 1848), the
+  outrigger canoe (a float, the ama, at its side keeps it steady; first
+  built by Austronesian peoples, who sailed out from Taiwan across the
+  Indian and Pacific Oceans from about 3000 BC; racing them is a popular
+  sport) and the coracle (a small, round boat from Wales, made to be
+  carried on its owner's back, with a frame of woven willow rods; in 1974
+  Bernard Thomas crossed the English Channel in one, in 13 and a half
+  hours). The pictures share a dhow with its lateen sail, a junk whose
+  battened sails can be shown part raised, a paddler, an outrigger canoe
+  with its float, a coracle, a woven willow frame and a palm tree (`dhow`,
+  `junk`, `paddler`, `outrigger`, `coracle`, `willowBowl`, `palm`). The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life (`GG.WorldBoats.beat(t)`): a dhow sails along before the
+  wind; a junk's battened sails go up one panel at a time
+  (`GG.WorldBoats.sailUp(f)`); an outrigger canoe rocks on the waves while
+  its float keeps it steady (`GG.WorldBoats.rock(t)`); and a coracle is
+  paddled across a river, turning as it goes. Eight questions, one a day,
+  and twelve facts in the notebook under Rivers and oceans. Facts from
+  Wikipedia on the dhow, the junk, the outrigger boat and the coracle.
+  Test: `tests27940/worldboats.js` (outside the repo).
 * **A cup anemometer by the gate (v1.409.1)** - after the speed units
   board, a cup anemometer outside the fence, left of the gate
   (`World.anemometer`, at the house -130,124, set down without rolling the

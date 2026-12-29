@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.409.1';
+  GG.VERSION = '1.410.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.410.0', title: 'Dhow, junk, outrigger or coracle?',
+      lines: [
+        'A new table, the world boats board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up, like coconut rope, watertight rooms or woven willow. Say which boat it is about: the dhow, the junk, the outrigger canoe or the coracle.',
+        'On the board, the one you are looking for comes to life: a dhow sails along, its sail full of wind, a junk’s battened sail goes up one panel at a time, an outrigger canoe rocks on the waves while its float keeps it steady, and a coracle is paddled across a river.',
+        'After the three cards, there is a question a day about boats from round the world, and twelve facts for your notebook, under Rivers and oceans.'
+      ]
+    },
     {
       v: '1.409.1', title: 'A cup anemometer by the gate',
       lines: [
