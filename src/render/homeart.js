@@ -5166,6 +5166,90 @@
     c.fillStyle = S.n0; c.beginPath(); c.ellipse(x + sway, top, 1.6, 2.6, 0, 0, Math.PI * 2); c.fill();
     c.restore();
   };
+  /* v1.415.1: after the chances board, a bean machine for her cottage: a
+     little upright wooden board behind glass, with a funnel at the top,
+     six rows of pegs and seven slots at the bottom. Beads drop one at a
+     time through the funnel; at each peg a bead bounces left or right,
+     each just as likely, so most end up in the middle slots and only a few
+     at the edges, and the slots fill into a hump, a bell curve. When all
+     BMC.beads have fallen, they empty out and it starts again (Wikipedia,
+     Galton board: a vertical board with interleaved rows of pegs; beads
+     dropped from the top bounce either left or right as they hit the pegs,
+     with a chance of 0.5 each way on a level machine, and the bins fill
+     into a pattern that comes close to a bell curve; it was first shown in
+     1874). Which slot each bead lands in is set out once, in the shares of
+     a fair six-row machine (1, 6, 15, 20, 15, 6 and 1 in 64), so the hump
+     always comes out the same. The frame is painted once
+     (ITEM.beanmachine); the beads are drawn live (A.beanMachineLive), as
+     A.beanMachineAt says. */
+  var BMC = { rows: 6, gap: 5, beads: 40, every: 0.3, fall: 1.6, hold: 2.6, counts: [1, 4, 9, 12, 9, 4, 1],
+    wood: '#b07a46', woodD: '#7a4e2a', back: '#efe2c8', peg: '#8a6a4a', bead: '#d84a4a', beadL: '#f08a6a', glass: 'rgba(200,230,255,0.16)' };
+  A.BEANMACHINE = BMC;
+  /* each bead's slot and the way it takes, worked out once: a fixed shuffle */
+  BMC.plan = (function () {
+    var bins = [], seed = 12345, rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }, i, j;
+    BMC.counts.forEach(function (n, b) { for (var k = 0; k < n; k++) bins.push(b); });
+    for (i = bins.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); var tmp = bins[i]; bins[i] = bins[j]; bins[j] = tmp; }
+    return bins.map(function (b) {
+      var steps = [];
+      for (var s = 0; s < BMC.rows; s++) steps.push(s < b ? 1 : 0);
+      for (i = steps.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); var t2 = steps[i]; steps[i] = steps[j]; steps[j] = t2; }
+      return { bin: b, steps: steps };
+    });
+  })();
+  BMC.period = BMC.beads * BMC.every + BMC.fall + BMC.hold;
+  /* at time t: which beads are falling, and where (from 0 at the funnel to 1 in its slot), and how many lie in each slot */
+  A.beanMachineAt = function (t) {
+    var S = BMC, tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    var p = ((tt % S.period) + S.period) % S.period, fill = [0, 0, 0, 0, 0, 0, 0], falling = [], i;
+    for (i = 0; i < S.beads; i++) {
+      var f = (p - i * S.every) / S.fall;
+      if (f < 0) break;
+      if (f >= 1) fill[S.plan[i].bin]++; else falling.push({ i: i, f: f });
+    }
+    return { fill: fill, falling: falling };
+  };
+  /* where a bead is, f of the way down, on the way plan[i] says: x across from the middle, y down from the funnel, in pegs */
+  A.beanMachineSpot = function (i, f) {
+    var S = BMC, P = S.plan[i] || S.plan[0], n = S.rows, ff = Math.max(0, Math.min(1, +f || 0)), d = ff * (n + 1.2), row = Math.floor(d), k = 0, s;
+    for (s = 0; s < Math.min(row, n); s++) k += P.steps[s];
+    var here = k - Math.min(row, n) / 2;
+    if (row >= n) return { x: k - n / 2, y: d };
+    var nxt = here + (P.steps[row] ? 0.5 : -0.5), u = d - row, e = u * u * (3 - 2 * u);
+    return { x: here + (nxt - here) * e, y: d };
+  };
+  ITEM.beanmachine = function (c, x, y) {
+    var S = BMC, g = S.gap, top = y - 60, i, j;
+    shadow(c, x, y, 22, 4);
+    /* the board and its frame */
+    rect(c, S.woodD, x - 21, top - 2, 42, 58); rect(c, S.back, x - 18, top + 1, 36, 52);
+    /* the funnel at the top */
+    c.fillStyle = S.woodD; c.beginPath(); c.moveTo(x - 10, top + 1); c.lineTo(x - 2, top + 7); c.lineTo(x - 2, top + 9); c.lineTo(x - 4, top + 9); c.lineTo(x - 12, top + 2); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(x + 10, top + 1); c.lineTo(x + 2, top + 7); c.lineTo(x + 2, top + 9); c.lineTo(x + 4, top + 9); c.lineTo(x + 12, top + 2); c.closePath(); c.fill();
+    /* the pegs, in a triangle */
+    c.fillStyle = S.peg;
+    for (i = 0; i < S.rows; i++) for (j = 0; j <= i; j++) circ(c, x + (j - i / 2) * g, top + 13 + i * g, 0.9);
+    /* the slots at the bottom */
+    for (i = 0; i <= 7; i++) rect(c, '#b49674', x + (i - 3.5) * g - 0.4, y - 20, 0.8, 16);
+    /* the base and the glass in front */
+    rect(c, S.wood, x - 23, y - 5, 46, 5); rect(c, S.woodD, x - 23, y - 1.4, 46, 1.4);
+    c.fillStyle = S.glass; c.fillRect(x - 18, top + 1, 36, 52);
+  };
+  A.beanMachineLive = function (c, x, y, t, still) {
+    var S = BMC, g = S.gap, top = y - 60, i, k;
+    var at = still ? { fill: S.counts.slice(), falling: [] } : A.beanMachineAt(t);
+    /* the beads lying in the slots, a column each */
+    for (i = 0; i < 7; i++) for (k = 0; k < at.fill[i]; k++) {
+      var bx = x + (i - 3) * g, by = y - 6.4 - k * 1.1;
+      c.fillStyle = S.bead; circ(c, bx, by, 1.25);
+    }
+    /* and the ones on their way down */
+    at.falling.forEach(function (F) {
+      var P = A.beanMachineSpot(F.i, F.f), bx = x + P.x * g, by = top + 9 + P.y * g * 1.0;
+      if (by > y - 6.4 - at.fill[S.plan[F.i].bin] * 1.1) by = y - 6.4 - at.fill[S.plan[F.i].bin] * 1.1;
+      c.fillStyle = S.bead; circ(c, bx, by, 1.3); c.fillStyle = S.beadL; circ(c, bx - 0.4, by - 0.4, 0.5);
+    });
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5257,6 +5341,7 @@
     if (id === 'thaumatrope') A.thaumatropeLive(c, x, y, t || 0);
     if (id === 'modeljunk') A.modelJunkLive(c, x, y, still ? MJK.rise + 1 : t || 0);   // in Things, with its sails up
     if (id === 'sapling') A.saplingLive(c, x, y, t || 0, still);   // in Things, half grown
+    if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

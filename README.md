@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A bean machine for your home (v1.415.1)** - after the famous towers
+  board, and to go with the chances board of 1.236, a bean machine in
+  Things, for 25 sparkles, for the floor and marked new (`beanmachine`,
+  after the redwood sapling): an upright wooden board behind glass, with a
+  funnel at the top, six rows of pegs and seven slots at the bottom. Beads
+  drop through the funnel one at a time, every 0.3 seconds; at each peg a
+  bead bounces left or right, each just as likely, and the slots fill into
+  a hump, a bell curve; when all 40 have fallen, they empty out and it
+  starts again (`A.BEANMACHINE`, `A.beanMachineAt(t)`,
+  `A.beanMachineSpot(i, f)` and `A.beanMachineLive` in
+  `src/render/homeart.js`; the frame is `ITEM.beanmachine`). Which slot
+  each bead lands in is set out once, in the shares of a fair six-row
+  machine (1, 6, 15, 20, 15, 6 and 1 in 64, so 1, 4, 9, 12, 9, 4 and 1 of
+  the 40), in a fixed shuffle, so the hump always comes out the same; in
+  Things it shows its slots full. From Wikipedia on the Galton board (a
+  vertical board with interleaved rows of pegs; beads bounce either left
+  or right as they hit the pegs, with a chance of 0.5 each way on a level
+  machine, and the bins fill into a pattern that comes close to a bell
+  curve; first shown in 1874). What's new now keeps only the names of
+  1.413.0 and 1.413.1 (their words are in `HISTORY.md`). Test:
+  `tests28160/beanmachine.js` (outside the repo).
 * **Eiffel, Pisa, CN Tower or Burj Khalifa? (v1.415)** - a famous towers
   board, four famous towers from round the world,
   `src/game/famoustowers.js` (`GG.FamousTowers`, on `GG.pickTable` with

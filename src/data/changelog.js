@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.415.0';
+  GG.VERSION = '1.415.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.415.1', title: 'A bean machine for your home',
+      lines: [
+        'In Things, for 25 sparkles: a bean machine for your cottage, an upright wooden board behind glass, with rows of pegs and seven slots at the bottom.',
+        'Little beads drop in at the top, one at a time. At each peg a bead is just as likely to bounce left as right, so most end up in the middle slots and only a few at the edges.',
+        'The slots fill up into a hump shape, called a bell curve. When all the beads have fallen, it starts again.'
+      ]
+    },
     {
       v: '1.415.0', title: 'Eiffel, Pisa, CN Tower or Burj Khalifa?',
       lines: [
@@ -57,25 +65,10 @@
         'On the board, the one you are looking for comes to life: the balloon rises as warm air shimmers in it, the airship floats along with its propeller turning, the glider circles up in rising warm air, and the helicopter lifts straight up and hovers.',
         'After the three cards, there is a question a day about flying machines, and twelve facts for your notebook, under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.413.1', title: 'The Space Station in your window',
-      lines: [
-        'On a clear night, just after dark or just before dawn, look out of your cottage window: now and then the International Space Station glides across the sky, a bright, steady point of light with no blinking lights.',
-        'It can look like a star that moves. Sunlight still shines on it, high above, though it is already dark on the ground, and it crosses the whole sky in a couple of minutes.',
-        'The first time you see it go over, a note tells you what it is.'
-      ]
-    },
-    {
-      v: '1.413.0', title: 'Sputnik 1, Voyager 1, Hubble or the ISS?',
-      lines: [
-        'A new table, the famous spacecraft board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like beep, beep, a pale blue dot or 15 and a half laps. Say which famous spacecraft it is about: Sputnik 1, Voyager 1, the Hubble Space Telescope or the International Space Station.',
-        'On the board, the one you are looking for comes to life: Sputnik 1 goes round the Earth sending out its beeps, Voyager 1 drifts away past Saturn, Hubble turns to a galaxy and its picture fills in, and the Space Station goes by as the Sun comes up over the Earth.',
-        'After the three cards, there is a question a day about famous spacecraft, and twelve facts for your notebook, under Space.'
-      ]
     }
   ].concat([
+    '1.413.1 The Space Station in your window',
+    '1.413.0 Sputnik 1, Voyager 1, Hubble or the ISS?',
     '1.412.1 A redwood sapling for your home',
     '1.412.0 Hyperion, General Sherman, Methuselah or Pando?',
     '1.411.1 A kingfisher at the Lily Pond',

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.413 brought, as the game's What's new card said it at the time. From 1.413 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.414 brought, as the game's What's new card said it at the time. From 1.414 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.413.1: The Space Station in your window
+
+- On a clear night, just after dark or just before dawn, look out of your cottage window: now and then the International Space Station glides across the sky, a bright, steady point of light with no blinking lights.
+- It can look like a star that moves. Sunlight still shines on it, high above, though it is already dark on the ground, and it crosses the whole sky in a couple of minutes.
+- The first time you see it go over, a note tells you what it is.
+
+## 1.413.0: Sputnik 1, Voyager 1, Hubble or the ISS?
+
+- A new table, the famous spacecraft board, stands west of the house, in the badlands.
+- Each day three cards come up, like beep, beep, a pale blue dot or 15 and a half laps. Say which famous spacecraft it is about: Sputnik 1, Voyager 1, the Hubble Space Telescope or the International Space Station.
+- On the board, the one you are looking for comes to life: Sputnik 1 goes round the Earth sending out its beeps, Voyager 1 drifts away past Saturn, Hubble turns to a galaxy and its picture fills in, and the Space Station goes by as the Sun comes up over the Earth.
+- After the three cards, there is a question a day about famous spacecraft, and twelve facts for your notebook, under Space.
 
 ## 1.412.1: A redwood sapling for your home
 

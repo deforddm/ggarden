@@ -347,7 +347,9 @@
       /* v1.410.1: after the world boats board, a model junk on a stand, whose battened sails are pulled up one panel at a time, held up and let down again */
       { id: 'modeljunk', name: 'Model junk', price: 25, fw: 52, fd: 16, ht: 58, fresh: 1 },
       /* v1.412.1: after the record trees board, a coast redwood sapling in a pot, which grows a little each day for ten days from the day she gets it */
-      { id: 'sapling', name: 'Redwood sapling', price: 25, fw: 28, fd: 14, ht: 62, fresh: 1, grows: 10 }
+      { id: 'sapling', name: 'Redwood sapling', price: 25, fw: 28, fd: 14, ht: 62, fresh: 1, grows: 10 },
+      /* v1.415.1: after the chances board, a bean machine, where beads drop through rows of pegs, bouncing left or right, and pile up into a hump in the slots at the bottom */
+      { id: 'beanmachine', name: 'Bean machine', price: 25, fw: 46, fd: 14, ht: 64, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
