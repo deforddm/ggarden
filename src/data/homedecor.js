@@ -315,7 +315,9 @@
       /* v1.391.1: after the snow crystals board, a frame whose snow crystals fade one into the next */
       { id: 'snowframe', name: 'Snowflake photo frame', price: 25, wall: 1, fw: 34, ht: 40, fresh: 1 },
       /* v1.392.1: after the fibres board, a frame loom whose striped cloth is woven row by row */
-      { id: 'loom', name: 'Little weaving loom', price: 25, wall: 1, fw: 38, ht: 50, fresh: 1 }
+      { id: 'loom', name: 'Little weaving loom', price: 25, wall: 1, fw: 38, ht: 50, fresh: 1 },
+      /* v1.393.1: after the looking tools board, a pinhole camera box whose screen shows the garden upside down */
+      { id: 'pinbox', name: 'Pinhole camera box', price: 25, fw: 46, fd: 16, ht: 38, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -3858,6 +3858,78 @@
       }
     }
   };
+  /* v1.393.1: after the looking tools board, a pinhole camera box for her
+     cottage: a little wooden box on short legs with a tiny hole in its far
+     side and a frosted screen on its near side, on which the garden outside
+     shows upside down: grass along the top, a tree hanging down and the sky
+     at the bottom, its clouds drifting by. The sky follows the garden's
+     clock, blue by day, peach at dawn and dusk and dark blue with stars and
+     the moon at night (Wikipedia, Pinhole camera: a light-proof box with a
+     small hole in one side; light from a scene passes through it and makes
+     an inverted image on the opposite side; Camera obscura: the image is
+     upside down; if it is caught on a transparent screen it can be viewed
+     from the back; it shows the colours as they are; portable models in
+     boxes became available in the 18th century). The box is painted once
+     (ITEM.pinbox), its screen too at the garden's time; the screen is drawn
+     again live (A.pinboxLive), as A.pinboxSky, A.pinboxDark and
+     A.pinboxCloud say. */
+  var PBX = { half: 18, top: -31, bot: -7, leg: 6, scr: [-13, -27, 26, 17], drift: 24,
+    wood: '#a8784a', woodD: '#7a5432', woodL: '#c8986a', frame: '#5a3c24',
+    day: '#8ac8f0', twi: '#f0b888', pale: '#cfe2f2', night: '#1e2a50', grass: '#6ab04a', grassN: '#2a4a36', trunk: '#7a5a3a', leaf: '#4a9a3a', leafN: '#2a5a34',
+    keys: [[0, 'night'], [300, 'night'], [360, 'twi'], [390, 'pale'], [420, 'day'], [1080, 'day'], [1110, 'pale'], [1140, 'twi'], [1200, 'night'], [1440, 'night']] };
+  A.PINBOX = PBX;
+  function pbxHex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function pbxMix(a, b, f) { var p = pbxHex(a), q = pbxHex(b), r = []; for (var i = 0; i < 3; i++) r.push(Math.round(p[i] + (q[i] - p[i]) * f)); return 'rgb(' + r.join(',') + ')'; }
+  /* the sky's colour at a garden time, in minutes after midnight: dark blue at night, peach at dawn and dusk, blue by day */
+  A.pinboxSky = function (mins) {
+    var m = ((+mins || 0) % 1440 + 1440) % 1440, K = PBX.keys;
+    for (var i = 1; i < K.length; i++) if (m <= K[i][0]) { var f = (m - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return pbxMix(PBX[K[i - 1][1]], PBX[K[i][1]], f); }
+    return pbxMix(PBX.night, PBX.night, 0);
+  };
+  /* how dark it is, 0 by day to 1 at night, changing smoothly at dawn and dusk */
+  A.pinboxDark = function (mins) {
+    var m = ((+mins || 0) % 1440 + 1440) % 1440;
+    if (m < 300 || m > 1200) return 1;
+    if (m >= 420 && m <= 1080) return 0;
+    return m < 420 ? 1 - (m - 300) / 120 : (m - 1080) / 120;
+  };
+  /* where the cloud is across the screen, from 0 (just off the left) to 1 (just off the right), drifting steadily and round again */
+  A.pinboxCloud = function (t) { var u = (+t || 0) / PBX.drift; return ((u % 1) + 1) % 1; };
+  /* the garden as it is outside, in a box w by h with its top at 0: sky, sun or moon, a cloud, grass and a tree */
+  function pbxScene(c, w, h, mins, t) {
+    var S = PBX, dk = A.pinboxDark(mins), i;
+    c.fillStyle = A.pinboxSky(mins); c.fillRect(0, 0, w, h);
+    if (dk > 0.5) { c.fillStyle = 'rgba(255,255,240,' + (dk - 0.5) * 1.8 + ')'; [[0.12, 0.18], [0.4, 0.1], [0.55, 0.3], [0.85, 0.16], [0.3, 0.4]].forEach(function (p) { c.fillRect(p[0] * w, p[1] * h, 0.7, 0.7); }); c.fillStyle = '#f4f0d8'; circ(c, w * 0.22, h * 0.24, 1.8); }
+    else { c.fillStyle = '#ffe070'; circ(c, w * 0.22, h * 0.24, 2.2); }
+    var cu = A.pinboxCloud(t), cx = -0.25 * w + cu * 1.5 * w;
+    c.fillStyle = dk > 0.5 ? 'rgba(200,210,230,0.35)' : 'rgba(255,255,255,0.92)'; circ(c, cx, h * 0.3, 1.9); circ(c, cx + 2.2, h * 0.27, 2.3); circ(c, cx + 4.4, h * 0.31, 1.7);
+    c.fillStyle = pbxMix(S.grass, S.grassN, dk); c.fillRect(0, h * 0.72, w, h * 0.28);
+    c.fillStyle = S.trunk; c.fillRect(w * 0.72 - 0.6, h * 0.48, 1.2, h * 0.26);
+    c.fillStyle = pbxMix(S.leaf, S.leafN, dk); circ(c, w * 0.72, h * 0.42, 3); circ(c, w * 0.72 - 2.2, h * 0.5, 2.1); circ(c, w * 0.72 + 2.2, h * 0.5, 2.1);
+  }
+  /* the screen: the scene turned upside down, seen from behind the frosted screen */
+  function pbxScreen(c, x, y, mins, t) {
+    var S = PBX, R = S.scr;
+    c.save(); c.beginPath(); c.rect(x + R[0], y + R[1], R[2], R[3]); c.clip();
+    c.translate(x + R[0], y + R[1] + R[3]); c.scale(1, -1);
+    pbxScene(c, R[2], R[3], mins, t);
+    c.restore();
+    c.fillStyle = 'rgba(255,255,255,0.12)'; c.fillRect(x + R[0], y + R[1], R[2], R[3]);
+  }
+  ITEM.pinbox = function (c, x, y) {
+    var S = PBX, h = S.half, mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600;
+    shadow(c, x, y + 1, h + 4, 4);
+    rect(c, S.woodD, x - h + 2, y - S.leg - 1, 2.5, S.leg + 1); rect(c, S.woodD, x + h - 4.5, y - S.leg - 1, 2.5, S.leg + 1);
+    c.fillStyle = S.woodL; c.beginPath(); c.moveTo(x - h, y + S.top); c.lineTo(x - h + 5, y + S.top - 4); c.lineTo(x + h + 5, y + S.top - 4); c.lineTo(x + h, y + S.top); c.fill();
+    c.fillStyle = S.woodD; c.beginPath(); c.moveTo(x + h, y + S.top); c.lineTo(x + h + 5, y + S.top - 4); c.lineTo(x + h + 5, y + S.bot - 4); c.lineTo(x + h, y + S.bot); c.fill();
+    rect(c, S.wood, x - h, y + S.top, 2 * h, S.bot - S.top);
+    rect(c, S.frame, x + S.scr[0] - 1.2, y + S.scr[1] - 1.2, S.scr[2] + 2.4, S.scr[3] + 2.4);
+    pbxScreen(c, x, y, mins, 0);
+  };
+  A.pinboxLive = function (c, x, y, t) {
+    var mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600;
+    pbxScreen(c, x, y, mins, t);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3935,6 +4007,7 @@
     if (id === 'seahorsetank') A.seahorseTankLive(c, x, y, t || 0);
     if (id === 'birdbox') A.birdBoxLive(c, x, y, t || 0);
     if (id === 'hillmodel') A.hillModelLive(c, x, y, t || 0);
+    if (id === 'pinbox') A.pinboxLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

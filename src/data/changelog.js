@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.393.0';
+  GG.VERSION = '1.393.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.393.1', title: 'A pinhole camera box for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a pinhole camera box for your cottage. It has a tiny hole in its far side and a frosted screen on its near side.',
+        'On the screen the garden outside shows upside down: grass along the top, a tree hanging down and the sky at the bottom, with clouds drifting by. The sky follows the garden clock, from blue by day to dark blue with stars and the moon at night.',
+        'Light comes in through the tiny hole and makes an upside-down picture on the far side of the box, in all its colours. Boxes like this, small enough to carry about, became available in the 1700s.'
+      ]
+    },
     {
       v: '1.393.0', title: 'Periscope, kaleidoscope, pinhole or binoculars?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a fibre with a natural wave in it, cloth that gets stronger when wet or strings for a guitar. Say which of four fibres that cloth is made from it is about.',
         'Then that one comes to life in one of four windows, from a cotton boll opening to threads coming out of tiny holes. And there is a question about fibres, each day.'
       ]
-    },
-    {
-      v: '1.391.1', title: 'A snowflake photo frame for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a snowflake photo frame for your cottage wall. It shows one snow crystal at a time, on black.',
-        'Every five seconds it fades from one crystal to the next: a dendrite, a plate, a column and a capped column, the four on the snow crystals board.',
-        'Wilson Bentley, known as Snowflake Bentley, photographed his first snowflake on 15 January 1885. He caught the flakes on black velvet, put a camera on a microscope, and took more than 5,000 pictures of snow crystals.'
-      ]
-    },
-    {
-      v: '1.391.0', title: 'Plate, column, capped column or dendrite?',
-      lines: [
-        'A new table, the snow crystals board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up, like a crystal shaped like a short pencil, one that looks like two wheels on an axle or one with six branching arms. Say which of four shapes of snow crystal it is about.',
-        'Then that one grows in one of four windows, from a thin, flat hexagon to arms branching out. And there is a question about snow, each day.'
-      ]
     }
   ].concat([
+    '1.391.1 A snowflake photo frame for your home',
+    '1.391.0 Plate, column, capped column or dendrite?',
     '1.390.1 A planisphere for your home',
     '1.390.0 Orion, Plough, Cassiopeia or Southern Cross?',
     '1.389.1 A layered hill model for your home',

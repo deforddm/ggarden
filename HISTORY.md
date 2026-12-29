@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.391 brought, as the game's What's new card said it at the time. From 1.391 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.392 brought, as the game's What's new card said it at the time. From 1.392 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.391.1: A snowflake photo frame for your home
+
+- In Decorate my home, under Things, there is a snowflake photo frame for your cottage wall. It shows one snow crystal at a time, on black.
+- Every five seconds it fades from one crystal to the next: a dendrite, a plate, a column and a capped column, the four on the snow crystals board.
+- Wilson Bentley, known as Snowflake Bentley, photographed his first snowflake on 15 January 1885. He caught the flakes on black velvet, put a camera on a microscope, and took more than 5,000 pictures of snow crystals.
+
+## 1.391.0: Plate, column, capped column or dendrite?
+
+- A new table, the snow crystals board, stands north-west of the house, in the taiga.
+- Each day three cards come up, like a crystal shaped like a short pencil, one that looks like two wheels on an axle or one with six branching arms. Say which of four shapes of snow crystal it is about.
+- Then that one grows in one of four windows, from a thin, flat hexagon to arms branching out. And there is a question about snow, each day.
 
 ## 1.390.1: A planisphere for your home
 

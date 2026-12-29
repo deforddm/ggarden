@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A pinhole camera box for your home (v1.393.1)** - after the looking
+  tools board, a little wooden box on short legs for the cottage floor, in
+  Decorate my home under Things (`pinbox`, 25 sparkles, with a New label),
+  with a tiny hole in its far side and a frosted screen on its near side.
+  On the screen the garden outside shows upside down: grass along the top,
+  a tree hanging down and the sky at the bottom, with a cloud drifting
+  across (`GG.HomeArt.pinboxCloud(t)`, once every 24 seconds). The sky
+  follows the garden clock (`GG.HomeArt.pinboxSky(minutes)` and
+  `GG.HomeArt.pinboxDark(minutes)`): blue by day, peach at dawn and dusk,
+  and dark blue at night, with stars and the moon in place of the sun.
+  From Wikipedia on the pinhole camera (a light-proof box with a small
+  hole in one side; light from a scene passes through it and makes an
+  inverted image on the opposite side) and the camera obscura (the image
+  is upside down; caught on a transparent screen it can be viewed from the
+  back; it shows the colours as they are; portable models in boxes became
+  available in the 18th century). Painted once (`ITEM.pinbox`), with the
+  screen drawn again live (`GG.HomeArt.pinboxLive`, from the room's
+  `drawEntry`). What's new keeps only the names of 1.391.0 and 1.391.1
+  (their lines are in `HISTORY.md`). Test: `tests27280/pinbox.js` (outside
+  the repo).
 * **Periscope, kaleidoscope, pinhole or binoculars? (v1.393)** - a looking
   tools board, four things people look through that use light in their own
   ways, `src/game/lookingtools.js` (`GG.LookingTools`, on `GG.pickTable`

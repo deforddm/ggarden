@@ -803,6 +803,7 @@
       if (e.id === 'seahorsetank') GG.HomeArt.seahorseTankLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.383.1: its seahorses swim from blade to blade
       if (e.id === 'birdbox') GG.HomeArt.birdBoxLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.387.1: its lid lifts and the bird sings
       if (e.id === 'hillmodel') GG.HomeArt.hillModelLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.389.1: its walker hops up the layers and back
+      if (e.id === 'pinbox') GG.HomeArt.pinboxLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.393.1: its screen shows the garden upside down, clouds drifting
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;
         GG.HomeArt.sensorLampStep(SL, GG.Time.isDark(), near, SL.t === null ? 0 : t - SL.t); SL.t = t;
