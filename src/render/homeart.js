@@ -4203,6 +4203,93 @@
     c.restore();
   };
 
+  /* v1.397.1: after the puzzles board, a sliding picture puzzle for her
+     wall: fifteen square tiles in a wooden frame, four by four, with one
+     space; the tiles slide into the space one at a time until the picture,
+     a sunny garden, is whole, rest, and are mixed up again (Wikipedia, 15
+     puzzle: a sliding puzzle of 15 square tiles in a frame four tiles high
+     and wide, with one tile missing, slid into order; it became a craze in
+     the United States in 1880; half of all starting positions can never be
+     solved; Sliding puzzle: the pieces may show sections of a larger
+     picture, and slide flat without being lifted). The frame is painted
+     once (ITEM.slidepuzzle); the tiles are drawn live (A.slidePuzzleLive),
+     from where they are at each moment (A.slidePuzzleAt). */
+  var SLD = { cell: 8, top: -44, solve: 0.5, slide: 0.38, rest: 3, mix: 0.25,
+    moves: ['L', 'U', 'U', 'R', 'D', 'L', 'U', 'L', 'D', 'D', 'L', 'U', 'U', 'U', 'R', 'R'],
+    wood: '#9a6a3e', woodD: '#6e4a2a', woodL: '#b8855a', back: '#4a3a2c', nail: '#7a6a58' };
+  A.SLIDEPUZZLE = SLD;
+  /* the states, from all in place (0) to all mixed up (the last): for each tile, which cell it is in (cells 0 to 15, row by row) */
+  var SLD_STATES = (function () {
+    var pos = [], b = 15, out = [], i;
+    for (i = 0; i < 15; i++) pos.push(i);
+    out.push(pos.slice());
+    SLD.moves.forEach(function (m) {
+      var r = Math.floor(b / 4), cc = b % 4, nr = r + (m === 'D' ? 1 : m === 'U' ? -1 : 0), nc = cc + (m === 'R' ? 1 : m === 'L' ? -1 : 0);
+      var nb = nr * 4 + nc, t = pos.indexOf(nb);
+      pos[t] = b; b = nb; out.push(pos.slice());
+    });
+    return out;
+  })();
+  A.slidePuzzleRound = function () { var S = SLD, n = S.moves.length; return n * S.solve + S.rest + n * S.mix; };
+  /* where every tile is at time t: tiles (x and y, in cells from the frame's top left), moving (which tile is sliding, or -1),
+     part ('solve', 'rest' or 'mix') and step (how many moves into that part) */
+  A.slidePuzzleAt = function (t) {
+    var S = SLD, n = S.moves.length, R = A.slidePuzzleRound(), w = (+t || 0) % R;
+    if (!isFinite(w)) w = 0;
+    if (w < 0) w += R;
+    var from, to, u, part, step;
+    if (w < n * S.solve) { step = Math.floor(w / S.solve); u = Math.min(1, (w - step * S.solve) / S.slide); from = SLD_STATES[n - step]; to = SLD_STATES[n - step - 1]; part = 'solve'; }
+    else if (w < n * S.solve + S.rest) { from = to = SLD_STATES[0]; u = 1; part = 'rest'; step = 0; }
+    else { w -= n * S.solve + S.rest; step = Math.min(n - 1, Math.floor(w / S.mix)); u = Math.min(1, (w - step * S.mix) / S.mix); from = SLD_STATES[step]; to = SLD_STATES[step + 1]; part = 'mix'; }
+    var e = u * u * (3 - 2 * u), tiles = [], moving = -1;
+    for (var i = 0; i < 15; i++) {
+      var a = from[i], b = to[i];
+      if (a !== b) moving = i;
+      tiles.push({ x: (a % 4) + ((b % 4) - (a % 4)) * e, y: Math.floor(a / 4) + (Math.floor(b / 4) - Math.floor(a / 4)) * e });
+    }
+    return { tiles: tiles, moving: u < 1 ? moving : -1, part: part, step: step };
+  };
+  /* the picture the tiles make, 32 across, its top left at (ox, oy): a sunny garden */
+  function slidePicture(c, ox, oy) {
+    var g = c.createLinearGradient(0, oy, 0, oy + 18); g.addColorStop(0, '#7ac0ec'); g.addColorStop(1, '#cfe8f6');
+    c.fillStyle = g; c.fillRect(ox, oy, 32, 20);
+    c.fillStyle = '#ffd84a'; circ(c, ox + 24, oy + 7, 4);
+    c.fillStyle = '#ffffff'; ell(c, ox + 8, oy + 6, 4.5, 1.8); ell(c, ox + 11, oy + 5, 3, 1.6);
+    c.fillStyle = '#6ab45a'; ell(c, ox + 8, oy + 22, 14, 6); c.fillStyle = '#7ac86a'; ell(c, ox + 26, oy + 23, 12, 5);
+    c.fillStyle = '#5aa04a'; c.fillRect(ox, oy + 22, 32, 10);
+    c.fillStyle = '#8a5a34'; c.fillRect(ox + 5, oy + 13, 2, 10); c.fillStyle = '#3e8a3a'; circ(c, ox + 6, oy + 12, 4.5);
+    var fl = ['#e86a9a', '#f4c24a', '#ffffff', '#a070d8', '#e86a9a'];
+    for (var i = 0; i < 5; i++) { c.fillStyle = fl[i]; circ(c, ox + 12 + i * 4, oy + 27 + (i % 2) * 2, 1.2); }
+  }
+  ITEM.slidepuzzle = function (c, x, y) {
+    var S = SLD, h = 19, top = y + S.top;
+    nib(c, '#8a7a64', 0.6); sline(c, x, top - 4, x - 10, top + 1); sline(c, x, top - 4, x + 10, top + 1);
+    c.fillStyle = S.nail; circ(c, x, top - 4, 0.9);
+    rect(c, 'rgba(0,0,0,0.12)', x - h + 2, top + 2, 2 * h, 38);
+    rect(c, S.woodD, x - h, top, 2 * h, 38);
+    rect(c, S.wood, x - h + 0.6, top + 0.6, 2 * h - 1.2, 36.8);
+    rect(c, S.woodL, x - h + 0.6, top + 0.6, 2 * h - 1.2, 0.8);
+    rect(c, S.back, x - 16, top + 3, 32, 32);
+  };
+  A.slidePuzzleLive = function (c, x, y, t) {
+    var S = SLD, W = A.slidePuzzleAt(t), ox = x - 16, oy = y + S.top + 3, k = S.cell;
+    c.save();
+    c.fillStyle = S.back; c.fillRect(ox, oy, 32, 32);
+    W.tiles.forEach(function (T, i) {
+      var hx = (i % 4) * k, hy = Math.floor(i / 4) * k, tx = T.x * k, ty = T.y * k;
+      c.save(); c.beginPath(); c.rect(ox + tx + 0.25, oy + ty + 0.25, k - 0.5, k - 0.5); c.clip();
+      slidePicture(c, ox + tx - hx, oy + ty - hy);
+      c.restore();
+      nib(c, 'rgba(255,255,255,0.35)', 0.4); c.strokeRect(ox + tx + 0.45, oy + ty + 0.45, k - 0.9, k - 0.9);
+    });
+    /* when the picture is whole, a little shine crosses it */
+    if (W.part === 'rest') {
+      var R = A.slidePuzzleRound(), n = S.moves.length, u = ((+t || 0) % R - n * S.solve) / S.rest;
+      if (u > 0 && u < 1) { c.save(); c.beginPath(); c.rect(ox, oy, 32, 32); c.clip(); c.globalAlpha = 0.45 * Math.sin(u * Math.PI); c.fillStyle = '#ffffff'; c.beginPath(); var sx = ox - 10 + u * 52; c.moveTo(sx, oy); c.lineTo(sx + 5, oy); c.lineTo(sx - 7, oy + 32); c.lineTo(sx - 12, oy + 32); c.closePath(); c.fill(); c.restore(); }
+    }
+    c.restore();
+  };
+
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4269,6 +4356,7 @@
     if (id === 'planisphere' && !still) A.planisphereLive(c, x, y, t || 0);
     if (id === 'snowframe' && !still) A.snowFrameLive(c, x, y, t || 0);
     if (id === 'loom' && !still) A.loomLive(c, x, y, t || 0);
+    if (id === 'slidepuzzle' && !still) A.slidePuzzleLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

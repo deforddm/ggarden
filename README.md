@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A sliding picture puzzle for your home (v1.397.1)** - after the
+  puzzles board, a sliding picture puzzle for the cottage wall, in
+  Decorate my home under Things (`slidepuzzle`, 25 sparkles, with a New
+  label). Fifteen square tiles sit in a wooden frame four tiles wide and
+  four high, with one space. One at a time, each tile next to the space
+  slides into it, until the picture, a sunny garden, comes right; a shine
+  crosses the picture, and the tiles are mixed up again, quicker, ready to
+  start over (`GG.HomeArt.slidePuzzleAt(t)`, a round of
+  `GG.HomeArt.slidePuzzleRound()` seconds; the moves are in
+  `GG.HomeArt.SLIDEPUZZLE.moves`, and the tiles come back the way they
+  went). From Wikipedia on the 15 puzzle (15 square tiles numbered 1 to 15
+  in a frame four tiles high and four wide, with one place empty; a craze
+  in the United States in 1880; half of all starting positions can never
+  be solved) and on sliding puzzles (the pieces may show parts of a bigger
+  picture, and slide flat rather than being lifted). The frame is painted
+  once (`ITEM.slidepuzzle`), and the tiles are drawn live
+  (`GG.HomeArt.slidePuzzleLive`, from the room's wall loop). What's new
+  keeps only the names of 1.395.0 and 1.395.1 (their lines are in
+  `HISTORY.md`). Test: `tests27440/slidepuzzle.js` (outside the repo).
 * **Magic square, sudoku, tangram or jigsaw? (v1.397)** - a puzzles board,
   four famous kinds of puzzle, `src/game/puzzlekinds.js`
   (`GG.PuzzleKinds`, on `GG.pickTable` with its usual answers and buttons,

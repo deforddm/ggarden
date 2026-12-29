@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.395 brought, as the game's What's new card said it at the time. From 1.395 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.396 brought, as the game's What's new card said it at the time. From 1.396 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.395.1: A wind-up hedgehog for your home
+
+- In Decorate my home, under Things, there is a wind-up hedgehog toy for your cottage, on a little green mat.
+- Its key turns as it walks across the mat. Then it rolls into a tight spiny ball and rolls back across, uncurls, and its key is wound up again, ready to go.
+- A real hedgehog rolls into a ball like this, tucking in its furry face, feet and belly. Wind-up toys run by clockwork, with a spring inside, and the first wind-up tin toys were made in Europe in the late 1880s.
+
+## 1.395.0: Hedgehog, porcupine, echidna or sea urchin?
+
+- A new table, the spiny animals board, stands west of the house, in the badlands.
+- Each day three cards come up, like babies called hoglets, a name meaning thorn pig or a leathery egg laid straight into a pouch. Say which of four spiny animals it is about.
+- Then that one comes to life in one of four windows, from a hedgehog rolling into a ball to a sea urchin walking along on its tube feet. And there is a question about spiny animals, each day.
 
 ## 1.394.1: A walking spring toy for your home
 

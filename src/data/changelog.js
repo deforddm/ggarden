@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.397.0';
+  GG.VERSION = '1.397.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.397.1', title: 'A sliding picture puzzle for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a sliding picture puzzle for your wall: fifteen square tiles in a wooden frame, with one space left empty.',
+        'Its tiles slide into the space one at a time, until the picture of a sunny garden comes right. Then the tiles are mixed up again, ready to start over.',
+        'A sliding puzzle like this, the 15 puzzle, became a craze in the United States in 1880. Its tiles were numbered from 1 to 15, and half of all the ways of setting them out can never be solved.'
+      ]
+    },
     {
       v: '1.397.0', title: 'Magic square, sudoku, tangram or jigsaw?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like hooves made of the same stuff as your fingernails, a cross on its back or a foal born brown and white. Say which of four animals of the horse family it is about.',
         'Then that one comes to life in one of four windows, from a horse galloping along to a mule carrying a pack. And there is a question about the horse family, each day.'
       ]
-    },
-    {
-      v: '1.395.1', title: 'A wind-up hedgehog for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a wind-up hedgehog toy for your cottage, on a little green mat.',
-        'Its key turns as it walks across the mat. Then it rolls into a tight spiny ball and rolls back across, uncurls, and its key is wound up again, ready to go.',
-        'A real hedgehog rolls into a ball like this, tucking in its furry face, feet and belly. Wind-up toys run by clockwork, with a spring inside, and the first wind-up tin toys were made in Europe in the late 1880s.'
-      ]
-    },
-    {
-      v: '1.395.0', title: 'Hedgehog, porcupine, echidna or sea urchin?',
-      lines: [
-        'A new table, the spiny animals board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like babies called hoglets, a name meaning thorn pig or a leathery egg laid straight into a pouch. Say which of four spiny animals it is about.',
-        'Then that one comes to life in one of four windows, from a hedgehog rolling into a ball to a sea urchin walking along on its tube feet. And there is a question about spiny animals, each day.'
-      ]
     }
   ].concat([
+    '1.395.1 A wind-up hedgehog for your home',
+    '1.395.0 Hedgehog, porcupine, echidna or sea urchin?',
     '1.394.1 A walking spring toy for your home',
     '1.394.0 Compression, extension, torsion or leaf spring?',
     '1.393.1 A pinhole camera box for your home',

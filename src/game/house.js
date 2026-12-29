@@ -757,6 +757,7 @@
         if (items[i].id === 'planisphere') HA.planisphereLive(c, items[i].x, items[i].y, t);   // v1.390.1: its star disc turns with the garden clock
         if (items[i].id === 'snowframe') HA.snowFrameLive(c, items[i].x, items[i].y, t);   // v1.391.1: its snow crystals fade one into the next
         if (items[i].id === 'loom') HA.loomLive(c, items[i].x, items[i].y, t);   // v1.392.1: its cloth is woven row by row
+        if (items[i].id === 'slidepuzzle') HA.slidePuzzleLive(c, items[i].x, items[i].y, t);   // v1.397.1: its tiles slide until the picture comes right
       }
     },
 
