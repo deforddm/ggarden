@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.418 brought, as the game's What's new card said it at the time. From 1.418 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.419 brought, as the game's What's new card said it at the time. From 1.419 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.418.1: A pot of tulips for your home
+
+- In Things, for 25 sparkles, there is now a pot of tulips for your home, red, yellow, pink, orange and purple.
+- As the day warms up in the morning, the flowers open wide. In the cool of the evening they close up again, and they stay shut all night.
+- Some tulips really do this, opening as it gets warmer and closing as it gets cooler. Look inside an open one: each tulip flower has six stamens.
+
+## 1.418.0: Kew, Versailles, Keukenhof or Butchart?
+
+- A new table, the famous gardens board, stands west of the house, in the badlands.
+- Each day three cards come up about four of the most famous gardens in the world: Kew Gardens, the gardens of Versailles, Keukenhof and the Butchart Gardens. Say which garden each card is about.
+- On the board, the one you are looking for comes to life: the ten storeys of a pagoda light up one by one, fountains leap up and fall back, tulips open row by row, and an old quarry fills with green and flowers.
+- After the three cards, there is a question a day about famous gardens, and twelve facts for your notebook, under Plants and fungi.
 
 ## 1.417.1: A knotted plant hanger for your home
 

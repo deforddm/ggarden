@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.420.0';
+  GG.VERSION = '1.420.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.420.1', title: 'A periodic table for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a periodic table poster for your wall, with all 118 elements as little coloured squares.',
+        'A soft light goes through the elements one by one, in order of their atomic number, along each row and on to the next. The two rows at the bottom belong in rows six and seven, but they are put below so the table is not too wide.',
+        'The colours show the four blocks: two columns on the left, ten in the middle, six on the right and fourteen below. Elements in the same column tend to behave alike.'
+      ]
+    },
     {
       v: '1.420.0', title: 'Curie, Mendeleev, Lavoisier or Dalton?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a leatherback dives down into the deep, a green turtle comes up out of the sea onto the warm sand, a loggerhead swims across the ocean, and a hawksbill glows on a reef at night.',
         'After the three cards, there is a question a day about sea turtles, and twelve facts for your notebook, under Animals.'
       ]
-    },
-    {
-      v: '1.418.1', title: 'A pot of tulips for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a pot of tulips for your home, red, yellow, pink, orange and purple.',
-        'As the day warms up in the morning, the flowers open wide. In the cool of the evening they close up again, and they stay shut all night.',
-        'Some tulips really do this, opening as it gets warmer and closing as it gets cooler. Look inside an open one: each tulip flower has six stamens.'
-      ]
-    },
-    {
-      v: '1.418.0', title: 'Kew, Versailles, Keukenhof or Butchart?',
-      lines: [
-        'A new table, the famous gardens board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four of the most famous gardens in the world: Kew Gardens, the gardens of Versailles, Keukenhof and the Butchart Gardens. Say which garden each card is about.',
-        'On the board, the one you are looking for comes to life: the ten storeys of a pagoda light up one by one, fountains leap up and fall back, tulips open row by row, and an old quarry fills with green and flowers.',
-        'After the three cards, there is a question a day about famous gardens, and twelve facts for your notebook, under Plants and fungi.'
-      ]
     }
   ].concat([
+    '1.418.1 A pot of tulips for your home',
+    '1.418.0 Kew, Versailles, Keukenhof or Butchart?',
     '1.417.1 A knotted plant hanger for your home',
     '1.417.0 Reef knot, bowline, clove hitch or figure-eight?',
     '1.416.1 A floral clock by the gate',

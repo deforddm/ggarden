@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A periodic table for your home (v1.420.1)** - after the chemists
+  board, a periodic table poster for her cottage wall, in Things for 25
+  sparkles (`ptable` in `src/data/homedecor.js`): all 118 elements as
+  little squares in their places, 18 columns wide, coloured by block, the
+  s-block's two columns on the left (with helium, an s element, at the far
+  right of the top row), the d-block's ten in the middle, the p-block's
+  six on the right and the f-block's fourteen, La to Yb and Ac to No, in
+  two rows below (`GG.HomeArt.PTABLE`, `GG.HomeArt.ptableCell(z)`). The
+  paper is painted once (`ITEM.ptable` in `src/render/homeart.js`); over
+  it a soft light goes through the elements one by one in order of atomic
+  number, a quarter of a second each, down to the two rows below after
+  barium and radium and back up again, then rests for two and a half
+  seconds and starts over (`GG.HomeArt.ptableAt(t)`,
+  `GG.HomeArt.ptableLive`, drawn with the wall's other live things in
+  `GG.House.drawWallLive`); still for less motion. From Wikipedia on the
+  periodic table: in the standard table the elements are listed in order
+  of increasing atomic number, in groups numbered 1 to 18; 118 elements
+  are known; elements in the same group tend to show similar chemical
+  characteristics; for reasons of space the f-block is cut out and put
+  below the main body, which takes the columns from 32 to 18; and on the
+  blocks of the periodic table: the f-block holds La to Yb and Ac to No,
+  and helium is an s element that sits in group 18. What's new now keeps
+  only the names of 1.418.0 and 1.418.1 (their words are in `HISTORY.md`).
+  Test: `tests28380/ptable.js` (outside the repo).
 * **Curie, Mendeleev, Lavoisier or Dalton? (v1.420)** - a chemists board,
   four people whose work on what things are made of changed chemistry,
   `src/game/chemists.js` (`GG.Chemists`, on `GG.pickTable` with its usual

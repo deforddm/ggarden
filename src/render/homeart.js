@@ -5405,6 +5405,75 @@
     }
     c.restore();
   };
+  /* v1.420.1: after the chemists board, a periodic table for her wall: a
+     paper poster with all 118 elements as little squares in their places,
+     18 columns wide, coloured by block (the s-block's two columns on the
+     left, with helium, an s element, at the far right of the top row; the
+     d-block's ten in the middle; the p-block's six on the right; and the
+     f-block's fourteen, La to Yb and Ac to No, in two rows below). A soft
+     light goes through them one by one, in order of atomic number, along
+     each row and on to the next, down to the two rows below after barium
+     and radium and back up again, then rests a moment and starts over
+     (still for less motion) (Wikipedia, Periodic table: in the standard
+     table the elements are listed in order of increasing atomic number;
+     the groups are numbered 1 to 18; 118 elements are known; elements in
+     the same group tend to show similar chemical characteristics; for
+     reasons of space the f-block elements are cut out and put below the
+     main body, which takes the columns from 32 to 18; Block (periodic
+     table): the s-block is on the left, the p-block on the right, the
+     d-block is groups 3 to 12, and the f-block, La to Yb and Ac to No, is
+     a footnote below; helium is an s element, though it sits in group 18).
+     The poster is painted once (ITEM.ptable); the light is drawn over it
+     (A.ptableLive), on the square that A.ptableAt gives for the time. */
+  var PTB = { s: '#f4a4ac', p: '#f4dc7a', d: '#9cc8f0', f: '#a8dc9c', sL: '#d8384c', pL: '#d89a10', dL: '#2a6ac8', fL: '#2a9a3e',
+    paper: '#fbf8ef', edge: '#cfc6ae', pin: '#5a8ad8', pitch: 2.95, cell: 2.5, y0: -36, fgap: 1.4, step: 0.25, rest: 2.5, cells: [] };
+  PTB.x0 = -(17 * PTB.pitch + PTB.cell) / 2;
+  (function () {
+    var C = PTB.cells, r, k;
+    function add(row, col, b) { C.push({ row: row, col: col, b: b }); }
+    add(0, 0, 's'); add(0, 17, 's');
+    for (r = 1; r <= 2; r++) { add(r, 0, 's'); add(r, 1, 's'); for (k = 12; k < 18; k++) add(r, k, 'p'); }
+    for (r = 3; r <= 4; r++) { add(r, 0, 's'); add(r, 1, 's'); for (k = 2; k < 12; k++) add(r, k, 'd'); for (k = 12; k < 18; k++) add(r, k, 'p'); }
+    for (r = 5; r <= 6; r++) { add(r, 0, 's'); add(r, 1, 's'); for (k = 0; k < 14; k++) add(r + 2, k + 2, 'f'); for (k = 2; k < 12; k++) add(r, k, 'd'); for (k = 12; k < 18; k++) add(r, k, 'p'); }
+  })();
+  A.PTABLE = PTB;
+  /* where element z's square is, from the poster's foot (x, y) */
+  A.ptableCell = function (z) {
+    var S = PTB, q = S.cells[Math.max(1, Math.min(S.cells.length, Math.round(+z) || 1)) - 1];
+    return { x: S.x0 + q.col * S.pitch, y: S.y0 + q.row * S.pitch + (q.row >= 7 ? S.fgap : 0), b: q.b, row: q.row, col: q.col };
+  };
+  /* which element is lit at time t (0 while it rests, and always 0 for less motion), and how far into its turn */
+  A.ptableAt = function (t) {
+    var S = PTB, n = S.cells.length, per = n * S.step + S.rest, u = +t || 0;
+    if (!isFinite(u)) u = 0;
+    if (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()) return { z: 0, fade: 0 };
+    u = ((u % per) + per) % per;
+    var i = Math.floor(u / S.step);
+    if (i >= n) return { z: 0, fade: 0 };
+    return { z: i + 1, fade: u / S.step - i };
+  };
+  ITEM.ptable = function (c, x, y) {
+    var S = PTB, i, p;
+    rect(c, 'rgba(0,0,0,0.12)', x - 27, y - 41, 56, 40);
+    c.fillStyle = S.paper; rr(c, x - 28, y - 42, 56, 40, 1.2);
+    nib(c, S.edge, 0.6); GG.roundRect(c, x - 28, y - 42, 56, 40, 1.2); c.stroke();
+    for (i = 1; i <= S.cells.length; i++) { p = A.ptableCell(i); rect(c, S[p.b], x + p.x, y + p.y, S.cell, S.cell); }
+    c.fillStyle = S.pin; circ(c, x - 25.5, y - 39.5, 1.3); circ(c, x + 25.5, y - 39.5, 1.3);
+  };
+  A.ptableLive = function (c, x, y, t) {
+    var S = PTB, M = A.ptableAt(t);
+    if (!M.z) return;
+    function lit(z, a) {
+      if (a <= 0.01) return;
+      var p = A.ptableCell(z), col = S[p.b + 'L'], cx = x + p.x + S.cell / 2, cy = y + p.y + S.cell / 2, R = S.cell * 1.9;
+      var g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, 'rgba(255,250,220,' + (0.85 * a).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,250,220,0)');
+      c.fillStyle = g; circ(c, cx, cy, R);
+      c.globalAlpha = a; rect(c, col, x + p.x - 0.4, y + p.y - 0.4, S.cell + 0.8, S.cell + 0.8); c.globalAlpha = 1;
+    }
+    if (M.z > 1) lit(M.z - 1, 1 - M.fade);
+    lit(M.z, Math.min(1, 0.3 + M.fade * 2));
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5497,6 +5566,7 @@
     if (id === 'modeljunk') A.modelJunkLive(c, x, y, still ? MJK.rise + 1 : t || 0);   // in Things, with its sails up
     if (id === 'sapling') A.saplingLive(c, x, y, t || 0, still);   // in Things, half grown
     if (id === 'tulippot') A.tulipPotLive(c, x, y, t || 0, still);   // in Things, wide open
+    if (id === 'ptable' && !still) A.ptableLive(c, x, y, t || 0);
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
