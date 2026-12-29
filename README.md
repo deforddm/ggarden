@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Guitar, theremin, synthesiser or organ? (v1.399)** - an electric music
+  board, four instruments that use electricity, `src/game/elecmusic.js`
+  (`GG.ElecMusic`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `elecmusic`, ids `vd-`), at the 326th table
+  slot, on the rules of all 14, west of the house at -3480,-520 in the
+  badlands, about 3,520 px away. Three cards for each of four: the
+  electric guitar (its pickups are magnets wound with coils of very fine
+  wire, which turn the strings' vibrations into electric signals; the most
+  common kind has six strings; Les Paul built one with a solid body in
+  1940), the theremin (played without being touched; one antenna sets the
+  pitch and the other the volume; invented in October 1920 and named after
+  its inventor), the synthesiser (Robert Moog's was first sold in 1964; it
+  can imitate violins and horns; its oscillators make waves, and its
+  filters cut or boost some of their frequencies) and the Hammond organ
+  (until 1975 its sound came from metal tonewheels turning near pickups;
+  it was first sold to churches, costing less than a pipe organ; around
+  two million have been made since 1935). The pictures share one guitar,
+  theremin, synthesiser, organ, tonewheel and speaker (`guitar`,
+  `theremin`, `synth`, `organ`, `tonewheel`, `speaker`). The board is four
+  little windows, and the card's one lights up in gold and comes to life
+  (`GG.ElecMusic.beat(t)`, `GG.ElecMusic.swell(t)`): a plucked string
+  sounds through a speaker, a hand comes closer to a theremin's pitch
+  antenna and its wave gets closer together, a synthesiser's sharp wave
+  comes out of its filter smooth, and an organ's tonewheels turn as its
+  drawbars slide out. Eight questions, one a day, and twelve facts in the
+  notebook under Electricity. Facts from Wikipedia on the electric guitar,
+  the theremin, the synthesizer and the Hammond organ. Test:
+  `tests27500/elecmusic.js` (outside the repo).
 * **A top bun for your character (v1.398.1)** - after the hair and nails
   board, a new hairstyle in My character, under Hair, for anyone
   (`topbun`, in `GG.LOOKS.HAIRS` right after Afro): the hair wound into a

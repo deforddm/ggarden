@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.398.1';
+  GG.VERSION = '1.399.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.399.0', title: 'Guitar, theremin, synthesiser or organ?',
+      lines: [
+        'A new table, the electric music board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like magnets wound with wire, an instrument played without touching it or wheels that spin to make a sound. Say which instrument it is about: an electric guitar, a theremin, a synthesiser or a Hammond organ.',
+        'On the board, the one you are looking for comes to life: a plucked string sounds through a speaker, a hand comes closer to a theremin and its note rises, a synthesiser smooths a wave, and an organ’s wheels go round.',
+        'After the three cards, there is a question a day about electric music, and twelve facts for your notebook, under Electricity.'
+      ]
+    },
     {
       v: '1.398.1', title: 'A top bun for your character',
       lines: [
