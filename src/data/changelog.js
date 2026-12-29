@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.425.0';
+  GG.VERSION = '1.425.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.425.1', title: 'A dot painting for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a dot painting for your wall, in a gold frame. It is painted only with tiny dots of colour, side by side.',
+        'Each day for ten days from the day you get it, a few more dots are painted, until they make a little cottage with a red roof, a tree, a pond, flowers in the grass and the sun.',
+        'Georges Seurat painted this way, with dots that your eye blends together. His big picture of people by the river Seine took him from 1884 to 1886.'
+      ]
+    },
     {
       v: '1.425.0', title: 'Monet, Vermeer, Seurat or O’Keeffe?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a macaw flies over the treetops of the Amazon, a cuckoo pops out of its clock among the Black Forest’s dark firs, acorns drop from Sherwood’s Major Oak, and waves lap the beach where the Daintree meets the sea.',
         'After the three cards, there is a question a day about famous forests, and twelve facts for your notebook, under Plants and fungi.'
       ]
-    },
-    {
-      v: '1.423.1', title: 'A four seasons picture for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a four seasons picture for your wall: a tree on a hill, in a gold frame.',
-        'It always shows the season it is now. In spring two little birds sing in it, in summer a warm sun shines, in autumn leaves drift down, and in winter snow falls.',
-        'It is named after Vivaldi’s Four Seasons, four violin concertos, one for each season. In his music you can hear birds singing, a storm and a dog barking.'
-      ]
-    },
-    {
-      v: '1.423.0', title: 'Bach, Handel, Vivaldi or Mozart?',
-      lines: [
-        'A new table, the composers board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four composers whose music is still played all over the world: Johann Sebastian Bach, George Frideric Handel, Antonio Vivaldi and Wolfgang Amadeus Mozart. Say which composer each card is about.',
-        'On the board, the one you are looking for comes to life: an organ’s pipes sound one after another for Bach, a barge full of musicians goes up the Thames for Handel, a tree goes from spring to winter for Vivaldi, and the stars come out one by one for Mozart.',
-        'After the three cards, there is a question a day about the composers, and twelve facts for your notebook, under Light and sound.'
-      ]
     }
   ].concat([
+    '1.423.1 A four seasons picture for your home',
+    '1.423.0 Bach, Handel, Vivaldi or Mozart?',
     '1.422.1 A ship’s compass for your home',
     '1.422.0 Compass, astrolabe, sextant or chronometer?',
     '1.421.1 An ant farm for your home',

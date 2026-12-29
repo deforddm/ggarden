@@ -5705,6 +5705,81 @@
     }
     c.restore();
   };
+  /* v1.425.1: after the painters board, a dot painting for her wall: a
+     picture in a gold frame made only of tiny dots of colour side by
+     side, in Seurat's way, which is painted a little more each day for
+     DOT.days days from the day she gets it (A.dotPicDays, as the ant farm
+     digs), until the dots make a little cottage with a red roof, a tree, a
+     pond, flowers in the grass and the sun. Now and then one of the newest
+     dots catches the light; still for less motion (Wikipedia, Pointillism
+     and Georges Seurat: small dots of colour side by side, which the eye
+     blends together into one shade; A Sunday Afternoon on the Island of La
+     Grande Jatte was painted from 1884 to 1886). The frame is painted once
+     (ITEM.dotpic); the dots are drawn live (A.dotPicLive). */
+  var DOT = { days: 10, cols: 30, rows: 23, first: 60, frame: '#c89a3a', frameD: '#8a6424', frameL: '#f0cc70', canvas: '#f6f2e4',
+    x0: -20, y0: -36, w: 40, h: 30, r: 0.92 };
+  DOT.n = DOT.cols * DOT.rows;
+  A.DOTPIC = DOT;
+  /* the colour of the picture at (u, v), each from 0 to 1, with a choice k from 0 to 1 between its two shades */
+  A.dotPicColour = function (u, v, k) {
+    var du = (u - 0.8) / 0.1, dv = (v - 0.2) / 0.13;
+    if (du * du + dv * dv < 1) return k < 0.6 ? '#f6d02a' : '#f0a03a';                      // the sun
+    if (u > 0.16 && u < 0.44 && v > 0.27 && v < 0.4 && v > 0.4 - (0.14 - Math.abs(u - 0.3)) * 0.95) return k < 0.6 ? '#d84a3a' : '#e8784a'; // the roof
+    if (u > 0.27 && u < 0.33 && v > 0.55 && v < 0.7) return '#6a4a2e';                     // the door
+    if (u > 0.19 && u < 0.41 && v > 0.4 && v < 0.7) return k < 0.6 ? '#f0d4a0' : '#e0b880'; // the walls
+    if (u > 0.62 && u < 0.66 && v > 0.52 && v < 0.7) return '#7a5434';                     // the trunk
+    var tu = (u - 0.64) / 0.1, tv = (v - 0.4) / 0.16;
+    if (tu * tu + tv * tv < 1) return k < 0.55 ? '#2e7a3a' : '#4a9a3a';                     // the tree
+    var pu = (u - 0.78) / 0.14, pv = (v - 0.84) / 0.07;
+    if (pu * pu + pv * pv < 1) return k < 0.6 ? '#3a7ac8' : '#7ab0e0';                      // the pond
+    if (v > 0.66) return k < 0.1 ? '#f080a8' : k < 0.18 ? '#f6e04a' : k < 0.62 ? '#4aa04a' : '#8ac84a'; // grass, with flowers
+    return k < 0.8 ? '#9ad0f0' : '#f2eed2';                                                // the sky
+  };
+  /* the dots, in the order they are painted: one on each place of a grid, a little off it, in a fixed
+     shuffled order, so the picture fills in all over and comes out the same each time; each [u, v, colour] */
+  A.dotPicDots = function () {
+    if (DOT.list) return DOT.list;
+    var L = [], r = 24681, i, j;
+    function rnd() { r = (r * 16807) % 2147483647; return r / 2147483647; }
+    for (j = 0; j < DOT.rows; j++) for (i = 0; i < DOT.cols; i++) {
+      var u = (i + 0.5 + (rnd() - 0.5) * 0.7) / DOT.cols, v = (j + 0.5 + (rnd() - 0.5) * 0.7) / DOT.rows;
+      L.push([u, v, A.dotPicColour(u, v, rnd())]);
+    }
+    for (i = L.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); var tmp = L[i]; L[i] = L[j]; L[j] = tmp; }
+    return (DOT.list = L);
+  };
+  /* how many days of painting since she got it, 0 to DOT.days, or null if she has not got one */
+  A.dotPicDays = function () {
+    var d = GG.Save && GG.Save.data, h = d && d.home, since = h && h.since && h.since.dotpic;
+    if (since == null || !GG.Time) return null;
+    var n = Math.floor((GG.Time.day || 0) - since);
+    return isFinite(n) ? Math.max(0, Math.min(DOT.days, n)) : 0;
+  };
+  /* how many dots are painted after n days: DOT.first on the first day, all of them after DOT.days */
+  A.dotPicCount = function (n) { var k = +n; if (!isFinite(k)) k = 0; k = Math.max(0, Math.min(DOT.days, k)); return Math.round(DOT.first + (DOT.n - DOT.first) * k / DOT.days); };
+  ITEM.dotpic = function (c, x, y) {
+    var S = DOT;
+    rect(c, 'rgba(0,0,0,0.12)', x - 22, y - 38, 48, 40);
+    rect(c, S.frameD, x - 24, y - 40, 48, 40);
+    rect(c, S.frame, x - 23, y - 39, 46, 38);
+    rect(c, S.frameL, x - 23, y - 39, 46, 1.4);
+    rect(c, S.canvas, x + S.x0 - 1, y + S.y0 - 1, S.w + 2, S.h + 2);
+    rect(c, S.frameL, x - 6, y - 4.4, 12, 2.2);
+  };
+  A.dotPicLive = function (c, x, y, t, still, days) {
+    var S = DOT, n = days != null ? days : still ? S.days : A.dotPicDays(); if (n == null) n = S.days;
+    var D = A.dotPicDots(), m = A.dotPicCount(n), u = still ? 0 : +t || 0, i;
+    if (!isFinite(u) || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    var X = x + S.x0, Y = y + S.y0;
+    c.save(); c.beginPath(); c.rect(X, Y, S.w, S.h); c.clip();
+    for (i = 0; i < m; i++) { c.fillStyle = D[i][2]; c.beginPath(); c.arc(X + 0.6 + D[i][0] * (S.w - 1.2), Y + 0.6 + D[i][1] * (S.h - 1.2), S.r, 0, Math.PI * 2); c.fill(); }
+    /* now and then one of the newest dots catches the light */
+    if (u) {
+      var ph = (u / 4) % 1, j = m - 1 - (Math.floor(u / 4) % Math.min(12, m));
+      if (ph < 0.2 && j >= 0) { c.globalAlpha = Math.sin(ph / 0.2 * Math.PI) * 0.8; c.fillStyle = '#ffffff'; c.beginPath(); c.arc(X + 0.6 + D[j][0] * (S.w - 1.2), Y + 0.6 + D[j][1] * (S.h - 1.2), S.r * 0.6, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1; }
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5801,6 +5876,7 @@
     if (id === 'antfarm') A.antFarmLive(c, x, y, t || 0, still);   // in Things, half dug
     if (id === 'shipcompass') A.shipCompassLive(c, x, y, t || 0, still);   // in Things, on north
     if (id === 'seasonspic') A.seasonsPicLive(c, x, y, t || 0, still);   // in Things, still, in the season it is now
+    if (id === 'dotpic') A.dotPicLive(c, x, y, t || 0, still);   // in Things, all its dots painted
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

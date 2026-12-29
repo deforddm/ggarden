@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.423 brought, as the game's What's new card said it at the time. From 1.423 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.424 brought, as the game's What's new card said it at the time. From 1.424 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.423.1: A four seasons picture for your home
+
+- In Things, for 25 sparkles, there is now a four seasons picture for your wall: a tree on a hill, in a gold frame.
+- It always shows the season it is now. In spring two little birds sing in it, in summer a warm sun shines, in autumn leaves drift down, and in winter snow falls.
+- It is named after Vivaldi’s Four Seasons, four violin concertos, one for each season. In his music you can hear birds singing, a storm and a dog barking.
+
+## 1.423.0: Bach, Handel, Vivaldi or Mozart?
+
+- A new table, the composers board, stands west of the house, in the badlands.
+- Each day three cards come up about four composers whose music is still played all over the world: Johann Sebastian Bach, George Frideric Handel, Antonio Vivaldi and Wolfgang Amadeus Mozart. Say which composer each card is about.
+- On the board, the one you are looking for comes to life: an organ’s pipes sound one after another for Bach, a barge full of musicians goes up the Thames for Handel, a tree goes from spring to winter for Vivaldi, and the stars come out one by one for Mozart.
+- After the three cards, there is a question a day about the composers, and twelve facts for your notebook, under Light and sound.
 
 ## 1.422.1: A ship’s compass for your home
 

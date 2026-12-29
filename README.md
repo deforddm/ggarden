@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A dot painting for your home (v1.425.1)** - after the painters board, a
+  dot painting for her wall, in Things for 25 sparkles (`dotpic` in
+  `src/data/homedecor.js`, with `grows: 10`, so the cottage remembers the
+  day she got it): a picture in a gold frame made only of tiny dots of
+  colour side by side, in Seurat's way, painted a little more each day for
+  ten days from the day she gets it (`GG.HomeArt.dotPicDays()`, as the ant
+  farm digs; `dotPicCount(n)`: 30 dots on the first day and all 330 after
+  ten), until the dots make a little cottage with a red roof, a tree, a
+  pond, flowers in the grass and the sun (`dotPicColour(u, v, k)`, from one
+  fixed list of dots, `dotPicDots()`, so it comes out the same each time).
+  Now and then one of the newest dots catches the light; still for less
+  motion. The frame is painted once (`ITEM.dotpic`); the dots are drawn live
+  (`GG.HomeArt.dotPicLive`, from `src/game/house.js`). In Things it shows
+  all its dots. From Wikipedia on pointillism and Georges Seurat: small dots
+  of colour side by side that the eye blends into one shade, and La Grande
+  Jatte, painted from 1884 to 1886. What's new now keeps only the names of
+  1.423.0 and 1.423.1 (their words are in `HISTORY.md`). Test:
+  `tests28580/dotpic.js` (outside the repo).
+
 * **Monet, Vermeer, Seurat or O'Keeffe? (v1.425)** - a painters board, four
   famous painters, `src/game/painters.js` (`GG.Painters`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen `painters`,

@@ -823,6 +823,7 @@
         if (items[i].id === 'planthanger') HA.plantHangerLive(c, items[i].x, items[i].y, t);   // v1.417.1: it sways gently on its nail
         if (items[i].id === 'ptable') HA.ptableLive(c, items[i].x, items[i].y, t);   // v1.420.1: a soft light goes through the elements in order
         if (items[i].id === 'seasonspic') HA.seasonsPicLive(c, items[i].x, items[i].y, t);   // v1.423.1: the season it is now, with its birds, sun, leaves or snow
+        if (items[i].id === 'dotpic') HA.dotPicLive(c, items[i].x, items[i].y, t);   // v1.425.1: a little more painted each day, dot by dot
       }
     },
 
