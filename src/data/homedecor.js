@@ -317,7 +317,9 @@
       /* v1.392.1: after the fibres board, a frame loom whose striped cloth is woven row by row */
       { id: 'loom', name: 'Little weaving loom', price: 25, wall: 1, fw: 38, ht: 50, fresh: 1 },
       /* v1.393.1: after the looking tools board, a pinhole camera box whose screen shows the garden upside down */
-      { id: 'pinbox', name: 'Pinhole camera box', price: 25, fw: 46, fd: 16, ht: 38, fresh: 1 }
+      { id: 'pinbox', name: 'Pinhole camera box', price: 25, fw: 46, fd: 16, ht: 38, fresh: 1 },
+      /* v1.394.1: after the springs board, a walking spring toy that walks down its little steps, end over end */
+      { id: 'walkspring', name: 'Walking spring toy', price: 25, fw: 50, fd: 14, ht: 42, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

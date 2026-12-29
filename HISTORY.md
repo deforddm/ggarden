@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.392 brought, as the game's What's new card said it at the time. From 1.392 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.393 brought, as the game's What's new card said it at the time. From 1.393 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.392.1: A little weaving loom for your home
+
+- In Decorate my home, under Things, there is a little weaving loom for your cottage wall. On its nine warp threads, a striped cloth is woven, row by row.
+- For each row, the heddle bar lifts every other warp thread, the shuttle carries the weft across, one way and then the other, and the beater pushes the new row down. After twelve rows, it starts again.
+- A real loom holds the warp threads tight so the weft can be woven between them. Lifting every other thread, then the others, makes a plain weave called tabby. The earliest picture of a horizontal loom is on a pottery dish from ancient Egypt, from 4400 BC.
+
+## 1.392.0: Cotton, wool, linen or nylon?
+
+- A new table, the fibres board, stands west of the house, in the badlands.
+- Each day three cards come up, like a fibre with a natural wave in it, cloth that gets stronger when wet or strings for a guitar. Say which of four fibres that cloth is made from it is about.
+- Then that one comes to life in one of four windows, from a cotton boll opening to threads coming out of tiny holes. And there is a question about fibres, each day.
 
 ## 1.391.1: A snowflake photo frame for your home
 

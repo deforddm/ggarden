@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A walking spring toy for your home (v1.394.1)** - after the springs
+  board, a little set of four wooden steps for the cottage floor, in
+  Decorate my home under Things (`walkspring`, 25 sparkles, with a New
+  label), with a soft, rainbow coil spring on the top step. The spring
+  walks down the steps by itself, end over end, one step at a time: its
+  top end swings over and lands on the step below, then the rest follows
+  over, until it stands up again on the lower step
+  (`GG.HomeArt.walkSpringEnds(x, y, t)` and `GG.HomeArt.walkSpringRings`).
+  After three steps it rests at the bottom, fades away and stands again at
+  the top (`GG.HomeArt.walkSpringAt(t)`, a round of
+  `GG.HomeArt.walkSpringRound()` seconds). From Wikipedia on the Slinky (a
+  helical spring toy, first shown at Gimbels department store in
+  Philadelphia on 27 November 1945, when the first 400 sold within 90
+  minutes; it descends end over end, as if walking down one step at a
+  time). The steps are painted once (`ITEM.walkspring`), and the spring is
+  drawn live (`GG.HomeArt.walkSpringLive`, from the room's `drawEntry`).
+  What's new keeps only the names of 1.392.0 and 1.392.1 (their lines are
+  in `HISTORY.md`). Test: `tests27320/walkspring.js` (outside the repo).
 * **Compression, extension, torsion or leaf spring? (v1.394)** - a springs
   board, four kinds of spring, `src/game/springkinds.js`
   (`GG.SpringKinds`, on `GG.pickTable` with its usual answers and buttons,

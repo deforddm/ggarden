@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.394.0';
+  GG.VERSION = '1.394.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.394.1', title: 'A walking spring toy for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a walking spring toy for your cottage: a soft, rainbow coil spring on a little set of wooden steps.',
+        'It walks down the steps by itself, end over end, one step at a time. Its top end swings over and lands on the step below, then the rest follows over. At the bottom it rests, then starts again at the top.',
+        'A toy spring like this, the Slinky, was first shown at a shop in Philadelphia on 27 November 1945, and the first 400 were sold in 90 minutes.'
+      ]
+    },
     {
       v: '1.394.0', title: 'Compression, extension, torsion or leaf spring?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like two mirrors in a tube that let you see over a wall, a box with a tiny hole or a pair of telescopes side by side. Say which of four looking tools it is about.',
         'Then that one comes to life in one of four windows, from a kaleidoscope pattern turning to a bird brought closer. And there is a question about looking, each day.'
       ]
-    },
-    {
-      v: '1.392.1', title: 'A little weaving loom for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a little weaving loom for your cottage wall. On its nine warp threads, a striped cloth is woven, row by row.',
-        'For each row, the heddle bar lifts every other warp thread, the shuttle carries the weft across, one way and then the other, and the beater pushes the new row down. After twelve rows, it starts again.',
-        'A real loom holds the warp threads tight so the weft can be woven between them. Lifting every other thread, then the others, makes a plain weave called tabby. The earliest picture of a horizontal loom is on a pottery dish from ancient Egypt, from 4400 BC.'
-      ]
-    },
-    {
-      v: '1.392.0', title: 'Cotton, wool, linen or nylon?',
-      lines: [
-        'A new table, the fibres board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a fibre with a natural wave in it, cloth that gets stronger when wet or strings for a guitar. Say which of four fibres that cloth is made from it is about.',
-        'Then that one comes to life in one of four windows, from a cotton boll opening to threads coming out of tiny holes. And there is a question about fibres, each day.'
-      ]
     }
   ].concat([
+    '1.392.1 A little weaving loom for your home',
+    '1.392.0 Cotton, wool, linen or nylon?',
     '1.391.1 A snowflake photo frame for your home',
     '1.391.0 Plate, column, capped column or dendrite?',
     '1.390.1 A planisphere for your home',

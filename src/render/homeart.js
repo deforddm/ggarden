@@ -3930,6 +3930,97 @@
     var mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600;
     pbxScreen(c, x, y, mins, t);
   };
+  /* v1.394.1: after the springs board, a walking spring toy for her
+     cottage: a soft, rainbow coil spring on a little set of wooden steps,
+     which walks down them by itself, end over end, one step at a time: its
+     top end swings over and lands on the step below, then the rest follows
+     over, until it stands on the next step; at the bottom it rests, fades
+     away and stands again at the top (Wikipedia, Slinky: a helical spring
+     toy; demonstrated at Gimbels department store in Philadelphia on 27
+     November 1945, when the first 400 sold within 90 minutes; the whole
+     spring descends end over end, as if walking down one step at a time).
+     The steps are painted once (ITEM.walkspring); the spring is drawn live
+     (A.walkSpringLive), from where it is at each moment (A.walkSpringAt). */
+  var WSP = { steps: [[-22, -11, -24], [-11, 0, -17], [0, 11, -10], [11, 22, -3]], dx: 4, dy: 3, rings: 14, gap: 0.85, r: 5,
+    walk: 1.6, rest: 0.5, end: 1.2, fade: 0.8, bulge: 0.9,
+    wood: '#c8986a', woodD: '#9a6e44', woodL: '#e2b886',
+    cols: ['#e8566a', '#f4a04a', '#f4d04a', '#7ac45a', '#4aa0e0', '#8a6ad8'] };
+  A.WALKSPRING = WSP;
+  /* how long one round takes: three walks with a rest before each, a rest at the bottom, a fade away and a fade back in at the top */
+  A.walkSpringRound = function () { var S = WSP, n = S.steps.length - 1; return n * (S.walk + S.rest) + S.end + 2 * S.fade; };
+  /* where the spring is at time t: the step it is on or walking from, how far through that walk (0 to 1, 0 while resting) and how strongly it shows (1, or less while fading) */
+  A.walkSpringAt = function (t) {
+    var S = WSP, n = S.steps.length - 1, R = A.walkSpringRound(), w = (+t || 0) % R;
+    if (!isFinite(w)) w = 0;
+    if (w < 0) w += R;
+    for (var k = 0; k < n; k++) {
+      if (w < S.rest) return { step: k, u: 0, alpha: 1 };
+      w -= S.rest;
+      if (w < S.walk) return { step: k, u: w / S.walk, alpha: 1 };
+      w -= S.walk;
+    }
+    if (w < S.end) return { step: n, u: 0, alpha: 1 };
+    w -= S.end;
+    if (w < S.fade) return { step: n, u: 0, alpha: 1 - w / S.fade };
+    w -= S.fade;
+    return { step: 0, u: 0, alpha: Math.min(1, w / S.fade) };
+  };
+  /* where the spring stands on step k: the middle of its tread */
+  function wspBase(x, y, k) { var s = WSP.steps[k]; return [x + (s[0] + s[1]) / 2 + WSP.dx / 2, y + s[2] - WSP.dy / 2]; }
+  function wspEase(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
+  /* the spring's two ends at a moment: [back end, front end]; standing, the front end is straight above the back end */
+  A.walkSpringEnds = function (x, y, t) {
+    var S = WSP, W = A.walkSpringAt(t), H = S.rings * S.gap, b0 = wspBase(x, y, W.step);
+    if (W.u <= 0 || W.step >= S.steps.length - 1) return [b0, [b0[0], b0[1] - H]];
+    var b1 = wspBase(x, y, W.step + 1), dx = b1[0] - b0[0], dy = b1[1] - b0[1], D = Math.hypot(dx, dy), a1 = Math.atan2(dy, dx), v, a, rad;
+    if (W.u < 0.5) {
+      /* the top end swings over, round the end that stays, and lands on the step below */
+      v = wspEase(W.u / 0.5); a = -Math.PI / 2 + (a1 + Math.PI / 2) * v; rad = H + (D - H) * v;
+      return [b0, [b0[0] + Math.cos(a) * rad, b0[1] + Math.sin(a) * rad]];
+    }
+    /* then the other end follows over, round the end on the step below, until the spring stands up again */
+    v = wspEase((W.u - 0.5) / 0.5); var aS = Math.atan2(-dy, -dx); a = aS + (-Math.PI / 2 - aS) * v; rad = D + (H - D) * v;
+    return [[b1[0] + Math.cos(a) * rad, b1[1] + Math.sin(a) * rad], b1];
+  };
+  /* the rings along the spring, from its back end to its front end: centre, the way the spring runs there, and colour */
+  A.walkSpringRings = function (x, y, t) {
+    var S = WSP, W = A.walkSpringAt(t), E = A.walkSpringEnds(x, y, t), p0 = E[0], p1 = E[1], out = [];
+    var cx = (p0[0] + p1[0]) / 2, cy = (p0[1] + p1[1]) / 2 - S.bulge * Math.abs(p1[0] - p0[0]);
+    var flip = W.step % 2;
+    for (var i = 0; i < S.rings; i++) {
+      var f = S.rings > 1 ? i / (S.rings - 1) : 0, g = 1 - f;
+      var px = g * g * p0[0] + 2 * g * f * cx + f * f * p1[0], py = g * g * p0[1] + 2 * g * f * cy + f * f * p1[1];
+      var tx = 2 * g * (cx - p0[0]) + 2 * f * (p1[0] - cx), ty = 2 * g * (cy - p0[1]) + 2 * f * (p1[1] - cy);
+      if (Math.abs(tx) + Math.abs(ty) < 1e-6) { tx = 0; ty = -1; }
+      var ci = flip ? S.rings - 1 - i : i;
+      out.push({ x: px, y: py, a: Math.atan2(ty, tx), col: S.cols[Math.floor(ci * S.cols.length / S.rings)] });
+    }
+    return out;
+  };
+  ITEM.walkspring = function (c, x, y) {
+    var S = WSP, d = S.dx, e = S.dy;
+    shadow(c, x + 2, y + 0.5, 26, 3.5);
+    for (var k = 0; k < S.steps.length; k++) {
+      var s = S.steps[k], x0 = x + s[0], x1 = x + s[1], top = y + s[2];
+      /* the step's front, its tread, and its side, facing the step below */
+      rect(c, S.wood, x0, top, x1 - x0, y - top);
+      c.fillStyle = S.woodL; c.beginPath(); c.moveTo(x0, top); c.lineTo(x1, top); c.lineTo(x1 + d, top - e); c.lineTo(x0 + d, top - e); c.closePath(); c.fill();
+      c.fillStyle = S.woodD; c.beginPath(); c.moveTo(x1, top); c.lineTo(x1 + d, top - e); c.lineTo(x1 + d, y - e); c.lineTo(x1, y); c.closePath(); c.fill();
+      nib(c, S.woodD, 0.5); sline(c, x0 + 1, top + 2.2, x1 - 1, top + 2.2);
+    }
+  };
+  A.walkSpringLive = function (c, x, y, t) {
+    var S = WSP, W = A.walkSpringAt(t), R = A.walkSpringRings(x, y, t);
+    c.save(); c.globalAlpha *= W.alpha; c.lineCap = 'round';
+    R.forEach(function (q) {
+      c.strokeStyle = 'rgba(40,40,60,0.35)'; c.lineWidth = 1.9;
+      c.beginPath(); c.ellipse(q.x, q.y, S.r, S.r * 0.32, q.a + Math.PI / 2, 0, TAU); c.stroke();
+      c.strokeStyle = q.col; c.lineWidth = 1.2;
+      c.beginPath(); c.ellipse(q.x, q.y, S.r, S.r * 0.32, q.a + Math.PI / 2, 0, TAU); c.stroke();
+    });
+    c.restore();
+  };
+
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4008,6 +4099,7 @@
     if (id === 'birdbox') A.birdBoxLive(c, x, y, t || 0);
     if (id === 'hillmodel') A.hillModelLive(c, x, y, t || 0);
     if (id === 'pinbox') A.pinboxLive(c, x, y, t || 0);
+    if (id === 'walkspring') A.walkSpringLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;
