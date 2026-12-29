@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A Mimosa for your home (v1.432.1)** - after the plants that move board,
+  a potted Mimosa, the sensitive plant, in Things for 20 sparkles
+  (`mimosapot` in `src/data/homedecor.js`): a clay pot with feathery leaves
+  on thin stems and two pale pink pompom flowers. When she walks up close
+  (within `GG.HomeArt.MIMOSAPOT.reach`), its leaves fold shut and droop, and
+  a few seconds after she moves away they slowly open again; in the dark
+  they stay folded (`GG.HomeArt.mimosaStep`, its state kept for each place
+  in the room by `GG.HomeArt.mimosaState`). For less motion the leaves
+  change at once. The pot is painted once (`ITEM.mimosapot`) and the plant
+  drawn live (`GG.HomeArt.mimosaPotLive`, `src/render/homeart.js`), in her
+  cottage (`src/game/house.js`) and, open, in Things. From Wikipedia on
+  Mimosa pudica: its leaves fold inward and droop when touched or shaken and
+  open again a few minutes later, and close in the dark. What's new now
+  keeps only the names of 1.430.0 and 1.430.1 (their words are in
+  `HISTORY.md`). Test: `tests28860/mimosapot.js` (outside the repo).
+
 * **Mimosa, prayer, telegraph or resurrection plant? (v1.432)** - a plants
   that move board, `src/game/plantmoves.js` (`GG.PlantMoves`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.432.0';
+  GG.VERSION = '1.432.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.432.1', title: 'A Mimosa for your home',
+      lines: [
+        'In Things, for 20 sparkles, there is now a potted Mimosa, the sensitive plant, with feathery leaves and two pale pink pompom flowers.',
+        'Walk up close to it and its leaves fold shut and droop, then open again a little while after you move away. In the dark, they stay folded.',
+        'A real Mimosa folds its leaves when they are touched or shaken, and opens them again a few minutes later. It closes them at night, too.'
+      ]
+    },
     {
       v: '1.432.0', title: 'Mimosa, prayer, telegraph or resurrection plant?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: Vostok 1 goes once round the Earth, a skydiver floats down to the aeroclub’s field, an astronaut climbs down the Eagle’s ladder onto the Moon, and the shuttle’s robot arm lifts a satellite out of its bay.',
         'After the three cards, there is a question a day about famous astronauts, and twelve facts for your notebook, under Space.'
       ]
-    },
-    {
-      v: '1.430.1', title: 'A ship’s bell for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a brass ship’s bell for your wall, hung on a little wooden board, with a short bell rope.',
-        'It keeps ship’s time by the garden clock. Every half hour it swings and rings: one bell after the first half hour, two after the next, and so on, up to eight bells, then round again.',
-        'On a ship, a four-hour watch has eight bells, one for each half hour, and they are struck in pairs to make them easier to count.'
-      ]
-    },
-    {
-      v: '1.430.0', title: 'Cutty Sark, Fram, Kon-Tiki or SS Great Britain?',
-      lines: [
-        'A new table, the famous ships board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four famous ships: the Cutty Sark, Fram, the Kon-Tiki raft and the SS Great Britain. Say which ship each card is about.',
-        'On the board, the one you are looking for comes to life: the Cutty Sark’s sails fill as it races through the waves, the ice closes in round Fram and lifts it up, the Kon-Tiki drifts across the Pacific, and the SS Great Britain’s screw propeller turns under the water.',
-        'After the three cards, there is a question a day about famous ships, and twelve facts for your notebook, under Rivers and oceans.'
-      ]
     }
   ].concat([
+    '1.430.1 A ship’s bell for your home',
+    '1.430.0 Cutty Sark, Fram, Kon-Tiki or SS Great Britain?',
     '1.429.1 A model Wright Flyer for your home',
     '1.429.0 Wright Flyer, Concorde, A380 or Solar Impulse?',
     '1.428.1 Geese over the garden',

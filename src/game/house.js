@@ -896,6 +896,11 @@
         GG.HomeArt.sensorLampStep(SL, GG.Time.isDark(), near, SL.t === null ? 0 : t - SL.t); SL.t = t;
         GG.HomeArt.sensorLampLive(c, e.x - cam.x, e.y - cam.y, t, SL.level);
       }
+      if (e.id === 'mimosapot') {   // v1.432.1: its leaves fold shut when she comes close, and in the dark
+        var MS = GG.HomeArt.mimosaState(e.x, e.y), Pm = GG.Player, nearM = !!Pm && Math.hypot(Pm.x - e.x, Pm.y - e.y) < GG.HomeArt.MIMOSAPOT.reach;
+        GG.HomeArt.mimosaStep(MS, GG.Time.isDark(), nearM, MS.t === null ? 0 : t - MS.t); MS.t = t;
+        GG.HomeArt.mimosaPotLive(c, e.x - cam.x, e.y - cam.y, t, MS.fold);
+      }
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

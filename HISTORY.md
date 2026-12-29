@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.430 brought, as the game's What's new card said it at the time. From 1.430 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.431 brought, as the game's What's new card said it at the time. From 1.431 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.430.1: A ship’s bell for your home
+
+- In Things, for 25 sparkles, there is now a brass ship’s bell for your wall, hung on a little wooden board, with a short bell rope.
+- It keeps ship’s time by the garden clock. Every half hour it swings and rings: one bell after the first half hour, two after the next, and so on, up to eight bells, then round again.
+- On a ship, a four-hour watch has eight bells, one for each half hour, and they are struck in pairs to make them easier to count.
+
+## 1.430.0: Cutty Sark, Fram, Kon-Tiki or SS Great Britain?
+
+- A new table, the famous ships board, stands west of the house, in the badlands.
+- Each day three cards come up about four famous ships: the Cutty Sark, Fram, the Kon-Tiki raft and the SS Great Britain. Say which ship each card is about.
+- On the board, the one you are looking for comes to life: the Cutty Sark’s sails fill as it races through the waves, the ice closes in round Fram and lifts it up, the Kon-Tiki drifts across the Pacific, and the SS Great Britain’s screw propeller turns under the water.
+- After the three cards, there is a question a day about famous ships, and twelve facts for your notebook, under Rivers and oceans.
 
 ## 1.429.1: A model Wright Flyer for your home
 

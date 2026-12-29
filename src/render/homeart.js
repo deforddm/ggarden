@@ -6050,6 +6050,71 @@
     }
     c.restore();
   };
+  /* v1.432.1: after the plants that move board, a potted Mimosa, the
+     sensitive plant, for her cottage: a clay pot with feathery leaves on
+     thin stems and two pale pink pompom flowers. When she walks up close,
+     its leaves fold shut and droop, and a little while after she moves
+     away they open again; in the dark they stay folded (Wikipedia, Mimosa
+     pudica: its compound leaves quickly fold inward and droop when touched
+     or shaken, and re-open a few minutes later; the foliage closes during
+     darkness and reopens in light). For less motion the leaves change at
+     once, with no folding in between. The pot is painted once
+     (ITEM.mimosapot); the plant is drawn live (A.mimosaPotLive). */
+  var MMP = { reach: 46, hold: 3, shut: 0.35, open: 5, pot: '#c8703a', potD: '#9a5028', soil: '#5a3e2a', stem: '#5a8a3a', leaf: '#4a9a4a', leafD: '#2e7a3a',
+    pink: '#f0a8d0', pinkD: '#d878b0' };
+  A.MIMOSAPOT = MMP;
+  /* one step of its leaves: st.fold goes towards 1 (shut) while she is
+     near, for MMP.hold seconds after, and in the dark, and back to 0 (open)
+     otherwise */
+  A.mimosaStep = function (st, dark, near, dt) {
+    var d = +dt; if (!isFinite(d) || d < 0) d = 0; d = Math.min(d, 1);
+    if (typeof st.away !== 'number' || !isFinite(st.away)) st.away = 1e9;
+    if (typeof st.fold !== 'number' || !isFinite(st.fold)) st.fold = 0;
+    st.away = near ? 0 : st.away + d;
+    var want = dark || st.away <= MMP.hold ? 1 : 0;
+    if (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()) st.fold = want;
+    else if (want > st.fold) st.fold = Math.min(1, st.fold + d / MMP.shut);
+    else if (want < st.fold) st.fold = Math.max(0, st.fold - d / MMP.open);
+    return st;
+  };
+  A._mimosas = {};
+  A.mimosaState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._mimosas[k] || (A._mimosas[k] = { away: 1e9, fold: 0, t: null }); };
+  ITEM.mimosapot = function (c, x, y) {
+    var M = MMP;
+    shadow(c, x, y, 12, 3);
+    c.fillStyle = M.pot; pen(c, x - 9, y - 14); c.lineTo(x + 9, y - 14); c.lineTo(x + 7, y); c.lineTo(x - 7, y); shut(c);
+    c.fillStyle = M.potD; c.fillRect(x - 10.5, y - 16, 21, 3.4);
+    c.fillStyle = M.soil; ell(c, x, y - 16, 9, 1.4);
+  };
+  /* the plant itself: fold, from 0 (open) to 1 (shut) */
+  A.mimosaPotLive = function (c, x, y, t, fold) {
+    var M = MMP, f = Math.max(0, Math.min(1, +fold || 0)), i, k;
+    c.save(); c.lineCap = 'round';
+    /* three thin stems, and the leaves along them */
+    var stems = [[-6, -34, -0.5], [1, -40, 0], [7, -32, 0.45]];
+    c.strokeStyle = M.stem; c.lineWidth = 1.1;
+    stems.forEach(function (S) { c.beginPath(); c.moveTo(x + S[0] * 0.3, y - 16); c.quadraticCurveTo(x + S[0] * 0.6, y + S[1] * 0.6 - 6, x + S[0], y + S[1]); c.stroke(); });
+    var leaves = [[-3, -26, -2.5], [-5, -31, -2.9], [0, -30, -0.6], [3, -36, -0.3], [-1, -37, -2.8], [6, -28, -0.2], [5, -24, 0.3]];
+    leaves.forEach(function (L, j) {
+      var lx = x + L[0], ly = y + L[1], a = L[2] + (L[2] < -1.57 ? -1 : 1) * f * 0.6, len = 13;
+      c.save(); c.translate(lx, ly); c.rotate(a);
+      c.strokeStyle = M.stem; c.lineWidth = 0.7; c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
+      for (k = 0; k < 6; k++) {
+        var px = len * (0.2 + 0.8 * k / 5), sp = (1 - f) * 1.15 + f * 0.1, ll = 2.6;
+        [-1, 1].forEach(function (q) { c.save(); c.translate(px, 0); c.rotate(q * sp); c.fillStyle = q < 0 ? M.leaf : M.leafD; c.beginPath(); c.ellipse(ll * 0.5, 0, ll * 0.5, ll * 0.17, 0, 0, Math.PI * 2); c.fill(); c.restore(); });
+      }
+      c.restore();
+    });
+    /* two pale pink pompom flowers */
+    [[-6, -36], [7, -34]].forEach(function (P) {
+      var px = x + P[0], py = y + P[1];
+      c.strokeStyle = M.pinkD; c.lineWidth = 0.5;
+      for (i = 0; i < 14; i++) { var a = i * Math.PI * 2 / 14; c.beginPath(); c.moveTo(px, py); c.lineTo(px + Math.cos(a) * 3, py + Math.sin(a) * 3); c.stroke(); }
+      c.fillStyle = M.pink; for (i = 0; i < 14; i++) { var b = i * Math.PI * 2 / 14; circ(c, px + Math.cos(b) * 3, py + Math.sin(b) * 3, 0.5); }
+      c.fillStyle = M.pinkD; circ(c, px, py, 0.9);
+    });
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6151,6 +6216,7 @@
     if (id === 'namelights') A.nameLightsLive(c, x, y, t || 0, still);   // in Things, still, on her name's first letter
     if (id === 'shipbell') A.shipBellLive(c, x, y, t || 0, still);   // in Things, still
     if (id === 'moonlander') A.moonLanderLive(c, x, y, t || 0, still);   // in Things, standing out on the Moon
+    if (id === 'mimosapot') A.mimosaPotLive(c, x, y, t || 0, 0);   // in Things, its leaves open
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
