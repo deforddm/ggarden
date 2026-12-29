@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Eiffel, Pisa, CN Tower or Burj Khalifa? (v1.415)** - a famous towers
+  board, four famous towers from round the world,
+  `src/game/famoustowers.js` (`GG.FamousTowers`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `famoustowers`,
+  ids `wk-`), at the 342nd table slot, on the rules of all 14, west of the
+  house at -3720,-1160 in the badlands, about 3,900 px away. Three cards
+  for each of four: the Eiffel Tower (built for a world's fair in Paris
+  from 1887 to 1889; on a hot day its top moves up to 18 cm away from the
+  Sun; meant to come down in 1909, but kept for radio), the Leaning Tower
+  of Pisa (the bell tower of Pisa Cathedral, with seven bells; begun in
+  1173 and built over 199 years; soil taken from under its higher side
+  from 1993 to 2001, so it tilts a little less), the CN Tower (named after
+  Canadian National, the railway company that built it; a glass floor 342
+  m up; its antenna lifted into place in 36 pieces by a helicopter called
+  Olga in 1975) and the Burj Khalifa (163 floors, the most of any
+  building; its shape based on a desert flower, Hymenocallis, a Y from
+  above; water from its air conditioning, 68 million litres a year, waters
+  the park round it). The pictures share each tower's drawing (`eiffel`,
+  `pisa`, `cntower`, `burj`), with flags, a train, a bell chamber, a glass
+  floor, a helicopter and a park. The board is four little windows, and
+  the card's one lights up in gold and comes to life: radio signals go out
+  from the top of the Eiffel Tower (`GG.FamousTowers.signal(f)`), a line
+  dropped from the top of the Leaning Tower lands well beside its foot
+  (`plumb`), a helicopter lifts the last piece of the CN Tower's antenna
+  into place (`hoist`), and a lift races up the Burj Khalifa (`lift`).
+  Eight questions, one a day, and twelve facts in the notebook under
+  Shapes and measures. Facts from Wikipedia on the Eiffel Tower, the
+  Leaning Tower of Pisa, the CN Tower and the Burj Khalifa. Test:
+  `tests28180/famoustowers.js` (outside the repo).
 * **A hot-air balloon over the garden (v1.414.1)** - after the flying
   machines board, a striped hot-air balloon drifts slowly across the sky
   over the garden, from left to right, twice a day in dry weather (from

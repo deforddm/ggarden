@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.414.1';
+  GG.VERSION = '1.415.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.415.0', title: 'Eiffel, Pisa, CN Tower or Burj Khalifa?',
+      lines: [
+        'A new table, the famous towers board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four famous towers: the Eiffel Tower in Paris, the Leaning Tower of Pisa, the CN Tower in Toronto and the Burj Khalifa in Dubai. Say which tower each card is about.',
+        'On the board, the tower you are looking for comes to life: radio signals go out from the Eiffel Tower, a line dropped from the top of the Leaning Tower lands beside its foot, a helicopter lifts a piece to the top of the CN Tower, and a lift races up the Burj Khalifa.',
+        'After the three cards, there is a question a day about famous towers, and twelve facts for your notebook, under Shapes and measures.'
+      ]
+    },
     {
       v: '1.414.1', title: 'A hot-air balloon over the garden',
       lines: [
