@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Crow, raven, magpie or jay? (v1.384)** - a crow family board, four
+  birds of the crow family, `src/game/corvids.js` (`GG.Corvids`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `corvids`, ids `uo-`; `un-` was already taken by the snow
+  page), at the 311th table slot, on the rules of all 14, north-east of the house at 2680,-1880 in the
+  taiga, about 3,270 px away. Three
+  cards for each of four: crow (it can tell one person's face from
+  another's; its young often stay a few years and help their parents raise
+  new chicks, in families of up to 15; in winter crows gather in roosts of
+  up to two million), raven (in flight its tail tapers like a diamond,
+  where a crow's looks square or rounded, and its bill is very large; it
+  does rolls and somersaults, and one flew upside down for more than 800
+  metres; its young drop sticks and dive to catch them in mid-air),
+  magpie (in 2008 magpies took off stickers they could see only in a
+  mirror, the first animals that are not mammals found to know
+  themselves in one; it builds a dome of sticks over its nest, with a
+  door in the side; it is black and white, with shimmering blue wings and
+  a long, glossy green tail) and jay (in autumn it buries thousands of
+  acorns and remembers where each one is; it is pinkish-fawn, with a
+  white rump and a bright, blue-striped patch on each wing; a shy
+  woodland bird, more often heard than seen). The board is four little
+  windows, and the card's one lights up in gold and comes to life: a crow
+  caws (`GG.Corvids.caw(t)`), a raven rolls over as it flies
+  (`GG.Corvids.roll(t)`), a magpie at a mirror takes off its sticker
+  (`GG.Corvids.peel(t)`) and a jay pushes an acorn into the ground
+  (`GG.Corvids.bury(t)`). Eight questions, one a day, and sixteen facts in
+  the notebook under Kinds of animal. Facts from the Cornell Lab of
+  Ornithology's All About Birds on the American crow, the common raven,
+  the Eurasian magpie and telling crows and ravens apart, University of
+  Washington News on crows and faces, NPR on Helmut Prior's magpie mirror
+  study, and the RSPB on magpies and jays. Test: `tests26900/corvids.js`
+  (outside the repo).
+
 * **A seahorse tank for your home (v1.383.1)** - after the animal tails
   board, a seahorse tank for the cottage, in Decorate my home under
   Things (`seahorsetank`, 25 sparkles, for the floor, with a New label):
