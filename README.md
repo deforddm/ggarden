@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Barcode, QR code, braille or semaphore? (v1.388)** - a codes board,
+  four ways of turning words and numbers into patterns that can be read,
+  `src/game/codes.js` (`GG.Codes`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `codes`, ids `us-`), at
+  the 315th table slot, on the rules of all 14, west of the house at
+  -3280,-560 in the badlands, about 3,330 px away. Three cards for each of
+  four: barcode (its idea came to Norman Woodland at the beach, drawing
+  dots and dashes like Morse code in the sand; the shop barcode's 12
+  digits, printed underneath too; its last digit, a check digit), QR code
+  (invented in Japan in 1994 to keep track of car parts; the three finder
+  squares in its corners; short for quick response, read by a phone
+  camera), braille (a cell of up to six raised dots in two columns of
+  three, making 64 patterns; made by Louis Braille in 1824, at 15; read by
+  touch, the fastest readers using both hands) and flag semaphore (a flag
+  in each hand, each arm pointing one of eight ways; red and yellow flags
+  at sea, white and blue on land; messages from ship to ship, which Scouts
+  still learn). The board is four little windows, and the card's one
+  lights up in gold and comes to life: a reading light sweeps across a
+  barcode as its digits appear (`GG.Codes.sweep(t)`), a QR code's three
+  finder squares are found one by one and it is read
+  (`GG.Codes.corners(t)`), a fingertip moves along a row of braille, the
+  dots under it lighting up (`GG.Codes.fingerAt(t)`), and a signaller's
+  arms move from one position to the next (`GG.Codes.arms(t)`). Eight
+  questions, one a day, and seventeen facts in the notebook under Numbers
+  and data. Facts from Wikipedia on barcodes, Norman Joseph Woodland, the
+  International Article Number (for the 12-digit Universal Product Code
+  and its check digit), QR codes, braille and flag semaphore. Test:
+  `tests27060/codes.js` (outside the repo).
+
 * **A singing bird box for your home (v1.387.1)** - after the voice board,
   a little box for the cottage, in Decorate my home under Things
   (`birdbox`, 25 sparkles, with a New label): a blue box with gold edges

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.387.1';
+  GG.VERSION = '1.388.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.388.0', title: 'Barcode, QR code, braille or semaphore?',
+      lines: [
+        'A new table, the codes board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a barcode idea drawn in the sand, three big squares in the corners of a code or flags held out by a signaller. Say which of four codes it is about.',
+        'Then that one comes to life in one of four windows, from a barcode being read to flags held out to signal. And there is a question about codes, each day.'
+      ]
+    },
     {
       v: '1.387.1', title: 'A singing bird box for your home',
       lines: [
