@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.391.1';
+  GG.VERSION = '1.392.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.392.0', title: 'Cotton, wool, linen or nylon?',
+      lines: [
+        'A new table, the fibres board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a fibre with a natural wave in it, cloth that gets stronger when wet or strings for a guitar. Say which of four fibres that cloth is made from it is about.',
+        'Then that one comes to life in one of four windows, from a cotton boll opening to threads coming out of tiny holes. And there is a question about fibres, each day.'
+      ]
+    },
     {
       v: '1.391.1', title: 'A snowflake photo frame for your home',
       lines: [

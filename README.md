@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Cotton, wool, linen or nylon? (v1.392)** - a fibres board, four
+  fibres that cloth is made from, `src/game/fibres.js` (`GG.Fibres`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `fibres`, ids `uw-`), at the 319th table slot, on the rules of all
+  14, west of the house at -3320,840 in the badlands, about 3,420 px
+  away. Three cards for each of four: cotton
+  (a soft, fluffy fibre that grows in a boll round the seeds of a plant;
+  blue jeans, most T-shirts and socks; thick, loopy terrycloth for bath
+  towels), wool (a strong natural wave in each fibre, called crimp, which
+  makes it springy; mostly from sheep, but from goats, rabbits and alpacas
+  too; lanolin, a grease taken from it, in hand creams), linen (from the
+  fibres inside the stems of the flax plant; about a fifth stronger when
+  wet; cool to touch and comfortable in hot weather, but creases very
+  easily) and nylon (first made by Wallace Carothers on 28 February 1935,
+  the first fully synthetic fibre; never grown, but made from chemicals in
+  a factory; many guitars have nylon strings, first tried on stage in New
+  York in 1944). The board is four little windows, and the card's one
+  lights up in gold and comes to life: a cotton boll opens
+  (`GG.Fibres.grown(t)`), a wavy wool fibre is stretched and springs back
+  (`GG.Fibres.stretch(t)`), fibres peel from a flax stem, and threads come
+  out of a spinneret's tiny holes. Eight questions, one a day, and twelve
+  facts in the notebook under Materials. Facts from Wikipedia on cotton,
+  wool, linen, flax, nylon and synthetic fibres. Test:
+  `tests27220/fibres.js` (outside the repo).
 * **A snowflake photo frame for your home (v1.391.1)** - after the snow
   crystals board, a small dark wooden frame for the cottage wall, in
   Decorate my home under Things (`snowframe`, 25 sparkles, for the wall,
