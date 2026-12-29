@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Bach, Handel, Vivaldi or Mozart? (v1.423)** - a composers board, four
+  composers whose music is still played all over the world,
+  `src/game/composers.js` (`GG.Composers`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `composers`, ids `ww-`), at
+  the 350th table slot, on the rules of all 14, west of the house at
+  -3880,-1200 in the badlands, about 4,060 px away. Three cards for each of
+  four: Bach (450 km each way in 1705, reportedly on foot, to hear famous
+  organists play; The Well-Tempered Clavier, a prelude and a fugue in every
+  major and minor key; a family of musicians for four generations, and four
+  of his children composers), Handel (the Water Music, played by about 50
+  musicians on a barge on the Thames for King George I in 1717; Messiah,
+  written in about three weeks in 1741; his house at 25 Brook Street, now a
+  museum), Vivaldi (called the Red Priest, for his red hair; The Four
+  Seasons, four violin concertos; the dog in Spring, barked by the violas
+  while the goatherd sleeps) and Mozart (twelve variations on the tune of
+  Twinkle, Twinkle, Little Star; playing the keyboard and violin, and
+  composing, by five; his first symphony at eight). The pictures share a
+  person, a keyboard, an organ, a barge with players under a little roof, a
+  tree in each of the four seasons, stars, a violin, a dog, a quill and a
+  sheet of music, with music notes drawn as shapes (`person`, `keys`,
+  `organ`, `barge`, `tree`, `star`, `violin`, `dog`, `quill`, `sheet`,
+  `note`). The board is four little windows, and the card's one lights up in
+  gold and comes to life: an organ's nine pipes sound one after another
+  (`GG.Composers.sounding(f)`), a barge of musicians goes up the Thames
+  (`drifting`), a tree goes from spring to summer, autumn and winter
+  (`season`), and seven stars come out one by one over a keyboard
+  (`twinkling`). Eight questions, one a day, and twelve facts in the
+  notebook under Light and sound. Facts from Wikipedia on Johann Sebastian
+  Bach, George Frideric Handel, the Water Music, Antonio Vivaldi, The Four
+  Seasons, Wolfgang Amadeus Mozart and Ah! vous dirai-je, maman. Test:
+  `tests28480/composers.js` (outside the repo).
+
 * **A ship's compass for your home (v1.422.1)** - after the navigation
   board, a ship's compass for her cottage, in Things for 25 sparkles
   (`shipcompass` in `src/data/homedecor.js`): a brass bowl in a little

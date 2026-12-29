@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.422.1';
+  GG.VERSION = '1.423.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.423.0', title: 'Bach, Handel, Vivaldi or Mozart?',
+      lines: [
+        'A new table, the composers board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four composers whose music is still played all over the world: Johann Sebastian Bach, George Frideric Handel, Antonio Vivaldi and Wolfgang Amadeus Mozart. Say which composer each card is about.',
+        'On the board, the one you are looking for comes to life: an organ’s pipes sound one after another for Bach, a barge full of musicians goes up the Thames for Handel, a tree goes from spring to winter for Vivaldi, and the stars come out one by one for Mozart.',
+        'After the three cards, there is a question a day about the composers, and twelve facts for your notebook, under Light and sound.'
+      ]
+    },
     {
       v: '1.422.1', title: 'A ship’s compass for your home',
       lines: [
