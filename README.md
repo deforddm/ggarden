@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A four seasons picture for your home (v1.423.1)** - after the composers
+  board, a four seasons picture for her wall, in Things for 25 sparkles
+  (`seasonspic` in `src/data/homedecor.js`): a painting of a tree on a hill
+  in a gold frame, in whatever season it is now
+  (`GG.HomeArt.seasonsPicSeason(month)`: spring from March, summer from
+  June, autumn from September and winter from December, as the garden's snow
+  goes, and winter when the snow is forced on), with two little birds
+  singing in spring, each now and then with a note, a warm sun in summer,
+  leaves drifting down in autumn and snow falling in winter; still for less
+  motion. The frame and its little plate are painted once (`ITEM.seasonspic`
+  in `src/render/homeart.js`); the season's picture is drawn live
+  (`GG.HomeArt.seasonsPicLive`). From Wikipedia on The Four Seasons: four
+  violin concertos by Vivaldi, published in 1725, each picturing a season,
+  with singing birds, storms, a barking dog and frozen landscapes. The size
+  checks on the one-file copy (`tests19870/tidy.js` and
+  `tests20470/joined.js`, outside the repo) now allow 9 MB, as the composers
+  board took it past 8 MB (8.01 MB, of which the scripts are 7.7 MB and
+  their words 3 MB; harder squeezing would save only about 1%), and the
+  Claude copy is packed to about 3.4 MB. What's new now keeps only the names
+  of 1.421.0 and 1.421.1 (their words are in `HISTORY.md`). Test:
+  `tests28500/seasonspic.js` (outside the repo).
+
 * **Bach, Handel, Vivaldi or Mozart? (v1.423)** - a composers board, four
   composers whose music is still played all over the world,
   `src/game/composers.js` (`GG.Composers`, on `GG.pickTable` with its usual

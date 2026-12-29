@@ -5625,6 +5625,86 @@
     c.fillStyle = S.woodD; c.fillRect(x - 0.5, cy + S.ry - 1.4, 1, 1.8);
     c.restore();
   };
+  /* v1.423.1: after the composers board, a four seasons picture for her
+     wall: a painting of a tree on a hill in a gold frame, in whatever
+     season it is now (spring from March, summer from June, autumn from
+     September and winter from December, as the snow in her garden goes).
+     In spring two little birds sing in it, in summer a warm sun shines, in
+     autumn leaves drift down, and in winter snow falls; still for less
+     motion (Wikipedia, The Four Seasons (Vivaldi): four violin concertos,
+     published in 1725, each picturing a season, with singing birds of
+     different kinds, storms and frozen landscapes, and the sonnets that
+     go with them may be by Vivaldi himself). The frame is painted once
+     (ITEM.seasonspic); the season's picture is drawn live
+     (A.seasonsPicLive). */
+  var SSP = { frame: '#c89a3a', frameD: '#8a6424', frameL: '#f0cc70', mat: '#f6efd8', trunk: '#7a5434',
+    sky: ['#cfe8f4', '#9ad0f4', '#f0dcb4', '#dfe6ee'], hill: ['#9ad06a', '#5aa84a', '#c8a050', '#ffffff'], crown: ['#a8dc7a', '#3e9a3e', '#e08a2e', null],
+    x0: -20, y0: -36, w: 40, h: 30 };
+  A.SEASONSPIC = SSP;
+  /* the season now: 0 spring, 1 summer, 2 autumn, 3 winter, from the month (0 is January) */
+  A.seasonsPicSeason = function (month) {
+    var m = month == null ? new Date().getMonth() : +month;
+    if (!isFinite(m)) m = 0;
+    m = ((Math.floor(m) % 12) + 12) % 12;
+    var s = m === 11 || m <= 1 ? 3 : m <= 4 ? 0 : m <= 7 ? 1 : 2;
+    var f = GG.Snow && GG.Snow.force;
+    if (month == null && f === true) s = 3;
+    if (month == null && f === false && s === 3) s = 0;
+    return s;
+  };
+  ITEM.seasonspic = function (c, x, y) {
+    var S = SSP;
+    rect(c, 'rgba(0,0,0,0.12)', x - 22, y - 38, 48, 40);
+    rect(c, S.frameD, x - 24, y - 40, 48, 40);
+    rect(c, S.frame, x - 23, y - 39, 46, 38);
+    rect(c, S.frameL, x - 23, y - 39, 46, 1.4);
+    rect(c, S.mat, x + S.x0 - 1, y + S.y0 - 1, S.w + 2, S.h + 2);
+    /* a little plate below the painting */
+    rect(c, S.frameL, x - 6, y - 4.4, 12, 2.2);
+  };
+  A.seasonsPicLive = function (c, x, y, t, still, month) {
+    var S = SSP, k = A.seasonsPicSeason(month), u = still ? 0 : +t || 0, i;
+    if (!isFinite(u) || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    var X = x + S.x0, Y = y + S.y0, W = S.w, H = S.h;
+    c.save(); c.beginPath(); c.rect(X, Y, W, H); c.clip();
+    c.fillStyle = S.sky[k]; c.fillRect(X, Y, W, H);
+    if (k === 1) { c.fillStyle = 'rgba(255,220,90,0.4)'; circ(c, X + 32, Y + 7, 6); c.fillStyle = '#ffd03a'; circ(c, X + 32, Y + 7, 3.6); }
+    /* the hill */
+    c.fillStyle = S.hill[k]; c.beginPath(); c.moveTo(X, Y + H); c.lineTo(X, Y + 22); c.quadraticCurveTo(X + 20, Y + 15, X + W, Y + 23); c.lineTo(X + W, Y + H); c.closePath(); c.fill();
+    /* the tree */
+    var tx = X + 15, ty = Y + 21;
+    c.fillStyle = S.trunk; c.fillRect(tx - 1.2, ty - 9, 2.4, 10);
+    c.strokeStyle = S.trunk; c.lineWidth = 1; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(tx, ty - 6); c.lineTo(tx - 5, ty - 11); c.moveTo(tx, ty - 7); c.lineTo(tx + 5, ty - 12); c.moveTo(tx, ty - 9); c.lineTo(tx + 0.5, ty - 14); c.stroke();
+    if (S.crown[k]) {
+      c.fillStyle = S.crown[k]; circ(c, tx, ty - 13, 6.4); circ(c, tx - 5, ty - 10, 4.6); circ(c, tx + 5, ty - 10.5, 4.6);
+      if (k === 0) { c.fillStyle = '#ffd0e0'; [[-3, -15], [3, -12], [-6, -9], [5, -9], [0, -10]].forEach(function (P) { circ(c, tx + P[0], ty + P[1], 0.9); }); }
+      if (k === 2) { c.fillStyle = '#c85a2a'; [[-3, -14], [4, -11], [-5, -9]].forEach(function (P) { circ(c, tx + P[0], ty + P[1], 1.2); }); }
+    } else {
+      c.fillStyle = '#ffffff'; [[-2.6, -8.6, 1.9, -0.75], [2.6, -9.6, 1.9, 0.8], [0.3, -13.6, 1, 0]].forEach(function (B) { c.beginPath(); c.ellipse(tx + B[0], ty + B[1] - 0.6, B[2], 0.5, B[3], 0, Math.PI * 2); c.fill(); });
+    }
+    if (k === 0) {
+      /* two little birds singing on the hill, a note now and then */
+      for (i = 0; i < 2; i++) {
+        var bx = X + 27 + i * 7, by = Y + 19.5 - i * 0.8, hop = still ? 0 : Math.max(0, Math.sin(u * 2.4 + i * 1.9)) * 0.8;
+        c.fillStyle = i ? '#c84a3a' : '#4a6aa8'; c.beginPath(); c.ellipse(bx, by - hop, 1.9, 1.3, 0, 0, Math.PI * 2); c.fill(); circ(c, bx + 1.5, by - 1.1 - hop, 0.95);
+        c.fillStyle = '#f0b040'; c.beginPath(); c.moveTo(bx + 2.4, by - 1.2 - hop); c.lineTo(bx + 3.4, by - 0.9 - hop); c.lineTo(bx + 2.4, by - 0.6 - hop); c.fill();
+        var nt = ((u * 0.6 + i * 0.5) % 1 + 1) % 1;
+        if (!still && u && nt < 0.6) { c.globalAlpha = 1 - nt / 0.6; c.fillStyle = '#2e3440'; c.beginPath(); c.ellipse(bx + 3 + nt * 3, by - 4 - nt * 5, 0.8, 0.6, -0.4, 0, Math.PI * 2); c.fill(); c.fillRect(bx + 3.6 + nt * 3, by - 7 - nt * 5, 0.3, 3); c.globalAlpha = 1; }
+      }
+    } else if (k === 2) {
+      /* leaves drifting down */
+      for (i = 0; i < 4; i++) {
+        var p = ((u * 0.12 + i * 0.27) % 1 + 1) % 1, lx = tx - 4 + i * 5 + Math.sin(u * 1.3 + i) * 2, ly = ty - 10 + p * 14;
+        c.fillStyle = i % 2 ? '#e08a2e' : '#c85a2a'; c.beginPath(); c.ellipse(lx, ly, 1.1, 0.6, Math.sin(u + i), 0, Math.PI * 2); c.fill();
+      }
+    } else if (k === 3) {
+      /* snow falling */
+      c.fillStyle = '#ffffff';
+      for (i = 0; i < 10; i++) { var q = ((u * 0.1 + i * 0.137) % 1 + 1) % 1; circ(c, X + 2 + (i * 7.3) % (W - 4) + Math.sin(u + i) * 0.8, Y + q * H, 0.7); }
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5720,6 +5800,7 @@
     if (id === 'ptable' && !still) A.ptableLive(c, x, y, t || 0);
     if (id === 'antfarm') A.antFarmLive(c, x, y, t || 0, still);   // in Things, half dug
     if (id === 'shipcompass') A.shipCompassLive(c, x, y, t || 0, still);   // in Things, on north
+    if (id === 'seasonspic') A.seasonsPicLive(c, x, y, t || 0, still);   // in Things, still, in the season it is now
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

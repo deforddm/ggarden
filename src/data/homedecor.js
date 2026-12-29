@@ -359,7 +359,9 @@
       /* v1.421.1: after the famous tunnels board, an ant farm, two panes of glass with sand between them, where the ants dig their tunnels a little further each day for ten days from the day she gets it (drawn live: GG.HomeArt.antFarmLive) */
       { id: 'antfarm', name: 'Ant farm', price: 25, fw: 44, fd: 14, ht: 42, fresh: 1, grows: 10 },
       /* v1.422.1: after the navigation board, a ship’s compass, a brass bowl hung in a gimbal ring in a little wooden box, its card floating in liquid; now and then the card swings and settles back on north (drawn live: GG.HomeArt.shipCompassLive) */
-      { id: 'shipcompass', name: 'Ship’s compass', price: 25, fw: 32, fd: 14, ht: 24, fresh: 1 }
+      { id: 'shipcompass', name: 'Ship’s compass', price: 25, fw: 32, fd: 14, ht: 24, fresh: 1 },
+      /* v1.423.1: after the composers board, a four seasons picture for the wall, a tree on a hill in whatever season it is now, with singing birds in spring, a warm sun in summer, leaves drifting down in autumn and snow falling in winter (drawn live: GG.HomeArt.seasonsPicLive) */
+      { id: 'seasonspic', name: 'Four seasons picture', price: 25, wall: 1, fw: 48, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

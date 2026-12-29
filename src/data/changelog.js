@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.423.0';
+  GG.VERSION = '1.423.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.423.1', title: 'A four seasons picture for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a four seasons picture for your wall: a tree on a hill, in a gold frame.',
+        'It always shows the season it is now. In spring two little birds sing in it, in summer a warm sun shines, in autumn leaves drift down, and in winter snow falls.',
+        'It is named after Vivaldi’s Four Seasons, four violin concertos, one for each season. In his music you can hear birds singing, a storm and a dog barking.'
+      ]
+    },
     {
       v: '1.423.0', title: 'Bach, Handel, Vivaldi or Mozart?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a compass needle swings and settles on north, an astrolabe’s arm turns up to sight the Sun, a sextant brings the Sun down to sit on the horizon, and a chronometer’s face stays level as the ship rolls.',
         'After the three cards, there is a question a day about finding the way at sea, and twelve facts for your notebook, under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.421.1', title: 'An ant farm for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now an ant farm for your home: two panes of glass with sand between them, and a little colony of ants inside.',
-        'Each day for ten days from the day you get it, the ants dig their tunnels and rooms a little further. Watch them carry tiny bits of sand up to the top, where a little hill grows by the way in.',
-        'An ant farm is made thin, so that the tunnels can be seen. Charles Janet, a French scientist who studied insects, came up with it, and showed one in Paris in 1900.'
-      ]
-    },
-    {
-      v: '1.421.0', title: 'Channel, Gotthard, Seikan or Thames Tunnel?',
-      lines: [
-        'A new table, the famous tunnels board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up about four famous tunnels: the Channel Tunnel between England and France, the Gotthard Base Tunnel under the Alps, the Seikan Tunnel in Japan and the Thames Tunnel in London. Say which tunnel each card is about.',
-        'On the board, the one you are looking for comes to life: a train crosses under the sea to France as a boat sails over it, a red train runs straight through under the Alps, a bullet train dips down under the sea between two islands and up again, and people walk under the river Thames, then a train goes through.',
-        'After the three cards, there is a question a day about famous tunnels, and twelve facts for your notebook, under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.421.1 An ant farm for your home',
+    '1.421.0 Channel, Gotthard, Seikan or Thames Tunnel?',
     '1.420.1 A periodic table for your home',
     '1.420.0 Curie, Mendeleev, Lavoisier or Dalton?',
     '1.419.1 A leatherback at sea',

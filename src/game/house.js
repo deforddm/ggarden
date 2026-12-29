@@ -822,6 +822,7 @@
         if (items[i].id === 'pantograph') HA.pantographLive(c, items[i].x, items[i].y, t);   // v1.401.1: its pointer traces a small shape while its pencil draws it twice the size
         if (items[i].id === 'planthanger') HA.plantHangerLive(c, items[i].x, items[i].y, t);   // v1.417.1: it sways gently on its nail
         if (items[i].id === 'ptable') HA.ptableLive(c, items[i].x, items[i].y, t);   // v1.420.1: a soft light goes through the elements in order
+        if (items[i].id === 'seasonspic') HA.seasonsPicLive(c, items[i].x, items[i].y, t);   // v1.423.1: the season it is now, with its birds, sun, leaves or snow
       }
     },
 

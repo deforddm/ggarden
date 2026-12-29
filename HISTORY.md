@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.421 brought, as the game's What's new card said it at the time. From 1.421 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.422 brought, as the game's What's new card said it at the time. From 1.422 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.421.1: An ant farm for your home
+
+- In Things, for 25 sparkles, there is now an ant farm for your home: two panes of glass with sand between them, and a little colony of ants inside.
+- Each day for ten days from the day you get it, the ants dig their tunnels and rooms a little further. Watch them carry tiny bits of sand up to the top, where a little hill grows by the way in.
+- An ant farm is made thin, so that the tunnels can be seen. Charles Janet, a French scientist who studied insects, came up with it, and showed one in Paris in 1900.
+
+## 1.421.0: Channel, Gotthard, Seikan or Thames Tunnel?
+
+- A new table, the famous tunnels board, stands north-west of the house, in the tundra.
+- Each day three cards come up about four famous tunnels: the Channel Tunnel between England and France, the Gotthard Base Tunnel under the Alps, the Seikan Tunnel in Japan and the Thames Tunnel in London. Say which tunnel each card is about.
+- On the board, the one you are looking for comes to life: a train crosses under the sea to France as a boat sails over it, a red train runs straight through under the Alps, a bullet train dips down under the sea between two islands and up again, and people walk under the river Thames, then a train goes through.
+- After the three cards, there is a question a day about famous tunnels, and twelve facts for your notebook, under Shapes and measures.
 
 ## 1.420.1: A periodic table for your home
 
